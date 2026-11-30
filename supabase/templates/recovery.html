@@ -1,10 +1,12 @@
 {{- /* The password reset mail of Supabase Auth (supabase/config.toml): the
        link, which works in the browser that asked and leads to the site's
        /reset-password/, and the one-time code, which /forgot-password/ takes
-       in any browser. Russian when the account was made on a Russian page
-       (user metadata `locale`), else English. The texts await the owner,
-       like the site's (README.md). */ -}}
-{{ if eq (print .Data.locale) "ru" -}}
+       in any browser. In the language of the page the account was made on
+       (user metadata `locale`, one of the site's languages), else English;
+       de, es, fr and pt-BR are working translations of the English text. The
+       texts await the owner, like the site's (README.md). */ -}}
+{{- $l := print .Data.locale -}}
+{{ if eq $l "ru" -}}
 <!doctype html>
 <html lang="ru">
   <body>
@@ -12,6 +14,46 @@
     <p><a href="{{ .ConfirmationURL }}">Задать новый пароль</a></p>
     <p>Или введите этот код на странице «Забыли пароль»: <strong>{{ .Token }}</strong></p>
     <p>Ссылка работает в том браузере, где вы запросили письмо. Ссылка и код действуют один раз и недолго. Если вы не запрашивали новый пароль, просто удалите это письмо: старый пароль продолжает действовать.</p>
+  </body>
+</html>
+{{- else if eq $l "de" -}}
+<!doctype html>
+<html lang="de">
+  <body>
+    <h1>Ein neues Passwort für DevTab.Dev</h1>
+    <p><a href="{{ .ConfirmationURL }}">Neues Passwort festlegen</a></p>
+    <p>Oder geben Sie diesen Code auf der Seite „Passwort vergessen“ ein: <strong>{{ .Token }}</strong></p>
+    <p>Der Link funktioniert in dem Browser, in dem Sie diese E-Mail angefordert haben. Link und Code funktionieren einmal und laufen bald ab. Wenn Sie kein neues Passwort angefordert haben, löschen Sie diese E-Mail: Ihr Passwort bleibt, wie es war.</p>
+  </body>
+</html>
+{{- else if eq $l "es" -}}
+<!doctype html>
+<html lang="es">
+  <body>
+    <h1>Una nueva contraseña para DevTab.Dev</h1>
+    <p><a href="{{ .ConfirmationURL }}">Establecer una nueva contraseña</a></p>
+    <p>O introduce este código en la página «Olvidaste tu contraseña»: <strong>{{ .Token }}</strong></p>
+    <p>El enlace funciona en el navegador en el que pediste este correo. El enlace y el código sirven una vez y caducan pronto. Si no has pedido una nueva contraseña, borra este correo: tu contraseña sigue como estaba.</p>
+  </body>
+</html>
+{{- else if eq $l "fr" -}}
+<!doctype html>
+<html lang="fr">
+  <body>
+    <h1>Un nouveau mot de passe pour DevTab.Dev</h1>
+    <p><a href="{{ .ConfirmationURL }}">Définir un nouveau mot de passe</a></p>
+    <p>Ou saisissez ce code sur la page « Mot de passe oublié » : <strong>{{ .Token }}</strong></p>
+    <p>Le lien fonctionne dans le navigateur où vous avez demandé cet e-mail. Le lien et le code ne servent qu’une fois et expirent rapidement. Si vous n’avez pas demandé de nouveau mot de passe, supprimez cet e-mail : votre mot de passe reste inchangé.</p>
+  </body>
+</html>
+{{- else if eq $l "pt-BR" -}}
+<!doctype html>
+<html lang="pt-BR">
+  <body>
+    <h1>Uma nova senha para o DevTab.Dev</h1>
+    <p><a href="{{ .ConfirmationURL }}">Definir uma nova senha</a></p>
+    <p>Ou digite este código na página “Esqueceu a senha”: <strong>{{ .Token }}</strong></p>
+    <p>O link funciona no navegador em que você pediu este e-mail. O link e o código funcionam uma vez e expiram logo. Se você não pediu uma nova senha, apague este e-mail: sua senha continua a mesma.</p>
   </body>
 </html>
 {{- else -}}

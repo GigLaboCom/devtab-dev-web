@@ -2,8 +2,9 @@
        the buyer of a purchase made without an account, whose new account the
        API asked Auth to invite when the payment came through (user metadata
        `locale`, `app` "devtab", `source` "purchase", `checkout`, `team`).
-       Russian when the purchase was made on a Russian page, else English;
-       "Team" for a team plan, else "Pro".
+       In the language of the page the purchase was made on (one of the
+       site's languages), else English; de, es, fr and pt-BR are working
+       translations of the English text. "Team" for a team plan, else "Pro".
 
        The button is a link the site's server checks: /auth/callback/ with
        the token's hash and `type=invite`, on the project's Site URL (the
@@ -13,10 +14,10 @@
        landing, so nobody can steer it. Not {{ .ConfirmationURL }}, which
        would carry the session in the address's fragment. The texts await
        the owner, like the site's (README.md). */ -}}
-{{- $ru := eq (print .Data.locale) "ru" -}}
+{{- $l := print .Data.locale -}}
 {{- $plan := "Pro" -}}{{- if .Data.team -}}{{- $plan = "Team" -}}{{- end -}}
-{{- $locale := "en" -}}{{- if $ru -}}{{- $locale = "ru" -}}{{- end -}}
-{{ if $ru -}}
+{{- $locale := "en" -}}{{- if eq $l "ru" "de" "es" "fr" "pt-BR" -}}{{- $locale = $l -}}{{- end -}}
+{{ if eq $l "ru" -}}
 <!doctype html>
 <html lang="ru">
   <body>
@@ -25,6 +26,50 @@
     <p><a href="{{ .SiteURL }}/auth/callback/?token_hash={{ .TokenHash }}&amp;type=invite&amp;locale={{ $locale }}">Открыть учётную запись</a></p>
     <p>Там же — подключение расширения; ключ лицензии тоже работает. Ссылка действует один раз и недолго; потом входите на сайт с этим адресом.</p>
     <p>Если вы ничего не покупали на DevTab.Dev, просто удалите это письмо.</p>
+  </body>
+</html>
+{{- else if eq $l "de" -}}
+<!doctype html>
+<html lang="de">
+  <body>
+    <h1>Ihr DevTab.Dev {{ $plan }} ist bereit</h1>
+    <p>Vielen Dank für Ihren Kauf. Die Lizenz liegt in einem Konto für die Adresse, mit der Sie bezahlt haben. Bestätigen Sie die Adresse, um es zu öffnen:</p>
+    <p><a href="{{ .SiteURL }}/auth/callback/?token_hash={{ .TokenHash }}&amp;type=invite&amp;locale={{ $locale }}">Mein Konto öffnen</a></p>
+    <p>Dort verbinden Sie die Erweiterung; der Lizenzschlüssel funktioniert auch. Der Link funktioniert einmal und läuft bald ab; danach melden Sie sich mit dieser Adresse auf der Website an.</p>
+    <p>Wenn Sie nichts bei DevTab.Dev gekauft haben, löschen Sie diese E-Mail.</p>
+  </body>
+</html>
+{{- else if eq $l "es" -}}
+<!doctype html>
+<html lang="es">
+  <body>
+    <h1>Tu DevTab.Dev {{ $plan }} está listo</h1>
+    <p>Gracias por tu compra. La licencia está en una cuenta para la dirección con la que pagaste. Confirma la dirección para abrirla:</p>
+    <p><a href="{{ .SiteURL }}/auth/callback/?token_hash={{ .TokenHash }}&amp;type=invite&amp;locale={{ $locale }}">Abrir mi cuenta</a></p>
+    <p>Allí conectas la extensión; la clave de licencia también funciona. El enlace sirve una vez y caduca pronto; después, inicia sesión en el sitio con esta dirección.</p>
+    <p>Si no has comprado nada en DevTab.Dev, borra este correo.</p>
+  </body>
+</html>
+{{- else if eq $l "fr" -}}
+<!doctype html>
+<html lang="fr">
+  <body>
+    <h1>Votre DevTab.Dev {{ $plan }} est prêt</h1>
+    <p>Merci pour votre achat. La licence est dans un compte pour l’adresse utilisée pour payer. Confirmez l’adresse pour l’ouvrir :</p>
+    <p><a href="{{ .SiteURL }}/auth/callback/?token_hash={{ .TokenHash }}&amp;type=invite&amp;locale={{ $locale }}">Ouvrir mon compte</a></p>
+    <p>C’est là que vous connectez l’extension ; la clé de licence fonctionne aussi. Le lien ne sert qu’une fois et expire rapidement ; ensuite, connectez-vous au site avec cette adresse.</p>
+    <p>Si vous n’avez rien acheté sur DevTab.Dev, supprimez cet e-mail.</p>
+  </body>
+</html>
+{{- else if eq $l "pt-BR" -}}
+<!doctype html>
+<html lang="pt-BR">
+  <body>
+    <h1>Seu DevTab.Dev {{ $plan }} está pronto</h1>
+    <p>Obrigado pela compra. A licença está em uma conta do endereço com que você pagou. Confirme o endereço para abri-la:</p>
+    <p><a href="{{ .SiteURL }}/auth/callback/?token_hash={{ .TokenHash }}&amp;type=invite&amp;locale={{ $locale }}">Abrir minha conta</a></p>
+    <p>É lá que você conecta a extensão; a chave de licença também funciona. O link funciona uma vez e expira logo; depois disso, entre no site com este endereço.</p>
+    <p>Se você não comprou nada no DevTab.Dev, apague este e-mail.</p>
   </body>
 </html>
 {{- else -}}

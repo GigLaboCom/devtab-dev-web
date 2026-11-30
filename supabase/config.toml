@@ -109,17 +109,17 @@ otp_expiry = 3600
 # link). It carries the link and the code, in the language the sign-in page
 # had when the account was made (user metadata `locale`).
 [auth.email.template.magic_link]
-subject = "{{ if eq (print .Data.locale) \"ru\" }}Вход на DevTab.Dev{{ else }}Sign in to DevTab.Dev{{ end }}"
+subject = "{{ if eq (print .Data.locale) \"ru\" }}Вход на DevTab.Dev{{ else if eq (print .Data.locale) \"de\" }}Bei DevTab.Dev anmelden{{ else if eq (print .Data.locale) \"es\" }}Iniciar sesión en DevTab.Dev{{ else if eq (print .Data.locale) \"fr\" }}Connexion à DevTab.Dev{{ else if eq (print .Data.locale) \"pt-BR\" }}Entrar no DevTab.Dev{{ else }}Sign in to DevTab.Dev{{ end }}"
 content_path = "./supabase/templates/sign_in.html"
 
 [auth.email.template.confirmation]
-subject = "{{ if eq (print .Data.locale) \"ru\" }}Вход на DevTab.Dev{{ else }}Sign in to DevTab.Dev{{ end }}"
+subject = "{{ if eq (print .Data.locale) \"ru\" }}Вход на DevTab.Dev{{ else if eq (print .Data.locale) \"de\" }}Bei DevTab.Dev anmelden{{ else if eq (print .Data.locale) \"es\" }}Iniciar sesión en DevTab.Dev{{ else if eq (print .Data.locale) \"fr\" }}Connexion à DevTab.Dev{{ else if eq (print .Data.locale) \"pt-BR\" }}Entrar no DevTab.Dev{{ else }}Sign in to DevTab.Dev{{ end }}"
 content_path = "./supabase/templates/sign_in.html"
 
 # A forgotten password: a link back to the site's /auth/callback/ and a code
 # for /forgot-password/, either of which leads to /reset-password/.
 [auth.email.template.recovery]
-subject = "{{ if eq (print .Data.locale) \"ru\" }}Новый пароль для DevTab.Dev{{ else }}A new password for DevTab.Dev{{ end }}"
+subject = "{{ if eq (print .Data.locale) \"ru\" }}Новый пароль для DevTab.Dev{{ else if eq (print .Data.locale) \"de\" }}Ein neues Passwort für DevTab.Dev{{ else if eq (print .Data.locale) \"es\" }}Una nueva contraseña para DevTab.Dev{{ else if eq (print .Data.locale) \"fr\" }}Un nouveau mot de passe pour DevTab.Dev{{ else if eq (print .Data.locale) \"pt-BR\" }}Uma nova senha para o DevTab.Dev{{ else }}A new password for DevTab.Dev{{ end }}"
 content_path = "./supabase/templates/recovery.html"
 
 # A purchase made without an account: the API invites the buyer's new
@@ -128,7 +128,7 @@ content_path = "./supabase/templates/recovery.html"
 # site_url with the token's hash; the callback decides where to go. Its
 # texts follow the user metadata the API sets (`locale`, `team`).
 [auth.email.template.invite]
-subject = "{{ if eq (print .Data.locale) \"ru\" }}Ваш DevTab.Dev {{ if .Data.team }}Team{{ else }}Pro{{ end }} готов{{ else }}Your DevTab.Dev {{ if .Data.team }}Team{{ else }}Pro{{ end }} is ready{{ end }}"
+subject = "{{ if eq (print .Data.locale) \"ru\" }}Ваш DevTab.Dev {{ if .Data.team }}Team{{ else }}Pro{{ end }} готов{{ else if eq (print .Data.locale) \"de\" }}Ihr DevTab.Dev {{ if .Data.team }}Team{{ else }}Pro{{ end }} ist bereit{{ else if eq (print .Data.locale) \"es\" }}Tu DevTab.Dev {{ if .Data.team }}Team{{ else }}Pro{{ end }} está listo{{ else if eq (print .Data.locale) \"fr\" }}Votre DevTab.Dev {{ if .Data.team }}Team{{ else }}Pro{{ end }} est prêt{{ else if eq (print .Data.locale) \"pt-BR\" }}Seu DevTab.Dev {{ if .Data.team }}Team{{ else }}Pro{{ end }} está pronto{{ else }}Your DevTab.Dev {{ if .Data.team }}Team{{ else }}Pro{{ end }} is ready{{ end }}"
 content_path = "./supabase/templates/invite.html"
 
 # Who sends Auth's mails. Locally none leaves the machine: every mail goes to
