@@ -134,8 +134,9 @@ any default attribution a tool adds:
 - The API's mails go through `crate::mail` only: a queued `mail` job with
   ids, never an address or a key, checked again when due; the provider is a
   deployment's setting (`DEVTAB_MAIL`, listmonk first) with its secrets in
-  files. The mails' texts are templates in `mail/listmonk/` (en and ru for
-  every kind), awaiting the owner like the site's; never invent their copy.
+  files. The mails' texts are templates in `mail/listmonk/` (each of the
+  site's languages for every kind), awaiting the owner like the site's;
+  never invent their copy.
   Supabase Auth's own mails stay in `supabase/templates/`.
 - The trial without a card is a deployment's setting (`DEVTAB_TRIAL_DAYS`,
   7 to 14) and an ordinary licence of kind `trial`, once per canonical inbox;
@@ -193,9 +194,17 @@ any default attribution a tool adds:
 - No user-visible string outside the catalogues. Text, `alt`, `title` and
   `aria-*` labels come from `src/i18n/messages/<locale>.ts` through
   `messages(locale)`; `pnpm test` fails on literal text in a template.
+- The languages are data (`src/i18n/config.ts`, D54): Chrome's supported
+  ones, and the implemented six (en, ru, de, es, fr, pt-BR). Add no
+  language beyond them without the owner's word; a new one follows README,
+  "Add a locale", the API's list and the mails included.
 - Every string goes into every catalogue, in the same change. A missing key
   fails the type check, the build and the tests. Never fall back to English
-  at run time.
+  at run time for a string; only a language that comes from outside (a
+  form, an address, metadata) falls back, through `resolveLocale`.
+- While the English texts await the owner, the other languages are working
+  translations of them, marked so; product and plan names (DevTab.Dev, Pro,
+  Team) stay as they are.
 - A page is written once, in `src/pages/[...locale]/`, and listed in
   `src/lib/pages.ts` (prerendered) or `src/lib/serverPages.ts` (rendered by
   the server); never fork a page per locale.
