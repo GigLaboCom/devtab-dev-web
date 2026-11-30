@@ -22,6 +22,7 @@
     "test": "node --test tests/*.test.ts",
     "test:server": "node --test tests/server.test.ts",
     "test:contract": "node --test contract/*/*.test.ts",
+    "test:layout": "node script/layout-check.ts",
     "hooks": "script/install-hooks"
   },
   "dependencies": {
