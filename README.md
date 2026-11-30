@@ -5,7 +5,7 @@ reviewing code. `devtab-dev` is the project's code name; the site shows the
 product's name as its wordmark.
 
 The site is empty on purpose: a home page, a 404, `robots.txt`, a sitemap and
-a language switch, in English and Russian. It is an Astro site whose pages are
+a language switch, in six languages (see [Localisation](#localisation)). It is an Astro site whose pages are
 prerendered into static files, with no client-side JavaScript, no analytics,
 no third-party scripts and nothing loaded from another host. Astro's Node
 adapter adds a server that serves those files and renders the few pages that
@@ -53,12 +53,17 @@ or transitive, published less than two weeks ago.
 | `pnpm format:check` | Prettier (`pnpm format` writes)                                        |
 | `pnpm test`         | `node --test`: the catalogues and templates, then the build in `dist/` |
 | `pnpm test:server`  | The server's pages alone, on the built server (part of `pnpm test`)    |
+| `pnpm test:layout`  | Every page in every language fits (headless Chrome; not in `check`)    |
 
 `pnpm test` checks the build, so it runs after `pnpm build` (as `pnpm check`
 does). It proves that:
 
+- the implemented locales are supported ones (Chrome's), each once, English
+  first, and a language tag from outside finds its locale, its base language
+  or English;
 - every locale has every string of the English catalogue, none empty, with
-  the same `{placeholders}`;
+  the same `{placeholders}` and the names every language keeps
+  (`keptTerms`: DevTab.Dev, Pro, Team, Chrome, Google);
 - no `.astro` template carries user-visible text of its own;
 - every page exists in every locale, with the right `<html lang>`, canonical
   URL, `hreflang` alternates and `x-default`;
@@ -89,7 +94,7 @@ does). It proves that:
 
 ```
 astro.config.mjs          site address, URL shape, i18n routing, the Node adapter, the content security policy, Tailwind
-src/i18n/config.ts        the locales; the first is the default
+src/i18n/config.ts        the supported locales (Chrome's 55) and the implemented ones; the first is the default
 src/i18n/messages/*.ts    one string catalogue per locale (en.ts is the source)
 src/i18n/wordmark.ts      the wordmark every locale shows
 src/i18n/validate.ts      the catalogue check (the build and the tests)
@@ -114,24 +119,66 @@ tests/                    node:test, from the sources and from the build (dist/c
 
 ## Localisation
 
+- **Languages, as data** (D54, as the extension and its sibling do it),
+  in `src/i18n/config.ts`: `supportedLocales`, every language Chrome has
+  (55, by BCP 47 tag, with its English name), which the site is built to
+  take; and `locales`, the implemented ones, each with a catalogue:
+  **en, ru, de, es, fr, pt-BR**, English first and the default. The next
+  candidates are it, ja, zh-CN and hi; a language outside the supported list
+  is refused by the check.
+- **Codes** are BCP 47 tags (`pt-BR`): the catalogue's file name,
+  `<html lang>`, `hreflang`, the `locale` the server pages pass to the API
+  and the mails' language. Chrome writes `pt_BR`; `matchLocale` takes either.
+  Open Graph gets `pt_BR`, its own form.
 - **Strings** live in `src/i18n/messages/<locale>.ts`, one catalogue per
   locale; markup only reads them (`messages(locale).pages.home.heading`).
   English is the source; every other catalogue `satisfies` its shape.
 - **Routes.** English, the default, is served at the root (`/`); every other
-  locale under its prefix (`/ru/`). URLs are directories with a trailing
-  slash. A page is written once, in `src/pages/[...locale]/`, and
-  `getStaticPaths` builds it for every locale.
-- **The language switch** in the header links the same page in each locale,
-  by the language's own name; the current one carries `aria-current="page"`.
-  It is a plain link: no script, no cookie, no redirect by browser language.
+  locale under its prefix, which is its tag in lower case (`/ru/`,
+  `/pt-br/`, `localePath`), as Astro writes its links. URLs are directories
+  with a trailing slash. A page is written once, in `src/pages/[...locale]/`,
+  and `getStaticPaths` builds it for every locale. Any other prefix
+  (`/it/`, `/pt-BR/`) is the 404.
+- **The language switch** in the header lists the implemented languages
+  only, each by its own name (`language.name` of its catalogue) and a flag
+  (a language without one shows an empty frame), and links the same page in
+  each; the current one carries `aria-current="page"`. It is a plain link:
+  no script, no cookie, no redirect by browser language (a prerendered page
+  is the same for everyone and is what search engines index).
+- **Falling back to English.** A string never does: a catalogue has every
+  key, or the build fails. What falls back is a _language from outside_: a
+  form's or an address's `locale`, an account's metadata (`resolveLocale`):
+  the same language, else its base language (`de-AT` → `de`), else English.
+  The plans' texts are data in en and ru (`config/plans.toml`): a plan
+  without texts in the page's language shows its English ones, marked with
+  their `lang`. Auth's mails pick their language from the account's
+  metadata and fall back to English for any other value.
 - **Alternates.** Every page has a canonical URL and `<link rel="alternate">`
   for every locale plus `x-default` (English); the sitemap repeats them.
 - **A missing translation** fails three times over: `pnpm typecheck` (the
   catalogue does not satisfy English's shape), `pnpm build` and `pnpm dev`
   (loading the catalogues throws, naming the locale and the key), and
-  `pnpm test`.
+  `pnpm test`. The same check (`src/i18n/validate.ts`) refuses an empty
+  string, a `{placeholder}` that differs from English's, a key English does
+  not have, a catalogue without a locale or a locale without a catalogue, a
+  translation that drops one of the names every language keeps
+  (`keptTerms`), and a list of locales with an unsupported or repeated code
+  or a default other than English.
+- **Whether it fits.** `pnpm build && pnpm test:layout`
+  (`script/layout-check.ts`) opens every page, the server's included, in
+  every locale at 320, 768 and 1280 pixels with the language menu closed
+  and open, in a headless Chrome with a fresh profile against stubs of the
+  API and of Auth, and fails on a horizontal scroll, an element out of the
+  window or text wider than its box. It saves a screenshot of the page with
+  the most text, in the language that makes it longest, to
+  `.scratch/layout/`. Run it after adding a language or a long string.
 - The 404 answers in English, the default locale: a static host serves one
   404 for every address. Its switch links each locale's home page.
+- **Working translations.** German, Spanish, French and Brazilian
+  Portuguese are working translations of the working English texts, and
+  their catalogues and mails say so: once the owner approves the English,
+  they are translated again. Product and plan names stay as they are
+  (DevTab.Dev, Pro, Team), as do Chrome's and Google's.
 
 ### Texts awaiting the owner
 
@@ -144,19 +191,46 @@ subjects in `supabase/config.toml`) are not the owner's yet: they are the specif
 otherwise the shortest factual text, and the English catalogue says so. They
 stay together under their page's key, so that the owner approves or replaces
 them in one place. No marketing copy and no claim about the product beyond
-the specifications.
+the specifications. Their German, Spanish, French and Brazilian Portuguese
+versions (the catalogues, the listmonk mails, Auth's mails) are working
+translations of these working English texts, translated again once the
+owner approves the English.
 
 ### Add a locale
 
-Two steps; `de` as the example:
+One of the supported languages; `it` as the example:
 
-1. Copy `src/i18n/messages/en.ts` to `src/i18n/messages/de.ts`, translate the
+1. Copy `src/i18n/messages/en.ts` to `src/i18n/messages/it.ts`, translate the
    strings, and declare the shape as `ru.ts` does
-   (`export default { … } satisfies Messages;`).
-2. Add it to the list in `src/i18n/config.ts`:
-   `export const locales = ['en', 'ru', 'de'] as const;`
+   (`export default { … } satisfies Messages;`), with `language.name` its
+   own name (`Italiano`) and a header saying whether it is a working
+   translation.
+2. Add its code to `locales` in `src/i18n/config.ts`:
+   `export const locales = ['en', 'ru', 'de', 'es', 'fr', 'pt-BR', 'it'] as const …;`
+   Optionally a flag for it in `src/components/LanguageSwitch.astro`.
+3. The API, in the same change: the server pages pass their language to it,
+   and it refuses one it does not know (the plans page would answer 503).
+   The code in the API's `Locale`
+   (`api/src/http/plans.rs`) and `LOCALES` (`api/src/plans/mod.rs`,
+   `api/src/mail/mod.rs`), a migration widening the three `locale` checks
+   (`app.plan_texts`, `app.checkouts`, `app.licences`), every
+   `mail/listmonk/<kind>.it.html` with its subject in `templates.toml` and
+   its line in `api/src/mail/templates.rs`, a branch in each of
+   `supabase/templates/*.html` and their subjects in `supabase/config.toml`;
+   then `script/gen` and `script/check-all`. The tests hold the API's lists
+   and the columns together. The plans' texts in it are the owner's to give
+   (`config/plans.toml`); until then its pages show the English ones.
 
-The routes (`/de/`), the switch, the alternates and the sitemap follow.
+The routes (`/it/`), the switch, the alternates and the sitemap follow from
+step 2. Then `pnpm check` and `pnpm test:layout`.
+
+### Add a string
+
+Into `src/i18n/messages/en.ts` under its page's key, and into every other
+catalogue in the same change (a working translation when the English is
+still awaiting the owner): `pnpm typecheck` names every catalogue that
+lacks it. Markup reads it through `messages(locale)`; `pnpm test` fails on
+text written into a template.
 
 ### Add a page
 
@@ -509,7 +583,7 @@ licence comp`), `trial` ("The trial"), `one_time` (not sold yet).
 
 The plans' catalogue is data: `config/plans.toml` holds the plans (id, kind,
 billing period, seats, order, whether available, the end of a limited offer),
-the texts of each plan's card (English required, Russian optional) and each
+the texts of each plan's card (English required, the site's other languages optional) and each
 plan's prices as a provider and its price id or lookup key. `devtab-api admin plans sync`
 makes `app.plans`, `app.plan_texts` and `app.plan_prices` what the file says
 for the plans it lists, and writes the catalogue's version (`<date>.<n>`) into
@@ -553,7 +627,7 @@ address (`DEVTAB_RATE_PLANS_PER_IP`). With nothing available, its list is
 empty: the extension reads that as no usable answer (`empty`) and keeps the
 list it had.
 
-`GET /internal/plans?locale=en|ru` answers the same for the site's pages, with
+`GET /internal/plans?locale=<one of the site's six>` answers the same for the site's pages, with
 the texts of that language (English where a plan has none, as each plan's
 `locale` says), every plan whose offer has not ended, and whether each can be
 bought now (`available`).
@@ -817,9 +891,11 @@ Supabase Auth's mails (sign-in, password reset, the invite) stay Supabase's.
   as it is; without it the mail goes in `external` mode, which needs no
   subscriber but a listmonk that knows the mode (v6.2.0 does; v5.1.0 ignores
   it and refuses the address). Templates read only `{{ .Tx.Data.* }}`.
-- **Templates.** `mail/listmonk/` holds a skeleton of every kind in English
-  and Russian (`<kind>.<locale>.html`, subjects in `templates.toml`), whose
-  texts await the owner, built into the binary. `devtab-api admin mail
+- **Templates.** `mail/listmonk/` holds a skeleton of every kind in each of
+  the site's six languages (`<kind>.<locale>.html`, subjects in
+  `templates.toml`; de, es, fr and pt-BR working translations of the English
+  ones), whose texts await the owner, built into the binary. A link in a mail
+  goes to the page in the mail's language (`plans::site_prefix`: `/pt-br/…`). `devtab-api admin mail
 templates` says what it would create or update in the instance;
   `--apply` creates or updates them by name (`DevTab.Dev: <kind>
 (<locale>)`) and prints `DEVTAB_MAIL_LISTMONK_TEMPLATES=…` for the deploy
@@ -1173,12 +1249,13 @@ contract/licence-v1/      the licence contract: schemas, errors, vectors, the co
 contract/plans-v1/        the plans contract: the answer's schema, server catalogues, the copied reader, its test
 contract/internal-openapi.json  the internal listener's OpenAPI document (script/gen)
 supabase/config.toml      the local Supabase stack: ports, the Data API, Auth
-mail/listmonk/            the API's mail templates for listmonk, a skeleton of every kind in English and Russian
+mail/listmonk/            the API's mail templates for listmonk, a skeleton of every kind in the site's six languages
 supabase/templates/       Auth's mails: sign-in or confirmation, password reset (link and code), the invite of a guest
-                          purchase (English and Russian)
+                          purchase (the site's six languages)
 supabase/migrations/      SQL migrations, forward only
 script/                   db-up, db-migrate, db-reset, auth-up, api-dev, site-server, api-check, check-all,
-                          check-migrations, sqlx-prepare, contract-sync, gen, e2e-sign-in.ts; lib/supabase.sh
+                          check-migrations, sqlx-prepare, contract-sync, gen, e2e-sign-in.ts, layout-check.ts;
+                          lib/supabase.sh
 .github/workflows/ci.yml  CI: secret scan, the site and the contract tests, the migrations check, the API and the
                           generated files, sign-in end to end
 ```
