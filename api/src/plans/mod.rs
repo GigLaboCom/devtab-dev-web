@@ -39,6 +39,16 @@ pub mod limits {
 /// one `GET /v1/plans` sends.
 pub const LOCALES: [&str; 6] = ["en", "ru", "de", "es", "fr", "pt-BR"];
 
+/// The site's address prefix for `locale`: none for English, else the tag
+/// in lower case (`/ru`, `/pt-br`), as the site serves its pages.
+pub fn site_prefix(locale: &str) -> String {
+    if locale == LOCALES[0] {
+        String::new()
+    } else {
+        format!("/{}", locale.to_lowercase())
+    }
+}
+
 /// A plan id: `[a-z0-9-]{1,32}`.
 pub fn is_plan_id(id: &str) -> bool {
     (1..=32).contains(&id.len())
@@ -129,6 +139,13 @@ mod tests {
         assert!(
             serde_json::from_value::<crate::http::plans::Locale>(serde_json::json!("pt")).is_err()
         );
+    }
+
+    #[test]
+    fn the_site_s_prefix_is_the_tag_in_lower_case() {
+        assert_eq!(site_prefix("en"), "");
+        assert_eq!(site_prefix("ru"), "/ru");
+        assert_eq!(site_prefix("pt-BR"), "/pt-br");
     }
 
     #[test]

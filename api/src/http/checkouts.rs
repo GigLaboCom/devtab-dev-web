@@ -215,11 +215,7 @@ async fn begin(
         },
     )
     .await?;
-    let prefix = if locale == "en" {
-        String::new()
-    } else {
-        format!("/{locale}")
-    };
+    let prefix = crate::plans::site_prefix(locale);
     let site = &state.catalogue.site_url;
     let request = CheckoutRequest {
         checkout_id: id,

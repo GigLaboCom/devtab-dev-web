@@ -163,11 +163,7 @@ async fn data_of(
     site_url: &str,
     now: OffsetDateTime,
 ) -> Result<Map<String, Value>, MailError> {
-    let prefix = if locale == LOCALES[0] {
-        String::new()
-    } else {
-        format!("/{locale}")
-    };
+    let prefix = crate::plans::site_prefix(locale);
     let plan_name = plans::name_in(&mut *conn, &licence.plan_id, locale)
         .await?
         .unwrap_or_else(|| licence.plan_id.clone());
