@@ -328,13 +328,14 @@ mod tests {
 
     #[test]
     fn templates_are_kind_dot_locale_equals_id() {
-        let map = parse_templates(" welcome.en=11, welcome.ru = 12 ,").unwrap();
+        let map = parse_templates(" welcome.en=11, welcome.pt-BR = 12 ,").unwrap();
         assert_eq!(map.get("welcome.en"), Some(&11));
-        assert_eq!(map.get("welcome.ru"), Some(&12));
+        assert_eq!(map.get("welcome.pt-BR"), Some(&12));
         for bad in [
             "welcome=1",
             "spam.en=1",
-            "welcome.de=1",
+            "welcome.it=1",
+            "welcome.pt=1",
             "welcome.en=0",
             "welcome.en=x",
         ] {

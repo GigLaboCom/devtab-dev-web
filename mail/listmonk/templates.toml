@@ -2,44 +2,85 @@
 # (api/src/mail/): the subject of each; the body is <kind>.<locale>.html next to
 # this file. `devtab-api admin mail templates` creates or updates them in an
 # instance (named "DevTab.Dev: <kind> (<locale>)") and prints the ids for
-# DEVTAB_MAIL_LISTMONK_TEMPLATES. Skeletons: the texts await the owner.
+# DEVTAB_MAIL_LISTMONK_TEMPLATES. Skeletons: the texts await the owner; de, es, fr
+# and pt-BR are working translations of the English ones.
 
 [trial-started]
 en = "Your DevTab.Dev trial has started"
 ru = "Пробный период DevTab.Dev начался"
+de = "Ihre DevTab.Dev-Testphase hat begonnen"
+es = "Tu prueba de DevTab.Dev ha empezado"
+fr = "Votre essai DevTab.Dev a commencé"
+"pt-BR" = "Seu teste do DevTab.Dev começou"
 
 [trial-ending]
 en = "Your DevTab.Dev trial ends in {{ .Tx.Data.days_left }} days"
 ru = "Пробный период DevTab.Dev закончится через {{ .Tx.Data.days_left }} дн."
+de = "Ihre DevTab.Dev-Testphase endet in {{ .Tx.Data.days_left }} Tag(en)"
+es = "Tu prueba de DevTab.Dev termina en {{ .Tx.Data.days_left }} días"
+fr = "Votre essai DevTab.Dev se termine dans {{ .Tx.Data.days_left }} j"
+"pt-BR" = "Seu teste do DevTab.Dev termina em {{ .Tx.Data.days_left }} dia(s)"
 
 [trial-ended]
 en = "Your DevTab.Dev trial has ended"
 ru = "Пробный период DevTab.Dev закончился"
+de = "Ihre DevTab.Dev-Testphase ist beendet"
+es = "Tu prueba de DevTab.Dev ha terminado"
+fr = "Votre essai DevTab.Dev est terminé"
+"pt-BR" = "Seu teste do DevTab.Dev terminou"
 
 [welcome]
 en = "Welcome to DevTab.Dev {{ .Tx.Data.plan_name }}"
 ru = "Добро пожаловать в DevTab.Dev {{ .Tx.Data.plan_name }}"
+de = "Willkommen bei DevTab.Dev {{ .Tx.Data.plan_name }}"
+es = "Te damos la bienvenida a DevTab.Dev {{ .Tx.Data.plan_name }}"
+fr = "Bienvenue dans DevTab.Dev {{ .Tx.Data.plan_name }}"
+"pt-BR" = "Boas-vindas ao DevTab.Dev {{ .Tx.Data.plan_name }}"
 
 [licence-added]
 en = "A DevTab.Dev licence was added to your account"
 ru = "В вашу учётную запись DevTab.Dev добавлена лицензия"
+de = "Ihrem Konto wurde eine DevTab.Dev-Lizenz hinzugefügt"
+es = "Se ha añadido una licencia de DevTab.Dev a tu cuenta"
+fr = "Une licence DevTab.Dev a été ajoutée à votre compte"
+"pt-BR" = "Uma licença DevTab.Dev foi adicionada à sua conta"
 
 [renewal-reminder]
 en = "Your DevTab.Dev subscription renews on {{ .Tx.Data.ends_on }}"
 ru = "Подписка DevTab.Dev продлится {{ .Tx.Data.ends_on }}"
+de = "Ihr DevTab.Dev-Abonnement verlängert sich am {{ .Tx.Data.ends_on }}"
+es = "Tu suscripción a DevTab.Dev se renueva el {{ .Tx.Data.ends_on }}"
+fr = "Votre abonnement DevTab.Dev sera renouvelé le {{ .Tx.Data.ends_on }}"
+"pt-BR" = "Sua assinatura DevTab.Dev será renovada em {{ .Tx.Data.ends_on }}"
 
 [payment-failed]
 en = "Your DevTab.Dev payment didn't go through"
 ru = "Оплата DevTab.Dev не прошла"
+de = "Ihre Zahlung für DevTab.Dev ist nicht durchgegangen"
+es = "Tu pago de DevTab.Dev no se ha completado"
+fr = "Votre paiement DevTab.Dev n’a pas abouti"
+"pt-BR" = "Seu pagamento do DevTab.Dev não foi concluído"
 
 [subscription-cancelled]
 en = "Your DevTab.Dev subscription is cancelled"
 ru = "Подписка DevTab.Dev отменена"
+de = "Ihr DevTab.Dev-Abonnement ist gekündigt"
+es = "Tu suscripción a DevTab.Dev se ha cancelado"
+fr = "Votre abonnement DevTab.Dev est résilié"
+"pt-BR" = "Sua assinatura DevTab.Dev foi cancelada"
 
 [subscription-ended]
 en = "Your DevTab.Dev subscription has ended"
 ru = "Подписка DevTab.Dev закончилась"
+de = "Ihr DevTab.Dev-Abonnement ist beendet"
+es = "Tu suscripción a DevTab.Dev ha terminado"
+fr = "Votre abonnement DevTab.Dev a pris fin"
+"pt-BR" = "Sua assinatura DevTab.Dev terminou"
 
 [team-invite]
 en = "You're invited to a DevTab.Dev team"
 ru = "Вас пригласили в команду DevTab.Dev"
+de = "Sie wurden in ein DevTab.Dev-Team eingeladen"
+es = "Te han invitado a un equipo de DevTab.Dev"
+fr = "Vous êtes invité dans une équipe DevTab.Dev"
+"pt-BR" = "Você foi convidado para uma equipe do DevTab.Dev"

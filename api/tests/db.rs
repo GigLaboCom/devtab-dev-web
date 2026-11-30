@@ -724,3 +724,33 @@ async fn the_tables_refuse_inconsistent_rows() {
     }
     tx.rollback().await.unwrap();
 }
+
+/// Every column of a language takes exactly the site's languages
+/// (`plans::LOCALES`, the same as the mails'): the migrations' checks follow
+/// the API's list.
+#[tokio::test]
+async fn the_language_columns_take_the_site_s_languages() {
+    let Some(mut conn) = connect().await else {
+        return;
+    };
+    let checks: Vec<(String, String)> = sqlx::query_as(
+        "select conrelid::regclass::text, pg_get_constraintdef(oid) from pg_constraint \
+         where contype = 'c' and connamespace = 'app'::regnamespace and conname like '%locale%' \
+         order by 1",
+    )
+    .fetch_all(&mut conn)
+    .await
+    .unwrap();
+    let tables: Vec<&str> = checks.iter().map(|(table, _)| table.as_str()).collect();
+    assert_eq!(tables, ["app.checkouts", "app.licences", "app.plan_texts"]);
+    let wanted: Vec<String> = devtab_api::plans::LOCALES
+        .iter()
+        .map(|code| format!("'{code}'::text"))
+        .collect();
+    for (table, check) in &checks {
+        assert!(
+            check.contains(&format!("ARRAY[{}]", wanted.join(", "))),
+            "{table}: {check}"
+        );
+    }
+}

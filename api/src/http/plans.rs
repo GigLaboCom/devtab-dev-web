@@ -146,13 +146,25 @@ pub fn v1_routes(config: &Config, state: AppState) -> Router {
         .with_state(state)
 }
 
-/// The languages of the site's pages.
+// The same list as `plans::LOCALES` and `mail::LOCALES` (a test holds them
+// together) and the migrations' checks of the `locale` columns.
+/// The languages of the site's pages, by their BCP 47 tags, as the site's
+/// `src/i18n/config.ts` lists them.
 #[derive(Debug, Clone, Copy, Default, Deserialize, ToSchema)]
-#[serde(rename_all = "lowercase")]
 pub enum Locale {
     #[default]
+    #[serde(rename = "en")]
     En,
+    #[serde(rename = "ru")]
     Ru,
+    #[serde(rename = "de")]
+    De,
+    #[serde(rename = "es")]
+    Es,
+    #[serde(rename = "fr")]
+    Fr,
+    #[serde(rename = "pt-BR")]
+    PtBr,
 }
 
 impl Locale {
@@ -160,6 +172,10 @@ impl Locale {
         match self {
             Self::En => "en",
             Self::Ru => "ru",
+            Self::De => "de",
+            Self::Es => "es",
+            Self::Fr => "fr",
+            Self::PtBr => "pt-BR",
         }
     }
 }
@@ -190,8 +206,12 @@ pub async fn internal_plans(
     query: Result<Query<PlansQuery>, QueryRejection>,
     headers: HeaderMap,
 ) -> Result<Response, AppError> {
-    let Query(query) =
-        query.map_err(|_| AppError::BadRequest("locale is `en` or `ru`".to_owned()))?;
+    let Query(query) = query.map_err(|_| {
+        AppError::BadRequest(format!(
+            "locale is one of {}",
+            crate::plans::LOCALES.join(", ")
+        ))
+    })?;
     let locale = query.locale.unwrap_or_default().code();
     let rows = load(&state).await?;
     let mut body = catalogue::site(&rows, &state.catalogue, locale, state.clock.now());

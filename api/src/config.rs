@@ -1565,7 +1565,7 @@ mod tests {
             ("DEVTAB_DATABASE_URL", "postgres://u@h/db"),
             ("DEVTAB_MAIL", "listmonk"),
             ("DEVTAB_MAIL_LISTMONK_URL", "http://lm.example.invalid"),
-            ("DEVTAB_MAIL_LISTMONK_TEMPLATES", "welcome.de=1"),
+            ("DEVTAB_MAIL_LISTMONK_TEMPLATES", "welcome.it=1"),
             ("DEVTAB_MAIL_TRIAL_REMIND_DAYS", "0"),
         ])
         .unwrap_err();

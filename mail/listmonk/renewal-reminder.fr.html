@@ -1,0 +1,10 @@
+{{- /* DevTab.Dev, renewal-reminder (fr). Skeleton, a working translation of the English one: the texts await the owner. Data: .Tx.Data.site_url, plans_url, connect_url, sign_in_url, plan_name, key_hint, members, ends_on, days_left (api/src/mail/compose.rs); never the subscriber's own fields, which external mode leaves empty. */ -}}
+<!doctype html>
+<html lang="fr">
+  <body>
+    <h1>Votre abonnement DevTab.Dev sera renouvelé le {{ .Tx.Data.ends_on }}</h1>
+    <p>Votre abonnement annuel {{ .Tx.Data.plan_name }} sera renouvelé le {{ .Tx.Data.ends_on }}, et le prestataire de paiement débitera la carte enregistrée.</p>
+    <p>Pour le modifier ou le résilier, utilisez la page de l’abonnement chez le prestataire de paiement [en attente du propriétaire : le lien].</p>
+    <p><small>Vous recevez cet e-mail parce que vous avez un compte DevTab.Dev. <a href="{{ .Tx.Data.site_url }}">DevTab.Dev</a></small></p>
+  </body>
+</html>

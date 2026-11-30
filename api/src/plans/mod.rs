@@ -37,7 +37,7 @@ pub mod limits {
 
 /// The languages a plan's texts come in; English is required and the only
 /// one `GET /v1/plans` sends.
-pub const LOCALES: [&str; 2] = ["en", "ru"];
+pub const LOCALES: [&str; 6] = ["en", "ru", "de", "es", "fr", "pt-BR"];
 
 /// A plan id: `[a-z0-9-]{1,32}`.
 pub fn is_plan_id(id: &str) -> bool {
@@ -117,6 +117,19 @@ pub fn card_text(
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn the_site_s_languages_are_the_same_everywhere() {
+        assert_eq!(LOCALES, crate::mail::LOCALES);
+        for code in LOCALES {
+            let locale: crate::http::plans::Locale =
+                serde_json::from_value(serde_json::json!(code)).expect("a language of the site");
+            assert_eq!(locale.code(), code);
+        }
+        assert!(
+            serde_json::from_value::<crate::http::plans::Locale>(serde_json::json!("pt")).is_err()
+        );
+    }
 
     #[test]
     fn ids_follow_the_extension_s_rules() {

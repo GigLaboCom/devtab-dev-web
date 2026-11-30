@@ -228,7 +228,10 @@ fn check_plan(
     }
     for (locale, text) in spec.texts {
         if !LOCALES.contains(&locale.as_str()) {
-            count(format!("texts in `{locale}`: the languages are en and ru"));
+            count(format!(
+                "texts in `{locale}`: the languages are {}",
+                LOCALES.join(", ")
+            ));
             continue;
         }
         match check_texts(&id, &locale, &text) {

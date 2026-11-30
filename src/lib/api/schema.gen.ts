@@ -289,10 +289,11 @@ export interface components {
             locale?: null | components["schemas"]["Locale"];
         };
         /**
-         * @description The languages of the site's pages.
+         * @description The languages of the site's pages, by their BCP 47 tags, as the site's
+         *     `src/i18n/config.ts` lists them.
          * @enum {string}
          */
-        Locale: "en" | "ru";
+        Locale: "en" | "ru" | "de" | "es" | "fr" | "pt-BR";
         /** @description The signed-in person, as the API knows them. */
         Me: {
             /** @description The account's e-mail address, from Supabase Auth. */

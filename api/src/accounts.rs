@@ -118,7 +118,8 @@ pub enum AccountError {
 /// invite mail and the site's callback read.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Invitation<'a> {
-    /// `en` or `ru`: the mail's language, and the site's after the link.
+    /// One of [`crate::mail::LOCALES`]: the mail's language, and the site's
+    /// after the link.
     pub locale: &'a str,
     /// The checkout the account comes from: the site's callback sends the
     /// person to its page.

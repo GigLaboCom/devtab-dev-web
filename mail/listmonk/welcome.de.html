@@ -1,0 +1,11 @@
+{{- /* DevTab.Dev, welcome (de). Skeleton, a working translation of the English one: the texts await the owner. Data: .Tx.Data.site_url, plans_url, connect_url, sign_in_url, plan_name, key_hint, members, ends_on, days_left (api/src/mail/compose.rs); never the subscriber's own fields, which external mode leaves empty. */ -}}
+<!doctype html>
+<html lang="de">
+  <body>
+    <h1>Willkommen bei DevTab.Dev {{ .Tx.Data.plan_name }}</h1>
+    <p>Vielen Dank für Ihr Abonnement von {{ .Tx.Data.plan_name }}.</p>
+    <p>Was Ihr Abonnement bietet: [wartet auf den Inhaber: die Vorteile des Abonnements].</p>
+    <p><a href="{{ .Tx.Data.connect_url }}">Verbinden Sie die Erweiterung</a> über Ihr Konto oder geben Sie den Schlüssel ein, der auf {{ .Tx.Data.key_hint }} endet.</p>
+    <p><small>Sie erhalten diese E-Mail wegen Ihres DevTab.Dev-Kontos. <a href="{{ .Tx.Data.site_url }}">DevTab.Dev</a></small></p>
+  </body>
+</html>

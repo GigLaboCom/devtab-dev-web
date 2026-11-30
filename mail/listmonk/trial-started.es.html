@@ -1,0 +1,11 @@
+{{- /* DevTab.Dev, trial-started (es). Skeleton, a working translation of the English one: the texts await the owner. Data: .Tx.Data.site_url, plans_url, connect_url, sign_in_url, plan_name, key_hint, members, ends_on, days_left (api/src/mail/compose.rs); never the subscriber's own fields, which external mode leaves empty. */ -}}
+<!doctype html>
+<html lang="es">
+  <body>
+    <h1>Tu prueba de DevTab.Dev ha empezado</h1>
+    <p>Tu prueba gratuita de {{ .Tx.Data.plan_name }} dura hasta el {{ .Tx.Data.ends_on }}. Sin tarjeta, y no se cobra nada cuando termina.</p>
+    <p>Lo que te da la prueba: [pendiente del propietario: las ventajas del plan].</p>
+    <p><a href="{{ .Tx.Data.connect_url }}">Conecta la extensión</a> desde tu cuenta o introduce la clave que termina en {{ .Tx.Data.key_hint }}.</p>
+    <p><small>Recibes este correo por tu cuenta de DevTab.Dev. <a href="{{ .Tx.Data.site_url }}">DevTab.Dev</a></small></p>
+  </body>
+</html>

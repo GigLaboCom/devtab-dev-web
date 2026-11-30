@@ -159,7 +159,8 @@ pub struct CheckoutRequest {
     pub adjustable_from: Option<u32>,
     /// The buyer's Stripe customer, when the account already has one.
     pub customer: Option<String>,
-    /// The checkout's language (`en`, `ru`, …); Stripe's own choice without.
+    /// The checkout's language (`en`, `ru`, `pt-BR`, …, all of them Stripe's
+    /// too); Stripe's own choice without.
     pub locale: Option<String>,
     /// Where Stripe sends the buyer after paying (hosted) or after the form
     /// is done (embedded).

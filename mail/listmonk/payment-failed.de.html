@@ -1,0 +1,10 @@
+{{- /* DevTab.Dev, payment-failed (de). Skeleton, a working translation of the English one: the texts await the owner. Data: .Tx.Data.site_url, plans_url, connect_url, sign_in_url, plan_name, key_hint, members, ends_on, days_left (api/src/mail/compose.rs); never the subscriber's own fields, which external mode leaves empty. */ -}}
+<!doctype html>
+<html lang="de">
+  <body>
+    <h1>Ihre Zahlung für DevTab.Dev ist nicht durchgegangen</h1>
+    <p>Die Verlängerung von {{ .Tx.Data.plan_name }} konnte nicht abgebucht werden. Der Zahlungsanbieter versucht es erneut; bis dahin funktioniert die Lizenz noch eine Weile.</p>
+    <p>Bitte aktualisieren Sie die Zahlungsmethode beim Zahlungsanbieter [wartet auf den Inhaber: der Link].</p>
+    <p><small>Sie erhalten diese E-Mail wegen Ihres DevTab.Dev-Kontos. <a href="{{ .Tx.Data.site_url }}">DevTab.Dev</a></small></p>
+  </body>
+</html>

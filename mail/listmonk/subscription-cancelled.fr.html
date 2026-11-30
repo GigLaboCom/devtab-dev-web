@@ -1,0 +1,10 @@
+{{- /* DevTab.Dev, subscription-cancelled (fr). Skeleton, a working translation of the English one: the texts await the owner. Data: .Tx.Data.site_url, plans_url, connect_url, sign_in_url, plan_name, key_hint, members, ends_on, days_left (api/src/mail/compose.rs); never the subscriber's own fields, which external mode leaves empty. */ -}}
+<!doctype html>
+<html lang="fr">
+  <body>
+    <h1>Votre abonnement DevTab.Dev est résilié</h1>
+    <p>Votre abonnement {{ .Tx.Data.plan_name }} ne sera pas renouvelé. Il continue de fonctionner jusqu’au {{ .Tx.Data.ends_on }}.</p>
+    <p>Vous avez changé d’avis ? <a href="{{ .Tx.Data.plans_url }}">Voir les formules</a>.</p>
+    <p><small>Vous recevez cet e-mail parce que vous avez un compte DevTab.Dev. <a href="{{ .Tx.Data.site_url }}">DevTab.Dev</a></small></p>
+  </body>
+</html>

@@ -985,10 +985,14 @@
       },
       "Locale": {
         "type": "string",
-        "description": "The languages of the site's pages.",
+        "description": "The languages of the site's pages, by their BCP 47 tags, as the site's\n`src/i18n/config.ts` lists them.",
         "enum": [
           "en",
-          "ru"
+          "ru",
+          "de",
+          "es",
+          "fr",
+          "pt-BR"
         ]
       },
       "Me": {

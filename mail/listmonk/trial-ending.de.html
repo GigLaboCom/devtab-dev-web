@@ -1,0 +1,11 @@
+{{- /* DevTab.Dev, trial-ending (de). Skeleton, a working translation of the English one: the texts await the owner. Data: .Tx.Data.site_url, plans_url, connect_url, sign_in_url, plan_name, key_hint, members, ends_on, days_left (api/src/mail/compose.rs); never the subscriber's own fields, which external mode leaves empty. */ -}}
+<!doctype html>
+<html lang="de">
+  <body>
+    <h1>Ihre DevTab.Dev-Testphase endet in {{ .Tx.Data.days_left }} Tagen</h1>
+    <p>Ihre Testphase von {{ .Tx.Data.plan_name }} endet am {{ .Tx.Data.ends_on }}.</p>
+    <p>Um [wartet auf den Inhaber: was Pro behält] zu behalten, wählen Sie einen Tarif:</p>
+    <p><a href="{{ .Tx.Data.plans_url }}">Tarife ansehen</a></p>
+    <p><small>Sie erhalten diese E-Mail wegen Ihres DevTab.Dev-Kontos. <a href="{{ .Tx.Data.site_url }}">DevTab.Dev</a></small></p>
+  </body>
+</html>

@@ -1,0 +1,10 @@
+{{- /* DevTab.Dev, team-invite (de). Skeleton, a working translation of the English one: the texts await the owner. Data: .Tx.Data.site_url, plans_url, connect_url, sign_in_url, plan_name, key_hint, members, ends_on, days_left (api/src/mail/compose.rs); never the subscriber's own fields, which external mode leaves empty. */ -}}
+<!doctype html>
+<html lang="de">
+  <body>
+    <h1>Sie wurden in ein DevTab.Dev-Team eingeladen</h1>
+    <p>Ein Team mit {{ .Tx.Data.plan_name }} hat diese Adresse eingeladen.</p>
+    <p><a href="{{ .Tx.Data.sign_in_url }}">Melden Sie sich</a> mit dieser Adresse an und verbinden Sie die Erweiterung über Ihr Konto; dort ist die Lizenz des Teams.</p>
+    <p><small>Sie erhalten diese E-Mail wegen Ihres DevTab.Dev-Kontos. <a href="{{ .Tx.Data.site_url }}">DevTab.Dev</a></small></p>
+  </body>
+</html>

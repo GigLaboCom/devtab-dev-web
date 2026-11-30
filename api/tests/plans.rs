@@ -675,7 +675,7 @@ async fn the_guards_answer_with_cors_for_any_origin() {
     assert_eq!(public.status, StatusCode::NOT_FOUND);
     let unknown = send(
         &internal_app,
-        get("/internal/plans?locale=de")
+        get("/internal/plans?locale=it")
             .body(Body::empty())
             .unwrap(),
     )

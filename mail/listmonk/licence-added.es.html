@@ -1,0 +1,10 @@
+{{- /* DevTab.Dev, licence-added (es). Skeleton, a working translation of the English one: the texts await the owner. Data: .Tx.Data.site_url, plans_url, connect_url, sign_in_url, plan_name, key_hint, members, ends_on, days_left (api/src/mail/compose.rs); never the subscriber's own fields, which external mode leaves empty. */ -}}
+<!doctype html>
+<html lang="es">
+  <body>
+    <h1>Se ha añadido una licencia de DevTab.Dev a tu cuenta</h1>
+    <p>La licencia de {{ .Tx.Data.plan_name }} que compraste está en tu cuenta (su clave termina en {{ .Tx.Data.key_hint }}).</p>
+    <p><a href="{{ .Tx.Data.sign_in_url }}">Inicia sesión</a> con esta dirección y conecta la extensión desde tu cuenta.</p>
+    <p><small>Recibes este correo por tu cuenta de DevTab.Dev. <a href="{{ .Tx.Data.site_url }}">DevTab.Dev</a></small></p>
+  </body>
+</html>

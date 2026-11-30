@@ -97,7 +97,7 @@ impl fmt::Display for MailKind {
 }
 
 /// The languages a mail is written in; the first is the fallback.
-pub const LOCALES: [&str; 2] = ["en", "ru"];
+pub const LOCALES: [&str; 6] = ["en", "ru", "de", "es", "fr", "pt-BR"];
 
 /// A mail ready to send.
 #[derive(Clone, PartialEq)]
