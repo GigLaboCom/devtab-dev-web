@@ -14,7 +14,7 @@
  * forms of signing in (DEVTAB_RATE_SIGN_IN_PER_IP).
  */
 import type { APIRoute } from 'astro';
-import { defaultLocale, locales, type Locale } from '../../i18n/config.ts';
+import { resolveLocale } from '../../i18n/config.ts';
 import { authConfig, enabledMethods, safeNext } from '../../lib/auth/config.ts';
 import { allowAttempt, callbackUrl, clientAddress, logAuthError, signInHref } from '../../lib/auth/server.ts';
 
@@ -22,7 +22,7 @@ export const prerender = false;
 
 export const GET: APIRoute = async ({ request, url, locals, redirect, clientAddress: peer }) => {
   if (!enabledMethods().has('google')) return new Response(null, { status: 404 });
-  const locale: Locale = locales.find(l => l === url.searchParams.get('locale')) ?? defaultLocale;
+  const locale = resolveLocale(url.searchParams.get('locale'));
   const nextRaw = url.searchParams.get('next');
   const next = nextRaw ? safeNext(nextRaw, '') || null : null;
   const back = (error?: string) => redirect(signInHref(locale, next, error), 303);

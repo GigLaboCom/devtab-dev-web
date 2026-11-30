@@ -6,8 +6,8 @@ import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import test from 'node:test';
-import { defaultLocale, locales } from '../src/i18n/config.ts';
-import { catalogueProblems } from '../src/i18n/validate.ts';
+import { defaultLocale, locales, matchLocale, resolveLocale, supportedLocales } from '../src/i18n/config.ts';
+import { catalogueProblems, localeProblems } from '../src/i18n/validate.ts';
 import { literalText } from './astro-text.ts';
 
 const src = new URL('../src/', import.meta.url).pathname;
@@ -34,6 +34,30 @@ test('every locale has a catalogue with every string of the default locale', asy
   assert.deepEqual(catalogueProblems(await loadCatalogues(), locales, defaultLocale), []);
 });
 
+test('the implemented locales are supported ones, each once, English first', () => {
+  assert.deepEqual(localeProblems(locales, Object.keys(supportedLocales)), []);
+  assert.equal(Object.keys(supportedLocales).length, 55, 'Chrome has 55 locales');
+  assert.deepEqual(localeProblems(['ru', 'en', 'xx', 'en'], ['en', 'ru']), [
+    'the default locale is ru, not en',
+    'xx: not a supported locale (src/i18n/config.ts)',
+    'en: listed twice',
+  ]);
+});
+
+test('a language tag from outside finds its locale, its base language, or English', () => {
+  for (const locale of locales) {
+    assert.equal(matchLocale(locale), locale);
+    assert.equal(matchLocale(locale.replace('-', '_').toLowerCase()), locale);
+  }
+  assert.equal(matchLocale('ru-RU'), 'ru');
+  assert.equal(matchLocale(' RU '), 'ru');
+  assert.equal(matchLocale('it'), null);
+  assert.equal(matchLocale(''), null);
+  assert.equal(matchLocale(undefined), null);
+  assert.equal(resolveLocale('it'), defaultLocale);
+  assert.equal(resolveLocale('xx', 'ru'), 'ru');
+});
+
 test('the catalogue check reports a missing, an extra, an empty and a mismatched string', () => {
   const en = { a: 'A', b: { c: 'Hello, {name}', d: 'D' } };
   const xx = { a: ' ', b: { c: 'Hallo', e: 'E' } };
@@ -46,6 +70,15 @@ test('the catalogue check reports a missing, an extra, an empty and a mismatched
   ]);
   assert.deepEqual(catalogueProblems({ en, zz: en }, ['en'], 'en'), [
     'zz: a catalogue for a locale not in src/i18n/config.ts',
+  ]);
+});
+
+test('the catalogue check reports a name every language keeps, dropped or translated', () => {
+  const en = { a: 'Pro plans', b: 'A Chrome extension', c: 'For teams', d: 'DevTab.Dev Team', e: 'Pro' };
+  const xx = { a: 'Planes Pro', b: 'Une extension Kromo', c: 'Für Teams', d: 'DevTab.Dev-Team', e: 'Prof' };
+  assert.deepEqual(catalogueProblems({ en, xx }, ['en', 'xx'], 'en'), [
+    'xx: b drops Chrome, which every language keeps',
+    'xx: e drops Pro, which every language keeps',
   ]);
 });
 

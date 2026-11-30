@@ -26,7 +26,7 @@
  */
 import type { APIRoute } from 'astro';
 import { getRelativeLocaleUrl } from 'astro:i18n';
-import { defaultLocale, locales, type Locale } from '../../i18n/config.ts';
+import { resolveLocale, type Locale } from '../../i18n/config.ts';
 import { enabledMethods, safeNext } from '../../lib/auth/config.ts';
 import {
   RECOVERY_PENDING_COOKIE,
@@ -42,7 +42,7 @@ export const prerender = false;
 
 /** An invited account's landing, from the metadata the API gave it: the purchase's page, else the sign-in page. */
 function landingOf(metadata: Record<string, unknown> | undefined, fallback: Locale): string {
-  const locale = locales.find(l => l === metadata?.locale) ?? fallback;
+  const locale = resolveLocale(typeof metadata?.locale === 'string' ? metadata.locale : null, fallback);
   const checkout = typeof metadata?.checkout === 'string' ? checkoutRef(metadata.checkout) : null;
   if (metadata?.source === 'purchase' && checkout) {
     return `${getRelativeLocaleUrl(locale, 'pro/thanks/')}?ref=${checkout}`;
@@ -54,7 +54,7 @@ function landingOf(metadata: Record<string, unknown> | undefined, fallback: Loca
 const TOKEN_HASH = /^[A-Za-z0-9_-]{16,200}$/;
 
 export const GET: APIRoute = async ({ url, locals, cookies, redirect }) => {
-  const locale: Locale = locales.find(l => l === url.searchParams.get('locale')) ?? defaultLocale;
+  const locale = resolveLocale(url.searchParams.get('locale'));
   const nextRaw = url.searchParams.get('next');
   const next = nextRaw ? safeNext(nextRaw, '') || null : null;
   const via = url.searchParams.get('via');

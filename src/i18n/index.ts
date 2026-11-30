@@ -1,6 +1,6 @@
-import { defaultLocale, locales, type Locale } from './config.ts';
+import { defaultLocale, locales, supportedLocales, type Locale } from './config.ts';
 import type { Messages } from './messages/en.ts';
-import { catalogueProblems } from './validate.ts';
+import { catalogueProblems, localeProblems } from './validate.ts';
 
 export { defaultLocale, locales, type Locale, type Messages };
 
@@ -10,7 +10,10 @@ const catalogues = Object.fromEntries(
   Object.entries(modules).map(([file, module]) => [file.replace(/^.*\/|\.ts$/g, ''), module.default]),
 ) as Record<string, Messages>;
 
-const problems = catalogueProblems(catalogues, locales, defaultLocale);
+const problems = [
+  ...localeProblems(locales, Object.keys(supportedLocales)),
+  ...catalogueProblems(catalogues, locales, defaultLocale),
+];
 if (problems.length > 0) {
   throw new Error(`The translation catalogues are incomplete:\n  ${problems.join('\n  ')}`);
 }

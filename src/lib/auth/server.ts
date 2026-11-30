@@ -8,7 +8,7 @@
 import { createServerClient, parseCookieHeader } from '@supabase/ssr';
 import type { AstroCookies } from 'astro';
 import { getRelativeLocaleUrl } from 'astro:i18n';
-import { defaultLocale, locales, type Locale } from '../../i18n/config.ts';
+import { resolveLocale, type Locale } from '../../i18n/config.ts';
 import { serverPages } from '../serverPages.ts';
 import type { AuthConfig } from './config.ts';
 import { safeNext, signInLimit } from './config.ts';
@@ -80,7 +80,7 @@ export function callbackUrl(origin: string, locale: Locale, next: string | null,
 export async function readAuthForm(request: Request) {
   const form = await request.formData().catch(() => new FormData());
   const field = (name: string) => form.get(name)?.toString().trim() ?? '';
-  const locale: Locale = locales.find(l => l === field('locale')) ?? defaultLocale;
+  const locale = resolveLocale(field('locale'));
   const nextRaw = field('next');
   const next = nextRaw ? safeNext(nextRaw, '') || null : null;
   /** A password as typed: never trimmed. */

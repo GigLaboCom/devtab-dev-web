@@ -21,10 +21,37 @@ export function flatten(tree: Tree, prefix = ''): Map<string, string> {
 const placeholders = (text: string) => [...text.matchAll(/\{(\w+)\}/g)].map(match => match[1]).sort();
 
 /**
+ * Names every language writes as they are: the product, its plans, and the
+ * names of other products. A translation keeps each one its source string
+ * has (`Pro plans` → `Planes Pro`).
+ */
+export const keptTerms = ['DevTab.Dev', 'Pro', 'Team', 'Chrome', 'Google'] as const;
+
+/** The kept terms a string has, each as a word of its own. */
+const termsOf = (text: string) =>
+  keptTerms.filter(term => new RegExp(`(^|[^\\p{L}])${term.replace('.', '\\.')}($|[^\\p{L}])`, 'u').test(text));
+
+/**
+ * What is wrong with the list of implemented locales: a code that is not
+ * one of the supported ones (Chrome's, `config.ts`), a code listed twice,
+ * and a default that is not English, which every fallback ends in.
+ */
+export function localeProblems(locales: readonly string[], supported: readonly string[]): string[] {
+  const problems: string[] = [];
+  if (locales[0] !== 'en') problems.push(`the default locale is ${locales[0]}, not en`);
+  locales.forEach((locale, index) => {
+    if (!supported.includes(locale)) problems.push(`${locale}: not a supported locale (src/i18n/config.ts)`);
+    if (locales.indexOf(locale) !== index) problems.push(`${locale}: listed twice`);
+  });
+  return problems;
+}
+
+/**
  * What is wrong with the catalogues, one line per problem: a locale without
  * a catalogue or a catalogue without a locale, a key the source has and a
- * translation lacks (or the other way round), an empty string, and a
- * `{placeholder}` that differs from the source's.
+ * translation lacks (or the other way round), an empty string, a
+ * `{placeholder}` that differs from the source's, and a kept term
+ * (`keptTerms`) the source has and the translation lost.
  */
 export function catalogueProblems(
   catalogues: Record<string, object>,
@@ -50,6 +77,9 @@ export function catalogueProblems(
         problems.push(
           `${locale}: ${key} has placeholders {${placeholders(translated)}}, ${source} has {${placeholders(text)}}`,
         );
+      } else {
+        const lost = termsOf(text).filter(term => !termsOf(translated).includes(term));
+        if (lost.length > 0) problems.push(`${locale}: ${key} drops ${lost.join(', ')}, which every language keeps`);
       }
     }
     for (const key of leaves.keys()) {
