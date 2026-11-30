@@ -18,6 +18,8 @@ export default defineConfig({
   build: { format: 'directory' },
 
   // The default locale at the root, every other one under its prefix (/ru/).
+  // Astro writes a prefix in lower case (pt-BR under /pt-br/), and so do the
+  // pages' paths (localePath).
   i18n: {
     defaultLocale,
     locales: [...locales],

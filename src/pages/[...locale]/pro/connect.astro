@@ -13,7 +13,7 @@
  * `{ok: false, reason}`.
  */
 import BaseLayout from '../../../layouts/BaseLayout.astro';
-import { defaultLocale, localeOfParam, messages } from '../../../i18n';
+import { defaultLocale, localeOfParam, localePath, messages } from '../../../i18n';
 import { extensionIds } from '../../../lib/extension';
 
 export const prerender = false;
@@ -24,7 +24,7 @@ if (!locale) return new Response(null, { status: 404 });
 const t = messages(locale).pages.connect;
 Astro.response.headers.set('Cache-Control', 'no-store');
 
-const prefix = locale === defaultLocale ? '' : `/${locale}`;
+const prefix = locale === defaultLocale ? '' : `/${localePath(locale)}`;
 if (!Astro.locals.auth) {
   const next = encodeURIComponent(`${prefix}/pro/connect/`);
   return Astro.redirect(`${prefix}/sign-in/?next=${next}`, 303);

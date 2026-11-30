@@ -1,8 +1,8 @@
-import { defaultLocale, locales, supportedLocales, type Locale } from './config.ts';
+import { defaultLocale, localePath, locales, supportedLocales, type Locale } from './config.ts';
 import type { Messages } from './messages/en.ts';
 import { catalogueProblems, localeProblems } from './validate.ts';
 
-export { defaultLocale, locales, type Locale, type Messages };
+export { defaultLocale, localePath, locales, type Locale, type Messages };
 
 // Every catalogue in messages/, by file name: adding a locale adds no import.
 const modules = import.meta.glob<{ default: Messages }>('./messages/*.ts', { eager: true });
@@ -26,7 +26,7 @@ export function messages(locale: Locale): Messages {
 /** `getStaticPaths` of a localised page: the default locale at the root, the others under their prefix. */
 export function localeStaticPaths() {
   return locales.map(locale => ({
-    params: { locale: locale === defaultLocale ? undefined : locale },
+    params: { locale: locale === defaultLocale ? undefined : localePath(locale) },
     props: { locale },
   }));
 }
@@ -38,7 +38,7 @@ export function localeStaticPaths() {
  */
 export function localeOfParam(param: string | undefined): Locale | null {
   if (param === undefined) return defaultLocale;
-  return locales.find(locale => locale === param && locale !== defaultLocale) ?? null;
+  return locales.find(locale => localePath(locale) === param && locale !== defaultLocale) ?? null;
 }
 
 /** A catalogue string with its `{placeholders}` filled in. */

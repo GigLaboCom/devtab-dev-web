@@ -62,11 +62,12 @@ const fullTitle = title === t.site.name ? title : `${title} · ${t.site.name}`;
     <meta property="og:site_name" content={t.site.name} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
-    <meta property="og:locale" content={locale} />
+    <!-- Open Graph writes a language with an underscore (pt_BR). -->
+    <meta property="og:locale" content={locale.replace('-', '_')} />
     {locales
       .filter(other => other !== locale)
       .map(other => (
-        <meta property="og:locale:alternate" content={other} />
+        <meta property="og:locale:alternate" content={other.replace('-', '_')} />
       ))}
   </head>
   <body class="flex min-h-dvh flex-col bg-background font-sans text-foreground antialiased">

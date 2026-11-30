@@ -16,12 +16,16 @@ export function tags(html: string, name: string): Map<string, string>[] {
   );
 }
 
-/** A page's text without its markup, whitespace collapsed. */
+/**
+ * A page's text without its markup, the markup's whitespace collapsed. The
+ * no-break spaces a language writes (French before `?`, a price's
+ * thousands) are text and stay, as the catalogue and `Intl` have them.
+ */
 export const text = (html: string) =>
   decode(
     html
       .replace(/<(script|style)\b[\s\S]*?<\/\1>/gi, ' ')
       .replace(/<[^>]+>/g, ' ')
-      .replace(/\s+/g, ' ')
+      .replace(/[ \t\n\r\f\v]+/g, ' ')
       .trim(),
   );

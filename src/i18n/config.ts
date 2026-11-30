@@ -3,15 +3,16 @@
  * (`supportedLocales`, Chrome's 55, as the extension has them) and those it
  * has a catalogue for (`locales`, the implemented ones). The first
  * implemented one is the default: its pages live at the root (`/`), every
- * other locale's under its own prefix (`/ru/`, `/pt-BR/`). Adding one of the
+ * other locale's under its own prefix (`/ru/`, `/pt-br/`). Adding one of the
  * supported languages is one code in `locales` and one catalogue in
  * `messages/` (README, "Add a locale"); the routes, the language switch, the
  * alternates and the sitemap follow from the list.
  *
  * Codes are BCP 47 tags, the web's form (`pt-BR`): the same string is the
- * catalogue's file name, the address prefix, `<html lang>` and `hreflang`.
- * Chrome writes the same languages with an underscore (`pt_BR`);
- * `matchLocale` takes either.
+ * catalogue's file name, `<html lang>` and `hreflang`; the address prefix is
+ * the tag in lower case (`localePath`), as Astro writes its links. Chrome
+ * writes the same languages with an underscore (`pt_BR`); `matchLocale`
+ * takes either.
  */
 
 /**
@@ -84,11 +85,16 @@ export type SupportedLocale = keyof typeof supportedLocales;
  * `messages/<code>.ts`: the same six as the extension. The first is the
  * default and the fallback.
  */
-export const locales = ['en', 'ru'] as const satisfies readonly SupportedLocale[];
+export const locales = ['en', 'ru', 'de', 'es', 'fr', 'pt-BR'] as const satisfies readonly SupportedLocale[];
 
 export type Locale = (typeof locales)[number];
 
 export const defaultLocale: Locale = locales[0];
+
+/** The address prefix of a locale: its tag in lower case (`pt-BR` → `pt-br`). */
+export function localePath(locale: Locale): string {
+  return locale.toLowerCase();
+}
 
 /**
  * The implemented locale for a language tag from outside (a form, an

@@ -22,7 +22,7 @@ const origin = new URL(siteUrl).origin;
 
 /** The address a page is served at: the default locale at the root, the others under their prefix. */
 const pathOf = (locale: string, path: string) =>
-  `${locale === defaultLocale ? '' : `/${locale}`}/${path}`.replace(/\/?$/, '/');
+  `${locale === defaultLocale ? '' : `/${locale.toLowerCase()}`}/${path}`.replace(/\/?$/, '/');
 const urlOf = (locale: string, path: string) => new URL(pathOf(locale, path), origin).href;
 const fileOf = (locale: string, path: string) => join(dist, pathOf(locale, path), 'index.html');
 

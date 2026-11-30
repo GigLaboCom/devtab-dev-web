@@ -24,7 +24,7 @@
 import AuthCard from '../../../components/auth/AuthCard.astro';
 import OrDivider from '../../../components/auth/OrDivider.astro';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
-import { defaultLocale, fill, localeOfParam, messages } from '../../../i18n';
+import { defaultLocale, fill, localeOfParam, localePath, messages } from '../../../i18n';
 import { plans } from '../../../lib/api/client';
 import { authConfig, enabledMethods } from '../../../lib/auth/config';
 import { allowAttempt, clientAddress, signInHref } from '../../../lib/auth/server';
@@ -42,7 +42,7 @@ const t = all.checkout;
 const p = all.pro;
 Astro.response.headers.set('Cache-Control', 'no-store');
 
-const prefix = locale === defaultLocale ? '' : `/${locale}`;
+const prefix = locale === defaultLocale ? '' : `/${localePath(locale)}`;
 const person = Astro.locals.auth;
 const guestOn = guestCheckoutEnabled();
 const signInOn = authConfig() !== null && enabledMethods().size > 0;

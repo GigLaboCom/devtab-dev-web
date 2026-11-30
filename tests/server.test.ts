@@ -26,7 +26,14 @@ import { siteUrl } from '../src/lib/site.ts';
 import { cspProblems } from './csp.ts';
 import { tags, text } from './html.ts';
 
-const catalogues: Record<Locale, typeof en> = { en, ru };
+const catalogues = Object.fromEntries(
+  await Promise.all(
+    locales.map(async locale => [
+      locale,
+      ((await import(`../src/i18n/messages/${locale}.ts`)) as { default: typeof en }).default,
+    ]),
+  ),
+) as Record<Locale, typeof en>;
 /** A catalogue string with its `{placeholders}` filled in, as the pages fill it. */
 const fill = (template: string, values: Record<string, string>) =>
   template.replace(/\{(\w+)\}/g, (whole, name: string) => values[name] ?? whole);
@@ -37,7 +44,7 @@ const fixture = JSON.parse(readFileSync(new URL('./fixtures/internal-plans.json'
 };
 
 const pathOf = (locale: string, path: string) =>
-  `${locale === defaultLocale ? '' : `/${locale}`}/${path}`.replace(/\/?$/, '/');
+  `${locale === defaultLocale ? '' : `/${locale.toLowerCase()}`}/${path}`.replace(/\/?$/, '/');
 const urlOf = (locale: string, path: string) => new URL(pathOf(locale, path), origin).href;
 
 /** What the stub of the internal API answers, set by each test, and what Supabase Auth was asked. */
@@ -382,7 +389,7 @@ test('/pro/ shows every plan with its price, and "soon" where a plan cannot be b
     const page = text(html);
     for (const plan of fixture.plans) {
       assert.ok(page.includes(plan.name), `${locale}: ${plan.name}`);
-      const price = plan.price && formatPrice(plan.price, locale).replace(/\s+/g, ' ');
+      const price = plan.price && formatPrice(plan.price, locale);
       if (price) assert.ok(page.includes(price), `${locale}: the price of ${plan.id}, ${price}`);
     }
     assert.ok(page.includes(t.perMonth) && page.includes(t.perYear), `${locale}: periods`);
@@ -396,7 +403,10 @@ test('/pro/ shows every plan with its price, and "soon" where a plan cannot be b
       t.listLabel,
     );
   }
-  assert.deepEqual(stub.asked, ['/internal/plans?locale=en', '/internal/plans?locale=ru']);
+  assert.deepEqual(
+    stub.asked,
+    locales.map(locale => `/internal/plans?locale=${locale}`),
+  );
 });
 
 test('/pro/ links a plan that can be bought to its checkout', async () => {
@@ -429,7 +439,8 @@ test('/pro/ says so when no plan is offered, and when the API cannot be reached,
 });
 
 test("a server page under no locale, or under the default locale's own prefix, is not found", async () => {
-  for (const path of ['/de/pro/', '/en/pro/', '/ru/ru/pro/']) {
+  // Italian is one of Chrome's languages the site lacks; a prefix is the tag in lower case, exactly.
+  for (const path of ['/it/pro/', '/pt-BR/pro/', '/pt_BR/pro/', '/en/pro/', '/ru/ru/pro/']) {
     const { status, html } = await get(path);
     assert.equal(status, 404, path);
     assert.ok(text(html).includes(en.notFound.message), `${path}: the site's 404 page`);

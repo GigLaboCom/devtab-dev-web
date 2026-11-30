@@ -17,13 +17,20 @@ interface Props {
 
 const { locale, path = '' } = Astro.props;
 
-/** A flag for each language: the country its site speaks to, 20 × 14. */
-const flags: Record<Locale, string> = {
+/**
+ * A flag for each language: the country its site speaks to, 20 × 14. A
+ * language without one shows an empty frame: its name is what counts.
+ */
+const flags: Partial<Record<Locale, string>> = {
   en: `<rect width="20" height="14" fill="#012169"/><path d="M0 0l20 14M20 0L0 14" stroke="#fff" stroke-width="2.8"/><path d="M0 0l20 14M20 0L0 14" stroke="#C8102E" stroke-width="1.2"/><path d="M10 0v14M0 7h20" stroke="#fff" stroke-width="4.6"/><path d="M10 0v14M0 7h20" stroke="#C8102E" stroke-width="2.6"/>`,
   ru: `<rect width="20" height="14" fill="#fff"/><rect y="4.67" width="20" height="4.67" fill="#0039A6"/><rect y="9.33" width="20" height="4.67" fill="#D52B1E"/>`,
+  de: `<rect width="20" height="14" fill="#000"/><rect y="4.67" width="20" height="4.67" fill="#DD0000"/><rect y="9.33" width="20" height="4.67" fill="#FFCE00"/>`,
+  es: `<rect width="20" height="14" fill="#AA151B"/><rect y="3.5" width="20" height="7" fill="#F1BF00"/>`,
+  fr: `<rect width="20" height="14" fill="#fff"/><rect width="6.67" height="14" fill="#002654"/><rect x="13.33" width="6.67" height="14" fill="#CE1126"/>`,
+  'pt-BR': `<rect width="20" height="14" fill="#009C3B"/><path d="M10 1.7L18.3 7 10 12.3 1.7 7z" fill="#FFDF00"/><circle cx="10" cy="7" r="3.1" fill="#002776"/>`,
 };
 const flag = (of: Locale) =>
-  `<svg viewBox="0 0 20 14" width="20" height="14" aria-hidden="true" class="shrink-0 rounded-[2px] ring-1 ring-border">${flags[of]}</svg>`;
+  `<svg viewBox="0 0 20 14" width="20" height="14" aria-hidden="true" class="shrink-0 rounded-[2px] ring-1 ring-border">${flags[of] ?? ''}</svg>`;
 ---
 
 <nav aria-label={messages(locale).site.languageSwitch}>

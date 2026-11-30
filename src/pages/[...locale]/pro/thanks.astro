@@ -21,7 +21,7 @@
  */
 import AuthCard from '../../../components/auth/AuthCard.astro';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
-import { defaultLocale, fill, localeOfParam, messages } from '../../../i18n';
+import { defaultLocale, fill, localeOfParam, localePath, messages } from '../../../i18n';
 import { authConfig, enabledMethods } from '../../../lib/auth/config';
 import { authHref, inResetSession, signInHref } from '../../../lib/auth/server';
 import { ui } from '../../../lib/auth/ui';
@@ -42,7 +42,7 @@ const all = messages(locale).pages;
 const t = all.thanks;
 Astro.response.headers.set('Cache-Control', 'no-store');
 
-const prefix = locale === defaultLocale ? '' : `/${locale}`;
+const prefix = locale === defaultLocale ? '' : `/${localePath(locale)}`;
 const person = Astro.locals.auth;
 const ref = checkoutRef(Astro.url.searchParams.get('ref'));
 const here = ref ? `${prefix}/pro/thanks/?ref=${ref}` : `${prefix}/pro/thanks/`;
