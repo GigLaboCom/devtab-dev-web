@@ -256,6 +256,19 @@ any default attribution a tool adds:
 - Colours, radius and type faces come only from `src/styles/tokens.css`,
   through Tailwind utilities; no colour values in components.
 
+## Legal pages
+
+- The terms, the privacy policy, the cookie policy and the legal notice
+  (`src/lib/legal.ts`) are working texts awaiting the owner: never present
+  them as approved, never add a legal promise, a price, a refund rule or a
+  fact about data the specifications do not record. When the product starts
+  collecting, sending or keeping something new (a cookie, a stored value, a
+  request, a processor), change the privacy policy and the cookie policy in
+  the same change, in all six catalogues, and bump their `modified`.
+- Who provides the site (name, address, representative, contact address)
+  comes only from the build's environment (`PUBLIC_LEGAL_*`,
+  `src/lib/operator.ts`); never write it into the repository.
+
 ## Search engines and agents
 
 README.md, "Search engines and agents", says how it works; these are the

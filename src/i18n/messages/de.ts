@@ -212,6 +212,270 @@ export default {
       signIn: 'Anmelden',
       plans: 'Tarife ansehen',
     },
+    terms: {
+      title: 'Nutzungsbedingungen',
+      description:
+        'Die Bedingungen für die Nutzung der Erweiterung DevTab.Dev, ihrer Begleit-App und dieser Website: Tarife, Testphase, Lizenzen, Kündigung, Erstattung, Haftung.',
+      heading: 'Nutzungsbedingungen',
+      updated: 'Zuletzt aktualisiert: 1. Dezember 2026',
+      intro:
+        'Willkommen bei DevTab.Dev, bereitgestellt von {operator}. Mit der Installation oder Nutzung der Chrome-Erweiterung DevTab.Dev, ihrer Begleit-App oder dieser Website erklären Sie sich mit diesen Bedingungen einverstanden. Wenn Sie nicht einverstanden sind, nutzen Sie sie bitte nicht.',
+      sections: [
+        {
+          heading: 'Was DevTab.Dev ist',
+          paragraphs: ['DevTab.Dev ist eine Chrome-Erweiterung mit:'],
+          items: [
+            'Entwickler-Tools auf der Seite „Neuer Tab“, die offline in Ihrem Browser funktionieren;',
+            'einer optionalen Begleit-App auf Ihrem Computer, die die Änderungen zeigt, die Coding-Agenten an Ihren Repositories vornehmen, zur Prüfung vor dem Commit;',
+            'Pro, einem kostenpflichtigen Abonnement, das den Tools ein Gedächtnis gibt: ihren Verlauf und dessen Archiv, gespeicherte Optionen und automatisches Kopieren nach dem Erzeugen.',
+          ],
+        },
+        {
+          heading: 'Tarife und Preise',
+          paragraphs: [
+            'Jedes Tool ist kostenlos und funktioniert vollständig, ohne Konto. Pro ist ein Abonnement, das monatlich oder jährlich bezahlt wird; Team-Tarife werden pro Mitglied bezahlt.',
+            'Die Tarifseite und die Kasse zeigen die aktuellen Preise, den Abrechnungszeitraum und die anfallenden Steuern. Der Preis, den Sie an der Kasse sehen, ist der Preis, den Sie zahlen.',
+          ],
+          items: [],
+        },
+        {
+          heading: 'Kostenlose Testphase',
+          paragraphs: [
+            'Wir können eine kostenlose Testphase von Pro ohne Karte anbieten, für die Anzahl an Tagen, die die Tarifseite zeigt. Eine Testphase gibt es pro E-Mail-Adresse einmal und sie setzt ein Konto voraus; nach einem Kauf wird sie nicht angeboten. Sie endet von selbst, und es wird nichts berechnet.',
+          ],
+          items: [],
+        },
+        {
+          heading: 'Ihr Konto',
+          paragraphs: [
+            'Zum Kaufen und Verwalten von Pro brauchen Sie ein Konto auf dieser Website; die Erweiterung selbst braucht keins. Wo es angeboten wird, können Sie ohne Konto kaufen; wir senden Ihnen dann per E-Mail einen Link, um eines zu öffnen.',
+            'Halten Sie Ihre Anmeldedaten geheim: Sie sind dafür verantwortlich, was mit Ihrem Konto geschieht. Wir können ein Konto sperren oder schließen, das gegen diese Bedingungen verstößt.',
+          ],
+          items: [],
+        },
+        {
+          heading: 'Lizenzschlüssel',
+          paragraphs: [
+            'Ein Kauf gibt Ihnen einen Lizenzschlüssel, der Pro in der Erweiterung freischaltet. Eine Lizenz funktioniert in einer begrenzten Anzahl von Browsern gleichzeitig; einen Browser können Sie in der Erweiterung oder in Ihrem Konto freigeben.',
+            'Veröffentlichen oder verkaufen Sie Ihren Schlüssel nicht weiter. Wir können einen Schlüssel widerrufen, der öffentlich geteilt wird, und eine Lizenz endet, wenn ihre Zahlung erstattet oder angefochten wird.',
+          ],
+          items: [],
+        },
+        {
+          heading: 'Zulässige Nutzung',
+          paragraphs: ['Sie verpflichten sich, Folgendes nicht zu tun:'],
+          items: [
+            'die Lizenzprüfung, die Pro freischaltet, zu umgehen oder anderen dabei zu helfen;',
+            'DevTab.Dev für etwas Rechtswidriges, Schädliches oder Irreführendes zu nutzen;',
+            'unsere Server oder die Nutzung durch andere zu stören oder die Server zu überlasten.',
+          ],
+        },
+        {
+          heading: 'Zahlungen',
+          paragraphs: [
+            'Zahlungen werden von Stripe abgewickelt; wir sehen oder speichern Ihre Kartendaten nie. Die Kasse zeigt, wer Ihnen das Abonnement verkauft; wo Stripe es verkauft, gelten dessen Bedingungen für den Verkauf, die Belege und den Zahlungssupport.',
+          ],
+          items: [],
+        },
+        {
+          heading: 'Verlängerung und Kündigung',
+          paragraphs: [
+            'Ein Abonnement verlängert sich am Ende jedes Zeitraums, bis Sie es kündigen. Sie können jederzeit in Ihrem Konto kündigen; Pro bleibt bis zum Ende des bezahlten Zeitraums aktiv.',
+            'Wenn Pro endet, wird nichts gelöscht, was Sie in der Erweiterung gespeichert haben.',
+          ],
+          items: [],
+        },
+        {
+          heading: 'Erstattungen',
+          paragraphs: [
+            'Pro sind digitale Inhalte, die sofort nach der Zahlung bereitgestellt werden. An der Kasse stimmen Sie zu, dass die Bereitstellung sofort beginnt, und bestätigen, dass Sie damit Ihr Widerrufsrecht verlieren (Richtlinie 2011/83/EU, Artikel 16 Buchstabe m; in Deutschland § 356(5) BGB). Zahlungen werden daher nach Beginn eines Zeitraums nicht erstattet.',
+            'Ihre gesetzlichen Rechte bleiben unberührt, wenn Pro nicht wie beschrieben funktioniert. Schreiben Sie uns an {email}, und wir bringen es in Ordnung oder erstatten Ihnen den Betrag.',
+          ],
+          items: [],
+        },
+        {
+          heading: 'Der Quellcode und der Name',
+          paragraphs: [
+            'Der Quellcode der Erweiterung ist unter der Fair Core License (FCL-1.0-ALv2) veröffentlicht. Diese Bedingungen schränken die Rechte, die diese Lizenz für den Code gibt, nicht ein. Der Name DevTab.Dev und seine Icons sind nicht lizenziert: Ein eigener Build erscheint unter einem eigenen Namen.',
+          ],
+          items: [],
+        },
+        {
+          heading: 'Ihre Inhalte',
+          paragraphs: [
+            'Was Sie in den Tools eingeben, einfügen oder öffnen, und Ihre Repositories bleiben Ihre und auf Ihrem Computer. Wir erhalten sie nicht; die Datenschutzerklärung sagt, was wir erhalten.',
+          ],
+          items: [],
+        },
+        {
+          heading: 'Keine Gewährleistung und unsere Haftung',
+          paragraphs: [
+            'Die Tools und die Prüfung laufen auf Ihrem Computer; prüfen Sie ihre Ergebnisse, bevor Sie sich darauf verlassen. DevTab.Dev wird bereitgestellt, wie es ist, ohne Gewährleistungen über die gesetzlich vorgeschriebenen hinaus.',
+            'Soweit das Gesetz es erlaubt, haften wir nicht für verlorene Daten, entgangenen Gewinn oder Geschäfte oder für mittelbare Schäden, und unsere Gesamthaftung ist auf das begrenzt, was Sie uns in den letzten 12 Monaten gezahlt haben. Dies beschränkt nicht die Haftung für Vorsatz, grobe Fahrlässigkeit, Verletzung von Leben, Körper oder Gesundheit oder dort, wo das Gesetz keine Beschränkung zulässt.',
+          ],
+          items: [],
+        },
+        {
+          heading: 'Beendigung',
+          paragraphs: [
+            'Sie können DevTab.Dev jederzeit nicht mehr nutzen. Wir können Ihren Zugang sperren oder beenden, wenn Sie gegen diese Bedingungen verstoßen.',
+          ],
+          items: [],
+        },
+        {
+          heading: 'Änderungen dieser Bedingungen',
+          paragraphs: [
+            'Wir können diese Bedingungen ändern; das Datum oben sagt, wann sie zuletzt geändert wurden. Eine Änderung, die ein kostenpflichtiges Abonnement betrifft, teilen wir Ihnen vor ihrem Inkrafttreten per E-Mail mit.',
+          ],
+          items: [],
+        },
+        {
+          heading: 'Anwendbares Recht',
+          paragraphs: [
+            'Für diese Bedingungen gilt das Recht der Bundesrepublik Deutschland, unter Ausschluss seiner Regeln über Rechtswahl. Wenn Sie Verbraucher in der EU sind, bleibt Ihnen zudem der Schutz der zwingenden Gesetze Ihres Landes erhalten.',
+            'Diese Bedingungen sind auf Englisch verfasst; die Übersetzungen dienen Ihrer Bequemlichkeit, und der englische Text hat Vorrang.',
+          ],
+          items: [],
+        },
+        {
+          heading: 'Kontakt',
+          paragraphs: ['Fragen zu diesen Bedingungen: {email} oder {site}.'],
+          items: [],
+        },
+      ],
+    },
+    privacy: {
+      title: 'Datenschutzerklärung',
+      description:
+        'Was die Erweiterung DevTab.Dev, ihre Begleit-App und diese Website erfassen, warum, wo es liegt und wie lange, und wie Sie Ihre Rechte ausüben.',
+      heading: 'Datenschutzerklärung',
+      updated: 'Zuletzt aktualisiert: 1. Dezember 2026',
+      intro:
+        'DevTab.Dev ist so gebaut, dass Ihre Arbeit auf Ihrem Computer bleibt. Diese Erklärung beschreibt, was die Erweiterung, ihre Begleit-App und diese Website mit Daten tun und welche wenigen Daten wir erhalten.',
+      sections: [
+        {
+          heading: 'Wer verantwortlich ist',
+          paragraphs: [
+            'Verantwortlich für Ihre personenbezogenen Daten ist {operator}. Schreiben Sie an {email}, wenn Sie etwas zu dieser Erklärung wissen möchten.',
+          ],
+          items: [],
+        },
+        {
+          heading: 'Die Erweiterung',
+          paragraphs: [
+            'Die Tools laufen in Ihrem Browser und senden nie, was Sie in ihnen eingeben, einfügen oder öffnen. Ihre Einstellungen und der Verlauf der Tools, solange Sie ihn eingeschaltet lassen, liegen im Speicher der Erweiterung auf Ihrem Gerät; Geheimnisse im Verlauf werden nur mit Ihrem Master-Passwort verschlüsselt gespeichert. Sie können sie jederzeit in der Erweiterung löschen.',
+            'Die Erweiterung verlangt keinen Zugriff auf die Websites, die Sie besuchen. Wenn Sie es erlauben, liest sie Ihre meistbesuchten Websites und deren Icons, um sie im neuen Tab anzuzeigen; das bleibt auf Ihrem Gerät.',
+            'Pro-Tarife. In der kostenlosen Version lädt die Erweiterung die Liste der Pro-Tarife nur von unserem Server herunter, wenn Sie auf „Tarife ansehen“ oder „Erneut versuchen“ klicken; mit Pro aktualisiert sie die Liste außerdem, wenn Sie die Einstellungen öffnen und die Liste älter als einen Tag ist. Die Anfrage enthält nichts über Sie oder darüber, was Sie in den Tools tun; Ihr Browser fügt nur hinzu, was er jeder Anfrage hinzufügt (Ihre IP-Adresse sowie Name und Version des Browsers).',
+            'Pro-Lizenz. Wenn Sie Pro aktivieren, sendet die Erweiterung den eingegebenen Lizenzschlüssel und eine Zufallszahl, die sie für diese Installation erzeugt, an unseren Lizenzserver, um den Kauf zu bestätigen. Danach sendet sie, etwa einmal pro Woche, solange Sie die Erweiterung nutzen, nur noch die Lizenznummer, diese Installationsnummer und ein dafür ausgestelltes zufälliges Geheimnis. Sie sendet nie etwas, was Sie in den Tools eingeben, einfügen oder öffnen, Ihre Einstellungen oder Ihren Verlauf. Wenn Sie Pro in den Einstellungen deaktivieren, wird die Lizenz aus diesem Browser entfernt und die Installation auf dem Server freigegeben.',
+          ],
+          items: [],
+        },
+        {
+          heading: 'Die Begleit-App',
+          paragraphs: [
+            'Die Begleit-App läuft auf Ihrem Computer. Sie liest nur die Repositories, die Sie bei ihr anmelden, hält deren lokalen Verlauf auf Ihrem Computer und spricht mit der Erweiterung über Native Messaging von Chrome. Nichts, was sie liest, wird an uns gesendet. Wenn Sie aus ihr pushen, spricht Ihr Computer mit Ihrem eigenen Git-Remote, wie Git es immer tut.',
+          ],
+          items: [],
+        },
+        {
+          heading: 'Ihr Konto auf dieser Website',
+          paragraphs: ['Ein Konto brauchen Sie nur zum Kaufen und Verwalten von Pro. Dafür speichern wir:'],
+          items: [
+            'Ihre E-Mail-Adresse und die Art Ihrer Anmeldung; bei Google den Namen und die Adresse, die Google weitergibt;',
+            'wann das Konto erstellt wurde und wann Sie sich zuletzt angemeldet haben;',
+            'Ihre Anmeldesitzungen, mit der IP-Adresse und dem Browser, von denen sie kamen, und ein Protokoll der Anmeldeereignisse, das unser Anmeldedienst führt.',
+          ],
+        },
+        {
+          heading: 'Käufe',
+          paragraphs: [
+            'Stripe wickelt die Zahlungen ab. Ihre Kartendaten, Rechnungsadresse und Ihr Land bleiben bei Stripe, nie bei uns. Wir senden Stripe nur eine Zufallszahl für die Kasse, den gewählten Preis, die Sprache der Kasse und die Adressen, unter denen Sie zu unserer Website zurückgeleitet werden. Ihre E-Mail-Adresse und Ihren Namen geben Sie selbst bei Stripe ein.',
+            'Von Stripe speichern wir die Kundennummer, die Ihr Konto mit Ihren Zahlungen verbindet, damit Sie das Abonnement verwalten können, und die Zahlungsereignisse, die Ihre E-Mail-Adresse enthalten, 90 Tage lang.',
+          ],
+          items: [],
+        },
+        {
+          heading: 'Lizenzen',
+          paragraphs: [
+            'Zu jeder Lizenz speichern wir ihre Nummer und wem sie gehört, die Zufallszahlen der damit aktivierten Installationen und wann jede aktiviert und zuletzt geprüft wurde. Wir speichern nichts darüber, wie Sie die Tools nutzen. Lizenzschlüssel werden nur als Hashes gespeichert. Unser Lizenzserver speichert keine IP-Adressen; er hält sie einige Minuten im Arbeitsspeicher, um zu begrenzen, wie oft eine Adresse ihn aufrufen kann.',
+          ],
+          items: [],
+        },
+        {
+          heading: 'E-Mails',
+          paragraphs: [
+            'Wir senden E-Mails, die Sie brauchen: um sich anzumelden oder ein Passwort festzulegen, mit Ihrem Lizenzschlüssel nach einem Kauf und zu Ihrem Abonnement. Sie laufen über unseren Maildienst.',
+          ],
+          items: [],
+        },
+        {
+          heading: 'Analyse und Cookies',
+          paragraphs: [
+            'Diese Website kann Google Analytics 4 verwenden, um Besuche zu zählen. Solange Sie die Analyse nicht zulassen, erhält es nur Pings ohne Cookies und ohne Kennung. Besucher in der EU werden zuerst gefragt; um zu wissen, ob Sie dazugehören, fragt die Website unseren eigenen Server, der nur mit Ja oder Nein antwortet. Die Cookie-Richtlinie listet jedes Cookie und jeden gespeicherten Wert auf, und dort können Sie Ihre Auswahl ändern.',
+          ],
+          items: [],
+        },
+        {
+          heading: 'Warum wir Ihre Daten verwenden dürfen',
+          paragraphs: ['Nach der DSGVO stützen wir uns auf:'],
+          items: [
+            'die Erfüllung unseres Vertrags mit Ihnen: Ihr Konto, Käufe, Lizenzen und die dafür nötigen E-Mails;',
+            'Ihre Einwilligung: die Analyse, die Sie jederzeit widerrufen können;',
+            'unsere berechtigten Interessen: die Dienste sicher zu halten und Missbrauch zu begrenzen;',
+            'rechtliche Pflichten: Aufzeichnungen über Käufe so lange aufzubewahren, wie das Steuerrecht es verlangt.',
+          ],
+        },
+        {
+          heading: 'Wer die Daten sonst verarbeitet',
+          paragraphs: ['Wir nutzen diese Dienste, jeden nur für seinen Teil:'],
+          items: [
+            'Supabase: unsere Datenbank und die Anmeldung;',
+            'Google: die Anmeldung mit Google, wenn Sie sie wählen, und Google Analytics, wenn Sie es zulassen;',
+            'Stripe (und Link, wo Stripe das Abonnement verkauft): Zahlungen;',
+            'unser Hosting-Anbieter, unser Maildienst und verschlüsselte Backups.',
+          ],
+        },
+        {
+          heading: 'Wie lange wir sie speichern',
+          paragraphs: [
+            'Ihr Konto und Ihre Lizenzen, solange Sie das Konto behalten; Zahlungsereignisse, 90 Tage; Aufzeichnungen über Käufe, so lange, wie das Gesetz es verlangt. Was die Erweiterung und die Begleit-App speichern, bleibt auf Ihrem Computer, bis Sie es löschen.',
+          ],
+          items: [],
+        },
+        {
+          heading: 'Ihre Rechte',
+          paragraphs: [
+            'Sie können von uns eine Kopie Ihrer Daten verlangen, sie berichtigen oder löschen lassen, ihre Verarbeitung einschränken oder ihr widersprechen und sie in einem übertragbaren Format erhalten; eine Einwilligung können Sie jederzeit widerrufen. Um Ihr Konto zu löschen, schreiben Sie an {email}. Sie können sich auch bei einer Datenschutzbehörde beschweren.',
+          ],
+          items: [],
+        },
+        {
+          heading: 'Sicherheit',
+          paragraphs: [
+            'Alles, was wir austauschen, läuft über HTTPS. Wir erfassen so wenig wie möglich, verkaufen nichts und geben Daten an keinen Werbetreibenden und keinen Datenhändler weiter.',
+          ],
+          items: [],
+        },
+        {
+          heading: 'Änderungen dieser Erklärung',
+          paragraphs: [
+            'Wir können diese Erklärung aktualisieren; das Datum oben sagt, wann sie zuletzt geändert wurde. Diese Erklärung ist auf Englisch verfasst; die Übersetzungen dienen Ihrer Bequemlichkeit, und der englische Text hat Vorrang.',
+          ],
+          items: [],
+        },
+      ],
+    },
+    impressum: {
+      title: 'Impressum',
+      description:
+        'Wer DevTab.Dev und diese Website bereitstellt und wie Sie uns erreichen: Name, Anschrift und Vertreter des Anbieters sowie die Kontaktadresse (Impressum).',
+      heading: 'Impressum',
+      provider: 'Anbieter',
+      representedBy: 'Vertreten durch',
+      contact: 'Kontakt',
+      email: 'E-Mail',
+      website: 'Website',
+    },
     cookies: {
       title: 'Cookie-Richtlinie',
       description: 'Welche Cookies und gespeicherten Daten diese Website verwendet und wie Sie auswählen können.',
@@ -285,6 +549,10 @@ export default {
       contactTitle: 'Fragen',
       contactText: 'Wenn Sie eine Frage zu Cookies auf dieser Website haben, schreiben Sie uns.',
     },
+  },
+  legal: {
+    label: 'Rechtliches',
+    related: 'Auch lesenswert',
   },
   consent: {
     label: 'Cookie-Einstellungen',

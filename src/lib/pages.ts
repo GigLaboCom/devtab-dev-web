@@ -21,6 +21,9 @@ export interface Page {
 export const pages = {
   home: { path: '', modified: '2026-12-01' },
   cookies: { path: 'cookies/', modified: '2026-12-01' },
+  terms: { path: 'terms/', modified: '2026-12-01' },
+  privacy: { path: 'privacy/', modified: '2026-12-01' },
+  impressum: { path: 'impressum/', modified: '2026-12-01' },
 } as const satisfies Record<string, Page>;
 
 export type PageId = keyof typeof pages;

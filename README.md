@@ -118,6 +118,8 @@ src/lib/ldjson.ts         a page's structured data (JSON-LD @graph)
 src/lib/llms.ts           /llms.txt, the map of the site for agents
 src/lib/twins.ts          the Markdown twins of the indexed pages, and each page's body
 src/lib/site.ts           the site's address
+src/lib/operator.ts       who provides the site (the legal notice), from the build's environment
+src/lib/legal.ts          the legal pages, in their order
 src/lib/analytics.ts      the GA4 id of the build, gtag's first script, the consent script, Google's hosts
 src/components/consent/   the cookie banner and the consent's choices (with analytics only)
 src/lib/price.ts          a plan's price as the page shows it
@@ -581,6 +583,25 @@ changing the art or the list, and commit what it wrote. The share card's
 wordmark is set in the fonts of the machine that runs it.
 `tests/icons.test.ts` fails when a listed file is missing, has the wrong
 size or no longer matches the sources.
+
+## Legal pages
+
+`/terms/`, `/privacy/`, `/cookies/` and `/impressum/` (`src/lib/legal.ts`),
+linked from the footer's "Legal" column and from each other. Their texts
+are working ones, after the owner's other product's pages, fitted to this
+product's facts (the specifications' privacy facts, the plans from the API,
+the trial without a card, licences, Stripe), and await the owner; the
+refunds are an open decision. They live in the catalogues as sections of
+paragraphs and lists (`pages.terms`, `pages.privacy`),
+`src/components/LegalDocument.astro` renders them, and the twins carry them
+too.
+
+Who provides the site is the deployment's, never committed: the build reads
+`PUBLIC_LEGAL_NAME`, `PUBLIC_LEGAL_ADDRESS` (lines separated by `;`),
+`PUBLIC_LEGAL_REPRESENTATIVE` and `PUBLIC_LEGAL_EMAIL`
+(`src/lib/operator.ts`, `deploy/web.env.example`); the texts name them as
+`{operator}`, `{email}` and `{site}`. Unset, each shows its variable in
+brackets, so a build without them is plainly not one to publish.
 
 ## Analytics and cookies
 

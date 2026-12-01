@@ -6,6 +6,7 @@
 import { getRelativeLocaleUrl } from 'astro:i18n';
 import { messages, type Locale } from '../i18n';
 import { gaId } from '../lib/analytics';
+import { legalPages } from '../lib/legal';
 import { pages } from '../lib/pages';
 import { serverPages } from '../lib/serverPages';
 import BrandMark from './BrandMark.astro';
@@ -34,6 +35,10 @@ const columns = [
       { href: getRelativeLocaleUrl(locale, serverPages.pro.path), label: t.pages.pro.title },
       { href: getRelativeLocaleUrl(locale, serverPages.signIn.path), label: t.pages.signIn.title },
     ],
+  },
+  {
+    title: t.legal.label,
+    links: legalPages.map(id => ({ href: getRelativeLocaleUrl(locale, pages[id].path), label: t.pages[id].title })),
   },
 ];
 ---
@@ -70,9 +75,6 @@ const columns = [
     <div class="mt-12 flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-t border-border pt-6 font-mono text-xs text-muted-foreground">
       <span>{footer.rights}</span>
       <span class="flex flex-wrap items-center gap-x-5 gap-y-2">
-        <a href={getRelativeLocaleUrl(locale, pages.cookies.path)} class="transition-colors hover:text-foreground">
-          {t.pages.cookies.title}
-        </a>
         {ga && (
           <button type="button" data-consent-open hidden class="cursor-pointer transition-colors hover:text-foreground">
             {t.consent.settings}

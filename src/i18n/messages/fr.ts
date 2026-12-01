@@ -212,6 +212,270 @@ export default {
       signIn: 'Se connecter',
       plans: 'Voir les formules',
     },
+    terms: {
+      title: 'Conditions d’utilisation',
+      description:
+        'Conditions d’utilisation de DevTab.Dev, de son application compagnon et du site : formules, essai, licences, résiliation, remboursements, responsabilité.',
+      heading: 'Conditions d’utilisation',
+      updated: 'Dernière mise à jour : 1er décembre 2026',
+      intro:
+        'Bienvenue sur DevTab.Dev, fourni par {operator}. En installant ou en utilisant l’extension Chrome DevTab.Dev, son application compagnon ou ce site, vous acceptez les présentes conditions. Si vous ne les acceptez pas, veuillez ne pas les utiliser.',
+      sections: [
+        {
+          heading: 'Ce qu’est DevTab.Dev',
+          paragraphs: ['DevTab.Dev est une extension Chrome qui propose :'],
+          items: [
+            'des outils pour développeurs dans la page Nouvel onglet, qui fonctionnent hors ligne, dans votre navigateur ;',
+            'une application compagnon facultative sur votre ordinateur, qui montre les modifications que les agents de programmation apportent à vos dépôts, à relire avant de valider ;',
+            'Pro, un abonnement payant qui ajoute de la mémoire aux outils : leur historique et son archive, les options enregistrées, et la copie automatique après la génération.',
+          ],
+        },
+        {
+          heading: 'Formules et prix',
+          paragraphs: [
+            'Chaque outil est gratuit et fonctionne pleinement, sans compte. Pro est un abonnement payé au mois ou à l’année ; les formules d’équipe se paient par membre.',
+            'La page des formules et la page de paiement affichent les prix en vigueur, la période de facturation et les taxes applicables. Le prix que vous voyez au paiement est le prix que vous payez.',
+          ],
+          items: [],
+        },
+        {
+          heading: 'Essai gratuit',
+          paragraphs: [
+            'Nous pouvons proposer un essai gratuit de Pro, sans carte, pour le nombre de jours indiqué sur la page des formules. L’essai est limité à un par adresse e-mail et nécessite un compte ; il n’est pas proposé après un achat. Il se termine de lui-même, et rien n’est facturé.',
+          ],
+          items: [],
+        },
+        {
+          heading: 'Votre compte',
+          paragraphs: [
+            'Acheter et gérer Pro nécessite un compte sur ce site ; l’extension elle-même n’en demande aucun. Lorsque c’est proposé, vous pouvez acheter sans compte, et nous vous envoyons alors par e-mail un lien pour en ouvrir un.',
+            'Gardez vos identifiants de connexion pour vous : vous êtes responsable de ce qui est fait avec votre compte. Nous pouvons suspendre ou fermer un compte qui enfreint les présentes conditions.',
+          ],
+          items: [],
+        },
+        {
+          heading: 'Clés de licence',
+          paragraphs: [
+            'Un achat vous donne une clé de licence qui active Pro dans l’extension. Une licence fonctionne dans un nombre limité de navigateurs à la fois ; vous pouvez libérer un navigateur depuis l’extension ou votre compte.',
+            'Ne publiez pas et ne revendez pas votre clé. Nous pouvons révoquer une clé partagée publiquement, et une licence prend fin lorsque son paiement est remboursé ou contesté.',
+          ],
+          items: [],
+        },
+        {
+          heading: 'Utilisation acceptable',
+          paragraphs: ['Vous vous engagez à ne pas :'],
+          items: [
+            'contourner la vérification de licence qui active Pro, ni aider d’autres personnes à le faire ;',
+            'utiliser DevTab.Dev à des fins illégales, nuisibles ou trompeuses ;',
+            'perturber nos serveurs ou leur utilisation par d’autres personnes, ni les surcharger.',
+          ],
+        },
+        {
+          heading: 'Paiements',
+          paragraphs: [
+            'Les paiements sont traités par Stripe ; nous ne voyons ni ne stockons jamais les données de votre carte. La page de paiement indique qui vous vend l’abonnement et, lorsque c’est Stripe qui le vend, ses conditions s’appliquent à la vente, aux reçus et à l’assistance pour les paiements.',
+          ],
+          items: [],
+        },
+        {
+          heading: 'Renouvellement et résiliation',
+          paragraphs: [
+            'Un abonnement se renouvelle à la fin de chaque période jusqu’à ce que vous le résiliiez. Vous pouvez le résilier à tout moment depuis votre compte ; Pro reste actif jusqu’à la fin de la période que vous avez payée.',
+            'Lorsque Pro prend fin, rien de ce que vous avez enregistré dans l’extension n’est supprimé.',
+          ],
+          items: [],
+        },
+        {
+          heading: 'Remboursements',
+          paragraphs: [
+            'Pro est un contenu numérique fourni dès que vous payez. Au paiement, vous acceptez que la fourniture commence immédiatement et reconnaissez que vous perdez alors votre droit de rétractation (directive 2011/83/UE, article 16, point m ; en Allemagne, § 356(5) BGB). Les paiements ne sont donc pas remboursés une fois qu’une période a commencé.',
+            'Cela n’affecte pas vos droits légaux si Pro ne fonctionne pas comme décrit. Écrivez-nous à {email} et nous corrigerons le problème ou vous rembourserons.',
+          ],
+          items: [],
+        },
+        {
+          heading: 'Le code source et le nom',
+          paragraphs: [
+            'Le code source de l’extension est publié sous la Fair Core License (FCL-1.0-ALv2). Les présentes conditions ne restreignent pas les droits que cette licence accorde sur le code. Le nom DevTab.Dev et ses icônes ne sont pas concédés sous licence : une version que vous compilez vous-même doit porter un nom qui vous est propre.',
+          ],
+          items: [],
+        },
+        {
+          heading: 'Votre contenu',
+          paragraphs: [
+            'Ce que vous saisissez, collez ou ouvrez dans les outils, ainsi que vos dépôts, vous appartiennent et restent sur votre ordinateur. Nous ne les recevons pas ; la politique de confidentialité indique ce que nous recevons.',
+          ],
+          items: [],
+        },
+        {
+          heading: 'Absence de garantie et notre responsabilité',
+          paragraphs: [
+            'Les outils et la relecture s’exécutent sur votre ordinateur ; vérifiez leurs résultats avant de vous y fier. DevTab.Dev est fourni en l’état, sans garanties autres que celles que la loi impose.',
+            'Dans la mesure permise par la loi, nous ne sommes pas responsables de la perte de données, de bénéfices ou d’activité, ni des dommages indirects, et notre responsabilité totale est limitée à ce que vous nous avez payé au cours des 12 derniers mois. Cela ne limite pas la responsabilité en cas de faute intentionnelle, de faute lourde, d’atteinte à la vie, à l’intégrité physique ou à la santé, ni lorsque la loi n’autorise aucune limite.',
+          ],
+          items: [],
+        },
+        {
+          heading: 'Fin de l’utilisation',
+          paragraphs: [
+            'Vous pouvez cesser d’utiliser DevTab.Dev à tout moment. Nous pouvons suspendre ou mettre fin à votre accès si vous enfreignez les présentes conditions.',
+          ],
+          items: [],
+        },
+        {
+          heading: 'Modifications de ces conditions',
+          paragraphs: [
+            'Nous pouvons modifier les présentes conditions ; la date en haut indique quand elles ont changé pour la dernière fois. Nous vous informerons par e-mail, avant son entrée en vigueur, de toute modification qui touche un abonnement payant.',
+          ],
+          items: [],
+        },
+        {
+          heading: 'Droit applicable',
+          paragraphs: [
+            'Les présentes conditions sont régies par le droit allemand, à l’exclusion de ses règles de conflit de lois. Si vous êtes un consommateur dans l’UE, vous conservez aussi la protection des dispositions impératives du droit de votre pays.',
+            'Les présentes conditions sont rédigées en anglais ; les traductions sont fournies pour votre commodité, et le texte anglais prévaut.',
+          ],
+          items: [],
+        },
+        {
+          heading: 'Contact',
+          paragraphs: ['Pour toute question sur ces conditions : {email}, ou {site}.'],
+          items: [],
+        },
+      ],
+    },
+    privacy: {
+      title: 'Politique de confidentialité',
+      description:
+        'Ce que l’extension DevTab.Dev, son application compagnon et ce site collectent, pourquoi, où et combien de temps c’est conservé, et comment exercer vos droits.',
+      heading: 'Politique de confidentialité',
+      updated: 'Dernière mise à jour : 1er décembre 2026',
+      intro:
+        'DevTab.Dev est conçu pour garder votre travail sur votre ordinateur. Cette politique explique ce que l’extension, son application compagnon et ce site font des données, et le peu que nous recevons.',
+      sections: [
+        {
+          heading: 'Qui est responsable',
+          paragraphs: [
+            'Le responsable du traitement de vos données personnelles est {operator}. Écrivez à {email} pour toute question sur cette politique.',
+          ],
+          items: [],
+        },
+        {
+          heading: 'L’extension',
+          paragraphs: [
+            'Les outils s’exécutent dans votre navigateur et n’envoient jamais ce que vous y saisissez, collez ou ouvrez. Vos paramètres, ainsi que l’historique des outils tant que vous le gardez activé, sont stockés dans le stockage de l’extension sur votre appareil ; les secrets de l’historique ne sont stockés que chiffrés avec votre mot de passe principal. Vous pouvez les supprimer à tout moment dans l’extension.',
+            'L’extension ne demande aucun accès aux sites que vous visitez. Si vous l’autorisez, elle lit vos sites les plus visités et leurs icônes pour les afficher dans le nouvel onglet ; cela reste sur votre appareil.',
+            'Formules Pro. Dans la version gratuite, l’extension télécharge la liste des formules Pro depuis notre serveur uniquement lorsque vous appuyez sur Voir les formules ou Réessayer ; avec Pro, elle actualise aussi la liste lorsque vous ouvrez les Paramètres et que la liste date de plus d’un jour. La requête ne contient rien sur vous ni sur ce que vous faites dans les outils ; votre navigateur n’ajoute que ce qu’il ajoute à toute requête (votre adresse IP, ainsi que le nom et la version du navigateur).',
+            'Licence Pro. Lorsque vous activez Pro, l’extension envoie à notre serveur de licences la clé de licence que vous avez saisie et un nombre aléatoire qu’elle crée pour cette installation, afin de confirmer l’achat. Ensuite, environ une fois par semaine tant que vous utilisez l’extension, elle n’envoie que le numéro de licence, ce numéro d’installation et un secret aléatoire émis pour elle. Elle n’envoie jamais rien de ce que vous saisissez, collez ou ouvrez dans les outils, ni vos paramètres, ni votre historique. Désactiver Pro dans les Paramètres retire la licence de ce navigateur et libère l’installation sur le serveur.',
+          ],
+          items: [],
+        },
+        {
+          heading: 'L’application compagnon',
+          paragraphs: [
+            'L’application compagnon s’exécute sur votre ordinateur. Elle ne lit que les dépôts que vous lui déclarez, conserve leur historique local sur votre ordinateur et communique avec l’extension par la messagerie native de Chrome. Rien de ce qu’elle lit ne nous est envoyé. Lorsque vous faites un push depuis l’application, votre ordinateur communique avec votre propre dépôt distant git, comme git le fait toujours.',
+          ],
+          items: [],
+        },
+        {
+          heading: 'Votre compte sur ce site',
+          paragraphs: ['Vous n’avez besoin d’un compte que pour acheter et gérer Pro. Pour cela, nous conservons :'],
+          items: [
+            'votre adresse e-mail et la façon dont vous vous connectez ; avec Google, le nom et l’adresse que Google transmet ;',
+            'la date de création du compte et celle de la dernière connexion ;',
+            'vos sessions de connexion, avec l’adresse IP et le navigateur d’où elles viennent, et un journal des événements de connexion, tenu par notre service de connexion.',
+          ],
+        },
+        {
+          heading: 'Achats',
+          paragraphs: [
+            'Stripe encaisse les paiements. Les données de votre carte, votre adresse de facturation et votre pays restent chez Stripe, jamais chez nous. Nous n’envoyons à Stripe qu’un nombre aléatoire pour le paiement, le prix que vous avez choisi, la langue de la page de paiement et les adresses de notre site où vous ramener. Vous saisissez vous-même votre adresse e-mail et votre nom chez Stripe.',
+            'De Stripe, nous conservons le numéro de client qui relie votre compte à vos paiements, afin que vous puissiez gérer l’abonnement, ainsi que les événements de paiement, qui contiennent votre adresse e-mail, pendant 90 jours.',
+          ],
+          items: [],
+        },
+        {
+          heading: 'Licences',
+          paragraphs: [
+            'Pour chaque licence, nous conservons son numéro et à qui elle appartient, les nombres aléatoires des installations activées avec elle, et la date de la dernière activation et de la dernière vérification de chacune. Nous ne conservons rien sur la façon dont vous utilisez les outils. Les clés de licence ne sont stockées que sous forme de hachages. Notre serveur de licences ne stocke pas les adresses IP ; il les garde en mémoire quelques minutes pour limiter la fréquence des appels d’une même adresse.',
+          ],
+          items: [],
+        },
+        {
+          heading: 'E-mails',
+          paragraphs: [
+            'Nous envoyons les e-mails dont vous avez besoin : pour vous connecter ou définir un mot de passe, avec votre clé de licence après un achat, et au sujet de votre abonnement. Ils passent par notre service de messagerie.',
+          ],
+          items: [],
+        },
+        {
+          heading: 'Statistiques et cookies',
+          paragraphs: [
+            'Ce site peut utiliser Google Analytics 4 pour compter les visites. Tant que vous n’autorisez pas les statistiques, il ne reçoit que des pings sans cookie, sans identifiant. Les visiteurs de l’UE sont interrogés d’abord ; pour savoir si vous en êtes, le site interroge notre propre serveur, qui ne répond que par oui ou par non. La politique relative aux cookies énumère chaque cookie et chaque valeur stockée, et vous pouvez y modifier votre choix.',
+          ],
+          items: [],
+        },
+        {
+          heading: 'Pourquoi nous pouvons utiliser vos données',
+          paragraphs: ['Au titre du RGPD, nous nous appuyons sur :'],
+          items: [
+            'l’exécution de notre contrat avec vous : votre compte, vos achats, vos licences et les e-mails qu’ils nécessitent ;',
+            'votre consentement : les statistiques, que vous pouvez retirer à tout moment ;',
+            'nos intérêts légitimes : assurer la sécurité des services et limiter les abus ;',
+            'les obligations légales : conserver les justificatifs d’achat aussi longtemps que le droit fiscal l’exige.',
+          ],
+        },
+        {
+          heading: 'Qui d’autre les traite',
+          paragraphs: ['Nous utilisons ces services, chacun uniquement pour sa part :'],
+          items: [
+            'Supabase : notre base de données et la connexion ;',
+            'Google : la connexion avec Google si vous la choisissez, et Google Analytics si vous l’autorisez ;',
+            'Stripe (et Link, lorsque Stripe vend l’abonnement) : les paiements ;',
+            'notre hébergeur, notre service de messagerie et des sauvegardes chiffrées.',
+          ],
+        },
+        {
+          heading: 'Combien de temps nous les conservons',
+          paragraphs: [
+            'Votre compte et vos licences, tant que vous gardez le compte ; les événements de paiement, 90 jours ; les justificatifs d’achat, aussi longtemps que la loi l’exige. Ce que l’extension et l’application compagnon stockent reste sur votre ordinateur jusqu’à ce que vous le supprimiez.',
+          ],
+          items: [],
+        },
+        {
+          heading: 'Vos droits',
+          paragraphs: [
+            'Vous pouvez nous demander une copie de vos données, leur rectification ou leur effacement, la limitation de leur utilisation ou vous y opposer, et les recevoir dans un format portable ; vous pouvez retirer un consentement à tout moment. Pour supprimer votre compte, écrivez à {email}. Vous pouvez aussi introduire une réclamation auprès d’une autorité de protection des données.',
+          ],
+          items: [],
+        },
+        {
+          heading: 'Sécurité',
+          paragraphs: [
+            'Tout ce que nous échangeons transite par HTTPS. Nous collectons le moins possible, ne vendons rien et ne partageons de données avec aucun annonceur ni courtier en données.',
+          ],
+          items: [],
+        },
+        {
+          heading: 'Modifications de cette politique',
+          paragraphs: [
+            'Nous pouvons mettre à jour cette politique ; la date en haut indique quand elle a changé pour la dernière fois. Cette politique est rédigée en anglais ; les traductions sont fournies pour votre commodité, et le texte anglais prévaut.',
+          ],
+          items: [],
+        },
+      ],
+    },
+    impressum: {
+      title: 'Mentions légales',
+      description:
+        'Qui fournit DevTab.Dev et ce site, et comment nous joindre : nom, adresse, représentant et adresse de contact du fournisseur (Impressum).',
+      heading: 'Mentions légales (Impressum)',
+      provider: 'Fourni par',
+      representedBy: 'Représenté par',
+      contact: 'Contact',
+      email: 'E-mail',
+      website: 'Site web',
+    },
     cookies: {
       title: 'Politique relative aux cookies',
       description: 'Les cookies et données stockées que ce site utilise, et comment choisir.',
@@ -285,6 +549,10 @@ export default {
       contactTitle: 'Questions',
       contactText: 'Si vous avez une question sur les cookies de ce site, écrivez-nous.',
     },
+  },
+  legal: {
+    label: 'Mentions légales',
+    related: 'À lire aussi',
   },
   consent: {
     label: 'Paramètres des cookies',

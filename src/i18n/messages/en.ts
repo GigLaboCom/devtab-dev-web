@@ -217,6 +217,288 @@ const en = {
       plans: 'See the plans',
     },
     /**
+     * The terms of use, /terms/: working text after the owner's other
+     * product's terms, fitted to this product's facts (plans from the API,
+     * the trial without a card, licences, Stripe); awaiting the owner, the
+     * refunds above all (an open decision). `{operator}`, `{email}` and
+     * `{site}` are the deployment's (src/lib/operator.ts).
+     */
+    terms: {
+      title: 'Terms of use',
+      description:
+        'The terms for using the DevTab.Dev extension, its companion app and this website: plans, trial, licences, cancelling, refunds and liability.',
+      heading: 'Terms of use',
+      updated: 'Last updated: 1 December 2026',
+      intro:
+        'Welcome to DevTab.Dev, provided by {operator}. By installing or using the DevTab.Dev Chrome extension, its companion app or this website, you agree to these terms. If you do not agree, please do not use them.',
+      sections: [
+        {
+          heading: 'What DevTab.Dev is',
+          paragraphs: ['DevTab.Dev is a Chrome extension with:'],
+          items: [
+            'developer tools in the new tab page that work offline, in your browser;',
+            'an optional companion app on your computer that shows the changes coding agents make to your repositories, for review before you commit;',
+            'Pro, a paid subscription that adds memory to the tools: their history and its archive, saved options, and copying automatically after generating.',
+          ],
+        },
+        {
+          heading: 'Plans and prices',
+          paragraphs: [
+            'Every tool is free and works in full, without an account. Pro is a subscription paid monthly or annually; team plans are paid per member.',
+            'The plans page and the checkout show the current prices, the billing period and the taxes that apply. The price you see at checkout is the price you pay.',
+          ],
+          items: [],
+        },
+        {
+          heading: 'Free trial',
+          paragraphs: [
+            'We may offer a free trial of Pro, without a card, for the number of days the plans page shows. A trial is one per e-mail address and needs an account; it is not offered after a purchase. It ends by itself, and nothing is charged.',
+          ],
+          items: [],
+        },
+        {
+          heading: 'Your account',
+          paragraphs: [
+            'Buying and managing Pro needs an account on this website; the extension itself needs none. Where it is offered, you can buy without an account, and we then e-mail you a link to open one.',
+            'Keep your sign-in details to yourself: you are responsible for what is done with your account. We may suspend or close an account that breaks these terms.',
+          ],
+          items: [],
+        },
+        {
+          heading: 'Licence keys',
+          paragraphs: [
+            'A purchase gives you a licence key that turns on Pro in the extension. A licence works in a limited number of browsers at a time; you can free a browser from the extension or your account.',
+            'Do not publish or resell your key. We may revoke a key that is shared publicly, and a licence ends when its payment is refunded or disputed.',
+          ],
+          items: [],
+        },
+        {
+          heading: 'Acceptable use',
+          paragraphs: ['You agree not to:'],
+          items: [
+            'get around the licence check that turns on Pro, or help others to;',
+            'use DevTab.Dev for anything illegal, harmful or misleading;',
+            'interfere with our servers or other people’s use of them, or overload them.',
+          ],
+        },
+        {
+          heading: 'Payments',
+          paragraphs: [
+            'Payments are processed by Stripe; we never see or store your card details. The checkout shows who sells the subscription to you, and where Stripe sells it, its terms apply to the sale, the receipts and payment support.',
+          ],
+          items: [],
+        },
+        {
+          heading: 'Renewal and cancelling',
+          paragraphs: [
+            'A subscription renews at the end of each period until you cancel it. You can cancel at any time from your account; Pro stays on until the end of the period you paid for.',
+            'When Pro ends, nothing you saved in the extension is deleted.',
+          ],
+          items: [],
+        },
+        {
+          heading: 'Refunds',
+          paragraphs: [
+            'Pro is digital content supplied as soon as you pay. At checkout you agree that supply begins at once and acknowledge that you then lose your right of withdrawal (Directive 2011/83/EU, Article 16(m); in Germany, § 356(5) BGB). Payments are therefore not refunded after a period has started.',
+            'This does not affect your statutory rights if Pro does not work as described. Write to us at {email} and we will put it right or refund you.',
+          ],
+          items: [],
+        },
+        {
+          heading: 'The source code and the name',
+          paragraphs: [
+            'The extension’s source code is published under the Fair Core License (FCL-1.0-ALv2). These terms do not narrow the rights that licence gives for the code. The name DevTab.Dev and its icons are not licensed: a build of your own goes under a name of your own.',
+          ],
+          items: [],
+        },
+        {
+          heading: 'Your content',
+          paragraphs: [
+            'What you type, paste or open in the tools, and your repositories, stay yours and on your computer. We do not receive them; the privacy policy says what we do receive.',
+          ],
+          items: [],
+        },
+        {
+          heading: 'No warranty, and our liability',
+          paragraphs: [
+            'The tools and the review run on your computer; check their results before you rely on them. DevTab.Dev is provided as it is, without warranties beyond those the law requires.',
+            'To the extent the law allows, we are not liable for lost data, profits or business, or for indirect damage, and our total liability is limited to what you paid us in the last 12 months. This does not limit liability for intent, gross negligence, injury to life, body or health, or where the law does not allow a limit.',
+          ],
+          items: [],
+        },
+        {
+          heading: 'Ending',
+          paragraphs: [
+            'You may stop using DevTab.Dev at any time. We may suspend or end your access if you break these terms.',
+          ],
+          items: [],
+        },
+        {
+          heading: 'Changes to these terms',
+          paragraphs: [
+            'We may change these terms; the date at the top says when they last changed. We will tell you by e-mail of a change that affects a paid subscription before it applies.',
+          ],
+          items: [],
+        },
+        {
+          heading: 'Law',
+          paragraphs: [
+            'These terms are governed by the laws of Germany, without its rules on conflicts of laws. If you are a consumer in the EU, you also keep the protection of the mandatory laws of your country.',
+            'These terms are written in English; the translations are for your convenience, and the English text prevails.',
+          ],
+          items: [],
+        },
+        {
+          heading: 'Contact',
+          paragraphs: ['Questions about these terms: {email}, or {site}.'],
+          items: [],
+        },
+      ],
+    },
+    /**
+     * The privacy policy, /privacy/: working text from the facts the
+     * specifications record (pro-plans-and-payment.md §7.4,
+     * pro-entitlement-implementation.md §7.5, backend.md §8.6) after the
+     * owner's other product's policy; awaiting the owner.
+     */
+    privacy: {
+      title: 'Privacy policy',
+      description:
+        'What the DevTab.Dev extension, its companion app and this website collect, why, where it is kept and for how long, and how to use your rights.',
+      heading: 'Privacy policy',
+      updated: 'Last updated: 1 December 2026',
+      intro:
+        'DevTab.Dev is built to keep your work on your computer. This policy explains what the extension, its companion app and this website do with data, and what little we receive.',
+      sections: [
+        {
+          heading: 'Who is responsible',
+          paragraphs: [
+            'The controller of your personal data is {operator}. Write to {email} about anything in this policy.',
+          ],
+          items: [],
+        },
+        {
+          heading: 'The extension',
+          paragraphs: [
+            'The tools run in your browser and never send what you type, paste or open in them. Your settings, and the tools’ history while you keep it on, are stored in the extension’s storage on your device; secrets in the history are stored only encrypted with your master password. You can delete them at any time in the extension.',
+            'The extension asks for no access to the sites you visit. If you allow it, it reads your most visited sites and their icons to show them in the new tab; that stays on your device.',
+            'Pro plans. In the free version the extension downloads the list of Pro plans from our server only when you press See plans or Try again; with Pro it also refreshes the list when you open Settings and the list is older than a day. The request contains nothing about you or what you do in the tools; your browser adds only what it adds to any request (your IP address and the browser’s name and version).',
+            'Pro licence. When you activate Pro, the extension sends the licence key you entered and a random number it creates for this installation to our licence server, to confirm the purchase. After that, about once a week while you use the extension, it sends only the licence number, that installation number and a random secret issued for it. It never sends anything you type, paste or open in the tools, your settings or your history. Deactivating Pro in Settings removes the licence from this browser and frees the installation on the server.',
+          ],
+          items: [],
+        },
+        {
+          heading: 'The companion app',
+          paragraphs: [
+            'The companion app runs on your computer. It reads only the repositories you register with it, keeps their local history on your computer, and talks to the extension through Chrome’s native messaging. Nothing it reads is sent to us. When you push from it, your computer talks to your own git remote, as git always does.',
+          ],
+          items: [],
+        },
+        {
+          heading: 'Your account on this website',
+          paragraphs: ['You need an account only to buy and manage Pro. For it we keep:'],
+          items: [
+            'your e-mail address and how you sign in; with Google, the name and address Google passes on;',
+            'when the account was created and last signed in to;',
+            'your sign-in sessions, with the IP address and browser they came from, and a log of sign-in events, kept by our sign-in service.',
+          ],
+        },
+        {
+          heading: 'Purchases',
+          paragraphs: [
+            'Stripe takes the payments. Your card details, billing address and country stay with Stripe, never with us. We send Stripe only a random number for the checkout, the price you chose, the language of the checkout and the addresses to return you to our website. You enter your e-mail address and name at Stripe yourself.',
+            'From Stripe we keep the customer number that links your account to your payments, so that you can manage the subscription, and the payment events, which carry your e-mail address, for 90 days.',
+          ],
+          items: [],
+        },
+        {
+          heading: 'Licences',
+          paragraphs: [
+            'For each licence we keep its number and whose it is, the random numbers of the installations activated with it, and when each was activated and last checked. We keep nothing about how you use the tools. Licence keys are stored only as hashes. Our licence server does not store IP addresses; it holds them in memory for a few minutes to limit how often one address can call it.',
+          ],
+          items: [],
+        },
+        {
+          heading: 'E-mails',
+          paragraphs: [
+            'We send e-mails you need: to sign in or set a password, with your licence key after a purchase, and about your subscription. They go through our mail service.',
+          ],
+          items: [],
+        },
+        {
+          heading: 'Analytics and cookies',
+          paragraphs: [
+            'This website may use Google Analytics 4 to count visits. Until you allow analytics, it receives only cookieless pings, without an identifier. Visitors in the EU are asked first; to know whether you are, the website asks our own server, which answers only yes or no. The cookie policy lists every cookie and stored value, and there you can change your choice.',
+          ],
+          items: [],
+        },
+        {
+          heading: 'Why we may use your data',
+          paragraphs: ['Under the GDPR we rely on:'],
+          items: [
+            'performing our contract with you: your account, purchases, licences and the e-mails they need;',
+            'your consent: analytics, which you can withdraw at any time;',
+            'our legitimate interests: keeping the services secure and limiting abuse;',
+            'legal obligations: keeping records of purchases for as long as tax law requires.',
+          ],
+        },
+        {
+          heading: 'Who else processes it',
+          paragraphs: ['We use these services, each only for its part:'],
+          items: [
+            'Supabase: our database and sign-in;',
+            'Google: signing in with Google if you choose it, and Google Analytics if you allow it;',
+            'Stripe (and Link, where Stripe sells the subscription): payments;',
+            'our hosting provider, our mail service, and encrypted backups.',
+          ],
+        },
+        {
+          heading: 'How long we keep it',
+          paragraphs: [
+            'Your account and licences, for as long as you keep the account; payment events, 90 days; records of purchases, for as long as the law requires. What the extension and the companion app store stays on your computer until you delete it.',
+          ],
+          items: [],
+        },
+        {
+          heading: 'Your rights',
+          paragraphs: [
+            'You may ask us for a copy of your data, to correct or delete it, to restrict or object to its use, and to receive it in a portable form; you may withdraw a consent at any time. To delete your account, write to {email}. You may also complain to a data protection authority.',
+          ],
+          items: [],
+        },
+        {
+          heading: 'Security',
+          paragraphs: [
+            'Everything we exchange travels over HTTPS. We collect as little as we can, sell nothing, and share data with no advertiser or data broker.',
+          ],
+          items: [],
+        },
+        {
+          heading: 'Changes to this policy',
+          paragraphs: [
+            'We may update this policy; the date at the top says when it last changed. This policy is written in English; the translations are for your convenience, and the English text prevails.',
+          ],
+          items: [],
+        },
+      ],
+    },
+    /**
+     * The legal notice, /impressum/: who provides the site. The details are
+     * the deployment's (src/lib/operator.ts), never committed; these are
+     * only the labels.
+     */
+    impressum: {
+      title: 'Legal notice',
+      description:
+        'Who provides DevTab.Dev and this website, and how to reach us: the provider’s name, address, representative and contact address (Impressum).',
+      heading: 'Legal notice (Impressum)',
+      provider: 'Provided by',
+      representedBy: 'Represented by',
+      contact: 'Contact',
+      email: 'E-mail',
+      website: 'Website',
+    },
+    /**
      * The cookie policy, /cookies/: working text after the design
      * gallery's own policy, fitted to what this site stores; awaiting the
      * owner. The rows of `items` are shown as the build has them: `ga` only
@@ -292,6 +574,11 @@ const en = {
       contactTitle: 'Questions',
       contactText: 'If you have a question about cookies on this site, write to us.',
     },
+  },
+  /** The links between the legal pages, under each of them and in the footer. */
+  legal: {
+    label: 'Legal',
+    related: 'Also read',
   },
   /**
    * The cookie banner and the choices it shares with the policy page

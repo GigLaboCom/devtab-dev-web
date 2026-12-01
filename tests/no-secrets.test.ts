@@ -25,6 +25,11 @@ const allowed = new Set([
   'SITE_URL',
   // The GA4 measurement id, a build value that every visitor's page carries anyway.
   'PUBLIC_GA_ID',
+  // Who provides the site (the legal notice): build values every visitor's page shows anyway.
+  'PUBLIC_LEGAL_NAME',
+  'PUBLIC_LEGAL_ADDRESS',
+  'PUBLIC_LEGAL_REPRESENTATIVE',
+  'PUBLIC_LEGAL_EMAIL',
   // Astro's own, set at build time.
   'DEV',
   'PROD',

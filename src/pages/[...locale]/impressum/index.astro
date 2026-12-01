@@ -1,0 +1,68 @@
+---
+/**
+ * The legal notice, /impressum/: who provides the site. The details are the
+ * deployment's (src/lib/operator.ts); the catalogue has only the labels.
+ */
+import { getRelativeLocaleUrl } from 'astro:i18n';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { localeStaticPaths, messages, type Locale } from '../../../i18n';
+import { legalPages } from '../../../lib/legal';
+import { operator } from '../../../lib/operator';
+import { pages } from '../../../lib/pages';
+
+export const getStaticPaths = localeStaticPaths;
+
+const { locale } = Astro.props as { locale: Locale };
+const all = messages(locale);
+const t = all.pages.impressum;
+const who = operator();
+const others = legalPages.filter(id => id !== 'impressum');
+---
+
+<BaseLayout locale={locale} page="impressum">
+  <h1 class="text-4xl font-extrabold tracking-tight break-words hyphens-auto sm:text-5xl">{t.heading}</h1>
+  <dl class="mt-10 grid gap-x-8 gap-y-6 rounded-2xl border border-border bg-card p-6 sm:grid-cols-[10rem_1fr] sm:p-8">
+    <dt class="font-mono text-[0.6875rem] tracking-[0.18em] text-muted-foreground uppercase">{t.provider}</dt>
+    <dd>
+      <p class="font-semibold">{who.name}</p>
+      <address class="mt-1 text-muted-foreground not-italic">
+        {who.address.map(line => (
+          <span class="block">{line}</span>
+        ))}
+      </address>
+    </dd>
+    {who.representative && (
+      <>
+        <dt class="font-mono text-[0.6875rem] tracking-[0.18em] text-muted-foreground uppercase">{t.representedBy}</dt>
+        <dd>{who.representative}</dd>
+      </>
+    )}
+    <dt class="font-mono text-[0.6875rem] tracking-[0.18em] text-muted-foreground uppercase">{t.contact}</dt>
+    <dd class="flex flex-col gap-1">
+      <span>
+        <span class="text-muted-foreground">{`${t.email}:`}</span>{' '}
+        <a href={`mailto:${who.email}`} class="underline underline-offset-4 hover:text-accent">
+          {who.email}
+        </a>
+      </span>
+      <span>
+        <span class="text-muted-foreground">{`${t.website}:`}</span>{' '}
+        <a href={getRelativeLocaleUrl(locale, '')} class="underline underline-offset-4 hover:text-accent">
+          {who.site}
+        </a>
+      </span>
+    </dd>
+  </dl>
+  <nav aria-label={all.legal.label} class="mt-14 border-t border-border pt-6">
+    <p class="font-mono text-[0.6875rem] tracking-[0.18em] text-muted-foreground uppercase">{all.legal.related}</p>
+    <ul class="mt-3 flex flex-wrap gap-2">
+      {others.map(id => (
+        <li>
+          <a href={getRelativeLocaleUrl(locale, pages[id].path)} class="btn btn-sm btn-ghost">
+            {all.pages[id].title}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+</BaseLayout>

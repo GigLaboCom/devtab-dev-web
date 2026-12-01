@@ -18,6 +18,7 @@
  * Pure, no Astro import: the route passes the addresses and the catalogue.
  */
 import type { Messages } from '../i18n/messages/en.ts';
+import { legalValues, operator } from './operator.ts';
 import type { PageId } from './pages.ts';
 import type { IndexedPage } from './seo.ts';
 import type { ServerPageId } from './serverPages.ts';
@@ -59,11 +60,55 @@ const cell = (text: string) => plain(text).replace(/\n/g, ' ');
 
 type Body = (input: TwinInput) => string[];
 
+/** A catalogue string with its `{placeholders}` filled in (as `fill` of src/i18n, which imports Astro). */
+const fill = (text: string, values: Record<string, string>) =>
+  text.replace(/\{(\w+)\}/g, (whole, name: string) => values[name] ?? whole);
+
+interface LegalDocument {
+  updated: string;
+  intro: string;
+  sections: readonly { heading: string; paragraphs: readonly string[]; items: readonly string[] }[];
+}
+
+/** A legal document of the catalogues (the terms, the privacy policy), its placeholders filled from the deployment. */
+function legalBody(document: LegalDocument): string[] {
+  const text = (value: string) => plain(fill(value, legalValues()));
+  return [
+    plain(document.updated),
+    '',
+    text(document.intro),
+    ...document.sections.flatMap((section, i) => [
+      '',
+      `## ${i + 1}. ${plain(section.heading)}`,
+      ...section.paragraphs.flatMap(paragraph => ['', text(paragraph)]),
+      ...(section.items.length > 0 ? ['', ...section.items.map(item => `- ${text(item)}`)] : []),
+    ]),
+  ];
+}
+
 /**
  * The body of each indexed page's twin, from its catalogue: the page's
  * sections in its order. A page without one fails the tests.
  */
 export const bodies: Partial<Record<PageId | ServerPageId, Body>> = {
+  terms: ({ t }) => legalBody(t.pages.terms),
+  privacy: ({ t }) => legalBody(t.pages.privacy),
+  impressum: ({ t, locale, url }) => {
+    const i = t.pages.impressum;
+    const who = operator();
+    return [
+      `## ${plain(i.provider)}`,
+      '',
+      // The name and the address, one line each (a Markdown line break is two spaces at the end).
+      ...[who.name, ...who.address].map((line, n, all) => `${plain(line)}${n < all.length - 1 ? '  ' : ''}`),
+      ...(who.representative ? ['', `## ${plain(i.representedBy)}`, '', plain(who.representative)] : []),
+      '',
+      `## ${plain(i.contact)}`,
+      '',
+      `- ${plain(i.email)}: ${plain(who.email)}`,
+      `- ${plain(i.website)}: ${url(locale, '')}`,
+    ];
+  },
   // The home page's own copy is a placeholder (`landing`): the twin lists the site instead.
   home: ({ locale, t, url, pages }) => [
     "The home page's own text is a placeholder until the product's texts are written; it is not repeated here.",
