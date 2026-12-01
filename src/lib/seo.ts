@@ -33,3 +33,10 @@ export const indexedPages: readonly IndexedPage[] = [
 export function modifiedOf(id: PageId | ServerPageId): string {
   return id in pages ? pages[id as PageId].modified : serverPages[id as ServerPageId].modified;
 }
+
+/** The page at a locale-neutral path, of either list, if there is one. */
+export function pageAt(path: string): PageId | ServerPageId | undefined {
+  const page = Object.entries(pages).find(([, page]) => page.path === path);
+  if (page) return page[0] as PageId;
+  return Object.entries(serverPages).find(([, page]) => page.path === path)?.[0] as ServerPageId | undefined;
+}

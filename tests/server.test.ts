@@ -25,6 +25,7 @@ import { serverPages } from '../src/lib/serverPages.ts';
 import { siteUrl } from '../src/lib/site.ts';
 import { cspProblems } from './csp.ts';
 import { tags, text } from './html.ts';
+import { expectedPage, ldJsonProblems } from './seo.ts';
 
 const catalogues = Object.fromEntries(
   await Promise.all(
@@ -331,7 +332,7 @@ async function get(path: string): Promise<{ status: number; headers: Headers; ht
   return { status: response.status, headers: response.headers, html: await response.text() };
 }
 
-test('every server page exists in every locale, with its language, canonical URL, alternates and policy, and no script', async () => {
+test('every server page exists in every locale, with its language, canonical URL, alternates, structured data and policy, and no script', async () => {
   for (const [id, page] of Object.entries(serverPages)) {
     for (const locale of locales) {
       const where = `${id} (${locale})`;
@@ -365,14 +366,23 @@ test('every server page exists in every locale, with its language, canonical URL
         locales.map(other => [other, pathOf(other, page.path), other === locale ? 'page' : undefined]),
         `${where}: language switch`,
       );
+      assert.deepEqual(
+        ldJsonProblems(html, expectedPage(locale, id, page.path, page.modified)),
+        [],
+        `${where}: JSON-LD`,
+      );
       const noindex = tags(html, 'meta').some(meta => meta.get('name') === 'robots');
       assert.equal(noindex, !page.index, `${where}: robots`);
       // The server sends the policy as a header; the static pages carry it in a meta tag.
       const policy = headers.get('content-security-policy') ?? undefined;
       assert.deepEqual(cspProblems(html, policy), [], `${where}: content security policy`);
       // Every page runs the theme's script in <head> (and analytics' in a build with a GA4 id); a page with `script` one more of its own.
+      // The structured data is a data block, not a script (src/lib/ldjson.ts).
       const scripts = tags(html, 'script').filter(
-        script => !script.has('data-theme-script') && !script.has('data-analytics'),
+        script =>
+          !script.has('data-theme-script') &&
+          !script.has('data-analytics') &&
+          script.get('type') !== 'application/ld+json',
       );
       if (!page.script) assert.deepEqual(scripts, [], `${where}: no client-side script but the theme's`);
     }

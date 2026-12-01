@@ -65,6 +65,9 @@ export const SAFARI_PINNED_TAB = 'safari-pinned-tab.svg';
 /** The share card (Open Graph, X): one image for every locale, its only text the wordmark. */
 export const OG_IMAGE = { file: 'og.png', width: 1200, height: 630 } as const;
 
+/** The publisher's logo in the structured data (`src/lib/ldjson.ts`): the tile at 512 px, one of `rasterIcons`. */
+export const LOGO = { file: 'favicon-512x512.png', width: 512, height: 512 } as const;
+
 /** The colour Safari tints the pinned-tab mask with: the gradient's violet end. */
 export const MASK_ICON_COLOR = GRADIENT_TO;
 export const THEME_COLOR = BRAND_BACKGROUND;
