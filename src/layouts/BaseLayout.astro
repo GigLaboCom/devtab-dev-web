@@ -1,6 +1,10 @@
 ---
+import '@fontsource-variable/inter';
+import '@fontsource-variable/jetbrains-mono';
 import { getAbsoluteLocaleUrl } from 'astro:i18n';
+import HeadIcons from '../components/HeadIcons.astro';
 import LanguageSwitch from '../components/LanguageSwitch.astro';
+import SiteFooter from '../components/SiteFooter.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import ThemeSwitch from '../components/ThemeSwitch.astro';
 import { defaultLocale, locales, messages, type Locale } from '../i18n';
@@ -18,6 +22,8 @@ interface Props {
   page?: PageId | ServerPageId;
   /** A wider column (the plans' cards); the reading width otherwise. */
   wide?: boolean;
+  /** The full width, the page's sections laying themselves out (the home page). */
+  landing?: boolean;
   /**
    * An address to move on to at once (`<meta http-equiv="refresh">`): the
    * payment provider's page after a checkout starts, which a form may not
@@ -26,7 +32,7 @@ interface Props {
   refresh?: string | undefined;
 }
 
-const { locale, page, wide = false, refresh } = Astro.props;
+const { locale, page, wide = false, landing = false, refresh } = Astro.props;
 const column = wide ? 'max-w-5xl' : 'max-w-3xl';
 const t = messages(locale);
 const server = page !== undefined && page in serverPages ? serverPages[page as ServerPageId] : undefined;
@@ -45,7 +51,7 @@ const fullTitle = title === t.site.name ? title : `${title} · ${t.site.name}`;
     <script is:inline data-theme-script set:html={themeScript} />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <HeadIcons />
     {noindex && <meta name="robots" content="noindex" />}
     {refresh && <meta http-equiv="refresh" content={`0;url=${refresh}`} />}
     {path !== undefined && (
@@ -76,14 +82,19 @@ const fullTitle = title === t.site.name ? title : `${title} · ${t.site.name}`;
       class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:rounded-md focus:bg-primary focus:px-3 focus:py-2 focus:text-primary-foreground">
       {t.site.skipToContent}
     </a>
-    <SiteHeader locale={locale} column={column}>
-      <div class="flex items-center gap-2">
-        <LanguageSwitch locale={locale} path={path} />
-        <ThemeSwitch locale={locale} />
-      </div>
+    <SiteHeader locale={locale}>
+      <LanguageSwitch locale={locale} path={path} />
+      <ThemeSwitch locale={locale} />
     </SiteHeader>
-    <main id="main" class={`mx-auto flex w-full ${column} flex-1 flex-col justify-center px-6 py-16`}>
-      <slot />
-    </main>
+    {landing ? (
+      <main id="main" class="flex-1">
+        <slot />
+      </main>
+    ) : (
+      <main id="main" class={`relative mx-auto flex w-full ${column} flex-1 flex-col justify-center px-6 py-16`}>
+        <slot />
+      </main>
+    )}
+    <SiteFooter locale={locale} />
   </body>
 </html>

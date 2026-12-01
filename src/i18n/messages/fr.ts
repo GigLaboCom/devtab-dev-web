@@ -4,7 +4,7 @@
  * awaiting the owner"): translated again once the owner approves them.
  */
 import { wordmark } from '../wordmark.ts';
-import type { Messages } from './en.ts';
+import en, { type Messages } from './en.ts';
 
 export default {
   language: { name: 'Français' },
@@ -20,9 +20,6 @@ export default {
     home: {
       title: wordmark,
       description: 'Une extension Chrome pour comparer du code et en faire la revue.',
-      heading: wordmark,
-      lede: 'Une extension Chrome pour comparer du code et en faire la revue.',
-      placeholder: 'Ce site est provisoire. Il n’y a encore rien à lire ici.',
     },
     pro: {
       title: 'Formules Pro',
@@ -216,6 +213,8 @@ export default {
       plans: 'Voir les formules',
     },
   },
+  // English placeholders until the owner's texts (en.ts, `landing`).
+  landing: en.landing,
   notFound: {
     title: 'Page introuvable',
     description: 'Il n’y a aucune page à cette adresse.',

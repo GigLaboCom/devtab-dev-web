@@ -5,7 +5,7 @@
  * owner approves them.
  */
 import { wordmark } from '../wordmark.ts';
-import type { Messages } from './en.ts';
+import en, { type Messages } from './en.ts';
 
 export default {
   language: { name: 'Português (Brasil)' },
@@ -21,9 +21,6 @@ export default {
     home: {
       title: wordmark,
       description: 'Uma extensão do Chrome para comparar e revisar código.',
-      heading: wordmark,
-      lede: 'Uma extensão do Chrome para comparar e revisar código.',
-      placeholder: 'Este site é provisório. Ainda não há nada para ler aqui.',
     },
     pro: {
       title: 'Planos Pro',
@@ -205,6 +202,8 @@ export default {
       plans: 'Ver os planos',
     },
   },
+  // English placeholders until the owner's texts (en.ts, `landing`).
+  landing: en.landing,
   notFound: {
     title: 'Página não encontrada',
     description: 'Não há página neste endereço.',

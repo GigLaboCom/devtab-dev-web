@@ -4,7 +4,8 @@ The product site of **DevTab.Dev**, a Chrome extension for comparing and
 reviewing code. `devtab-dev` is the project's code name; the site shows the
 product's name as its wordmark.
 
-The site is empty on purpose: a home page, a 404, `robots.txt`, a sitemap and
+The site has little yet: a home page laid out in sections with placeholder
+copy and pictures (see [Styling](#styling)), a 404, `robots.txt`, a sitemap and
 a language switch, in six languages (see [Localisation](#localisation)). It is an Astro site whose pages are
 prerendered into static files, with no client-side JavaScript, no analytics,
 no third-party scripts and nothing loaded from another host. Astro's Node
@@ -113,7 +114,11 @@ src/components/           the header, the language and theme switches; auth/: th
 src/pages/[...locale]/    the localised pages; pro/ and the sign-in pages are rendered by the server
 src/pages/auth/           the sign-in endpoints: sign-in (mail), password, google, callback, signout
 src/pages/                404, robots.txt, sitemap.xml
-src/styles/tokens.css     the design tokens (placeholders)
+src/styles/tokens.css     the design tokens (working values)
+src/styles/global.css     Tailwind, the token utilities and the style's shared pieces
+src/brand/                the brand art (mark.svg), the icon drawings (tile.ts) and the list of icons (icons.ts)
+script/icons.ts           writes the icon set and the share card into public/ from src/brand/
+script/placeholders.ts    draws the home page's placeholder pictures into public/images/placeholders/
 tests/                    node:test, from the sources and from the build (dist/client/)
 ```
 
@@ -506,10 +511,47 @@ style with Tailwind classes. `pnpm test` checks every page's policy.
 
 Tailwind CSS v4 through its Vite plugin (`src/styles/global.css`). Colours,
 radius and type faces come from one file, `src/styles/tokens.css`, under
-shadcn/ui's names, with neutral placeholder values. The extension's style
-package is meant to replace that file later; components name tokens through
-utilities (`bg-background`, `text-muted-foreground`) and never a colour
-value. Type is the platform's own: no web fonts.
+shadcn/ui's names; components name tokens through utilities
+(`bg-background`, `text-muted-foreground`) and never a colour value.
+
+The look is a "Tech Forward" style, dark first: a deep navy ground, the
+brand's blue → violet → green gradient for emphasis and the main action,
+Inter for text and JetBrains Mono for the technical voice (labels, code),
+with a light variant of the same palette. Its working values wait for the
+owner's brand. The faces are self-hosted from `@fontsource-variable`
+(imported by `BaseLayout.astro`, so Vite bundles the files): nothing loads
+from another host. The style's shared pieces (buttons, the section's label
+and title, windows, cards, icon chips, the backgrounds, the entrance) are
+classes in `global.css`'s components layer. Motion is CSS only: the hero
+fades in, and sections rise into view by a scroll-driven animation where the
+browser has one; `prefers-reduced-motion` turns it all off.
+
+The home page's copy is placeholder English (`landing` in `en.ts`, which
+the other catalogues take as it is until the owner's texts exist), and its
+pictures are placeholders, `public/images/placeholders/*.svg`, drawn by
+`node script/placeholders.ts` at the size the screenshots should have.
+
+## Icons
+
+The favicons, the app icons (Android, iOS, Windows), the Safari pinned-tab
+mask, the web app manifest, `browserconfig.xml` and the share card
+(`og.png`, 1200 × 630) are drawn from one piece of brand art,
+`src/brand/mark.svg`. `src/brand/tile.ts` builds the drawings from it (the
+rounded tile, a compact one for 48 px and less, full-bleed and maskable
+squares, the wide Windows tile), `src/brand/icons.ts` says which file is
+rendered from which drawing at which size, and
+`src/components/HeadIcons.astro` writes the head's tags for them.
+
+```bash
+pnpm icons              # into public/
+pnpm icons --out <dir>  # somewhere else, to preview a change
+```
+
+The output is committed, so the build needs no sharp; run `pnpm icons` after
+changing the art or the list, and commit what it wrote. The share card's
+wordmark is set in the fonts of the machine that runs it.
+`tests/icons.test.ts` fails when a listed file is missing, has the wrong
+size or no longer matches the sources.
 
 ## Site address
 

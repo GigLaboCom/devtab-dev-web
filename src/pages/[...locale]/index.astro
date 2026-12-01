@@ -1,15 +1,284 @@
 ---
+/**
+ * The home page: the product in sections (hero, the tools, features, how it
+ * works, review, plans, the call to action), in the site's "Tech Forward"
+ * style. Every word is a placeholder (`landing` in the catalogues), and so is
+ * every picture (public/images/placeholders/, drawn by
+ * script/placeholders.ts) until the owner's texts and the product's
+ * screenshots arrive. No script: the entrance is CSS, the sections rise in
+ * by a scroll-driven animation where the browser has one.
+ */
+import { getRelativeLocaleUrl } from 'astro:i18n';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { localeStaticPaths, messages, type Locale } from '../../i18n';
+import { serverPages } from '../../lib/serverPages';
 
 export const getStaticPaths = localeStaticPaths;
 
 const { locale } = Astro.props as { locale: Locale };
-const t = messages(locale).pages.home;
+const t = messages(locale).landing;
+const pro = getRelativeLocaleUrl(locale, serverPages.pro.path);
+// The store's address once the extension is published; the call to action until then.
+const getExtension = '#get';
+
+const placeholder = (name: string) => `/images/placeholders/${name}.svg`;
+const chips = ['', 'chip-violet', 'chip-green', ''];
+const featureIcons = [
+  // Offline: a cloud crossed out.
+  '<path d="M7 18h10.5a4.5 4.5 0 0 0 .9-8.9A6 6 0 0 0 7.2 8.3 5 5 0 0 0 7 18z"/><path d="M4 4l16 16"/>',
+  // Review: two panes, a line removed and a line added.
+  '<rect x="3" y="4" width="7.5" height="16" rx="1.5"/><rect x="13.5" y="4" width="7.5" height="16" rx="1.5"/><path d="M5.5 10h2.5M16 10h2.5M17.25 8.75v2.5"/>',
+  // Fast: a bolt.
+  '<path d="M13 3L5 13.5h6L10 21l8-10.5h-6z"/>',
+  // Private: a lock.
+  '<rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/>',
+];
+const check =
+  '<svg viewBox="0 0 14 14" width="14" height="14" fill="none" aria-hidden="true" class="mt-1 shrink-0 text-success"><path d="M2.5 7l3 3 6-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const arrow =
+  '<svg viewBox="0 0 16 16" width="16" height="16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 ---
 
-<BaseLayout locale={locale} page="home">
-  <h1 class="text-4xl font-semibold tracking-tight">{t.heading}</h1>
-  <p class="mt-4 text-lg">{t.lede}</p>
-  <p class="mt-2 text-muted-foreground">{t.placeholder}</p>
+<BaseLayout locale={locale} page="home" landing>
+  <!-- Hero -->
+  <section class="relative overflow-hidden">
+    <div class="mesh pointer-events-none absolute inset-0" aria-hidden="true"></div>
+    <div class="grid-bg pointer-events-none absolute inset-0" aria-hidden="true"></div>
+    <div class="glow-low pointer-events-none absolute inset-0" aria-hidden="true"></div>
+    <div class="relative mx-auto flex max-w-6xl flex-col items-center px-4 pt-20 pb-20 text-center sm:px-6 sm:pt-28">
+      <p class="fade-up inline-flex items-center gap-2 rounded-full border border-brand-blue/30 bg-brand-blue/8 px-4 py-1.5 font-mono text-xs text-accent">
+        <span class="live-dot"></span>
+        <span>{t.hero.badge}</span>
+        <span class="text-muted-foreground/60" aria-hidden="true">
+          ·
+        </span>
+        <span class="text-muted-foreground">{t.hero.badgeNote}</span>
+      </p>
+      <h1 class="mt-9 flex flex-col text-[clamp(2.75rem,8vw,6rem)] leading-[1.02] font-extrabold tracking-[-0.025em] text-balance">
+        <span class="fade-up delay-1">{t.hero.title1}</span>
+        <span class="fade-up delay-2 grad-text pb-[0.06em]">{t.hero.title2}</span>
+        <span class="fade-up delay-3">{t.hero.title3}</span>
+      </h1>
+      <p class="fade-up delay-4 mt-7 max-w-2xl text-[clamp(1rem,2vw,1.1875rem)] leading-relaxed text-muted-foreground">
+        {t.hero.sub}
+      </p>
+      <div class="fade-up delay-5 mt-9 flex flex-wrap items-center justify-center gap-3">
+        <a href={getExtension} class="btn btn-lg btn-primary">
+          {t.hero.ctaPrimary}
+          <Fragment set:html={arrow} />
+        </a>
+        <a href="#features" class="btn btn-lg btn-ghost">
+          {t.hero.ctaSecondary}
+        </a>
+      </div>
+      <dl class="fade-up delay-5 mt-12 flex flex-wrap items-center justify-center gap-x-10 gap-y-6">
+        {t.hero.stats.map((stat, i) => (
+          <div class={`flex flex-col items-center gap-1 ${i > 0 ? 'sm:border-l sm:border-border sm:pl-10' : ''}`}>
+            <dt class="order-2 font-mono text-xs tracking-wider text-muted-foreground uppercase">{stat.label}</dt>
+            <dd class="order-1 text-3xl font-extrabold tracking-tight tabular-nums">{stat.value}</dd>
+          </div>
+        ))}
+      </dl>
+      <div class="fade-up delay-5 relative mt-16 w-full max-w-5xl">
+        <img
+          src={placeholder('hero-newtab')}
+          width="1200"
+          height="750"
+          alt={t.hero.imageAlt}
+          class="relative w-full rounded-2xl border border-border-strong shadow-(--shadow-card)"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- The tools -->
+  <section class="border-y border-border bg-background-2">
+    <div class="mx-auto flex max-w-6xl flex-col items-center gap-5 px-4 py-10 sm:px-6">
+      <p class="eyebrow text-muted-foreground">{t.tools.label}</p>
+      <ul class="flex flex-wrap justify-center gap-2.5">
+        {t.tools.items.map(name => (
+          <li class="rounded-full border border-border bg-card px-4 py-1.5 font-mono text-[0.8125rem] text-muted-foreground transition-colors hover:border-border-strong hover:text-foreground">
+            {name}
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section id="features" class="px-4 py-24 sm:px-6 sm:py-32">
+    <div class="mx-auto max-w-6xl">
+      <p class="eyebrow">{t.features.eyebrow}</p>
+      <h2 class="section-title mt-4">
+        {t.features.title1}
+        <br />
+        <em>{t.features.title2}</em>
+      </h2>
+      <p class="section-body mt-5">{t.features.body}</p>
+      <div class="mt-14 grid gap-4 md:grid-cols-2">
+        {t.features.items.map((item, i) => (
+          <article class="card reveal p-7 sm:p-9">
+            <div class="flex items-center gap-3">
+              <span class={`chip ${chips[i] ?? ''}`}>
+                <svg
+                  viewBox="0 0 24 24"
+                  width="22"
+                  height="22"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                  set:html={featureIcons[i] ?? ''}
+                />
+              </span>
+              <span class="font-mono text-[0.625rem] tracking-[0.18em] text-muted-foreground uppercase">
+                {item.label}
+              </span>
+            </div>
+            <h3 class="mt-5 text-xl font-bold tracking-tight">{item.title}</h3>
+            <p class="mt-3 text-sm leading-relaxed text-muted-foreground">{item.body}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section id="how" class="border-y border-border bg-card px-4 py-24 sm:px-6 sm:py-32">
+    <div class="mx-auto max-w-6xl">
+      <p class="eyebrow">{t.how.eyebrow}</p>
+      <h2 class="section-title mt-4">
+        {t.how.title1} <em>{t.how.titleEm}</em> {t.how.title2}
+      </h2>
+      <p class="section-body mt-5">{t.how.body}</p>
+      <ol class="mt-14">
+        {t.how.steps.map((step, i) => (
+          <li class="reveal grid grid-cols-[3rem_1fr] gap-x-6 gap-y-6 border-t border-border py-10 last:border-b sm:grid-cols-[5rem_1fr] md:grid-cols-[5rem_1fr_1fr] md:gap-x-10">
+            <div class="flex flex-col items-center">
+              <span class="font-mono text-sm font-semibold tracking-widest text-accent">
+                {String(i + 1).padStart(2, '0')}
+              </span>
+              <span class="mt-4 w-px flex-1 bg-border" aria-hidden="true" />
+            </div>
+            <div>
+              <h3 class="text-[1.375rem] font-bold tracking-tight">{step.title}</h3>
+              <p class="mt-3 max-w-md leading-relaxed text-muted-foreground">{step.body}</p>
+            </div>
+            <img
+              src={placeholder(`step-${i + 1}`)}
+              width="800"
+              height="500"
+              alt={step.imageAlt}
+              loading="lazy"
+              class="col-start-2 w-full rounded-xl border border-border md:col-start-3"
+            />
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- Review -->
+  <section id="review" class="glow-right px-4 py-24 sm:px-6 sm:py-32">
+    <div class="mx-auto grid max-w-6xl items-center gap-14 lg:grid-cols-[5fr_6fr]">
+      <div>
+        <p class="eyebrow">{t.review.eyebrow}</p>
+        <h2 class="section-title mt-4 text-[clamp(2rem,4.5vw,3.25rem)]">
+          {t.review.title1}
+          <br />
+          <em>{t.review.title2}</em>
+        </h2>
+        <p class="section-body mt-5">{t.review.body}</p>
+        <ul class="mt-8 flex flex-col gap-3">
+          {t.review.points.map(point => (
+            <li class="flex gap-3 text-[0.9375rem]">
+              <Fragment set:html={check} />
+              <span>{point}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div class="reveal relative">
+        <img
+          src={placeholder('review-diff')}
+          width="1200"
+          height="750"
+          alt={t.review.imageAlt}
+          loading="lazy"
+          class="relative w-full rounded-2xl border border-border-strong shadow-(--shadow-card)"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- Plans -->
+  <section id="plans" class="border-y border-border bg-card px-4 py-24 sm:px-6 sm:py-32">
+    <div class="mx-auto max-w-6xl">
+      <p class="eyebrow">{t.plans.eyebrow}</p>
+      <h2 class="section-title mt-4">
+        {t.plans.title1}
+        <br />
+        <em>{t.plans.title2}</em>
+      </h2>
+      <p class="section-body mt-5">{t.plans.body}</p>
+      <div class="mt-14 grid max-w-4xl gap-6 md:grid-cols-2">
+        <article class="card reveal flex flex-col bg-background p-8">
+          <p class="font-mono text-[0.625rem] tracking-[0.2em] text-muted-foreground uppercase">{t.plans.freeName}</p>
+          <p class="mt-3 text-lg font-semibold">{t.plans.freeNote}</p>
+          <ul class="mt-6 flex flex-1 flex-col gap-3 text-sm text-muted-foreground">
+            {t.plans.freeFeatures.map(feature => (
+              <li class="flex gap-2.5">
+                <Fragment set:html={check} />
+                <span>{feature}</span>
+              </li>
+            ))}
+          </ul>
+          <a href={getExtension} class="btn btn-sm btn-ghost mt-8 self-start">
+            {t.hero.ctaPrimary}
+          </a>
+        </article>
+        <article class="card reveal relative flex flex-col border-brand-blue/40 bg-linear-160 from-brand-blue/6 to-brand-violet/6 p-8 shadow-[0_0_48px_rgb(59_130_246/0.1)]">
+          <p class="absolute -top-3 left-8 rounded-full bg-(image:--grad-blue) px-4 py-1 text-[0.6875rem] font-bold tracking-wider text-white uppercase">
+            {t.plans.proBadge}
+          </p>
+          <p class="font-mono text-[0.625rem] tracking-[0.2em] text-muted-foreground uppercase">{t.plans.proName}</p>
+          <p class="mt-3 text-lg font-semibold">{t.plans.proNote}</p>
+          <ul class="mt-6 flex flex-1 flex-col gap-3 text-sm text-muted-foreground">
+            {t.plans.proFeatures.map(feature => (
+              <li class="flex gap-2.5">
+                <Fragment set:html={check} />
+                <span>{feature}</span>
+              </li>
+            ))}
+          </ul>
+          <a href={pro} class="btn btn-sm btn-primary mt-8 self-start">
+            {t.plans.cta}
+            <Fragment set:html={arrow} />
+          </a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- The call to action -->
+  <section id="get" class="relative overflow-hidden px-4 py-28 text-center sm:px-6 sm:py-36">
+    <div
+      class="glow pointer-events-none absolute top-1/2 left-1/2 h-[500px] w-[700px] max-w-full -translate-x-1/2 -translate-y-1/2"
+      aria-hidden="true"></div>
+    <div class="grid-bg pointer-events-none absolute inset-0" aria-hidden="true"></div>
+    <div class="relative mx-auto max-w-3xl">
+      <p class="eyebrow">{t.cta.eyebrow}</p>
+      <h2 class="mt-6 text-[clamp(2.5rem,7vw,5rem)] leading-[1.05] font-extrabold tracking-[-0.025em] text-balance">
+        {t.cta.title1} <em class="grad-text not-italic">{t.cta.titleEm}</em> {t.cta.title2}
+      </h2>
+      <p class="mx-auto mt-5 max-w-lg text-lg leading-relaxed text-muted-foreground">{t.cta.body}</p>
+      <a href={getExtension} class="btn btn-lg btn-primary mt-10">
+        {t.cta.button}
+        <Fragment set:html={arrow} />
+      </a>
+      <p class="mt-5 font-mono text-xs text-muted-foreground">{t.cta.note}</p>
+    </div>
+  </section>
 </BaseLayout>

@@ -4,7 +4,7 @@
  * awaiting the owner"): translated again once the owner approves them.
  */
 import { wordmark } from '../wordmark.ts';
-import type { Messages } from './en.ts';
+import en, { type Messages } from './en.ts';
 
 export default {
   language: { name: 'Deutsch' },
@@ -20,9 +20,6 @@ export default {
     home: {
       title: wordmark,
       description: 'Eine Chrome-Erweiterung zum Vergleichen und Prüfen von Code.',
-      heading: wordmark,
-      lede: 'Eine Chrome-Erweiterung zum Vergleichen und Prüfen von Code.',
-      placeholder: 'Diese Website ist ein Platzhalter. Hier gibt es noch nichts zu lesen.',
     },
     pro: {
       title: 'Pro-Tarife',
@@ -216,6 +213,8 @@ export default {
       plans: 'Tarife ansehen',
     },
   },
+  // English placeholders until the owner's texts (en.ts, `landing`).
+  landing: en.landing,
   notFound: {
     title: 'Seite nicht gefunden',
     description: 'Unter dieser Adresse gibt es keine Seite.',
