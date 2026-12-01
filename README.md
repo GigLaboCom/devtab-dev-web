@@ -5,8 +5,9 @@ reviewing code. `devtab-dev` is the project's code name; the site shows the
 product's name as its wordmark.
 
 The site has little yet: a home page laid out in sections with placeholder
-copy and pictures (see [Styling](#styling)), a 404, `robots.txt`, a sitemap and
-a language switch, in six languages (see [Localisation](#localisation)). It is an Astro site whose pages are
+copy and pictures (see [Styling](#styling)), a 404, `robots.txt`, a sitemap,
+structured data, `/llms.txt` and Markdown twins of the pages for agents (see
+[Search engines and agents](#search-engines-and-agents)) and a language switch, in six languages (see [Localisation](#localisation)). It is an Astro site whose pages are
 prerendered into static files, with almost no client-side JavaScript and
 nothing loaded from another host, except Google Analytics in a build given
 its id (see [Analytics and cookies](#analytics-and-cookies)). Astro's Node
@@ -72,7 +73,16 @@ does). It proves that:
 - the language switch links the same page in every locale and marks the
   current one;
 - every built page is listed in `src/lib/pages.ts`, and the sitemap lists
-  exactly the localised URLs, each with its alternates;
+  exactly the indexed localised URLs, each with its date and its
+  alternates, and /llms.txt; every page's date is a real day, not ahead;
+- every indexed page in every locale has a title and a description within
+  the limits, unique in its locale, and its share tags say the same; every
+  page's structured data names what its catalogue and its date say, and
+  claims no price or rating (`tests/seo.test.ts`);
+- /llms.txt lists every indexed page in every locale and no other, and
+  every address in it is a page of the build (`tests/llms.test.ts`); every
+  indexed page has a Markdown twin at both addresses, plain Markdown with
+  absolute links, linked from its head (`tests/twins.test.ts`);
 - internal links and references reach a file of the build;
 - the built pages load nothing from another host;
 - every page carries the content security policy, and nothing on a page
@@ -101,8 +111,12 @@ src/i18n/messages/*.ts    one string catalogue per locale (en.ts is the source)
 src/i18n/wordmark.ts      the wordmark every locale shows
 src/i18n/validate.ts      the catalogue check (the build and the tests)
 src/i18n/index.ts         messages(locale), the routes of a localised page
-src/lib/pages.ts          every localised page, by id and path
-src/lib/serverPages.ts    every localised page the server renders, by id: path, whether indexed
+src/lib/pages.ts          every localised page, by id: path, the day its content last changed
+src/lib/serverPages.ts    every localised page the server renders, by id: path, whether indexed, its day
+src/lib/seo.ts            the indexed pages, the limits of titles and descriptions, the <title>
+src/lib/ldjson.ts         a page's structured data (JSON-LD @graph)
+src/lib/llms.ts           /llms.txt, the map of the site for agents
+src/lib/twins.ts          the Markdown twins of the indexed pages, and each page's body
 src/lib/site.ts           the site's address
 src/lib/analytics.ts      the GA4 id of the build, gtag's first script, the consent script, Google's hosts
 src/components/consent/   the cookie banner and the consent's choices (with analytics only)
@@ -112,15 +126,16 @@ src/lib/auth/             sign-in's settings and methods, the Supabase server cl
 src/middleware.ts         reads the session on the pages that need it
 src/env.d.ts              what the middleware gives a page (`locals.auth`)
 src/lib/api/schema.gen.ts the internal API's types, written by script/gen
-src/layouts/              <html lang>, title, canonical URL, alternates
+src/layouts/              <html lang>, title, canonical URL, alternates, share tags, structured data
 src/components/           the header, the language and theme switches; auth/: the sign-in pages' card, Google link
 src/pages/[...locale]/    the localised pages; pro/ and the sign-in pages are rendered by the server
 src/pages/auth/           the sign-in endpoints: sign-in (mail), password, google, callback, signout
-src/pages/                404, robots.txt, sitemap.xml
+src/pages/                404, robots.txt, sitemap.xml, llms.txt, [...twin].md (the Markdown twins)
 src/styles/tokens.css     the design tokens (working values)
 src/styles/global.css     Tailwind, the token utilities and the style's shared pieces
-src/brand/                the brand art (mark.svg), the icon drawings (tile.ts) and the list of icons (icons.ts)
-script/icons.ts           writes the icon set and the share card into public/ from src/brand/
+src/brand/                the brand art (mark.svg), the icon drawings (tile.ts), the list of icons and share cards (icons.ts)
+script/icons.ts           writes the icon set and the share cards into public/ from src/brand/
+.claude/skills/           the project's skills: structured data, llms.txt, twins, share cards, the page checklist
 script/placeholders.ts    draws the home page's placeholder pictures into public/images/placeholders/
 tests/                    node:test, from the sources and from the build (dist/client/)
 ```
@@ -242,7 +257,8 @@ text written into a template.
 
 ### Add a page
 
-Three steps; an `about` page as the example:
+Four steps; an `about` page as the example (the whole list, with what to
+check: `.claude/skills/seo-page-checklist/SKILL.md`):
 
 1. `src/pages/[...locale]/about.astro`, like `index.astro`:
    `export const getStaticPaths = localeStaticPaths;` and
@@ -250,7 +266,12 @@ Three steps; an `about` page as the example:
 2. `about: { path: 'about/', modified: '<today>' }` in `src/lib/pages.ts`;
    `modified` is the day the page's content last changed, which the sitemap's
    `<lastmod>` gives (move it when the page's text changes).
-3. `pages.about` (at least `title` and `description`) in every catalogue.
+3. `pages.about` (at least `title` and `description`) in every catalogue,
+   within the limits of [Search engines and agents](#search-engines-and-agents).
+4. Its Markdown twin's body, `about` in `bodies` of `src/lib/twins.ts`.
+
+The sitemap, the structured data, /llms.txt and the twin's address follow
+from the list.
 
 ## The server
 
@@ -542,8 +563,8 @@ pictures are placeholders, `public/images/placeholders/*.svg`, drawn by
 ## Icons
 
 The favicons, the app icons (Android, iOS, Windows), the Safari pinned-tab
-mask, the web app manifest, `browserconfig.xml` and the share card
-(`og.png`, 1200 × 630) are drawn from one piece of brand art,
+mask, the web app manifest, `browserconfig.xml`, the share card
+(`og.png`, 1200 × 630) and the pages' own cards (`pageCards`, in `public/og/`) are drawn from one piece of brand art,
 `src/brand/mark.svg`. `src/brand/tile.ts` builds the drawings from it (the
 rounded tile, a compact one for 48 px and less, full-bleed and maskable
 squares, the wide Windows tile), `src/brand/icons.ts` says which file is
@@ -600,10 +621,72 @@ consent script is valid; the build's tests (`site.test.ts`,
 `server.test.ts`) allow Google's hosts and the analytics scripts only when
 `PUBLIC_GA_ID` is set.
 
+## Search engines and agents
+
+What search engines and AI agents read is built from the same data as the
+pages, so it cannot drift from them: the page lists (`src/lib/pages.ts`,
+`src/lib/serverPages.ts`) and the catalogues. `src/lib/seo.ts` lists the
+indexed pages once: the prerendered ones and the server's with
+`index: true`; the others carry `noindex` and appear in none of this.
+
+- **Dates.** Every page has one `modified` day in its list. The sitemap's
+  `<lastmod>` and the structured data's `dateModified` both read it. It
+  moves when the page's visible text does (its markup or any catalogue
+  string of it), never with the build: a date that changes on every
+  deploy makes search engines ignore every date of the site.
+- **Titles and descriptions.** The `<title>` is the page's title and
+  ` · DevTab.Dev` (the name alone on the home page), at most 60 characters
+  and about 580 pixels of Google's Arial; the description 120 to 160
+  characters; both unique in their locale, and `og:title` and
+  `og:description` the same (`TITLE_MAX_CHARS`, `TITLE_MAX_PIXELS`,
+  `DESCRIPTION_MIN_CHARS`, `DESCRIPTION_MAX_CHARS`). Today's descriptions
+  are shorter and await the owner's texts: those pages are listed in
+  `shortDescriptionsAwaitingOwner`, not padded.
+- **Structured data** (`src/lib/ldjson.ts`): one JSON-LD `@graph` on every
+  page but the 404, in its language: the `WebPage` (the catalogue's title
+  and description, the page's date, its share card), the `WebSite` and the
+  `Organization` that publishes it (the 512-pixel icon as its logo), the
+  breadcrumb down the path, and on the home page the extension as a
+  `SoftwareApplication` (`BrowserApplication`, Chrome). No price, offer,
+  rating or review: the prices come from the API and the home page's copy
+  is a placeholder. A `<script type="application/ld+json">` is data, not a
+  script: the content security policy does not apply to it.
+- **Sitemap and robots.** `/sitemap.xml` lists every indexed page in every
+  locale with its `<lastmod>` and its alternates (every locale and
+  `x-default`), then `/llms.txt`; never a `noindex` page, the 404 or a
+  twin. `/robots.txt` allows everything (a blocked page could never show
+  its `noindex`), names the sitemap, and /llms.txt in a comment.
+- **`/llms.txt`** (llmstxt.org, `src/lib/llms.ts`): the map of the site
+  for agents, in English. Its page lists are generated (every indexed page
+  in every locale, by its catalogue's title and description, its date and
+  its twin); its framing (what the site is, the facts it states, what is
+  not listed) is curated and dated by `framingModified`. Every page links
+  it (`<link rel="describedby">`).
+- **Markdown twins** (`src/lib/twins.ts`): every indexed page in every
+  locale as plain Markdown at `<page>/index.md` and `<page>.md`,
+  prerendered from the catalogues (front matter, one heading, the
+  description, the page's body, links to its page, its other languages
+  and /llms.txt; every link absolute). The home page's twin leaves out the
+  placeholder copy and lists the site's pages; the plans page's points at
+  the page, whose plans come from the API. Each indexed page links its
+  twin (`<link rel="alternate" type="text/markdown">`). The page addresses
+  do not answer `Accept: text/markdown`: the server sends a prerendered
+  page before any code of the site runs.
+- **Share cards.** Every page shows `og.png` unless `pageCards`
+  (`src/brand/icons.ts`) names its own: the same card with the page's
+  title under the wordmark, in `public/og/`, drawn by `pnpm icons` in one
+  or every language. None yet: no card is drawn from placeholder copy.
+
+The project's skills (`.claude/skills/`) say how to keep each of these:
+`generate-ldjson`, `llms-txt-update`, `md-page-twins`, `og-image`, and
+`seo-page-checklist` for a page added, changed or removed. On a deployed
+site, an SEO audit checks the same from outside.
+
 ## Site address
 
 `https://devtab.dev`, in `src/lib/site.ts`: canonical URLs, alternates,
-`robots.txt` and the sitemap use it. `SITE_URL=https://… pnpm build` builds
+`robots.txt`, the sitemap, the structured data, `/llms.txt` and the twins
+use it. `SITE_URL=https://… pnpm build` builds
 for another address; run the tests with the same `SITE_URL`.
 
 ## Backend (`api/`)
