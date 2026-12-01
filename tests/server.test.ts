@@ -369,7 +369,12 @@ test('every server page exists in every locale, with its language, canonical URL
       );
       const own = catalogues[locale].pages[id as keyof typeof serverPages];
       assert.deepEqual(
-        headProblems(html, documentTitle(own.title, catalogues[locale].site.name), own.description),
+        headProblems(
+          html,
+          documentTitle(own.title, catalogues[locale].site.name),
+          own.description,
+          expectedPage(locale, id, page.path, page.modified).image,
+        ),
         [],
         `${where}: title, description and share tags`,
       );

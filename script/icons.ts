@@ -9,12 +9,17 @@
  * What goes where is `src/brand/icons.ts`; the drawings (tile, compact,
  * square, maskable, wide, mono) are `src/brand/tile.ts`. The share card's
  * wordmark is set in the fonts of the machine that runs this, which is one
- * more reason the output is committed rather than generated in CI.
+ * more reason the output is committed rather than generated in CI. A page
+ * with a card of its own (`pageCards` in `src/brand/icons.ts`) gets the same
+ * card with its title from its catalogue under the wordmark, in
+ * `public/og/`: one, in English, or one per locale.
  */
 import { mkdir, writeFile } from 'node:fs/promises';
 import { dirname, join, relative, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
 import sharp from 'sharp';
+import { defaultLocale, locales } from '../src/i18n/config.ts';
+import type { Messages } from '../src/i18n/messages/en.ts';
 import { wordmark } from '../src/i18n/wordmark.ts';
 import {
   aliases,
@@ -24,7 +29,9 @@ import {
   ICO_SIZES,
   MANIFEST,
   OG_IMAGE,
+  pageCards,
   rasterIcons,
+  shareCard,
   vectorIcons,
   webManifest,
 } from '../src/brand/icons.ts';
@@ -70,17 +77,33 @@ function encodeIco(pngs: { size: number; data: Buffer }[]): Buffer {
   return Buffer.concat([header, ...entries, ...pngs.map(png => png.data)]);
 }
 
+/** A line of text alone, white, trimmed to its ink, so that it centres on what the fonts drew. */
+const inkText = (text: string, fontSize: number, weight: number, opacity = 1) => {
+  const { width, height } = OG_IMAGE;
+  const escaped = text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  return sharp(
+    Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${width * 2}" height="${height}">
+  <text x="0" y="${height / 2}" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif"
+        font-size="${fontSize}" font-weight="${weight}" letter-spacing="-2" fill="#FFFFFF" fill-opacity="${opacity}">${escaped}</text>
+</svg>`),
+  )
+    .trim()
+    .png()
+    .toBuffer({ resolveWithObject: true });
+};
+
 /**
  * The share card: the theme colour with a soft blue and violet glow, the tile
  * on the left and the wordmark beside it, the two centred together. Its
  * colours are fixed like the icons': the card is baked once and cannot follow
- * the reader's theme.
+ * the reader's theme. A page's own card (`headline`, its title) draws the
+ * pair smaller and higher, and the title centred under it.
  */
-async function renderOg(): Promise<Buffer> {
+async function renderOg(headline?: string): Promise<Buffer> {
   const { width, height } = OG_IMAGE;
-  const tileSize = 232;
-  const gap = 64;
-  const fontSize = 124;
+  const tileSize = headline ? 168 : 232;
+  const gap = headline ? 48 : 64;
+  const fontSize = headline ? 92 : 124;
 
   const glow = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}">
   <defs>
@@ -98,33 +121,28 @@ async function renderOg(): Promise<Buffer> {
   <rect width="${width}" height="${height}" fill="url(#blue)"/>
 </svg>`;
 
-  // The wordmark alone, trimmed to its ink, so that the pair centres on what the fonts drew.
-  const text = await sharp(
-    Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}">
-  <text x="0" y="${height / 2}" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif"
-        font-size="${fontSize}" font-weight="700" letter-spacing="-2" fill="#FFFFFF">${wordmark}</text>
-</svg>`),
-  )
-    .trim()
-    .png()
-    .toBuffer({ resolveWithObject: true });
-
+  const text = await inkText(wordmark, fontSize, 700);
   const total = tileSize + gap + text.info.width;
   if (total > width - 96) throw new Error(`og.png: the tile and the wordmark take ${total}px of ${width}`);
   const left = Math.round((width - total) / 2);
   const tile = await renderPng('tile', tileSize);
+  const middle = headline ? Math.round(height * 0.36) : Math.round(height / 2);
+  const layers = [
+    { input: tile, left, top: Math.round(middle - tileSize / 2) },
+    { input: text.data, left: left + tileSize + gap, top: Math.round(middle - text.info.height / 2) },
+  ];
+  if (headline) {
+    const line = await inkText(headline, 72, 600, 0.86);
+    if (line.info.width > width - 96)
+      throw new Error(`a card's title takes ${line.info.width}px of ${width}: ${headline}`);
+    layers.push({
+      input: line.data,
+      left: Math.round((width - line.info.width) / 2),
+      top: Math.round(height * 0.72 - line.info.height / 2),
+    });
+  }
 
-  return sharp(Buffer.from(glow))
-    .composite([
-      { input: tile, left, top: Math.round((height - tileSize) / 2) },
-      {
-        input: text.data,
-        left: left + tileSize + gap,
-        top: Math.round((height - text.info.height) / 2),
-      },
-    ])
-    .png({ compressionLevel: 9 })
-    .toBuffer();
+  return sharp(Buffer.from(glow)).composite(layers).png({ compressionLevel: 9 }).toBuffer();
 }
 
 const written = new Map<string, Buffer | string>();
@@ -145,6 +163,21 @@ written.set(FAVICON_ICO, encodeIco(icoImages));
 written.set(MANIFEST, webManifest());
 written.set(BROWSERCONFIG, browserconfigXml());
 written.set(OG_IMAGE.file, await renderOg());
+
+// The pages' own cards, each with its title from its catalogue.
+const catalogues = Object.fromEntries(
+  await Promise.all(
+    locales.map(async locale => [
+      locale,
+      ((await import(`../src/i18n/messages/${locale}.ts`)) as { default: Messages }).default,
+    ]),
+  ),
+) as Record<(typeof locales)[number], Messages>;
+for (const [page, card] of Object.entries(pageCards) as [keyof Messages['pages'], { localised: boolean }][]) {
+  for (const locale of card.localised ? locales : [defaultLocale]) {
+    written.set(shareCard(page, locale).file, await renderOg(catalogues[locale].pages[page].title));
+  }
+}
 
 for (const [file, data] of written) {
   const path = join(outDir, file);

@@ -91,7 +91,7 @@ test('every static page shows its title and description, and its share tags say 
       const { title, description } = t.pages[id as keyof typeof pages];
       const html = readFileSync(join(dist, pathOf(locale, path), 'index.html'), 'utf8');
       assert.deepEqual(
-        headProblems(html, documentTitle(title, t.site.name), description),
+        headProblems(html, documentTitle(title, t.site.name), description, expectedPage(locale, id, path, '').image),
         [],
         `${pathOf(locale, path)}: head`,
       );
@@ -141,6 +141,7 @@ test('the structured data check catches a price, a wrong name, a stale date and 
     description: input.description,
     modified: input.modified,
     home: false,
+    image: input.image,
     breadcrumbs: input.breadcrumbs,
   };
   const page = (graph: object) => `<script type="application/ld+json">${ldJsonText(graph)}</script>`;

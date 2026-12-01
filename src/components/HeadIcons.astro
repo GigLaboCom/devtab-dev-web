@@ -2,8 +2,9 @@
 /**
  * The <head> tags for the icon set and the share card: every file is in
  * public/, written by `pnpm icons` from src/brand/ (what goes where:
- * src/brand/icons.ts). The share card's address is absolute, on the site's
- * own host, as Open Graph asks.
+ * src/brand/icons.ts). The share card is the page's (`shareCard`), the
+ * site's by default; its address is absolute, on the site's own host, as
+ * Open Graph asks.
  */
 import {
   BROWSERCONFIG,
@@ -12,11 +13,18 @@ import {
   MASK_ICON_COLOR,
   OG_IMAGE,
   SAFARI_PINNED_TAB,
+  type ShareCard,
   THEME_COLOR,
 } from '../brand/icons.ts';
 import { siteUrl } from '../lib/site.ts';
 
-const ogImage = new URL(`/${OG_IMAGE.file}`, Astro.site ?? siteUrl).href;
+interface Props {
+  /** The page's share card; the site's when none. */
+  card?: ShareCard;
+}
+
+const { card = OG_IMAGE } = Astro.props;
+const ogImage = new URL(`/${card.file}`, Astro.site ?? siteUrl).href;
 ---
 
 {iconLinks.map(link => (
@@ -29,6 +37,6 @@ const ogImage = new URL(`/${OG_IMAGE.file}`, Astro.site ?? siteUrl).href;
 <meta name="theme-color" content={THEME_COLOR} />
 <meta property="og:image" content={ogImage} />
 <meta property="og:image:type" content="image/png" />
-<meta property="og:image:width" content={String(OG_IMAGE.width)} />
-<meta property="og:image:height" content={String(OG_IMAGE.height)} />
+<meta property="og:image:width" content={String(card.width)} />
+<meta property="og:image:height" content={String(card.height)} />
 <meta name="twitter:card" content="summary_large_image" />

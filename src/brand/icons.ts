@@ -9,7 +9,10 @@
  * Relative imports with their extension only: the generator runs this file
  * with Node's type stripping, and the head component imports it too.
  */
+import type { Locale } from '../i18n/config.ts';
 import { wordmark } from '../i18n/wordmark.ts';
+import type { PageId } from '../lib/pages.ts';
+import type { ServerPageId } from '../lib/serverPages.ts';
 import { BRAND_BACKGROUND, GRADIENT_TO, type IconSource } from './tile.ts';
 
 export interface RasterIcon {
@@ -62,8 +65,33 @@ export const FAVICON_ICO = 'favicon.ico';
 export const MANIFEST = 'site.webmanifest';
 export const BROWSERCONFIG = 'browserconfig.xml';
 export const SAFARI_PINNED_TAB = 'safari-pinned-tab.svg';
-/** The share card (Open Graph, X): one image for every locale, its only text the wordmark. */
+/** The site's share card (Open Graph, X): one image for every locale, its only text the wordmark. */
 export const OG_IMAGE = { file: 'og.png', width: 1200, height: 630 } as const;
+
+export interface ShareCard {
+  readonly file: string;
+  readonly width: number;
+  readonly height: number;
+}
+
+/**
+ * The pages that have a share card of their own, by id: the site's card
+ * with the page's title from its catalogue under the wordmark, drawn by
+ * `pnpm icons` into `public/og/<name>.png`, or with `localised` one per
+ * locale, `public/og/<name>.<locale>.png`, each in its own language. Every
+ * other page shows `OG_IMAGE`. None yet: the pages' texts await the owner,
+ * and a card is not drawn from placeholder copy.
+ */
+export const pageCards: Partial<Record<PageId | ServerPageId, { readonly name: string; readonly localised: boolean }>> =
+  {};
+
+/** The share card a page shows in a locale: its own (`pageCards`), or the site's. */
+export function shareCard(page: PageId | ServerPageId | undefined, locale: Locale): ShareCard {
+  const own = page === undefined ? undefined : pageCards[page];
+  if (!own) return OG_IMAGE;
+  const file = own.localised ? `og/${own.name}.${locale}.png` : `og/${own.name}.png`;
+  return { file, width: OG_IMAGE.width, height: OG_IMAGE.height };
+}
 
 /** The publisher's logo in the structured data (`src/lib/ldjson.ts`): the tile at 512 px, one of `rasterIcons`. */
 export const LOGO = { file: 'favicon-512x512.png', width: 512, height: 512 } as const;

@@ -19,12 +19,15 @@ import {
   iconLinks,
   MANIFEST,
   OG_IMAGE,
+  pageCards,
   rasterIcons,
   SAFARI_PINNED_TAB,
+  shareCard,
   vectorIcons,
   webManifest,
 } from '../src/brand/icons.ts';
 import { iconSvg, loadMark, parseMark } from '../src/brand/tile.ts';
+import { defaultLocale, locales } from '../src/i18n/config.ts';
 import { literalText } from './astro-text.ts';
 
 const publicFile = (path: string) => new URL(`../public/${path.replace(/^\//, '')}`, import.meta.url);
@@ -42,6 +45,17 @@ test('every raster icon is in public/ at its size', () => {
     assert.ok(existsSync(publicFile(icon.file)), `public/${icon.file} is missing`);
     assert.deepEqual(pngSize(readFileSync(publicFile(icon.file))), [icon.width, icon.height], icon.file);
   }
+});
+
+test("every page's own share card is in public/ at the card's size, in every locale it has", () => {
+  for (const [page, card] of Object.entries(pageCards) as [keyof typeof pageCards, { localised: boolean }][]) {
+    for (const locale of card.localised ? locales : [defaultLocale]) {
+      const { file, width, height } = shareCard(page, locale);
+      assert.ok(existsSync(publicFile(file)), `public/${file} is missing`);
+      assert.deepEqual(pngSize(readFileSync(publicFile(file))), [width, height], file);
+    }
+  }
+  assert.deepEqual(shareCard(undefined, defaultLocale), OG_IMAGE, 'the 404 shows the site card');
 });
 
 test('an alias is a byte copy of its original', () => {

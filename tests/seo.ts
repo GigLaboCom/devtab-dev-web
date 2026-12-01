@@ -7,6 +7,7 @@
  */
 import { defaultLocale, locales, type Locale } from '../src/i18n/config.ts';
 import type en from '../src/i18n/messages/en.ts';
+import { shareCard } from '../src/brand/icons.ts';
 import { breadcrumbPaths } from '../src/lib/ldjson.ts';
 import { pageAt } from '../src/lib/seo.ts';
 import { siteUrl } from '../src/lib/site.ts';
@@ -71,6 +72,8 @@ export interface ExpectedPage {
   modified: string;
   /** The home page's extra node, the extension. */
   home: boolean;
+  /** The absolute URL of the page's share card, which og:image and the structured data name. */
+  image: string;
   /** Names and URLs of the breadcrumb, home first; none on the home page. */
   breadcrumbs: { name: string; url: string }[];
 }
@@ -86,6 +89,7 @@ export function expectedPage(locale: Locale, id: string, path: string, modified:
     description,
     modified,
     home: id === 'home',
+    image: new URL(`/${shareCard(id as keyof typeof t, locale).file}`, origin).href,
     breadcrumbs:
       path === ''
         ? []
@@ -131,6 +135,8 @@ export function ldJsonProblems(html: string, expected: ExpectedPage): string[] {
   ] as const) {
     if (page[field] !== value) problems.push(`WebPage ${field} is ${JSON.stringify(page[field])}, not ${value}`);
   }
+  const image = page.primaryImageOfPage as Node | undefined;
+  if (image?.url !== expected.image) problems.push(`the page's image is ${String(image?.url)}, not ${expected.image}`);
   if (!site.name || site.name !== organization.name) problems.push('WebSite and Organization differ in name');
   const logo = organization.logo as Node | undefined;
   if (!logo?.url) problems.push('the Organization has no logo');
@@ -225,14 +231,14 @@ export const titlePixels = (title: string) =>
   );
 
 /** What is wrong with a page's title, description and share tags, against its catalogue. */
-export function headProblems(html: string, title: string, description: string): string[] {
+export function headProblems(html: string, title: string, description: string, image: string): string[] {
   const head = headOf(html);
   const problems: string[] = [];
   if (head.title !== title) problems.push(`<title> is ${JSON.stringify(head.title)}, not ${JSON.stringify(title)}`);
   if (head.description !== description) problems.push(`the description is not the catalogue's`);
   if (head.ogTitle !== title) problems.push('og:title is not the <title>');
   if (head.ogDescription !== description) problems.push('og:description is not the description');
-  if (!head.ogImage || !/^https?:\/\//.test(head.ogImage)) problems.push('og:image is not an absolute URL');
+  if (head.ogImage !== image) problems.push(`og:image is ${String(head.ogImage)}, not the page's card ${image}`);
   if (head.twitterCard !== 'summary_large_image') problems.push('twitter:card is not summary_large_image');
   return problems;
 }
