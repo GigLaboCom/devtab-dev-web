@@ -10,6 +10,7 @@ import { locales, messages } from '../i18n';
 import { supportedLocales } from '../i18n/config';
 import { llmsTxt } from '../lib/llms';
 import { indexedPages } from '../lib/seo';
+import { twinUrl } from '../lib/twins';
 
 export const GET: APIRoute = ({ site }) =>
   new Response(
@@ -23,6 +24,7 @@ export const GET: APIRoute = ({ site }) =>
       pages: indexedPages,
       text: (locale, id) => messages(locale as (typeof locales)[number]).pages[id],
       url: (locale, path) => getAbsoluteLocaleUrl(locale, path),
+      twin: (locale, path) => twinUrl(getAbsoluteLocaleUrl(locale, path)),
     }),
     { headers: { 'Content-Type': 'text/plain; charset=utf-8' } },
   );

@@ -378,6 +378,13 @@ test('every server page exists in every locale, with its language, canonical URL
         [],
         `${where}: JSON-LD`,
       );
+      // An indexed page links its Markdown twin (src/lib/twins.ts); a noindex page has none.
+      const twins = links.filter(link => link.get('rel') === 'alternate' && link.get('type') === 'text/markdown');
+      assert.deepEqual(
+        twins.map(link => link.get('href')),
+        page.index ? [`${urlOf(locale, page.path)}index.md`] : [],
+        `${where}: Markdown twin`,
+      );
       const noindex = tags(html, 'meta').some(meta => meta.get('name') === 'robots');
       assert.equal(noindex, !page.index, `${where}: robots`);
       // The server sends the policy as a header; the static pages carry it in a meta tag.

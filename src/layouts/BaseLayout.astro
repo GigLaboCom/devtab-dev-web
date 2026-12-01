@@ -16,6 +16,7 @@ import { breadcrumbPaths, ldJsonText, pageGraph } from '../lib/ldjson';
 import { documentTitle, modifiedOf, pageAt } from '../lib/seo';
 import { LOGO, OG_IMAGE } from '../brand/icons';
 import { siteUrl } from '../lib/site';
+import { twinUrl } from '../lib/twins';
 import { themeScript } from '../lib/themeScript';
 import '../styles/global.css';
 
@@ -104,6 +105,10 @@ const ldJson =
         <link rel="alternate" hreflang="x-default" href={getAbsoluteLocaleUrl(defaultLocale, path)} />
         <meta property="og:url" content={getAbsoluteLocaleUrl(locale, path)} />
       </>
+    )}
+    <!-- An indexed page as plain Markdown, for agents (src/lib/twins.ts). -->
+    {!noindex && path !== undefined && (
+      <link rel="alternate" type="text/markdown" href={twinUrl(getAbsoluteLocaleUrl(locale, path))} />
     )}
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={t.site.name} />
