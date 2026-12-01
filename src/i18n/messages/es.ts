@@ -204,6 +204,97 @@ export default {
       signIn: 'Iniciar sesión',
       plans: 'Ver los planes',
     },
+    cookies: {
+      title: 'Política de cookies',
+      description: 'Qué cookies y datos almacenados usa este sitio y cómo elegir.',
+      heading: 'Política de cookies',
+      updated: 'Última actualización: diciembre de 2026',
+      intro:
+        'Esta página explica qué cookies y datos almacenados similares usa este sitio, para qué sirven y cómo puedes elegir qué permitir.',
+      whatTitle: '¿Qué son las cookies?',
+      whatText:
+        'Las cookies son pequeños archivos que un sitio web guarda en tu navegador. Este sitio también guarda algunos valores en el almacenamiento local de tu navegador, que para ti funciona igual, así que esta página también los cuenta.',
+      categoriesTitle: 'Las categorías',
+      categories: {
+        essential:
+          'Necesarias para que el sitio funcione: iniciar sesión, comprar y recordar las opciones que eliges aquí, como el tema y este consentimiento. No se pueden desactivar y solo se crean cuando usas lo que las necesita.',
+        analytics:
+          'Nos permiten contar las visitas y ver qué páginas se leen, para poder mejorar el sitio. Usamos Google Analytics 4. Hasta que las permitas, solo recibe pings sin cookies y sin identificador.',
+        marketing:
+          'Permitirían a socios mostrarte publicidad relevante. Este sitio no muestra ninguna y ahora no crea ninguna de estas cookies.',
+        personalization:
+          'Permitirían al sitio recordar más de tus preferencias. Este sitio ahora no crea ninguna de estas cookies.',
+      },
+      listTitle: 'Qué guardamos',
+      tableName: 'Nombre',
+      tablePurpose: 'Finalidad',
+      tableDuration: 'Duración',
+      tableCategory: 'Categoría',
+      items: {
+        consent: {
+          name: 'devtab-consent',
+          purpose: 'Tu elección en esta página o en el aviso (almacenamiento local)',
+          duration: 'Hasta que lo borres',
+          category: 'Necesarias',
+        },
+        theme: {
+          name: 'devtab-theme',
+          purpose: 'El tema que elegiste en la cabecera (almacenamiento local)',
+          duration: 'Hasta que lo borres',
+          category: 'Necesarias',
+        },
+        session: {
+          name: 'sb-…-auth-token',
+          purpose: 'Mantiene tu sesión iniciada en tu cuenta',
+          duration: 'Hasta que cierres sesión',
+          category: 'Necesarias',
+        },
+        signIn: {
+          name: 'devtab-sign-in, devtab-reset, devtab-reset-address',
+          purpose: 'Termina de iniciar sesión o de crear una contraseña nueva desde el correo que enviamos',
+          duration: '1 hora',
+          category: 'Necesarias',
+        },
+        checkout: {
+          name: 'devtab-checkout',
+          purpose: 'Muestra tu clave de licencia después de comprar sin cuenta',
+          duration: '1 día',
+          category: 'Necesarias',
+        },
+        ga: {
+          name: '_ga, _ga_*',
+          purpose: 'Google Analytics 4: distingue las visitas, solo cuando permites las analíticas',
+          duration: '2 años',
+          category: 'Analíticas',
+        },
+      },
+      manageTitle: 'Tu elección',
+      manageText:
+        'Cambia lo que permites en cualquier momento aquí. También puedes borrar las cookies y los datos almacenados en la configuración de tu navegador.',
+      manageNone: 'Este sitio no usa analíticas ni publicidad: no hay nada que elegir.',
+      manageNoScript: 'Elegir requiere JavaScript, que está desactivado en este navegador.',
+      contactTitle: 'Preguntas',
+      contactText: 'Si tienes una pregunta sobre las cookies de este sitio, escríbenos.',
+    },
+  },
+  consent: {
+    label: 'Configuración de cookies',
+    title: 'Configuración de cookies',
+    text: 'Usamos cookies para ver cómo se usa el sitio y mejorarlo. Elige cuáles permitir.',
+    acceptAll: 'Aceptar todas',
+    rejectAll: 'Rechazar todas',
+    customise: 'Personalizar',
+    save: 'Guardar mi elección',
+    saved: 'Tu elección se ha guardado.',
+    policy: 'Política de cookies',
+    settings: 'Configuración de cookies',
+    alwaysActive: 'Siempre activas',
+    categories: {
+      essential: { name: 'Necesarias', description: 'Necesarias para que el sitio funcione. No se pueden desactivar.' },
+      analytics: { name: 'Analíticas', description: 'Nos ayudan a ver cómo usan el sitio los visitantes.' },
+      marketing: { name: 'Marketing', description: 'Se usarían para publicidad relevante. Ahora ninguna.' },
+      personalization: { name: 'Personalización', description: 'Recordarían más de tus preferencias. Ahora ninguna.' },
+    },
   },
   // English placeholders until the owner's texts (en.ts, `landing`).
   landing: en.landing,

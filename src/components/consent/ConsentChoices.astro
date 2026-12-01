@@ -1,0 +1,42 @@
+---
+/**
+ * The consent's categories, each with its switch: essential is always on,
+ * the others are checkboxes the consent script (src/lib/analytics.ts) fills
+ * from the stored choice and reads when the visitor saves. Used by the
+ * banner and by the cookie policy page.
+ */
+import { messages, type Locale } from '../../i18n';
+import { consentCategories } from '../../lib/analytics';
+
+interface Props {
+  locale: Locale;
+  /** Keeps the inputs' ids unique when a page shows the choices twice. */
+  id: string;
+}
+
+const { locale, id } = Astro.props;
+const t = messages(locale).consent;
+---
+
+<ul class="flex flex-col divide-y divide-border">
+  {consentCategories.map(category => (
+    <li class="flex items-center justify-between gap-4 py-3">
+      <div>
+        <label for={`${id}-${category}`} class="text-sm font-semibold">
+          {t.categories[category].name}
+        </label>
+        <p class="mt-0.5 text-xs leading-relaxed text-muted-foreground">{t.categories[category].description}</p>
+      </div>
+      {category === 'essential' ? (
+        <span class="shrink-0 font-mono text-[0.6875rem] tracking-wide text-success uppercase">{t.alwaysActive}</span>
+      ) : (
+        <input
+          type="checkbox"
+          id={`${id}-${category}`}
+          data-consent-category={category}
+          class="relative h-6 w-11 shrink-0 cursor-pointer appearance-none rounded-full border border-border-strong bg-muted transition-colors before:absolute before:top-0.5 before:left-0.5 before:size-4.5 before:rounded-full before:bg-muted-foreground before:transition-transform checked:border-transparent checked:bg-(image:--grad-blue) checked:before:translate-x-5 checked:before:bg-white"
+        />
+      )}
+    </li>
+  ))}
+</ul>

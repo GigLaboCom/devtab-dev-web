@@ -2,6 +2,7 @@
 import '@fontsource-variable/inter';
 import '@fontsource-variable/jetbrains-mono';
 import { getAbsoluteLocaleUrl } from 'astro:i18n';
+import ConsentBanner from '../components/consent/ConsentBanner.astro';
 import HeadIcons from '../components/HeadIcons.astro';
 import LanguageSwitch from '../components/LanguageSwitch.astro';
 import SiteFooter from '../components/SiteFooter.astro';
@@ -10,6 +11,7 @@ import ThemeSwitch from '../components/ThemeSwitch.astro';
 import { defaultLocale, locales, messages, type Locale } from '../i18n';
 import { pages, type PageId } from '../lib/pages';
 import { serverPages, type ServerPageId } from '../lib/serverPages';
+import { consentScript, gaId, gtagBootstrap, gtagSrc } from '../lib/analytics';
 import { themeScript } from '../lib/themeScript';
 import '../styles/global.css';
 
@@ -39,6 +41,8 @@ const server = page !== undefined && page in serverPages ? serverPages[page as S
 const path = page === undefined ? undefined : (server?.path ?? pages[page as PageId]);
 const noindex = path === undefined || server?.index === false;
 const { title, description } = page === undefined ? t.notFound : t.pages[page];
+// Analytics and the cookie banner, only in a build given a GA4 id (src/lib/analytics.ts).
+const ga = gaId();
 const fullTitle = title === t.site.name ? title : `${title} · ${t.site.name}`;
 ---
 
@@ -49,6 +53,13 @@ const fullTitle = title === t.site.name ? title : `${title} · ${t.site.name}`;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <!-- The visitor's theme before the first paint, and the header's switch (ThemeSwitch.astro). -->
     <script is:inline data-theme-script set:html={themeScript} />
+    {ga && (
+      <>
+        <script is:inline data-analytics set:html={gtagBootstrap(ga)} />
+        <script is:inline data-analytics async src={gtagSrc(ga)} />
+        <script is:inline data-analytics set:html={consentScript} />
+      </>
+    )}
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <HeadIcons />
@@ -96,5 +107,6 @@ const fullTitle = title === t.site.name ? title : `${title} · ${t.site.name}`;
       </main>
     )}
     <SiteFooter locale={locale} />
+    {ga && <ConsentBanner locale={locale} />}
   </body>
 </html>

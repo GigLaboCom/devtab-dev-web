@@ -370,8 +370,10 @@ test('every server page exists in every locale, with its language, canonical URL
       // The server sends the policy as a header; the static pages carry it in a meta tag.
       const policy = headers.get('content-security-policy') ?? undefined;
       assert.deepEqual(cspProblems(html, policy), [], `${where}: content security policy`);
-      // Every page runs the theme's script in <head>; a page with `script` one more of its own.
-      const scripts = tags(html, 'script').filter(script => !script.has('data-theme-script'));
+      // Every page runs the theme's script in <head> (and analytics' in a build with a GA4 id); a page with `script` one more of its own.
+      const scripts = tags(html, 'script').filter(
+        script => !script.has('data-theme-script') && !script.has('data-analytics'),
+      );
       if (!page.script) assert.deepEqual(scripts, [], `${where}: no client-side script but the theme's`);
     }
   }

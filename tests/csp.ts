@@ -4,9 +4,15 @@
  * Astro writes the policy into a `<meta http-equiv>` tag with the hashes of
  * its own scripts and styles; a page passes when the policy has the site's
  * directives, names no other host, and allows every inline script and style
- * the page carries, which an inline `style` attribute never is.
+ * the page carries, which an inline `style` attribute never is. A build
+ * given a GA4 id (PUBLIC_GA_ID, src/lib/analytics.ts) may name Google's
+ * hosts for analytics, and no other.
  */
 import { createHash } from 'node:crypto';
+import { GA_HOSTS, gaId } from '../src/lib/analytics.ts';
+
+/** The other hosts a policy may name: Google's for analytics, in a build with a GA4 id. */
+const analyticsHosts = new Set<string>(gaId() ? [...GA_HOSTS.script, ...GA_HOSTS.connect, ...GA_HOSTS.img] : []);
 
 /** The directives every page's policy has, as astro.config.mjs states them. */
 export const requiredDirectives = ["default-src 'self'", "form-action 'self'", "object-src 'none'", "base-uri 'self'"];
@@ -46,6 +52,7 @@ export function cspProblems(html: string, policy = metaPolicy(html)): string[] {
   }
   for (const [name, sources] of found) {
     for (const source of sources) {
+      if (analyticsHosts.has(source)) continue;
       if (!/^'(self|none|sha256-[A-Za-z0-9+/=]+)'$/.test(source)) problems.push(`${name} allows ${source}`);
     }
   }

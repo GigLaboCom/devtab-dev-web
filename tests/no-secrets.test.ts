@@ -23,6 +23,8 @@ const allowed = new Set([
   'DEVTAB_EXTENSION_IDS',
   'DEVTAB_GUEST_CHECKOUT',
   'SITE_URL',
+  // The GA4 measurement id, a build value that every visitor's page carries anyway.
+  'PUBLIC_GA_ID',
   // Astro's own, set at build time.
   'DEV',
   'PROD',

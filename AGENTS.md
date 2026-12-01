@@ -235,10 +235,19 @@ any default attribution a tool adds:
   has an account (exact address first, then the canonical inbox).
 - The content security policy (`security.csp` in `astro.config.mjs`) stays
   `default-src 'self'`, `form-action 'self'`, `object-src 'none'`,
-  `base-uri 'self'`; never add another host to it. No `style` attributes and
-  no scripts of a page's own in its markup: the policy blocks them.
-- No analytics, no third-party scripts, no fonts or assets from other hosts;
-  `pnpm test` checks the build for references to other hosts.
+  `base-uri 'self'`; never add another host to it. The one exception is
+  Google Analytics 4, by the owner's word, and only in a build given a
+  measurement id (`PUBLIC_GA_ID`): then the policy names Google's hosts for
+  gtag.js and its pings (`GA_HOSTS` in `src/lib/analytics.ts`) and nothing
+  else. No `style` attributes and no scripts of a page's own in its markup:
+  the policy blocks them.
+- No third-party scripts but gtag.js in a build with a GA4 id, no other
+  analytics, no fonts or assets from other hosts; `pnpm test` checks the
+  build for references to other hosts. Analytics waits for consent: every
+  storage is denied until the visitor chooses, the banner asks in the EU,
+  and its logic stays in `src/lib/analytics.ts` (README.md, "Analytics and
+  cookies"). A new cookie or stored value is listed on the cookie policy
+  page (`pages.cookies.items`).
 - Colours, radius and type faces come only from `src/styles/tokens.css`,
   through Tailwind utilities; no colour values in components.
 - No push, no remotes, no deploy unless the owner asks.

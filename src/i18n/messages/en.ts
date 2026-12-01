@@ -216,6 +216,107 @@ const en = {
       signIn: 'Sign in',
       plans: 'See the plans',
     },
+    /**
+     * The cookie policy, /cookies/: working text after the design
+     * gallery's own policy, fitted to what this site stores; awaiting the
+     * owner. The rows of `items` are shown as the build has them: `ga` only
+     * when analytics is on.
+     */
+    cookies: {
+      title: 'Cookie policy',
+      description: 'Which cookies and stored data this site uses, and how to choose.',
+      heading: 'Cookie policy',
+      updated: 'Last updated: December 2026',
+      intro:
+        'This page explains which cookies and similar stored data this site uses, why, and how you can choose what to allow.',
+      whatTitle: 'What are cookies?',
+      whatText:
+        'Cookies are small files a website keeps in your browser. This site also keeps a few values in your browser’s local storage, which works the same way for you, so this page counts them too.',
+      categoriesTitle: 'The categories',
+      categories: {
+        essential:
+          'Needed for the site to work: signing in, buying, and remembering the choices you make here, such as your theme and this consent. They cannot be switched off and are set only when you use what needs them.',
+        analytics:
+          'Let us count visits and see which pages are read, so that we can improve the site. We use Google Analytics 4. Until you allow them, it receives only cookieless pings, without an identifier.',
+        marketing: 'Would let partners show you relevant advertising. This site shows none and sets none of them now.',
+        personalization: 'Would let the site remember more of your preferences. This site sets none of them now.',
+      },
+      listTitle: 'What we store',
+      tableName: 'Name',
+      tablePurpose: 'Purpose',
+      tableDuration: 'Duration',
+      tableCategory: 'Category',
+      items: {
+        consent: {
+          name: 'devtab-consent',
+          purpose: 'Your choice on this page or in the banner (local storage)',
+          duration: 'Until you clear it',
+          category: 'Essential',
+        },
+        theme: {
+          name: 'devtab-theme',
+          purpose: 'The theme you chose in the header (local storage)',
+          duration: 'Until you clear it',
+          category: 'Essential',
+        },
+        session: {
+          name: 'sb-…-auth-token',
+          purpose: 'Keeps you signed in to your account',
+          duration: 'Until you sign out',
+          category: 'Essential',
+        },
+        signIn: {
+          name: 'devtab-sign-in, devtab-reset, devtab-reset-address',
+          purpose: 'Finishes signing in or setting a new password from the e-mail we sent',
+          duration: '1 hour',
+          category: 'Essential',
+        },
+        checkout: {
+          name: 'devtab-checkout',
+          purpose: 'Shows your licence key after buying without an account',
+          duration: '1 day',
+          category: 'Essential',
+        },
+        ga: {
+          name: '_ga, _ga_*',
+          purpose: 'Google Analytics 4: tells visits apart, only when you allow analytics',
+          duration: '2 years',
+          category: 'Analytics',
+        },
+      },
+      manageTitle: 'Your choice',
+      manageText:
+        'Change what you allow at any time here. You can also delete cookies and stored data in your browser’s settings.',
+      manageNone: 'This site uses no analytics and no advertising: there is nothing to choose.',
+      manageNoScript: 'Choosing needs JavaScript, which is off in this browser.',
+      contactTitle: 'Questions',
+      contactText: 'If you have a question about cookies on this site, write to us.',
+    },
+  },
+  /**
+   * The cookie banner and the choices it shares with the policy page
+   * (src/lib/analytics.ts): shown only when the site is built with
+   * analytics, and asked only in the EU. Working text after the design
+   * gallery's banner; awaiting the owner.
+   */
+  consent: {
+    label: 'Cookie settings',
+    title: 'Cookie settings',
+    text: 'We use cookies to see how the site is used and to improve it. Choose which ones to allow.',
+    acceptAll: 'Accept all',
+    rejectAll: 'Reject all',
+    customise: 'Customise',
+    save: 'Save my choice',
+    saved: 'Your choice is saved.',
+    policy: 'Cookie policy',
+    settings: 'Cookie settings',
+    alwaysActive: 'Always active',
+    categories: {
+      essential: { name: 'Essential', description: 'Needed for the site to work. They cannot be switched off.' },
+      analytics: { name: 'Analytics', description: 'Help us see how visitors use the site.' },
+      marketing: { name: 'Marketing', description: 'Would be used for relevant advertising. None now.' },
+      personalization: { name: 'Personalisation', description: 'Would remember more of your preferences. None now.' },
+    },
   },
   /**
    * The home page's sections, the header's navigation and the footer.

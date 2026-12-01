@@ -7,8 +7,9 @@ product's name as its wordmark.
 The site has little yet: a home page laid out in sections with placeholder
 copy and pictures (see [Styling](#styling)), a 404, `robots.txt`, a sitemap and
 a language switch, in six languages (see [Localisation](#localisation)). It is an Astro site whose pages are
-prerendered into static files, with no client-side JavaScript, no analytics,
-no third-party scripts and nothing loaded from another host. Astro's Node
+prerendered into static files, with almost no client-side JavaScript and
+nothing loaded from another host, except Google Analytics in a build given
+its id (see [Analytics and cookies](#analytics-and-cookies)). Astro's Node
 adapter adds a server that serves those files and renders the few pages that
 need it (see [The server](#the-server)): the plans page and signing in to an
 account of the site by e-mail.
@@ -103,6 +104,8 @@ src/i18n/index.ts         messages(locale), the routes of a localised page
 src/lib/pages.ts          every localised page, by id and path
 src/lib/serverPages.ts    every localised page the server renders, by id: path, whether indexed
 src/lib/site.ts           the site's address
+src/lib/analytics.ts      the GA4 id of the build, gtag's first script, the consent script, Google's hosts
+src/components/consent/   the cookie banner and the consent's choices (with analytics only)
 src/lib/price.ts          a plan's price as the page shows it
 src/lib/api/client.ts     the server's calls to the API's internal listener, as the signed-in person
 src/lib/auth/             sign-in's settings and methods, the Supabase server client, the pending addresses, attempts
@@ -504,6 +507,9 @@ Every page carries a content security policy (`security.csp` in
 `default-src 'self'`, `form-action 'self'`, `object-src 'none'`,
 `base-uri 'self'`, and for scripts and styles `'self'` plus the hashes of
 Astro's own. Nothing loads from another host and forms post only to the site.
+A build given a GA4 id is the one exception: its policy adds Google's hosts
+to `script-src`, `connect-src` and `img-src`, and the hashes of the two
+analytics scripts ([Analytics and cookies](#analytics-and-cookies)).
 A `style` attribute or a page's own script in its markup would be blocked:
 style with Tailwind classes. `pnpm test` checks every page's policy.
 
@@ -552,6 +558,45 @@ changing the art or the list, and commit what it wrote. The share card's
 wordmark is set in the fonts of the machine that runs it.
 `tests/icons.test.ts` fails when a listed file is missing, has the wrong
 size or no longer matches the sources.
+
+## Analytics and cookies
+
+Google Analytics 4 with Consent Mode v2 and a cookie banner, the logic the
+owner's design gallery uses (`src/lib/analytics.ts` says it all):
+
+- **The id is a build value**, `PUBLIC_GA_ID` (a GA4 measurement id,
+  `G-…`), like `SITE_URL`: the pages are prerendered, so it is written into
+  them when the site is built, and a change needs a new build. Unset or
+  empty, the site has no analytics, no banner and no script but the
+  theme's, and its policy names no other host; a malformed id fails the
+  build.
+
+  ```bash
+  PUBLIC_GA_ID=G-XXXXXXXXXX pnpm build     # and the tests with the same value
+  ```
+
+- **Before gtag.js loads**, every storage but security is `denied`
+  (`gtag('consent', 'default', …)`): until the visitor chooses, GA4 gets only
+  cookieless pings.
+- **The banner asks only in the EU.** The consent script asks
+  `/api-shared/ip` on the site's own host (the shared service the cluster's
+  ingress routes there, as for the owner's other sites; it answers
+  `{"isEu": …}`) and keeps the answer for the session. Outside the EU it
+  grants everything without asking (`auto_grant`); when the answer cannot be
+  had, as on a local run, it asks.
+- **The choice** is kept in localStorage (`devtab-consent`, with a version)
+  and applied to gtag on every page; `cookie_consent` events record it. The
+  footer's "Cookie settings" reopens the banner; the cookie policy page,
+  `/cookies/`, lists what the site stores (`pages.cookies.items`; the GA row
+  only with analytics) and carries the same choices.
+- The categories are the gallery's: essential (always), analytics,
+  marketing and personalisation, mapped to Consent Mode's storages; the site
+  sets nothing of the last two now, and the policy says so.
+
+`tests/analytics.test.ts` checks the id, the first script and that the
+consent script is valid; the build's tests (`site.test.ts`,
+`server.test.ts`) allow Google's hosts and the analytics scripts only when
+`PUBLIC_GA_ID` is set.
 
 ## Site address
 

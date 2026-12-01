@@ -11,6 +11,7 @@ import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import test from 'node:test';
 import { defaultLocale, locales } from '../src/i18n/config.ts';
+import { gaId, gtagSrc } from '../src/lib/analytics.ts';
 import { pages } from '../src/lib/pages.ts';
 import { serverPages } from '../src/lib/serverPages.ts';
 import { siteUrl } from '../src/lib/site.ts';
@@ -163,6 +164,9 @@ test('internal links and references reach a file of the build', () => {
 
 test('the built pages load nothing from another host', () => {
   const foreign: string[] = [];
+  // A build given a GA4 id loads gtag.js from Google, and nothing else from another host.
+  const ga = gaId();
+  const allowed = new Set(ga ? [gtagSrc(ga)] : []);
   const absolute = /^(?:[a-z][a-z0-9+.-]*:)?\/\//i;
   for (const file of files(dist, '.html')) {
     const html = readFileSync(file, 'utf8');
@@ -172,7 +176,7 @@ test('the built pages load nothing from another host', () => {
         const value = decode(raw);
         if (!['src', 'href', 'srcset', 'action', 'formaction', 'poster', 'data', 'content'].includes(key)) continue;
         for (const candidate of value.split(/,\s*/).map(part => part.trim().split(/\s+/)[0])) {
-          if (!absolute.test(candidate)) continue;
+          if (!absolute.test(candidate) || (name === 'script' && allowed.has(candidate))) continue;
           if (new URL(candidate, origin).origin !== origin) foreign.push(`${where}: <${name} ${key}="${value}">`);
         }
       }

@@ -212,6 +212,104 @@ export default {
       signIn: 'Anmelden',
       plans: 'Tarife ansehen',
     },
+    cookies: {
+      title: 'Cookie-Richtlinie',
+      description: 'Welche Cookies und gespeicherten Daten diese Website verwendet und wie Sie auswählen können.',
+      heading: 'Cookie-Richtlinie',
+      updated: 'Zuletzt aktualisiert: Dezember 2026',
+      intro:
+        'Diese Seite erklärt, welche Cookies und ähnlichen gespeicherten Daten diese Website verwendet, wozu sie dienen und wie Sie wählen können, was Sie zulassen.',
+      whatTitle: 'Was sind Cookies?',
+      whatText:
+        'Cookies sind kleine Dateien, die eine Website in Ihrem Browser ablegt. Diese Website speichert außerdem einige Werte im lokalen Speicher Ihres Browsers, der für Sie genauso funktioniert, deshalb zählt diese Seite sie mit.',
+      categoriesTitle: 'Die Kategorien',
+      categories: {
+        essential:
+          'Erforderlich, damit die Website funktioniert: Anmelden, Kaufen und das Merken Ihrer Auswahl hier, etwa des Designs und dieser Einwilligung. Sie lassen sich nicht abschalten und werden nur gesetzt, wenn Sie nutzen, was sie braucht.',
+        analytics:
+          'Lassen uns Besuche zählen und sehen, welche Seiten gelesen werden, damit wir die Website verbessern können. Wir verwenden Google Analytics 4. Solange Sie sie nicht zulassen, erhält es nur Pings ohne Cookies und ohne Kennung.',
+        marketing:
+          'Würden Partnern erlauben, Ihnen passende Werbung zu zeigen. Diese Website zeigt keine Werbung und setzt derzeit keine solchen Cookies.',
+        personalization:
+          'Würden der Website erlauben, sich mehr von Ihren Einstellungen zu merken. Diese Website setzt derzeit keine solchen Cookies.',
+      },
+      listTitle: 'Was wir speichern',
+      tableName: 'Name',
+      tablePurpose: 'Zweck',
+      tableDuration: 'Dauer',
+      tableCategory: 'Kategorie',
+      items: {
+        consent: {
+          name: 'devtab-consent',
+          purpose: 'Ihre Auswahl auf dieser Seite oder im Banner (lokaler Speicher)',
+          duration: 'Bis Sie ihn löschen',
+          category: 'Notwendig',
+        },
+        theme: {
+          name: 'devtab-theme',
+          purpose: 'Das Design, das Sie in der Kopfzeile gewählt haben (lokaler Speicher)',
+          duration: 'Bis Sie ihn löschen',
+          category: 'Notwendig',
+        },
+        session: {
+          name: 'sb-…-auth-token',
+          purpose: 'Hält Sie in Ihrem Konto angemeldet',
+          duration: 'Bis Sie sich abmelden',
+          category: 'Notwendig',
+        },
+        signIn: {
+          name: 'devtab-sign-in, devtab-reset, devtab-reset-address',
+          purpose:
+            'Schließt die Anmeldung oder das Festlegen eines neuen Passworts über die von uns gesendete E-Mail ab',
+          duration: '1 Stunde',
+          category: 'Notwendig',
+        },
+        checkout: {
+          name: 'devtab-checkout',
+          purpose: 'Zeigt Ihren Lizenzschlüssel nach dem Kauf ohne Konto',
+          duration: '1 Tag',
+          category: 'Notwendig',
+        },
+        ga: {
+          name: '_ga, _ga_*',
+          purpose: 'Google Analytics 4: unterscheidet Besuche, nur wenn Sie Analyse zulassen',
+          duration: '2 Jahre',
+          category: 'Analyse',
+        },
+      },
+      manageTitle: 'Ihre Auswahl',
+      manageText:
+        'Ändern Sie hier jederzeit, was Sie zulassen. Cookies und gespeicherte Daten können Sie außerdem in den Einstellungen Ihres Browsers löschen.',
+      manageNone: 'Diese Website verwendet weder Analyse noch Werbung: Es gibt nichts auszuwählen.',
+      manageNoScript: 'Die Auswahl braucht JavaScript, das in diesem Browser ausgeschaltet ist.',
+      contactTitle: 'Fragen',
+      contactText: 'Wenn Sie eine Frage zu Cookies auf dieser Website haben, schreiben Sie uns.',
+    },
+  },
+  consent: {
+    label: 'Cookie-Einstellungen',
+    title: 'Cookie-Einstellungen',
+    text: 'Wir verwenden Cookies, um zu sehen, wie die Website genutzt wird, und sie zu verbessern. Wählen Sie, welche Sie zulassen.',
+    acceptAll: 'Alle akzeptieren',
+    rejectAll: 'Alle ablehnen',
+    customise: 'Anpassen',
+    save: 'Meine Auswahl speichern',
+    saved: 'Ihre Auswahl wurde gespeichert.',
+    policy: 'Cookie-Richtlinie',
+    settings: 'Cookie-Einstellungen',
+    alwaysActive: 'Immer aktiv',
+    categories: {
+      essential: {
+        name: 'Notwendig',
+        description: 'Erforderlich, damit die Website funktioniert. Sie lassen sich nicht abschalten.',
+      },
+      analytics: { name: 'Analyse', description: 'Helfen uns zu sehen, wie Besucher die Website nutzen.' },
+      marketing: { name: 'Marketing', description: 'Würden für passende Werbung verwendet. Derzeit keine.' },
+      personalization: {
+        name: 'Personalisierung',
+        description: 'Würden sich mehr von Ihren Einstellungen merken. Derzeit keine.',
+      },
+    },
   },
   // English placeholders until the owner's texts (en.ts, `landing`).
   landing: en.landing,

@@ -7,6 +7,7 @@
  */
 export const pages = {
   home: '',
+  cookies: 'cookies/',
 } as const;
 
 export type PageId = keyof typeof pages;
