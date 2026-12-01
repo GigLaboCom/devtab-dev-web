@@ -183,3 +183,56 @@ export function headOf(html: string) {
     twitterCard: content('name', 'twitter:card'),
   };
 }
+
+/**
+ * The width of a title in Google's results, as the SEO audit estimates it:
+ * Arial's advance widths (1/1000 em) at 20 pixels; any other character 556,
+ * a CJK one 1000.
+ */
+const ARIAL: Record<string, number> = (() => {
+  const widths: Record<string, number> = {};
+  const set = (chars: string, width: number) => {
+    for (const char of chars) widths[char] = width;
+  };
+  set("ijl'|", 222);
+  widths['|'] = 260;
+  widths["'"] = 191;
+  set(' ftI!,./:;[]\\', 278);
+  set('r-()`', 333);
+  set('{}', 334);
+  set('"', 355);
+  set('*', 389);
+  set('^', 469);
+  set('ckszvxyJ', 500);
+  set('abdeghnopqu0123456789#$?_L', 556);
+  set('+<=>~', 584);
+  set('FTZ', 611);
+  set('ABEKPSVXY&', 667);
+  set('CDHNRUw', 722);
+  set('GOQ', 778);
+  set('mM', 833);
+  set('%', 889);
+  set('W', 944);
+  set('@', 1015);
+  Object.assign(widths, { '—': 1000, '–': 556, '…': 1000, '’': 222, '‘': 222, '“': 333, '”': 333, '«': 556, '»': 556 });
+  Object.assign(widths, { '·': 278, '•': 350, '©': 737, '®': 737, '™': 1000, '→': 1000, '×': 584 });
+  return widths;
+})();
+
+export const titlePixels = (title: string) =>
+  Math.round(
+    ([...title].reduce((sum, char) => sum + (ARIAL[char] ?? (/[⺀-￯]/.test(char) ? 1000 : 556)), 0) * 20) / 1000,
+  );
+
+/** What is wrong with a page's title, description and share tags, against its catalogue. */
+export function headProblems(html: string, title: string, description: string): string[] {
+  const head = headOf(html);
+  const problems: string[] = [];
+  if (head.title !== title) problems.push(`<title> is ${JSON.stringify(head.title)}, not ${JSON.stringify(title)}`);
+  if (head.description !== description) problems.push(`the description is not the catalogue's`);
+  if (head.ogTitle !== title) problems.push('og:title is not the <title>');
+  if (head.ogDescription !== description) problems.push('og:description is not the description');
+  if (!head.ogImage || !/^https?:\/\//.test(head.ogImage)) problems.push('og:image is not an absolute URL');
+  if (head.twitterCard !== 'summary_large_image') problems.push('twitter:card is not summary_large_image');
+  return problems;
+}

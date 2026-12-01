@@ -12,7 +12,25 @@ import { LOGO, OG_IMAGE, rasterIcons } from '../src/brand/icons.ts';
 import { locales } from '../src/i18n/config.ts';
 import { breadcrumbPaths, ldJsonText, pageGraph } from '../src/lib/ldjson.ts';
 import { pages } from '../src/lib/pages.ts';
-import { expectedPage, ldJsonBlocks, ldJsonProblems, pathOf, type ExpectedPage } from './seo.ts';
+import {
+  DESCRIPTION_MAX_CHARS,
+  DESCRIPTION_MIN_CHARS,
+  documentTitle,
+  indexedPages,
+  shortDescriptionsAwaitingOwner,
+  TITLE_MAX_CHARS,
+  TITLE_MAX_PIXELS,
+} from '../src/lib/seo.ts';
+import {
+  catalogues,
+  expectedPage,
+  headProblems,
+  ldJsonBlocks,
+  ldJsonProblems,
+  pathOf,
+  titlePixels,
+  type ExpectedPage,
+} from './seo.ts';
 
 const dist = new URL('../dist/client/', import.meta.url).pathname;
 
@@ -27,6 +45,64 @@ test('every static page describes itself in one JSON-LD graph, as its catalogue 
       );
     }
   }
+});
+
+test('every indexed page has a title and a description within the limits, unique in its locale', () => {
+  const problems: string[] = [];
+  const short = new Set<string>();
+  for (const locale of locales) {
+    const t = catalogues[locale];
+    const titles = new Map<string, string>();
+    const descriptions = new Map<string, string>();
+    for (const { id } of indexedPages) {
+      const where = `${id} (${locale})`;
+      const { title: own, description } = t.pages[id];
+      const title = documentTitle(own, t.site.name);
+      if (title.length > TITLE_MAX_CHARS) problems.push(`${where}: title of ${title.length} characters: ${title}`);
+      if (titlePixels(title) > TITLE_MAX_PIXELS)
+        problems.push(`${where}: title of ~${titlePixels(title)} px: ${title}`);
+      if (description.length > DESCRIPTION_MAX_CHARS) {
+        problems.push(`${where}: description of ${description.length} characters`);
+      }
+      if (description.length < DESCRIPTION_MIN_CHARS) {
+        short.add(id);
+        if (!shortDescriptionsAwaitingOwner.includes(id)) {
+          problems.push(`${where}: description of ${description.length} characters, under ${DESCRIPTION_MIN_CHARS}`);
+        }
+      }
+      if (titles.has(title)) problems.push(`${where}: the same title as ${titles.get(title)}`);
+      if (descriptions.has(description))
+        problems.push(`${where}: the same description as ${descriptions.get(description)}`);
+      titles.set(title, id);
+      descriptions.set(description, id);
+    }
+  }
+  for (const id of shortDescriptionsAwaitingOwner) {
+    if (!short.has(id))
+      problems.push(`${id}: long enough in every locale now; take it off shortDescriptionsAwaitingOwner`);
+  }
+  assert.deepEqual(problems, []);
+});
+
+test('every static page shows its title and description, and its share tags say the same', () => {
+  for (const [id, { path }] of Object.entries(pages)) {
+    for (const locale of locales) {
+      const t = catalogues[locale];
+      const { title, description } = t.pages[id as keyof typeof pages];
+      const html = readFileSync(join(dist, pathOf(locale, path), 'index.html'), 'utf8');
+      assert.deepEqual(
+        headProblems(html, documentTitle(title, t.site.name), description),
+        [],
+        `${pathOf(locale, path)}: head`,
+      );
+    }
+  }
+});
+
+test('the title width follows the audit: a wide title is wider than a narrow one of the same length', () => {
+  assert.equal(titlePixels('iiii'), Math.round((4 * 222 * 20) / 1000));
+  assert.ok(titlePixels('WWWW') > titlePixels('iiii'));
+  assert.equal(titlePixels('Pro · 漢'), Math.round(((667 + 333 + 556 + 278 + 278 + 278 + 1000) * 20) / 1000));
 });
 
 test("the structured data's logo and image are files of the build", () => {

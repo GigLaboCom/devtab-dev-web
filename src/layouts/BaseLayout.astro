@@ -13,7 +13,7 @@ import { pages, type PageId } from '../lib/pages';
 import { serverPages, type ServerPageId } from '../lib/serverPages';
 import { consentScript, gaId, gtagBootstrap, gtagSrc } from '../lib/analytics';
 import { breadcrumbPaths, ldJsonText, pageGraph } from '../lib/ldjson';
-import { modifiedOf, pageAt } from '../lib/seo';
+import { documentTitle, modifiedOf, pageAt } from '../lib/seo';
 import { LOGO, OG_IMAGE } from '../brand/icons';
 import { siteUrl } from '../lib/site';
 import { themeScript } from '../lib/themeScript';
@@ -47,7 +47,7 @@ const noindex = path === undefined || server?.index === false;
 const { title, description } = page === undefined ? t.notFound : t.pages[page];
 // Analytics and the cookie banner, only in a build given a GA4 id (src/lib/analytics.ts).
 const ga = gaId();
-const fullTitle = title === t.site.name ? title : `${title} · ${t.site.name}`;
+const fullTitle = documentTitle(title, t.site.name);
 // The structured data of the page (src/lib/ldjson.ts); none on the 404.
 const origin = new URL('/', Astro.site ?? siteUrl).href;
 const ldJson =

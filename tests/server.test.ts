@@ -25,7 +25,8 @@ import { serverPages } from '../src/lib/serverPages.ts';
 import { siteUrl } from '../src/lib/site.ts';
 import { cspProblems } from './csp.ts';
 import { tags, text } from './html.ts';
-import { expectedPage, ldJsonProblems } from './seo.ts';
+import { documentTitle } from '../src/lib/seo.ts';
+import { expectedPage, headProblems, ldJsonProblems } from './seo.ts';
 
 const catalogues = Object.fromEntries(
   await Promise.all(
@@ -365,6 +366,12 @@ test('every server page exists in every locale, with its language, canonical URL
         switchLinks.map(link => [link.get('hreflang'), link.get('href'), link.get('aria-current')]),
         locales.map(other => [other, pathOf(other, page.path), other === locale ? 'page' : undefined]),
         `${where}: language switch`,
+      );
+      const own = catalogues[locale].pages[id as keyof typeof serverPages];
+      assert.deepEqual(
+        headProblems(html, documentTitle(own.title, catalogues[locale].site.name), own.description),
+        [],
+        `${where}: title, description and share tags`,
       );
       assert.deepEqual(
         ldJsonProblems(html, expectedPage(locale, id, page.path, page.modified)),
