@@ -32,8 +32,8 @@
  */
 import { readFileSync } from 'node:fs';
 
-/** The theme colour: the browser's chrome, splash screens, Windows tiles, the share card's ground. */
-export const BRAND_BACKGROUND = '#0B0F1A';
+/** The theme colour (the dark theme's ground, the mark's own): the browser's chrome, splash screens, Windows tiles, the share card. */
+export const BRAND_BACKGROUND = '#0B0F15';
 /** The mark's own ground, the master's darker end: what the full-bleed drawings stand on. */
 export const MARK_GROUND = '#0B0F15';
 /** The mark's border gradient, its two ends: the share card's light, and the pinned-tab tint. */

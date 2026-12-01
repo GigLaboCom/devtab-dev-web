@@ -22,7 +22,7 @@ const pro = getRelativeLocaleUrl(locale, serverPages.pro.path);
 const getExtension = '#get';
 
 const placeholder = (name: string) => `/images/placeholders/${name}.svg`;
-const chips = ['', 'chip-violet', 'chip-green', ''];
+const chips = ['', 'chip-green', 'chip-lime', ''];
 const featureIcons = [
   // Offline: a cloud crossed out.
   '<path d="M7 18h10.5a4.5 4.5 0 0 0 .9-8.9A6 6 0 0 0 7.2 8.3 5 5 0 0 0 7 18z"/><path d="M4 4l16 16"/>',
@@ -46,7 +46,7 @@ const arrow =
     <div class="grid-bg pointer-events-none absolute inset-0" aria-hidden="true"></div>
     <div class="glow-low pointer-events-none absolute inset-0" aria-hidden="true"></div>
     <div class="relative mx-auto flex max-w-6xl flex-col items-center px-4 pt-20 pb-20 text-center sm:px-6 sm:pt-28">
-      <p class="fade-up inline-flex items-center gap-2 rounded-full border border-brand-blue/30 bg-brand-blue/8 px-4 py-1.5 font-mono text-xs text-accent">
+      <p class="fade-up inline-flex items-center gap-2 rounded-full border border-hue-cyan/30 bg-hue-cyan/8 px-4 py-1.5 font-mono text-xs text-accent">
         <span class="live-dot"></span>
         <span>{t.hero.badge}</span>
         <span class="text-muted-foreground/60" aria-hidden="true">
@@ -239,8 +239,8 @@ const arrow =
             {t.hero.ctaPrimary}
           </a>
         </article>
-        <article class="card reveal relative flex flex-col border-brand-blue/40 bg-linear-160 from-brand-blue/6 to-brand-violet/6 p-8 shadow-[0_0_48px_rgb(59_130_246/0.1)]">
-          <p class="absolute -top-3 left-8 rounded-full bg-(image:--grad-blue) px-4 py-1 text-[0.6875rem] font-bold tracking-wider text-white uppercase">
+        <article class="card reveal relative flex flex-col border-hue-cyan/40 bg-linear-160 from-hue-cyan/6 to-hue-lime/6 p-8 shadow-[0_0_48px_var(--action-glow)]">
+          <p class="absolute -top-3 left-8 rounded-full bg-(image:--grad-action) px-4 py-1 text-[0.6875rem] font-bold tracking-wider text-action-foreground uppercase">
             {t.plans.proBadge}
           </p>
           <p class="font-mono text-[0.625rem] tracking-[0.2em] text-muted-foreground uppercase">{t.plans.proName}</p>

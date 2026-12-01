@@ -545,11 +545,16 @@ radius and type faces come from one file, `src/styles/tokens.css`, under
 shadcn/ui's names; components name tokens through utilities
 (`bg-background`, `text-muted-foreground`) and never a colour value.
 
-The look is a "Tech Forward" style, dark first: a deep navy ground, the
-brand's blue → violet → green gradient for emphasis and the main action,
-Inter for text and JetBrains Mono for the technical voice (labels, code),
-with a light variant of the same palette. Its working values wait for the
-owner's brand. The faces are self-hosted from `@fontsource-variable`
+The look is a "Tech Forward" layout in the colours of the owner's mark
+(`src/brand/icon-128.svg`): the mark's dark tile for the dark theme's
+ground and surfaces, its border's cyan → green → lime for emphasis and the
+main action, Inter for text and JetBrains Mono for the technical voice
+(labels, code). The neon hues read on dark (12:1 and more) and not on light
+(1.1 to 1.4:1), so the light theme gives each a deep shade of the same hue
+for text, links and buttons (`--hue-cyan`, `--hue-green`, `--hue-lime`, 5:1
+and more against its ground) and keeps the neon (`--brand-*`) for glows and
+the icon; buttons carry dark text on the dark theme's neon and white text
+on the light theme's deep shades (`--action-foreground`). The faces are self-hosted from `@fontsource-variable`
 (imported by `BaseLayout.astro`, so Vite bundles the files): nothing loads
 from another host. The style's shared pieces (buttons, the section's label
 and title, windows, cards, icon chips, the backgrounds, the entrance) are

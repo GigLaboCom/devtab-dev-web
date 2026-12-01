@@ -16,15 +16,15 @@ const out = new URL('../public/images/placeholders/', import.meta.url).pathname;
 
 /** The palette of the dark theme: a screenshot keeps its own colours in either theme. */
 const c = {
-  bg: '#0b0f1a',
-  surface: '#141928',
-  surface2: '#1a2035',
+  bg: '#0b0f15',
+  surface: '#11161d',
+  surface2: '#18202b',
   line: '#232a40',
   text: '#3a4562',
   textHi: '#56627f',
-  blue: '#3b82f6',
-  violet: '#8b5cf6',
-  green: '#22c55e',
+  cyan: '#00e5ff',
+  green: '#2af598',
+  lime: '#b4ff39',
   red: '#ef4444',
 };
 
@@ -38,9 +38,9 @@ const bar = (x: number, y: number, w: number, fill = c.text, h = 10) => rect(x, 
 function browser(w: number, h: number, body: string, defs = ''): string {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}">
 <defs>
-  <linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c.blue}"/><stop offset=".5" stop-color="${c.violet}"/><stop offset="1" stop-color="${c.green}"/></linearGradient>
-  <linearGradient id="gb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c.blue}"/><stop offset="1" stop-color="${c.violet}"/></linearGradient>
-  <radialGradient id="glow" cx=".5" cy=".3" r=".6"><stop offset="0" stop-color="${c.blue}" stop-opacity=".16"/><stop offset="1" stop-color="${c.blue}" stop-opacity="0"/></radialGradient>
+  <linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c.cyan}"/><stop offset=".5" stop-color="${c.green}"/><stop offset="1" stop-color="${c.lime}"/></linearGradient>
+  <linearGradient id="gb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c.cyan}"/><stop offset="1" stop-color="${c.green}"/></linearGradient>
+  <radialGradient id="glow" cx=".5" cy=".3" r=".6"><stop offset="0" stop-color="${c.cyan}" stop-opacity=".12"/><stop offset="1" stop-color="${c.cyan}" stop-opacity="0"/></radialGradient>
   ${defs}
 </defs>
 ${rect(0, 0, w, h, c.bg, 0)}
@@ -67,7 +67,7 @@ function newTab(): string {
   const tileW = 150;
   const gap = 20;
   const left = (w - (cols * tileW + (cols - 1) * gap)) / 2;
-  const hues = [c.blue, c.violet, c.green];
+  const hues = [c.cyan, c.green, c.lime];
   for (let i = 0; i < 18; i += 1) {
     const x = left + (i % cols) * (tileW + gap);
     const y = 300 + Math.floor(i / cols) * 128;
@@ -137,7 +137,7 @@ ${bar(232, 377, 116, '#ffffff', 10)}`;
     for (let i = 0; i < 8; i += 1) {
       const x = 120 + (i % 4) * 145;
       const y = 150 + Math.floor(i / 4) * 150;
-      const hue = [c.blue, c.violet, c.green][i % 3]!;
+      const hue = [c.cyan, c.green, c.lime][i % 3]!;
       body += rect(
         x,
         y,
@@ -145,7 +145,7 @@ ${bar(232, 377, 116, '#ffffff', 10)}`;
         125,
         c.surface,
         16,
-        i === 1 ? ` stroke="${c.blue}" stroke-width="2"` : ` stroke="${c.line}"`,
+        i === 1 ? ` stroke="${c.cyan}" stroke-width="2"` : ` stroke="${c.line}"`,
       );
       body += rect(x + 18, y + 18, 34, 34, hue, 9, ' fill-opacity=".2"');
       body += rect(x + 27, y + 27, 16, 16, hue, 4);

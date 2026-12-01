@@ -26,9 +26,13 @@
   --color-primary-foreground: var(--primary-foreground);
   --color-ring: var(--ring);
   --color-success: var(--success);
-  --color-brand-blue: var(--brand-blue);
-  --color-brand-violet: var(--brand-violet);
+  --color-brand-cyan: var(--brand-cyan);
   --color-brand-green: var(--brand-green);
+  --color-brand-lime: var(--brand-lime);
+  --color-hue-cyan: var(--hue-cyan);
+  --color-hue-green: var(--hue-green);
+  --color-hue-lime: var(--hue-lime);
+  --color-action-foreground: var(--action-foreground);
   --radius-md: calc(var(--radius) - 0.25rem);
   --radius-xl: var(--radius);
   --radius-2xl: var(--radius-lg);
@@ -42,8 +46,8 @@
     scroll-padding-top: 5rem;
   }
   ::selection {
-    background: var(--brand-blue);
-    color: #fff;
+    background: var(--accent);
+    color: var(--accent-foreground);
   }
   :focus-visible {
     outline: 2px solid var(--ring);
@@ -81,13 +85,13 @@
     padding: 0.85rem 1.75rem;
   }
   .btn-primary {
-    background: var(--grad-blue);
-    color: #fff;
+    background: var(--grad-action);
+    color: var(--action-foreground);
   }
   .btn-primary:hover {
     transform: translateY(-2px) scale(1.02);
     box-shadow:
-      0 8px 32px rgb(59 130 246 / 0.3),
+      0 8px 32px var(--action-glow),
       0 2px 8px rgb(0 0 0 / 0.2);
   }
   .btn-ghost {
@@ -193,7 +197,7 @@
 
   /* An icon on a tinted square of one of the brand's hues. */
   .chip {
-    --chip: var(--brand-blue);
+    --chip: var(--hue-cyan);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -206,11 +210,11 @@
     border: 1px solid color-mix(in srgb, var(--chip) 28%, transparent);
     transition: transform 0.3s var(--ease-spring);
   }
-  .chip-violet {
-    --chip: var(--brand-violet);
-  }
   .chip-green {
-    --chip: var(--brand-green);
+    --chip: var(--hue-green);
+  }
+  .chip-lime {
+    --chip: var(--hue-lime);
   }
   .card:hover .chip {
     transform: scale(1.1) rotate(-5deg);
@@ -221,17 +225,17 @@
     width: 0.375rem;
     height: 0.375rem;
     border-radius: 50%;
-    background: var(--brand-green);
-    box-shadow: 0 0 6px var(--brand-green);
+    background: var(--hue-green);
+    box-shadow: 0 0 6px var(--hue-green);
     animation: blink 1.8s ease-in-out infinite;
   }
 
   /* The soft coloured light behind the hero. */
   .mesh {
     background:
-      radial-gradient(ellipse 60% 50% at 20% 40%, var(--glow-blue) 0%, transparent 60%),
-      radial-gradient(ellipse 50% 60% at 80% 60%, var(--glow-violet) 0%, transparent 60%),
-      radial-gradient(ellipse 40% 40% at 50% 90%, var(--glow-green) 0%, transparent 60%);
+      radial-gradient(ellipse 60% 50% at 20% 40%, var(--glow-cyan) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 60% at 80% 60%, var(--glow-green) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 40% at 50% 90%, var(--glow-lime) 0%, transparent 60%);
   }
   /* A faint square grid, fading out at the edges. */
   .grid-bg {
@@ -242,7 +246,7 @@
     mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%);
   }
   .glow {
-    background: radial-gradient(ellipse, var(--glow-blue) 0%, var(--glow-violet) 40%, transparent 70%);
+    background: radial-gradient(ellipse, var(--glow-cyan) 0%, var(--glow-green) 40%, transparent 70%);
   }
   /* The same light behind a picture, as the section's own background, so
      that nothing on the page is wider than its section: low in the hero,
@@ -250,16 +254,16 @@
   .glow-low {
     background: radial-gradient(
       ellipse 55% 35% at 50% 78%,
-      var(--glow-blue) 0%,
-      var(--glow-violet) 40%,
+      var(--glow-cyan) 0%,
+      var(--glow-green) 40%,
       transparent 70%
     );
   }
   .glow-right {
     background: radial-gradient(
       ellipse 45% 60% at 75% 50%,
-      var(--glow-blue) 0%,
-      var(--glow-violet) 40%,
+      var(--glow-cyan) 0%,
+      var(--glow-green) 40%,
       transparent 70%
     );
   }
