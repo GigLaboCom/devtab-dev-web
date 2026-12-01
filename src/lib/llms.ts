@@ -1,0 +1,91 @@
+/**
+ * `/llms.txt` (llmstxt.org): the map of the site for AI agents, in English.
+ * Two halves:
+ *
+ * - the page lists, generated: every indexed page (`indexedPages`, the
+ *   sitemap's set) in every locale, by its title and description from the
+ *   catalogues. Never list a page by hand here; a page added to
+ *   `src/lib/pages.ts` or indexed in `src/lib/serverPages.ts` appears by
+ *   itself, and the tests fail on a link that is no page of the build;
+ * - the framing, curated (`site`, `facts`, `notListed` below): what the site
+ *   is and how its addresses work. Every claim must be true and shown on the
+ *   site: no price, no feature the pages do not state, nothing from the home
+ *   page's placeholder copy. Move `framingModified` when it changes.
+ *
+ * Pure, no Astro import: `src/pages/llms.txt.ts` passes the addresses and
+ * the catalogues, and the tests run it too.
+ */
+import type { IndexedPage } from './seo.ts';
+
+/** The day the curated framing below last changed; the sitemap dates /llms.txt from it and the pages. */
+export const framingModified = '2026-12-01';
+
+export interface LlmsInput {
+  /** The site's origin with a trailing slash. */
+  siteUrl: string;
+  siteName: string;
+  /** The default locale first. */
+  locales: readonly string[];
+  /** Each locale's own name (its catalogue's `language.name`) and its English name. */
+  languageNames: Readonly<Record<string, { own: string; english: string }>>;
+  pages: readonly IndexedPage[];
+  /** A page's title and description in a locale, from its catalogue. */
+  text: (locale: string, id: IndexedPage['id']) => { title: string; description: string };
+  /** A page's absolute URL in a locale. */
+  url: (locale: string, path: string) => string;
+  /** A page's Markdown twin's absolute URL in a locale, when twins exist. */
+  twin?: (locale: string, path: string) => string;
+}
+
+/** Collapses a catalogue string to one line, as a list item needs it. */
+const oneLine = (text: string) => text.replace(/\s+/g, ' ').trim();
+
+export function llmsTxt(input: LlmsInput): string {
+  const [main, ...others] = input.locales;
+  const home = input.text(main, 'home');
+  const lines: string[] = [
+    `# ${input.siteName}`,
+    '',
+    `> ${oneLine(home.description)} This is the product's site.`,
+    '',
+    'Facts this site states:',
+    '',
+    `- ${input.siteName} is an extension for Google Chrome.`,
+    `- The site is in ${input.locales.length} languages: ${input.locales
+      .map(locale => `${input.languageNames[locale].english} (${input.url(locale, '')})`)
+      .join(
+        ', ',
+      )}. English is the default, at the root; every other language is under its own prefix, with the same paths.`,
+    `- Plans and prices are on the plans page (${input.url(main, 'pro/')}), served from the live catalogue; this file does not repeat them.`,
+    "- The home page's text is a placeholder until the product's own texts are written: rely on the titles and descriptions listed here.",
+    '- Every page lists its translations as `hreflang` alternates, and the sitemap repeats them.',
+    ...(input.twin
+      ? [
+          `- Every page listed here has a Markdown version: append \`index.md\` to its address (${input.twin(main, '')}). Each entry below names it.`,
+        ]
+      : []),
+    '',
+    `Sitemap: ${new URL('sitemap.xml', input.siteUrl).href}`,
+    '',
+  ];
+
+  const section = (locale: string) =>
+    input.pages.map(page => {
+      const { title, description } = input.text(locale, page.id);
+      const twin = input.twin ? ` Markdown: ${input.twin(locale, page.path)}` : '';
+      return `- [${oneLine(title)}](${input.url(locale, page.path)}): ${oneLine(description)} (updated ${page.modified})${twin}`;
+    });
+
+  lines.push(`## Pages`, '', ...section(main), '');
+  for (const locale of others) {
+    const { own, english } = input.languageNames[locale];
+    lines.push(`## Pages in ${english} (${own}, ${locale})`, '', ...section(locale), '');
+  }
+  lines.push(
+    '## Not listed',
+    '',
+    '- The pages for signing in, buying, a free trial and connecting the extension to an account: they are personal, carry `noindex`, and are reached from the pages above.',
+    '',
+  );
+  return lines.join('\n');
+}

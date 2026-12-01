@@ -13,6 +13,7 @@ import test from 'node:test';
 import { defaultLocale, locales } from '../src/i18n/config.ts';
 import { gaId, gtagSrc } from '../src/lib/analytics.ts';
 import { pages } from '../src/lib/pages.ts';
+import { framingModified } from '../src/lib/llms.ts';
 import { indexedPages } from '../src/lib/seo.ts';
 import { serverPages } from '../src/lib/serverPages.ts';
 import { siteUrl } from '../src/lib/site.ts';
@@ -106,7 +107,7 @@ test('every built page is a listed page, apart from the 404', () => {
   );
 });
 
-test('the sitemap lists every indexed URL once, with its date and all its alternates', () => {
+test('the sitemap lists every indexed URL once, with its date and all its alternates, and /llms.txt', () => {
   const xml = readFileSync(join(dist, 'sitemap.xml'), 'utf8');
   const entries = [...xml.matchAll(/<url>([\s\S]*?)<\/url>/g)].map(([, body]) => ({
     loc: decode(body.match(/<loc>([^<]*)<\/loc>/)?.[1] ?? ''),
@@ -128,7 +129,9 @@ test('the sitemap lists every indexed URL once, with its date and all its altern
       alternates: [...locales.map(other => [other, urlOf(other, path)]), ['x-default', urlOf(defaultLocale, path)]],
     })),
   );
-  assert.deepEqual(entries, expected);
+  const llms = { loc: `${origin}/llms.txt`, lastmod: undefined as string | undefined, alternates: [] };
+  llms.lastmod = [framingModified, ...indexedPages.map(page => page.modified)].sort().at(-1);
+  assert.deepEqual(entries, [...expected, llms], 'the pages, then /llms.txt, dated by its newest page or framing');
 });
 
 test("every page's date is a real day, not in the future", () => {
@@ -144,8 +147,11 @@ test("every page's date is a real day, not in the future", () => {
   }
 });
 
-test('robots.txt points at the sitemap', () => {
-  assert.match(readFileSync(join(dist, 'robots.txt'), 'utf8'), new RegExp(`^Sitemap: ${origin}/sitemap\\.xml$`, 'm'));
+test('robots.txt allows everything and points at the sitemap and /llms.txt', () => {
+  const robots = readFileSync(join(dist, 'robots.txt'), 'utf8');
+  assert.match(robots, new RegExp(`^Sitemap: ${origin}/sitemap\\.xml$`, 'm'));
+  assert.match(robots, new RegExp(`^# .*${origin}/llms\\.txt$`, 'm'));
+  assert.doesNotMatch(robots, /^Disallow:/m, 'a page blocked here could never show its noindex');
 });
 
 test('the 404 page is not indexed and answers in the default locale', () => {

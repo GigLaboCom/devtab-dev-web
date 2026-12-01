@@ -91,6 +91,8 @@ const ldJson =
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <HeadIcons />
+    <!-- The map of the site for AI agents (llmstxt.org). -->
+    <link rel="describedby" href="/llms.txt" type="text/plain" />
     {noindex && <meta name="robots" content="noindex" />}
     {refresh && <meta http-equiv="refresh" content={`0;url=${refresh}`} />}
     {path !== undefined && (
