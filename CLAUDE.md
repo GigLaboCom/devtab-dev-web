@@ -2,6 +2,21 @@
 
 @AGENTS.md
 
+## Project skills
+
+The skills in `.claude/skills/` (committed) carry out the rules of
+AGENTS.md, "Search engines and agents"; use them for that work:
+
+- `seo-page-checklist`: adding, changing or removing a page, or adding a
+  locale;
+- `generate-ldjson`: the structured data (`src/lib/ldjson.ts`);
+- `llms-txt-update`: the accuracy pass over `/llms.txt`;
+- `md-page-twins`: the Markdown twins (`src/lib/twins.ts`);
+- `og-image`: a page's own share card.
+
+On a deployed site, the global `site-seo-audit` and `seo-change-monitor`
+skills check the same from outside.
+
 ## No agent attribution
 
 Commits, tags and release notes in this repository carry no AI or agent

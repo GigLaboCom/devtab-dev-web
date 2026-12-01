@@ -17,6 +17,7 @@ script/install-hooks
 pnpm install --frozen-lockfile
 pnpm dev        # http://localhost:4321
 pnpm check      # type check, lint, format check, build, tests: run before every commit
+pnpm icons      # the icons and the share cards into public/ (sharp), after changing src/brand/; commit the output
 
 # The backend (api/, supabase/, config/, contract/): README.md, "Backend".
 # Needs Docker and the Supabase CLI.
@@ -198,6 +199,10 @@ any default attribution a tool adds:
   ones, and the implemented six (en, ru, de, es, fr, pt-BR). Add no
   language beyond them without the owner's word; a new one follows README,
   "Add a locale", the API's list and the mails included.
+- The one exception is the framing for agents, in English: the prose of
+  `/llms.txt` (`src/lib/llms.ts`) and the lines around a Markdown twin's
+  page text (`src/lib/twins.ts`). The pages' own words in them come from
+  the catalogues.
 - Every string goes into every catalogue, in the same change. A missing key
   fails the type check, the build and the tests. Never fall back to English
   at run time for a string; only a language that comes from outside (a
@@ -250,4 +255,56 @@ any default attribution a tool adds:
   page (`pages.cookies.items`).
 - Colours, radius and type faces come only from `src/styles/tokens.css`,
   through Tailwind utilities; no colour values in components.
+
+## Search engines and agents
+
+README.md, "Search engines and agents", says how it works; these are the
+obligations.
+
+- Every page is listed in `src/lib/pages.ts` or `src/lib/serverPages.ts`
+  with its `modified` day (YYYY-MM-DD). Set it to the day the page's
+  visible text changes (its markup or any of its catalogue strings, in
+  any locale), in the same commit; not for typos or style. The sitemap's
+  `<lastmod>` and the JSON-LD `dateModified` both read it; never derive a
+  page's date from the build, a file's time or the clock.
+- Every indexed page has `pages.<id>.title` and `pages.<id>.description`
+  in all six catalogues within the limits of `src/lib/seo.ts`: a
+  `<title>` of at most 60 characters and about 580 pixels, a description
+  of 120 to 160 characters, each unique in its locale; `og:title` and
+  `og:description` repeat them. Never pad a description with invented
+  words: one that must stay short while its text awaits the owner goes on
+  `shortDescriptionsAwaitingOwner`, and comes off once it is long enough.
+- Every page but the 404 carries the one JSON-LD `@graph` that
+  `src/lib/ldjson.ts` builds; never a hand-written block. Its names and
+  descriptions are the page's visible title and description, word for
+  word. Never put a price, an offer, a rating, a review, a feature or any
+  other product fact into structured data, /llms.txt, a twin or a card
+  unless the page itself shows it and it is true; no `FAQPage` or
+  `HowTo`.
+- The sitemap lists exactly the indexed pages (the prerendered ones and
+  the server's with `index: true`) in every locale, each with its
+  `<lastmod>` and its alternates in every locale and `x-default`, and
+  `/llms.txt` once. It never lists a `noindex` page, the 404 or a twin.
+  `robots.txt` blocks nothing (hide a page with `noindex`, which a blocked
+  page could never show) and names the sitemap and /llms.txt.
+- `/llms.txt` (`src/lib/llms.ts`) and the Markdown twins
+  (`src/lib/twins.ts`, `<page>/index.md` and `<page>.md`) are generated
+  from the page lists and the catalogues; never write a page into either
+  by hand. When a page or a locale is added or removed, or a page moves
+  between indexed and `noindex`, check both: an indexed page needs its
+  twin's body in `bodies`, a change to what the site is needs the framing
+  of /llms.txt and `framingModified`. Their framing is English, for
+  agents; the pages' own words come from the catalogues. The tests guard
+  that every indexed page in every locale is listed once and has a twin,
+  that every address in /llms.txt is a built page, and that twins are
+  plain Markdown with absolute links.
+- Every page shows the site's share card, `public/og.png`, unless
+  `pageCards` in `src/brand/icons.ts` names its own, drawn by `pnpm icons`
+  with the page's title from its catalogue (one, or one per locale) and
+  committed. No card from placeholder copy, and keep `og.png` unchanged
+  when changing the script.
+- Adding a page: the page list with its date, six catalogues within the
+  limits, its twin's body; the sitemap, the JSON-LD, /llms.txt and the
+  share card follow from data; then `pnpm check` (the
+  `seo-page-checklist` skill has the whole list).
 - No push, no remotes, no deploy unless the owner asks.
