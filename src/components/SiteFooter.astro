@@ -70,7 +70,7 @@ const columns = [
     <div class="mt-12 flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-t border-border pt-6 font-mono text-xs text-muted-foreground">
       <span>{footer.rights}</span>
       <span class="flex flex-wrap items-center gap-x-5 gap-y-2">
-        <a href={getRelativeLocaleUrl(locale, pages.cookies)} class="transition-colors hover:text-foreground">
+        <a href={getRelativeLocaleUrl(locale, pages.cookies.path)} class="transition-colors hover:text-foreground">
           {t.pages.cookies.title}
         </a>
         {ga && (

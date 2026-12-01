@@ -118,7 +118,7 @@ try {
   await tab('Page.enable');
 
   const paths = [
-    ...Object.entries(pages).map(([id, path]) => [id, path] as const),
+    ...Object.entries(pages).map(([id, page]) => [id, page.path] as const),
     ...Object.entries(serverPages).map(([id, page]) => [id, page.path] as const),
   ].map(([id, path]) => [id, id === 'checkout' ? `${path}?plan=pro-monthly` : path] as const);
 

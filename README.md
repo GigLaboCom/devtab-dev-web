@@ -247,7 +247,9 @@ Three steps; an `about` page as the example:
 1. `src/pages/[...locale]/about.astro`, like `index.astro`:
    `export const getStaticPaths = localeStaticPaths;` and
    `<BaseLayout locale={locale} page="about">`.
-2. `about: 'about/'` in `src/lib/pages.ts`.
+2. `about: { path: 'about/', modified: '<today>' }` in `src/lib/pages.ts`;
+   `modified` is the day the page's content last changed, which the sitemap's
+   `<lastmod>` gives (move it when the page's text changes).
 3. `pages.about` (at least `title` and `description`) in every catalogue.
 
 ## The server

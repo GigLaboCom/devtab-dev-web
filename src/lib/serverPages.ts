@@ -9,8 +9,9 @@
  * and back (`signIn`); a page with `script` runs one script of its own, built
  * and hashed into the policy by Astro (the others run none).
  * Like the pages of `src/lib/pages.ts`, each has `pages.<id>` (title and
- * description) in every catalogue, and tests/server.test.ts checks every one
- * in every locale on the built server.
+ * description) in every catalogue and `modified`, the day its content last
+ * changed (the rule is in `src/lib/pages.ts`), and tests/server.test.ts checks
+ * every one in every locale on the built server.
  */
 interface ServerPage {
   readonly path: string;
@@ -18,21 +19,44 @@ interface ServerPage {
   readonly session: boolean;
   readonly signIn: boolean;
   readonly script: boolean;
+  /** YYYY-MM-DD: the sitemap's `<lastmod>` and the structured data's `dateModified`. */
+  readonly modified: string;
 }
 
 const list = {
-  pro: { path: 'pro/', index: true, session: false, signIn: false, script: false },
-  signIn: { path: 'sign-in/', index: false, session: true, signIn: false, script: false },
+  pro: { path: 'pro/', index: true, session: false, signIn: false, script: false, modified: '2026-11-30' },
+  signIn: { path: 'sign-in/', index: false, session: true, signIn: false, script: false, modified: '2026-11-28' },
   // The pages of the `password` sign-in method (src/lib/auth/config.ts): 404 when it is off.
-  signUp: { path: 'sign-up/', index: false, session: true, signIn: false, script: false },
-  forgotPassword: { path: 'forgot-password/', index: false, session: true, signIn: false, script: false },
-  resetPassword: { path: 'reset-password/', index: false, session: true, signIn: false, script: false },
-  connect: { path: 'pro/connect/', index: false, session: true, signIn: true, script: true },
+  signUp: { path: 'sign-up/', index: false, session: true, signIn: false, script: false, modified: '2026-11-27' },
+  forgotPassword: {
+    path: 'forgot-password/',
+    index: false,
+    session: true,
+    signIn: false,
+    script: false,
+    modified: '2026-11-27',
+  },
+  resetPassword: {
+    path: 'reset-password/',
+    index: false,
+    session: true,
+    signIn: false,
+    script: false,
+    modified: '2026-11-27',
+  },
+  connect: { path: 'pro/connect/', index: false, session: true, signIn: true, script: true, modified: '2026-11-30' },
   // Buying, with or without an account, and the return from the payment page.
-  checkout: { path: 'pro/checkout/', index: false, session: true, signIn: false, script: false },
-  thanks: { path: 'pro/thanks/', index: false, session: true, signIn: false, script: false },
+  checkout: {
+    path: 'pro/checkout/',
+    index: false,
+    session: true,
+    signIn: false,
+    script: false,
+    modified: '2026-11-30',
+  },
+  thanks: { path: 'pro/thanks/', index: false, session: true, signIn: false, script: false, modified: '2026-11-30' },
   // The trial without a card: a signed-in person starts it.
-  trial: { path: 'pro/trial/', index: false, session: true, signIn: false, script: false },
+  trial: { path: 'pro/trial/', index: false, session: true, signIn: false, script: false, modified: '2026-11-30' },
 };
 
 export type ServerPageId = keyof typeof list;

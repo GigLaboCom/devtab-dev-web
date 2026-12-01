@@ -1,26 +1,23 @@
 /**
- * `/sitemap.xml`: every page of `src/lib/pages.ts` and every indexed page of
- * `src/lib/serverPages.ts` in every locale, each with its alternates in all
- * locales and `x-default` (the default locale). The tests check it against
- * the pages the build actually wrote and the server's pages.
+ * `/sitemap.xml`: every page search engines may index (`indexedPages`: the
+ * pages of `src/lib/pages.ts` and the indexed ones of
+ * `src/lib/serverPages.ts`) in every locale, each with its `<lastmod>` (the
+ * page's `modified`, the same date its structured data gives) and its
+ * alternates in all locales and `x-default` (the default locale). The
+ * server's `noindex` pages, the 404 and the Markdown twins are never listed:
+ * a twin points back at its page. The tests check it against the pages the
+ * build actually wrote and the server's pages.
  */
 import type { APIRoute } from 'astro';
 import { getAbsoluteLocaleUrl } from 'astro:i18n';
 import { defaultLocale, locales } from '../i18n';
-import { pages } from '../lib/pages';
-import { serverPages } from '../lib/serverPages';
+import { indexedPages } from '../lib/seo';
 
 const escapeXml = (value: string) =>
   value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 export const GET: APIRoute = () => {
-  const paths = [
-    ...Object.values(pages),
-    ...Object.values(serverPages)
-      .filter(page => page.index)
-      .map(page => page.path),
-  ];
-  const entries = paths.flatMap(path => {
+  const entries = indexedPages.flatMap(({ path, modified }) => {
     const alternates = [
       ...locales.map(locale => [locale, getAbsoluteLocaleUrl(locale, path)]),
       ['x-default', getAbsoluteLocaleUrl(defaultLocale, path)],
@@ -28,7 +25,13 @@ export const GET: APIRoute = () => {
       .map(([hreflang, href]) => `    <xhtml:link rel="alternate" hreflang="${hreflang}" href="${escapeXml(href)}"/>`)
       .join('\n');
     return locales.map(locale =>
-      ['  <url>', `    <loc>${escapeXml(getAbsoluteLocaleUrl(locale, path))}</loc>`, alternates, '  </url>'].join('\n'),
+      [
+        '  <url>',
+        `    <loc>${escapeXml(getAbsoluteLocaleUrl(locale, path))}</loc>`,
+        `    <lastmod>${modified}</lastmod>`,
+        alternates,
+        '  </url>',
+      ].join('\n'),
     );
   });
   const xml = [

@@ -13,6 +13,7 @@ import test from 'node:test';
 import { defaultLocale, locales } from '../src/i18n/config.ts';
 import { gaId, gtagSrc } from '../src/lib/analytics.ts';
 import { pages } from '../src/lib/pages.ts';
+import { indexedPages } from '../src/lib/seo.ts';
 import { serverPages } from '../src/lib/serverPages.ts';
 import { siteUrl } from '../src/lib/site.ts';
 import { cspProblems } from './csp.ts';
@@ -20,6 +21,9 @@ import { decode, tags } from './html.ts';
 
 const dist = new URL('../dist/client/', import.meta.url).pathname;
 const origin = new URL(siteUrl).origin;
+
+/** The locale-neutral paths of the prerendered pages. */
+const pagePaths = Object.values(pages).map(page => page.path);
 
 /** The address a page is served at: the default locale at the root, the others under their prefix. */
 const pathOf = (locale: string, path: string) =>
@@ -52,7 +56,7 @@ test('the build exists', () => {
 });
 
 test('every page exists in every locale, with its language, canonical URL and alternates', () => {
-  for (const path of Object.values(pages)) {
+  for (const path of pagePaths) {
     for (const locale of locales) {
       const file = fileOf(locale, path);
       assert.ok(existsSync(file), `${relative(dist, file)} is missing`);
@@ -79,7 +83,7 @@ test('every page exists in every locale, with its language, canonical URL and al
 });
 
 test('the language switch links the same page in every locale and marks the current one', () => {
-  for (const path of Object.values(pages)) {
+  for (const path of pagePaths) {
     for (const locale of locales) {
       const html = readFileSync(fileOf(locale, path), 'utf8');
       const links = tags(html, 'a').filter(link => link.has('hreflang'));
@@ -93,7 +97,7 @@ test('the language switch links the same page in every locale and marks the curr
 });
 
 test('every built page is a listed page, apart from the 404', () => {
-  const expected = new Set(Object.values(pages).flatMap(path => locales.map(locale => fileOf(locale, path))));
+  const expected = new Set(pagePaths.flatMap(path => locales.map(locale => fileOf(locale, path))));
   const unlisted = files(dist, '.html').filter(file => !expected.has(file) && relative(dist, file) !== '404.html');
   assert.deepEqual(
     unlisted.map(file => relative(dist, file)),
@@ -102,22 +106,42 @@ test('every built page is a listed page, apart from the 404', () => {
   );
 });
 
-test('the sitemap lists every localised URL once, with all its alternates', () => {
+test('the sitemap lists every indexed URL once, with its date and all its alternates', () => {
   const xml = readFileSync(join(dist, 'sitemap.xml'), 'utf8');
   const entries = [...xml.matchAll(/<url>([\s\S]*?)<\/url>/g)].map(([, body]) => ({
     loc: decode(body.match(/<loc>([^<]*)<\/loc>/)?.[1] ?? ''),
+    lastmod: body.match(/<lastmod>([^<]*)<\/lastmod>/)?.[1],
     alternates: [...body.matchAll(/hreflang="([^"]*)" href="([^"]*)"/g)].map(([, lang, href]) => [lang, decode(href)]),
   }));
   const indexed = Object.values(serverPages)
     .filter(page => page.index)
     .map(page => page.path);
-  const expected = [...Object.values(pages), ...indexed].flatMap(path =>
+  assert.deepEqual(
+    indexedPages.map(page => page.path),
+    [...pagePaths, ...indexed],
+    'the indexed pages are the prerendered ones and the indexed server pages',
+  );
+  const expected = indexedPages.flatMap(({ path, modified }) =>
     locales.map(locale => ({
       loc: urlOf(locale, path),
+      lastmod: modified,
       alternates: [...locales.map(other => [other, urlOf(other, path)]), ['x-default', urlOf(defaultLocale, path)]],
     })),
   );
   assert.deepEqual(entries, expected);
+});
+
+test("every page's date is a real day, not in the future", () => {
+  const today = new Date().toISOString().slice(0, 10);
+  const dated = [
+    ...Object.entries(pages).map(([id, page]) => [id, page.modified]),
+    ...Object.entries(serverPages).map(([id, page]) => [id, page.modified]),
+  ];
+  for (const [id, modified] of dated) {
+    assert.match(modified, /^\d{4}-\d{2}-\d{2}$/, `${id}: modified is YYYY-MM-DD`);
+    assert.equal(new Date(`${modified}T00:00:00Z`).toISOString().slice(0, 10), modified, `${id}: a real day`);
+    assert.ok(modified <= today, `${id}: modified ${modified} is in the future`);
+  }
 });
 
 test('robots.txt points at the sitemap', () => {
