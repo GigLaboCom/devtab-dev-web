@@ -37,8 +37,12 @@ export interface LlmsInput {
   twin?: (locale: string, path: string) => string;
 }
 
-/** Collapses a catalogue string to one line, as a list item needs it. */
-const oneLine = (text: string) => text.replace(/\s+/g, ' ').trim();
+/**
+ * Collapses a catalogue string to one line, as a list item needs it: line
+ * breaks and runs of spaces, but not a no-break space (French writes one
+ * before : ; ? !).
+ */
+const oneLine = (text: string) => text.replace(/[ \t\r\n]+/g, ' ').trim();
 
 export function llmsTxt(input: LlmsInput): string {
   const [main, ...others] = input.locales;
