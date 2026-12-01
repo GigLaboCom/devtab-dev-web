@@ -26,7 +26,7 @@ import {
   vectorIcons,
   webManifest,
 } from '../src/brand/icons.ts';
-import { iconSvg, loadMark, parseMark } from '../src/brand/tile.ts';
+import { iconSvg, loadBrand, parseDrawing, signOf } from '../src/brand/tile.ts';
 import { defaultLocale, locales } from '../src/i18n/config.ts';
 import { literalText } from './astro-text.ts';
 
@@ -65,9 +65,9 @@ test('an alias is a byte copy of its original', () => {
 });
 
 test('the vector icons and the generated text files are what the sources give', () => {
-  const mark = loadMark();
+  const brand = loadBrand();
   for (const icon of vectorIcons) {
-    assert.equal(readFileSync(publicFile(icon.file), 'utf8'), iconSvg(mark, icon.source), icon.file);
+    assert.equal(readFileSync(publicFile(icon.file), 'utf8'), iconSvg(brand, icon.source), icon.file);
   }
   assert.equal(readFileSync(publicFile(MANIFEST), 'utf8'), webManifest(), MANIFEST);
   assert.equal(readFileSync(publicFile(BROWSERCONFIG), 'utf8'), browserconfigXml(), BROWSERCONFIG);
@@ -116,10 +116,30 @@ test('the head names only files in public/, the SVG favicon first', () => {
   assert.deepEqual(literalText(headIcons), [], 'no text of its own');
 });
 
-test('the mark is measured by its ink and refuses another canvas', () => {
-  const mark = loadMark();
-  assert.ok(mark.ink.width > 0 && mark.ink.width <= 64 && mark.ink.height > 0 && mark.ink.height <= 64);
-  assert.ok(!mark.body.includes('<!--'), 'no comments in what is served');
-  assert.throws(() => parseMark('<svg viewBox="0 0 32 32"><path d="M1 1h2"/></svg>'), /viewBox/);
-  assert.throws(() => parseMark('<svg viewBox="0 0 64 64"><circle r="1"/></svg>'), /path/);
+test("the drawings are the extension's, the small mark sits on its grid, and the sign is three shapes", () => {
+  const brand = loadBrand();
+  assert.equal(brand.compact.viewBox, '0 0 16 16');
+  assert.equal(brand.small.viewBox, '0 0 128 128');
+  assert.equal(brand.master.viewBox, '0 0 128 128');
+  assert.ok(
+    !brand.small.body.includes('micro-accents') && !brand.small.body.includes('filter='),
+    'icon-48: no accents, no glow',
+  );
+  // Every horizontal edge of the small mark's sign on a whole pixel (the border's half pixel is its stroke's centre).
+  const sign16 = brand.compact.body.replace(/<rect x="0\.5"[^>]*\/>/, '');
+  for (const [, y = ''] of sign16.matchAll(/\by="([\d.]+)"/g))
+    assert.ok(Number.isInteger(Number(y)), `icon-16: y=${y}`);
+  for (const [, x = ''] of sign16.matchAll(/<rect[^>]*\bx="([\d.]+)"/g))
+    assert.ok(Number.isInteger(Number(x)), `icon-16: x=${x}`);
+  assert.equal((brand.sign.match(/<(path|polygon|rect)\b/g) ?? []).length, 3);
+  assert.ok(!brand.sign.includes('fill='), 'the sign takes its colour from its group');
+  assert.throws(() => parseDrawing('<svg><path d="M1 1h2"/></svg>', 'x.svg'), /viewBox/);
+  assert.throws(() => signOf(parseDrawing('<svg viewBox="0 0 128 128"><rect/></svg>', 'x.svg')), /sign/);
+  // The same files as the extension's icons-src (see tile.ts): no copy drifts in what it draws.
+  for (const file of ['icon-16.svg', 'icon-48.svg', 'icon-128.svg']) {
+    assert.ok(
+      !readFileSync(new URL(`../src/brand/${file}`, import.meta.url), 'utf8').includes('\n\n'),
+      `${file}: no blank lines`,
+    );
+  }
 });

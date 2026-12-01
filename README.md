@@ -135,7 +135,7 @@ src/pages/auth/           the sign-in endpoints: sign-in (mail), password, googl
 src/pages/                404, robots.txt, sitemap.xml, llms.txt, [...twin].md (the Markdown twins)
 src/styles/tokens.css     the design tokens (working values)
 src/styles/global.css     Tailwind, the token utilities and the style's shared pieces
-src/brand/                the brand art (mark.svg), the icon drawings (tile.ts), the list of icons and share cards (icons.ts)
+src/brand/                the owner's mark (icon-16/48/128.svg, as the extension's), the drawings (tile.ts), the icons and cards (icons.ts)
 script/icons.ts           writes the icon set and the share cards into public/ from src/brand/
 .claude/skills/           the project's skills: structured data, llms.txt, twins, share cards, the page checklist
 script/placeholders.ts    draws the home page's placeholder pictures into public/images/placeholders/
@@ -566,11 +566,17 @@ pictures are placeholders, `public/images/placeholders/*.svg`, drawn by
 
 The favicons, the app icons (Android, iOS, Windows), the Safari pinned-tab
 mask, the web app manifest, `browserconfig.xml`, the share card
-(`og.png`, 1200 × 630) and the pages' own cards (`pageCards`, in `public/og/`) are drawn from one piece of brand art,
-`src/brand/mark.svg`. `src/brand/tile.ts` builds the drawings from it (the
-rounded tile, a compact one for 48 px and less, full-bleed and maskable
-squares, the wide Windows tile), `src/brand/icons.ts` says which file is
-rendered from which drawing at which size, and
+(`og.png`, 1200 × 630) and the pages' own cards (`pageCards`, in `public/og/`) are drawn from the owner's
+DevTab.Dev mark, three drawings in `src/brand/`, byte for byte the
+extension's `extension/icons-src/`: `icon-16.svg` (16 and 32 px, the SVG
+favicon; its edges on the 16 px grid), `icon-48.svg` (48 px and the
+header's logo, `public/logo.svg`: the master without its small accents and
+its glow) and `icon-128.svg` (the master, 96 px and up). `src/brand/tile.ts`
+builds the drawings from them (the master full bleed on its dark ground for
+iOS, Windows and Android's maskable icon, the wide Windows tile, and the
+sign alone in white, `public/logo-white.svg`, and in black, Safari's mask),
+`src/brand/icons.ts` says which file is rendered from which drawing at which
+size, and
 `src/components/HeadIcons.astro` writes the head's tags for them.
 
 ```bash

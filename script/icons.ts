@@ -1,13 +1,13 @@
 /**
  * Renders the favicon, app-icon and share-card set from the brand art
- * (`src/brand/mark.svg`) into `public/`. The output is committed, so neither
+ * (`src/brand/icon-16.svg`, `icon-48.svg`, `icon-128.svg`) into `public/`. The output is committed, so neither
  * the build nor CI needs sharp: run it after the art or the list changes.
  *
  *   pnpm icons                # into public/
  *   pnpm icons --out <dir>    # somewhere else, to preview a change
  *
- * What goes where is `src/brand/icons.ts`; the drawings (tile, compact,
- * square, maskable, wide, mono) are `src/brand/tile.ts`. The share card's
+ * What goes where is `src/brand/icons.ts`; the drawings (compact, small,
+ * tile, square, maskable, wide, mono, mark) are `src/brand/tile.ts`. The share card's
  * wordmark is set in the fonts of the machine that runs this, which is one
  * more reason the output is committed rather than generated in CI. A page
  * with a card of its own (`pageCards` in `src/brand/icons.ts`) gets the same
@@ -27,6 +27,7 @@ import {
   browserconfigXml,
   FAVICON_ICO,
   ICO_SIZES,
+  icoSource,
   MANIFEST,
   OG_IMAGE,
   pageCards,
@@ -35,7 +36,14 @@ import {
   vectorIcons,
   webManifest,
 } from '../src/brand/icons.ts';
-import { BRAND_BACKGROUND, GRADIENT_FROM, GRADIENT_TO, type IconSource, iconSvg, loadMark } from '../src/brand/tile.ts';
+import {
+  BRAND_BACKGROUND,
+  GRADIENT_FROM,
+  GRADIENT_TO,
+  type IconSource,
+  iconSvg,
+  loadBrand,
+} from '../src/brand/tile.ts';
 
 // pnpm forwards a stray `--`; it is not an option.
 const args = process.argv.slice(2).filter(arg => arg !== '--');
@@ -43,11 +51,11 @@ const { values } = parseArgs({ args, options: { out: { type: 'string' } } });
 const cwd = process.env.INIT_CWD ?? process.cwd();
 const outDir = resolve(cwd, values.out ?? new URL('../public', import.meta.url).pathname);
 
-const mark = loadMark();
+const brand = loadBrand();
 
 /** Rasterises at the target size (not a big render scaled down), so small sizes stay crisp. */
 const renderPng = (source: IconSource, width: number, height = width) =>
-  sharp(Buffer.from(iconSvg(mark, source, { width, height })))
+  sharp(Buffer.from(iconSvg(brand, source, { width, height })))
     .png({ compressionLevel: 9 })
     .toBuffer();
 
@@ -156,9 +164,11 @@ for (const [from, to] of aliases) {
   written.set(to, data);
 }
 for (const icon of vectorIcons) {
-  written.set(icon.file, iconSvg(mark, icon.source));
+  written.set(icon.file, iconSvg(brand, icon.source));
 }
-const icoImages = await Promise.all(ICO_SIZES.map(async size => ({ size, data: await renderPng('compact', size) })));
+const icoImages = await Promise.all(
+  ICO_SIZES.map(async size => ({ size, data: await renderPng(icoSource(size), size) })),
+);
 written.set(FAVICON_ICO, encodeIco(icoImages));
 written.set(MANIFEST, webManifest());
 written.set(BROWSERCONFIG, browserconfigXml());

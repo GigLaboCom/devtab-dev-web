@@ -1,37 +1,16 @@
 ---
 /**
- * The brand's tile, drawn inline: the white mark (src/brand/mark.svg, the
- * same paths) on the brand gradient. Decoration: the wordmark beside it
- * names the product. `id` keeps the gradient's id unique when the page shows
- * the tile twice (the header and the footer).
+ * The brand's mark beside the wordmark (the header, the footer): the owner's
+ * mark as drawn for mid sizes (`public/logo.svg`, from src/brand/icon-48.svg
+ * by `pnpm icons`). Decoration: the wordmark beside it names the product,
+ * so its text alternative is empty.
  */
 interface Props {
-  id: string;
   /** Edge length in CSS pixels. */
   size?: number;
 }
 
-const { id, size = 28 } = Astro.props;
-const gradient = `brand-${id}`;
+const { size = 28 } = Astro.props;
 ---
 
-<svg viewBox="0 0 64 64" width={size} height={size} aria-hidden="true" class="shrink-0">
-  <defs>
-    <linearGradient id={gradient} x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#3B82F6"></stop>
-      <stop offset="1" stop-color="#8B5CF6"></stop>
-    </linearGradient>
-  </defs>
-  <rect width="64" height="64" rx="15" fill={`url(#${gradient})`}></rect>
-  <g
-    transform="translate(12.5 12.5) scale(0.61)"
-    fill="none"
-    stroke="#fff"
-    stroke-width="5"
-    stroke-linecap="round"
-    stroke-linejoin="round">
-    <path d="M7 50V28.5a6 6 0 0 1 6-6h1.5l3.3-9.6A4 4 0 0 1 21.6 10h12.8a4 4 0 0 1 3.8 2.9l3.3 9.6H51a6 6 0 0 1 6 6V50a6 6 0 0 1-6 6H13a6 6 0 0 1-6-6z"></path>
-    <path d="M19 33.5l7 6-7 6"></path>
-    <path d="M32 45.5h12"></path>
-  </g>
-</svg>
+<img src="/logo.svg" width={size} height={size} alt="" class="shrink-0" />

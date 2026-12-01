@@ -13,7 +13,7 @@ import type { Locale } from '../i18n/config.ts';
 import { wordmark } from '../i18n/wordmark.ts';
 import type { PageId } from '../lib/pages.ts';
 import type { ServerPageId } from '../lib/serverPages.ts';
-import { BRAND_BACKGROUND, GRADIENT_TO, type IconSource } from './tile.ts';
+import { BRAND_BACKGROUND, GRADIENT_FROM, type IconSource } from './tile.ts';
 
 export interface RasterIcon {
   file: string;
@@ -25,8 +25,13 @@ export interface RasterIcon {
 const squares = (prefix: string, source: IconSource, sizes: readonly number[]): RasterIcon[] =>
   sizes.map(size => ({ file: `${prefix}-${size}x${size}.png`, width: size, height: size, source }));
 
-/** Classic favicons: tabs, bookmarks, history, browsers without SVG favicons. 48 px and less use the compact tile. */
-const COMPACT_FAVICON_SIZES = [16, 32, 48] as const;
+/**
+ * Classic favicons: tabs, bookmarks, history, browsers without SVG favicons.
+ * 16 and 32 px from the small mark (its edges on the 16 px grid), 48 from
+ * the master without its accents and glow, the rest from the master.
+ */
+const COMPACT_FAVICON_SIZES = [16, 32] as const;
+const SMALL_FAVICON_SIZES = [48] as const;
 const FAVICON_SIZES = [96, 192, 256, 512] as const;
 /** Android and Chrome's home screen, through the manifest. */
 const ANDROID_SIZES = [192, 512] as const;
@@ -37,11 +42,13 @@ const APPLE_SIZES = [152, 167, 180] as const;
 /** Windows' pinned tiles (browserconfig.xml). */
 const MSTILE_SIZES = [70, 150, 310] as const;
 const MSTILE_WIDE: RasterIcon = { file: 'mstile-310x150.png', width: 310, height: 150, source: 'wide' };
-/** Sizes packed into favicon.ico, smallest first, from the compact tile. */
+/** Sizes packed into favicon.ico, smallest first, each from its drawing. */
 export const ICO_SIZES = [16, 32, 48] as const;
+export const icoSource = (size: number): IconSource => (size <= 32 ? 'compact' : 'small');
 
 export const rasterIcons: readonly RasterIcon[] = [
   ...squares('favicon', 'compact', COMPACT_FAVICON_SIZES),
+  ...squares('favicon', 'small', SMALL_FAVICON_SIZES),
   ...squares('favicon', 'tile', FAVICON_SIZES),
   ...squares('android-chrome', 'tile', ANDROID_SIZES),
   ...squares('maskable-icon', 'maskable', MASKABLE_SIZES),
@@ -54,6 +61,8 @@ export const vectorIcons: readonly { file: string; source: IconSource }[] = [
   { file: 'favicon.svg', source: 'compact' },
   { file: 'safari-pinned-tab.svg', source: 'mono' },
   { file: 'logo-white.svg', source: 'mark' },
+  // The header's and the footer's logo (BrandMark.astro).
+  { file: 'logo.svg', source: 'small' },
 ];
 
 /** `apple-touch-icon.png` without a size is what iOS asks for when no tag answers. */
@@ -97,7 +106,7 @@ export function shareCard(page: PageId | ServerPageId | undefined, locale: Local
 export const LOGO = { file: 'favicon-512x512.png', width: 512, height: 512 } as const;
 
 /** The colour Safari tints the pinned-tab mask with: the gradient's violet end. */
-export const MASK_ICON_COLOR = GRADIENT_TO;
+export const MASK_ICON_COLOR = GRADIENT_FROM;
 export const THEME_COLOR = BRAND_BACKGROUND;
 
 export interface IconLink {
