@@ -1,0 +1,34 @@
+---
+/**
+ * The <head> tags for the icon set and the share card: every file is in
+ * public/, written by `pnpm icons` from src/brand/ (what goes where:
+ * src/brand/icons.ts). The share card's address is absolute, on the site's
+ * own host, as Open Graph asks.
+ */
+import {
+  BROWSERCONFIG,
+  iconLinks,
+  MANIFEST,
+  MASK_ICON_COLOR,
+  OG_IMAGE,
+  SAFARI_PINNED_TAB,
+  THEME_COLOR,
+} from '../brand/icons.ts';
+import { siteUrl } from '../lib/site.ts';
+
+const ogImage = new URL(`/${OG_IMAGE.file}`, Astro.site ?? siteUrl).href;
+---
+
+{iconLinks.map(link => (
+  <link rel={link.rel} href={link.href} type={link.type} sizes={link.sizes} />
+))}
+<link rel="manifest" href={`/${MANIFEST}`} />
+<link rel="mask-icon" href={`/${SAFARI_PINNED_TAB}`} color={MASK_ICON_COLOR} />
+<meta name="msapplication-config" content={`/${BROWSERCONFIG}`} />
+<meta name="msapplication-TileColor" content={THEME_COLOR} />
+<meta name="theme-color" content={THEME_COLOR} />
+<meta property="og:image" content={ogImage} />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:width" content={String(OG_IMAGE.width)} />
+<meta property="og:image:height" content={String(OG_IMAGE.height)} />
+<meta name="twitter:card" content="summary_large_image" />

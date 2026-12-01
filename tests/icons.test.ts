@@ -1,0 +1,111 @@
+/**
+ * The icon set, from the sources and public/ (no build, no sharp): it is
+ * generated ahead of time and committed, so a reference can outlive the file
+ * it names, and a broken favicon never fails a build. Every file
+ * src/brand/icons.ts lists is in public/ with the right size, the vector
+ * files and the generated text are what the sources give today, and the
+ * head, the manifest and browserconfig.xml name only files that exist.
+ * When this fails: `pnpm icons`.
+ */
+import assert from 'node:assert/strict';
+import { existsSync, readFileSync } from 'node:fs';
+import test from 'node:test';
+import {
+  aliases,
+  BROWSERCONFIG,
+  browserconfigXml,
+  FAVICON_ICO,
+  ICO_SIZES,
+  iconLinks,
+  MANIFEST,
+  OG_IMAGE,
+  rasterIcons,
+  SAFARI_PINNED_TAB,
+  vectorIcons,
+  webManifest,
+} from '../src/brand/icons.ts';
+import { iconSvg, loadMark, parseMark } from '../src/brand/tile.ts';
+import { literalText } from './astro-text.ts';
+
+const publicFile = (path: string) => new URL(`../public/${path.replace(/^\//, '')}`, import.meta.url);
+const headIcons = readFileSync(new URL('../src/components/HeadIcons.astro', import.meta.url), 'utf8');
+
+/** Width and height from a PNG's IHDR chunk. */
+function pngSize(data: Buffer): [number, number] {
+  assert.equal(data.subarray(1, 4).toString('latin1'), 'PNG', 'a PNG signature');
+  assert.equal(data.subarray(12, 16).toString('latin1'), 'IHDR', 'IHDR first');
+  return [data.readUInt32BE(16), data.readUInt32BE(20)];
+}
+
+test('every raster icon is in public/ at its size', () => {
+  for (const icon of [...rasterIcons, { file: OG_IMAGE.file, width: OG_IMAGE.width, height: OG_IMAGE.height }]) {
+    assert.ok(existsSync(publicFile(icon.file)), `public/${icon.file} is missing`);
+    assert.deepEqual(pngSize(readFileSync(publicFile(icon.file))), [icon.width, icon.height], icon.file);
+  }
+});
+
+test('an alias is a byte copy of its original', () => {
+  for (const [from, to] of aliases) {
+    assert.ok(readFileSync(publicFile(to)).equals(readFileSync(publicFile(from))), `${to} differs from ${from}`);
+  }
+});
+
+test('the vector icons and the generated text files are what the sources give', () => {
+  const mark = loadMark();
+  for (const icon of vectorIcons) {
+    assert.equal(readFileSync(publicFile(icon.file), 'utf8'), iconSvg(mark, icon.source), icon.file);
+  }
+  assert.equal(readFileSync(publicFile(MANIFEST), 'utf8'), webManifest(), MANIFEST);
+  assert.equal(readFileSync(publicFile(BROWSERCONFIG), 'utf8'), browserconfigXml(), BROWSERCONFIG);
+});
+
+test('favicon.ico holds the PNGs of every ICO size, smallest first', () => {
+  const ico = readFileSync(publicFile(FAVICON_ICO));
+  assert.equal(ico.readUInt16LE(2), 1, 'an icon');
+  assert.equal(ico.readUInt16LE(4), ICO_SIZES.length, 'the number of images');
+  ICO_SIZES.forEach((size, i) => {
+    const entry = 6 + 16 * i;
+    assert.equal(ico.readUInt8(entry), size, `entry ${i}: width`);
+    assert.equal(ico.readUInt8(entry + 1), size, `entry ${i}: height`);
+    const length = ico.readUInt32LE(entry + 8);
+    const offset = ico.readUInt32LE(entry + 12);
+    assert.deepEqual(pngSize(ico.subarray(offset, offset + length)), [size, size], `entry ${i}: the PNG`);
+  });
+});
+
+test('the manifest and browserconfig.xml name only files in public/', () => {
+  const manifest = JSON.parse(webManifest()) as { icons: { src: string; sizes: string; purpose: string }[] };
+  assert.ok(
+    manifest.icons.some(icon => icon.purpose === 'maskable'),
+    'a maskable icon',
+  );
+  for (const icon of manifest.icons) {
+    assert.ok(existsSync(publicFile(icon.src)), `${MANIFEST}: ${icon.src} is missing`);
+    const [width, height] = icon.sizes.split('x').map(Number);
+    assert.deepEqual(pngSize(readFileSync(publicFile(icon.src))), [width, height], `${MANIFEST}: ${icon.src}`);
+  }
+  const tiles = [...browserconfigXml().matchAll(/src="([^"]+)"/g)].map(([, src = '']) => src);
+  assert.equal(tiles.length, 4, 'four Windows tiles');
+  for (const src of tiles) assert.ok(existsSync(publicFile(src)), `${BROWSERCONFIG}: ${src} is missing`);
+});
+
+test('the head names only files in public/, the SVG favicon first', () => {
+  assert.deepEqual(iconLinks[0], { rel: 'icon', href: '/favicon.svg', type: 'image/svg+xml' });
+  for (const link of iconLinks) assert.ok(existsSync(publicFile(link.href)), `${link.href} is missing`);
+  for (const file of [MANIFEST, BROWSERCONFIG, SAFARI_PINNED_TAB, OG_IMAGE.file]) {
+    assert.ok(existsSync(publicFile(file)), `${file} is missing`);
+  }
+  // Any path the component writes out itself, rather than taking from icons.ts.
+  for (const [, path = ''] of headIcons.matchAll(/["'`](\/[\w./-]+\.(?:png|svg|ico|xml|webmanifest))["'`]/g)) {
+    assert.ok(existsSync(publicFile(path)), `HeadIcons.astro: ${path} is missing`);
+  }
+  assert.deepEqual(literalText(headIcons), [], 'no text of its own');
+});
+
+test('the mark is measured by its ink and refuses another canvas', () => {
+  const mark = loadMark();
+  assert.ok(mark.ink.width > 0 && mark.ink.width <= 64 && mark.ink.height > 0 && mark.ink.height <= 64);
+  assert.ok(!mark.body.includes('<!--'), 'no comments in what is served');
+  assert.throws(() => parseMark('<svg viewBox="0 0 32 32"><path d="M1 1h2"/></svg>'), /viewBox/);
+  assert.throws(() => parseMark('<svg viewBox="0 0 64 64"><circle r="1"/></svg>'), /path/);
+});
