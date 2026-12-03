@@ -534,6 +534,34 @@ The server reads it when it runs; every value is public.
 | `DEVTAB_EXTENSION_IDS`            | none                    | the extension builds `/pro/connect/` talks to, comma-separated |
 | `DEVTAB_GUEST_CHECKOUT`           | none (off)              | `true`: anyone may buy without an account (the API's too)      |
 
+### Deploying the site
+
+A deployment runs the site's server (`node dist/server/entry.mjs`, with
+`deploy/web.env.example`'s values) and sends every request to it. Serving
+`dist/client/` alone, from a CDN or a web server, is not enough: besides
+the server's pages (`/pro/` and signing in, buying, the trial), the server
+answers `/llms.txt` and every Markdown twin (`<page>/index.md`,
+`<page>.md`), which are not files of the build, and the plans page's twin
+reads the API like the page. A static host in front may serve
+`dist/client/` itself and pass the rest to the server, but then it must
+pass every address ending in `.md` and `/llms.txt` too.
+
+A reverse proxy or CDN in front of the server must keep the headers these
+answers carry, unchanged:
+
+- `Link` (a twin's `rel="canonical"` to its page, which keeps the twin out
+  of search results, and `rel="describedby"` to `/llms.txt`);
+- `Access-Control-Allow-Origin: *` on `/llms.txt` and the twins (an agent
+  in a browser reads them from another origin);
+- `Cache-Control` as the server sends it (an hour and
+  `stale-while-revalidate` for `/llms.txt` and the twins, five minutes for
+  `/pro/` and its twin, `no-store` for the personal pages and for an
+  answer without the API), and `Content-Type`, `Content-Language`,
+  `Content-Disposition` and `X-Content-Type-Options`.
+
+It must not add `X-Robots-Tag: noindex` to them, nor rewrite `.md`
+addresses to pages.
+
 ## Content security policy
 
 Every page carries a content security policy (`security.csp` in
