@@ -1,9 +1,11 @@
 /**
- * The Markdown twins as built (dist/client/, after `pnpm build`): one for
- * every indexed page in every locale, at both addresses, and no other;
- * plain Markdown (no HTML, absolute links, one `#` heading) that carries
- * the page's title, description, address and date; linked from the page's
- * head and from /llms.txt.
+ * The Markdown twins as the built server answers them (after `pnpm build`):
+ * one for every indexed page in every locale, at both addresses, and no
+ * other; served as Markdown with a `Link` to its page and to /llms.txt and
+ * no `noindex`, never as a static file; plain Markdown (no HTML, absolute
+ * links, one `#` heading) that carries the page's title, description,
+ * address and date, and the build's values as the page does; linked from
+ * the page's head and from /llms.txt.
  */
 import assert from 'node:assert/strict';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
@@ -11,14 +13,30 @@ import { join, relative } from 'node:path';
 import test from 'node:test';
 import { defaultLocale, locales } from '../src/i18n/config.ts';
 import { gaId } from '../src/lib/analytics.ts';
+import { agentFileCache } from '../src/lib/llms.ts';
+import { operator } from '../src/lib/operator.ts';
 import { pages } from '../src/lib/pages.ts';
 import { indexedPages } from '../src/lib/seo.ts';
-import { bodies, twinPaths, twinUrl } from '../src/lib/twins.ts';
-import { tags } from './html.ts';
+import { siteUrl } from '../src/lib/site.ts';
+import { bodies, twinHeaders, twinPaths, twinUrl } from '../src/lib/twins.ts';
+import { startBuiltServer } from './built-server.ts';
+import { tags, text } from './html.ts';
 import { catalogues, pathOf, urlOf } from './seo.ts';
 
 const dist = new URL('../dist/client/', import.meta.url).pathname;
+const origin = new URL(siteUrl).origin;
 const prefix = (locale: string) => (locale === defaultLocale ? '' : `${locale.toLowerCase()}/`);
+/** Text as a twin writes it in a paragraph (`plain` of src/lib/twins.ts). */
+const plain = (value: string) => value.replace(/([\\`*_[\]<>|])/g, '\\$1');
+
+// The server alone, no variable of the build: what a twin shows of the build must come from the build.
+const base = await startBuiltServer();
+/** A site path (without its leading slash) as the server answers it. */
+async function get(path: string): Promise<{ status: number; headers: Headers; body: string }> {
+  const response = await fetch(`${base}/${path}`, { redirect: 'manual' });
+  return { status: response.status, headers: response.headers, body: await response.text() };
+}
+const twinOf = async (locale: string, path: string) => (await get(twinPaths(prefix(locale), path)[0])).body;
 
 function files(directory: string, extension: string): string[] {
   return readdirSync(directory, { withFileTypes: true }).flatMap(entry => {
@@ -42,38 +60,88 @@ function markdownProblems(markdown: string): string[] {
   return problems;
 }
 
-test('every indexed page has a twin in every locale, at both addresses, and nothing else is one', () => {
-  const expected = new Set<string>();
+test('every indexed page has a twin in every locale, at both addresses, the same text', async () => {
   for (const locale of locales) {
     for (const page of indexedPages) {
       assert.ok(bodies[page.id], `${page.id}: a twin body in src/lib/twins.ts`);
       const paths = twinPaths(prefix(locale), page.path);
-      const texts = paths.map(path => {
-        expected.add(path);
-        const file = join(dist, path);
-        assert.ok(existsSync(file), `${path} is built`);
-        return readFileSync(file, 'utf8');
-      });
+      const texts: string[] = [];
+      for (const path of paths) {
+        const { status, body } = await get(path);
+        assert.equal(status, 200, `/${path}`);
+        texts.push(body);
+      }
       assert.ok(
         texts.every(text => text === texts[0]),
         `${paths.join(' and ')} are the same`,
       );
     }
   }
+});
+
+test('no twin and no /llms.txt is a file of the build: a static file would be sent without their headers', () => {
   assert.deepEqual(
-    files(dist, '.md')
-      .map(file => relative(dist, file))
-      .filter(path => !expected.has(path)),
+    files(dist, '.md').map(file => relative(dist, file)),
     [],
-    'twins of pages that are not indexed',
+  );
+  assert.ok(!existsSync(join(dist, 'llms.txt')), 'llms.txt');
+});
+
+test('every twin is served as Markdown in its language, with a Link to its page and to /llms.txt, and without noindex', async () => {
+  for (const locale of locales) {
+    for (const page of indexedPages) {
+      for (const path of twinPaths(prefix(locale), page.path)) {
+        const { headers } = await get(path);
+        const where = `/${path}`;
+        assert.equal(headers.get('content-type'), 'text/markdown; charset=utf-8', where);
+        assert.equal(headers.get('content-disposition'), 'inline', where);
+        assert.equal(headers.get('content-language'), locale, where);
+        assert.equal(
+          headers.get('link'),
+          `<${urlOf(locale, page.path)}>; rel="canonical", <${origin}/llms.txt>; rel="describedby"`,
+          where,
+        );
+        assert.equal(headers.get('x-content-type-options'), 'nosniff', where);
+        assert.equal(headers.get('access-control-allow-origin'), '*', where);
+        assert.equal(headers.get('cache-control'), agentFileCache, where);
+        assert.equal(headers.get('x-robots-tag'), null, where);
+        assert.equal(headers.get('set-cookie'), null, where);
+      }
+    }
+  }
+});
+
+test('an address ending with .md that is no twin is a plain 404: a page without one, an unknown page or language, the default language under its prefix', async () => {
+  for (const path of [
+    'nope.md',
+    'sign-in.md',
+    'pro/checkout/index.md',
+    'en/cookies.md',
+    'xx/cookies.md',
+    'cookies/index.md/',
+  ]) {
+    const { status, headers, body } = await get(path);
+    assert.equal(status, 404, `/${path}`);
+    if (path.endsWith('.md')) {
+      assert.equal(headers.get('content-type'), 'text/plain; charset=utf-8', `/${path}`);
+      assert.equal(body, 'Not found\n', `/${path}`);
+    }
+  }
+});
+
+test("a twin's Link header percent-encodes its addresses, as a header must", () => {
+  const headers = twinHeaders('ru', 'https://example.invalid/ру/страница/', 'https://example.invalid/llms.txt');
+  assert.equal(
+    headers.Link,
+    '<https://example.invalid/%D1%80%D1%83/%D1%81%D1%82%D1%80%D0%B0%D0%BD%D0%B8%D1%86%D0%B0/>; rel="canonical", <https://example.invalid/llms.txt>; rel="describedby"',
   );
 });
 
-test("every twin is plain Markdown with absolute links and one heading, and carries its page's words", () => {
+test("every twin is plain Markdown with absolute links and one heading, and carries its page's words", async () => {
   for (const locale of locales) {
     for (const page of indexedPages) {
       const path = twinPaths(prefix(locale), page.path)[0];
-      const markdown = readFileSync(join(dist, path), 'utf8');
+      const markdown = await twinOf(locale, page.path);
       assert.deepEqual(markdownProblems(markdown), [], path);
       const { title, description } = catalogues[locale].pages[page.id];
       const front = markdown.match(/^---\n([\s\S]*?)\n---\n/)?.[1] ?? '';
@@ -81,14 +149,29 @@ test("every twin is plain Markdown with absolute links and one heading, and carr
       assert.match(front, new RegExp(`^locale: ${locale}$`, 'm'), path);
       assert.match(front, new RegExp(`^modified: ${page.modified}$`, 'm'), path);
       assert.ok(front.includes(`title: ${JSON.stringify(title)}`), `${path}: title`);
-      assert.ok(markdown.includes(`\n${description.replace(/([\\`*_[\]<>|])/g, '\\$1')}\n`), `${path}: description`);
+      assert.ok(markdown.includes(`\n${plain(description)}\n`), `${path}: description`);
     }
   }
 });
 
-test("the cookie policy's twin lists Google Analytics' cookies exactly when the build has analytics", () => {
-  const markdown = readFileSync(join(dist, 'cookies/index.md'), 'utf8');
+test("the cookie policy's twin lists Google Analytics' cookies exactly when the build has analytics", async () => {
+  const markdown = await twinOf(defaultLocale, 'cookies/');
   assert.equal(markdown.includes(catalogues.en.pages.cookies.items.ga.name), gaId() !== undefined);
+});
+
+test("the legal texts' twins name the provider as their pages do: the build's values, not the server's", async () => {
+  const who = operator();
+  for (const locale of locales) {
+    const page = text(readFileSync(join(dist, pathOf(locale, 'impressum/'), 'index.html'), 'utf8'));
+    const markdown = await twinOf(locale, 'impressum/');
+    for (const value of [who.name, who.email, ...who.address]) {
+      assert.ok(page.includes(value), `impressum (${locale}) shows ${value}`);
+      assert.ok(markdown.includes(plain(value)), `its twin (${locale}) shows ${value}`);
+    }
+    for (const id of ['terms', 'privacy'] as const) {
+      assert.ok((await twinOf(locale, `${id}/`)).includes(plain(who.name)), `${id} (${locale}) names the provider`);
+    }
+  }
 });
 
 test('every indexed static page links its twin in its head; the 404 links none', () => {
@@ -108,8 +191,8 @@ test('every indexed static page links its twin in its head; the 404 links none',
   assert.ok(!readFileSync(join(dist, '404.html'), 'utf8').includes('text/markdown'));
 });
 
-test('/llms.txt names every twin', () => {
-  const llms = readFileSync(join(dist, 'llms.txt'), 'utf8');
+test('/llms.txt names every twin', async () => {
+  const llms = (await get('llms.txt')).body;
   for (const locale of locales) {
     for (const page of indexedPages) {
       assert.ok(llms.includes(`Markdown: ${twinUrl(urlOf(locale, page.path))}`), `${page.id} (${locale})`);

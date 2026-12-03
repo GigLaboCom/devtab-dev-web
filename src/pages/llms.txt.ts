@@ -1,16 +1,20 @@
 /**
  * `/llms.txt`: the map of the site for AI agents (src/lib/llms.ts), in
  * English, listing every indexed page in every locale from the catalogues.
- * Prerendered like the pages, plain text, never `noindex`: an agent that
- * honours `noindex` would refuse it.
+ * The server answers it, not a static file, for its headers: CORS open (an
+ * agent in a browser reads it from another origin) and caching, which the
+ * Node adapter's static files cannot carry. Plain text, never `noindex`: an
+ * agent that honours `noindex` would refuse it.
  */
 import type { APIRoute } from 'astro';
 import { getAbsoluteLocaleUrl } from 'astro:i18n';
 import { locales, messages } from '../i18n';
 import { supportedLocales } from '../i18n/config';
-import { llmsTxt } from '../lib/llms';
+import { llmsHeaders, llmsTxt } from '../lib/llms';
 import { indexedPages } from '../lib/seo';
 import { twinUrl } from '../lib/twins';
+
+export const prerender = false;
 
 export const GET: APIRoute = ({ site }) =>
   new Response(
@@ -26,5 +30,5 @@ export const GET: APIRoute = ({ site }) =>
       url: (locale, path) => getAbsoluteLocaleUrl(locale, path),
       twin: (locale, path) => twinUrl(getAbsoluteLocaleUrl(locale, path)),
     }),
-    { headers: { 'Content-Type': 'text/plain; charset=utf-8' } },
+    { headers: llmsHeaders },
   );

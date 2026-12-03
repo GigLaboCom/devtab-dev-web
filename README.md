@@ -79,10 +79,14 @@ does). It proves that:
   the limits, unique in its locale, and its share tags say the same; every
   page's structured data names what its catalogue and its date say, and
   claims no price or rating (`tests/seo.test.ts`);
-- /llms.txt lists every indexed page in every locale and no other, and
-  every address in it is a page of the build (`tests/llms.test.ts`); every
-  indexed page has a Markdown twin at both addresses, plain Markdown with
-  absolute links, linked from its head (`tests/twins.test.ts`);
+- /llms.txt, as the built server answers it, lists every indexed page in
+  every locale and no other, every address in it is a page of the build or
+  a twin, its notes come before its lists of links, and its headers are
+  right (`tests/llms.test.ts`); every indexed page has a Markdown twin at
+  both addresses, plain Markdown with absolute links, served as
+  `text/markdown` with a `Link` to its page and no `noindex`, showing the
+  build's values as its page does, linked from its head; any other `.md`
+  address is a plain 404 (`tests/twins.test.ts`);
 - internal links and references reach a file of the build;
 - the built pages load nothing from another host;
 - every page carries the content security policy, and nothing on a page
@@ -281,7 +285,10 @@ from the list.
 (`@astrojs/node`, standalone): every page is prerendered as before, into
 `dist/client/`, which still works as plain static files; a page that needs
 the server says `export const prerender = false`. `dist/server/entry.mjs` is
-the server: it serves `dist/client/` and renders those pages.
+the server: it serves `dist/client/` and renders those pages. It also
+answers `/llms.txt` and the Markdown twins (see
+[Search engines and agents](#search-engines-and-agents)), for the headers
+they need, which the adapter cannot give a static file.
 
 ```bash
 pnpm build
@@ -689,16 +696,27 @@ indexed pages once: the prerendered ones and the server's with
   twin. `/robots.txt` allows everything (a blocked page could never show
   its `noindex`), names the sitemap, and /llms.txt in a comment.
 - **`/llms.txt`** (llmstxt.org, `src/lib/llms.ts`): the map of the site
-  for agents, in English. Its page lists are generated (every indexed page
+  for agents, in English, answered by the site's server: plain text, CORS
+  open (an agent in a browser reads it from another origin), cached for an
+  hour, never `noindex`. Its page lists are generated (every indexed page
   in every locale, by its catalogue's title and description, its date and
   its twin); its framing (what the site is, the facts it states, what is
-  not listed) is curated and dated by `framingModified`. Every page links
-  it (`<link rel="describedby">`).
+  not listed) is curated, comes before the lists (llmstxt.org v2.1: `##`
+  sections are lists of links), and is dated by `framingModified`. Every
+  page links it (`<link rel="describedby">`). There is no
+  `/llms-full.txt`: the proposal does not define one.
 - **Markdown twins** (`src/lib/twins.ts`): every indexed page in every
-  locale as plain Markdown at `<page>/index.md` and `<page>.md`,
-  prerendered from the catalogues (front matter, one heading, the
-  description, the page's body, links to its page, its other languages
-  and /llms.txt; every link absolute). The home page's twin leaves out the
+  locale as plain Markdown at `<page>/index.md` and `<page>.md` (the home
+  page also at `/index.md` and `/.md`), answered by the site's server from
+  the catalogues and the build's values, as the pages are built (front
+  matter, one heading, the description, the page's body, links to its
+  page, its other languages and /llms.txt; every link absolute). Served as
+  `text/markdown; charset=utf-8`, `inline`, in the page's language, with
+  `Link: <page>; rel="canonical", </llms.txt>; rel="describedby"`,
+  `nosniff`, CORS open and the cache of /llms.txt; not `noindex` (an agent
+  that honours it would refuse the file): the canonical link keeps a twin
+  out of search results instead. Any other address ending with `.md`
+  answers a plain-text 404. The home page's twin leaves out the
   placeholder copy and lists the site's pages; the plans page's points at
   the page, whose plans come from the API. Each indexed page links its
   twin (`<link rel="alternate" type="text/markdown">`). The page addresses

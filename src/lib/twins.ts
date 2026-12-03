@@ -2,11 +2,13 @@
  * The Markdown twins of the indexed pages: the same page as plain Markdown,
  * for AI agents, at `<page>/index.md` (llmstxt.org's form for an address
  * without a file name) and at `<page>.md` (the form crawlers try), in every
- * locale. `src/pages/[...twin].md.ts` prerenders them from the catalogues,
- * as the pages are, so a twin never says what its page does not; the head
- * of every indexed page links its twin (`rel="alternate"`,
- * `type="text/markdown"`), /llms.txt names them, and the sitemap never
- * lists them: a twin is not a page of its own.
+ * locale. The site's server answers them (`src/pages/[...twin].md.ts`) from
+ * the catalogues and the build's values, as the pages are built, so a twin
+ * never says what its page does not; it sends them with `twinHeaders`,
+ * which a static file could not carry. The head of every indexed page links
+ * its twin (`rel="alternate"`, `type="text/markdown"`), /llms.txt names
+ * them, and the sitemap never lists them: a twin is not a page of its own,
+ * and its `Link: rel="canonical"` header says which page it stands for.
  *
  * A twin: front matter (title, description, canonical URL, locale, date),
  * one `#` heading, a few lines saying what it is, the description, the
@@ -18,7 +20,8 @@
  * Pure, no Astro import: the route passes the addresses and the catalogue.
  */
 import type { Messages } from '../i18n/messages/en.ts';
-import { legalValues, operator } from './operator.ts';
+import { agentFileCache } from './llms.ts';
+import { legalValues, type Operator } from './operator.ts';
 import type { PageId } from './pages.ts';
 import type { IndexedPage } from './seo.ts';
 import type { ServerPageId } from './serverPages.ts';
@@ -28,12 +31,43 @@ export const twinUrl = (pageUrl: string) => `${pageUrl}index.md`;
 
 /**
  * The site paths a page's twin is served at, without the leading slash:
- * `cookies/index.md` and `cookies.md`; the default locale's home page has
- * only `index.md`.
+ * `cookies/index.md` and `cookies.md`; the default locale's home page at
+ * `index.md` and `.md` (its address with `.md` appended).
  */
 export function twinPaths(localePrefix: string, path: string): string[] {
   const base = `${localePrefix}${path}`.replace(/\/$/, '');
-  return base === '' ? ['index.md'] : [`${base}/index.md`, `${base}.md`];
+  return base === '' ? ['index.md', '.md'] : [`${base}/index.md`, `${base}.md`];
+}
+
+/**
+ * The headers of a twin. `text/markdown` is what agents look for, and
+ * `inline` keeps a browser showing it rather than downloading it.
+ * `Link` names the page the twin stands for (`canonical`: search engines
+ * index the page, not the twin) and the map of the site (`describedby`,
+ * llmstxt.org's header form); the addresses are percent-encoded, as a
+ * header must be. No `X-Robots-Tag: noindex`: an agent that honours it
+ * would refuse the file made for it, and `canonical` already keeps the twin
+ * out of search results. CORS is open: an agent in a browser reads it from
+ * another origin, and the text is public.
+ */
+export function twinHeaders(locale: string, pageUrl: string, llmsUrl: string): Record<string, string> {
+  return {
+    'Content-Type': 'text/markdown; charset=utf-8',
+    'Content-Disposition': 'inline',
+    'Content-Language': locale,
+    Link: `<${encodeURI(pageUrl)}>; rel="canonical", <${encodeURI(llmsUrl)}>; rel="describedby"`,
+    'X-Content-Type-Options': 'nosniff',
+    'Access-Control-Allow-Origin': '*',
+    'Cache-Control': agentFileCache,
+  };
+}
+
+/** What an address that ends with `.md` but is no twin answers: a plain 404, never a page an agent would quote. */
+export function twinNotFound(): Response {
+  return new Response('Not found\n', {
+    status: 404,
+    headers: { 'Content-Type': 'text/plain; charset=utf-8', 'X-Content-Type-Options': 'nosniff' },
+  });
 }
 
 export interface TwinInput {
@@ -50,6 +84,8 @@ export interface TwinInput {
   llms: string;
   /** Whether the build has analytics (the cookie policy then lists Google Analytics' cookies). */
   analytics: boolean;
+  /** Who provides the site, as the build read it (src/lib/operator.ts): the legal notice and the legal texts name it. */
+  operator: Operator;
 }
 
 /** Text from a catalogue, safe in a Markdown paragraph: no markup of its own. */
@@ -71,8 +107,8 @@ interface LegalDocument {
 }
 
 /** A legal document of the catalogues (the terms, the privacy policy), its placeholders filled from the deployment. */
-function legalBody(document: LegalDocument): string[] {
-  const text = (value: string) => plain(fill(value, legalValues()));
+function legalBody(document: LegalDocument, who: Operator): string[] {
+  const text = (value: string) => plain(fill(value, legalValues(who)));
   return [
     plain(document.updated),
     '',
@@ -91,11 +127,10 @@ function legalBody(document: LegalDocument): string[] {
  * sections in its order. A page without one fails the tests.
  */
 export const bodies: Partial<Record<PageId | ServerPageId, Body>> = {
-  terms: ({ t }) => legalBody(t.pages.terms),
-  privacy: ({ t }) => legalBody(t.pages.privacy),
-  impressum: ({ t, locale, url }) => {
+  terms: ({ t, operator }) => legalBody(t.pages.terms, operator),
+  privacy: ({ t, operator }) => legalBody(t.pages.privacy, operator),
+  impressum: ({ t, locale, url, operator: who }) => {
     const i = t.pages.impressum;
-    const who = operator();
     return [
       `## ${plain(i.provider)}`,
       '',
@@ -159,7 +194,7 @@ export const bodies: Partial<Record<PageId | ServerPageId, Body>> = {
       plain(c.contactText),
     ];
   },
-  // The plans and their prices come from the API on every request; a prerendered twin cannot hold them.
+  // The plans and their prices come from the API on every request; the twin points at the page instead of repeating them.
   pro: ({ locale, page, url }) => [
     `The plans and their prices are read from the live catalogue each time the page is shown, and are not repeated in this file: see ${url(locale, page.path)}.`,
   ],
