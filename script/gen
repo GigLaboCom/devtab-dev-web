@@ -16,6 +16,10 @@ set -euo pipefail
 root="$(git -C "$(dirname "${BASH_SOURCE[0]}")" rev-parse --show-toplevel)"
 cd "$root"
 
+# shellcheck source=lib/cargo.sh
+source "$(dirname "${BASH_SOURCE[0]}")/lib/cargo.sh"
+find_cargo gen || exit 2
+
 mode="${1:-write}"
 case "$mode" in
   write | --check) ;;

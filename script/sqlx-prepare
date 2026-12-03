@@ -18,6 +18,10 @@ set -euo pipefail
 source "$(dirname "${BASH_SOURCE[0]}")/lib/supabase.sh"
 cd "$root"
 
+# shellcheck source=lib/cargo.sh
+source "$(dirname "${BASH_SOURCE[0]}")/lib/cargo.sh"
+find_cargo sqlx-prepare || exit 2
+
 version=0.9.0
 tools="$root/.state/tools"
 

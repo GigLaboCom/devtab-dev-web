@@ -23,6 +23,10 @@ set -euo pipefail
 source "$(dirname "${BASH_SOURCE[0]}")/lib/supabase.sh"
 cd "$root"
 
+# shellcheck source=lib/cargo.sh
+source "$(dirname "${BASH_SOURCE[0]}")/lib/cargo.sh"
+find_cargo api-dev || exit 2
+
 if [[ -z "${DEVTAB_DATABASE_URL:-}" ]]; then
   DEVTAB_DATABASE_URL="$(api_db_url)"
 fi
