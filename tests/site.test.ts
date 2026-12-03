@@ -17,6 +17,7 @@ import { framingModified } from '../src/lib/llms.ts';
 import { indexedPages } from '../src/lib/seo.ts';
 import { serverPages } from '../src/lib/serverPages.ts';
 import { siteUrl } from '../src/lib/site.ts';
+import { twinPaths } from '../src/lib/twins.ts';
 import { cspProblems } from './csp.ts';
 import { decode, tags } from './html.ts';
 
@@ -41,11 +42,21 @@ function files(directory: string, extension: string): string[] {
 }
 
 /** The paths of the server's pages, in every locale. */
-const serverPaths = new Set(
-  Object.values(serverPages).flatMap(page => locales.map(locale => pathOf(locale, page.path))),
-);
+/**
+ * What the server answers rather than a file: its pages, /llms.txt and the
+ * Markdown twins (llms.test.ts and twins.test.ts prove they answer).
+ */
+const serverPaths = new Set([
+  ...Object.values(serverPages).flatMap(page => locales.map(locale => pathOf(locale, page.path))),
+  '/llms.txt',
+  ...locales.flatMap(locale =>
+    indexedPages.flatMap(page =>
+      twinPaths(locale === defaultLocale ? '' : `${locale.toLowerCase()}/`, page.path).map(path => `/${path}`),
+    ),
+  ),
+]);
 
-/** The file a site path is served from, if the build has one, or the server's page at that path. */
+/** The file a site path is served from, if the build has one, or what the server answers at that path. */
 function served(path: string): string | undefined {
   const clean = decodeURIComponent(path.replace(/[?#].*$/, ''));
   if (serverPaths.has(clean)) return clean;

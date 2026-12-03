@@ -20,6 +20,24 @@ import type { IndexedPage } from './seo.ts';
 /** The day the curated framing below last changed; the sitemap dates /llms.txt from it and the pages. */
 export const framingModified = '2026-12-01';
 
+/**
+ * How long a cache may keep /llms.txt or a twin: an hour, and a day more
+ * while it fetches a new copy. Both change only with a deployment.
+ */
+export const agentFileCache = 'public, max-age=3600, stale-while-revalidate=86400';
+
+/**
+ * The headers of /llms.txt: plain text; CORS open, since an agent in a
+ * browser reads it from another origin and the file is public; no
+ * `noindex`, which would make an agent that honours it refuse the map.
+ */
+export const llmsHeaders: Readonly<Record<string, string>> = {
+  'Content-Type': 'text/plain; charset=utf-8',
+  'X-Content-Type-Options': 'nosniff',
+  'Access-Control-Allow-Origin': '*',
+  'Cache-Control': agentFileCache,
+};
+
 export interface LlmsInput {
   /** The site's origin with a trailing slash. */
   siteUrl: string;

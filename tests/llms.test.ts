@@ -1,7 +1,8 @@
 /**
- * `/llms.txt` as built (dist/client/llms.txt, after `pnpm build`): every
- * indexed page in every locale listed once, every address in it a page or a
- * file of the build, nothing the sitemap hides, no price; and every page
+ * `/llms.txt` as the built server answers it (after `pnpm build`): plain
+ * text with open CORS and no `noindex`; every indexed page in every locale
+ * listed once, every address in it a page, a file of the build or a twin
+ * the server answers, nothing the sitemap hides, no price; and every page
  * points at it.
  */
 import assert from 'node:assert/strict';
@@ -9,15 +10,26 @@ import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import test from 'node:test';
 import { locales } from '../src/i18n/config.ts';
+import { agentFileCache } from '../src/lib/llms.ts';
 import { indexedPages } from '../src/lib/seo.ts';
 import { serverPages } from '../src/lib/serverPages.ts';
 import { siteUrl } from '../src/lib/site.ts';
+import { startBuiltServer } from './built-server.ts';
 import { tags } from './html.ts';
 import { catalogues, urlOf } from './seo.ts';
 
 const dist = new URL('../dist/client/', import.meta.url).pathname;
 const origin = new URL(siteUrl).origin;
-const llms = () => readFileSync(join(dist, 'llms.txt'), 'utf8');
+const base = await startBuiltServer();
+const response = await fetch(`${base}/llms.txt`);
+const body = await response.text();
+const llms = () => body;
+
+/** Whether the server answers an address of the site with 200 (a twin is no file: the server writes it). */
+async function answered(url: string): Promise<boolean> {
+  const { pathname } = new URL(url);
+  return (await fetch(`${base}${pathname}`, { redirect: 'manual' })).status === 200;
+}
 
 /** The site's own addresses in a text, without the punctuation Markdown wraps them in. */
 const ownUrls = (text: string) =>
@@ -34,6 +46,16 @@ function served(url: string): boolean {
   if (indexedServer.includes(path)) return true;
   return [join(dist, path), join(dist, path, 'index.html')].some(file => existsSync(file) && statSync(file).isFile());
 }
+
+test('/llms.txt is plain text, open to other origins, cached for an hour, and never noindex', () => {
+  assert.equal(response.status, 200);
+  assert.equal(response.headers.get('content-type'), 'text/plain; charset=utf-8');
+  assert.equal(response.headers.get('access-control-allow-origin'), '*');
+  assert.equal(response.headers.get('x-content-type-options'), 'nosniff');
+  assert.equal(response.headers.get('cache-control'), agentFileCache);
+  assert.equal(response.headers.get('x-robots-tag'), null);
+  assert.equal(response.headers.get('set-cookie'), null);
+});
 
 test('/llms.txt names the site, sums it up and states its facts', () => {
   const text = llms();
@@ -54,13 +76,14 @@ test('/llms.txt lists every indexed page in every locale once, by its title and 
   assert.equal(links.length, locales.length * indexedPages.length, 'no other page is linked');
 });
 
-test('every address in /llms.txt is a page or a file of the build, and none is a page that is not indexed', () => {
+test('every address in /llms.txt is a page, a file of the build or a twin, and none is a page that is not indexed', async () => {
   const urls = ownUrls(llms());
   assert.ok(urls.length > 0);
-  assert.deepEqual(
-    urls.filter(url => !served(url)),
-    [],
-  );
+  const dead: string[] = [];
+  for (const url of urls) {
+    if (!served(url) && !(url.endsWith('.md') && (await answered(url)))) dead.push(url);
+  }
+  assert.deepEqual(dead, []);
   const hidden = Object.values(serverPages)
     .filter(page => !page.index)
     .flatMap(page => locales.map(locale => urlOf(locale, page.path)));
