@@ -2,8 +2,8 @@
  * `/llms.txt` as the built server answers it (after `pnpm build`): plain
  * text with open CORS and no `noindex`; every indexed page in every locale
  * listed once, every address in it a page, a file of the build or a twin
- * the server answers, nothing the sitemap hides, no price; and every page
- * points at it.
+ * the server answers, nothing the sitemap hides, no price; notes above the
+ * lists of links, as llmstxt.org wants; and every page points at it.
  */
 import assert from 'node:assert/strict';
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
@@ -55,6 +55,27 @@ test('/llms.txt is plain text, open to other origins, cached for an hour, and ne
   assert.equal(response.headers.get('cache-control'), agentFileCache);
   assert.equal(response.headers.get('x-robots-tag'), null);
   assert.equal(response.headers.get('set-cookie'), null);
+});
+
+test('/llms.txt keeps its notes above its lists, as llmstxt.org wants: every item of a `##` section is a link', () => {
+  const sections = llms().split(/^## /m).slice(1);
+  assert.ok(sections.length > 0);
+  for (const section of sections) {
+    const items = section.split('\n').filter(line => line.startsWith('- '));
+    assert.ok(items.length > 0, `## ${section.split('\n')[0]} lists something`);
+    assert.deepEqual(
+      items.filter(item => !/^- \[[^\]]+\]\(https?:\/\/[^)]+\)/.test(item)),
+      [],
+      `## ${section.split('\n')[0]}`,
+    );
+  }
+  assert.equal(
+    llms()
+      .split('\n')
+      .filter(line => line.startsWith('# ')).length,
+    1,
+    'one `#` heading, the name',
+  );
 });
 
 test('/llms.txt names the site, sums it up and states its facts', () => {

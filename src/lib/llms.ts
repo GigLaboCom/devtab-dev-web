@@ -7,10 +7,13 @@
  *   catalogues. Never list a page by hand here; a page added to
  *   `src/lib/pages.ts` or indexed in `src/lib/serverPages.ts` appears by
  *   itself, and the tests fail on a link that is no page of the build;
- * - the framing, curated (`site`, `facts`, `notListed` below): what the site
- *   is and how its addresses work. Every claim must be true and shown on the
- *   site: no price, no feature the pages do not state, nothing from the home
- *   page's placeholder copy. Move `framingModified` when it changes.
+ * - the framing, curated (the summary, the facts, "Not listed"): what the
+ *   site is and how its addresses work. It comes before the page lists, as
+ *   llmstxt.org (v2.1) wants: `##` sections are lists of links only, notes
+ *   go above them, under `###` at most. Every claim must be true and
+ *   shown on the site: no price, no feature the pages do not state, nothing
+ *   from the home page's placeholder copy. Move `framingModified` when it
+ *   changes.
  *
  * Pure, no Astro import: `src/pages/llms.txt.ts` passes the addresses and
  * the catalogues, and the tests run it too.
@@ -18,7 +21,7 @@
 import type { IndexedPage } from './seo.ts';
 
 /** The day the curated framing below last changed; the sitemap dates /llms.txt from it and the pages. */
-export const framingModified = '2026-12-01';
+export const framingModified = '2026-12-03';
 
 /**
  * How long a cache may keep /llms.txt or a twin: an hour, and a day more
@@ -65,6 +68,8 @@ const oneLine = (text: string) => text.replace(/[ \t\r\n]+/g, ' ').trim();
 export function llmsTxt(input: LlmsInput): string {
   const [main, ...others] = input.locales;
   const home = input.text(main, 'home');
+  /** A page other than the home page, to show a twin's second address on. */
+  const example = input.pages.find(page => page.path !== '');
   const lines: string[] = [
     `# ${input.siteName}`,
     '',
@@ -83,11 +88,15 @@ export function llmsTxt(input: LlmsInput): string {
     '- Every page lists its translations as `hreflang` alternates, and the sitemap repeats them.',
     ...(input.twin
       ? [
-          `- Every page listed here has a Markdown version: append \`index.md\` to its address (${input.twin(main, '')}). Each entry below names it.`,
+          `- Every page listed here has a Markdown version: append \`index.md\` to its address (${input.twin(main, '')}), or replace its last slash with \`.md\`${example ? ` (${new URL(`${example.path.replace(/\/$/, '')}.md`, input.siteUrl).href} for ${input.url(main, example.path)})` : ''}. Each entry below names it. It is the same page as plain text, with every link absolute; it is served as \`text/markdown\` with a \`Link: rel="canonical"\` header back to the page, and an address that is no page's twin is not found.`,
         ]
       : []),
     '',
     `Sitemap: ${new URL('sitemap.xml', input.siteUrl).href}`,
+    '',
+    '### Not listed',
+    '',
+    '- The pages for signing in, buying, a free trial and connecting the extension to an account: they are personal, carry `noindex`, and are reached from the pages above.',
     '',
   ];
 
@@ -103,11 +112,5 @@ export function llmsTxt(input: LlmsInput): string {
     const { own, english } = input.languageNames[locale];
     lines.push(`## Pages in ${english} (${own}, ${locale})`, '', ...section(locale), '');
   }
-  lines.push(
-    '## Not listed',
-    '',
-    '- The pages for signing in, buying, a free trial and connecting the extension to an account: they are personal, carry `noindex`, and are reached from the pages above.',
-    '',
-  );
   return lines.join('\n');
 }
