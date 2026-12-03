@@ -14,13 +14,15 @@ import { agentFileCache } from '../src/lib/llms.ts';
 import { indexedPages } from '../src/lib/seo.ts';
 import { serverPages } from '../src/lib/serverPages.ts';
 import { siteUrl } from '../src/lib/site.ts';
-import { startBuiltServer } from './built-server.ts';
+import { plansFixture, startBuiltServer, startPlansApi } from './built-server.ts';
 import { tags } from './html.ts';
 import { catalogues, urlOf } from './seo.ts';
 
 const dist = new URL('../dist/client/', import.meta.url).pathname;
 const origin = new URL(siteUrl).origin;
-const base = await startBuiltServer();
+// The plans page's twin reads the plans from the API: a stub answers them.
+const api = await startPlansApi({ down: false, catalogue: plansFixture });
+const base = await startBuiltServer({ DEVTAB_API_INTERNAL_URL: api });
 const response = await fetch(`${base}/llms.txt`);
 const body = await response.text();
 const llms = () => body;

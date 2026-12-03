@@ -9,15 +9,19 @@
  * A twin says what its page says: the catalogues are the pages' own, and
  * the values a page reads when the site is built (who provides the site,
  * whether the build has analytics, the site's address) come from the build
- * here too, inlined by Vite, never from the server's environment.
+ * here too, inlined by Vite, never from the server's environment. The plans
+ * page's twin reads the plans from the API on each request, as the page
+ * does, and answers as the page: cached for five minutes, or 503 with
+ * `no-store` when the API cannot give them.
  */
 import type { APIRoute } from 'astro';
 import { getAbsoluteLocaleUrl } from 'astro:i18n';
 import { defaultLocale, localePath, locales, messages, type Locale } from '../i18n';
 import { gaId } from '../lib/analytics';
+import { plans } from '../lib/api/client';
 import { operator } from '../lib/operator';
 import { indexedPages, type IndexedPage } from '../lib/seo';
-import { twin, twinHeaders, twinNotFound, twinPaths } from '../lib/twins';
+import { liveTwinCache, twin, twinHeaders, twinNotFound, twinPaths } from '../lib/twins';
 
 export const prerender = false;
 
@@ -43,12 +47,14 @@ const build = {
   analytics: gaId(import.meta.env.PUBLIC_GA_ID) !== undefined,
 };
 
-export const GET: APIRoute = ({ params, site }) => {
+export const GET: APIRoute = async ({ params, site }) => {
   const found = twins.get(`${params.twin ?? ''}.md`);
   if (!found || !site) return twinNotFound();
   const { locale, page } = found;
   const pageUrl = getAbsoluteLocaleUrl(locale, page.path);
   const llms = new URL('/llms.txt', site).href;
+  // The one live page: its plans, from the API, in its language (null: the API could not give them).
+  const catalogue = page.id === 'pro' ? await plans(locale) : undefined;
   const text = twin({
     locale,
     page,
@@ -60,6 +66,11 @@ export const GET: APIRoute = ({ params, site }) => {
     analytics: build.analytics,
     // The site's host as the build knew it (the `site` of astro.config.mjs), not the server's SITE_URL.
     operator: { ...build.operator, site: site.host },
+    plans: catalogue,
   });
-  return new Response(text, { headers: twinHeaders(locale, pageUrl, llms) });
+  if (catalogue === undefined) return new Response(text, { headers: twinHeaders(locale, pageUrl, llms) });
+  return new Response(text, {
+    status: catalogue ? 200 : 503,
+    headers: twinHeaders(locale, pageUrl, llms, catalogue ? liveTwinCache : 'no-store'),
+  });
 };

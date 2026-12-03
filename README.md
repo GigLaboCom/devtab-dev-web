@@ -322,6 +322,8 @@ the page depends on the visitor, so it carries `Cache-Control: public,
 max-age=300`; when the API cannot be reached it answers 503 with
 `no-store`. With the repository's catalogue no plan is available, so every
 paid plan says "Soon"; the fake provider's XTS prices show only in `dev`.
+Its Markdown twin (`/pro/index.md`, `/pro.md`) reads the same answer and
+says the same (see [Search engines and agents](#search-engines-and-agents)).
 
 ### The free trial
 
@@ -717,8 +719,13 @@ indexed pages once: the prerendered ones and the server's with
   that honours it would refuse the file): the canonical link keeps a twin
   out of search results instead. Any other address ending with `.md`
   answers a plain-text 404. The home page's twin leaves out the
-  placeholder copy and lists the site's pages; the plans page's points at
-  the page, whose plans come from the API. Each indexed page links its
+  placeholder copy and lists the site's pages. The plans page's is live:
+  it reads `GET /internal/plans` on each request, as the page does, and
+  shows what the page shows (purchases open or not, the trial, each plan
+  with its price, period, steps, texts and way to buy), cached as the page
+  (`public, max-age=300`), or 503 with `no-store` when the API cannot be
+  reached; a plan without texts in its language keeps its English ones,
+  and the twin says so. Each indexed page links its
   twin (`<link rel="alternate" type="text/markdown">`). The page addresses
   do not answer `Accept: text/markdown`: the server sends a prerendered
   page before any code of the site runs.

@@ -18,8 +18,9 @@ import { operator } from '../src/lib/operator.ts';
 import { pages } from '../src/lib/pages.ts';
 import { indexedPages } from '../src/lib/seo.ts';
 import { siteUrl } from '../src/lib/site.ts';
-import { bodies, twinHeaders, twinPaths, twinUrl } from '../src/lib/twins.ts';
-import { startBuiltServer } from './built-server.ts';
+import { formatPrice } from '../src/lib/price.ts';
+import { bodies, liveTwinCache, twinHeaders, twinPaths, twinUrl } from '../src/lib/twins.ts';
+import { plansFixture, startBuiltServer, startPlansApi } from './built-server.ts';
 import { tags, text } from './html.ts';
 import { catalogues, pathOf, urlOf } from './seo.ts';
 
@@ -29,8 +30,10 @@ const prefix = (locale: string) => (locale === defaultLocale ? '' : `${locale.to
 /** Text as a twin writes it in a paragraph (`plain` of src/lib/twins.ts). */
 const plain = (value: string) => value.replace(/([\\`*_[\]<>|])/g, '\\$1');
 
-// The server alone, no variable of the build: what a twin shows of the build must come from the build.
-const base = await startBuiltServer();
+/** What the stub of the API answers, set by each test. */
+const api = { down: false, catalogue: plansFixture };
+// The server with no variable of the build (what a twin shows of the build must come from the build), and the stub's address.
+const base = await startBuiltServer({ DEVTAB_API_INTERNAL_URL: await startPlansApi(api) });
 /** A site path (without its leading slash) as the server answers it. */
 async function get(path: string): Promise<{ status: number; headers: Headers; body: string }> {
   const response = await fetch(`${base}/${path}`, { redirect: 'manual' });
@@ -103,7 +106,7 @@ test('every twin is served as Markdown in its language, with a Link to its page 
         );
         assert.equal(headers.get('x-content-type-options'), 'nosniff', where);
         assert.equal(headers.get('access-control-allow-origin'), '*', where);
-        assert.equal(headers.get('cache-control'), agentFileCache, where);
+        assert.equal(headers.get('cache-control'), page.id === 'pro' ? liveTwinCache : agentFileCache, where);
         assert.equal(headers.get('x-robots-tag'), null, where);
         assert.equal(headers.get('set-cookie'), null, where);
       }
@@ -198,6 +201,105 @@ test('/llms.txt names every twin', async () => {
       assert.ok(llms.includes(`Markdown: ${twinUrl(urlOf(locale, page.path))}`), `${page.id} (${locale})`);
     }
   }
+});
+
+/** The plans page's twin in a locale, with its status and headers, after setting what the stub answers. */
+async function proTwin(locale: string, state: Partial<typeof api> = {}) {
+  Object.assign(api, { down: false, catalogue: plansFixture }, state);
+  return get(twinPaths(prefix(locale), 'pro/')[0]);
+}
+
+test("the plans page's twin shows every plan as the page does, from the same answer of the API, and is cached as long as the page", async () => {
+  for (const locale of locales) {
+    const t = catalogues[locale].pages.pro;
+    const { status, headers, body } = await proTwin(locale);
+    const where = `pro (${locale})`;
+    assert.equal(status, 200, where);
+    assert.equal(headers.get('cache-control'), liveTwinCache, where);
+    assert.deepEqual(markdownProblems(body), [], where);
+    const html = await fetch(`${base}${pathOf(locale, 'pro/')}`);
+    assert.equal(html.headers.get('cache-control'), liveTwinCache, `${where}: the page's own cache`);
+    const page = text(await html.text());
+    for (const plan of plansFixture.plans) {
+      const words = [plan.name, plan.summary, plan.priceNote, plan.badge, ...plan.includes].filter(
+        (value): value is string => Boolean(value),
+      );
+      if (plan.price) words.push(formatPrice(plan.price, locale));
+      for (const value of words) {
+        assert.ok(page.includes(value), `${where}: the page shows ${value}`);
+        assert.ok(body.includes(plain(value)), `${where}: the twin shows ${value}`);
+      }
+    }
+    assert.ok(body.includes(`## ${plain(plansFixture.plans[0]!.name)}\n`), `${where}: a plan is a heading`);
+    for (const value of [t.perMonth, t.perYear, t.notOpen, t.freeNote])
+      assert.ok(body.includes(plain(value)), `${where}: ${value}`);
+    assert.equal(body.split(`\n${plain(t.soon)}\n`).length - 1, 2, `${where}: both paid plans say soon`);
+    assert.ok(!body.includes('/pro/checkout/'), `${where}: no checkout link`);
+    // The fixture's texts are English, as the repository's catalogue: the twin says so where the page is in another language.
+    assert.equal(
+      body.includes(`are in en, as on the page`),
+      locale !== 'en',
+      `${where}: says its plans are in English`,
+    );
+  }
+});
+
+test("the plans page's twin links a plan that can be bought to its checkout, offers the trial, and shows a team plan's steps", async () => {
+  const team = {
+    ...plansFixture.plans[1]!,
+    id: 'team-monthly',
+    name: 'Team',
+    minMembers: 2,
+    available: true,
+    tiers: [
+      { amount: 1111, upTo: 4 },
+      { amount: 999, upTo: null },
+    ],
+  };
+  const catalogue = {
+    ...plansFixture,
+    trialDays: 14,
+    plans: [...plansFixture.plans.map(plan => ({ ...plan, available: plan.id === 'pro-monthly' })), team],
+  };
+  const { status, body } = await proTwin('ru', { catalogue });
+  const t = catalogues.ru.pages.pro;
+  assert.equal(status, 200);
+  assert.deepEqual(markdownProblems(body), []);
+  assert.ok(body.includes(`(${urlOf('ru', 'pro/checkout/')}?plan=pro-monthly)`), 'the checkout of the plan on sale');
+  assert.ok(body.includes(`(${urlOf('ru', 'pro/checkout/')}?plan=team-monthly)`), 'the checkout of the team plan');
+  assert.ok(!body.includes('plan=pro-annual'), 'none for the plan not on sale');
+  assert.ok(!body.includes(plain(t.notOpen)), 'purchases are open');
+  assert.ok(body.includes(`[${plain(t.trialStart)}](${urlOf('ru', 'pro/trial/')})`), 'the trial');
+  assert.ok(body.includes(plain(t.trial.replace('{days}', '14'))), 'its days');
+  assert.ok(body.includes(`## ${plain(t.teamsHeading)}\n`) && body.includes('### Team\n'), 'the teams group');
+  assert.ok(body.includes(plain(t.perMemberMonth)), 'per member');
+  const step = t.fromMembers
+    .replace('{price}', formatPrice({ amount: 999, currency: 'XTS' }, 'ru'))
+    .replace('{count}', '5');
+  assert.ok(body.includes(`- ${plain(step)}`), `the step: ${step}`);
+});
+
+test("the plans page's twin says so when no plan is offered, and answers 503 uncached as the page when the API cannot be reached", async () => {
+  const empty = await proTwin('de', { catalogue: { ...plansFixture, plans: [] } });
+  assert.equal(empty.status, 200);
+  assert.ok(empty.body.includes(`\n${plain(catalogues.de.pages.pro.empty)}\n`));
+  for (const locale of locales) {
+    const down = await proTwin(locale, { down: true });
+    const where = `pro (${locale})`;
+    assert.equal(down.status, 503, where);
+    assert.equal(down.headers.get('cache-control'), 'no-store', where);
+    assert.equal(down.headers.get('content-type'), 'text/markdown; charset=utf-8', where);
+    assert.equal(
+      down.headers.get('link'),
+      `<${urlOf(locale, 'pro/')}>; rel="canonical", <${origin}/llms.txt>; rel="describedby"`,
+      where,
+    );
+    assert.deepEqual(markdownProblems(down.body), [], where);
+    assert.ok(down.body.includes(`\n${plain(catalogues[locale].pages.pro.unavailable)}\n`), where);
+    const page = await fetch(`${base}${pathOf(locale, 'pro/')}`);
+    assert.deepEqual([page.status, page.headers.get('cache-control')], [503, 'no-store'], `${where}: the page too`);
+  }
+  Object.assign(api, { down: false, catalogue: plansFixture });
 });
 
 test('the Markdown check catches HTML, a relative link and a second heading', () => {
