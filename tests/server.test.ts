@@ -454,6 +454,17 @@ test('/pro/ links a plan that can be bought to its checkout', async () => {
   assert.ok(!page.includes(en.pages.pro.notOpen));
 });
 
+test('every locale\u2019s /pro/ links a plan that can be bought to the checkout of that locale', async () => {
+  Object.assign(stub, { down: false, empty: false, available: ['pro-monthly'] });
+  for (const locale of locales) {
+    const { html } = await get(pathOf(locale, 'pro/'));
+    const hrefs = tags(html, 'a')
+      .map(link => link.get('href'))
+      .filter(href => href?.includes('/pro/checkout/'));
+    assert.deepEqual(hrefs, [`${pathOf(locale, 'pro/checkout/')}?plan=pro-monthly`], `${locale}: the purchase link`);
+  }
+});
+
 test('/pro/ says so when no plan is offered, and when the API cannot be reached, without being cached', async () => {
   Object.assign(stub, { down: false, empty: true, available: [] });
   const empty = await get('/ru/pro/');

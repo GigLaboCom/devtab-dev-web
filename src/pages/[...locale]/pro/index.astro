@@ -28,7 +28,8 @@ if (catalogue) {
 }
 const cards = catalogue?.plans ?? [];
 const open = cards.some(plan => plan.kind === 'paid' && plan.available);
-const checkoutHref = (id: string) => `/pro/checkout/?${new URLSearchParams({ plan: id })}`;
+const prefix = locale === defaultLocale ? '' : `/${localePath(locale)}`;
+const checkoutHref = (id: string) => `${prefix}/pro/checkout/?${new URLSearchParams({ plan: id })}`;
 /** A free plan's price: zero in the paid plans' currency. */
 const zero = cards.find(plan => plan.price)?.price?.currency;
 const personal = cards.filter(plan => plan.minMembers == null);
@@ -65,7 +66,7 @@ const steps = (plan: (typeof cards)[number]) => {
     <p class="mt-6 flex flex-wrap items-center gap-4">
       <span class="text-lg">{fill(t.trial, { days: String(catalogue.trialDays) })}</span>
       <a
-        href={`${locale === defaultLocale ? '' : `/${localePath(locale)}`}/pro/trial/`}
+        href={`${prefix}/pro/trial/`}
         class="rounded-md bg-accent px-4 py-2 text-sm font-medium text-accent-foreground hover:opacity-90">
         {t.trialStart}
       </a>
