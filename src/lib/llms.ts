@@ -83,7 +83,7 @@ export function llmsTxt(input: LlmsInput): string {
       .join(
         ', ',
       )}. English is the default, at the root; every other language is under its own prefix, with the same paths.`,
-    `- Plans and prices are on the plans page (${input.url(main, 'pro/')}), served from the live catalogue; this file does not repeat them.`,
+    `- Plans and prices are on the plans page (${input.url(main, 'pro/')}), served from the live catalogue; this file does not repeat them, and the plans page's Markdown version gives them as the page shows them at the time of the request.`,
     "- The home page's text is a placeholder until the product's own texts are written: rely on the titles and descriptions listed here.",
     '- Every page lists its translations as `hreflang` alternates, and the sitemap repeats them.',
     ...(input.twin

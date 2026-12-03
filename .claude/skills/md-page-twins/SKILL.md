@@ -27,7 +27,7 @@ never says what its page does not.
 | Which pages              | indexed pages only; a `noindex` page has no twin and no head link                                                                  | Same visibility as the page.                                                                              |
 | Body                     | built from the catalogue, the page's sections in its order                                                                         | The copy is in catalogues; converting HTML would add a dependency for nothing.                            |
 | Home page                | lists the site's pages; the placeholder copy (`landing`) is left out and the twin says so                                          | Never advertise placeholder copy as content.                                                              |
-| `/pro/`                  | points at the page                                                                                                                 | Plans and prices come from the API per request; the twin repeats no live data.                            |
+| `/pro/`                  | live: the plans of `GET /internal/plans` on each request, as the page shows them; the page's cache, 503 `no-store` without the API | The page itself shows them; a twin that pointed away would leave an agent without the plans.              |
 | Framing lines            | English (provenance, Related)                                                                                                      | For agents, like /llms.txt.                                                                               |
 | `Accept: text/markdown`  | not answered on the page URL                                                                                                       | The Node server sends a prerendered file before any site code runs.                                       |
 | Served by                | the site's server, never a static file                                                                                             | The adapter sends static files without our headers.                                                       |
@@ -47,6 +47,9 @@ never says what its page does not.
   commit, and bump the page's `modified`.
 - **A section shown only in some builds** (the analytics rows of the cookie
   policy): follow the same condition (`analytics` in `TwinInput`).
+- **The plans page's markup changes** (`src/pages/[...locale]/pro/index.astro`):
+  change `proBody` in the same commit; it reads the same catalogue
+  (`plans` in `TwinInput`) and must show what the page shows.
 
 ## Checks
 

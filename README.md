@@ -322,6 +322,8 @@ the page depends on the visitor, so it carries `Cache-Control: public,
 max-age=300`; when the API cannot be reached it answers 503 with
 `no-store`. With the repository's catalogue no plan is available, so every
 paid plan says "Soon"; the fake provider's XTS prices show only in `dev`.
+Its Markdown twin (`/pro/index.md`, `/pro.md`) reads the same answer and
+says the same (see [Search engines and agents](#search-engines-and-agents)).
 
 ### The free trial
 
@@ -532,6 +534,34 @@ The server reads it when it runs; every value is public.
 | `DEVTAB_EXTENSION_IDS`            | none                    | the extension builds `/pro/connect/` talks to, comma-separated |
 | `DEVTAB_GUEST_CHECKOUT`           | none (off)              | `true`: anyone may buy without an account (the API's too)      |
 
+### Deploying the site
+
+A deployment runs the site's server (`node dist/server/entry.mjs`, with
+`deploy/web.env.example`'s values) and sends every request to it. Serving
+`dist/client/` alone, from a CDN or a web server, is not enough: besides
+the server's pages (`/pro/` and signing in, buying, the trial), the server
+answers `/llms.txt` and every Markdown twin (`<page>/index.md`,
+`<page>.md`), which are not files of the build, and the plans page's twin
+reads the API like the page. A static host in front may serve
+`dist/client/` itself and pass the rest to the server, but then it must
+pass every address ending in `.md` and `/llms.txt` too.
+
+A reverse proxy or CDN in front of the server must keep the headers these
+answers carry, unchanged:
+
+- `Link` (a twin's `rel="canonical"` to its page, which keeps the twin out
+  of search results, and `rel="describedby"` to `/llms.txt`);
+- `Access-Control-Allow-Origin: *` on `/llms.txt` and the twins (an agent
+  in a browser reads them from another origin);
+- `Cache-Control` as the server sends it (an hour and
+  `stale-while-revalidate` for `/llms.txt` and the twins, five minutes for
+  `/pro/` and its twin, `no-store` for the personal pages and for an
+  answer without the API), and `Content-Type`, `Content-Language`,
+  `Content-Disposition` and `X-Content-Type-Options`.
+
+It must not add `X-Robots-Tag: noindex` to them, nor rewrite `.md`
+addresses to pages.
+
 ## Content security policy
 
 Every page carries a content security policy (`security.csp` in
@@ -717,8 +747,13 @@ indexed pages once: the prerendered ones and the server's with
   that honours it would refuse the file): the canonical link keeps a twin
   out of search results instead. Any other address ending with `.md`
   answers a plain-text 404. The home page's twin leaves out the
-  placeholder copy and lists the site's pages; the plans page's points at
-  the page, whose plans come from the API. Each indexed page links its
+  placeholder copy and lists the site's pages. The plans page's is live:
+  it reads `GET /internal/plans` on each request, as the page does, and
+  shows what the page shows (purchases open or not, the trial, each plan
+  with its price, period, steps, texts and way to buy), cached as the page
+  (`public, max-age=300`), or 503 with `no-store` when the API cannot be
+  reached; a plan without texts in its language keeps its English ones,
+  and the twin says so. Each indexed page links its
   twin (`<link rel="alternate" type="text/markdown">`). The page addresses
   do not answer `Accept: text/markdown`: the server sends a prerendered
   page before any code of the site runs.

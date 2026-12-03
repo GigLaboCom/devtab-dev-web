@@ -19,10 +19,13 @@
  *
  * Pure, no Astro import: the route passes the addresses and the catalogue.
  */
+import type { Locale } from '../i18n/config.ts';
 import type { Messages } from '../i18n/messages/en.ts';
+import type { SiteCatalogue, SitePlan } from './api/client.ts';
 import { agentFileCache } from './llms.ts';
 import { legalValues, type Operator } from './operator.ts';
 import type { PageId } from './pages.ts';
+import { formatPrice } from './price.ts';
 import type { IndexedPage } from './seo.ts';
 import type { ServerPageId } from './serverPages.ts';
 
@@ -48,9 +51,15 @@ export function twinPaths(localePrefix: string, path: string): string[] {
  * header must be. No `X-Robots-Tag: noindex`: an agent that honours it
  * would refuse the file made for it, and `canonical` already keeps the twin
  * out of search results. CORS is open: an agent in a browser reads it from
- * another origin, and the text is public.
+ * another origin, and the text is public. A twin is cached as long as
+ * /llms.txt, unless its page is live (`cache`: the plans page's).
  */
-export function twinHeaders(locale: string, pageUrl: string, llmsUrl: string): Record<string, string> {
+export function twinHeaders(
+  locale: string,
+  pageUrl: string,
+  llmsUrl: string,
+  cache: string = agentFileCache,
+): Record<string, string> {
   return {
     'Content-Type': 'text/markdown; charset=utf-8',
     'Content-Disposition': 'inline',
@@ -58,9 +67,16 @@ export function twinHeaders(locale: string, pageUrl: string, llmsUrl: string): R
     Link: `<${encodeURI(pageUrl)}>; rel="canonical", <${encodeURI(llmsUrl)}>; rel="describedby"`,
     'X-Content-Type-Options': 'nosniff',
     'Access-Control-Allow-Origin': '*',
-    'Cache-Control': agentFileCache,
+    'Cache-Control': cache,
   };
 }
+
+/**
+ * The cache of the plans page's twin, the page's own (`/pro/`): its plans
+ * come from the API on each request, so it is kept no longer than the page.
+ * When the API cannot give them, both answer 503 with `no-store`.
+ */
+export const liveTwinCache = 'public, max-age=300';
 
 /** What an address that ends with `.md` but is no twin answers: a plain 404, never a page an agent would quote. */
 export function twinNotFound(): Response {
@@ -71,7 +87,7 @@ export function twinNotFound(): Response {
 }
 
 export interface TwinInput {
-  locale: string;
+  locale: Locale;
   page: IndexedPage;
   t: Messages;
   /** A page's absolute URL in a locale. */
@@ -86,6 +102,12 @@ export interface TwinInput {
   analytics: boolean;
   /** Who provides the site, as the build read it (src/lib/operator.ts): the legal notice and the legal texts name it. */
   operator: Operator;
+  /**
+   * The plans page's twin only: the plans' catalogue in its locale, as the
+   * page reads it from the API on the same request (`plans` of
+   * src/lib/api/client.ts); null when the API could not give it.
+   */
+  plans?: SiteCatalogue | null;
 }
 
 /** Text from a catalogue, safe in a Markdown paragraph: no markup of its own. */
@@ -119,6 +141,83 @@ function legalBody(document: LegalDocument, who: Operator): string[] {
       ...section.paragraphs.flatMap(paragraph => ['', text(paragraph)]),
       ...(section.items.length > 0 ? ['', ...section.items.map(item => `- ${text(item)}`)] : []),
     ]),
+  ];
+}
+
+/**
+ * The plans page's body: what `/pro/` shows of the same catalogue
+ * (src/pages/[...locale]/pro/index.astro), in its order: whether purchases
+ * are open, the trial, then each plan with its price and period, the steps
+ * of a team plan's price, its summary, price note, what it includes, and
+ * its way to buy. A plan whose texts are not in the twin's language (the
+ * catalogue has a plan's English texts at least) keeps its English ones, as
+ * on the page, and the twin says so in its English framing. Prices are only
+ * the catalogue's: none of them is ever written here.
+ */
+function proBody({ locale, t, url, plans: catalogue }: TwinInput): string[] {
+  const p = t.pages.pro;
+  if (!catalogue) return [plain(p.unavailable)];
+  const cards = catalogue.plans;
+  if (cards.length === 0) return [plain(p.empty)];
+  const open = cards.some(plan => plan.kind === 'paid' && plan.available);
+  /** A free plan's price: zero in the paid plans' currency. */
+  const zero = cards.find(plan => plan.price)?.price?.currency;
+  const others = [...new Set(cards.map(plan => plan.locale).filter(other => other !== locale))];
+  const period = (plan: SitePlan) =>
+    plan.minMembers == null
+      ? plan.term === 'year'
+        ? p.perYear
+        : p.perMonth
+      : plan.term === 'year'
+        ? p.perMemberYear
+        : p.perMemberMonth;
+  const steps = (plan: SitePlan) => {
+    if (!plan.tiers || !plan.price) return [];
+    const currency = plan.price.currency;
+    return plan.tiers.slice(1).map((tier, index) => {
+      const from = (plan.tiers?.[index]?.upTo ?? 0) + 1;
+      return fill(p.fromMembers, {
+        price: formatPrice({ amount: tier.amount, currency }, locale),
+        count: String(from),
+      });
+    });
+  };
+  const card = (plan: SitePlan, level: string): string[] => [
+    '',
+    `${level} ${plain(plan.name)}`,
+    ...(plan.badge ? ['', `*${plain(plan.badge)}*`] : []),
+    '',
+    plan.price
+      ? `**${plain(formatPrice(plan.price, locale))}** ${plain(period(plan))}`
+      : `**${plain(zero ? formatPrice({ amount: 0, currency: zero }, locale) : p.free)}**`,
+    ...(steps(plan).length > 0 ? ['', ...steps(plan).map(step => `- ${plain(step)}`)] : []),
+    ...(plan.summary ? ['', plain(plan.summary)] : []),
+    ...(plan.priceNote ? ['', plain(plan.priceNote)] : []),
+    ...(plan.includes.length > 0 ? ['', ...plan.includes.map(line => `- ${plain(line)}`)] : []),
+    '',
+    plan.kind !== 'paid'
+      ? plain(p.freeNote)
+      : plan.available
+        ? `[${plain(fill(p.choose, { name: plan.name }))}](${url(locale, 'pro/checkout/')}?${new URLSearchParams({ plan: plan.id })})`
+        : plain(p.soon),
+  ];
+  const personal = cards.filter(plan => plan.minMembers == null);
+  const teams = cards.filter(plan => plan.minMembers != null);
+  return [
+    ...(open ? [] : [plain(p.notOpen), '']),
+    ...(catalogue.trialDays != null
+      ? [
+          `${plain(fill(p.trial, { days: String(catalogue.trialDays) }))} [${plain(p.trialStart)}](${url(locale, 'pro/trial/')})`,
+          '',
+        ]
+      : []),
+    `The plans as the live catalogue gives them at the time of this request; prices in the currency the catalogue states.${
+      others.length > 0 ? ` Texts not yet written in ${locale} are in ${others.join(', ')}, as on the page.` : ''
+    }`,
+    ...personal.flatMap(plan => card(plan, '##')),
+    ...(teams.length > 0
+      ? ['', `## ${plain(p.teamsHeading)}`, '', plain(p.teamsIntro), ...teams.flatMap(plan => card(plan, '###'))]
+      : []),
   ];
 }
 
@@ -194,10 +293,7 @@ export const bodies: Partial<Record<PageId | ServerPageId, Body>> = {
       plain(c.contactText),
     ];
   },
-  // The plans and their prices come from the API on every request; the twin points at the page instead of repeating them.
-  pro: ({ locale, page, url }) => [
-    `The plans and their prices are read from the live catalogue each time the page is shown, and are not repeated in this file: see ${url(locale, page.path)}.`,
-  ],
+  pro: input => proBody(input),
 };
 
 export function twin(input: TwinInput): string {
