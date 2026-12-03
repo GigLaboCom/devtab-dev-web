@@ -303,14 +303,20 @@ obligations.
 - `/llms.txt` (`src/lib/llms.ts`) and the Markdown twins
   (`src/lib/twins.ts`, `<page>/index.md` and `<page>.md`) are generated
   from the page lists and the catalogues; never write a page into either
-  by hand. When a page or a locale is added or removed, or a page moves
+  by hand. The site's server answers both (`prerender = false`), for
+  their headers: never turn them back into static files, and never add
+  `noindex` to either (a twin's `Link: rel="canonical"` keeps it out of
+  search results). What a page reads when the site is built (who
+  provides it, analytics, the site's address) reaches its twin from the
+  build too (the `PUBLIC_` values Vite inlines, the `site`), never from the
+  server's environment. When a page or a locale is added or removed, or a page moves
   between indexed and `noindex`, check both: an indexed page needs its
   twin's body in `bodies`, a change to what the site is needs the framing
   of /llms.txt and `framingModified`. Their framing is English, for
   agents; the pages' own words come from the catalogues. The tests guard
   that every indexed page in every locale is listed once and has a twin,
-  that every address in /llms.txt is a built page, and that twins are
-  plain Markdown with absolute links.
+  that every address in /llms.txt is a built page or a twin, that twins
+  are plain Markdown with absolute links, and the headers of both.
 - Every page shows the site's share card, `public/og.png`, unless
   `pageCards` in `src/brand/icons.ts` names its own, drawn by `pnpm icons`
   with the page's title from its catalogue (one, or one per locale) and
