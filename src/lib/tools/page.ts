@@ -12,7 +12,9 @@
  *
  * - in a line: `{{ui:<key>}}`, `{{kit:<key>}}` (the name of a control, in the
  *   tool's or the kit's catalogue), `{{tool:<id>}}` (another tool, a link
- *   when it has a page in this language), `{{facts.limits.<NAME>}}`,
+ *   when it has a page in this language), `{{facts.limits.<name>}}` (a
+ *   constant, `MAX_INPUT`, or a field of the logic's `LIMITS` object,
+ *   `LIMITS.maxLines`: `LimitName` of docs.ts),
  *   `{{facts.defaults.<field>}}`, `{{facts.summary}}`, `{{facts.title}}`;
  * - alone on a line, a block: `{{facts.settings}}` (the table of settings:
  *   names, values and defaults from the code, and the line "what it does"
@@ -28,7 +30,16 @@
  *
  * Pure, no Astro import: the tests run it too.
  */
-import { exportCode, type Catalogue, type Front, type Setting, type ToolExport, type ToolsIndex } from './docs.ts';
+import {
+  exportCode,
+  LIMIT_NAME,
+  type Catalogue,
+  type Front,
+  type LimitName,
+  type Setting,
+  type ToolExport,
+  type ToolsIndex,
+} from './docs.ts';
 import { videoOf, type MediaFile, type ToolMedia, type ToolVideo } from './media.ts';
 
 /** A piece of a line: text, the name of a control, emphasis, code, or a link (to a site path or another site). */
@@ -93,7 +104,8 @@ export interface ToolWords {
   readonly range: string;
   readonly textUpTo: string;
   readonly listUpTo: string;
-  readonly limits: Readonly<Record<string, string>>;
+  /** A limit's sentence (`{value}`), by its name: `MAX_INPUT`, `LIMITS.maxLines`. */
+  readonly limits: Readonly<Record<LimitName, string>>;
   readonly offline: string;
   readonly historyKeeps: string;
   readonly historyNever: string;
@@ -251,7 +263,7 @@ export function toolPage(input: ToolPageInput): ToolPageModel {
     }
     if (ref === 'facts.summary') return { t: 'text', text: doc.summary[code] ?? doc.summary.en };
     if (ref === 'facts.title') return { t: 'text', text: doc.title[code] ?? doc.title.en };
-    if ((match = /^facts\.limits\.([A-Z][A-Z0-9_]*)$/.exec(ref))) {
+    if ((match = /^facts\.limits\.(.+)$/.exec(ref)) && LIMIT_NAME.test(match[1])) {
       const value = doc.limits[match[1]];
       if (value === undefined) throw new Error(`${where}: the tool has no limit ${match[1]}`);
       return { t: 'text', text: number(value) };
@@ -339,6 +351,7 @@ export function toolPage(input: ToolPageInput): ToolPageModel {
       return {
         t: 'limits',
         items: (front.params.limits ?? []).map(name => {
+          if (!LIMIT_NAME.test(name)) throw new Error(`${where}: ${name} in params.limits is not the name of a limit`);
           const sentence = words.limits[name];
           if (!sentence) throw new Error(`${where}: the site has no sentence for the limit ${name} (tools.limits)`);
           const value = doc.limits[name];

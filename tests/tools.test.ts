@@ -29,7 +29,7 @@ import {
   TITLE_MAX_PIXELS,
 } from '../src/lib/seo.ts';
 import { siteUrl } from '../src/lib/site.ts';
-import { exportCode, type ToolExport, type ToolsIndex } from '../src/lib/tools/docs.ts';
+import { exportCode, LIMIT_NAME, type ToolExport, type ToolsIndex } from '../src/lib/tools/docs.ts';
 import { parseMediaName, readToolMedia } from '../src/lib/tools/media.ts';
 import { toolPage, type ToolPageModel } from '../src/lib/tools/page.ts';
 import { toolDefaultLocale, toolPagesWith, type ToolPageEntry } from '../src/lib/tools/pages.ts';
@@ -219,6 +219,52 @@ test('a control’s name and a limit come from the tool’s catalogue and code, 
   assert.ok(text(html).includes(String(doc.ui.en['options.sortKeys'])));
   assert.ok(text(html).includes(new Intl.NumberFormat('en').format(doc.limits.MAX_INPUT)));
   assert.match(html, /<strong[^>]*>Sort keys<\/strong>/);
+});
+
+test('a limit is a constant or a field of the logic’s LIMITS object, and both resolve in a line and in the list', () => {
+  for (const name of ['MAX_INPUT', 'SETTLE_MS', 'LIMITS.maxLines', 'LIMITS.liveChars']) assert.match(name, LIMIT_NAME);
+  for (const name of [
+    'max_input',
+    'LIMITS.',
+    'LIMITS.MaxLines',
+    'LIMITS.max.lines',
+    'LIMITS.max_lines',
+    'limits.maxLines',
+  ])
+    assert.doesNotMatch(name, LIMIT_NAME, name);
+  // JSON's export with a LIMITS field added, as the extension's export writes Lines' limits.
+  const json = docOf('json');
+  const page = json.docs?.pages.en;
+  assert.ok(page);
+  const doc = (body: string): ToolExport => ({
+    ...json,
+    limits: { ...json.limits, 'LIMITS.maxLines': 200_000 },
+    docs: {
+      tour: null,
+      pages: {
+        en: {
+          front: { ...page.front, params: { ...page.front.params, limits: ['LIMITS.maxLines', 'MAX_INPUT'] } },
+          body,
+        },
+      },
+    },
+  });
+  const words = {
+    ...catalogues.en.tools,
+    limits: { ...catalogues.en.tools.limits, 'LIMITS.maxLines': 'Lines: {value}.' },
+  };
+  const build = (body: string) => toolPage({ doc: doc(body), locale: 'en', index, words, pageOf: () => undefined });
+  const model = build('# JSON\n\nUp to {{facts.limits.LIMITS.maxLines}} lines.\n\n{{facts.limits}}\n');
+  const said = model.blocks.flatMap(block => (block.t === 'paragraph' ? block.content.map(piece => piece.text) : []));
+  assert.ok(said.join('').includes('Up to 200,000 lines.'), 'a line says LIMITS.maxLines');
+  const list = model.blocks.find(block => block.t === 'limits');
+  assert.deepEqual(list?.t === 'limits' ? list.items : [], [
+    'Lines: 200,000.',
+    words.limits.MAX_INPUT.replace('{value}', new Intl.NumberFormat('en').format(json.limits.MAX_INPUT)),
+  ]);
+  // A name that is not a limit's is an unknown reference; a limit the logic lacks stops the build.
+  assert.throws(() => build('# JSON\n\nUp to {{facts.limits.LIMITS.max.lines}}.\n'), /unknown reference/);
+  assert.throws(() => build('# JSON\n\nUp to {{facts.limits.LIMITS.maxWords}}.\n'), /has no limit LIMITS\.maxWords/);
 });
 
 test('with media, the demo is a muted player with its poster and subtitles, and a shot is a picture', () => {

@@ -13,6 +13,18 @@
  */
 import { createHash } from 'node:crypto';
 
+/**
+ * The name a limit of a tool's logic goes by in the export, in a page's
+ * `params.limits` and in `{{facts.limits.<name>}}`: a constant of the logic
+ * (`MAX_INPUT`) or a number field of its `LIMITS` object (`LIMITS.maxLines`),
+ * as the extension's `scripts/tool-docs/limits.mjs` reads them. The site's
+ * sentence of a limit (`tools.limits` of the catalogue) is keyed by it.
+ */
+export type LimitName = string;
+
+/** What a `LimitName` looks like; the extension's `scripts/tool-docs/lib.mjs` allows the same. */
+export const LIMIT_NAME = /^[A-Z][A-Z0-9_]*(?:\.[a-z][A-Za-z0-9]*)?$/;
+
 /** A catalogue word: a string, or a plural message by category. */
 export type Word = string | Readonly<Record<string, string>>;
 export type Catalogue = Readonly<Record<string, Word>>;
@@ -50,7 +62,7 @@ export interface Front {
   readonly params: {
     readonly demo?: { readonly tour: string; readonly poster: string };
     readonly settings: Readonly<Record<string, SettingParams>>;
-    readonly limits?: readonly string[];
+    readonly limits?: readonly LimitName[];
     readonly related: readonly string[];
     readonly keyphrases?: readonly string[];
   };
@@ -82,7 +94,7 @@ export interface ToolExport {
   readonly title: Readonly<Record<string, string>>;
   readonly summary: Readonly<Record<string, string>>;
   readonly settings: readonly Setting[];
-  readonly limits: Readonly<Record<string, number>>;
+  readonly limits: Readonly<Record<LimitName, number>>;
   readonly history: { readonly kinds: readonly string[]; readonly secretKinds: readonly string[] } | null;
   readonly ui: Readonly<Record<string, Catalogue>>;
   readonly kit: Readonly<Record<string, Catalogue>>;
