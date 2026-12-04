@@ -13,7 +13,7 @@
  */
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
@@ -265,6 +265,22 @@ test('a limit is a constant or a field of the logic’s LIMITS object, and both 
   // A name that is not a limit's is an unknown reference; a limit the logic lacks stops the build.
   assert.throws(() => build('# JSON\n\nUp to {{facts.limits.LIMITS.max.lines}}.\n'), /unknown reference/);
   assert.throws(() => build('# JSON\n\nUp to {{facts.limits.LIMITS.maxWords}}.\n'), /has no limit LIMITS\.maxWords/);
+});
+
+test('every limit a tool page lists has its sentence in every language of the site', () => {
+  for (const name of Object.keys(catalogues.en.tools.limits)) assert.match(name, LIMIT_NAME, `tools.limits.${name}`);
+  for (const file of readdirSync(join(root, 'tool-docs/v1')).filter(name => name !== 'tools.json')) {
+    const doc = JSON.parse(readFileSync(join(root, 'tool-docs/v1', file), 'utf8')) as ToolExport;
+    for (const [code, page] of Object.entries(doc.docs?.pages ?? {})) {
+      for (const name of page.front.params.limits ?? []) {
+        assert.ok(name in doc.limits, `${doc.tool} (${code}): the logic has the limit ${name}`);
+        for (const locale of locales) {
+          const sentence: string | undefined = (catalogues[locale].tools.limits as Record<string, string>)[name];
+          assert.ok(sentence?.includes('{value}'), `${doc.tool} (${code}): ${locale} has a sentence for ${name}`);
+        }
+      }
+    }
+  }
 });
 
 test('with media, the demo is a muted player with its poster and subtitles, and a shot is a picture', () => {
