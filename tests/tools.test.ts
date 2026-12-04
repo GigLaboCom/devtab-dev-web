@@ -1,5 +1,7 @@
 /**
- * The tool pages (/tools/<slug>/, src/lib/tools/): the copies of the
+ * The tool pages (/tools/<slug>/, src/lib/tools/), on the build that makes
+ * the drafts (`pnpm build:drafts`, dist-drafts/), and their absence from the
+ * ordinary build (dist/) when they are drafts: the copies of the
  * extension's export agree with their checksums; every page is built in the
  * languages it is written in and in no other, with its title, description,
  * alternates among its own languages, structured data and the draft's mark;
@@ -30,7 +32,7 @@ import { siteUrl } from '../src/lib/site.ts';
 import { exportCode, type ToolExport, type ToolsIndex } from '../src/lib/tools/docs.ts';
 import { parseMediaName, readToolMedia } from '../src/lib/tools/media.ts';
 import { toolPage, type ToolPageModel } from '../src/lib/tools/page.ts';
-import { toolDefaultLocale, toolPages, type ToolPageEntry } from '../src/lib/tools/pages.ts';
+import { toolDefaultLocale, toolPagesWith, type ToolPageEntry } from '../src/lib/tools/pages.ts';
 import { toolTwin } from '../src/lib/tools/twin.ts';
 import { twinPaths } from '../src/lib/twins.ts';
 import { startBuiltServer } from './built-server.ts';
@@ -38,7 +40,10 @@ import { tags, text } from './html.ts';
 import { catalogues, headProblems, ldJsonProblems, pathOf, titlePixels, urlOf } from './seo.ts';
 
 const root = new URL('../', import.meta.url).pathname;
-const dist = join(root, 'dist/client');
+// Every page, drafts included, as the drafts' build makes them.
+const toolPages = toolPagesWith(true);
+const dist = join(root, 'dist-drafts/client');
+const plainDist = join(root, 'dist/client');
 const origin = new URL(siteUrl).origin;
 const prefix = (locale: string) => (locale === defaultLocale ? '' : `${locale.toLowerCase()}/`);
 const docOf = (id: string) => JSON.parse(readFileSync(join(root, 'tool-docs/v1', `${id}.json`), 'utf8')) as ToolExport;
@@ -59,7 +64,8 @@ function modelOf(page: ToolPageEntry, locale: Locale, media?: Parameters<typeof 
   });
 }
 
-const base = await startBuiltServer();
+const base = await startBuiltServer({}, 'dist-drafts');
+const plainBase = await startBuiltServer();
 async function get(path: string) {
   const response = await fetch(`${base}/${path}`, { redirect: 'manual' });
   return { status: response.status, headers: response.headers, body: await response.text() };
@@ -353,4 +359,26 @@ test('the media folder: names by tool, a hashed published name, media.json check
   } finally {
     rmSync(folder, { recursive: true, force: true });
   }
+});
+
+test('without DEVTAB_BUILD_DRAFTS, a draft tool page is nowhere: no page, no twin, no sitemap entry, no llms.txt line', async () => {
+  const drafts = toolPages.flatMap(page => page.drafts.map(locale => ({ page, locale })));
+  assert.ok(drafts.length > 0, 'some page is a draft');
+  const sitemap = readFileSync(join(plainDist, 'sitemap.xml'), 'utf8');
+  const llms = await (await fetch(`${plainBase}/llms.txt`)).text();
+  for (const { page, locale } of drafts) {
+    const where = pathOf(locale, page.path);
+    assert.ok(!existsSync(join(plainDist, where, 'index.html')), `${where}: not built`);
+    assert.equal((await fetch(`${plainBase}${where}`, { redirect: 'manual' })).status, 404, `${where}: 404`);
+    for (const twin of twinPaths(prefix(locale), page.path)) {
+      assert.equal((await fetch(`${plainBase}/${twin}`, { redirect: 'manual' })).status, 404, `/${twin}: 404`);
+    }
+    assert.ok(!sitemap.includes(urlOf(locale, page.path)), `${where}: not in the sitemap`);
+    assert.ok(!llms.includes(urlOf(locale, page.path)), `${where}: not in /llms.txt`);
+  }
+  // With the key, the same page is there, with the draft's mark.
+  const { page, locale } = drafts[0];
+  const response = await fetch(`${base}${pathOf(locale, page.path)}`);
+  assert.equal(response.status, 200);
+  assert.ok(text(await response.text()).includes(catalogues[locale].tools.draftNote));
 });

@@ -33,6 +33,9 @@ const allowed = new Set([
   // Where the tool pages' videos are, read when the site is built, and the public list of them it gives the pages.
   'DEVTAB_TOOL_MEDIA',
   'DEVTAB_TOOL_MEDIA_MANIFEST',
+  // Build switches: whether a build makes the draft tool pages, and the folder a second build goes to.
+  'DEVTAB_BUILD_DRAFTS',
+  'DEVTAB_OUT_DIR',
   // Astro's own, set at build time.
   'DEV',
   'PROD',

@@ -7,6 +7,11 @@
  * it shows last changed: the sitemap's `<lastmod>`, the structured data's
  * `dateModified` and /llms.txt read it, as `modified` of `src/lib/pages.ts`.
  *
+ * A page whose front matter says `draft: true` is built only when the build
+ * asks for drafts, as Hugo's `--buildDrafts`: `DEVTAB_BUILD_DRAFTS=1`.
+ * Without it, it is nowhere: no page, no twin, no line in the sitemap or
+ * /llms.txt, no link from another tool page.
+ *
  * Pure (a JSON import, no Astro): the tests read it too. The pages' words
  * are in the export (src/lib/tools/data.ts reads it for the build).
  */
@@ -18,31 +23,59 @@ export interface ToolPageEntry {
   readonly id: string;
   /** The locale-neutral path, `tools/<slug>/`. */
   readonly path: string;
-  /** The languages the page is written in, in the site's order. */
+  /** The languages the page is built in, in the site's order. */
   readonly locales: readonly Locale[];
   /** YYYY-MM-DD per language: the day what the page shows in it last changed. */
   readonly modified: Readonly<Partial<Record<Locale, string>>>;
+  /** The languages whose page is a draft (`draft: true` in its front matter). */
+  readonly drafts: readonly Locale[];
 }
 
 interface PagesRecord {
   readonly tools: Readonly<
     Record<
       string,
-      { slug: string; order: number; locales: Readonly<Record<string, { hash: string; modified: string }>> }
+      {
+        slug: string;
+        order: number;
+        locales: Readonly<Record<string, { hash: string; modified: string; draft?: boolean }>>;
+      }
     >
   >;
 }
 
-export const toolPages: readonly ToolPageEntry[] = Object.entries((record as PagesRecord).tools)
-  .sort(([, a], [, b]) => a.order - b.order)
-  .map(([id, page]) => ({
-    id,
-    path: `tools/${page.slug}/`,
-    locales: locales.filter(locale => locale in page.locales),
-    modified: Object.fromEntries(
-      Object.entries(page.locales).map(([locale, { modified }]) => [locale, modified]),
-    ) as Partial<Record<Locale, string>>,
-  }));
+/**
+ * The tool pages a build makes: with `drafts`, every page in every language
+ * it is written in; without, a language whose page is a draft is left out,
+ * and a page left with no language is no page (Hugo's `--buildDrafts`).
+ */
+export function toolPagesWith(drafts: boolean): readonly ToolPageEntry[] {
+  return Object.entries((record as PagesRecord).tools)
+    .sort(([, a], [, b]) => a.order - b.order)
+    .map(([id, page]) => ({
+      id,
+      path: `tools/${page.slug}/`,
+      locales: locales.filter(locale => locale in page.locales && (drafts || !page.locales[locale].draft)),
+      modified: Object.fromEntries(
+        Object.entries(page.locales).map(([locale, { modified }]) => [locale, modified]),
+      ) as Partial<Record<Locale, string>>,
+      drafts: locales.filter(locale => page.locales[locale]?.draft === true),
+    }))
+    .filter(page => page.locales.length > 0);
+}
+
+/**
+ * Whether this build makes the draft pages: `DEVTAB_BUILD_DRAFTS=1` when the
+ * site is built. Vite writes the build's value into the site's code
+ * (`define` in astro.config.mjs), so the server answers the twins of the
+ * same pages the build wrote, whatever its own environment says; Node (the
+ * tests, the scripts) reads its environment.
+ */
+export const buildDrafts: boolean =
+  (typeof import.meta.env === 'object' ? import.meta.env.DEVTAB_BUILD_DRAFTS : process.env.DEVTAB_BUILD_DRAFTS) === '1';
+
+/** The tool pages of this build. */
+export const toolPages: readonly ToolPageEntry[] = toolPagesWith(buildDrafts);
 
 /** The locale a tool page's `x-default` alternate names: the default locale, else its first language. */
 export const toolDefaultLocale = (page: ToolPageEntry): Locale =>

@@ -12,9 +12,10 @@
   "scripts": {
     "dev": "ASTRO_TELEMETRY_DISABLED=1 astro dev",
     "build": "ASTRO_TELEMETRY_DISABLED=1 astro build",
+    "build:drafts": "DEVTAB_BUILD_DRAFTS=1 DEVTAB_OUT_DIR=dist-drafts ASTRO_TELEMETRY_DISABLED=1 astro build",
     "preview": "ASTRO_TELEMETRY_DISABLED=1 astro preview",
     "start": "node dist/server/entry.mjs",
-    "check": "pnpm typecheck && pnpm lint && pnpm format:check && pnpm build && pnpm test",
+    "check": "pnpm typecheck && pnpm lint && pnpm format:check && pnpm build && pnpm build:drafts && pnpm test",
     "typecheck": "ASTRO_TELEMETRY_DISABLED=1 astro check",
     "lint": "eslint .",
     "format": "prettier . --write",

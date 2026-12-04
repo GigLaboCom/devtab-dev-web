@@ -27,4 +27,6 @@ interface ImportMetaEnv {
    * `DEVTAB_TOOL_MEDIA` names, empty without one.
    */
   readonly DEVTAB_TOOL_MEDIA_MANIFEST?: string;
+  /** `1` when the build makes the tool pages that are drafts (src/lib/tools/pages.ts). */
+  readonly DEVTAB_BUILD_DRAFTS?: string;
 }

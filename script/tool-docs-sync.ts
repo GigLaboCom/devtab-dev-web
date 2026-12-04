@@ -20,9 +20,9 @@
  * - `v1/tools.json`: every tool's order, title and summary in every language,
  *   for the links between pages (a page names its related tools);
  * - `pages.json`: each tool page's address and, in each language it is
- *   written in, the hash of what the page shows and the day that hash last
+ *   written in, the hash of what the page shows, the day that hash last
  *   changed (the page's `modified`: the day of the sync that brought the
- *   change, never the build's);
+ *   change, never the build's) and whether the page is a draft;
  * - `SOURCES.sha256`: the checksums of all of the above.
  *
  * The site reads only these files (src/lib/tools/). Decision D74 of the
@@ -125,7 +125,12 @@ function take(from: string): void {
       const old = before.tools[data.tool]?.locales[locale as string];
       // Hugo's `lastmod`, when the page gives one, else the day of the sync that brought the change.
       const lastmod = data.docs?.pages[code]?.front.lastmod;
-      locales[locale as string] = { hash, modified: lastmod ?? (old?.hash === hash ? old.modified : day) };
+      locales[locale as string] = {
+        hash,
+        modified: lastmod ?? (old?.hash === hash ? old.modified : day),
+        // Hugo's `draft`: the page is built only by a build that asks for drafts (src/lib/tools/pages.ts).
+        draft: data.docs?.pages[code]?.front.draft === true,
+      };
     }
     pages.tools[data.tool] = { slug: data.docs?.pages.en?.front.slug ?? data.tool, order: data.order, locales };
   }
@@ -145,7 +150,10 @@ function take(from: string): void {
 }
 
 interface PagesRecord {
-  tools: Record<string, { slug: string; order: number; locales: Record<string, { hash: string; modified: string }> }>;
+  tools: Record<
+    string,
+    { slug: string; order: number; locales: Record<string, { hash: string; modified: string; draft: boolean }> }
+  >;
 }
 
 const { values, positionals } = parseArgs({

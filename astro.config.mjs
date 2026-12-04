@@ -11,7 +11,7 @@ import { copyFileSync, createReadStream, mkdirSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { readToolMedia } from './src/lib/tools/media.ts';
-import { toolPages } from './src/lib/tools/pages.ts';
+import { toolPagesWith } from './src/lib/tools/pages.ts';
 
 /** @returns {`sha256-${string}`} */
 const sha256 = (/** @type {string} */ text) => `sha256-${createHash('sha256').update(text).digest('base64')}`;
@@ -22,7 +22,7 @@ const ga = gaId();
 // copied into the build when it is done, and the development server serves them from where they are.
 const toolMedia = readToolMedia(
   process.env.DEVTAB_TOOL_MEDIA,
-  toolPages.map(page => page.id),
+  toolPagesWith(true).map(page => page.id),
 );
 
 /** @type {import('astro').AstroIntegration} */
@@ -54,6 +54,8 @@ const toolMediaFiles = {
 
 export default defineConfig({
   site: siteUrl,
+  // Another folder for a second build (the drafts' build of `pnpm check`), dist otherwise.
+  outDir: process.env.DEVTAB_OUT_DIR || './dist',
   // Pages are prerendered, as before; a page that needs the server says so
   // (`export const prerender = false`) and the Node server renders it.
   output: 'static',
@@ -112,6 +114,8 @@ export default defineConfig({
     plugins: [tailwindcss()],
     define: {
       'import.meta.env.DEVTAB_TOOL_MEDIA_MANIFEST': JSON.stringify(JSON.stringify(toolMedia.manifest)),
+      // Whether this build makes the tool pages that are drafts (src/lib/tools/pages.ts), as Hugo's --buildDrafts.
+      'import.meta.env.DEVTAB_BUILD_DRAFTS': JSON.stringify(process.env.DEVTAB_BUILD_DRAFTS ?? ''),
     },
   },
 });

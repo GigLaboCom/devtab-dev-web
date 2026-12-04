@@ -44,19 +44,20 @@ or transitive, published less than two weeks ago.
 
 ## Commands
 
-| Command             | What it does                                                           |
-| ------------------- | ---------------------------------------------------------------------- |
-| `pnpm dev`          | Development server at http://localhost:4321                            |
-| `pnpm build`        | Build: static pages to `dist/client/`, the server to `dist/server/`    |
-| `pnpm preview`      | Serves the build                                                       |
-| `pnpm start`        | Runs the built server, `dist/server/entry.mjs` (`HOST`, `PORT`)        |
-| `pnpm check`        | Everything below, in order: the one command to run before a commit     |
-| `pnpm typecheck`    | `astro check`: TypeScript and the templates                            |
-| `pnpm lint`         | ESLint                                                                 |
-| `pnpm format:check` | Prettier (`pnpm format` writes)                                        |
-| `pnpm test`         | `node --test`: the catalogues and templates, then the build in `dist/` |
-| `pnpm test:server`  | The server's pages alone, on the built server (part of `pnpm test`)    |
-| `pnpm test:layout`  | Every page in every language fits (headless Chrome; not in `check`)    |
+| Command             | What it does                                                            |
+| ------------------- | ----------------------------------------------------------------------- |
+| `pnpm dev`          | Development server at http://localhost:4321                             |
+| `pnpm build`        | Build: static pages to `dist/client/`, the server to `dist/server/`     |
+| `pnpm build:drafts` | The same with the draft tool pages, to `dist-drafts/` (part of `check`) |
+| `pnpm preview`      | Serves the build                                                        |
+| `pnpm start`        | Runs the built server, `dist/server/entry.mjs` (`HOST`, `PORT`)         |
+| `pnpm check`        | Everything below, in order: the one command to run before a commit      |
+| `pnpm typecheck`    | `astro check`: TypeScript and the templates                             |
+| `pnpm lint`         | ESLint                                                                  |
+| `pnpm format:check` | Prettier (`pnpm format` writes)                                         |
+| `pnpm test`         | `node --test`: the catalogues and templates, then the build in `dist/`  |
+| `pnpm test:server`  | The server's pages alone, on the built server (part of `pnpm test`)     |
+| `pnpm test:layout`  | Every page in every language fits (headless Chrome; not in `check`)     |
 
 `pnpm test` checks the build, so it runs after `pnpm build` (as `pnpm check`
 does). It proves that:
@@ -816,9 +817,20 @@ change, or Hugo's `lastmod` when the page gives one, never the build's) and
   limit's sentence) is the site's catalogue, `tools`; a limit a page names
   needs its sentence in `tools.limits`. An unresolved reference stops the
   build.
-- **Drafts.** A page with `draft: true` in its front matter is built and
-  listed like any other, and shows the draft's mark at its top (its twin
-  says so too). The texts are the owner's to approve.
+- **Drafts.** A page with `draft: true` in its front matter is built only
+  when the build is given `DEVTAB_BUILD_DRAFTS=1`, as Hugo's
+  `--buildDrafts`. Without it the page is nowhere: no page (404), no twin,
+  no line in the sitemap or /llms.txt, no link from another tool page.
+  With it the page is built and listed like any other, and shows the
+  draft's mark at its top (its twin says so too). The texts are the
+  owner's to approve. `pnpm check` builds both: `dist/` without drafts,
+  `dist-drafts/` with them (`pnpm build:drafts`), and the tests read each.
+  To look at the drafts:
+
+  ```bash
+  DEVTAB_BUILD_DRAFTS=1 pnpm build && pnpm preview
+  ```
+
 - **Media.** The videos, posters, subtitles and pictures of steps are not
   in git: they are made from the tours by the extension (its
   `media.json` lists them with their hashes). A build publishes those it
@@ -830,7 +842,7 @@ change, or Hugo's `lastmod` when the page gives one, never the build's) and
   variable shows only placeholders:
 
   ```bash
-  DEVTAB_TOOL_MEDIA=<folder of the films> pnpm build && pnpm preview
+  DEVTAB_BUILD_DRAFTS=1 DEVTAB_TOOL_MEDIA=<folder of the films> pnpm build && pnpm preview
   ```
 
   The video is the browser's own player: a poster, no autoplay, no sound,
