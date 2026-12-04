@@ -1,0 +1,116 @@
+---
+/**
+ * The body of a tool page: the blocks src/lib/tools/page.ts builds from the
+ * page's Markdown and the extension's facts, in the page's order. The page's
+ * Markdown twin renders the same blocks (src/lib/tools/twin.ts).
+ */
+import { messages, type Locale } from '../../i18n';
+import type { Block } from '../../lib/tools/page';
+import ToolDemo from './ToolDemo.astro';
+import ToolInline from './ToolInline.astro';
+import ToolSettings from './ToolSettings.astro';
+
+interface Props {
+  locale: Locale;
+  blocks: readonly Block[];
+}
+
+const { locale, blocks } = Astro.props;
+const t = messages(locale).tools;
+const headingClass: Record<number, string> = {
+  1: 'mt-4 text-4xl font-extrabold tracking-tight sm:text-5xl',
+  2: 'mt-14 text-2xl font-bold tracking-tight',
+  3: 'mt-8 text-lg font-semibold tracking-tight',
+};
+---
+
+{blocks.map(block => {
+  if (block.t === 'heading') {
+    const Heading = `h${Math.min(block.level, 6)}` as 'h1';
+    return (
+      <Heading id={block.id} class={headingClass[block.level] ?? headingClass[3]}>
+        <ToolInline content={block.content} />
+      </Heading>
+    );
+  }
+  if (block.t === 'paragraph') {
+    return (
+      <p
+        class={
+          block.lead
+            ? 'mt-5 text-lg leading-relaxed text-muted-foreground'
+            : 'mt-4 leading-relaxed text-muted-foreground'
+        }>
+        <ToolInline content={block.content} />
+      </p>
+    );
+  }
+  if (block.t === 'list') {
+    const List = block.ordered ? 'ol' : 'ul';
+    return (
+      <List
+        class={`mt-4 flex flex-col gap-2 pl-6 leading-relaxed text-muted-foreground marker:text-accent ${block.ordered ? 'list-decimal' : 'list-disc'}`}>
+        {block.items.map(item => (
+          <li id={item.id}>
+            <ToolInline content={item.content} />
+          </li>
+        ))}
+      </List>
+    );
+  }
+  if (block.t === 'settings') return <ToolSettings locale={locale} rows={block.rows} />;
+  if (block.t === 'limits') {
+    return (
+      <ul class="mt-4 flex list-disc flex-col gap-2 pl-6 leading-relaxed text-muted-foreground marker:text-accent">
+        {block.items.map(item => (
+          <li>{item}</li>
+        ))}
+      </ul>
+    );
+  }
+  if (block.t === 'facts') {
+    return block.paragraphs.map(paragraph => (
+      <p
+        class={
+          block.name === 'checked'
+            ? 'mt-14 border-t border-border pt-6 text-sm text-muted-foreground'
+            : 'mt-4 leading-relaxed text-muted-foreground'
+        }>
+        {paragraph}
+      </p>
+    ));
+  }
+  if (block.t === 'related') {
+    return (
+      <ul class="mt-5 grid gap-3 sm:grid-cols-2">
+        {block.items.map(item => (
+          <li class="rounded-2xl border border-border bg-card p-4">
+            {item.href ? (
+              <a href={item.href} class="font-semibold text-accent hover:text-foreground">
+                {item.title}
+              </a>
+            ) : (
+              <span class="font-semibold">{item.title}</span>
+            )}
+            <p class="mt-1 text-sm leading-relaxed text-muted-foreground">{item.summary}</p>
+          </li>
+        ))}
+      </ul>
+    );
+  }
+  if (block.t === 'video') return <ToolDemo locale={locale} block={block} />;
+  return (
+    <figure class="mt-5">
+      {block.file ? (
+        <img src={block.file.url} alt={block.caption} class="w-full rounded-2xl border border-border" loading="lazy" />
+      ) : (
+        <div
+          data-media-placeholder="shot"
+          class="flex aspect-[16/10] w-full items-center justify-center rounded-2xl border border-dashed border-border-strong bg-surface-2 p-6 text-center">
+          <p class="max-w-md text-sm leading-relaxed text-muted-foreground">{t.shotPending}</p>
+        </div>
+      )}
+      <figcaption class="mt-3 text-sm text-muted-foreground">{block.caption}</figcaption>
+    </figure>
+  );
+})}

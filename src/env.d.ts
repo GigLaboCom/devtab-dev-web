@@ -19,3 +19,12 @@ declare namespace App {
     supabase: import('@supabase/supabase-js').SupabaseClient | null;
   }
 }
+
+interface ImportMetaEnv {
+  /**
+   * The public half of the tool pages' media this build publishes, as JSON
+   * (src/lib/tools/media.ts): written by astro.config.mjs from the folder
+   * `DEVTAB_TOOL_MEDIA` names, empty without one.
+   */
+  readonly DEVTAB_TOOL_MEDIA_MANIFEST?: string;
+}

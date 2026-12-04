@@ -1,0 +1,31 @@
+---
+/**
+ * A line of a tool page (src/lib/tools/page.ts): text, the name of a control
+ * (set apart, as the interface writes it), emphasis, code and links.
+ */
+import type { Inline } from '../../lib/tools/page';
+
+interface Props {
+  content: readonly Inline[];
+}
+
+const { content } = Astro.props;
+---
+
+{content.map(piece =>
+  piece.t === 'name' ? (
+    <strong class="font-semibold text-foreground">{piece.text}</strong>
+  ) : piece.t === 'strong' ? (
+    <strong>{piece.text}</strong>
+  ) : piece.t === 'em' ? (
+    <em>{piece.text}</em>
+  ) : piece.t === 'code' ? (
+    <code class="font-mono text-[0.875em]">{piece.text}</code>
+  ) : piece.t === 'link' ? (
+    <a href={piece.href} class="text-accent underline underline-offset-2 hover:text-foreground">
+      {piece.text}
+    </a>
+  ) : (
+    piece.text
+  ),
+)}

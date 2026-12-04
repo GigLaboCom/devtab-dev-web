@@ -30,6 +30,9 @@ const allowed = new Set([
   'PUBLIC_LEGAL_ADDRESS',
   'PUBLIC_LEGAL_REPRESENTATIVE',
   'PUBLIC_LEGAL_EMAIL',
+  // Where the tool pages' videos are, read when the site is built, and the public list of them it gives the pages.
+  'DEVTAB_TOOL_MEDIA',
+  'DEVTAB_TOOL_MEDIA_MANIFEST',
   // Astro's own, set at build time.
   'DEV',
   'PROD',

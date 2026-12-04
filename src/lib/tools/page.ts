@@ -1,0 +1,457 @@
+/**
+ * A tool page, in one language, from the extension's export
+ * (`tool-docs/v1/<id>.json`, src/lib/tools/docs.ts): the page's front matter
+ * and its Markdown turned into blocks that the page (ToolBlocks.astro) and
+ * its Markdown twin (src/lib/tools/twin.ts) both render, so that they never
+ * say different things.
+ *
+ * The Markdown is the small dialect of decision D74 (the extension's
+ * `scripts/tool-docs/lib.mjs` checks it): headings, paragraphs, lists, a
+ * marker `{#id}` at the end of a heading or a list item, and references in
+ * double braces that this module resolves on the page's language:
+ *
+ * - in a line: `{{ui:<key>}}`, `{{kit:<key>}}` (the name of a control, in the
+ *   tool's or the kit's catalogue), `{{tool:<id>}}` (another tool, a link
+ *   when it has a page in this language), `{{facts.limits.<NAME>}}`,
+ *   `{{facts.defaults.<field>}}`, `{{facts.summary}}`, `{{facts.title}}`;
+ * - alone on a line, a block: `{{facts.settings}}` (the table of settings:
+ *   names, values and defaults from the code, and the line "what it does"
+ *   from the list items `{#setting.<field>}`), `{{facts.limits}}`,
+ *   `{{facts.history}}`, `{{facts.newTab}}`, `{{facts.shortcut}}`,
+ *   `{{facts.related}}`, `{{facts.checked}}`, `{{media.demo}}` (the video,
+ *   or its placeholder), `{{media.shot.<name>}}` (a picture of a step).
+ *
+ * The few words of a block that are the same for every tool (the table's
+ * head, "On", a limit's sentence) are the site's, `tools` in its catalogue.
+ * A reference this module cannot resolve throws: the build stops, naming
+ * the tool, the language and the reference.
+ *
+ * Pure, no Astro import: the tests run it too.
+ */
+import { exportCode, type Catalogue, type Front, type Setting, type ToolExport, type ToolsIndex } from './docs.ts';
+import { videoOf, type MediaFile, type ToolMedia, type ToolVideo } from './media.ts';
+
+/** A piece of a line: text, the name of a control, emphasis, code, or a link (to a site path or another site). */
+export type Inline =
+  | { readonly t: 'text'; readonly text: string }
+  | { readonly t: 'name'; readonly text: string }
+  | { readonly t: 'strong' | 'em' | 'code'; readonly text: string }
+  | { readonly t: 'link'; readonly text: string; readonly href: string };
+
+export interface SettingRow {
+  readonly field: string;
+  readonly label: string;
+  readonly does: readonly Inline[];
+  readonly values: readonly string[];
+  readonly default: string;
+}
+
+export type Block =
+  | { readonly t: 'heading'; readonly level: number; readonly id?: string; readonly content: readonly Inline[] }
+  | { readonly t: 'paragraph'; readonly content: readonly Inline[]; readonly lead?: boolean }
+  | {
+      readonly t: 'list';
+      readonly ordered: boolean;
+      readonly items: readonly { readonly id?: string; readonly content: readonly Inline[] }[];
+    }
+  | { readonly t: 'settings'; readonly rows: readonly SettingRow[] }
+  | { readonly t: 'limits'; readonly items: readonly string[] }
+  | { readonly t: 'facts'; readonly name: string; readonly paragraphs: readonly string[] }
+  | {
+      readonly t: 'related';
+      readonly items: readonly {
+        readonly id: string;
+        readonly title: string;
+        readonly summary: string;
+        readonly href?: string;
+      }[];
+    }
+  | {
+      readonly t: 'video';
+      readonly tour: string;
+      readonly title: string;
+      /** "Video: …, 18 s, no sound." */
+      readonly caption: string;
+      readonly seconds: number;
+      readonly video?: ToolVideo;
+    }
+  | { readonly t: 'shot'; readonly name: string; readonly caption: string; readonly file?: MediaFile };
+
+/** The site's words of a tool page (`tools` of the catalogue). */
+export interface ToolWords {
+  readonly draft: string;
+  readonly draftNote: string;
+  readonly settingsTable: {
+    readonly setting: string;
+    readonly does: string;
+    readonly values: string;
+    readonly default: string;
+  };
+  readonly on: string;
+  readonly off: string;
+  readonly machineDefault: string;
+  readonly range: string;
+  readonly textUpTo: string;
+  readonly listUpTo: string;
+  readonly limits: Readonly<Record<string, string>>;
+  readonly offline: string;
+  readonly historyKeeps: string;
+  readonly historyNever: string;
+  readonly newTab: string;
+  readonly shortcut: string;
+  readonly checked: string;
+  readonly video: string;
+  readonly videoPending: string;
+  readonly subtitles: string;
+  readonly shot: string;
+  readonly shotPending: string;
+}
+
+export interface ToolPageInput {
+  readonly doc: ToolExport;
+  /** A site locale (`pt-BR`): the page's language. */
+  readonly locale: string;
+  readonly index: ToolsIndex;
+  readonly words: ToolWords;
+  /** A tool's page's site path in this language (`/tools/json/`), when it has one. */
+  readonly pageOf: (id: string) => string | undefined;
+  readonly media?: ToolMedia;
+}
+
+export interface ToolPageModel {
+  readonly id: string;
+  readonly locale: string;
+  readonly front: Front;
+  readonly title: string;
+  readonly description: string;
+  readonly draft: boolean;
+  readonly blocks: readonly Block[];
+}
+
+const BLOCKS = new Set([
+  'facts.settings',
+  'facts.limits',
+  'facts.history',
+  'facts.newTab',
+  'facts.shortcut',
+  'facts.related',
+  'facts.checked',
+  'media.demo',
+]);
+const MARKER = /\s*\{#([A-Za-z0-9_.-]+)\}\s*$/;
+
+const fill = (text: string, values: Record<string, string>) =>
+  text.replace(/\{(\w+)\}/g, (whole, name: string) => values[name] ?? whole);
+
+/** The text of a catalogue word: the string, or a plural message's `other` form. */
+const wordText = (word: Catalogue[string] | undefined) => (typeof word === 'string' ? word : word?.other);
+
+/** Blocks of Markdown before the references are resolved. */
+type Raw =
+  | { t: 'heading'; level: number; id?: string; text: string }
+  | { t: 'paragraph'; text: string }
+  | { t: 'list'; ordered: boolean; items: { id?: string; text: string }[] }
+  | { t: 'block'; ref: string };
+
+/** A marker `{#id}` at the end of a line, taken off it. */
+function marked(text: string): { id?: string; text: string } {
+  const match = MARKER.exec(text);
+  return match ? { id: match[1], text: text.slice(0, match.index).trim() } : { text: text.trim() };
+}
+
+/** The Markdown of a page as raw blocks. */
+export function parseBlocks(body: string): Raw[] {
+  const blocks: Raw[] = [];
+  let paragraph: string[] = [];
+  let list: Extract<Raw, { t: 'list' }> | undefined;
+  const flush = () => {
+    if (paragraph.length > 0) blocks.push({ t: 'paragraph', text: paragraph.join(' ') });
+    paragraph = [];
+    list = undefined;
+  };
+  for (const line of body.split('\n')) {
+    const heading = /^(#{1,6})\s+(.*)$/.exec(line);
+    const block = /^\{\{([A-Za-z0-9_.:-]+)\}\}\s*$/.exec(line.trim());
+    const item = /^(?:(\d+)\.|[-*])\s+(.*)$/.exec(line);
+    if (line.trim() === '') {
+      flush();
+    } else if (heading) {
+      flush();
+      blocks.push({ t: 'heading', level: heading[1].length, ...marked(heading[2]) });
+    } else if (block && (BLOCKS.has(block[1]) || block[1].startsWith('media.shot.'))) {
+      flush();
+      blocks.push({ t: 'block', ref: block[1] });
+    } else if (item) {
+      if (paragraph.length > 0) flush();
+      const ordered = item[1] !== undefined;
+      if (!list || list.ordered !== ordered) {
+        list = { t: 'list', ordered, items: [] };
+        blocks.push(list);
+      }
+      list.items.push({ text: item[2] });
+    } else if (list && /^\s+\S/.test(line)) {
+      const last = list.items[list.items.length - 1];
+      last.text = `${last.text} ${line.trim()}`;
+    } else {
+      list = undefined;
+      paragraph.push(line.trim());
+    }
+  }
+  flush();
+  return blocks.map(raw =>
+    raw.t === 'list' ? { ...raw, items: raw.items.map(item => ({ ...marked(item.text) })) } : raw,
+  );
+}
+
+/** A tool's page, in one language, as blocks. */
+export function toolPage(input: ToolPageInput): ToolPageModel {
+  const { doc, locale, index, words, pageOf, media } = input;
+  const code = exportCode(locale);
+  const page = doc.docs?.pages[code];
+  if (!page) throw new Error(`${doc.tool}: no page in ${locale}`);
+  const front = page.front;
+  const where = `${doc.tool} (${locale})`;
+  const number = (value: number) => new Intl.NumberFormat(locale).format(value);
+  const tours = doc.docs?.tour?.tours ?? [];
+
+  const catalogueWord = (catalogue: Readonly<Record<string, Catalogue>>, key: string, which: string) => {
+    const text = wordText(catalogue[code]?.[key]);
+    if (text === undefined) throw new Error(`${where}: no ${key} in the ${which} catalogue`);
+    return text;
+  };
+  /** The words for a setting's value: a catalogue reference, or a name written as it is (Base64, JWK). */
+  const valueWord = (ref: string) =>
+    ref.startsWith('ui:')
+      ? catalogueWord(doc.ui, ref.slice(3), 'tool’s')
+      : ref.startsWith('kit:')
+        ? catalogueWord(doc.kit, ref.slice(4), 'kit’s')
+        : ref;
+  const toolTitle = (id: string) => {
+    const tool = index.tools[id];
+    if (!tool) throw new Error(`${where}: no tool ${id}`);
+    return tool.title[code] ?? tool.title.en;
+  };
+  const settingDefault = (setting: Setting): string => {
+    if (setting.followsMachine) return words.machineDefault;
+    if (setting.kind === 'boolean') return setting.default ? words.on : words.off;
+    const ref = front.params.settings[setting.field]?.values?.[String(setting.default)];
+    if (ref) return valueWord(ref);
+    return typeof setting.default === 'number' ? number(setting.default) : String(setting.default);
+  };
+
+  /** One reference in a line, as pieces of it. */
+  const reference = (ref: string): Inline => {
+    let match: RegExpExecArray | null;
+    if ((match = /^ui:(.+)$/.exec(ref))) return { t: 'name', text: catalogueWord(doc.ui, match[1], 'tool’s') };
+    if ((match = /^kit:(.+)$/.exec(ref))) return { t: 'name', text: catalogueWord(doc.kit, match[1], 'kit’s') };
+    if ((match = /^tool:(.+)$/.exec(ref))) {
+      const href = pageOf(match[1]);
+      const text = toolTitle(match[1]);
+      return href ? { t: 'link', text, href } : { t: 'text', text };
+    }
+    if (ref === 'facts.summary') return { t: 'text', text: doc.summary[code] ?? doc.summary.en };
+    if (ref === 'facts.title') return { t: 'text', text: doc.title[code] ?? doc.title.en };
+    if ((match = /^facts\.limits\.([A-Z][A-Z0-9_]*)$/.exec(ref))) {
+      const value = doc.limits[match[1]];
+      if (value === undefined) throw new Error(`${where}: the tool has no limit ${match[1]}`);
+      return { t: 'text', text: number(value) };
+    }
+    if ((match = /^facts\.defaults\.(.+)$/.exec(ref))) {
+      const setting = doc.settings.find(s => s.field === match?.[1]);
+      if (!setting) throw new Error(`${where}: the tool has no setting ${match[1]}`);
+      return { t: 'text', text: settingDefault(setting) };
+    }
+    throw new Error(`${where}: unknown reference {{${ref}}}`);
+  };
+
+  /** A line of Markdown: references, **strong**, *emphasis*, `code` and [links](…). */
+  const inline = (text: string): Inline[] => {
+    const pieces: Inline[] = [];
+    const pattern = /\{\{([^{}]+)\}\}|\*\*(.+?)\*\*|\*([^*\s][^*]*?)\*|`([^`]+)`|\[([^\]]+)\]\(([^)\s]+)\)/g;
+    let at = 0;
+    for (const match of text.matchAll(pattern)) {
+      if (match.index > at) pieces.push({ t: 'text', text: text.slice(at, match.index) });
+      if (match[1] !== undefined) pieces.push(reference(match[1].trim()));
+      else if (match[2] !== undefined) pieces.push({ t: 'strong', text: match[2] });
+      else if (match[3] !== undefined) pieces.push({ t: 'em', text: match[3] });
+      else if (match[4] !== undefined) pieces.push({ t: 'code', text: match[4] });
+      else pieces.push({ t: 'link', text: match[5], href: match[6] });
+      at = match.index + match[0].length;
+    }
+    if (at < text.length) pieces.push({ t: 'text', text: text.slice(at) });
+    return pieces;
+  };
+  const plainText = (pieces: readonly Inline[]) => pieces.map(piece => piece.text).join('');
+
+  const raw = parseBlocks(page.body);
+  // The lines "what it does" of the settings' table: list items marked {#setting.<field>}, taken out of their list.
+  const does = new Map<string, Inline[]>();
+  for (const block of raw) {
+    if (block.t !== 'list') continue;
+    block.items = block.items.filter(item => {
+      const field = item.id?.startsWith('setting.') ? item.id.slice('setting.'.length) : undefined;
+      if (field !== undefined) does.set(field, inline(item.text));
+      return field === undefined;
+    });
+  }
+  const tourTitles = new Map(
+    raw.flatMap(block =>
+      block.t === 'heading' && block.id?.startsWith('tour.') ? [[block.id.slice('tour.'.length), block.text]] : [],
+    ),
+  );
+  const htmlId = (id: string | undefined) => id?.replace(/\./g, '-');
+
+  const settingsRows = (): SettingRow[] =>
+    doc.settings.flatMap(setting => {
+      const shown = front.params.settings[setting.field];
+      if (!shown) throw new Error(`${where}: the setting ${setting.field} is not in params.settings`);
+      if (shown.hide) return [];
+      const line = does.get(setting.field);
+      if (!line) throw new Error(`${where}: no line {#setting.${setting.field}} for the settings' table`);
+      const values =
+        setting.kind === 'boolean'
+          ? [words.on, words.off]
+          : setting.kind === 'oneOf'
+            ? (setting.values ?? []).map(value => {
+                const ref = shown.values?.[String(value)];
+                if (!ref) throw new Error(`${where}: no word for the value ${String(value)} of ${setting.field}`);
+                return valueWord(ref);
+              })
+            : setting.range && setting.range.min !== undefined && setting.range.max !== undefined
+              ? [fill(words.range, { min: number(setting.range.min), max: number(setting.range.max) })]
+              : setting.max !== undefined
+                ? [fill(setting.kind === 'list' ? words.listUpTo : words.textUpTo, { max: number(setting.max) })]
+                : [];
+      return [
+        {
+          field: setting.field,
+          label: valueWord(shown.label),
+          does: line,
+          values,
+          default: settingDefault(setting),
+        },
+      ];
+    });
+
+  const block = (ref: string): Block | undefined => {
+    if (ref === 'facts.settings') return { t: 'settings', rows: settingsRows() };
+    if (ref === 'facts.limits') {
+      return {
+        t: 'limits',
+        items: (front.params.limits ?? []).map(name => {
+          const sentence = words.limits[name];
+          if (!sentence) throw new Error(`${where}: the site has no sentence for the limit ${name} (tools.limits)`);
+          const value = doc.limits[name];
+          if (value === undefined) throw new Error(`${where}: the tool has no limit ${name}`);
+          return fill(sentence, { value: number(value) });
+        }),
+      };
+    }
+    if (ref === 'facts.history') {
+      const records = wordText(doc.ui[code]?.['history.records']);
+      const never = wordText(doc.ui[code]?.['history.never']);
+      return {
+        t: 'facts',
+        name: 'history',
+        paragraphs: [
+          words.offline,
+          ...(doc.history && records ? [fill(words.historyKeeps, { records })] : []),
+          ...(doc.history && never ? [fill(words.historyNever, { never })] : []),
+        ],
+      };
+    }
+    if (ref === 'facts.newTab')
+      return doc.detect ? { t: 'facts', name: 'newTab', paragraphs: [words.newTab] } : undefined;
+    if (ref === 'facts.shortcut') {
+      const keys = (doc.shortcut as { keys?: unknown } | null)?.keys;
+      return typeof keys === 'string'
+        ? { t: 'facts', name: 'shortcut', paragraphs: [fill(words.shortcut, { keys })] }
+        : undefined;
+    }
+    if (ref === 'facts.checked') {
+      return { t: 'facts', name: 'checked', paragraphs: [fill(words.checked, { version: doc.from.version })] };
+    }
+    if (ref === 'facts.related') {
+      return {
+        t: 'related',
+        items: front.params.related.map(id => ({
+          id,
+          title: toolTitle(id),
+          summary: index.tools[id]?.summary[code] ?? index.tools[id]?.summary.en ?? '',
+          href: pageOf(id),
+        })),
+      };
+    }
+    if (ref === 'media.demo') {
+      const demo = front.params.demo;
+      if (!demo) throw new Error(`${where}: {{media.demo}} without params.demo`);
+      const tour = tours.find(t => t.id === demo.tour);
+      if (!tour) throw new Error(`${where}: no tour ${demo.tour}`);
+      const seconds = Math.round(tour.steps.reduce((sum, step) => sum + (step.hold ?? 0), 0) / 1000);
+      const title = plainText(inline(tourTitles.get(demo.tour) ?? front.title));
+      return {
+        t: 'video',
+        tour: demo.tour,
+        title,
+        caption: fill(words.video, { title, seconds: number(seconds) }),
+        seconds,
+        video: videoOf(media, demo.tour, locale, demo.tour),
+      };
+    }
+    const shot = /^media\.shot\.(.+)$/.exec(ref);
+    if (shot) {
+      const step = tours
+        .flatMap(t => t.steps.map(s => ({ tour: t.id, step: s })))
+        .find(({ step: s }) => s.shot === shot[1]);
+      if (!step) throw new Error(`${where}: no shot ${shot[1]} in the tours`);
+      return {
+        t: 'shot',
+        name: shot[1],
+        caption: fill(words.shot, { title: plainText(inline(tourTitles.get(step.tour) ?? front.title)) }),
+        file: media?.shots[shot[1]]?.[locale],
+      };
+    }
+    throw new Error(`${where}: unknown block {{${ref}}}`);
+  };
+
+  const blocks: Block[] = [];
+  for (const item of raw) {
+    if (item.t === 'heading')
+      blocks.push({ t: 'heading', level: item.level, id: htmlId(item.id), content: inline(item.text) });
+    else if (item.t === 'paragraph') {
+      blocks.push({
+        t: 'paragraph',
+        content: inline(item.text),
+        ...(item.text === '{{facts.summary}}' ? { lead: true } : {}),
+      });
+    } else if (item.t === 'list') {
+      if (item.items.length > 0) {
+        blocks.push({
+          t: 'list',
+          ordered: item.ordered,
+          items: item.items.map(entry => ({ id: htmlId(entry.id), content: inline(entry.text) })),
+        });
+      }
+    } else {
+      const built = block(item.ref);
+      if (built) blocks.push(built);
+    }
+  }
+  for (const field of does.keys()) {
+    if (!doc.settings.some(setting => setting.field === field))
+      throw new Error(`${where}: a line for no setting ${field}`);
+  }
+
+  return {
+    id: doc.tool,
+    locale,
+    front,
+    title: front.title,
+    description: front.description,
+    draft: front.draft === true,
+    blocks,
+  };
+}
+
+/** The words of a line, without their marks (a title, an alternative text). */
+export const inlineText = (pieces: readonly Inline[]) => pieces.map(piece => piece.text).join('');

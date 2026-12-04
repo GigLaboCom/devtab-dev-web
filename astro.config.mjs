@@ -7,11 +7,50 @@ import { createHash } from 'node:crypto';
 import { siteUrl } from './src/lib/site.ts';
 import { consentScript, GA_HOSTS, gaId, gtagBootstrap } from './src/lib/analytics.ts';
 import { themeScript } from './src/lib/themeScript.ts';
+import { copyFileSync, createReadStream, mkdirSync } from 'node:fs';
+import { dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { readToolMedia } from './src/lib/tools/media.ts';
+import { toolPages } from './src/lib/tools/pages.ts';
 
 /** @returns {`sha256-${string}`} */
 const sha256 = (/** @type {string} */ text) => `sha256-${createHash('sha256').update(text).digest('base64')}`;
 // The GA4 measurement id of this build (PUBLIC_GA_ID), or none: src/lib/analytics.ts.
 const ga = gaId();
+// The tool pages' videos and pictures this build publishes (src/lib/tools/media.ts): the files found in the folder
+// DEVTAB_TOOL_MEDIA names, none without it. The pages get only the public half (addresses and sizes); the files are
+// copied into the build when it is done, and the development server serves them from where they are.
+const toolMedia = readToolMedia(
+  process.env.DEVTAB_TOOL_MEDIA,
+  toolPages.map(page => page.id),
+);
+
+/** @type {import('astro').AstroIntegration} */
+const toolMediaFiles = {
+  name: 'tool-media',
+  hooks: {
+    'astro:server:setup': ({ server }) => {
+      server.middlewares.use((request, response, next) => {
+        const copy = toolMedia.copies.find(file => request.url === `/${file.to}`);
+        if (!copy) return next();
+        const types = { mp4: 'video/mp4', vtt: 'text/vtt', webp: 'image/webp', png: 'image/png', jpg: 'image/jpeg' };
+        response.setHeader(
+          'Content-Type',
+          types[/** @type {keyof types} */ (copy.to.split('.').pop())] ?? 'application/octet-stream',
+        );
+        createReadStream(copy.from).pipe(response);
+      });
+    },
+    'astro:build:done': ({ dir, logger }) => {
+      for (const copy of toolMedia.copies) {
+        const to = fileURLToPath(new URL(copy.to, dir));
+        mkdirSync(dirname(to), { recursive: true });
+        copyFileSync(copy.from, to);
+      }
+      if (toolMedia.copies.length > 0) logger.info(`${toolMedia.copies.length} tool media file(s) published`);
+    },
+  },
+};
 
 export default defineConfig({
   site: siteUrl,
@@ -67,7 +106,12 @@ export default defineConfig({
     },
   },
 
+  integrations: [toolMediaFiles],
+
   vite: {
     plugins: [tailwindcss()],
+    define: {
+      'import.meta.env.DEVTAB_TOOL_MEDIA_MANIFEST': JSON.stringify(JSON.stringify(toolMedia.manifest)),
+    },
   },
 });

@@ -17,6 +17,7 @@ import { framingModified } from '../src/lib/llms.ts';
 import { indexedPages } from '../src/lib/seo.ts';
 import { serverPages } from '../src/lib/serverPages.ts';
 import { siteUrl } from '../src/lib/site.ts';
+import { toolDefaultLocale, toolPages } from '../src/lib/tools/pages.ts';
 import { twinPaths } from '../src/lib/twins.ts';
 import { cspProblems } from './csp.ts';
 import { decode, tags } from './html.ts';
@@ -51,6 +52,11 @@ const serverPaths = new Set([
   '/llms.txt',
   ...locales.flatMap(locale =>
     indexedPages.flatMap(page =>
+      twinPaths(locale === defaultLocale ? '' : `${locale.toLowerCase()}/`, page.path).map(path => `/${path}`),
+    ),
+  ),
+  ...toolPages.flatMap(page =>
+    page.locales.flatMap(locale =>
       twinPaths(locale === defaultLocale ? '' : `${locale.toLowerCase()}/`, page.path).map(path => `/${path}`),
     ),
   ),
@@ -109,7 +115,11 @@ test('the language switch links the same page in every locale and marks the curr
 });
 
 test('every built page is a listed page, apart from the 404', () => {
-  const expected = new Set(pagePaths.flatMap(path => locales.map(locale => fileOf(locale, path))));
+  const expected = new Set([
+    ...pagePaths.flatMap(path => locales.map(locale => fileOf(locale, path))),
+    // A tool page, in the languages it is written in (src/lib/tools/pages.ts, from tool-docs/pages.json).
+    ...toolPages.flatMap(page => page.locales.map(locale => fileOf(locale, page.path))),
+  ]);
   const unlisted = files(dist, '.html').filter(file => !expected.has(file) && relative(dist, file) !== '404.html');
   assert.deepEqual(
     unlisted.map(file => relative(dist, file)),
@@ -140,9 +150,30 @@ test('the sitemap lists every indexed URL once, with its date and all its altern
       alternates: [...locales.map(other => [other, urlOf(other, path)]), ['x-default', urlOf(defaultLocale, path)]],
     })),
   );
+  // The tool pages follow, each in its own languages, with alternates among those only.
+  const tools = toolPages.flatMap(page =>
+    page.locales.map(locale => ({
+      loc: urlOf(locale, page.path),
+      lastmod: page.modified[locale],
+      alternates: [
+        ...page.locales.map(other => [other, urlOf(other, page.path)]),
+        ['x-default', urlOf(toolDefaultLocale(page), page.path)],
+      ],
+    })),
+  );
   const llms = { loc: `${origin}/llms.txt`, lastmod: undefined as string | undefined, alternates: [] };
-  llms.lastmod = [framingModified, ...indexedPages.map(page => page.modified)].sort().at(-1);
-  assert.deepEqual(entries, [...expected, llms], 'the pages, then /llms.txt, dated by its newest page or framing');
+  llms.lastmod = [
+    framingModified,
+    ...indexedPages.map(page => page.modified),
+    ...toolPages.flatMap(page => Object.values(page.modified)),
+  ]
+    .sort()
+    .at(-1);
+  assert.deepEqual(
+    entries,
+    [...expected, ...tools, llms],
+    'the pages, the tool pages, then /llms.txt, dated by its newest page or framing',
+  );
 });
 
 test("every page's date is a real day, not in the future", () => {
@@ -150,6 +181,7 @@ test("every page's date is a real day, not in the future", () => {
   const dated = [
     ...Object.entries(pages).map(([id, page]) => [id, page.modified]),
     ...Object.entries(serverPages).map(([id, page]) => [id, page.modified]),
+    ...toolPages.flatMap(page => Object.entries(page.modified).map(([locale, day]) => [`${page.id} (${locale})`, day])),
   ];
   for (const [id, modified] of dated) {
     assert.match(modified, /^\d{4}-\d{2}-\d{2}$/, `${id}: modified is YYYY-MM-DD`);

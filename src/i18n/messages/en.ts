@@ -754,6 +754,48 @@ const en = {
       rights: '© 2026 DevTab.Dev. Placeholder text.',
     },
   },
+  /**
+   * The words every tool page shares (`/tools/<id>/`, src/lib/tools/page.ts):
+   * the pages' own text, titles and descriptions come from the extension's
+   * tool documentation, in the languages it is written in. These are the
+   * frame around it: the draft's mark, the settings table's head, the
+   * sentences of the facts the extension's code gives (limits, what stays on
+   * the computer, the new tab), the video's caption and placeholders.
+   */
+  tools: {
+    draft: 'Draft',
+    draftNote: 'This page is a draft: its text awaits approval and may change.',
+    settingsTable: {
+      setting: 'Setting',
+      does: 'What it does',
+      values: 'Values',
+      default: 'Default',
+    },
+    on: 'On',
+    off: 'Off',
+    machineDefault: 'Your computer’s',
+    range: '{min} to {max}',
+    textUpTo: 'Text, up to {max} characters',
+    listUpTo: 'A list of up to {max}',
+    /** One sentence per limit of a tool's logic that a page names (`params.limits`), by the constant's name. */
+    limits: {
+      MAX_INPUT: 'Input: up to {value} characters.',
+      LIVE_INPUT: 'Checked on every change: up to {value} characters.',
+      MAX_DEPTH: 'Nesting: up to {value} levels.',
+      MAX_TOKEN: 'Token: up to {value} characters.',
+    },
+    offline: 'The tool works offline. Nothing you type, paste or open is sent anywhere.',
+    historyKeeps: 'With Pro, the history keeps: {records}',
+    historyNever: 'It never keeps: {never}',
+    newTab: 'Paste into the field of a new tab: when DevTab.Dev recognises the text, it opens this tool.',
+    shortcut: 'Keyboard shortcut: {keys}.',
+    checked: 'Checked with DevTab.Dev {version}.',
+    video: 'Video: {title}, {seconds} s, no sound.',
+    videoPending: 'The video of this tool is being made. The steps below say what it will show.',
+    subtitles: 'Subtitles',
+    shot: 'Picture of a step: {title}.',
+    shotPending: 'The picture of this step is being made.',
+  },
   notFound: {
     title: 'Page not found',
     description: 'There is no page at this address.',

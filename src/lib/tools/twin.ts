@@ -1,0 +1,123 @@
+/**
+ * The Markdown twin of a tool page: the same blocks as the page
+ * (src/lib/tools/page.ts) as plain Markdown, framed as every twin is
+ * (src/lib/twins.ts): front matter, one `#` heading, the lines saying what
+ * it is, then the page, then links to the page, its other languages and
+ * /llms.txt. Every link is absolute. The framing is English, for agents; the
+ * page's own words are its language's. A draft says so under the heading.
+ *
+ * Pure, no Astro import: the route passes the addresses.
+ */
+import { cell, plain, twinUrl } from '../twins.ts';
+import type { MediaFile } from './media.ts';
+import { inlineText, type Block, type Inline, type ToolPageModel, type ToolWords } from './page.ts';
+
+export interface ToolTwinInput {
+  readonly model: ToolPageModel;
+  readonly words: ToolWords;
+  /** The page's own absolute URL. */
+  readonly pageUrl: string;
+  /** The site's origin with a trailing slash: the page's links and media are site paths. */
+  readonly origin: string;
+  /** YYYY-MM-DD, the page's date in this language. */
+  readonly modified: string;
+  /** The page's other languages: their own names and their pages' absolute URLs. */
+  readonly others: readonly { readonly locale: string; readonly name: string; readonly url: string }[];
+  /** The address of /llms.txt. */
+  readonly llms: string;
+}
+
+export function toolTwin(input: ToolTwinInput): string {
+  const { model, words, origin } = input;
+  const absolute = (href: string) => new URL(href, origin).href;
+  const line = (pieces: readonly Inline[]) =>
+    pieces
+      .map(piece =>
+        piece.t === 'name' || piece.t === 'strong'
+          ? `**${plain(piece.text)}**`
+          : piece.t === 'em'
+            ? `*${plain(piece.text)}*`
+            : piece.t === 'code'
+              ? `\`${piece.text.replace(/`/g, "'")}\``
+              : piece.t === 'link'
+                ? `[${plain(piece.text)}](${absolute(piece.href)})`
+                : plain(piece.text),
+      )
+      .join('');
+  const file = (media: MediaFile | undefined) => (media ? absolute(media.url) : undefined);
+
+  const render = (block: Block): string[] => {
+    switch (block.t) {
+      case 'heading':
+        return [`${'#'.repeat(block.level)} ${line(block.content)}`];
+      case 'paragraph':
+        return [line(block.content)];
+      case 'list':
+        return block.items.map((item, i) => `${block.ordered ? `${i + 1}.` : '-'} ${line(item.content)}`);
+      case 'settings': {
+        const head = words.settingsTable;
+        return [
+          `| ${[head.setting, head.does, head.values, head.default].map(cell).join(' | ')} |`,
+          '| --- | --- | --- | --- |',
+          ...block.rows.map(
+            row =>
+              `| ${[`**${cell(row.label)}**`, line(row.does).replace(/\n/g, ' '), cell(row.values.join(', ')), cell(row.default)].join(' | ')} |`,
+          ),
+        ];
+      }
+      case 'limits':
+        return block.items.map(item => `- ${plain(item)}`);
+      case 'facts':
+        return block.paragraphs.flatMap((paragraph, i) => (i === 0 ? [plain(paragraph)] : ['', plain(paragraph)]));
+      case 'related':
+        return block.items.map(
+          item =>
+            `- ${item.href ? `[${plain(item.title)}](${absolute(item.href)})` : plain(item.title)}${item.summary ? `: ${plain(item.summary)}` : ''}`,
+        );
+      case 'video': {
+        const video = block.video;
+        if (!video) return [plain(block.caption), '', plain(words.videoPending)];
+        return [
+          `${plain(block.caption)} ${file(video.mp4)}`,
+          ...(video.vtt ? ['', `${plain(words.subtitles)}: ${file(video.vtt)}`] : []),
+          ...(video.poster ? ['', `![${plain(block.title)}](${file(video.poster)})`] : []),
+        ];
+      }
+      case 'shot':
+        return block.file
+          ? [`![${plain(block.caption)}](${file(block.file)})`]
+          : [plain(block.caption), '', plain(words.shotPending)];
+    }
+  };
+
+  // The page's own `#` heading is the twin's; the framing goes right under it.
+  const [first, ...rest] = model.blocks;
+  const heading = first?.t === 'heading' && first.level === 1 ? inlineText(first.content) : model.title;
+  const body = first?.t === 'heading' && first.level === 1 ? rest : model.blocks;
+  return [
+    '---',
+    `title: ${JSON.stringify(model.title)}`,
+    `description: ${JSON.stringify(model.description)}`,
+    `canonical: ${input.pageUrl}`,
+    `locale: ${model.locale}`,
+    `modified: ${input.modified}`,
+    ...(model.draft ? ['draft: true'] : []),
+    '---',
+    '',
+    `# ${plain(heading)}`,
+    '',
+    `> Markdown version of ${input.pageUrl}: the same page, as plain text, for agents.`,
+    `> The map of the whole site: ${input.llms}`,
+    ...(model.draft ? ['', `*${plain(words.draft)}: ${plain(words.draftNote)}*`] : []),
+    '',
+    plain(model.description),
+    ...body.flatMap(block => ['', ...render(block)]),
+    '',
+    '## Related',
+    '',
+    `- This page: ${input.pageUrl}`,
+    ...input.others.map(other => `- ${plain(other.name)} (${other.locale}): ${twinUrl(other.url)}`),
+    `- The site for agents: ${input.llms}`,
+    '',
+  ].join('\n');
+}

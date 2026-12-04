@@ -4,7 +4,9 @@
  * server answers them, not a static file, for their headers
  * (`twinHeaders`: `text/markdown`, `Link` to the page and to /llms.txt,
  * CORS, caching), which the Node adapter's static files cannot carry. An
- * address that ends with `.md` but is no twin answers a plain 404.
+ * address that ends with `.md` but is no twin answers a plain 404. A tool
+ * page (src/lib/tools/) has a twin in each language it is written in, from
+ * the same blocks as the page (src/lib/tools/twin.ts).
  *
  * A twin says what its page says: the catalogues are the pages' own, and
  * the values a page reads when the site is built (who provides the site,
@@ -21,6 +23,9 @@ import { gaId } from '../lib/analytics';
 import { plans } from '../lib/api/client';
 import { operator } from '../lib/operator';
 import { indexedPages, type IndexedPage } from '../lib/seo';
+import { toolModel } from '../lib/tools/data';
+import { toolPages, type ToolPageEntry } from '../lib/tools/pages';
+import { toolTwin } from '../lib/tools/twin';
 import { liveTwinCache, twin, twinHeaders, twinNotFound, twinPaths } from '../lib/twins';
 
 export const prerender = false;
@@ -29,6 +34,17 @@ export const prerender = false;
 const twins = new Map<string, { locale: Locale; page: IndexedPage }>(
   locales.flatMap(locale =>
     indexedPages.flatMap(page =>
+      twinPaths(locale === defaultLocale ? '' : `${localePath(locale)}/`, page.path).map(
+        path => [path, { locale, page }] as const,
+      ),
+    ),
+  ),
+);
+
+/** Every tool page's twin's site path, to its locale and page. */
+const toolTwins = new Map<string, { locale: Locale; page: ToolPageEntry }>(
+  toolPages.flatMap(page =>
+    page.locales.flatMap(locale =>
       twinPaths(locale === defaultLocale ? '' : `${localePath(locale)}/`, page.path).map(
         path => [path, { locale, page }] as const,
       ),
@@ -48,6 +64,28 @@ const build = {
 };
 
 export const GET: APIRoute = async ({ params, site }) => {
+  const tool = toolTwins.get(`${params.twin ?? ''}.md`);
+  if (tool && site) {
+    const { locale, page } = tool;
+    const pageUrl = getAbsoluteLocaleUrl(locale, page.path);
+    const llms = new URL('/llms.txt', site).href;
+    const text = toolTwin({
+      model: toolModel(page, locale),
+      words: messages(locale).tools,
+      pageUrl,
+      origin: new URL('/', site).href,
+      modified: page.modified[locale] ?? '',
+      others: page.locales
+        .filter(other => other !== locale)
+        .map(other => ({
+          locale: other,
+          name: messages(other).language.name,
+          url: getAbsoluteLocaleUrl(other, page.path),
+        })),
+      llms,
+    });
+    return new Response(text, { headers: twinHeaders(locale, pageUrl, llms) });
+  }
   const found = twins.get(`${params.twin ?? ''}.md`);
   if (!found || !site) return twinNotFound();
   const { locale, page } = found;

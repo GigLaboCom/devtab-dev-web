@@ -1,0 +1,45 @@
+---
+/**
+ * A tool page's video (decision D74): a poster and the play button, no
+ * autoplay and no sound, the steps' captions as subtitles, and the same
+ * steps as text below it on the page. No script: the browser's own player.
+ * While the build has no file for it (`DEVTAB_TOOL_MEDIA`,
+ * src/lib/tools/media.ts), a frame of the same size says the video is being
+ * made.
+ */
+import type { Locale } from '../../i18n';
+import { messages } from '../../i18n';
+import type { Block } from '../../lib/tools/page';
+
+interface Props {
+  locale: Locale;
+  block: Extract<Block, { t: 'video' }>;
+}
+
+const { locale, block } = Astro.props;
+const t = messages(locale).tools;
+const video = block.video;
+---
+
+<figure class="mt-8" id="demo">
+  {video ? (
+    <video
+      class="aspect-[16/10] w-full rounded-2xl border border-border bg-card shadow-(--shadow-card)"
+      controls
+      muted
+      playsinline
+      preload="none"
+      poster={video.poster?.url}
+      aria-label={block.title}>
+      <source src={video.mp4.url} type="video/mp4" />
+      {video.vtt && <track kind="subtitles" srclang={locale} label={t.subtitles} src={video.vtt.url} default />}
+    </video>
+  ) : (
+    <div
+      data-media-placeholder="video"
+      class="flex aspect-[16/10] w-full items-center justify-center rounded-2xl border border-dashed border-border-strong bg-surface-2 p-6 text-center">
+      <p class="max-w-md text-sm leading-relaxed text-muted-foreground">{t.videoPending}</p>
+    </div>
+  )}
+  <figcaption class="mt-3 text-sm text-muted-foreground">{block.caption}</figcaption>
+</figure>
