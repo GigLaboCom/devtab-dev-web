@@ -13,3 +13,4 @@ Cargo.lock
 src/lib/api/schema.gen.ts
 # Mail templates of the provider (Go templates), kept as written, like supabase/.
 mail/
+tool-docs/

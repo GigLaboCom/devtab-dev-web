@@ -25,3 +25,12 @@ paths = [
 description = "Licence tokens signed with test keys, for the contract tests"
 targetRules = ["jwt"]
 paths = ['''^contract/licence-v1/(server|extension)-vectors\.json$''']
+
+# The extension's tool documentation, copied by script/tool-docs-sync.ts (README, "Tool pages"): the JWT tool's
+# export carries the published sample token of its specification (signed with the specification's test secret) that
+# its tours paste, and the tools' catalogues name the form of a private key in their hints ("-----BEGIN PRIVATE KEY-----
+# …, or a JWK with d"). Only these two rules, only the export's copies.
+[[allowlists]]
+description = "The sample token and the private key's name in the copies of the extension's tool documentation"
+targetRules = ["jwt", "private-key"]
+paths = ['''^tool-docs/v1/[a-z0-9-]+\.json$''']

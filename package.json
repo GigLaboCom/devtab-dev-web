@@ -24,7 +24,8 @@
     "test:contract": "node --test contract/*/*.test.ts",
     "test:layout": "node script/layout-check.ts",
     "icons": "node script/icons.ts",
-    "hooks": "script/install-hooks"
+    "hooks": "script/install-hooks",
+    "tool-docs-sync": "node script/tool-docs-sync.ts"
   },
   "dependencies": {
     "@astrojs/node": "11.1.12",
