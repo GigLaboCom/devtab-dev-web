@@ -247,7 +247,9 @@ any default attribution a tool adds:
   measurement id (`PUBLIC_GA_ID`): then the policy names Google's hosts for
   gtag.js and its pings (`GA_HOSTS` in `src/lib/analytics.ts`) and nothing
   else. No `style` attributes and no scripts of a page's own in its markup:
-  the policy blocks them.
+  the policy blocks them. No `data:` URLs either, and no `data:` in the
+  policy: fonts and other files are served from the site, never inlined
+  (`vite.build.assetsInlineLimit`).
 - No third-party scripts but gtag.js in a build with a GA4 id, no other
   analytics, no fonts or assets from other hosts; `pnpm test` checks the
   build for references to other hosts. Analytics waits for consent: every
