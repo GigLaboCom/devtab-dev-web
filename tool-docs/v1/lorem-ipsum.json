@@ -1,0 +1,759 @@
+{
+ "generator": "devtab tool-docs v1 (scripts/tool-docs.mjs)",
+ "version": 1,
+ "from": {
+  "version": "0.0.1",
+  "commit": "10e1b07",
+  "dirty": false
+ },
+ "tool": "lorem-ipsum",
+ "order": 30,
+ "output": {
+  "origin": "generated",
+  "copies": "text"
+ },
+ "detect": false,
+ "shortcut": null,
+ "keywords": [
+  "lorem",
+  "ipsum",
+  "placeholder",
+  "dummy text",
+  "filler",
+  "generator",
+  "paragraphs",
+  "text"
+ ],
+ "title": {
+  "de": "Lorem Ipsum",
+  "en": "Lorem Ipsum",
+  "es": "Lorem Ipsum",
+  "fr": "Lorem Ipsum",
+  "pt_BR": "Lorem Ipsum",
+  "ru": "Lorem Ipsum"
+ },
+ "summary": {
+  "de": "Erzeugt Platzhaltertext: Wörter, Sätze oder Absätze.",
+  "en": "Generate placeholder text: words, sentences or paragraphs.",
+  "es": "Genera texto de relleno: palabras, oraciones o párrafos.",
+  "fr": "Génère du texte de remplissage : des mots, des phrases ou des paragraphes.",
+  "pt_BR": "Gera texto de preenchimento: palavras, frases ou parágrafos.",
+  "ru": "Создаёт текст-заполнитель: слова, предложения или абзацы."
+ },
+ "settings": [
+  {
+   "default": "paragraphs",
+   "field": "unit",
+   "kind": "oneOf",
+   "values": [
+    "words",
+    "sentences",
+    "paragraphs"
+   ]
+  },
+  {
+   "default": 3,
+   "field": "count",
+   "kind": "integer",
+   "range": {
+    "max": 10000,
+    "min": 1
+   }
+  },
+  {
+   "default": true,
+   "field": "startWithLorem",
+   "kind": "boolean"
+  },
+  {
+   "default": "plain",
+   "field": "format",
+   "kind": "oneOf",
+   "values": [
+    "plain",
+    "html"
+   ]
+  }
+ ],
+ "limits": {
+  "MAX_WORDS": 10000,
+  "MAX_SENTENCES": 1000,
+  "MAX_PARAGRAPHS": 100
+ },
+ "history": {
+  "kinds": [
+   "generate"
+  ],
+  "secretKinds": []
+ },
+ "ui": {
+  "de": {
+   "definition.title": "Lorem Ipsum",
+   "definition.summary": "Erzeugt Platzhaltertext: Wörter, Sätze oder Absätze.",
+   "history.kinds.generate": "Erzeugt",
+   "history.records": "Die Einstellungen jedes Textes, den Sie erzeugt, geändert oder kopiert haben: Einheit, Anzahl, der klassische Anfang und das Format.",
+   "history.never": "Den Text selbst: Ein Eintrag öffnet sich mit einem neuen Text, der mit seinen Einstellungen erzeugt wird.",
+   "options.unit": "Einheit",
+   "options.count": "Anzahl",
+   "options.startWithLorem": "Mit „Lorem ipsum …“ beginnen",
+   "options.format": "Format",
+   "options.generate": "Erzeugen",
+   "units.words": "Wörter",
+   "units.sentences": "Sätze",
+   "units.paragraphs": "Absätze",
+   "formats.plain": "Nur Text",
+   "panes.result": "Ergebnis",
+   "counts.words": {
+    "one": "{count} Wort",
+    "other": "{count} Wörter"
+   },
+   "counts.sentences": {
+    "one": "{count} Satz",
+    "other": "{count} Sätze"
+   },
+   "counts.paragraphs": {
+    "one": "{count} Absatz",
+    "other": "{count} Absätze"
+   },
+   "counts.characters": {
+    "one": "{count} Zeichen",
+    "other": "{count} Zeichen"
+   },
+   "messages.count": "Geben Sie eine ganze Zahl von 1 bis {max} ein.",
+   "messages.randomFailed": "Der Browser hat keine Zufallszahlen geliefert.",
+   "messages.copied": "kopiert",
+   "messages.notCopied": "nicht automatisch kopiert",
+   "messages.kept": "Der Verlauf speichert die Einstellungen, nicht den Text: Ein Eintrag öffnet sich mit einem neuen Text.",
+   "messages.keptOff": "Nichts wird gespeichert: Der Verlauf ist aus.",
+   "restore.newerSchema": "Dieser Eintrag wurde von einer neueren Version des Tools gespeichert.",
+   "restore.failed": "Dieser Eintrag konnte nicht geöffnet werden.",
+   "restore.opened": "Aus dem Verlauf geöffnet: {label}. Der Text ist neu: Nur die Einstellungen wurden gespeichert.",
+   "entry.classicOpening": "klassischer Anfang",
+   "entry.randomOpening": "zufälliger Anfang"
+  },
+  "en": {
+   "definition.title": "Lorem Ipsum",
+   "definition.summary": "Generate placeholder text: words, sentences or paragraphs.",
+   "history.kinds.generate": "Generated",
+   "history.records": "The settings of each text you generated, changed or copied: unit, count, the classic opening and the format.",
+   "history.never": "The text itself: an entry opens with a new text made with its settings.",
+   "options.unit": "Unit",
+   "options.count": "Count",
+   "options.startWithLorem": "Start with \"Lorem ipsum…\"",
+   "options.format": "Format",
+   "options.generate": "Generate",
+   "units.words": "Words",
+   "units.sentences": "Sentences",
+   "units.paragraphs": "Paragraphs",
+   "formats.plain": "Plain text",
+   "panes.result": "Result",
+   "counts.words": {
+    "one": "{count} word",
+    "other": "{count} words"
+   },
+   "counts.sentences": {
+    "one": "{count} sentence",
+    "other": "{count} sentences"
+   },
+   "counts.paragraphs": {
+    "one": "{count} paragraph",
+    "other": "{count} paragraphs"
+   },
+   "counts.characters": {
+    "one": "{count} character",
+    "other": "{count} characters"
+   },
+   "messages.count": "Enter a whole number from 1 to {max}.",
+   "messages.randomFailed": "Could not get random numbers from the browser.",
+   "messages.copied": "copied",
+   "messages.notCopied": "not copied automatically",
+   "messages.kept": "History keeps the settings, not the text: an entry opens with a new text.",
+   "messages.keptOff": "Nothing is kept: the history is off.",
+   "restore.newerSchema": "This entry was kept by a newer version of the tool.",
+   "restore.failed": "This entry could not be opened.",
+   "restore.opened": "Opened from History: {label}. The text is new: only the settings were kept.",
+   "entry.classicOpening": "classic opening",
+   "entry.randomOpening": "random opening"
+  },
+  "es": {
+   "definition.title": "Lorem Ipsum",
+   "definition.summary": "Genera texto de relleno: palabras, oraciones o párrafos.",
+   "history.kinds.generate": "Generado",
+   "history.records": "Los ajustes de cada texto que generaste, cambiaste o copiaste: unidad, cantidad, el comienzo clásico y el formato.",
+   "history.never": "El texto en sí: una entrada se abre con un texto nuevo hecho con sus ajustes.",
+   "options.unit": "Unidad",
+   "options.count": "Cantidad",
+   "options.startWithLorem": "Empezar con «Lorem ipsum…»",
+   "options.format": "Formato",
+   "options.generate": "Generar",
+   "units.words": "Palabras",
+   "units.sentences": "Oraciones",
+   "units.paragraphs": "Párrafos",
+   "formats.plain": "Texto sin formato",
+   "panes.result": "Resultado",
+   "counts.words": {
+    "one": "{count} palabra",
+    "many": "{count} de palabras",
+    "other": "{count} palabras"
+   },
+   "counts.sentences": {
+    "one": "{count} oración",
+    "many": "{count} de oraciones",
+    "other": "{count} oraciones"
+   },
+   "counts.paragraphs": {
+    "one": "{count} párrafo",
+    "many": "{count} de párrafos",
+    "other": "{count} párrafos"
+   },
+   "counts.characters": {
+    "one": "{count} carácter",
+    "many": "{count} de caracteres",
+    "other": "{count} caracteres"
+   },
+   "messages.count": "Escribe un número entero del 1 al {max}.",
+   "messages.randomFailed": "No se pudieron obtener números aleatorios del navegador.",
+   "messages.copied": "copiado",
+   "messages.notCopied": "no se copió automáticamente",
+   "messages.kept": "El historial guarda los ajustes, no el texto: una entrada se abre con un texto nuevo.",
+   "messages.keptOff": "No se guarda nada: el historial está desactivado.",
+   "restore.newerSchema": "Esta entrada la guardó una versión más reciente de la herramienta.",
+   "restore.failed": "No se pudo abrir esta entrada.",
+   "restore.opened": "Abierta desde el historial: {label}. El texto es nuevo: solo se guardaron los ajustes.",
+   "entry.classicOpening": "comienzo clásico",
+   "entry.randomOpening": "comienzo aleatorio"
+  },
+  "fr": {
+   "definition.title": "Lorem Ipsum",
+   "definition.summary": "Génère du texte de remplissage : des mots, des phrases ou des paragraphes.",
+   "history.kinds.generate": "Généré",
+   "history.records": "Les réglages de chaque texte que vous avez généré, modifié ou copié : unité, nombre, début classique et format.",
+   "history.never": "Le texte lui-même : une entrée s’ouvre avec un nouveau texte créé avec ses réglages.",
+   "options.unit": "Unité",
+   "options.count": "Nombre",
+   "options.startWithLorem": "Commencer par « Lorem ipsum… »",
+   "options.format": "Format",
+   "options.generate": "Générer",
+   "units.words": "Mots",
+   "units.sentences": "Phrases",
+   "units.paragraphs": "Paragraphes",
+   "formats.plain": "Texte brut",
+   "panes.result": "Résultat",
+   "counts.words": {
+    "one": "{count} mot",
+    "many": "{count} de mots",
+    "other": "{count} mots"
+   },
+   "counts.sentences": {
+    "one": "{count} phrase",
+    "many": "{count} de phrases",
+    "other": "{count} phrases"
+   },
+   "counts.paragraphs": {
+    "one": "{count} paragraphe",
+    "many": "{count} de paragraphes",
+    "other": "{count} paragraphes"
+   },
+   "counts.characters": {
+    "one": "{count} caractère",
+    "many": "{count} de caractères",
+    "other": "{count} caractères"
+   },
+   "messages.count": "Saisissez un nombre entier de 1 à {max}.",
+   "messages.randomFailed": "Impossible d’obtenir des nombres aléatoires du navigateur.",
+   "messages.copied": "copié",
+   "messages.notCopied": "non copié automatiquement",
+   "messages.kept": "L’historique conserve les réglages, pas le texte : une entrée s’ouvre avec un nouveau texte.",
+   "messages.keptOff": "Rien n’est conservé : l’historique est désactivé.",
+   "restore.newerSchema": "Cette entrée a été conservée par une version plus récente de l’outil.",
+   "restore.failed": "Cette entrée n’a pas pu être ouverte.",
+   "restore.opened": "Ouvert depuis l’historique : {label}. Le texte est nouveau : seuls les réglages ont été conservés.",
+   "entry.classicOpening": "début classique",
+   "entry.randomOpening": "début aléatoire"
+  },
+  "pt_BR": {
+   "definition.title": "Lorem Ipsum",
+   "definition.summary": "Gera texto de preenchimento: palavras, frases ou parágrafos.",
+   "history.kinds.generate": "Gerado",
+   "history.records": "As configurações de cada texto que você gerou, alterou ou copiou: unidade, quantidade, o início clássico e o formato.",
+   "history.never": "O texto em si: uma entrada abre com um texto novo feito com as configurações dela.",
+   "options.unit": "Unidade",
+   "options.count": "Quantidade",
+   "options.startWithLorem": "Começar com “Lorem ipsum…”",
+   "options.format": "Formato",
+   "options.generate": "Gerar",
+   "units.words": "Palavras",
+   "units.sentences": "Frases",
+   "units.paragraphs": "Parágrafos",
+   "formats.plain": "Texto simples",
+   "panes.result": "Resultado",
+   "counts.words": {
+    "one": "{count} palavra",
+    "many": "{count} de palavras",
+    "other": "{count} palavras"
+   },
+   "counts.sentences": {
+    "one": "{count} frase",
+    "many": "{count} de frases",
+    "other": "{count} frases"
+   },
+   "counts.paragraphs": {
+    "one": "{count} parágrafo",
+    "many": "{count} de parágrafos",
+    "other": "{count} parágrafos"
+   },
+   "counts.characters": {
+    "one": "{count} caractere",
+    "many": "{count} de caracteres",
+    "other": "{count} caracteres"
+   },
+   "messages.count": "Digite um número inteiro de 1 a {max}.",
+   "messages.randomFailed": "Não foi possível obter números aleatórios do navegador.",
+   "messages.copied": "copiado",
+   "messages.notCopied": "não copiado automaticamente",
+   "messages.kept": "O histórico guarda as configurações, não o texto: uma entrada abre com um texto novo.",
+   "messages.keptOff": "Nada é guardado: o histórico está desativado.",
+   "restore.newerSchema": "Esta entrada foi guardada por uma versão mais nova da ferramenta.",
+   "restore.failed": "Não foi possível abrir esta entrada.",
+   "restore.opened": "Aberta do histórico: {label}. O texto é novo: só as configurações foram guardadas.",
+   "entry.classicOpening": "início clássico",
+   "entry.randomOpening": "início aleatório"
+  },
+  "ru": {
+   "definition.title": "Lorem Ipsum",
+   "definition.summary": "Создаёт текст-заполнитель: слова, предложения или абзацы.",
+   "history.kinds.generate": "Сгенерировано",
+   "history.records": "Настройки каждого текста, который вы сгенерировали, изменили или скопировали: единица, число, классическое начало и формат.",
+   "history.never": "Сам текст: запись открывается с новым текстом, созданным по её настройкам.",
+   "options.unit": "Единица",
+   "options.count": "Число",
+   "options.startWithLorem": "Начинать с «Lorem ipsum…»",
+   "options.format": "Формат",
+   "options.generate": "Сгенерировать",
+   "units.words": "Слова",
+   "units.sentences": "Предложения",
+   "units.paragraphs": "Абзацы",
+   "formats.plain": "Обычный текст",
+   "panes.result": "Результат",
+   "counts.words": {
+    "one": "{count} слово",
+    "few": "{count} слова",
+    "many": "{count} слов",
+    "other": "{count} слова"
+   },
+   "counts.sentences": {
+    "one": "{count} предложение",
+    "few": "{count} предложения",
+    "many": "{count} предложений",
+    "other": "{count} предложения"
+   },
+   "counts.paragraphs": {
+    "one": "{count} абзац",
+    "few": "{count} абзаца",
+    "many": "{count} абзацев",
+    "other": "{count} абзаца"
+   },
+   "counts.characters": {
+    "one": "{count} символ",
+    "few": "{count} символа",
+    "many": "{count} символов",
+    "other": "{count} символа"
+   },
+   "messages.count": "Введите целое число от 1 до {max}.",
+   "messages.randomFailed": "Не удалось получить случайные числа от браузера.",
+   "messages.copied": "скопировано",
+   "messages.notCopied": "автоматически не скопировано",
+   "messages.kept": "История хранит настройки, а не текст: запись открывается с новым текстом.",
+   "messages.keptOff": "Ничего не сохраняется: история выключена.",
+   "restore.newerSchema": "Эту запись сохранила более новая версия инструмента.",
+   "restore.failed": "Эту запись не удалось открыть.",
+   "restore.opened": "Открыто из истории: {label}. Текст новый: сохранены только настройки.",
+   "entry.classicOpening": "классическое начало",
+   "entry.randomOpening": "случайное начало"
+  }
+ },
+ "kit": {
+  "de": {
+   "copy.copy": "Kopieren",
+   "copy.copied": "Kopiert",
+   "copy.notCopied": "Nicht kopiert",
+   "copy.copyName": "{name} kopieren",
+   "toolPage.resetSettings": "Einstellungen zurücksetzen",
+   "toolPage.settingsReset": "Einstellungen auf die Standardwerte zurückgesetzt.",
+   "shown.characters": {
+    "one": "Angezeigt werden die ersten {shown} von {count} Zeichen.",
+    "other": "Angezeigt werden die ersten {shown} von {count} Zeichen."
+   },
+   "shown.lines": {
+    "one": "Angezeigt werden die ersten {shown} von {count} Zeile.",
+    "other": "Angezeigt werden die ersten {shown} von {count} Zeilen."
+   },
+   "shown.copyTakesAll": "„Kopieren“ kopiert alles.",
+   "shown.copyAndSaveTakeAll": "„Kopieren“ und „Speichern“ nehmen alles."
+  },
+  "en": {
+   "copy.copy": "Copy",
+   "copy.copied": "Copied",
+   "copy.notCopied": "Not copied",
+   "copy.copyName": "Copy {name}",
+   "toolPage.resetSettings": "Reset settings",
+   "toolPage.settingsReset": "Settings reset to defaults.",
+   "shown.characters": {
+    "one": "Showing the first {shown} of {count} character.",
+    "other": "Showing the first {shown} of {count} characters."
+   },
+   "shown.lines": {
+    "one": "Showing the first {shown} of {count} line.",
+    "other": "Showing the first {shown} of {count} lines."
+   },
+   "shown.copyTakesAll": "Copy copies all.",
+   "shown.copyAndSaveTakeAll": "Copy and Save take all."
+  },
+  "es": {
+   "copy.copy": "Copiar",
+   "copy.copied": "Copiado",
+   "copy.notCopied": "No copiado",
+   "copy.copyName": "Copiar {name}",
+   "toolPage.resetSettings": "Restablecer la configuración",
+   "toolPage.settingsReset": "Configuración restablecida a los valores predeterminados.",
+   "shown.characters": {
+    "one": "Se muestran los primeros {shown} de {count} carácter.",
+    "many": "Se muestran los primeros {shown} de {count} de caracteres.",
+    "other": "Se muestran los primeros {shown} de {count} caracteres."
+   },
+   "shown.lines": {
+    "one": "Se muestran las primeras {shown} de {count} línea.",
+    "many": "Se muestran las primeras {shown} de {count} de líneas.",
+    "other": "Se muestran las primeras {shown} de {count} líneas."
+   },
+   "shown.copyTakesAll": "Copiar copia todo.",
+   "shown.copyAndSaveTakeAll": "Copiar y Guardar toman todo."
+  },
+  "fr": {
+   "copy.copy": "Copier",
+   "copy.copied": "Copié",
+   "copy.notCopied": "Non copié",
+   "copy.copyName": "Copier {name}",
+   "toolPage.resetSettings": "Réinitialiser les paramètres",
+   "toolPage.settingsReset": "Paramètres réinitialisés aux valeurs par défaut.",
+   "shown.characters": {
+    "one": "Affichage des {shown} premiers sur {count} caractère.",
+    "many": "Affichage des {shown} premiers sur {count} de caractères.",
+    "other": "Affichage des {shown} premiers sur {count} caractères."
+   },
+   "shown.lines": {
+    "one": "Affichage des {shown} premières sur {count} ligne.",
+    "many": "Affichage des {shown} premières sur {count} de lignes.",
+    "other": "Affichage des {shown} premières sur {count} lignes."
+   },
+   "shown.copyTakesAll": "Copier copie tout.",
+   "shown.copyAndSaveTakeAll": "Copier et Enregistrer prennent tout."
+  },
+  "pt_BR": {
+   "copy.copy": "Copiar",
+   "copy.copied": "Copiado",
+   "copy.notCopied": "Não copiado",
+   "copy.copyName": "Copiar {name}",
+   "toolPage.resetSettings": "Redefinir configurações",
+   "toolPage.settingsReset": "Configurações redefinidas para o padrão.",
+   "shown.characters": {
+    "one": "Mostrando os primeiros {shown} de {count} caractere.",
+    "many": "Mostrando os primeiros {shown} de {count} de caracteres.",
+    "other": "Mostrando os primeiros {shown} de {count} caracteres."
+   },
+   "shown.lines": {
+    "one": "Mostrando as primeiras {shown} de {count} linha.",
+    "many": "Mostrando as primeiras {shown} de {count} de linhas.",
+    "other": "Mostrando as primeiras {shown} de {count} linhas."
+   },
+   "shown.copyTakesAll": "Copiar copia tudo.",
+   "shown.copyAndSaveTakeAll": "Copiar e Salvar levam tudo."
+  },
+  "ru": {
+   "copy.copy": "Копировать",
+   "copy.copied": "Скопировано",
+   "copy.notCopied": "Не скопировано",
+   "copy.copyName": "Копировать: {name}",
+   "toolPage.resetSettings": "Сбросить настройки",
+   "toolPage.settingsReset": "Настройки сброшены к значениям по умолчанию.",
+   "shown.characters": {
+    "one": "Показаны первые {shown} из {count} символа.",
+    "few": "Показаны первые {shown} из {count} символов.",
+    "many": "Показаны первые {shown} из {count} символов.",
+    "other": "Показаны первые {shown} из {count} символа."
+   },
+   "shown.lines": {
+    "one": "Показаны первые {shown} из {count} строки.",
+    "few": "Показаны первые {shown} из {count} строк.",
+    "many": "Показаны первые {shown} из {count} строк.",
+    "other": "Показаны первые {shown} из {count} строки."
+   },
+   "shown.copyTakesAll": "«Копировать» копирует всё.",
+   "shown.copyAndSaveTakeAll": "«Копировать» и «Сохранить» берут всё."
+  }
+ },
+ "docs": {
+  "tour": {
+   "version": 1,
+   "tool": "lorem-ipsum",
+   "env": {
+    "clock": "2026-01-15T10:00:00Z",
+    "seed": 30
+   },
+   "tours": [
+    {
+     "id": "main",
+     "film": true,
+     "steps": [
+      {
+       "id": "open",
+       "do": "hold",
+       "silent": true,
+       "hold": 1000
+      },
+      {
+       "id": "words",
+       "do": "click",
+       "at": "ui:units.words",
+       "expect": [
+        {
+         "at": "ui:units.words",
+         "state": "checked"
+        },
+        {
+         "at": "ui:panes.result",
+         "value": "Lorem ipsum dolor"
+        }
+       ],
+       "shot": "words",
+       "hold": 4900
+      },
+      {
+       "id": "count",
+       "do": "paste",
+       "at": "ui:options.count",
+       "text": "12",
+       "expect": [
+        {
+         "at": "ui:panes.result",
+         "value": "Lorem ipsum dolor sit amet consectetur adipiscing elit laboris ipsum dolor ad"
+        }
+       ],
+       "shot": "twelve-words",
+       "hold": 5100
+      },
+      {
+       "id": "opening",
+       "do": "click",
+       "at": "ui:options.startWithLorem",
+       "expect": [
+        {
+         "at": "ui:options.startWithLorem",
+         "state": "unchecked"
+        },
+        {
+         "at": "ui:panes.result",
+         "value": "Tempor ipsum dolor ad qui mollit irure sint ipsum velit do velit"
+        }
+       ],
+       "shot": "random-opening",
+       "hold": 5100
+      },
+      {
+       "id": "copy",
+       "do": "click",
+       "at": "kit:copy.copy",
+       "expect": [
+        {
+         "copied": "Tempor ipsum dolor ad qui mollit irure sint ipsum velit do velit"
+        }
+       ],
+       "hold": 3200
+      }
+     ]
+    },
+    {
+     "id": "count",
+     "steps": [
+      {
+       "id": "tooMany",
+       "do": "paste",
+       "at": "ui:options.count",
+       "text": "500",
+       "expect": [
+        {
+         "at": "doc:page",
+         "says": "ui:messages.count",
+         "with": {
+          "max": 100
+         }
+        },
+        {
+         "at": "ui:options.generate",
+         "state": "disabled"
+        }
+       ],
+       "shot": "count-refused",
+       "hold": 6400
+      },
+      {
+       "id": "inRange",
+       "do": "paste",
+       "at": "ui:options.count",
+       "text": "1",
+       "expect": [
+        {
+         "at": "ui:options.generate",
+         "state": "enabled"
+        },
+        {
+         "at": "ui:panes.result",
+         "value": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ipsum ad qui mollit irure sint, ipsum velit do velit adipiscing sint. Consequat cupidatat culpa non id. Aute ea tempor commodo sit ut consequat deserunt. Aute aliquip exercitation deserunt laborum exercitation dolor, occaecat fugiat officia amet veniam."
+        }
+       ],
+       "shot": "one-paragraph",
+       "hold": 5200
+      },
+      {
+       "id": "generate",
+       "do": "click",
+       "at": "ui:options.generate",
+       "expect": [
+        {
+         "at": "ui:panes.result",
+         "value": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Quis in aliqua veniam occaecat esse commodo nulla, id in exercitation fugiat. Ut sint non incididunt nulla, cupidatat anim commodo nisi velit."
+        }
+       ],
+       "shot": "generated",
+       "hold": 6200
+      }
+     ]
+    }
+   ]
+  },
+  "pages": {
+   "en": {
+    "front": {
+     "slug": "lorem-ipsum",
+     "params": {
+      "demo": {
+       "tour": "main",
+       "poster": "twelve-words"
+      },
+      "settings": {
+       "unit": {
+        "label": "ui:options.unit",
+        "values": {
+         "words": "ui:units.words",
+         "sentences": "ui:units.sentences",
+         "paragraphs": "ui:units.paragraphs"
+        },
+        "shot": "words"
+       },
+       "count": {
+        "label": "ui:options.count",
+        "shot": "twelve-words"
+       },
+       "startWithLorem": {
+        "label": "ui:options.startWithLorem",
+        "shot": "random-opening"
+       },
+       "format": {
+        "label": "ui:options.format",
+        "values": {
+         "plain": "ui:formats.plain",
+         "html": "HTML"
+        }
+       }
+      },
+      "limits": [
+       "MAX_WORDS",
+       "MAX_SENTENCES",
+       "MAX_PARAGRAPHS"
+      ],
+      "related": [
+       "random-string",
+       "password",
+       "uuid",
+       "lines",
+       "case"
+      ],
+      "keyphrases": [
+       "lorem ipsum generator",
+       "placeholder text"
+      ]
+     },
+     "title": "Lorem ipsum generator",
+     "description": "Make Lorem ipsum placeholder text: a number of words, sentences or paragraphs, as plain text or HTML. It is made in the tab, offline, and sent nowhere.",
+     "draft": true,
+     "keywords": [
+      "lorem ipsum",
+      "lorem ipsum generator",
+      "placeholder text",
+      "dummy text",
+      "filler text"
+     ]
+    },
+    "body": "\n# Lorem ipsum generator\n\n{{facts.summary}}\n\n{{media.demo}}\n\nThe Lorem Ipsum tool makes placeholder text of the length you need: for a layout, an email template, a test of a page or\na row of a database. Nobody will take it for real text.\n\nThe words come from the classic Lorem ipsum paragraph, put together at random. The text is made in the browser tab and\nworks offline.\n\n## How it works {#how}\n\nThe tool opens with three paragraphs already made. Choose {{ui:units.words}}, {{ui:units.sentences}} or\n{{ui:units.paragraphs}} and type how many into {{ui:options.count}}: the text follows at once. The line under the result\ncounts its words and characters.\n\nA change of a setting keeps the random choices made so far. Ask for four paragraphs instead of three, and the first\nthree stay as they were. {{ui:options.generate}} makes a new text with the same settings. {{kit:copy.copy}} puts the\nwhole result on the clipboard.\n\n## Step by step {#steps}\n\n### Words, the classic opening and a random one {#tour.main}\n\n1. {{ui:units.words}}: three words, from the classic opening. {#step.main.words}\n2. More words: after the opening, they are random. {#step.main.count}\n3. Turn off {{ui:options.startWithLorem}}: all random. {#step.main.opening}\n4. {{kit:copy.copy}} takes the whole text. {#step.main.copy}\n\n### A count out of range {#tour.count}\n\n1. More than {{facts.limits.MAX_PARAGRAPHS}} paragraphs is refused: the text stays as it was. {#step.count.tooMany}\n2. In range again: the first paragraph is the same. {#step.count.inRange}\n3. {{ui:options.generate}} makes a new text with the same settings. {#step.count.generate}\n\n## Settings {#settings}\n\n{{facts.settings}}\n\n- What the count counts: words, sentences or paragraphs. A count above the new unit's limit becomes that limit.\n  {#setting.unit}\n- How many words, sentences or paragraphs to make. {#setting.count}\n- Starts the text with `Lorem ipsum dolor sit amet, consectetur adipiscing elit.` Turned off, every word is random.\n  {#setting.startWithLorem}\n- {{ui:formats.plain}} puts an empty line between paragraphs. HTML puts each paragraph in a `<p>` tag. {#setting.format}\n\n## Limits {#limits}\n\n{{facts.limits}}\n\n## What stays on your computer {#privacy}\n\n{{facts.history}}\n\n## Related tools {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   }
+  },
+  "lock": {
+   "version": 1,
+   "tool": "lorem-ipsum",
+   "facts": "da0d37dd55d00cf6",
+   "tours": {
+    "main": {
+     "source": "e433878f15a2a9be",
+     "checkpoints": {
+      "words": "b2d3f8fc5b7089ba",
+      "twelve-words": "09759a0e01499aed",
+      "random-opening": "ecbcebfe8d33466b"
+     }
+    },
+    "count": {
+     "source": "c185a132ea2f094b",
+     "checkpoints": {
+      "count-refused": "6747a47c4dfd6828",
+      "one-paragraph": "673856d422c23ca5",
+      "generated": "45ada77678065dac"
+     }
+    }
+   },
+   "pages": {
+    "en": {
+     "front": "fd75d4cda5eb06ff",
+     "sections": {
+      "_top": {
+       "text": "0c046ff5941c5a4a",
+       "refs": "4dfd12c1ae18d68e"
+      },
+      "how": {
+       "text": "726d50a8ad00d21e",
+       "refs": "62abedff1d0a5df1"
+      },
+      "steps": {
+       "text": "94eda1b62324ee90",
+       "refs": "84657d91c7970e71"
+      },
+      "settings": {
+       "text": "88613c5a432385a2",
+       "refs": "b4f37daea9c07726"
+      },
+      "limits": {
+       "text": "2378afb4fd3d0607",
+       "refs": "93b6571506e69d04"
+      },
+      "privacy": {
+       "text": "30f2b5a4b1ffe292",
+       "refs": "4650a78357f15afb"
+      },
+      "related": {
+       "text": "a80875a5ef6ed01d",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    }
+   }
+  }
+ }
+}

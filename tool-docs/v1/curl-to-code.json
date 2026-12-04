@@ -1,0 +1,823 @@
+{
+ "generator": "devtab tool-docs v1 (scripts/tool-docs.mjs)",
+ "version": 1,
+ "from": {
+  "version": "0.0.1",
+  "commit": "10e1b07",
+  "dirty": false
+ },
+ "tool": "curl-to-code",
+ "order": 32,
+ "output": {
+  "origin": "input"
+ },
+ "detect": true,
+ "shortcut": null,
+ "keywords": [
+  "curl",
+  "copy as curl",
+  "javascript",
+  "fetch",
+  "axios",
+  "python",
+  "java",
+  "c#",
+  "php",
+  "go",
+  "rust",
+  "kotlin",
+  "swift",
+  "ruby",
+  "powershell",
+  "httpie",
+  "wget"
+ ],
+ "title": {
+  "de": "cURL zu Code",
+  "en": "cURL to Code",
+  "es": "cURL a código",
+  "fr": "cURL en code",
+  "pt_BR": "cURL para código",
+  "ru": "cURL в код"
+ },
+ "summary": {
+  "de": "Wandelt einen curl-Befehl in Code um: fetch, axios, Python, Java, C#, PHP, Go, Rust und mehr.",
+  "en": "Turn a curl command into code: fetch, axios, Python, Java, C#, PHP, Go, Rust and more.",
+  "es": "Convierte un comando curl en código: fetch, axios, Python, Java, C#, PHP, Go, Rust y más.",
+  "fr": "Transforme une commande curl en code : fetch, axios, Python, Java, C#, PHP, Go, Rust et plus.",
+  "pt_BR": "Transforma um comando curl em código: fetch, axios, Python, Java, C#, PHP, Go, Rust e mais.",
+  "ru": "Превращает команду curl в код: fetch, axios, Python, Java, C#, PHP, Go, Rust и другие."
+ },
+ "settings": [
+  {
+   "default": "javascript",
+   "field": "target",
+   "kind": "oneOf",
+   "values": [
+    "javascript",
+    "node",
+    "axios",
+    "python",
+    "http-client",
+    "httpie",
+    "wget",
+    "java",
+    "csharp",
+    "php",
+    "powershell",
+    "go",
+    "rust",
+    "kotlin",
+    "dart",
+    "ruby",
+    "swift"
+   ]
+  }
+ ],
+ "limits": {
+  "LIVE_INPUT": 1048576,
+  "MAX_INPUT": 16777216
+ },
+ "history": {
+  "kinds": [
+   "converted"
+  ],
+  "secretKinds": [
+   "converted"
+  ]
+ },
+ "ui": {
+  "de": {
+   "definition.title": "cURL zu Code",
+   "definition.summary": "Wandelt einen curl-Befehl in Code um: fetch, axios, Python, Java, C#, PHP, Go, Rust und mehr.",
+   "history.kinds.converted": "Umgewandelt",
+   "history.records": "Umgewandelte Befehle mit Sprache und Code — nur verschlüsselt, mit einem Master-Passwort.",
+   "history.never": "Befehle ohne entsperrtes Master-Passwort, und nie im Klartext.",
+   "options.target": "Ziel",
+   "groups.commandLine": "Kommandozeile",
+   "groups.otherLanguages": "Weitere Sprachen",
+   "buttons.convert": "Umwandeln",
+   "buttons.working": "Läuft…",
+   "panes.command": "curl-Befehl",
+   "panes.code": "Code",
+   "status.large": "Großer Befehl: Drücken Sie „Umwandeln“ (Strg+Eingabe).",
+   "status.tooLarge": "Der Befehl ist größer als 16 MB.",
+   "status.error": "Zeile {line}, Spalte {column}: {message}",
+   "status.writerNotLoaded": "Der Generator für {target} wurde nicht geladen: {detail}",
+   "status.convertStopped": "Umwandlung angehalten: {detail}",
+   "status.workerStopped": "Der Worker wurde angehalten.",
+   "hint.line": "Es wird nichts gesendet: Der Befehl wird in diesem Tab gelesen und der Code nie ausgeführt. {kept}",
+   "hint.historyOff": "Befehle werden nicht gespeichert (der Verlauf ist aus).",
+   "hint.unlocked": "Befehle und Code werden verschlüsselt in diesem Browser gespeichert.",
+   "hint.locked": "Solange der Verlauf gesperrt ist, werden Befehle nicht gespeichert.",
+   "hint.noPassword": "Befehle werden nicht gespeichert (kein Master-Passwort).",
+   "credentials.note": "Der Code enthält Zugangsdaten aus dem Befehl. Geben Sie ihn nicht unverändert weiter.",
+   "errors.unterminatedSingle": "nicht geschlossenes einfaches Anführungszeichen",
+   "errors.unterminatedAnsi": "nicht geschlossene $'…'-Zeichenfolge",
+   "errors.unterminatedDouble": "nicht geschlossenes doppeltes Anführungszeichen",
+   "errors.notCurl": "der Befehl muss mit curl beginnen",
+   "errors.needsValue": "{option} braucht einen Wert",
+   "errors.noUrl": "keine URL im Befehl",
+   "warnings.shellVariables": "Shell-Variablen und $(…) werden nicht aufgelöst; sie bleiben im Code, wie sie geschrieben sind.",
+   "warnings.restIgnored": "Nur der curl-Befehl wird umgewandelt; „{rest}“ danach wird ignoriert.",
+   "warnings.headerFile": "--header {text}: Dateien werden nicht gelesen; weggelassen.",
+   "warnings.notAHeader": "-H \"{text}\" ist kein Header (kein Doppelpunkt); ignoriert.",
+   "warnings.headerRemoves": "-H \"{name}:\" entfernt einen Header, den curl selbst hinzufügt; ignoriert.",
+   "warnings.urlencodeFile": "--data-urlencode {value}: Dateien werden nicht gelesen; weggelassen.",
+   "warnings.formNoEquals": "-F \"{text}\" ist kein Formularfeld (kein =); ignoriert.",
+   "warnings.formFileField": "-F {text}: Dateien werden nicht gelesen; dieses Feld wird weggelassen.",
+   "warnings.formParams": "-F {name}: \";type=\", \";filename=\" und Ähnliches werden nicht umgewandelt; weggelassen.",
+   "warnings.formEmptyFile": "-F {name}=@{value}: Dateien werden nicht gelesen; dieses Feld wird weggelassen.",
+   "warnings.notTranslated": "{option} wird nicht umgewandelt; ignoriert.",
+   "warnings.noPassword": "{option} hat kein Passwort: curl würde danach fragen; der Code verwendet ein leeres Passwort.",
+   "warnings.cookieFile": "{option} {value}: Eine Cookie-Datei wird nicht gelesen; ignoriert.",
+   "warnings.maxTime": "--max-time {value} ist keine positive Zahl von Sekunden; ignoriert.",
+   "warnings.unknownOption": "Unbekannte Option {option}; ignoriert.",
+   "warnings.manyUrls": "{count} URLs: Nur die erste wird umgewandelt.",
+   "warnings.bodyFileLeftOut": "{option} {shown}: Dateien werden nicht gelesen; dieser Teil des Bodys wird weggelassen.",
+   "warnings.formAndData": "-F zusammen mit -d: curl lehnt das ab; das Formular wird verwendet.",
+   "warnings.uploadFileLeftOut": "--upload-file {path}: Dateien werden nicht gelesen; weggelassen.",
+   "warnings.headerOverridden": "{option} wird ignoriert: Der Befehl setzt auch einen {name}-Header, den curl stattdessen sendet.",
+   "warnings.headerOverriddenAn": "{option} wird ignoriert: Der Befehl setzt auch einen {name}-Header, den curl stattdessen sendet.",
+   "warnings.contentTypeLeftOut": "-H \"Content-Type: …\" wird weggelassen: Der Client schreibt den eigenen Content-Type des Formulars mit seiner Grenze.",
+   "warnings.userOverridden": "{option} wird ignoriert: Der Befehl setzt auch einen Authorization-Header, den curl stattdessen sendet.",
+   "restore.locked": "Dieser Eintrag ist verschlüsselt: Entsperren Sie den Verlauf, um ihn zu öffnen.",
+   "restore.newerSchema": "Dieser Eintrag stammt von einer neueren Version des Tools.",
+   "restore.failed": "Dieser Eintrag konnte nicht geöffnet werden.",
+   "restore.opened": "Aus dem Verlauf geöffnet: {label}.",
+   "restore.openedUnnamed": "Aus dem Verlauf geöffnet: ein Eintrag."
+  },
+  "en": {
+   "definition.title": "cURL to Code",
+   "definition.summary": "Turn a curl command into code: fetch, axios, Python, Java, C#, PHP, Go, Rust and more.",
+   "history.kinds.converted": "Converted",
+   "history.records": "Commands you converted, with the language and the code — only encrypted, with a master password.",
+   "history.never": "Commands without an unlocked master password, and never in clear.",
+   "options.target": "Target",
+   "groups.commandLine": "Command line",
+   "groups.otherLanguages": "Other languages",
+   "buttons.convert": "Convert",
+   "buttons.working": "Working…",
+   "panes.command": "curl command",
+   "panes.code": "Code",
+   "status.large": "Large command: press Convert (Ctrl+Enter).",
+   "status.tooLarge": "Command is larger than 16 MB.",
+   "status.error": "Line {line}, column {column}: {message}",
+   "status.writerNotLoaded": "The {target} writer did not load: {detail}",
+   "status.convertStopped": "Convert stopped: {detail}",
+   "status.workerStopped": "The worker stopped.",
+   "hint.line": "Nothing is sent: the command is read in this tab and the code is never run. {kept}",
+   "hint.historyOff": "Commands are not kept (history is off).",
+   "hint.unlocked": "Commands and code are kept encrypted in this browser.",
+   "hint.locked": "Commands are not kept while the history is locked.",
+   "hint.noPassword": "Commands are not kept (no master password).",
+   "credentials.note": "The code contains credentials from the command. Do not share it as is.",
+   "errors.unterminatedSingle": "unterminated single quote",
+   "errors.unterminatedAnsi": "unterminated $'…' string",
+   "errors.unterminatedDouble": "unterminated double quote",
+   "errors.notCurl": "the command must start with curl",
+   "errors.needsValue": "{option} needs a value",
+   "errors.noUrl": "no URL in the command",
+   "warnings.shellVariables": "Shell variables and $(…) are not expanded; they stay in the code as written.",
+   "warnings.restIgnored": "Only the curl command is translated; \"{rest}\" after it is ignored.",
+   "warnings.headerFile": "--header {text}: files are not read; left out.",
+   "warnings.notAHeader": "-H \"{text}\" is not a header (no colon); ignored.",
+   "warnings.headerRemoves": "-H \"{name}:\" removes a header curl adds itself; ignored.",
+   "warnings.urlencodeFile": "--data-urlencode {value}: files are not read; left out.",
+   "warnings.formNoEquals": "-F \"{text}\" is not a form field (no =); ignored.",
+   "warnings.formFileField": "-F {text}: files are not read; that field is left out.",
+   "warnings.formParams": "-F {name}: \";type=\", \";filename=\" and similar are not translated; left out.",
+   "warnings.formEmptyFile": "-F {name}=@{value}: files are not read; that field is left out.",
+   "warnings.notTranslated": "{option} is not translated; ignored.",
+   "warnings.noPassword": "{option} has no password: curl would ask for one; the code uses an empty password.",
+   "warnings.cookieFile": "{option} {value}: a cookie file is not read; ignored.",
+   "warnings.maxTime": "--max-time {value} is not a positive number of seconds; ignored.",
+   "warnings.unknownOption": "Unknown option {option}; ignored.",
+   "warnings.manyUrls": "{count} URLs: only the first one is translated.",
+   "warnings.bodyFileLeftOut": "{option} {shown}: files are not read; that part of the body is left out.",
+   "warnings.formAndData": "-F together with -d: curl refuses this; the form is used.",
+   "warnings.uploadFileLeftOut": "--upload-file {path}: files are not read; left out.",
+   "warnings.headerOverridden": "{option} is ignored: the command also sets a {name} header, which curl sends instead.",
+   "warnings.headerOverriddenAn": "{option} is ignored: the command also sets an {name} header, which curl sends instead.",
+   "warnings.contentTypeLeftOut": "-H \"Content-Type: …\" is left out: the client writes the form's own Content-Type with its boundary.",
+   "warnings.userOverridden": "{option} is ignored: the command also sets an Authorization header, which curl sends instead.",
+   "restore.locked": "This entry is encrypted: unlock the history to open it.",
+   "restore.newerSchema": "This entry was kept by a newer version of the tool.",
+   "restore.failed": "This entry could not be opened.",
+   "restore.opened": "Opened from History: {label}.",
+   "restore.openedUnnamed": "Opened from History: an entry."
+  },
+  "es": {
+   "definition.title": "cURL a código",
+   "definition.summary": "Convierte un comando curl en código: fetch, axios, Python, Java, C#, PHP, Go, Rust y más.",
+   "history.kinds.converted": "Convertido",
+   "history.records": "Los comandos que convertiste, con el lenguaje y el código — solo cifrados, con una contraseña maestra.",
+   "history.never": "Comandos sin una contraseña maestra desbloqueada, y nunca en claro.",
+   "options.target": "Destino",
+   "groups.commandLine": "Línea de comandos",
+   "groups.otherLanguages": "Otros lenguajes",
+   "buttons.convert": "Convertir",
+   "buttons.working": "Trabajando…",
+   "panes.command": "Comando curl",
+   "panes.code": "Código",
+   "status.large": "Comando grande: pulsa «Convertir» (Ctrl+Intro).",
+   "status.tooLarge": "El comando supera los 16 MB.",
+   "status.error": "Línea {line}, columna {column}: {message}",
+   "status.writerNotLoaded": "El generador de {target} no se cargó: {detail}",
+   "status.convertStopped": "La conversión se detuvo: {detail}",
+   "status.workerStopped": "El proceso de trabajo se detuvo.",
+   "hint.line": "No se envía nada: el comando se lee en esta pestaña y el código nunca se ejecuta. {kept}",
+   "hint.historyOff": "Los comandos no se guardan (el historial está desactivado).",
+   "hint.unlocked": "Los comandos y el código se guardan cifrados en este navegador.",
+   "hint.locked": "Los comandos no se guardan mientras el historial está bloqueado.",
+   "hint.noPassword": "Los comandos no se guardan (no hay contraseña maestra).",
+   "credentials.note": "El código contiene credenciales del comando. No lo compartas tal cual.",
+   "errors.unterminatedSingle": "comilla simple sin cerrar",
+   "errors.unterminatedAnsi": "cadena $'…' sin cerrar",
+   "errors.unterminatedDouble": "comilla doble sin cerrar",
+   "errors.notCurl": "el comando debe empezar por curl",
+   "errors.needsValue": "{option} necesita un valor",
+   "errors.noUrl": "no hay ninguna URL en el comando",
+   "warnings.shellVariables": "Las variables del shell y $(…) no se expanden; quedan en el código tal como están escritas.",
+   "warnings.restIgnored": "Solo se convierte el comando curl; lo que va después, «{rest}», se ignora.",
+   "warnings.headerFile": "--header {text}: los archivos no se leen; omitido.",
+   "warnings.notAHeader": "-H \"{text}\" no es una cabecera (no tiene dos puntos); ignorado.",
+   "warnings.headerRemoves": "-H \"{name}:\" elimina una cabecera que curl añade por sí mismo; ignorado.",
+   "warnings.urlencodeFile": "--data-urlencode {value}: los archivos no se leen; omitido.",
+   "warnings.formNoEquals": "-F \"{text}\" no es un campo de formulario (no tiene =); ignorado.",
+   "warnings.formFileField": "-F {text}: los archivos no se leen; este campo se omite.",
+   "warnings.formParams": "-F {name}: \";type=\", \";filename=\" y similares no se convierten; omitido.",
+   "warnings.formEmptyFile": "-F {name}=@{value}: los archivos no se leen; este campo se omite.",
+   "warnings.notTranslated": "{option} no se convierte; ignorado.",
+   "warnings.noPassword": "{option} no tiene contraseña: curl la pediría; el código usa una contraseña vacía.",
+   "warnings.cookieFile": "{option} {value}: un archivo de cookies no se lee; ignorado.",
+   "warnings.maxTime": "--max-time {value} no es un número positivo de segundos; ignorado.",
+   "warnings.unknownOption": "Opción desconocida {option}; ignorada.",
+   "warnings.manyUrls": "{count} URL: solo se convierte la primera.",
+   "warnings.bodyFileLeftOut": "{option} {shown}: los archivos no se leen; esta parte del cuerpo se omite.",
+   "warnings.formAndData": "-F junto con -d: curl lo rechaza; se usa el formulario.",
+   "warnings.uploadFileLeftOut": "--upload-file {path}: los archivos no se leen; omitido.",
+   "warnings.headerOverridden": "{option} se ignora: el comando también define una cabecera {name}, que curl envía en su lugar.",
+   "warnings.headerOverriddenAn": "{option} se ignora: el comando también define una cabecera {name}, que curl envía en su lugar.",
+   "warnings.contentTypeLeftOut": "-H \"Content-Type: …\" se omite: el cliente escribe el Content-Type propio del formulario con su delimitador.",
+   "warnings.userOverridden": "{option} se ignora: el comando también define una cabecera Authorization, que curl envía en su lugar.",
+   "restore.locked": "Esta entrada está cifrada: desbloquea el historial para abrirla.",
+   "restore.newerSchema": "Esta entrada la guardó una versión más reciente de la herramienta.",
+   "restore.failed": "No se pudo abrir esta entrada.",
+   "restore.opened": "Abierto desde el historial: {label}.",
+   "restore.openedUnnamed": "Abierto desde el historial: una entrada."
+  },
+  "fr": {
+   "definition.title": "cURL en code",
+   "definition.summary": "Transforme une commande curl en code : fetch, axios, Python, Java, C#, PHP, Go, Rust et plus.",
+   "history.kinds.converted": "Converti",
+   "history.records": "Les commandes que vous avez converties, avec le langage et le code — uniquement chiffrées, avec un mot de passe principal.",
+   "history.never": "Les commandes sans mot de passe principal déverrouillé, et jamais en clair.",
+   "options.target": "Cible",
+   "groups.commandLine": "Ligne de commande",
+   "groups.otherLanguages": "Autres langages",
+   "buttons.convert": "Convertir",
+   "buttons.working": "En cours…",
+   "panes.command": "Commande curl",
+   "panes.code": "Code",
+   "status.large": "Commande volumineuse : appuyez sur « Convertir » (Ctrl+Entrée).",
+   "status.tooLarge": "La commande dépasse 16 Mo.",
+   "status.error": "Ligne {line}, colonne {column} : {message}",
+   "status.writerNotLoaded": "Le générateur pour {target} n’a pas été chargé : {detail}",
+   "status.convertStopped": "Conversion interrompue : {detail}",
+   "status.workerStopped": "Le processus de travail s’est arrêté.",
+   "hint.line": "Rien n’est envoyé : la commande est lue dans cet onglet et le code n’est jamais exécuté. {kept}",
+   "hint.historyOff": "Les commandes ne sont pas conservées (l’historique est désactivé).",
+   "hint.unlocked": "Les commandes et le code sont conservés chiffrés dans ce navigateur.",
+   "hint.locked": "Les commandes ne sont pas conservées tant que l’historique est verrouillé.",
+   "hint.noPassword": "Les commandes ne sont pas conservées (pas de mot de passe principal).",
+   "credentials.note": "Le code contient des identifiants de la commande. Ne le partagez pas tel quel.",
+   "errors.unterminatedSingle": "apostrophe non fermée",
+   "errors.unterminatedAnsi": "chaîne $'…' non fermée",
+   "errors.unterminatedDouble": "guillemet double non fermé",
+   "errors.notCurl": "la commande doit commencer par curl",
+   "errors.needsValue": "{option} demande une valeur",
+   "errors.noUrl": "aucune URL dans la commande",
+   "warnings.shellVariables": "Les variables du shell et $(…) ne sont pas développées ; elles restent dans le code telles qu’elles sont écrites.",
+   "warnings.restIgnored": "Seule la commande curl est convertie ; « {rest} » après elle est ignoré.",
+   "warnings.headerFile": "--header {text} : les fichiers ne sont pas lus ; omis.",
+   "warnings.notAHeader": "-H \"{text}\" n’est pas un en-tête (pas de deux-points) ; ignoré.",
+   "warnings.headerRemoves": "-H \"{name}:\" supprime un en-tête que curl ajoute lui-même ; ignoré.",
+   "warnings.urlencodeFile": "--data-urlencode {value} : les fichiers ne sont pas lus ; omis.",
+   "warnings.formNoEquals": "-F \"{text}\" n’est pas un champ de formulaire (pas de =) ; ignoré.",
+   "warnings.formFileField": "-F {text} : les fichiers ne sont pas lus ; ce champ est omis.",
+   "warnings.formParams": "-F {name} : \";type=\", \";filename=\" et similaires ne sont pas convertis ; omis.",
+   "warnings.formEmptyFile": "-F {name}=@{value} : les fichiers ne sont pas lus ; ce champ est omis.",
+   "warnings.notTranslated": "{option} n’est pas converti ; ignoré.",
+   "warnings.noPassword": "{option} n’a pas de mot de passe : curl en demanderait un ; le code utilise un mot de passe vide.",
+   "warnings.cookieFile": "{option} {value} : un fichier de cookies n’est pas lu ; ignoré.",
+   "warnings.maxTime": "--max-time {value} n’est pas un nombre positif de secondes ; ignoré.",
+   "warnings.unknownOption": "Option inconnue {option} ; ignorée.",
+   "warnings.manyUrls": "{count} URL : seule la première est convertie.",
+   "warnings.bodyFileLeftOut": "{option} {shown} : les fichiers ne sont pas lus ; cette partie du corps est omise.",
+   "warnings.formAndData": "-F avec -d : curl refuse cela ; le formulaire est utilisé.",
+   "warnings.uploadFileLeftOut": "--upload-file {path} : les fichiers ne sont pas lus ; omis.",
+   "warnings.headerOverridden": "{option} est ignoré : la commande définit aussi un en-tête {name}, que curl envoie à la place.",
+   "warnings.headerOverriddenAn": "{option} est ignoré : la commande définit aussi un en-tête {name}, que curl envoie à la place.",
+   "warnings.contentTypeLeftOut": "-H \"Content-Type: …\" est omis : le client écrit lui-même le Content-Type du formulaire avec sa limite.",
+   "warnings.userOverridden": "{option} est ignoré : la commande définit aussi un en-tête Authorization, que curl envoie à la place.",
+   "restore.locked": "Cette entrée est chiffrée : déverrouillez l’historique pour l’ouvrir.",
+   "restore.newerSchema": "Cette entrée a été conservée par une version plus récente de l’outil.",
+   "restore.failed": "Impossible d’ouvrir cette entrée.",
+   "restore.opened": "Ouvert depuis l’historique : {label}.",
+   "restore.openedUnnamed": "Ouvert depuis l’historique : une entrée."
+  },
+  "pt_BR": {
+   "definition.title": "cURL para código",
+   "definition.summary": "Transforma um comando curl em código: fetch, axios, Python, Java, C#, PHP, Go, Rust e mais.",
+   "history.kinds.converted": "Convertido",
+   "history.records": "Os comandos que você converteu, com a linguagem e o código — só criptografados, com uma senha mestra.",
+   "history.never": "Comandos sem uma senha mestra desbloqueada, e nunca em texto claro.",
+   "options.target": "Destino",
+   "groups.commandLine": "Linha de comando",
+   "groups.otherLanguages": "Outras linguagens",
+   "buttons.convert": "Converter",
+   "buttons.working": "Trabalhando…",
+   "panes.command": "Comando curl",
+   "panes.code": "Código",
+   "status.large": "Comando grande: pressione “Converter” (Ctrl+Enter).",
+   "status.tooLarge": "O comando tem mais de 16 MB.",
+   "status.error": "Linha {line}, coluna {column}: {message}",
+   "status.writerNotLoaded": "O gerador de {target} não foi carregado: {detail}",
+   "status.convertStopped": "A conversão foi interrompida: {detail}",
+   "status.workerStopped": "O processo de trabalho parou.",
+   "hint.line": "Nada é enviado: o comando é lido nesta guia e o código nunca é executado. {kept}",
+   "hint.historyOff": "Os comandos não são guardados (o histórico está desativado).",
+   "hint.unlocked": "Os comandos e o código são guardados criptografados neste navegador.",
+   "hint.locked": "Os comandos não são guardados enquanto o histórico está bloqueado.",
+   "hint.noPassword": "Os comandos não são guardados (não há senha mestra).",
+   "credentials.note": "O código contém credenciais do comando. Não o compartilhe como está.",
+   "errors.unterminatedSingle": "aspa simples não fechada",
+   "errors.unterminatedAnsi": "cadeia $'…' não fechada",
+   "errors.unterminatedDouble": "aspas duplas não fechadas",
+   "errors.notCurl": "o comando precisa começar com curl",
+   "errors.needsValue": "{option} precisa de um valor",
+   "errors.noUrl": "nenhuma URL no comando",
+   "warnings.shellVariables": "Variáveis do shell e $(…) não são expandidas; ficam no código como foram escritas.",
+   "warnings.restIgnored": "Só o comando curl é convertido; o que vem depois, “{rest}”, é ignorado.",
+   "warnings.headerFile": "--header {text}: arquivos não são lidos; omitido.",
+   "warnings.notAHeader": "-H \"{text}\" não é um cabeçalho (sem dois-pontos); ignorado.",
+   "warnings.headerRemoves": "-H \"{name}:\" remove um cabeçalho que o curl adiciona por conta própria; ignorado.",
+   "warnings.urlencodeFile": "--data-urlencode {value}: arquivos não são lidos; omitido.",
+   "warnings.formNoEquals": "-F \"{text}\" não é um campo de formulário (sem =); ignorado.",
+   "warnings.formFileField": "-F {text}: arquivos não são lidos; este campo é omitido.",
+   "warnings.formParams": "-F {name}: \";type=\", \";filename=\" e semelhantes não são convertidos; omitido.",
+   "warnings.formEmptyFile": "-F {name}=@{value}: arquivos não são lidos; este campo é omitido.",
+   "warnings.notTranslated": "{option} não é convertido; ignorado.",
+   "warnings.noPassword": "{option} não tem senha: o curl pediria uma; o código usa uma senha vazia.",
+   "warnings.cookieFile": "{option} {value}: um arquivo de cookies não é lido; ignorado.",
+   "warnings.maxTime": "--max-time {value} não é um número positivo de segundos; ignorado.",
+   "warnings.unknownOption": "Opção desconhecida {option}; ignorada.",
+   "warnings.manyUrls": "{count} URLs: só a primeira é convertida.",
+   "warnings.bodyFileLeftOut": "{option} {shown}: arquivos não são lidos; esta parte do corpo é omitida.",
+   "warnings.formAndData": "-F junto com -d: o curl recusa isso; o formulário é usado.",
+   "warnings.uploadFileLeftOut": "--upload-file {path}: arquivos não são lidos; omitido.",
+   "warnings.headerOverridden": "{option} é ignorado: o comando também define um cabeçalho {name}, que o curl envia no lugar.",
+   "warnings.headerOverriddenAn": "{option} é ignorado: o comando também define um cabeçalho {name}, que o curl envia no lugar.",
+   "warnings.contentTypeLeftOut": "-H \"Content-Type: …\" é omitido: o cliente escreve o Content-Type próprio do formulário, com o seu delimitador.",
+   "warnings.userOverridden": "{option} é ignorado: o comando também define um cabeçalho Authorization, que o curl envia no lugar.",
+   "restore.locked": "Esta entrada está criptografada: desbloqueie o histórico para abri-la.",
+   "restore.newerSchema": "Esta entrada foi guardada por uma versão mais nova da ferramenta.",
+   "restore.failed": "Não foi possível abrir esta entrada.",
+   "restore.opened": "Aberto do histórico: {label}.",
+   "restore.openedUnnamed": "Aberto do histórico: uma entrada."
+  },
+  "ru": {
+   "definition.title": "cURL в код",
+   "definition.summary": "Превращает команду curl в код: fetch, axios, Python, Java, C#, PHP, Go, Rust и другие.",
+   "history.kinds.converted": "Преобразовано",
+   "history.records": "Преобразованные команды с языком и кодом — только в зашифрованном виде, с мастер-паролем.",
+   "history.never": "Команды без разблокированного мастер-пароля и никогда не в открытом виде.",
+   "options.target": "Язык",
+   "groups.commandLine": "Командная строка",
+   "groups.otherLanguages": "Другие языки",
+   "buttons.convert": "Преобразовать",
+   "buttons.working": "Работаю…",
+   "panes.command": "Команда curl",
+   "panes.code": "Код",
+   "status.large": "Большая команда: нажмите «Преобразовать» (Ctrl+Enter).",
+   "status.tooLarge": "Команда больше 16 МБ.",
+   "status.error": "Строка {line}, столбец {column}: {message}",
+   "status.writerNotLoaded": "Генератор для {target} не загрузился: {detail}",
+   "status.convertStopped": "Преобразование остановлено: {detail}",
+   "status.workerStopped": "Рабочий процесс остановился.",
+   "hint.line": "Ничего не отправляется: команда читается в этой вкладке, а код никогда не запускается. {kept}",
+   "hint.historyOff": "Команды не сохраняются (история выключена).",
+   "hint.unlocked": "Команды и код хранятся в этом браузере в зашифрованном виде.",
+   "hint.locked": "Пока история заблокирована, команды не сохраняются.",
+   "hint.noPassword": "Команды не сохраняются (нет мастер-пароля).",
+   "credentials.note": "В коде есть учётные данные из команды. Не делитесь им как есть.",
+   "errors.unterminatedSingle": "не закрыта одинарная кавычка",
+   "errors.unterminatedAnsi": "не закрыта строка $'…'",
+   "errors.unterminatedDouble": "не закрыта двойная кавычка",
+   "errors.notCurl": "команда должна начинаться с curl",
+   "errors.needsValue": "для {option} нужно значение",
+   "errors.noUrl": "в команде нет URL",
+   "warnings.shellVariables": "Переменные оболочки и $(…) не раскрываются: в коде они остаются как написаны.",
+   "warnings.restIgnored": "Преобразуется только команда curl; «{rest}» после неё игнорируется.",
+   "warnings.headerFile": "--header {text}: файлы не читаются; пропущено.",
+   "warnings.notAHeader": "-H \"{text}\" — не заголовок (нет двоеточия); игнорируется.",
+   "warnings.headerRemoves": "-H \"{name}:\" удаляет заголовок, который curl добавляет сам; игнорируется.",
+   "warnings.urlencodeFile": "--data-urlencode {value}: файлы не читаются; пропущено.",
+   "warnings.formNoEquals": "-F \"{text}\" — не поле формы (нет =); игнорируется.",
+   "warnings.formFileField": "-F {text}: файлы не читаются; это поле пропущено.",
+   "warnings.formParams": "-F {name}: \";type=\", \";filename=\" и подобное не переводятся; пропущено.",
+   "warnings.formEmptyFile": "-F {name}=@{value}: файлы не читаются; это поле пропущено.",
+   "warnings.notTranslated": "{option} не переводится; игнорируется.",
+   "warnings.noPassword": "У {option} нет пароля: curl запросил бы его; в коде пустой пароль.",
+   "warnings.cookieFile": "{option} {value}: файл cookie не читается; игнорируется.",
+   "warnings.maxTime": "--max-time {value} — не положительное число секунд; игнорируется.",
+   "warnings.unknownOption": "Неизвестный параметр {option}; игнорируется.",
+   "warnings.manyUrls": "URL: {count}; переводится только первый.",
+   "warnings.bodyFileLeftOut": "{option} {shown}: файлы не читаются; эта часть тела пропущена.",
+   "warnings.formAndData": "-F вместе с -d: curl это отвергает; используется форма.",
+   "warnings.uploadFileLeftOut": "--upload-file {path}: файлы не читаются; пропущено.",
+   "warnings.headerOverridden": "{option} игнорируется: команда задаёт и заголовок {name}, который curl отправляет вместо него.",
+   "warnings.headerOverriddenAn": "{option} игнорируется: команда задаёт и заголовок {name}, который curl отправляет вместо него.",
+   "warnings.contentTypeLeftOut": "-H \"Content-Type: …\" пропущен: клиент сам пишет Content-Type формы вместе с границей.",
+   "warnings.userOverridden": "{option} игнорируется: команда задаёт и заголовок Authorization, который curl отправляет вместо него.",
+   "restore.locked": "Эта запись зашифрована: чтобы открыть её, разблокируйте историю.",
+   "restore.newerSchema": "Эту запись сохранила более новая версия инструмента.",
+   "restore.failed": "Не удалось открыть эту запись.",
+   "restore.opened": "Открыто из истории: {label}.",
+   "restore.openedUnnamed": "Открыто из истории: запись."
+  }
+ },
+ "kit": {
+  "de": {
+   "copy.copy": "Kopieren",
+   "copy.copied": "Kopiert",
+   "copy.notCopied": "Nicht kopiert",
+   "copy.copyName": "{name} kopieren",
+   "toolPage.resetSettings": "Einstellungen zurücksetzen",
+   "toolPage.settingsReset": "Einstellungen auf die Standardwerte zurückgesetzt.",
+   "shown.characters": {
+    "one": "Angezeigt werden die ersten {shown} von {count} Zeichen.",
+    "other": "Angezeigt werden die ersten {shown} von {count} Zeichen."
+   },
+   "shown.lines": {
+    "one": "Angezeigt werden die ersten {shown} von {count} Zeile.",
+    "other": "Angezeigt werden die ersten {shown} von {count} Zeilen."
+   },
+   "shown.copyTakesAll": "„Kopieren“ kopiert alles.",
+   "shown.copyAndSaveTakeAll": "„Kopieren“ und „Speichern“ nehmen alles."
+  },
+  "en": {
+   "copy.copy": "Copy",
+   "copy.copied": "Copied",
+   "copy.notCopied": "Not copied",
+   "copy.copyName": "Copy {name}",
+   "toolPage.resetSettings": "Reset settings",
+   "toolPage.settingsReset": "Settings reset to defaults.",
+   "shown.characters": {
+    "one": "Showing the first {shown} of {count} character.",
+    "other": "Showing the first {shown} of {count} characters."
+   },
+   "shown.lines": {
+    "one": "Showing the first {shown} of {count} line.",
+    "other": "Showing the first {shown} of {count} lines."
+   },
+   "shown.copyTakesAll": "Copy copies all.",
+   "shown.copyAndSaveTakeAll": "Copy and Save take all."
+  },
+  "es": {
+   "copy.copy": "Copiar",
+   "copy.copied": "Copiado",
+   "copy.notCopied": "No copiado",
+   "copy.copyName": "Copiar {name}",
+   "toolPage.resetSettings": "Restablecer la configuración",
+   "toolPage.settingsReset": "Configuración restablecida a los valores predeterminados.",
+   "shown.characters": {
+    "one": "Se muestran los primeros {shown} de {count} carácter.",
+    "many": "Se muestran los primeros {shown} de {count} de caracteres.",
+    "other": "Se muestran los primeros {shown} de {count} caracteres."
+   },
+   "shown.lines": {
+    "one": "Se muestran las primeras {shown} de {count} línea.",
+    "many": "Se muestran las primeras {shown} de {count} de líneas.",
+    "other": "Se muestran las primeras {shown} de {count} líneas."
+   },
+   "shown.copyTakesAll": "Copiar copia todo.",
+   "shown.copyAndSaveTakeAll": "Copiar y Guardar toman todo."
+  },
+  "fr": {
+   "copy.copy": "Copier",
+   "copy.copied": "Copié",
+   "copy.notCopied": "Non copié",
+   "copy.copyName": "Copier {name}",
+   "toolPage.resetSettings": "Réinitialiser les paramètres",
+   "toolPage.settingsReset": "Paramètres réinitialisés aux valeurs par défaut.",
+   "shown.characters": {
+    "one": "Affichage des {shown} premiers sur {count} caractère.",
+    "many": "Affichage des {shown} premiers sur {count} de caractères.",
+    "other": "Affichage des {shown} premiers sur {count} caractères."
+   },
+   "shown.lines": {
+    "one": "Affichage des {shown} premières sur {count} ligne.",
+    "many": "Affichage des {shown} premières sur {count} de lignes.",
+    "other": "Affichage des {shown} premières sur {count} lignes."
+   },
+   "shown.copyTakesAll": "Copier copie tout.",
+   "shown.copyAndSaveTakeAll": "Copier et Enregistrer prennent tout."
+  },
+  "pt_BR": {
+   "copy.copy": "Copiar",
+   "copy.copied": "Copiado",
+   "copy.notCopied": "Não copiado",
+   "copy.copyName": "Copiar {name}",
+   "toolPage.resetSettings": "Redefinir configurações",
+   "toolPage.settingsReset": "Configurações redefinidas para o padrão.",
+   "shown.characters": {
+    "one": "Mostrando os primeiros {shown} de {count} caractere.",
+    "many": "Mostrando os primeiros {shown} de {count} de caracteres.",
+    "other": "Mostrando os primeiros {shown} de {count} caracteres."
+   },
+   "shown.lines": {
+    "one": "Mostrando as primeiras {shown} de {count} linha.",
+    "many": "Mostrando as primeiras {shown} de {count} de linhas.",
+    "other": "Mostrando as primeiras {shown} de {count} linhas."
+   },
+   "shown.copyTakesAll": "Copiar copia tudo.",
+   "shown.copyAndSaveTakeAll": "Copiar e Salvar levam tudo."
+  },
+  "ru": {
+   "copy.copy": "Копировать",
+   "copy.copied": "Скопировано",
+   "copy.notCopied": "Не скопировано",
+   "copy.copyName": "Копировать: {name}",
+   "toolPage.resetSettings": "Сбросить настройки",
+   "toolPage.settingsReset": "Настройки сброшены к значениям по умолчанию.",
+   "shown.characters": {
+    "one": "Показаны первые {shown} из {count} символа.",
+    "few": "Показаны первые {shown} из {count} символов.",
+    "many": "Показаны первые {shown} из {count} символов.",
+    "other": "Показаны первые {shown} из {count} символа."
+   },
+   "shown.lines": {
+    "one": "Показаны первые {shown} из {count} строки.",
+    "few": "Показаны первые {shown} из {count} строк.",
+    "many": "Показаны первые {shown} из {count} строк.",
+    "other": "Показаны первые {shown} из {count} строки."
+   },
+   "shown.copyTakesAll": "«Копировать» копирует всё.",
+   "shown.copyAndSaveTakeAll": "«Копировать» и «Сохранить» берут всё."
+  }
+ },
+ "docs": {
+  "tour": {
+   "version": 1,
+   "tool": "curl-to-code",
+   "env": {
+    "clock": "2026-01-15T10:00:00Z"
+   },
+   "tours": [
+    {
+     "id": "main",
+     "film": true,
+     "steps": [
+      {
+       "id": "open",
+       "do": "hold",
+       "silent": true,
+       "hold": 1000
+      },
+      {
+       "id": "paste",
+       "do": "paste",
+       "at": "ui:panes.command",
+       "text": "curl https://api.example.com/users -H 'Content-Type: application/json' -d '{\"name\":\"Ada\"}'",
+       "expect": [
+        {
+         "at": "ui:panes.code",
+         "value": "const response = await fetch('https://api.example.com/users', {\n  method: 'POST',\n  headers: {\n    'Content-Type': 'application/json'\n  },\n  body: '{\"name\":\"Ada\"}'\n});\n"
+        }
+       ],
+       "shot": "fetch",
+       "hold": 6400
+      },
+      {
+       "id": "python",
+       "do": "press",
+       "at": "ui:options.target",
+       "keys": "P",
+       "expect": [
+        {
+         "at": "ui:options.target",
+         "says": "Python (requests)"
+        },
+        {
+         "at": "ui:panes.code",
+         "value": "import requests\n\nheaders = {\n    'Content-Type': 'application/json',\n}\n\ndata = '{\"name\":\"Ada\"}'\n\nresponse = requests.post(\n    'https://api.example.com/users',\n    headers=headers,\n    data=data,\n)\n"
+        }
+       ],
+       "focus": "ui:panes.code",
+       "shot": "python",
+       "hold": 5600
+      },
+      {
+       "id": "copy",
+       "do": "click",
+       "at": "kit:copy.copy",
+       "expect": [
+        {
+         "copied": "import requests\n\nheaders = {\n    'Content-Type': 'application/json',\n}\n\ndata = '{\"name\":\"Ada\"}'\n\nresponse = requests.post(\n    'https://api.example.com/users',\n    headers=headers,\n    data=data,\n)\n"
+        }
+       ],
+       "hold": 3600
+      }
+     ]
+    },
+    {
+     "id": "variables",
+     "steps": [
+      {
+       "id": "paste",
+       "do": "paste",
+       "at": "ui:panes.command",
+       "text": "curl https://api.example.com/me -H \"Authorization: Bearer $TOKEN\"",
+       "expect": [
+        {
+         "at": "ui:panes.code",
+         "value": "const response = await fetch('https://api.example.com/me', {\n  headers: {\n    'Authorization': 'Bearer $TOKEN'\n  }\n});\n"
+        },
+        {
+         "at": "doc:warnings",
+         "says": "ui:warnings.shellVariables"
+        },
+        {
+         "at": "doc:warnings",
+         "says": "ui:credentials.note"
+        }
+       ],
+       "shot": "variables",
+       "hold": 8000
+      }
+     ]
+    },
+    {
+     "id": "error",
+     "steps": [
+      {
+       "id": "paste",
+       "do": "paste",
+       "at": "ui:panes.command",
+       "text": "wget https://api.example.com/",
+       "expect": [
+        {
+         "at": "doc:status",
+         "says": "ui:status.error",
+         "with": {
+          "line": 1,
+          "column": 1,
+          "message": "ui:errors.notCurl"
+         }
+        },
+        {
+         "at": "ui:panes.code",
+         "value": ""
+        }
+       ],
+       "shot": "not-curl",
+       "hold": 5900
+      }
+     ]
+    }
+   ]
+  },
+  "pages": {
+   "en": {
+    "front": {
+     "slug": "curl-to-code",
+     "params": {
+      "demo": {
+       "tour": "main",
+       "poster": "fetch"
+      },
+      "settings": {
+       "target": {
+        "label": "ui:options.target",
+        "values": {
+         "javascript": "JavaScript (fetch)",
+         "node": "Node.js (fetch)",
+         "axios": "Node.js (axios)",
+         "python": "Python (requests)",
+         "http-client": "Python (http.client)",
+         "httpie": "HTTPie",
+         "wget": "wget",
+         "java": "Java (HttpClient)",
+         "csharp": "C# (HttpClient)",
+         "php": "PHP (cURL)",
+         "powershell": "PowerShell (Invoke-WebRequest)",
+         "go": "Go (net/http)",
+         "rust": "Rust (reqwest)",
+         "kotlin": "Kotlin (OkHttp)",
+         "dart": "Dart (http)",
+         "ruby": "Ruby (Net::HTTP)",
+         "swift": "Swift (URLSession)"
+        },
+        "shot": "python"
+       }
+      },
+      "limits": [
+       "MAX_INPUT",
+       "LIVE_INPUT"
+      ],
+      "related": [
+       "json-to-code",
+       "url",
+       "json",
+       "base64",
+       "jwt"
+      ],
+      "keyphrases": [
+       "curl to code",
+       "curl converter"
+      ]
+     },
+     "title": "Curl to code for fetch, Python, Go and more",
+     "description": "Turn a curl command into code for fetch, axios, Python, Java, C#, PHP, Go, Rust and other clients. The command is read in the tab; nothing is sent or run.",
+     "draft": true,
+     "keywords": [
+      "curl to code",
+      "curl converter",
+      "curl to python",
+      "curl to fetch",
+      "curl to go",
+      "copy as curl"
+     ]
+    },
+    "body": "\n# Convert curl to code for fetch, Python, Go and more\n\n{{facts.summary}}\n\n{{media.demo}}\n\ncURL to Code takes a curl command, from \"Copy as cURL\" in the browser's developer tools, from an API's documentation\nor from a terminal, and writes code that sends the same request: the method, the address, the headers, the body, the\ncredentials and the timeout. What the chosen client cannot express is not dropped silently: a list under the code says\nwhat was left out.\n\nThe command is only read. Nothing is sent, no address is opened, and the code is never run.\n\n## How it works {#how}\n\nPaste a command into {{ui:panes.command}}. The code appears in {{ui:panes.code}} as you type, for the client chosen in\n{{ui:options.target}}. The tool reads the command the way a shell would: single and double quotes, `$'…'` strings, lines\ncontinued with a backslash, and the carets of a command copied for Windows `cmd`.\n\nWhen the command cannot be read, the line under it names the line and the column of the problem; press it to put the\ncaret there. When the code holds a password or a token from the command, a note under the code says so.\n\nA command of up to {{facts.limits.LIVE_INPUT}} characters is converted on every change. A larger one waits for\n{{ui:buttons.convert}} (Ctrl+Enter) and is converted in a background worker.\n\n## Step by step {#steps}\n\n### Turn a request into code {#tour.main}\n\n1. Paste a curl command: the same request appears as JavaScript fetch code. {#step.main.paste}\n2. Choose Python (requests) in {{ui:options.target}}: the request in Python. {#step.main.python}\n3. {{kit:copy.copy}} puts the code on the clipboard. {#step.main.copy}\n\n### Shell variables and credentials {#tour.variables}\n\n{{media.shot.variables}}\n\n1. A shell variable stays in the code as written, and a note says the code holds credentials. {#step.variables.paste}\n\n### Not a curl command {#tour.error}\n\n1. A command that is not curl is refused, and the code stays empty. {#step.error.paste}\n\n## Settings {#settings}\n\n{{facts.settings}}\n\n- The language and the HTTP client the code is written for. {#setting.target}\n\n## Limits {#limits}\n\n{{facts.limits}}\n\n## What stays on your computer {#privacy}\n\n{{facts.history}}\n\n## From the new tab {#new-tab}\n\n{{facts.newTab}}\n\n## Related tools {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   }
+  },
+  "lock": {
+   "version": 1,
+   "tool": "curl-to-code",
+   "facts": "dbb2120c6531bc54",
+   "tours": {
+    "main": {
+     "source": "820102e6f58fe41b",
+     "checkpoints": {
+      "fetch": "f8365261c700f809",
+      "python": "953e511183d41e0c"
+     }
+    },
+    "variables": {
+     "source": "48b4ae9cc01f8634",
+     "checkpoints": {
+      "variables": "17dd53c5c2c86bac"
+     }
+    },
+    "error": {
+     "source": "7d7e9be8c12e341d",
+     "checkpoints": {
+      "not-curl": "c1cf8ac4e4d20f9a"
+     }
+    }
+   },
+   "pages": {
+    "en": {
+     "front": "470a5630ade704eb",
+     "sections": {
+      "_top": {
+       "text": "493e3ffd0989ee9e",
+       "refs": "5332434bcb69143b"
+      },
+      "how": {
+       "text": "888688ba2df6e181",
+       "refs": "352e9844628763ab"
+      },
+      "steps": {
+       "text": "d06efdc845e55351",
+       "refs": "2993f925e6817afa"
+      },
+      "settings": {
+       "text": "7a08b82e3defae52",
+       "refs": "27ff19e6459e13e8"
+      },
+      "limits": {
+       "text": "2378afb4fd3d0607",
+       "refs": "93b6571506e69d04"
+      },
+      "privacy": {
+       "text": "30f2b5a4b1ffe292",
+       "refs": "4650a78357f15afb"
+      },
+      "new-tab": {
+       "text": "0ec3284bedd6dc44",
+       "refs": "241a95032ba48577"
+      },
+      "related": {
+       "text": "a80875a5ef6ed01d",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    }
+   }
+  }
+ }
+}

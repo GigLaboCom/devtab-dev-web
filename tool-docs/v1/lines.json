@@ -1,0 +1,1693 @@
+{
+ "generator": "devtab tool-docs v1 (scripts/tool-docs.mjs)",
+ "version": 1,
+ "from": {
+  "version": "0.0.1",
+  "commit": "10e1b07",
+  "dirty": false
+ },
+ "tool": "lines",
+ "order": 16,
+ "output": {
+  "origin": "input"
+ },
+ "detect": false,
+ "shortcut": null,
+ "keywords": [
+  "lines",
+  "sort lines",
+  "natural sort",
+  "dedupe",
+  "remove duplicates",
+  "unique",
+  "uniq",
+  "count",
+  "trim",
+  "blank lines",
+  "filter",
+  "reverse",
+  "shuffle",
+  "number lines",
+  "prefix",
+  "suffix",
+  "join",
+  "split"
+ ],
+ "title": {
+  "de": "Zeilen",
+  "en": "Lines",
+  "es": "Líneas",
+  "fr": "Lignes",
+  "pt_BR": "Linhas",
+  "ru": "Строки"
+ },
+ "summary": {
+  "de": "Sortiert, dedupliziert, trimmt, filtert, nummeriert und verbindet Textzeilen.",
+  "en": "Sort, deduplicate, trim, filter, number and join lines of text.",
+  "es": "Ordena, deduplica, recorta, filtra, numera y une líneas de texto.",
+  "fr": "Trie, dédoublonne, rogne, filtre, numérote et joint des lignes de texte.",
+  "pt_BR": "Ordena, remove duplicatas, apara, filtra, numera e une linhas de texto.",
+  "ru": "Сортирует, убирает дубликаты, обрезает, фильтрует, нумерует и объединяет строки текста."
+ },
+ "settings": [
+  {
+   "default": false,
+   "field": "splitEnabled",
+   "kind": "boolean"
+  },
+  {
+   "default": "comma",
+   "field": "splitOn",
+   "kind": "oneOf",
+   "values": [
+    "comma",
+    "semicolon",
+    "tab",
+    "pipe",
+    "whitespace",
+    "custom"
+   ]
+  },
+  {
+   "default": "",
+   "field": "splitCustom",
+   "kind": "text",
+   "max": 514
+  },
+  {
+   "default": false,
+   "field": "trimEnabled",
+   "kind": "boolean"
+  },
+  {
+   "default": "both",
+   "field": "trimEnds",
+   "kind": "oneOf",
+   "values": [
+    "both",
+    "start",
+    "end"
+   ]
+  },
+  {
+   "default": false,
+   "field": "trimCollapse",
+   "kind": "boolean"
+  },
+  {
+   "default": false,
+   "field": "filterEnabled",
+   "kind": "boolean"
+  },
+  {
+   "default": "keep",
+   "field": "filterMode",
+   "kind": "oneOf",
+   "values": [
+    "keep",
+    "remove"
+   ]
+  },
+  {
+   "default": false,
+   "field": "filterMatchCase",
+   "kind": "boolean"
+  },
+  {
+   "default": false,
+   "field": "blankEnabled",
+   "kind": "boolean"
+  },
+  {
+   "default": "all",
+   "field": "blankMode",
+   "kind": "oneOf",
+   "values": [
+    "all",
+    "repeated"
+   ]
+  },
+  {
+   "default": false,
+   "field": "duplicatesEnabled",
+   "kind": "boolean"
+  },
+  {
+   "default": "remove",
+   "field": "duplicatesMode",
+   "kind": "oneOf",
+   "values": [
+    "remove",
+    "duplicated",
+    "unique",
+    "count"
+   ]
+  },
+  {
+   "default": false,
+   "field": "duplicatesIgnoreCase",
+   "kind": "boolean"
+  },
+  {
+   "default": false,
+   "field": "duplicatesIgnoreWhitespace",
+   "kind": "boolean"
+  },
+  {
+   "default": false,
+   "field": "orderEnabled",
+   "kind": "boolean"
+  },
+  {
+   "default": "sort",
+   "field": "orderKind",
+   "kind": "oneOf",
+   "values": [
+    "sort",
+    "reverse",
+    "shuffle"
+   ]
+  },
+  {
+   "default": "alphabetical",
+   "field": "orderSort",
+   "kind": "oneOf",
+   "values": [
+    "alphabetical",
+    "natural",
+    "numeric",
+    "length",
+    "codepoint"
+   ]
+  },
+  {
+   "default": false,
+   "field": "orderDescending",
+   "kind": "boolean"
+  },
+  {
+   "default": false,
+   "field": "orderUppercaseFirst",
+   "kind": "boolean"
+  },
+  {
+   "default": false,
+   "field": "affixEnabled",
+   "kind": "boolean"
+  },
+  {
+   "default": "",
+   "field": "affixPrefix",
+   "kind": "text",
+   "max": 514
+  },
+  {
+   "default": "",
+   "field": "affixSuffix",
+   "kind": "text",
+   "max": 514
+  },
+  {
+   "default": false,
+   "field": "numberEnabled",
+   "kind": "boolean"
+  },
+  {
+   "default": "dot",
+   "field": "numberFormat",
+   "kind": "oneOf",
+   "values": [
+    "dot",
+    "paren",
+    "colon",
+    "space",
+    "tab"
+   ]
+  },
+  {
+   "default": 1,
+   "field": "numberStart",
+   "kind": "oneOf",
+   "values": [
+    1,
+    0
+   ]
+  },
+  {
+   "default": "none",
+   "field": "numberPad",
+   "kind": "oneOf",
+   "values": [
+    "none",
+    "spaces",
+    "zeros"
+   ]
+  },
+  {
+   "default": false,
+   "field": "joinEnabled",
+   "kind": "boolean"
+  },
+  {
+   "default": "comma-space",
+   "field": "joinWith",
+   "kind": "oneOf",
+   "values": [
+    "comma-space",
+    "comma",
+    "semicolon-space",
+    "space",
+    "tab",
+    "pipe",
+    "nothing",
+    "custom"
+   ]
+  },
+  {
+   "default": "",
+   "field": "joinCustom",
+   "kind": "text",
+   "max": 514
+  }
+ ],
+ "limits": {
+  "LIMITS.liveLines": 20000,
+  "LIMITS.liveChars": 1048576,
+  "LIMITS.maxLines": 200000,
+  "LIMITS.maxChars": 8388608,
+  "SETTLE_MS": 300
+ },
+ "history": {
+  "kinds": [
+   "process"
+  ],
+  "secretKinds": []
+ },
+ "ui": {
+  "de": {
+   "definition.title": "Zeilen",
+   "definition.summary": "Sortiert, dedupliziert, trimmt, filtert, nummeriert und verbindet Textzeilen.",
+   "history.kinds.process": "Verarbeitet",
+   "history.records": "Die Zeilen, die Sie eingegeben oder eingefügt haben, die Schritte mit ihren Optionen und das Ergebnis.",
+   "history.never": "Text über 8.388.608 Zeichen oder 200.000 Zeilen (das Tool lehnt ihn ab). Zeilen werden unverschlüsselt gespeichert – ein Master-Passwort verschlüsselt sie nicht.",
+   "steps.title": "Schritte",
+   "steps.hint": "Von oben nach unten angewendet.",
+   "steps.split": "Zeilen teilen",
+   "steps.trim": "Trimmen",
+   "steps.filter": "Filtern",
+   "steps.blank": "Leerzeilen entfernen",
+   "steps.duplicates": "Duplikate",
+   "steps.order": "Reihenfolge",
+   "steps.affix": "Präfix und Suffix",
+   "steps.number": "Zeilen nummerieren",
+   "steps.join": "Zu einer Zeile verbinden",
+   "options.splitOn": "Teilen bei",
+   "options.customSeparator": "Eigenes Trennzeichen",
+   "options.trimWhere": "Wo trimmen",
+   "options.collapse": "Inneren Leerraum zusammenfassen",
+   "options.filterMode": "Filtermodus",
+   "options.filterText": "Filtertext",
+   "options.matchCase": "Groß-/Kleinschreibung",
+   "options.whichBlank": "Welche Leerzeilen",
+   "options.duplicatesMode": "Duplikat-Modus",
+   "options.ignoreCase": "Groß-/Kleinschreibung ignorieren",
+   "options.ignoreWhitespace": "Leerraum ignorieren",
+   "options.order": "Reihenfolge",
+   "options.sortBy": "Sortieren nach",
+   "options.direction": "Richtung",
+   "options.uppercaseFirst": "Großbuchstaben zuerst",
+   "options.shuffleAgain": "Erneut mischen",
+   "options.prefix": "Präfix",
+   "options.suffix": "Suffix",
+   "options.numberFormat": "Nummernformat",
+   "options.startAt": "Beginnen bei",
+   "options.padding": "Auffüllen",
+   "options.joinWith": "Verbinden mit",
+   "options.customJoinSeparator": "Eigenes Verbindungszeichen",
+   "placeholders.separator": "Trennzeichen",
+   "placeholders.text": "Text",
+   "placeholders.prefix": "Präfix",
+   "placeholders.suffix": "Suffix",
+   "placeholders.input": "Ein Element pro Zeile",
+   "choices.splitOn.comma": "Komma (,)",
+   "choices.splitOn.semicolon": "Semikolon (;)",
+   "choices.splitOn.tab": "Tabulator",
+   "choices.splitOn.pipe": "Senkrechtstrich (|)",
+   "choices.splitOn.whitespace": "Leerraum",
+   "choices.splitOn.custom": "Eigener…",
+   "choices.trimWhere.both": "Beide Enden",
+   "choices.trimWhere.start": "Anfang",
+   "choices.trimWhere.end": "Ende",
+   "choices.filterMode.keep": "Zeilen behalten mit",
+   "choices.filterMode.remove": "Zeilen entfernen mit",
+   "choices.blankMode.all": "Alle",
+   "choices.blankMode.repeated": "Eine pro Folge behalten",
+   "choices.duplicatesMode.remove": "Duplikate entfernen",
+   "choices.duplicatesMode.duplicated": "Nur doppelte behalten",
+   "choices.duplicatesMode.unique": "Nur eindeutige behalten",
+   "choices.duplicatesMode.count": "Vorkommen zählen",
+   "choices.orderKind.sort": "Sortieren",
+   "choices.orderKind.reverse": "Umkehren",
+   "choices.orderKind.shuffle": "Mischen",
+   "choices.sortBy.alphabetical": "Alphabetisch",
+   "choices.sortBy.natural": "Natürlich (file2 vor file10)",
+   "choices.sortBy.numeric": "Numerisch",
+   "choices.sortBy.length": "Länge",
+   "choices.sortBy.codepoint": "Codepunkt",
+   "choices.direction.ascending": "Aufsteigend",
+   "choices.direction.descending": "Absteigend",
+   "choices.numberFormat.dot": "1. Element",
+   "choices.numberFormat.paren": "1) Element",
+   "choices.numberFormat.colon": "1: Element",
+   "choices.numberFormat.space": "1 Element",
+   "choices.numberFormat.tab": "1 [Tab] Element",
+   "choices.startAt.0": "Bei 0 beginnen",
+   "choices.startAt.1": "Bei 1 beginnen",
+   "choices.padding.none": "Kein Auffüllen",
+   "choices.padding.spaces": "Mit Leerzeichen auffüllen",
+   "choices.padding.zeros": "Mit Nullen auffüllen",
+   "choices.joinWith.comma-space": "Komma und Leerzeichen",
+   "choices.joinWith.comma": "Komma",
+   "choices.joinWith.semicolon-space": "Semikolon und Leerzeichen",
+   "choices.joinWith.space": "Leerzeichen",
+   "choices.joinWith.tab": "Tabulator",
+   "choices.joinWith.pipe": "Senkrechtstrich",
+   "choices.joinWith.nothing": "Nichts",
+   "choices.joinWith.custom": "Eigener…",
+   "panes.input": "Eingabe",
+   "panes.result": "Ergebnis",
+   "panes.useAsInput": "Als Eingabe verwenden",
+   "messages.updating": "Wird aktualisiert…",
+   "messages.summary": {
+    "one": "{count} Zeile ein, {out} aus",
+    "other": "{count} Zeilen ein, {out} aus"
+   },
+   "messages.added": "{count} hinzugefügt",
+   "messages.removed": "{count} entfernt",
+   "messages.noChange": "keine Änderung",
+   "errors.tooLarge": "Der Text ist länger als 8.388.608 Zeichen. Dieses Tool verarbeitet Texte bis 8.388.608 Zeichen.",
+   "errors.tooManyLines": {
+    "one": "Der Text hat {count} Zeile. Dieses Tool verarbeitet bis zu {max} Zeilen.",
+    "other": "Der Text hat {count} Zeilen. Dieses Tool verarbeitet bis zu {max} Zeilen."
+   },
+   "errors.tooManySplit": {
+    "one": "Das Teilen ergibt {count} Zeile. Dieses Tool verarbeitet bis zu {max} Zeilen.",
+    "other": "Das Teilen ergibt {count} Zeilen. Dieses Tool verarbeitet bis zu {max} Zeilen."
+   },
+   "errors.stopped": "Die Verarbeitung wurde angehalten: {message}",
+   "errors.workerStopped": "Der Worker wurde angehalten.",
+   "restore.locked": "Dieser Eintrag ist verschlüsselt: Entsperren Sie den Verlauf, um ihn zu öffnen.",
+   "restore.newerSchema": "Dieser Eintrag wurde von einer neueren Version des Tools gespeichert.",
+   "restore.failed": "Dieser Eintrag konnte nicht geöffnet werden.",
+   "restore.opened": "Aus dem Verlauf geöffnet: {label}.",
+   "restore.anEntry": "ein Eintrag",
+   "entry.sort": "Sortieren: {by}",
+   "entry.sortDescending": "Sortieren: {by}, absteigend",
+   "entry.sortBy.alphabetical": "alphabetisch",
+   "entry.sortBy.natural": "natürlich",
+   "entry.sortBy.numeric": "numerisch",
+   "entry.sortBy.length": "Länge",
+   "entry.sortBy.codepoint": "Codepunkt",
+   "entry.reverse": "Umkehren",
+   "entry.shuffle": "Mischen",
+   "entry.copied": "kopiert",
+   "entry.usedAsInput": "als Eingabe verwendet"
+  },
+  "en": {
+   "definition.title": "Lines",
+   "definition.summary": "Sort, deduplicate, trim, filter, number and join lines of text.",
+   "history.kinds.process": "Processed",
+   "history.records": "The lines you typed or pasted, the steps with their options, and the result.",
+   "history.never": "Text over 8,388,608 characters or 200,000 lines (the tool refuses it). Lines are kept in clear — a master password does not encrypt them.",
+   "steps.title": "Steps",
+   "steps.hint": "Applied from top to bottom.",
+   "steps.split": "Split lines",
+   "steps.trim": "Trim",
+   "steps.filter": "Filter",
+   "steps.blank": "Remove blank lines",
+   "steps.duplicates": "Duplicates",
+   "steps.order": "Order",
+   "steps.affix": "Prefix and suffix",
+   "steps.number": "Number lines",
+   "steps.join": "Join into one line",
+   "options.splitOn": "Split on",
+   "options.customSeparator": "Custom separator",
+   "options.trimWhere": "Trim where",
+   "options.collapse": "Collapse inner whitespace",
+   "options.filterMode": "Filter mode",
+   "options.filterText": "Filter text",
+   "options.matchCase": "Match case",
+   "options.whichBlank": "Which blank lines",
+   "options.duplicatesMode": "Duplicates mode",
+   "options.ignoreCase": "Ignore case",
+   "options.ignoreWhitespace": "Ignore whitespace",
+   "options.order": "Order",
+   "options.sortBy": "Sort by",
+   "options.direction": "Direction",
+   "options.uppercaseFirst": "Uppercase first",
+   "options.shuffleAgain": "Shuffle again",
+   "options.prefix": "Prefix",
+   "options.suffix": "Suffix",
+   "options.numberFormat": "Number format",
+   "options.startAt": "Start at",
+   "options.padding": "Padding",
+   "options.joinWith": "Join with",
+   "options.customJoinSeparator": "Custom join separator",
+   "placeholders.separator": "Separator",
+   "placeholders.text": "Text",
+   "placeholders.prefix": "Prefix",
+   "placeholders.suffix": "Suffix",
+   "placeholders.input": "One item per line",
+   "choices.splitOn.comma": "Comma (,)",
+   "choices.splitOn.semicolon": "Semicolon (;)",
+   "choices.splitOn.tab": "Tab",
+   "choices.splitOn.pipe": "Pipe (|)",
+   "choices.splitOn.whitespace": "Whitespace",
+   "choices.splitOn.custom": "Custom…",
+   "choices.trimWhere.both": "Both ends",
+   "choices.trimWhere.start": "Start",
+   "choices.trimWhere.end": "End",
+   "choices.filterMode.keep": "Keep lines containing",
+   "choices.filterMode.remove": "Remove lines containing",
+   "choices.blankMode.all": "All",
+   "choices.blankMode.repeated": "Keep one in a row",
+   "choices.duplicatesMode.remove": "Remove duplicates",
+   "choices.duplicatesMode.duplicated": "Keep only duplicated",
+   "choices.duplicatesMode.unique": "Keep only unique",
+   "choices.duplicatesMode.count": "Count occurrences",
+   "choices.orderKind.sort": "Sort",
+   "choices.orderKind.reverse": "Reverse",
+   "choices.orderKind.shuffle": "Shuffle",
+   "choices.sortBy.alphabetical": "Alphabetical",
+   "choices.sortBy.natural": "Natural (file2 before file10)",
+   "choices.sortBy.numeric": "Numeric",
+   "choices.sortBy.length": "Length",
+   "choices.sortBy.codepoint": "Code point",
+   "choices.direction.ascending": "Ascending",
+   "choices.direction.descending": "Descending",
+   "choices.numberFormat.dot": "1. item",
+   "choices.numberFormat.paren": "1) item",
+   "choices.numberFormat.colon": "1: item",
+   "choices.numberFormat.space": "1 item",
+   "choices.numberFormat.tab": "1 [Tab] item",
+   "choices.startAt.0": "Start at 0",
+   "choices.startAt.1": "Start at 1",
+   "choices.padding.none": "No padding",
+   "choices.padding.spaces": "Pad with spaces",
+   "choices.padding.zeros": "Pad with zeros",
+   "choices.joinWith.comma-space": "Comma and space",
+   "choices.joinWith.comma": "Comma",
+   "choices.joinWith.semicolon-space": "Semicolon and space",
+   "choices.joinWith.space": "Space",
+   "choices.joinWith.tab": "Tab",
+   "choices.joinWith.pipe": "Pipe",
+   "choices.joinWith.nothing": "Nothing",
+   "choices.joinWith.custom": "Custom…",
+   "panes.input": "Input",
+   "panes.result": "Result",
+   "panes.useAsInput": "Use as input",
+   "messages.updating": "Updating…",
+   "messages.summary": {
+    "one": "{count} line in, {out} out",
+    "other": "{count} lines in, {out} out"
+   },
+   "messages.added": "{count} added",
+   "messages.removed": "{count} removed",
+   "messages.noChange": "no change",
+   "errors.tooLarge": "Text is longer than 8,388,608 characters. This tool works with up to 8,388,608 characters.",
+   "errors.tooManyLines": {
+    "one": "Text has {count} line. This tool works with up to {max} lines.",
+    "other": "Text has {count} lines. This tool works with up to {max} lines."
+   },
+   "errors.tooManySplit": {
+    "one": "Split gives {count} line. This tool works with up to {max} lines.",
+    "other": "Split gives {count} lines. This tool works with up to {max} lines."
+   },
+   "errors.stopped": "Processing stopped: {message}",
+   "errors.workerStopped": "The worker stopped.",
+   "restore.locked": "This entry is encrypted: unlock the history to open it.",
+   "restore.newerSchema": "This entry was kept by a newer version of the tool.",
+   "restore.failed": "This entry could not be opened.",
+   "restore.opened": "Opened from History: {label}.",
+   "restore.anEntry": "an entry",
+   "entry.sort": "Sort: {by}",
+   "entry.sortDescending": "Sort: {by}, descending",
+   "entry.sortBy.alphabetical": "Alphabetical",
+   "entry.sortBy.natural": "Natural",
+   "entry.sortBy.numeric": "Numeric",
+   "entry.sortBy.length": "Length",
+   "entry.sortBy.codepoint": "Code point",
+   "entry.reverse": "Reverse",
+   "entry.shuffle": "Shuffle",
+   "entry.copied": "copied",
+   "entry.usedAsInput": "used as input"
+  },
+  "es": {
+   "definition.title": "Líneas",
+   "definition.summary": "Ordena, deduplica, recorta, filtra, numera y une líneas de texto.",
+   "history.kinds.process": "Procesado",
+   "history.records": "Las líneas que escribiste o pegaste, los pasos con sus opciones y el resultado.",
+   "history.never": "Un texto de más de 8 388 608 caracteres o 200 000 líneas (la herramienta lo rechaza). Las líneas se guardan sin cifrar: una contraseña maestra no las cifra.",
+   "steps.title": "Pasos",
+   "steps.hint": "Se aplican de arriba abajo.",
+   "steps.split": "Dividir líneas",
+   "steps.trim": "Recortar",
+   "steps.filter": "Filtrar",
+   "steps.blank": "Quitar líneas en blanco",
+   "steps.duplicates": "Duplicados",
+   "steps.order": "Orden",
+   "steps.affix": "Prefijo y sufijo",
+   "steps.number": "Numerar líneas",
+   "steps.join": "Unir en una línea",
+   "options.splitOn": "Dividir por",
+   "options.customSeparator": "Separador propio",
+   "options.trimWhere": "Dónde recortar",
+   "options.collapse": "Reducir espacios interiores",
+   "options.filterMode": "Modo de filtro",
+   "options.filterText": "Texto del filtro",
+   "options.matchCase": "Coincidir mayúsculas",
+   "options.whichBlank": "Qué líneas en blanco",
+   "options.duplicatesMode": "Modo de duplicados",
+   "options.ignoreCase": "Ignorar mayúsculas",
+   "options.ignoreWhitespace": "Ignorar espacios",
+   "options.order": "Orden",
+   "options.sortBy": "Ordenar por",
+   "options.direction": "Dirección",
+   "options.uppercaseFirst": "Mayúsculas primero",
+   "options.shuffleAgain": "Mezclar de nuevo",
+   "options.prefix": "Prefijo",
+   "options.suffix": "Sufijo",
+   "options.numberFormat": "Formato de numeración",
+   "options.startAt": "Empezar en",
+   "options.padding": "Relleno",
+   "options.joinWith": "Unir con",
+   "options.customJoinSeparator": "Separador de unión propio",
+   "placeholders.separator": "Separador",
+   "placeholders.text": "Texto",
+   "placeholders.prefix": "Prefijo",
+   "placeholders.suffix": "Sufijo",
+   "placeholders.input": "Un elemento por línea",
+   "choices.splitOn.comma": "Coma (,)",
+   "choices.splitOn.semicolon": "Punto y coma (;)",
+   "choices.splitOn.tab": "Tabulación",
+   "choices.splitOn.pipe": "Barra vertical (|)",
+   "choices.splitOn.whitespace": "Espacios en blanco",
+   "choices.splitOn.custom": "Propio…",
+   "choices.trimWhere.both": "Ambos extremos",
+   "choices.trimWhere.start": "Inicio",
+   "choices.trimWhere.end": "Final",
+   "choices.filterMode.keep": "Conservar líneas con",
+   "choices.filterMode.remove": "Quitar líneas con",
+   "choices.blankMode.all": "Todas",
+   "choices.blankMode.repeated": "Conservar una seguida",
+   "choices.duplicatesMode.remove": "Quitar duplicados",
+   "choices.duplicatesMode.duplicated": "Conservar solo duplicadas",
+   "choices.duplicatesMode.unique": "Conservar solo únicas",
+   "choices.duplicatesMode.count": "Contar apariciones",
+   "choices.orderKind.sort": "Ordenar",
+   "choices.orderKind.reverse": "Invertir",
+   "choices.orderKind.shuffle": "Mezclar",
+   "choices.sortBy.alphabetical": "Alfabético",
+   "choices.sortBy.natural": "Natural (file2 antes de file10)",
+   "choices.sortBy.numeric": "Numérico",
+   "choices.sortBy.length": "Longitud",
+   "choices.sortBy.codepoint": "Punto de código",
+   "choices.direction.ascending": "Ascendente",
+   "choices.direction.descending": "Descendente",
+   "choices.numberFormat.dot": "1. elemento",
+   "choices.numberFormat.paren": "1) elemento",
+   "choices.numberFormat.colon": "1: elemento",
+   "choices.numberFormat.space": "1 elemento",
+   "choices.numberFormat.tab": "1 [Tab] elemento",
+   "choices.startAt.0": "Empezar en 0",
+   "choices.startAt.1": "Empezar en 1",
+   "choices.padding.none": "Sin relleno",
+   "choices.padding.spaces": "Rellenar con espacios",
+   "choices.padding.zeros": "Rellenar con ceros",
+   "choices.joinWith.comma-space": "Coma y espacio",
+   "choices.joinWith.comma": "Coma",
+   "choices.joinWith.semicolon-space": "Punto y coma y espacio",
+   "choices.joinWith.space": "Espacio",
+   "choices.joinWith.tab": "Tabulación",
+   "choices.joinWith.pipe": "Barra vertical",
+   "choices.joinWith.nothing": "Nada",
+   "choices.joinWith.custom": "Propio…",
+   "panes.input": "Entrada",
+   "panes.result": "Resultado",
+   "panes.useAsInput": "Usar como entrada",
+   "messages.updating": "Actualizando…",
+   "messages.summary": {
+    "one": "{count} línea de entrada, {out} de salida",
+    "many": "{count} de líneas de entrada, {out} de salida",
+    "other": "{count} líneas de entrada, {out} de salida"
+   },
+   "messages.added": "añadidas: {count}",
+   "messages.removed": "eliminadas: {count}",
+   "messages.noChange": "sin cambios",
+   "errors.tooLarge": "El texto es más largo que 8 388 608 caracteres. Esta herramienta admite hasta 8 388 608 caracteres.",
+   "errors.tooManyLines": {
+    "one": "El texto tiene {count} línea. Esta herramienta admite hasta {max} líneas.",
+    "many": "El texto tiene {count} de líneas. Esta herramienta admite hasta {max} líneas.",
+    "other": "El texto tiene {count} líneas. Esta herramienta admite hasta {max} líneas."
+   },
+   "errors.tooManySplit": {
+    "one": "Al dividir salen {count} línea. Esta herramienta admite hasta {max} líneas.",
+    "many": "Al dividir salen {count} de líneas. Esta herramienta admite hasta {max} líneas.",
+    "other": "Al dividir salen {count} líneas. Esta herramienta admite hasta {max} líneas."
+   },
+   "errors.stopped": "El procesamiento se detuvo: {message}",
+   "errors.workerStopped": "El worker se detuvo.",
+   "restore.locked": "Esta entrada está cifrada: desbloquea el historial para abrirla.",
+   "restore.newerSchema": "Esta entrada la guardó una versión más reciente de la herramienta.",
+   "restore.failed": "No se pudo abrir esta entrada.",
+   "restore.opened": "Abierta desde el historial: {label}.",
+   "restore.anEntry": "una entrada",
+   "entry.sort": "Ordenar: {by}",
+   "entry.sortDescending": "Ordenar: {by}, descendente",
+   "entry.sortBy.alphabetical": "alfabético",
+   "entry.sortBy.natural": "natural",
+   "entry.sortBy.numeric": "numérico",
+   "entry.sortBy.length": "longitud",
+   "entry.sortBy.codepoint": "punto de código",
+   "entry.reverse": "Invertir",
+   "entry.shuffle": "Mezclar",
+   "entry.copied": "copiado",
+   "entry.usedAsInput": "usado como entrada"
+  },
+  "fr": {
+   "definition.title": "Lignes",
+   "definition.summary": "Trie, dédoublonne, rogne, filtre, numérote et joint des lignes de texte.",
+   "history.kinds.process": "Traité",
+   "history.records": "Les lignes que vous avez saisies ou collées, les étapes avec leurs options et le résultat.",
+   "history.never": "Un texte de plus de 8 388 608 caractères ou de 200 000 lignes (l’outil le refuse). Les lignes sont conservées en clair : un mot de passe principal ne les chiffre pas.",
+   "steps.title": "Étapes",
+   "steps.hint": "Appliquées de haut en bas.",
+   "steps.split": "Diviser les lignes",
+   "steps.trim": "Rogner",
+   "steps.filter": "Filtrer",
+   "steps.blank": "Supprimer les lignes vides",
+   "steps.duplicates": "Doublons",
+   "steps.order": "Ordre",
+   "steps.affix": "Préfixe et suffixe",
+   "steps.number": "Numéroter les lignes",
+   "steps.join": "Joindre en une ligne",
+   "options.splitOn": "Diviser sur",
+   "options.customSeparator": "Séparateur personnalisé",
+   "options.trimWhere": "Où rogner",
+   "options.collapse": "Réduire les espaces internes",
+   "options.filterMode": "Mode du filtre",
+   "options.filterText": "Texte du filtre",
+   "options.matchCase": "Respecter la casse",
+   "options.whichBlank": "Quelles lignes vides",
+   "options.duplicatesMode": "Mode des doublons",
+   "options.ignoreCase": "Ignorer la casse",
+   "options.ignoreWhitespace": "Ignorer les espaces",
+   "options.order": "Ordre",
+   "options.sortBy": "Trier par",
+   "options.direction": "Sens",
+   "options.uppercaseFirst": "Majuscules d’abord",
+   "options.shuffleAgain": "Mélanger à nouveau",
+   "options.prefix": "Préfixe",
+   "options.suffix": "Suffixe",
+   "options.numberFormat": "Format de numérotation",
+   "options.startAt": "Commencer à",
+   "options.padding": "Remplissage",
+   "options.joinWith": "Joindre avec",
+   "options.customJoinSeparator": "Séparateur de jonction personnalisé",
+   "placeholders.separator": "Séparateur",
+   "placeholders.text": "Texte",
+   "placeholders.prefix": "Préfixe",
+   "placeholders.suffix": "Suffixe",
+   "placeholders.input": "Un élément par ligne",
+   "choices.splitOn.comma": "Virgule (,)",
+   "choices.splitOn.semicolon": "Point-virgule (;)",
+   "choices.splitOn.tab": "Tabulation",
+   "choices.splitOn.pipe": "Barre verticale (|)",
+   "choices.splitOn.whitespace": "Espaces",
+   "choices.splitOn.custom": "Personnalisé…",
+   "choices.trimWhere.both": "Aux deux extrémités",
+   "choices.trimWhere.start": "Au début",
+   "choices.trimWhere.end": "À la fin",
+   "choices.filterMode.keep": "Garder les lignes avec",
+   "choices.filterMode.remove": "Retirer les lignes avec",
+   "choices.blankMode.all": "Toutes",
+   "choices.blankMode.repeated": "En garder une à la suite",
+   "choices.duplicatesMode.remove": "Supprimer les doublons",
+   "choices.duplicatesMode.duplicated": "Garder seulement les doublons",
+   "choices.duplicatesMode.unique": "Garder seulement les uniques",
+   "choices.duplicatesMode.count": "Compter les occurrences",
+   "choices.orderKind.sort": "Trier",
+   "choices.orderKind.reverse": "Inverser",
+   "choices.orderKind.shuffle": "Mélanger",
+   "choices.sortBy.alphabetical": "Alphabétique",
+   "choices.sortBy.natural": "Naturel (file2 avant file10)",
+   "choices.sortBy.numeric": "Numérique",
+   "choices.sortBy.length": "Longueur",
+   "choices.sortBy.codepoint": "Point de code",
+   "choices.direction.ascending": "Croissant",
+   "choices.direction.descending": "Décroissant",
+   "choices.numberFormat.dot": "1. élément",
+   "choices.numberFormat.paren": "1) élément",
+   "choices.numberFormat.colon": "1: élément",
+   "choices.numberFormat.space": "1 élément",
+   "choices.numberFormat.tab": "1 [Tab] élément",
+   "choices.startAt.0": "Commencer à 0",
+   "choices.startAt.1": "Commencer à 1",
+   "choices.padding.none": "Sans remplissage",
+   "choices.padding.spaces": "Remplir avec des espaces",
+   "choices.padding.zeros": "Remplir avec des zéros",
+   "choices.joinWith.comma-space": "Virgule et espace",
+   "choices.joinWith.comma": "Virgule",
+   "choices.joinWith.semicolon-space": "Point-virgule et espace",
+   "choices.joinWith.space": "Espace",
+   "choices.joinWith.tab": "Tabulation",
+   "choices.joinWith.pipe": "Barre verticale",
+   "choices.joinWith.nothing": "Rien",
+   "choices.joinWith.custom": "Personnalisé…",
+   "panes.input": "Entrée",
+   "panes.result": "Résultat",
+   "panes.useAsInput": "Utiliser comme entrée",
+   "messages.updating": "Mise à jour…",
+   "messages.summary": {
+    "one": "{count} ligne en entrée, {out} en sortie",
+    "many": "{count} de lignes en entrée, {out} en sortie",
+    "other": "{count} lignes en entrée, {out} en sortie"
+   },
+   "messages.added": "ajoutées : {count}",
+   "messages.removed": "supprimées : {count}",
+   "messages.noChange": "aucun changement",
+   "errors.tooLarge": "Le texte dépasse 8 388 608 caractères. Cet outil accepte jusqu’à 8 388 608 caractères.",
+   "errors.tooManyLines": {
+    "one": "Le texte compte {count} ligne. Cet outil accepte jusqu’à {max} lignes.",
+    "many": "Le texte compte {count} de lignes. Cet outil accepte jusqu’à {max} lignes.",
+    "other": "Le texte compte {count} lignes. Cet outil accepte jusqu’à {max} lignes."
+   },
+   "errors.tooManySplit": {
+    "one": "La division donne {count} ligne. Cet outil accepte jusqu’à {max} lignes.",
+    "many": "La division donne {count} de lignes. Cet outil accepte jusqu’à {max} lignes.",
+    "other": "La division donne {count} lignes. Cet outil accepte jusqu’à {max} lignes."
+   },
+   "errors.stopped": "Le traitement s’est arrêté : {message}",
+   "errors.workerStopped": "Le worker s’est arrêté.",
+   "restore.locked": "Cette entrée est chiffrée : déverrouillez l’historique pour l’ouvrir.",
+   "restore.newerSchema": "Cette entrée a été conservée par une version plus récente de l’outil.",
+   "restore.failed": "Cette entrée n’a pas pu être ouverte.",
+   "restore.opened": "Ouvert depuis l’historique : {label}.",
+   "restore.anEntry": "une entrée",
+   "entry.sort": "Tri : {by}",
+   "entry.sortDescending": "Tri : {by}, décroissant",
+   "entry.sortBy.alphabetical": "alphabétique",
+   "entry.sortBy.natural": "naturel",
+   "entry.sortBy.numeric": "numérique",
+   "entry.sortBy.length": "longueur",
+   "entry.sortBy.codepoint": "point de code",
+   "entry.reverse": "Inversion",
+   "entry.shuffle": "Mélange",
+   "entry.copied": "copié",
+   "entry.usedAsInput": "utilisé comme entrée"
+  },
+  "pt_BR": {
+   "definition.title": "Linhas",
+   "definition.summary": "Ordena, remove duplicatas, apara, filtra, numera e une linhas de texto.",
+   "history.kinds.process": "Processado",
+   "history.records": "As linhas que você digitou ou colou, os passos com suas opções e o resultado.",
+   "history.never": "Um texto acima de 8.388.608 caracteres ou 200.000 linhas (a ferramenta o recusa). As linhas são guardadas sem criptografia: a senha mestra não as criptografa.",
+   "steps.title": "Passos",
+   "steps.hint": "Aplicados de cima para baixo.",
+   "steps.split": "Dividir linhas",
+   "steps.trim": "Aparar",
+   "steps.filter": "Filtrar",
+   "steps.blank": "Remover linhas em branco",
+   "steps.duplicates": "Duplicatas",
+   "steps.order": "Ordem",
+   "steps.affix": "Prefixo e sufixo",
+   "steps.number": "Numerar linhas",
+   "steps.join": "Unir em uma linha",
+   "options.splitOn": "Dividir por",
+   "options.customSeparator": "Separador próprio",
+   "options.trimWhere": "Onde aparar",
+   "options.collapse": "Reduzir espaços internos",
+   "options.filterMode": "Modo do filtro",
+   "options.filterText": "Texto do filtro",
+   "options.matchCase": "Diferenciar maiúsculas",
+   "options.whichBlank": "Quais linhas em branco",
+   "options.duplicatesMode": "Modo de duplicatas",
+   "options.ignoreCase": "Ignorar maiúsculas e minúsculas",
+   "options.ignoreWhitespace": "Ignorar espaços",
+   "options.order": "Ordem",
+   "options.sortBy": "Ordenar por",
+   "options.direction": "Direção",
+   "options.uppercaseFirst": "Maiúsculas primeiro",
+   "options.shuffleAgain": "Embaralhar de novo",
+   "options.prefix": "Prefixo",
+   "options.suffix": "Sufixo",
+   "options.numberFormat": "Formato de numeração",
+   "options.startAt": "Começar em",
+   "options.padding": "Preenchimento",
+   "options.joinWith": "Unir com",
+   "options.customJoinSeparator": "Separador de união próprio",
+   "placeholders.separator": "Separador",
+   "placeholders.text": "Texto",
+   "placeholders.prefix": "Prefixo",
+   "placeholders.suffix": "Sufixo",
+   "placeholders.input": "Um item por linha",
+   "choices.splitOn.comma": "Vírgula (,)",
+   "choices.splitOn.semicolon": "Ponto e vírgula (;)",
+   "choices.splitOn.tab": "Tabulação",
+   "choices.splitOn.pipe": "Barra vertical (|)",
+   "choices.splitOn.whitespace": "Espaços em branco",
+   "choices.splitOn.custom": "Próprio…",
+   "choices.trimWhere.both": "Ambas as pontas",
+   "choices.trimWhere.start": "Início",
+   "choices.trimWhere.end": "Fim",
+   "choices.filterMode.keep": "Manter linhas com",
+   "choices.filterMode.remove": "Remover linhas com",
+   "choices.blankMode.all": "Todas",
+   "choices.blankMode.repeated": "Manter uma em sequência",
+   "choices.duplicatesMode.remove": "Remover duplicatas",
+   "choices.duplicatesMode.duplicated": "Manter só as duplicadas",
+   "choices.duplicatesMode.unique": "Manter só as únicas",
+   "choices.duplicatesMode.count": "Contar ocorrências",
+   "choices.orderKind.sort": "Ordenar",
+   "choices.orderKind.reverse": "Inverter",
+   "choices.orderKind.shuffle": "Embaralhar",
+   "choices.sortBy.alphabetical": "Alfabética",
+   "choices.sortBy.natural": "Natural (file2 antes de file10)",
+   "choices.sortBy.numeric": "Numérica",
+   "choices.sortBy.length": "Comprimento",
+   "choices.sortBy.codepoint": "Ponto de código",
+   "choices.direction.ascending": "Crescente",
+   "choices.direction.descending": "Decrescente",
+   "choices.numberFormat.dot": "1. item",
+   "choices.numberFormat.paren": "1) item",
+   "choices.numberFormat.colon": "1: item",
+   "choices.numberFormat.space": "1 item",
+   "choices.numberFormat.tab": "1 [Tab] item",
+   "choices.startAt.0": "Começar em 0",
+   "choices.startAt.1": "Começar em 1",
+   "choices.padding.none": "Sem preenchimento",
+   "choices.padding.spaces": "Preencher com espaços",
+   "choices.padding.zeros": "Preencher com zeros",
+   "choices.joinWith.comma-space": "Vírgula e espaço",
+   "choices.joinWith.comma": "Vírgula",
+   "choices.joinWith.semicolon-space": "Ponto e vírgula e espaço",
+   "choices.joinWith.space": "Espaço",
+   "choices.joinWith.tab": "Tabulação",
+   "choices.joinWith.pipe": "Barra vertical",
+   "choices.joinWith.nothing": "Nada",
+   "choices.joinWith.custom": "Próprio…",
+   "panes.input": "Entrada",
+   "panes.result": "Resultado",
+   "panes.useAsInput": "Usar como entrada",
+   "messages.updating": "Atualizando…",
+   "messages.summary": {
+    "one": "{count} linha de entrada, {out} de saída",
+    "many": "{count} de linhas de entrada, {out} de saída",
+    "other": "{count} linhas de entrada, {out} de saída"
+   },
+   "messages.added": "adicionadas: {count}",
+   "messages.removed": "removidas: {count}",
+   "messages.noChange": "sem alterações",
+   "errors.tooLarge": "O texto é mais longo que 8.388.608 caracteres. Esta ferramenta aceita até 8.388.608 caracteres.",
+   "errors.tooManyLines": {
+    "one": "O texto tem {count} linha. Esta ferramenta aceita até {max} linhas.",
+    "many": "O texto tem {count} de linhas. Esta ferramenta aceita até {max} linhas.",
+    "other": "O texto tem {count} linhas. Esta ferramenta aceita até {max} linhas."
+   },
+   "errors.tooManySplit": {
+    "one": "A divisão resulta em {count} linha. Esta ferramenta aceita até {max} linhas.",
+    "many": "A divisão resulta em {count} de linhas. Esta ferramenta aceita até {max} linhas.",
+    "other": "A divisão resulta em {count} linhas. Esta ferramenta aceita até {max} linhas."
+   },
+   "errors.stopped": "O processamento parou: {message}",
+   "errors.workerStopped": "O worker parou.",
+   "restore.locked": "Esta entrada está criptografada: desbloqueie o histórico para abri-la.",
+   "restore.newerSchema": "Esta entrada foi guardada por uma versão mais nova da ferramenta.",
+   "restore.failed": "Não foi possível abrir esta entrada.",
+   "restore.opened": "Aberta do histórico: {label}.",
+   "restore.anEntry": "uma entrada",
+   "entry.sort": "Ordenar: {by}",
+   "entry.sortDescending": "Ordenar: {by}, decrescente",
+   "entry.sortBy.alphabetical": "alfabética",
+   "entry.sortBy.natural": "natural",
+   "entry.sortBy.numeric": "numérica",
+   "entry.sortBy.length": "comprimento",
+   "entry.sortBy.codepoint": "ponto de código",
+   "entry.reverse": "Inverter",
+   "entry.shuffle": "Embaralhar",
+   "entry.copied": "copiado",
+   "entry.usedAsInput": "usado como entrada"
+  },
+  "ru": {
+   "definition.title": "Строки",
+   "definition.summary": "Сортирует, убирает дубликаты, обрезает, фильтрует, нумерует и объединяет строки текста.",
+   "history.kinds.process": "Обработано",
+   "history.records": "Строки, которые вы ввели или вставили, шаги с их параметрами и результат.",
+   "history.never": "Текст длиннее 8 388 608 знаков или 200 000 строк (инструмент его не принимает). Строки хранятся открыто — мастер-пароль их не шифрует.",
+   "steps.title": "Шаги",
+   "steps.hint": "Применяются сверху вниз.",
+   "steps.split": "Разделить строки",
+   "steps.trim": "Обрезать",
+   "steps.filter": "Фильтр",
+   "steps.blank": "Убрать пустые строки",
+   "steps.duplicates": "Дубликаты",
+   "steps.order": "Порядок",
+   "steps.affix": "Префикс и суффикс",
+   "steps.number": "Нумерация строк",
+   "steps.join": "Объединить в одну строку",
+   "options.splitOn": "Разделять по",
+   "options.customSeparator": "Свой разделитель",
+   "options.trimWhere": "Где обрезать",
+   "options.collapse": "Сжать пробелы внутри",
+   "options.filterMode": "Режим фильтра",
+   "options.filterText": "Текст фильтра",
+   "options.matchCase": "Учитывать регистр",
+   "options.whichBlank": "Какие пустые строки",
+   "options.duplicatesMode": "Режим дубликатов",
+   "options.ignoreCase": "Без учёта регистра",
+   "options.ignoreWhitespace": "Игнорировать пробелы",
+   "options.order": "Порядок",
+   "options.sortBy": "Сортировать по",
+   "options.direction": "Направление",
+   "options.uppercaseFirst": "Сначала заглавные",
+   "options.shuffleAgain": "Перемешать снова",
+   "options.prefix": "Префикс",
+   "options.suffix": "Суффикс",
+   "options.numberFormat": "Формат нумерации",
+   "options.startAt": "Начать с",
+   "options.padding": "Дополнение",
+   "options.joinWith": "Соединять через",
+   "options.customJoinSeparator": "Свой разделитель для объединения",
+   "placeholders.separator": "Разделитель",
+   "placeholders.text": "Текст",
+   "placeholders.prefix": "Префикс",
+   "placeholders.suffix": "Суффикс",
+   "placeholders.input": "Один элемент на строку",
+   "choices.splitOn.comma": "Запятая (,)",
+   "choices.splitOn.semicolon": "Точка с запятой (;)",
+   "choices.splitOn.tab": "Табуляция",
+   "choices.splitOn.pipe": "Вертикальная черта (|)",
+   "choices.splitOn.whitespace": "Пробельные символы",
+   "choices.splitOn.custom": "Своё…",
+   "choices.trimWhere.both": "С обоих концов",
+   "choices.trimWhere.start": "В начале",
+   "choices.trimWhere.end": "В конце",
+   "choices.filterMode.keep": "Оставить строки с",
+   "choices.filterMode.remove": "Убрать строки с",
+   "choices.blankMode.all": "Все",
+   "choices.blankMode.repeated": "Оставить одну подряд",
+   "choices.duplicatesMode.remove": "Удалить дубликаты",
+   "choices.duplicatesMode.duplicated": "Оставить только повторяющиеся",
+   "choices.duplicatesMode.unique": "Оставить только уникальные",
+   "choices.duplicatesMode.count": "Посчитать вхождения",
+   "choices.orderKind.sort": "Сортировать",
+   "choices.orderKind.reverse": "Развернуть",
+   "choices.orderKind.shuffle": "Перемешать",
+   "choices.sortBy.alphabetical": "По алфавиту",
+   "choices.sortBy.natural": "Естественная (file2 перед file10)",
+   "choices.sortBy.numeric": "По числам",
+   "choices.sortBy.length": "По длине",
+   "choices.sortBy.codepoint": "По кодовой точке",
+   "choices.direction.ascending": "По возрастанию",
+   "choices.direction.descending": "По убыванию",
+   "choices.numberFormat.dot": "1. элемент",
+   "choices.numberFormat.paren": "1) элемент",
+   "choices.numberFormat.colon": "1: элемент",
+   "choices.numberFormat.space": "1 элемент",
+   "choices.numberFormat.tab": "1 [Tab] элемент",
+   "choices.startAt.0": "Начать с 0",
+   "choices.startAt.1": "Начать с 1",
+   "choices.padding.none": "Без дополнения",
+   "choices.padding.spaces": "Дополнять пробелами",
+   "choices.padding.zeros": "Дополнять нулями",
+   "choices.joinWith.comma-space": "Запятая и пробел",
+   "choices.joinWith.comma": "Запятая",
+   "choices.joinWith.semicolon-space": "Точка с запятой и пробел",
+   "choices.joinWith.space": "Пробел",
+   "choices.joinWith.tab": "Табуляция",
+   "choices.joinWith.pipe": "Вертикальная черта",
+   "choices.joinWith.nothing": "Ничего",
+   "choices.joinWith.custom": "Своё…",
+   "panes.input": "Ввод",
+   "panes.result": "Результат",
+   "panes.useAsInput": "Использовать как ввод",
+   "messages.updating": "Обновление…",
+   "messages.summary": {
+    "one": "{count} строка на входе, {out} на выходе",
+    "few": "{count} строки на входе, {out} на выходе",
+    "many": "{count} строк на входе, {out} на выходе",
+    "other": "{count} строки на входе, {out} на выходе"
+   },
+   "messages.added": "добавлено: {count}",
+   "messages.removed": "удалено: {count}",
+   "messages.noChange": "без изменений",
+   "errors.tooLarge": "Текст длиннее 8 388 608 знаков. Этот инструмент работает с текстом до 8 388 608 знаков.",
+   "errors.tooManyLines": {
+    "one": "В тексте {count} строка. Этот инструмент работает максимум с {max} строк.",
+    "few": "В тексте {count} строки. Этот инструмент работает максимум с {max} строк.",
+    "many": "В тексте {count} строк. Этот инструмент работает максимум с {max} строк.",
+    "other": "В тексте {count} строки. Этот инструмент работает максимум с {max} строк."
+   },
+   "errors.tooManySplit": {
+    "one": "После разделения получается {count} строка. Этот инструмент работает максимум с {max} строк.",
+    "few": "После разделения получается {count} строки. Этот инструмент работает максимум с {max} строк.",
+    "many": "После разделения получается {count} строк. Этот инструмент работает максимум с {max} строк.",
+    "other": "После разделения получается {count} строки. Этот инструмент работает максимум с {max} строк."
+   },
+   "errors.stopped": "Обработка остановилась: {message}",
+   "errors.workerStopped": "Рабочий поток остановился.",
+   "restore.locked": "Эта запись зашифрована: разблокируйте историю, чтобы её открыть.",
+   "restore.newerSchema": "Эту запись сохранила более новая версия инструмента.",
+   "restore.failed": "Эту запись не удалось открыть.",
+   "restore.opened": "Открыто из истории: {label}.",
+   "restore.anEntry": "запись",
+   "entry.sort": "Сортировка: {by}",
+   "entry.sortDescending": "Сортировка: {by}, по убыванию",
+   "entry.sortBy.alphabetical": "по алфавиту",
+   "entry.sortBy.natural": "естественная",
+   "entry.sortBy.numeric": "по числам",
+   "entry.sortBy.length": "по длине",
+   "entry.sortBy.codepoint": "по кодовой точке",
+   "entry.reverse": "Разворот",
+   "entry.shuffle": "Перемешивание",
+   "entry.copied": "скопировано",
+   "entry.usedAsInput": "использовано как ввод"
+  }
+ },
+ "kit": {
+  "de": {
+   "copy.copy": "Kopieren",
+   "copy.copied": "Kopiert",
+   "copy.notCopied": "Nicht kopiert",
+   "copy.copyName": "{name} kopieren",
+   "toolPage.resetSettings": "Einstellungen zurücksetzen",
+   "toolPage.settingsReset": "Einstellungen auf die Standardwerte zurückgesetzt.",
+   "shown.characters": {
+    "one": "Angezeigt werden die ersten {shown} von {count} Zeichen.",
+    "other": "Angezeigt werden die ersten {shown} von {count} Zeichen."
+   },
+   "shown.lines": {
+    "one": "Angezeigt werden die ersten {shown} von {count} Zeile.",
+    "other": "Angezeigt werden die ersten {shown} von {count} Zeilen."
+   },
+   "shown.copyTakesAll": "„Kopieren“ kopiert alles.",
+   "shown.copyAndSaveTakeAll": "„Kopieren“ und „Speichern“ nehmen alles."
+  },
+  "en": {
+   "copy.copy": "Copy",
+   "copy.copied": "Copied",
+   "copy.notCopied": "Not copied",
+   "copy.copyName": "Copy {name}",
+   "toolPage.resetSettings": "Reset settings",
+   "toolPage.settingsReset": "Settings reset to defaults.",
+   "shown.characters": {
+    "one": "Showing the first {shown} of {count} character.",
+    "other": "Showing the first {shown} of {count} characters."
+   },
+   "shown.lines": {
+    "one": "Showing the first {shown} of {count} line.",
+    "other": "Showing the first {shown} of {count} lines."
+   },
+   "shown.copyTakesAll": "Copy copies all.",
+   "shown.copyAndSaveTakeAll": "Copy and Save take all."
+  },
+  "es": {
+   "copy.copy": "Copiar",
+   "copy.copied": "Copiado",
+   "copy.notCopied": "No copiado",
+   "copy.copyName": "Copiar {name}",
+   "toolPage.resetSettings": "Restablecer la configuración",
+   "toolPage.settingsReset": "Configuración restablecida a los valores predeterminados.",
+   "shown.characters": {
+    "one": "Se muestran los primeros {shown} de {count} carácter.",
+    "many": "Se muestran los primeros {shown} de {count} de caracteres.",
+    "other": "Se muestran los primeros {shown} de {count} caracteres."
+   },
+   "shown.lines": {
+    "one": "Se muestran las primeras {shown} de {count} línea.",
+    "many": "Se muestran las primeras {shown} de {count} de líneas.",
+    "other": "Se muestran las primeras {shown} de {count} líneas."
+   },
+   "shown.copyTakesAll": "Copiar copia todo.",
+   "shown.copyAndSaveTakeAll": "Copiar y Guardar toman todo."
+  },
+  "fr": {
+   "copy.copy": "Copier",
+   "copy.copied": "Copié",
+   "copy.notCopied": "Non copié",
+   "copy.copyName": "Copier {name}",
+   "toolPage.resetSettings": "Réinitialiser les paramètres",
+   "toolPage.settingsReset": "Paramètres réinitialisés aux valeurs par défaut.",
+   "shown.characters": {
+    "one": "Affichage des {shown} premiers sur {count} caractère.",
+    "many": "Affichage des {shown} premiers sur {count} de caractères.",
+    "other": "Affichage des {shown} premiers sur {count} caractères."
+   },
+   "shown.lines": {
+    "one": "Affichage des {shown} premières sur {count} ligne.",
+    "many": "Affichage des {shown} premières sur {count} de lignes.",
+    "other": "Affichage des {shown} premières sur {count} lignes."
+   },
+   "shown.copyTakesAll": "Copier copie tout.",
+   "shown.copyAndSaveTakeAll": "Copier et Enregistrer prennent tout."
+  },
+  "pt_BR": {
+   "copy.copy": "Copiar",
+   "copy.copied": "Copiado",
+   "copy.notCopied": "Não copiado",
+   "copy.copyName": "Copiar {name}",
+   "toolPage.resetSettings": "Redefinir configurações",
+   "toolPage.settingsReset": "Configurações redefinidas para o padrão.",
+   "shown.characters": {
+    "one": "Mostrando os primeiros {shown} de {count} caractere.",
+    "many": "Mostrando os primeiros {shown} de {count} de caracteres.",
+    "other": "Mostrando os primeiros {shown} de {count} caracteres."
+   },
+   "shown.lines": {
+    "one": "Mostrando as primeiras {shown} de {count} linha.",
+    "many": "Mostrando as primeiras {shown} de {count} de linhas.",
+    "other": "Mostrando as primeiras {shown} de {count} linhas."
+   },
+   "shown.copyTakesAll": "Copiar copia tudo.",
+   "shown.copyAndSaveTakeAll": "Copiar e Salvar levam tudo."
+  },
+  "ru": {
+   "copy.copy": "Копировать",
+   "copy.copied": "Скопировано",
+   "copy.notCopied": "Не скопировано",
+   "copy.copyName": "Копировать: {name}",
+   "toolPage.resetSettings": "Сбросить настройки",
+   "toolPage.settingsReset": "Настройки сброшены к значениям по умолчанию.",
+   "shown.characters": {
+    "one": "Показаны первые {shown} из {count} символа.",
+    "few": "Показаны первые {shown} из {count} символов.",
+    "many": "Показаны первые {shown} из {count} символов.",
+    "other": "Показаны первые {shown} из {count} символа."
+   },
+   "shown.lines": {
+    "one": "Показаны первые {shown} из {count} строки.",
+    "few": "Показаны первые {shown} из {count} строк.",
+    "many": "Показаны первые {shown} из {count} строк.",
+    "other": "Показаны первые {shown} из {count} строки."
+   },
+   "shown.copyTakesAll": "«Копировать» копирует всё.",
+   "shown.copyAndSaveTakeAll": "«Копировать» и «Сохранить» берут всё."
+  }
+ },
+ "docs": {
+  "tour": {
+   "version": 1,
+   "tool": "lines",
+   "env": {
+    "clock": "2026-01-15T10:00:00Z"
+   },
+   "tours": [
+    {
+     "id": "main",
+     "film": true,
+     "steps": [
+      {
+       "id": "open",
+       "do": "hold",
+       "silent": true,
+       "hold": 1000
+      },
+      {
+       "id": "paste",
+       "do": "paste",
+       "at": "ui:panes.input",
+       "text": "carol@example.com\n alice@example.com\nbob@example.com\nalice@example.com \nbob@example.com\n",
+       "expect": [
+        {
+         "at": "doc:panes",
+         "says": "ui:messages.summary",
+         "with": {
+          "count": 5,
+          "out": 5
+         }
+        }
+       ],
+       "hold": 3800
+      },
+      {
+       "id": "trim",
+       "do": "click",
+       "at": {
+        "at": "ui:steps.trim",
+        "role": "checkbox"
+       },
+       "expect": [
+        {
+         "at": {
+          "at": "ui:steps.trim",
+          "role": "checkbox"
+         },
+         "state": "checked"
+        },
+        {
+         "at": "ui:panes.result",
+         "value": "carol@example.com\nalice@example.com\nbob@example.com\nalice@example.com\nbob@example.com\n"
+        }
+       ],
+       "focus": "ui:panes.result",
+       "hold": 4200
+      },
+      {
+       "id": "duplicates",
+       "do": "click",
+       "at": {
+        "at": "ui:steps.duplicates",
+        "role": "checkbox"
+       },
+       "expect": [
+        {
+         "at": "doc:page",
+         "says": "ui:messages.removed",
+         "with": {
+          "count": 2
+         }
+        },
+        {
+         "at": "ui:panes.result",
+         "value": "carol@example.com\nalice@example.com\nbob@example.com\n"
+        }
+       ],
+       "shot": "deduplicated",
+       "hold": 5000
+      },
+      {
+       "id": "order",
+       "do": "click",
+       "at": {
+        "at": "ui:steps.order",
+        "role": "checkbox"
+       },
+       "expect": [
+        {
+         "at": "ui:panes.result",
+         "value": "alice@example.com\nbob@example.com\ncarol@example.com\n"
+        },
+        {
+         "at": "doc:panes",
+         "says": "ui:messages.summary",
+         "with": {
+          "count": 5,
+          "out": 3
+         }
+        }
+       ],
+       "focus": "ui:panes.result",
+       "shot": "sorted",
+       "hold": 4800
+      }
+     ]
+    },
+    {
+     "id": "natural",
+     "steps": [
+      {
+       "id": "paste",
+       "do": "paste",
+       "at": "ui:panes.input",
+       "text": "file10.txt\nfile2.txt\nfile1.txt\n",
+       "hold": 2600
+      },
+      {
+       "id": "order",
+       "do": "click",
+       "at": {
+        "at": "ui:steps.order",
+        "role": "checkbox"
+       },
+       "expect": [
+        {
+         "at": "ui:panes.result",
+         "value": "file1.txt\nfile10.txt\nfile2.txt\n"
+        }
+       ],
+       "hold": 6400
+      },
+      {
+       "id": "natural",
+       "do": "choose",
+       "at": "ui:options.sortBy",
+       "option": "ui:choices.sortBy.natural",
+       "expect": [
+        {
+         "at": "ui:panes.result",
+         "value": "file1.txt\nfile2.txt\nfile10.txt\n"
+        }
+       ],
+       "shot": "natural",
+       "hold": 6200
+      }
+     ]
+    },
+    {
+     "id": "sql",
+     "steps": [
+      {
+       "id": "paste",
+       "do": "paste",
+       "at": "ui:panes.input",
+       "text": "8\n17\n42\n",
+       "hold": 3000
+      },
+      {
+       "id": "affix",
+       "do": "click",
+       "at": {
+        "at": "ui:steps.affix",
+        "role": "checkbox"
+       },
+       "expect": [
+        {
+         "at": "ui:options.prefix",
+         "state": "enabled"
+        }
+       ],
+       "hold": 3200
+      },
+      {
+       "id": "prefix",
+       "do": "paste",
+       "at": "ui:options.prefix",
+       "text": "'",
+       "expect": [
+        {
+         "at": "ui:panes.result",
+         "value": "'8\n'17\n'42\n"
+        }
+       ],
+       "hold": 3000
+      },
+      {
+       "id": "suffix",
+       "do": "paste",
+       "at": "ui:options.suffix",
+       "text": "'",
+       "expect": [
+        {
+         "at": "ui:panes.result",
+         "value": "'8'\n'17'\n'42'\n"
+        }
+       ],
+       "hold": 2600
+      },
+      {
+       "id": "join",
+       "do": "click",
+       "at": {
+        "at": "ui:steps.join",
+        "role": "checkbox"
+       },
+       "expect": [
+        {
+         "at": "ui:panes.result",
+         "value": "'8', '17', '42'"
+        },
+        {
+         "at": "doc:panes",
+         "says": "ui:messages.summary",
+         "with": {
+          "count": 3,
+          "out": 1
+         }
+        }
+       ],
+       "shot": "joined",
+       "hold": 5200
+      }
+     ]
+    }
+   ]
+  },
+  "pages": {
+   "en": {
+    "front": {
+     "slug": "lines",
+     "params": {
+      "demo": {
+       "tour": "main",
+       "poster": "sorted"
+      },
+      "settings": {
+       "splitEnabled": {
+        "label": "ui:steps.split"
+       },
+       "splitOn": {
+        "label": "ui:options.splitOn",
+        "values": {
+         "comma": "ui:choices.splitOn.comma",
+         "semicolon": "ui:choices.splitOn.semicolon",
+         "tab": "ui:choices.splitOn.tab",
+         "pipe": "ui:choices.splitOn.pipe",
+         "whitespace": "ui:choices.splitOn.whitespace",
+         "custom": "ui:choices.splitOn.custom"
+        }
+       },
+       "splitCustom": {
+        "label": "ui:options.customSeparator"
+       },
+       "trimEnabled": {
+        "label": "ui:steps.trim"
+       },
+       "trimEnds": {
+        "label": "ui:options.trimWhere",
+        "values": {
+         "both": "ui:choices.trimWhere.both",
+         "start": "ui:choices.trimWhere.start",
+         "end": "ui:choices.trimWhere.end"
+        }
+       },
+       "trimCollapse": {
+        "label": "ui:options.collapse"
+       },
+       "filterEnabled": {
+        "label": "ui:steps.filter"
+       },
+       "filterMode": {
+        "label": "ui:options.filterMode",
+        "values": {
+         "keep": "ui:choices.filterMode.keep",
+         "remove": "ui:choices.filterMode.remove"
+        }
+       },
+       "filterMatchCase": {
+        "label": "ui:options.matchCase"
+       },
+       "blankEnabled": {
+        "label": "ui:steps.blank"
+       },
+       "blankMode": {
+        "label": "ui:options.whichBlank",
+        "values": {
+         "all": "ui:choices.blankMode.all",
+         "repeated": "ui:choices.blankMode.repeated"
+        }
+       },
+       "duplicatesEnabled": {
+        "label": "ui:steps.duplicates",
+        "shot": "deduplicated"
+       },
+       "duplicatesMode": {
+        "label": "ui:options.duplicatesMode",
+        "values": {
+         "remove": "ui:choices.duplicatesMode.remove",
+         "duplicated": "ui:choices.duplicatesMode.duplicated",
+         "unique": "ui:choices.duplicatesMode.unique",
+         "count": "ui:choices.duplicatesMode.count"
+        }
+       },
+       "duplicatesIgnoreCase": {
+        "label": "ui:options.ignoreCase"
+       },
+       "duplicatesIgnoreWhitespace": {
+        "label": "ui:options.ignoreWhitespace"
+       },
+       "orderEnabled": {
+        "label": "ui:steps.order",
+        "shot": "sorted"
+       },
+       "orderKind": {
+        "label": "ui:options.order",
+        "values": {
+         "sort": "ui:choices.orderKind.sort",
+         "reverse": "ui:choices.orderKind.reverse",
+         "shuffle": "ui:choices.orderKind.shuffle"
+        }
+       },
+       "orderSort": {
+        "label": "ui:options.sortBy",
+        "values": {
+         "alphabetical": "ui:choices.sortBy.alphabetical",
+         "natural": "ui:choices.sortBy.natural",
+         "numeric": "ui:choices.sortBy.numeric",
+         "length": "ui:choices.sortBy.length",
+         "codepoint": "ui:choices.sortBy.codepoint"
+        },
+        "shot": "natural"
+       },
+       "orderDescending": {
+        "label": "ui:options.direction"
+       },
+       "orderUppercaseFirst": {
+        "label": "ui:options.uppercaseFirst"
+       },
+       "affixEnabled": {
+        "label": "ui:steps.affix"
+       },
+       "affixPrefix": {
+        "label": "ui:options.prefix"
+       },
+       "affixSuffix": {
+        "label": "ui:options.suffix"
+       },
+       "numberEnabled": {
+        "label": "ui:steps.number"
+       },
+       "numberFormat": {
+        "label": "ui:options.numberFormat",
+        "values": {
+         "dot": "ui:choices.numberFormat.dot",
+         "paren": "ui:choices.numberFormat.paren",
+         "colon": "ui:choices.numberFormat.colon",
+         "space": "ui:choices.numberFormat.space",
+         "tab": "ui:choices.numberFormat.tab"
+        }
+       },
+       "numberStart": {
+        "label": "ui:options.startAt",
+        "values": {
+         "0": "ui:choices.startAt.0",
+         "1": "ui:choices.startAt.1"
+        }
+       },
+       "numberPad": {
+        "label": "ui:options.padding",
+        "values": {
+         "none": "ui:choices.padding.none",
+         "spaces": "ui:choices.padding.spaces",
+         "zeros": "ui:choices.padding.zeros"
+        }
+       },
+       "joinEnabled": {
+        "label": "ui:steps.join",
+        "shot": "joined"
+       },
+       "joinWith": {
+        "label": "ui:options.joinWith",
+        "values": {
+         "comma-space": "ui:choices.joinWith.comma-space",
+         "comma": "ui:choices.joinWith.comma",
+         "semicolon-space": "ui:choices.joinWith.semicolon-space",
+         "space": "ui:choices.joinWith.space",
+         "tab": "ui:choices.joinWith.tab",
+         "pipe": "ui:choices.joinWith.pipe",
+         "nothing": "ui:choices.joinWith.nothing",
+         "custom": "ui:choices.joinWith.custom"
+        }
+       },
+       "joinCustom": {
+        "label": "ui:options.customJoinSeparator"
+       }
+      },
+      "limits": [
+       "LIMITS.maxLines",
+       "LIMITS.maxChars",
+       "LIMITS.liveLines",
+       "LIMITS.liveChars",
+       "SETTLE_MS"
+      ],
+      "related": [
+       "case",
+       "text-diff",
+       "string-inspector",
+       "json-csv",
+       "random-string"
+      ],
+      "keyphrases": [
+       "sort lines",
+       "remove duplicate lines"
+      ]
+     },
+     "title": "Sort, deduplicate and clean up lines of text",
+     "description": "Sort lines, remove duplicates and blank lines, trim, filter, number and join a list in a browser tab. Nine steps, one result; the text stays on your computer.",
+     "draft": true,
+     "keywords": [
+      "sort lines",
+      "remove duplicate lines",
+      "natural sort",
+      "remove blank lines",
+      "trim lines",
+      "number lines",
+      "join lines",
+      "count occurrences"
+     ]
+    },
+    "body": "\n# Sort, deduplicate and clean up lines of text\n\n{{facts.summary}}\n\n{{media.demo}}\n\nLines takes a list, such as addresses, ids, file names or log lines, and runs it through steps you turn on: split,\ntrim, filter, remove blank lines, handle duplicates, sort, add a prefix and a suffix, number, join. It runs in the\nbrowser tab and works offline: the text is never sent anywhere.\n\n## How it works {#how}\n\nPaste or type the text into {{ui:panes.input}}. The result appears in {{ui:panes.result}} at once and follows every\nchange. Each step under {{ui:steps.title}} is a checkbox with its options; the steps are applied from top to bottom, in\nthe order the page shows. With every step off, the result is the input.\n\nThe steps that change the number of lines, {{ui:steps.split}}, {{ui:steps.filter}}, {{ui:steps.blank}} and\n{{ui:steps.duplicates}}, say how many lines they added or removed. Under the result the tool says how many lines came in\nand how many went out. {{ui:panes.useAsInput}} puts the result into the input and turns every step off, for a second\npass in another order.\n\nA text of up to {{facts.limits.LIMITS.liveLines}} lines and {{facts.limits.LIMITS.liveChars}} characters is processed\non every change. A larger one is processed in a background worker {{facts.limits.SETTLE_MS}} ms after the last change,\nso the page keeps answering. The tool takes up to {{facts.limits.LIMITS.maxLines}} lines and\n{{facts.limits.LIMITS.maxChars}} characters.\n\n## Step by step {#steps}\n\n### Clean up a list of addresses {#tour.main}\n\n1. Paste a list, one item per line. {#step.main.paste}\n2. {{ui:steps.trim}} takes the spaces off both ends. {#step.main.trim}\n3. {{ui:steps.duplicates}} drops the repeats and counts them. {#step.main.duplicates}\n4. {{ui:steps.order}} sorts what is left from A to Z. {#step.main.order}\n\n### Natural order {#tour.natural}\n\n{{media.shot.natural}}\n\n1. Paste file names. {#step.natural.paste}\n2. {{ui:steps.order}} sorts them character by character: file10 before file2. {#step.natural.order}\n3. {{ui:choices.sortBy.natural}} reads the numbers as numbers. {#step.natural.natural}\n\n### A list for SQL {#tour.sql}\n\n{{media.shot.joined}}\n\n1. Paste ids, one per line. {#step.sql.paste}\n2. Turn on {{ui:steps.affix}}. {#step.sql.affix}\n3. Put a quote in {{ui:options.prefix}}. {#step.sql.prefix}\n4. And one in {{ui:options.suffix}}. {#step.sql.suffix}\n5. {{ui:steps.join}}: the list for an SQL IN (…). {#step.sql.join}\n\n## Settings {#settings}\n\n{{facts.settings}}\n\n- Splits every line at a separator, so a comma-separated list becomes one item per line. {#setting.splitEnabled}\n- The separator {{ui:steps.split}} cuts at. {#setting.splitOn}\n- The separator for {{ui:choices.splitOn.custom}}, taken literally. {#setting.splitCustom}\n- Removes spaces, tabs and other blank characters at the ends of every line. {#setting.trimEnabled}\n- Which ends {{ui:steps.trim}} cleans. {#setting.trimEnds}\n- Also turns every run of spaces inside a line into one space. {#setting.trimCollapse}\n- Keeps or removes the lines that contain a text. The text itself is not saved. {#setting.filterEnabled}\n- Whether {{ui:steps.filter}} keeps or removes the lines that match. {#setting.filterMode}\n- Tells capital letters from small ones when {{ui:steps.filter}} looks for its text. {#setting.filterMatchCase}\n- Removes empty lines and lines of spaces only. {#setting.blankEnabled}\n- Every blank line, or only the second and later ones of each run. {#setting.blankMode}\n- Finds lines that repeat anywhere in the list, not only next to each other. {#setting.duplicatesEnabled}\n- What to keep: the first of each line, only the lines that repeat, only the lines that do not, or each line once with\n  the number of times it occurs and a tab before it. {#setting.duplicatesMode}\n- Treats Apple and apple as the same line. {#setting.duplicatesIgnoreCase}\n- Treats lines that differ only in spaces and tabs as the same line. {#setting.duplicatesIgnoreWhitespace}\n- Sorts, reverses or shuffles the lines. {#setting.orderEnabled}\n- {{ui:choices.orderKind.sort}}, {{ui:choices.orderKind.reverse}} or {{ui:choices.orderKind.shuffle}}. A shuffle stays\n  the same while you edit other steps; {{ui:options.shuffleAgain}} draws a new one. {#setting.orderKind}\n- How {{ui:choices.orderKind.sort}} compares lines: as text, with numbers inside read as numbers, by the number at the\n  start, by length, or by Unicode code point (the order of `LC_ALL=C sort`). Lines that compare equal keep their order.\n  {#setting.orderSort}\n- Sorts from the end: Z to A, the largest number first. {#setting.orderDescending}\n- For {{ui:choices.sortBy.alphabetical}} and {{ui:choices.sortBy.natural}}: when two lines differ only in case, the one\n  with the capital comes first. {#setting.orderUppercaseFirst}\n- Adds a text before and after every line. {#setting.affixEnabled}\n- The text before every line, taken literally. {#setting.affixPrefix}\n- The text after every line, taken literally. {#setting.affixSuffix}\n- Puts a number at the start of every line. {#setting.numberEnabled}\n- What follows the number. {#setting.numberFormat}\n- The first number. {#setting.numberStart}\n- Lines the numbers up when they have different widths. {#setting.numberPad}\n- Joins all the lines into one, with a separator between them. {#setting.joinEnabled}\n- The separator {{ui:steps.join}} puts between the lines. {#setting.joinWith}\n- The separator for {{ui:choices.joinWith.custom}}, taken literally. {#setting.joinCustom}\n\n## Limits {#limits}\n\n{{facts.limits}}\n\n## What stays on your computer {#privacy}\n\n{{facts.history}}\n\n## Related tools {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   }
+  },
+  "lock": {
+   "version": 1,
+   "tool": "lines",
+   "facts": "01ca172dfcd62c2f",
+   "tours": {
+    "main": {
+     "source": "5e18b8c91cf5ca2b",
+     "checkpoints": {
+      "deduplicated": "b34c5e2e8570c5c0",
+      "sorted": "c6b9a0b51d337a03"
+     }
+    },
+    "natural": {
+     "source": "7cf7b1c7e56ed3af",
+     "checkpoints": {
+      "natural": "ab1587fd73efbf08"
+     }
+    },
+    "sql": {
+     "source": "3e7ef46b9bf84f36",
+     "checkpoints": {
+      "joined": "3684b0ea6ca8b183"
+     }
+    }
+   },
+   "pages": {
+    "en": {
+     "front": "d1feb5907b7b715b",
+     "sections": {
+      "_top": {
+       "text": "99609862eb06f237",
+       "refs": "800511b5d499342f"
+      },
+      "how": {
+       "text": "b20a2fcf8e15b270",
+       "refs": "270c5b4ca3cf03ff"
+      },
+      "steps": {
+       "text": "b59e70951cd73fb8",
+       "refs": "a2c2fa1b95389ba4"
+      },
+      "settings": {
+       "text": "fbfc911dd4fb5b55",
+       "refs": "32eb22ca19559c93"
+      },
+      "limits": {
+       "text": "2378afb4fd3d0607",
+       "refs": "93b6571506e69d04"
+      },
+      "privacy": {
+       "text": "30f2b5a4b1ffe292",
+       "refs": "4650a78357f15afb"
+      },
+      "related": {
+       "text": "a80875a5ef6ed01d",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    }
+   }
+  }
+ }
+}

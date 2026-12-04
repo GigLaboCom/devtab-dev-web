@@ -1,0 +1,1044 @@
+{
+ "generator": "devtab tool-docs v1 (scripts/tool-docs.mjs)",
+ "version": 1,
+ "from": {
+  "version": "0.0.1",
+  "commit": "10e1b07",
+  "dirty": false
+ },
+ "tool": "code-format",
+ "order": 20,
+ "output": {
+  "origin": "input"
+ },
+ "detect": true,
+ "shortcut": null,
+ "keywords": [
+  "format",
+  "prettier",
+  "beautify",
+  "pretty print",
+  "javascript",
+  "typescript",
+  "css",
+  "scss",
+  "less",
+  "html",
+  "xml",
+  "markdown",
+  "yaml"
+ ],
+ "title": {
+  "de": "Code-Formatierer",
+  "en": "Code Formatter",
+  "es": "Formateador de código",
+  "fr": "Formateur de code",
+  "pt_BR": "Formatador de código",
+  "ru": "Форматирование кода"
+ },
+ "summary": {
+  "de": "Formatiert JavaScript, TypeScript, CSS, SCSS, LESS, HTML, XML, Markdown und YAML.",
+  "en": "Format JavaScript, TypeScript, CSS, SCSS, LESS, HTML, XML, Markdown and YAML.",
+  "es": "Da formato a JavaScript, TypeScript, CSS, SCSS, LESS, HTML, XML, Markdown y YAML.",
+  "fr": "Met en forme JavaScript, TypeScript, CSS, SCSS, LESS, HTML, XML, Markdown et YAML.",
+  "pt_BR": "Formata JavaScript, TypeScript, CSS, SCSS, LESS, HTML, XML, Markdown e YAML.",
+  "ru": "Форматирует JavaScript, TypeScript, CSS, SCSS, LESS, HTML, XML, Markdown и YAML."
+ },
+ "settings": [
+  {
+   "default": "auto",
+   "field": "language",
+   "kind": "oneOf",
+   "values": [
+    "auto",
+    "javascript",
+    "typescript",
+    "css",
+    "scss",
+    "less",
+    "html",
+    "xml",
+    "markdown",
+    "yaml"
+   ]
+  },
+  {
+   "default": 2,
+   "field": "indent",
+   "kind": "oneOf",
+   "values": [
+    2,
+    4,
+    "tab"
+   ]
+  },
+  {
+   "default": 80,
+   "field": "lineWidth",
+   "kind": "oneOf",
+   "values": [
+    80,
+    100,
+    120
+   ]
+  },
+  {
+   "default": true,
+   "field": "semi",
+   "kind": "boolean"
+  },
+  {
+   "default": false,
+   "field": "singleQuote",
+   "kind": "boolean"
+  },
+  {
+   "default": "all",
+   "field": "trailingComma",
+   "kind": "oneOf",
+   "values": [
+    "all",
+    "es5",
+    "none"
+   ]
+  },
+  {
+   "default": "css",
+   "field": "whitespace",
+   "kind": "oneOf",
+   "values": [
+    "css",
+    "strict",
+    "ignore"
+   ]
+  },
+  {
+   "default": "preserve",
+   "field": "proseWrap",
+   "kind": "oneOf",
+   "values": [
+    "preserve",
+    "always",
+    "never"
+   ]
+  }
+ ],
+ "limits": {
+  "LIVE_INPUT": 32768,
+  "SETTLE_MS": 300
+ },
+ "history": {
+  "kinds": [
+   "format"
+  ],
+  "secretKinds": []
+ },
+ "ui": {
+  "de": {
+   "definition.title": "Code-Formatierer",
+   "definition.summary": "Formatiert JavaScript, TypeScript, CSS, SCSS, LESS, HTML, XML, Markdown und YAML.",
+   "history.kinds.format": "Formatiert",
+   "history.records": "Der eingegebene, eingefügte oder geöffnete Code, seine Sprache, die Optionen und das formatierte Ergebnis.",
+   "history.never": "Code über dem Limit der Sprache (das Tool lehnt ihn ab). Code wird unverschlüsselt so gespeichert, wie er geschrieben ist, Geheimnisse darin eingeschlossen – ein Master-Passwort verschlüsselt ihn nicht.",
+   "options.language": "Sprache",
+   "options.auto": "Automatisch",
+   "options.autoOf": "Automatisch ({language})",
+   "options.indent": "Einrückung",
+   "options.spaces2": "2 Leerzeichen",
+   "options.spaces4": "4 Leerzeichen",
+   "options.tab": "Tabulator",
+   "options.lineWidth": "Zeilenbreite",
+   "options.run": "Ausführen",
+   "options.cancel": "Abbrechen",
+   "options.openFile": "Datei öffnen",
+   "options.semicolons": "Semikolons",
+   "options.quotes": "Anführungszeichen",
+   "options.quoteDouble": "Doppelt",
+   "options.quoteSingle": "Einfach",
+   "options.trailingCommas": "Abschließende Kommas",
+   "options.trailingAll": "Alle",
+   "options.trailingEs5": "ES5",
+   "options.trailingNone": "Keine",
+   "options.whitespace": "Leerraum",
+   "options.whitespaceCss": "CSS",
+   "options.whitespaceStrict": "Strikt",
+   "options.whitespaceIgnore": "Ignorieren",
+   "options.proseWrap": "Textumbruch",
+   "options.wrapPreserve": "Beibehalten",
+   "options.wrapAlways": "Immer",
+   "options.wrapNever": "Nie",
+   "panes.code": "Code",
+   "panes.formatted": "Formatiert",
+   "placeholders.input": "Code einfügen: JavaScript, CSS, HTML, XML…",
+   "buttons.save": "Speichern",
+   "status.undetected": "Wählen Sie eine Sprache: Dieser Text sieht keiner davon ähnlich.",
+   "status.tooLarge": "Die Eingabe ist größer als {size}. Die Formatierung verarbeitet bis zu {size} {language}.",
+   "status.large": "Große Eingabe: „Ausführen“ (Strg+Eingabe) drücken, um sie zu formatieren.",
+   "status.loading": "Der {language}-Formatierer wird geladen…",
+   "status.formatting": "Wird formatiert…",
+   "status.timedOut": "Die Formatierung dauerte länger als {seconds} Sekunden und wurde abgebrochen.",
+   "status.stopped": "Der Formatierer wurde beendet: {reason}",
+   "status.noWorkers": "Diese Seite kann den Formatierer nicht starten: Web Worker sind hier nicht verfügbar.",
+   "status.tooDeep": "Der Code ist zu tief verschachtelt, um ihn zu formatieren.",
+   "status.resultTooLarge": "Das Ergebnis wäre größer als 64 MB.",
+   "status.notUtf8": "Die Datei ist kein gültiger UTF-8-Text.",
+   "status.errorAt": "Zeile {line}, Spalte {column}: {message}",
+   "status.summary": {
+    "one": "Ergebnis: {size}, {count} Zeile. Zu groß, um es hier anzuzeigen.",
+    "other": "Ergebnis: {size}, {count} Zeilen. Zu groß, um es hier anzuzeigen."
+   },
+   "status.htmlNote": "Code in <script> und <style>, der sich nicht parsen lässt, bleibt unverändert.",
+   "size.bytes": {
+    "one": "{count} Byte",
+    "other": "{count} Bytes"
+   },
+   "size.kb": "{value} KB",
+   "size.mb": "{value} MB",
+   "restore.locked": "Dieser Eintrag ist verschlüsselt: Entsperren Sie den Verlauf, um ihn zu öffnen.",
+   "restore.newer": "Dieser Eintrag wurde von einer neueren Version des Tools gespeichert.",
+   "restore.failed": "Dieser Eintrag konnte nicht geöffnet werden.",
+   "restore.opened": "Aus dem Verlauf geöffnet: {label}.",
+   "restore.anEntry": "ein Eintrag",
+   "entry.autoOf": "{language} (automatisch)",
+   "entry.error": "Fehler",
+   "entry.errorAt": "Fehler in Zeile {line}, Spalte {column}",
+   "entry.characters": {
+    "one": "{count} Zeichen",
+    "other": "{count} Zeichen"
+   },
+   "entry.run": "ausgeführt",
+   "entry.copied": "kopiert",
+   "entry.saved": "gespeichert"
+  },
+  "en": {
+   "definition.title": "Code Formatter",
+   "definition.summary": "Format JavaScript, TypeScript, CSS, SCSS, LESS, HTML, XML, Markdown and YAML.",
+   "history.kinds.format": "Formatted",
+   "history.records": "The code you typed, pasted or opened, its language, the options and the formatted result.",
+   "history.never": "Code over the language’s limit (the tool refuses it). Code is kept in clear as written, secrets in it included — a master password does not encrypt it.",
+   "options.language": "Language",
+   "options.auto": "Auto",
+   "options.autoOf": "Auto ({language})",
+   "options.indent": "Indent",
+   "options.spaces2": "2 spaces",
+   "options.spaces4": "4 spaces",
+   "options.tab": "Tab",
+   "options.lineWidth": "Line width",
+   "options.run": "Run",
+   "options.cancel": "Cancel",
+   "options.openFile": "Open file",
+   "options.semicolons": "Semicolons",
+   "options.quotes": "Quotes",
+   "options.quoteDouble": "Double",
+   "options.quoteSingle": "Single",
+   "options.trailingCommas": "Trailing commas",
+   "options.trailingAll": "All",
+   "options.trailingEs5": "ES5",
+   "options.trailingNone": "None",
+   "options.whitespace": "Whitespace",
+   "options.whitespaceCss": "CSS",
+   "options.whitespaceStrict": "Strict",
+   "options.whitespaceIgnore": "Ignore",
+   "options.proseWrap": "Prose wrap",
+   "options.wrapPreserve": "Preserve",
+   "options.wrapAlways": "Always",
+   "options.wrapNever": "Never",
+   "panes.code": "Code",
+   "panes.formatted": "Formatted",
+   "placeholders.input": "Paste code: JavaScript, CSS, HTML, XML…",
+   "buttons.save": "Save",
+   "status.undetected": "Choose a language: this text doesn't look like any of them.",
+   "status.tooLarge": "Input is larger than {size}. Formatting works with up to {size} of {language}.",
+   "status.large": "Large input: press Run (Ctrl+Enter) to format it.",
+   "status.loading": "Loading the {language} formatter…",
+   "status.formatting": "Formatting…",
+   "status.timedOut": "Formatting took longer than {seconds} seconds and was stopped.",
+   "status.stopped": "The formatter stopped: {reason}",
+   "status.noWorkers": "This page cannot start the formatter: workers are not available here.",
+   "status.tooDeep": "The code is nested too deeply to format.",
+   "status.resultTooLarge": "The result would be larger than 64 MB.",
+   "status.notUtf8": "The file is not valid UTF-8 text.",
+   "status.errorAt": "Line {line}, column {column}: {message}",
+   "status.summary": {
+    "one": "Result: {size}, {count} line. Too large to show here.",
+    "other": "Result: {size}, {count} lines. Too large to show here."
+   },
+   "status.htmlNote": "Code inside <script> and <style> that doesn't parse is left as it is.",
+   "size.bytes": {
+    "one": "{count} byte",
+    "other": "{count} bytes"
+   },
+   "size.kb": "{value} KB",
+   "size.mb": "{value} MB",
+   "restore.locked": "This entry is encrypted: unlock the history to open it.",
+   "restore.newer": "This entry was kept by a newer version of the tool.",
+   "restore.failed": "This entry could not be opened.",
+   "restore.opened": "Opened from History: {label}.",
+   "restore.anEntry": "an entry",
+   "entry.autoOf": "{language} (Auto)",
+   "entry.error": "error",
+   "entry.errorAt": "error at line {line}, column {column}",
+   "entry.characters": {
+    "one": "{count} character",
+    "other": "{count} characters"
+   },
+   "entry.run": "run",
+   "entry.copied": "copied",
+   "entry.saved": "saved"
+  },
+  "es": {
+   "definition.title": "Formateador de código",
+   "definition.summary": "Da formato a JavaScript, TypeScript, CSS, SCSS, LESS, HTML, XML, Markdown y YAML.",
+   "history.kinds.format": "Formateado",
+   "history.records": "El código que escribiste, pegaste o abriste, su lenguaje, las opciones y el resultado formateado.",
+   "history.never": "Código por encima del límite del lenguaje (la herramienta lo rechaza). El código se guarda sin cifrar, tal como está escrito, con los secretos que contenga: una contraseña maestra no lo cifra.",
+   "options.language": "Lenguaje",
+   "options.auto": "Automático",
+   "options.autoOf": "Automático ({language})",
+   "options.indent": "Sangría",
+   "options.spaces2": "2 espacios",
+   "options.spaces4": "4 espacios",
+   "options.tab": "Tabulación",
+   "options.lineWidth": "Ancho de línea",
+   "options.run": "Ejecutar",
+   "options.cancel": "Cancelar",
+   "options.openFile": "Abrir archivo",
+   "options.semicolons": "Puntos y coma",
+   "options.quotes": "Comillas",
+   "options.quoteDouble": "Dobles",
+   "options.quoteSingle": "Simples",
+   "options.trailingCommas": "Comas finales",
+   "options.trailingAll": "Todas",
+   "options.trailingEs5": "ES5",
+   "options.trailingNone": "Ninguna",
+   "options.whitespace": "Espacios en blanco",
+   "options.whitespaceCss": "CSS",
+   "options.whitespaceStrict": "Estricto",
+   "options.whitespaceIgnore": "Ignorar",
+   "options.proseWrap": "Ajuste de texto",
+   "options.wrapPreserve": "Conservar",
+   "options.wrapAlways": "Siempre",
+   "options.wrapNever": "Nunca",
+   "panes.code": "Código",
+   "panes.formatted": "Formateado",
+   "placeholders.input": "Pega código: JavaScript, CSS, HTML, XML…",
+   "buttons.save": "Guardar",
+   "status.undetected": "Elige un lenguaje: este texto no se parece a ninguno de ellos.",
+   "status.tooLarge": "La entrada supera {size}. El formateo trabaja con hasta {size} de {language}.",
+   "status.large": "Entrada grande: pulsa «Ejecutar» (Ctrl+Intro) para formatearla.",
+   "status.loading": "Cargando el formateador de {language}…",
+   "status.formatting": "Formateando…",
+   "status.timedOut": "El formateo tardó más de {seconds} segundos y se detuvo.",
+   "status.stopped": "El formateador se detuvo: {reason}",
+   "status.noWorkers": "Esta página no puede iniciar el formateador: aquí no hay workers disponibles.",
+   "status.tooDeep": "El código tiene un anidamiento demasiado profundo para formatearlo.",
+   "status.resultTooLarge": "El resultado sería mayor de 64 MB.",
+   "status.notUtf8": "El archivo no es texto UTF-8 válido.",
+   "status.errorAt": "Línea {line}, columna {column}: {message}",
+   "status.summary": {
+    "one": "Resultado: {size}, {count} línea. Demasiado grande para mostrarlo aquí.",
+    "many": "Resultado: {size}, {count} líneas. Demasiado grande para mostrarlo aquí.",
+    "other": "Resultado: {size}, {count} líneas. Demasiado grande para mostrarlo aquí."
+   },
+   "status.htmlNote": "El código dentro de <script> y <style> que no se puede analizar se deja tal cual.",
+   "size.bytes": {
+    "one": "{count} byte",
+    "many": "{count} bytes",
+    "other": "{count} bytes"
+   },
+   "size.kb": "{value} KB",
+   "size.mb": "{value} MB",
+   "restore.locked": "Esta entrada está cifrada: desbloquea el historial para abrirla.",
+   "restore.newer": "Esta entrada la guardó una versión más reciente de la herramienta.",
+   "restore.failed": "No se pudo abrir esta entrada.",
+   "restore.opened": "Abierto desde el historial: {label}.",
+   "restore.anEntry": "una entrada",
+   "entry.autoOf": "{language} (automático)",
+   "entry.error": "error",
+   "entry.errorAt": "error en la línea {line}, columna {column}",
+   "entry.characters": {
+    "one": "{count} carácter",
+    "many": "{count} caracteres",
+    "other": "{count} caracteres"
+   },
+   "entry.run": "ejecutado",
+   "entry.copied": "copiado",
+   "entry.saved": "guardado"
+  },
+  "fr": {
+   "definition.title": "Formateur de code",
+   "definition.summary": "Met en forme JavaScript, TypeScript, CSS, SCSS, LESS, HTML, XML, Markdown et YAML.",
+   "history.kinds.format": "Formaté",
+   "history.records": "Le code que vous avez saisi, collé ou ouvert, son langage, les options et le résultat formaté.",
+   "history.never": "Le code au-delà de la limite du langage (l’outil le refuse). Le code est conservé en clair, tel qu’il est écrit, secrets compris : un mot de passe principal ne le chiffre pas.",
+   "options.language": "Langage",
+   "options.auto": "Auto",
+   "options.autoOf": "Auto ({language})",
+   "options.indent": "Indentation",
+   "options.spaces2": "2 espaces",
+   "options.spaces4": "4 espaces",
+   "options.tab": "Tabulation",
+   "options.lineWidth": "Largeur de ligne",
+   "options.run": "Exécuter",
+   "options.cancel": "Annuler",
+   "options.openFile": "Ouvrir un fichier",
+   "options.semicolons": "Points-virgules",
+   "options.quotes": "Guillemets",
+   "options.quoteDouble": "Doubles",
+   "options.quoteSingle": "Simples",
+   "options.trailingCommas": "Virgules finales",
+   "options.trailingAll": "Toutes",
+   "options.trailingEs5": "ES5",
+   "options.trailingNone": "Aucune",
+   "options.whitespace": "Espaces",
+   "options.whitespaceCss": "CSS",
+   "options.whitespaceStrict": "Strict",
+   "options.whitespaceIgnore": "Ignorer",
+   "options.proseWrap": "Retour à la ligne du texte",
+   "options.wrapPreserve": "Conserver",
+   "options.wrapAlways": "Toujours",
+   "options.wrapNever": "Jamais",
+   "panes.code": "Code",
+   "panes.formatted": "Formaté",
+   "placeholders.input": "Collez du code : JavaScript, CSS, HTML, XML…",
+   "buttons.save": "Enregistrer",
+   "status.undetected": "Choisissez un langage : ce texte ne ressemble à aucun d’eux.",
+   "status.tooLarge": "L’entrée dépasse {size}. Le formatage traite jusqu’à {size} de {language}.",
+   "status.large": "Entrée volumineuse : appuyez sur « Exécuter » (Ctrl+Entrée) pour la formater.",
+   "status.loading": "Chargement du formateur {language}…",
+   "status.formatting": "Formatage…",
+   "status.timedOut": "Le formatage a duré plus de {seconds} secondes et a été arrêté.",
+   "status.stopped": "Le formateur s’est arrêté : {reason}",
+   "status.noWorkers": "Cette page ne peut pas démarrer le formateur : les workers n’y sont pas disponibles.",
+   "status.tooDeep": "Le code est imbriqué trop profondément pour être formaté.",
+   "status.resultTooLarge": "Le résultat dépasserait 64 Mo.",
+   "status.notUtf8": "Le fichier n’est pas un texte UTF-8 valide.",
+   "status.errorAt": "Ligne {line}, colonne {column} : {message}",
+   "status.summary": {
+    "one": "Résultat : {size}, {count} ligne. Trop volumineux pour être affiché ici.",
+    "many": "Résultat : {size}, {count} lignes. Trop volumineux pour être affiché ici.",
+    "other": "Résultat : {size}, {count} lignes. Trop volumineux pour être affiché ici."
+   },
+   "status.htmlNote": "Le code dans <script> et <style> qui ne peut pas être analysé est laissé tel quel.",
+   "size.bytes": {
+    "one": "{count} octet",
+    "many": "{count} octets",
+    "other": "{count} octets"
+   },
+   "size.kb": "{value} Ko",
+   "size.mb": "{value} Mo",
+   "restore.locked": "Cette entrée est chiffrée : déverrouillez l’historique pour l’ouvrir.",
+   "restore.newer": "Cette entrée a été conservée par une version plus récente de l’outil.",
+   "restore.failed": "Impossible d’ouvrir cette entrée.",
+   "restore.opened": "Ouvert depuis l’historique : {label}.",
+   "restore.anEntry": "une entrée",
+   "entry.autoOf": "{language} (auto)",
+   "entry.error": "erreur",
+   "entry.errorAt": "erreur ligne {line}, colonne {column}",
+   "entry.characters": {
+    "one": "{count} caractère",
+    "many": "{count} caractères",
+    "other": "{count} caractères"
+   },
+   "entry.run": "exécuté",
+   "entry.copied": "copié",
+   "entry.saved": "enregistré"
+  },
+  "pt_BR": {
+   "definition.title": "Formatador de código",
+   "definition.summary": "Formata JavaScript, TypeScript, CSS, SCSS, LESS, HTML, XML, Markdown e YAML.",
+   "history.kinds.format": "Formatado",
+   "history.records": "O código que você digitou, colou ou abriu, sua linguagem, as opções e o resultado formatado.",
+   "history.never": "Código acima do limite da linguagem (a ferramenta o recusa). O código é guardado sem criptografia, como foi escrito, com os segredos que houver nele: a senha mestra não o criptografa.",
+   "options.language": "Linguagem",
+   "options.auto": "Automático",
+   "options.autoOf": "Automático ({language})",
+   "options.indent": "Recuo",
+   "options.spaces2": "2 espaços",
+   "options.spaces4": "4 espaços",
+   "options.tab": "Tabulação",
+   "options.lineWidth": "Largura da linha",
+   "options.run": "Executar",
+   "options.cancel": "Cancelar",
+   "options.openFile": "Abrir arquivo",
+   "options.semicolons": "Ponto e vírgula",
+   "options.quotes": "Aspas",
+   "options.quoteDouble": "Duplas",
+   "options.quoteSingle": "Simples",
+   "options.trailingCommas": "Vírgulas finais",
+   "options.trailingAll": "Todas",
+   "options.trailingEs5": "ES5",
+   "options.trailingNone": "Nenhuma",
+   "options.whitespace": "Espaços em branco",
+   "options.whitespaceCss": "CSS",
+   "options.whitespaceStrict": "Estrito",
+   "options.whitespaceIgnore": "Ignorar",
+   "options.proseWrap": "Quebra de texto",
+   "options.wrapPreserve": "Preservar",
+   "options.wrapAlways": "Sempre",
+   "options.wrapNever": "Nunca",
+   "panes.code": "Código",
+   "panes.formatted": "Formatado",
+   "placeholders.input": "Cole o código: JavaScript, CSS, HTML, XML…",
+   "buttons.save": "Salvar",
+   "status.undetected": "Escolha uma linguagem: este texto não parece nenhuma delas.",
+   "status.tooLarge": "A entrada é maior que {size}. A formatação trabalha com até {size} de {language}.",
+   "status.large": "Entrada grande: pressione “Executar” (Ctrl+Enter) para formatá-la.",
+   "status.loading": "Carregando o formatador de {language}…",
+   "status.formatting": "Formatando…",
+   "status.timedOut": "A formatação demorou mais de {seconds} segundos e foi interrompida.",
+   "status.stopped": "O formatador parou: {reason}",
+   "status.noWorkers": "Esta página não consegue iniciar o formatador: workers não estão disponíveis aqui.",
+   "status.tooDeep": "O código está aninhado fundo demais para ser formatado.",
+   "status.resultTooLarge": "O resultado seria maior que 64 MB.",
+   "status.notUtf8": "O arquivo não é um texto UTF-8 válido.",
+   "status.errorAt": "Linha {line}, coluna {column}: {message}",
+   "status.summary": {
+    "one": "Resultado: {size}, {count} linha. Grande demais para mostrar aqui.",
+    "many": "Resultado: {size}, {count} linhas. Grande demais para mostrar aqui.",
+    "other": "Resultado: {size}, {count} linhas. Grande demais para mostrar aqui."
+   },
+   "status.htmlNote": "O código dentro de <script> e <style> que não pode ser analisado é deixado como está.",
+   "size.bytes": {
+    "one": "{count} byte",
+    "many": "{count} bytes",
+    "other": "{count} bytes"
+   },
+   "size.kb": "{value} KB",
+   "size.mb": "{value} MB",
+   "restore.locked": "Esta entrada está criptografada: desbloqueie o histórico para abri-la.",
+   "restore.newer": "Esta entrada foi guardada por uma versão mais nova da ferramenta.",
+   "restore.failed": "Não foi possível abrir esta entrada.",
+   "restore.opened": "Aberto do histórico: {label}.",
+   "restore.anEntry": "uma entrada",
+   "entry.autoOf": "{language} (automático)",
+   "entry.error": "erro",
+   "entry.errorAt": "erro na linha {line}, coluna {column}",
+   "entry.characters": {
+    "one": "{count} caractere",
+    "many": "{count} caracteres",
+    "other": "{count} caracteres"
+   },
+   "entry.run": "executado",
+   "entry.copied": "copiado",
+   "entry.saved": "salvo"
+  },
+  "ru": {
+   "definition.title": "Форматирование кода",
+   "definition.summary": "Форматирует JavaScript, TypeScript, CSS, SCSS, LESS, HTML, XML, Markdown и YAML.",
+   "history.kinds.format": "Отформатировано",
+   "history.records": "Введённый, вставленный или открытый код, его язык, параметры и отформатированный результат.",
+   "history.never": "Код больше предела для языка (инструмент его не принимает). Код хранится открыто, как написан, вместе с возможными секретами — мастер-пароль его не шифрует.",
+   "options.language": "Язык",
+   "options.auto": "Авто",
+   "options.autoOf": "Авто ({language})",
+   "options.indent": "Отступ",
+   "options.spaces2": "2 пробела",
+   "options.spaces4": "4 пробела",
+   "options.tab": "Табуляция",
+   "options.lineWidth": "Ширина строки",
+   "options.run": "Запустить",
+   "options.cancel": "Отмена",
+   "options.openFile": "Открыть файл",
+   "options.semicolons": "Точки с запятой",
+   "options.quotes": "Кавычки",
+   "options.quoteDouble": "Двойные",
+   "options.quoteSingle": "Одинарные",
+   "options.trailingCommas": "Завершающие запятые",
+   "options.trailingAll": "Все",
+   "options.trailingEs5": "ES5",
+   "options.trailingNone": "Нет",
+   "options.whitespace": "Пробельные символы",
+   "options.whitespaceCss": "CSS",
+   "options.whitespaceStrict": "Строго",
+   "options.whitespaceIgnore": "Игнорировать",
+   "options.proseWrap": "Перенос текста",
+   "options.wrapPreserve": "Сохранять",
+   "options.wrapAlways": "Всегда",
+   "options.wrapNever": "Никогда",
+   "panes.code": "Код",
+   "panes.formatted": "Результат",
+   "placeholders.input": "Вставьте код: JavaScript, CSS, HTML, XML…",
+   "buttons.save": "Сохранить",
+   "status.undetected": "Выберите язык: этот текст не похож ни на один из них.",
+   "status.tooLarge": "Ввод больше {size}. Форматирование работает с кодом на языке {language} до {size}.",
+   "status.large": "Большой ввод: нажмите «Запустить» (Ctrl+Enter), чтобы отформатировать его.",
+   "status.loading": "Загрузка форматировщика {language}…",
+   "status.formatting": "Форматирование…",
+   "status.timedOut": "Форматирование заняло больше {seconds} секунд и было остановлено.",
+   "status.stopped": "Форматировщик остановился: {reason}",
+   "status.noWorkers": "Эта страница не может запустить форматировщик: здесь недоступны веб-воркеры.",
+   "status.tooDeep": "Вложенность кода слишком глубокая для форматирования.",
+   "status.resultTooLarge": "Результат был бы больше 64 МБ.",
+   "status.notUtf8": "Файл не является текстом в допустимой кодировке UTF-8.",
+   "status.errorAt": "Строка {line}, столбец {column}: {message}",
+   "status.summary": {
+    "one": "Результат: {size}, {count} строка. Слишком велик, чтобы показать здесь.",
+    "few": "Результат: {size}, {count} строки. Слишком велик, чтобы показать здесь.",
+    "many": "Результат: {size}, {count} строк. Слишком велик, чтобы показать здесь.",
+    "other": "Результат: {size}, {count} строки. Слишком велик, чтобы показать здесь."
+   },
+   "status.htmlNote": "Код внутри <script> и <style>, который не разбирается, остаётся как есть.",
+   "size.bytes": {
+    "one": "{count} байт",
+    "few": "{count} байта",
+    "many": "{count} байт",
+    "other": "{count} байта"
+   },
+   "size.kb": "{value} КБ",
+   "size.mb": "{value} МБ",
+   "restore.locked": "Эта запись зашифрована: чтобы открыть её, разблокируйте историю.",
+   "restore.newer": "Эту запись сохранила более новая версия инструмента.",
+   "restore.failed": "Не удалось открыть эту запись.",
+   "restore.opened": "Открыто из истории: {label}.",
+   "restore.anEntry": "запись",
+   "entry.autoOf": "{language} (авто)",
+   "entry.error": "ошибка",
+   "entry.errorAt": "ошибка: строка {line}, столбец {column}",
+   "entry.characters": {
+    "one": "{count} знак",
+    "few": "{count} знака",
+    "many": "{count} знаков",
+    "other": "{count} знака"
+   },
+   "entry.run": "запущено",
+   "entry.copied": "скопировано",
+   "entry.saved": "сохранено"
+  }
+ },
+ "kit": {
+  "de": {
+   "copy.copy": "Kopieren",
+   "copy.copied": "Kopiert",
+   "copy.notCopied": "Nicht kopiert",
+   "copy.copyName": "{name} kopieren",
+   "toolPage.resetSettings": "Einstellungen zurücksetzen",
+   "toolPage.settingsReset": "Einstellungen auf die Standardwerte zurückgesetzt.",
+   "shown.characters": {
+    "one": "Angezeigt werden die ersten {shown} von {count} Zeichen.",
+    "other": "Angezeigt werden die ersten {shown} von {count} Zeichen."
+   },
+   "shown.lines": {
+    "one": "Angezeigt werden die ersten {shown} von {count} Zeile.",
+    "other": "Angezeigt werden die ersten {shown} von {count} Zeilen."
+   },
+   "shown.copyTakesAll": "„Kopieren“ kopiert alles.",
+   "shown.copyAndSaveTakeAll": "„Kopieren“ und „Speichern“ nehmen alles."
+  },
+  "en": {
+   "copy.copy": "Copy",
+   "copy.copied": "Copied",
+   "copy.notCopied": "Not copied",
+   "copy.copyName": "Copy {name}",
+   "toolPage.resetSettings": "Reset settings",
+   "toolPage.settingsReset": "Settings reset to defaults.",
+   "shown.characters": {
+    "one": "Showing the first {shown} of {count} character.",
+    "other": "Showing the first {shown} of {count} characters."
+   },
+   "shown.lines": {
+    "one": "Showing the first {shown} of {count} line.",
+    "other": "Showing the first {shown} of {count} lines."
+   },
+   "shown.copyTakesAll": "Copy copies all.",
+   "shown.copyAndSaveTakeAll": "Copy and Save take all."
+  },
+  "es": {
+   "copy.copy": "Copiar",
+   "copy.copied": "Copiado",
+   "copy.notCopied": "No copiado",
+   "copy.copyName": "Copiar {name}",
+   "toolPage.resetSettings": "Restablecer la configuración",
+   "toolPage.settingsReset": "Configuración restablecida a los valores predeterminados.",
+   "shown.characters": {
+    "one": "Se muestran los primeros {shown} de {count} carácter.",
+    "many": "Se muestran los primeros {shown} de {count} de caracteres.",
+    "other": "Se muestran los primeros {shown} de {count} caracteres."
+   },
+   "shown.lines": {
+    "one": "Se muestran las primeras {shown} de {count} línea.",
+    "many": "Se muestran las primeras {shown} de {count} de líneas.",
+    "other": "Se muestran las primeras {shown} de {count} líneas."
+   },
+   "shown.copyTakesAll": "Copiar copia todo.",
+   "shown.copyAndSaveTakeAll": "Copiar y Guardar toman todo."
+  },
+  "fr": {
+   "copy.copy": "Copier",
+   "copy.copied": "Copié",
+   "copy.notCopied": "Non copié",
+   "copy.copyName": "Copier {name}",
+   "toolPage.resetSettings": "Réinitialiser les paramètres",
+   "toolPage.settingsReset": "Paramètres réinitialisés aux valeurs par défaut.",
+   "shown.characters": {
+    "one": "Affichage des {shown} premiers sur {count} caractère.",
+    "many": "Affichage des {shown} premiers sur {count} de caractères.",
+    "other": "Affichage des {shown} premiers sur {count} caractères."
+   },
+   "shown.lines": {
+    "one": "Affichage des {shown} premières sur {count} ligne.",
+    "many": "Affichage des {shown} premières sur {count} de lignes.",
+    "other": "Affichage des {shown} premières sur {count} lignes."
+   },
+   "shown.copyTakesAll": "Copier copie tout.",
+   "shown.copyAndSaveTakeAll": "Copier et Enregistrer prennent tout."
+  },
+  "pt_BR": {
+   "copy.copy": "Copiar",
+   "copy.copied": "Copiado",
+   "copy.notCopied": "Não copiado",
+   "copy.copyName": "Copiar {name}",
+   "toolPage.resetSettings": "Redefinir configurações",
+   "toolPage.settingsReset": "Configurações redefinidas para o padrão.",
+   "shown.characters": {
+    "one": "Mostrando os primeiros {shown} de {count} caractere.",
+    "many": "Mostrando os primeiros {shown} de {count} de caracteres.",
+    "other": "Mostrando os primeiros {shown} de {count} caracteres."
+   },
+   "shown.lines": {
+    "one": "Mostrando as primeiras {shown} de {count} linha.",
+    "many": "Mostrando as primeiras {shown} de {count} de linhas.",
+    "other": "Mostrando as primeiras {shown} de {count} linhas."
+   },
+   "shown.copyTakesAll": "Copiar copia tudo.",
+   "shown.copyAndSaveTakeAll": "Copiar e Salvar levam tudo."
+  },
+  "ru": {
+   "copy.copy": "Копировать",
+   "copy.copied": "Скопировано",
+   "copy.notCopied": "Не скопировано",
+   "copy.copyName": "Копировать: {name}",
+   "toolPage.resetSettings": "Сбросить настройки",
+   "toolPage.settingsReset": "Настройки сброшены к значениям по умолчанию.",
+   "shown.characters": {
+    "one": "Показаны первые {shown} из {count} символа.",
+    "few": "Показаны первые {shown} из {count} символов.",
+    "many": "Показаны первые {shown} из {count} символов.",
+    "other": "Показаны первые {shown} из {count} символа."
+   },
+   "shown.lines": {
+    "one": "Показаны первые {shown} из {count} строки.",
+    "few": "Показаны первые {shown} из {count} строк.",
+    "many": "Показаны первые {shown} из {count} строк.",
+    "other": "Показаны первые {shown} из {count} строки."
+   },
+   "shown.copyTakesAll": "«Копировать» копирует всё.",
+   "shown.copyAndSaveTakeAll": "«Копировать» и «Сохранить» берут всё."
+  }
+ },
+ "docs": {
+  "tour": {
+   "version": 1,
+   "tool": "code-format",
+   "env": {
+    "clock": "2026-01-15T10:00:00Z"
+   },
+   "tours": [
+    {
+     "id": "main",
+     "film": true,
+     "steps": [
+      {
+       "id": "open",
+       "do": "hold",
+       "silent": true,
+       "hold": 1000
+      },
+      {
+       "id": "paste",
+       "do": "paste",
+       "at": "ui:panes.code",
+       "text": "function greet(name){const text=\"Hello, \"+name;return text}",
+       "expect": [
+        {
+         "at": "ui:options.language",
+         "says": "ui:options.autoOf",
+         "with": {
+          "language": "JavaScript"
+         }
+        },
+        {
+         "at": "ui:panes.formatted",
+         "value": "function greet(name) {\n  const text = \"Hello, \" + name;\n  return text;\n}\n"
+        }
+       ],
+       "shot": "formatted",
+       "hold": 6600
+      },
+      {
+       "id": "quotes",
+       "do": "click",
+       "at": "ui:options.quoteSingle",
+       "expect": [
+        {
+         "at": "ui:panes.formatted",
+         "value": "function greet(name) {\n  const text = 'Hello, ' + name;\n  return text;\n}\n"
+        }
+       ],
+       "focus": "ui:panes.formatted",
+       "shot": "single-quotes",
+       "hold": 5200
+      },
+      {
+       "id": "semicolons",
+       "do": "click",
+       "at": "ui:options.semicolons",
+       "expect": [
+        {
+         "at": "ui:options.semicolons",
+         "state": "unchecked"
+        },
+        {
+         "at": "ui:panes.formatted",
+         "value": "function greet(name) {\n  const text = 'Hello, ' + name\n  return text\n}\n"
+        }
+       ],
+       "focus": "ui:panes.formatted",
+       "shot": "no-semicolons",
+       "hold": 5000
+      }
+     ]
+    },
+    {
+     "id": "error",
+     "steps": [
+      {
+       "id": "paste",
+       "do": "paste",
+       "at": "ui:panes.code",
+       "text": "const a = {\n  b: 1,,\n};",
+       "expect": [
+        {
+         "at": "doc:status",
+         "says": "ui:status.errorAt",
+         "with": {
+          "line": 2,
+          "column": 8,
+          "message": "Unexpected token"
+         }
+        }
+       ],
+       "shot": "error",
+       "hold": 7300
+      }
+     ]
+    },
+    {
+     "id": "xml",
+     "steps": [
+      {
+       "id": "paste",
+       "do": "paste",
+       "at": "ui:panes.code",
+       "text": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><note id=\"1\"><to>Ann</to><body>Hi <b>there</b></body></note>",
+       "expect": [
+        {
+         "at": "ui:options.language",
+         "says": "ui:options.autoOf",
+         "with": {
+          "language": "XML"
+         }
+        },
+        {
+         "at": "ui:panes.formatted",
+         "value": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<note id=\"1\">\n  <to>Ann</to>\n  <body>Hi <b>there</b></body>\n</note>\n"
+        }
+       ],
+       "shot": "xml",
+       "hold": 7000
+      },
+      {
+       "id": "indent",
+       "do": "choose",
+       "at": "ui:options.indent",
+       "option": "ui:options.spaces4",
+       "expect": [
+        {
+         "at": "ui:panes.formatted",
+         "value": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<note id=\"1\">\n    <to>Ann</to>\n    <body>Hi <b>there</b></body>\n</note>\n"
+        }
+       ],
+       "focus": "ui:panes.formatted",
+       "shot": "xml-indent",
+       "hold": 4400
+      }
+     ]
+    }
+   ]
+  },
+  "pages": {
+   "en": {
+    "front": {
+     "slug": "code-format",
+     "params": {
+      "demo": {
+       "tour": "main",
+       "poster": "formatted"
+      },
+      "settings": {
+       "language": {
+        "label": "ui:options.language",
+        "values": {
+         "auto": "ui:options.auto",
+         "javascript": "JavaScript",
+         "typescript": "TypeScript",
+         "css": "CSS",
+         "scss": "SCSS",
+         "less": "LESS",
+         "html": "HTML",
+         "xml": "XML",
+         "markdown": "Markdown",
+         "yaml": "YAML"
+        },
+        "shot": "xml"
+       },
+       "indent": {
+        "label": "ui:options.indent",
+        "values": {
+         "2": "ui:options.spaces2",
+         "4": "ui:options.spaces4",
+         "tab": "ui:options.tab"
+        },
+        "shot": "xml-indent"
+       },
+       "lineWidth": {
+        "label": "ui:options.lineWidth",
+        "values": {
+         "80": "80",
+         "100": "100",
+         "120": "120"
+        }
+       },
+       "semi": {
+        "label": "ui:options.semicolons",
+        "shot": "no-semicolons"
+       },
+       "singleQuote": {
+        "label": "ui:options.quotes",
+        "shot": "single-quotes"
+       },
+       "trailingComma": {
+        "label": "ui:options.trailingCommas",
+        "values": {
+         "all": "ui:options.trailingAll",
+         "es5": "ui:options.trailingEs5",
+         "none": "ui:options.trailingNone"
+        }
+       },
+       "whitespace": {
+        "label": "ui:options.whitespace",
+        "values": {
+         "css": "ui:options.whitespaceCss",
+         "strict": "ui:options.whitespaceStrict",
+         "ignore": "ui:options.whitespaceIgnore"
+        }
+       },
+       "proseWrap": {
+        "label": "ui:options.proseWrap",
+        "values": {
+         "preserve": "ui:options.wrapPreserve",
+         "always": "ui:options.wrapAlways",
+         "never": "ui:options.wrapNever"
+        }
+       }
+      },
+      "limits": [
+       "LIVE_INPUT"
+      ],
+      "related": [
+       "json",
+       "sql-format",
+       "yaml-json",
+       "html-to-jsx",
+       "markdown-preview"
+      ],
+      "keyphrases": [
+       "code formatter",
+       "prettier formatter"
+      ]
+     },
+     "title": "Code formatter for JavaScript, CSS, HTML, XML",
+     "description": "Format JavaScript, TypeScript, CSS, HTML, XML, Markdown and YAML in a browser tab with Prettier. Errors name the line; the code is never sent anywhere.",
+     "draft": true,
+     "keywords": [
+      "code formatter",
+      "prettier formatter",
+      "javascript formatter",
+      "css formatter",
+      "html formatter",
+      "xml formatter",
+      "beautify code"
+     ]
+    },
+    "body": "\n# Code formatter for JavaScript, CSS, HTML, XML and more\n\n{{facts.summary}}\n\n{{media.demo}}\n\nThe Code Formatter lays out code that came on one line or in someone else's style. Eight of its languages are formatted\nby Prettier, XML by the tool's own printer after a strict well-formedness check. It runs in the browser tab and works\noffline: the code is never sent anywhere.\n\nIt changes the layout, not the meaning. In XML an element with text in it stays on one line, because a line break\nthere would change the text.\n\n## How it works {#how}\n\nPaste or type code into {{ui:panes.code}}, or open a file with {{ui:options.openFile}}. With {{ui:options.language}} on\n{{ui:options.auto}}, the tool recognises the language from the text and names it in the list. The result appears in\n{{ui:panes.formatted}}. When the code does not parse, the line under it names the line and the column of the first\nerror; press the error to put the caret there.\n\nCode of up to {{facts.limits.LIVE_INPUT}} characters is formatted a moment after you stop typing, and at once after an\noption changes. Larger code waits for {{ui:options.run}} (Ctrl+Enter), and {{ui:options.cancel}} stops it. Each\nlanguage has its own upper limit; code over it is refused. The work happens in a background worker, so the page keeps\nanswering.\n\nUnder the language list, a second row shows only the options of the chosen language. {{kit:copy.copy}} and\n{{ui:buttons.save}} take the result; a saved file gets the language's extension.\n\n## Step by step {#steps}\n\n### Put a function in your project's style {#tour.main}\n\n1. Paste code. {{ui:options.auto}} recognises JavaScript, and the code is formatted at once. {#step.main.paste}\n2. Choose {{ui:options.quoteSingle}} quotes: the strings change, nothing else. {#step.main.quotes}\n3. Turn off {{ui:options.semicolons}}: the statements end without them. {#step.main.semicolons}\n\n### Find a syntax error {#tour.error}\n\n{{media.shot.error}}\n\n1. A syntax error is named with its line and column. Press it to put the caret there. {#step.error.paste}\n\n### Indent XML {#tour.xml}\n\n1. XML on one line: each element starts a line, an element with text stays whole. {#step.xml.paste}\n2. Choose {{ui:options.spaces4}} in {{ui:options.indent}}. {#step.xml.indent}\n\n## Settings {#settings}\n\n{{facts.settings}}\n\nThe tool keeps one set of options for every language: {{ui:options.quotes}} chosen for JavaScript also applies to CSS.\n\n- {{ui:options.auto}} recognises the language from the start of the text. Choose a language when the tool cannot tell,\n  or to format the text as another one. {#setting.language}\n- How far each level is indented. YAML does not allow tabs: with {{ui:options.tab}} chosen, YAML gets 2 spaces.\n  {#setting.indent}\n- The width Prettier keeps lines within when it can. XML has no line width. {#setting.lineWidth}\n- JavaScript and TypeScript: end statements with a semicolon. {#setting.semi}\n- Strings in {{ui:options.quoteDouble}} or {{ui:options.quoteSingle}} quotes: JavaScript, TypeScript, CSS, SCSS, LESS\n  and YAML. {#setting.singleQuote}\n- JavaScript and TypeScript, in a list that spans lines: a comma after the last item wherever the syntax allows\n  ({{ui:options.trailingAll}}), only in arrays and objects ({{ui:options.trailingEs5}}), or never\n  ({{ui:options.trailingNone}}). {#setting.trailingComma}\n- HTML: how spaces between tags are treated. {{ui:options.whitespaceCss}} follows each element's CSS display,\n  {{ui:options.whitespaceStrict}} keeps every space as meaningful, {{ui:options.whitespaceIgnore}} treats them as\n  layout. {#setting.whitespace}\n- Markdown: whether long lines of text are wrapped at the line width, joined, or kept as written. {#setting.proseWrap}\n\n## Limits {#limits}\n\n{{facts.limits}}\n\n## What stays on your computer {#privacy}\n\n{{facts.history}}\n\n## From the new tab {#new-tab}\n\n{{facts.newTab}}\n\n## Related tools {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   }
+  },
+  "lock": {
+   "version": 1,
+   "tool": "code-format",
+   "facts": "fd2cf8865f1a5f36",
+   "tours": {
+    "main": {
+     "source": "7b0cc35f9376f6a5",
+     "checkpoints": {
+      "formatted": "92c73052bac79659",
+      "single-quotes": "62ec5f8ee2d204f5",
+      "no-semicolons": "227450050d89bd67"
+     }
+    },
+    "error": {
+     "source": "f31ae7d46554496f",
+     "checkpoints": {
+      "error": "37ecd56d0ce425a7"
+     }
+    },
+    "xml": {
+     "source": "5cd7443e11246917",
+     "checkpoints": {
+      "xml": "92debebfb102b5d1",
+      "xml-indent": "d10c884df3b83863"
+     }
+    }
+   },
+   "pages": {
+    "en": {
+     "front": "0ab7432446f89c1c",
+     "sections": {
+      "_top": {
+       "text": "7b06f35d79102977",
+       "refs": "dc5acc9781aea40c"
+      },
+      "how": {
+       "text": "86fed3fbcf7895d4",
+       "refs": "5f66e926f3dee132"
+      },
+      "steps": {
+       "text": "8376e0f3662dad98",
+       "refs": "57b3a3979ab32f94"
+      },
+      "settings": {
+       "text": "e2ec7f82d4973ea5",
+       "refs": "f6c5c5e871a97eea"
+      },
+      "limits": {
+       "text": "2378afb4fd3d0607",
+       "refs": "93b6571506e69d04"
+      },
+      "privacy": {
+       "text": "30f2b5a4b1ffe292",
+       "refs": "4650a78357f15afb"
+      },
+      "new-tab": {
+       "text": "0ec3284bedd6dc44",
+       "refs": "241a95032ba48577"
+      },
+      "related": {
+       "text": "a80875a5ef6ed01d",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    }
+   }
+  }
+ }
+}

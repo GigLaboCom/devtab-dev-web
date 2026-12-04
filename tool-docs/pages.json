@@ -5,7 +5,34 @@
       "order": 1,
       "locales": {
         "en": {
-          "hash": "55330d787c06c98b",
+          "hash": "c3cbd531a9cb9c8e",
+          "modified": "2026-12-04",
+          "draft": true
+        },
+        "ru": {
+          "hash": "5c3ab02655e6eeaa",
+          "modified": "2026-12-04",
+          "draft": true
+        }
+      }
+    },
+    "base64": {
+      "slug": "base64",
+      "order": 2,
+      "locales": {
+        "en": {
+          "hash": "cf395446b79c8a6c",
+          "modified": "2026-12-04",
+          "draft": true
+        }
+      }
+    },
+    "url": {
+      "slug": "url",
+      "order": 3,
+      "locales": {
+        "en": {
+          "hash": "f914ed714934d68e",
           "modified": "2026-12-04",
           "draft": true
         }
@@ -16,7 +43,452 @@
       "order": 4,
       "locales": {
         "en": {
-          "hash": "d9303b7447f3aedd",
+          "hash": "06b5b4d3ad77c123",
+          "modified": "2026-12-04",
+          "draft": true
+        },
+        "ru": {
+          "hash": "2e76173c16f0380e",
+          "modified": "2026-12-04",
+          "draft": true
+        }
+      }
+    },
+    "unix-time": {
+      "slug": "unix-time",
+      "order": 5,
+      "locales": {
+        "en": {
+          "hash": "f5ec24487126a24e",
+          "modified": "2026-12-04",
+          "draft": true
+        }
+      }
+    },
+    "uuid": {
+      "slug": "uuid",
+      "order": 6,
+      "locales": {
+        "en": {
+          "hash": "1a639652cd33e249",
+          "modified": "2026-12-04",
+          "draft": true
+        }
+      }
+    },
+    "password": {
+      "slug": "password",
+      "order": 7,
+      "locales": {
+        "en": {
+          "hash": "0a911ebcf9ffbaa9",
+          "modified": "2026-12-04",
+          "draft": true
+        }
+      }
+    },
+    "hash": {
+      "slug": "hash",
+      "order": 8,
+      "locales": {
+        "en": {
+          "hash": "892674425a37ab2c",
+          "modified": "2026-12-04",
+          "draft": true
+        }
+      }
+    },
+    "regexp": {
+      "slug": "regexp",
+      "order": 9,
+      "locales": {
+        "en": {
+          "hash": "88fb0326fdee8bc3",
+          "modified": "2026-12-04",
+          "draft": true
+        }
+      }
+    },
+    "text-diff": {
+      "slug": "compare-code",
+      "order": 10,
+      "locales": {
+        "en": {
+          "hash": "23573f4218a4ad3f",
+          "modified": "2026-12-04",
+          "draft": true
+        }
+      }
+    },
+    "yaml-json": {
+      "slug": "yaml-json",
+      "order": 11,
+      "locales": {
+        "en": {
+          "hash": "fa11d7caf811a8de",
+          "modified": "2026-12-04",
+          "draft": true
+        }
+      }
+    },
+    "cron": {
+      "slug": "cron",
+      "order": 12,
+      "locales": {
+        "en": {
+          "hash": "114bb10aba3a5b28",
+          "modified": "2026-12-04",
+          "draft": true
+        }
+      }
+    },
+    "color": {
+      "slug": "color",
+      "order": 13,
+      "locales": {
+        "en": {
+          "hash": "f049980877d1cbba",
+          "modified": "2026-12-04",
+          "draft": true
+        }
+      }
+    },
+    "case": {
+      "slug": "case",
+      "order": 14,
+      "locales": {
+        "en": {
+          "hash": "18a98d9133cc55e8",
+          "modified": "2026-12-04",
+          "draft": true
+        }
+      }
+    },
+    "number-base": {
+      "slug": "number-base",
+      "order": 15,
+      "locales": {
+        "en": {
+          "hash": "b5eec1bc8b839ca5",
+          "modified": "2026-12-04",
+          "draft": true
+        }
+      }
+    },
+    "lines": {
+      "slug": "lines",
+      "order": 16,
+      "locales": {
+        "en": {
+          "hash": "e4146e93609f6313",
+          "modified": "2026-12-04",
+          "draft": true
+        }
+      }
+    },
+    "html-entities": {
+      "slug": "html-entities",
+      "order": 17,
+      "locales": {
+        "en": {
+          "hash": "a8753ec47b4e4495",
+          "modified": "2026-12-04",
+          "draft": true
+        }
+      }
+    },
+    "backslash-escape": {
+      "slug": "backslash-escape",
+      "order": 18,
+      "locales": {
+        "en": {
+          "hash": "aac2d8796ff2b99a",
+          "modified": "2026-12-04",
+          "draft": true
+        }
+      }
+    },
+    "hex-ascii": {
+      "slug": "hex-ascii",
+      "order": 19,
+      "locales": {
+        "en": {
+          "hash": "1177177d80aad77d",
+          "modified": "2026-12-04",
+          "draft": true
+        }
+      }
+    },
+    "code-format": {
+      "slug": "code-format",
+      "order": 20,
+      "locales": {
+        "en": {
+          "hash": "925db00f1907c148",
+          "modified": "2026-12-04",
+          "draft": true
+        }
+      }
+    },
+    "sql-format": {
+      "slug": "sql-format",
+      "order": 21,
+      "locales": {
+        "en": {
+          "hash": "dddc7958b62e3989",
+          "modified": "2026-12-04",
+          "draft": true
+        }
+      }
+    },
+    "json-csv": {
+      "slug": "json-csv",
+      "order": 22,
+      "locales": {
+        "en": {
+          "hash": "38a290b20ee76f61",
+          "modified": "2026-12-04",
+          "draft": true
+        }
+      }
+    },
+    "markdown-preview": {
+      "slug": "markdown-preview",
+      "order": 23,
+      "locales": {
+        "en": {
+          "hash": "9a6268d11cd5df7a",
+          "modified": "2026-12-04",
+          "draft": true
+        }
+      }
+    },
+    "html-preview": {
+      "slug": "html-preview",
+      "order": 24,
+      "locales": {
+        "en": {
+          "hash": "173dd6f86344d637",
+          "modified": "2026-12-04",
+          "draft": true
+        }
+      }
+    },
+    "qr": {
+      "slug": "qr",
+      "order": 25,
+      "locales": {
+        "en": {
+          "hash": "a74914cce432110c",
+          "modified": "2026-12-04",
+          "draft": true
+        }
+      }
+    },
+    "x509": {
+      "slug": "x509",
+      "order": 26,
+      "locales": {
+        "en": {
+          "hash": "2792acafcf278b36",
+          "modified": "2026-12-04",
+          "draft": true
+        }
+      }
+    },
+    "base64-image": {
+      "slug": "base64-image",
+      "order": 27,
+      "locales": {
+        "en": {
+          "hash": "d4f0acabe4837638",
+          "modified": "2026-12-04",
+          "draft": true
+        }
+      }
+    },
+    "string-inspector": {
+      "slug": "string-inspector",
+      "order": 28,
+      "locales": {
+        "en": {
+          "hash": "e12bb7a60ad17cae",
+          "modified": "2026-12-04",
+          "draft": true
+        }
+      }
+    },
+    "random-string": {
+      "slug": "random-string",
+      "order": 29,
+      "locales": {
+        "en": {
+          "hash": "916b0ef27383ddf0",
+          "modified": "2026-12-04",
+          "draft": true
+        }
+      }
+    },
+    "lorem-ipsum": {
+      "slug": "lorem-ipsum",
+      "order": 30,
+      "locales": {
+        "en": {
+          "hash": "44378adec64785bb",
+          "modified": "2026-12-04",
+          "draft": true
+        }
+      }
+    },
+    "json-to-code": {
+      "slug": "json-to-code",
+      "order": 31,
+      "locales": {
+        "en": {
+          "hash": "f1f40e9ff9d1ef33",
+          "modified": "2026-12-04",
+          "draft": true
+        }
+      }
+    },
+    "curl-to-code": {
+      "slug": "curl-to-code",
+      "order": 32,
+      "locales": {
+        "en": {
+          "hash": "1313e497fae13188",
+          "modified": "2026-12-04",
+          "draft": true
+        }
+      }
+    },
+    "html-to-jsx": {
+      "slug": "html-to-jsx",
+      "order": 33,
+      "locales": {
+        "en": {
+          "hash": "a1559f65e87472c9",
+          "modified": "2026-12-04",
+          "draft": true
+        }
+      }
+    },
+    "svg-to-css": {
+      "slug": "svg-to-css",
+      "order": 34,
+      "locales": {
+        "en": {
+          "hash": "b475c6979f318c1a",
+          "modified": "2026-12-04",
+          "draft": true
+        }
+      }
+    },
+    "json-query": {
+      "slug": "json-query",
+      "order": 35,
+      "locales": {
+        "en": {
+          "hash": "2ed36988ba452ca1",
+          "modified": "2026-12-04",
+          "draft": true
+        }
+      }
+    },
+    "password-hash": {
+      "slug": "password-hash",
+      "order": 36,
+      "locales": {
+        "en": {
+          "hash": "df85fa03bb38f7d5",
+          "modified": "2026-12-04",
+          "draft": true
+        }
+      }
+    },
+    "compress": {
+      "slug": "compress",
+      "order": 37,
+      "locales": {
+        "en": {
+          "hash": "67394beba7cbb2b7",
+          "modified": "2026-12-04",
+          "draft": true
+        }
+      }
+    },
+    "base64-file": {
+      "slug": "base64-file",
+      "order": 38,
+      "locales": {
+        "en": {
+          "hash": "2b57b531885544d9",
+          "modified": "2026-12-04",
+          "draft": true
+        }
+      }
+    },
+    "date-calc": {
+      "slug": "date-calc",
+      "order": 39,
+      "locales": {
+        "en": {
+          "hash": "498d9a510494657d",
+          "modified": "2026-12-04",
+          "draft": true
+        }
+      }
+    },
+    "subnet": {
+      "slug": "subnet",
+      "order": 40,
+      "locales": {
+        "en": {
+          "hash": "48f33d8610a013e6",
+          "modified": "2026-12-04",
+          "draft": true
+        }
+      }
+    },
+    "data-units": {
+      "slug": "data-units",
+      "order": 41,
+      "locales": {
+        "en": {
+          "hash": "336ffe0b8cf149e8",
+          "modified": "2026-12-04",
+          "draft": true
+        }
+      }
+    },
+    "json-schema": {
+      "slug": "json-schema",
+      "order": 42,
+      "locales": {
+        "en": {
+          "hash": "b2fc02c062a24108",
+          "modified": "2026-12-04",
+          "draft": true
+        }
+      }
+    },
+    "keys": {
+      "slug": "keys",
+      "order": 43,
+      "locales": {
+        "en": {
+          "hash": "dcbda8f05319cbf2",
+          "modified": "2026-12-04",
+          "draft": true
+        }
+      }
+    },
+    "image-convert": {
+      "slug": "image-convert",
+      "order": 44,
+      "locales": {
+        "en": {
+          "hash": "dc7c39b86520dce9",
           "modified": "2026-12-04",
           "draft": true
         }

@@ -3,7 +3,7 @@
  "version": 1,
  "from": {
   "version": "0.0.1",
-  "commit": "3da2914",
+  "commit": "10e1b07",
   "dirty": false
  },
  "tool": "jwt",
@@ -120,6 +120,7 @@
    "options.signingSecret": "Signaturgeheimnis",
    "options.showSigningSecret": "Signaturgeheimnis anzeigen",
    "options.hideSigningSecret": "Signaturgeheimnis verbergen",
+   "options.signingSecretFormat": "Format des Signaturgeheimnisses",
    "options.signedToken": "Signiertes Token",
    "options.decodeIt": "Dekodieren",
    "placeholders.token": "JWT einfügen: eyJ…",
@@ -336,6 +337,7 @@
    "options.signingSecret": "Signing secret",
    "options.showSigningSecret": "Show signing secret",
    "options.hideSigningSecret": "Hide signing secret",
+   "options.signingSecretFormat": "Signing secret format",
    "options.signedToken": "Signed token",
    "options.decodeIt": "Decode it",
    "placeholders.token": "Paste a JWT: eyJ…",
@@ -552,6 +554,7 @@
    "options.signingSecret": "Secreto de firma",
    "options.showSigningSecret": "Mostrar secreto de firma",
    "options.hideSigningSecret": "Ocultar secreto de firma",
+   "options.signingSecretFormat": "Formato del secreto de firma",
    "options.signedToken": "Token firmado",
    "options.decodeIt": "Decodificarlo",
    "placeholders.token": "Pega un JWT: eyJ…",
@@ -772,6 +775,7 @@
    "options.signingSecret": "Secret de signature",
    "options.showSigningSecret": "Afficher le secret de signature",
    "options.hideSigningSecret": "Masquer le secret de signature",
+   "options.signingSecretFormat": "Format du secret de signature",
    "options.signedToken": "Jeton signé",
    "options.decodeIt": "Le décoder",
    "placeholders.token": "Collez un JWT : eyJ…",
@@ -992,6 +996,7 @@
    "options.signingSecret": "Segredo de assinatura",
    "options.showSigningSecret": "Mostrar segredo de assinatura",
    "options.hideSigningSecret": "Ocultar segredo de assinatura",
+   "options.signingSecretFormat": "Formato do segredo de assinatura",
    "options.signedToken": "Token assinado",
    "options.decodeIt": "Decodificá-lo",
    "placeholders.token": "Cole um JWT: eyJ…",
@@ -1212,6 +1217,7 @@
    "options.signingSecret": "Секрет для подписи",
    "options.showSigningSecret": "Показать секрет для подписи",
    "options.hideSigningSecret": "Скрыть секрет для подписи",
+   "options.signingSecretFormat": "Формат секрета для подписи",
    "options.signedToken": "Подписанный токен",
    "options.decodeIt": "Декодировать его",
    "placeholders.token": "Вставьте JWT: eyJ…",
@@ -1532,7 +1538,7 @@
    "version": 1,
    "tool": "jwt",
    "env": {
-    "clock": "2025-11-19T12:20:00Z"
+    "clock": "2025-11-19T12:19:30Z"
    },
    "tours": [
     {
@@ -1559,7 +1565,10 @@
          "at": "doc:times",
          "says": "ui:times.validFor",
          "with": {
-          "amount": "40 minutes"
+          "amount": {
+           "quantity": 40,
+           "unit": "minute"
+          }
          }
         }
        ],
@@ -1604,7 +1613,7 @@
          "state": "visible"
         }
        ],
-       "hold": 4000
+       "hold": 4400
       },
       {
        "id": "key",
@@ -1618,7 +1627,7 @@
         }
        ],
        "shot": "signed",
-       "hold": 4700
+       "hold": 5400
       }
      ]
     }
@@ -1648,7 +1657,7 @@
         "shot": "signed"
        },
        "signSecretFormat": {
-        "label": "ui:options.secretFormat",
+        "label": "ui:options.signingSecretFormat",
         "values": {
          "text": "ui:options.textUtf8",
          "base64": "Base64",
@@ -1684,31 +1693,92 @@
      ]
     },
     "body": "\n# JWT decoder and signature check\n\n{{facts.summary}}\n\n{{media.demo}}\n\nThe JWT tool splits a JSON Web Token into its header, payload and signature, names the registered claims, turns the\ntimes in them into dates, and checks the signature with the key you give it.\n\nIt works in the browser tab, offline. Neither the token nor the key is sent anywhere.\n\n## How it works {#how}\n\nPaste a token into {{ui:options.token}}. The header and the payload are shown at once, and a line says how long the\ntoken is still valid. Until you give a key the tool says {{ui:status.noKey}}: decoding alone does not prove who made the\ntoken.\n\nFor a token signed with a shared secret, type the secret into {{ui:options.secret}} and choose how it is written in\n{{ui:options.secretFormat}}. For a token signed with a private key, paste the matching public key into\n{{ui:options.publicKey}}. When the signature matches, the tool says {{ui:status.valid}}.\n\n{{ui:options.sign}} mode goes the other way: edit the header and the payload, give a key, and the signed token is built\nas you type.\n\n## Step by step {#steps}\n\n### Decode a token and check its signature {#tour.main}\n\n1. Paste a token: it is decoded at once. Without a key the tool says {{ui:status.noKey}}. {#step.main.token}\n2. Each registered claim is named, and each time is shown as a date. {#step.main.claims}\n3. Give the secret: the tool says {{ui:status.valid}}. {#step.main.secret}\n\n### Sign a token {#tour.sign}\n\n1. {{ui:options.sign}} opens the header and the payload for editing. {#step.sign.mode}\n2. With a key in {{ui:options.signingSecret}}, the signed token appears below. {#step.sign.key}\n\n## Settings {#settings}\n\n{{facts.settings}}\n\n- How the secret is written: as text, Base64, hex or a JWK. {#setting.secretFormat}\n- In {{ui:options.sign}} mode, signs the JSON without spaces and line breaks. {#setting.compact}\n- The same for the signing secret in {{ui:options.sign}} mode, chosen apart from the one of {{ui:options.decode}} mode.\n  {#setting.signSecretFormat}\n\n## Limits {#limits}\n\n{{facts.limits}}\n\n## What stays on your computer {#privacy}\n\n{{facts.history}}\n\n## From the new tab {#new-tab}\n\n{{facts.newTab}}\n\n## Related tools {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   },
+   "ru": {
+    "front": {
+     "slug": "jwt",
+     "params": {
+      "demo": {
+       "tour": "main",
+       "poster": "verified"
+      },
+      "settings": {
+       "secretFormat": {
+        "label": "ui:options.secretFormat",
+        "values": {
+         "text": "ui:options.textUtf8",
+         "base64": "Base64",
+         "hex": "Hex",
+         "jwk": "JWK"
+        }
+       },
+       "compact": {
+        "label": "ui:options.compact",
+        "shot": "signed"
+       },
+       "signSecretFormat": {
+        "label": "ui:options.signingSecretFormat",
+        "values": {
+         "text": "ui:options.textUtf8",
+         "base64": "Base64",
+         "hex": "Hex",
+         "jwk": "JWK"
+        }
+       }
+      },
+      "limits": [
+       "MAX_TOKEN"
+      ],
+      "related": [
+       "base64",
+       "json",
+       "x509",
+       "keys",
+       "unix-time"
+      ],
+      "keyphrases": [
+       "декодер jwt",
+       "проверка подписи jwt"
+      ]
+     },
+     "title": "Декодер JWT и проверка подписи",
+     "description": "Расшифруйте JSON Web Token, прочитайте его утверждения и время, проверьте подпись своим секретом или открытым ключом. Всё во вкладке, ничего не отправляется.",
+     "draft": true,
+     "keywords": [
+      "jwt декодер",
+      "декодировать jwt",
+      "проверить подпись jwt",
+      "json web token",
+      "jwt decoder",
+      "jwt verify"
+     ]
+    },
+    "body": "\n# Декодер JWT и проверка подписи\n\n{{facts.summary}}\n\n{{media.demo}}\n\nИнструмент JWT делит JSON Web Token на заголовок, тело и подпись, называет стандартные утверждения (claims), переводит\nуказанное в них время в даты и проверяет подпись ключом, который вы дадите.\n\nОн работает во вкладке браузера, без сети. Ни токен, ни ключ никуда не отправляются.\n\n## Как это работает {#how}\n\nВставьте токен в поле «{{ui:options.token}}». Заголовок и тело показываются сразу, а строка сообщает, сколько ещё\nдействует токен. Пока вы не дали ключ, инструмент пишет «{{ui:status.noKey}}»: одно декодирование не доказывает, кто\nсоздал токен.\n\nЕсли токен подписан общим секретом, введите его в поле «{{ui:options.secret}}» и выберите, как он записан, в поле\n«{{ui:options.secretFormat}}». Если токен подписан закрытым ключом, вставьте парный открытый ключ в поле\n«{{ui:options.publicKey}}». Когда подпись совпадёт, инструмент напишет «{{ui:status.valid}}».\n\nРежим «{{ui:options.sign}}» работает в обратную сторону: правьте заголовок и тело, дайте ключ, и подписанный токен\nсобирается прямо при вводе.\n\n## Пошагово {#steps}\n\n### Расшифровка токена и проверка подписи {#tour.main}\n\n1. Вставьте токен — он сразу разобран. Без ключа: «{{ui:status.noKey}}». {#step.main.token}\n2. Каждое утверждение названо, а время показано датой. {#step.main.claims}\n3. Введите секрет — статус: «{{ui:status.valid}}». {#step.main.secret}\n\n### Подпись токена {#tour.sign}\n\n1. Режим «{{ui:options.sign}}» открывает заголовок и тело для правки. {#step.sign.mode}\n2. С ключом в поле «{{ui:options.signingSecret}}» ниже появляется подписанный токен. {#step.sign.key}\n\n## Настройки {#settings}\n\n{{facts.settings}}\n\n- Как записан секрет: текстом, Base64, hex или JWK. {#setting.secretFormat}\n- В режиме «{{ui:options.sign}}» подписывает JSON без пробелов и переносов строк. {#setting.compact}\n- То же для секрета подписи в режиме «{{ui:options.sign}}»; выбирается отдельно от секрета режима\n  «{{ui:options.decode}}». {#setting.signSecretFormat}\n\n## Ограничения {#limits}\n\n{{facts.limits}}\n\n## Что остаётся на вашем компьютере {#privacy}\n\n{{facts.history}}\n\n## С новой вкладки {#new-tab}\n\n{{facts.newTab}}\n\n## Похожие инструменты {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
    }
   },
   "lock": {
    "version": 1,
    "tool": "jwt",
-   "facts": "a97a12fd74f7b799",
+   "facts": "5feb50ccc51c7eb1",
    "tours": {
     "main": {
-     "source": "f3958e0fd2f2b156",
+     "source": "110e2147d674bbbc",
      "checkpoints": {
-      "decoded": "d9542509de019b91",
-      "claims": "d9542509de019b91",
-      "verified": "fc2980da0f66f4bf"
+      "decoded": "17621d13964d65a9",
+      "claims": "17621d13964d65a9",
+      "verified": "c45a6424d0a4b87d"
      }
     },
     "sign": {
-     "source": "0d1eb62294538e9a",
+     "source": "10ae0d86fc3d03f3",
      "checkpoints": {
-      "signed": "89158a9392a32084"
+      "signed": "18ca359cd4a8461a"
      }
     }
    },
    "pages": {
     "en": {
-     "front": "6b20201625a6a757",
+     "front": "a976b5372d7e817d",
      "sections": {
       "_top": {
        "text": "0cfbccb023b35384",
@@ -1740,6 +1810,43 @@
       },
       "related": {
        "text": "a80875a5ef6ed01d",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    },
+    "ru": {
+     "front": "9f6c5fab150361b1",
+     "sections": {
+      "_top": {
+       "text": "53af425239501ed5",
+       "refs": "75b2ce985ef374e1"
+      },
+      "how": {
+       "text": "2a4e6fb08a5b357b",
+       "refs": "36a0b06deb023198"
+      },
+      "steps": {
+       "text": "19a6706cbb33c51f",
+       "refs": "587f2219ccabdf84"
+      },
+      "settings": {
+       "text": "4a276a6fa6ed2487",
+       "refs": "966f3179b54d664f"
+      },
+      "limits": {
+       "text": "2186b3c4179f2386",
+       "refs": "93b6571506e69d04"
+      },
+      "privacy": {
+       "text": "a10e21117ad2feb2",
+       "refs": "4650a78357f15afb"
+      },
+      "new-tab": {
+       "text": "7695d015f1190e87",
+       "refs": "241a95032ba48577"
+      },
+      "related": {
+       "text": "228070ec3b187994",
        "refs": "7f8b85dbb5bbf36c"
       }
      }

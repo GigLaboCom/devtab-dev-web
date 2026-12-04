@@ -13,7 +13,7 @@
  */
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
@@ -29,12 +29,12 @@ import {
   TITLE_MAX_PIXELS,
 } from '../src/lib/seo.ts';
 import { siteUrl } from '../src/lib/site.ts';
-import { exportCode, type ToolExport, type ToolsIndex } from '../src/lib/tools/docs.ts';
+import { exportCode, LIMIT_NAME, type ToolExport, type ToolsIndex } from '../src/lib/tools/docs.ts';
 import { parseMediaName, readToolMedia } from '../src/lib/tools/media.ts';
 import { toolPage, type ToolPageModel } from '../src/lib/tools/page.ts';
 import { toolDefaultLocale, toolPagesWith, type ToolPageEntry } from '../src/lib/tools/pages.ts';
 import { toolTwin } from '../src/lib/tools/twin.ts';
-import { twinPaths } from '../src/lib/twins.ts';
+import { cell, twinPaths } from '../src/lib/twins.ts';
 import { startBuiltServer } from './built-server.ts';
 import { tags, text } from './html.ts';
 import { catalogues, headProblems, ldJsonProblems, pathOf, titlePixels, urlOf } from './seo.ts';
@@ -204,10 +204,11 @@ test('a draft shows its mark; every reference is resolved; every setting of the 
         assert.ok(main.includes(row.label), `${where}: the setting ${row.label}`);
         assert.ok(main.includes(row.default), `${where}: the default of ${row.label}`);
       }
-      // Built without media: the video's place says it is being made.
+      // Built without media: the video's place, on a page that has one, says it is being made.
+      const demo = model.blocks.some(block => block.t === 'video');
       assert.equal(tags(html, 'video').length, 0, `${where}: no video without media`);
-      assert.ok(html.includes('data-media-placeholder="video"'), `${where}: the video's placeholder`);
-      assert.ok(main.includes(t.videoPending), `${where}: the placeholder's words`);
+      assert.equal(html.includes('data-media-placeholder="video"'), demo, `${where}: the video's placeholder`);
+      assert.equal(main.includes(t.videoPending), demo, `${where}: the placeholder's words`);
     }
   }
 });
@@ -219,6 +220,83 @@ test('a control’s name and a limit come from the tool’s catalogue and code, 
   assert.ok(text(html).includes(String(doc.ui.en['options.sortKeys'])));
   assert.ok(text(html).includes(new Intl.NumberFormat('en').format(doc.limits.MAX_INPUT)));
   assert.match(html, /<strong[^>]*>Sort keys<\/strong>/);
+});
+
+test('a limit is a constant or a field of the logic’s LIMITS object, and both resolve in a line and in the list', () => {
+  for (const name of ['MAX_INPUT', 'SETTLE_MS', 'LIMITS.maxLines', 'LIMITS.liveChars']) assert.match(name, LIMIT_NAME);
+  for (const name of [
+    'max_input',
+    'LIMITS.',
+    'LIMITS.MaxLines',
+    'LIMITS.max.lines',
+    'LIMITS.max_lines',
+    'limits.maxLines',
+  ])
+    assert.doesNotMatch(name, LIMIT_NAME, name);
+  // JSON's export with a LIMITS field added, as the extension's export writes Lines' limits.
+  const json = docOf('json');
+  const page = json.docs?.pages.en;
+  assert.ok(page);
+  const doc = (body: string): ToolExport => ({
+    ...json,
+    limits: { ...json.limits, 'LIMITS.maxLines': 200_000 },
+    docs: {
+      tour: null,
+      pages: {
+        en: {
+          front: { ...page.front, params: { ...page.front.params, limits: ['LIMITS.maxLines', 'MAX_INPUT'] } },
+          body,
+        },
+      },
+    },
+  });
+  const words = {
+    ...catalogues.en.tools,
+    limits: { ...catalogues.en.tools.limits, 'LIMITS.maxLines': 'Lines: {value}.' },
+  };
+  const build = (body: string) => toolPage({ doc: doc(body), locale: 'en', index, words, pageOf: () => undefined });
+  const model = build('# JSON\n\nUp to {{facts.limits.LIMITS.maxLines}} lines.\n\n{{facts.limits}}\n');
+  const said = model.blocks.flatMap(block => (block.t === 'paragraph' ? block.content.map(piece => piece.text) : []));
+  assert.ok(said.join('').includes('Up to 200,000 lines.'), 'a line says LIMITS.maxLines');
+  const list = model.blocks.find(block => block.t === 'limits');
+  assert.deepEqual(list?.t === 'limits' ? list.items : [], [
+    'Lines: 200,000.',
+    words.limits.MAX_INPUT.replace('{value}', new Intl.NumberFormat('en').format(json.limits.MAX_INPUT)),
+  ]);
+  // A name that is not a limit's is an unknown reference; a limit the logic lacks stops the build.
+  assert.throws(() => build('# JSON\n\nUp to {{facts.limits.LIMITS.max.lines}}.\n'), /unknown reference/);
+  assert.throws(() => build('# JSON\n\nUp to {{facts.limits.LIMITS.maxWords}}.\n'), /has no limit LIMITS\.maxWords/);
+});
+
+test('every limit a tool page lists has its sentence in every language of the site', () => {
+  for (const name of Object.keys(catalogues.en.tools.limits)) assert.match(name, LIMIT_NAME, `tools.limits.${name}`);
+  for (const file of readdirSync(join(root, 'tool-docs/v1')).filter(name => name !== 'tools.json')) {
+    const doc = JSON.parse(readFileSync(join(root, 'tool-docs/v1', file), 'utf8')) as ToolExport;
+    for (const [code, page] of Object.entries(doc.docs?.pages ?? {})) {
+      for (const name of page.front.params.limits ?? []) {
+        assert.ok(name in doc.limits, `${doc.tool} (${code}): the logic has the limit ${name}`);
+        for (const locale of locales) {
+          const sentence: string | undefined = (catalogues[locale].tools.limits as Record<string, string>)[name];
+          assert.ok(sentence?.includes('{value}'), `${doc.tool} (${code}): ${locale} has a sentence for ${name}`);
+        }
+      }
+    }
+  }
+});
+
+test('Lines names its limits as fields of its LIMITS object, in a line and in the list', () => {
+  const lines = toolPages.find(page => page.id === 'lines') as ToolPageEntry;
+  const doc = docOf('lines');
+  assert.deepEqual(doc.docs?.pages.en?.front.params.limits?.slice(0, 4), [
+    'LIMITS.maxLines',
+    'LIMITS.maxChars',
+    'LIMITS.liveLines',
+    'LIMITS.liveChars',
+  ]);
+  const html = text(readFileSync(join(dist, pathOf('en', lines.path), 'index.html'), 'utf8'));
+  const max = new Intl.NumberFormat('en').format(doc.limits['LIMITS.maxLines'] as number);
+  assert.ok(html.includes(`takes up to ${max} lines`), 'a line says LIMITS.maxLines');
+  assert.ok(html.includes(catalogues.en.tools.limits['LIMITS.maxLines'].replace('{value}', max)), 'the list says it');
 });
 
 test('with media, the demo is a muted player with its poster and subtitles, and a shot is a picture', () => {
@@ -297,7 +375,7 @@ test('every tool page has a twin in its languages, the same text at both address
       assert.equal(body.includes('draft: true'), model.draft, `${where}: the draft in its front matter`);
       const settings = model.blocks.find(block => block.t === 'settings');
       for (const row of settings?.t === 'settings' ? settings.rows : []) {
-        assert.ok(body.includes(`**${row.label}**`), `${where}: the setting ${row.label}`);
+        assert.ok(body.includes(`**${cell(row.label)}**`), `${where}: the setting ${row.label}`);
       }
     }
   }

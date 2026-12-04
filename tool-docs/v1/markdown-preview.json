@@ -1,0 +1,483 @@
+{
+ "generator": "devtab tool-docs v1 (scripts/tool-docs.mjs)",
+ "version": 1,
+ "from": {
+  "version": "0.0.1",
+  "commit": "10e1b07",
+  "dirty": false
+ },
+ "tool": "markdown-preview",
+ "order": 23,
+ "output": {
+  "origin": "input"
+ },
+ "detect": false,
+ "shortcut": null,
+ "keywords": [
+  "markdown",
+  "md",
+  "preview",
+  "render",
+  "readme",
+  "commonmark",
+  "gfm",
+  "table"
+ ],
+ "title": {
+  "de": "Markdown-Vorschau",
+  "en": "Markdown Preview",
+  "es": "Vista previa de Markdown",
+  "fr": "Aperçu Markdown",
+  "pt_BR": "Prévia de Markdown",
+  "ru": "Предпросмотр Markdown"
+ },
+ "summary": {
+  "de": "Zeigt, wie Markdown dargestellt wird. Es wird nichts geladen und nichts ausgeführt.",
+  "en": "See how Markdown renders. Nothing is loaded and nothing runs.",
+  "es": "Muestra cómo se ve el Markdown. No se carga nada y no se ejecuta nada.",
+  "fr": "Montre comment le Markdown s’affiche. Rien n’est chargé et rien ne s’exécute.",
+  "pt_BR": "Mostra como o Markdown é exibido. Nada é carregado e nada é executado.",
+  "ru": "Показывает, как отображается Markdown. Ничего не загружается и ничего не выполняется."
+ },
+ "settings": [],
+ "limits": {
+  "LIVE_INPUT": 65536,
+  "MAX_INPUT": 1048576,
+  "SETTLE_MS": 300
+ },
+ "history": {
+  "kinds": [
+   "preview"
+  ],
+  "secretKinds": []
+ },
+ "ui": {
+  "de": {
+   "definition.title": "Markdown-Vorschau",
+   "definition.summary": "Zeigt, wie Markdown dargestellt wird. Es wird nichts geladen und nichts ausgeführt.",
+   "history.kinds.preview": "Vorschau angezeigt",
+   "history.records": "Das Markdown, das Sie eingegeben oder eingefügt haben, und den Zeitpunkt, an dem Sie sein HTML kopiert haben.",
+   "history.never": "Das HTML der Vorschau (es wird aus dem Markdown neu erzeugt) und einen Text über 1 MB (das Tool lehnt ihn ab). Was gespeichert wird, wird unverschlüsselt gespeichert – ein Master-Passwort verschlüsselt es nicht.",
+   "panes.preview": "Vorschau",
+   "panes.copyHtml": "HTML kopieren",
+   "panes.placeholder": "# Markdown hier einfügen",
+   "panes.empty": "Hier erscheint die Vorschau.",
+   "errors.tooLarge": "Der Text ist größer als 1 MB. Die Markdown-Vorschau verarbeitet Texte bis 1 MB.",
+   "restore.locked": "Dieser Eintrag ist verschlüsselt: Entsperren Sie den Verlauf, um ihn zu öffnen.",
+   "restore.newerSchema": "Dieser Eintrag wurde von einer neueren Version des Tools gespeichert.",
+   "restore.failed": "Dieser Eintrag konnte nicht geöffnet werden.",
+   "restore.opened": "Aus dem Verlauf geöffnet: {label}.",
+   "restore.anEntry": "ein Eintrag",
+   "entry.characters": {
+    "one": "{count} Zeichen",
+    "other": "{count} Zeichen"
+   },
+   "entry.htmlCopied": "HTML kopiert"
+  },
+  "en": {
+   "definition.title": "Markdown Preview",
+   "definition.summary": "See how Markdown renders. Nothing is loaded and nothing runs.",
+   "history.kinds.preview": "Previewed",
+   "history.records": "The Markdown you typed or pasted, and when you copied its HTML.",
+   "history.never": "The preview’s HTML (it is drawn again from the Markdown), or a text over 1 MB (the tool refuses it). What is kept is kept in clear — a master password does not encrypt it.",
+   "panes.preview": "Preview",
+   "panes.copyHtml": "Copy HTML",
+   "panes.placeholder": "# Paste Markdown here",
+   "panes.empty": "The preview appears here.",
+   "errors.tooLarge": "Text is larger than 1 MB. Markdown Preview works with up to 1 MB.",
+   "restore.locked": "This entry is encrypted: unlock the history to open it.",
+   "restore.newerSchema": "This entry was kept by a newer version of the tool.",
+   "restore.failed": "This entry could not be opened.",
+   "restore.opened": "Opened from History: {label}.",
+   "restore.anEntry": "an entry",
+   "entry.characters": {
+    "one": "{count} character",
+    "other": "{count} characters"
+   },
+   "entry.htmlCopied": "HTML copied"
+  },
+  "es": {
+   "definition.title": "Vista previa de Markdown",
+   "definition.summary": "Muestra cómo se ve el Markdown. No se carga nada y no se ejecuta nada.",
+   "history.kinds.preview": "Vista previa",
+   "history.records": "El Markdown que escribiste o pegaste, y el momento en que copiaste su HTML.",
+   "history.never": "El HTML de la vista previa (se vuelve a dibujar a partir del Markdown) ni un texto de más de 1 MB (la herramienta lo rechaza). Lo que se guarda se guarda sin cifrar: una contraseña maestra no lo cifra.",
+   "panes.preview": "Vista previa",
+   "panes.copyHtml": "Copiar HTML",
+   "panes.placeholder": "# Pega el Markdown aquí",
+   "panes.empty": "Aquí aparece la vista previa.",
+   "errors.tooLarge": "El texto es mayor que 1 MB. La vista previa de Markdown admite hasta 1 MB.",
+   "restore.locked": "Esta entrada está cifrada: desbloquea el historial para abrirla.",
+   "restore.newerSchema": "Esta entrada la guardó una versión más reciente de la herramienta.",
+   "restore.failed": "No se pudo abrir esta entrada.",
+   "restore.opened": "Abierta desde el historial: {label}.",
+   "restore.anEntry": "una entrada",
+   "entry.characters": {
+    "one": "{count} carácter",
+    "many": "{count} de caracteres",
+    "other": "{count} caracteres"
+   },
+   "entry.htmlCopied": "HTML copiado"
+  },
+  "fr": {
+   "definition.title": "Aperçu Markdown",
+   "definition.summary": "Montre comment le Markdown s’affiche. Rien n’est chargé et rien ne s’exécute.",
+   "history.kinds.preview": "Aperçu affiché",
+   "history.records": "Le Markdown que vous avez saisi ou collé, et le moment où vous avez copié son HTML.",
+   "history.never": "Le HTML de l’aperçu (il est redessiné à partir du Markdown) ni un texte de plus de 1 Mo (l’outil le refuse). Ce qui est conservé l’est en clair : un mot de passe principal ne le chiffre pas.",
+   "panes.preview": "Aperçu",
+   "panes.copyHtml": "Copier le HTML",
+   "panes.placeholder": "# Collez le Markdown ici",
+   "panes.empty": "L’aperçu apparaît ici.",
+   "errors.tooLarge": "Le texte dépasse 1 Mo. L’aperçu Markdown accepte jusqu’à 1 Mo.",
+   "restore.locked": "Cette entrée est chiffrée : déverrouillez l’historique pour l’ouvrir.",
+   "restore.newerSchema": "Cette entrée a été conservée par une version plus récente de l’outil.",
+   "restore.failed": "Cette entrée n’a pas pu être ouverte.",
+   "restore.opened": "Ouvert depuis l’historique : {label}.",
+   "restore.anEntry": "une entrée",
+   "entry.characters": {
+    "one": "{count} caractère",
+    "many": "{count} de caractères",
+    "other": "{count} caractères"
+   },
+   "entry.htmlCopied": "HTML copié"
+  },
+  "pt_BR": {
+   "definition.title": "Prévia de Markdown",
+   "definition.summary": "Mostra como o Markdown é exibido. Nada é carregado e nada é executado.",
+   "history.kinds.preview": "Prévia exibida",
+   "history.records": "O Markdown que você digitou ou colou, e o momento em que você copiou o HTML dele.",
+   "history.never": "O HTML da prévia (ele é desenhado de novo a partir do Markdown) nem um texto acima de 1 MB (a ferramenta o recusa). O que é guardado fica sem criptografia: a senha mestra não o criptografa.",
+   "panes.preview": "Prévia",
+   "panes.copyHtml": "Copiar HTML",
+   "panes.placeholder": "# Cole o Markdown aqui",
+   "panes.empty": "A prévia aparece aqui.",
+   "errors.tooLarge": "O texto é maior que 1 MB. A prévia de Markdown aceita até 1 MB.",
+   "restore.locked": "Esta entrada está criptografada: desbloqueie o histórico para abri-la.",
+   "restore.newerSchema": "Esta entrada foi guardada por uma versão mais nova da ferramenta.",
+   "restore.failed": "Não foi possível abrir esta entrada.",
+   "restore.opened": "Aberta do histórico: {label}.",
+   "restore.anEntry": "uma entrada",
+   "entry.characters": {
+    "one": "{count} caractere",
+    "many": "{count} de caracteres",
+    "other": "{count} caracteres"
+   },
+   "entry.htmlCopied": "HTML copiado"
+  },
+  "ru": {
+   "definition.title": "Предпросмотр Markdown",
+   "definition.summary": "Показывает, как отображается Markdown. Ничего не загружается и ничего не выполняется.",
+   "history.kinds.preview": "Просмотрено",
+   "history.records": "Markdown, который вы ввели или вставили, и момент, когда вы скопировали его HTML.",
+   "history.never": "HTML предпросмотра (он строится заново из Markdown) и текст больше 1 МБ (инструмент его не принимает). Сохранённое хранится открыто — мастер-пароль его не шифрует.",
+   "panes.preview": "Предпросмотр",
+   "panes.copyHtml": "Копировать HTML",
+   "panes.placeholder": "# Вставьте Markdown сюда",
+   "panes.empty": "Здесь появится предпросмотр.",
+   "errors.tooLarge": "Текст больше 1 МБ. Предпросмотр Markdown работает с текстом до 1 МБ.",
+   "restore.locked": "Эта запись зашифрована: разблокируйте историю, чтобы её открыть.",
+   "restore.newerSchema": "Эту запись сохранила более новая версия инструмента.",
+   "restore.failed": "Эту запись не удалось открыть.",
+   "restore.opened": "Открыто из истории: {label}.",
+   "restore.anEntry": "запись",
+   "entry.characters": {
+    "one": "{count} символ",
+    "few": "{count} символа",
+    "many": "{count} символов",
+    "other": "{count} символа"
+   },
+   "entry.htmlCopied": "HTML скопирован"
+  }
+ },
+ "kit": {
+  "de": {
+   "copy.copy": "Kopieren",
+   "copy.copied": "Kopiert",
+   "copy.notCopied": "Nicht kopiert",
+   "copy.copyName": "{name} kopieren",
+   "toolPage.resetSettings": "Einstellungen zurücksetzen",
+   "toolPage.settingsReset": "Einstellungen auf die Standardwerte zurückgesetzt.",
+   "shown.characters": {
+    "one": "Angezeigt werden die ersten {shown} von {count} Zeichen.",
+    "other": "Angezeigt werden die ersten {shown} von {count} Zeichen."
+   },
+   "shown.lines": {
+    "one": "Angezeigt werden die ersten {shown} von {count} Zeile.",
+    "other": "Angezeigt werden die ersten {shown} von {count} Zeilen."
+   },
+   "shown.copyTakesAll": "„Kopieren“ kopiert alles.",
+   "shown.copyAndSaveTakeAll": "„Kopieren“ und „Speichern“ nehmen alles."
+  },
+  "en": {
+   "copy.copy": "Copy",
+   "copy.copied": "Copied",
+   "copy.notCopied": "Not copied",
+   "copy.copyName": "Copy {name}",
+   "toolPage.resetSettings": "Reset settings",
+   "toolPage.settingsReset": "Settings reset to defaults.",
+   "shown.characters": {
+    "one": "Showing the first {shown} of {count} character.",
+    "other": "Showing the first {shown} of {count} characters."
+   },
+   "shown.lines": {
+    "one": "Showing the first {shown} of {count} line.",
+    "other": "Showing the first {shown} of {count} lines."
+   },
+   "shown.copyTakesAll": "Copy copies all.",
+   "shown.copyAndSaveTakeAll": "Copy and Save take all."
+  },
+  "es": {
+   "copy.copy": "Copiar",
+   "copy.copied": "Copiado",
+   "copy.notCopied": "No copiado",
+   "copy.copyName": "Copiar {name}",
+   "toolPage.resetSettings": "Restablecer la configuración",
+   "toolPage.settingsReset": "Configuración restablecida a los valores predeterminados.",
+   "shown.characters": {
+    "one": "Se muestran los primeros {shown} de {count} carácter.",
+    "many": "Se muestran los primeros {shown} de {count} de caracteres.",
+    "other": "Se muestran los primeros {shown} de {count} caracteres."
+   },
+   "shown.lines": {
+    "one": "Se muestran las primeras {shown} de {count} línea.",
+    "many": "Se muestran las primeras {shown} de {count} de líneas.",
+    "other": "Se muestran las primeras {shown} de {count} líneas."
+   },
+   "shown.copyTakesAll": "Copiar copia todo.",
+   "shown.copyAndSaveTakeAll": "Copiar y Guardar toman todo."
+  },
+  "fr": {
+   "copy.copy": "Copier",
+   "copy.copied": "Copié",
+   "copy.notCopied": "Non copié",
+   "copy.copyName": "Copier {name}",
+   "toolPage.resetSettings": "Réinitialiser les paramètres",
+   "toolPage.settingsReset": "Paramètres réinitialisés aux valeurs par défaut.",
+   "shown.characters": {
+    "one": "Affichage des {shown} premiers sur {count} caractère.",
+    "many": "Affichage des {shown} premiers sur {count} de caractères.",
+    "other": "Affichage des {shown} premiers sur {count} caractères."
+   },
+   "shown.lines": {
+    "one": "Affichage des {shown} premières sur {count} ligne.",
+    "many": "Affichage des {shown} premières sur {count} de lignes.",
+    "other": "Affichage des {shown} premières sur {count} lignes."
+   },
+   "shown.copyTakesAll": "Copier copie tout.",
+   "shown.copyAndSaveTakeAll": "Copier et Enregistrer prennent tout."
+  },
+  "pt_BR": {
+   "copy.copy": "Copiar",
+   "copy.copied": "Copiado",
+   "copy.notCopied": "Não copiado",
+   "copy.copyName": "Copiar {name}",
+   "toolPage.resetSettings": "Redefinir configurações",
+   "toolPage.settingsReset": "Configurações redefinidas para o padrão.",
+   "shown.characters": {
+    "one": "Mostrando os primeiros {shown} de {count} caractere.",
+    "many": "Mostrando os primeiros {shown} de {count} de caracteres.",
+    "other": "Mostrando os primeiros {shown} de {count} caracteres."
+   },
+   "shown.lines": {
+    "one": "Mostrando as primeiras {shown} de {count} linha.",
+    "many": "Mostrando as primeiras {shown} de {count} de linhas.",
+    "other": "Mostrando as primeiras {shown} de {count} linhas."
+   },
+   "shown.copyTakesAll": "Copiar copia tudo.",
+   "shown.copyAndSaveTakeAll": "Copiar e Salvar levam tudo."
+  },
+  "ru": {
+   "copy.copy": "Копировать",
+   "copy.copied": "Скопировано",
+   "copy.notCopied": "Не скопировано",
+   "copy.copyName": "Копировать: {name}",
+   "toolPage.resetSettings": "Сбросить настройки",
+   "toolPage.settingsReset": "Настройки сброшены к значениям по умолчанию.",
+   "shown.characters": {
+    "one": "Показаны первые {shown} из {count} символа.",
+    "few": "Показаны первые {shown} из {count} символов.",
+    "many": "Показаны первые {shown} из {count} символов.",
+    "other": "Показаны первые {shown} из {count} символа."
+   },
+   "shown.lines": {
+    "one": "Показаны первые {shown} из {count} строки.",
+    "few": "Показаны первые {shown} из {count} строк.",
+    "many": "Показаны первые {shown} из {count} строк.",
+    "other": "Показаны первые {shown} из {count} строки."
+   },
+   "shown.copyTakesAll": "«Копировать» копирует всё.",
+   "shown.copyAndSaveTakeAll": "«Копировать» и «Сохранить» берут всё."
+  }
+ },
+ "docs": {
+  "tour": {
+   "version": 1,
+   "tool": "markdown-preview",
+   "env": {
+    "clock": "2026-01-15T10:00:00Z"
+   },
+   "tours": [
+    {
+     "id": "main",
+     "film": true,
+     "steps": [
+      {
+       "id": "open",
+       "do": "hold",
+       "silent": true,
+       "hold": 1000
+      },
+      {
+       "id": "paste",
+       "do": "paste",
+       "at": "doc:input",
+       "fixture": "readme.md",
+       "expect": [
+        {
+         "at": "ui:panes.copyHtml",
+         "state": "enabled"
+        }
+       ],
+       "shot": "rendered",
+       "hold": 5000
+      },
+      {
+       "id": "image",
+       "do": "show",
+       "at": "doc:pane.preview",
+       "zoom": 1.3,
+       "hold": 5900
+      },
+      {
+       "id": "copy",
+       "do": "click",
+       "at": "ui:panes.copyHtml",
+       "expect": [
+        {
+         "copied": "<h1>Release notes</h1>\n<p><span class=\"md-image\" title=\"Image not loaded: https://example.com/badge.svg\">CI</span></p>\n<table>\n<thead>\n<tr>\n<th class=\"md-align-left\">Option</th>\n<th class=\"md-align-right\">Default</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td class=\"md-align-left\"><code>port</code></td>\n<td class=\"md-align-right\">8080</td>\n</tr>\n<tr>\n<td class=\"md-align-left\"><code>debug</code></td>\n<td class=\"md-align-right\">false</td>\n</tr>\n</tbody>\n</table>\n<pre><code class=\"language-sh\">npm run build\n</code></pre>\n<ul>\n<li class=\"task-list-item\"><input type=\"checkbox\" disabled=\"\" checked=\"\">tests</li>\n<li class=\"task-list-item\"><input type=\"checkbox\" disabled=\"\">docs</li>\n</ul>\n<p>See <a href=\"https://example.com/docs\" target=\"_blank\" rel=\"noopener noreferrer\">the guide</a>.</p>\n"
+        }
+       ],
+       "hold": 4100
+      }
+     ]
+    },
+    {
+     "id": "raw",
+     "steps": [
+      {
+       "id": "paste",
+       "do": "paste",
+       "at": "doc:input",
+       "fixture": "raw-html.md",
+       "shot": "raw-html",
+       "hold": 5600
+      },
+      {
+       "id": "copy",
+       "do": "click",
+       "at": "ui:panes.copyHtml",
+       "expect": [
+        {
+         "copied": "<p>&lt;details&gt;&lt;summary&gt;More&lt;/summary&gt;Hidden&lt;/details&gt;</p>\n<p>&lt;script&gt;alert(1)&lt;/script&gt;</p>\n"
+        }
+       ],
+       "hold": 4200
+      }
+     ]
+    }
+   ]
+  },
+  "pages": {
+   "en": {
+    "front": {
+     "slug": "markdown-preview",
+     "params": {
+      "demo": {
+       "tour": "main",
+       "poster": "rendered"
+      },
+      "settings": {},
+      "limits": [
+       "LIVE_INPUT",
+       "MAX_INPUT"
+      ],
+      "related": [
+       "html-preview",
+       "html-entities",
+       "text-diff",
+       "code-format",
+       "html-to-jsx"
+      ],
+      "keyphrases": [
+       "markdown preview",
+       "markdown to html"
+      ]
+     },
+     "title": "Markdown preview, offline and safe",
+     "description": "See how Markdown renders: headings, tables, code, task lists. Nothing in it is loaded or run, and the text never leaves your computer.",
+     "draft": true,
+     "keywords": [
+      "markdown preview",
+      "markdown viewer",
+      "markdown to html",
+      "readme preview",
+      "gfm preview",
+      "markdown editor"
+     ]
+    },
+    "body": "\n# Markdown preview\n\n{{facts.summary}}\n\n{{media.demo}}\n\nThe Markdown Preview tool shows how a README, a pull request description or a reply looks before you send it: headings,\nlists, tables, code, quotes, links and task lists.\n\nThe preview loads nothing and runs nothing. An image is not fetched, a script is not run, and a link opens only when you\nclick it, in a new tab. The text stays in the browser tab, and the tool works offline.\n\n## How it works {#how}\n\nType or paste Markdown on the left. The preview on the right follows every edit. Text over\n{{facts.limits.LIVE_INPUT}} characters is drawn a moment after you stop typing, in a background worker, so the page\nkeeps answering. The tool takes up to {{facts.limits.MAX_INPUT}} characters.\n\nIn place of an image the preview draws a frame with the image's text; hover over it to see the address that was not\nloaded. A link to another file of a repository, such as `./CONTRIBUTING.md`, is shown but does not open. HTML written\ninside the Markdown is shown as text, not run.\n\n{{ui:panes.copyHtml}} copies the HTML of the preview as it is drawn, to paste into an email or a CMS.\n\n## Step by step {#steps}\n\n### Preview a README and copy its HTML {#tour.main}\n\n1. Paste Markdown: the preview draws it at once. {#step.main.paste}\n2. The image is not loaded: a frame shows its text instead. {#step.main.image}\n3. {{ui:panes.copyHtml}} copies the preview's HTML. {#step.main.copy}\n\n### HTML inside Markdown {#tour.raw}\n\n{{media.shot.raw-html}}\n\n1. HTML tags in the Markdown are shown as text, not run. {#step.raw.paste}\n2. The copied HTML has them as text too. {#step.raw.copy}\n\n## Limits {#limits}\n\n{{facts.limits}}\n\n## What stays on your computer {#privacy}\n\n{{facts.history}}\n\n## Related tools {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   }
+  },
+  "lock": {
+   "version": 1,
+   "tool": "markdown-preview",
+   "facts": "366c5155f20dc60d",
+   "tours": {
+    "main": {
+     "source": "714f13bb355a557b",
+     "checkpoints": {
+      "rendered": "722e2dec889e05c7"
+     }
+    },
+    "raw": {
+     "source": "ffc08a8c58e2d27f",
+     "checkpoints": {
+      "raw-html": "cd47e4d070d8747a"
+     }
+    }
+   },
+   "pages": {
+    "en": {
+     "front": "0d7ded1face43521",
+     "sections": {
+      "_top": {
+       "text": "ba70a7c3c97c14b5",
+       "refs": "92f70fef1db90ce1"
+      },
+      "how": {
+       "text": "f4dd15ae0fbc0ecf",
+       "refs": "3824a1910887ad61"
+      },
+      "steps": {
+       "text": "4f3b04eed7e317f1",
+       "refs": "2129a6a9f5f67079"
+      },
+      "limits": {
+       "text": "2378afb4fd3d0607",
+       "refs": "93b6571506e69d04"
+      },
+      "privacy": {
+       "text": "30f2b5a4b1ffe292",
+       "refs": "4650a78357f15afb"
+      },
+      "related": {
+       "text": "a80875a5ef6ed01d",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    }
+   }
+  }
+ }
+}

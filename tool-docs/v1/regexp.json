@@ -1,0 +1,1109 @@
+{
+ "generator": "devtab tool-docs v1 (scripts/tool-docs.mjs)",
+ "version": 1,
+ "from": {
+  "version": "0.0.1",
+  "commit": "10e1b07",
+  "dirty": false
+ },
+ "tool": "regexp",
+ "order": 9,
+ "output": {
+  "origin": "input"
+ },
+ "detect": false,
+ "shortcut": null,
+ "keywords": [
+  "regexp",
+  "regex",
+  "regular expression",
+  "match",
+  "groups",
+  "named groups",
+  "replace",
+  "flags",
+  "pattern",
+  "javascript"
+ ],
+ "title": {
+  "de": "RegExp",
+  "en": "RegExp",
+  "es": "RegExp",
+  "fr": "RegExp",
+  "pt_BR": "RegExp",
+  "ru": "RegExp"
+ },
+ "summary": {
+  "de": "Testet einen regulären JavaScript-Ausdruck: Treffer, Gruppen und Ersetzung.",
+  "en": "Test a JavaScript regular expression: matches, groups and replacement.",
+  "es": "Prueba una expresión regular de JavaScript: coincidencias, grupos y reemplazo.",
+  "fr": "Teste une expression régulière JavaScript : correspondances, groupes et remplacement.",
+  "pt_BR": "Testa uma expressão regular JavaScript: correspondências, grupos e substituição.",
+  "ru": "Проверяет регулярное выражение JavaScript: совпадения, группы и замену."
+ },
+ "settings": [
+  {
+   "default": "g",
+   "field": "flags",
+   "kind": "text",
+   "max": 6
+  },
+  {
+   "default": false,
+   "field": "replace",
+   "kind": "boolean"
+  }
+ ],
+ "limits": {
+  "MAX_PATTERN": 10000,
+  "MAX_TEXT": 1000000,
+  "MAX_MATCHES": 10000,
+  "MAX_TABLE_ROWS": 1000,
+  "MAX_RESULT": 5000000,
+  "DEBOUNCE_MS": 150,
+  "TIMEOUT_MS": 1000,
+  "LONG_TIMEOUT_MS": 10000,
+  "MAX_SHOWN_TEXT": 200
+ },
+ "history": {
+  "kinds": [
+   "match",
+   "replace"
+  ],
+  "secretKinds": []
+ },
+ "ui": {
+  "de": {
+   "definition.title": "RegExp",
+   "definition.summary": "Testet einen regulären JavaScript-Ausdruck: Treffer, Gruppen und Ersetzung.",
+   "history.kinds.match": "Abgeglichen",
+   "history.kinds.replace": "Ersetzt",
+   "history.records": "Das Muster, die Flags, der Testtext und die Ersetzung sowie die Anzahl der Treffer.",
+   "history.never": "Ein Testtext über 1.000.000 Zeichen. Wird unverschlüsselt gespeichert: Ein Master-Passwort verschlüsselt ihn nicht.",
+   "panes.pattern": "Muster",
+   "panes.testText": "Testtext",
+   "panes.matchesInText": "Treffer im Text",
+   "panes.matches": "Treffer",
+   "panes.groups": "Gruppen",
+   "panes.replaceWith": "Ersetzen durch",
+   "panes.result": "Ergebnis",
+   "panes.textPlaceholder": "Fügen Sie den zu durchsuchenden Text ein",
+   "options.flags": "Flags",
+   "options.replace": "Ersetzen",
+   "options.keepAsPasted": "So belassen, wie eingefügt",
+   "options.allowLong": {
+    "one": "{count} Sekunde erlauben",
+    "other": "{count} Sekunden erlauben"
+   },
+   "options.copyRegex": "Regex kopieren",
+   "options.copyMatches": "Treffer kopieren",
+   "options.copyResult": "Ergebnis kopieren",
+   "flags.g": "global",
+   "flags.i": "Groß-/Kleinschreibung ignorieren",
+   "flags.m": "mehrzeilig",
+   "flags.s": "dotAll",
+   "flags.u": "Unicode",
+   "flags.v": "unicodeSets",
+   "flags.y": "sticky",
+   "table.lineCol": "Zeile:Sp.",
+   "table.range": "Bereich",
+   "table.text": "Text",
+   "table.name": "Name",
+   "table.noMatch": "kein Treffer",
+   "table.matchNumber": "Treffer {number}",
+   "table.matchAt": "Treffer {number}: {where}",
+   "table.emptyMatchAt": "Leerer Treffer in {where}",
+   "table.where": "Zeile {line}, Spalte {column}",
+   "hints.pattern": "Reguläre JavaScript-Ausdrücke, so wie dieser Browser sie ausführt.",
+   "hints.pasted": "Als Literal eingefügt: Muster und Flags wurden getrennt.",
+   "hints.property": "Ohne u oder v ist \\p{…} keine Unicode-Eigenschaft: Es passt auf den Buchstaben p und die geschweiften Klammern.",
+   "hints.splitsPair": "Eine Trefferkante teilt ein Zeichen aus zwei UTF-16-Einheiten. Schalten Sie u oder v ein, um ganze Zeichen zu finden.",
+   "hints.replace": "$1 oder $<name>: eine Gruppe; $&: der Treffer; $$: ein Dollarzeichen. \\n ist hier kein Zeilenumbruch: Drücken Sie Enter.",
+   "hints.running": "Läuft …",
+   "status.noMatches": "Keine Treffer",
+   "status.matches": {
+    "one": "{count} Treffer",
+    "other": "{count} Treffer"
+   },
+   "status.truncated": "{max}+ Treffer (die ersten {max} werden angezeigt)",
+   "status.rows": {
+    "one": "{shown} von {count} Treffer angezeigt.",
+    "other": "{shown} von {count} Treffern angezeigt."
+   },
+   "status.rowsMore": {
+    "one": "{shown} von {count}+ Treffer angezeigt.",
+    "other": "{shown} von {count}+ Treffern angezeigt."
+   },
+   "messages.textTooLong": "Der Text ist länger als 1.000.000 Zeichen. RegExp verarbeitet bis zu 1.000.000 Zeichen.",
+   "messages.resultTooLarge": "Das Ergebnis wäre länger als 5.000.000 Zeichen.",
+   "messages.stopped": {
+    "one": "Nach {count} Sekunde abgebrochen: Das Muster braucht für diesen Text zu lange. Verschachtelte Quantifizierer wie (a+)+ sind oft die Ursache (katastrophales Backtracking).",
+    "other": "Nach {count} Sekunden abgebrochen: Das Muster braucht für diesen Text zu lange. Verschachtelte Quantifizierer wie (a+)+ sind oft die Ursache (katastrophales Backtracking)."
+   },
+   "messages.crashed": "Der reguläre Ausdruck konnte nicht ausgeführt werden: {message}.",
+   "errors.patternTooLong": "Das Muster ist länger als 10.000 Zeichen.",
+   "errors.unknownFlag": "unbekanntes Flag „{flag}“",
+   "errors.flagRepeated": "ein Flag ist doppelt angegeben",
+   "errors.uAndV": "die Flags u und v können nicht zusammen verwendet werden",
+   "restore.locked": "Dieser Eintrag ist verschlüsselt: Entsperren Sie den Verlauf, um ihn zu öffnen.",
+   "restore.newerSchema": "Dieser Eintrag stammt aus einer neueren Version des Tools.",
+   "restore.failed": "Dieser Eintrag konnte nicht geöffnet werden.",
+   "restore.opened": "Aus dem Verlauf geöffnet: {label}.",
+   "restore.anEntry": "ein Eintrag",
+   "entry.replace": "ersetzen",
+   "entry.error": "Fehler",
+   "entry.stopped": "abgebrochen",
+   "entry.matches": {
+    "one": "{count} Treffer",
+    "other": "{count} Treffer"
+   },
+   "entry.matchesMore": {
+    "one": "{count}+ Treffer",
+    "other": "{count}+ Treffer"
+   }
+  },
+  "en": {
+   "definition.title": "RegExp",
+   "definition.summary": "Test a JavaScript regular expression: matches, groups and replacement.",
+   "history.kinds.match": "Matched",
+   "history.kinds.replace": "Replaced",
+   "history.records": "The pattern, flags, test text and replacement, and how many matches they gave.",
+   "history.never": "A test text over 1,000,000 characters. Kept in clear: a master password does not encrypt it.",
+   "panes.pattern": "Pattern",
+   "panes.testText": "Test text",
+   "panes.matchesInText": "Matches in text",
+   "panes.matches": "Matches",
+   "panes.groups": "Groups",
+   "panes.replaceWith": "Replace with",
+   "panes.result": "Result",
+   "panes.textPlaceholder": "Paste the text to search",
+   "options.flags": "Flags",
+   "options.replace": "Replace",
+   "options.keepAsPasted": "Keep as pasted",
+   "options.allowLong": {
+    "one": "Allow {count} second",
+    "other": "Allow {count} seconds"
+   },
+   "options.copyRegex": "Copy regex",
+   "options.copyMatches": "Copy matches",
+   "options.copyResult": "Copy result",
+   "flags.g": "global",
+   "flags.i": "ignore case",
+   "flags.m": "multiline",
+   "flags.s": "dotAll",
+   "flags.u": "unicode",
+   "flags.v": "unicodeSets",
+   "flags.y": "sticky",
+   "table.lineCol": "Line:Col",
+   "table.range": "Range",
+   "table.text": "Text",
+   "table.name": "Name",
+   "table.noMatch": "no match",
+   "table.matchNumber": "Match {number}",
+   "table.matchAt": "Match {number}: {where}",
+   "table.emptyMatchAt": "Empty match at {where}",
+   "table.where": "line {line}, column {column}",
+   "hints.pattern": "JavaScript regular expressions, as this browser runs them.",
+   "hints.pasted": "Pasted as a literal: the pattern and the flags were split.",
+   "hints.property": "Without u or v, \\p{…} is not a Unicode property: it matches the letter p and the braces.",
+   "hints.splitsPair": "A match boundary splits a character made of two UTF-16 units. Turn on u or v to match whole characters.",
+   "hints.replace": "$1 or $<name>: a group; $&: the match; $$: a dollar sign. \\n is not a line break here: press Enter.",
+   "hints.running": "Running…",
+   "status.noMatches": "No matches",
+   "status.matches": {
+    "one": "{count} match",
+    "other": "{count} matches"
+   },
+   "status.truncated": "{max}+ matches (the first {max} are shown)",
+   "status.rows": {
+    "one": "Showing {shown} of {count} match.",
+    "other": "Showing {shown} of {count} matches."
+   },
+   "status.rowsMore": {
+    "one": "Showing {shown} of {count}+ match.",
+    "other": "Showing {shown} of {count}+ matches."
+   },
+   "messages.textTooLong": "The text is longer than 1,000,000 characters. RegExp works with up to 1,000,000.",
+   "messages.resultTooLarge": "The result would be longer than 5,000,000 characters.",
+   "messages.stopped": {
+    "one": "Stopped after {count} second: the pattern takes too long on this text. Nested quantifiers such as (a+)+ often cause this (catastrophic backtracking).",
+    "other": "Stopped after {count} seconds: the pattern takes too long on this text. Nested quantifiers such as (a+)+ often cause this (catastrophic backtracking)."
+   },
+   "messages.crashed": "The regular expression could not be run: {message}.",
+   "errors.patternTooLong": "The pattern is longer than 10,000 characters.",
+   "errors.unknownFlag": "unknown flag \"{flag}\"",
+   "errors.flagRepeated": "a flag is repeated",
+   "errors.uAndV": "flags u and v cannot be used together",
+   "restore.locked": "This entry is encrypted: unlock the history to open it.",
+   "restore.newerSchema": "This entry was kept by a newer version of the tool.",
+   "restore.failed": "This entry could not be opened.",
+   "restore.opened": "Opened from History: {label}.",
+   "restore.anEntry": "an entry",
+   "entry.replace": "replace",
+   "entry.error": "error",
+   "entry.stopped": "stopped",
+   "entry.matches": {
+    "one": "{count} match",
+    "other": "{count} matches"
+   },
+   "entry.matchesMore": {
+    "one": "{count}+ match",
+    "other": "{count}+ matches"
+   }
+  },
+  "es": {
+   "definition.title": "RegExp",
+   "definition.summary": "Prueba una expresión regular de JavaScript: coincidencias, grupos y reemplazo.",
+   "history.kinds.match": "Buscado",
+   "history.kinds.replace": "Reemplazado",
+   "history.records": "El patrón, los indicadores, el texto de prueba y el reemplazo, y cuántas coincidencias dieron.",
+   "history.never": "Un texto de prueba de más de 1.000.000 de caracteres. Se guarda en claro: una contraseña maestra no lo cifra.",
+   "panes.pattern": "Patrón",
+   "panes.testText": "Texto de prueba",
+   "panes.matchesInText": "Coincidencias en el texto",
+   "panes.matches": "Coincidencias",
+   "panes.groups": "Grupos",
+   "panes.replaceWith": "Reemplazar con",
+   "panes.result": "Resultado",
+   "panes.textPlaceholder": "Pega el texto en el que buscar",
+   "options.flags": "Indicadores",
+   "options.replace": "Reemplazar",
+   "options.keepAsPasted": "Mantener como se pegó",
+   "options.allowLong": {
+    "one": "Permitir {count} segundo",
+    "many": "Permitir {count} segundos",
+    "other": "Permitir {count} segundos"
+   },
+   "options.copyRegex": "Copiar regex",
+   "options.copyMatches": "Copiar coincidencias",
+   "options.copyResult": "Copiar resultado",
+   "flags.g": "global",
+   "flags.i": "ignorar mayúsculas",
+   "flags.m": "multilínea",
+   "flags.s": "dotAll",
+   "flags.u": "unicode",
+   "flags.v": "unicodeSets",
+   "flags.y": "sticky",
+   "table.lineCol": "Lín:Col",
+   "table.range": "Rango",
+   "table.text": "Texto",
+   "table.name": "Nombre",
+   "table.noMatch": "sin coincidencia",
+   "table.matchNumber": "Coincidencia {number}",
+   "table.matchAt": "Coincidencia {number}: {where}",
+   "table.emptyMatchAt": "Coincidencia vacía en {where}",
+   "table.where": "línea {line}, columna {column}",
+   "hints.pattern": "Expresiones regulares de JavaScript, tal como las ejecuta este navegador.",
+   "hints.pasted": "Pegado como literal: el patrón y los indicadores se separaron.",
+   "hints.property": "Sin u ni v, \\p{…} no es una propiedad Unicode: coincide con la letra p y las llaves.",
+   "hints.splitsPair": "El límite de una coincidencia divide un carácter formado por dos unidades UTF-16. Activa u o v para coincidir con caracteres completos.",
+   "hints.replace": "$1 o $<name>: un grupo; $&: la coincidencia; $$: un signo de dólar. \\n no es un salto de línea aquí: pulsa Enter.",
+   "hints.running": "Ejecutando…",
+   "status.noMatches": "Sin coincidencias",
+   "status.matches": {
+    "one": "{count} coincidencia",
+    "many": "{count} coincidencias",
+    "other": "{count} coincidencias"
+   },
+   "status.truncated": "{max}+ coincidencias (se muestran las primeras {max})",
+   "status.rows": {
+    "one": "Mostrando {shown} de {count} coincidencia.",
+    "many": "Mostrando {shown} de {count} coincidencias.",
+    "other": "Mostrando {shown} de {count} coincidencias."
+   },
+   "status.rowsMore": {
+    "one": "Mostrando {shown} de {count}+ coincidencia.",
+    "many": "Mostrando {shown} de {count}+ coincidencias.",
+    "other": "Mostrando {shown} de {count}+ coincidencias."
+   },
+   "messages.textTooLong": "El texto tiene más de 1.000.000 de caracteres. RegExp trabaja con hasta 1.000.000.",
+   "messages.resultTooLarge": "El resultado tendría más de 5.000.000 de caracteres.",
+   "messages.stopped": {
+    "one": "Detenido tras {count} segundo: el patrón tarda demasiado con este texto. Los cuantificadores anidados como (a+)+ suelen causarlo (retroceso catastrófico).",
+    "many": "Detenido tras {count} segundos: el patrón tarda demasiado con este texto. Los cuantificadores anidados como (a+)+ suelen causarlo (retroceso catastrófico).",
+    "other": "Detenido tras {count} segundos: el patrón tarda demasiado con este texto. Los cuantificadores anidados como (a+)+ suelen causarlo (retroceso catastrófico)."
+   },
+   "messages.crashed": "No se pudo ejecutar la expresión regular: {message}.",
+   "errors.patternTooLong": "El patrón tiene más de 10.000 caracteres.",
+   "errors.unknownFlag": "indicador desconocido «{flag}»",
+   "errors.flagRepeated": "un indicador está repetido",
+   "errors.uAndV": "los indicadores u y v no se pueden usar juntos",
+   "restore.locked": "Esta entrada está cifrada: desbloquea el historial para abrirla.",
+   "restore.newerSchema": "Esta entrada la guardó una versión más reciente de la herramienta.",
+   "restore.failed": "No se pudo abrir esta entrada.",
+   "restore.opened": "Abierto desde el historial: {label}.",
+   "restore.anEntry": "una entrada",
+   "entry.replace": "reemplazo",
+   "entry.error": "error",
+   "entry.stopped": "detenido",
+   "entry.matches": {
+    "one": "{count} coincidencia",
+    "many": "{count} coincidencias",
+    "other": "{count} coincidencias"
+   },
+   "entry.matchesMore": {
+    "one": "{count}+ coincidencia",
+    "many": "{count}+ coincidencias",
+    "other": "{count}+ coincidencias"
+   }
+  },
+  "fr": {
+   "definition.title": "RegExp",
+   "definition.summary": "Teste une expression régulière JavaScript : correspondances, groupes et remplacement.",
+   "history.kinds.match": "Recherché",
+   "history.kinds.replace": "Remplacé",
+   "history.records": "Le motif, les drapeaux, le texte de test et le remplacement, et le nombre de correspondances obtenues.",
+   "history.never": "Un texte de test de plus de 1 000 000 de caractères. Conservé en clair : un mot de passe principal ne le chiffre pas.",
+   "panes.pattern": "Motif",
+   "panes.testText": "Texte de test",
+   "panes.matchesInText": "Correspondances dans le texte",
+   "panes.matches": "Correspondances",
+   "panes.groups": "Groupes",
+   "panes.replaceWith": "Remplacer par",
+   "panes.result": "Résultat",
+   "panes.textPlaceholder": "Collez le texte à parcourir",
+   "options.flags": "Drapeaux",
+   "options.replace": "Remplacer",
+   "options.keepAsPasted": "Garder tel que collé",
+   "options.allowLong": {
+    "one": "Autoriser {count} seconde",
+    "many": "Autoriser {count} secondes",
+    "other": "Autoriser {count} secondes"
+   },
+   "options.copyRegex": "Copier la regex",
+   "options.copyMatches": "Copier les correspondances",
+   "options.copyResult": "Copier le résultat",
+   "flags.g": "global",
+   "flags.i": "ignorer la casse",
+   "flags.m": "multiligne",
+   "flags.s": "dotAll",
+   "flags.u": "unicode",
+   "flags.v": "unicodeSets",
+   "flags.y": "sticky",
+   "table.lineCol": "Lig:Col",
+   "table.range": "Plage",
+   "table.text": "Texte",
+   "table.name": "Nom",
+   "table.noMatch": "aucune correspondance",
+   "table.matchNumber": "Correspondance {number}",
+   "table.matchAt": "Correspondance {number} : {where}",
+   "table.emptyMatchAt": "Correspondance vide : {where}",
+   "table.where": "ligne {line}, colonne {column}",
+   "hints.pattern": "Expressions régulières JavaScript, telles que ce navigateur les exécute.",
+   "hints.pasted": "Collé comme littéral : le motif et les drapeaux ont été séparés.",
+   "hints.property": "Sans u ni v, \\p{…} n’est pas une propriété Unicode : elle correspond à la lettre p et aux accolades.",
+   "hints.splitsPair": "La limite d’une correspondance coupe un caractère formé de deux unités UTF-16. Activez u ou v pour faire correspondre des caractères entiers.",
+   "hints.replace": "$1 ou $<name> : un groupe ; $& : la correspondance ; $$ : un signe dollar. \\n n’est pas un saut de ligne ici : appuyez sur Enter.",
+   "hints.running": "Exécution…",
+   "status.noMatches": "Aucune correspondance",
+   "status.matches": {
+    "one": "{count} correspondance",
+    "many": "{count} correspondances",
+    "other": "{count} correspondances"
+   },
+   "status.truncated": "{max}+ correspondances (les {max} premières sont affichées)",
+   "status.rows": {
+    "one": "Affichage de {shown} sur {count} correspondance.",
+    "many": "Affichage de {shown} sur {count} correspondances.",
+    "other": "Affichage de {shown} sur {count} correspondances."
+   },
+   "status.rowsMore": {
+    "one": "Affichage de {shown} sur {count}+ correspondance.",
+    "many": "Affichage de {shown} sur {count}+ correspondances.",
+    "other": "Affichage de {shown} sur {count}+ correspondances."
+   },
+   "messages.textTooLong": "Le texte dépasse 1 000 000 de caractères. RegExp traite jusqu’à 1 000 000 de caractères.",
+   "messages.resultTooLarge": "Le résultat dépasserait 5 000 000 de caractères.",
+   "messages.stopped": {
+    "one": "Arrêté après {count} seconde : le motif met trop de temps sur ce texte. Les quantificateurs imbriqués comme (a+)+ en sont souvent la cause (retour sur trace catastrophique).",
+    "many": "Arrêté après {count} secondes : le motif met trop de temps sur ce texte. Les quantificateurs imbriqués comme (a+)+ en sont souvent la cause (retour sur trace catastrophique).",
+    "other": "Arrêté après {count} secondes : le motif met trop de temps sur ce texte. Les quantificateurs imbriqués comme (a+)+ en sont souvent la cause (retour sur trace catastrophique)."
+   },
+   "messages.crashed": "L’expression régulière n’a pas pu être exécutée : {message}.",
+   "errors.patternTooLong": "Le motif dépasse 10 000 caractères.",
+   "errors.unknownFlag": "drapeau inconnu « {flag} »",
+   "errors.flagRepeated": "un drapeau est répété",
+   "errors.uAndV": "les drapeaux u et v ne peuvent pas être utilisés ensemble",
+   "restore.locked": "Cette entrée est chiffrée : déverrouillez l’historique pour l’ouvrir.",
+   "restore.newerSchema": "Cette entrée a été enregistrée par une version plus récente de l’outil.",
+   "restore.failed": "Impossible d’ouvrir cette entrée.",
+   "restore.opened": "Ouvert depuis l’historique : {label}.",
+   "restore.anEntry": "une entrée",
+   "entry.replace": "remplacement",
+   "entry.error": "erreur",
+   "entry.stopped": "arrêté",
+   "entry.matches": {
+    "one": "{count} correspondance",
+    "many": "{count} correspondances",
+    "other": "{count} correspondances"
+   },
+   "entry.matchesMore": {
+    "one": "{count}+ correspondance",
+    "many": "{count}+ correspondances",
+    "other": "{count}+ correspondances"
+   }
+  },
+  "pt_BR": {
+   "definition.title": "RegExp",
+   "definition.summary": "Testa uma expressão regular JavaScript: correspondências, grupos e substituição.",
+   "history.kinds.match": "Pesquisado",
+   "history.kinds.replace": "Substituído",
+   "history.records": "O padrão, as flags, o texto de teste e a substituição, e quantas correspondências eles deram.",
+   "history.never": "Um texto de teste com mais de 1.000.000 de caracteres. Guardado em texto claro: uma senha mestra não o criptografa.",
+   "panes.pattern": "Padrão",
+   "panes.testText": "Texto de teste",
+   "panes.matchesInText": "Correspondências no texto",
+   "panes.matches": "Correspondências",
+   "panes.groups": "Grupos",
+   "panes.replaceWith": "Substituir por",
+   "panes.result": "Resultado",
+   "panes.textPlaceholder": "Cole o texto a pesquisar",
+   "options.flags": "Flags",
+   "options.replace": "Substituir",
+   "options.keepAsPasted": "Manter como colado",
+   "options.allowLong": {
+    "one": "Permitir {count} segundo",
+    "many": "Permitir {count} segundos",
+    "other": "Permitir {count} segundos"
+   },
+   "options.copyRegex": "Copiar regex",
+   "options.copyMatches": "Copiar correspondências",
+   "options.copyResult": "Copiar resultado",
+   "flags.g": "global",
+   "flags.i": "ignorar maiúsculas e minúsculas",
+   "flags.m": "multilinha",
+   "flags.s": "dotAll",
+   "flags.u": "unicode",
+   "flags.v": "unicodeSets",
+   "flags.y": "sticky",
+   "table.lineCol": "Lin:Col",
+   "table.range": "Intervalo",
+   "table.text": "Texto",
+   "table.name": "Nome",
+   "table.noMatch": "sem correspondência",
+   "table.matchNumber": "Correspondência {number}",
+   "table.matchAt": "Correspondência {number}: {where}",
+   "table.emptyMatchAt": "Correspondência vazia em {where}",
+   "table.where": "linha {line}, coluna {column}",
+   "hints.pattern": "Expressões regulares do JavaScript, como este navegador as executa.",
+   "hints.pasted": "Colado como literal: o padrão e as flags foram separados.",
+   "hints.property": "Sem u ou v, \\p{…} não é uma propriedade Unicode: corresponde à letra p e às chaves.",
+   "hints.splitsPair": "O limite de uma correspondência divide um caractere formado por duas unidades UTF-16. Ative u ou v para corresponder a caracteres inteiros.",
+   "hints.replace": "$1 ou $<name>: um grupo; $&: a correspondência; $$: um cifrão. \\n não é uma quebra de linha aqui: pressione Enter.",
+   "hints.running": "Executando…",
+   "status.noMatches": "Nenhuma correspondência",
+   "status.matches": {
+    "one": "{count} correspondência",
+    "many": "{count} correspondências",
+    "other": "{count} correspondências"
+   },
+   "status.truncated": "{max}+ correspondências (as primeiras {max} são exibidas)",
+   "status.rows": {
+    "one": "Mostrando {shown} de {count} correspondência.",
+    "many": "Mostrando {shown} de {count} correspondências.",
+    "other": "Mostrando {shown} de {count} correspondências."
+   },
+   "status.rowsMore": {
+    "one": "Mostrando {shown} de {count}+ correspondência.",
+    "many": "Mostrando {shown} de {count}+ correspondências.",
+    "other": "Mostrando {shown} de {count}+ correspondências."
+   },
+   "messages.textTooLong": "O texto tem mais de 1.000.000 de caracteres. O RegExp trabalha com até 1.000.000.",
+   "messages.resultTooLarge": "O resultado teria mais de 5.000.000 de caracteres.",
+   "messages.stopped": {
+    "one": "Interrompido após {count} segundo: o padrão demora demais neste texto. Quantificadores aninhados como (a+)+ costumam causar isso (backtracking catastrófico).",
+    "many": "Interrompido após {count} segundos: o padrão demora demais neste texto. Quantificadores aninhados como (a+)+ costumam causar isso (backtracking catastrófico).",
+    "other": "Interrompido após {count} segundos: o padrão demora demais neste texto. Quantificadores aninhados como (a+)+ costumam causar isso (backtracking catastrófico)."
+   },
+   "messages.crashed": "Não foi possível executar a expressão regular: {message}.",
+   "errors.patternTooLong": "O padrão tem mais de 10.000 caracteres.",
+   "errors.unknownFlag": "flag desconhecida “{flag}”",
+   "errors.flagRepeated": "uma flag está repetida",
+   "errors.uAndV": "as flags u e v não podem ser usadas juntas",
+   "restore.locked": "Esta entrada está criptografada: desbloqueie o histórico para abri-la.",
+   "restore.newerSchema": "Esta entrada foi salva por uma versão mais recente da ferramenta.",
+   "restore.failed": "Não foi possível abrir esta entrada.",
+   "restore.opened": "Aberto do histórico: {label}.",
+   "restore.anEntry": "uma entrada",
+   "entry.replace": "substituição",
+   "entry.error": "erro",
+   "entry.stopped": "interrompido",
+   "entry.matches": {
+    "one": "{count} correspondência",
+    "many": "{count} correspondências",
+    "other": "{count} correspondências"
+   },
+   "entry.matchesMore": {
+    "one": "{count}+ correspondência",
+    "many": "{count}+ correspondências",
+    "other": "{count}+ correspondências"
+   }
+  },
+  "ru": {
+   "definition.title": "RegExp",
+   "definition.summary": "Проверяет регулярное выражение JavaScript: совпадения, группы и замену.",
+   "history.kinds.match": "Поиск",
+   "history.kinds.replace": "Замена",
+   "history.records": "Шаблон, флаги, текст для проверки и замена, а также сколько совпадений они дали.",
+   "history.never": "Текст для проверки больше 1 000 000 символов. Хранится открытым: мастер-пароль его не шифрует.",
+   "panes.pattern": "Шаблон",
+   "panes.testText": "Текст для проверки",
+   "panes.matchesInText": "Совпадения в тексте",
+   "panes.matches": "Совпадения",
+   "panes.groups": "Группы",
+   "panes.replaceWith": "Заменить на",
+   "panes.result": "Результат",
+   "panes.textPlaceholder": "Вставьте текст для поиска",
+   "options.flags": "Флаги",
+   "options.replace": "Замена",
+   "options.keepAsPasted": "Оставить как вставлено",
+   "options.allowLong": {
+    "one": "Разрешить {count} секунду",
+    "few": "Разрешить {count} секунды",
+    "many": "Разрешить {count} секунд",
+    "other": "Разрешить {count} секунды"
+   },
+   "options.copyRegex": "Копировать выражение",
+   "options.copyMatches": "Копировать совпадения",
+   "options.copyResult": "Копировать результат",
+   "flags.g": "глобальный",
+   "flags.i": "без учёта регистра",
+   "flags.m": "многострочный",
+   "flags.s": "dotAll",
+   "flags.u": "юникод",
+   "flags.v": "unicodeSets",
+   "flags.y": "sticky",
+   "table.lineCol": "Стр:Стлб",
+   "table.range": "Диапазон",
+   "table.text": "Текст",
+   "table.name": "Имя",
+   "table.noMatch": "нет совпадения",
+   "table.matchNumber": "Совпадение {number}",
+   "table.matchAt": "Совпадение {number}: {where}",
+   "table.emptyMatchAt": "Пустое совпадение: {where}",
+   "table.where": "строка {line}, столбец {column}",
+   "hints.pattern": "Регулярные выражения JavaScript — так, как их выполняет этот браузер.",
+   "hints.pasted": "Вставлено как литерал: шаблон и флаги разделены.",
+   "hints.property": "Без u или v конструкция \\p{…} — не свойство Юникода: она совпадает с буквой p и фигурными скобками.",
+   "hints.splitsPair": "Граница совпадения разделяет символ из двух единиц UTF-16. Включите u или v, чтобы искать целые символы.",
+   "hints.replace": "$1 или $<name> — группа; $& — совпадение; $$ — знак доллара. \\n здесь не перевод строки: нажмите Enter.",
+   "hints.running": "Выполняется…",
+   "status.noMatches": "Нет совпадений",
+   "status.matches": {
+    "one": "{count} совпадение",
+    "few": "{count} совпадения",
+    "many": "{count} совпадений",
+    "other": "{count} совпадения"
+   },
+   "status.truncated": "{max}+ совпадений (показаны первые {max})",
+   "status.rows": {
+    "one": "Показано {shown} из {count} совпадения.",
+    "few": "Показано {shown} из {count} совпадений.",
+    "many": "Показано {shown} из {count} совпадений.",
+    "other": "Показано {shown} из {count} совпадения."
+   },
+   "status.rowsMore": {
+    "one": "Показано {shown} из {count}+ совпадения.",
+    "few": "Показано {shown} из {count}+ совпадений.",
+    "many": "Показано {shown} из {count}+ совпадений.",
+    "other": "Показано {shown} из {count}+ совпадения."
+   },
+   "messages.textTooLong": "Текст длиннее 1 000 000 символов. RegExp работает с текстом до 1 000 000 символов.",
+   "messages.resultTooLarge": "Результат был бы длиннее 5 000 000 символов.",
+   "messages.stopped": {
+    "one": "Остановлено через {count} секунду: шаблон слишком долго обрабатывает этот текст. Часто это вызывают вложенные квантификаторы вроде (a+)+ (катастрофический бэктрекинг).",
+    "few": "Остановлено через {count} секунды: шаблон слишком долго обрабатывает этот текст. Часто это вызывают вложенные квантификаторы вроде (a+)+ (катастрофический бэктрекинг).",
+    "many": "Остановлено через {count} секунд: шаблон слишком долго обрабатывает этот текст. Часто это вызывают вложенные квантификаторы вроде (a+)+ (катастрофический бэктрекинг).",
+    "other": "Остановлено через {count} секунды: шаблон слишком долго обрабатывает этот текст. Часто это вызывают вложенные квантификаторы вроде (a+)+ (катастрофический бэктрекинг)."
+   },
+   "messages.crashed": "Не удалось выполнить регулярное выражение: {message}.",
+   "errors.patternTooLong": "Шаблон длиннее 10 000 символов.",
+   "errors.unknownFlag": "неизвестный флаг «{flag}»",
+   "errors.flagRepeated": "флаг повторяется",
+   "errors.uAndV": "флаги u и v нельзя использовать вместе",
+   "restore.locked": "Эта запись зашифрована: разблокируйте историю, чтобы её открыть.",
+   "restore.newerSchema": "Эту запись сохранила более новая версия инструмента.",
+   "restore.failed": "Эту запись не удалось открыть.",
+   "restore.opened": "Открыто из истории: {label}.",
+   "restore.anEntry": "запись",
+   "entry.replace": "замена",
+   "entry.error": "ошибка",
+   "entry.stopped": "остановлено",
+   "entry.matches": {
+    "one": "{count} совпадение",
+    "few": "{count} совпадения",
+    "many": "{count} совпадений",
+    "other": "{count} совпадения"
+   },
+   "entry.matchesMore": {
+    "one": "{count}+ совпадение",
+    "few": "{count}+ совпадения",
+    "many": "{count}+ совпадений",
+    "other": "{count}+ совпадения"
+   }
+  }
+ },
+ "kit": {
+  "de": {
+   "copy.copy": "Kopieren",
+   "copy.copied": "Kopiert",
+   "copy.notCopied": "Nicht kopiert",
+   "copy.copyName": "{name} kopieren",
+   "toolPage.resetSettings": "Einstellungen zurücksetzen",
+   "toolPage.settingsReset": "Einstellungen auf die Standardwerte zurückgesetzt.",
+   "shown.characters": {
+    "one": "Angezeigt werden die ersten {shown} von {count} Zeichen.",
+    "other": "Angezeigt werden die ersten {shown} von {count} Zeichen."
+   },
+   "shown.lines": {
+    "one": "Angezeigt werden die ersten {shown} von {count} Zeile.",
+    "other": "Angezeigt werden die ersten {shown} von {count} Zeilen."
+   },
+   "shown.copyTakesAll": "„Kopieren“ kopiert alles.",
+   "shown.copyAndSaveTakeAll": "„Kopieren“ und „Speichern“ nehmen alles."
+  },
+  "en": {
+   "copy.copy": "Copy",
+   "copy.copied": "Copied",
+   "copy.notCopied": "Not copied",
+   "copy.copyName": "Copy {name}",
+   "toolPage.resetSettings": "Reset settings",
+   "toolPage.settingsReset": "Settings reset to defaults.",
+   "shown.characters": {
+    "one": "Showing the first {shown} of {count} character.",
+    "other": "Showing the first {shown} of {count} characters."
+   },
+   "shown.lines": {
+    "one": "Showing the first {shown} of {count} line.",
+    "other": "Showing the first {shown} of {count} lines."
+   },
+   "shown.copyTakesAll": "Copy copies all.",
+   "shown.copyAndSaveTakeAll": "Copy and Save take all."
+  },
+  "es": {
+   "copy.copy": "Copiar",
+   "copy.copied": "Copiado",
+   "copy.notCopied": "No copiado",
+   "copy.copyName": "Copiar {name}",
+   "toolPage.resetSettings": "Restablecer la configuración",
+   "toolPage.settingsReset": "Configuración restablecida a los valores predeterminados.",
+   "shown.characters": {
+    "one": "Se muestran los primeros {shown} de {count} carácter.",
+    "many": "Se muestran los primeros {shown} de {count} de caracteres.",
+    "other": "Se muestran los primeros {shown} de {count} caracteres."
+   },
+   "shown.lines": {
+    "one": "Se muestran las primeras {shown} de {count} línea.",
+    "many": "Se muestran las primeras {shown} de {count} de líneas.",
+    "other": "Se muestran las primeras {shown} de {count} líneas."
+   },
+   "shown.copyTakesAll": "Copiar copia todo.",
+   "shown.copyAndSaveTakeAll": "Copiar y Guardar toman todo."
+  },
+  "fr": {
+   "copy.copy": "Copier",
+   "copy.copied": "Copié",
+   "copy.notCopied": "Non copié",
+   "copy.copyName": "Copier {name}",
+   "toolPage.resetSettings": "Réinitialiser les paramètres",
+   "toolPage.settingsReset": "Paramètres réinitialisés aux valeurs par défaut.",
+   "shown.characters": {
+    "one": "Affichage des {shown} premiers sur {count} caractère.",
+    "many": "Affichage des {shown} premiers sur {count} de caractères.",
+    "other": "Affichage des {shown} premiers sur {count} caractères."
+   },
+   "shown.lines": {
+    "one": "Affichage des {shown} premières sur {count} ligne.",
+    "many": "Affichage des {shown} premières sur {count} de lignes.",
+    "other": "Affichage des {shown} premières sur {count} lignes."
+   },
+   "shown.copyTakesAll": "Copier copie tout.",
+   "shown.copyAndSaveTakeAll": "Copier et Enregistrer prennent tout."
+  },
+  "pt_BR": {
+   "copy.copy": "Copiar",
+   "copy.copied": "Copiado",
+   "copy.notCopied": "Não copiado",
+   "copy.copyName": "Copiar {name}",
+   "toolPage.resetSettings": "Redefinir configurações",
+   "toolPage.settingsReset": "Configurações redefinidas para o padrão.",
+   "shown.characters": {
+    "one": "Mostrando os primeiros {shown} de {count} caractere.",
+    "many": "Mostrando os primeiros {shown} de {count} de caracteres.",
+    "other": "Mostrando os primeiros {shown} de {count} caracteres."
+   },
+   "shown.lines": {
+    "one": "Mostrando as primeiras {shown} de {count} linha.",
+    "many": "Mostrando as primeiras {shown} de {count} de linhas.",
+    "other": "Mostrando as primeiras {shown} de {count} linhas."
+   },
+   "shown.copyTakesAll": "Copiar copia tudo.",
+   "shown.copyAndSaveTakeAll": "Copiar e Salvar levam tudo."
+  },
+  "ru": {
+   "copy.copy": "Копировать",
+   "copy.copied": "Скопировано",
+   "copy.notCopied": "Не скопировано",
+   "copy.copyName": "Копировать: {name}",
+   "toolPage.resetSettings": "Сбросить настройки",
+   "toolPage.settingsReset": "Настройки сброшены к значениям по умолчанию.",
+   "shown.characters": {
+    "one": "Показаны первые {shown} из {count} символа.",
+    "few": "Показаны первые {shown} из {count} символов.",
+    "many": "Показаны первые {shown} из {count} символов.",
+    "other": "Показаны первые {shown} из {count} символа."
+   },
+   "shown.lines": {
+    "one": "Показаны первые {shown} из {count} строки.",
+    "few": "Показаны первые {shown} из {count} строк.",
+    "many": "Показаны первые {shown} из {count} строк.",
+    "other": "Показаны первые {shown} из {count} строки."
+   },
+   "shown.copyTakesAll": "«Копировать» копирует всё.",
+   "shown.copyAndSaveTakeAll": "«Копировать» и «Сохранить» берут всё."
+  }
+ },
+ "docs": {
+  "tour": {
+   "version": 1,
+   "tool": "regexp",
+   "env": {
+    "clock": "2026-01-15T10:00:00Z"
+   },
+   "tours": [
+    {
+     "id": "main",
+     "film": true,
+     "steps": [
+      {
+       "id": "open",
+       "do": "hold",
+       "silent": true,
+       "hold": 1000
+      },
+      {
+       "id": "text",
+       "do": "paste",
+       "at": "ui:panes.testText",
+       "text": "from 2026-11-19 to 2026-12-01",
+       "expect": [
+        {
+         "at": "ui:panes.matchesInText",
+         "says": "from 2026-11-19 to 2026-12-01"
+        }
+       ],
+       "hold": 2000
+      },
+      {
+       "id": "pattern",
+       "do": "paste",
+       "at": "ui:panes.pattern",
+       "text": "(\\d{4})-(\\d{2})-(\\d{2})",
+       "expect": [
+        {
+         "at": "doc:status",
+         "says": "ui:status.matches",
+         "with": {
+          "count": 2
+         }
+        },
+        {
+         "at": "ui:panes.groups",
+         "says": "\"2026\""
+        }
+       ],
+       "shot": "matches",
+       "hold": 4800
+      },
+      {
+       "id": "select",
+       "do": "click",
+       "at": {
+        "at": "ui:table.matchNumber",
+        "role": "button",
+        "with": {
+         "number": 2
+        }
+       },
+       "expect": [
+        {
+         "at": "ui:panes.groups",
+         "says": "\"01\""
+        },
+        {
+         "at": "ui:panes.groups",
+         "says": "27–29"
+        }
+       ],
+       "focus": "ui:panes.groups",
+       "shot": "groups",
+       "hold": 4600
+      },
+      {
+       "id": "replace",
+       "do": "click",
+       "at": "ui:options.replace",
+       "silent": true,
+       "expect": [
+        {
+         "at": "ui:options.replace",
+         "state": "checked"
+        }
+       ],
+       "hold": 700
+      },
+      {
+       "id": "replacement",
+       "do": "paste",
+       "at": "ui:panes.replaceWith",
+       "text": "$3.$2.$1",
+       "expect": [
+        {
+         "at": "ui:panes.result",
+         "value": "from 19.11.2026 to 01.12.2026"
+        }
+       ],
+       "focus": "ui:panes.result",
+       "shot": "replaced",
+       "hold": 4900
+      }
+     ]
+    },
+    {
+     "id": "named",
+     "steps": [
+      {
+       "id": "text",
+       "do": "paste",
+       "at": "ui:panes.testText",
+       "text": "mail ann@example.com, bob@test.org",
+       "silent": true,
+       "expect": [
+        {
+         "at": "ui:panes.matchesInText",
+         "says": "mail ann@example.com, bob@test.org"
+        }
+       ],
+       "hold": 700
+      },
+      {
+       "id": "pattern",
+       "do": "paste",
+       "at": "ui:panes.pattern",
+       "text": "(?<user>\\w+)@(?<host>[\\w.]+)",
+       "expect": [
+        {
+         "at": "doc:status",
+         "says": "ui:status.matches",
+         "with": {
+          "count": 2
+         }
+        },
+        {
+         "at": "ui:panes.groups",
+         "says": "user"
+        },
+        {
+         "at": "ui:panes.groups",
+         "says": "host"
+        }
+       ],
+       "shot": "named-groups",
+       "hold": 5000
+      },
+      {
+       "id": "replace",
+       "do": "click",
+       "at": "ui:options.replace",
+       "silent": true,
+       "expect": [
+        {
+         "at": "ui:options.replace",
+         "state": "checked"
+        }
+       ],
+       "hold": 700
+      },
+      {
+       "id": "replacement",
+       "do": "paste",
+       "at": "ui:panes.replaceWith",
+       "text": "$<host>: $<user>",
+       "expect": [
+        {
+         "at": "ui:panes.result",
+         "value": "mail example.com: ann, test.org: bob"
+        }
+       ],
+       "shot": "named-replaced",
+       "hold": 6500
+      }
+     ]
+    },
+    {
+     "id": "stopped",
+     "steps": [
+      {
+       "id": "text",
+       "do": "paste",
+       "at": "ui:panes.testText",
+       "text": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaab",
+       "silent": true,
+       "expect": [
+        {
+         "at": "ui:panes.matchesInText",
+         "says": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaab"
+        }
+       ],
+       "hold": 700
+      },
+      {
+       "id": "pattern",
+       "do": "paste",
+       "at": "ui:panes.pattern",
+       "text": "^(a+)+$",
+       "expect": [
+        {
+         "at": "doc:stopped",
+         "says": "ui:messages.stopped",
+         "with": {
+          "count": 1
+         }
+        },
+        {
+         "at": {
+          "at": "ui:options.allowLong",
+          "with": {
+           "count": 10
+          }
+         },
+         "state": "visible"
+        }
+       ],
+       "shot": "stopped",
+       "hold": 7600
+      }
+     ]
+    }
+   ]
+  },
+  "pages": {
+   "en": {
+    "front": {
+     "slug": "regexp",
+     "params": {
+      "demo": {
+       "tour": "main",
+       "poster": "groups"
+      },
+      "settings": {
+       "flags": {
+        "label": "ui:options.flags",
+        "shot": "matches"
+       },
+       "replace": {
+        "label": "ui:options.replace",
+        "shot": "replaced"
+       }
+      },
+      "limits": [
+       "MAX_PATTERN",
+       "MAX_TEXT",
+       "MAX_MATCHES",
+       "MAX_TABLE_ROWS",
+       "MAX_RESULT",
+       "TIMEOUT_MS",
+       "LONG_TIMEOUT_MS"
+      ],
+      "related": [
+       "text-diff",
+       "backslash-escape",
+       "string-inspector",
+       "case",
+       "lines"
+      ],
+      "keyphrases": [
+       "regex tester",
+       "javascript regex tester"
+      ]
+     },
+     "title": "Regex tester for JavaScript regular expressions",
+     "description": "Test a JavaScript regular expression on your text: matches highlighted, groups by number and name, and replacement. It runs in the tab, nothing is sent.",
+     "draft": true,
+     "keywords": [
+      "regex tester",
+      "regexp tester",
+      "javascript regex",
+      "regular expression",
+      "regex replace",
+      "named groups"
+     ]
+    },
+    "body": "\n# Regex tester for JavaScript regular expressions\n\n{{facts.summary}}\n\n{{media.demo}}\n\nThe RegExp tool runs a regular expression on a text and shows every match, the groups of each match and, if you ask,\nthe text after a replacement. It runs in the browser tab and works offline: the pattern and the text are never sent\nanywhere.\n\nThe expression is the browser's own: what JavaScript's `new RegExp` accepts in this browser works here, and nothing\nelse. There is no emulation of other dialects (PCRE, Python, Java).\n\n## How it works {#how}\n\nWrite the pattern into {{ui:panes.pattern}} without the slashes, and paste the text into {{ui:panes.testText}}. Turn\nthe flags on and off with the buttons next to {{ui:options.flags}}. The pattern is checked as you type: an error of its\nsyntax is shown under the field at once.\n\nThe matches appear a moment after the last edit: highlighted in {{ui:panes.matchesInText}} and listed in\n{{ui:panes.matches}} with their line, column and range. Choose a match in either place to see its groups in\n{{ui:panes.groups}}, by number and by name. A group that took no part in the match says {{ui:table.noMatch}}.\n\nMatching runs in a background worker. A pattern that takes too long on the text, such as `(a+)+`, is stopped, and the\npage keeps answering; you may let it run longer once.\n\nTurn on {{ui:options.replace}} to write a replacement: `$1` or `$<name>` is a group, `$&` is the whole match. The\nresult appears below. {{ui:options.copyRegex}} copies the pattern as a literal, `/source/flags`; {{ui:options.copyMatches}}\ncopies every match, one per line.\n\n## Step by step {#steps}\n\n### Find dates and reorder them {#tour.main}\n\n1. Paste a text. {#step.main.text}\n2. Write a pattern: both dates are highlighted. {#step.main.pattern}\n3. Choose the second match to see its groups. {#step.main.select}\n4. With {{ui:options.replace}} on, $3.$2.$1 puts the day first. {#step.main.replacement}\n\n### Named groups {#tour.named}\n\n1. Named groups show their names in {{ui:panes.groups}}. {#step.named.pattern}\n2. In the replacement, $<host> and $<user> take the groups by name. {#step.named.replacement}\n\n### A pattern that takes too long {#tour.stopped}\n\n{{media.shot.stopped}}\n\n1. A pattern that backtracks for ever is stopped, and the page keeps answering. {#step.stopped.pattern}\n\n## Settings {#settings}\n\n{{facts.settings}}\n\n- The flags of the expression: {{ui:flags.g}}, {{ui:flags.i}}, {{ui:flags.m}}, {{ui:flags.s}}, {{ui:flags.u}},\n  {{ui:flags.v}} and {{ui:flags.y}}. `u` and `v` cannot be on together: turning one on turns the other off.\n  {#setting.flags}\n- Shows the replacement field and the result of the replacement. {#setting.replace}\n\n## Limits {#limits}\n\n{{facts.limits}}\n\n## What stays on your computer {#privacy}\n\n{{facts.history}}\n\n## Related tools {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   }
+  },
+  "lock": {
+   "version": 1,
+   "tool": "regexp",
+   "facts": "022cbef14a5fdd28",
+   "tours": {
+    "main": {
+     "source": "241a9a544f85d505",
+     "checkpoints": {
+      "matches": "3c08a9281506bb3b",
+      "groups": "678d8066d78d9643",
+      "replaced": "cd96ca70038451dd"
+     }
+    },
+    "named": {
+     "source": "13d9e973b943ca19",
+     "checkpoints": {
+      "named-groups": "3b98ebb436227ddc",
+      "named-replaced": "49a6d7a15bceb729"
+     }
+    },
+    "stopped": {
+     "source": "3973133bb4b76682",
+     "checkpoints": {
+      "stopped": "2950bddf35ffcb4d"
+     }
+    }
+   },
+   "pages": {
+    "en": {
+     "front": "a33b9ecbc64b4503",
+     "sections": {
+      "_top": {
+       "text": "c4e899f5a6c78043",
+       "refs": "2fe8e1378c6e84a0"
+      },
+      "how": {
+       "text": "3331e4717cedf386",
+       "refs": "2cb64a0a686ffcd9"
+      },
+      "steps": {
+       "text": "a780a47e6d9d0e9e",
+       "refs": "f4d318b5959e5f27"
+      },
+      "settings": {
+       "text": "307222fa6cc5c4c4",
+       "refs": "4a8ddd6167132c16"
+      },
+      "limits": {
+       "text": "2378afb4fd3d0607",
+       "refs": "93b6571506e69d04"
+      },
+      "privacy": {
+       "text": "30f2b5a4b1ffe292",
+       "refs": "4650a78357f15afb"
+      },
+      "related": {
+       "text": "a80875a5ef6ed01d",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    }
+   }
+  }
+ }
+}

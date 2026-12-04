@@ -1,0 +1,720 @@
+{
+ "generator": "devtab tool-docs v1 (scripts/tool-docs.mjs)",
+ "version": 1,
+ "from": {
+  "version": "0.0.1",
+  "commit": "10e1b07",
+  "dirty": false
+ },
+ "tool": "json-to-code",
+ "order": 31,
+ "output": {
+  "origin": "input"
+ },
+ "detect": false,
+ "shortcut": null,
+ "keywords": [
+  "json",
+  "types",
+  "typescript",
+  "interface",
+  "go",
+  "struct",
+  "rust",
+  "serde",
+  "python",
+  "typeddict",
+  "codegen",
+  "infer"
+ ],
+ "title": {
+  "de": "JSON zu Code",
+  "en": "JSON to Code",
+  "es": "JSON a código",
+  "fr": "JSON en code",
+  "pt_BR": "JSON para código",
+  "ru": "JSON в код"
+ },
+ "summary": {
+  "de": "Erzeugt TypeScript-, Go-, Rust- oder Python-Typen aus einem JSON-Beispiel.",
+  "en": "Generate TypeScript, Go, Rust or Python types from a JSON sample.",
+  "es": "Genera tipos de TypeScript, Go, Rust o Python a partir de un ejemplo de JSON.",
+  "fr": "Génère des types TypeScript, Go, Rust ou Python à partir d’un exemple JSON.",
+  "pt_BR": "Gera tipos de TypeScript, Go, Rust ou Python a partir de um exemplo de JSON.",
+  "ru": "Создаёт типы TypeScript, Go, Rust или Python по образцу JSON."
+ },
+ "settings": [
+  {
+   "default": "typescript",
+   "field": "language",
+   "kind": "oneOf",
+   "values": [
+    "typescript",
+    "go",
+    "rust",
+    "python"
+   ]
+  },
+  {
+   "default": "interface",
+   "field": "declaration",
+   "kind": "oneOf",
+   "values": [
+    "interface",
+    "type"
+   ]
+  },
+  {
+   "default": true,
+   "field": "exportTypes",
+   "kind": "boolean"
+  }
+ ],
+ "limits": {
+  "LIVE_INPUT": 1048576,
+  "MAX_INPUT": 16777216
+ },
+ "history": {
+  "kinds": [
+   "edit",
+   "result"
+  ],
+  "secretKinds": []
+ },
+ "ui": {
+  "de": {
+   "definition.title": "JSON zu Code",
+   "definition.summary": "Erzeugt TypeScript-, Go-, Rust- oder Python-Typen aus einem JSON-Beispiel.",
+   "history.kinds.edit": "Änderung",
+   "history.kinds.result": "Ergebnis",
+   "history.records": "Das JSON-Beispiel, das Sie eingegeben oder eingefügt haben, mit Sprache und Optionen, sowie jedes kopierte oder erzeugte Ergebnis samt dem Ergebnis.",
+   "history.never": "Ein Beispiel über 16 MiB (das Tool nimmt es nicht an). Beispiele werden unverschlüsselt so gespeichert, wie sie geschrieben sind — ein Master-Passwort verschlüsselt sie nicht.",
+   "options.language": "Sprache",
+   "options.rootType": "Wurzeltyp",
+   "options.declaration": "Deklaration",
+   "options.export": "Export",
+   "options.generate": "Erzeugen",
+   "options.working": "Arbeitet …",
+   "panes.sample": "JSON-Beispiel",
+   "panes.result": "Ergebnis",
+   "messages.tooLarge": "Die Eingabe ist größer als 16 MB; fügen Sie ein kleineres Beispiel ein.",
+   "messages.large": "Große Eingabe: Drücken Sie „Erzeugen“ (Ctrl+Enter).",
+   "messages.stopped": "Das Erzeugen wurde angehalten: {reason}",
+   "messages.stoppedPlain": "Das Erzeugen wurde angehalten.",
+   "messages.errorAt": "Zeile {line}, Spalte {column}: {message}",
+   "notes.samples": {
+    "one": "{count} Beispiel zusammengeführt: Schlüssel, die in einigen davon fehlen, sind optional.",
+    "other": "{count} Beispiele zusammengeführt: Schlüssel, die in einigen davon fehlen, sind optional."
+   },
+   "notes.duplicateKey": "Doppelter Schlüssel \"{key}\" in Zeile {line}, Spalte {column}: Der Typ folgt seinem letzten Wert, wie bei JSON.parse.",
+   "notes.duplicateKeys": {
+    "one": "{count} doppelter Schlüssel, der erste: \"{key}\" in Zeile {line}, Spalte {column}: Der Typ folgt seinem letzten Wert, wie bei JSON.parse.",
+    "other": "{count} doppelte Schlüssel, der erste: \"{key}\" in Zeile {line}, Spalte {column}: Der Typ folgt ihrem letzten Wert, wie bei JSON.parse."
+   },
+   "restore.locked": "Dieser Eintrag ist verschlüsselt: Entsperren Sie den Verlauf, um ihn zu öffnen.",
+   "restore.newerSchema": "Dieser Eintrag stammt aus einer neueren Version des Tools.",
+   "restore.failed": "Dieser Eintrag konnte nicht geöffnet werden.",
+   "restore.opened": "Aus dem Verlauf geöffnet: {label}.",
+   "restore.anEntry": "ein Eintrag",
+   "entry.edit": "Änderung",
+   "entry.errorAt": "Fehler in Zeile {line}, Spalte {column}",
+   "entry.characters": {
+    "one": "{count} Zeichen",
+    "other": "{count} Zeichen"
+   },
+   "entry.copied": "kopiert",
+   "entry.generated": "erzeugt"
+  },
+  "en": {
+   "definition.title": "JSON to Code",
+   "definition.summary": "Generate TypeScript, Go, Rust or Python types from a JSON sample.",
+   "history.kinds.edit": "Edit",
+   "history.kinds.result": "Result",
+   "history.records": "The JSON sample you typed or pasted with the language and options, and each result you copied or generated, with the result.",
+   "history.never": "A sample over 16 MiB (the tool does not take it). Samples are kept in clear as written — a master password does not encrypt them.",
+   "options.language": "Language",
+   "options.rootType": "Root type",
+   "options.declaration": "Declaration",
+   "options.export": "Export",
+   "options.generate": "Generate",
+   "options.working": "Working…",
+   "panes.sample": "JSON sample",
+   "panes.result": "Result",
+   "messages.tooLarge": "Input is larger than 16 MB; paste a smaller sample.",
+   "messages.large": "Large input: press Generate (Ctrl+Enter).",
+   "messages.stopped": "Generate stopped: {reason}",
+   "messages.stoppedPlain": "Generate stopped.",
+   "messages.errorAt": "Line {line}, column {column}: {message}",
+   "notes.samples": {
+    "one": "{count} sample merged: keys missing from some of them are optional.",
+    "other": "{count} samples merged: keys missing from some of them are optional."
+   },
+   "notes.duplicateKey": "Duplicate key \"{key}\" at line {line}, column {column}: the type follows its last value, as JSON.parse does.",
+   "notes.duplicateKeys": {
+    "one": "{count} duplicate key, the first: \"{key}\" at line {line}, column {column}: the type follows its last value, as JSON.parse does.",
+    "other": "{count} duplicate keys, the first: \"{key}\" at line {line}, column {column}: the type follows its last value, as JSON.parse does."
+   },
+   "restore.locked": "This entry is encrypted: unlock the history to open it.",
+   "restore.newerSchema": "This entry was kept by a newer version of the tool.",
+   "restore.failed": "This entry could not be opened.",
+   "restore.opened": "Opened from History: {label}.",
+   "restore.anEntry": "an entry",
+   "entry.edit": "Edit",
+   "entry.errorAt": "error at line {line}, column {column}",
+   "entry.characters": {
+    "one": "{count} character",
+    "other": "{count} characters"
+   },
+   "entry.copied": "copied",
+   "entry.generated": "generated"
+  },
+  "es": {
+   "definition.title": "JSON a código",
+   "definition.summary": "Genera tipos de TypeScript, Go, Rust o Python a partir de un ejemplo de JSON.",
+   "history.kinds.edit": "Edición",
+   "history.kinds.result": "Resultado",
+   "history.records": "El ejemplo de JSON que escribiste o pegaste con el lenguaje y las opciones, y cada resultado que copiaste o generaste, con el resultado.",
+   "history.never": "Un ejemplo de más de 16 MiB (la herramienta no lo acepta). Los ejemplos se guardan en claro tal como están escritos: una contraseña maestra no los cifra.",
+   "options.language": "Lenguaje",
+   "options.rootType": "Tipo raíz",
+   "options.declaration": "Declaración",
+   "options.export": "Exportar",
+   "options.generate": "Generar",
+   "options.working": "Trabajando…",
+   "panes.sample": "Ejemplo de JSON",
+   "panes.result": "Resultado",
+   "messages.tooLarge": "La entrada supera los 16 MB; pega un ejemplo más pequeño.",
+   "messages.large": "Entrada grande: pulsa «Generar» (Ctrl+Enter).",
+   "messages.stopped": "La generación se detuvo: {reason}",
+   "messages.stoppedPlain": "La generación se detuvo.",
+   "messages.errorAt": "Línea {line}, columna {column}: {message}",
+   "notes.samples": {
+    "one": "{count} ejemplo combinado: las claves que faltan en algunos de ellos son opcionales.",
+    "many": "{count} ejemplos combinados: las claves que faltan en algunos de ellos son opcionales.",
+    "other": "{count} ejemplos combinados: las claves que faltan en algunos de ellos son opcionales."
+   },
+   "notes.duplicateKey": "Clave duplicada \"{key}\" en la línea {line}, columna {column}: el tipo sigue su último valor, como hace JSON.parse.",
+   "notes.duplicateKeys": {
+    "one": "{count} clave duplicada, la primera: \"{key}\" en la línea {line}, columna {column}: el tipo sigue su último valor, como hace JSON.parse.",
+    "many": "{count} claves duplicadas, la primera: \"{key}\" en la línea {line}, columna {column}: el tipo sigue su último valor, como hace JSON.parse.",
+    "other": "{count} claves duplicadas, la primera: \"{key}\" en la línea {line}, columna {column}: el tipo sigue su último valor, como hace JSON.parse."
+   },
+   "restore.locked": "Esta entrada está cifrada: desbloquea el historial para abrirla.",
+   "restore.newerSchema": "Esta entrada la guardó una versión más reciente de la herramienta.",
+   "restore.failed": "No se pudo abrir esta entrada.",
+   "restore.opened": "Abierto desde el historial: {label}.",
+   "restore.anEntry": "una entrada",
+   "entry.edit": "Edición",
+   "entry.errorAt": "error en la línea {line}, columna {column}",
+   "entry.characters": {
+    "one": "{count} carácter",
+    "many": "{count} caracteres",
+    "other": "{count} caracteres"
+   },
+   "entry.copied": "copiado",
+   "entry.generated": "generado"
+  },
+  "fr": {
+   "definition.title": "JSON en code",
+   "definition.summary": "Génère des types TypeScript, Go, Rust ou Python à partir d’un exemple JSON.",
+   "history.kinds.edit": "Modification",
+   "history.kinds.result": "Résultat",
+   "history.records": "L’exemple JSON que vous avez saisi ou collé, avec le langage et les options, ainsi que chaque résultat copié ou généré, avec le résultat.",
+   "history.never": "Un exemple de plus de 16 Mio (l’outil ne l’accepte pas). Les exemples sont conservés en clair tels qu’écrits : un mot de passe principal ne les chiffre pas.",
+   "options.language": "Langage",
+   "options.rootType": "Type racine",
+   "options.declaration": "Déclaration",
+   "options.export": "Exporter",
+   "options.generate": "Générer",
+   "options.working": "Traitement…",
+   "panes.sample": "Exemple JSON",
+   "panes.result": "Résultat",
+   "messages.tooLarge": "L’entrée dépasse 16 Mo ; collez un exemple plus petit.",
+   "messages.large": "Entrée volumineuse : appuyez sur « Générer » (Ctrl+Enter).",
+   "messages.stopped": "La génération s’est arrêtée : {reason}",
+   "messages.stoppedPlain": "La génération s’est arrêtée.",
+   "messages.errorAt": "Ligne {line}, colonne {column} : {message}",
+   "notes.samples": {
+    "one": "{count} exemple fusionné : les clés absentes de certains d’entre eux sont facultatives.",
+    "many": "{count} exemples fusionnés : les clés absentes de certains d’entre eux sont facultatives.",
+    "other": "{count} exemples fusionnés : les clés absentes de certains d’entre eux sont facultatives."
+   },
+   "notes.duplicateKey": "Clé en double \"{key}\" à la ligne {line}, colonne {column} : le type suit sa dernière valeur, comme le fait JSON.parse.",
+   "notes.duplicateKeys": {
+    "one": "{count} clé en double, la première : \"{key}\" à la ligne {line}, colonne {column} : le type suit sa dernière valeur, comme le fait JSON.parse.",
+    "many": "{count} clés en double, la première : \"{key}\" à la ligne {line}, colonne {column} : le type suit leur dernière valeur, comme le fait JSON.parse.",
+    "other": "{count} clés en double, la première : \"{key}\" à la ligne {line}, colonne {column} : le type suit leur dernière valeur, comme le fait JSON.parse."
+   },
+   "restore.locked": "Cette entrée est chiffrée : déverrouillez l’historique pour l’ouvrir.",
+   "restore.newerSchema": "Cette entrée a été enregistrée par une version plus récente de l’outil.",
+   "restore.failed": "Impossible d’ouvrir cette entrée.",
+   "restore.opened": "Ouvert depuis l’historique : {label}.",
+   "restore.anEntry": "une entrée",
+   "entry.edit": "Modification",
+   "entry.errorAt": "erreur à la ligne {line}, colonne {column}",
+   "entry.characters": {
+    "one": "{count} caractère",
+    "many": "{count} caractères",
+    "other": "{count} caractères"
+   },
+   "entry.copied": "copié",
+   "entry.generated": "généré"
+  },
+  "pt_BR": {
+   "definition.title": "JSON para código",
+   "definition.summary": "Gera tipos de TypeScript, Go, Rust ou Python a partir de um exemplo de JSON.",
+   "history.kinds.edit": "Edição",
+   "history.kinds.result": "Resultado",
+   "history.records": "O exemplo de JSON que você digitou ou colou, com a linguagem e as opções, e cada resultado que você copiou ou gerou, com o resultado.",
+   "history.never": "Um exemplo acima de 16 MiB (a ferramenta não o aceita). Os exemplos são guardados em claro, como foram escritos — uma senha mestra não os criptografa.",
+   "options.language": "Linguagem",
+   "options.rootType": "Tipo raiz",
+   "options.declaration": "Declaração",
+   "options.export": "Exportar",
+   "options.generate": "Gerar",
+   "options.working": "Trabalhando…",
+   "panes.sample": "Exemplo de JSON",
+   "panes.result": "Resultado",
+   "messages.tooLarge": "A entrada tem mais de 16 MB; cole um exemplo menor.",
+   "messages.large": "Entrada grande: pressione “Gerar” (Ctrl+Enter).",
+   "messages.stopped": "A geração parou: {reason}",
+   "messages.stoppedPlain": "A geração parou.",
+   "messages.errorAt": "Linha {line}, coluna {column}: {message}",
+   "notes.samples": {
+    "one": "{count} exemplo mesclado: as chaves ausentes em alguns deles são opcionais.",
+    "many": "{count} exemplos mesclados: as chaves ausentes em alguns deles são opcionais.",
+    "other": "{count} exemplos mesclados: as chaves ausentes em alguns deles são opcionais."
+   },
+   "notes.duplicateKey": "Chave duplicada \"{key}\" na linha {line}, coluna {column}: o tipo segue o último valor dela, como faz o JSON.parse.",
+   "notes.duplicateKeys": {
+    "one": "{count} chave duplicada, a primeira: \"{key}\" na linha {line}, coluna {column}: o tipo segue o último valor dela, como faz o JSON.parse.",
+    "many": "{count} chaves duplicadas, a primeira: \"{key}\" na linha {line}, coluna {column}: o tipo segue o último valor delas, como faz o JSON.parse.",
+    "other": "{count} chaves duplicadas, a primeira: \"{key}\" na linha {line}, coluna {column}: o tipo segue o último valor delas, como faz o JSON.parse."
+   },
+   "restore.locked": "Esta entrada está criptografada: desbloqueie o histórico para abri-la.",
+   "restore.newerSchema": "Esta entrada foi salva por uma versão mais recente da ferramenta.",
+   "restore.failed": "Não foi possível abrir esta entrada.",
+   "restore.opened": "Aberto do histórico: {label}.",
+   "restore.anEntry": "uma entrada",
+   "entry.edit": "Edição",
+   "entry.errorAt": "erro na linha {line}, coluna {column}",
+   "entry.characters": {
+    "one": "{count} caractere",
+    "many": "{count} caracteres",
+    "other": "{count} caracteres"
+   },
+   "entry.copied": "copiado",
+   "entry.generated": "gerado"
+  },
+  "ru": {
+   "definition.title": "JSON в код",
+   "definition.summary": "Создаёт типы TypeScript, Go, Rust или Python по образцу JSON.",
+   "history.kinds.edit": "Правка",
+   "history.kinds.result": "Результат",
+   "history.records": "Образец JSON, который вы ввели или вставили, с языком и параметрами, а также каждый скопированный или созданный результат вместе с самим результатом.",
+   "history.never": "Образец больше 16 МиБ (инструмент его не принимает). Образцы хранятся открытым текстом как есть — мастер-пароль их не шифрует.",
+   "options.language": "Язык",
+   "options.rootType": "Корневой тип",
+   "options.declaration": "Объявление",
+   "options.export": "Экспорт",
+   "options.generate": "Создать",
+   "options.working": "Работаю…",
+   "panes.sample": "Образец JSON",
+   "panes.result": "Результат",
+   "messages.tooLarge": "Ввод больше 16 МБ; вставьте образец поменьше.",
+   "messages.large": "Большой ввод: нажмите «Создать» (Ctrl+Enter).",
+   "messages.stopped": "Создание остановлено: {reason}",
+   "messages.stoppedPlain": "Создание остановлено.",
+   "messages.errorAt": "Строка {line}, столбец {column}: {message}",
+   "notes.samples": {
+    "one": "Объединён {count} образец: ключи, которых нет в некоторых из них, необязательны.",
+    "few": "Объединено {count} образца: ключи, которых нет в некоторых из них, необязательны.",
+    "many": "Объединено {count} образцов: ключи, которых нет в некоторых из них, необязательны.",
+    "other": "Объединено {count} образца: ключи, которых нет в некоторых из них, необязательны."
+   },
+   "notes.duplicateKey": "Повторяющийся ключ \"{key}\" в строке {line}, столбце {column}: тип определяется его последним значением, как в JSON.parse.",
+   "notes.duplicateKeys": {
+    "one": "{count} повторяющийся ключ, первый: \"{key}\" в строке {line}, столбце {column}: тип определяется его последним значением, как в JSON.parse.",
+    "few": "{count} повторяющихся ключа, первый: \"{key}\" в строке {line}, столбце {column}: тип определяется их последним значением, как в JSON.parse.",
+    "many": "{count} повторяющихся ключей, первый: \"{key}\" в строке {line}, столбце {column}: тип определяется их последним значением, как в JSON.parse.",
+    "other": "{count} повторяющихся ключа, первый: \"{key}\" в строке {line}, столбце {column}: тип определяется их последним значением, как в JSON.parse."
+   },
+   "restore.locked": "Эта запись зашифрована: разблокируйте историю, чтобы её открыть.",
+   "restore.newerSchema": "Эту запись сохранила более новая версия инструмента.",
+   "restore.failed": "Эту запись не удалось открыть.",
+   "restore.opened": "Открыто из истории: {label}.",
+   "restore.anEntry": "запись",
+   "entry.edit": "Правка",
+   "entry.errorAt": "ошибка в строке {line}, столбце {column}",
+   "entry.characters": {
+    "one": "{count} символ",
+    "few": "{count} символа",
+    "many": "{count} символов",
+    "other": "{count} символа"
+   },
+   "entry.copied": "скопировано",
+   "entry.generated": "создано"
+  }
+ },
+ "kit": {
+  "de": {
+   "copy.copy": "Kopieren",
+   "copy.copied": "Kopiert",
+   "copy.notCopied": "Nicht kopiert",
+   "copy.copyName": "{name} kopieren",
+   "toolPage.resetSettings": "Einstellungen zurücksetzen",
+   "toolPage.settingsReset": "Einstellungen auf die Standardwerte zurückgesetzt.",
+   "shown.characters": {
+    "one": "Angezeigt werden die ersten {shown} von {count} Zeichen.",
+    "other": "Angezeigt werden die ersten {shown} von {count} Zeichen."
+   },
+   "shown.lines": {
+    "one": "Angezeigt werden die ersten {shown} von {count} Zeile.",
+    "other": "Angezeigt werden die ersten {shown} von {count} Zeilen."
+   },
+   "shown.copyTakesAll": "„Kopieren“ kopiert alles.",
+   "shown.copyAndSaveTakeAll": "„Kopieren“ und „Speichern“ nehmen alles."
+  },
+  "en": {
+   "copy.copy": "Copy",
+   "copy.copied": "Copied",
+   "copy.notCopied": "Not copied",
+   "copy.copyName": "Copy {name}",
+   "toolPage.resetSettings": "Reset settings",
+   "toolPage.settingsReset": "Settings reset to defaults.",
+   "shown.characters": {
+    "one": "Showing the first {shown} of {count} character.",
+    "other": "Showing the first {shown} of {count} characters."
+   },
+   "shown.lines": {
+    "one": "Showing the first {shown} of {count} line.",
+    "other": "Showing the first {shown} of {count} lines."
+   },
+   "shown.copyTakesAll": "Copy copies all.",
+   "shown.copyAndSaveTakeAll": "Copy and Save take all."
+  },
+  "es": {
+   "copy.copy": "Copiar",
+   "copy.copied": "Copiado",
+   "copy.notCopied": "No copiado",
+   "copy.copyName": "Copiar {name}",
+   "toolPage.resetSettings": "Restablecer la configuración",
+   "toolPage.settingsReset": "Configuración restablecida a los valores predeterminados.",
+   "shown.characters": {
+    "one": "Se muestran los primeros {shown} de {count} carácter.",
+    "many": "Se muestran los primeros {shown} de {count} de caracteres.",
+    "other": "Se muestran los primeros {shown} de {count} caracteres."
+   },
+   "shown.lines": {
+    "one": "Se muestran las primeras {shown} de {count} línea.",
+    "many": "Se muestran las primeras {shown} de {count} de líneas.",
+    "other": "Se muestran las primeras {shown} de {count} líneas."
+   },
+   "shown.copyTakesAll": "Copiar copia todo.",
+   "shown.copyAndSaveTakeAll": "Copiar y Guardar toman todo."
+  },
+  "fr": {
+   "copy.copy": "Copier",
+   "copy.copied": "Copié",
+   "copy.notCopied": "Non copié",
+   "copy.copyName": "Copier {name}",
+   "toolPage.resetSettings": "Réinitialiser les paramètres",
+   "toolPage.settingsReset": "Paramètres réinitialisés aux valeurs par défaut.",
+   "shown.characters": {
+    "one": "Affichage des {shown} premiers sur {count} caractère.",
+    "many": "Affichage des {shown} premiers sur {count} de caractères.",
+    "other": "Affichage des {shown} premiers sur {count} caractères."
+   },
+   "shown.lines": {
+    "one": "Affichage des {shown} premières sur {count} ligne.",
+    "many": "Affichage des {shown} premières sur {count} de lignes.",
+    "other": "Affichage des {shown} premières sur {count} lignes."
+   },
+   "shown.copyTakesAll": "Copier copie tout.",
+   "shown.copyAndSaveTakeAll": "Copier et Enregistrer prennent tout."
+  },
+  "pt_BR": {
+   "copy.copy": "Copiar",
+   "copy.copied": "Copiado",
+   "copy.notCopied": "Não copiado",
+   "copy.copyName": "Copiar {name}",
+   "toolPage.resetSettings": "Redefinir configurações",
+   "toolPage.settingsReset": "Configurações redefinidas para o padrão.",
+   "shown.characters": {
+    "one": "Mostrando os primeiros {shown} de {count} caractere.",
+    "many": "Mostrando os primeiros {shown} de {count} de caracteres.",
+    "other": "Mostrando os primeiros {shown} de {count} caracteres."
+   },
+   "shown.lines": {
+    "one": "Mostrando as primeiras {shown} de {count} linha.",
+    "many": "Mostrando as primeiras {shown} de {count} de linhas.",
+    "other": "Mostrando as primeiras {shown} de {count} linhas."
+   },
+   "shown.copyTakesAll": "Copiar copia tudo.",
+   "shown.copyAndSaveTakeAll": "Copiar e Salvar levam tudo."
+  },
+  "ru": {
+   "copy.copy": "Копировать",
+   "copy.copied": "Скопировано",
+   "copy.notCopied": "Не скопировано",
+   "copy.copyName": "Копировать: {name}",
+   "toolPage.resetSettings": "Сбросить настройки",
+   "toolPage.settingsReset": "Настройки сброшены к значениям по умолчанию.",
+   "shown.characters": {
+    "one": "Показаны первые {shown} из {count} символа.",
+    "few": "Показаны первые {shown} из {count} символов.",
+    "many": "Показаны первые {shown} из {count} символов.",
+    "other": "Показаны первые {shown} из {count} символа."
+   },
+   "shown.lines": {
+    "one": "Показаны первые {shown} из {count} строки.",
+    "few": "Показаны первые {shown} из {count} строк.",
+    "many": "Показаны первые {shown} из {count} строк.",
+    "other": "Показаны первые {shown} из {count} строки."
+   },
+   "shown.copyTakesAll": "«Копировать» копирует всё.",
+   "shown.copyAndSaveTakeAll": "«Копировать» и «Сохранить» берут всё."
+  }
+ },
+ "docs": {
+  "tour": {
+   "version": 1,
+   "tool": "json-to-code",
+   "env": {
+    "clock": "2026-01-15T10:00:00Z"
+   },
+   "tours": [
+    {
+     "id": "main",
+     "film": true,
+     "steps": [
+      {
+       "id": "open",
+       "do": "hold",
+       "silent": true,
+       "hold": 1000
+      },
+      {
+       "id": "paste",
+       "do": "paste",
+       "at": "ui:panes.sample",
+       "text": "{\"id\":7,\"name\":\"Ann\",\"owner\":{\"login\":\"ann\"}}",
+       "expect": [
+        {
+         "at": "ui:panes.result",
+         "value": "export interface Root {\n  id: number;\n  name: string;\n  owner: Owner;\n}\n\nexport interface Owner {\n  login: string;\n}\n"
+        }
+       ],
+       "shot": "typescript",
+       "hold": 5600
+      },
+      {
+       "id": "root",
+       "do": "type",
+       "at": "ui:options.rootType",
+       "text": "user profile",
+       "expect": [
+        {
+         "at": "ui:panes.result",
+         "value": "export interface UserProfile {\n  id: number;\n  name: string;\n  owner: Owner;\n}\n\nexport interface Owner {\n  login: string;\n}\n"
+        }
+       ],
+       "focus": "ui:panes.result",
+       "hold": 3800
+      },
+      {
+       "id": "go",
+       "do": "press",
+       "at": "ui:options.language",
+       "keys": "g",
+       "expect": [
+        {
+         "at": "ui:panes.result",
+         "value": "type UserProfile struct {\n\tID    int64  `json:\"id\"`\n\tName  string `json:\"name\"`\n\tOwner Owner  `json:\"owner\"`\n}\n\ntype Owner struct {\n\tLogin string `json:\"login\"`\n}\n"
+        }
+       ],
+       "focus": "ui:panes.result",
+       "shot": "go",
+       "hold": 5000
+      },
+      {
+       "id": "copy",
+       "do": "click",
+       "at": "kit:copy.copy",
+       "expect": [
+        {
+         "copied": "type UserProfile struct {\n\tID    int64  `json:\"id\"`\n\tName  string `json:\"name\"`\n\tOwner Owner  `json:\"owner\"`\n}\n\ntype Owner struct {\n\tLogin string `json:\"login\"`\n}\n"
+        }
+       ],
+       "hold": 3200
+      }
+     ]
+    },
+    {
+     "id": "merge",
+     "steps": [
+      {
+       "id": "samples",
+       "do": "paste",
+       "at": "ui:panes.sample",
+       "text": "{\"event\":\"login\",\"user\":\"ann\",\"ok\":true}\n{\"event\":\"login\",\"user\":\"bob\",\"ip\":\"10.0.0.7\"}",
+       "expect": [
+        {
+         "at": "doc:panes",
+         "says": "ui:notes.samples",
+         "with": {
+          "count": 2
+         }
+        },
+        {
+         "at": "ui:panes.result",
+         "value": "export interface Root {\n  event: string;\n  user: string;\n  ok?: boolean;\n  ip?: string;\n}\n"
+        }
+       ],
+       "shot": "merged",
+       "hold": 6400
+      },
+      {
+       "id": "export",
+       "do": "click",
+       "at": "ui:options.export",
+       "expect": [
+        {
+         "at": "ui:options.export",
+         "state": "unchecked"
+        },
+        {
+         "at": "ui:panes.result",
+         "value": "interface Root {\n  event: string;\n  user: string;\n  ok?: boolean;\n  ip?: string;\n}\n"
+        }
+       ],
+       "shot": "no-export",
+       "hold": 4600
+      }
+     ]
+    }
+   ]
+  },
+  "pages": {
+   "en": {
+    "front": {
+     "slug": "json-to-code",
+     "params": {
+      "demo": {
+       "tour": "main",
+       "poster": "go"
+      },
+      "settings": {
+       "language": {
+        "label": "ui:options.language",
+        "values": {
+         "typescript": "TypeScript",
+         "go": "Go",
+         "rust": "Rust",
+         "python": "Python"
+        },
+        "shot": "go"
+       },
+       "declaration": {
+        "label": "ui:options.declaration",
+        "values": {
+         "interface": "interface",
+         "type": "type"
+        }
+       },
+       "exportTypes": {
+        "label": "ui:options.export",
+        "shot": "no-export"
+       }
+      },
+      "limits": [
+       "LIVE_INPUT",
+       "MAX_INPUT"
+      ],
+      "related": [
+       "json",
+       "json-schema",
+       "yaml-json",
+       "json-query",
+       "curl-to-code"
+      ],
+      "keyphrases": [
+       "json to typescript",
+       "json to go struct"
+      ]
+     },
+     "title": "JSON to TypeScript, Go, Rust and Python types",
+     "description": "Generate TypeScript interfaces, Go structs, Rust serde structs or Python TypedDicts from a JSON sample in a browser tab. The sample never leaves your computer.",
+     "draft": true,
+     "keywords": [
+      "json to typescript",
+      "json to go",
+      "json to rust",
+      "json to python",
+      "json to interface",
+      "json to struct",
+      "typeddict",
+      "generate types from json"
+     ]
+    },
+    "body": "\n# JSON to TypeScript, Go, Rust and Python types\n\n{{facts.summary}}\n\n{{media.demo}}\n\nJSON to Code reads a sample of JSON, such as an API response or a log record, and writes the type declarations that\ndescribe it: TypeScript interfaces, Go structs with `json` tags, Rust structs for `serde`, or a Python `TypedDict`. It\nruns in the browser tab and works offline: the sample is never sent anywhere.\n\nThe types come from the sample alone. An integer stays an integer and a fraction becomes a float, so a 20-digit id is\nan unsigned 64-bit integer in Go and Rust, not a rounded number. Strings stay strings, even when they look like dates.\n\n## How it works {#how}\n\nPaste or type JSON into {{ui:panes.sample}}. The declarations appear in {{ui:panes.result}} at once. Each nested object\nbecomes a type of its own, named after its key; the top one is named by {{ui:options.rootType}}. Choose the language in\n{{ui:options.language}}; {{ui:options.declaration}} and {{ui:options.export}} apply to TypeScript only and keep their\nvalues while another language is chosen.\n\nSeveral JSON values one after another, such as JSON Lines, are samples of one type. A key that some of them lack becomes\noptional, and a value that is `null` in some of them makes its type allow `null`; a note under the result says how many\nsamples were merged. Comments and trailing commas are accepted, as in a config file. When the sample is not valid JSON,\nthe line under it names the line and the column of the error; press it to put the caret there.\n\nA sample of up to {{facts.limits.LIVE_INPUT}} characters is read on every change. A larger one waits for\n{{ui:options.generate}} (Ctrl+Enter) and is read in a background worker, so the page keeps answering. The tool takes up\nto {{facts.limits.MAX_INPUT}} characters.\n\n## Step by step {#steps}\n\n### From a sample to Go structs {#tour.main}\n\n1. Paste JSON: its TypeScript types appear at once. {#step.main.paste}\n2. {{ui:options.rootType}} names the top type. {#step.main.root}\n3. Choose Go for structs with json tags. {#step.main.go}\n4. {{kit:copy.copy}} takes the result. {#step.main.copy}\n\n### Several samples {#tour.merge}\n\n{{media.shot.merged}}\n\n1. Paste two samples: a key one of them lacks becomes optional. {#step.merge.samples}\n2. Turn off {{ui:options.export}} to drop the word export. {#step.merge.export}\n\n## Settings {#settings}\n\n{{facts.settings}}\n\n- The language of the result: TypeScript interfaces, Go structs with `json` tags, Rust structs with `serde` attributes,\n  or Python `TypedDict` classes. {#setting.language}\n- TypeScript only: write each object as an `interface` or as a `type` alias. {#setting.declaration}\n- TypeScript only: put `export` before every declaration. {#setting.exportTypes}\n\n## Limits {#limits}\n\n{{facts.limits}}\n\n## What stays on your computer {#privacy}\n\n{{facts.history}}\n\n## Related tools {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   }
+  },
+  "lock": {
+   "version": 1,
+   "tool": "json-to-code",
+   "facts": "bf6d05d9b2492302",
+   "tours": {
+    "main": {
+     "source": "c7d1d28e598eb6f1",
+     "checkpoints": {
+      "typescript": "d3a7ee22d17634e0",
+      "go": "116a72559edbee9b"
+     }
+    },
+    "merge": {
+     "source": "3cfac52d39a4e37e",
+     "checkpoints": {
+      "merged": "8cbcdedfa256a36e",
+      "no-export": "c3674037e0fe1965"
+     }
+    }
+   },
+   "pages": {
+    "en": {
+     "front": "14d80a5290d39160",
+     "sections": {
+      "_top": {
+       "text": "313bb39e705d618e",
+       "refs": "75d93a9a9a4ce745"
+      },
+      "how": {
+       "text": "90a24dda4d8f9fa5",
+       "refs": "bbf14401b3990091"
+      },
+      "steps": {
+       "text": "59c893ca2d6aab11",
+       "refs": "d121e912618b165b"
+      },
+      "settings": {
+       "text": "b596dcb2918ef204",
+       "refs": "27ff19e6459e13e8"
+      },
+      "limits": {
+       "text": "2378afb4fd3d0607",
+       "refs": "93b6571506e69d04"
+      },
+      "privacy": {
+       "text": "30f2b5a4b1ffe292",
+       "refs": "4650a78357f15afb"
+      },
+      "related": {
+       "text": "a80875a5ef6ed01d",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    }
+   }
+  }
+ }
+}

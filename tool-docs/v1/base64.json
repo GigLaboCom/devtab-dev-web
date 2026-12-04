@@ -1,0 +1,801 @@
+{
+ "generator": "devtab tool-docs v1 (scripts/tool-docs.mjs)",
+ "version": 1,
+ "from": {
+  "version": "0.0.1",
+  "commit": "10e1b07",
+  "dirty": false
+ },
+ "tool": "base64",
+ "order": 2,
+ "output": {
+  "origin": "input"
+ },
+ "detect": true,
+ "shortcut": null,
+ "keywords": [
+  "base64",
+  "encode",
+  "decode",
+  "base64url",
+  "url-safe",
+  "atob",
+  "btoa",
+  "pem"
+ ],
+ "title": {
+  "de": "Base64",
+  "en": "Base64",
+  "es": "Base64",
+  "fr": "Base64",
+  "pt_BR": "Base64",
+  "ru": "Base64"
+ },
+ "summary": {
+  "de": "Text in Base64 kodieren und zurück dekodieren, Standard oder URL-sicher.",
+  "en": "Encode text to Base64 and decode it back, standard or URL-safe.",
+  "es": "Codifica texto en Base64 y decodifícalo de vuelta, estándar o seguro para URL.",
+  "fr": "Encodez du texte en Base64 et décodez-le, alphabet standard ou adapté aux URL.",
+  "pt_BR": "Codifique texto em Base64 e decodifique de volta, padrão ou seguro para URL.",
+  "ru": "Кодирование текста в Base64 и обратно — стандартный алфавит или URL-safe."
+ },
+ "settings": [
+  {
+   "default": "encode",
+   "field": "mode",
+   "kind": "oneOf",
+   "values": [
+    "encode",
+    "decode"
+   ]
+  },
+  {
+   "default": "standard",
+   "field": "alphabet",
+   "kind": "oneOf",
+   "values": [
+    "standard",
+    "url"
+   ]
+  },
+  {
+   "default": true,
+   "field": "padding",
+   "kind": "boolean"
+  },
+  {
+   "default": 0,
+   "field": "lineLength",
+   "kind": "oneOf",
+   "values": [
+    0,
+    64,
+    76
+   ]
+  }
+ ],
+ "limits": {
+  "MAX_INPUT": 5242880,
+  "LIVE_INPUT": 262144,
+  "SETTLE_MS": 300
+ },
+ "history": {
+  "kinds": [
+   "encode",
+   "decode"
+  ],
+  "secretKinds": []
+ },
+ "ui": {
+  "de": {
+   "definition.title": "Base64",
+   "definition.summary": "Text in Base64 kodieren und zurück dekodieren, Standard oder URL-sicher.",
+   "history.kinds.encode": "Kodiert",
+   "history.kinds.decode": "Dekodiert",
+   "history.records": "Der eingegebene oder eingefügte Text bzw. das Base64, die Richtung, das Alphabet, das Padding, die Zeilenlänge und das Ergebnis.",
+   "history.never": "Eine Eingabe über 5 MB (das Tool lehnt sie ab). Base64 und das Dekodierte werden unverschlüsselt gespeichert – ein Master-Passwort verschlüsselt sie nicht.",
+   "options.direction": "Richtung",
+   "options.encode": "Kodieren",
+   "options.decode": "Dekodieren",
+   "options.alphabet": "Alphabet",
+   "options.standard": "Standard",
+   "options.urlSafe": "URL-sicher",
+   "options.padding": "Padding",
+   "options.lineLength": "Zeilenlänge",
+   "options.noWrapping": "Kein Umbruch",
+   "options.accepts": "Akzeptiert das Standard- und das URL-sichere Alphabet, mit oder ohne Padding.",
+   "options.swap": "Tauschen",
+   "panes.input": "Eingabe",
+   "panes.result": "Ergebnis",
+   "panes.toEncode": "Zu kodierender Text",
+   "panes.toDecode": "Zu dekodierendes Base64",
+   "messages.tooLarge": "Die Eingabe ist größer als 5 MB. Dieses Tool verarbeitet bis zu 5 MB.",
+   "messages.notUtf8": {
+    "one": "Kein UTF-8-Text: {count} Byte wird hexadezimal angezeigt.",
+    "other": "Kein UTF-8-Text: {count} Bytes werden hexadezimal angezeigt."
+   },
+   "messages.bom": "Beginnt mit einer Byte-Order-Markierung (U+FEFF).",
+   "messages.at": "Zeile {line}, Spalte {column}: {message}",
+   "errors.invalidCharacter": "ungültiges Zeichen {char}",
+   "errors.misplacedPadding": "Padding „=“ an falscher Stelle",
+   "errors.oneTooMany": "ein Zeichen zu viel am Ende",
+   "errors.dataUrl": "Das ist eine Data-URL. Öffnen Sie sie in Base64 Image.",
+   "restore.locked": "Dieser Eintrag ist verschlüsselt: Entsperren Sie den Verlauf, um ihn zu öffnen.",
+   "restore.newerSchema": "Dieser Eintrag stammt aus einer neueren Version des Tools.",
+   "restore.failed": "Dieser Eintrag konnte nicht geöffnet werden.",
+   "restore.opened": "Aus dem Verlauf geöffnet: {label}.",
+   "restore.anEntry": "ein Eintrag",
+   "entry.encode": "Kodieren",
+   "entry.decode": "Dekodieren",
+   "entry.padding": "mit Padding",
+   "entry.noPadding": "ohne Padding",
+   "entry.linesOf": "Zeilen zu {length}",
+   "entry.hex": "kein UTF-8, als Hex angezeigt",
+   "entry.dataUrl": "Data-URL",
+   "entry.errorAt": "Fehler in Zeile {line}, Spalte {column}",
+   "entry.characters": {
+    "one": "{count} Zeichen",
+    "other": "{count} Zeichen"
+   },
+   "entry.copied": "kopiert",
+   "entry.swapped": "getauscht"
+  },
+  "en": {
+   "definition.title": "Base64",
+   "definition.summary": "Encode text to Base64 and decode it back, standard or URL-safe.",
+   "history.kinds.encode": "Encoded",
+   "history.kinds.decode": "Decoded",
+   "history.records": "The text or Base64 you typed or pasted, the direction, alphabet, padding and line length, and the result.",
+   "history.never": "An input over 5 MB (the tool refuses it). Base64 and what it decodes to are kept in clear — a master password does not encrypt them.",
+   "options.direction": "Direction",
+   "options.encode": "Encode",
+   "options.decode": "Decode",
+   "options.alphabet": "Alphabet",
+   "options.standard": "Standard",
+   "options.urlSafe": "URL-safe",
+   "options.padding": "Padding",
+   "options.lineLength": "Line length",
+   "options.noWrapping": "No wrapping",
+   "options.accepts": "Accepts standard and URL-safe alphabets, with or without padding.",
+   "options.swap": "Swap",
+   "panes.input": "Input",
+   "panes.result": "Result",
+   "panes.toEncode": "Text to encode",
+   "panes.toDecode": "Base64 to decode",
+   "messages.tooLarge": "Input is larger than 5 MB. This tool works with up to 5 MB.",
+   "messages.notUtf8": {
+    "one": "Not UTF-8 text: showing {count} byte as hex.",
+    "other": "Not UTF-8 text: showing {count} bytes as hex."
+   },
+   "messages.bom": "Starts with a byte order mark (U+FEFF).",
+   "messages.at": "Line {line}, column {column}: {message}",
+   "errors.invalidCharacter": "invalid character {char}",
+   "errors.misplacedPadding": "misplaced padding \"=\"",
+   "errors.oneTooMany": "one character too many at the end",
+   "errors.dataUrl": "This is a data URL. Open it in Base64 Image.",
+   "restore.locked": "This entry is encrypted: unlock the history to open it.",
+   "restore.newerSchema": "This entry was kept by a newer version of the tool.",
+   "restore.failed": "This entry could not be opened.",
+   "restore.opened": "Opened from History: {label}.",
+   "restore.anEntry": "an entry",
+   "entry.encode": "Encode",
+   "entry.decode": "Decode",
+   "entry.padding": "padding",
+   "entry.noPadding": "no padding",
+   "entry.linesOf": "lines of {length}",
+   "entry.hex": "not UTF-8, shown as hex",
+   "entry.dataUrl": "data URL",
+   "entry.errorAt": "error at line {line}, column {column}",
+   "entry.characters": {
+    "one": "{count} character",
+    "other": "{count} characters"
+   },
+   "entry.copied": "copied",
+   "entry.swapped": "swapped"
+  },
+  "es": {
+   "definition.title": "Base64",
+   "definition.summary": "Codifica texto en Base64 y decodifícalo de vuelta, estándar o seguro para URL.",
+   "history.kinds.encode": "Codificado",
+   "history.kinds.decode": "Decodificado",
+   "history.records": "El texto o Base64 que escribiste o pegaste, la dirección, el alfabeto, el relleno, la longitud de línea y el resultado.",
+   "history.never": "Una entrada de más de 5 MB (la herramienta la rechaza). El Base64 y lo que se decodifica de él se guardan sin cifrar: la contraseña maestra no los cifra.",
+   "options.direction": "Dirección",
+   "options.encode": "Codificar",
+   "options.decode": "Decodificar",
+   "options.alphabet": "Alfabeto",
+   "options.standard": "Estándar",
+   "options.urlSafe": "Seguro para URL",
+   "options.padding": "Relleno",
+   "options.lineLength": "Longitud de línea",
+   "options.noWrapping": "Sin ajuste",
+   "options.accepts": "Acepta los alfabetos estándar y seguro para URL, con o sin relleno.",
+   "options.swap": "Intercambiar",
+   "panes.input": "Entrada",
+   "panes.result": "Resultado",
+   "panes.toEncode": "Texto para codificar",
+   "panes.toDecode": "Base64 para decodificar",
+   "messages.tooLarge": "La entrada supera los 5 MB. Esta herramienta trabaja con hasta 5 MB.",
+   "messages.notUtf8": {
+    "one": "No es texto UTF-8: se muestra {count} byte en hexadecimal.",
+    "many": "No es texto UTF-8: se muestran {count} bytes en hexadecimal.",
+    "other": "No es texto UTF-8: se muestran {count} bytes en hexadecimal."
+   },
+   "messages.bom": "Empieza con una marca de orden de bytes (U+FEFF).",
+   "messages.at": "Línea {line}, columna {column}: {message}",
+   "errors.invalidCharacter": "carácter no válido {char}",
+   "errors.misplacedPadding": "relleno «=» fuera de lugar",
+   "errors.oneTooMany": "un carácter de más al final",
+   "errors.dataUrl": "Esto es una URL de datos. Ábrela en Base64 Image.",
+   "restore.locked": "Esta entrada está cifrada: desbloquea el historial para abrirla.",
+   "restore.newerSchema": "Esta entrada la guardó una versión más reciente de la herramienta.",
+   "restore.failed": "No se pudo abrir esta entrada.",
+   "restore.opened": "Abierto desde el historial: {label}.",
+   "restore.anEntry": "una entrada",
+   "entry.encode": "Codificar",
+   "entry.decode": "Decodificar",
+   "entry.padding": "con relleno",
+   "entry.noPadding": "sin relleno",
+   "entry.linesOf": "líneas de {length}",
+   "entry.hex": "no es UTF-8, se muestra en hexadecimal",
+   "entry.dataUrl": "URL de datos",
+   "entry.errorAt": "error en la línea {line}, columna {column}",
+   "entry.characters": {
+    "one": "{count} carácter",
+    "many": "{count} caracteres",
+    "other": "{count} caracteres"
+   },
+   "entry.copied": "copiado",
+   "entry.swapped": "intercambiado"
+  },
+  "fr": {
+   "definition.title": "Base64",
+   "definition.summary": "Encodez du texte en Base64 et décodez-le, alphabet standard ou adapté aux URL.",
+   "history.kinds.encode": "Encodé",
+   "history.kinds.decode": "Décodé",
+   "history.records": "Le texte ou le Base64 que vous avez saisi ou collé, le sens, l’alphabet, le remplissage, la longueur de ligne et le résultat.",
+   "history.never": "Une entrée de plus de 5 Mo (l’outil la refuse). Le Base64 et ce qu’il donne une fois décodé sont conservés en clair : un mot de passe principal ne les chiffre pas.",
+   "options.direction": "Sens",
+   "options.encode": "Encoder",
+   "options.decode": "Décoder",
+   "options.alphabet": "Alphabet",
+   "options.standard": "Standard",
+   "options.urlSafe": "Adapté aux URL",
+   "options.padding": "Remplissage",
+   "options.lineLength": "Longueur de ligne",
+   "options.noWrapping": "Sans retour à la ligne",
+   "options.accepts": "Accepte les alphabets standard et adapté aux URL, avec ou sans remplissage.",
+   "options.swap": "Inverser",
+   "panes.input": "Entrée",
+   "panes.result": "Résultat",
+   "panes.toEncode": "Texte à encoder",
+   "panes.toDecode": "Base64 à décoder",
+   "messages.tooLarge": "L’entrée dépasse 5 Mo. Cet outil accepte jusqu’à 5 Mo.",
+   "messages.notUtf8": {
+    "one": "Pas du texte UTF-8 : {count} octet affiché en hexadécimal.",
+    "many": "Pas du texte UTF-8 : {count} octets affichés en hexadécimal.",
+    "other": "Pas du texte UTF-8 : {count} octets affichés en hexadécimal."
+   },
+   "messages.bom": "Commence par une marque d’ordre des octets (U+FEFF).",
+   "messages.at": "Ligne {line}, colonne {column} : {message}",
+   "errors.invalidCharacter": "caractère non valide {char}",
+   "errors.misplacedPadding": "remplissage « = » mal placé",
+   "errors.oneTooMany": "un caractère de trop à la fin",
+   "errors.dataUrl": "C’est une URL de données. Ouvrez-la dans Base64 Image.",
+   "restore.locked": "Cette entrée est chiffrée : déverrouillez l’historique pour l’ouvrir.",
+   "restore.newerSchema": "Cette entrée a été enregistrée par une version plus récente de l’outil.",
+   "restore.failed": "Impossible d’ouvrir cette entrée.",
+   "restore.opened": "Ouvert depuis l’historique : {label}.",
+   "restore.anEntry": "une entrée",
+   "entry.encode": "Encoder",
+   "entry.decode": "Décoder",
+   "entry.padding": "avec remplissage",
+   "entry.noPadding": "sans remplissage",
+   "entry.linesOf": "lignes de {length}",
+   "entry.hex": "pas UTF-8, affiché en hexadécimal",
+   "entry.dataUrl": "URL de données",
+   "entry.errorAt": "erreur ligne {line}, colonne {column}",
+   "entry.characters": {
+    "one": "{count} caractère",
+    "many": "{count} caractères",
+    "other": "{count} caractères"
+   },
+   "entry.copied": "copié",
+   "entry.swapped": "inversé"
+  },
+  "pt_BR": {
+   "definition.title": "Base64",
+   "definition.summary": "Codifique texto em Base64 e decodifique de volta, padrão ou seguro para URL.",
+   "history.kinds.encode": "Codificado",
+   "history.kinds.decode": "Decodificado",
+   "history.records": "O texto ou Base64 que você digitou ou colou, a direção, o alfabeto, o preenchimento, o comprimento da linha e o resultado.",
+   "history.never": "Uma entrada acima de 5 MB (a ferramenta a recusa). O Base64 e o que ele decodifica são guardados sem criptografia: a senha mestra não os criptografa.",
+   "options.direction": "Direção",
+   "options.encode": "Codificar",
+   "options.decode": "Decodificar",
+   "options.alphabet": "Alfabeto",
+   "options.standard": "Padrão",
+   "options.urlSafe": "Seguro para URL",
+   "options.padding": "Preenchimento",
+   "options.lineLength": "Comprimento da linha",
+   "options.noWrapping": "Sem quebra",
+   "options.accepts": "Aceita os alfabetos padrão e seguro para URL, com ou sem preenchimento.",
+   "options.swap": "Trocar",
+   "panes.input": "Entrada",
+   "panes.result": "Resultado",
+   "panes.toEncode": "Texto para codificar",
+   "panes.toDecode": "Base64 para decodificar",
+   "messages.tooLarge": "A entrada tem mais de 5 MB. Esta ferramenta trabalha com até 5 MB.",
+   "messages.notUtf8": {
+    "one": "Não é texto UTF-8: mostrando {count} byte em hexadecimal.",
+    "many": "Não é texto UTF-8: mostrando {count} bytes em hexadecimal.",
+    "other": "Não é texto UTF-8: mostrando {count} bytes em hexadecimal."
+   },
+   "messages.bom": "Começa com uma marca de ordem de bytes (U+FEFF).",
+   "messages.at": "Linha {line}, coluna {column}: {message}",
+   "errors.invalidCharacter": "caractere inválido {char}",
+   "errors.misplacedPadding": "preenchimento “=” fora do lugar",
+   "errors.oneTooMany": "um caractere a mais no final",
+   "errors.dataUrl": "Isto é uma URL de dados. Abra-a no Base64 Image.",
+   "restore.locked": "Esta entrada está criptografada: desbloqueie o histórico para abri-la.",
+   "restore.newerSchema": "Esta entrada foi salva por uma versão mais recente da ferramenta.",
+   "restore.failed": "Não foi possível abrir esta entrada.",
+   "restore.opened": "Aberto do histórico: {label}.",
+   "restore.anEntry": "uma entrada",
+   "entry.encode": "Codificar",
+   "entry.decode": "Decodificar",
+   "entry.padding": "com preenchimento",
+   "entry.noPadding": "sem preenchimento",
+   "entry.linesOf": "linhas de {length}",
+   "entry.hex": "não é UTF-8, mostrado em hexadecimal",
+   "entry.dataUrl": "URL de dados",
+   "entry.errorAt": "erro na linha {line}, coluna {column}",
+   "entry.characters": {
+    "one": "{count} caractere",
+    "many": "{count} caracteres",
+    "other": "{count} caracteres"
+   },
+   "entry.copied": "copiado",
+   "entry.swapped": "trocado"
+  },
+  "ru": {
+   "definition.title": "Base64",
+   "definition.summary": "Кодирование текста в Base64 и обратно — стандартный алфавит или URL-safe.",
+   "history.kinds.encode": "Закодировано",
+   "history.kinds.decode": "Декодировано",
+   "history.records": "Текст или Base64, которые вы ввели или вставили, направление, алфавит, дополнение, длина строки и результат.",
+   "history.never": "Ввод больше 5 МБ (инструмент его не принимает). Base64 и то, что из него декодировано, хранятся открыто — мастер-пароль их не шифрует.",
+   "options.direction": "Направление",
+   "options.encode": "Закодировать",
+   "options.decode": "Декодировать",
+   "options.alphabet": "Алфавит",
+   "options.standard": "Стандартный",
+   "options.urlSafe": "URL-safe",
+   "options.padding": "Дополнение «=»",
+   "options.lineLength": "Длина строки",
+   "options.noWrapping": "Без переноса",
+   "options.accepts": "Принимает стандартный алфавит и URL-safe, с дополнением и без.",
+   "options.swap": "Поменять",
+   "panes.input": "Ввод",
+   "panes.result": "Результат",
+   "panes.toEncode": "Текст для кодирования",
+   "panes.toDecode": "Base64 для декодирования",
+   "messages.tooLarge": "Ввод больше 5 МБ. Этот инструмент работает с вводом до 5 МБ.",
+   "messages.notUtf8": {
+    "one": "Это не текст в UTF-8: показан {count} байт в шестнадцатеричном виде.",
+    "few": "Это не текст в UTF-8: показаны {count} байта в шестнадцатеричном виде.",
+    "many": "Это не текст в UTF-8: показаны {count} байт в шестнадцатеричном виде.",
+    "other": "Это не текст в UTF-8: показаны {count} байта в шестнадцатеричном виде."
+   },
+   "messages.bom": "Начинается с метки порядка байтов (U+FEFF).",
+   "messages.at": "Строка {line}, столбец {column}: {message}",
+   "errors.invalidCharacter": "недопустимый символ {char}",
+   "errors.misplacedPadding": "дополнение «=» не на своём месте",
+   "errors.oneTooMany": "лишний символ в конце",
+   "errors.dataUrl": "Это data URL. Откройте его в Base64 Image.",
+   "restore.locked": "Эта запись зашифрована: разблокируйте историю, чтобы её открыть.",
+   "restore.newerSchema": "Эту запись сохранила более новая версия инструмента.",
+   "restore.failed": "Эту запись не удалось открыть.",
+   "restore.opened": "Открыто из истории: {label}.",
+   "restore.anEntry": "запись",
+   "entry.encode": "Кодирование",
+   "entry.decode": "Декодирование",
+   "entry.padding": "с дополнением",
+   "entry.noPadding": "без дополнения",
+   "entry.linesOf": "строки по {length}",
+   "entry.hex": "не UTF-8, показано в hex",
+   "entry.dataUrl": "data URL",
+   "entry.errorAt": "ошибка в строке {line}, столбце {column}",
+   "entry.characters": {
+    "one": "{count} символ",
+    "few": "{count} символа",
+    "many": "{count} символов",
+    "other": "{count} символа"
+   },
+   "entry.copied": "скопировано",
+   "entry.swapped": "поменяно местами"
+  }
+ },
+ "kit": {
+  "de": {
+   "copy.copy": "Kopieren",
+   "copy.copied": "Kopiert",
+   "copy.notCopied": "Nicht kopiert",
+   "copy.copyName": "{name} kopieren",
+   "toolPage.resetSettings": "Einstellungen zurücksetzen",
+   "toolPage.settingsReset": "Einstellungen auf die Standardwerte zurückgesetzt.",
+   "shown.characters": {
+    "one": "Angezeigt werden die ersten {shown} von {count} Zeichen.",
+    "other": "Angezeigt werden die ersten {shown} von {count} Zeichen."
+   },
+   "shown.lines": {
+    "one": "Angezeigt werden die ersten {shown} von {count} Zeile.",
+    "other": "Angezeigt werden die ersten {shown} von {count} Zeilen."
+   },
+   "shown.copyTakesAll": "„Kopieren“ kopiert alles.",
+   "shown.copyAndSaveTakeAll": "„Kopieren“ und „Speichern“ nehmen alles."
+  },
+  "en": {
+   "copy.copy": "Copy",
+   "copy.copied": "Copied",
+   "copy.notCopied": "Not copied",
+   "copy.copyName": "Copy {name}",
+   "toolPage.resetSettings": "Reset settings",
+   "toolPage.settingsReset": "Settings reset to defaults.",
+   "shown.characters": {
+    "one": "Showing the first {shown} of {count} character.",
+    "other": "Showing the first {shown} of {count} characters."
+   },
+   "shown.lines": {
+    "one": "Showing the first {shown} of {count} line.",
+    "other": "Showing the first {shown} of {count} lines."
+   },
+   "shown.copyTakesAll": "Copy copies all.",
+   "shown.copyAndSaveTakeAll": "Copy and Save take all."
+  },
+  "es": {
+   "copy.copy": "Copiar",
+   "copy.copied": "Copiado",
+   "copy.notCopied": "No copiado",
+   "copy.copyName": "Copiar {name}",
+   "toolPage.resetSettings": "Restablecer la configuración",
+   "toolPage.settingsReset": "Configuración restablecida a los valores predeterminados.",
+   "shown.characters": {
+    "one": "Se muestran los primeros {shown} de {count} carácter.",
+    "many": "Se muestran los primeros {shown} de {count} de caracteres.",
+    "other": "Se muestran los primeros {shown} de {count} caracteres."
+   },
+   "shown.lines": {
+    "one": "Se muestran las primeras {shown} de {count} línea.",
+    "many": "Se muestran las primeras {shown} de {count} de líneas.",
+    "other": "Se muestran las primeras {shown} de {count} líneas."
+   },
+   "shown.copyTakesAll": "Copiar copia todo.",
+   "shown.copyAndSaveTakeAll": "Copiar y Guardar toman todo."
+  },
+  "fr": {
+   "copy.copy": "Copier",
+   "copy.copied": "Copié",
+   "copy.notCopied": "Non copié",
+   "copy.copyName": "Copier {name}",
+   "toolPage.resetSettings": "Réinitialiser les paramètres",
+   "toolPage.settingsReset": "Paramètres réinitialisés aux valeurs par défaut.",
+   "shown.characters": {
+    "one": "Affichage des {shown} premiers sur {count} caractère.",
+    "many": "Affichage des {shown} premiers sur {count} de caractères.",
+    "other": "Affichage des {shown} premiers sur {count} caractères."
+   },
+   "shown.lines": {
+    "one": "Affichage des {shown} premières sur {count} ligne.",
+    "many": "Affichage des {shown} premières sur {count} de lignes.",
+    "other": "Affichage des {shown} premières sur {count} lignes."
+   },
+   "shown.copyTakesAll": "Copier copie tout.",
+   "shown.copyAndSaveTakeAll": "Copier et Enregistrer prennent tout."
+  },
+  "pt_BR": {
+   "copy.copy": "Copiar",
+   "copy.copied": "Copiado",
+   "copy.notCopied": "Não copiado",
+   "copy.copyName": "Copiar {name}",
+   "toolPage.resetSettings": "Redefinir configurações",
+   "toolPage.settingsReset": "Configurações redefinidas para o padrão.",
+   "shown.characters": {
+    "one": "Mostrando os primeiros {shown} de {count} caractere.",
+    "many": "Mostrando os primeiros {shown} de {count} de caracteres.",
+    "other": "Mostrando os primeiros {shown} de {count} caracteres."
+   },
+   "shown.lines": {
+    "one": "Mostrando as primeiras {shown} de {count} linha.",
+    "many": "Mostrando as primeiras {shown} de {count} de linhas.",
+    "other": "Mostrando as primeiras {shown} de {count} linhas."
+   },
+   "shown.copyTakesAll": "Copiar copia tudo.",
+   "shown.copyAndSaveTakeAll": "Copiar e Salvar levam tudo."
+  },
+  "ru": {
+   "copy.copy": "Копировать",
+   "copy.copied": "Скопировано",
+   "copy.notCopied": "Не скопировано",
+   "copy.copyName": "Копировать: {name}",
+   "toolPage.resetSettings": "Сбросить настройки",
+   "toolPage.settingsReset": "Настройки сброшены к значениям по умолчанию.",
+   "shown.characters": {
+    "one": "Показаны первые {shown} из {count} символа.",
+    "few": "Показаны первые {shown} из {count} символов.",
+    "many": "Показаны первые {shown} из {count} символов.",
+    "other": "Показаны первые {shown} из {count} символа."
+   },
+   "shown.lines": {
+    "one": "Показаны первые {shown} из {count} строки.",
+    "few": "Показаны первые {shown} из {count} строк.",
+    "many": "Показаны первые {shown} из {count} строк.",
+    "other": "Показаны первые {shown} из {count} строки."
+   },
+   "shown.copyTakesAll": "«Копировать» копирует всё.",
+   "shown.copyAndSaveTakeAll": "«Копировать» и «Сохранить» берут всё."
+  }
+ },
+ "docs": {
+  "tour": {
+   "version": 1,
+   "tool": "base64",
+   "env": {
+    "clock": "2026-01-15T10:00:00Z"
+   },
+   "tours": [
+    {
+     "id": "main",
+     "film": true,
+     "steps": [
+      {
+       "id": "open",
+       "do": "hold",
+       "silent": true,
+       "hold": 1000
+      },
+      {
+       "id": "paste",
+       "do": "paste",
+       "at": "ui:panes.input",
+       "text": "subjects?_d",
+       "expect": [
+        {
+         "at": "ui:panes.result",
+         "value": "c3ViamVjdHM/X2Q="
+        }
+       ],
+       "shot": "encoded",
+       "hold": 3600
+      },
+      {
+       "id": "alphabet",
+       "do": "choose",
+       "at": "ui:options.alphabet",
+       "option": "ui:options.urlSafe",
+       "expect": [
+        {
+         "at": "ui:options.padding",
+         "state": "unchecked"
+        },
+        {
+         "at": "ui:panes.result",
+         "value": "c3ViamVjdHM_X2Q"
+        }
+       ],
+       "focus": "doc:pane.result",
+       "shot": "url-safe",
+       "hold": 6600
+      },
+      {
+       "id": "swap",
+       "do": "click",
+       "at": "ui:options.swap",
+       "expect": [
+        {
+         "at": "ui:options.decode",
+         "state": "checked"
+        },
+        {
+         "at": "ui:panes.input",
+         "value": "c3ViamVjdHM_X2Q"
+        },
+        {
+         "at": "ui:panes.result",
+         "value": "subjects?_d"
+        }
+       ],
+       "focus": "doc:pane.result",
+       "shot": "swapped",
+       "hold": 4800
+      }
+     ]
+    },
+    {
+     "id": "decode",
+     "steps": [
+      {
+       "id": "mode",
+       "do": "click",
+       "at": "ui:options.decode",
+       "silent": true,
+       "expect": [
+        {
+         "at": "ui:options.decode",
+         "state": "checked"
+        }
+       ]
+      },
+      {
+       "id": "paste",
+       "do": "paste",
+       "at": "ui:panes.input",
+       "text": "YWRtaW46c2VjcmV0",
+       "expect": [
+        {
+         "at": "ui:panes.result",
+         "value": "admin:secret"
+        }
+       ],
+       "shot": "decoded",
+       "hold": 4500
+      },
+      {
+       "id": "padding",
+       "do": "type",
+       "at": "ui:panes.input",
+       "text": "=",
+       "expect": [
+        {
+         "at": "doc:status",
+         "says": "ui:messages.at",
+         "with": {
+          "line": 1,
+          "column": 17,
+          "message": "ui:errors.misplacedPadding"
+         }
+        },
+        {
+         "at": "ui:panes.result",
+         "value": ""
+        }
+       ],
+       "shot": "error",
+       "hold": 6600
+      }
+     ]
+    }
+   ]
+  },
+  "pages": {
+   "en": {
+    "front": {
+     "slug": "base64",
+     "params": {
+      "demo": {
+       "tour": "main",
+       "poster": "url-safe"
+      },
+      "settings": {
+       "mode": {
+        "label": "ui:options.direction",
+        "values": {
+         "encode": "ui:options.encode",
+         "decode": "ui:options.decode"
+        },
+        "shot": "swapped"
+       },
+       "alphabet": {
+        "label": "ui:options.alphabet",
+        "values": {
+         "standard": "ui:options.standard",
+         "url": "ui:options.urlSafe"
+        },
+        "shot": "url-safe"
+       },
+       "padding": {
+        "label": "ui:options.padding"
+       },
+       "lineLength": {
+        "label": "ui:options.lineLength",
+        "values": {
+         "0": "ui:options.noWrapping",
+         "64": "64",
+         "76": "76"
+        }
+       }
+      },
+      "limits": [
+       "MAX_INPUT",
+       "LIVE_INPUT"
+      ],
+      "related": [
+       "base64-file",
+       "base64-image",
+       "url",
+       "hex-ascii",
+       "jwt"
+      ],
+      "keyphrases": [
+       "base64 encode",
+       "base64 decode"
+      ]
+     },
+     "title": "Base64 encoder and decoder, also URL-safe",
+     "description": "Encode text to Base64 or decode it back, in the standard or the URL-safe alphabet, with or without padding. It all happens in the tab: nothing is sent.",
+     "draft": true,
+     "keywords": [
+      "base64 encode",
+      "base64 decode",
+      "base64url",
+      "url-safe base64",
+      "base64 converter",
+      "decode base64 to text"
+     ]
+    },
+    "body": "\n# Base64 encoder and decoder\n\n{{facts.summary}}\n\n{{media.demo}}\n\nThe Base64 tool turns text into Base64 and Base64 back into text. The text is taken as UTF-8, so any language and any\nemoji come back the same.\n\nIt works in the browser tab, offline: neither the text nor the Base64 is sent anywhere.\n\n## How it works {#how}\n\nIn {{ui:options.encode}} mode, type or paste text into {{ui:panes.input}}; the Base64 appears in {{ui:panes.result}}\nas you type. Choose the {{ui:options.alphabet}}, whether to add {{ui:options.padding}}, and a {{ui:options.lineLength}}\nif the Base64 should be cut into lines.\n\nIn {{ui:options.decode}} mode there is nothing to choose: the tool takes both alphabets, with or without padding, and\nskips spaces and line breaks, so a block copied from a PEM file decodes whole. An error names the line and the column of\nthe first wrong character, and the result stays empty. Bytes that are not UTF-8 text are shown as hex, and a note says\nso.\n\n{{ui:options.swap}} moves the result into the input and turns to the other mode. Input of up to\n{{facts.limits.LIVE_INPUT}} characters is worked on as you type, a larger one a moment after you stop. The tool takes up\nto {{facts.limits.MAX_INPUT}} characters.\n\n## Step by step {#steps}\n\n### Encode, make it URL-safe, decode back {#tour.main}\n\n1. Paste text: it is encoded at once. {#step.main.paste}\n2. {{ui:options.urlSafe}} writes `-` and `_` instead of `+` and `/`, and turns {{ui:options.padding}} off.\n   {#step.main.alphabet}\n3. {{ui:options.swap}} decodes the result: the same text comes back. {#step.main.swap}\n\n### Decode, and a wrong character {#tour.decode}\n\n{{media.shot.error}}\n\n1. In {{ui:options.decode}} mode, paste Base64: the text appears. {#step.decode.paste}\n2. An `=` where no padding belongs: the error names the line and the column. {#step.decode.padding}\n\n## Settings {#settings}\n\n{{facts.settings}}\n\n- {{ui:options.encode}} turns text into Base64, {{ui:options.decode}} turns Base64 back into text. {#setting.mode}\n- {{ui:options.standard}} uses `+` and `/`. {{ui:options.urlSafe}} uses `-` and `_`, which can stand in a web address\n  or a file name without escaping. Changing it also sets {{ui:options.padding}} the way that alphabet usually has it.\n  {#setting.alphabet}\n- Adds `=` at the end so the length is a multiple of four. {#setting.padding}\n- Cuts the Base64 into lines of 64 characters (as in PEM files) or 76 (as in email), or leaves it on one line.\n  {#setting.lineLength}\n\n## Limits {#limits}\n\n{{facts.limits}}\n\n## What stays on your computer {#privacy}\n\n{{facts.history}}\n\n## From the new tab {#new-tab}\n\n{{facts.newTab}}\n\n## Related tools {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   }
+  },
+  "lock": {
+   "version": 1,
+   "tool": "base64",
+   "facts": "77ff4d13464764a4",
+   "tours": {
+    "main": {
+     "source": "9cd86f6e4fddd108",
+     "checkpoints": {
+      "encoded": "be22ff64c8fbe9f1",
+      "url-safe": "de7fbd0476f9ac95",
+      "swapped": "a5444d1e79131f5e"
+     }
+    },
+    "decode": {
+     "source": "491aaa2972cf245f",
+     "checkpoints": {
+      "decoded": "1390c6156e02a726",
+      "error": "414eb1680e1c6fed"
+     }
+    }
+   },
+   "pages": {
+    "en": {
+     "front": "57a1c2396794b9d1",
+     "sections": {
+      "_top": {
+       "text": "79e2d3e96d5c1176",
+       "refs": "3ae873ccef4dc8b7"
+      },
+      "how": {
+       "text": "b3e20acefb55ae22",
+       "refs": "1b7c55d18e942bae"
+      },
+      "steps": {
+       "text": "23e8c116fcfc1946",
+       "refs": "336ac79a789de43f"
+      },
+      "settings": {
+       "text": "d546848dd7b7a95b",
+       "refs": "267364b5c34b4300"
+      },
+      "limits": {
+       "text": "2378afb4fd3d0607",
+       "refs": "93b6571506e69d04"
+      },
+      "privacy": {
+       "text": "30f2b5a4b1ffe292",
+       "refs": "4650a78357f15afb"
+      },
+      "new-tab": {
+       "text": "0ec3284bedd6dc44",
+       "refs": "241a95032ba48577"
+      },
+      "related": {
+       "text": "a80875a5ef6ed01d",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    }
+   }
+  }
+ }
+}

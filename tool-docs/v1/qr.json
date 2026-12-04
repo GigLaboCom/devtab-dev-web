@@ -1,0 +1,1207 @@
+{
+ "generator": "devtab tool-docs v1 (scripts/tool-docs.mjs)",
+ "version": 1,
+ "from": {
+  "version": "0.0.1",
+  "commit": "10e1b07",
+  "dirty": false
+ },
+ "tool": "qr",
+ "order": 25,
+ "output": {
+  "origin": "input"
+ },
+ "detect": false,
+ "shortcut": null,
+ "keywords": [
+  "qr",
+  "qr code",
+  "barcode",
+  "scan",
+  "decode",
+  "generate",
+  "wifi",
+  "svg",
+  "png"
+ ],
+ "title": {
+  "de": "QR-Code",
+  "en": "QR Code",
+  "es": "Código QR",
+  "fr": "Code QR",
+  "pt_BR": "QR Code",
+  "ru": "QR-код"
+ },
+ "summary": {
+  "de": "Erzeugt einen QR-Code aus Text oder Wi-Fi-Daten oder liest einen aus einem Bild.",
+  "en": "Make a QR code from text or Wi-Fi details, or read one from an image.",
+  "es": "Crea un código QR a partir de texto o de datos de Wi-Fi, o lee uno desde una imagen.",
+  "fr": "Crée un code QR à partir d’un texte ou de données Wi-Fi, ou en lit un depuis une image.",
+  "pt_BR": "Cria um QR Code a partir de texto ou de dados de Wi-Fi, ou lê um a partir de uma imagem.",
+  "ru": "Создаёт QR-код из текста или данных Wi-Fi или читает его с изображения."
+ },
+ "settings": [
+  {
+   "default": "generate",
+   "field": "mode",
+   "kind": "oneOf",
+   "values": [
+    "generate",
+    "read"
+   ]
+  },
+  {
+   "default": "text",
+   "field": "content",
+   "kind": "oneOf",
+   "values": [
+    "text",
+    "wifi"
+   ]
+  },
+  {
+   "default": "M",
+   "field": "level",
+   "kind": "oneOf",
+   "values": [
+    "L",
+    "M",
+    "Q",
+    "H"
+   ]
+  },
+  {
+   "default": 4,
+   "field": "quiet",
+   "kind": "oneOf",
+   "values": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    6,
+    8
+   ]
+  },
+  {
+   "default": 8,
+   "field": "px",
+   "kind": "oneOf",
+   "values": [
+    4,
+    8,
+    16,
+    32
+   ]
+  }
+ ],
+ "limits": {
+  "MAX_PNG_SIDE": 8192,
+  "MAX_SIDE": 4096
+ },
+ "history": {
+  "kinds": [
+   "made",
+   "made-secret",
+   "read",
+   "read-secret"
+  ],
+  "secretKinds": [
+   "made-secret",
+   "read-secret"
+  ]
+ },
+ "ui": {
+  "de": {
+   "definition.title": "QR-Code",
+   "definition.summary": "Erzeugt einen QR-Code aus Text oder Wi-Fi-Daten oder liest einen aus einem Bild.",
+   "history.kinds.made": "Erzeugt",
+   "history.kinds.made-secret": "Erzeugt: Wi-Fi oder Einmalschlüssel",
+   "history.kinds.read": "Gelesen",
+   "history.kinds.read-secret": "Gelesen: Wi-Fi oder Einmalschlüssel",
+   "history.records": "Der Text, aus dem Sie einen Code erzeugt haben, mit Stufe, Ruhezone und PNG-Größe, und der aus einem Bild gelesene Text. Wi-Fi-Daten und Schlüssel für Einmalpasswörter nur verschlüsselt, mit einem Master-Passwort.",
+   "history.never": "Die Bilder, die Sie übergeben, und die Bilddateien des Codes (sie werden aus dem Text neu erzeugt). Wi-Fi-Daten und Schlüssel für Einmalpasswörter ohne Master-Passwort oder solange der Verlauf gesperrt ist.",
+   "mode.label": "Modus",
+   "mode.generate": "Erzeugen",
+   "mode.read": "Lesen",
+   "make.content": "Inhalt",
+   "make.text": "Text",
+   "make.textPlaceholder": "https://example.com/ oder beliebiger Text",
+   "make.qrCode": "QR-Code",
+   "make.enterText": "Geben Sie einen Text ein, um einen QR-Code zu erzeugen.",
+   "make.enterWifi": "Geben Sie die Wi-Fi-Daten ein, um einen QR-Code zu erzeugen.",
+   "make.networkName": "Netzwerkname",
+   "make.enterName": "Geben Sie den Netzwerknamen ein.",
+   "make.security": "Sicherheit",
+   "make.password": "Passwort",
+   "make.show": "Anzeigen",
+   "make.hide": "Verbergen",
+   "make.hiddenNetwork": "Verstecktes Netzwerk",
+   "make.wifiString": "Wi-Fi-String",
+   "make.errorCorrection": "Fehlerkorrektur",
+   "make.quietZone": "Ruhezone",
+   "make.pngSize": "PNG-Größe",
+   "make.pxPerModule": "{px} px pro Modul",
+   "make.downloadSvg": "SVG herunterladen",
+   "make.downloadPng": "PNG herunterladen",
+   "make.copyImage": "Bild kopieren",
+   "make.copied": "Kopiert",
+   "make.copyText": "Text kopieren",
+   "make.copyFailed": "Das Bild konnte nicht kopiert werden.",
+   "make.quietNote": "ISO/IEC 18004 verlangt eine Ruhezone von 4 Modulen; manche Scanner scheitern mit weniger.",
+   "make.spaceNote": "Der Text endet mit einem Leerzeichen oder Zeilenumbruch; er wird mit kodiert.",
+   "securities.none": "Keine",
+   "levels.L": "L — 7 %",
+   "levels.M": "M — 15 %",
+   "levels.Q": "Q — 25 %",
+   "levels.H": "H — 30 %",
+   "quietZones": {
+    "one": "{count} Modul",
+    "other": "{count} Module"
+   },
+   "info.version": "Version {version}",
+   "info.modules": {
+    "one": "{count} × {count} Modul",
+    "other": "{count} × {count} Module"
+   },
+   "info.level": "Stufe {level}",
+   "info.bytes": {
+    "one": "{count} Byte",
+    "other": "{count} Bytes"
+   },
+   "info.characters": {
+    "one": "{count} Zeichen",
+    "other": "{count} Zeichen"
+   },
+   "info.numeric": "Zahlenmodus",
+   "info.alphanumeric": "alphanumerischer Modus",
+   "info.byte": "Byte-Modus",
+   "errors.tooLongNumeric": "Zu lang für einen QR-Code: {units}; Stufe {level} fasst bis zu {limit} im Zahlenmodus.",
+   "errors.tooLongAlphanumeric": "Zu lang für einen QR-Code: {units}; Stufe {level} fasst bis zu {limit} im alphanumerischen Modus.",
+   "errors.tooLongByte": "Zu lang für einen QR-Code: {units}; Stufe {level} fasst bis zu {limit} im Byte-Modus.",
+   "notes.noPassword": "Kein Passwort: Wählen Sie „Keine“, wenn das Netzwerk offen ist.",
+   "notes.wpaRawKey": "64 Hexadezimalziffern: Telefone verwenden sie als Rohschlüssel des Netzwerks, nicht als Passphrase.",
+   "notes.wpaLength": "Eine WPA-Passphrase hat 8 bis 63 Zeichen; Telefone verweigern mit dieser eventuell die Verbindung.",
+   "notes.wepHex": "{digits} Hexadezimalziffern: Telefone verwenden sie als WEP-Schlüssel in Hex.",
+   "read.drop": "Ziehen Sie ein Bild hierher, fügen Sie es ein oder wählen Sie eine Datei.",
+   "read.choose": "Bild auswählen",
+   "read.image": "Bild",
+   "read.imagePreview": "Bildvorschau",
+   "read.content": "Inhalt",
+   "read.reading": "Wird gelesen …",
+   "read.found": {
+    "one": "QR-Code gefunden: {count} Zeichen.",
+    "other": "QR-Code gefunden: {count} Zeichen."
+   },
+   "read.several": {
+    "one": "Dieses Bild enthält {count} QR-Code; der erste gefundene wird angezeigt.",
+    "other": "Dieses Bild enthält {count} QR-Codes; der erste gefundene wird angezeigt."
+   },
+   "read.linkNote": "Links werden als Text angezeigt und nie geöffnet.",
+   "read.hexNote": "Einige Bytes dieses Codes sind in seiner Kodierung kein Text: Oben werden sie als ein Zeichen pro Byte (ISO-8859-1) angezeigt, unten genau als Hex.",
+   "read.bytesHex": "Bytes (Hex)",
+   "read.copyHex": "Hex kopieren",
+   "read.wifiDetails": "Wi-Fi-Daten",
+   "read.network": "Netzwerk",
+   "read.security": "Sicherheit",
+   "read.password": "Passwort",
+   "read.hidden": "Versteckt",
+   "read.yes": "ja",
+   "read.no": "nein",
+   "problems.notImage": "Diese Datei ist kein Bild.",
+   "problems.tooLarge": "Das Bild ist größer als 50 MB.",
+   "problems.open": "Dieses Bild konnte nicht geöffnet werden.",
+   "problems.svg": "SVG-Bilder können hier nicht gelesen werden; verwenden Sie ein PNG oder einen Screenshot.",
+   "problems.notFound": "Kein QR-Code gefunden. Versuchen Sie ein schärferes oder größeres Bild oder schneiden Sie es auf den Code zu.",
+   "problems.unreadable": "Ein QR-Code wurde gefunden, aber sein Inhalt ließ sich nicht lesen: Er ist beschädigt oder nutzt einen Modus, den dieser Leser nicht kennt (Kanji).",
+   "kept.unlocked": "Verschlüsselt im Verlauf dieses Browsers gespeichert.",
+   "kept.locked": "Wird nicht gespeichert, solange der Verlauf gesperrt ist.",
+   "kept.noPassword": "Wird nicht gespeichert: Wi-Fi-Daten und Schlüssel für Einmalpasswörter brauchen ein Master-Passwort (Einstellungen → Verlauf).",
+   "restore.locked": "Dieser Eintrag ist verschlüsselt: Entsperren Sie den Verlauf, um ihn zu öffnen.",
+   "restore.newerSchema": "Dieser Eintrag stammt aus einer neueren Version des Tools.",
+   "restore.failed": "Dieser Eintrag konnte nicht geöffnet werden.",
+   "restore.opened": "Aus dem Verlauf geöffnet: {label}.",
+   "restore.openedRead": "Aus dem Verlauf geöffnet: {label}. Das Bild selbst wird nicht gespeichert.",
+   "restore.anEntry": "ein Eintrag",
+   "entry.wifi": "Wi-Fi · {name} · Stufe {level}",
+   "entry.text": "{text} · Stufe {level}",
+   "entry.read": "Gelesen · {text}",
+   "entry.spaces": "(Leerzeichen)"
+  },
+  "en": {
+   "definition.title": "QR Code",
+   "definition.summary": "Make a QR code from text or Wi-Fi details, or read one from an image.",
+   "history.kinds.made": "Made",
+   "history.kinds.made-secret": "Made: Wi-Fi or one-time key",
+   "history.kinds.read": "Read",
+   "history.kinds.read-secret": "Read: Wi-Fi or one-time key",
+   "history.records": "The text you made a code of, with the level, quiet zone and PNG size, and the text read from an image. Wi-Fi details and one-time password keys only encrypted, with a master password.",
+   "history.never": "The images you give it and the code’s image files (they are made again from the text). Wi-Fi details and one-time password keys without a master password or while the history is locked.",
+   "mode.label": "Mode",
+   "mode.generate": "Generate",
+   "mode.read": "Read",
+   "make.content": "Content",
+   "make.text": "Text",
+   "make.textPlaceholder": "https://example.com/ or any text",
+   "make.qrCode": "QR code",
+   "make.enterText": "Enter text to make a QR code.",
+   "make.enterWifi": "Enter Wi-Fi details to make a QR code.",
+   "make.networkName": "Network name",
+   "make.enterName": "Enter the network name.",
+   "make.security": "Security",
+   "make.password": "Password",
+   "make.show": "Show",
+   "make.hide": "Hide",
+   "make.hiddenNetwork": "Hidden network",
+   "make.wifiString": "Wi-Fi string",
+   "make.errorCorrection": "Error correction",
+   "make.quietZone": "Quiet zone",
+   "make.pngSize": "PNG size",
+   "make.pxPerModule": "{px} px per module",
+   "make.downloadSvg": "Download SVG",
+   "make.downloadPng": "Download PNG",
+   "make.copyImage": "Copy image",
+   "make.copied": "Copied",
+   "make.copyText": "Copy text",
+   "make.copyFailed": "Could not copy the image.",
+   "make.quietNote": "ISO/IEC 18004 asks for a quiet zone of 4 modules; some scanners fail with less.",
+   "make.spaceNote": "The text ends with a space or line break; it is encoded too.",
+   "securities.none": "None",
+   "levels.L": "L — 7%",
+   "levels.M": "M — 15%",
+   "levels.Q": "Q — 25%",
+   "levels.H": "H — 30%",
+   "quietZones": {
+    "one": "{count} module",
+    "other": "{count} modules"
+   },
+   "info.version": "Version {version}",
+   "info.modules": {
+    "one": "{count} × {count} module",
+    "other": "{count} × {count} modules"
+   },
+   "info.level": "level {level}",
+   "info.bytes": {
+    "one": "{count} byte",
+    "other": "{count} bytes"
+   },
+   "info.characters": {
+    "one": "{count} character",
+    "other": "{count} characters"
+   },
+   "info.numeric": "numeric mode",
+   "info.alphanumeric": "alphanumeric mode",
+   "info.byte": "byte mode",
+   "errors.tooLongNumeric": "Too long for a QR code: {units}; level {level} holds up to {limit} in numeric mode.",
+   "errors.tooLongAlphanumeric": "Too long for a QR code: {units}; level {level} holds up to {limit} in alphanumeric mode.",
+   "errors.tooLongByte": "Too long for a QR code: {units}; level {level} holds up to {limit} in byte mode.",
+   "notes.noPassword": "No password: choose None if the network is open.",
+   "notes.wpaRawKey": "64 hexadecimal digits: phones use them as the network’s raw key, not as a passphrase.",
+   "notes.wpaLength": "A WPA passphrase has 8 to 63 characters; phones may refuse to join with this one.",
+   "notes.wepHex": "{digits} hexadecimal digits: phones use them as the WEP key in hex.",
+   "read.drop": "Drop an image here, paste it, or choose a file.",
+   "read.choose": "Choose image",
+   "read.image": "Image",
+   "read.imagePreview": "Image preview",
+   "read.content": "Content",
+   "read.reading": "Reading…",
+   "read.found": {
+    "one": "Found a QR code: {count} character.",
+    "other": "Found a QR code: {count} characters."
+   },
+   "read.several": {
+    "one": "This image holds {count} QR code; the first one found is shown.",
+    "other": "This image holds {count} QR codes; the first one found is shown."
+   },
+   "read.linkNote": "Links are shown as text and are never opened.",
+   "read.hexNote": "Some bytes of this code are not text in its encoding: they are shown one character a byte (ISO-8859-1) above, and exactly as hex below.",
+   "read.bytesHex": "Bytes (hex)",
+   "read.copyHex": "Copy hex",
+   "read.wifiDetails": "Wi-Fi details",
+   "read.network": "Network",
+   "read.security": "Security",
+   "read.password": "Password",
+   "read.hidden": "Hidden",
+   "read.yes": "yes",
+   "read.no": "no",
+   "problems.notImage": "This file is not an image.",
+   "problems.tooLarge": "The image is larger than 50 MB.",
+   "problems.open": "This image could not be opened.",
+   "problems.svg": "SVG images can't be read here; use a PNG or a screenshot.",
+   "problems.notFound": "No QR code found. Try a sharper or larger image, or crop it to the code.",
+   "problems.unreadable": "A QR code was found, but its contents could not be read: it is damaged or uses a mode this reader lacks (Kanji).",
+   "kept.unlocked": "Kept in this browser’s history, encrypted.",
+   "kept.locked": "Not kept while the history is locked.",
+   "kept.noPassword": "Not kept: Wi-Fi details and one-time password keys need a master password (Settings → History).",
+   "restore.locked": "This entry is encrypted: unlock the history to open it.",
+   "restore.newerSchema": "This entry was kept by a newer version of the tool.",
+   "restore.failed": "This entry could not be opened.",
+   "restore.opened": "Opened from History: {label}.",
+   "restore.openedRead": "Opened from History: {label}. The image itself is not kept.",
+   "restore.anEntry": "an entry",
+   "entry.wifi": "Wi-Fi · {name} · level {level}",
+   "entry.text": "{text} · level {level}",
+   "entry.read": "Read · {text}",
+   "entry.spaces": "(spaces)"
+  },
+  "es": {
+   "definition.title": "Código QR",
+   "definition.summary": "Crea un código QR a partir de texto o de datos de Wi-Fi, o lee uno desde una imagen.",
+   "history.kinds.made": "Creado",
+   "history.kinds.made-secret": "Creado: Wi-Fi o clave de un solo uso",
+   "history.kinds.read": "Leído",
+   "history.kinds.read-secret": "Leído: Wi-Fi o clave de un solo uso",
+   "history.records": "El texto con el que creaste un código, con el nivel, la zona de silencio y el tamaño del PNG, y el texto leído de una imagen. Los datos de Wi-Fi y las claves de contraseña de un solo uso solo cifrados, con una contraseña maestra.",
+   "history.never": "Las imágenes que le das y los archivos de imagen del código (se crean de nuevo a partir del texto). Los datos de Wi-Fi y las claves de contraseña de un solo uso sin contraseña maestra o mientras el historial está bloqueado.",
+   "mode.label": "Modo",
+   "mode.generate": "Crear",
+   "mode.read": "Leer",
+   "make.content": "Contenido",
+   "make.text": "Texto",
+   "make.textPlaceholder": "https://example.com/ o cualquier texto",
+   "make.qrCode": "Código QR",
+   "make.enterText": "Escribe un texto para crear un código QR.",
+   "make.enterWifi": "Introduce los datos de Wi-Fi para crear un código QR.",
+   "make.networkName": "Nombre de la red",
+   "make.enterName": "Escribe el nombre de la red.",
+   "make.security": "Seguridad",
+   "make.password": "Contraseña",
+   "make.show": "Mostrar",
+   "make.hide": "Ocultar",
+   "make.hiddenNetwork": "Red oculta",
+   "make.wifiString": "Cadena de Wi-Fi",
+   "make.errorCorrection": "Corrección de errores",
+   "make.quietZone": "Zona de silencio",
+   "make.pngSize": "Tamaño del PNG",
+   "make.pxPerModule": "{px} px por módulo",
+   "make.downloadSvg": "Descargar SVG",
+   "make.downloadPng": "Descargar PNG",
+   "make.copyImage": "Copiar imagen",
+   "make.copied": "Copiado",
+   "make.copyText": "Copiar texto",
+   "make.copyFailed": "No se pudo copiar la imagen.",
+   "make.quietNote": "ISO/IEC 18004 pide una zona de silencio de 4 módulos; algunos escáneres fallan con menos.",
+   "make.spaceNote": "El texto termina con un espacio o un salto de línea; también se codifica.",
+   "securities.none": "Ninguna",
+   "levels.L": "L — 7 %",
+   "levels.M": "M — 15 %",
+   "levels.Q": "Q — 25 %",
+   "levels.H": "H — 30 %",
+   "quietZones": {
+    "one": "{count} módulo",
+    "many": "{count} de módulos",
+    "other": "{count} módulos"
+   },
+   "info.version": "Versión {version}",
+   "info.modules": {
+    "one": "{count} × {count} módulo",
+    "many": "{count} × {count} de módulos",
+    "other": "{count} × {count} módulos"
+   },
+   "info.level": "nivel {level}",
+   "info.bytes": {
+    "one": "{count} byte",
+    "many": "{count} de bytes",
+    "other": "{count} bytes"
+   },
+   "info.characters": {
+    "one": "{count} carácter",
+    "many": "{count} de caracteres",
+    "other": "{count} caracteres"
+   },
+   "info.numeric": "modo numérico",
+   "info.alphanumeric": "modo alfanumérico",
+   "info.byte": "modo de bytes",
+   "errors.tooLongNumeric": "Demasiado largo para un código QR: {units}; el nivel {level} admite hasta {limit} en modo numérico.",
+   "errors.tooLongAlphanumeric": "Demasiado largo para un código QR: {units}; el nivel {level} admite hasta {limit} en modo alfanumérico.",
+   "errors.tooLongByte": "Demasiado largo para un código QR: {units}; el nivel {level} admite hasta {limit} en modo de bytes.",
+   "notes.noPassword": "Sin contraseña: elige «Ninguna» si la red es abierta.",
+   "notes.wpaRawKey": "64 dígitos hexadecimales: los teléfonos los usan como clave sin procesar de la red, no como frase de contraseña.",
+   "notes.wpaLength": "Una frase de contraseña WPA tiene de 8 a 63 caracteres; los teléfonos pueden negarse a conectarse con esta.",
+   "notes.wepHex": "{digits} dígitos hexadecimales: los teléfonos los usan como clave WEP en hex.",
+   "read.drop": "Suelta una imagen aquí, pégala o elige un archivo.",
+   "read.choose": "Elegir imagen",
+   "read.image": "Imagen",
+   "read.imagePreview": "Vista previa de la imagen",
+   "read.content": "Contenido",
+   "read.reading": "Leyendo…",
+   "read.found": {
+    "one": "Se encontró un código QR: {count} carácter.",
+    "many": "Se encontró un código QR: {count} de caracteres.",
+    "other": "Se encontró un código QR: {count} caracteres."
+   },
+   "read.several": {
+    "one": "Esta imagen contiene {count} código QR; se muestra el primero encontrado.",
+    "many": "Esta imagen contiene {count} de códigos QR; se muestra el primero encontrado.",
+    "other": "Esta imagen contiene {count} códigos QR; se muestra el primero encontrado."
+   },
+   "read.linkNote": "Los enlaces se muestran como texto y nunca se abren.",
+   "read.hexNote": "Algunos bytes de este código no son texto en su codificación: arriba se muestran como un carácter por byte (ISO-8859-1) y abajo exactamente en hex.",
+   "read.bytesHex": "Bytes (hex)",
+   "read.copyHex": "Copiar hex",
+   "read.wifiDetails": "Datos de Wi-Fi",
+   "read.network": "Red",
+   "read.security": "Seguridad",
+   "read.password": "Contraseña",
+   "read.hidden": "Oculta",
+   "read.yes": "sí",
+   "read.no": "no",
+   "problems.notImage": "Este archivo no es una imagen.",
+   "problems.tooLarge": "La imagen supera los 50 MB.",
+   "problems.open": "No se pudo abrir esta imagen.",
+   "problems.svg": "Las imágenes SVG no se pueden leer aquí; usa un PNG o una captura de pantalla.",
+   "problems.notFound": "No se encontró ningún código QR. Prueba con una imagen más nítida o más grande, o recórtala al código.",
+   "problems.unreadable": "Se encontró un código QR, pero no se pudo leer su contenido: está dañado o usa un modo que este lector no admite (Kanji).",
+   "kept.unlocked": "Guardado cifrado en el historial de este navegador.",
+   "kept.locked": "No se guarda mientras el historial está bloqueado.",
+   "kept.noPassword": "No se guarda: los datos de Wi-Fi y las claves de contraseña de un solo uso necesitan una contraseña maestra (Configuración → Historial).",
+   "restore.locked": "Esta entrada está cifrada: desbloquea el historial para abrirla.",
+   "restore.newerSchema": "Esta entrada la guardó una versión más reciente de la herramienta.",
+   "restore.failed": "No se pudo abrir esta entrada.",
+   "restore.opened": "Abierto desde el historial: {label}.",
+   "restore.openedRead": "Abierto desde el historial: {label}. La imagen en sí no se guarda.",
+   "restore.anEntry": "una entrada",
+   "entry.wifi": "Wi-Fi · {name} · nivel {level}",
+   "entry.text": "{text} · nivel {level}",
+   "entry.read": "Lectura · {text}",
+   "entry.spaces": "(espacios)"
+  },
+  "fr": {
+   "definition.title": "Code QR",
+   "definition.summary": "Crée un code QR à partir d’un texte ou de données Wi-Fi, ou en lit un depuis une image.",
+   "history.kinds.made": "Créé",
+   "history.kinds.made-secret": "Créé : Wi-Fi ou clé à usage unique",
+   "history.kinds.read": "Lu",
+   "history.kinds.read-secret": "Lu : Wi-Fi ou clé à usage unique",
+   "history.records": "Le texte dont vous avez fait un code, avec le niveau, la zone de silence et la taille du PNG, et le texte lu depuis une image. Les données Wi-Fi et les clés de mot de passe à usage unique uniquement chiffrées, avec un mot de passe principal.",
+   "history.never": "Les images que vous lui donnez et les fichiers image du code (ils sont recréés à partir du texte). Les données Wi-Fi et les clés de mot de passe à usage unique sans mot de passe principal ou tant que l’historique est verrouillé.",
+   "mode.label": "Mode",
+   "mode.generate": "Créer",
+   "mode.read": "Lire",
+   "make.content": "Contenu",
+   "make.text": "Texte",
+   "make.textPlaceholder": "https://example.com/ ou n’importe quel texte",
+   "make.qrCode": "Code QR",
+   "make.enterText": "Saisissez un texte pour créer un code QR.",
+   "make.enterWifi": "Saisissez les informations Wi-Fi pour créer un code QR.",
+   "make.networkName": "Nom du réseau",
+   "make.enterName": "Saisissez le nom du réseau.",
+   "make.security": "Sécurité",
+   "make.password": "Mot de passe",
+   "make.show": "Afficher",
+   "make.hide": "Masquer",
+   "make.hiddenNetwork": "Réseau masqué",
+   "make.wifiString": "Chaîne Wi-Fi",
+   "make.errorCorrection": "Correction d’erreurs",
+   "make.quietZone": "Zone de silence",
+   "make.pngSize": "Taille du PNG",
+   "make.pxPerModule": "{px} px par module",
+   "make.downloadSvg": "Télécharger le SVG",
+   "make.downloadPng": "Télécharger le PNG",
+   "make.copyImage": "Copier l’image",
+   "make.copied": "Copié",
+   "make.copyText": "Copier le texte",
+   "make.copyFailed": "Impossible de copier l’image.",
+   "make.quietNote": "La norme ISO/IEC 18004 demande une zone de silence de 4 modules ; certains lecteurs échouent avec moins.",
+   "make.spaceNote": "Le texte se termine par une espace ou un saut de ligne ; il est encodé aussi.",
+   "securities.none": "Aucune",
+   "levels.L": "L — 7 %",
+   "levels.M": "M — 15 %",
+   "levels.Q": "Q — 25 %",
+   "levels.H": "H — 30 %",
+   "quietZones": {
+    "one": "{count} module",
+    "many": "{count} de modules",
+    "other": "{count} modules"
+   },
+   "info.version": "Version {version}",
+   "info.modules": {
+    "one": "{count} × {count} module",
+    "many": "{count} × {count} de modules",
+    "other": "{count} × {count} modules"
+   },
+   "info.level": "niveau {level}",
+   "info.bytes": {
+    "one": "{count} octet",
+    "many": "{count} d’octets",
+    "other": "{count} octets"
+   },
+   "info.characters": {
+    "one": "{count} caractère",
+    "many": "{count} de caractères",
+    "other": "{count} caractères"
+   },
+   "info.numeric": "mode numérique",
+   "info.alphanumeric": "mode alphanumérique",
+   "info.byte": "mode octet",
+   "errors.tooLongNumeric": "Trop long pour un code QR : {units} ; le niveau {level} admet jusqu’à {limit} en mode numérique.",
+   "errors.tooLongAlphanumeric": "Trop long pour un code QR : {units} ; le niveau {level} admet jusqu’à {limit} en mode alphanumérique.",
+   "errors.tooLongByte": "Trop long pour un code QR : {units} ; le niveau {level} admet jusqu’à {limit} en mode octet.",
+   "notes.noPassword": "Pas de mot de passe : choisissez « Aucune » si le réseau est ouvert.",
+   "notes.wpaRawKey": "64 chiffres hexadécimaux : les téléphones les utilisent comme clé brute du réseau, pas comme phrase secrète.",
+   "notes.wpaLength": "Une phrase secrète WPA compte de 8 à 63 caractères ; les téléphones peuvent refuser de se connecter avec celle-ci.",
+   "notes.wepHex": "{digits} chiffres hexadécimaux : les téléphones les utilisent comme clé WEP en hex.",
+   "read.drop": "Déposez une image ici, collez-la ou choisissez un fichier.",
+   "read.choose": "Choisir une image",
+   "read.image": "Image",
+   "read.imagePreview": "Aperçu de l’image",
+   "read.content": "Contenu",
+   "read.reading": "Lecture…",
+   "read.found": {
+    "one": "Code QR trouvé : {count} caractère.",
+    "many": "Code QR trouvé : {count} de caractères.",
+    "other": "Code QR trouvé : {count} caractères."
+   },
+   "read.several": {
+    "one": "Cette image contient {count} code QR ; le premier trouvé est affiché.",
+    "many": "Cette image contient {count} de codes QR ; le premier trouvé est affiché.",
+    "other": "Cette image contient {count} codes QR ; le premier trouvé est affiché."
+   },
+   "read.linkNote": "Les liens sont affichés comme du texte et ne sont jamais ouverts.",
+   "read.hexNote": "Certains octets de ce code ne sont pas du texte dans son encodage : ils sont affichés ci-dessus à raison d’un caractère par octet (ISO-8859-1), et exactement en hex ci-dessous.",
+   "read.bytesHex": "Octets (hex)",
+   "read.copyHex": "Copier le hex",
+   "read.wifiDetails": "Détails Wi-Fi",
+   "read.network": "Réseau",
+   "read.security": "Sécurité",
+   "read.password": "Mot de passe",
+   "read.hidden": "Masqué",
+   "read.yes": "oui",
+   "read.no": "non",
+   "problems.notImage": "Ce fichier n’est pas une image.",
+   "problems.tooLarge": "L’image dépasse 50 Mo.",
+   "problems.open": "Impossible d’ouvrir cette image.",
+   "problems.svg": "Les images SVG ne peuvent pas être lues ici ; utilisez un PNG ou une capture d’écran.",
+   "problems.notFound": "Aucun code QR trouvé. Essayez une image plus nette ou plus grande, ou recadrez-la sur le code.",
+   "problems.unreadable": "Un code QR a été trouvé, mais son contenu n’a pas pu être lu : il est endommagé ou utilise un mode que ce lecteur ne gère pas (Kanji).",
+   "kept.unlocked": "Conservé chiffré dans l’historique de ce navigateur.",
+   "kept.locked": "Non conservé tant que l’historique est verrouillé.",
+   "kept.noPassword": "Non conservé : les données Wi-Fi et les clés de mot de passe à usage unique nécessitent un mot de passe principal (Paramètres → Historique).",
+   "restore.locked": "Cette entrée est chiffrée : déverrouillez l’historique pour l’ouvrir.",
+   "restore.newerSchema": "Cette entrée a été enregistrée par une version plus récente de l’outil.",
+   "restore.failed": "Impossible d’ouvrir cette entrée.",
+   "restore.opened": "Ouvert depuis l’historique : {label}.",
+   "restore.openedRead": "Ouvert depuis l’historique : {label}. L’image elle-même n’est pas conservée.",
+   "restore.anEntry": "une entrée",
+   "entry.wifi": "Wi-Fi · {name} · niveau {level}",
+   "entry.text": "{text} · niveau {level}",
+   "entry.read": "Lecture · {text}",
+   "entry.spaces": "(espaces)"
+  },
+  "pt_BR": {
+   "definition.title": "QR Code",
+   "definition.summary": "Cria um QR Code a partir de texto ou de dados de Wi-Fi, ou lê um a partir de uma imagem.",
+   "history.kinds.made": "Criado",
+   "history.kinds.made-secret": "Criado: Wi-Fi ou chave de uso único",
+   "history.kinds.read": "Lido",
+   "history.kinds.read-secret": "Lido: Wi-Fi ou chave de uso único",
+   "history.records": "O texto com que você criou um código, com o nível, a zona de silêncio e o tamanho do PNG, e o texto lido de uma imagem. Dados de Wi-Fi e chaves de senha de uso único só criptografados, com uma senha mestra.",
+   "history.never": "As imagens que você envia e os arquivos de imagem do código (eles são criados de novo a partir do texto). Dados de Wi-Fi e chaves de senha de uso único sem senha mestra ou enquanto o histórico está bloqueado.",
+   "mode.label": "Modo",
+   "mode.generate": "Criar",
+   "mode.read": "Ler",
+   "make.content": "Conteúdo",
+   "make.text": "Texto",
+   "make.textPlaceholder": "https://example.com/ ou qualquer texto",
+   "make.qrCode": "QR Code",
+   "make.enterText": "Digite um texto para criar um QR Code.",
+   "make.enterWifi": "Digite os dados do Wi-Fi para criar um QR Code.",
+   "make.networkName": "Nome da rede",
+   "make.enterName": "Digite o nome da rede.",
+   "make.security": "Segurança",
+   "make.password": "Senha",
+   "make.show": "Mostrar",
+   "make.hide": "Ocultar",
+   "make.hiddenNetwork": "Rede oculta",
+   "make.wifiString": "String de Wi-Fi",
+   "make.errorCorrection": "Correção de erros",
+   "make.quietZone": "Zona de silêncio",
+   "make.pngSize": "Tamanho do PNG",
+   "make.pxPerModule": "{px} px por módulo",
+   "make.downloadSvg": "Baixar SVG",
+   "make.downloadPng": "Baixar PNG",
+   "make.copyImage": "Copiar imagem",
+   "make.copied": "Copiado",
+   "make.copyText": "Copiar texto",
+   "make.copyFailed": "Não foi possível copiar a imagem.",
+   "make.quietNote": "A ISO/IEC 18004 pede uma zona de silêncio de 4 módulos; alguns leitores falham com menos.",
+   "make.spaceNote": "O texto termina com um espaço ou quebra de linha; ele também é codificado.",
+   "securities.none": "Nenhuma",
+   "levels.L": "L — 7%",
+   "levels.M": "M — 15%",
+   "levels.Q": "Q — 25%",
+   "levels.H": "H — 30%",
+   "quietZones": {
+    "one": "{count} módulo",
+    "many": "{count} de módulos",
+    "other": "{count} módulos"
+   },
+   "info.version": "Versão {version}",
+   "info.modules": {
+    "one": "{count} × {count} módulo",
+    "many": "{count} × {count} de módulos",
+    "other": "{count} × {count} módulos"
+   },
+   "info.level": "nível {level}",
+   "info.bytes": {
+    "one": "{count} byte",
+    "many": "{count} de bytes",
+    "other": "{count} bytes"
+   },
+   "info.characters": {
+    "one": "{count} caractere",
+    "many": "{count} de caracteres",
+    "other": "{count} caracteres"
+   },
+   "info.numeric": "modo numérico",
+   "info.alphanumeric": "modo alfanumérico",
+   "info.byte": "modo de bytes",
+   "errors.tooLongNumeric": "Longo demais para um QR Code: {units}; o nível {level} comporta até {limit} no modo numérico.",
+   "errors.tooLongAlphanumeric": "Longo demais para um QR Code: {units}; o nível {level} comporta até {limit} no modo alfanumérico.",
+   "errors.tooLongByte": "Longo demais para um QR Code: {units}; o nível {level} comporta até {limit} no modo de bytes.",
+   "notes.noPassword": "Sem senha: escolha “Nenhuma” se a rede for aberta.",
+   "notes.wpaRawKey": "64 dígitos hexadecimais: os celulares os usam como chave bruta da rede, não como frase secreta.",
+   "notes.wpaLength": "Uma frase secreta WPA tem de 8 a 63 caracteres; os celulares podem se recusar a conectar com esta.",
+   "notes.wepHex": "{digits} dígitos hexadecimais: os celulares os usam como chave WEP em hex.",
+   "read.drop": "Solte uma imagem aqui, cole-a ou escolha um arquivo.",
+   "read.choose": "Escolher imagem",
+   "read.image": "Imagem",
+   "read.imagePreview": "Prévia da imagem",
+   "read.content": "Conteúdo",
+   "read.reading": "Lendo…",
+   "read.found": {
+    "one": "QR Code encontrado: {count} caractere.",
+    "many": "QR Code encontrado: {count} de caracteres.",
+    "other": "QR Code encontrado: {count} caracteres."
+   },
+   "read.several": {
+    "one": "Esta imagem contém {count} QR Code; o primeiro encontrado é mostrado.",
+    "many": "Esta imagem contém {count} de QR Codes; o primeiro encontrado é mostrado.",
+    "other": "Esta imagem contém {count} QR Codes; o primeiro encontrado é mostrado."
+   },
+   "read.linkNote": "Links são mostrados como texto e nunca são abertos.",
+   "read.hexNote": "Alguns bytes deste código não são texto na sua codificação: acima eles aparecem como um caractere por byte (ISO-8859-1) e abaixo exatamente em hex.",
+   "read.bytesHex": "Bytes (hex)",
+   "read.copyHex": "Copiar hex",
+   "read.wifiDetails": "Dados do Wi-Fi",
+   "read.network": "Rede",
+   "read.security": "Segurança",
+   "read.password": "Senha",
+   "read.hidden": "Oculta",
+   "read.yes": "sim",
+   "read.no": "não",
+   "problems.notImage": "Este arquivo não é uma imagem.",
+   "problems.tooLarge": "A imagem é maior que 50 MB.",
+   "problems.open": "Não foi possível abrir esta imagem.",
+   "problems.svg": "Imagens SVG não podem ser lidas aqui; use um PNG ou uma captura de tela.",
+   "problems.notFound": "Nenhum QR Code encontrado. Tente uma imagem mais nítida ou maior, ou recorte-a no código.",
+   "problems.unreadable": "Um QR Code foi encontrado, mas não foi possível ler o conteúdo: ele está danificado ou usa um modo que este leitor não tem (Kanji).",
+   "kept.unlocked": "Guardado criptografado no histórico deste navegador.",
+   "kept.locked": "Não guardado enquanto o histórico está bloqueado.",
+   "kept.noPassword": "Não guardado: dados de Wi-Fi e chaves de senha de uso único precisam de uma senha mestra (Configurações → Histórico).",
+   "restore.locked": "Esta entrada está criptografada: desbloqueie o histórico para abri-la.",
+   "restore.newerSchema": "Esta entrada foi salva por uma versão mais recente da ferramenta.",
+   "restore.failed": "Não foi possível abrir esta entrada.",
+   "restore.opened": "Aberto do histórico: {label}.",
+   "restore.openedRead": "Aberto do histórico: {label}. A imagem em si não é guardada.",
+   "restore.anEntry": "uma entrada",
+   "entry.wifi": "Wi-Fi · {name} · nível {level}",
+   "entry.text": "{text} · nível {level}",
+   "entry.read": "Leitura · {text}",
+   "entry.spaces": "(espaços)"
+  },
+  "ru": {
+   "definition.title": "QR-код",
+   "definition.summary": "Создаёт QR-код из текста или данных Wi-Fi или читает его с изображения.",
+   "history.kinds.made": "Создано",
+   "history.kinds.made-secret": "Создано: Wi-Fi или одноразовый ключ",
+   "history.kinds.read": "Прочитано",
+   "history.kinds.read-secret": "Прочитано: Wi-Fi или одноразовый ключ",
+   "history.records": "Текст, из которого вы создали код, с уровнем, свободной зоной и размером PNG, и текст, прочитанный с изображения. Данные Wi-Fi и ключи одноразовых паролей — только в зашифрованном виде, с мастер-паролем.",
+   "history.never": "Изображения, которые вы даёте инструменту, и файлы изображений кода (они создаются заново из текста). Данные Wi-Fi и ключи одноразовых паролей без мастер-пароля или пока история заблокирована.",
+   "mode.label": "Режим",
+   "mode.generate": "Создание",
+   "mode.read": "Чтение",
+   "make.content": "Содержимое",
+   "make.text": "Текст",
+   "make.textPlaceholder": "https://example.com/ или любой текст",
+   "make.qrCode": "QR-код",
+   "make.enterText": "Введите текст, чтобы создать QR-код.",
+   "make.enterWifi": "Введите данные Wi-Fi, чтобы создать QR-код.",
+   "make.networkName": "Имя сети",
+   "make.enterName": "Введите имя сети.",
+   "make.security": "Защита",
+   "make.password": "Пароль",
+   "make.show": "Показать",
+   "make.hide": "Скрыть",
+   "make.hiddenNetwork": "Скрытая сеть",
+   "make.wifiString": "Строка Wi-Fi",
+   "make.errorCorrection": "Коррекция ошибок",
+   "make.quietZone": "Свободная зона",
+   "make.pngSize": "Размер PNG",
+   "make.pxPerModule": "{px} px на модуль",
+   "make.downloadSvg": "Скачать SVG",
+   "make.downloadPng": "Скачать PNG",
+   "make.copyImage": "Копировать изображение",
+   "make.copied": "Скопировано",
+   "make.copyText": "Копировать текст",
+   "make.copyFailed": "Не удалось скопировать изображение.",
+   "make.quietNote": "ISO/IEC 18004 требует свободную зону в 4 модуля; некоторые сканеры с меньшей зоной не справляются.",
+   "make.spaceNote": "Текст заканчивается пробелом или переводом строки; он тоже кодируется.",
+   "securities.none": "Нет",
+   "levels.L": "L — 7 %",
+   "levels.M": "M — 15 %",
+   "levels.Q": "Q — 25 %",
+   "levels.H": "H — 30 %",
+   "quietZones": {
+    "one": "{count} модуль",
+    "few": "{count} модуля",
+    "many": "{count} модулей",
+    "other": "{count} модуля"
+   },
+   "info.version": "Версия {version}",
+   "info.modules": {
+    "one": "{count} × {count} модуль",
+    "few": "{count} × {count} модуля",
+    "many": "{count} × {count} модулей",
+    "other": "{count} × {count} модуля"
+   },
+   "info.level": "уровень {level}",
+   "info.bytes": {
+    "one": "{count} байт",
+    "few": "{count} байта",
+    "many": "{count} байт",
+    "other": "{count} байта"
+   },
+   "info.characters": {
+    "one": "{count} символ",
+    "few": "{count} символа",
+    "many": "{count} символов",
+    "other": "{count} символа"
+   },
+   "info.numeric": "числовой режим",
+   "info.alphanumeric": "буквенно-цифровой режим",
+   "info.byte": "байтовый режим",
+   "errors.tooLongNumeric": "Слишком длинный для QR-кода: {units}; уровень {level} вмещает до {limit} в числовом режиме.",
+   "errors.tooLongAlphanumeric": "Слишком длинный для QR-кода: {units}; уровень {level} вмещает до {limit} в буквенно-цифровом режиме.",
+   "errors.tooLongByte": "Слишком длинный для QR-кода: {units}; уровень {level} вмещает до {limit} в байтовом режиме.",
+   "notes.noPassword": "Нет пароля: выберите «Нет», если сеть открытая.",
+   "notes.wpaRawKey": "64 шестнадцатеричные цифры: телефоны используют их как необработанный ключ сети, а не как парольную фразу.",
+   "notes.wpaLength": "Парольная фраза WPA содержит от 8 до 63 символов; телефоны могут отказаться подключаться с этой.",
+   "notes.wepHex": "Шестнадцатеричных цифр: {digits}. Телефоны используют их как ключ WEP в hex.",
+   "read.drop": "Перетащите сюда изображение, вставьте его или выберите файл.",
+   "read.choose": "Выбрать изображение",
+   "read.image": "Изображение",
+   "read.imagePreview": "Предпросмотр изображения",
+   "read.content": "Содержимое",
+   "read.reading": "Чтение…",
+   "read.found": {
+    "one": "Найден QR-код: {count} символ.",
+    "few": "Найден QR-код: {count} символа.",
+    "many": "Найден QR-код: {count} символов.",
+    "other": "Найден QR-код: {count} символа."
+   },
+   "read.several": {
+    "one": "В этом изображении {count} QR-код; показан первый найденный.",
+    "few": "В этом изображении {count} QR-кода; показан первый найденный.",
+    "many": "В этом изображении {count} QR-кодов; показан первый найденный.",
+    "other": "В этом изображении {count} QR-кода; показан первый найденный."
+   },
+   "read.linkNote": "Ссылки показываются как текст и никогда не открываются.",
+   "read.hexNote": "Некоторые байты этого кода не являются текстом в его кодировке: выше они показаны по одному символу на байт (ISO-8859-1), а ниже — точно, в hex.",
+   "read.bytesHex": "Байты (hex)",
+   "read.copyHex": "Копировать hex",
+   "read.wifiDetails": "Данные Wi-Fi",
+   "read.network": "Сеть",
+   "read.security": "Защита",
+   "read.password": "Пароль",
+   "read.hidden": "Скрытая",
+   "read.yes": "да",
+   "read.no": "нет",
+   "problems.notImage": "Этот файл не является изображением.",
+   "problems.tooLarge": "Изображение больше 50 МБ.",
+   "problems.open": "Не удалось открыть это изображение.",
+   "problems.svg": "SVG-изображения здесь прочитать нельзя; используйте PNG или снимок экрана.",
+   "problems.notFound": "QR-код не найден. Попробуйте более чёткое или крупное изображение или обрежьте его по коду.",
+   "problems.unreadable": "QR-код найден, но его содержимое прочитать не удалось: он повреждён или использует режим, которого нет у этого средства чтения (Kanji).",
+   "kept.unlocked": "Хранится в истории этого браузера в зашифрованном виде.",
+   "kept.locked": "Не сохраняется, пока история заблокирована.",
+   "kept.noPassword": "Не сохраняется: данные Wi-Fi и ключи одноразовых паролей требуют мастер-пароля (Настройки → История).",
+   "restore.locked": "Эта запись зашифрована: разблокируйте историю, чтобы её открыть.",
+   "restore.newerSchema": "Эту запись сохранила более новая версия инструмента.",
+   "restore.failed": "Эту запись не удалось открыть.",
+   "restore.opened": "Открыто из истории: {label}.",
+   "restore.openedRead": "Открыто из истории: {label}. Само изображение не хранится.",
+   "restore.anEntry": "запись",
+   "entry.wifi": "Wi-Fi · {name} · уровень {level}",
+   "entry.text": "{text} · уровень {level}",
+   "entry.read": "Чтение · {text}",
+   "entry.spaces": "(пробелы)"
+  }
+ },
+ "kit": {
+  "de": {
+   "copy.copy": "Kopieren",
+   "copy.copied": "Kopiert",
+   "copy.notCopied": "Nicht kopiert",
+   "copy.copyName": "{name} kopieren",
+   "toolPage.resetSettings": "Einstellungen zurücksetzen",
+   "toolPage.settingsReset": "Einstellungen auf die Standardwerte zurückgesetzt.",
+   "shown.characters": {
+    "one": "Angezeigt werden die ersten {shown} von {count} Zeichen.",
+    "other": "Angezeigt werden die ersten {shown} von {count} Zeichen."
+   },
+   "shown.lines": {
+    "one": "Angezeigt werden die ersten {shown} von {count} Zeile.",
+    "other": "Angezeigt werden die ersten {shown} von {count} Zeilen."
+   },
+   "shown.copyTakesAll": "„Kopieren“ kopiert alles.",
+   "shown.copyAndSaveTakeAll": "„Kopieren“ und „Speichern“ nehmen alles."
+  },
+  "en": {
+   "copy.copy": "Copy",
+   "copy.copied": "Copied",
+   "copy.notCopied": "Not copied",
+   "copy.copyName": "Copy {name}",
+   "toolPage.resetSettings": "Reset settings",
+   "toolPage.settingsReset": "Settings reset to defaults.",
+   "shown.characters": {
+    "one": "Showing the first {shown} of {count} character.",
+    "other": "Showing the first {shown} of {count} characters."
+   },
+   "shown.lines": {
+    "one": "Showing the first {shown} of {count} line.",
+    "other": "Showing the first {shown} of {count} lines."
+   },
+   "shown.copyTakesAll": "Copy copies all.",
+   "shown.copyAndSaveTakeAll": "Copy and Save take all."
+  },
+  "es": {
+   "copy.copy": "Copiar",
+   "copy.copied": "Copiado",
+   "copy.notCopied": "No copiado",
+   "copy.copyName": "Copiar {name}",
+   "toolPage.resetSettings": "Restablecer la configuración",
+   "toolPage.settingsReset": "Configuración restablecida a los valores predeterminados.",
+   "shown.characters": {
+    "one": "Se muestran los primeros {shown} de {count} carácter.",
+    "many": "Se muestran los primeros {shown} de {count} de caracteres.",
+    "other": "Se muestran los primeros {shown} de {count} caracteres."
+   },
+   "shown.lines": {
+    "one": "Se muestran las primeras {shown} de {count} línea.",
+    "many": "Se muestran las primeras {shown} de {count} de líneas.",
+    "other": "Se muestran las primeras {shown} de {count} líneas."
+   },
+   "shown.copyTakesAll": "Copiar copia todo.",
+   "shown.copyAndSaveTakeAll": "Copiar y Guardar toman todo."
+  },
+  "fr": {
+   "copy.copy": "Copier",
+   "copy.copied": "Copié",
+   "copy.notCopied": "Non copié",
+   "copy.copyName": "Copier {name}",
+   "toolPage.resetSettings": "Réinitialiser les paramètres",
+   "toolPage.settingsReset": "Paramètres réinitialisés aux valeurs par défaut.",
+   "shown.characters": {
+    "one": "Affichage des {shown} premiers sur {count} caractère.",
+    "many": "Affichage des {shown} premiers sur {count} de caractères.",
+    "other": "Affichage des {shown} premiers sur {count} caractères."
+   },
+   "shown.lines": {
+    "one": "Affichage des {shown} premières sur {count} ligne.",
+    "many": "Affichage des {shown} premières sur {count} de lignes.",
+    "other": "Affichage des {shown} premières sur {count} lignes."
+   },
+   "shown.copyTakesAll": "Copier copie tout.",
+   "shown.copyAndSaveTakeAll": "Copier et Enregistrer prennent tout."
+  },
+  "pt_BR": {
+   "copy.copy": "Copiar",
+   "copy.copied": "Copiado",
+   "copy.notCopied": "Não copiado",
+   "copy.copyName": "Copiar {name}",
+   "toolPage.resetSettings": "Redefinir configurações",
+   "toolPage.settingsReset": "Configurações redefinidas para o padrão.",
+   "shown.characters": {
+    "one": "Mostrando os primeiros {shown} de {count} caractere.",
+    "many": "Mostrando os primeiros {shown} de {count} de caracteres.",
+    "other": "Mostrando os primeiros {shown} de {count} caracteres."
+   },
+   "shown.lines": {
+    "one": "Mostrando as primeiras {shown} de {count} linha.",
+    "many": "Mostrando as primeiras {shown} de {count} de linhas.",
+    "other": "Mostrando as primeiras {shown} de {count} linhas."
+   },
+   "shown.copyTakesAll": "Copiar copia tudo.",
+   "shown.copyAndSaveTakeAll": "Copiar e Salvar levam tudo."
+  },
+  "ru": {
+   "copy.copy": "Копировать",
+   "copy.copied": "Скопировано",
+   "copy.notCopied": "Не скопировано",
+   "copy.copyName": "Копировать: {name}",
+   "toolPage.resetSettings": "Сбросить настройки",
+   "toolPage.settingsReset": "Настройки сброшены к значениям по умолчанию.",
+   "shown.characters": {
+    "one": "Показаны первые {shown} из {count} символа.",
+    "few": "Показаны первые {shown} из {count} символов.",
+    "many": "Показаны первые {shown} из {count} символов.",
+    "other": "Показаны первые {shown} из {count} символа."
+   },
+   "shown.lines": {
+    "one": "Показаны первые {shown} из {count} строки.",
+    "few": "Показаны первые {shown} из {count} строк.",
+    "many": "Показаны первые {shown} из {count} строк.",
+    "other": "Показаны первые {shown} из {count} строки."
+   },
+   "shown.copyTakesAll": "«Копировать» копирует всё.",
+   "shown.copyAndSaveTakeAll": "«Копировать» и «Сохранить» берут всё."
+  }
+ },
+ "docs": {
+  "tour": {
+   "version": 1,
+   "tool": "qr",
+   "env": {
+    "clock": "2026-01-15T10:00:00Z"
+   },
+   "tours": [
+    {
+     "id": "main",
+     "film": true,
+     "steps": [
+      {
+       "id": "open",
+       "do": "hold",
+       "silent": true,
+       "hold": 1000
+      },
+      {
+       "id": "text",
+       "do": "paste",
+       "at": {
+        "at": "ui:make.text",
+        "role": "textbox"
+       },
+       "text": "https://example.com/",
+       "expect": [
+        {
+         "at": {
+          "at": "ui:make.text",
+          "role": "textbox"
+         },
+         "value": "https://example.com/"
+        },
+        {
+         "at": "ui:make.copyText",
+         "state": "enabled"
+        }
+       ],
+       "shot": "code",
+       "hold": 4400
+      },
+      {
+       "id": "level",
+       "do": "choose",
+       "at": "ui:make.errorCorrection",
+       "option": "ui:levels.H",
+       "expect": [
+        {
+         "at": "ui:make.errorCorrection",
+         "says": "ui:levels.H"
+        }
+       ],
+       "shot": "level-h",
+       "hold": 4900
+      },
+      {
+       "id": "read",
+       "do": "click",
+       "at": "ui:mode.read",
+       "expect": [
+        {
+         "at": "ui:mode.read",
+         "state": "checked"
+        }
+       ],
+       "silent": true,
+       "hold": 800
+      },
+      {
+       "id": "image",
+       "do": "file",
+       "at": "ui:read.choose",
+       "fixture": "link.png",
+       "expect": [
+        {
+         "at": "ui:read.content",
+         "value": "https://example.com/qr-clean"
+        },
+        {
+         "at": "doc:panes",
+         "says": "ui:read.found",
+         "with": {
+          "count": 28
+         }
+        }
+       ],
+       "focus": "ui:read.content",
+       "shot": "read",
+       "hold": 4800
+      },
+      {
+       "id": "copy",
+       "do": "click",
+       "at": "kit:copy.copy",
+       "expect": [
+        {
+         "copied": "https://example.com/qr-clean"
+        }
+       ],
+       "hold": 3600
+      }
+     ]
+    }
+   ]
+  },
+  "pages": {
+   "en": {
+    "front": {
+     "slug": "qr",
+     "params": {
+      "demo": {
+       "tour": "main",
+       "poster": "code"
+      },
+      "settings": {
+       "mode": {
+        "label": "ui:mode.label",
+        "values": {
+         "generate": "ui:mode.generate",
+         "read": "ui:mode.read"
+        }
+       },
+       "content": {
+        "label": "ui:make.content",
+        "values": {
+         "text": "ui:make.text",
+         "wifi": "Wi-Fi"
+        }
+       },
+       "level": {
+        "label": "ui:make.errorCorrection",
+        "values": {
+         "L": "ui:levels.L",
+         "M": "ui:levels.M",
+         "Q": "ui:levels.Q",
+         "H": "ui:levels.H"
+        },
+        "shot": "level-h"
+       },
+       "quiet": {
+        "label": "ui:make.quietZone",
+        "values": {
+         "0": "0",
+         "1": "1",
+         "2": "2",
+         "3": "3",
+         "4": "4",
+         "6": "6",
+         "8": "8"
+        }
+       },
+       "px": {
+        "label": "ui:make.pngSize",
+        "values": {
+         "4": "4",
+         "8": "8",
+         "16": "16",
+         "32": "32"
+        }
+       }
+      },
+      "limits": [
+       "MAX_SIDE",
+       "MAX_PNG_SIDE"
+      ],
+      "related": [
+       "base64-image",
+       "url",
+       "image-convert",
+       "password",
+       "string-inspector"
+      ],
+      "keyphrases": [
+       "qr code generator",
+       "qr code reader"
+      ]
+     },
+     "title": "QR code generator and reader",
+     "description": "Make a QR code from text or Wi-Fi details and save it as SVG or PNG, or read the code in an image. It all happens in the tab: nothing is uploaded.",
+     "draft": true,
+     "keywords": [
+      "qr code generator",
+      "qr code reader",
+      "wifi qr code",
+      "qr code svg",
+      "read qr code from image",
+      "decode qr code"
+     ]
+    },
+    "body": "\n# QR code generator and reader\n\n{{facts.summary}}\n\n{{media.demo}}\n\nThe QR Code tool makes a code from any text, such as a link or a token, or from the details of a Wi-Fi network. It also\nreads the code in a screenshot or a photo and shows what it holds.\n\nIt works in the browser tab, offline. The text, the Wi-Fi password and the images you give it are never uploaded.\n\n## How it works {#how}\n\nIn {{ui:mode.generate}} mode, type or paste text into {{ui:make.text}}. The code is drawn as you type, and the line under\nit gives its version, size, level and length. Save it with {{ui:make.downloadSvg}} or {{ui:make.downloadPng}}, put it on\nthe clipboard with {{ui:make.copyImage}}, or copy what it holds with {{ui:make.copyText}}. For a network, switch to Wi-Fi\nand fill in {{ui:make.networkName}}, {{ui:make.security}} and {{ui:make.password}}: the tool writes the Wi-Fi string a\nphone understands and draws its code.\n\nIn {{ui:mode.read}} mode, drop an image on the page, paste it, or press {{ui:read.choose}}. The tool finds the code and\nshows its text in {{ui:read.content}}. A link is shown as text and is never opened. A Wi-Fi code is also shown as a\ntable, with the password hidden until you ask for it.\n\n## Step by step {#steps}\n\n### Make a code and read one {#tour.main}\n\n1. Paste a link: its code appears at once. {#step.main.text}\n2. Level H survives more damage; the code grows. {#step.main.level}\n3. {{ui:mode.read}} shows the text of the code in an image. {#step.main.image}\n4. {{kit:copy.copy}} takes the text. {#step.main.copy}\n\n## Settings {#settings}\n\n{{facts.settings}}\n\n- {{ui:mode.generate}} makes a code; {{ui:mode.read}} reads one from an image. {#setting.mode}\n- What a code is made from: any text, or the details of a Wi-Fi network. {#setting.content}\n- How much of the code can be damaged or covered and still be read. A higher level makes a larger code.\n  {#setting.level}\n- The white border around the code, in modules. Scanners expect 4; some fail with less. {#setting.quiet}\n- Pixels per module of the PNG file and of the copied image. {#setting.px}\n\n## Limits {#limits}\n\n{{facts.limits}}\n\n## What stays on your computer {#privacy}\n\n{{facts.history}}\n\n## Related tools {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   }
+  },
+  "lock": {
+   "version": 1,
+   "tool": "qr",
+   "facts": "e969552b262d1e31",
+   "tours": {
+    "main": {
+     "source": "1e03c4dd78f02139",
+     "checkpoints": {
+      "code": "40d045f98df84384",
+      "level-h": "ed2663731454076e",
+      "read": "b8482aa11748ccf8"
+     }
+    }
+   },
+   "pages": {
+    "en": {
+     "front": "e9fb67d65820e418",
+     "sections": {
+      "_top": {
+       "text": "5550c717bda4018b",
+       "refs": "dd10f1b91fc9709a"
+      },
+      "how": {
+       "text": "f71b468fbf1bf3ca",
+       "refs": "25ef89702f788ac1"
+      },
+      "steps": {
+       "text": "4543e370c247e101",
+       "refs": "0b44f0eadd0773d5"
+      },
+      "settings": {
+       "text": "c429148631a0186a",
+       "refs": "4a512818d83b2701"
+      },
+      "limits": {
+       "text": "2378afb4fd3d0607",
+       "refs": "93b6571506e69d04"
+      },
+      "privacy": {
+       "text": "30f2b5a4b1ffe292",
+       "refs": "4650a78357f15afb"
+      },
+      "related": {
+       "text": "a80875a5ef6ed01d",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    }
+   }
+  }
+ }
+}

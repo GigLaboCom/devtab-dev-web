@@ -1,0 +1,991 @@
+{
+ "generator": "devtab tool-docs v1 (scripts/tool-docs.mjs)",
+ "version": 1,
+ "from": {
+  "version": "0.0.1",
+  "commit": "10e1b07",
+  "dirty": false
+ },
+ "tool": "hex-ascii",
+ "order": 19,
+ "output": {
+  "origin": "input"
+ },
+ "detect": true,
+ "shortcut": null,
+ "keywords": [
+  "hex",
+  "ascii",
+  "hex to text",
+  "text to hex",
+  "bytes",
+  "utf-8",
+  "utf-16",
+  "latin-1",
+  "hexdump",
+  "0x"
+ ],
+ "title": {
+  "de": "Hex und Text",
+  "en": "Hex and Text",
+  "es": "Hex y texto",
+  "fr": "Hex et texte",
+  "pt_BR": "Hex e texto",
+  "ru": "Hex и текст"
+ },
+ "summary": {
+  "de": "Wandelt Text in Hex-Bytes um und zurück: UTF-8, UTF-16 oder ISO-8859-1.",
+  "en": "Turn text into hex bytes and back: UTF-8, UTF-16 or ISO-8859-1.",
+  "es": "Convierte texto en bytes hex y viceversa: UTF-8, UTF-16 o ISO-8859-1.",
+  "fr": "Transforme du texte en octets hexadécimaux et inversement : UTF-8, UTF-16 ou ISO-8859-1.",
+  "pt_BR": "Transforma texto em bytes hex e vice-versa: UTF-8, UTF-16 ou ISO-8859-1.",
+  "ru": "Превращает текст в байты hex и обратно: UTF-8, UTF-16 или ISO-8859-1."
+ },
+ "settings": [
+  {
+   "default": "to-hex",
+   "field": "mode",
+   "kind": "oneOf",
+   "values": [
+    "to-hex",
+    "to-text"
+   ]
+  },
+  {
+   "default": "utf-8",
+   "field": "encoding",
+   "kind": "oneOf",
+   "values": [
+    "utf-8",
+    "utf-16le",
+    "utf-16be",
+    "iso-8859-1"
+   ]
+  },
+  {
+   "default": "plain",
+   "field": "format",
+   "kind": "oneOf",
+   "values": [
+    "plain",
+    "spaced",
+    "colons",
+    "commas",
+    "c",
+    "escaped",
+    "dump"
+   ]
+  },
+  {
+   "default": false,
+   "field": "uppercase",
+   "kind": "boolean"
+  },
+  {
+   "default": 0,
+   "field": "bytesPerLine",
+   "kind": "oneOf",
+   "values": [
+    0,
+    8,
+    16,
+    32
+   ]
+  }
+ ],
+ "limits": {
+  "MAX_DETECT": 65536,
+  "MAX_TEXT_INPUT": 1048576,
+  "MAX_HEX_INPUT": 5242880,
+  "LIVE_INPUT": 262144,
+  "SETTLE_MS": 300
+ },
+ "history": {
+  "kinds": [
+   "to-hex",
+   "to-text"
+  ],
+  "secretKinds": []
+ },
+ "ui": {
+  "de": {
+   "definition.title": "Hex und Text",
+   "definition.summary": "Wandelt Text in Hex-Bytes um und zurück: UTF-8, UTF-16 oder ISO-8859-1.",
+   "history.kinds.to-hex": "Text → Hex",
+   "history.kinds.to-text": "Hex → Text",
+   "history.records": "Der Text oder das Hex, das Sie eingegeben oder eingefügt haben, die Richtung, Kodierung und das Format und das Ergebnis.",
+   "history.never": "Eine Eingabe über den Grenzen (1 MB Text, 5 MB Hex: das Tool lehnt sie ab). Hex und Text werden unverschlüsselt gespeichert — ein Master-Passwort verschlüsselt sie nicht.",
+   "options.direction": "Richtung",
+   "options.toHex": "Text zu Hex",
+   "options.toText": "Hex zu Text",
+   "options.encoding": "Kodierung",
+   "options.format": "Format",
+   "options.uppercase": "Großbuchstaben",
+   "options.perLine": "Bytes pro Zeile",
+   "options.noWrapping": "Kein Umbruch",
+   "options.swap": "Tauschen",
+   "formats.plain": "Zusammenhängend",
+   "formats.spaced": "Mit Leerzeichen",
+   "formats.colons": "Mit Doppelpunkten",
+   "formats.commas": "Mit Kommas",
+   "formats.c": "C-Array",
+   "formats.escaped": "Maskiert",
+   "formats.dump": "Dump",
+   "formats.dumpWhat": "Offsets und Text",
+   "panes.text": "Text",
+   "placeholders.text": "Text, der in Bytes umgewandelt werden soll",
+   "placeholders.hex": "48 65 6c 6c 6f, 0x48 oder \\x48",
+   "bytes": {
+    "one": "{count} Byte",
+    "other": "{count} Bytes"
+   },
+   "errors.placed": "Zeile {line}, Spalte {column}: {message}",
+   "errors.textTooLarge": "Der Text ist größer als 1 MB. „Text zu Hex“ verarbeitet bis zu 1 MB.",
+   "errors.hexTooLarge": "Die Eingabe ist größer als 5 MB. „Hex zu Text“ verarbeitet bis zu 5 MB.",
+   "errors.notHexDigit": "{char} ist keine Hexadezimalziffer",
+   "errors.hexOdd": "ungerade Anzahl von Hexadezimalziffern in „{chunk}“",
+   "errors.escapeEmpty": "\\x ohne Hexadezimalziffern",
+   "errors.prefixEmpty": "0x ohne Hexadezimalziffern",
+   "errors.dump": "sieht aus wie ein Hex-Dump: Offsets und die Textspalte werden nicht akzeptiert. Fügen Sie nur die Hex-Bytes ein (xxd -p gibt sie aus)",
+   "errors.notInLatin1": "{char} gibt es in ISO-8859-1 nicht",
+   "notes.surrogates": "Unpaarige Surrogate wurden durch U+FFFD (ef bf bd) ersetzt.",
+   "notes.bom": "Beginnt mit einer Byte-Order-Mark (U+FEFF).",
+   "notes.invalidUtf8": "Ungültiges UTF-8 ab Byte {at}: Ungültige Bytes werden als U+FFFD angezeigt. ISO-8859-1 zeigt jedes Byte als ein Zeichen.",
+   "notes.invalidUtf16": "Ungültiges UTF-16 ab Byte {at} (ein unpaariges Surrogat oder ein ungerades letztes Byte): als U+FFFD angezeigt.",
+   "notes.controls": {
+    "one": "Enthält {count} Steuerzeichen, als Symbol dargestellt. „Kopieren“ kopiert die echten Zeichen.",
+    "other": "Enthält {count} Steuerzeichen, als Symbole dargestellt. „Kopieren“ kopiert die echten Zeichen."
+   },
+   "notes.controlsC1": {
+    "one": "Enthält {count} Steuerzeichen (C1, U+0080–U+009F): Es hat kein Symbol und bleibt unsichtbar. „Kopieren“ kopiert die echten Zeichen.",
+    "other": "Enthält {count} Steuerzeichen (C1, U+0080–U+009F): Sie haben keine Symbole und bleiben unsichtbar. „Kopieren“ kopiert die echten Zeichen."
+   },
+   "notes.controlsMixed": {
+    "one": "Enthält {count} Steuerzeichen, als Symbol dargestellt; C1 (U+0080–U+009F) hat keine Symbole und bleibt unsichtbar. „Kopieren“ kopiert die echten Zeichen.",
+    "other": "Enthält {count} Steuerzeichen, als Symbole dargestellt; C1 (U+0080–U+009F) hat keine Symbole und bleibt unsichtbar. „Kopieren“ kopiert die echten Zeichen."
+   },
+   "restore.locked": "Dieser Eintrag ist verschlüsselt: Entsperren Sie den Verlauf, um ihn zu öffnen.",
+   "restore.newerSchema": "Dieser Eintrag stammt von einer neueren Version des Tools.",
+   "restore.failed": "Dieser Eintrag konnte nicht geöffnet werden.",
+   "restore.opened": "Aus dem Verlauf geöffnet: {label}.",
+   "restore.openedUnnamed": "Aus dem Verlauf geöffnet: ein Eintrag.",
+   "entry.uppercase": "Großbuchstaben",
+   "entry.perLine": "{count} pro Zeile",
+   "entry.errorAt": "Fehler in Zeile {line}, Spalte {column}",
+   "entry.notValid": "ungültiges {encoding} ab Byte {at}",
+   "entry.characters": {
+    "one": "{count} Zeichen",
+    "other": "{count} Zeichen"
+   },
+   "entry.copied": "kopiert",
+   "entry.swapped": "getauscht"
+  },
+  "en": {
+   "definition.title": "Hex and Text",
+   "definition.summary": "Turn text into hex bytes and back: UTF-8, UTF-16 or ISO-8859-1.",
+   "history.kinds.to-hex": "Text → hex",
+   "history.kinds.to-text": "Hex → text",
+   "history.records": "The text or hex you typed or pasted, the direction, encoding and format, and the result.",
+   "history.never": "An input over the limits (1 MB of text, 5 MB of hex: the tool refuses it). Hex and text are kept in clear — a master password does not encrypt them.",
+   "options.direction": "Direction",
+   "options.toHex": "Text to hex",
+   "options.toText": "Hex to text",
+   "options.encoding": "Encoding",
+   "options.format": "Format",
+   "options.uppercase": "Uppercase",
+   "options.perLine": "Bytes per line",
+   "options.noWrapping": "No wrapping",
+   "options.swap": "Swap",
+   "formats.plain": "Plain",
+   "formats.spaced": "Spaced",
+   "formats.colons": "Colons",
+   "formats.commas": "Commas",
+   "formats.c": "C array",
+   "formats.escaped": "Escaped",
+   "formats.dump": "Dump",
+   "formats.dumpWhat": "offsets and text",
+   "panes.text": "Text",
+   "placeholders.text": "Text to turn into bytes",
+   "placeholders.hex": "48 65 6c 6c 6f, 0x48 or \\x48",
+   "bytes": {
+    "one": "{count} byte",
+    "other": "{count} bytes"
+   },
+   "errors.placed": "Line {line}, column {column}: {message}",
+   "errors.textTooLarge": "Text is larger than 1 MB. Text to hex works with up to 1 MB.",
+   "errors.hexTooLarge": "Input is larger than 5 MB. Hex to text works with up to 5 MB.",
+   "errors.notHexDigit": "{char} is not a hex digit",
+   "errors.hexOdd": "odd number of hex digits in \"{chunk}\"",
+   "errors.escapeEmpty": "\\x without hex digits",
+   "errors.prefixEmpty": "0x without hex digits",
+   "errors.dump": "looks like a hex dump: offsets and the text column are not accepted. Paste only the hex bytes (xxd -p prints them)",
+   "errors.notInLatin1": "{char} is not in ISO-8859-1",
+   "notes.surrogates": "Unpaired surrogates were replaced with U+FFFD (ef bf bd).",
+   "notes.bom": "Starts with a byte order mark (U+FEFF).",
+   "notes.invalidUtf8": "Not valid UTF-8 from byte {at}: invalid bytes are shown as U+FFFD. ISO-8859-1 shows every byte as one character.",
+   "notes.invalidUtf16": "Not valid UTF-16 from byte {at} (an unpaired surrogate or an odd last byte): shown as U+FFFD.",
+   "notes.controls": {
+    "one": "Contains {count} control character, shown as a symbol. Copy copies the real characters.",
+    "other": "Contains {count} control characters, shown as symbols. Copy copies the real characters."
+   },
+   "notes.controlsC1": {
+    "one": "Contains {count} control character (C1, U+0080–U+009F): they have no symbols and stay invisible. Copy copies the real characters.",
+    "other": "Contains {count} control characters (C1, U+0080–U+009F): they have no symbols and stay invisible. Copy copies the real characters."
+   },
+   "notes.controlsMixed": {
+    "one": "Contains {count} control character, shown as symbols; C1 (U+0080–U+009F) has no symbols and stays invisible. Copy copies the real characters.",
+    "other": "Contains {count} control characters, shown as symbols; C1 (U+0080–U+009F) has no symbols and stays invisible. Copy copies the real characters."
+   },
+   "restore.locked": "This entry is encrypted: unlock the history to open it.",
+   "restore.newerSchema": "This entry was kept by a newer version of the tool.",
+   "restore.failed": "This entry could not be opened.",
+   "restore.opened": "Opened from History: {label}.",
+   "restore.openedUnnamed": "Opened from History: an entry.",
+   "entry.uppercase": "uppercase",
+   "entry.perLine": "{count} per line",
+   "entry.errorAt": "error at line {line}, column {column}",
+   "entry.notValid": "not valid {encoding} from byte {at}",
+   "entry.characters": {
+    "one": "{count} character",
+    "other": "{count} characters"
+   },
+   "entry.copied": "copied",
+   "entry.swapped": "swapped"
+  },
+  "es": {
+   "definition.title": "Hex y texto",
+   "definition.summary": "Convierte texto en bytes hex y viceversa: UTF-8, UTF-16 o ISO-8859-1.",
+   "history.kinds.to-hex": "Texto → hex",
+   "history.kinds.to-text": "Hex → texto",
+   "history.records": "El texto o el hex que escribiste o pegaste, la dirección, la codificación y el formato, y el resultado.",
+   "history.never": "Una entrada por encima de los límites (1 MB de texto, 5 MB de hex: la herramienta la rechaza). El hex y el texto se guardan sin cifrar — una contraseña maestra no los cifra.",
+   "options.direction": "Dirección",
+   "options.toHex": "Texto a hex",
+   "options.toText": "Hex a texto",
+   "options.encoding": "Codificación",
+   "options.format": "Formato",
+   "options.uppercase": "Mayúsculas",
+   "options.perLine": "Bytes por línea",
+   "options.noWrapping": "Sin saltos",
+   "options.swap": "Intercambiar",
+   "formats.plain": "Seguido",
+   "formats.spaced": "Con espacios",
+   "formats.colons": "Con dos puntos",
+   "formats.commas": "Con comas",
+   "formats.c": "Array de C",
+   "formats.escaped": "Con escape",
+   "formats.dump": "Volcado",
+   "formats.dumpWhat": "desplazamientos y texto",
+   "panes.text": "Texto",
+   "placeholders.text": "Texto que convertir en bytes",
+   "placeholders.hex": "48 65 6c 6c 6f, 0x48 o \\x48",
+   "bytes": {
+    "one": "{count} byte",
+    "many": "{count} bytes",
+    "other": "{count} bytes"
+   },
+   "errors.placed": "Línea {line}, columna {column}: {message}",
+   "errors.textTooLarge": "El texto supera 1 MB. «Texto a hex» admite hasta 1 MB.",
+   "errors.hexTooLarge": "La entrada supera 5 MB. «Hex a texto» admite hasta 5 MB.",
+   "errors.notHexDigit": "{char} no es un dígito hexadecimal",
+   "errors.hexOdd": "número impar de dígitos hexadecimales en «{chunk}»",
+   "errors.escapeEmpty": "\\x sin dígitos hexadecimales",
+   "errors.prefixEmpty": "0x sin dígitos hexadecimales",
+   "errors.dump": "parece un volcado hex: no se aceptan los desplazamientos ni la columna de texto. Pega solo los bytes hex (xxd -p los imprime)",
+   "errors.notInLatin1": "{char} no está en ISO-8859-1",
+   "notes.surrogates": "Los sustitutos sin pareja se reemplazaron por U+FFFD (ef bf bd).",
+   "notes.bom": "Empieza con una marca de orden de bytes (U+FEFF).",
+   "notes.invalidUtf8": "UTF-8 no válido desde el byte {at}: los bytes no válidos se muestran como U+FFFD. ISO-8859-1 muestra cada byte como un carácter.",
+   "notes.invalidUtf16": "UTF-16 no válido desde el byte {at} (un sustituto sin pareja o un último byte impar): se muestra como U+FFFD.",
+   "notes.controls": {
+    "one": "Contiene {count} carácter de control, mostrado como símbolo. «Copiar» copia los caracteres reales.",
+    "many": "Contiene {count} caracteres de control, mostrados como símbolos. «Copiar» copia los caracteres reales.",
+    "other": "Contiene {count} caracteres de control, mostrados como símbolos. «Copiar» copia los caracteres reales."
+   },
+   "notes.controlsC1": {
+    "one": "Contiene {count} carácter de control (C1, U+0080–U+009F): no tiene símbolo y sigue invisible. «Copiar» copia los caracteres reales.",
+    "many": "Contiene {count} caracteres de control (C1, U+0080–U+009F): no tienen símbolos y siguen invisibles. «Copiar» copia los caracteres reales.",
+    "other": "Contiene {count} caracteres de control (C1, U+0080–U+009F): no tienen símbolos y siguen invisibles. «Copiar» copia los caracteres reales."
+   },
+   "notes.controlsMixed": {
+    "one": "Contiene {count} carácter de control, mostrado como símbolo; C1 (U+0080–U+009F) no tiene símbolos y sigue invisible. «Copiar» copia los caracteres reales.",
+    "many": "Contiene {count} caracteres de control, mostrados como símbolos; C1 (U+0080–U+009F) no tiene símbolos y sigue invisible. «Copiar» copia los caracteres reales.",
+    "other": "Contiene {count} caracteres de control, mostrados como símbolos; C1 (U+0080–U+009F) no tiene símbolos y sigue invisible. «Copiar» copia los caracteres reales."
+   },
+   "restore.locked": "Esta entrada está cifrada: desbloquea el historial para abrirla.",
+   "restore.newerSchema": "Esta entrada la guardó una versión más reciente de la herramienta.",
+   "restore.failed": "No se pudo abrir esta entrada.",
+   "restore.opened": "Abierto desde el historial: {label}.",
+   "restore.openedUnnamed": "Abierto desde el historial: una entrada.",
+   "entry.uppercase": "mayúsculas",
+   "entry.perLine": "{count} por línea",
+   "entry.errorAt": "error en la línea {line}, columna {column}",
+   "entry.notValid": "{encoding} no válido desde el byte {at}",
+   "entry.characters": {
+    "one": "{count} carácter",
+    "many": "{count} caracteres",
+    "other": "{count} caracteres"
+   },
+   "entry.copied": "copiado",
+   "entry.swapped": "intercambiado"
+  },
+  "fr": {
+   "definition.title": "Hex et texte",
+   "definition.summary": "Transforme du texte en octets hexadécimaux et inversement : UTF-8, UTF-16 ou ISO-8859-1.",
+   "history.kinds.to-hex": "Texte → hex",
+   "history.kinds.to-text": "Hex → texte",
+   "history.records": "Le texte ou l’hexadécimal que vous avez saisi ou collé, le sens, l’encodage et le format, et le résultat.",
+   "history.never": "Une entrée au-delà des limites (1 Mo de texte, 5 Mo d’hexadécimal : l’outil la refuse). L’hexadécimal et le texte sont conservés en clair — un mot de passe principal ne les chiffre pas.",
+   "options.direction": "Sens",
+   "options.toHex": "Texte en hex",
+   "options.toText": "Hex en texte",
+   "options.encoding": "Encodage",
+   "options.format": "Format",
+   "options.uppercase": "Majuscules",
+   "options.perLine": "Octets par ligne",
+   "options.noWrapping": "Sans retour à la ligne",
+   "options.swap": "Inverser",
+   "formats.plain": "Continu",
+   "formats.spaced": "Avec espaces",
+   "formats.colons": "Avec deux-points",
+   "formats.commas": "Avec virgules",
+   "formats.c": "Tableau C",
+   "formats.escaped": "Échappé",
+   "formats.dump": "Dump",
+   "formats.dumpWhat": "décalages et texte",
+   "panes.text": "Texte",
+   "placeholders.text": "Texte à transformer en octets",
+   "placeholders.hex": "48 65 6c 6c 6f, 0x48 ou \\x48",
+   "bytes": {
+    "one": "{count} octet",
+    "many": "{count} octets",
+    "other": "{count} octets"
+   },
+   "errors.placed": "Ligne {line}, colonne {column} : {message}",
+   "errors.textTooLarge": "Le texte dépasse 1 Mo. « Texte en hex » accepte jusqu’à 1 Mo.",
+   "errors.hexTooLarge": "L’entrée dépasse 5 Mo. « Hex en texte » accepte jusqu’à 5 Mo.",
+   "errors.notHexDigit": "{char} n’est pas un chiffre hexadécimal",
+   "errors.hexOdd": "nombre impair de chiffres hexadécimaux dans « {chunk} »",
+   "errors.escapeEmpty": "\\x sans chiffres hexadécimaux",
+   "errors.prefixEmpty": "0x sans chiffres hexadécimaux",
+   "errors.dump": "ressemble à un dump hexadécimal : les décalages et la colonne de texte ne sont pas acceptés. Collez seulement les octets hexadécimaux (xxd -p les affiche)",
+   "errors.notInLatin1": "{char} n’est pas dans ISO-8859-1",
+   "notes.surrogates": "Les substituts isolés ont été remplacés par U+FFFD (ef bf bd).",
+   "notes.bom": "Commence par une marque d’ordre des octets (U+FEFF).",
+   "notes.invalidUtf8": "UTF-8 non valide à partir de l’octet {at} : les octets non valides sont affichés comme U+FFFD. ISO-8859-1 affiche chaque octet comme un caractère.",
+   "notes.invalidUtf16": "UTF-16 non valide à partir de l’octet {at} (un substitut isolé ou un dernier octet impair) : affiché comme U+FFFD.",
+   "notes.controls": {
+    "one": "Contient {count} caractère de contrôle, affiché sous forme de symbole. « Copier » copie les vrais caractères.",
+    "many": "Contient {count} caractères de contrôle, affichés sous forme de symboles. « Copier » copie les vrais caractères.",
+    "other": "Contient {count} caractères de contrôle, affichés sous forme de symboles. « Copier » copie les vrais caractères."
+   },
+   "notes.controlsC1": {
+    "one": "Contient {count} caractère de contrôle (C1, U+0080–U+009F) : il n’a pas de symbole et reste invisible. « Copier » copie les vrais caractères.",
+    "many": "Contient {count} caractères de contrôle (C1, U+0080–U+009F) : ils n’ont pas de symboles et restent invisibles. « Copier » copie les vrais caractères.",
+    "other": "Contient {count} caractères de contrôle (C1, U+0080–U+009F) : ils n’ont pas de symboles et restent invisibles. « Copier » copie les vrais caractères."
+   },
+   "notes.controlsMixed": {
+    "one": "Contient {count} caractère de contrôle, affiché sous forme de symbole ; C1 (U+0080–U+009F) n’a pas de symboles et reste invisible. « Copier » copie les vrais caractères.",
+    "many": "Contient {count} caractères de contrôle, affichés sous forme de symboles ; C1 (U+0080–U+009F) n’a pas de symboles et reste invisible. « Copier » copie les vrais caractères.",
+    "other": "Contient {count} caractères de contrôle, affichés sous forme de symboles ; C1 (U+0080–U+009F) n’a pas de symboles et reste invisible. « Copier » copie les vrais caractères."
+   },
+   "restore.locked": "Cette entrée est chiffrée : déverrouillez l’historique pour l’ouvrir.",
+   "restore.newerSchema": "Cette entrée a été conservée par une version plus récente de l’outil.",
+   "restore.failed": "Impossible d’ouvrir cette entrée.",
+   "restore.opened": "Ouvert depuis l’historique : {label}.",
+   "restore.openedUnnamed": "Ouvert depuis l’historique : une entrée.",
+   "entry.uppercase": "majuscules",
+   "entry.perLine": "{count} par ligne",
+   "entry.errorAt": "erreur à la ligne {line}, colonne {column}",
+   "entry.notValid": "{encoding} non valide à partir de l’octet {at}",
+   "entry.characters": {
+    "one": "{count} caractère",
+    "many": "{count} caractères",
+    "other": "{count} caractères"
+   },
+   "entry.copied": "copié",
+   "entry.swapped": "inversé"
+  },
+  "pt_BR": {
+   "definition.title": "Hex e texto",
+   "definition.summary": "Transforma texto em bytes hex e vice-versa: UTF-8, UTF-16 ou ISO-8859-1.",
+   "history.kinds.to-hex": "Texto → hex",
+   "history.kinds.to-text": "Hex → texto",
+   "history.records": "O texto ou o hex que você digitou ou colou, a direção, a codificação e o formato, e o resultado.",
+   "history.never": "Uma entrada acima dos limites (1 MB de texto, 5 MB de hex: a ferramenta a recusa). Hex e texto são guardados sem criptografia — uma senha mestra não os criptografa.",
+   "options.direction": "Direção",
+   "options.toHex": "Texto para hex",
+   "options.toText": "Hex para texto",
+   "options.encoding": "Codificação",
+   "options.format": "Formato",
+   "options.uppercase": "Maiúsculas",
+   "options.perLine": "Bytes por linha",
+   "options.noWrapping": "Sem quebra",
+   "options.swap": "Trocar",
+   "formats.plain": "Contínuo",
+   "formats.spaced": "Com espaços",
+   "formats.colons": "Com dois-pontos",
+   "formats.commas": "Com vírgulas",
+   "formats.c": "Array em C",
+   "formats.escaped": "Com escape",
+   "formats.dump": "Dump",
+   "formats.dumpWhat": "deslocamentos e texto",
+   "panes.text": "Texto",
+   "placeholders.text": "Texto a transformar em bytes",
+   "placeholders.hex": "48 65 6c 6c 6f, 0x48 ou \\x48",
+   "bytes": {
+    "one": "{count} byte",
+    "many": "{count} bytes",
+    "other": "{count} bytes"
+   },
+   "errors.placed": "Linha {line}, coluna {column}: {message}",
+   "errors.textTooLarge": "O texto tem mais de 1 MB. “Texto para hex” aceita até 1 MB.",
+   "errors.hexTooLarge": "A entrada tem mais de 5 MB. “Hex para texto” aceita até 5 MB.",
+   "errors.notHexDigit": "{char} não é um dígito hexadecimal",
+   "errors.hexOdd": "número ímpar de dígitos hexadecimais em “{chunk}”",
+   "errors.escapeEmpty": "\\x sem dígitos hexadecimais",
+   "errors.prefixEmpty": "0x sem dígitos hexadecimais",
+   "errors.dump": "parece um dump hex: deslocamentos e a coluna de texto não são aceitos. Cole só os bytes hex (o xxd -p os imprime)",
+   "errors.notInLatin1": "{char} não existe em ISO-8859-1",
+   "notes.surrogates": "Substitutos sem par foram trocados por U+FFFD (ef bf bd).",
+   "notes.bom": "Começa com uma marca de ordem de bytes (U+FEFF).",
+   "notes.invalidUtf8": "UTF-8 inválido a partir do byte {at}: os bytes inválidos aparecem como U+FFFD. ISO-8859-1 mostra cada byte como um caractere.",
+   "notes.invalidUtf16": "UTF-16 inválido a partir do byte {at} (um substituto sem par ou um último byte ímpar): mostrado como U+FFFD.",
+   "notes.controls": {
+    "one": "Contém {count} caractere de controle, mostrado como símbolo. “Copiar” copia os caracteres reais.",
+    "many": "Contém {count} caracteres de controle, mostrados como símbolos. “Copiar” copia os caracteres reais.",
+    "other": "Contém {count} caracteres de controle, mostrados como símbolos. “Copiar” copia os caracteres reais."
+   },
+   "notes.controlsC1": {
+    "one": "Contém {count} caractere de controle (C1, U+0080–U+009F): ele não tem símbolo e continua invisível. “Copiar” copia os caracteres reais.",
+    "many": "Contém {count} caracteres de controle (C1, U+0080–U+009F): eles não têm símbolos e continuam invisíveis. “Copiar” copia os caracteres reais.",
+    "other": "Contém {count} caracteres de controle (C1, U+0080–U+009F): eles não têm símbolos e continuam invisíveis. “Copiar” copia os caracteres reais."
+   },
+   "notes.controlsMixed": {
+    "one": "Contém {count} caractere de controle, mostrado como símbolo; o C1 (U+0080–U+009F) não tem símbolos e continua invisível. “Copiar” copia os caracteres reais.",
+    "many": "Contém {count} caracteres de controle, mostrados como símbolos; o C1 (U+0080–U+009F) não tem símbolos e continua invisível. “Copiar” copia os caracteres reais.",
+    "other": "Contém {count} caracteres de controle, mostrados como símbolos; o C1 (U+0080–U+009F) não tem símbolos e continua invisível. “Copiar” copia os caracteres reais."
+   },
+   "restore.locked": "Esta entrada está criptografada: desbloqueie o histórico para abri-la.",
+   "restore.newerSchema": "Esta entrada foi guardada por uma versão mais nova da ferramenta.",
+   "restore.failed": "Não foi possível abrir esta entrada.",
+   "restore.opened": "Aberto do histórico: {label}.",
+   "restore.openedUnnamed": "Aberto do histórico: uma entrada.",
+   "entry.uppercase": "maiúsculas",
+   "entry.perLine": "{count} por linha",
+   "entry.errorAt": "erro na linha {line}, coluna {column}",
+   "entry.notValid": "{encoding} inválido a partir do byte {at}",
+   "entry.characters": {
+    "one": "{count} caractere",
+    "many": "{count} caracteres",
+    "other": "{count} caracteres"
+   },
+   "entry.copied": "copiado",
+   "entry.swapped": "trocado"
+  },
+  "ru": {
+   "definition.title": "Hex и текст",
+   "definition.summary": "Превращает текст в байты hex и обратно: UTF-8, UTF-16 или ISO-8859-1.",
+   "history.kinds.to-hex": "Текст → hex",
+   "history.kinds.to-text": "Hex → текст",
+   "history.records": "Текст или hex, который вы ввели или вставили, направление, кодировка и формат и результат.",
+   "history.never": "Ввод сверх пределов (1 МБ текста, 5 МБ hex: инструмент его отклоняет). Hex и текст хранятся в открытом виде — мастер-пароль их не шифрует.",
+   "options.direction": "Направление",
+   "options.toHex": "Текст в hex",
+   "options.toText": "Hex в текст",
+   "options.encoding": "Кодировка",
+   "options.format": "Формат",
+   "options.uppercase": "Заглавные",
+   "options.perLine": "Байтов в строке",
+   "options.noWrapping": "Без переносов",
+   "options.swap": "Поменять",
+   "formats.plain": "Слитно",
+   "formats.spaced": "Через пробел",
+   "formats.colons": "Через двоеточие",
+   "formats.commas": "Через запятую",
+   "formats.c": "Массив C",
+   "formats.escaped": "С экранированием",
+   "formats.dump": "Дамп",
+   "formats.dumpWhat": "смещения и текст",
+   "panes.text": "Текст",
+   "placeholders.text": "Текст, который нужно превратить в байты",
+   "placeholders.hex": "48 65 6c 6c 6f, 0x48 или \\x48",
+   "bytes": {
+    "one": "{count} байт",
+    "few": "{count} байта",
+    "many": "{count} байт",
+    "other": "{count} байта"
+   },
+   "errors.placed": "Строка {line}, столбец {column}: {message}",
+   "errors.textTooLarge": "Текст больше 1 МБ. «Текст в hex» работает с текстом до 1 МБ.",
+   "errors.hexTooLarge": "Ввод больше 5 МБ. «Hex в текст» работает с вводом до 5 МБ.",
+   "errors.notHexDigit": "{char} — не шестнадцатеричная цифра",
+   "errors.hexOdd": "нечётное число шестнадцатеричных цифр в «{chunk}»",
+   "errors.escapeEmpty": "после \\x нет шестнадцатеричных цифр",
+   "errors.prefixEmpty": "после 0x нет шестнадцатеричных цифр",
+   "errors.dump": "похоже на дамп hex: смещения и столбец с текстом не принимаются. Вставьте только байты hex (их печатает xxd -p)",
+   "errors.notInLatin1": "{char} нет в ISO-8859-1",
+   "notes.surrogates": "Непарные суррогаты заменены на U+FFFD (ef bf bd).",
+   "notes.bom": "Начинается с маркера порядка байтов (U+FEFF).",
+   "notes.invalidUtf8": "Неверный UTF-8, начиная с байта {at}: неверные байты показаны как U+FFFD. ISO-8859-1 показывает каждый байт одним символом.",
+   "notes.invalidUtf16": "Неверный UTF-16, начиная с байта {at} (непарный суррогат или нечётный последний байт): показано как U+FFFD.",
+   "notes.controls": {
+    "one": "Содержит {count} управляющий символ, он показан значком. «Копировать» копирует настоящие символы.",
+    "few": "Содержит {count} управляющих символа, они показаны значками. «Копировать» копирует настоящие символы.",
+    "many": "Содержит {count} управляющих символов, они показаны значками. «Копировать» копирует настоящие символы.",
+    "other": "Содержит {count} управляющего символа, они показаны значками. «Копировать» копирует настоящие символы."
+   },
+   "notes.controlsC1": {
+    "one": "Содержит {count} управляющий символ (C1, U+0080–U+009F): у него нет значка, и он остаётся невидимым. «Копировать» копирует настоящие символы.",
+    "few": "Содержит {count} управляющих символа (C1, U+0080–U+009F): у них нет значков, и они остаются невидимыми. «Копировать» копирует настоящие символы.",
+    "many": "Содержит {count} управляющих символов (C1, U+0080–U+009F): у них нет значков, и они остаются невидимыми. «Копировать» копирует настоящие символы.",
+    "other": "Содержит {count} управляющего символа (C1, U+0080–U+009F): у них нет значков, и они остаются невидимыми. «Копировать» копирует настоящие символы."
+   },
+   "notes.controlsMixed": {
+    "one": "Содержит {count} управляющий символ, он показан значком; у C1 (U+0080–U+009F) значков нет, они остаются невидимыми. «Копировать» копирует настоящие символы.",
+    "few": "Содержит {count} управляющих символа, они показаны значками; у C1 (U+0080–U+009F) значков нет, они остаются невидимыми. «Копировать» копирует настоящие символы.",
+    "many": "Содержит {count} управляющих символов, они показаны значками; у C1 (U+0080–U+009F) значков нет, они остаются невидимыми. «Копировать» копирует настоящие символы.",
+    "other": "Содержит {count} управляющего символа, они показаны значками; у C1 (U+0080–U+009F) значков нет, они остаются невидимыми. «Копировать» копирует настоящие символы."
+   },
+   "restore.locked": "Эта запись зашифрована: чтобы открыть её, разблокируйте историю.",
+   "restore.newerSchema": "Эту запись сохранила более новая версия инструмента.",
+   "restore.failed": "Не удалось открыть эту запись.",
+   "restore.opened": "Открыто из истории: {label}.",
+   "restore.openedUnnamed": "Открыто из истории: запись.",
+   "entry.uppercase": "заглавные",
+   "entry.perLine": "по {count} в строке",
+   "entry.errorAt": "ошибка в строке {line}, столбце {column}",
+   "entry.notValid": "неверный {encoding}, начиная с байта {at}",
+   "entry.characters": {
+    "one": "{count} символ",
+    "few": "{count} символа",
+    "many": "{count} символов",
+    "other": "{count} символа"
+   },
+   "entry.copied": "скопировано",
+   "entry.swapped": "поменяно"
+  }
+ },
+ "kit": {
+  "de": {
+   "copy.copy": "Kopieren",
+   "copy.copied": "Kopiert",
+   "copy.notCopied": "Nicht kopiert",
+   "copy.copyName": "{name} kopieren",
+   "toolPage.resetSettings": "Einstellungen zurücksetzen",
+   "toolPage.settingsReset": "Einstellungen auf die Standardwerte zurückgesetzt.",
+   "shown.characters": {
+    "one": "Angezeigt werden die ersten {shown} von {count} Zeichen.",
+    "other": "Angezeigt werden die ersten {shown} von {count} Zeichen."
+   },
+   "shown.lines": {
+    "one": "Angezeigt werden die ersten {shown} von {count} Zeile.",
+    "other": "Angezeigt werden die ersten {shown} von {count} Zeilen."
+   },
+   "shown.copyTakesAll": "„Kopieren“ kopiert alles.",
+   "shown.copyAndSaveTakeAll": "„Kopieren“ und „Speichern“ nehmen alles."
+  },
+  "en": {
+   "copy.copy": "Copy",
+   "copy.copied": "Copied",
+   "copy.notCopied": "Not copied",
+   "copy.copyName": "Copy {name}",
+   "toolPage.resetSettings": "Reset settings",
+   "toolPage.settingsReset": "Settings reset to defaults.",
+   "shown.characters": {
+    "one": "Showing the first {shown} of {count} character.",
+    "other": "Showing the first {shown} of {count} characters."
+   },
+   "shown.lines": {
+    "one": "Showing the first {shown} of {count} line.",
+    "other": "Showing the first {shown} of {count} lines."
+   },
+   "shown.copyTakesAll": "Copy copies all.",
+   "shown.copyAndSaveTakeAll": "Copy and Save take all."
+  },
+  "es": {
+   "copy.copy": "Copiar",
+   "copy.copied": "Copiado",
+   "copy.notCopied": "No copiado",
+   "copy.copyName": "Copiar {name}",
+   "toolPage.resetSettings": "Restablecer la configuración",
+   "toolPage.settingsReset": "Configuración restablecida a los valores predeterminados.",
+   "shown.characters": {
+    "one": "Se muestran los primeros {shown} de {count} carácter.",
+    "many": "Se muestran los primeros {shown} de {count} de caracteres.",
+    "other": "Se muestran los primeros {shown} de {count} caracteres."
+   },
+   "shown.lines": {
+    "one": "Se muestran las primeras {shown} de {count} línea.",
+    "many": "Se muestran las primeras {shown} de {count} de líneas.",
+    "other": "Se muestran las primeras {shown} de {count} líneas."
+   },
+   "shown.copyTakesAll": "Copiar copia todo.",
+   "shown.copyAndSaveTakeAll": "Copiar y Guardar toman todo."
+  },
+  "fr": {
+   "copy.copy": "Copier",
+   "copy.copied": "Copié",
+   "copy.notCopied": "Non copié",
+   "copy.copyName": "Copier {name}",
+   "toolPage.resetSettings": "Réinitialiser les paramètres",
+   "toolPage.settingsReset": "Paramètres réinitialisés aux valeurs par défaut.",
+   "shown.characters": {
+    "one": "Affichage des {shown} premiers sur {count} caractère.",
+    "many": "Affichage des {shown} premiers sur {count} de caractères.",
+    "other": "Affichage des {shown} premiers sur {count} caractères."
+   },
+   "shown.lines": {
+    "one": "Affichage des {shown} premières sur {count} ligne.",
+    "many": "Affichage des {shown} premières sur {count} de lignes.",
+    "other": "Affichage des {shown} premières sur {count} lignes."
+   },
+   "shown.copyTakesAll": "Copier copie tout.",
+   "shown.copyAndSaveTakeAll": "Copier et Enregistrer prennent tout."
+  },
+  "pt_BR": {
+   "copy.copy": "Copiar",
+   "copy.copied": "Copiado",
+   "copy.notCopied": "Não copiado",
+   "copy.copyName": "Copiar {name}",
+   "toolPage.resetSettings": "Redefinir configurações",
+   "toolPage.settingsReset": "Configurações redefinidas para o padrão.",
+   "shown.characters": {
+    "one": "Mostrando os primeiros {shown} de {count} caractere.",
+    "many": "Mostrando os primeiros {shown} de {count} de caracteres.",
+    "other": "Mostrando os primeiros {shown} de {count} caracteres."
+   },
+   "shown.lines": {
+    "one": "Mostrando as primeiras {shown} de {count} linha.",
+    "many": "Mostrando as primeiras {shown} de {count} de linhas.",
+    "other": "Mostrando as primeiras {shown} de {count} linhas."
+   },
+   "shown.copyTakesAll": "Copiar copia tudo.",
+   "shown.copyAndSaveTakeAll": "Copiar e Salvar levam tudo."
+  },
+  "ru": {
+   "copy.copy": "Копировать",
+   "copy.copied": "Скопировано",
+   "copy.notCopied": "Не скопировано",
+   "copy.copyName": "Копировать: {name}",
+   "toolPage.resetSettings": "Сбросить настройки",
+   "toolPage.settingsReset": "Настройки сброшены к значениям по умолчанию.",
+   "shown.characters": {
+    "one": "Показаны первые {shown} из {count} символа.",
+    "few": "Показаны первые {shown} из {count} символов.",
+    "many": "Показаны первые {shown} из {count} символов.",
+    "other": "Показаны первые {shown} из {count} символа."
+   },
+   "shown.lines": {
+    "one": "Показаны первые {shown} из {count} строки.",
+    "few": "Показаны первые {shown} из {count} строк.",
+    "many": "Показаны первые {shown} из {count} строк.",
+    "other": "Показаны первые {shown} из {count} строки."
+   },
+   "shown.copyTakesAll": "«Копировать» копирует всё.",
+   "shown.copyAndSaveTakeAll": "«Копировать» и «Сохранить» берут всё."
+  }
+ },
+ "docs": {
+  "tour": {
+   "version": 1,
+   "tool": "hex-ascii",
+   "env": {
+    "clock": "2026-01-15T10:00:00Z"
+   },
+   "tours": [
+    {
+     "id": "main",
+     "film": true,
+     "steps": [
+      {
+       "id": "open",
+       "do": "hold",
+       "silent": true,
+       "hold": 1000
+      },
+      {
+       "id": "text",
+       "do": "paste",
+       "at": "ui:panes.text",
+       "text": "Hello, world",
+       "expect": [
+        {
+         "at": "doc:output",
+         "value": "48656c6c6f2c20776f726c64"
+        },
+        {
+         "at": "doc:bytes",
+         "says": "ui:bytes",
+         "with": {
+          "count": 12
+         }
+        }
+       ],
+       "shot": "plain",
+       "hold": 5000
+      },
+      {
+       "id": "format",
+       "do": "choose",
+       "at": "ui:options.format",
+       "option": {
+        "name": [
+         "ui:formats.spaced",
+         " — 48 65 6c"
+        ],
+        "role": "option"
+       },
+       "expect": [
+        {
+         "at": "doc:output",
+         "value": "48 65 6c 6c 6f 2c 20 77 6f 72 6c 64"
+        }
+       ],
+       "shot": "spaced",
+       "hold": 5400
+      },
+      {
+       "id": "swap",
+       "do": "click",
+       "at": "ui:options.swap",
+       "expect": [
+        {
+         "at": "ui:options.toText",
+         "state": "checked"
+        },
+        {
+         "at": "doc:input",
+         "value": "48 65 6c 6c 6f 2c 20 77 6f 72 6c 64"
+        },
+        {
+         "at": "ui:panes.text",
+         "value": "Hello, world"
+        }
+       ],
+       "shot": "swapped",
+       "hold": 5000
+      },
+      {
+       "id": "copy",
+       "do": "click",
+       "at": "kit:copy.copy",
+       "expect": [
+        {
+         "copied": "Hello, world"
+        }
+       ],
+       "hold": 3000
+      }
+     ]
+    },
+    {
+     "id": "encoding",
+     "steps": [
+      {
+       "id": "direction",
+       "do": "click",
+       "at": "ui:options.toText",
+       "expect": [
+        {
+         "at": "ui:options.toText",
+         "state": "checked"
+        }
+       ],
+       "hold": 3400
+      },
+      {
+       "id": "bytes",
+       "do": "paste",
+       "at": "doc:input",
+       "text": "63 61 66 e9",
+       "expect": [
+        {
+         "at": "ui:panes.text",
+         "value": "caf�"
+        },
+        {
+         "at": "doc:pane.result",
+         "says": "ui:notes.invalidUtf8",
+         "with": {
+          "at": 4
+         }
+        },
+        {
+         "at": "doc:bytes",
+         "says": "ui:bytes",
+         "with": {
+          "count": 4
+         }
+        }
+       ],
+       "shot": "not-utf8",
+       "hold": 5600
+      },
+      {
+       "id": "latin1",
+       "do": "press",
+       "at": "ui:options.encoding",
+       "keys": "i",
+       "expect": [
+        {
+         "at": "ui:panes.text",
+         "value": "café"
+        }
+       ],
+       "shot": "latin1",
+       "hold": 4800
+      }
+     ]
+    }
+   ]
+  },
+  "pages": {
+   "en": {
+    "front": {
+     "slug": "hex-ascii",
+     "params": {
+      "demo": {
+       "tour": "main",
+       "poster": "spaced"
+      },
+      "settings": {
+       "mode": {
+        "label": "ui:options.direction",
+        "values": {
+         "to-hex": "ui:options.toHex",
+         "to-text": "ui:options.toText"
+        }
+       },
+       "encoding": {
+        "label": "ui:options.encoding",
+        "values": {
+         "utf-8": "UTF-8",
+         "utf-16le": "UTF-16 LE",
+         "utf-16be": "UTF-16 BE",
+         "iso-8859-1": "ISO-8859-1"
+        },
+        "shot": "latin1"
+       },
+       "format": {
+        "label": "ui:options.format",
+        "values": {
+         "plain": "ui:formats.plain",
+         "spaced": "ui:formats.spaced",
+         "colons": "ui:formats.colons",
+         "commas": "ui:formats.commas",
+         "c": "ui:formats.c",
+         "escaped": "ui:formats.escaped",
+         "dump": "ui:formats.dump"
+        },
+        "shot": "spaced"
+       },
+       "uppercase": {
+        "label": "ui:options.uppercase"
+       },
+       "bytesPerLine": {
+        "label": "ui:options.perLine",
+        "values": {
+         "0": "ui:options.noWrapping",
+         "8": "8",
+         "16": "16",
+         "32": "32"
+        }
+       }
+      },
+      "limits": [
+       "MAX_TEXT_INPUT",
+       "MAX_HEX_INPUT",
+       "LIVE_INPUT"
+      ],
+      "related": [
+       "number-base",
+       "base64",
+       "string-inspector",
+       "hash",
+       "backslash-escape"
+      ],
+      "keyphrases": [
+       "hex to text",
+       "text to hex"
+      ]
+     },
+     "title": "Hex to text and text to hex converter",
+     "description": "Turn text into hex bytes and hex back into text, in UTF-8, UTF-16 or ISO-8859-1. Spaced, C array or dump formats, a byte count, and nothing is sent.",
+     "draft": true,
+     "keywords": [
+      "hex to text",
+      "text to hex",
+      "hex to ascii",
+      "ascii to hex",
+      "hex decoder",
+      "utf-8 to hex",
+      "hexdump"
+     ]
+    },
+    "body": "\n# Hex to text and text to hex converter\n\n{{facts.summary}}\n\n{{media.demo}}\n\nThe Hex and Text tool shows the bytes of a text in hex and reads hex back as text. It counts the bytes, says where the\nbytes are not valid in the chosen encoding, and shows control characters as symbols.\n\nIt works in the browser tab, offline: nothing you paste is sent anywhere.\n\n## How it works {#how}\n\nIn {{ui:options.toHex}} mode the text is turned into bytes in the chosen {{ui:options.encoding}} and written in hex in\nthe chosen {{ui:options.format}}. The text is taken as it is, without trimming; a line break is the byte `0a`.\n\nIn {{ui:options.toText}} mode the tool reads hex in many shapes: `48656c6c6f`, `48 65 6c`, `0x48, 0x65`, `\\x48\\x65`, a\nC array with its braces. Spaces, commas and line breaks separate bytes. An error names the line and the column. Bytes\nthat are not valid in the encoding are shown as U+FFFD, and a note names the first one.\n\n{{ui:options.swap}} puts the result into the input and turns the direction around. The result follows every edit up to\n{{facts.limits.LIVE_INPUT}} characters; a larger input is converted after a short pause.\n\n## Step by step {#steps}\n\n### Text to hex and back {#tour.main}\n\n1. Type text: its bytes appear in hex, with their count. {#step.main.text}\n2. {{ui:options.format}} writes the bytes spaced, with colons, as a C array or as a dump. {#step.main.format}\n3. {{ui:options.swap}} reads the hex back as text. {#step.main.swap}\n4. Copy the result. {#step.main.copy}\n\n### Bytes from another encoding {#tour.encoding}\n\n{{media.shot.not-utf8}}\n\n1. {{ui:options.toText}} reads bytes written in hex. {#step.encoding.direction}\n2. A byte that is not UTF-8 shows as U+FFFD, and a note names its place. {#step.encoding.bytes}\n3. In ISO-8859-1 every byte is one character. {#step.encoding.latin1}\n\n## Settings {#settings}\n\n{{facts.settings}}\n\n- Whether the tool turns text into hex or hex into text. {{ui:options.swap}} changes it too. {#setting.mode}\n- How text becomes bytes and back. One encoding serves both directions. {#setting.encoding}\n- How {{ui:options.toHex}} writes the bytes: together, spaced, with colons or commas, as a C array, as `\\x` escapes,\n  or as a dump with offsets and text. {#setting.format}\n- Writes the hex digits in upper case. {#setting.uppercase}\n- Breaks the hex into lines of so many bytes. Not used by {{ui:formats.dump}}, which always has 16. {#setting.bytesPerLine}\n\n## Limits {#limits}\n\n{{facts.limits}}\n\n## What stays on your computer {#privacy}\n\n{{facts.history}}\n\n## From the new tab {#new-tab}\n\n{{facts.newTab}}\n\n## Related tools {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   }
+  },
+  "lock": {
+   "version": 1,
+   "tool": "hex-ascii",
+   "facts": "ec45d9c8b329d19e",
+   "tours": {
+    "main": {
+     "source": "c94e973a3db5e29c",
+     "checkpoints": {
+      "plain": "6b0ccd7ac4b769df",
+      "spaced": "07be8fb5b82e138e",
+      "swapped": "eb3fa0772ef3abad"
+     }
+    },
+    "encoding": {
+     "source": "cb3d5471152b5cf6",
+     "checkpoints": {
+      "not-utf8": "70263e36c00c6069",
+      "latin1": "f0d17f3934e02967"
+     }
+    }
+   },
+   "pages": {
+    "en": {
+     "front": "d8ab5a3d5126975a",
+     "sections": {
+      "_top": {
+       "text": "eb283cd8cd01bdb2",
+       "refs": "a2f527d82666c41c"
+      },
+      "how": {
+       "text": "acf2b8466b8bd5e8",
+       "refs": "37337bee8c476011"
+      },
+      "steps": {
+       "text": "003ba1d9310c9537",
+       "refs": "6431fe388ad95847"
+      },
+      "settings": {
+       "text": "83a3617d66426971",
+       "refs": "7c1d645001f37ecd"
+      },
+      "limits": {
+       "text": "2378afb4fd3d0607",
+       "refs": "93b6571506e69d04"
+      },
+      "privacy": {
+       "text": "30f2b5a4b1ffe292",
+       "refs": "4650a78357f15afb"
+      },
+      "new-tab": {
+       "text": "0ec3284bedd6dc44",
+       "refs": "241a95032ba48577"
+      },
+      "related": {
+       "text": "a80875a5ef6ed01d",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    }
+   }
+  }
+ }
+}

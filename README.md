@@ -819,8 +819,11 @@ change, or Hugo's `lastmod` when the page gives one, never the build's) and
   tab, related tools (a link where that tool has a page), the version it
   was checked with. The frame around them (the table's head, "On", a
   limit's sentence) is the site's catalogue, `tools`; a limit a page names
-  needs its sentence in `tools.limits`. An unresolved reference stops the
-  build.
+  needs its sentence in `tools.limits`, by the limit's name: a constant of
+  the tool's logic (`MAX_INPUT`) or a field of its `LIMITS` object
+  (`LIMITS.maxLines`). One name may be a limit of several tools, so its
+  sentence says what any of them measures. An unresolved reference stops
+  the build.
 - **Drafts.** A page with `draft: true` in its front matter is built only
   when the build is given `DEVTAB_BUILD_DRAFTS=1`, as Hugo's
   `--buildDrafts`. Without it the page is nowhere: no page (404), no twin,

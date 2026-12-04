@@ -1,0 +1,904 @@
+{
+ "generator": "devtab tool-docs v1 (scripts/tool-docs.mjs)",
+ "version": 1,
+ "from": {
+  "version": "0.0.1",
+  "commit": "10e1b07",
+  "dirty": false
+ },
+ "tool": "backslash-escape",
+ "order": 18,
+ "output": {
+  "origin": "input"
+ },
+ "detect": true,
+ "shortcut": null,
+ "keywords": [
+  "escape",
+  "unescape",
+  "backslash",
+  "string literal",
+  "json string",
+  "quotes",
+  "\\n",
+  "\\u"
+ ],
+ "title": {
+  "de": "String-Escape",
+  "en": "String Escape",
+  "es": "Escape de cadenas",
+  "fr": "Échappement de chaînes",
+  "pt_BR": "Escape de strings",
+  "ru": "Экранирование строк"
+ },
+ "summary": {
+  "de": "Maskiert Text für ein String-Literal und hebt die Maskierung wieder auf: JSON, JavaScript, Python, C.",
+  "en": "Escape text for a string literal and unescape it back: JSON, JavaScript, Python, C.",
+  "es": "Escapa texto para un literal de cadena y revierte el escape: JSON, JavaScript, Python, C.",
+  "fr": "Échappe un texte pour un littéral de chaîne et annule l’échappement : JSON, JavaScript, Python, C.",
+  "pt_BR": "Escapa texto para um literal de string e desfaz o escape: JSON, JavaScript, Python, C.",
+  "ru": "Экранирует текст для строкового литерала и возвращает его обратно: JSON, JavaScript, Python, C."
+ },
+ "settings": [
+  {
+   "default": "escape",
+   "field": "mode",
+   "kind": "oneOf",
+   "values": [
+    "escape",
+    "unescape"
+   ]
+  },
+  {
+   "default": "json",
+   "field": "dialect",
+   "kind": "oneOf",
+   "values": [
+    "json",
+    "js",
+    "python",
+    "c"
+   ]
+  },
+  {
+   "default": "\"",
+   "field": "quote",
+   "kind": "oneOf",
+   "values": [
+    "\"",
+    "'",
+    "`"
+   ]
+  },
+  {
+   "default": false,
+   "field": "nonAscii",
+   "kind": "boolean"
+  },
+  {
+   "default": false,
+   "field": "withQuotes",
+   "kind": "boolean"
+  }
+ ],
+ "limits": {
+  "MAX_INPUT": 5242880,
+  "LIVE_INPUT": 1048576,
+  "SETTLE_MS": 300
+ },
+ "history": {
+  "kinds": [
+   "escape",
+   "unescape"
+  ],
+  "secretKinds": []
+ },
+ "ui": {
+  "de": {
+   "definition.title": "String-Escape",
+   "definition.summary": "Maskiert Text für ein String-Literal und hebt die Maskierung wieder auf: JSON, JavaScript, Python, C.",
+   "history.kinds.escape": "Maskiert",
+   "history.kinds.unescape": "Maskierung aufgehoben",
+   "history.records": "Der eingegebene oder eingefügte Text, die Richtung, Dialekt, Anführungszeichen und Optionen sowie das Ergebnis.",
+   "history.never": "Eine Eingabe über 5 MB (das Tool lehnt sie ab). Text und Ergebnis werden unverschlüsselt gespeichert – ein Master-Passwort verschlüsselt sie nicht.",
+   "options.mode": "Modus",
+   "options.escape": "Maskieren",
+   "options.unescape": "Maskierung aufheben",
+   "options.dialect": "Dialekt",
+   "options.quote": "Anführungszeichen",
+   "options.nonAscii": "Nicht-ASCII maskieren",
+   "options.withQuotes": "Mit Anführungszeichen",
+   "options.swap": "Tauschen",
+   "quotes.double": "Doppeltes Anführungszeichen",
+   "quotes.single": "Einfaches Anführungszeichen",
+   "quotes.backtick": "Backtick",
+   "panes.input": "Eingabe",
+   "panes.result": "Ergebnis",
+   "placeholders.escape": "Zu maskierender Text",
+   "placeholders.unescape": "Text mit \\n, \\\" und anderen Escape-Sequenzen",
+   "messages.tooLarge": "Die Eingabe ist größer als 5 MB. Dieses Tool verarbeitet bis zu 5 MB.",
+   "messages.invalidUtf8": "Bytes aus \\x- und Oktal-Sequenzen sind kein gültiges UTF-8: als U+FFFD angezeigt.",
+   "messages.unfinished": "Konnte nicht abgeschlossen werden: {message}",
+   "messages.errorAt": "Zeile {line}, Spalte {column}: {message}",
+   "messages.kept": "Mit dem Backslash belassen, wie es Python tut: {kept}",
+   "messages.keptMore": "Mit dem Backslash belassen, wie es Python tut: {kept} und {count} weitere",
+   "messages.surrogate": {
+    "one": "Enthält ein ungepaartes Surrogat ({code}). Die meisten Programme machen daraus U+FFFD.",
+    "other": "Enthält {count} ungepaarte Surrogate, das erste {code}. Die meisten Programme machen daraus U+FFFD."
+   },
+   "errors.loneBackslash": "einzelner Backslash am Ende",
+   "errors.u4": "\\u braucht genau 4 Hexziffern",
+   "errors.x2": "\\x braucht genau 2 Hexziffern",
+   "errors.xAny": "\\x braucht Hexziffern",
+   "errors.xByte": "\\x-Wert ist größer als FF (ein Byte)",
+   "errors.octalByte": "Oktal-Sequenz ist größer als 377 (ein Byte)",
+   "errors.octalJs": "Oktal-Sequenzen sowie \\8 und \\9 sind im Strict Mode von JavaScript nicht erlaubt",
+   "errors.braces": "\\u{…} braucht Hexziffern und eine schließende Klammer",
+   "errors.above": "Codepunkt über 10FFFF",
+   "errors.u8": "\\U braucht genau 8 Hexziffern",
+   "errors.named": "benannte Sequenzen \\N{…} werden nicht unterstützt",
+   "errors.jsonLineBreak": "ein Backslash vor einem Zeilenumbruch ist in JSON nicht erlaubt",
+   "errors.unknownEscape": "unbekannte Escape-Sequenz \"\\{char}\" in {dialect}.",
+   "errors.unknownEscapeHint": "unbekannte Escape-Sequenz \"\\{char}\" in {dialect}. Sie ist eine Escape-Sequenz in {others}.",
+   "errors.notUcn": "{escape} ist kein gültiger universeller Zeichenname",
+   "errors.expectedQuotes": "Erwartet wurde Text in Anführungszeichen: {quotes}",
+   "restore.locked": "Dieser Eintrag ist verschlüsselt: Entsperren Sie den Verlauf, um ihn zu öffnen.",
+   "restore.newer": "Dieser Eintrag wurde von einer neueren Version des Tools gespeichert.",
+   "restore.failed": "Dieser Eintrag konnte nicht geöffnet werden.",
+   "restore.opened": "Aus dem Verlauf geöffnet: {label}.",
+   "restore.anEntry": "ein Eintrag",
+   "entry.escape": "Maskieren",
+   "entry.unescape": "Maskierung aufheben",
+   "entry.doubleQuotes": "doppelte Anführungszeichen",
+   "entry.singleQuotes": "einfache Anführungszeichen",
+   "entry.backticks": "Backticks",
+   "entry.nonAscii": "Nicht-ASCII",
+   "entry.withQuotes": "mit Anführungszeichen",
+   "entry.errorAt": "Fehler in Zeile {line}, Spalte {column}",
+   "entry.characters": {
+    "one": "{count} Zeichen",
+    "other": "{count} Zeichen"
+   },
+   "entry.copied": "kopiert",
+   "entry.swapped": "getauscht"
+  },
+  "en": {
+   "definition.title": "String Escape",
+   "definition.summary": "Escape text for a string literal and unescape it back: JSON, JavaScript, Python, C.",
+   "history.kinds.escape": "Escaped",
+   "history.kinds.unescape": "Unescaped",
+   "history.records": "The text you typed or pasted, the direction, dialect, quote and options, and the result.",
+   "history.never": "An input over 5 MB (the tool refuses it). The text and the result are kept in clear — a master password does not encrypt them.",
+   "options.mode": "Mode",
+   "options.escape": "Escape",
+   "options.unescape": "Unescape",
+   "options.dialect": "Dialect",
+   "options.quote": "Quote",
+   "options.nonAscii": "Escape non-ASCII",
+   "options.withQuotes": "With quotes",
+   "options.swap": "Swap",
+   "quotes.double": "Double quote",
+   "quotes.single": "Single quote",
+   "quotes.backtick": "Backtick",
+   "panes.input": "Input",
+   "panes.result": "Result",
+   "placeholders.escape": "Text to escape",
+   "placeholders.unescape": "Text with \\n, \\\" and other escapes",
+   "messages.tooLarge": "Input is larger than 5 MB. This tool works with up to 5 MB.",
+   "messages.invalidUtf8": "Bytes from \\x and octal escapes are not valid UTF-8: shown as U+FFFD.",
+   "messages.unfinished": "Could not finish: {message}",
+   "messages.errorAt": "Line {line}, column {column}: {message}",
+   "messages.kept": "Kept with the backslash, as Python does: {kept}",
+   "messages.keptMore": "Kept with the backslash, as Python does: {kept} and {count} more",
+   "messages.surrogate": {
+    "one": "Contains an unpaired surrogate ({code}). Most programs turn it into U+FFFD.",
+    "other": "Contains {count} unpaired surrogates, the first {code}. Most programs turn them into U+FFFD."
+   },
+   "errors.loneBackslash": "lone backslash at the end",
+   "errors.u4": "\\u needs exactly 4 hex digits",
+   "errors.x2": "\\x needs exactly 2 hex digits",
+   "errors.xAny": "\\x needs hex digits",
+   "errors.xByte": "\\x value is larger than FF (one byte)",
+   "errors.octalByte": "octal escape is larger than 377 (one byte)",
+   "errors.octalJs": "octal escapes and \\8, \\9 are not allowed in JavaScript strict mode",
+   "errors.braces": "\\u{…} needs hex digits and a closing brace",
+   "errors.above": "code point above 10FFFF",
+   "errors.u8": "\\U needs exactly 8 hex digits",
+   "errors.named": "named escapes \\N{…} are not supported",
+   "errors.jsonLineBreak": "a backslash before a line break is not allowed in JSON",
+   "errors.unknownEscape": "unknown escape \"\\{char}\" in {dialect}.",
+   "errors.unknownEscapeHint": "unknown escape \"\\{char}\" in {dialect}. It is an escape in {others}.",
+   "errors.notUcn": "{escape} is not a valid universal character name",
+   "errors.expectedQuotes": "Expected text in {quotes} quotes",
+   "restore.locked": "This entry is encrypted: unlock the history to open it.",
+   "restore.newer": "This entry was kept by a newer version of the tool.",
+   "restore.failed": "This entry could not be opened.",
+   "restore.opened": "Opened from History: {label}.",
+   "restore.anEntry": "an entry",
+   "entry.escape": "Escape",
+   "entry.unescape": "Unescape",
+   "entry.doubleQuotes": "double quotes",
+   "entry.singleQuotes": "single quotes",
+   "entry.backticks": "backticks",
+   "entry.nonAscii": "non-ASCII",
+   "entry.withQuotes": "with quotes",
+   "entry.errorAt": "error at line {line}, column {column}",
+   "entry.characters": {
+    "one": "{count} character",
+    "other": "{count} characters"
+   },
+   "entry.copied": "copied",
+   "entry.swapped": "swapped"
+  },
+  "es": {
+   "definition.title": "Escape de cadenas",
+   "definition.summary": "Escapa texto para un literal de cadena y revierte el escape: JSON, JavaScript, Python, C.",
+   "history.kinds.escape": "Escapado",
+   "history.kinds.unescape": "Escape revertido",
+   "history.records": "El texto que escribiste o pegaste, la dirección, el dialecto, las comillas y las opciones, y el resultado.",
+   "history.never": "Una entrada de más de 5 MB (la herramienta la rechaza). El texto y el resultado se guardan sin cifrar: una contraseña maestra no los cifra.",
+   "options.mode": "Modo",
+   "options.escape": "Escapar",
+   "options.unescape": "Revertir escape",
+   "options.dialect": "Dialecto",
+   "options.quote": "Comillas",
+   "options.nonAscii": "Escapar no ASCII",
+   "options.withQuotes": "Con comillas",
+   "options.swap": "Intercambiar",
+   "quotes.double": "Comillas dobles",
+   "quotes.single": "Comilla simple",
+   "quotes.backtick": "Acento grave",
+   "panes.input": "Entrada",
+   "panes.result": "Resultado",
+   "placeholders.escape": "Texto para escapar",
+   "placeholders.unescape": "Texto con \\n, \\\" y otros escapes",
+   "messages.tooLarge": "La entrada supera los 5 MB. Esta herramienta trabaja con hasta 5 MB.",
+   "messages.invalidUtf8": "Los bytes de los escapes \\x y octales no son UTF-8 válido: se muestran como U+FFFD.",
+   "messages.unfinished": "No se pudo terminar: {message}",
+   "messages.errorAt": "Línea {line}, columna {column}: {message}",
+   "messages.kept": "Se conservan con la barra invertida, como hace Python: {kept}",
+   "messages.keptMore": "Se conservan con la barra invertida, como hace Python: {kept} y {count} más",
+   "messages.surrogate": {
+    "one": "Contiene un sustituto sin pareja ({code}). La mayoría de los programas lo convierten en U+FFFD.",
+    "many": "Contiene {count} sustitutos sin pareja, el primero {code}. La mayoría de los programas los convierten en U+FFFD.",
+    "other": "Contiene {count} sustitutos sin pareja, el primero {code}. La mayoría de los programas los convierten en U+FFFD."
+   },
+   "errors.loneBackslash": "barra invertida suelta al final",
+   "errors.u4": "\\u necesita exactamente 4 dígitos hexadecimales",
+   "errors.x2": "\\x necesita exactamente 2 dígitos hexadecimales",
+   "errors.xAny": "\\x necesita dígitos hexadecimales",
+   "errors.xByte": "el valor de \\x es mayor que FF (un byte)",
+   "errors.octalByte": "el escape octal es mayor que 377 (un byte)",
+   "errors.octalJs": "los escapes octales y \\8, \\9 no se permiten en el modo estricto de JavaScript",
+   "errors.braces": "\\u{…} necesita dígitos hexadecimales y una llave de cierre",
+   "errors.above": "punto de código por encima de 10FFFF",
+   "errors.u8": "\\U necesita exactamente 8 dígitos hexadecimales",
+   "errors.named": "los escapes con nombre \\N{…} no son compatibles",
+   "errors.jsonLineBreak": "una barra invertida antes de un salto de línea no se permite en JSON",
+   "errors.unknownEscape": "escape desconocido \"\\{char}\" en {dialect}.",
+   "errors.unknownEscapeHint": "escape desconocido \"\\{char}\" en {dialect}. Es un escape en {others}.",
+   "errors.notUcn": "{escape} no es un nombre de carácter universal válido",
+   "errors.expectedQuotes": "Se esperaba texto entre comillas: {quotes}",
+   "restore.locked": "Esta entrada está cifrada: desbloquea el historial para abrirla.",
+   "restore.newer": "Esta entrada la guardó una versión más reciente de la herramienta.",
+   "restore.failed": "No se pudo abrir esta entrada.",
+   "restore.opened": "Abierto desde el historial: {label}.",
+   "restore.anEntry": "una entrada",
+   "entry.escape": "Escapar",
+   "entry.unescape": "Revertir escape",
+   "entry.doubleQuotes": "comillas dobles",
+   "entry.singleQuotes": "comillas simples",
+   "entry.backticks": "acentos graves",
+   "entry.nonAscii": "no ASCII",
+   "entry.withQuotes": "con comillas",
+   "entry.errorAt": "error en la línea {line}, columna {column}",
+   "entry.characters": {
+    "one": "{count} carácter",
+    "many": "{count} caracteres",
+    "other": "{count} caracteres"
+   },
+   "entry.copied": "copiado",
+   "entry.swapped": "intercambiado"
+  },
+  "fr": {
+   "definition.title": "Échappement de chaînes",
+   "definition.summary": "Échappe un texte pour un littéral de chaîne et annule l’échappement : JSON, JavaScript, Python, C.",
+   "history.kinds.escape": "Échappé",
+   "history.kinds.unescape": "Échappement annulé",
+   "history.records": "Le texte que vous avez saisi ou collé, le sens, le dialecte, les guillemets et les options, ainsi que le résultat.",
+   "history.never": "Une entrée de plus de 5 Mo (l’outil la refuse). Le texte et le résultat sont conservés en clair : un mot de passe principal ne les chiffre pas.",
+   "options.mode": "Mode",
+   "options.escape": "Échapper",
+   "options.unescape": "Annuler l’échappement",
+   "options.dialect": "Dialecte",
+   "options.quote": "Guillemets",
+   "options.nonAscii": "Échapper le non-ASCII",
+   "options.withQuotes": "Avec guillemets",
+   "options.swap": "Inverser",
+   "quotes.double": "Guillemet double",
+   "quotes.single": "Guillemet simple",
+   "quotes.backtick": "Accent grave",
+   "panes.input": "Entrée",
+   "panes.result": "Résultat",
+   "placeholders.escape": "Texte à échapper",
+   "placeholders.unescape": "Texte avec \\n, \\\" et d’autres séquences d’échappement",
+   "messages.tooLarge": "L’entrée dépasse 5 Mo. Cet outil traite jusqu’à 5 Mo.",
+   "messages.invalidUtf8": "Les octets issus des séquences \\x et octales ne sont pas de l’UTF-8 valide : affichés comme U+FFFD.",
+   "messages.unfinished": "Impossible de terminer : {message}",
+   "messages.errorAt": "Ligne {line}, colonne {column} : {message}",
+   "messages.kept": "Conservées avec l’antislash, comme le fait Python : {kept}",
+   "messages.keptMore": "Conservées avec l’antislash, comme le fait Python : {kept} et {count} de plus",
+   "messages.surrogate": {
+    "one": "Contient un substitut isolé ({code}). La plupart des programmes le transforment en U+FFFD.",
+    "many": "Contient {count} substituts isolés, le premier étant {code}. La plupart des programmes les transforment en U+FFFD.",
+    "other": "Contient {count} substituts isolés, le premier étant {code}. La plupart des programmes les transforment en U+FFFD."
+   },
+   "errors.loneBackslash": "antislash isolé à la fin",
+   "errors.u4": "\\u exige exactement 4 chiffres hexadécimaux",
+   "errors.x2": "\\x exige exactement 2 chiffres hexadécimaux",
+   "errors.xAny": "\\x exige des chiffres hexadécimaux",
+   "errors.xByte": "la valeur de \\x dépasse FF (un octet)",
+   "errors.octalByte": "la séquence octale dépasse 377 (un octet)",
+   "errors.octalJs": "les séquences octales ainsi que \\8 et \\9 sont interdites en mode strict de JavaScript",
+   "errors.braces": "\\u{…} exige des chiffres hexadécimaux et une accolade fermante",
+   "errors.above": "point de code supérieur à 10FFFF",
+   "errors.u8": "\\U exige exactement 8 chiffres hexadécimaux",
+   "errors.named": "les séquences nommées \\N{…} ne sont pas prises en charge",
+   "errors.jsonLineBreak": "un antislash avant un saut de ligne n’est pas autorisé en JSON",
+   "errors.unknownEscape": "séquence d’échappement inconnue \"\\{char}\" en {dialect}.",
+   "errors.unknownEscapeHint": "séquence d’échappement inconnue \"\\{char}\" en {dialect}. C’est une séquence d’échappement en {others}.",
+   "errors.notUcn": "{escape} n’est pas un nom de caractère universel valide",
+   "errors.expectedQuotes": "Texte attendu entre guillemets : {quotes}",
+   "restore.locked": "Cette entrée est chiffrée : déverrouillez l’historique pour l’ouvrir.",
+   "restore.newer": "Cette entrée a été conservée par une version plus récente de l’outil.",
+   "restore.failed": "Impossible d’ouvrir cette entrée.",
+   "restore.opened": "Ouvert depuis l’historique : {label}.",
+   "restore.anEntry": "une entrée",
+   "entry.escape": "Échappement",
+   "entry.unescape": "Annulation de l’échappement",
+   "entry.doubleQuotes": "guillemets doubles",
+   "entry.singleQuotes": "guillemets simples",
+   "entry.backticks": "accents graves",
+   "entry.nonAscii": "non-ASCII",
+   "entry.withQuotes": "avec guillemets",
+   "entry.errorAt": "erreur ligne {line}, colonne {column}",
+   "entry.characters": {
+    "one": "{count} caractère",
+    "many": "{count} caractères",
+    "other": "{count} caractères"
+   },
+   "entry.copied": "copié",
+   "entry.swapped": "inversé"
+  },
+  "pt_BR": {
+   "definition.title": "Escape de strings",
+   "definition.summary": "Escapa texto para um literal de string e desfaz o escape: JSON, JavaScript, Python, C.",
+   "history.kinds.escape": "Escapado",
+   "history.kinds.unescape": "Escape desfeito",
+   "history.records": "O texto que você digitou ou colou, o sentido, o dialeto, as aspas e as opções, e o resultado.",
+   "history.never": "Uma entrada acima de 5 MB (a ferramenta a recusa). O texto e o resultado são guardados sem criptografia: a senha mestra não os criptografa.",
+   "options.mode": "Modo",
+   "options.escape": "Escapar",
+   "options.unescape": "Desfazer escape",
+   "options.dialect": "Dialeto",
+   "options.quote": "Aspas",
+   "options.nonAscii": "Escapar não ASCII",
+   "options.withQuotes": "Com aspas",
+   "options.swap": "Trocar",
+   "quotes.double": "Aspas duplas",
+   "quotes.single": "Aspas simples",
+   "quotes.backtick": "Crase",
+   "panes.input": "Entrada",
+   "panes.result": "Resultado",
+   "placeholders.escape": "Texto para escapar",
+   "placeholders.unescape": "Texto com \\n, \\\" e outros escapes",
+   "messages.tooLarge": "A entrada é maior que 5 MB. Esta ferramenta trabalha com até 5 MB.",
+   "messages.invalidUtf8": "Os bytes dos escapes \\x e octais não são UTF-8 válido: exibidos como U+FFFD.",
+   "messages.unfinished": "Não foi possível concluir: {message}",
+   "messages.errorAt": "Linha {line}, coluna {column}: {message}",
+   "messages.kept": "Mantidos com a barra invertida, como o Python faz: {kept}",
+   "messages.keptMore": "Mantidos com a barra invertida, como o Python faz: {kept} e mais {count}",
+   "messages.surrogate": {
+    "one": "Contém um substituto sem par ({code}). A maioria dos programas o transforma em U+FFFD.",
+    "many": "Contém {count} substitutos sem par, o primeiro {code}. A maioria dos programas os transforma em U+FFFD.",
+    "other": "Contém {count} substitutos sem par, o primeiro {code}. A maioria dos programas os transforma em U+FFFD."
+   },
+   "errors.loneBackslash": "barra invertida solta no final",
+   "errors.u4": "\\u precisa de exatamente 4 dígitos hexadecimais",
+   "errors.x2": "\\x precisa de exatamente 2 dígitos hexadecimais",
+   "errors.xAny": "\\x precisa de dígitos hexadecimais",
+   "errors.xByte": "o valor de \\x é maior que FF (um byte)",
+   "errors.octalByte": "o escape octal é maior que 377 (um byte)",
+   "errors.octalJs": "escapes octais e \\8, \\9 não são permitidos no modo estrito do JavaScript",
+   "errors.braces": "\\u{…} precisa de dígitos hexadecimais e de uma chave de fechamento",
+   "errors.above": "ponto de código acima de 10FFFF",
+   "errors.u8": "\\U precisa de exatamente 8 dígitos hexadecimais",
+   "errors.named": "escapes nomeados \\N{…} não são compatíveis",
+   "errors.jsonLineBreak": "uma barra invertida antes de uma quebra de linha não é permitida em JSON",
+   "errors.unknownEscape": "escape desconhecido \"\\{char}\" em {dialect}.",
+   "errors.unknownEscapeHint": "escape desconhecido \"\\{char}\" em {dialect}. É um escape em {others}.",
+   "errors.notUcn": "{escape} não é um nome de caractere universal válido",
+   "errors.expectedQuotes": "Era esperado texto entre aspas: {quotes}",
+   "restore.locked": "Esta entrada está criptografada: desbloqueie o histórico para abri-la.",
+   "restore.newer": "Esta entrada foi guardada por uma versão mais nova da ferramenta.",
+   "restore.failed": "Não foi possível abrir esta entrada.",
+   "restore.opened": "Aberto do histórico: {label}.",
+   "restore.anEntry": "uma entrada",
+   "entry.escape": "Escapar",
+   "entry.unescape": "Desfazer escape",
+   "entry.doubleQuotes": "aspas duplas",
+   "entry.singleQuotes": "aspas simples",
+   "entry.backticks": "crases",
+   "entry.nonAscii": "não ASCII",
+   "entry.withQuotes": "com aspas",
+   "entry.errorAt": "erro na linha {line}, coluna {column}",
+   "entry.characters": {
+    "one": "{count} caractere",
+    "many": "{count} caracteres",
+    "other": "{count} caracteres"
+   },
+   "entry.copied": "copiado",
+   "entry.swapped": "trocado"
+  },
+  "ru": {
+   "definition.title": "Экранирование строк",
+   "definition.summary": "Экранирует текст для строкового литерала и возвращает его обратно: JSON, JavaScript, Python, C.",
+   "history.kinds.escape": "Экранировано",
+   "history.kinds.unescape": "Экранирование снято",
+   "history.records": "Введённый или вставленный текст, направление, диалект, кавычки и параметры, а также результат.",
+   "history.never": "Ввод больше 5 МБ (инструмент его не принимает). Текст и результат хранятся открыто — мастер-пароль их не шифрует.",
+   "options.mode": "Режим",
+   "options.escape": "Экранировать",
+   "options.unescape": "Снять экранирование",
+   "options.dialect": "Диалект",
+   "options.quote": "Кавычки",
+   "options.nonAscii": "Экранировать не-ASCII",
+   "options.withQuotes": "С кавычками",
+   "options.swap": "Поменять",
+   "quotes.double": "Двойная кавычка",
+   "quotes.single": "Одинарная кавычка",
+   "quotes.backtick": "Обратная кавычка",
+   "panes.input": "Ввод",
+   "panes.result": "Результат",
+   "placeholders.escape": "Текст для экранирования",
+   "placeholders.unescape": "Текст с \\n, \\\" и другими экранированными символами",
+   "messages.tooLarge": "Ввод больше 5 МБ. Инструмент работает с текстом до 5 МБ.",
+   "messages.invalidUtf8": "Байты из \\x и восьмеричных последовательностей — не корректный UTF-8: показаны как U+FFFD.",
+   "messages.unfinished": "Не удалось завершить: {message}",
+   "messages.errorAt": "Строка {line}, столбец {column}: {message}",
+   "messages.kept": "Оставлены с обратной косой чертой, как в Python: {kept}",
+   "messages.keptMore": "Оставлены с обратной косой чертой, как в Python: {kept} и ещё {count}",
+   "messages.surrogate": {
+    "one": "Содержит одну непарную суррогатную кодовую единицу ({code}). Большинство программ заменяет её на U+FFFD.",
+    "few": "Содержит {count} непарные суррогатные кодовые единицы, первая — {code}. Большинство программ заменяет их на U+FFFD.",
+    "many": "Содержит {count} непарных суррогатных кодовых единиц, первая — {code}. Большинство программ заменяет их на U+FFFD.",
+    "other": "Содержит {count} непарных суррогатных кодовых единиц, первая — {code}. Большинство программ заменяет их на U+FFFD."
+   },
+   "errors.loneBackslash": "одиночная обратная косая черта в конце",
+   "errors.u4": "после \\u нужно ровно 4 шестнадцатеричные цифры",
+   "errors.x2": "после \\x нужно ровно 2 шестнадцатеричные цифры",
+   "errors.xAny": "после \\x нужны шестнадцатеричные цифры",
+   "errors.xByte": "значение \\x больше FF (один байт)",
+   "errors.octalByte": "восьмеричная последовательность больше 377 (один байт)",
+   "errors.octalJs": "восьмеричные последовательности, а также \\8 и \\9 запрещены в строгом режиме JavaScript",
+   "errors.braces": "после \\u{…} нужны шестнадцатеричные цифры и закрывающая скобка",
+   "errors.above": "кодовая точка больше 10FFFF",
+   "errors.u8": "после \\U нужно ровно 8 шестнадцатеричных цифр",
+   "errors.named": "именованные последовательности \\N{…} не поддерживаются",
+   "errors.jsonLineBreak": "обратная косая черта перед переводом строки в JSON недопустима",
+   "errors.unknownEscape": "неизвестная последовательность \"\\{char}\" в {dialect}.",
+   "errors.unknownEscapeHint": "неизвестная последовательность \"\\{char}\" в {dialect}. Она есть в {others}.",
+   "errors.notUcn": "{escape} — недопустимое универсальное имя символа",
+   "errors.expectedQuotes": "Ожидался текст в кавычках: {quotes}",
+   "restore.locked": "Эта запись зашифрована: чтобы открыть её, разблокируйте историю.",
+   "restore.newer": "Эту запись сохранила более новая версия инструмента.",
+   "restore.failed": "Не удалось открыть эту запись.",
+   "restore.opened": "Открыто из истории: {label}.",
+   "restore.anEntry": "запись",
+   "entry.escape": "Экранирование",
+   "entry.unescape": "Снятие экранирования",
+   "entry.doubleQuotes": "двойные кавычки",
+   "entry.singleQuotes": "одинарные кавычки",
+   "entry.backticks": "обратные кавычки",
+   "entry.nonAscii": "не-ASCII",
+   "entry.withQuotes": "с кавычками",
+   "entry.errorAt": "ошибка: строка {line}, столбец {column}",
+   "entry.characters": {
+    "one": "{count} символ",
+    "few": "{count} символа",
+    "many": "{count} символов",
+    "other": "{count} символа"
+   },
+   "entry.copied": "скопировано",
+   "entry.swapped": "поменяно"
+  }
+ },
+ "kit": {
+  "de": {
+   "copy.copy": "Kopieren",
+   "copy.copied": "Kopiert",
+   "copy.notCopied": "Nicht kopiert",
+   "copy.copyName": "{name} kopieren",
+   "toolPage.resetSettings": "Einstellungen zurücksetzen",
+   "toolPage.settingsReset": "Einstellungen auf die Standardwerte zurückgesetzt.",
+   "shown.characters": {
+    "one": "Angezeigt werden die ersten {shown} von {count} Zeichen.",
+    "other": "Angezeigt werden die ersten {shown} von {count} Zeichen."
+   },
+   "shown.lines": {
+    "one": "Angezeigt werden die ersten {shown} von {count} Zeile.",
+    "other": "Angezeigt werden die ersten {shown} von {count} Zeilen."
+   },
+   "shown.copyTakesAll": "„Kopieren“ kopiert alles.",
+   "shown.copyAndSaveTakeAll": "„Kopieren“ und „Speichern“ nehmen alles."
+  },
+  "en": {
+   "copy.copy": "Copy",
+   "copy.copied": "Copied",
+   "copy.notCopied": "Not copied",
+   "copy.copyName": "Copy {name}",
+   "toolPage.resetSettings": "Reset settings",
+   "toolPage.settingsReset": "Settings reset to defaults.",
+   "shown.characters": {
+    "one": "Showing the first {shown} of {count} character.",
+    "other": "Showing the first {shown} of {count} characters."
+   },
+   "shown.lines": {
+    "one": "Showing the first {shown} of {count} line.",
+    "other": "Showing the first {shown} of {count} lines."
+   },
+   "shown.copyTakesAll": "Copy copies all.",
+   "shown.copyAndSaveTakeAll": "Copy and Save take all."
+  },
+  "es": {
+   "copy.copy": "Copiar",
+   "copy.copied": "Copiado",
+   "copy.notCopied": "No copiado",
+   "copy.copyName": "Copiar {name}",
+   "toolPage.resetSettings": "Restablecer la configuración",
+   "toolPage.settingsReset": "Configuración restablecida a los valores predeterminados.",
+   "shown.characters": {
+    "one": "Se muestran los primeros {shown} de {count} carácter.",
+    "many": "Se muestran los primeros {shown} de {count} de caracteres.",
+    "other": "Se muestran los primeros {shown} de {count} caracteres."
+   },
+   "shown.lines": {
+    "one": "Se muestran las primeras {shown} de {count} línea.",
+    "many": "Se muestran las primeras {shown} de {count} de líneas.",
+    "other": "Se muestran las primeras {shown} de {count} líneas."
+   },
+   "shown.copyTakesAll": "Copiar copia todo.",
+   "shown.copyAndSaveTakeAll": "Copiar y Guardar toman todo."
+  },
+  "fr": {
+   "copy.copy": "Copier",
+   "copy.copied": "Copié",
+   "copy.notCopied": "Non copié",
+   "copy.copyName": "Copier {name}",
+   "toolPage.resetSettings": "Réinitialiser les paramètres",
+   "toolPage.settingsReset": "Paramètres réinitialisés aux valeurs par défaut.",
+   "shown.characters": {
+    "one": "Affichage des {shown} premiers sur {count} caractère.",
+    "many": "Affichage des {shown} premiers sur {count} de caractères.",
+    "other": "Affichage des {shown} premiers sur {count} caractères."
+   },
+   "shown.lines": {
+    "one": "Affichage des {shown} premières sur {count} ligne.",
+    "many": "Affichage des {shown} premières sur {count} de lignes.",
+    "other": "Affichage des {shown} premières sur {count} lignes."
+   },
+   "shown.copyTakesAll": "Copier copie tout.",
+   "shown.copyAndSaveTakeAll": "Copier et Enregistrer prennent tout."
+  },
+  "pt_BR": {
+   "copy.copy": "Copiar",
+   "copy.copied": "Copiado",
+   "copy.notCopied": "Não copiado",
+   "copy.copyName": "Copiar {name}",
+   "toolPage.resetSettings": "Redefinir configurações",
+   "toolPage.settingsReset": "Configurações redefinidas para o padrão.",
+   "shown.characters": {
+    "one": "Mostrando os primeiros {shown} de {count} caractere.",
+    "many": "Mostrando os primeiros {shown} de {count} de caracteres.",
+    "other": "Mostrando os primeiros {shown} de {count} caracteres."
+   },
+   "shown.lines": {
+    "one": "Mostrando as primeiras {shown} de {count} linha.",
+    "many": "Mostrando as primeiras {shown} de {count} de linhas.",
+    "other": "Mostrando as primeiras {shown} de {count} linhas."
+   },
+   "shown.copyTakesAll": "Copiar copia tudo.",
+   "shown.copyAndSaveTakeAll": "Copiar e Salvar levam tudo."
+  },
+  "ru": {
+   "copy.copy": "Копировать",
+   "copy.copied": "Скопировано",
+   "copy.notCopied": "Не скопировано",
+   "copy.copyName": "Копировать: {name}",
+   "toolPage.resetSettings": "Сбросить настройки",
+   "toolPage.settingsReset": "Настройки сброшены к значениям по умолчанию.",
+   "shown.characters": {
+    "one": "Показаны первые {shown} из {count} символа.",
+    "few": "Показаны первые {shown} из {count} символов.",
+    "many": "Показаны первые {shown} из {count} символов.",
+    "other": "Показаны первые {shown} из {count} символа."
+   },
+   "shown.lines": {
+    "one": "Показаны первые {shown} из {count} строки.",
+    "few": "Показаны первые {shown} из {count} строк.",
+    "many": "Показаны первые {shown} из {count} строк.",
+    "other": "Показаны первые {shown} из {count} строки."
+   },
+   "shown.copyTakesAll": "«Копировать» копирует всё.",
+   "shown.copyAndSaveTakeAll": "«Копировать» и «Сохранить» берут всё."
+  }
+ },
+ "docs": {
+  "tour": {
+   "version": 1,
+   "tool": "backslash-escape",
+   "env": {
+    "clock": "2026-01-15T10:00:00Z"
+   },
+   "tours": [
+    {
+     "id": "main",
+     "film": true,
+     "steps": [
+      {
+       "id": "open",
+       "do": "hold",
+       "silent": true,
+       "hold": 1000
+      },
+      {
+       "id": "paste",
+       "do": "paste",
+       "at": "ui:panes.input",
+       "text": "Total: 5 €\nSay \"hi\"",
+       "expect": [
+        {
+         "at": "ui:panes.result",
+         "value": "Total: 5 €\\nSay \\\"hi\\\""
+        }
+       ],
+       "shot": "escaped",
+       "hold": 6400
+      },
+      {
+       "id": "ascii",
+       "do": "click",
+       "at": "ui:options.nonAscii",
+       "expect": [
+        {
+         "at": "ui:options.nonAscii",
+         "state": "checked"
+        },
+        {
+         "at": "ui:panes.result",
+         "value": "Total: 5 \\u20ac\\nSay \\\"hi\\\""
+        }
+       ],
+       "focus": "doc:pane.result",
+       "shot": "ascii",
+       "hold": 4000
+      },
+      {
+       "id": "swap",
+       "do": "click",
+       "at": "ui:options.swap",
+       "expect": [
+        {
+         "at": "ui:options.unescape",
+         "state": "checked"
+        },
+        {
+         "at": "ui:panes.input",
+         "value": "Total: 5 \\u20ac\\nSay \\\"hi\\\""
+        },
+        {
+         "at": "ui:panes.result",
+         "value": "Total: 5 €\nSay \"hi\""
+        }
+       ],
+       "focus": "doc:pane.result",
+       "shot": "swapped",
+       "hold": 6400
+      }
+     ]
+    },
+    {
+     "id": "unescape",
+     "steps": [
+      {
+       "id": "mode",
+       "do": "click",
+       "at": "ui:options.unescape",
+       "silent": true,
+       "expect": [
+        {
+         "at": "ui:options.unescape",
+         "state": "checked"
+        }
+       ]
+      },
+      {
+       "id": "broken",
+       "do": "paste",
+       "at": "ui:panes.input",
+       "text": "Request failed:\\n\\tcaf\\u00e",
+       "expect": [
+        {
+         "at": "doc:status",
+         "says": "ui:messages.errorAt",
+         "with": {
+          "line": 1,
+          "column": 23,
+          "message": "ui:errors.u4"
+         }
+        },
+        {
+         "at": "ui:panes.result",
+         "value": ""
+        }
+       ],
+       "shot": "error",
+       "hold": 6000
+      },
+      {
+       "id": "fix",
+       "do": "type",
+       "at": "ui:panes.input",
+       "text": "9",
+       "expect": [
+        {
+         "at": "ui:panes.result",
+         "value": "Request failed:\n\tcafé"
+        }
+       ],
+       "focus": "doc:pane.result",
+       "shot": "unescaped",
+       "hold": 4500
+      }
+     ]
+    }
+   ]
+  },
+  "pages": {
+   "en": {
+    "front": {
+     "slug": "backslash-escape",
+     "params": {
+      "demo": {
+       "tour": "main",
+       "poster": "ascii"
+      },
+      "settings": {
+       "mode": {
+        "label": "ui:options.mode",
+        "values": {
+         "escape": "ui:options.escape",
+         "unescape": "ui:options.unescape"
+        },
+        "shot": "swapped"
+       },
+       "dialect": {
+        "label": "ui:options.dialect",
+        "values": {
+         "json": "JSON",
+         "js": "JavaScript",
+         "python": "Python",
+         "c": "C / C++"
+        }
+       },
+       "quote": {
+        "label": "ui:options.quote",
+        "values": {
+         "\"": "ui:quotes.double",
+         "'": "ui:quotes.single",
+         "`": "ui:quotes.backtick"
+        }
+       },
+       "nonAscii": {
+        "label": "ui:options.nonAscii",
+        "shot": "ascii"
+       },
+       "withQuotes": {
+        "label": "ui:options.withQuotes"
+       }
+      },
+      "limits": [
+       "MAX_INPUT",
+       "LIVE_INPUT"
+      ],
+      "related": [
+       "json",
+       "string-inspector",
+       "url",
+       "html-entities",
+       "base64"
+      ],
+      "keyphrases": [
+       "escape string",
+       "unescape string"
+      ]
+     },
+     "title": "String escape and unescape: JSON, JS, Python, C",
+     "description": "Escape text for a string literal or turn \\n, \\\" and \\u escapes back into text, in the rules of JSON, JavaScript, Python or C. Nothing leaves the tab.",
+     "draft": true,
+     "keywords": [
+      "escape string",
+      "unescape string",
+      "json escape",
+      "json unescape",
+      "backslash escape",
+      "string literal",
+      "escape quotes"
+     ]
+    },
+    "body": "\n# String escape and unescape\n\n{{facts.summary}}\n\n{{media.demo}}\n\n{{facts.title}} writes text as the inside of a string literal, or reads a literal back into text. Line breaks, tabs,\nquotes and backslashes get the escapes the chosen language uses, and an error names the line and the column of the\nescape that is wrong.\n\nIt works in the browser tab, offline: the text is never sent anywhere.\n\n## How it works {#how}\n\nChoose {{ui:options.escape}} or {{ui:options.unescape}} and the {{ui:options.dialect}}: JSON, JavaScript, Python or\nC / C++. Each has its own set of escapes, and the result is what that language itself would write or read. Type or\npaste into {{ui:panes.input}}; the result appears in {{ui:panes.result}} as you type.\n\nIn {{ui:options.unescape}} mode an escape the dialect does not know is an error, shown under the input with its line and\ncolumn, and the result stays empty. When the escape exists in another dialect, the message says in which. Python keeps an\nunknown escape with its backslash, as Python does, and a note under the result says so.\n\n{{ui:options.swap}} moves the result into the input and turns to the other mode, to check that the text comes back the\nsame. Input of up to {{facts.limits.LIVE_INPUT}} characters is worked on as you type; a larger one a moment after you\nstop, in a background worker. The tool takes up to {{facts.limits.MAX_INPUT}} characters.\n\n## Step by step {#steps}\n\n### Escape text and get it back {#tour.main}\n\n1. Paste text: the line break and the quotes are escaped for a JSON string. {#step.main.paste}\n2. {{ui:options.nonAscii}} writes € as `\\u20ac`. {#step.main.ascii}\n3. {{ui:options.swap}} unescapes the result back: it is the same text as at the start. {#step.main.swap}\n\n### An unfinished escape {#tour.unescape}\n\n{{media.shot.error}}\n\n1. `\\u` needs four hex digits: the error names the line and the column. {#step.unescape.broken}\n2. Add the missing digit, and the result appears. {#step.unescape.fix}\n\n## Settings {#settings}\n\n{{facts.settings}}\n\n- {{ui:options.escape}} turns text into the inside of a literal. {{ui:options.unescape}} reads a literal back into text.\n  {#setting.mode}\n- Whose rules to follow: which escapes are written and which are read. {#setting.dialect}\n- In {{ui:options.escape}} mode, the quote that gets a backslash and, with {{ui:options.withQuotes}}, goes around the\n  result. Only JavaScript and Python have a choice; a new dialect starts from the double quote. {#setting.quote}\n- In {{ui:options.escape}} mode, writes every character above U+007F as an escape, so the result is plain ASCII.\n  {#setting.nonAscii}\n- {{ui:options.escape}} puts the quotes around the result. {{ui:options.unescape}} expects the input in quotes and takes\n  them off. {#setting.withQuotes}\n\n## Limits {#limits}\n\n{{facts.limits}}\n\n## What stays on your computer {#privacy}\n\n{{facts.history}}\n\n## From the new tab {#new-tab}\n\n{{facts.newTab}}\n\n## Related tools {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   }
+  },
+  "lock": {
+   "version": 1,
+   "tool": "backslash-escape",
+   "facts": "a85e1c48aa734676",
+   "tours": {
+    "main": {
+     "source": "334ebd384ea979f7",
+     "checkpoints": {
+      "escaped": "ebbf03cf9ef47775",
+      "ascii": "36931b8a780ed97c",
+      "swapped": "c0c6fcefe45cad0b"
+     }
+    },
+    "unescape": {
+     "source": "72e0de30b75ad21e",
+     "checkpoints": {
+      "error": "dfeb448bbc47636c",
+      "unescaped": "a25d552c3452eec0"
+     }
+    }
+   },
+   "pages": {
+    "en": {
+     "front": "ec6d322b5f3faa32",
+     "sections": {
+      "_top": {
+       "text": "399b851b6e2c95da",
+       "refs": "c818aeeefb13a002"
+      },
+      "how": {
+       "text": "83bd4496ca0f4855",
+       "refs": "d133976276d6586e"
+      },
+      "steps": {
+       "text": "2870ed72b279b399",
+       "refs": "20d12822452f8807"
+      },
+      "settings": {
+       "text": "c71f216ea68e3bd0",
+       "refs": "45e7aee301a33f86"
+      },
+      "limits": {
+       "text": "2378afb4fd3d0607",
+       "refs": "93b6571506e69d04"
+      },
+      "privacy": {
+       "text": "30f2b5a4b1ffe292",
+       "refs": "4650a78357f15afb"
+      },
+      "new-tab": {
+       "text": "0ec3284bedd6dc44",
+       "refs": "241a95032ba48577"
+      },
+      "related": {
+       "text": "a80875a5ef6ed01d",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    }
+   }
+  }
+ }
+}

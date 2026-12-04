@@ -3,7 +3,7 @@
  "version": 1,
  "from": {
   "version": "0.0.1",
-  "commit": "3da2914",
+  "commit": "10e1b07",
   "dirty": false
  },
  "tool": "json",
@@ -763,7 +763,7 @@
         }
        ],
        "shot": "minified",
-       "hold": 3400
+       "hold": 3900
       },
       {
        "id": "copy",
@@ -888,6 +888,73 @@
      ]
     },
     "body": "\n# JSON formatter and validator\n\n{{facts.summary}}\n\n{{media.demo}}\n\nThe JSON tool formats, checks and minifies JSON as you paste it. It runs in the browser tab and works offline: the text\nis never sent anywhere.\n\nIt changes the layout and nothing else. Numbers stay as written, so a 20-digit id is not rounded. Keys keep their order\nunless you ask to sort them, and a key that repeats is kept and reported.\n\n## How it works {#how}\n\nPaste or type JSON into {{ui:panes.input}}, or open a file with {{ui:options.openFile}}. The result appears in\n{{ui:panes.result}} at once. Under the input the tool says {{ui:messages.valid}} or names the line and the column of the\nfirst error; press the error to put the caret there.\n\nInput of up to {{facts.limits.LIVE_INPUT}} characters is checked on every change. A larger one waits for\n{{ui:options.run}} and is processed in a background worker, so the page keeps answering. The tool takes up to\n{{facts.limits.MAX_INPUT}} characters.\n\n## Step by step {#steps}\n\n### Format, sort and minify {#tour.main}\n\n1. Paste JSON. It is formatted at once, and the tool says {{ui:messages.valid}}. {#step.main.paste}\n2. Turn on {{ui:options.sortKeys}}: the keys go in alphabetical order, arrays stay as they are. {#step.main.sort}\n3. Choose {{ui:options.minify}} for one line without spaces. {#step.main.minify}\n4. {{kit:copy.copy}} puts the result on the clipboard. {#step.main.copy}\n\n### JSON with comments {#tour.comments}\n\n{{media.shot.comment-refused}}\n\n1. A comment is not JSON: the tool names the line and the column. {#step.comments.refused}\n2. With {{ui:options.allowComments}} on, the result is strict JSON, without the comment and the trailing comma.\n   {#step.comments.allowed}\n\n## Settings {#settings}\n\n{{facts.settings}}\n\n- {{ui:options.format}} prints the JSON with indentation. {{ui:options.minify}} removes every space and line break the\n  syntax does not need. {#setting.mode}\n- How far each level is indented in {{ui:options.format}} mode. {#setting.indent}\n- Puts the keys of every object in alphabetical order, on every level. Arrays keep their order. Useful before comparing\n  two documents. {#setting.sortKeys}\n- Takes JSON with comments and trailing commas, such as a tsconfig.json. The result is strict JSON: the comments and the\n  trailing commas are removed, and a note says how many. {#setting.allowComments}\n\n## Limits {#limits}\n\n{{facts.limits}}\n\n## What stays on your computer {#privacy}\n\n{{facts.history}}\n\n## From the new tab {#new-tab}\n\n{{facts.newTab}}\n\n## Related tools {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   },
+   "ru": {
+    "front": {
+     "slug": "json",
+     "params": {
+      "demo": {
+       "tour": "main",
+       "poster": "formatted"
+      },
+      "settings": {
+       "mode": {
+        "label": "ui:options.mode",
+        "values": {
+         "format": "ui:options.format",
+         "minify": "ui:options.minify"
+        }
+       },
+       "indent": {
+        "label": "ui:options.indent",
+        "values": {
+         "2": "ui:indents.spaces2",
+         "4": "ui:indents.spaces4",
+         "tab": "ui:indents.tab"
+        }
+       },
+       "sortKeys": {
+        "label": "ui:options.sortKeys",
+        "shot": "sorted"
+       },
+       "allowComments": {
+        "label": "ui:options.allowComments",
+        "shot": "comment-allowed"
+       }
+      },
+      "limits": [
+       "MAX_INPUT",
+       "LIVE_INPUT",
+       "MAX_DEPTH"
+      ],
+      "related": [
+       "json-query",
+       "json-schema",
+       "yaml-json",
+       "json-csv",
+       "json-to-code"
+      ],
+      "keyphrases": [
+       "json форматтер",
+       "проверить json"
+      ]
+     },
+     "title": "Форматирование и проверка JSON",
+     "description": "Форматируйте, проверяйте и минифицируйте JSON в браузере. Числа и порядок ключей остаются как есть, ошибка указывает строку, текст не покидает компьютер.",
+     "draft": true,
+     "keywords": [
+      "json форматтер",
+      "проверить json",
+      "валидатор json",
+      "форматировать json",
+      "минифицировать json",
+      "сортировка ключей json",
+      "json с комментариями",
+      "json beautifier",
+      "jsonc"
+     ]
+    },
+    "body": "\n# Форматирование и проверка JSON\n\n{{facts.summary}}\n\n{{media.demo}}\n\nИнструмент JSON форматирует, проверяет и минифицирует JSON сразу, как вы его вставляете. Он работает во вкладке\nбраузера, в том числе без сети: текст никуда не отправляется.\n\nОн меняет только оформление. Числа остаются как записаны, поэтому 20-значный id не округляется. Ключи идут в прежнем\nпорядке, пока вы не попросите их отсортировать, а повторяющийся ключ сохраняется, и о нём сообщается.\n\n## Как это работает {#how}\n\nВставьте или наберите JSON в поле «{{ui:panes.input}}» либо откройте файл кнопкой «{{ui:options.openFile}}».\nРезультат сразу появится в поле «{{ui:panes.result}}». Под вводом инструмент пишет «{{ui:messages.valid}}» или называет\nстроку и столбец первой ошибки; нажмите на ошибку, и курсор встанет туда.\n\nВвод до {{facts.limits.LIVE_INPUT}} символов проверяется при каждом изменении. Более длинный ждёт нажатия кнопки\n«{{ui:options.run}}» и обрабатывается в фоновом потоке, поэтому страница продолжает отвечать. Инструмент принимает до\n{{facts.limits.MAX_INPUT}} символов.\n\n## Пошагово {#steps}\n\n### Форматирование, сортировка и минификация {#tour.main}\n\n1. Вставьте JSON — он сразу отформатирован, статус: «{{ui:messages.valid}}». {#step.main.paste}\n2. Включите «{{ui:options.sortKeys}}»: ключи по алфавиту, массивы без изменений. {#step.main.sort}\n3. Режим «{{ui:options.minify}}»: одна строка без пробелов. {#step.main.minify}\n4. «{{kit:copy.copy}}» кладёт результат в буфер. {#step.main.copy}\n\n### JSON с комментариями {#tour.comments}\n\n{{media.shot.comment-refused}}\n\n1. Комментарий — не JSON: указаны строка и столбец. {#step.comments.refused}\n2. С включённой настройкой «{{ui:options.allowComments}}» строгий JSON: без комментария и запятой.\n   {#step.comments.allowed}\n\n## Настройки {#settings}\n\n{{facts.settings}}\n\n- Режим «{{ui:options.format}}» печатает JSON с отступами. Режим «{{ui:options.minify}}» убирает все пробелы и переносы\n  строк, без которых можно обойтись. {#setting.mode}\n- Насколько сдвигается каждый уровень в режиме «{{ui:options.format}}». {#setting.indent}\n- Расставляет ключи каждого объекта по алфавиту, на всех уровнях. Массивы сохраняют порядок. Удобно перед сравнением\n  двух документов. {#setting.sortKeys}\n- Принимает JSON с комментариями и лишними запятыми в конце, например tsconfig.json. Результат — строгий JSON:\n  комментарии и лишние запятые убираются, а заметка сообщает, сколько их было. {#setting.allowComments}\n\n## Ограничения {#limits}\n\n{{facts.limits}}\n\n## Что остаётся на вашем компьютере {#privacy}\n\n{{facts.history}}\n\n## С новой вкладки {#new-tab}\n\n{{facts.newTab}}\n\n## Похожие инструменты {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
    }
   },
   "lock": {
@@ -896,7 +963,7 @@
    "facts": "8dd25f63d99c8a34",
    "tours": {
     "main": {
-     "source": "f759220bdbd76382",
+     "source": "8718916104b02fd7",
      "checkpoints": {
       "formatted": "d6af97b0418f7a1c",
       "sorted": "9c1b16f18db60be4",
@@ -945,6 +1012,43 @@
       },
       "related": {
        "text": "a80875a5ef6ed01d",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    },
+    "ru": {
+     "front": "580954a2c84138c0",
+     "sections": {
+      "_top": {
+       "text": "654141945e54ab35",
+       "refs": "b2a954867bd5e713"
+      },
+      "how": {
+       "text": "01315990ffa0671b",
+       "refs": "8f5baf32075a42c8"
+      },
+      "steps": {
+       "text": "da2d6d4a68ed259b",
+       "refs": "e3976ad7ff66e3b0"
+      },
+      "settings": {
+       "text": "cdce2c8259b97d81",
+       "refs": "0fc0da081d6a2410"
+      },
+      "limits": {
+       "text": "2186b3c4179f2386",
+       "refs": "93b6571506e69d04"
+      },
+      "privacy": {
+       "text": "a10e21117ad2feb2",
+       "refs": "4650a78357f15afb"
+      },
+      "new-tab": {
+       "text": "7695d015f1190e87",
+       "refs": "241a95032ba48577"
+      },
+      "related": {
+       "text": "228070ec3b187994",
        "refs": "7f8b85dbb5bbf36c"
       }
      }

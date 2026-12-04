@@ -1,0 +1,759 @@
+{
+ "generator": "devtab tool-docs v1 (scripts/tool-docs.mjs)",
+ "version": 1,
+ "from": {
+  "version": "0.0.1",
+  "commit": "10e1b07",
+  "dirty": false
+ },
+ "tool": "html-preview",
+ "order": 24,
+ "output": {
+  "origin": "input"
+ },
+ "detect": true,
+ "shortcut": null,
+ "keywords": [
+  "html",
+  "preview",
+  "render",
+  "email",
+  "template",
+  "snippet",
+  "css",
+  "sandbox"
+ ],
+ "title": {
+  "de": "HTML-Vorschau",
+  "en": "HTML Preview",
+  "es": "Vista previa de HTML",
+  "fr": "Aperçu HTML",
+  "pt_BR": "Prévia de HTML",
+  "ru": "Предпросмотр HTML"
+ },
+ "summary": {
+  "de": "Zeigt eingefügtes HTML mit seinen Stilen. Skripte laufen nie, und nichts wird geladen.",
+  "en": "Render pasted HTML with its styles. Scripts never run and nothing is loaded.",
+  "es": "Muestra el HTML pegado con sus estilos. Los scripts nunca se ejecutan y no se carga nada.",
+  "fr": "Affiche le HTML collé avec ses styles. Les scripts ne s’exécutent jamais et rien n’est chargé.",
+  "pt_BR": "Mostra o HTML colado com seus estilos. Scripts nunca são executados e nada é carregado.",
+  "ru": "Показывает вставленный HTML со стилями. Скрипты не выполняются, ничего не загружается."
+ },
+ "settings": [
+  {
+   "default": "fit",
+   "field": "width",
+   "kind": "oneOf",
+   "values": [
+    "fit",
+    "375",
+    "768",
+    "1024"
+   ]
+  }
+ ],
+ "limits": {
+  "MAX_DEPTH": 512,
+  "LIVE_INPUT": 262144,
+  "MAX_INPUT": 1048576,
+  "SETTLE_MS": 300
+ },
+ "history": {
+  "kinds": [
+   "preview"
+  ],
+  "secretKinds": []
+ },
+ "ui": {
+  "de": {
+   "definition.title": "HTML-Vorschau",
+   "definition.summary": "Zeigt eingefügtes HTML mit seinen Stilen. Skripte laufen nie, und nichts wird geladen.",
+   "history.kinds.preview": "Angesehen",
+   "history.records": "Das HTML, das Sie eingegeben oder eingefügt haben, die gewählte Breite und wann Sie das geprüfte HTML kopiert haben.",
+   "history.never": "Was die Vorschau zeigte (sie wird aus dem HTML neu gezeichnet), und Text über 1 MB (das Tool lehnt ihn ab). Was gespeichert wird, liegt im Klartext — ein Master-Passwort verschlüsselt es nicht.",
+   "options.width": "Breite",
+   "options.fit": "Einpassen",
+   "options.copy": "HTML kopieren",
+   "panes.preview": "Vorschau",
+   "panes.frame": "HTML-Vorschau",
+   "placeholders.html": "<p>HTML hier einfügen</p>",
+   "hint": "Skripte werden nicht ausgeführt. Bilder, Schriften und externe Stile werden nicht geladen. Links öffnen sich in einem neuen Tab.",
+   "errors.tooLarge": "Das HTML ist größer als 1 MB. Die HTML-Vorschau arbeitet mit bis zu 1 MB.",
+   "errors.tooDeep": "Die HTML-Elemente sind tiefer als 512 Ebenen verschachtelt. Die HTML-Vorschau arbeitet mit bis zu 512 Ebenen.",
+   "removed.line": "Nicht angezeigt: {list}.",
+   "removed.scripts": {
+    "one": "{count} Skript",
+    "other": "{count} Skripte"
+   },
+   "removed.handlers": {
+    "one": "{count} Event-Handler",
+    "other": "{count} Event-Handler"
+   },
+   "removed.images": {
+    "one": "{count} Bild",
+    "other": "{count} Bilder"
+   },
+   "removed.stylesheets": {
+    "one": "{count} externes Stylesheet",
+    "other": "{count} externe Stylesheets"
+   },
+   "removed.frames": {
+    "one": "{count} eingebetteter Frame oder eingebettetes Objekt",
+    "other": "{count} eingebettete Frames oder Objekte"
+   },
+   "removed.media": {
+    "one": "{count} Medienquelle",
+    "other": "{count} Medienquellen"
+   },
+   "removed.links": {
+    "one": "{count} Link, der sich nicht öffnen würde",
+    "other": "{count} Links, die sich nicht öffnen würden"
+   },
+   "restore.locked": "Dieser Eintrag ist verschlüsselt: Entsperren Sie den Verlauf, um ihn zu öffnen.",
+   "restore.newerSchema": "Dieser Eintrag stammt von einer neueren Version des Tools.",
+   "restore.failed": "Dieser Eintrag konnte nicht geöffnet werden.",
+   "restore.opened": "Aus dem Verlauf geöffnet: {label}.",
+   "restore.openedUnnamed": "Aus dem Verlauf geöffnet: ein Eintrag.",
+   "entry.characters": {
+    "one": "{count} Zeichen",
+    "other": "{count} Zeichen"
+   },
+   "entry.copied": "HTML kopiert"
+  },
+  "en": {
+   "definition.title": "HTML Preview",
+   "definition.summary": "Render pasted HTML with its styles. Scripts never run and nothing is loaded.",
+   "history.kinds.preview": "Previewed",
+   "history.records": "The HTML you typed or pasted, the width you chose, and when you copied the checked HTML.",
+   "history.never": "What the preview showed (it is drawn again from the HTML), or a text over 1 MB (the tool refuses it). What is kept is kept in clear — a master password does not encrypt it.",
+   "options.width": "Width",
+   "options.fit": "Fit",
+   "options.copy": "Copy HTML",
+   "panes.preview": "Preview",
+   "panes.frame": "HTML preview",
+   "placeholders.html": "<p>Paste HTML here</p>",
+   "hint": "Scripts are not run. Images, fonts and external styles are not loaded. Links open in a new tab.",
+   "errors.tooLarge": "HTML is larger than 1 MB. HTML Preview works with up to 1 MB.",
+   "errors.tooDeep": "HTML nests elements more than 512 levels deep. HTML Preview works with up to 512 levels.",
+   "removed.line": "Not shown: {list}.",
+   "removed.scripts": {
+    "one": "{count} script",
+    "other": "{count} scripts"
+   },
+   "removed.handlers": {
+    "one": "{count} event handler",
+    "other": "{count} event handlers"
+   },
+   "removed.images": {
+    "one": "{count} image",
+    "other": "{count} images"
+   },
+   "removed.stylesheets": {
+    "one": "{count} external stylesheet",
+    "other": "{count} external stylesheets"
+   },
+   "removed.frames": {
+    "one": "{count} embedded frame or object",
+    "other": "{count} embedded frames or objects"
+   },
+   "removed.media": {
+    "one": "{count} media source",
+    "other": "{count} media sources"
+   },
+   "removed.links": {
+    "one": "{count} link that would not open",
+    "other": "{count} links that would not open"
+   },
+   "restore.locked": "This entry is encrypted: unlock the history to open it.",
+   "restore.newerSchema": "This entry was kept by a newer version of the tool.",
+   "restore.failed": "This entry could not be opened.",
+   "restore.opened": "Opened from History: {label}.",
+   "restore.openedUnnamed": "Opened from History: an entry.",
+   "entry.characters": {
+    "one": "{count} character",
+    "other": "{count} characters"
+   },
+   "entry.copied": "HTML copied"
+  },
+  "es": {
+   "definition.title": "Vista previa de HTML",
+   "definition.summary": "Muestra el HTML pegado con sus estilos. Los scripts nunca se ejecutan y no se carga nada.",
+   "history.kinds.preview": "Visto",
+   "history.records": "El HTML que escribiste o pegaste, el ancho que elegiste y cuándo copiaste el HTML comprobado.",
+   "history.never": "Lo que mostró la vista previa (se dibuja de nuevo a partir del HTML) o un texto de más de 1 MB (la herramienta lo rechaza). Lo que se guarda queda en claro: una contraseña maestra no lo cifra.",
+   "options.width": "Ancho",
+   "options.fit": "Ajustar",
+   "options.copy": "Copiar HTML",
+   "panes.preview": "Vista previa",
+   "panes.frame": "Vista previa de HTML",
+   "placeholders.html": "<p>Pega el HTML aquí</p>",
+   "hint": "Los scripts no se ejecutan. Las imágenes, las fuentes y los estilos externos no se cargan. Los enlaces se abren en una pestaña nueva.",
+   "errors.tooLarge": "El HTML pesa más de 1 MB. La vista previa de HTML funciona con hasta 1 MB.",
+   "errors.tooDeep": "El HTML anida elementos a más de 512 niveles. La vista previa de HTML funciona con hasta 512 niveles.",
+   "removed.line": "No se muestra: {list}.",
+   "removed.scripts": {
+    "one": "{count} script",
+    "many": "{count} de scripts",
+    "other": "{count} scripts"
+   },
+   "removed.handlers": {
+    "one": "{count} controlador de eventos",
+    "many": "{count} de controladores de eventos",
+    "other": "{count} controladores de eventos"
+   },
+   "removed.images": {
+    "one": "{count} imagen",
+    "many": "{count} de imágenes",
+    "other": "{count} imágenes"
+   },
+   "removed.stylesheets": {
+    "one": "{count} hoja de estilos externa",
+    "many": "{count} de hojas de estilos externas",
+    "other": "{count} hojas de estilos externas"
+   },
+   "removed.frames": {
+    "one": "{count} marco u objeto incrustado",
+    "many": "{count} de marcos u objetos incrustados",
+    "other": "{count} marcos u objetos incrustados"
+   },
+   "removed.media": {
+    "one": "{count} fuente multimedia",
+    "many": "{count} de fuentes multimedia",
+    "other": "{count} fuentes multimedia"
+   },
+   "removed.links": {
+    "one": "{count} enlace que no se abriría",
+    "many": "{count} de enlaces que no se abrirían",
+    "other": "{count} enlaces que no se abrirían"
+   },
+   "restore.locked": "Esta entrada está cifrada: desbloquea el historial para abrirla.",
+   "restore.newerSchema": "Esta entrada la guardó una versión más reciente de la herramienta.",
+   "restore.failed": "No se pudo abrir esta entrada.",
+   "restore.opened": "Abierto desde el historial: {label}.",
+   "restore.openedUnnamed": "Abierto desde el historial: una entrada.",
+   "entry.characters": {
+    "one": "{count} carácter",
+    "many": "{count} de caracteres",
+    "other": "{count} caracteres"
+   },
+   "entry.copied": "HTML copiado"
+  },
+  "fr": {
+   "definition.title": "Aperçu HTML",
+   "definition.summary": "Affiche le HTML collé avec ses styles. Les scripts ne s’exécutent jamais et rien n’est chargé.",
+   "history.kinds.preview": "Prévisualisé",
+   "history.records": "Le HTML que vous avez saisi ou collé, la largeur choisie et le moment où vous avez copié le HTML vérifié.",
+   "history.never": "Ce que l’aperçu a montré (il est redessiné à partir du HTML) ou un texte de plus de 1 Mo (l’outil le refuse). Ce qui est conservé l’est en clair : un mot de passe principal ne le chiffre pas.",
+   "options.width": "Largeur",
+   "options.fit": "Ajuster",
+   "options.copy": "Copier le HTML",
+   "panes.preview": "Aperçu",
+   "panes.frame": "Aperçu HTML",
+   "placeholders.html": "<p>Collez le HTML ici</p>",
+   "hint": "Les scripts ne sont pas exécutés. Les images, les polices et les styles externes ne sont pas chargés. Les liens s’ouvrent dans un nouvel onglet.",
+   "errors.tooLarge": "Le HTML dépasse 1 Mo. L’aperçu HTML travaille jusqu’à 1 Mo.",
+   "errors.tooDeep": "Le HTML imbrique les éléments sur plus de 512 niveaux. L’aperçu HTML travaille jusqu’à 512 niveaux.",
+   "removed.line": "Non affiché : {list}.",
+   "removed.scripts": {
+    "one": "{count} script",
+    "many": "{count} de scripts",
+    "other": "{count} scripts"
+   },
+   "removed.handlers": {
+    "one": "{count} gestionnaire d’événement",
+    "many": "{count} de gestionnaires d’événements",
+    "other": "{count} gestionnaires d’événements"
+   },
+   "removed.images": {
+    "one": "{count} image",
+    "many": "{count} d’images",
+    "other": "{count} images"
+   },
+   "removed.stylesheets": {
+    "one": "{count} feuille de style externe",
+    "many": "{count} de feuilles de style externes",
+    "other": "{count} feuilles de style externes"
+   },
+   "removed.frames": {
+    "one": "{count} cadre ou objet intégré",
+    "many": "{count} de cadres ou d’objets intégrés",
+    "other": "{count} cadres ou objets intégrés"
+   },
+   "removed.media": {
+    "one": "{count} source multimédia",
+    "many": "{count} de sources multimédias",
+    "other": "{count} sources multimédias"
+   },
+   "removed.links": {
+    "one": "{count} lien qui ne s’ouvrirait pas",
+    "many": "{count} de liens qui ne s’ouvriraient pas",
+    "other": "{count} liens qui ne s’ouvriraient pas"
+   },
+   "restore.locked": "Cette entrée est chiffrée : déverrouillez l’historique pour l’ouvrir.",
+   "restore.newerSchema": "Cette entrée a été conservée par une version plus récente de l’outil.",
+   "restore.failed": "Impossible d’ouvrir cette entrée.",
+   "restore.opened": "Ouvert depuis l’historique : {label}.",
+   "restore.openedUnnamed": "Ouvert depuis l’historique : une entrée.",
+   "entry.characters": {
+    "one": "{count} caractère",
+    "many": "{count} de caractères",
+    "other": "{count} caractères"
+   },
+   "entry.copied": "HTML copié"
+  },
+  "pt_BR": {
+   "definition.title": "Prévia de HTML",
+   "definition.summary": "Mostra o HTML colado com seus estilos. Scripts nunca são executados e nada é carregado.",
+   "history.kinds.preview": "Visualizado",
+   "history.records": "O HTML que você digitou ou colou, a largura escolhida e quando você copiou o HTML verificado.",
+   "history.never": "O que a prévia mostrou (ela é desenhada de novo a partir do HTML) ou um texto acima de 1 MB (a ferramenta o recusa). O que é guardado fica em claro: uma senha mestra não o criptografa.",
+   "options.width": "Largura",
+   "options.fit": "Ajustar",
+   "options.copy": "Copiar HTML",
+   "panes.preview": "Prévia",
+   "panes.frame": "Prévia de HTML",
+   "placeholders.html": "<p>Cole o HTML aqui</p>",
+   "hint": "Scripts não são executados. Imagens, fontes e estilos externos não são carregados. Os links abrem em uma nova guia.",
+   "errors.tooLarge": "O HTML tem mais de 1 MB. A prévia de HTML funciona com até 1 MB.",
+   "errors.tooDeep": "O HTML aninha elementos em mais de 512 níveis. A prévia de HTML funciona com até 512 níveis.",
+   "removed.line": "Não mostrado: {list}.",
+   "removed.scripts": {
+    "one": "{count} script",
+    "many": "{count} de scripts",
+    "other": "{count} scripts"
+   },
+   "removed.handlers": {
+    "one": "{count} manipulador de eventos",
+    "many": "{count} de manipuladores de eventos",
+    "other": "{count} manipuladores de eventos"
+   },
+   "removed.images": {
+    "one": "{count} imagem",
+    "many": "{count} de imagens",
+    "other": "{count} imagens"
+   },
+   "removed.stylesheets": {
+    "one": "{count} folha de estilo externa",
+    "many": "{count} de folhas de estilo externas",
+    "other": "{count} folhas de estilo externas"
+   },
+   "removed.frames": {
+    "one": "{count} quadro ou objeto incorporado",
+    "many": "{count} de quadros ou objetos incorporados",
+    "other": "{count} quadros ou objetos incorporados"
+   },
+   "removed.media": {
+    "one": "{count} fonte de mídia",
+    "many": "{count} de fontes de mídia",
+    "other": "{count} fontes de mídia"
+   },
+   "removed.links": {
+    "one": "{count} link que não abriria",
+    "many": "{count} de links que não abririam",
+    "other": "{count} links que não abririam"
+   },
+   "restore.locked": "Esta entrada está criptografada: desbloqueie o histórico para abri-la.",
+   "restore.newerSchema": "Esta entrada foi guardada por uma versão mais nova da ferramenta.",
+   "restore.failed": "Não foi possível abrir esta entrada.",
+   "restore.opened": "Aberto do histórico: {label}.",
+   "restore.openedUnnamed": "Aberto do histórico: uma entrada.",
+   "entry.characters": {
+    "one": "{count} caractere",
+    "many": "{count} de caracteres",
+    "other": "{count} caracteres"
+   },
+   "entry.copied": "HTML copiado"
+  },
+  "ru": {
+   "definition.title": "Предпросмотр HTML",
+   "definition.summary": "Показывает вставленный HTML со стилями. Скрипты не выполняются, ничего не загружается.",
+   "history.kinds.preview": "Просмотрено",
+   "history.records": "HTML, который вы ввели или вставили, выбранная ширина и момент, когда вы скопировали проверенный HTML.",
+   "history.never": "То, что показал предпросмотр (он рисуется заново из HTML), и текст больше 1 МБ (инструмент его отклоняет). Что сохранено, хранится в открытом виде — мастер-пароль его не шифрует.",
+   "options.width": "Ширина",
+   "options.fit": "По ширине",
+   "options.copy": "Копировать HTML",
+   "panes.preview": "Предпросмотр",
+   "panes.frame": "Предпросмотр HTML",
+   "placeholders.html": "<p>Вставьте HTML сюда</p>",
+   "hint": "Скрипты не выполняются. Изображения, шрифты и внешние стили не загружаются. Ссылки открываются в новой вкладке.",
+   "errors.tooLarge": "HTML больше 1 МБ. Предпросмотр HTML работает с HTML до 1 МБ.",
+   "errors.tooDeep": "Элементы HTML вложены глубже 512 уровней. Предпросмотр HTML работает с вложенностью до 512 уровней.",
+   "removed.line": "Не показано: {list}.",
+   "removed.scripts": {
+    "one": "{count} скрипт",
+    "few": "{count} скрипта",
+    "many": "{count} скриптов",
+    "other": "{count} скрипта"
+   },
+   "removed.handlers": {
+    "one": "{count} обработчик событий",
+    "few": "{count} обработчика событий",
+    "many": "{count} обработчиков событий",
+    "other": "{count} обработчика событий"
+   },
+   "removed.images": {
+    "one": "{count} изображение",
+    "few": "{count} изображения",
+    "many": "{count} изображений",
+    "other": "{count} изображения"
+   },
+   "removed.stylesheets": {
+    "one": "{count} внешняя таблица стилей",
+    "few": "{count} внешние таблицы стилей",
+    "many": "{count} внешних таблиц стилей",
+    "other": "{count} внешней таблицы стилей"
+   },
+   "removed.frames": {
+    "one": "{count} встроенный фрейм или объект",
+    "few": "{count} встроенных фрейма или объекта",
+    "many": "{count} встроенных фреймов или объектов",
+    "other": "{count} встроенного фрейма или объекта"
+   },
+   "removed.media": {
+    "one": "{count} источник медиа",
+    "few": "{count} источника медиа",
+    "many": "{count} источников медиа",
+    "other": "{count} источника медиа"
+   },
+   "removed.links": {
+    "one": "{count} ссылка, которая не откроется",
+    "few": "{count} ссылки, которые не откроются",
+    "many": "{count} ссылок, которые не откроются",
+    "other": "{count} ссылки, которые не откроются"
+   },
+   "restore.locked": "Эта запись зашифрована: чтобы открыть её, разблокируйте историю.",
+   "restore.newerSchema": "Эту запись сохранила более новая версия инструмента.",
+   "restore.failed": "Не удалось открыть эту запись.",
+   "restore.opened": "Открыто из истории: {label}.",
+   "restore.openedUnnamed": "Открыто из истории: запись.",
+   "entry.characters": {
+    "one": "{count} символ",
+    "few": "{count} символа",
+    "many": "{count} символов",
+    "other": "{count} символа"
+   },
+   "entry.copied": "HTML скопирован"
+  }
+ },
+ "kit": {
+  "de": {
+   "copy.copy": "Kopieren",
+   "copy.copied": "Kopiert",
+   "copy.notCopied": "Nicht kopiert",
+   "copy.copyName": "{name} kopieren",
+   "toolPage.resetSettings": "Einstellungen zurücksetzen",
+   "toolPage.settingsReset": "Einstellungen auf die Standardwerte zurückgesetzt.",
+   "shown.characters": {
+    "one": "Angezeigt werden die ersten {shown} von {count} Zeichen.",
+    "other": "Angezeigt werden die ersten {shown} von {count} Zeichen."
+   },
+   "shown.lines": {
+    "one": "Angezeigt werden die ersten {shown} von {count} Zeile.",
+    "other": "Angezeigt werden die ersten {shown} von {count} Zeilen."
+   },
+   "shown.copyTakesAll": "„Kopieren“ kopiert alles.",
+   "shown.copyAndSaveTakeAll": "„Kopieren“ und „Speichern“ nehmen alles."
+  },
+  "en": {
+   "copy.copy": "Copy",
+   "copy.copied": "Copied",
+   "copy.notCopied": "Not copied",
+   "copy.copyName": "Copy {name}",
+   "toolPage.resetSettings": "Reset settings",
+   "toolPage.settingsReset": "Settings reset to defaults.",
+   "shown.characters": {
+    "one": "Showing the first {shown} of {count} character.",
+    "other": "Showing the first {shown} of {count} characters."
+   },
+   "shown.lines": {
+    "one": "Showing the first {shown} of {count} line.",
+    "other": "Showing the first {shown} of {count} lines."
+   },
+   "shown.copyTakesAll": "Copy copies all.",
+   "shown.copyAndSaveTakeAll": "Copy and Save take all."
+  },
+  "es": {
+   "copy.copy": "Copiar",
+   "copy.copied": "Copiado",
+   "copy.notCopied": "No copiado",
+   "copy.copyName": "Copiar {name}",
+   "toolPage.resetSettings": "Restablecer la configuración",
+   "toolPage.settingsReset": "Configuración restablecida a los valores predeterminados.",
+   "shown.characters": {
+    "one": "Se muestran los primeros {shown} de {count} carácter.",
+    "many": "Se muestran los primeros {shown} de {count} de caracteres.",
+    "other": "Se muestran los primeros {shown} de {count} caracteres."
+   },
+   "shown.lines": {
+    "one": "Se muestran las primeras {shown} de {count} línea.",
+    "many": "Se muestran las primeras {shown} de {count} de líneas.",
+    "other": "Se muestran las primeras {shown} de {count} líneas."
+   },
+   "shown.copyTakesAll": "Copiar copia todo.",
+   "shown.copyAndSaveTakeAll": "Copiar y Guardar toman todo."
+  },
+  "fr": {
+   "copy.copy": "Copier",
+   "copy.copied": "Copié",
+   "copy.notCopied": "Non copié",
+   "copy.copyName": "Copier {name}",
+   "toolPage.resetSettings": "Réinitialiser les paramètres",
+   "toolPage.settingsReset": "Paramètres réinitialisés aux valeurs par défaut.",
+   "shown.characters": {
+    "one": "Affichage des {shown} premiers sur {count} caractère.",
+    "many": "Affichage des {shown} premiers sur {count} de caractères.",
+    "other": "Affichage des {shown} premiers sur {count} caractères."
+   },
+   "shown.lines": {
+    "one": "Affichage des {shown} premières sur {count} ligne.",
+    "many": "Affichage des {shown} premières sur {count} de lignes.",
+    "other": "Affichage des {shown} premières sur {count} lignes."
+   },
+   "shown.copyTakesAll": "Copier copie tout.",
+   "shown.copyAndSaveTakeAll": "Copier et Enregistrer prennent tout."
+  },
+  "pt_BR": {
+   "copy.copy": "Copiar",
+   "copy.copied": "Copiado",
+   "copy.notCopied": "Não copiado",
+   "copy.copyName": "Copiar {name}",
+   "toolPage.resetSettings": "Redefinir configurações",
+   "toolPage.settingsReset": "Configurações redefinidas para o padrão.",
+   "shown.characters": {
+    "one": "Mostrando os primeiros {shown} de {count} caractere.",
+    "many": "Mostrando os primeiros {shown} de {count} de caracteres.",
+    "other": "Mostrando os primeiros {shown} de {count} caracteres."
+   },
+   "shown.lines": {
+    "one": "Mostrando as primeiras {shown} de {count} linha.",
+    "many": "Mostrando as primeiras {shown} de {count} de linhas.",
+    "other": "Mostrando as primeiras {shown} de {count} linhas."
+   },
+   "shown.copyTakesAll": "Copiar copia tudo.",
+   "shown.copyAndSaveTakeAll": "Copiar e Salvar levam tudo."
+  },
+  "ru": {
+   "copy.copy": "Копировать",
+   "copy.copied": "Скопировано",
+   "copy.notCopied": "Не скопировано",
+   "copy.copyName": "Копировать: {name}",
+   "toolPage.resetSettings": "Сбросить настройки",
+   "toolPage.settingsReset": "Настройки сброшены к значениям по умолчанию.",
+   "shown.characters": {
+    "one": "Показаны первые {shown} из {count} символа.",
+    "few": "Показаны первые {shown} из {count} символов.",
+    "many": "Показаны первые {shown} из {count} символов.",
+    "other": "Показаны первые {shown} из {count} символа."
+   },
+   "shown.lines": {
+    "one": "Показаны первые {shown} из {count} строки.",
+    "few": "Показаны первые {shown} из {count} строк.",
+    "many": "Показаны первые {shown} из {count} строк.",
+    "other": "Показаны первые {shown} из {count} строки."
+   },
+   "shown.copyTakesAll": "«Копировать» копирует всё.",
+   "shown.copyAndSaveTakeAll": "«Копировать» и «Сохранить» берут всё."
+  }
+ },
+ "docs": {
+  "tour": {
+   "version": 1,
+   "tool": "html-preview",
+   "env": {
+    "clock": "2026-01-15T10:00:00Z"
+   },
+   "tours": [
+    {
+     "id": "main",
+     "film": true,
+     "steps": [
+      {
+       "id": "open",
+       "do": "hold",
+       "silent": true,
+       "hold": 1000
+      },
+      {
+       "id": "paste",
+       "do": "paste",
+       "at": "doc:input",
+       "fixture": "email.html",
+       "expect": [
+        {
+         "at": "doc:removed",
+         "says": "ui:removed.line",
+         "with": {
+          "list": [
+           {
+            "says": "ui:removed.scripts",
+            "with": {
+             "count": 1
+            }
+           },
+           ", ",
+           {
+            "says": "ui:removed.images",
+            "with": {
+             "count": 1
+            }
+           },
+           ", ",
+           {
+            "says": "ui:removed.stylesheets",
+            "with": {
+             "count": 1
+            }
+           }
+          ]
+         }
+        }
+       ],
+       "focus": "doc:frame",
+       "shot": "preview",
+       "hold": 6500
+      },
+      {
+       "id": "width",
+       "do": "press",
+       "at": {
+        "at": "ui:options.width",
+        "role": "combobox"
+       },
+       "keys": "3",
+       "expect": [
+        {
+         "at": {
+          "at": "ui:options.width",
+          "role": "combobox"
+         },
+         "says": "375 px"
+        }
+       ],
+       "focus": "doc:frame",
+       "shot": "narrow",
+       "hold": 5000
+      },
+      {
+       "id": "copy",
+       "do": "click",
+       "at": "ui:options.copy",
+       "expect": [
+        {
+         "copied": "<!doctype html>\n<html><head><style>\n  body { margin: 0; font-family: Arial, sans-serif; background: #f4f4f7; }\n  .card { max-width: 480px; margin: 24px auto; padding: 24px; background: #fff; border-radius: 8px; }\n  h1 { margin: 0 0 12px; color: #1a73e8; font-size: 22px; }\n  .button { display: inline-block; padding: 10px 18px; background: #1a73e8; color: #fff; border-radius: 6px; text-decoration: none; }\n  @media (max-width: 500px) { .card { margin: 0; border-radius: 0; } h1 { font-size: 18px; } }\n</style></head><body>\n<div class=\"card\">\n  <span class=\"html-preview-image\" title=\"Image not loaded: https://cdn.example.com/logo.png\" style=\";width:120px;height:40px\">ACME</span>\n  <h1>Your order has shipped</h1>\n  <p>Order <b>#1042</b> is on its way and should arrive on Friday.</p>\n  <a class=\"button\" href=\"https://example.com/orders/1042\" target=\"_blank\" rel=\"noopener noreferrer\">Track the parcel</a>\n</div>\n\n</body></html>"
+        }
+       ],
+       "hold": 6300
+      }
+     ]
+    }
+   ]
+  },
+  "pages": {
+   "en": {
+    "front": {
+     "slug": "html-preview",
+     "params": {
+      "demo": {
+       "tour": "main",
+       "poster": "preview"
+      },
+      "settings": {
+       "width": {
+        "label": "ui:options.width",
+        "values": {
+         "375": "375 px",
+         "768": "768 px",
+         "1024": "1024 px",
+         "fit": "ui:options.fit"
+        },
+        "shot": "narrow"
+       }
+      },
+      "limits": [
+       "MAX_INPUT",
+       "LIVE_INPUT",
+       "MAX_DEPTH"
+      ],
+      "related": [
+       "markdown-preview",
+       "html-entities",
+       "html-to-jsx",
+       "code-format",
+       "svg-to-css"
+      ],
+      "keyphrases": [
+       "html preview",
+       "html viewer"
+      ]
+     },
+     "title": "HTML preview without scripts",
+     "description": "See how pasted HTML looks with its styles: an email, a template, a server response. Scripts never run and nothing loads from the network.",
+     "draft": true,
+     "keywords": [
+      "html preview",
+      "html viewer",
+      "render html",
+      "preview html email",
+      "html email preview",
+      "view html"
+     ]
+    },
+    "body": "\n# HTML preview without scripts\n\n{{facts.summary}}\n\n{{media.demo}}\n\nThe HTML Preview tool shows how a piece of HTML looks with its styles: a fragment of an email, a template, a part of a\npage, a server's answer. It runs in the browser tab: the HTML is never sent anywhere, and nothing it names is loaded.\n\n## How it works {#how}\n\nPaste or type HTML on the left. The preview on the right follows every change. It keeps the HTML's own styles — a\n`<style>` element and `style` attributes — and leaves out everything that would run or load:\n\n- scripts and event handlers are removed;\n- an image is shown as a frame with its `alt` text and the size from its `width` and `height`;\n- external stylesheets, `@import` and `url(…)` in CSS are not loaded;\n- embedded frames and objects are removed, and media sources are not loaded;\n- a link opens only by a click, in a new tab, and only for `http`, `https` and `mailto` addresses.\n\nThe line above the preview says what was not shown. The preview is a sandboxed frame without scripts, with a policy\nthat lets nothing load; even if something slipped through the check, it could not run.\n\n{{ui:options.copy}} copies the checked HTML as one document: what the preview shows, without scripts and handlers, with\nthe image frames in place of the images.\n\nInput of up to {{facts.limits.LIVE_INPUT}} characters is drawn on every change; a larger one a moment after you stop\ntyping. The tool takes up to {{facts.limits.MAX_INPUT}} characters.\n\n## Step by step {#steps}\n\n### Look at an email {#tour.main}\n\n1. Paste HTML. The preview keeps its styles, and the line above it says what was not shown. {#step.main.paste}\n2. A narrower {{ui:options.width}} shows how the layout looks on a phone. {#step.main.width}\n3. {{ui:options.copy}} copies the checked HTML, without the script and with a frame for the image.\n   {#step.main.copy}\n\n## Settings {#settings}\n\n{{facts.settings}}\n\n- How wide the preview is. {{ui:options.fit}} takes the width of the column; a fixed width wider than the column\n  scrolls sideways. {#setting.width}\n\n## Limits {#limits}\n\n{{facts.limits}}\n\n## What stays on your computer {#privacy}\n\n{{facts.history}}\n\n## From the new tab {#new-tab}\n\n{{facts.newTab}}\n\n## Related tools {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   }
+  },
+  "lock": {
+   "version": 1,
+   "tool": "html-preview",
+   "facts": "b18d39c58c6c97c8",
+   "tours": {
+    "main": {
+     "source": "63f96feb08cb5f86",
+     "checkpoints": {
+      "preview": "a88173518be53323",
+      "narrow": "b8013881d8ded5e3"
+     }
+    }
+   },
+   "pages": {
+    "en": {
+     "front": "b689d96acfaaf998",
+     "sections": {
+      "_top": {
+       "text": "7b3a7b65f91ccb2c",
+       "refs": "68ea8ba1fc6071b7"
+      },
+      "how": {
+       "text": "e121ed958ad58959",
+       "refs": "92f4781a31c106e5"
+      },
+      "steps": {
+       "text": "438915bc89d84b80",
+       "refs": "5228102c5e1e8077"
+      },
+      "settings": {
+       "text": "638e7d55a6811600",
+       "refs": "da71b6091ff7f81c"
+      },
+      "limits": {
+       "text": "2378afb4fd3d0607",
+       "refs": "93b6571506e69d04"
+      },
+      "privacy": {
+       "text": "30f2b5a4b1ffe292",
+       "refs": "4650a78357f15afb"
+      },
+      "new-tab": {
+       "text": "0ec3284bedd6dc44",
+       "refs": "241a95032ba48577"
+      },
+      "related": {
+       "text": "a80875a5ef6ed01d",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    }
+   }
+  }
+ }
+}

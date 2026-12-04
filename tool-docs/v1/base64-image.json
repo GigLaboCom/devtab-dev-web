@@ -1,0 +1,955 @@
+{
+ "generator": "devtab tool-docs v1 (scripts/tool-docs.mjs)",
+ "version": 1,
+ "from": {
+  "version": "0.0.1",
+  "commit": "10e1b07",
+  "dirty": false
+ },
+ "tool": "base64-image",
+ "order": 27,
+ "output": {
+  "origin": "input"
+ },
+ "detect": true,
+ "shortcut": null,
+ "keywords": [
+  "base64",
+  "image",
+  "data uri",
+  "data url",
+  "png",
+  "jpeg",
+  "svg",
+  "img",
+  "css url",
+  "inline image"
+ ],
+ "title": {
+  "de": "Base64-Bild",
+  "en": "Base64 Image",
+  "es": "Imagen Base64",
+  "fr": "Image Base64",
+  "pt_BR": "Imagem Base64",
+  "ru": "Изображение Base64"
+ },
+ "summary": {
+  "de": "Macht aus einem Bild einen Data-URI oder Base64 und aus einem Data-URI wieder ein Bild.",
+  "en": "Turn an image into Base64 or a data URI, and a data URI back into an image.",
+  "es": "Convierte una imagen en un data URI o en Base64, y un data URI de nuevo en imagen.",
+  "fr": "Transforme une image en data URI ou en Base64, et un data URI en image.",
+  "pt_BR": "Transforma uma imagem em data URI ou Base64, e um data URI de volta em imagem.",
+  "ru": "Превращает изображение в data URI или Base64, а data URI — обратно в изображение."
+ },
+ "settings": [
+  {
+   "default": "encode",
+   "field": "mode",
+   "kind": "oneOf",
+   "values": [
+    "encode",
+    "decode"
+   ]
+  },
+  {
+   "default": "dataUri",
+   "field": "form",
+   "kind": "oneOf",
+   "values": [
+    "dataUri",
+    "base64",
+    "img",
+    "css"
+   ]
+  },
+  {
+   "default": 0,
+   "field": "lineLength",
+   "kind": "oneOf",
+   "values": [
+    0,
+    64,
+    76
+   ]
+  }
+ ],
+ "limits": {
+  "MAX_IMAGE_BYTES": 10485760,
+  "MAX_INPUT_CHARS": 14680064,
+  "LIVE_INPUT_CHARS": 1048576,
+  "SETTLE_MS": 300,
+  "MAX_PREVIEW_PIXELS": 100000000
+ },
+ "history": {
+  "kinds": [
+   "encode",
+   "decode"
+  ],
+  "secretKinds": []
+ },
+ "ui": {
+  "de": {
+   "definition.title": "Base64-Bild",
+   "definition.summary": "Macht aus einem Bild einen Data-URI oder Base64 und aus einem Data-URI wieder ein Bild.",
+   "history.kinds.encode": "Kodiert",
+   "history.kinds.decode": "Dekodiert",
+   "history.records": "Das kodierte oder dekodierte Bild (bis 1 MiB), sein Typ, seine Größe und Abmessungen sowie die Ausgabeform.",
+   "history.never": "Ein Bild über 1 MiB, der Dateiname und der Base64-Text (er wird aus dem Bild neu erzeugt).",
+   "options.direction": "Richtung",
+   "options.encode": "Kodieren",
+   "options.decode": "Dekodieren",
+   "options.output": "Ausgabe",
+   "options.lineLength": "Zeilenlänge",
+   "options.noWrapping": "Kein Umbruch",
+   "options.clear": "Leeren",
+   "panes.image": "Bild",
+   "panes.result": "Ergebnis",
+   "panes.input": "Base64 oder Data-URI",
+   "drop.idle": "Bild hierher ziehen, einfügen oder",
+   "drop.dragging": "Bild hier ablegen",
+   "drop.choose": "Bild auswählen",
+   "drop.limit": "PNG, JPEG, GIF, WebP, AVIF, BMP, ICO oder SVG, bis zu 10 MiB",
+   "buttons.save": "Speichern",
+   "buttons.saveImage": "Bild speichern",
+   "buttons.copyDataUri": "Data-URI kopieren",
+   "buttons.copyImage": "Bild kopieren",
+   "buttons.copied": "Kopiert",
+   "buttons.notCopied": "Nicht kopiert",
+   "facts.type": "Typ",
+   "facts.dimensions": "Abmessungen",
+   "facts.size": "Größe",
+   "facts.base64Length": "Base64-Länge",
+   "facts.file": "Datei",
+   "facts.unknown": "unbekannt",
+   "facts.ofImage": "Angaben zum Bild",
+   "facts.characters": {
+    "one": "{count} Zeichen",
+    "other": "{count} Zeichen"
+   },
+   "preview.of": "Vorschau von {name}",
+   "preview.ofImage": "Vorschau des Bilds",
+   "preview.ofDecoded": "Vorschau des dekodierten Bilds",
+   "preview.damaged": "Das Bild konnte nicht angezeigt werden: Die Daten sind möglicherweise beschädigt.",
+   "preview.svgUnavailable": "Die SVG-Vorschau ist in diesem Browser nicht verfügbar.",
+   "preview.refused": "Keine Vorschau: Das Bild gibt {width} × {height} Pixel an, mehr als die {megapixels} Megapixel, die eine Vorschau dekodieren darf.",
+   "working.reading": "Wird gelesen…",
+   "working.decoding": "Wird dekodiert…",
+   "messages.fileTooLarge": "Das Bild hat {bytes} Bytes ({size}). Dieses Tool verarbeitet Bilder bis zu 10 MiB.",
+   "messages.inputTooLarge": "Die Eingabe ist größer als 14 MB Base64 (etwa 10 MiB Bild).",
+   "messages.shown": "Angezeigt werden die ersten {shown} von {total} Zeichen. „Kopieren“ kopiert alles.",
+   "messages.onlyFirst": "Nur die erste Datei wird verwendet.",
+   "messages.unreadable": "Diese Datei konnte nicht gelesen werden.",
+   "messages.notCopied": "Nicht kopiert: Der Browser hat es nicht erlaubt.",
+   "messages.activeSvg": "Dieses SVG enthält Skripte oder externe Verweise. Sie werden hier nicht ausgeführt, könnten aber laufen, wenn Sie die gespeicherte Datei in einem Browser öffnen.",
+   "messages.declaredMismatch": "Angegeben ist {declared}, die Bytes sind aber {type}.",
+   "messages.errorAt": "Zeile {line}, Spalte {column}: {message}",
+   "errors.invalidCharacter": "ungültiges Zeichen {char}",
+   "errors.misplacedPadding": "Padding „=“ an falscher Stelle",
+   "errors.oneTooMany": "ein Zeichen zu viel am Ende",
+   "errors.noComma": "ein Data-URI braucht vor den Daten ein Komma",
+   "errors.noSrc": "ein <img>-Tag braucht ein src-Attribut mit den Bilddaten",
+   "errors.address": "Das ist eine Adresse, keine Bilddaten: Dieses Tool lädt nie etwas von Adressen. Speichern Sie das Bild und wählen Sie es unter „Kodieren“ aus, oder fügen Sie seinen Data-URI oder Base64 ein.",
+   "errors.notAnImage": "kein Bild, das dieses Tool erkennt (PNG, JPEG, GIF, WebP, AVIF, BMP, ICO, SVG)",
+   "errors.unsupported": "{format}-Bilder kann Chrome nicht anzeigen; dieses Tool nimmt sie nicht an.",
+   "restore.locked": "Dieser Eintrag ist verschlüsselt: Entsperren Sie den Verlauf, um ihn zu öffnen.",
+   "restore.newer": "Dieser Eintrag wurde von einer neueren Version des Tools gespeichert.",
+   "restore.failed": "Dieser Eintrag konnte nicht geöffnet werden.",
+   "restore.opened": "Aus dem Verlauf geöffnet: {label}.",
+   "restore.anEntry": "ein Eintrag",
+   "size.bytes": {
+    "one": "{count} Byte",
+    "other": "{count} Bytes"
+   },
+   "size.kib": "{value} KiB",
+   "size.mib": "{value} MiB",
+   "entry.encode": "Kodieren",
+   "entry.decode": "Dekodieren",
+   "entry.linesOf": "Zeilen zu {length}",
+   "entry.chosen": "ausgewählt",
+   "entry.copied": "kopiert",
+   "entry.saved": "gespeichert",
+   "entry.dataUriCopied": "Data-URI kopiert",
+   "entry.imageCopied": "Bild kopiert"
+  },
+  "en": {
+   "definition.title": "Base64 Image",
+   "definition.summary": "Turn an image into Base64 or a data URI, and a data URI back into an image.",
+   "history.kinds.encode": "Encoded",
+   "history.kinds.decode": "Decoded",
+   "history.records": "The image you encoded or decoded (up to 1 MiB), its type, size and dimensions, and the output form.",
+   "history.never": "An image over 1 MiB, the file’s name, and the Base64 text (it is made again from the image).",
+   "options.direction": "Direction",
+   "options.encode": "Encode",
+   "options.decode": "Decode",
+   "options.output": "Output",
+   "options.lineLength": "Line length",
+   "options.noWrapping": "No wrapping",
+   "options.clear": "Clear",
+   "panes.image": "Image",
+   "panes.result": "Result",
+   "panes.input": "Base64 or data URI",
+   "drop.idle": "Drop an image here, paste it, or",
+   "drop.dragging": "Drop the image here",
+   "drop.choose": "Choose image",
+   "drop.limit": "PNG, JPEG, GIF, WebP, AVIF, BMP, ICO or SVG, up to 10 MiB",
+   "buttons.save": "Save",
+   "buttons.saveImage": "Save image",
+   "buttons.copyDataUri": "Copy data URI",
+   "buttons.copyImage": "Copy image",
+   "buttons.copied": "Copied",
+   "buttons.notCopied": "Not copied",
+   "facts.type": "Type",
+   "facts.dimensions": "Dimensions",
+   "facts.size": "Size",
+   "facts.base64Length": "Base64 length",
+   "facts.file": "File",
+   "facts.unknown": "unknown",
+   "facts.ofImage": "Image facts",
+   "facts.characters": {
+    "one": "{count} character",
+    "other": "{count} characters"
+   },
+   "preview.of": "Preview of {name}",
+   "preview.ofImage": "Preview of the image",
+   "preview.ofDecoded": "Preview of the decoded image",
+   "preview.damaged": "The image could not be shown: the data may be damaged.",
+   "preview.svgUnavailable": "SVG preview is not available in this browser.",
+   "preview.refused": "No preview: the image says it is {width} × {height} pixels, more than the {megapixels} megapixels a preview may decode.",
+   "working.reading": "Reading…",
+   "working.decoding": "Decoding…",
+   "messages.fileTooLarge": "The image is {bytes} bytes ({size}). This tool works with images up to 10 MiB.",
+   "messages.inputTooLarge": "Input is larger than 14 MB of Base64 (about 10 MiB of image).",
+   "messages.shown": "Showing the first {shown} of {total} characters. Copy copies all.",
+   "messages.onlyFirst": "Only the first file is used.",
+   "messages.unreadable": "This file could not be read.",
+   "messages.notCopied": "Not copied: the browser did not allow it.",
+   "messages.activeSvg": "This SVG contains scripts or external references. They do not run here, but may run if you open the saved file in a browser.",
+   "messages.declaredMismatch": "Declared {declared}, but the bytes are {type}.",
+   "messages.errorAt": "Line {line}, column {column}: {message}",
+   "errors.invalidCharacter": "invalid character {char}",
+   "errors.misplacedPadding": "misplaced padding \"=\"",
+   "errors.oneTooMany": "one character too many at the end",
+   "errors.noComma": "a data URI needs a comma before the data",
+   "errors.noSrc": "an <img> tag needs a src attribute with the image data",
+   "errors.address": "This is an address, not image data: this tool never fetches anything. Save the image and choose it in Encode, or paste its data URI or Base64.",
+   "errors.notAnImage": "not an image this tool recognises (PNG, JPEG, GIF, WebP, AVIF, BMP, ICO, SVG)",
+   "errors.unsupported": "{format} images cannot be shown by Chrome; this tool does not accept them.",
+   "restore.locked": "This entry is encrypted: unlock the history to open it.",
+   "restore.newer": "This entry was kept by a newer version of the tool.",
+   "restore.failed": "This entry could not be opened.",
+   "restore.opened": "Opened from History: {label}.",
+   "restore.anEntry": "an entry",
+   "size.bytes": {
+    "one": "{count} byte",
+    "other": "{count} bytes"
+   },
+   "size.kib": "{value} KiB",
+   "size.mib": "{value} MiB",
+   "entry.encode": "Encode",
+   "entry.decode": "Decode",
+   "entry.linesOf": "lines of {length}",
+   "entry.chosen": "chosen",
+   "entry.copied": "copied",
+   "entry.saved": "saved",
+   "entry.dataUriCopied": "data URI copied",
+   "entry.imageCopied": "image copied"
+  },
+  "es": {
+   "definition.title": "Imagen Base64",
+   "definition.summary": "Convierte una imagen en un data URI o en Base64, y un data URI de nuevo en imagen.",
+   "history.kinds.encode": "Codificado",
+   "history.kinds.decode": "Decodificado",
+   "history.records": "La imagen que codificaste o decodificaste (hasta 1 MiB), su tipo, tamaño y dimensiones, y la forma de salida.",
+   "history.never": "Una imagen de más de 1 MiB, el nombre del archivo y el texto Base64 (se vuelve a generar a partir de la imagen).",
+   "options.direction": "Dirección",
+   "options.encode": "Codificar",
+   "options.decode": "Decodificar",
+   "options.output": "Salida",
+   "options.lineLength": "Longitud de línea",
+   "options.noWrapping": "Sin saltos",
+   "options.clear": "Borrar",
+   "panes.image": "Imagen",
+   "panes.result": "Resultado",
+   "panes.input": "Base64 o data URI",
+   "drop.idle": "Suelta una imagen aquí, pégala o",
+   "drop.dragging": "Suelta la imagen aquí",
+   "drop.choose": "Elegir imagen",
+   "drop.limit": "PNG, JPEG, GIF, WebP, AVIF, BMP, ICO o SVG, hasta 10 MiB",
+   "buttons.save": "Guardar",
+   "buttons.saveImage": "Guardar imagen",
+   "buttons.copyDataUri": "Copiar data URI",
+   "buttons.copyImage": "Copiar imagen",
+   "buttons.copied": "Copiado",
+   "buttons.notCopied": "No copiado",
+   "facts.type": "Tipo",
+   "facts.dimensions": "Dimensiones",
+   "facts.size": "Tamaño",
+   "facts.base64Length": "Longitud en Base64",
+   "facts.file": "Archivo",
+   "facts.unknown": "desconocidas",
+   "facts.ofImage": "Datos de la imagen",
+   "facts.characters": {
+    "one": "{count} carácter",
+    "many": "{count} caracteres",
+    "other": "{count} caracteres"
+   },
+   "preview.of": "Vista previa de {name}",
+   "preview.ofImage": "Vista previa de la imagen",
+   "preview.ofDecoded": "Vista previa de la imagen decodificada",
+   "preview.damaged": "No se pudo mostrar la imagen: puede que los datos estén dañados.",
+   "preview.svgUnavailable": "La vista previa de SVG no está disponible en este navegador.",
+   "preview.refused": "Sin vista previa: la imagen dice tener {width} × {height} píxeles, más de los {megapixels} megapíxeles que una vista previa puede decodificar.",
+   "working.reading": "Leyendo…",
+   "working.decoding": "Decodificando…",
+   "messages.fileTooLarge": "La imagen pesa {bytes} bytes ({size}). Esta herramienta trabaja con imágenes de hasta 10 MiB.",
+   "messages.inputTooLarge": "La entrada supera los 14 MB de Base64 (unos 10 MiB de imagen).",
+   "messages.shown": "Se muestran los primeros {shown} de {total} caracteres. «Copiar» copia todo.",
+   "messages.onlyFirst": "Solo se usa el primer archivo.",
+   "messages.unreadable": "No se pudo leer este archivo.",
+   "messages.notCopied": "No copiado: el navegador no lo permitió.",
+   "messages.activeSvg": "Este SVG contiene scripts o referencias externas. Aquí no se ejecutan, pero podrían ejecutarse si abres el archivo guardado en un navegador.",
+   "messages.declaredMismatch": "Declarado {declared}, pero los bytes son {type}.",
+   "messages.errorAt": "Línea {line}, columna {column}: {message}",
+   "errors.invalidCharacter": "carácter no válido {char}",
+   "errors.misplacedPadding": "relleno «=» fuera de lugar",
+   "errors.oneTooMany": "un carácter de más al final",
+   "errors.noComma": "un data URI necesita una coma antes de los datos",
+   "errors.noSrc": "una etiqueta <img> necesita un atributo src con los datos de la imagen",
+   "errors.address": "Esto es una dirección, no datos de imagen: esta herramienta nunca descarga nada. Guarda la imagen y elígela en «Codificar», o pega su data URI o Base64.",
+   "errors.notAnImage": "no es una imagen que esta herramienta reconozca (PNG, JPEG, GIF, WebP, AVIF, BMP, ICO, SVG)",
+   "errors.unsupported": "Chrome no puede mostrar imágenes {format}; esta herramienta no las acepta.",
+   "restore.locked": "Esta entrada está cifrada: desbloquea el historial para abrirla.",
+   "restore.newer": "Esta entrada la guardó una versión más reciente de la herramienta.",
+   "restore.failed": "No se pudo abrir esta entrada.",
+   "restore.opened": "Abierto desde el historial: {label}.",
+   "restore.anEntry": "una entrada",
+   "size.bytes": {
+    "one": "{count} byte",
+    "many": "{count} bytes",
+    "other": "{count} bytes"
+   },
+   "size.kib": "{value} KiB",
+   "size.mib": "{value} MiB",
+   "entry.encode": "Codificar",
+   "entry.decode": "Decodificar",
+   "entry.linesOf": "líneas de {length}",
+   "entry.chosen": "elegida",
+   "entry.copied": "copiado",
+   "entry.saved": "guardado",
+   "entry.dataUriCopied": "data URI copiado",
+   "entry.imageCopied": "imagen copiada"
+  },
+  "fr": {
+   "definition.title": "Image Base64",
+   "definition.summary": "Transforme une image en data URI ou en Base64, et un data URI en image.",
+   "history.kinds.encode": "Encodée",
+   "history.kinds.decode": "Décodée",
+   "history.records": "L’image que vous avez encodée ou décodée (jusqu’à 1 Mio), son type, sa taille et ses dimensions, et la forme de la sortie.",
+   "history.never": "Une image de plus de 1 Mio, le nom du fichier et le texte Base64 (il est refait à partir de l’image).",
+   "options.direction": "Sens",
+   "options.encode": "Encoder",
+   "options.decode": "Décoder",
+   "options.output": "Sortie",
+   "options.lineLength": "Longueur de ligne",
+   "options.noWrapping": "Sans retour à la ligne",
+   "options.clear": "Effacer",
+   "panes.image": "Image",
+   "panes.result": "Résultat",
+   "panes.input": "Base64 ou data URI",
+   "drop.idle": "Déposez une image ici, collez-la ou",
+   "drop.dragging": "Déposez l’image ici",
+   "drop.choose": "Choisir une image",
+   "drop.limit": "PNG, JPEG, GIF, WebP, AVIF, BMP, ICO ou SVG, jusqu’à 10 Mio",
+   "buttons.save": "Enregistrer",
+   "buttons.saveImage": "Enregistrer l’image",
+   "buttons.copyDataUri": "Copier le data URI",
+   "buttons.copyImage": "Copier l’image",
+   "buttons.copied": "Copié",
+   "buttons.notCopied": "Non copié",
+   "facts.type": "Type",
+   "facts.dimensions": "Dimensions",
+   "facts.size": "Taille",
+   "facts.base64Length": "Longueur en Base64",
+   "facts.file": "Fichier",
+   "facts.unknown": "inconnues",
+   "facts.ofImage": "Informations sur l’image",
+   "facts.characters": {
+    "one": "{count} caractère",
+    "many": "{count} caractères",
+    "other": "{count} caractères"
+   },
+   "preview.of": "Aperçu de {name}",
+   "preview.ofImage": "Aperçu de l’image",
+   "preview.ofDecoded": "Aperçu de l’image décodée",
+   "preview.damaged": "L’image n’a pas pu être affichée : les données sont peut-être endommagées.",
+   "preview.svgUnavailable": "L’aperçu SVG n’est pas disponible dans ce navigateur.",
+   "preview.refused": "Pas d’aperçu : l’image indique {width} × {height} pixels, plus que les {megapixels} mégapixels qu’un aperçu peut décoder.",
+   "working.reading": "Lecture…",
+   "working.decoding": "Décodage…",
+   "messages.fileTooLarge": "L’image fait {bytes} octets ({size}). Cet outil traite les images jusqu’à 10 Mio.",
+   "messages.inputTooLarge": "L’entrée dépasse 14 Mo de Base64 (environ 10 Mio d’image).",
+   "messages.shown": "Affichage des {shown} premiers caractères sur {total}. « Copier » copie tout.",
+   "messages.onlyFirst": "Seul le premier fichier est utilisé.",
+   "messages.unreadable": "Ce fichier n’a pas pu être lu.",
+   "messages.notCopied": "Non copié : le navigateur ne l’a pas autorisé.",
+   "messages.activeSvg": "Ce SVG contient des scripts ou des références externes. Ils ne s’exécutent pas ici, mais pourraient s’exécuter si vous ouvrez le fichier enregistré dans un navigateur.",
+   "messages.declaredMismatch": "Déclaré {declared}, mais les octets sont {type}.",
+   "messages.errorAt": "Ligne {line}, colonne {column} : {message}",
+   "errors.invalidCharacter": "caractère non valide {char}",
+   "errors.misplacedPadding": "bourrage « = » mal placé",
+   "errors.oneTooMany": "un caractère de trop à la fin",
+   "errors.noComma": "un data URI exige une virgule avant les données",
+   "errors.noSrc": "une balise <img> exige un attribut src avec les données de l’image",
+   "errors.address": "C’est une adresse, pas des données d’image : cet outil ne télécharge jamais rien. Enregistrez l’image et choisissez-la dans « Encoder », ou collez son data URI ou son Base64.",
+   "errors.notAnImage": "pas une image que cet outil reconnaît (PNG, JPEG, GIF, WebP, AVIF, BMP, ICO, SVG)",
+   "errors.unsupported": "Chrome ne peut pas afficher les images {format} ; cet outil ne les accepte pas.",
+   "restore.locked": "Cette entrée est chiffrée : déverrouillez l’historique pour l’ouvrir.",
+   "restore.newer": "Cette entrée a été conservée par une version plus récente de l’outil.",
+   "restore.failed": "Impossible d’ouvrir cette entrée.",
+   "restore.opened": "Ouvert depuis l’historique : {label}.",
+   "restore.anEntry": "une entrée",
+   "size.bytes": {
+    "one": "{count} octet",
+    "many": "{count} octets",
+    "other": "{count} octets"
+   },
+   "size.kib": "{value} Kio",
+   "size.mib": "{value} Mio",
+   "entry.encode": "Encodage",
+   "entry.decode": "Décodage",
+   "entry.linesOf": "lignes de {length}",
+   "entry.chosen": "choisie",
+   "entry.copied": "copié",
+   "entry.saved": "enregistré",
+   "entry.dataUriCopied": "data URI copié",
+   "entry.imageCopied": "image copiée"
+  },
+  "pt_BR": {
+   "definition.title": "Imagem Base64",
+   "definition.summary": "Transforma uma imagem em data URI ou Base64, e um data URI de volta em imagem.",
+   "history.kinds.encode": "Codificada",
+   "history.kinds.decode": "Decodificada",
+   "history.records": "A imagem que você codificou ou decodificou (até 1 MiB), seu tipo, tamanho e dimensões, e a forma de saída.",
+   "history.never": "Uma imagem acima de 1 MiB, o nome do arquivo e o texto Base64 (ele é refeito a partir da imagem).",
+   "options.direction": "Direção",
+   "options.encode": "Codificar",
+   "options.decode": "Decodificar",
+   "options.output": "Saída",
+   "options.lineLength": "Tamanho da linha",
+   "options.noWrapping": "Sem quebra",
+   "options.clear": "Limpar",
+   "panes.image": "Imagem",
+   "panes.result": "Resultado",
+   "panes.input": "Base64 ou data URI",
+   "drop.idle": "Solte uma imagem aqui, cole-a ou",
+   "drop.dragging": "Solte a imagem aqui",
+   "drop.choose": "Escolher imagem",
+   "drop.limit": "PNG, JPEG, GIF, WebP, AVIF, BMP, ICO ou SVG, até 10 MiB",
+   "buttons.save": "Salvar",
+   "buttons.saveImage": "Salvar imagem",
+   "buttons.copyDataUri": "Copiar data URI",
+   "buttons.copyImage": "Copiar imagem",
+   "buttons.copied": "Copiado",
+   "buttons.notCopied": "Não copiado",
+   "facts.type": "Tipo",
+   "facts.dimensions": "Dimensões",
+   "facts.size": "Tamanho",
+   "facts.base64Length": "Tamanho em Base64",
+   "facts.file": "Arquivo",
+   "facts.unknown": "desconhecidas",
+   "facts.ofImage": "Dados da imagem",
+   "facts.characters": {
+    "one": "{count} caractere",
+    "many": "{count} caracteres",
+    "other": "{count} caracteres"
+   },
+   "preview.of": "Pré-visualização de {name}",
+   "preview.ofImage": "Pré-visualização da imagem",
+   "preview.ofDecoded": "Pré-visualização da imagem decodificada",
+   "preview.damaged": "Não foi possível mostrar a imagem: os dados podem estar danificados.",
+   "preview.svgUnavailable": "A pré-visualização de SVG não está disponível neste navegador.",
+   "preview.refused": "Sem pré-visualização: a imagem diz ter {width} × {height} pixels, mais que os {megapixels} megapixels que uma pré-visualização pode decodificar.",
+   "working.reading": "Lendo…",
+   "working.decoding": "Decodificando…",
+   "messages.fileTooLarge": "A imagem tem {bytes} bytes ({size}). Esta ferramenta trabalha com imagens de até 10 MiB.",
+   "messages.inputTooLarge": "A entrada é maior que 14 MB de Base64 (cerca de 10 MiB de imagem).",
+   "messages.shown": "Mostrando os primeiros {shown} de {total} caracteres. “Copiar” copia tudo.",
+   "messages.onlyFirst": "Só o primeiro arquivo é usado.",
+   "messages.unreadable": "Não foi possível ler este arquivo.",
+   "messages.notCopied": "Não copiado: o navegador não permitiu.",
+   "messages.activeSvg": "Este SVG contém scripts ou referências externas. Eles não são executados aqui, mas podem ser se você abrir o arquivo salvo em um navegador.",
+   "messages.declaredMismatch": "Declarado {declared}, mas os bytes são {type}.",
+   "messages.errorAt": "Linha {line}, coluna {column}: {message}",
+   "errors.invalidCharacter": "caractere inválido {char}",
+   "errors.misplacedPadding": "preenchimento “=” fora do lugar",
+   "errors.oneTooMany": "um caractere a mais no fim",
+   "errors.noComma": "um data URI precisa de uma vírgula antes dos dados",
+   "errors.noSrc": "uma tag <img> precisa de um atributo src com os dados da imagem",
+   "errors.address": "Isto é um endereço, não dados de imagem: esta ferramenta nunca baixa nada. Salve a imagem e escolha-a em “Codificar”, ou cole o data URI ou o Base64 dela.",
+   "errors.notAnImage": "não é uma imagem que esta ferramenta reconhece (PNG, JPEG, GIF, WebP, AVIF, BMP, ICO, SVG)",
+   "errors.unsupported": "O Chrome não consegue mostrar imagens {format}; esta ferramenta não as aceita.",
+   "restore.locked": "Esta entrada está criptografada: desbloqueie o histórico para abri-la.",
+   "restore.newer": "Esta entrada foi guardada por uma versão mais nova da ferramenta.",
+   "restore.failed": "Não foi possível abrir esta entrada.",
+   "restore.opened": "Aberto do histórico: {label}.",
+   "restore.anEntry": "uma entrada",
+   "size.bytes": {
+    "one": "{count} byte",
+    "many": "{count} bytes",
+    "other": "{count} bytes"
+   },
+   "size.kib": "{value} KiB",
+   "size.mib": "{value} MiB",
+   "entry.encode": "Codificar",
+   "entry.decode": "Decodificar",
+   "entry.linesOf": "linhas de {length}",
+   "entry.chosen": "escolhida",
+   "entry.copied": "copiado",
+   "entry.saved": "salvo",
+   "entry.dataUriCopied": "data URI copiado",
+   "entry.imageCopied": "imagem copiada"
+  },
+  "ru": {
+   "definition.title": "Изображение Base64",
+   "definition.summary": "Превращает изображение в data URI или Base64, а data URI — обратно в изображение.",
+   "history.kinds.encode": "Закодировано",
+   "history.kinds.decode": "Декодировано",
+   "history.records": "Закодированное или декодированное изображение (до 1 МиБ), его тип, размер и габариты, а также вид вывода.",
+   "history.never": "Изображение больше 1 МиБ, имя файла и текст Base64 (он строится заново из изображения).",
+   "options.direction": "Направление",
+   "options.encode": "Кодировать",
+   "options.decode": "Декодировать",
+   "options.output": "Вывод",
+   "options.lineLength": "Длина строки",
+   "options.noWrapping": "Без переносов",
+   "options.clear": "Очистить",
+   "panes.image": "Изображение",
+   "panes.result": "Результат",
+   "panes.input": "Base64 или data URI",
+   "drop.idle": "Перетащите изображение сюда, вставьте его или",
+   "drop.dragging": "Отпустите изображение здесь",
+   "drop.choose": "Выберите изображение",
+   "drop.limit": "PNG, JPEG, GIF, WebP, AVIF, BMP, ICO или SVG, до 10 МиБ",
+   "buttons.save": "Сохранить",
+   "buttons.saveImage": "Сохранить изображение",
+   "buttons.copyDataUri": "Копировать data URI",
+   "buttons.copyImage": "Копировать изображение",
+   "buttons.copied": "Скопировано",
+   "buttons.notCopied": "Не скопировано",
+   "facts.type": "Тип",
+   "facts.dimensions": "Размеры",
+   "facts.size": "Размер",
+   "facts.base64Length": "Длина Base64",
+   "facts.file": "Файл",
+   "facts.unknown": "неизвестно",
+   "facts.ofImage": "Сведения об изображении",
+   "facts.characters": {
+    "one": "{count} знак",
+    "few": "{count} знака",
+    "many": "{count} знаков",
+    "other": "{count} знака"
+   },
+   "preview.of": "Предпросмотр: {name}",
+   "preview.ofImage": "Предпросмотр изображения",
+   "preview.ofDecoded": "Предпросмотр декодированного изображения",
+   "preview.damaged": "Не удалось показать изображение: возможно, данные повреждены.",
+   "preview.svgUnavailable": "Предпросмотр SVG в этом браузере недоступен.",
+   "preview.refused": "Предпросмотра нет: в изображении указано {width} × {height} пикселей — больше, чем {megapixels} мегапикселей, которые разрешено декодировать для предпросмотра.",
+   "working.reading": "Чтение…",
+   "working.decoding": "Декодирование…",
+   "messages.fileTooLarge": "Размер изображения — {bytes} байт ({size}). Инструмент работает с изображениями до 10 МиБ.",
+   "messages.inputTooLarge": "Ввод больше 14 МБ Base64 (около 10 МиБ изображения).",
+   "messages.shown": "Показаны первые {shown} из {total} знаков. «Копировать» копирует всё.",
+   "messages.onlyFirst": "Используется только первый файл.",
+   "messages.unreadable": "Не удалось прочитать этот файл.",
+   "messages.notCopied": "Не скопировано: браузер не разрешил.",
+   "messages.activeSvg": "В этом SVG есть сценарии или внешние ссылки. Здесь они не выполняются, но могут выполниться, если открыть сохранённый файл в браузере.",
+   "messages.declaredMismatch": "Объявлен {declared}, но по содержимому это {type}.",
+   "messages.errorAt": "Строка {line}, столбец {column}: {message}",
+   "errors.invalidCharacter": "недопустимый символ {char}",
+   "errors.misplacedPadding": "знак заполнения «=» не на месте",
+   "errors.oneTooMany": "в конце один лишний символ",
+   "errors.noComma": "в data URI перед данными нужна запятая",
+   "errors.noSrc": "в теге <img> нужен атрибут src с данными изображения",
+   "errors.address": "Это адрес, а не данные изображения: инструмент ничего не загружает по адресам. Сохраните изображение и выберите его в режиме «Кодировать» или вставьте его data URI или Base64.",
+   "errors.notAnImage": "это не изображение, которое распознаёт инструмент (PNG, JPEG, GIF, WebP, AVIF, BMP, ICO, SVG)",
+   "errors.unsupported": "Изображения {format} Chrome показать не может; инструмент их не принимает.",
+   "restore.locked": "Эта запись зашифрована: чтобы открыть её, разблокируйте историю.",
+   "restore.newer": "Эту запись сохранила более новая версия инструмента.",
+   "restore.failed": "Не удалось открыть эту запись.",
+   "restore.opened": "Открыто из истории: {label}.",
+   "restore.anEntry": "запись",
+   "size.bytes": {
+    "one": "{count} байт",
+    "few": "{count} байта",
+    "many": "{count} байт",
+    "other": "{count} байта"
+   },
+   "size.kib": "{value} КиБ",
+   "size.mib": "{value} МиБ",
+   "entry.encode": "Кодирование",
+   "entry.decode": "Декодирование",
+   "entry.linesOf": "строки по {length}",
+   "entry.chosen": "выбрано",
+   "entry.copied": "скопировано",
+   "entry.saved": "сохранено",
+   "entry.dataUriCopied": "data URI скопирован",
+   "entry.imageCopied": "изображение скопировано"
+  }
+ },
+ "kit": {
+  "de": {
+   "copy.copy": "Kopieren",
+   "copy.copied": "Kopiert",
+   "copy.notCopied": "Nicht kopiert",
+   "copy.copyName": "{name} kopieren",
+   "toolPage.resetSettings": "Einstellungen zurücksetzen",
+   "toolPage.settingsReset": "Einstellungen auf die Standardwerte zurückgesetzt.",
+   "shown.characters": {
+    "one": "Angezeigt werden die ersten {shown} von {count} Zeichen.",
+    "other": "Angezeigt werden die ersten {shown} von {count} Zeichen."
+   },
+   "shown.lines": {
+    "one": "Angezeigt werden die ersten {shown} von {count} Zeile.",
+    "other": "Angezeigt werden die ersten {shown} von {count} Zeilen."
+   },
+   "shown.copyTakesAll": "„Kopieren“ kopiert alles.",
+   "shown.copyAndSaveTakeAll": "„Kopieren“ und „Speichern“ nehmen alles."
+  },
+  "en": {
+   "copy.copy": "Copy",
+   "copy.copied": "Copied",
+   "copy.notCopied": "Not copied",
+   "copy.copyName": "Copy {name}",
+   "toolPage.resetSettings": "Reset settings",
+   "toolPage.settingsReset": "Settings reset to defaults.",
+   "shown.characters": {
+    "one": "Showing the first {shown} of {count} character.",
+    "other": "Showing the first {shown} of {count} characters."
+   },
+   "shown.lines": {
+    "one": "Showing the first {shown} of {count} line.",
+    "other": "Showing the first {shown} of {count} lines."
+   },
+   "shown.copyTakesAll": "Copy copies all.",
+   "shown.copyAndSaveTakeAll": "Copy and Save take all."
+  },
+  "es": {
+   "copy.copy": "Copiar",
+   "copy.copied": "Copiado",
+   "copy.notCopied": "No copiado",
+   "copy.copyName": "Copiar {name}",
+   "toolPage.resetSettings": "Restablecer la configuración",
+   "toolPage.settingsReset": "Configuración restablecida a los valores predeterminados.",
+   "shown.characters": {
+    "one": "Se muestran los primeros {shown} de {count} carácter.",
+    "many": "Se muestran los primeros {shown} de {count} de caracteres.",
+    "other": "Se muestran los primeros {shown} de {count} caracteres."
+   },
+   "shown.lines": {
+    "one": "Se muestran las primeras {shown} de {count} línea.",
+    "many": "Se muestran las primeras {shown} de {count} de líneas.",
+    "other": "Se muestran las primeras {shown} de {count} líneas."
+   },
+   "shown.copyTakesAll": "Copiar copia todo.",
+   "shown.copyAndSaveTakeAll": "Copiar y Guardar toman todo."
+  },
+  "fr": {
+   "copy.copy": "Copier",
+   "copy.copied": "Copié",
+   "copy.notCopied": "Non copié",
+   "copy.copyName": "Copier {name}",
+   "toolPage.resetSettings": "Réinitialiser les paramètres",
+   "toolPage.settingsReset": "Paramètres réinitialisés aux valeurs par défaut.",
+   "shown.characters": {
+    "one": "Affichage des {shown} premiers sur {count} caractère.",
+    "many": "Affichage des {shown} premiers sur {count} de caractères.",
+    "other": "Affichage des {shown} premiers sur {count} caractères."
+   },
+   "shown.lines": {
+    "one": "Affichage des {shown} premières sur {count} ligne.",
+    "many": "Affichage des {shown} premières sur {count} de lignes.",
+    "other": "Affichage des {shown} premières sur {count} lignes."
+   },
+   "shown.copyTakesAll": "Copier copie tout.",
+   "shown.copyAndSaveTakeAll": "Copier et Enregistrer prennent tout."
+  },
+  "pt_BR": {
+   "copy.copy": "Copiar",
+   "copy.copied": "Copiado",
+   "copy.notCopied": "Não copiado",
+   "copy.copyName": "Copiar {name}",
+   "toolPage.resetSettings": "Redefinir configurações",
+   "toolPage.settingsReset": "Configurações redefinidas para o padrão.",
+   "shown.characters": {
+    "one": "Mostrando os primeiros {shown} de {count} caractere.",
+    "many": "Mostrando os primeiros {shown} de {count} de caracteres.",
+    "other": "Mostrando os primeiros {shown} de {count} caracteres."
+   },
+   "shown.lines": {
+    "one": "Mostrando as primeiras {shown} de {count} linha.",
+    "many": "Mostrando as primeiras {shown} de {count} de linhas.",
+    "other": "Mostrando as primeiras {shown} de {count} linhas."
+   },
+   "shown.copyTakesAll": "Copiar copia tudo.",
+   "shown.copyAndSaveTakeAll": "Copiar e Salvar levam tudo."
+  },
+  "ru": {
+   "copy.copy": "Копировать",
+   "copy.copied": "Скопировано",
+   "copy.notCopied": "Не скопировано",
+   "copy.copyName": "Копировать: {name}",
+   "toolPage.resetSettings": "Сбросить настройки",
+   "toolPage.settingsReset": "Настройки сброшены к значениям по умолчанию.",
+   "shown.characters": {
+    "one": "Показаны первые {shown} из {count} символа.",
+    "few": "Показаны первые {shown} из {count} символов.",
+    "many": "Показаны первые {shown} из {count} символов.",
+    "other": "Показаны первые {shown} из {count} символа."
+   },
+   "shown.lines": {
+    "one": "Показаны первые {shown} из {count} строки.",
+    "few": "Показаны первые {shown} из {count} строк.",
+    "many": "Показаны первые {shown} из {count} строк.",
+    "other": "Показаны первые {shown} из {count} строки."
+   },
+   "shown.copyTakesAll": "«Копировать» копирует всё.",
+   "shown.copyAndSaveTakeAll": "«Копировать» и «Сохранить» берут всё."
+  }
+ },
+ "docs": {
+  "tour": {
+   "version": 1,
+   "tool": "base64-image",
+   "env": {
+    "clock": "2026-01-15T10:00:00Z"
+   },
+   "tours": [
+    {
+     "id": "main",
+     "film": true,
+     "steps": [
+      {
+       "id": "open",
+       "do": "hold",
+       "silent": true,
+       "hold": 1000
+      },
+      {
+       "id": "image",
+       "do": "file",
+       "at": "ui:drop.choose",
+       "fixture": "logo.png",
+       "expect": [
+        {
+         "at": "ui:facts.ofImage",
+         "says": "PNG (image/png)"
+        },
+        {
+         "at": "ui:panes.result",
+         "value": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgAQMAAABJtOi3AAAABlBMVEX///8lY+sSTFThAAAAPUlEQVR42mNgQAPyP4BE/T8g8f8/AwPz//8HIAT7//8PGPj///8AIeT///9BGoHQCzYKYTLYIoiVYMtRAABhDUS5hb7kUgAAAABJRU5ErkJggg=="
+        }
+       ],
+       "shot": "encoded",
+       "hold": 5600
+      },
+      {
+       "id": "css",
+       "do": "press",
+       "at": "ui:options.output",
+       "keys": "c",
+       "expect": [
+        {
+         "at": "ui:panes.result",
+         "value": "url(\"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgAQMAAABJtOi3AAAABlBMVEX///8lY+sSTFThAAAAPUlEQVR42mNgQAPyP4BE/T8g8f8/AwPz//8HIAT7//8PGPj///8AIeT///9BGoHQCzYKYTLYIoiVYMtRAABhDUS5hb7kUgAAAABJRU5ErkJggg==\")"
+        }
+       ],
+       "focus": "ui:panes.result",
+       "shot": "css",
+       "hold": 5400
+      },
+      {
+       "id": "copy",
+       "do": "click",
+       "at": "kit:copy.copy",
+       "expect": [
+        {
+         "copied": "url(\"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgAQMAAABJtOi3AAAABlBMVEX///8lY+sSTFThAAAAPUlEQVR42mNgQAPyP4BE/T8g8f8/AwPz//8HIAT7//8PGPj///8AIeT///9BGoHQCzYKYTLYIoiVYMtRAABhDUS5hb7kUgAAAABJRU5ErkJggg==\")"
+        }
+       ],
+       "hold": 3600
+      }
+     ]
+    },
+    {
+     "id": "decode",
+     "steps": [
+      {
+       "id": "mode",
+       "do": "click",
+       "at": "ui:options.decode",
+       "expect": [
+        {
+         "at": "ui:panes.input",
+         "state": "visible"
+        }
+       ],
+       "hold": 4000
+      },
+      {
+       "id": "paste",
+       "do": "paste",
+       "at": "ui:panes.input",
+       "text": "data:image/gif;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgAQMAAABJtOi3AAAABlBMVEX///8lY+sSTFThAAAAPUlEQVR42mNgQAPyP4BE/T8g8f8/AwPz//8HIAT7//8PGPj///8AIeT///9BGoHQCzYKYTLYIoiVYMtRAABhDUS5hb7kUgAAAABJRU5ErkJggg==",
+       "expect": [
+        {
+         "at": "ui:facts.ofImage",
+         "says": "PNG (image/png)"
+        },
+        {
+         "at": "doc:panes",
+         "says": "ui:messages.declaredMismatch",
+         "with": {
+          "declared": "image/gif",
+          "type": "PNG"
+         }
+        }
+       ],
+       "shot": "declared",
+       "hold": 6400
+      }
+     ]
+    }
+   ]
+  },
+  "pages": {
+   "en": {
+    "front": {
+     "slug": "base64-image",
+     "params": {
+      "demo": {
+       "tour": "main",
+       "poster": "encoded"
+      },
+      "settings": {
+       "mode": {
+        "label": "ui:options.direction",
+        "values": {
+         "encode": "ui:options.encode",
+         "decode": "ui:options.decode"
+        },
+        "shot": "declared"
+       },
+       "form": {
+        "label": "ui:options.output",
+        "values": {
+         "dataUri": "Data URI",
+         "base64": "Base64",
+         "img": "HTML <img>",
+         "css": "CSS url()"
+        },
+        "shot": "css"
+       },
+       "lineLength": {
+        "label": "ui:options.lineLength",
+        "values": {
+         "0": "ui:options.noWrapping",
+         "64": "64",
+         "76": "76"
+        }
+       }
+      },
+      "limits": [
+       "MAX_IMAGE_BYTES",
+       "MAX_INPUT_CHARS",
+       "LIVE_INPUT_CHARS",
+       "MAX_PREVIEW_PIXELS"
+      ],
+      "related": [
+       "base64-file",
+       "base64",
+       "image-convert",
+       "svg-to-css",
+       "html-preview"
+      ],
+      "keyphrases": [
+       "image to base64",
+       "base64 to image"
+      ]
+     },
+     "title": "Base64 image encoder and data URI decoder",
+     "description": "Turn an image into a data URI, Base64, an img tag or CSS url(), and a data URI back into an image you can see and save. Nothing leaves your computer.",
+     "draft": true,
+     "keywords": [
+      "image to base64",
+      "base64 to image",
+      "data uri",
+      "png to base64",
+      "svg to data uri",
+      "css background base64"
+     ]
+    },
+    "body": "\n# Base64 image encoder and data URI decoder\n\n{{facts.summary}}\n\n{{media.demo}}\n\nBase64 Image puts an icon or a picture into HTML, CSS or JSON as text, and shows the image hidden in a data URI. It\ntakes PNG, JPEG, GIF, WebP, AVIF, BMP, ICO and SVG.\n\nIt works in the browser tab, offline. The image is read on your computer and is never sent anywhere, and the tool never\nfetches an address.\n\n## How it works {#how}\n\nIn {{ui:options.encode}} mode, drop an image on the page, paste it, or press {{ui:drop.choose}}. The tool names the\nformat by the bytes, not by the file's name, and shows a preview with the type, the dimensions, the size and the length\nof the Base64. {{ui:panes.result}} holds the image in the form chosen in {{ui:options.output}}.\n\nIn {{ui:options.decode}} mode, paste a data URI or bare Base64; a `url(…)` from CSS or an `<img>` tag with its `src`\nworks too. The tool shows the image with the same facts. When the data URI declares another type than the bytes are,\nit says so. {{ui:buttons.saveImage}} saves the image with the right extension, {{ui:buttons.copyDataUri}} copies it as a\ndata URI with the true type, and {{ui:buttons.copyImage}} copies the picture itself.\n\nAn SVG is shown as an image: its scripts do not run and its links are not loaded. If it has any, a note warns that\nthey may run when the saved file is opened in a browser.\n\n## Step by step {#steps}\n\n### Put an icon into CSS {#tour.main}\n\n1. Choose an image: it is shown with its type, size and data URI. {#step.main.image}\n2. In {{ui:options.output}}, CSS url() wraps the data URI for a style sheet. {#step.main.css}\n3. {{kit:copy.copy}} puts the result on the clipboard. {#step.main.copy}\n\n### See the image in a data URI {#tour.decode}\n\n{{media.shot.declared}}\n\n1. {{ui:options.decode}} takes a data URI or Base64. {#step.decode.mode}\n2. Paste a data URI: the image is shown, and a wrong declared type is named. {#step.decode.paste}\n\n## Settings {#settings}\n\n{{facts.settings}}\n\n- {{ui:options.encode}} turns an image into text; {{ui:options.decode}} turns text back into an image. {#setting.mode}\n- How {{ui:panes.result}} holds the image: a data URI, Base64 alone, an HTML `<img>` tag with the width and height, or\n  a CSS `url()`. {#setting.form}\n- For Base64 alone: one line, or lines of 64 or 76 characters. {#setting.lineLength}\n\n## Limits {#limits}\n\n{{facts.limits}}\n\n## What stays on your computer {#privacy}\n\n{{facts.history}}\n\n## From the new tab {#new-tab}\n\n{{facts.newTab}}\n\n## Related tools {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   }
+  },
+  "lock": {
+   "version": 1,
+   "tool": "base64-image",
+   "facts": "d0db7d410c57809d",
+   "tours": {
+    "main": {
+     "source": "c0d4569170820a66",
+     "checkpoints": {
+      "encoded": "bcf49953e0791ef6",
+      "css": "70e8308d30772e08"
+     }
+    },
+    "decode": {
+     "source": "6ee322a331550f3d",
+     "checkpoints": {
+      "declared": "e0b29ba0e77e6b88"
+     }
+    }
+   },
+   "pages": {
+    "en": {
+     "front": "88016f347f5070d4",
+     "sections": {
+      "_top": {
+       "text": "87c74cabc36a7616",
+       "refs": "32b871d9b5a866bb"
+      },
+      "how": {
+       "text": "3fe026c9db380a42",
+       "refs": "a89456d813a9ffac"
+      },
+      "steps": {
+       "text": "c61a4f561f244146",
+       "refs": "e28ce37c725f934b"
+      },
+      "settings": {
+       "text": "cc39f008c46339de",
+       "refs": "9717f5b129801390"
+      },
+      "limits": {
+       "text": "2378afb4fd3d0607",
+       "refs": "93b6571506e69d04"
+      },
+      "privacy": {
+       "text": "30f2b5a4b1ffe292",
+       "refs": "4650a78357f15afb"
+      },
+      "new-tab": {
+       "text": "0ec3284bedd6dc44",
+       "refs": "241a95032ba48577"
+      },
+      "related": {
+       "text": "a80875a5ef6ed01d",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,1157 @@
+{
+ "generator": "devtab tool-docs v1 (scripts/tool-docs.mjs)",
+ "version": 1,
+ "from": {
+  "version": "0.0.1",
+  "commit": "10e1b07",
+  "dirty": false
+ },
+ "tool": "unix-time",
+ "order": 5,
+ "output": {
+  "origin": "input"
+ },
+ "detect": true,
+ "shortcut": null,
+ "keywords": [
+  "unix",
+  "timestamp",
+  "epoch",
+  "unix time",
+  "posix time",
+  "date",
+  "time zone",
+  "utc",
+  "iso 8601",
+  "rfc 3339",
+  "rfc 2822",
+  "milliseconds",
+  "nanoseconds"
+ ],
+ "title": {
+  "de": "Unix Time",
+  "en": "Unix Time",
+  "es": "Unix Time",
+  "fr": "Unix Time",
+  "pt_BR": "Unix Time",
+  "ru": "Unix Time"
+ },
+ "summary": {
+  "de": "Wandelt einen Unix-Zeitstempel in ein Datum um und ein Datum in einen Zeitstempel, in jeder Zeitzone.",
+  "en": "Turn a Unix timestamp into a date and a date into a timestamp, in any time zone.",
+  "es": "Convierte una marca de tiempo Unix en una fecha y una fecha en una marca de tiempo, en cualquier zona horaria.",
+  "fr": "Convertit un horodatage Unix en date et une date en horodatage, dans n’importe quel fuseau horaire.",
+  "pt_BR": "Converte um timestamp Unix em data e uma data em timestamp, em qualquer fuso horário.",
+  "ru": "Превращает метку времени Unix в дату, а дату — в метку времени, в любом часовом поясе."
+ },
+ "settings": [
+  {
+   "default": "auto",
+   "field": "unit",
+   "kind": "oneOf",
+   "values": [
+    "auto",
+    "s",
+    "ms",
+    "us",
+    "ns"
+   ]
+  },
+  {
+   "default": null,
+   "field": "timeZone",
+   "followsMachine": true,
+   "kind": "text",
+   "max": 64
+  }
+ ],
+ "limits": {
+  "MAX_INPUT": 200
+ },
+ "history": {
+  "kinds": [
+   "convert"
+  ],
+  "secretKinds": []
+ },
+ "ui": {
+  "de": {
+   "definition.title": "Unix Time",
+   "definition.summary": "Wandelt einen Unix-Zeitstempel in ein Datum um und ein Datum in einen Zeitstempel, in jeder Zeitzone.",
+   "history.kinds.convert": "Umgewandelt",
+   "history.records": "Die Zeitstempel und Daten, die Sie eingegeben, eingefügt oder mit „Jetzt“ gesetzt haben, mit Einheit, Zeitzone und dem gelesenen Zeitpunkt.",
+   "history.never": "Nichts sonst. Einträge werden unverschlüsselt gespeichert — ein Master-Passwort verschlüsselt sie nicht.",
+   "field.label": "Zeitstempel oder Datum",
+   "field.placeholder": "1700000000, 1700000000000 oder 2023-11-14T22:13:20Z",
+   "field.now": "Jetzt",
+   "field.clear": "Leeren",
+   "field.showingNow": "Die aktuelle Zeit wird angezeigt.",
+   "options.unit": "Einheit",
+   "options.units.auto": "Automatisch",
+   "options.units.s": "Sekunden",
+   "options.units.ms": "Millisekunden",
+   "options.units.us": "Mikrosekunden",
+   "options.units.ns": "Nanosekunden",
+   "options.timeZone": "Zeitzone",
+   "options.timeZones": "Zeitzonen",
+   "options.noMatch": "Keine passenden Zeitzonen.",
+   "options.yourZone": "Ihre Zeitzone",
+   "results.label": "Ergebnis",
+   "results.years": "Nur für die Jahre 1900 bis 9999.",
+   "results.beforeAd": "Für Jahre vor 1 n. Chr. nicht angezeigt.",
+   "results.isoZone": "ISO 8601, {zone}",
+   "results.copyIsoZone": "ISO 8601 in {zone} kopieren",
+   "results.rows.seconds": "Sekunden",
+   "results.rows.milliseconds": "Millisekunden",
+   "results.rows.microseconds": "Mikrosekunden",
+   "results.rows.nanoseconds": "Nanosekunden",
+   "results.rows.isoUtc": "ISO 8601, UTC",
+   "results.rows.rfc2822": "RFC 2822",
+   "results.rows.httpDate": "HTTP-Datum",
+   "results.rows.readable": "Lesbar",
+   "results.rows.dayOfWeek": "Wochentag",
+   "results.rows.dayOfYear": "Tag des Jahres",
+   "results.rows.isoWeekDate": "ISO-Wochendatum",
+   "results.rows.relative": "Relativ",
+   "results.copy.seconds": "Sekunden kopieren",
+   "results.copy.milliseconds": "Millisekunden kopieren",
+   "results.copy.microseconds": "Mikrosekunden kopieren",
+   "results.copy.nanoseconds": "Nanosekunden kopieren",
+   "results.copy.isoUtc": "ISO 8601 in UTC kopieren",
+   "results.copy.rfc2822": "RFC 2822 kopieren",
+   "results.copy.httpDate": "HTTP-Datum kopieren",
+   "results.copy.readable": "Lesbares Datum kopieren",
+   "results.copy.dayOfWeek": "Wochentag kopieren",
+   "results.copy.dayOfYear": "Tag des Jahres kopieren",
+   "results.copy.isoWeekDate": "ISO-Wochendatum kopieren",
+   "results.copy.relative": "Relative Zeit kopieren",
+   "errors.tooLong": "Zu lang für einen Zeitstempel oder ein Datum (mehr als 200 Zeichen).",
+   "errors.outOfRange": "Außerhalb des Bereichs: Daten von -271821-04-20 bis +275760-09-13 UTC (±8,64e15 ms) werden unterstützt.",
+   "errors.exponent": "Exponentialschreibweise wird nicht gelesen: Schreiben Sie alle Ziffern aus.",
+   "errors.decimalComma": "Verwenden Sie einen Punkt für den Dezimalbruch.",
+   "errors.notRead": "Kein Zeitstempel und kein Datum, das dieses Tool liest. Versuchen Sie 1700000000, 2023-11-14T22:13:20Z oder Tue, 14 Nov 2023 22:13:20 GMT.",
+   "errors.notReadSlashed": "Daten mit / oder . werden nicht gelesen. Schreiben Sie das Datum als JJJJ-MM-TT.",
+   "errors.tooManyDigits": "Zu viele Ziffern für einen Zeitstempel: {digits}. Nanosekunden haben höchstens 20.",
+   "errors.separators": "Entfernen Sie die Tausendertrennzeichen: {fixed}.",
+   "errors.writeDashes": "Schreiben Sie das Datum mit Bindestrichen: {date}.",
+   "errors.writeIso": "Schreiben Sie Datum und Uhrzeit mit Bindestrichen und Doppelpunkten: {year}-{month}-{day}T….",
+   "errors.ambiguous": "{text} ist mehrdeutig: {first} oder {second}. Schreiben Sie {isoFirst} oder {isoSecond}.",
+   "errors.slashedOrder": "Daten mit / oder . werden nicht gelesen, die Reihenfolge von Tag und Monat ist je nach Land verschieden. Schreiben Sie {date}.",
+   "errors.month": "Monat {month} gibt es nicht.",
+   "errors.notADate": {
+    "one": "{date} ist kein Datum: {month} {year} hat {count} Tag.",
+    "other": "{date} ist kein Datum: {month} {year} hat {count} Tage."
+   },
+   "errors.hours": "Stunden gehen von 00 bis 23.",
+   "errors.minutes": "Minuten gehen von 00 bis 59.",
+   "errors.seconds": "Sekunden gehen von 00 bis 59.",
+   "errors.yearZero": "Das Jahr -000000 ist nicht erlaubt: Schreiben Sie 0000.",
+   "errors.unknownZone": "Unbekannte Zeitzone „{zone}“.",
+   "errors.offsetRangeIso": "Der Versatz {offset} liegt außerhalb des Bereichs: Versätze reichen bis ±23:59.",
+   "errors.offsetRange": "Der Versatz {offset} liegt außerhalb des Bereichs.",
+   "notes.readAs": {
+    "one": "Gelesen als {unit} ({count} Ziffer).",
+    "other": "Gelesen als {unit} ({count} Ziffern)."
+   },
+   "notes.units.s": "Sekunden",
+   "notes.units.ms": "Millisekunden",
+   "notes.units.us": "Mikrosekunden",
+   "notes.units.ns": "Nanosekunden",
+   "notes.finerDropped": "Ziffern feiner als 1 Nanosekunde wurden verworfen.",
+   "notes.ifDate": "Wenn das ein Datum ist ({date}), schreiben Sie es mit Bindestrichen.",
+   "notes.noOffset": "Kein Versatz im Text: als Zeit in {zone} gelesen.",
+   "notes.leapSecond": "Sekunde 60 (eine Schaltsekunde) hat keine eigene Unix-Zeit: als nächste Sekunde gelesen, wie bei POSIX.",
+   "notes.weekday": "Im Text steht {written}, aber der {date} ist ein {weekday}.",
+   "notes.offsetMismatch": "Der Versatz {offset} passt zu diesem Zeitpunkt nicht zu {zone} ({zoneOffset}); der Versatz wird verwendet.",
+   "notes.gap": "{at} gibt es in {zone} am {on} nicht: Die Uhren wurden um {shift} vorgestellt. Angezeigt wird {shown}.",
+   "notes.overlap": "{at} kommt in {zone} am {on} zweimal vor: Die Uhren wurden um {shift} zurückgestellt. Angezeigt wird die erste ({offset}); die zweite ist {second}.",
+   "duration.hours": {
+    "one": "{count} Stunde",
+    "other": "{count} Stunden"
+   },
+   "duration.minutes": {
+    "one": "{count} Minute",
+    "other": "{count} Minuten"
+   },
+   "duration.seconds": {
+    "one": "{count} Sekunde",
+    "other": "{count} Sekunden"
+   },
+   "restore.locked": "Dieser Eintrag ist verschlüsselt: Entsperren Sie den Verlauf, um ihn zu öffnen.",
+   "restore.newerSchema": "Dieser Eintrag wurde von einer neueren Version des Tools gespeichert.",
+   "restore.failed": "Dieser Eintrag konnte nicht geöffnet werden.",
+   "restore.opened": "Aus dem Verlauf geöffnet: {label}.",
+   "restore.anEntry": "ein Eintrag"
+  },
+  "en": {
+   "definition.title": "Unix Time",
+   "definition.summary": "Turn a Unix timestamp into a date and a date into a timestamp, in any time zone.",
+   "history.kinds.convert": "Converted",
+   "history.records": "The timestamps and dates you typed, pasted or set with Now, with the unit, the time zone and the instant read.",
+   "history.never": "Nothing else. Entries are kept in clear — a master password does not encrypt them.",
+   "field.label": "Timestamp or date",
+   "field.placeholder": "1700000000, 1700000000000 or 2023-11-14T22:13:20Z",
+   "field.now": "Now",
+   "field.clear": "Clear",
+   "field.showingNow": "Showing the current time.",
+   "options.unit": "Unit",
+   "options.units.auto": "Auto",
+   "options.units.s": "Seconds",
+   "options.units.ms": "Milliseconds",
+   "options.units.us": "Microseconds",
+   "options.units.ns": "Nanoseconds",
+   "options.timeZone": "Time zone",
+   "options.timeZones": "Time zones",
+   "options.noMatch": "No time zones match.",
+   "options.yourZone": "Your time zone",
+   "results.label": "Result",
+   "results.years": "Only for years 1900 to 9999.",
+   "results.beforeAd": "Not shown for years before 1 AD.",
+   "results.isoZone": "ISO 8601, {zone}",
+   "results.copyIsoZone": "Copy ISO 8601 in {zone}",
+   "results.rows.seconds": "Seconds",
+   "results.rows.milliseconds": "Milliseconds",
+   "results.rows.microseconds": "Microseconds",
+   "results.rows.nanoseconds": "Nanoseconds",
+   "results.rows.isoUtc": "ISO 8601, UTC",
+   "results.rows.rfc2822": "RFC 2822",
+   "results.rows.httpDate": "HTTP date",
+   "results.rows.readable": "Readable",
+   "results.rows.dayOfWeek": "Day of week",
+   "results.rows.dayOfYear": "Day of year",
+   "results.rows.isoWeekDate": "ISO week date",
+   "results.rows.relative": "Relative",
+   "results.copy.seconds": "Copy seconds",
+   "results.copy.milliseconds": "Copy milliseconds",
+   "results.copy.microseconds": "Copy microseconds",
+   "results.copy.nanoseconds": "Copy nanoseconds",
+   "results.copy.isoUtc": "Copy ISO 8601 in UTC",
+   "results.copy.rfc2822": "Copy RFC 2822",
+   "results.copy.httpDate": "Copy HTTP date",
+   "results.copy.readable": "Copy readable date",
+   "results.copy.dayOfWeek": "Copy day of week",
+   "results.copy.dayOfYear": "Copy day of year",
+   "results.copy.isoWeekDate": "Copy ISO week date",
+   "results.copy.relative": "Copy relative time",
+   "errors.tooLong": "Too long for a timestamp or a date (more than 200 characters).",
+   "errors.outOfRange": "Out of range: dates from -271821-04-20 to +275760-09-13 UTC (±8.64e15 ms) are supported.",
+   "errors.exponent": "Exponent notation is not read: write all the digits.",
+   "errors.decimalComma": "Use a dot for the decimal fraction.",
+   "errors.notRead": "Not a timestamp or a date this tool reads. Try 1700000000, 2023-11-14T22:13:20Z or Tue, 14 Nov 2023 22:13:20 GMT.",
+   "errors.notReadSlashed": "Dates with / or . are not read. Write the date as YYYY-MM-DD.",
+   "errors.tooManyDigits": "Too many digits for a timestamp: {digits}. Nanoseconds have at most 20.",
+   "errors.separators": "Remove the digit separators: {fixed}.",
+   "errors.writeDashes": "Write the date with dashes: {date}.",
+   "errors.writeIso": "Write the date and time with dashes and colons: {year}-{month}-{day}T….",
+   "errors.ambiguous": "{text} is ambiguous: {first} or {second}. Write {isoFirst} or {isoSecond}.",
+   "errors.slashedOrder": "Dates with / or . are not read, the order of day and month differs between countries. Write {date}.",
+   "errors.month": "Month {month} does not exist.",
+   "errors.notADate": {
+    "one": "{date} is not a date: {month} {year} has {count} day.",
+    "other": "{date} is not a date: {month} {year} has {count} days."
+   },
+   "errors.hours": "Hours go from 00 to 23.",
+   "errors.minutes": "Minutes go from 00 to 59.",
+   "errors.seconds": "Seconds go from 00 to 59.",
+   "errors.yearZero": "Year -000000 is not allowed: write 0000.",
+   "errors.unknownZone": "Unknown time zone “{zone}”.",
+   "errors.offsetRangeIso": "Offset {offset} is out of range: offsets go up to ±23:59.",
+   "errors.offsetRange": "Offset {offset} is out of range.",
+   "notes.readAs": {
+    "one": "Read as {unit} ({count} digit).",
+    "other": "Read as {unit} ({count} digits)."
+   },
+   "notes.units.s": "seconds",
+   "notes.units.ms": "milliseconds",
+   "notes.units.us": "microseconds",
+   "notes.units.ns": "nanoseconds",
+   "notes.finerDropped": "Digits finer than 1 nanosecond were dropped.",
+   "notes.ifDate": "If this is a date ({date}), write it with dashes.",
+   "notes.noOffset": "No offset in the text: read as {zone} time.",
+   "notes.leapSecond": "Second 60 (a leap second) has no Unix time of its own: read as the next second, as POSIX does.",
+   "notes.weekday": "The text says {written}, but {date} is a {weekday}.",
+   "notes.offsetMismatch": "The offset {offset} does not match {zone} ({zoneOffset}) at that moment; the offset is used.",
+   "notes.gap": "{at} does not exist in {zone} on {on}: the clocks moved forward by {shift}. Showing {shown}.",
+   "notes.overlap": "{at} happens twice in {zone} on {on}: the clocks moved back by {shift}. Showing the first ({offset}); the second is {second}.",
+   "duration.hours": {
+    "one": "{count} hour",
+    "other": "{count} hours"
+   },
+   "duration.minutes": {
+    "one": "{count} minute",
+    "other": "{count} minutes"
+   },
+   "duration.seconds": {
+    "one": "{count} second",
+    "other": "{count} seconds"
+   },
+   "restore.locked": "This entry is encrypted: unlock the history to open it.",
+   "restore.newerSchema": "This entry was kept by a newer version of the tool.",
+   "restore.failed": "This entry could not be opened.",
+   "restore.opened": "Opened from History: {label}.",
+   "restore.anEntry": "an entry"
+  },
+  "es": {
+   "definition.title": "Unix Time",
+   "definition.summary": "Convierte una marca de tiempo Unix en una fecha y una fecha en una marca de tiempo, en cualquier zona horaria.",
+   "history.kinds.convert": "Convertido",
+   "history.records": "Las marcas de tiempo y fechas que escribiste, pegaste o pusiste con Ahora, con la unidad, la zona horaria y el instante leído.",
+   "history.never": "Nada más. Las entradas se guardan en claro: una contraseña maestra no las cifra.",
+   "field.label": "Marca de tiempo o fecha",
+   "field.placeholder": "1700000000, 1700000000000 o 2023-11-14T22:13:20Z",
+   "field.now": "Ahora",
+   "field.clear": "Borrar",
+   "field.showingNow": "Se muestra la hora actual.",
+   "options.unit": "Unidad",
+   "options.units.auto": "Automática",
+   "options.units.s": "Segundos",
+   "options.units.ms": "Milisegundos",
+   "options.units.us": "Microsegundos",
+   "options.units.ns": "Nanosegundos",
+   "options.timeZone": "Zona horaria",
+   "options.timeZones": "Zonas horarias",
+   "options.noMatch": "Ninguna zona horaria coincide.",
+   "options.yourZone": "Tu zona horaria",
+   "results.label": "Resultado",
+   "results.years": "Solo para los años 1900 a 9999.",
+   "results.beforeAd": "No se muestra para años anteriores al 1 d. C.",
+   "results.isoZone": "ISO 8601, {zone}",
+   "results.copyIsoZone": "Copiar ISO 8601 en {zone}",
+   "results.rows.seconds": "Segundos",
+   "results.rows.milliseconds": "Milisegundos",
+   "results.rows.microseconds": "Microsegundos",
+   "results.rows.nanoseconds": "Nanosegundos",
+   "results.rows.isoUtc": "ISO 8601, UTC",
+   "results.rows.rfc2822": "RFC 2822",
+   "results.rows.httpDate": "Fecha HTTP",
+   "results.rows.readable": "Legible",
+   "results.rows.dayOfWeek": "Día de la semana",
+   "results.rows.dayOfYear": "Día del año",
+   "results.rows.isoWeekDate": "Fecha de semana ISO",
+   "results.rows.relative": "Relativo",
+   "results.copy.seconds": "Copiar segundos",
+   "results.copy.milliseconds": "Copiar milisegundos",
+   "results.copy.microseconds": "Copiar microsegundos",
+   "results.copy.nanoseconds": "Copiar nanosegundos",
+   "results.copy.isoUtc": "Copiar ISO 8601 en UTC",
+   "results.copy.rfc2822": "Copiar RFC 2822",
+   "results.copy.httpDate": "Copiar fecha HTTP",
+   "results.copy.readable": "Copiar fecha legible",
+   "results.copy.dayOfWeek": "Copiar día de la semana",
+   "results.copy.dayOfYear": "Copiar día del año",
+   "results.copy.isoWeekDate": "Copiar fecha de semana ISO",
+   "results.copy.relative": "Copiar tiempo relativo",
+   "errors.tooLong": "Demasiado largo para una marca de tiempo o una fecha (más de 200 caracteres).",
+   "errors.outOfRange": "Fuera de rango: se admiten fechas de -271821-04-20 a +275760-09-13 UTC (±8,64e15 ms).",
+   "errors.exponent": "La notación exponencial no se lee: escribe todos los dígitos.",
+   "errors.decimalComma": "Usa un punto para la fracción decimal.",
+   "errors.notRead": "No es una marca de tiempo ni una fecha que lea esta herramienta. Prueba 1700000000, 2023-11-14T22:13:20Z o Tue, 14 Nov 2023 22:13:20 GMT.",
+   "errors.notReadSlashed": "Las fechas con / o . no se leen. Escribe la fecha como AAAA-MM-DD.",
+   "errors.tooManyDigits": "Demasiados dígitos para una marca de tiempo: {digits}. Los nanosegundos tienen como máximo 20.",
+   "errors.separators": "Quita los separadores de dígitos: {fixed}.",
+   "errors.writeDashes": "Escribe la fecha con guiones: {date}.",
+   "errors.writeIso": "Escribe la fecha y la hora con guiones y dos puntos: {year}-{month}-{day}T….",
+   "errors.ambiguous": "{text} es ambiguo: {first} o {second}. Escribe {isoFirst} o {isoSecond}.",
+   "errors.slashedOrder": "Las fechas con / o . no se leen, el orden de día y mes cambia según el país. Escribe {date}.",
+   "errors.month": "El mes {month} no existe.",
+   "errors.notADate": {
+    "one": "{date} no es una fecha: {month} de {year} tiene {count} día.",
+    "many": "{date} no es una fecha: {month} de {year} tiene {count} días.",
+    "other": "{date} no es una fecha: {month} de {year} tiene {count} días."
+   },
+   "errors.hours": "Las horas van de 00 a 23.",
+   "errors.minutes": "Los minutos van de 00 a 59.",
+   "errors.seconds": "Los segundos van de 00 a 59.",
+   "errors.yearZero": "El año -000000 no está permitido: escribe 0000.",
+   "errors.unknownZone": "Zona horaria desconocida «{zone}».",
+   "errors.offsetRangeIso": "El desplazamiento {offset} está fuera de rango: los desplazamientos llegan hasta ±23:59.",
+   "errors.offsetRange": "El desplazamiento {offset} está fuera de rango.",
+   "notes.readAs": {
+    "one": "Leído como {unit} ({count} dígito).",
+    "many": "Leído como {unit} ({count} dígitos).",
+    "other": "Leído como {unit} ({count} dígitos)."
+   },
+   "notes.units.s": "segundos",
+   "notes.units.ms": "milisegundos",
+   "notes.units.us": "microsegundos",
+   "notes.units.ns": "nanosegundos",
+   "notes.finerDropped": "Se descartaron los dígitos menores que 1 nanosegundo.",
+   "notes.ifDate": "Si esto es una fecha ({date}), escríbela con guiones.",
+   "notes.noOffset": "El texto no tiene desplazamiento: leído como hora de {zone}.",
+   "notes.leapSecond": "El segundo 60 (un segundo intercalar) no tiene hora Unix propia: leído como el segundo siguiente, como hace POSIX.",
+   "notes.weekday": "El texto dice {written}, pero {date} es {weekday}.",
+   "notes.offsetMismatch": "El desplazamiento {offset} no coincide con {zone} ({zoneOffset}) en ese momento; se usa el desplazamiento.",
+   "notes.gap": "{at} no existe en {zone} el {on}: los relojes se adelantaron {shift}. Se muestra {shown}.",
+   "notes.overlap": "{at} ocurre dos veces en {zone} el {on}: los relojes se atrasaron {shift}. Se muestra la primera ({offset}); la segunda es {second}.",
+   "duration.hours": {
+    "one": "{count} hora",
+    "many": "{count} horas",
+    "other": "{count} horas"
+   },
+   "duration.minutes": {
+    "one": "{count} minuto",
+    "many": "{count} minutos",
+    "other": "{count} minutos"
+   },
+   "duration.seconds": {
+    "one": "{count} segundo",
+    "many": "{count} segundos",
+    "other": "{count} segundos"
+   },
+   "restore.locked": "Esta entrada está cifrada: desbloquea el historial para abrirla.",
+   "restore.newerSchema": "Esta entrada la guardó una versión más reciente de la herramienta.",
+   "restore.failed": "No se pudo abrir esta entrada.",
+   "restore.opened": "Abierto desde el historial: {label}.",
+   "restore.anEntry": "una entrada"
+  },
+  "fr": {
+   "definition.title": "Unix Time",
+   "definition.summary": "Convertit un horodatage Unix en date et une date en horodatage, dans n’importe quel fuseau horaire.",
+   "history.kinds.convert": "Converti",
+   "history.records": "Les horodatages et les dates que vous avez saisis, collés ou placés avec Maintenant, avec l’unité, le fuseau horaire et l’instant lu.",
+   "history.never": "Rien d’autre. Les entrées sont conservées en clair : un mot de passe principal ne les chiffre pas.",
+   "field.label": "Horodatage ou date",
+   "field.placeholder": "1700000000, 1700000000000 ou 2023-11-14T22:13:20Z",
+   "field.now": "Maintenant",
+   "field.clear": "Effacer",
+   "field.showingNow": "L’heure actuelle est affichée.",
+   "options.unit": "Unité",
+   "options.units.auto": "Auto",
+   "options.units.s": "Secondes",
+   "options.units.ms": "Millisecondes",
+   "options.units.us": "Microsecondes",
+   "options.units.ns": "Nanosecondes",
+   "options.timeZone": "Fuseau horaire",
+   "options.timeZones": "Fuseaux horaires",
+   "options.noMatch": "Aucun fuseau horaire ne correspond.",
+   "options.yourZone": "Votre fuseau horaire",
+   "results.label": "Résultat",
+   "results.years": "Uniquement pour les années 1900 à 9999.",
+   "results.beforeAd": "Non affiché pour les années avant l’an 1.",
+   "results.isoZone": "ISO 8601, {zone}",
+   "results.copyIsoZone": "Copier l’ISO 8601 en {zone}",
+   "results.rows.seconds": "Secondes",
+   "results.rows.milliseconds": "Millisecondes",
+   "results.rows.microseconds": "Microsecondes",
+   "results.rows.nanoseconds": "Nanosecondes",
+   "results.rows.isoUtc": "ISO 8601, UTC",
+   "results.rows.rfc2822": "RFC 2822",
+   "results.rows.httpDate": "Date HTTP",
+   "results.rows.readable": "Lisible",
+   "results.rows.dayOfWeek": "Jour de la semaine",
+   "results.rows.dayOfYear": "Jour de l’année",
+   "results.rows.isoWeekDate": "Date de semaine ISO",
+   "results.rows.relative": "Relatif",
+   "results.copy.seconds": "Copier les secondes",
+   "results.copy.milliseconds": "Copier les millisecondes",
+   "results.copy.microseconds": "Copier les microsecondes",
+   "results.copy.nanoseconds": "Copier les nanosecondes",
+   "results.copy.isoUtc": "Copier l’ISO 8601 en UTC",
+   "results.copy.rfc2822": "Copier le RFC 2822",
+   "results.copy.httpDate": "Copier la date HTTP",
+   "results.copy.readable": "Copier la date lisible",
+   "results.copy.dayOfWeek": "Copier le jour de la semaine",
+   "results.copy.dayOfYear": "Copier le jour de l’année",
+   "results.copy.isoWeekDate": "Copier la date de semaine ISO",
+   "results.copy.relative": "Copier le temps relatif",
+   "errors.tooLong": "Trop long pour un horodatage ou une date (plus de 200 caractères).",
+   "errors.outOfRange": "Hors limites : les dates de -271821-04-20 à +275760-09-13 UTC (±8,64e15 ms) sont prises en charge.",
+   "errors.exponent": "La notation exponentielle n’est pas lue : écrivez tous les chiffres.",
+   "errors.decimalComma": "Utilisez un point pour la partie décimale.",
+   "errors.notRead": "Ce n’est ni un horodatage ni une date que cet outil lit. Essayez 1700000000, 2023-11-14T22:13:20Z ou Tue, 14 Nov 2023 22:13:20 GMT.",
+   "errors.notReadSlashed": "Les dates avec / ou . ne sont pas lues. Écrivez la date sous la forme AAAA-MM-JJ.",
+   "errors.tooManyDigits": "Trop de chiffres pour un horodatage : {digits}. Les nanosecondes en ont au plus 20.",
+   "errors.separators": "Supprimez les séparateurs de chiffres : {fixed}.",
+   "errors.writeDashes": "Écrivez la date avec des tirets : {date}.",
+   "errors.writeIso": "Écrivez la date et l’heure avec des tirets et des deux-points : {year}-{month}-{day}T….",
+   "errors.ambiguous": "{text} est ambigu : {first} ou {second}. Écrivez {isoFirst} ou {isoSecond}.",
+   "errors.slashedOrder": "Les dates avec / ou . ne sont pas lues, l’ordre du jour et du mois diffère selon les pays. Écrivez {date}.",
+   "errors.month": "Le mois {month} n’existe pas.",
+   "errors.notADate": {
+    "one": "{date} n’est pas une date : {month} {year} compte {count} jour.",
+    "many": "{date} n’est pas une date : {month} {year} compte {count} jours.",
+    "other": "{date} n’est pas une date : {month} {year} compte {count} jours."
+   },
+   "errors.hours": "Les heures vont de 00 à 23.",
+   "errors.minutes": "Les minutes vont de 00 à 59.",
+   "errors.seconds": "Les secondes vont de 00 à 59.",
+   "errors.yearZero": "L’année -000000 n’est pas autorisée : écrivez 0000.",
+   "errors.unknownZone": "Fuseau horaire inconnu « {zone} ».",
+   "errors.offsetRangeIso": "Le décalage {offset} est hors limites : les décalages vont jusqu’à ±23:59.",
+   "errors.offsetRange": "Le décalage {offset} est hors limites.",
+   "notes.readAs": {
+    "one": "Lu comme des {unit} ({count} chiffre).",
+    "many": "Lu comme des {unit} ({count} chiffres).",
+    "other": "Lu comme des {unit} ({count} chiffres)."
+   },
+   "notes.units.s": "secondes",
+   "notes.units.ms": "millisecondes",
+   "notes.units.us": "microsecondes",
+   "notes.units.ns": "nanosecondes",
+   "notes.finerDropped": "Les chiffres plus fins que 1 nanoseconde ont été ignorés.",
+   "notes.ifDate": "Si c’est une date ({date}), écrivez-la avec des tirets.",
+   "notes.noOffset": "Pas de décalage dans le texte : lu comme l’heure de {zone}.",
+   "notes.leapSecond": "La seconde 60 (une seconde intercalaire) n’a pas d’heure Unix propre : lue comme la seconde suivante, comme le fait POSIX.",
+   "notes.weekday": "Le texte indique {written}, mais le {date} est un {weekday}.",
+   "notes.offsetMismatch": "Le décalage {offset} ne correspond pas à {zone} ({zoneOffset}) à cet instant ; le décalage est utilisé.",
+   "notes.gap": "{at} n’existe pas en {zone} le {on} : les horloges ont avancé de {shift}. Affichage de {shown}.",
+   "notes.overlap": "{at} se produit deux fois en {zone} le {on} : les horloges ont reculé de {shift}. Affichage de la première ({offset}) ; la seconde est {second}.",
+   "duration.hours": {
+    "one": "{count} heure",
+    "many": "{count} heures",
+    "other": "{count} heures"
+   },
+   "duration.minutes": {
+    "one": "{count} minute",
+    "many": "{count} minutes",
+    "other": "{count} minutes"
+   },
+   "duration.seconds": {
+    "one": "{count} seconde",
+    "many": "{count} secondes",
+    "other": "{count} secondes"
+   },
+   "restore.locked": "Cette entrée est chiffrée : déverrouillez l’historique pour l’ouvrir.",
+   "restore.newerSchema": "Cette entrée a été enregistrée par une version plus récente de l’outil.",
+   "restore.failed": "Impossible d’ouvrir cette entrée.",
+   "restore.opened": "Ouvert depuis l’historique : {label}.",
+   "restore.anEntry": "une entrée"
+  },
+  "pt_BR": {
+   "definition.title": "Unix Time",
+   "definition.summary": "Converte um timestamp Unix em data e uma data em timestamp, em qualquer fuso horário.",
+   "history.kinds.convert": "Convertido",
+   "history.records": "Os timestamps e as datas que você digitou, colou ou definiu com Agora, com a unidade, o fuso horário e o instante lido.",
+   "history.never": "Nada além disso. As entradas são guardadas em texto aberto — uma senha mestra não as criptografa.",
+   "field.label": "Timestamp ou data",
+   "field.placeholder": "1700000000, 1700000000000 ou 2023-11-14T22:13:20Z",
+   "field.now": "Agora",
+   "field.clear": "Limpar",
+   "field.showingNow": "Mostrando a hora atual.",
+   "options.unit": "Unidade",
+   "options.units.auto": "Automática",
+   "options.units.s": "Segundos",
+   "options.units.ms": "Milissegundos",
+   "options.units.us": "Microssegundos",
+   "options.units.ns": "Nanossegundos",
+   "options.timeZone": "Fuso horário",
+   "options.timeZones": "Fusos horários",
+   "options.noMatch": "Nenhum fuso horário corresponde.",
+   "options.yourZone": "Seu fuso horário",
+   "results.label": "Resultado",
+   "results.years": "Somente para os anos de 1900 a 9999.",
+   "results.beforeAd": "Não é mostrado para anos anteriores ao ano 1.",
+   "results.isoZone": "ISO 8601, {zone}",
+   "results.copyIsoZone": "Copiar ISO 8601 em {zone}",
+   "results.rows.seconds": "Segundos",
+   "results.rows.milliseconds": "Milissegundos",
+   "results.rows.microseconds": "Microssegundos",
+   "results.rows.nanoseconds": "Nanossegundos",
+   "results.rows.isoUtc": "ISO 8601, UTC",
+   "results.rows.rfc2822": "RFC 2822",
+   "results.rows.httpDate": "Data HTTP",
+   "results.rows.readable": "Legível",
+   "results.rows.dayOfWeek": "Dia da semana",
+   "results.rows.dayOfYear": "Dia do ano",
+   "results.rows.isoWeekDate": "Data de semana ISO",
+   "results.rows.relative": "Relativo",
+   "results.copy.seconds": "Copiar segundos",
+   "results.copy.milliseconds": "Copiar milissegundos",
+   "results.copy.microseconds": "Copiar microssegundos",
+   "results.copy.nanoseconds": "Copiar nanossegundos",
+   "results.copy.isoUtc": "Copiar ISO 8601 em UTC",
+   "results.copy.rfc2822": "Copiar RFC 2822",
+   "results.copy.httpDate": "Copiar data HTTP",
+   "results.copy.readable": "Copiar data legível",
+   "results.copy.dayOfWeek": "Copiar dia da semana",
+   "results.copy.dayOfYear": "Copiar dia do ano",
+   "results.copy.isoWeekDate": "Copiar data de semana ISO",
+   "results.copy.relative": "Copiar tempo relativo",
+   "errors.tooLong": "Longo demais para um timestamp ou uma data (mais de 200 caracteres).",
+   "errors.outOfRange": "Fora do intervalo: há suporte para datas de -271821-04-20 a +275760-09-13 UTC (±8,64e15 ms).",
+   "errors.exponent": "A notação exponencial não é lida: escreva todos os dígitos.",
+   "errors.decimalComma": "Use um ponto para a fração decimal.",
+   "errors.notRead": "Não é um timestamp nem uma data que esta ferramenta lê. Tente 1700000000, 2023-11-14T22:13:20Z ou Tue, 14 Nov 2023 22:13:20 GMT.",
+   "errors.notReadSlashed": "Datas com / ou . não são lidas. Escreva a data como AAAA-MM-DD.",
+   "errors.tooManyDigits": "Dígitos demais para um timestamp: {digits}. Nanossegundos têm no máximo 20.",
+   "errors.separators": "Remova os separadores de dígitos: {fixed}.",
+   "errors.writeDashes": "Escreva a data com hifens: {date}.",
+   "errors.writeIso": "Escreva a data e a hora com hifens e dois-pontos: {year}-{month}-{day}T….",
+   "errors.ambiguous": "{text} é ambíguo: {first} ou {second}. Escreva {isoFirst} ou {isoSecond}.",
+   "errors.slashedOrder": "Datas com / ou . não são lidas, a ordem de dia e mês varia entre os países. Escreva {date}.",
+   "errors.month": "O mês {month} não existe.",
+   "errors.notADate": {
+    "one": "{date} não é uma data: {month} de {year} tem {count} dia.",
+    "many": "{date} não é uma data: {month} de {year} tem {count} dias.",
+    "other": "{date} não é uma data: {month} de {year} tem {count} dias."
+   },
+   "errors.hours": "As horas vão de 00 a 23.",
+   "errors.minutes": "Os minutos vão de 00 a 59.",
+   "errors.seconds": "Os segundos vão de 00 a 59.",
+   "errors.yearZero": "O ano -000000 não é permitido: escreva 0000.",
+   "errors.unknownZone": "Fuso horário desconhecido “{zone}”.",
+   "errors.offsetRangeIso": "O deslocamento {offset} está fora do intervalo: os deslocamentos vão até ±23:59.",
+   "errors.offsetRange": "O deslocamento {offset} está fora do intervalo.",
+   "notes.readAs": {
+    "one": "Lido como {unit} ({count} dígito).",
+    "many": "Lido como {unit} ({count} dígitos).",
+    "other": "Lido como {unit} ({count} dígitos)."
+   },
+   "notes.units.s": "segundos",
+   "notes.units.ms": "milissegundos",
+   "notes.units.us": "microssegundos",
+   "notes.units.ns": "nanossegundos",
+   "notes.finerDropped": "Dígitos menores que 1 nanossegundo foram descartados.",
+   "notes.ifDate": "Se isto é uma data ({date}), escreva-a com hifens.",
+   "notes.noOffset": "Sem deslocamento no texto: lido como horário de {zone}.",
+   "notes.leapSecond": "O segundo 60 (um segundo bissexto) não tem horário Unix próprio: lido como o segundo seguinte, como faz o POSIX.",
+   "notes.weekday": "O texto diz {written}, mas {date} é {weekday}.",
+   "notes.offsetMismatch": "O deslocamento {offset} não corresponde a {zone} ({zoneOffset}) nesse momento; o deslocamento é usado.",
+   "notes.gap": "{at} não existe em {zone} em {on}: os relógios foram adiantados em {shift}. Mostrando {shown}.",
+   "notes.overlap": "{at} acontece duas vezes em {zone} em {on}: os relógios foram atrasados em {shift}. Mostrando a primeira ({offset}); a segunda é {second}.",
+   "duration.hours": {
+    "one": "{count} hora",
+    "many": "{count} horas",
+    "other": "{count} horas"
+   },
+   "duration.minutes": {
+    "one": "{count} minuto",
+    "many": "{count} minutos",
+    "other": "{count} minutos"
+   },
+   "duration.seconds": {
+    "one": "{count} segundo",
+    "many": "{count} segundos",
+    "other": "{count} segundos"
+   },
+   "restore.locked": "Esta entrada está criptografada: desbloqueie o histórico para abri-la.",
+   "restore.newerSchema": "Esta entrada foi guardada por uma versão mais recente da ferramenta.",
+   "restore.failed": "Não foi possível abrir esta entrada.",
+   "restore.opened": "Aberto do histórico: {label}.",
+   "restore.anEntry": "uma entrada"
+  },
+  "ru": {
+   "definition.title": "Unix Time",
+   "definition.summary": "Превращает метку времени Unix в дату, а дату — в метку времени, в любом часовом поясе.",
+   "history.kinds.convert": "Преобразовано",
+   "history.records": "Метки времени и даты, которые вы ввели, вставили или поставили кнопкой «Сейчас», с единицей, часовым поясом и прочитанным моментом.",
+   "history.never": "Больше ничего. Записи хранятся в открытом виде — мастер-пароль их не шифрует.",
+   "field.label": "Метка времени или дата",
+   "field.placeholder": "1700000000, 1700000000000 или 2023-11-14T22:13:20Z",
+   "field.now": "Сейчас",
+   "field.clear": "Очистить",
+   "field.showingNow": "Показано текущее время.",
+   "options.unit": "Единица",
+   "options.units.auto": "Авто",
+   "options.units.s": "Секунды",
+   "options.units.ms": "Миллисекунды",
+   "options.units.us": "Микросекунды",
+   "options.units.ns": "Наносекунды",
+   "options.timeZone": "Часовой пояс",
+   "options.timeZones": "Часовые пояса",
+   "options.noMatch": "Подходящих часовых поясов нет.",
+   "options.yourZone": "Ваш часовой пояс",
+   "results.label": "Результат",
+   "results.years": "Только для годов с 1900 по 9999.",
+   "results.beforeAd": "Не показывается для годов до н. э.",
+   "results.isoZone": "ISO 8601, {zone}",
+   "results.copyIsoZone": "Копировать ISO 8601 для {zone}",
+   "results.rows.seconds": "Секунды",
+   "results.rows.milliseconds": "Миллисекунды",
+   "results.rows.microseconds": "Микросекунды",
+   "results.rows.nanoseconds": "Наносекунды",
+   "results.rows.isoUtc": "ISO 8601, UTC",
+   "results.rows.rfc2822": "RFC 2822",
+   "results.rows.httpDate": "Дата HTTP",
+   "results.rows.readable": "Читаемый вид",
+   "results.rows.dayOfWeek": "День недели",
+   "results.rows.dayOfYear": "День года",
+   "results.rows.isoWeekDate": "Неделя по ISO",
+   "results.rows.relative": "Относительно",
+   "results.copy.seconds": "Копировать секунды",
+   "results.copy.milliseconds": "Копировать миллисекунды",
+   "results.copy.microseconds": "Копировать микросекунды",
+   "results.copy.nanoseconds": "Копировать наносекунды",
+   "results.copy.isoUtc": "Копировать ISO 8601 в UTC",
+   "results.copy.rfc2822": "Копировать RFC 2822",
+   "results.copy.httpDate": "Копировать дату HTTP",
+   "results.copy.readable": "Копировать дату в читаемом виде",
+   "results.copy.dayOfWeek": "Копировать день недели",
+   "results.copy.dayOfYear": "Копировать день года",
+   "results.copy.isoWeekDate": "Копировать неделю по ISO",
+   "results.copy.relative": "Копировать относительное время",
+   "errors.tooLong": "Слишком длинный текст для метки времени или даты (больше 200 символов).",
+   "errors.outOfRange": "Вне диапазона: поддерживаются даты от -271821-04-20 до +275760-09-13 UTC (±8,64e15 мс).",
+   "errors.exponent": "Запись с порядком не читается: напишите все цифры.",
+   "errors.decimalComma": "Дробную часть отделяйте точкой.",
+   "errors.notRead": "Это не метка времени и не дата, которую читает инструмент. Попробуйте 1700000000, 2023-11-14T22:13:20Z или Tue, 14 Nov 2023 22:13:20 GMT.",
+   "errors.notReadSlashed": "Даты с / или . не читаются. Напишите дату как ГГГГ-ММ-ДД.",
+   "errors.tooManyDigits": "Слишком много цифр для метки времени: {digits}. В наносекундах их не больше 20.",
+   "errors.separators": "Уберите разделители разрядов: {fixed}.",
+   "errors.writeDashes": "Напишите дату через дефисы: {date}.",
+   "errors.writeIso": "Напишите дату и время с дефисами и двоеточиями: {year}-{month}-{day}T….",
+   "errors.ambiguous": "{text} — неоднозначная запись: {first} или {second}. Напишите {isoFirst} или {isoSecond}.",
+   "errors.slashedOrder": "Даты с / или . не читаются: порядок дня и месяца в разных странах разный. Напишите {date}.",
+   "errors.month": "Месяца {month} не существует.",
+   "errors.notADate": {
+    "one": "{date} — не дата: в месяце {month} {year} всего {count} день.",
+    "few": "{date} — не дата: в месяце {month} {year} всего {count} дня.",
+    "many": "{date} — не дата: в месяце {month} {year} всего {count} дней.",
+    "other": "{date} — не дата: в месяце {month} {year} всего {count} дня."
+   },
+   "errors.hours": "Часы — от 00 до 23.",
+   "errors.minutes": "Минуты — от 00 до 59.",
+   "errors.seconds": "Секунды — от 00 до 59.",
+   "errors.yearZero": "Год -000000 недопустим: напишите 0000.",
+   "errors.unknownZone": "Неизвестный часовой пояс «{zone}».",
+   "errors.offsetRangeIso": "Смещение {offset} вне диапазона: смещения бывают до ±23:59.",
+   "errors.offsetRange": "Смещение {offset} вне диапазона.",
+   "notes.readAs": {
+    "one": "Прочитано как {unit} ({count} цифра).",
+    "few": "Прочитано как {unit} ({count} цифры).",
+    "many": "Прочитано как {unit} ({count} цифр).",
+    "other": "Прочитано как {unit} ({count} цифры)."
+   },
+   "notes.units.s": "секунды",
+   "notes.units.ms": "миллисекунды",
+   "notes.units.us": "микросекунды",
+   "notes.units.ns": "наносекунды",
+   "notes.finerDropped": "Цифры мельче 1 наносекунды отброшены.",
+   "notes.ifDate": "Если это дата ({date}), напишите её через дефисы.",
+   "notes.noOffset": "В тексте нет смещения: прочитано как время в поясе {zone}.",
+   "notes.leapSecond": "У секунды 60 (високосной секунды) нет своего времени Unix: прочитано как следующая секунда, как в POSIX.",
+   "notes.weekday": "В тексте указано {written}, но {date} — {weekday}.",
+   "notes.offsetMismatch": "Смещение {offset} не совпадает с поясом {zone} ({zoneOffset}) в этот момент; используется смещение.",
+   "notes.gap": "{at} не существует в поясе {zone} в день {on}: часы перевели вперёд на {shift}. Показано {shown}.",
+   "notes.overlap": "{at} бывает дважды в поясе {zone} в день {on}: часы перевели назад на {shift}. Показано первое ({offset}); второе — {second}.",
+   "duration.hours": {
+    "one": "{count} час",
+    "few": "{count} часа",
+    "many": "{count} часов",
+    "other": "{count} часа"
+   },
+   "duration.minutes": {
+    "one": "{count} минута",
+    "few": "{count} минуты",
+    "many": "{count} минут",
+    "other": "{count} минуты"
+   },
+   "duration.seconds": {
+    "one": "{count} секунда",
+    "few": "{count} секунды",
+    "many": "{count} секунд",
+    "other": "{count} секунды"
+   },
+   "restore.locked": "Эта запись зашифрована: разблокируйте историю, чтобы её открыть.",
+   "restore.newerSchema": "Эту запись сохранила более новая версия инструмента.",
+   "restore.failed": "Эту запись не удалось открыть.",
+   "restore.opened": "Открыто из истории: {label}.",
+   "restore.anEntry": "запись"
+  }
+ },
+ "kit": {
+  "de": {
+   "copy.copy": "Kopieren",
+   "copy.copied": "Kopiert",
+   "copy.notCopied": "Nicht kopiert",
+   "copy.copyName": "{name} kopieren",
+   "toolPage.resetSettings": "Einstellungen zurücksetzen",
+   "toolPage.settingsReset": "Einstellungen auf die Standardwerte zurückgesetzt.",
+   "shown.characters": {
+    "one": "Angezeigt werden die ersten {shown} von {count} Zeichen.",
+    "other": "Angezeigt werden die ersten {shown} von {count} Zeichen."
+   },
+   "shown.lines": {
+    "one": "Angezeigt werden die ersten {shown} von {count} Zeile.",
+    "other": "Angezeigt werden die ersten {shown} von {count} Zeilen."
+   },
+   "shown.copyTakesAll": "„Kopieren“ kopiert alles.",
+   "shown.copyAndSaveTakeAll": "„Kopieren“ und „Speichern“ nehmen alles."
+  },
+  "en": {
+   "copy.copy": "Copy",
+   "copy.copied": "Copied",
+   "copy.notCopied": "Not copied",
+   "copy.copyName": "Copy {name}",
+   "toolPage.resetSettings": "Reset settings",
+   "toolPage.settingsReset": "Settings reset to defaults.",
+   "shown.characters": {
+    "one": "Showing the first {shown} of {count} character.",
+    "other": "Showing the first {shown} of {count} characters."
+   },
+   "shown.lines": {
+    "one": "Showing the first {shown} of {count} line.",
+    "other": "Showing the first {shown} of {count} lines."
+   },
+   "shown.copyTakesAll": "Copy copies all.",
+   "shown.copyAndSaveTakeAll": "Copy and Save take all."
+  },
+  "es": {
+   "copy.copy": "Copiar",
+   "copy.copied": "Copiado",
+   "copy.notCopied": "No copiado",
+   "copy.copyName": "Copiar {name}",
+   "toolPage.resetSettings": "Restablecer la configuración",
+   "toolPage.settingsReset": "Configuración restablecida a los valores predeterminados.",
+   "shown.characters": {
+    "one": "Se muestran los primeros {shown} de {count} carácter.",
+    "many": "Se muestran los primeros {shown} de {count} de caracteres.",
+    "other": "Se muestran los primeros {shown} de {count} caracteres."
+   },
+   "shown.lines": {
+    "one": "Se muestran las primeras {shown} de {count} línea.",
+    "many": "Se muestran las primeras {shown} de {count} de líneas.",
+    "other": "Se muestran las primeras {shown} de {count} líneas."
+   },
+   "shown.copyTakesAll": "Copiar copia todo.",
+   "shown.copyAndSaveTakeAll": "Copiar y Guardar toman todo."
+  },
+  "fr": {
+   "copy.copy": "Copier",
+   "copy.copied": "Copié",
+   "copy.notCopied": "Non copié",
+   "copy.copyName": "Copier {name}",
+   "toolPage.resetSettings": "Réinitialiser les paramètres",
+   "toolPage.settingsReset": "Paramètres réinitialisés aux valeurs par défaut.",
+   "shown.characters": {
+    "one": "Affichage des {shown} premiers sur {count} caractère.",
+    "many": "Affichage des {shown} premiers sur {count} de caractères.",
+    "other": "Affichage des {shown} premiers sur {count} caractères."
+   },
+   "shown.lines": {
+    "one": "Affichage des {shown} premières sur {count} ligne.",
+    "many": "Affichage des {shown} premières sur {count} de lignes.",
+    "other": "Affichage des {shown} premières sur {count} lignes."
+   },
+   "shown.copyTakesAll": "Copier copie tout.",
+   "shown.copyAndSaveTakeAll": "Copier et Enregistrer prennent tout."
+  },
+  "pt_BR": {
+   "copy.copy": "Copiar",
+   "copy.copied": "Copiado",
+   "copy.notCopied": "Não copiado",
+   "copy.copyName": "Copiar {name}",
+   "toolPage.resetSettings": "Redefinir configurações",
+   "toolPage.settingsReset": "Configurações redefinidas para o padrão.",
+   "shown.characters": {
+    "one": "Mostrando os primeiros {shown} de {count} caractere.",
+    "many": "Mostrando os primeiros {shown} de {count} de caracteres.",
+    "other": "Mostrando os primeiros {shown} de {count} caracteres."
+   },
+   "shown.lines": {
+    "one": "Mostrando as primeiras {shown} de {count} linha.",
+    "many": "Mostrando as primeiras {shown} de {count} de linhas.",
+    "other": "Mostrando as primeiras {shown} de {count} linhas."
+   },
+   "shown.copyTakesAll": "Copiar copia tudo.",
+   "shown.copyAndSaveTakeAll": "Copiar e Salvar levam tudo."
+  },
+  "ru": {
+   "copy.copy": "Копировать",
+   "copy.copied": "Скопировано",
+   "copy.notCopied": "Не скопировано",
+   "copy.copyName": "Копировать: {name}",
+   "toolPage.resetSettings": "Сбросить настройки",
+   "toolPage.settingsReset": "Настройки сброшены к значениям по умолчанию.",
+   "shown.characters": {
+    "one": "Показаны первые {shown} из {count} символа.",
+    "few": "Показаны первые {shown} из {count} символов.",
+    "many": "Показаны первые {shown} из {count} символов.",
+    "other": "Показаны первые {shown} из {count} символа."
+   },
+   "shown.lines": {
+    "one": "Показаны первые {shown} из {count} строки.",
+    "few": "Показаны первые {shown} из {count} строк.",
+    "many": "Показаны первые {shown} из {count} строк.",
+    "other": "Показаны первые {shown} из {count} строки."
+   },
+   "shown.copyTakesAll": "«Копировать» копирует всё.",
+   "shown.copyAndSaveTakeAll": "«Копировать» и «Сохранить» берут всё."
+  }
+ },
+ "docs": {
+  "tour": {
+   "version": 1,
+   "tool": "unix-time",
+   "env": {
+    "clock": "2026-11-20T12:00:00Z"
+   },
+   "tours": [
+    {
+     "id": "main",
+     "film": true,
+     "steps": [
+      {
+       "id": "open",
+       "do": "hold",
+       "silent": true,
+       "hold": 1000
+      },
+      {
+       "id": "paste",
+       "do": "paste",
+       "at": "ui:field.label",
+       "text": "1700000000",
+       "expect": [
+        {
+         "at": "doc:status",
+         "says": "ui:notes.readAs",
+         "with": {
+          "unit": "ui:notes.units.s",
+          "count": 10
+         }
+        },
+        {
+         "at": "ui:results.label",
+         "says": "2023-11-14T22:13:20Z"
+        },
+        {
+         "at": "ui:results.label",
+         "says": "2023-W46-2"
+        }
+       ],
+       "shot": "read",
+       "hold": 7100
+      },
+      {
+       "id": "zone",
+       "do": "paste",
+       "at": "ui:options.timeZone",
+       "text": "Berlin",
+       "silent": true,
+       "expect": [
+        {
+         "at": "ui:options.timeZones",
+         "state": "visible"
+        }
+       ],
+       "hold": 800
+      },
+      {
+       "id": "pick",
+       "do": "press",
+       "at": "ui:options.timeZone",
+       "keys": "Enter",
+       "expect": [
+        {
+         "at": "ui:options.timeZone",
+         "value": "Europe/Berlin"
+        },
+        {
+         "at": "ui:results.label",
+         "says": "2023-11-14T23:13:20+01:00"
+        },
+        {
+         "at": "ui:results.label",
+         "says": "Tue, 14 Nov 2023 23:13:20 +0100"
+        }
+       ],
+       "focus": "ui:results.label",
+       "shot": "berlin",
+       "hold": 5300
+      },
+      {
+       "id": "copy",
+       "do": "click",
+       "at": {
+        "at": "ui:results.copyIsoZone",
+        "with": {
+         "zone": "Europe/Berlin"
+        }
+       },
+       "expect": [
+        {
+         "copied": "2023-11-14T23:13:20+01:00"
+        }
+       ],
+       "hold": 3800
+      }
+     ]
+    },
+    {
+     "id": "unit",
+     "steps": [
+      {
+       "id": "guess",
+       "do": "paste",
+       "at": "ui:field.label",
+       "text": "1700000000",
+       "expect": [
+        {
+         "at": "doc:status",
+         "says": "ui:notes.readAs",
+         "with": {
+          "unit": "ui:notes.units.s",
+          "count": 10
+         }
+        }
+       ],
+       "hold": 3700
+      },
+      {
+       "id": "milliseconds",
+       "do": "choose",
+       "at": "ui:options.unit",
+       "option": "ui:options.units.ms",
+       "expect": [
+        {
+         "at": "ui:results.label",
+         "says": "1970-01-20T16:13:20Z"
+        },
+        {
+         "at": "doc:status",
+         "state": "hidden"
+        }
+       ],
+       "shot": "milliseconds",
+       "hold": 6400
+      }
+     ]
+    },
+    {
+     "id": "slashes",
+     "steps": [
+      {
+       "id": "refused",
+       "do": "paste",
+       "at": "ui:field.label",
+       "text": "14/11/2023",
+       "expect": [
+        {
+         "at": "doc:status",
+         "says": "ui:errors.slashedOrder",
+         "with": {
+          "date": "2023-11-14"
+         }
+        }
+       ],
+       "shot": "slashes-refused",
+       "hold": 7300
+      }
+     ]
+    }
+   ]
+  },
+  "pages": {
+   "en": {
+    "front": {
+     "slug": "unix-time",
+     "params": {
+      "demo": {
+       "tour": "main",
+       "poster": "read"
+      },
+      "settings": {
+       "unit": {
+        "label": "ui:options.unit",
+        "values": {
+         "auto": "ui:options.units.auto",
+         "s": "ui:options.units.s",
+         "ms": "ui:options.units.ms",
+         "us": "ui:options.units.us",
+         "ns": "ui:options.units.ns"
+        },
+        "shot": "milliseconds"
+       },
+       "timeZone": {
+        "label": "ui:options.timeZone",
+        "shot": "berlin"
+       }
+      },
+      "limits": [
+       "MAX_INPUT"
+      ],
+      "related": [
+       "date-calc",
+       "cron",
+       "jwt",
+       "uuid",
+       "number-base"
+      ],
+      "keyphrases": [
+       "unix timestamp converter",
+       "epoch converter"
+      ]
+     },
+     "title": "Unix timestamp converter",
+     "description": "Turn a Unix timestamp in seconds, milliseconds or nanoseconds into a date, or a date into a timestamp, in any time zone. Nothing leaves the tab.",
+     "draft": true,
+     "keywords": [
+      "unix timestamp converter",
+      "epoch converter",
+      "unix time",
+      "timestamp to date",
+      "date to timestamp",
+      "epoch milliseconds"
+     ]
+    },
+    "body": "\n# Unix timestamp converter\n\n{{facts.summary}}\n\n{{media.demo}}\n\nThe Unix Time tool reads one field: a Unix timestamp or a date written as text. It shows that moment in every common\nform at once: the number in four units, ISO 8601, RFC 2822, the HTTP date, a readable date, the day of the week and of\nthe year, the ISO week and how long ago it was. Each value has its own copy button.\n\nIt works in the browser tab, offline, and keeps every digit: a timestamp in nanoseconds is not rounded.\n\n## How it works {#how}\n\nType or paste into {{ui:field.label}}. A number is a timestamp; its unit is guessed from the number of digits, and the\nline under the field says how it was read. Choose the unit yourself in {{ui:options.unit}} when the guess is wrong. A\ndate is read as ISO 8601, RFC 2822, an HTTP date or the text JavaScript's `Date` prints. A date without an offset is\nread in the chosen time zone.\n\n{{ui:options.timeZone}} adds a row with the moment in ISO 8601 in that zone; the RFC 2822 and the readable date are\nshown in it too. Type part of a name to find a zone. Until you choose one, the tool uses your computer's time zone.\n\nAn empty field shows the time now, and the rows change every second. {{ui:field.now}} writes the current moment into the\nfield and stops it there. A text the tool cannot read is named under the field with the reason, often with the way to\nwrite it.\n\n## Step by step {#steps}\n\n### Read a timestamp in another time zone {#tour.main}\n\n1. Paste a timestamp: the tool says how it read it and shows every form. {#step.main.paste}\n2. Choose a time zone: a row shows the moment there. {#step.main.pick}\n3. Each row has its own copy button. {#step.main.copy}\n\n### Choose the unit {#tour.unit}\n\n1. Ten digits are read as seconds. {#step.unit.guess}\n2. Choose {{ui:options.units.ms}}: the same number is now a moment in 1970. {#step.unit.milliseconds}\n\n### A date with slashes {#tour.slashes}\n\n{{media.shot.slashes-refused}}\n\n1. A date with slashes is refused, with the same date written with dashes. {#step.slashes.refused}\n\n## Settings {#settings}\n\n{{facts.settings}}\n\n- How a number is read. {{ui:options.units.auto}} guesses from the number of digits: up to 11 are seconds, up to 14\n  milliseconds, up to 17 microseconds, up to 20 nanoseconds. {#setting.unit}\n- The zone the moment is shown in and a date without an offset is read in. By default, your computer's. {#setting.timeZone}\n\n## Limits {#limits}\n\n{{facts.limits}}\n\n## What stays on your computer {#privacy}\n\n{{facts.history}}\n\n## From the new tab {#new-tab}\n\n{{facts.newTab}}\n\n## Related tools {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   }
+  },
+  "lock": {
+   "version": 1,
+   "tool": "unix-time",
+   "facts": "57b51e05b004fb15",
+   "tours": {
+    "main": {
+     "source": "4d63db17ea254585",
+     "checkpoints": {
+      "read": "e4653f910c935e1b",
+      "berlin": "7477603c9ca50448"
+     }
+    },
+    "unit": {
+     "source": "48bc66906cf3111e",
+     "checkpoints": {
+      "milliseconds": "e35e7b5739c9c160"
+     }
+    },
+    "slashes": {
+     "source": "d17a04994299870f",
+     "checkpoints": {
+      "slashes-refused": "855f20dad07a9a67"
+     }
+    }
+   },
+   "pages": {
+    "en": {
+     "front": "76cd2bba8910c619",
+     "sections": {
+      "_top": {
+       "text": "b7db438a5556e963",
+       "refs": "02c9265f6368d733"
+      },
+      "how": {
+       "text": "731ac6696604d0a1",
+       "refs": "fc25ab88b1982d12"
+      },
+      "steps": {
+       "text": "afa6544fbb975a04",
+       "refs": "e04864f72f6e6f76"
+      },
+      "settings": {
+       "text": "f1bc1a45cf98d891",
+       "refs": "93f52a7ae0a8cdfc"
+      },
+      "limits": {
+       "text": "2378afb4fd3d0607",
+       "refs": "93b6571506e69d04"
+      },
+      "privacy": {
+       "text": "30f2b5a4b1ffe292",
+       "refs": "4650a78357f15afb"
+      },
+      "new-tab": {
+       "text": "0ec3284bedd6dc44",
+       "refs": "241a95032ba48577"
+      },
+      "related": {
+       "text": "a80875a5ef6ed01d",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    }
+   }
+  }
+ }
+}

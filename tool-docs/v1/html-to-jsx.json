@@ -1,0 +1,635 @@
+{
+ "generator": "devtab tool-docs v1 (scripts/tool-docs.mjs)",
+ "version": 1,
+ "from": {
+  "version": "0.0.1",
+  "commit": "10e1b07",
+  "dirty": false
+ },
+ "tool": "html-to-jsx",
+ "order": 33,
+ "output": {
+  "origin": "input"
+ },
+ "detect": false,
+ "shortcut": null,
+ "keywords": [
+  "html",
+  "jsx",
+  "tsx",
+  "react",
+  "svg",
+  "classname",
+  "component",
+  "convert",
+  "markup"
+ ],
+ "title": {
+  "de": "HTML zu JSX",
+  "en": "HTML to JSX",
+  "es": "HTML a JSX",
+  "fr": "HTML vers JSX",
+  "pt_BR": "HTML para JSX",
+  "ru": "HTML в JSX"
+ },
+ "summary": {
+  "de": "Wandelt HTML- oder SVG-Markup in JSX für React um.",
+  "en": "Convert HTML or SVG markup to JSX for React.",
+  "es": "Convierte marcado HTML o SVG en JSX para React.",
+  "fr": "Convertit du balisage HTML ou SVG en JSX pour React.",
+  "pt_BR": "Converte marcação HTML ou SVG em JSX para React.",
+  "ru": "Преобразует разметку HTML или SVG в JSX для React."
+ },
+ "settings": [
+  {
+   "default": false,
+   "field": "component",
+   "kind": "boolean"
+  }
+ ],
+ "limits": {
+  "MAX_NESTING": 512,
+  "LIVE_INPUT": 262144,
+  "MAX_INPUT": 4194304,
+  "MAX_INDENT_LEVEL": 40
+ },
+ "history": {
+  "kinds": [
+   "convert"
+  ],
+  "secretKinds": []
+ },
+ "ui": {
+  "de": {
+   "definition.title": "HTML zu JSX",
+   "definition.summary": "Wandelt HTML- oder SVG-Markup in JSX für React um.",
+   "history.kinds.convert": "Umgewandelt",
+   "history.records": "Das HTML, das Sie eingegeben oder eingefügt haben, ob es in eine Komponente gepackt wurde, und das JSX.",
+   "history.never": "Eine leere Eingabe und eine Eingabe über 4 MB (das Tool lehnt sie ab). Was gespeichert wird, liegt im Klartext — ein Master-Passwort verschlüsselt es nicht.",
+   "options.component": "In eine Komponente packen",
+   "options.convert": "Umwandeln",
+   "options.working": "Läuft …",
+   "status.large": "Große Eingabe: Klicken Sie auf „Umwandeln“ (Ctrl+Enter).",
+   "status.tooLarge": "Die Eingabe ist größer als 4 MB.",
+   "status.tooDeep": {
+    "one": "Die Eingabe verschachtelt Elemente tiefer als {count} Ebene.",
+    "other": "Die Eingabe verschachtelt Elemente tiefer als {count} Ebenen."
+   },
+   "notes.document": "Der Inhalt von <body> wurde umgewandelt; <head> und der Doctype wurden weggelassen.",
+   "notes.handlers": {
+    "one": "{count} Inline-Event-Handler wurde zu einer Pfeilfunktion mit demselben Code: Prüfen Sie ihn.",
+    "other": "{count} Inline-Event-Handler wurden zu Pfeilfunktionen mit demselben Code: Prüfen Sie sie."
+   },
+   "notes.unknownEvents": "Unbekannte Event-Attribute weggelassen: {names}.",
+   "notes.unreadableHandlers": "Event-Attribute, deren Code nicht ausgeglichen ist, weggelassen: {names}.",
+   "notes.unwritable": "Elemente, die JSX nicht benennen kann, weggelassen, ihr Inhalt bleibt: {names}.",
+   "notes.important": "!important wurde aus Inline-Stilen entfernt: React-Style-Objekte können es nicht tragen.",
+   "notes.selected": "selected an <option> wurde zu defaultValue an seinem <select>.",
+   "notes.script": "Ein <script>, das React im Client rendert, wird nicht ausgeführt.",
+   "restore.locked": "Dieser Eintrag ist verschlüsselt: Entsperren Sie den Verlauf, um ihn zu öffnen.",
+   "restore.newerSchema": "Dieser Eintrag stammt von einer neueren Version des Tools.",
+   "restore.failed": "Dieser Eintrag konnte nicht geöffnet werden.",
+   "restore.opened": "Aus dem Verlauf geöffnet: {label}.",
+   "restore.openedUnnamed": "Aus dem Verlauf geöffnet: ein Eintrag.",
+   "entry.characters": {
+    "one": "{count} Zeichen",
+    "other": "{count} Zeichen"
+   },
+   "entry.component": "in einer Komponente",
+   "entry.copied": "kopiert",
+   "entry.converted": "umgewandelt"
+  },
+  "en": {
+   "definition.title": "HTML to JSX",
+   "definition.summary": "Convert HTML or SVG markup to JSX for React.",
+   "history.kinds.convert": "Converted",
+   "history.records": "The HTML you typed or pasted, whether it was wrapped in a component, and the JSX.",
+   "history.never": "An empty input, and an input over 4 MB (the tool refuses it). What is kept is kept in clear — a master password does not encrypt it.",
+   "options.component": "Wrap in a component",
+   "options.convert": "Convert",
+   "options.working": "Working…",
+   "status.large": "Large input: press Convert (Ctrl+Enter).",
+   "status.tooLarge": "Input is larger than 4 MB.",
+   "status.tooDeep": {
+    "one": "Input nests elements more than {count} level deep.",
+    "other": "Input nests elements more than {count} levels deep."
+   },
+   "notes.document": "Converted the contents of <body>; <head> and the doctype were left out.",
+   "notes.handlers": {
+    "one": "{count} inline event handler became an arrow function with the same code: check it.",
+    "other": "{count} inline event handlers became arrow functions with the same code: check them."
+   },
+   "notes.unknownEvents": "Unknown event attributes left out: {names}.",
+   "notes.unreadableHandlers": "Event attributes whose code does not balance left out: {names}.",
+   "notes.unwritable": "Elements JSX cannot name left out, their contents kept: {names}.",
+   "notes.important": "!important was dropped from inline styles: React style objects cannot carry it.",
+   "notes.selected": "selected on <option> became defaultValue on its <select>.",
+   "notes.script": "A <script> rendered by React on the client does not run.",
+   "restore.locked": "This entry is encrypted: unlock the history to open it.",
+   "restore.newerSchema": "This entry was kept by a newer version of the tool.",
+   "restore.failed": "This entry could not be opened.",
+   "restore.opened": "Opened from History: {label}.",
+   "restore.openedUnnamed": "Opened from History: an entry.",
+   "entry.characters": {
+    "one": "{count} character",
+    "other": "{count} characters"
+   },
+   "entry.component": "in a component",
+   "entry.copied": "copied",
+   "entry.converted": "converted"
+  },
+  "es": {
+   "definition.title": "HTML a JSX",
+   "definition.summary": "Convierte marcado HTML o SVG en JSX para React.",
+   "history.kinds.convert": "Convertido",
+   "history.records": "El HTML que escribiste o pegaste, si se envolvió en un componente, y el JSX.",
+   "history.never": "Una entrada vacía y una entrada de más de 4 MB (la herramienta la rechaza). Lo que se guarda queda en claro: una contraseña maestra no lo cifra.",
+   "options.component": "Envolver en un componente",
+   "options.convert": "Convertir",
+   "options.working": "Trabajando…",
+   "status.large": "Entrada grande: pulsa «Convertir» (Ctrl+Enter).",
+   "status.tooLarge": "La entrada pesa más de 4 MB.",
+   "status.tooDeep": {
+    "one": "La entrada anida elementos a más de {count} nivel.",
+    "many": "La entrada anida elementos a más de {count} de niveles.",
+    "other": "La entrada anida elementos a más de {count} niveles."
+   },
+   "notes.document": "Se convirtió el contenido de <body>; <head> y el doctype se omitieron.",
+   "notes.handlers": {
+    "one": "{count} controlador de eventos en línea pasó a ser una función flecha con el mismo código: revísalo.",
+    "many": "{count} de controladores de eventos en línea pasaron a ser funciones flecha con el mismo código: revísalos.",
+    "other": "{count} controladores de eventos en línea pasaron a ser funciones flecha con el mismo código: revísalos."
+   },
+   "notes.unknownEvents": "Atributos de evento desconocidos omitidos: {names}.",
+   "notes.unreadableHandlers": "Atributos de evento cuyo código no está equilibrado omitidos: {names}.",
+   "notes.unwritable": "Elementos que JSX no puede nombrar omitidos, con su contenido conservado: {names}.",
+   "notes.important": "Se quitó !important de los estilos en línea: los objetos style de React no pueden llevarlo.",
+   "notes.selected": "selected en <option> pasó a ser defaultValue en su <select>.",
+   "notes.script": "Un <script> que React renderiza en el cliente no se ejecuta.",
+   "restore.locked": "Esta entrada está cifrada: desbloquea el historial para abrirla.",
+   "restore.newerSchema": "Esta entrada la guardó una versión más reciente de la herramienta.",
+   "restore.failed": "No se pudo abrir esta entrada.",
+   "restore.opened": "Abierto desde el historial: {label}.",
+   "restore.openedUnnamed": "Abierto desde el historial: una entrada.",
+   "entry.characters": {
+    "one": "{count} carácter",
+    "many": "{count} de caracteres",
+    "other": "{count} caracteres"
+   },
+   "entry.component": "en un componente",
+   "entry.copied": "copiado",
+   "entry.converted": "convertido"
+  },
+  "fr": {
+   "definition.title": "HTML vers JSX",
+   "definition.summary": "Convertit du balisage HTML ou SVG en JSX pour React.",
+   "history.kinds.convert": "Converti",
+   "history.records": "Le HTML que vous avez saisi ou collé, s’il a été enveloppé dans un composant, et le JSX.",
+   "history.never": "Une entrée vide et une entrée de plus de 4 Mo (l’outil la refuse). Ce qui est conservé l’est en clair : un mot de passe principal ne le chiffre pas.",
+   "options.component": "Envelopper dans un composant",
+   "options.convert": "Convertir",
+   "options.working": "En cours…",
+   "status.large": "Grande entrée : cliquez sur « Convertir » (Ctrl+Enter).",
+   "status.tooLarge": "L’entrée dépasse 4 Mo.",
+   "status.tooDeep": {
+    "one": "L’entrée imbrique les éléments sur plus de {count} niveau.",
+    "many": "L’entrée imbrique les éléments sur plus de {count} de niveaux.",
+    "other": "L’entrée imbrique les éléments sur plus de {count} niveaux."
+   },
+   "notes.document": "Le contenu de <body> a été converti ; <head> et le doctype ont été omis.",
+   "notes.handlers": {
+    "one": "{count} gestionnaire d’événement en ligne est devenu une fonction fléchée avec le même code : vérifiez-le.",
+    "many": "{count} de gestionnaires d’événements en ligne sont devenus des fonctions fléchées avec le même code : vérifiez-les.",
+    "other": "{count} gestionnaires d’événements en ligne sont devenus des fonctions fléchées avec le même code : vérifiez-les."
+   },
+   "notes.unknownEvents": "Attributs d’événement inconnus omis : {names}.",
+   "notes.unreadableHandlers": "Attributs d’événement dont le code n’est pas équilibré omis : {names}.",
+   "notes.unwritable": "Éléments que JSX ne peut pas nommer omis, leur contenu conservé : {names}.",
+   "notes.important": "!important a été retiré des styles en ligne : les objets style de React ne peuvent pas le porter.",
+   "notes.selected": "selected sur <option> est devenu defaultValue sur son <select>.",
+   "notes.script": "Un <script> rendu par React côté client ne s’exécute pas.",
+   "restore.locked": "Cette entrée est chiffrée : déverrouillez l’historique pour l’ouvrir.",
+   "restore.newerSchema": "Cette entrée a été conservée par une version plus récente de l’outil.",
+   "restore.failed": "Impossible d’ouvrir cette entrée.",
+   "restore.opened": "Ouvert depuis l’historique : {label}.",
+   "restore.openedUnnamed": "Ouvert depuis l’historique : une entrée.",
+   "entry.characters": {
+    "one": "{count} caractère",
+    "many": "{count} de caractères",
+    "other": "{count} caractères"
+   },
+   "entry.component": "dans un composant",
+   "entry.copied": "copié",
+   "entry.converted": "converti"
+  },
+  "pt_BR": {
+   "definition.title": "HTML para JSX",
+   "definition.summary": "Converte marcação HTML ou SVG em JSX para React.",
+   "history.kinds.convert": "Convertido",
+   "history.records": "O HTML que você digitou ou colou, se foi envolvido em um componente, e o JSX.",
+   "history.never": "Uma entrada vazia e uma entrada acima de 4 MB (a ferramenta a recusa). O que é guardado fica em claro: uma senha mestra não o criptografa.",
+   "options.component": "Envolver em um componente",
+   "options.convert": "Converter",
+   "options.working": "Trabalhando…",
+   "status.large": "Entrada grande: clique em “Converter” (Ctrl+Enter).",
+   "status.tooLarge": "A entrada tem mais de 4 MB.",
+   "status.tooDeep": {
+    "one": "A entrada aninha elementos em mais de {count} nível.",
+    "many": "A entrada aninha elementos em mais de {count} de níveis.",
+    "other": "A entrada aninha elementos em mais de {count} níveis."
+   },
+   "notes.document": "O conteúdo de <body> foi convertido; <head> e o doctype foram omitidos.",
+   "notes.handlers": {
+    "one": "{count} manipulador de eventos inline virou uma arrow function com o mesmo código: confira-o.",
+    "many": "{count} de manipuladores de eventos inline viraram arrow functions com o mesmo código: confira-os.",
+    "other": "{count} manipuladores de eventos inline viraram arrow functions com o mesmo código: confira-os."
+   },
+   "notes.unknownEvents": "Atributos de evento desconhecidos omitidos: {names}.",
+   "notes.unreadableHandlers": "Atributos de evento cujo código não fecha omitidos: {names}.",
+   "notes.unwritable": "Elementos que o JSX não consegue nomear omitidos, com o conteúdo mantido: {names}.",
+   "notes.important": "!important foi removido dos estilos inline: objetos style do React não o aceitam.",
+   "notes.selected": "selected em <option> virou defaultValue em seu <select>.",
+   "notes.script": "Um <script> renderizado pelo React no cliente não é executado.",
+   "restore.locked": "Esta entrada está criptografada: desbloqueie o histórico para abri-la.",
+   "restore.newerSchema": "Esta entrada foi guardada por uma versão mais nova da ferramenta.",
+   "restore.failed": "Não foi possível abrir esta entrada.",
+   "restore.opened": "Aberto do histórico: {label}.",
+   "restore.openedUnnamed": "Aberto do histórico: uma entrada.",
+   "entry.characters": {
+    "one": "{count} caractere",
+    "many": "{count} de caracteres",
+    "other": "{count} caracteres"
+   },
+   "entry.component": "em um componente",
+   "entry.copied": "copiado",
+   "entry.converted": "convertido"
+  },
+  "ru": {
+   "definition.title": "HTML в JSX",
+   "definition.summary": "Преобразует разметку HTML или SVG в JSX для React.",
+   "history.kinds.convert": "Преобразовано",
+   "history.records": "HTML, который вы ввели или вставили, было ли оно обёрнуто в компонент, и JSX.",
+   "history.never": "Пустой ввод и ввод больше 4 МБ (инструмент его отклоняет). Что сохранено, хранится в открытом виде — мастер-пароль его не шифрует.",
+   "options.component": "Обернуть в компонент",
+   "options.convert": "Преобразовать",
+   "options.working": "Работаю…",
+   "status.large": "Большой ввод: нажмите «Преобразовать» (Ctrl+Enter).",
+   "status.tooLarge": "Ввод больше 4 МБ.",
+   "status.tooDeep": {
+    "one": "Элементы во вводе вложены глубже {count} уровня.",
+    "few": "Элементы во вводе вложены глубже {count} уровней.",
+    "many": "Элементы во вводе вложены глубже {count} уровней.",
+    "other": "Элементы во вводе вложены глубже {count} уровня."
+   },
+   "notes.document": "Преобразовано содержимое <body>; <head> и doctype опущены.",
+   "notes.handlers": {
+    "one": "{count} встроенный обработчик события стал стрелочной функцией с тем же кодом: проверьте его.",
+    "few": "{count} встроенных обработчика события стали стрелочными функциями с тем же кодом: проверьте их.",
+    "many": "{count} встроенных обработчиков событий стали стрелочными функциями с тем же кодом: проверьте их.",
+    "other": "{count} встроенного обработчика события стали стрелочными функциями с тем же кодом: проверьте их."
+   },
+   "notes.unknownEvents": "Неизвестные атрибуты событий опущены: {names}.",
+   "notes.unreadableHandlers": "Атрибуты событий с несбалансированным кодом опущены: {names}.",
+   "notes.unwritable": "Элементы, которые JSX не может назвать, опущены, их содержимое сохранено: {names}.",
+   "notes.important": "!important убран из встроенных стилей: объекты style в React его не поддерживают.",
+   "notes.selected": "selected у <option> стал defaultValue у его <select>.",
+   "notes.script": "<script>, который React выводит на клиенте, не выполняется.",
+   "restore.locked": "Эта запись зашифрована: чтобы открыть её, разблокируйте историю.",
+   "restore.newerSchema": "Эту запись сохранила более новая версия инструмента.",
+   "restore.failed": "Не удалось открыть эту запись.",
+   "restore.opened": "Открыто из истории: {label}.",
+   "restore.openedUnnamed": "Открыто из истории: запись.",
+   "entry.characters": {
+    "one": "{count} символ",
+    "few": "{count} символа",
+    "many": "{count} символов",
+    "other": "{count} символа"
+   },
+   "entry.component": "в компоненте",
+   "entry.copied": "скопировано",
+   "entry.converted": "преобразовано"
+  }
+ },
+ "kit": {
+  "de": {
+   "copy.copy": "Kopieren",
+   "copy.copied": "Kopiert",
+   "copy.notCopied": "Nicht kopiert",
+   "copy.copyName": "{name} kopieren",
+   "toolPage.resetSettings": "Einstellungen zurücksetzen",
+   "toolPage.settingsReset": "Einstellungen auf die Standardwerte zurückgesetzt.",
+   "shown.characters": {
+    "one": "Angezeigt werden die ersten {shown} von {count} Zeichen.",
+    "other": "Angezeigt werden die ersten {shown} von {count} Zeichen."
+   },
+   "shown.lines": {
+    "one": "Angezeigt werden die ersten {shown} von {count} Zeile.",
+    "other": "Angezeigt werden die ersten {shown} von {count} Zeilen."
+   },
+   "shown.copyTakesAll": "„Kopieren“ kopiert alles.",
+   "shown.copyAndSaveTakeAll": "„Kopieren“ und „Speichern“ nehmen alles."
+  },
+  "en": {
+   "copy.copy": "Copy",
+   "copy.copied": "Copied",
+   "copy.notCopied": "Not copied",
+   "copy.copyName": "Copy {name}",
+   "toolPage.resetSettings": "Reset settings",
+   "toolPage.settingsReset": "Settings reset to defaults.",
+   "shown.characters": {
+    "one": "Showing the first {shown} of {count} character.",
+    "other": "Showing the first {shown} of {count} characters."
+   },
+   "shown.lines": {
+    "one": "Showing the first {shown} of {count} line.",
+    "other": "Showing the first {shown} of {count} lines."
+   },
+   "shown.copyTakesAll": "Copy copies all.",
+   "shown.copyAndSaveTakeAll": "Copy and Save take all."
+  },
+  "es": {
+   "copy.copy": "Copiar",
+   "copy.copied": "Copiado",
+   "copy.notCopied": "No copiado",
+   "copy.copyName": "Copiar {name}",
+   "toolPage.resetSettings": "Restablecer la configuración",
+   "toolPage.settingsReset": "Configuración restablecida a los valores predeterminados.",
+   "shown.characters": {
+    "one": "Se muestran los primeros {shown} de {count} carácter.",
+    "many": "Se muestran los primeros {shown} de {count} de caracteres.",
+    "other": "Se muestran los primeros {shown} de {count} caracteres."
+   },
+   "shown.lines": {
+    "one": "Se muestran las primeras {shown} de {count} línea.",
+    "many": "Se muestran las primeras {shown} de {count} de líneas.",
+    "other": "Se muestran las primeras {shown} de {count} líneas."
+   },
+   "shown.copyTakesAll": "Copiar copia todo.",
+   "shown.copyAndSaveTakeAll": "Copiar y Guardar toman todo."
+  },
+  "fr": {
+   "copy.copy": "Copier",
+   "copy.copied": "Copié",
+   "copy.notCopied": "Non copié",
+   "copy.copyName": "Copier {name}",
+   "toolPage.resetSettings": "Réinitialiser les paramètres",
+   "toolPage.settingsReset": "Paramètres réinitialisés aux valeurs par défaut.",
+   "shown.characters": {
+    "one": "Affichage des {shown} premiers sur {count} caractère.",
+    "many": "Affichage des {shown} premiers sur {count} de caractères.",
+    "other": "Affichage des {shown} premiers sur {count} caractères."
+   },
+   "shown.lines": {
+    "one": "Affichage des {shown} premières sur {count} ligne.",
+    "many": "Affichage des {shown} premières sur {count} de lignes.",
+    "other": "Affichage des {shown} premières sur {count} lignes."
+   },
+   "shown.copyTakesAll": "Copier copie tout.",
+   "shown.copyAndSaveTakeAll": "Copier et Enregistrer prennent tout."
+  },
+  "pt_BR": {
+   "copy.copy": "Copiar",
+   "copy.copied": "Copiado",
+   "copy.notCopied": "Não copiado",
+   "copy.copyName": "Copiar {name}",
+   "toolPage.resetSettings": "Redefinir configurações",
+   "toolPage.settingsReset": "Configurações redefinidas para o padrão.",
+   "shown.characters": {
+    "one": "Mostrando os primeiros {shown} de {count} caractere.",
+    "many": "Mostrando os primeiros {shown} de {count} de caracteres.",
+    "other": "Mostrando os primeiros {shown} de {count} caracteres."
+   },
+   "shown.lines": {
+    "one": "Mostrando as primeiras {shown} de {count} linha.",
+    "many": "Mostrando as primeiras {shown} de {count} de linhas.",
+    "other": "Mostrando as primeiras {shown} de {count} linhas."
+   },
+   "shown.copyTakesAll": "Copiar copia tudo.",
+   "shown.copyAndSaveTakeAll": "Copiar e Salvar levam tudo."
+  },
+  "ru": {
+   "copy.copy": "Копировать",
+   "copy.copied": "Скопировано",
+   "copy.notCopied": "Не скопировано",
+   "copy.copyName": "Копировать: {name}",
+   "toolPage.resetSettings": "Сбросить настройки",
+   "toolPage.settingsReset": "Настройки сброшены к значениям по умолчанию.",
+   "shown.characters": {
+    "one": "Показаны первые {shown} из {count} символа.",
+    "few": "Показаны первые {shown} из {count} символов.",
+    "many": "Показаны первые {shown} из {count} символов.",
+    "other": "Показаны первые {shown} из {count} символа."
+   },
+   "shown.lines": {
+    "one": "Показаны первые {shown} из {count} строки.",
+    "few": "Показаны первые {shown} из {count} строк.",
+    "many": "Показаны первые {shown} из {count} строк.",
+    "other": "Показаны первые {shown} из {count} строки."
+   },
+   "shown.copyTakesAll": "«Копировать» копирует всё.",
+   "shown.copyAndSaveTakeAll": "«Копировать» и «Сохранить» берут всё."
+  }
+ },
+ "docs": {
+  "tour": {
+   "version": 1,
+   "tool": "html-to-jsx",
+   "env": {
+    "clock": "2026-01-15T10:00:00Z"
+   },
+   "tours": [
+    {
+     "id": "main",
+     "film": true,
+     "steps": [
+      {
+       "id": "open",
+       "do": "hold",
+       "silent": true,
+       "hold": 1000
+      },
+      {
+       "id": "paste",
+       "do": "paste",
+       "at": "doc:input",
+       "fixture": "form.html",
+       "expect": [
+        {
+         "at": "doc:result",
+         "value": "<>\n  <label className=\"field\" htmlFor=\"agree\">\n    <input\n      type=\"checkbox\"\n      id=\"agree\"\n      defaultChecked\n      tabIndex={0}\n      onClick={(event) => { track(event) }}\n    />\n    {' '}\n    I agree to the terms\n  </label>\n  <p style={{ color: 'gray', fontSize: '12px' }}>You can change it later.</p>\n</>\n"
+        },
+        {
+         "at": "doc:pane.result",
+         "says": "ui:notes.handlers",
+         "with": {
+          "count": 1
+         }
+        }
+       ],
+       "focus": "doc:pane.result",
+       "shot": "converted",
+       "hold": 7300
+      },
+      {
+       "id": "component",
+       "do": "click",
+       "at": "ui:options.component",
+       "expect": [
+        {
+         "at": "ui:options.component",
+         "state": "checked"
+        },
+        {
+         "at": "doc:result",
+         "value": "export default function Component() {\n  return (\n    <>\n      <label className=\"field\" htmlFor=\"agree\">\n        <input\n          type=\"checkbox\"\n          id=\"agree\"\n          defaultChecked\n          tabIndex={0}\n          onClick={(event) => { track(event) }}\n        />\n        {' '}\n        I agree to the terms\n      </label>\n      <p style={{ color: 'gray', fontSize: '12px' }}>\n        You can change it later.\n      </p>\n    </>\n  );\n}\n"
+        }
+       ],
+       "focus": "doc:pane.result",
+       "shot": "component",
+       "hold": 5300
+      },
+      {
+       "id": "copy",
+       "do": "click",
+       "at": {
+        "at": "kit:copy.copy",
+        "in": "doc:pane.result"
+       },
+       "expect": [
+        {
+         "copied": "export default function Component() {\n  return (\n    <>\n      <label className=\"field\" htmlFor=\"agree\">\n        <input\n          type=\"checkbox\"\n          id=\"agree\"\n          defaultChecked\n          tabIndex={0}\n          onClick={(event) => { track(event) }}\n        />\n        {' '}\n        I agree to the terms\n      </label>\n      <p style={{ color: 'gray', fontSize: '12px' }}>\n        You can change it later.\n      </p>\n    </>\n  );\n}\n"
+        }
+       ],
+       "hold": 3200
+      }
+     ]
+    },
+    {
+     "id": "page",
+     "steps": [
+      {
+       "id": "document",
+       "do": "paste",
+       "at": "doc:input",
+       "fixture": "page.html",
+       "expect": [
+        {
+         "at": "doc:result",
+         "value": "<>\n  <h1>Sign in</h1>\n  <svg viewBox=\"0 0 24 24\" width=\"24\">\n    <path strokeWidth=\"2\" fillRule=\"evenodd\" d=\"M4 12h16\" />\n  </svg>\n</>\n"
+        },
+        {
+         "at": "doc:pane.result",
+         "says": "ui:notes.document"
+        }
+       ],
+       "shot": "document",
+       "hold": 7400
+      }
+     ]
+    }
+   ]
+  },
+  "pages": {
+   "en": {
+    "front": {
+     "slug": "html-to-jsx",
+     "params": {
+      "demo": {
+       "tour": "main",
+       "poster": "component"
+      },
+      "settings": {
+       "component": {
+        "label": "ui:options.component",
+        "shot": "component"
+       }
+      },
+      "limits": [
+       "MAX_INPUT",
+       "LIVE_INPUT",
+       "MAX_NESTING"
+      ],
+      "related": [
+       "svg-to-css",
+       "html-entities",
+       "html-preview",
+       "code-format",
+       "json-to-code"
+      ],
+      "keyphrases": [
+       "html to jsx",
+       "svg to jsx"
+      ]
+     },
+     "title": "HTML to JSX converter",
+     "description": "Convert HTML or SVG markup to JSX for React: className, htmlFor, style objects, self-closing tags and handlers. Runs in a browser tab, offline.",
+     "draft": true,
+     "keywords": [
+      "html to jsx",
+      "html to react",
+      "convert html to jsx",
+      "svg to jsx",
+      "jsx converter",
+      "classname"
+     ]
+    },
+    "body": "\n# HTML to JSX converter\n\n{{facts.summary}}\n\n{{media.demo}}\n\nThe HTML to JSX tool turns a piece of markup — a layout from a design, an icon, an example from documentation — into\nJSX you can put into a React component. It runs in the browser tab and works offline: the markup is never sent anywhere.\n\nThe markup is read by the browser's own HTML parser, so unclosed and misplaced tags are fixed the way a page fixes\nthem. Nothing in it runs and nothing loads.\n\n## How it works {#how}\n\nPaste or type HTML or SVG on the left. The JSX appears on the right at once:\n\n- `class` becomes `className`, `for` becomes `htmlFor`, `tabindex` becomes `tabIndex`, `stroke-width` becomes\n  `strokeWidth`; `data-*` and `aria-*` stay as they are.\n- `style=\"…\"` becomes a style object, and `<br>` becomes `<br />`.\n- `checked` and `value` on a form field become `defaultChecked` and `defaultValue`, so React does not warn about a\n  field without `onChange`.\n- An inline handler such as `onclick=\"save()\"` becomes an arrow function with the same code. A note asks you to check\n  it.\n- Comments become `{/* … */}`, and curly braces in text are escaped.\n- Several elements side by side are wrapped in `<>…</>`. A whole page gives the contents of its `<body>`.\n\nNotes under the result say what changed beyond the names, or what was left out.\n\nInput of up to {{facts.limits.LIVE_INPUT}} characters is converted on every change. A larger one waits for\n{{ui:options.convert}} (Ctrl+Enter). The tool takes up to {{facts.limits.MAX_INPUT}} characters.\n\n## Step by step {#steps}\n\n### Convert a form field and wrap it in a component {#tour.main}\n\n1. Paste HTML. `class`, `for` and `style` become JSX at once, and a note asks you to check the handler.\n   {#step.main.paste}\n2. Turn on {{ui:options.component}}: the JSX goes inside a function component. {#step.main.component}\n3. {{kit:copy.copy}} puts the result on the clipboard. {#step.main.copy}\n\n### A whole page with an SVG icon {#tour.page}\n\n{{media.shot.document}}\n\n1. Paste a whole page: the result is the contents of its body, and SVG attributes get their React names.\n   {#step.page.document}\n\n## Settings {#settings}\n\n{{facts.settings}}\n\n- Wraps the JSX in `export default function Component() { return (…); }`, ready to save as a file.\n  {#setting.component}\n\n## Limits {#limits}\n\n{{facts.limits}}\n\n## What stays on your computer {#privacy}\n\n{{facts.history}}\n\n## Related tools {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   }
+  },
+  "lock": {
+   "version": 1,
+   "tool": "html-to-jsx",
+   "facts": "eb96df047852d93d",
+   "tours": {
+    "main": {
+     "source": "f56844e702fb86cb",
+     "checkpoints": {
+      "converted": "ed1b61912738dd30",
+      "component": "7f90bcd0fc69f388"
+     }
+    },
+    "page": {
+     "source": "0e0462c89c4a90c3",
+     "checkpoints": {
+      "document": "f4c65fdd4c16272f"
+     }
+    }
+   },
+   "pages": {
+    "en": {
+     "front": "6ebd8d3118e9b83e",
+     "sections": {
+      "_top": {
+       "text": "5be2e86fccc80d17",
+       "refs": "078da706291459ee"
+      },
+      "how": {
+       "text": "016dd82d3f45e67a",
+       "refs": "3d96a6a964747bd2"
+      },
+      "steps": {
+       "text": "3389d55a03e3b09a",
+       "refs": "5c16ab4295e570a8"
+      },
+      "settings": {
+       "text": "7b114d36233f79d3",
+       "refs": "27ff19e6459e13e8"
+      },
+      "limits": {
+       "text": "2378afb4fd3d0607",
+       "refs": "93b6571506e69d04"
+      },
+      "privacy": {
+       "text": "30f2b5a4b1ffe292",
+       "refs": "4650a78357f15afb"
+      },
+      "related": {
+       "text": "a80875a5ef6ed01d",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    }
+   }
+  }
+ }
+}
