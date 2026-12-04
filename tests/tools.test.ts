@@ -340,10 +340,13 @@ test('the media folder: names by tool, a hashed published name, media.json check
     assert.equal(copies.length, 5, 'the dark shot is not published');
     assert.equal(JSON.stringify(manifest).includes(folder), false, 'the manifest says nothing of where the files are');
 
-    writeFileSync(
-      join(folder, 'media.json'),
-      JSON.stringify({ files: [{ file: 'json/main.en.mp4', sha256: '0'.repeat(64) }] }),
-    );
+    // media.json as the extension's films pipeline writes it: a film's length, its files with their hashes.
+    const full = createHash('sha256').update('video').digest('hex');
+    const list = (sha256: string) =>
+      JSON.stringify({ films: { 'json/main/en': { seconds: 21.8, mp4: { file: 'json/main.en.mp4', sha256 } } } });
+    writeFileSync(join(folder, 'media.json'), list(full));
+    assert.equal(readToolMedia(folder, ['json']).manifest.json?.videos.main?.en?.seconds, 21.8);
+    writeFileSync(join(folder, 'media.json'), list('0'.repeat(64)));
     assert.throws(() => readToolMedia(folder, ['json']), /json\/main\.en\.mp4: its sha256/);
     assert.deepEqual(readToolMedia(join(folder, 'none'), ['json']), { manifest: {}, copies: [] });
     assert.deepEqual(readToolMedia(undefined, ['json']), { manifest: {}, copies: [] });

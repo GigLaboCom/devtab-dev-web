@@ -40,6 +40,8 @@ export interface MediaFile {
 
 export interface ToolVideo {
   readonly mp4: MediaFile;
+  /** Its length, when the folder's `media.json` gives it (`seconds` next to the video's entry). */
+  readonly seconds?: number;
   readonly vtt?: MediaFile;
   readonly poster?: MediaFile;
 }
@@ -115,6 +117,18 @@ function hashesIn(value: unknown, found = new Map<string, string>()): Map<string
   return found;
 }
 
+/** Every video's length in a parsed `media.json`: an entry with `seconds` and an `mp4` that names its file. */
+function secondsIn(value: unknown, found = new Map<string, number>()): Map<string, number> {
+  if (Array.isArray(value)) for (const item of value) secondsIn(item, found);
+  else if (value && typeof value === 'object') {
+    const entry = value as Record<string, unknown>;
+    const mp4 = entry.mp4 as Record<string, unknown> | undefined;
+    if (typeof entry.seconds === 'number' && typeof mp4?.file === 'string') found.set(mp4.file, entry.seconds);
+    for (const inner of Object.values(entry)) secondsIn(inner, found);
+  }
+  return found;
+}
+
 /**
  * The media of the given tools in `folder` (none when the folder is not
  * given or does not exist): the manifest the pages read, and the files to
@@ -125,9 +139,11 @@ export function readToolMedia(
   tools: readonly string[],
 ): { manifest: MediaManifest; copies: MediaCopy[] } {
   if (!folder || !existsSync(folder)) return { manifest: {}, copies: [] };
-  const listed = existsSync(join(folder, 'media.json'))
-    ? hashesIn(JSON.parse(readFileSync(join(folder, 'media.json'), 'utf8')))
-    : new Map<string, string>();
+  const list: unknown = existsSync(join(folder, 'media.json'))
+    ? JSON.parse(readFileSync(join(folder, 'media.json'), 'utf8'))
+    : null;
+  const listed = hashesIn(list);
+  const lengths = secondsIn(list);
   const found: Found[] = [];
   for (const path of filesUnder(folder).sort()) {
     const [first, ...rest] = path.split('/');
@@ -170,8 +186,10 @@ export function readToolMedia(
     const poster = found.find(
       f => f.kind === 'poster' && f.tool === file.tool && f.name === file.name && f.locale === file.locale,
     );
+    const seconds = lengths.get(file.path);
     videos[file.locale] = {
       mp4: publish(file, stem),
+      ...(seconds !== undefined ? { seconds } : {}),
       ...(vtt ? { vtt: publish(vtt, stem) } : {}),
       ...(poster ? { poster: publish(poster, `${stem}.poster`) } : {}),
     };

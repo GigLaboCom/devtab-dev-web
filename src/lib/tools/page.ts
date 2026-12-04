@@ -387,7 +387,9 @@ export function toolPage(input: ToolPageInput): ToolPageModel {
       if (!demo) throw new Error(`${where}: {{media.demo}} without params.demo`);
       const tour = tours.find(t => t.id === demo.tour);
       if (!tour) throw new Error(`${where}: no tour ${demo.tour}`);
-      const seconds = Math.round(tour.steps.reduce((sum, step) => sum + (step.hold ?? 0), 0) / 1000);
+      const video = videoOf(media, demo.tour, locale, demo.tour);
+      // The film's own length when the media list gives it, else the tour's: the sum of its steps' holds.
+      const seconds = Math.round(video?.seconds ?? tour.steps.reduce((sum, step) => sum + (step.hold ?? 0), 0) / 1000);
       const title = plainText(inline(tourTitles.get(demo.tour) ?? front.title));
       return {
         t: 'video',
@@ -395,7 +397,7 @@ export function toolPage(input: ToolPageInput): ToolPageModel {
         title,
         caption: fill(words.video, { title, seconds: number(seconds) }),
         seconds,
-        video: videoOf(media, demo.tour, locale, demo.tour),
+        video,
       };
     }
     const shot = /^media\.shot\.(.+)$/.exec(ref);
