@@ -586,7 +586,7 @@ export default {
     listUpTo: 'Список до {max}',
     limits: {
       MAX_INPUT: 'Ввод: до {value} знаков.',
-      LIVE_INPUT: 'Проверяется при каждом изменении: до {value} знаков.',
+      LIVE_INPUT: 'Результат при каждом изменении: до {value} знаков.',
       MAX_DEPTH: 'Вложенность: до {value} уровней.',
       MAX_TOKEN: 'Токен: до {value} знаков.',
       LIVE_CHARS: 'Результат при каждом изменении: до {value} знаков.',

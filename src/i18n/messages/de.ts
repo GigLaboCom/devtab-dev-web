@@ -598,7 +598,7 @@ export default {
     listUpTo: 'Eine Liste mit bis zu {max}',
     limits: {
       MAX_INPUT: 'Eingabe: bis zu {value} Zeichen.',
-      LIVE_INPUT: 'Wird bei jeder Änderung geprüft: bis zu {value} Zeichen.',
+      LIVE_INPUT: 'Ergebnis bei jeder Änderung: bis zu {value} Zeichen.',
       MAX_DEPTH: 'Verschachtelung: bis zu {value} Ebenen.',
       MAX_TOKEN: 'Token: bis zu {value} Zeichen.',
       LIVE_CHARS: 'Ergebnis bei jeder Änderung: bis zu {value} Zeichen.',

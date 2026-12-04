@@ -583,7 +583,7 @@ export default {
     listUpTo: 'Uma lista de até {max}',
     limits: {
       MAX_INPUT: 'Entrada: até {value} caracteres.',
-      LIVE_INPUT: 'Verificado a cada alteração: até {value} caracteres.',
+      LIVE_INPUT: 'Resultado a cada alteração: até {value} caracteres.',
       MAX_DEPTH: 'Aninhamento: até {value} níveis.',
       MAX_TOKEN: 'Token: até {value} caracteres.',
       LIVE_CHARS: 'Resultado a cada alteração: até {value} caracteres.',

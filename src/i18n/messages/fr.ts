@@ -598,7 +598,7 @@ export default {
     listUpTo: 'Une liste de {max} au plus',
     limits: {
       MAX_INPUT: 'Saisie : jusqu’à {value} caractères.',
-      LIVE_INPUT: 'Vérifié à chaque modification : jusqu’à {value} caractères.',
+      LIVE_INPUT: 'Résultat à chaque modification : jusqu’à {value} caractères.',
       MAX_DEPTH: 'Imbrication : jusqu’à {value} niveaux.',
       MAX_TOKEN: 'Jeton : jusqu’à {value} caractères.',
       LIVE_CHARS: 'Résultat à chaque modification : jusqu’à {value} caractères.',

@@ -784,7 +784,7 @@ const en = {
      */
     limits: {
       MAX_INPUT: 'Input: up to {value} characters.',
-      LIVE_INPUT: 'Checked on every change: up to {value} characters.',
+      LIVE_INPUT: 'Result on every change: up to {value} characters.',
       MAX_DEPTH: 'Nesting: up to {value} levels.',
       MAX_TOKEN: 'Token: up to {value} characters.',
       LIVE_CHARS: 'Result on every change: up to {value} characters.',
