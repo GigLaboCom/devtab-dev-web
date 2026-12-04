@@ -1,0 +1,55 @@
+---
+/**
+ * A tool page, /tools/<slug>/ (decision D74 of the developer documents): one
+ * per tool the extension documents, in each language its page is written
+ * in, and in no other (src/lib/tools/pages.ts). Its title, description and
+ * text are the extension's (`page.<code>.md` of the tool, brought by
+ * script/tool-docs-sync.ts); the facts in it (settings, defaults, limits,
+ * the names of the controls) come from the tool's code and catalogues; the
+ * video and the pictures are this build's media, or placeholders. A page
+ * whose front matter says `draft: true` shows the draft's mark.
+ */
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ToolBlocks from '../../../components/tools/ToolBlocks.astro';
+import { defaultLocale, localePath, messages, type Locale } from '../../../i18n';
+import { toolModel } from '../../../lib/tools/data';
+import { toolDefaultLocale, toolPages, type ToolPageEntry } from '../../../lib/tools/pages';
+
+export const getStaticPaths = () =>
+  toolPages.flatMap(page =>
+    page.locales.map(locale => ({
+      params: {
+        locale: locale === defaultLocale ? undefined : localePath(locale),
+        tool: page.path.split('/')[1],
+      },
+      props: { locale, page },
+    })),
+  );
+
+const { locale, page } = Astro.props as { locale: Locale; page: ToolPageEntry };
+const t = messages(locale).tools;
+const model = toolModel(page, locale);
+---
+
+<BaseLayout
+  locale={locale}
+  doc={{
+    path: page.path,
+    title: model.title,
+    description: model.description,
+    modified: page.modified[locale] ?? '',
+    locales: page.locales,
+    defaultLocale: toolDefaultLocale(page),
+  }}>
+  <article class="hyphens-auto break-words" data-tool={page.id}>
+    {model.draft && (
+      <p class="flex flex-wrap items-center gap-3 rounded-xl border border-dashed border-border-strong bg-accent-soft px-4 py-3 text-sm">
+        <span class="rounded-full bg-accent px-2.5 py-0.5 font-mono text-[0.6875rem] font-semibold tracking-[0.18em] text-accent-foreground uppercase">
+          {t.draft}
+        </span>
+        <span class="text-muted-foreground">{t.draftNote}</span>
+      </p>
+    )}
+    <ToolBlocks locale={locale} blocks={model.blocks} />
+  </article>
+</BaseLayout>

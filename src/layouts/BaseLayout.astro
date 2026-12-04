@@ -27,6 +27,13 @@ interface Props {
    * 404, which is not indexed and has no alternates.
    */
   page?: PageId | ServerPageId;
+  /**
+   * A page whose words are not the catalogue's (a tool page, src/lib/tools/):
+   * its path, its title and description, its date, and the languages it is
+   * written in, which alone get alternates (the language switch sends the
+   * others to their home page). Instead of `page`.
+   */
+  doc?: DocPage | undefined;
   /** A wider column (the plans' cards); the reading width otherwise. */
   wide?: boolean;
   /** The full width, the page's sections laying themselves out (the home page). */
@@ -39,13 +46,27 @@ interface Props {
   refresh?: string | undefined;
 }
 
-const { locale, page, wide = false, landing = false, refresh } = Astro.props;
+interface DocPage {
+  path: string;
+  title: string;
+  description: string;
+  /** YYYY-MM-DD in this language. */
+  modified: string;
+  locales: readonly Locale[];
+  /** The language of the `x-default` alternate. */
+  defaultLocale: Locale;
+}
+
+const { locale, page, doc, wide = false, landing = false, refresh } = Astro.props;
 const column = wide ? 'max-w-5xl' : 'max-w-3xl';
 const t = messages(locale);
 const server = page !== undefined && page in serverPages ? serverPages[page as ServerPageId] : undefined;
-const path = page === undefined ? undefined : (server?.path ?? pages[page as PageId].path);
+const path = doc ? doc.path : page === undefined ? undefined : (server?.path ?? pages[page as PageId].path);
 const noindex = path === undefined || server?.index === false;
-const { title, description } = page === undefined ? t.notFound : t.pages[page];
+const { title, description } = doc ?? (page === undefined ? t.notFound : t.pages[page]);
+// The languages the page is written in: every one, but for a page that says otherwise (`doc`).
+const pageLocales = doc?.locales ?? locales;
+const xDefault = doc?.defaultLocale ?? defaultLocale;
 // Analytics and the cookie banner, only in a build given a GA4 id (src/lib/analytics.ts).
 const ga = gaId();
 const fullTitle = documentTitle(title, t.site.name);
@@ -53,7 +74,7 @@ const fullTitle = documentTitle(title, t.site.name);
 const card = shareCard(page, locale);
 const origin = new URL('/', Astro.site ?? siteUrl).href;
 const ldJson =
-  page === undefined || path === undefined
+  (page === undefined && doc === undefined) || path === undefined
     ? undefined
     : ldJsonText(
         pageGraph({
@@ -64,11 +85,11 @@ const ldJson =
           url: getAbsoluteLocaleUrl(locale, path),
           name: title,
           description,
-          modified: modifiedOf(page),
+          modified: doc ? doc.modified : modifiedOf(page as PageId | ServerPageId),
           image: new URL(`/${card.file}`, origin).href,
           logo: { url: new URL(`/${LOGO.file}`, origin).href, width: LOGO.width, height: LOGO.height },
-          breadcrumbs: breadcrumbPaths(path, level => pageAt(level) !== undefined).map(level => ({
-            name: t.pages[pageAt(level) ?? 'home'].title,
+          breadcrumbs: breadcrumbPaths(path, level => level === path || pageAt(level) !== undefined).map(level => ({
+            name: level === path && doc ? doc.title : t.pages[pageAt(level) ?? 'home'].title,
             url: getAbsoluteLocaleUrl(locale, level),
           })),
           software: page === 'home' ? { name: t.site.name, description } : undefined,
@@ -100,10 +121,10 @@ const ldJson =
     {path !== undefined && (
       <>
         <link rel="canonical" href={getAbsoluteLocaleUrl(locale, path)} />
-        {locales.map(other => (
+        {pageLocales.map(other => (
           <link rel="alternate" hreflang={other} href={getAbsoluteLocaleUrl(other, path)} />
         ))}
-        <link rel="alternate" hreflang="x-default" href={getAbsoluteLocaleUrl(defaultLocale, path)} />
+        <link rel="alternate" hreflang="x-default" href={getAbsoluteLocaleUrl(xDefault, path)} />
         <meta property="og:url" content={getAbsoluteLocaleUrl(locale, path)} />
       </>
     )}
@@ -117,7 +138,7 @@ const ldJson =
     <meta property="og:description" content={description} />
     <!-- Open Graph writes a language with an underscore (pt_BR). -->
     <meta property="og:locale" content={locale.replace('-', '_')} />
-    {locales
+    {pageLocales
       .filter(other => other !== locale)
       .map(other => (
         <meta property="og:locale:alternate" content={other.replace('-', '_')} />
@@ -131,7 +152,7 @@ const ldJson =
       {t.site.skipToContent}
     </a>
     <SiteHeader locale={locale}>
-      <LanguageSwitch locale={locale} path={path} />
+      <LanguageSwitch locale={locale} path={path} available={doc?.locales} />
       <ThemeSwitch locale={locale} />
     </SiteHeader>
     {landing ? (

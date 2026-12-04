@@ -44,19 +44,20 @@ or transitive, published less than two weeks ago.
 
 ## Commands
 
-| Command             | What it does                                                           |
-| ------------------- | ---------------------------------------------------------------------- |
-| `pnpm dev`          | Development server at http://localhost:4321                            |
-| `pnpm build`        | Build: static pages to `dist/client/`, the server to `dist/server/`    |
-| `pnpm preview`      | Serves the build                                                       |
-| `pnpm start`        | Runs the built server, `dist/server/entry.mjs` (`HOST`, `PORT`)        |
-| `pnpm check`        | Everything below, in order: the one command to run before a commit     |
-| `pnpm typecheck`    | `astro check`: TypeScript and the templates                            |
-| `pnpm lint`         | ESLint                                                                 |
-| `pnpm format:check` | Prettier (`pnpm format` writes)                                        |
-| `pnpm test`         | `node --test`: the catalogues and templates, then the build in `dist/` |
-| `pnpm test:server`  | The server's pages alone, on the built server (part of `pnpm test`)    |
-| `pnpm test:layout`  | Every page in every language fits (headless Chrome; not in `check`)    |
+| Command             | What it does                                                            |
+| ------------------- | ----------------------------------------------------------------------- |
+| `pnpm dev`          | Development server at http://localhost:4321                             |
+| `pnpm build`        | Build: static pages to `dist/client/`, the server to `dist/server/`     |
+| `pnpm build:drafts` | The same with the draft tool pages, to `dist-drafts/` (part of `check`) |
+| `pnpm preview`      | Serves the build                                                        |
+| `pnpm start`        | Runs the built server, `dist/server/entry.mjs` (`HOST`, `PORT`)         |
+| `pnpm check`        | Everything below, in order: the one command to run before a commit      |
+| `pnpm typecheck`    | `astro check`: TypeScript and the templates                             |
+| `pnpm lint`         | ESLint                                                                  |
+| `pnpm format:check` | Prettier (`pnpm format` writes)                                         |
+| `pnpm test`         | `node --test`: the catalogues and templates, then the build in `dist/`  |
+| `pnpm test:server`  | The server's pages alone, on the built server (part of `pnpm test`)     |
+| `pnpm test:layout`  | Every page in every language fits (headless Chrome; not in `check`)     |
 
 `pnpm test` checks the build, so it runs after `pnpm build` (as `pnpm check`
 does). It proves that:
@@ -121,6 +122,8 @@ src/lib/seo.ts            the indexed pages, the limits of titles and descriptio
 src/lib/ldjson.ts         a page's structured data (JSON-LD @graph)
 src/lib/llms.ts           /llms.txt, the map of the site for agents
 src/lib/twins.ts          the Markdown twins of the indexed pages, and each page's body
+src/lib/tools/            the tool pages: the export's types, their list, Markdown to blocks, the twin, the media
+tool-docs/                the extension's tool documentation, copied by script/tool-docs-sync.ts with checksums
 src/lib/site.ts           the site's address
 src/lib/operator.ts       who provides the site (the legal notice), from the build's environment
 src/lib/legal.ts          the legal pages, in their order
@@ -133,13 +136,15 @@ src/middleware.ts         reads the session on the pages that need it
 src/env.d.ts              what the middleware gives a page (`locals.auth`)
 src/lib/api/schema.gen.ts the internal API's types, written by script/gen
 src/layouts/              <html lang>, title, canonical URL, alternates, share tags, structured data
-src/components/           the header, the language and theme switches; auth/: the sign-in pages' card, Google link
+src/components/           the header, the language and theme switches; auth/: the sign-in pages' card, Google link;
+                          tools/: a tool page's blocks, settings table and video
 src/pages/[...locale]/    the localised pages; pro/ and the sign-in pages are rendered by the server
 src/pages/auth/           the sign-in endpoints: sign-in (mail), password, google, callback, signout
 src/pages/                404, robots.txt, sitemap.xml, llms.txt, [...twin].md (the Markdown twins)
 src/styles/tokens.css     the design tokens (working values)
 src/styles/global.css     Tailwind, the token utilities and the style's shared pieces
 src/brand/                the owner's mark (icon-16/48/128.svg, as the extension's), the drawings (tile.ts), the icons and cards (icons.ts)
+script/tool-docs-sync.ts  brings the extension's tool documentation into tool-docs/ (or checks the copies)
 script/icons.ts           writes the icon set and the share cards into public/ from src/brand/
 .claude/skills/           the project's skills: structured data, llms.txt, twins, share cards, the page checklist
 script/placeholders.ts    draws the home page's placeholder pictures into public/images/placeholders/
@@ -762,10 +767,86 @@ indexed pages once: the prerendered ones and the server's with
   title under the wordmark, in `public/og/`, drawn by `pnpm icons` in one
   or every language. None yet: no card is drawn from placeholder copy.
 
+- **Tool pages** (README, "Tool pages") follow the same rules from their
+  own data: each is listed in the sitemap, /llms.txt (`## Tools`) and has a
+  twin only in the languages it is written in, with alternates among those
+  languages only.
+
 The project's skills (`.claude/skills/`) say how to keep each of these:
 `generate-ldjson`, `llms-txt-update`, `md-page-twins`, `og-image`, and
 `seo-page-checklist` for a page added, changed or removed. On a deployed
 site, an SEO audit checks the same from outside.
+
+## Tool pages
+
+One page per tool of the extension that has documentation, at
+`/tools/<slug>/` (decision D74 of the developer documents). Its words are
+not the site's: the extension keeps them next to the tool's code
+(`packages/tools/ui/<id>/docs/page.md` and `page.<code>.md`, front matter in
+Hugo's manner and Markdown), checks them there, and exports them with the
+tool's facts (settings, defaults, limits, history, its catalogues) by
+`scripts/tool-docs.mjs`. The site takes that export and nothing else from
+the extension (it imports no code of it):
+
+```bash
+node script/tool-docs-sync.ts <clone of the extension>  # runs its export into a temporary folder, takes it
+node script/tool-docs-sync.ts --from=<export folder>    # takes an export already written (tool-docs/v1/ there)
+node script/tool-docs-sync.ts --check                   # the copies against tool-docs/SOURCES.sha256 (pnpm test does it)
+```
+
+It writes `tool-docs/v1/<id>.json` (the export of each tool that has pages,
+byte for byte), `tool-docs/v1/tools.json` (every tool's title and summary,
+for the links between pages), `tool-docs/pages.json` (each page's address
+and, per language, the hash of what it shows and the day that hash last
+changed, which is the page's `modified`: the day of the sync that brought a
+change, or Hugo's `lastmod` when the page gives one, never the build's) and
+`tool-docs/SOURCES.sha256`. Commit them together; never edit them by hand.
+
+- **Languages.** A page exists in the languages its text is written in
+  (`page.<code>.md`), and in no other: no English stand-in. Its alternates,
+  sitemap entries, twin and /llms.txt lines are those languages only; the
+  language switch sends the others to their home page.
+- **What the page shows** (`src/lib/tools/page.ts`, rendered by
+  `src/components/tools/` and, for the twin, `src/lib/tools/twin.ts`): the
+  page's Markdown, with its references resolved in its language: the names
+  of controls from the tool's catalogue, numbers from its code, the
+  settings table (names, values and defaults from the code; the line "what
+  it does" from the page), the limits, what stays on the computer, the new
+  tab, related tools (a link where that tool has a page), the version it
+  was checked with. The frame around them (the table's head, "On", a
+  limit's sentence) is the site's catalogue, `tools`; a limit a page names
+  needs its sentence in `tools.limits`. An unresolved reference stops the
+  build.
+- **Drafts.** A page with `draft: true` in its front matter is built only
+  when the build is given `DEVTAB_BUILD_DRAFTS=1`, as Hugo's
+  `--buildDrafts`. Without it the page is nowhere: no page (404), no twin,
+  no line in the sitemap or /llms.txt, no link from another tool page.
+  With it the page is built and listed like any other, and shows the
+  draft's mark at its top (its twin says so too). The texts are the
+  owner's to approve. `pnpm check` builds both: `dist/` without drafts,
+  `dist-drafts/` with them (`pnpm build:drafts`), and the tests read each.
+  To look at the drafts:
+
+  ```bash
+  DEVTAB_BUILD_DRAFTS=1 pnpm build && pnpm preview
+  ```
+
+- **Media.** The videos, posters, subtitles and pictures of steps are not
+  in git: they are made from the tours by the extension (its
+  `media.json` lists them with their hashes). A build publishes those it
+  finds in the folder `DEVTAB_TOOL_MEDIA` names, under
+  `/media/tools/<id>/`, each named after its content's hash
+  (`src/lib/tools/media.ts` says which names it reads; a file `media.json`
+  gives another hash for stops the build). A page whose video or picture
+  is missing shows a placeholder of the same size; a build without the
+  variable shows only placeholders:
+
+  ```bash
+  DEVTAB_BUILD_DRAFTS=1 DEVTAB_TOOL_MEDIA=<folder of the films> pnpm build && pnpm preview
+  ```
+
+  The video is the browser's own player: a poster, no autoplay, no sound,
+  the steps' captions as subtitles, and the same steps as text on the page.
 
 ## Site address
 

@@ -82,7 +82,9 @@ any default attribution a tool adds:
   The one exception is the byte copies of the extension's side of the
   contracts in `contract/licence-v1/verifier/` (and its vectors) and
   `contract/plans-v1/reader/`, which only `script/contract-sync` writes, with
-  their checksums; never edit them by hand.
+  their checksums, and the extension's tool documentation in `tool-docs/`,
+  which only `script/tool-docs-sync.ts` writes, with its checksums; never
+  edit them by hand.
 
 ## Generated files
 
@@ -322,6 +324,16 @@ obligations.
   with the page's title from its catalogue (one, or one per locale) and
   committed. No card from placeholder copy, and keep `og.png` unchanged
   when changing the script.
+- Tool pages (`/tools/<slug>/`, README.md, "Tool pages") take their words
+  and facts from the extension's export in `tool-docs/`, which only
+  `script/tool-docs-sync.ts` writes, with its checksums; never edit it or
+  write a tool's text into the site. A tool page exists only in the
+  languages its text is written in, and lists only those (alternates,
+  sitemap, /llms.txt, twin). Its frame's words are `tools` of the
+  catalogues, in all six. Videos and pictures are never committed: a build
+  takes them from `DEVTAB_TOOL_MEDIA`. A page with `draft: true` is built
+  only with `DEVTAB_BUILD_DRAFTS=1` (Hugo's `--buildDrafts`); without it,
+  it is nowhere, and a deployment builds without it.
 - Adding a page: the page list with its date, six catalogues within the
   limits, its twin's body; the sitemap, the JSON-LD, /llms.txt and the
   share card follow from data; then `pnpm check` (the

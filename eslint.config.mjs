@@ -9,6 +9,7 @@ export default defineConfig(
   {
     ignores: [
       'dist/',
+      'dist-drafts/',
       '.astro/',
       'node_modules/',
       'target/',

@@ -1,6 +1,7 @@
 # Dependencies, build output and Astro's generated types
 node_modules/
 dist/
+dist-drafts/
 .astro/
 # Rust build output; local state (such as the API role's local password)
 /target/

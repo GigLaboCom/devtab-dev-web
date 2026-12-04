@@ -1,0 +1,955 @@
+{
+ "generator": "devtab tool-docs v1 (scripts/tool-docs.mjs)",
+ "version": 1,
+ "from": {
+  "version": "0.0.1",
+  "commit": "3da2914",
+  "dirty": false
+ },
+ "tool": "json",
+ "order": 1,
+ "output": {
+  "origin": "input"
+ },
+ "detect": true,
+ "shortcut": null,
+ "keywords": [
+  "json",
+  "format",
+  "pretty",
+  "prettify",
+  "beautify",
+  "validate",
+  "lint",
+  "minify",
+  "sort keys",
+  "jsonc"
+ ],
+ "title": {
+  "de": "JSON",
+  "en": "JSON",
+  "es": "JSON",
+  "fr": "JSON",
+  "pt_BR": "JSON",
+  "ru": "JSON"
+ },
+ "summary": {
+  "de": "Formatiert, prüft und minimiert JSON.",
+  "en": "Format, validate and minify JSON.",
+  "es": "Formatea, valida y minifica JSON.",
+  "fr": "Formate, valide et minifie du JSON.",
+  "pt_BR": "Formata, valida e minifica JSON.",
+  "ru": "Форматирует, проверяет и минифицирует JSON."
+ },
+ "settings": [
+  {
+   "default": "format",
+   "field": "mode",
+   "kind": "oneOf",
+   "values": [
+    "format",
+    "minify"
+   ]
+  },
+  {
+   "default": 2,
+   "field": "indent",
+   "kind": "oneOf",
+   "values": [
+    2,
+    4,
+    "tab"
+   ]
+  },
+  {
+   "default": false,
+   "field": "sortKeys",
+   "kind": "boolean"
+  },
+  {
+   "default": false,
+   "field": "allowComments",
+   "kind": "boolean"
+  }
+ ],
+ "limits": {
+  "LIVE_INPUT": 262144,
+  "MAX_INPUT": 33554432,
+  "MAX_DEPTH": 1000
+ },
+ "history": {
+  "kinds": [
+   "edit",
+   "result"
+  ],
+  "secretKinds": []
+ },
+ "ui": {
+  "de": {
+   "definition.title": "JSON",
+   "definition.summary": "Formatiert, prüft und minimiert JSON.",
+   "history.kinds.edit": "Bearbeitung",
+   "history.kinds.result": "Ergebnis",
+   "history.records": "Das JSON, das Sie eingegeben, eingefügt oder geöffnet haben, mit seinen Optionen (Modus, Einrückung, Schlüsselreihenfolge, Kommentare), und jedes Ergebnis, das Sie kopiert, gespeichert oder ausgeführt haben, mit dem Ergebnis.",
+   "history.never": "Einen Text über 32 MiB (das Tool nimmt ihn nicht an). JSON wird unverschlüsselt so gespeichert, wie es geschrieben wurde – ein Master-Passwort verschlüsselt es nicht.",
+   "options.mode": "Modus",
+   "options.format": "Formatieren",
+   "options.minify": "Minimieren",
+   "options.indent": "Einrückung",
+   "options.sortKeys": "Schlüssel sortieren",
+   "options.allowComments": "Kommentare erlauben",
+   "options.openFile": "Datei öffnen",
+   "options.run": "Ausführen",
+   "options.working": "Wird verarbeitet …",
+   "indents.spaces2": "2 Leerzeichen",
+   "indents.spaces4": "4 Leerzeichen",
+   "indents.tab": "Tabulator",
+   "panes.input": "Eingabe",
+   "panes.result": "Ergebnis",
+   "panes.clear": "Leeren",
+   "panes.save": "Speichern",
+   "panes.placeholder": "{\"einfügen\": \"JSON hier\"}",
+   "messages.tooLarge": "Die Eingabe ist größer als 32 MB. Dieses Tool verarbeitet Eingaben bis 32 MB.",
+   "messages.large": "Große Eingabe: Drücken Sie „Ausführen“ (Ctrl+Enter), um sie zu prüfen.",
+   "messages.valid": "Gültiges JSON",
+   "messages.validWithComments": "Gültiges JSON mit Kommentaren",
+   "messages.lineColumn": "Zeile {line}, Spalte {column}: {message}",
+   "messages.commentsNotAllowed": "Kommentare sind in JSON nicht erlaubt („Kommentare erlauben“ einschalten)",
+   "messages.megabytes": "{size} MB",
+   "messages.fileSize": "{name} – {size}",
+   "messages.resultTooLarge": {
+    "one": "Ergebnis: {size}, {count} Zeile. Zu groß, um es hier anzuzeigen.",
+    "other": "Ergebnis: {size}, {count} Zeilen. Zu groß, um es hier anzuzeigen."
+   },
+   "messages.checkStopped": "Die Prüfung wurde angehalten: {message}",
+   "messages.workerStopped": "Der Worker wurde angehalten.",
+   "messages.notUtf8": "Die Datei ist kein gültiger UTF-8-Text.",
+   "notes.bom": "Eine Byte-Reihenfolge-Marke (U+FEFF) am Anfang wurde übersprungen (RFC 8259 §8.1).",
+   "notes.removed": "Entfernt: {parts}. Das Ergebnis ist striktes JSON.",
+   "notes.comments": {
+    "one": "{count} Kommentar",
+    "other": "{count} Kommentare"
+   },
+   "notes.trailingCommas": {
+    "one": "{count} überzähliges Komma",
+    "other": "{count} überzählige Kommas"
+   },
+   "notes.duplicateKey": "Doppelter Schlüssel {key} in Zeile {line}, Spalte {column}. Beide bleiben erhalten; Parser sind sich uneins, welcher gewinnt (RFC 8259 §4).",
+   "notes.duplicateKeys": {
+    "one": "{count} doppelte Schlüssel, der erste: {key} in Zeile {line}, Spalte {column}. Alle bleiben erhalten; Parser sind sich uneins, welcher gewinnt (RFC 8259 §4).",
+    "other": "{count} doppelte Schlüssel, der erste: {key} in Zeile {line}, Spalte {column}. Alle bleiben erhalten; Parser sind sich uneins, welcher gewinnt (RFC 8259 §4)."
+   },
+   "notes.inexact": {
+    "one": "{count} Zahl bleibt wie geschrieben erhalten, lässt sich aber nicht exakt als double halten (RFC 8259 §6): JSON.parse in JavaScript würde sie ändern.",
+    "other": "{count} Zahlen bleiben wie geschrieben erhalten, lassen sich aber nicht exakt als double halten (RFC 8259 §6): JSON.parse in JavaScript würde sie ändern."
+   },
+   "restore.locked": "Dieser Eintrag ist verschlüsselt: Entsperren Sie den Verlauf, um ihn zu öffnen.",
+   "restore.newerSchema": "Dieser Eintrag wurde von einer neueren Version des Tools gespeichert.",
+   "restore.failed": "Dieser Eintrag konnte nicht geöffnet werden.",
+   "restore.opened": "Aus dem Verlauf geöffnet: {label}.",
+   "restore.anEntry": "ein Eintrag",
+   "restore.historyEntry": "Verlaufseintrag",
+   "entry.format": "Formatiert",
+   "entry.minify": "Minimiert",
+   "entry.sortedKeys": "Schlüssel sortiert",
+   "entry.commentsAllowed": "Kommentare erlaubt",
+   "entry.errorAt": "Fehler in Zeile {line}, Spalte {column}",
+   "entry.copied": "kopiert",
+   "entry.saved": "gespeichert",
+   "entry.ran": "ausgeführt",
+   "entry.edit": {
+    "one": "Bearbeitung · {count} Zeichen",
+    "other": "Bearbeitung · {count} Zeichen"
+   }
+  },
+  "en": {
+   "definition.title": "JSON",
+   "definition.summary": "Format, validate and minify JSON.",
+   "history.kinds.edit": "Edit",
+   "history.kinds.result": "Result",
+   "history.records": "The JSON you typed, pasted or opened with its options (mode, indent, key order, comments), and each result you copied, saved or ran, with the result.",
+   "history.never": "A text over 32 MiB (the tool does not take it). JSON is kept in clear as written — a master password does not encrypt it.",
+   "options.mode": "Mode",
+   "options.format": "Format",
+   "options.minify": "Minify",
+   "options.indent": "Indent",
+   "options.sortKeys": "Sort keys",
+   "options.allowComments": "Allow comments",
+   "options.openFile": "Open file",
+   "options.run": "Run",
+   "options.working": "Working…",
+   "indents.spaces2": "2 spaces",
+   "indents.spaces4": "4 spaces",
+   "indents.tab": "Tab",
+   "panes.input": "Input",
+   "panes.result": "Result",
+   "panes.clear": "Clear",
+   "panes.save": "Save",
+   "panes.placeholder": "{\"paste\": \"JSON here\"}",
+   "messages.tooLarge": "Input is larger than 32 MB. This tool works with up to 32 MB.",
+   "messages.large": "Large input: press Run (Ctrl+Enter) to check it.",
+   "messages.valid": "Valid JSON",
+   "messages.validWithComments": "Valid JSON with comments",
+   "messages.lineColumn": "Line {line}, column {column}: {message}",
+   "messages.commentsNotAllowed": "comments are not allowed in JSON (turn on \"Allow comments\")",
+   "messages.megabytes": "{size} MB",
+   "messages.fileSize": "{name} — {size}",
+   "messages.resultTooLarge": {
+    "one": "Result: {size}, {count} lines. Too large to show here.",
+    "other": "Result: {size}, {count} lines. Too large to show here."
+   },
+   "messages.checkStopped": "The check stopped: {message}",
+   "messages.workerStopped": "The worker stopped.",
+   "messages.notUtf8": "The file is not valid UTF-8 text.",
+   "notes.bom": "A byte order mark (U+FEFF) at the start was skipped (RFC 8259 §8.1).",
+   "notes.removed": "Removed {parts}: the result is strict JSON.",
+   "notes.comments": {
+    "one": "{count} comment",
+    "other": "{count} comments"
+   },
+   "notes.trailingCommas": {
+    "one": "{count} trailing comma",
+    "other": "{count} trailing commas"
+   },
+   "notes.duplicateKey": "Duplicate key {key} at line {line}, column {column}. Both are kept; parsers disagree on which one wins (RFC 8259 §4).",
+   "notes.duplicateKeys": {
+    "one": "{count} duplicate keys, the first: {key} at line {line}, column {column}. All are kept; parsers disagree on which one wins (RFC 8259 §4).",
+    "other": "{count} duplicate keys, the first: {key} at line {line}, column {column}. All are kept; parsers disagree on which one wins (RFC 8259 §4)."
+   },
+   "notes.inexact": {
+    "one": "{count} number is kept as written but can't be held exactly by a double (RFC 8259 §6): JSON.parse in JavaScript would change it.",
+    "other": "{count} numbers are kept as written but can't be held exactly by a double (RFC 8259 §6): JSON.parse in JavaScript would change them."
+   },
+   "restore.locked": "This entry is encrypted: unlock the history to open it.",
+   "restore.newerSchema": "This entry was kept by a newer version of the tool.",
+   "restore.failed": "This entry could not be opened.",
+   "restore.opened": "Opened from History: {label}.",
+   "restore.anEntry": "an entry",
+   "restore.historyEntry": "History entry",
+   "entry.format": "Format",
+   "entry.minify": "Minify",
+   "entry.sortedKeys": "sorted keys",
+   "entry.commentsAllowed": "comments allowed",
+   "entry.errorAt": "error at line {line}, column {column}",
+   "entry.copied": "copied",
+   "entry.saved": "saved",
+   "entry.ran": "ran",
+   "entry.edit": {
+    "one": "Edit · {count} characters",
+    "other": "Edit · {count} characters"
+   }
+  },
+  "es": {
+   "definition.title": "JSON",
+   "definition.summary": "Formatea, valida y minifica JSON.",
+   "history.kinds.edit": "Edición",
+   "history.kinds.result": "Resultado",
+   "history.records": "El JSON que escribiste, pegaste o abriste con sus opciones (modo, sangría, orden de las claves, comentarios), y cada resultado que copiaste, guardaste o ejecutaste, con el resultado.",
+   "history.never": "Un texto de más de 32 MiB (la herramienta no lo acepta). El JSON se guarda sin cifrar, tal como está escrito: una contraseña maestra no lo cifra.",
+   "options.mode": "Modo",
+   "options.format": "Formatear",
+   "options.minify": "Minificar",
+   "options.indent": "Sangría",
+   "options.sortKeys": "Ordenar claves",
+   "options.allowComments": "Permitir comentarios",
+   "options.openFile": "Abrir archivo",
+   "options.run": "Ejecutar",
+   "options.working": "Trabajando…",
+   "indents.spaces2": "2 espacios",
+   "indents.spaces4": "4 espacios",
+   "indents.tab": "Tabulación",
+   "panes.input": "Entrada",
+   "panes.result": "Resultado",
+   "panes.clear": "Borrar",
+   "panes.save": "Guardar",
+   "panes.placeholder": "{\"pega\": \"JSON aquí\"}",
+   "messages.tooLarge": "La entrada es mayor que 32 MB. Esta herramienta admite hasta 32 MB.",
+   "messages.large": "Entrada grande: pulsa «Ejecutar» (Ctrl+Enter) para comprobarla.",
+   "messages.valid": "JSON válido",
+   "messages.validWithComments": "JSON válido con comentarios",
+   "messages.lineColumn": "Línea {line}, columna {column}: {message}",
+   "messages.commentsNotAllowed": "los comentarios no se permiten en JSON (activa «Permitir comentarios»)",
+   "messages.megabytes": "{size} MB",
+   "messages.fileSize": "{name} — {size}",
+   "messages.resultTooLarge": {
+    "one": "Resultado: {size}, {count} línea. Demasiado grande para mostrarlo aquí.",
+    "many": "Resultado: {size}, {count} de líneas. Demasiado grande para mostrarlo aquí.",
+    "other": "Resultado: {size}, {count} líneas. Demasiado grande para mostrarlo aquí."
+   },
+   "messages.checkStopped": "La comprobación se detuvo: {message}",
+   "messages.workerStopped": "El worker se detuvo.",
+   "messages.notUtf8": "El archivo no es texto UTF-8 válido.",
+   "notes.bom": "Se omitió una marca de orden de bytes (U+FEFF) al principio (RFC 8259 §8.1).",
+   "notes.removed": "Se quitó: {parts}. El resultado es JSON estricto.",
+   "notes.comments": {
+    "one": "{count} comentario",
+    "many": "{count} de comentarios",
+    "other": "{count} comentarios"
+   },
+   "notes.trailingCommas": {
+    "one": "{count} coma final",
+    "many": "{count} de comas finales",
+    "other": "{count} comas finales"
+   },
+   "notes.duplicateKey": "Clave duplicada {key} en la línea {line}, columna {column}. Se conservan ambas; los analizadores no coinciden en cuál gana (RFC 8259 §4).",
+   "notes.duplicateKeys": {
+    "one": "{count} claves duplicadas, la primera: {key} en la línea {line}, columna {column}. Se conservan todas; los analizadores no coinciden en cuál gana (RFC 8259 §4).",
+    "many": "{count} de claves duplicadas, la primera: {key} en la línea {line}, columna {column}. Se conservan todas; los analizadores no coinciden en cuál gana (RFC 8259 §4).",
+    "other": "{count} claves duplicadas, la primera: {key} en la línea {line}, columna {column}. Se conservan todas; los analizadores no coinciden en cuál gana (RFC 8259 §4)."
+   },
+   "notes.inexact": {
+    "one": "{count} número se conserva tal como está escrito, pero un double no puede representarlo con exactitud (RFC 8259 §6): JSON.parse de JavaScript lo cambiaría.",
+    "many": "{count} de números se conservan tal como están escritos, pero un double no puede representarlos con exactitud (RFC 8259 §6): JSON.parse de JavaScript los cambiaría.",
+    "other": "{count} números se conservan tal como están escritos, pero un double no puede representarlos con exactitud (RFC 8259 §6): JSON.parse de JavaScript los cambiaría."
+   },
+   "restore.locked": "Esta entrada está cifrada: desbloquea el historial para abrirla.",
+   "restore.newerSchema": "Esta entrada la guardó una versión más reciente de la herramienta.",
+   "restore.failed": "No se pudo abrir esta entrada.",
+   "restore.opened": "Abierta desde el historial: {label}.",
+   "restore.anEntry": "una entrada",
+   "restore.historyEntry": "Entrada del historial",
+   "entry.format": "Formato",
+   "entry.minify": "Minificado",
+   "entry.sortedKeys": "claves ordenadas",
+   "entry.commentsAllowed": "comentarios permitidos",
+   "entry.errorAt": "error en la línea {line}, columna {column}",
+   "entry.copied": "copiado",
+   "entry.saved": "guardado",
+   "entry.ran": "ejecutado",
+   "entry.edit": {
+    "one": "Edición · {count} caracteres",
+    "many": "Edición · {count} de caracteres",
+    "other": "Edición · {count} caracteres"
+   }
+  },
+  "fr": {
+   "definition.title": "JSON",
+   "definition.summary": "Formate, valide et minifie du JSON.",
+   "history.kinds.edit": "Modification",
+   "history.kinds.result": "Résultat",
+   "history.records": "Le JSON que vous avez saisi, collé ou ouvert avec ses options (mode, indentation, ordre des clés, commentaires), et chaque résultat que vous avez copié, enregistré ou exécuté, avec le résultat.",
+   "history.never": "Un texte de plus de 32 Mio (l’outil ne l’accepte pas). Le JSON est conservé en clair tel qu’il est écrit : un mot de passe principal ne le chiffre pas.",
+   "options.mode": "Mode",
+   "options.format": "Formater",
+   "options.minify": "Minifier",
+   "options.indent": "Indentation",
+   "options.sortKeys": "Trier les clés",
+   "options.allowComments": "Autoriser les commentaires",
+   "options.openFile": "Ouvrir un fichier",
+   "options.run": "Exécuter",
+   "options.working": "Traitement en cours…",
+   "indents.spaces2": "2 espaces",
+   "indents.spaces4": "4 espaces",
+   "indents.tab": "Tabulation",
+   "panes.input": "Entrée",
+   "panes.result": "Résultat",
+   "panes.clear": "Effacer",
+   "panes.save": "Enregistrer",
+   "panes.placeholder": "{\"collez\": \"JSON ici\"}",
+   "messages.tooLarge": "L’entrée dépasse 32 Mo. Cet outil accepte jusqu’à 32 Mo.",
+   "messages.large": "Entrée volumineuse : appuyez sur « Exécuter » (Ctrl+Enter) pour la vérifier.",
+   "messages.valid": "JSON valide",
+   "messages.validWithComments": "JSON valide avec commentaires",
+   "messages.lineColumn": "Ligne {line}, colonne {column} : {message}",
+   "messages.commentsNotAllowed": "les commentaires ne sont pas autorisés en JSON (activez « Autoriser les commentaires »)",
+   "messages.megabytes": "{size} Mo",
+   "messages.fileSize": "{name} — {size}",
+   "messages.resultTooLarge": {
+    "one": "Résultat : {size}, {count} ligne. Trop volumineux pour être affiché ici.",
+    "many": "Résultat : {size}, {count} de lignes. Trop volumineux pour être affiché ici.",
+    "other": "Résultat : {size}, {count} lignes. Trop volumineux pour être affiché ici."
+   },
+   "messages.checkStopped": "La vérification s’est arrêtée : {message}",
+   "messages.workerStopped": "Le worker s’est arrêté.",
+   "messages.notUtf8": "Le fichier n’est pas du texte UTF-8 valide.",
+   "notes.bom": "Une marque d’ordre des octets (U+FEFF) au début a été ignorée (RFC 8259 §8.1).",
+   "notes.removed": "Retiré : {parts}. Le résultat est du JSON strict.",
+   "notes.comments": {
+    "one": "{count} commentaire",
+    "many": "{count} de commentaires",
+    "other": "{count} commentaires"
+   },
+   "notes.trailingCommas": {
+    "one": "{count} virgule finale",
+    "many": "{count} de virgules finales",
+    "other": "{count} virgules finales"
+   },
+   "notes.duplicateKey": "Clé en double {key} à la ligne {line}, colonne {column}. Les deux sont conservées ; les analyseurs ne s’accordent pas sur laquelle l’emporte (RFC 8259 §4).",
+   "notes.duplicateKeys": {
+    "one": "{count} clés en double, la première : {key} à la ligne {line}, colonne {column}. Toutes sont conservées ; les analyseurs ne s’accordent pas sur laquelle l’emporte (RFC 8259 §4).",
+    "many": "{count} de clés en double, la première : {key} à la ligne {line}, colonne {column}. Toutes sont conservées ; les analyseurs ne s’accordent pas sur laquelle l’emporte (RFC 8259 §4).",
+    "other": "{count} clés en double, la première : {key} à la ligne {line}, colonne {column}. Toutes sont conservées ; les analyseurs ne s’accordent pas sur laquelle l’emporte (RFC 8259 §4)."
+   },
+   "notes.inexact": {
+    "one": "{count} nombre est conservé tel qu’il est écrit, mais un double ne peut pas le représenter exactement (RFC 8259 §6) : JSON.parse en JavaScript le modifierait.",
+    "many": "{count} de nombres sont conservés tels qu’ils sont écrits, mais un double ne peut pas les représenter exactement (RFC 8259 §6) : JSON.parse en JavaScript les modifierait.",
+    "other": "{count} nombres sont conservés tels qu’ils sont écrits, mais un double ne peut pas les représenter exactement (RFC 8259 §6) : JSON.parse en JavaScript les modifierait."
+   },
+   "restore.locked": "Cette entrée est chiffrée : déverrouillez l’historique pour l’ouvrir.",
+   "restore.newerSchema": "Cette entrée a été conservée par une version plus récente de l’outil.",
+   "restore.failed": "Cette entrée n’a pas pu être ouverte.",
+   "restore.opened": "Ouvert depuis l’historique : {label}.",
+   "restore.anEntry": "une entrée",
+   "restore.historyEntry": "Entrée de l’historique",
+   "entry.format": "Formatage",
+   "entry.minify": "Minification",
+   "entry.sortedKeys": "clés triées",
+   "entry.commentsAllowed": "commentaires autorisés",
+   "entry.errorAt": "erreur à la ligne {line}, colonne {column}",
+   "entry.copied": "copié",
+   "entry.saved": "enregistré",
+   "entry.ran": "exécuté",
+   "entry.edit": {
+    "one": "Modification · {count} caractères",
+    "many": "Modification · {count} de caractères",
+    "other": "Modification · {count} caractères"
+   }
+  },
+  "pt_BR": {
+   "definition.title": "JSON",
+   "definition.summary": "Formata, valida e minifica JSON.",
+   "history.kinds.edit": "Edição",
+   "history.kinds.result": "Resultado",
+   "history.records": "O JSON que você digitou, colou ou abriu, com as opções dele (modo, recuo, ordem das chaves, comentários), e cada resultado que você copiou, salvou ou executou, com o resultado.",
+   "history.never": "Um texto acima de 32 MiB (a ferramenta não o aceita). O JSON é guardado sem criptografia, como foi escrito: a senha mestra não o criptografa.",
+   "options.mode": "Modo",
+   "options.format": "Formatar",
+   "options.minify": "Minificar",
+   "options.indent": "Recuo",
+   "options.sortKeys": "Ordenar chaves",
+   "options.allowComments": "Permitir comentários",
+   "options.openFile": "Abrir arquivo",
+   "options.run": "Executar",
+   "options.working": "Processando…",
+   "indents.spaces2": "2 espaços",
+   "indents.spaces4": "4 espaços",
+   "indents.tab": "Tabulação",
+   "panes.input": "Entrada",
+   "panes.result": "Resultado",
+   "panes.clear": "Limpar",
+   "panes.save": "Salvar",
+   "panes.placeholder": "{\"cole\": \"JSON aqui\"}",
+   "messages.tooLarge": "A entrada é maior que 32 MB. Esta ferramenta aceita até 32 MB.",
+   "messages.large": "Entrada grande: pressione “Executar” (Ctrl+Enter) para verificá-la.",
+   "messages.valid": "JSON válido",
+   "messages.validWithComments": "JSON válido com comentários",
+   "messages.lineColumn": "Linha {line}, coluna {column}: {message}",
+   "messages.commentsNotAllowed": "comentários não são permitidos em JSON (ative “Permitir comentários”)",
+   "messages.megabytes": "{size} MB",
+   "messages.fileSize": "{name} — {size}",
+   "messages.resultTooLarge": {
+    "one": "Resultado: {size}, {count} linha. Grande demais para mostrar aqui.",
+    "many": "Resultado: {size}, {count} de linhas. Grande demais para mostrar aqui.",
+    "other": "Resultado: {size}, {count} linhas. Grande demais para mostrar aqui."
+   },
+   "messages.checkStopped": "A verificação parou: {message}",
+   "messages.workerStopped": "O worker parou.",
+   "messages.notUtf8": "O arquivo não é texto UTF-8 válido.",
+   "notes.bom": "Uma marca de ordem de bytes (U+FEFF) no início foi ignorada (RFC 8259 §8.1).",
+   "notes.removed": "Removido: {parts}. O resultado é JSON estrito.",
+   "notes.comments": {
+    "one": "{count} comentário",
+    "many": "{count} de comentários",
+    "other": "{count} comentários"
+   },
+   "notes.trailingCommas": {
+    "one": "{count} vírgula final",
+    "many": "{count} de vírgulas finais",
+    "other": "{count} vírgulas finais"
+   },
+   "notes.duplicateKey": "Chave duplicada {key} na linha {line}, coluna {column}. Ambas são mantidas; os analisadores discordam sobre qual vence (RFC 8259 §4).",
+   "notes.duplicateKeys": {
+    "one": "{count} chaves duplicadas, a primeira: {key} na linha {line}, coluna {column}. Todas são mantidas; os analisadores discordam sobre qual vence (RFC 8259 §4).",
+    "many": "{count} de chaves duplicadas, a primeira: {key} na linha {line}, coluna {column}. Todas são mantidas; os analisadores discordam sobre qual vence (RFC 8259 §4).",
+    "other": "{count} chaves duplicadas, a primeira: {key} na linha {line}, coluna {column}. Todas são mantidas; os analisadores discordam sobre qual vence (RFC 8259 §4)."
+   },
+   "notes.inexact": {
+    "one": "{count} número é mantido como foi escrito, mas um double não consegue representá-lo com exatidão (RFC 8259 §6): o JSON.parse do JavaScript o alteraria.",
+    "many": "{count} de números são mantidos como foram escritos, mas um double não consegue representá-los com exatidão (RFC 8259 §6): o JSON.parse do JavaScript os alteraria.",
+    "other": "{count} números são mantidos como foram escritos, mas um double não consegue representá-los com exatidão (RFC 8259 §6): o JSON.parse do JavaScript os alteraria."
+   },
+   "restore.locked": "Esta entrada está criptografada: desbloqueie o histórico para abri-la.",
+   "restore.newerSchema": "Esta entrada foi guardada por uma versão mais nova da ferramenta.",
+   "restore.failed": "Não foi possível abrir esta entrada.",
+   "restore.opened": "Aberta do histórico: {label}.",
+   "restore.anEntry": "uma entrada",
+   "restore.historyEntry": "Entrada do histórico",
+   "entry.format": "Formatação",
+   "entry.minify": "Minificação",
+   "entry.sortedKeys": "chaves ordenadas",
+   "entry.commentsAllowed": "comentários permitidos",
+   "entry.errorAt": "erro na linha {line}, coluna {column}",
+   "entry.copied": "copiado",
+   "entry.saved": "salvo",
+   "entry.ran": "executado",
+   "entry.edit": {
+    "one": "Edição · {count} caractere",
+    "many": "Edição · {count} de caracteres",
+    "other": "Edição · {count} caracteres"
+   }
+  },
+  "ru": {
+   "definition.title": "JSON",
+   "definition.summary": "Форматирует, проверяет и минифицирует JSON.",
+   "history.kinds.edit": "Правка",
+   "history.kinds.result": "Результат",
+   "history.records": "JSON, который вы ввели, вставили или открыли, с его параметрами (режим, отступ, порядок ключей, комментарии), и каждый результат, который вы скопировали, сохранили или запустили, вместе с результатом.",
+   "history.never": "Текст больше 32 МиБ (инструмент его не принимает). JSON хранится открыто, как записан, — мастер-пароль его не шифрует.",
+   "options.mode": "Режим",
+   "options.format": "Форматировать",
+   "options.minify": "Минифицировать",
+   "options.indent": "Отступ",
+   "options.sortKeys": "Сортировать ключи",
+   "options.allowComments": "Разрешить комментарии",
+   "options.openFile": "Открыть файл",
+   "options.run": "Запустить",
+   "options.working": "Идёт работа…",
+   "indents.spaces2": "2 пробела",
+   "indents.spaces4": "4 пробела",
+   "indents.tab": "Табуляция",
+   "panes.input": "Ввод",
+   "panes.result": "Результат",
+   "panes.clear": "Очистить",
+   "panes.save": "Сохранить",
+   "panes.placeholder": "{\"вставьте\": \"JSON сюда\"}",
+   "messages.tooLarge": "Ввод больше 32 МБ. Этот инструмент работает с вводом до 32 МБ.",
+   "messages.large": "Большой ввод: нажмите «Запустить» (Ctrl+Enter), чтобы проверить его.",
+   "messages.valid": "JSON корректен",
+   "messages.validWithComments": "JSON корректен, с комментариями",
+   "messages.lineColumn": "Строка {line}, столбец {column}: {message}",
+   "messages.commentsNotAllowed": "в JSON комментарии не допускаются (включите «Разрешить комментарии»)",
+   "messages.megabytes": "{size} МБ",
+   "messages.fileSize": "{name} — {size}",
+   "messages.resultTooLarge": {
+    "one": "Результат: {size}, {count} строка. Слишком велик, чтобы показать его здесь.",
+    "few": "Результат: {size}, {count} строки. Слишком велик, чтобы показать его здесь.",
+    "many": "Результат: {size}, {count} строк. Слишком велик, чтобы показать его здесь.",
+    "other": "Результат: {size}, {count} строки. Слишком велик, чтобы показать его здесь."
+   },
+   "messages.checkStopped": "Проверка остановилась: {message}",
+   "messages.workerStopped": "Рабочий поток остановился.",
+   "messages.notUtf8": "Файл — не корректный текст UTF-8.",
+   "notes.bom": "Метка порядка байтов (U+FEFF) в начале пропущена (RFC 8259 §8.1).",
+   "notes.removed": "Убрано: {parts}. Результат — строгий JSON.",
+   "notes.comments": {
+    "one": "{count} комментарий",
+    "few": "{count} комментария",
+    "many": "{count} комментариев",
+    "other": "{count} комментария"
+   },
+   "notes.trailingCommas": {
+    "one": "{count} лишняя запятая",
+    "few": "{count} лишние запятые",
+    "many": "{count} лишних запятых",
+    "other": "{count} лишней запятой"
+   },
+   "notes.duplicateKey": "Повторяющийся ключ {key} в строке {line}, столбце {column}. Оба сохранены; парсеры расходятся в том, какой из них победит (RFC 8259 §4).",
+   "notes.duplicateKeys": {
+    "one": "Повторяющихся ключей: {count}, первый — {key} в строке {line}, столбце {column}. Все сохранены; парсеры расходятся в том, какой из них победит (RFC 8259 §4).",
+    "few": "Повторяющихся ключей: {count}, первый — {key} в строке {line}, столбце {column}. Все сохранены; парсеры расходятся в том, какой из них победит (RFC 8259 §4).",
+    "many": "Повторяющихся ключей: {count}, первый — {key} в строке {line}, столбце {column}. Все сохранены; парсеры расходятся в том, какой из них победит (RFC 8259 §4).",
+    "other": "Повторяющихся ключей: {count}, первый — {key} в строке {line}, столбце {column}. Все сохранены; парсеры расходятся в том, какой из них победит (RFC 8259 §4)."
+   },
+   "notes.inexact": {
+    "one": "{count} число сохранено как записано, но тип double не может представить его точно (RFC 8259 §6): JSON.parse в JavaScript изменил бы его.",
+    "few": "{count} числа сохранены как записаны, но тип double не может представить их точно (RFC 8259 §6): JSON.parse в JavaScript изменил бы их.",
+    "many": "{count} чисел сохранено как записаны, но тип double не может представить их точно (RFC 8259 §6): JSON.parse в JavaScript изменил бы их.",
+    "other": "{count} числа сохранено как записано, но тип double не может представить их точно (RFC 8259 §6): JSON.parse в JavaScript изменил бы их."
+   },
+   "restore.locked": "Эта запись зашифрована: разблокируйте историю, чтобы её открыть.",
+   "restore.newerSchema": "Эту запись сохранила более новая версия инструмента.",
+   "restore.failed": "Эту запись не удалось открыть.",
+   "restore.opened": "Открыто из истории: {label}.",
+   "restore.anEntry": "запись",
+   "restore.historyEntry": "Запись истории",
+   "entry.format": "Форматирование",
+   "entry.minify": "Минификация",
+   "entry.sortedKeys": "ключи отсортированы",
+   "entry.commentsAllowed": "комментарии разрешены",
+   "entry.errorAt": "ошибка в строке {line}, столбце {column}",
+   "entry.copied": "скопировано",
+   "entry.saved": "сохранено",
+   "entry.ran": "запущено",
+   "entry.edit": {
+    "one": "Правка · {count} символ",
+    "few": "Правка · {count} символа",
+    "many": "Правка · {count} символов",
+    "other": "Правка · {count} символа"
+   }
+  }
+ },
+ "kit": {
+  "de": {
+   "copy.copy": "Kopieren",
+   "copy.copied": "Kopiert",
+   "copy.notCopied": "Nicht kopiert",
+   "copy.copyName": "{name} kopieren",
+   "toolPage.resetSettings": "Einstellungen zurücksetzen",
+   "toolPage.settingsReset": "Einstellungen auf die Standardwerte zurückgesetzt.",
+   "shown.characters": {
+    "one": "Angezeigt werden die ersten {shown} von {count} Zeichen.",
+    "other": "Angezeigt werden die ersten {shown} von {count} Zeichen."
+   },
+   "shown.lines": {
+    "one": "Angezeigt werden die ersten {shown} von {count} Zeile.",
+    "other": "Angezeigt werden die ersten {shown} von {count} Zeilen."
+   },
+   "shown.copyTakesAll": "„Kopieren“ kopiert alles.",
+   "shown.copyAndSaveTakeAll": "„Kopieren“ und „Speichern“ nehmen alles."
+  },
+  "en": {
+   "copy.copy": "Copy",
+   "copy.copied": "Copied",
+   "copy.notCopied": "Not copied",
+   "copy.copyName": "Copy {name}",
+   "toolPage.resetSettings": "Reset settings",
+   "toolPage.settingsReset": "Settings reset to defaults.",
+   "shown.characters": {
+    "one": "Showing the first {shown} of {count} character.",
+    "other": "Showing the first {shown} of {count} characters."
+   },
+   "shown.lines": {
+    "one": "Showing the first {shown} of {count} line.",
+    "other": "Showing the first {shown} of {count} lines."
+   },
+   "shown.copyTakesAll": "Copy copies all.",
+   "shown.copyAndSaveTakeAll": "Copy and Save take all."
+  },
+  "es": {
+   "copy.copy": "Copiar",
+   "copy.copied": "Copiado",
+   "copy.notCopied": "No copiado",
+   "copy.copyName": "Copiar {name}",
+   "toolPage.resetSettings": "Restablecer la configuración",
+   "toolPage.settingsReset": "Configuración restablecida a los valores predeterminados.",
+   "shown.characters": {
+    "one": "Se muestran los primeros {shown} de {count} carácter.",
+    "many": "Se muestran los primeros {shown} de {count} de caracteres.",
+    "other": "Se muestran los primeros {shown} de {count} caracteres."
+   },
+   "shown.lines": {
+    "one": "Se muestran las primeras {shown} de {count} línea.",
+    "many": "Se muestran las primeras {shown} de {count} de líneas.",
+    "other": "Se muestran las primeras {shown} de {count} líneas."
+   },
+   "shown.copyTakesAll": "Copiar copia todo.",
+   "shown.copyAndSaveTakeAll": "Copiar y Guardar toman todo."
+  },
+  "fr": {
+   "copy.copy": "Copier",
+   "copy.copied": "Copié",
+   "copy.notCopied": "Non copié",
+   "copy.copyName": "Copier {name}",
+   "toolPage.resetSettings": "Réinitialiser les paramètres",
+   "toolPage.settingsReset": "Paramètres réinitialisés aux valeurs par défaut.",
+   "shown.characters": {
+    "one": "Affichage des {shown} premiers sur {count} caractère.",
+    "many": "Affichage des {shown} premiers sur {count} de caractères.",
+    "other": "Affichage des {shown} premiers sur {count} caractères."
+   },
+   "shown.lines": {
+    "one": "Affichage des {shown} premières sur {count} ligne.",
+    "many": "Affichage des {shown} premières sur {count} de lignes.",
+    "other": "Affichage des {shown} premières sur {count} lignes."
+   },
+   "shown.copyTakesAll": "Copier copie tout.",
+   "shown.copyAndSaveTakeAll": "Copier et Enregistrer prennent tout."
+  },
+  "pt_BR": {
+   "copy.copy": "Copiar",
+   "copy.copied": "Copiado",
+   "copy.notCopied": "Não copiado",
+   "copy.copyName": "Copiar {name}",
+   "toolPage.resetSettings": "Redefinir configurações",
+   "toolPage.settingsReset": "Configurações redefinidas para o padrão.",
+   "shown.characters": {
+    "one": "Mostrando os primeiros {shown} de {count} caractere.",
+    "many": "Mostrando os primeiros {shown} de {count} de caracteres.",
+    "other": "Mostrando os primeiros {shown} de {count} caracteres."
+   },
+   "shown.lines": {
+    "one": "Mostrando as primeiras {shown} de {count} linha.",
+    "many": "Mostrando as primeiras {shown} de {count} de linhas.",
+    "other": "Mostrando as primeiras {shown} de {count} linhas."
+   },
+   "shown.copyTakesAll": "Copiar copia tudo.",
+   "shown.copyAndSaveTakeAll": "Copiar e Salvar levam tudo."
+  },
+  "ru": {
+   "copy.copy": "Копировать",
+   "copy.copied": "Скопировано",
+   "copy.notCopied": "Не скопировано",
+   "copy.copyName": "Копировать: {name}",
+   "toolPage.resetSettings": "Сбросить настройки",
+   "toolPage.settingsReset": "Настройки сброшены к значениям по умолчанию.",
+   "shown.characters": {
+    "one": "Показаны первые {shown} из {count} символа.",
+    "few": "Показаны первые {shown} из {count} символов.",
+    "many": "Показаны первые {shown} из {count} символов.",
+    "other": "Показаны первые {shown} из {count} символа."
+   },
+   "shown.lines": {
+    "one": "Показаны первые {shown} из {count} строки.",
+    "few": "Показаны первые {shown} из {count} строк.",
+    "many": "Показаны первые {shown} из {count} строк.",
+    "other": "Показаны первые {shown} из {count} строки."
+   },
+   "shown.copyTakesAll": "«Копировать» копирует всё.",
+   "shown.copyAndSaveTakeAll": "«Копировать» и «Сохранить» берут всё."
+  }
+ },
+ "docs": {
+  "tour": {
+   "version": 1,
+   "tool": "json",
+   "env": {
+    "clock": "2026-01-15T10:00:00Z"
+   },
+   "tours": [
+    {
+     "id": "main",
+     "film": true,
+     "steps": [
+      {
+       "id": "open",
+       "do": "hold",
+       "silent": true,
+       "hold": 1000
+      },
+      {
+       "id": "paste",
+       "do": "paste",
+       "at": "ui:panes.input",
+       "text": "{\"id\":7,\"tags\":[\"b\",\"a\"],\"ok\":true}",
+       "expect": [
+        {
+         "at": "doc:status",
+         "says": "ui:messages.valid"
+        },
+        {
+         "at": "ui:panes.result",
+         "value": "{\n  \"id\": 7,\n  \"tags\": [\n    \"b\",\n    \"a\"\n  ],\n  \"ok\": true\n}"
+        }
+       ],
+       "shot": "formatted",
+       "hold": 5000
+      },
+      {
+       "id": "sort",
+       "do": "click",
+       "at": "ui:options.sortKeys",
+       "expect": [
+        {
+         "at": "ui:options.sortKeys",
+         "state": "checked"
+        },
+        {
+         "at": "ui:panes.result",
+         "value": "{\n  \"id\": 7,\n  \"ok\": true,\n  \"tags\": [\n    \"b\",\n    \"a\"\n  ]\n}"
+        }
+       ],
+       "focus": "doc:pane.result",
+       "shot": "sorted",
+       "hold": 5800
+      },
+      {
+       "id": "minify",
+       "do": "click",
+       "at": "ui:options.minify",
+       "expect": [
+        {
+         "at": "ui:panes.result",
+         "value": "{\"id\":7,\"ok\":true,\"tags\":[\"b\",\"a\"]}"
+        }
+       ],
+       "shot": "minified",
+       "hold": 3400
+      },
+      {
+       "id": "copy",
+       "do": "click",
+       "at": {
+        "at": "kit:copy.copy",
+        "in": "doc:pane.result"
+       },
+       "expect": [
+        {
+         "copied": "{\"id\":7,\"ok\":true,\"tags\":[\"b\",\"a\"]}"
+        }
+       ],
+       "hold": 3200
+      }
+     ]
+    },
+    {
+     "id": "comments",
+     "steps": [
+      {
+       "id": "refused",
+       "do": "paste",
+       "at": "ui:panes.input",
+       "text": "{\n  // Base options\n  \"strict\": true,\n}",
+       "expect": [
+        {
+         "at": "doc:status",
+         "says": "ui:messages.lineColumn",
+         "with": {
+          "line": 2,
+          "column": 3,
+          "message": "ui:messages.commentsNotAllowed"
+         }
+        }
+       ],
+       "shot": "comment-refused",
+       "hold": 4800
+      },
+      {
+       "id": "allowed",
+       "do": "click",
+       "at": "ui:options.allowComments",
+       "expect": [
+        {
+         "at": "doc:status",
+         "says": "ui:messages.validWithComments"
+        },
+        {
+         "at": "ui:panes.result",
+         "value": "{\n  \"strict\": true\n}"
+        }
+       ],
+       "shot": "comment-allowed",
+       "hold": 6900
+      }
+     ]
+    }
+   ]
+  },
+  "pages": {
+   "en": {
+    "front": {
+     "slug": "json",
+     "params": {
+      "demo": {
+       "tour": "main",
+       "poster": "formatted"
+      },
+      "settings": {
+       "mode": {
+        "label": "ui:options.mode",
+        "values": {
+         "format": "ui:options.format",
+         "minify": "ui:options.minify"
+        }
+       },
+       "indent": {
+        "label": "ui:options.indent",
+        "values": {
+         "2": "ui:indents.spaces2",
+         "4": "ui:indents.spaces4",
+         "tab": "ui:indents.tab"
+        }
+       },
+       "sortKeys": {
+        "label": "ui:options.sortKeys",
+        "shot": "sorted"
+       },
+       "allowComments": {
+        "label": "ui:options.allowComments",
+        "shot": "comment-allowed"
+       }
+      },
+      "limits": [
+       "MAX_INPUT",
+       "LIVE_INPUT",
+       "MAX_DEPTH"
+      ],
+      "related": [
+       "json-query",
+       "json-schema",
+       "yaml-json",
+       "json-csv",
+       "json-to-code"
+      ],
+      "keyphrases": [
+       "json formatter",
+       "json validator"
+      ]
+     },
+     "title": "JSON formatter and validator",
+     "description": "Format, validate and minify JSON in a browser tab. Numbers and key order stay as written, errors name the line, and nothing you paste leaves your computer.",
+     "draft": true,
+     "keywords": [
+      "json formatter",
+      "json validator",
+      "json beautifier",
+      "minify json",
+      "sort json keys",
+      "jsonc"
+     ]
+    },
+    "body": "\n# JSON formatter and validator\n\n{{facts.summary}}\n\n{{media.demo}}\n\nThe JSON tool formats, checks and minifies JSON as you paste it. It runs in the browser tab and works offline: the text\nis never sent anywhere.\n\nIt changes the layout and nothing else. Numbers stay as written, so a 20-digit id is not rounded. Keys keep their order\nunless you ask to sort them, and a key that repeats is kept and reported.\n\n## How it works {#how}\n\nPaste or type JSON into {{ui:panes.input}}, or open a file with {{ui:options.openFile}}. The result appears in\n{{ui:panes.result}} at once. Under the input the tool says {{ui:messages.valid}} or names the line and the column of the\nfirst error; press the error to put the caret there.\n\nInput of up to {{facts.limits.LIVE_INPUT}} characters is checked on every change. A larger one waits for\n{{ui:options.run}} and is processed in a background worker, so the page keeps answering. The tool takes up to\n{{facts.limits.MAX_INPUT}} characters.\n\n## Step by step {#steps}\n\n### Format, sort and minify {#tour.main}\n\n1. Paste JSON. It is formatted at once, and the tool says {{ui:messages.valid}}. {#step.main.paste}\n2. Turn on {{ui:options.sortKeys}}: the keys go in alphabetical order, arrays stay as they are. {#step.main.sort}\n3. Choose {{ui:options.minify}} for one line without spaces. {#step.main.minify}\n4. {{kit:copy.copy}} puts the result on the clipboard. {#step.main.copy}\n\n### JSON with comments {#tour.comments}\n\n{{media.shot.comment-refused}}\n\n1. A comment is not JSON: the tool names the line and the column. {#step.comments.refused}\n2. With {{ui:options.allowComments}} on, the result is strict JSON, without the comment and the trailing comma.\n   {#step.comments.allowed}\n\n## Settings {#settings}\n\n{{facts.settings}}\n\n- {{ui:options.format}} prints the JSON with indentation. {{ui:options.minify}} removes every space and line break the\n  syntax does not need. {#setting.mode}\n- How far each level is indented in {{ui:options.format}} mode. {#setting.indent}\n- Puts the keys of every object in alphabetical order, on every level. Arrays keep their order. Useful before comparing\n  two documents. {#setting.sortKeys}\n- Takes JSON with comments and trailing commas, such as a tsconfig.json. The result is strict JSON: the comments and the\n  trailing commas are removed, and a note says how many. {#setting.allowComments}\n\n## Limits {#limits}\n\n{{facts.limits}}\n\n## What stays on your computer {#privacy}\n\n{{facts.history}}\n\n## From the new tab {#new-tab}\n\n{{facts.newTab}}\n\n## Related tools {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   }
+  },
+  "lock": {
+   "version": 1,
+   "tool": "json",
+   "facts": "8dd25f63d99c8a34",
+   "tours": {
+    "main": {
+     "source": "f759220bdbd76382",
+     "checkpoints": {
+      "formatted": "d6af97b0418f7a1c",
+      "sorted": "9c1b16f18db60be4",
+      "minified": "51f290cb45a74459"
+     }
+    },
+    "comments": {
+     "source": "2358d9a50563abb7",
+     "checkpoints": {
+      "comment-refused": "a612933e2c59391b",
+      "comment-allowed": "395bd9b1d5aaf5b1"
+     }
+    }
+   },
+   "pages": {
+    "en": {
+     "front": "861eb206f96220df",
+     "sections": {
+      "_top": {
+       "text": "c0d9145aaea90c59",
+       "refs": "8c1291a1382304eb"
+      },
+      "how": {
+       "text": "b848c3b45f1faf2e",
+       "refs": "9fc0470109d44fc4"
+      },
+      "steps": {
+       "text": "a1bb49b18aeb7e13",
+       "refs": "a0e4109bcf4d3c9a"
+      },
+      "settings": {
+       "text": "c8a2195bee6bed24",
+       "refs": "8247c975a13bfd17"
+      },
+      "limits": {
+       "text": "2378afb4fd3d0607",
+       "refs": "93b6571506e69d04"
+      },
+      "privacy": {
+       "text": "30f2b5a4b1ffe292",
+       "refs": "4650a78357f15afb"
+      },
+      "new-tab": {
+       "text": "0ec3284bedd6dc44",
+       "refs": "241a95032ba48577"
+      },
+      "related": {
+       "text": "a80875a5ef6ed01d",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    }
+   }
+  }
+ }
+}

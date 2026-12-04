@@ -7,14 +7,17 @@
  * server's `noindex` pages, the 404 and the Markdown twins are never listed:
  * a twin points back at its page. `/llms.txt` is, once, dated by the newest
  * of its framing and the pages it lists: it repeats no page, so it is a
- * document of its own. The tests check it against the pages the build
- * actually wrote and the server's pages.
+ * document of its own. The tool pages (src/lib/tools/pages.ts) follow, each
+ * in the languages it is written in, with the date of each language and
+ * alternates among those languages only. The tests check it against the
+ * pages the build actually wrote and the server's pages.
  */
 import type { APIRoute } from 'astro';
 import { getAbsoluteLocaleUrl } from 'astro:i18n';
 import { defaultLocale, locales } from '../i18n';
 import { framingModified } from '../lib/llms';
 import { indexedPages } from '../lib/seo';
+import { toolDefaultLocale, toolPages } from '../lib/tools/pages';
 
 const escapeXml = (value: string) =>
   value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -37,7 +40,32 @@ export const GET: APIRoute = ({ site }) => {
       ].join('\n'),
     );
   });
-  const llmsModified = [framingModified, ...indexedPages.map(page => page.modified)].sort().at(-1);
+  for (const page of toolPages) {
+    const alternates = [
+      ...page.locales.map(locale => [locale, getAbsoluteLocaleUrl(locale, page.path)]),
+      ['x-default', getAbsoluteLocaleUrl(toolDefaultLocale(page), page.path)],
+    ]
+      .map(([hreflang, href]) => `    <xhtml:link rel="alternate" hreflang="${hreflang}" href="${escapeXml(href)}"/>`)
+      .join('\n');
+    for (const locale of page.locales) {
+      entries.push(
+        [
+          '  <url>',
+          `    <loc>${escapeXml(getAbsoluteLocaleUrl(locale, page.path))}</loc>`,
+          `    <lastmod>${page.modified[locale]}</lastmod>`,
+          alternates,
+          '  </url>',
+        ].join('\n'),
+      );
+    }
+  }
+  const llmsModified = [
+    framingModified,
+    ...indexedPages.map(page => page.modified),
+    ...toolPages.flatMap(page => Object.values(page.modified)),
+  ]
+    .sort()
+    .at(-1);
   entries.push(
     [
       '  <url>',

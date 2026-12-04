@@ -1,0 +1,54 @@
+---
+/**
+ * The settings table of a tool page: each setting the tool's code declares,
+ * by its name in the interface, what it does (the page's own line), its
+ * values and its default. Names, values and defaults come from the code and
+ * the tool's catalogue, so a renamed option changes the table by itself.
+ */
+import { messages, type Locale } from '../../i18n';
+import type { SettingRow } from '../../lib/tools/page';
+import ToolInline from './ToolInline.astro';
+
+interface Props {
+  locale: Locale;
+  rows: readonly SettingRow[];
+}
+
+const { locale, rows } = Astro.props;
+const head = messages(locale).tools.settingsTable;
+---
+
+<div class="mt-5 overflow-x-auto rounded-2xl border border-border bg-card">
+  <table class="w-full border-collapse text-left text-sm">
+    <thead class="bg-surface-2 text-muted-foreground">
+      <tr>
+        <th scope="col" class="px-4 py-3 font-medium">
+          {head.setting}
+        </th>
+        <th scope="col" class="px-4 py-3 font-medium">
+          {head.does}
+        </th>
+        <th scope="col" class="px-4 py-3 font-medium">
+          {head.values}
+        </th>
+        <th scope="col" class="px-4 py-3 font-medium">
+          {head.default}
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      {rows.map(row => (
+        <tr class="border-t border-border align-top" id={`setting-${row.field}`}>
+          <th scope="row" class="px-4 py-3 font-semibold whitespace-nowrap">
+            {row.label}
+          </th>
+          <td class="px-4 py-3 leading-relaxed text-muted-foreground">
+            <ToolInline content={row.does} />
+          </td>
+          <td class="px-4 py-3 text-muted-foreground">{row.values.join(', ')}</td>
+          <td class="px-4 py-3 whitespace-nowrap">{row.default}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>

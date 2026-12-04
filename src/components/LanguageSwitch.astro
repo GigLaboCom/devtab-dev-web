@@ -15,9 +15,15 @@ interface Props {
   locale: Locale;
   /** The current page's locale-neutral path; none (the 404) links each locale's home page. */
   path?: string;
+  /**
+   * The languages the page is written in, when not all of them (a tool
+   * page): the others link their home page, never an address without a page.
+   */
+  available?: readonly Locale[] | undefined;
 }
 
-const { locale, path = '' } = Astro.props;
+const { locale, path = '', available = locales } = Astro.props;
+const target = (other: Locale) => getRelativeLocaleUrl(other, available.includes(other) ? path : '');
 
 /**
  * A flag for each language: the country its site speaks to, 20 × 14. A
@@ -54,7 +60,7 @@ const flag = (of: Locale) =>
       {locales.map(other => (
         <li>
           <a
-            href={getRelativeLocaleUrl(other, path)}
+            href={target(other)}
             hreflang={other}
             lang={other}
             aria-current={other === locale ? 'page' : undefined}

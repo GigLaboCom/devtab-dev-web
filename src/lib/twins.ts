@@ -111,10 +111,10 @@ export interface TwinInput {
 }
 
 /** Text from a catalogue, safe in a Markdown paragraph: no markup of its own. */
-const plain = (text: string) => text.replace(/([\\`*_[\]<>|])/g, '\\$1');
+export const plain = (text: string) => text.replace(/([\\`*_[\]<>|])/g, '\\$1');
 /** Inline code, for names a page sets in a monospace face. */
 const code = (text: string) => `\`${text.replace(/`/g, "'")}\``;
-const cell = (text: string) => plain(text).replace(/\n/g, ' ');
+export const cell = (text: string) => plain(text).replace(/\n/g, ' ');
 
 type Body = (input: TwinInput) => string[];
 

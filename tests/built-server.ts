@@ -18,10 +18,9 @@ import { createServer, type AddressInfo } from 'node:net';
 import { after } from 'node:test';
 import type { SiteCatalogue } from '../src/lib/api/client.ts';
 
-const entry = new URL('../dist/server/entry.mjs', import.meta.url).pathname;
-
-/** Starts the built server; its address (`http://127.0.0.1:<port>`). */
-export async function startBuiltServer(env: Record<string, string> = {}): Promise<string> {
+/** Starts the built server (of `dist/`, or of another build's folder); its address (`http://127.0.0.1:<port>`). */
+export async function startBuiltServer(env: Record<string, string> = {}, folder = 'dist'): Promise<string> {
+  const entry = new URL(`../${folder}/server/entry.mjs`, import.meta.url).pathname;
   const probe = createServer();
   await new Promise<void>(resolve => probe.listen(0, '127.0.0.1', resolve));
   const { port } = probe.address() as AddressInfo;

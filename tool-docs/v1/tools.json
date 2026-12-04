@@ -1,0 +1,846 @@
+{
+  "generator": "script/tool-docs-sync.ts",
+  "from": {
+    "version": "0.0.1",
+    "commit": "3da2914",
+    "dirty": false
+  },
+  "tools": {
+    "backslash-escape": {
+      "order": 18,
+      "title": {
+        "de": "String-Escape",
+        "en": "String Escape",
+        "es": "Escape de cadenas",
+        "fr": "Échappement de chaînes",
+        "pt_BR": "Escape de strings",
+        "ru": "Экранирование строк"
+      },
+      "summary": {
+        "de": "Maskiert Text für ein String-Literal und hebt die Maskierung wieder auf: JSON, JavaScript, Python, C.",
+        "en": "Escape text for a string literal and unescape it back: JSON, JavaScript, Python, C.",
+        "es": "Escapa texto para un literal de cadena y revierte el escape: JSON, JavaScript, Python, C.",
+        "fr": "Échappe un texte pour un littéral de chaîne et annule l’échappement : JSON, JavaScript, Python, C.",
+        "pt_BR": "Escapa texto para um literal de string e desfaz o escape: JSON, JavaScript, Python, C.",
+        "ru": "Экранирует текст для строкового литерала и возвращает его обратно: JSON, JavaScript, Python, C."
+      }
+    },
+    "base64": {
+      "order": 2,
+      "title": {
+        "de": "Base64",
+        "en": "Base64",
+        "es": "Base64",
+        "fr": "Base64",
+        "pt_BR": "Base64",
+        "ru": "Base64"
+      },
+      "summary": {
+        "de": "Text in Base64 kodieren und zurück dekodieren, Standard oder URL-sicher.",
+        "en": "Encode text to Base64 and decode it back, standard or URL-safe.",
+        "es": "Codifica texto en Base64 y decodifícalo de vuelta, estándar o seguro para URL.",
+        "fr": "Encodez du texte en Base64 et décodez-le, alphabet standard ou adapté aux URL.",
+        "pt_BR": "Codifique texto em Base64 e decodifique de volta, padrão ou seguro para URL.",
+        "ru": "Кодирование текста в Base64 и обратно — стандартный алфавит или URL-safe."
+      }
+    },
+    "base64-file": {
+      "order": 38,
+      "title": {
+        "de": "Base64-Datei",
+        "en": "Base64 File",
+        "es": "Archivo Base64",
+        "fr": "Fichier Base64",
+        "pt_BR": "Arquivo Base64",
+        "ru": "Файл Base64"
+      },
+      "summary": {
+        "de": "Macht aus jeder Datei Base64 oder einen Data-URI und aus Base64 wieder eine Datei.",
+        "en": "Turn any file into Base64 or a data URI, and Base64 back into a file.",
+        "es": "Convierte cualquier archivo en Base64 o en un data URI, y Base64 de nuevo en archivo.",
+        "fr": "Transforme n’importe quel fichier en Base64 ou en data URI, et le Base64 en fichier.",
+        "pt_BR": "Transforma qualquer arquivo em Base64 ou em um data URI, e Base64 de volta em arquivo.",
+        "ru": "Превращает любой файл в Base64 или data URI, а Base64 — обратно в файл."
+      }
+    },
+    "base64-image": {
+      "order": 27,
+      "title": {
+        "de": "Base64-Bild",
+        "en": "Base64 Image",
+        "es": "Imagen Base64",
+        "fr": "Image Base64",
+        "pt_BR": "Imagem Base64",
+        "ru": "Изображение Base64"
+      },
+      "summary": {
+        "de": "Macht aus einem Bild einen Data-URI oder Base64 und aus einem Data-URI wieder ein Bild.",
+        "en": "Turn an image into Base64 or a data URI, and a data URI back into an image.",
+        "es": "Convierte una imagen en un data URI o en Base64, y un data URI de nuevo en imagen.",
+        "fr": "Transforme une image en data URI ou en Base64, et un data URI en image.",
+        "pt_BR": "Transforma uma imagem em data URI ou Base64, e um data URI de volta em imagem.",
+        "ru": "Превращает изображение в data URI или Base64, а data URI — обратно в изображение."
+      }
+    },
+    "case": {
+      "order": 14,
+      "title": {
+        "de": "Schreibweisen-Umwandler",
+        "en": "Case Converter",
+        "es": "Conversor de mayúsculas y formatos",
+        "fr": "Convertisseur de casse",
+        "pt_BR": "Conversor de caixa",
+        "ru": "Преобразователь регистра"
+      },
+      "summary": {
+        "de": "Wandelt Text und Bezeichner in camelCase, snake_case, kebab-case und andere Schreibweisen um.",
+        "en": "Convert text and identifiers to camelCase, snake_case, kebab-case and other cases.",
+        "es": "Convierte texto e identificadores a camelCase, snake_case, kebab-case y otros formatos.",
+        "fr": "Convertit du texte et des identifiants en camelCase, snake_case, kebab-case et autres formes.",
+        "pt_BR": "Converte texto e identificadores para camelCase, snake_case, kebab-case e outras formas.",
+        "ru": "Преобразует текст и идентификаторы в camelCase, snake_case, kebab-case и другие виды записи."
+      }
+    },
+    "code-format": {
+      "order": 20,
+      "title": {
+        "de": "Code-Formatierer",
+        "en": "Code Formatter",
+        "es": "Formateador de código",
+        "fr": "Formateur de code",
+        "pt_BR": "Formatador de código",
+        "ru": "Форматирование кода"
+      },
+      "summary": {
+        "de": "Formatiert JavaScript, TypeScript, CSS, SCSS, LESS, HTML, XML, Markdown und YAML.",
+        "en": "Format JavaScript, TypeScript, CSS, SCSS, LESS, HTML, XML, Markdown and YAML.",
+        "es": "Da formato a JavaScript, TypeScript, CSS, SCSS, LESS, HTML, XML, Markdown y YAML.",
+        "fr": "Met en forme JavaScript, TypeScript, CSS, SCSS, LESS, HTML, XML, Markdown et YAML.",
+        "pt_BR": "Formata JavaScript, TypeScript, CSS, SCSS, LESS, HTML, XML, Markdown e YAML.",
+        "ru": "Форматирует JavaScript, TypeScript, CSS, SCSS, LESS, HTML, XML, Markdown и YAML."
+      }
+    },
+    "color": {
+      "order": 13,
+      "title": {
+        "de": "Farbe",
+        "en": "Color",
+        "es": "Color",
+        "fr": "Couleur",
+        "pt_BR": "Cor",
+        "ru": "Цвет"
+      },
+      "summary": {
+        "de": "Wandelt eine CSS-Farbe zwischen Hex, RGB, HSL, OKLCH und mehr um; prüft den Kontrast.",
+        "en": "Convert a CSS colour between hex, rgb, hsl, oklch and more; check contrast.",
+        "es": "Convierte un color CSS entre hex, rgb, hsl, oklch y más; comprueba el contraste.",
+        "fr": "Convertit une couleur CSS entre hex, rgb, hsl, oklch et plus encore ; vérifie le contraste.",
+        "pt_BR": "Converte uma cor CSS entre hex, rgb, hsl, oklch e mais; verifica o contraste.",
+        "ru": "Преобразует цвет CSS между hex, rgb, hsl, oklch и другими записями; проверяет контрастность."
+      }
+    },
+    "compress": {
+      "order": 37,
+      "title": {
+        "de": "Komprimieren / Dekomprimieren",
+        "en": "Compress / Decompress",
+        "es": "Comprimir / descomprimir",
+        "fr": "Compresser / décompresser",
+        "pt_BR": "Compactar / descompactar",
+        "ru": "Сжатие / распаковка"
+      },
+      "summary": {
+        "de": "Dekomprimiert gzip, zlib, deflate, zstd oder brotli aus Base64, Hex oder einer Datei und komprimiert Text und Dateien.",
+        "en": "Decompress gzip, zlib, deflate, zstd or brotli from Base64, hex or a file, and compress text or files.",
+        "es": "Descomprime gzip, zlib, deflate, zstd o brotli desde Base64, hex o un archivo, y comprime texto o archivos.",
+        "fr": "Décompresse du gzip, zlib, deflate, zstd ou brotli depuis du Base64, de l’hexadécimal ou un fichier, et compresse du texte ou des fichiers.",
+        "pt_BR": "Descompacta gzip, zlib, deflate, zstd ou brotli a partir de Base64, hex ou de um arquivo, e compacta texto ou arquivos.",
+        "ru": "Распаковывает gzip, zlib, deflate, zstd и brotli из Base64, hex или файла и сжимает текст и файлы."
+      }
+    },
+    "cron": {
+      "order": 12,
+      "title": {
+        "de": "Cron",
+        "en": "Cron",
+        "es": "Cron",
+        "fr": "Cron",
+        "pt_BR": "Cron",
+        "ru": "Cron"
+      },
+      "summary": {
+        "de": "Erklärt einen Cron-Ausdruck und listet seine nächsten Ausführungen auf.",
+        "en": "Explain a cron expression and list its next runs.",
+        "es": "Explica una expresión cron y muestra sus próximas ejecuciones.",
+        "fr": "Explique une expression cron et liste ses prochaines exécutions.",
+        "pt_BR": "Explica uma expressão cron e lista suas próximas execuções.",
+        "ru": "Объясняет выражение cron и показывает его ближайшие запуски."
+      }
+    },
+    "curl-to-code": {
+      "order": 32,
+      "title": {
+        "de": "cURL zu Code",
+        "en": "cURL to Code",
+        "es": "cURL a código",
+        "fr": "cURL en code",
+        "pt_BR": "cURL para código",
+        "ru": "cURL в код"
+      },
+      "summary": {
+        "de": "Wandelt einen curl-Befehl in Code um: fetch, axios, Python, Java, C#, PHP, Go, Rust und mehr.",
+        "en": "Turn a curl command into code: fetch, axios, Python, Java, C#, PHP, Go, Rust and more.",
+        "es": "Convierte un comando curl en código: fetch, axios, Python, Java, C#, PHP, Go, Rust y más.",
+        "fr": "Transforme une commande curl en code : fetch, axios, Python, Java, C#, PHP, Go, Rust et plus.",
+        "pt_BR": "Transforma um comando curl em código: fetch, axios, Python, Java, C#, PHP, Go, Rust e mais.",
+        "ru": "Превращает команду curl в код: fetch, axios, Python, Java, C#, PHP, Go, Rust и другие."
+      }
+    },
+    "data-units": {
+      "order": 41,
+      "title": {
+        "de": "Dateneinheiten",
+        "en": "Data Units",
+        "es": "Unidades de datos",
+        "fr": "Unités de données",
+        "pt_BR": "Unidades de dados",
+        "ru": "Единицы данных"
+      },
+      "summary": {
+        "de": "Bytes, KB und KiB, MB und MiB, Bits und Bytes, Mbps und MB/s und wie lange eine Übertragung dauert — exakt.",
+        "en": "Bytes, KB and KiB, MB and MiB, bits and bytes, Mbps and MB/s, and how long a transfer takes — exact.",
+        "es": "Bytes, KB y KiB, MB y MiB, bits y bytes, Mbps y MB/s, y cuánto tarda una transferencia — exacto.",
+        "fr": "Octets, Ko et Kio, Mo et Mio, bits et octets, Mbps et Mo/s, et la durée d’un transfert — exacts.",
+        "pt_BR": "Bytes, KB e KiB, MB e MiB, bits e bytes, Mbps e MB/s, e quanto tempo leva uma transferência — exato.",
+        "ru": "Байты, КБ и КиБ, МБ и МиБ, биты и байты, Mbps и МБ/с и время передачи — точно."
+      }
+    },
+    "date-calc": {
+      "order": 39,
+      "title": {
+        "de": "Datumsrechner",
+        "en": "Date Calculator",
+        "es": "Calculadora de fechas",
+        "fr": "Calculateur de dates",
+        "pt_BR": "Calculadora de datas",
+        "ru": "Калькулятор дат"
+      },
+      "summary": {
+        "de": "Differenz zwischen zwei Zeitpunkten, ein Zeitpunkt plus oder minus eine Dauer, ein Zeitpunkt in vielen Zeitzonen.",
+        "en": "Difference between two moments, a moment plus or minus a duration, one moment in many time zones.",
+        "es": "Diferencia entre dos momentos, un momento más o menos una duración, un momento en varias zonas horarias.",
+        "fr": "Différence entre deux instants, un instant plus ou moins une durée, un instant dans plusieurs fuseaux horaires.",
+        "pt_BR": "Diferença entre dois momentos, um momento mais ou menos uma duração, um momento em vários fusos horários.",
+        "ru": "Разница между двумя моментами, момент плюс или минус промежуток, один момент в разных часовых поясах."
+      }
+    },
+    "hash": {
+      "order": 8,
+      "title": {
+        "de": "Hash",
+        "en": "Hash",
+        "es": "Hash",
+        "fr": "Hash",
+        "pt_BR": "Hash",
+        "ru": "Hash"
+      },
+      "summary": {
+        "de": "MD5-, SHA-1- und SHA-2-Hashes und HMAC von Text oder einer Datei.",
+        "en": "MD5, SHA-1 and SHA-2 hashes and HMAC of text or a file.",
+        "es": "Hashes MD5, SHA-1 y SHA-2 y HMAC de un texto o un archivo.",
+        "fr": "Hashs MD5, SHA-1 et SHA-2 et HMAC d’un texte ou d’un fichier.",
+        "pt_BR": "Hashes MD5, SHA-1 e SHA-2 e HMAC de um texto ou de um arquivo.",
+        "ru": "Хеши MD5, SHA-1 и SHA-2 и HMAC текста или файла."
+      }
+    },
+    "hex-ascii": {
+      "order": 19,
+      "title": {
+        "de": "Hex und Text",
+        "en": "Hex and Text",
+        "es": "Hex y texto",
+        "fr": "Hex et texte",
+        "pt_BR": "Hex e texto",
+        "ru": "Hex и текст"
+      },
+      "summary": {
+        "de": "Wandelt Text in Hex-Bytes um und zurück: UTF-8, UTF-16 oder ISO-8859-1.",
+        "en": "Turn text into hex bytes and back: UTF-8, UTF-16 or ISO-8859-1.",
+        "es": "Convierte texto en bytes hex y viceversa: UTF-8, UTF-16 o ISO-8859-1.",
+        "fr": "Transforme du texte en octets hexadécimaux et inversement : UTF-8, UTF-16 ou ISO-8859-1.",
+        "pt_BR": "Transforma texto em bytes hex e vice-versa: UTF-8, UTF-16 ou ISO-8859-1.",
+        "ru": "Превращает текст в байты hex и обратно: UTF-8, UTF-16 или ISO-8859-1."
+      }
+    },
+    "html-entities": {
+      "order": 17,
+      "title": {
+        "de": "HTML-Entitäten",
+        "en": "HTML Entities",
+        "es": "Entidades HTML",
+        "fr": "Entités HTML",
+        "pt_BR": "Entidades HTML",
+        "ru": "HTML-сущности"
+      },
+      "summary": {
+        "de": "Maskiert Text für HTML und wandelt Zeichenreferenzen zurück in Text.",
+        "en": "Escape text for HTML and decode character references back to text.",
+        "es": "Escapa texto para HTML y decodifica las referencias de caracteres de vuelta a texto.",
+        "fr": "Échappe un texte pour HTML et décode les références de caractères en texte.",
+        "pt_BR": "Escapa texto para HTML e decodifica referências de caracteres de volta em texto.",
+        "ru": "Экранирует текст для HTML и превращает символьные ссылки обратно в текст."
+      }
+    },
+    "html-preview": {
+      "order": 24,
+      "title": {
+        "de": "HTML-Vorschau",
+        "en": "HTML Preview",
+        "es": "Vista previa de HTML",
+        "fr": "Aperçu HTML",
+        "pt_BR": "Prévia de HTML",
+        "ru": "Предпросмотр HTML"
+      },
+      "summary": {
+        "de": "Zeigt eingefügtes HTML mit seinen Stilen. Skripte laufen nie, und nichts wird geladen.",
+        "en": "Render pasted HTML with its styles. Scripts never run and nothing is loaded.",
+        "es": "Muestra el HTML pegado con sus estilos. Los scripts nunca se ejecutan y no se carga nada.",
+        "fr": "Affiche le HTML collé avec ses styles. Les scripts ne s’exécutent jamais et rien n’est chargé.",
+        "pt_BR": "Mostra o HTML colado com seus estilos. Scripts nunca são executados e nada é carregado.",
+        "ru": "Показывает вставленный HTML со стилями. Скрипты не выполняются, ничего не загружается."
+      }
+    },
+    "html-to-jsx": {
+      "order": 33,
+      "title": {
+        "de": "HTML zu JSX",
+        "en": "HTML to JSX",
+        "es": "HTML a JSX",
+        "fr": "HTML vers JSX",
+        "pt_BR": "HTML para JSX",
+        "ru": "HTML в JSX"
+      },
+      "summary": {
+        "de": "Wandelt HTML- oder SVG-Markup in JSX für React um.",
+        "en": "Convert HTML or SVG markup to JSX for React.",
+        "es": "Convierte marcado HTML o SVG en JSX para React.",
+        "fr": "Convertit du balisage HTML ou SVG en JSX pour React.",
+        "pt_BR": "Converte marcação HTML ou SVG em JSX para React.",
+        "ru": "Преобразует разметку HTML или SVG в JSX для React."
+      }
+    },
+    "image-convert": {
+      "order": 44,
+      "title": {
+        "de": "Bildkonverter",
+        "en": "Image Converter",
+        "es": "Conversor de imágenes",
+        "fr": "Convertisseur d’images",
+        "pt_BR": "Conversor de imagens",
+        "ru": "Конвертер изображений"
+      },
+      "summary": {
+        "de": "Konvertiert Bilder zwischen PNG, JPEG und WebP, ändert ihre Größe, rastert SVG und erzeugt .ico-Dateien und Icon-Sets.",
+        "en": "Convert images between PNG, JPEG and WebP, resize them, rasterise SVG, and make .ico files and icon sets.",
+        "es": "Convierte imágenes entre PNG, JPEG y WebP, cambia su tamaño, rasteriza SVG y crea archivos .ico y conjuntos de iconos.",
+        "fr": "Convertit des images entre PNG, JPEG et WebP, les redimensionne, matricialise le SVG et crée des fichiers .ico et des jeux d’icônes.",
+        "pt_BR": "Converte imagens entre PNG, JPEG e WebP, redimensiona, rasteriza SVG e cria arquivos .ico e conjuntos de ícones.",
+        "ru": "Преобразует изображения между PNG, JPEG и WebP, меняет их размер, растрирует SVG и делает файлы .ico и наборы значков."
+      }
+    },
+    "json": {
+      "order": 1,
+      "title": {
+        "de": "JSON",
+        "en": "JSON",
+        "es": "JSON",
+        "fr": "JSON",
+        "pt_BR": "JSON",
+        "ru": "JSON"
+      },
+      "summary": {
+        "de": "Formatiert, prüft und minimiert JSON.",
+        "en": "Format, validate and minify JSON.",
+        "es": "Formatea, valida y minifica JSON.",
+        "fr": "Formate, valide et minifie du JSON.",
+        "pt_BR": "Formata, valida e minifica JSON.",
+        "ru": "Форматирует, проверяет и минифицирует JSON."
+      }
+    },
+    "json-csv": {
+      "order": 22,
+      "title": {
+        "de": "JSON und CSV",
+        "en": "JSON and CSV",
+        "es": "JSON y CSV",
+        "fr": "JSON et CSV",
+        "pt_BR": "JSON e CSV",
+        "ru": "JSON и CSV"
+      },
+      "summary": {
+        "de": "Wandelt ein JSON-Array in CSV für eine Tabellenkalkulation um und CSV zurück in JSON.",
+        "en": "Turn a JSON array into CSV for a spreadsheet, and CSV back into JSON.",
+        "es": "Convierte un array JSON en CSV para una hoja de cálculo, y CSV de vuelta en JSON.",
+        "fr": "Transforme un tableau JSON en CSV pour un tableur, et le CSV en JSON.",
+        "pt_BR": "Transforma um array JSON em CSV para uma planilha, e CSV de volta em JSON.",
+        "ru": "Превращает массив JSON в CSV для таблицы и CSV обратно в JSON."
+      }
+    },
+    "json-query": {
+      "order": 35,
+      "title": {
+        "de": "JSON-Abfrage",
+        "en": "JSON Query",
+        "es": "Consulta JSON",
+        "fr": "Requête JSON",
+        "pt_BR": "Consulta JSON",
+        "ru": "JSON-запросы"
+      },
+      "summary": {
+        "de": "Fragt JSON mit JSONPath (RFC 9535) ab: die passenden Werte und ihre Pfade.",
+        "en": "Query JSON with JSONPath (RFC 9535): the matching values and their paths.",
+        "es": "Consulta JSON con JSONPath (RFC 9535): los valores que coinciden y sus rutas.",
+        "fr": "Interroge du JSON avec JSONPath (RFC 9535) : les valeurs qui correspondent et leurs chemins.",
+        "pt_BR": "Consulta JSON com JSONPath (RFC 9535): os valores que correspondem e seus caminhos.",
+        "ru": "Запросы к JSON на JSONPath (RFC 9535): подходящие значения и их пути."
+      }
+    },
+    "json-schema": {
+      "order": 42,
+      "title": {
+        "de": "JSON Schema",
+        "en": "JSON Schema",
+        "es": "JSON Schema",
+        "fr": "JSON Schema",
+        "pt_BR": "JSON Schema",
+        "ru": "JSON Schema"
+      },
+      "summary": {
+        "de": "Validiert JSON gegen ein JSON Schema und zeigt jeden Verstoß an Ort und Stelle oder erzeugt ein Schema aus Beispielen.",
+        "en": "Validate JSON against a JSON Schema and see every violation in place, or generate a schema from samples.",
+        "es": "Valida JSON con un JSON Schema y muestra cada infracción en su lugar, o genera un esquema a partir de ejemplos.",
+        "fr": "Valide du JSON avec un JSON Schema et montre chaque violation sur place, ou génère un schéma à partir d’exemples.",
+        "pt_BR": "Valida JSON com um JSON Schema e mostra cada violação no lugar, ou gera um esquema a partir de exemplos.",
+        "ru": "Проверяет JSON по JSON Schema и показывает каждое нарушение на месте или создаёт схему по образцам."
+      }
+    },
+    "json-to-code": {
+      "order": 31,
+      "title": {
+        "de": "JSON zu Code",
+        "en": "JSON to Code",
+        "es": "JSON a código",
+        "fr": "JSON en code",
+        "pt_BR": "JSON para código",
+        "ru": "JSON в код"
+      },
+      "summary": {
+        "de": "Erzeugt TypeScript-, Go-, Rust- oder Python-Typen aus einem JSON-Beispiel.",
+        "en": "Generate TypeScript, Go, Rust or Python types from a JSON sample.",
+        "es": "Genera tipos de TypeScript, Go, Rust o Python a partir de un ejemplo de JSON.",
+        "fr": "Génère des types TypeScript, Go, Rust ou Python à partir d’un exemple JSON.",
+        "pt_BR": "Gera tipos de TypeScript, Go, Rust ou Python a partir de um exemplo de JSON.",
+        "ru": "Создаёт типы TypeScript, Go, Rust или Python по образцу JSON."
+      }
+    },
+    "jwt": {
+      "order": 4,
+      "title": {
+        "de": "JWT",
+        "en": "JWT",
+        "es": "JWT",
+        "fr": "JWT",
+        "pt_BR": "JWT",
+        "ru": "JWT"
+      },
+      "summary": {
+        "de": "Dekodiert ein JSON Web Token und prüft seine Signatur mit Ihrem Schlüssel.",
+        "en": "Decode a JSON Web Token and check its signature with your key.",
+        "es": "Decodifica un JSON Web Token y comprueba su firma con tu clave.",
+        "fr": "Décode un JSON Web Token et vérifie sa signature avec votre clé.",
+        "pt_BR": "Decodifica um JSON Web Token e verifica a assinatura dele com a sua chave.",
+        "ru": "Декодирует JSON Web Token и проверяет его подпись вашим ключом."
+      }
+    },
+    "keys": {
+      "order": 43,
+      "title": {
+        "de": "Schlüsselpaare",
+        "en": "Key Pairs",
+        "es": "Pares de claves",
+        "fr": "Paires de clés",
+        "pt_BR": "Pares de chaves",
+        "ru": "Пары ключей"
+      },
+      "summary": {
+        "de": "Erzeugt RSA-, EC- und Ed25519-Schlüsselpaare, wandelt Schlüssel zwischen PEM, JWK und OpenSSH um und berechnet Fingerabdrücke.",
+        "en": "Generate RSA, EC and Ed25519 key pairs; convert keys between PEM, JWK and OpenSSH; fingerprints.",
+        "es": "Genera pares de claves RSA, EC y Ed25519, convierte claves entre PEM, JWK y OpenSSH y calcula huellas.",
+        "fr": "Génère des paires de clés RSA, EC et Ed25519, convertit les clés entre PEM, JWK et OpenSSH et calcule les empreintes.",
+        "pt_BR": "Gera pares de chaves RSA, EC e Ed25519, converte chaves entre PEM, JWK e OpenSSH e calcula impressões digitais.",
+        "ru": "Создаёт пары ключей RSA, EC и Ed25519; преобразует ключи между PEM, JWK и OpenSSH; считает отпечатки."
+      }
+    },
+    "lines": {
+      "order": 16,
+      "title": {
+        "de": "Zeilen",
+        "en": "Lines",
+        "es": "Líneas",
+        "fr": "Lignes",
+        "pt_BR": "Linhas",
+        "ru": "Строки"
+      },
+      "summary": {
+        "de": "Sortiert, dedupliziert, trimmt, filtert, nummeriert und verbindet Textzeilen.",
+        "en": "Sort, deduplicate, trim, filter, number and join lines of text.",
+        "es": "Ordena, deduplica, recorta, filtra, numera y une líneas de texto.",
+        "fr": "Trie, dédoublonne, rogne, filtre, numérote et joint des lignes de texte.",
+        "pt_BR": "Ordena, remove duplicatas, apara, filtra, numera e une linhas de texto.",
+        "ru": "Сортирует, убирает дубликаты, обрезает, фильтрует, нумерует и объединяет строки текста."
+      }
+    },
+    "lorem-ipsum": {
+      "order": 30,
+      "title": {
+        "de": "Lorem Ipsum",
+        "en": "Lorem Ipsum",
+        "es": "Lorem Ipsum",
+        "fr": "Lorem Ipsum",
+        "pt_BR": "Lorem Ipsum",
+        "ru": "Lorem Ipsum"
+      },
+      "summary": {
+        "de": "Erzeugt Platzhaltertext: Wörter, Sätze oder Absätze.",
+        "en": "Generate placeholder text: words, sentences or paragraphs.",
+        "es": "Genera texto de relleno: palabras, oraciones o párrafos.",
+        "fr": "Génère du texte de remplissage : des mots, des phrases ou des paragraphes.",
+        "pt_BR": "Gera texto de preenchimento: palavras, frases ou parágrafos.",
+        "ru": "Создаёт текст-заполнитель: слова, предложения или абзацы."
+      }
+    },
+    "markdown-preview": {
+      "order": 23,
+      "title": {
+        "de": "Markdown-Vorschau",
+        "en": "Markdown Preview",
+        "es": "Vista previa de Markdown",
+        "fr": "Aperçu Markdown",
+        "pt_BR": "Prévia de Markdown",
+        "ru": "Предпросмотр Markdown"
+      },
+      "summary": {
+        "de": "Zeigt, wie Markdown dargestellt wird. Es wird nichts geladen und nichts ausgeführt.",
+        "en": "See how Markdown renders. Nothing is loaded and nothing runs.",
+        "es": "Muestra cómo se ve el Markdown. No se carga nada y no se ejecuta nada.",
+        "fr": "Montre comment le Markdown s’affiche. Rien n’est chargé et rien ne s’exécute.",
+        "pt_BR": "Mostra como o Markdown é exibido. Nada é carregado e nada é executado.",
+        "ru": "Показывает, как отображается Markdown. Ничего не загружается и ничего не выполняется."
+      }
+    },
+    "number-base": {
+      "order": 15,
+      "title": {
+        "de": "Zahlensysteme",
+        "en": "Number Bases",
+        "es": "Bases numéricas",
+        "fr": "Bases numériques",
+        "pt_BR": "Bases numéricas",
+        "ru": "Системы счисления"
+      },
+      "summary": {
+        "de": "Wandelt eine ganze Zahl zwischen binär, oktal, dezimal, hexadezimal und jeder Basis bis 36 um.",
+        "en": "Convert a whole number between binary, octal, decimal, hex and any base up to 36.",
+        "es": "Convierte un número entero entre binario, octal, decimal, hexadecimal y cualquier base hasta 36.",
+        "fr": "Convertit un nombre entier entre binaire, octal, décimal, hexadécimal et n’importe quelle base jusqu’à 36.",
+        "pt_BR": "Converte um número inteiro entre binário, octal, decimal, hexadecimal e qualquer base até 36.",
+        "ru": "Переводит целое число между двоичной, восьмеричной, десятичной, шестнадцатеричной и любой системой счисления до 36."
+      }
+    },
+    "password": {
+      "order": 7,
+      "title": {
+        "de": "Passwortgenerator",
+        "en": "Password Generator",
+        "es": "Generador de contraseñas",
+        "fr": "Générateur de mots de passe",
+        "pt_BR": "Gerador de senhas",
+        "ru": "Генератор паролей"
+      },
+      "summary": {
+        "de": "Erzeugt starke Passwörter und Passphrasen. Nur verschlüsselt gespeichert, mit einem Master-Passwort.",
+        "en": "Generate strong passwords and passphrases. Kept only encrypted, with a master password.",
+        "es": "Genera contraseñas y frases de contraseña seguras. Se guardan solo cifradas, con una contraseña maestra.",
+        "fr": "Générez des mots de passe et des phrases de passe robustes. Conservés uniquement chiffrés, avec un mot de passe principal.",
+        "pt_BR": "Gere senhas e frases secretas fortes. Guardadas só criptografadas, com uma senha mestra.",
+        "ru": "Создаёт надёжные пароли и парольные фразы. Хранятся только в зашифрованном виде, с мастер-паролем."
+      }
+    },
+    "password-hash": {
+      "order": 36,
+      "title": {
+        "de": "Passwort-Hash",
+        "en": "Password Hash",
+        "es": "Hash de contraseña",
+        "fr": "Hash de mot de passe",
+        "pt_BR": "Hash de senha",
+        "ru": "Хеш пароля"
+      },
+      "summary": {
+        "de": "Erzeugt und prüft Passwort-Hashes mit bcrypt, Argon2, scrypt und PBKDF2.",
+        "en": "Create and verify bcrypt, Argon2, scrypt and PBKDF2 password hashes.",
+        "es": "Crea y verifica hashes de contraseñas bcrypt, Argon2, scrypt y PBKDF2.",
+        "fr": "Crée et vérifie des hashs de mots de passe bcrypt, Argon2, scrypt et PBKDF2.",
+        "pt_BR": "Cria e verifica hashes de senha bcrypt, Argon2, scrypt e PBKDF2.",
+        "ru": "Создаёт и проверяет хеши паролей bcrypt, Argon2, scrypt и PBKDF2."
+      }
+    },
+    "qr": {
+      "order": 25,
+      "title": {
+        "de": "QR-Code",
+        "en": "QR Code",
+        "es": "Código QR",
+        "fr": "Code QR",
+        "pt_BR": "QR Code",
+        "ru": "QR-код"
+      },
+      "summary": {
+        "de": "Erzeugt einen QR-Code aus Text oder Wi-Fi-Daten oder liest einen aus einem Bild.",
+        "en": "Make a QR code from text or Wi-Fi details, or read one from an image.",
+        "es": "Crea un código QR a partir de texto o de datos de Wi-Fi, o lee uno desde una imagen.",
+        "fr": "Crée un code QR à partir d’un texte ou de données Wi-Fi, ou en lit un depuis une image.",
+        "pt_BR": "Cria um QR Code a partir de texto ou de dados de Wi-Fi, ou lê um a partir de uma imagem.",
+        "ru": "Создаёт QR-код из текста или данных Wi-Fi или читает его с изображения."
+      }
+    },
+    "random-string": {
+      "order": 29,
+      "title": {
+        "de": "Zufalls-String",
+        "en": "Random String",
+        "es": "Cadena aleatoria",
+        "fr": "Chaîne aléatoire",
+        "pt_BR": "String aleatória",
+        "ru": "Случайная строка"
+      },
+      "summary": {
+        "de": "Zufällige Strings und Bytes für Tokens, Schlüssel und Testdaten.",
+        "en": "Random strings and bytes for tokens, keys and test data.",
+        "es": "Cadenas y bytes aleatorios para tokens, claves y datos de prueba.",
+        "fr": "Chaînes et octets aléatoires pour jetons, clés et données de test.",
+        "pt_BR": "Strings e bytes aleatórios para tokens, chaves e dados de teste.",
+        "ru": "Случайные строки и байты для токенов, ключей и тестовых данных."
+      }
+    },
+    "regexp": {
+      "order": 9,
+      "title": {
+        "de": "RegExp",
+        "en": "RegExp",
+        "es": "RegExp",
+        "fr": "RegExp",
+        "pt_BR": "RegExp",
+        "ru": "RegExp"
+      },
+      "summary": {
+        "de": "Testet einen regulären JavaScript-Ausdruck: Treffer, Gruppen und Ersetzung.",
+        "en": "Test a JavaScript regular expression: matches, groups and replacement.",
+        "es": "Prueba una expresión regular de JavaScript: coincidencias, grupos y reemplazo.",
+        "fr": "Teste une expression régulière JavaScript : correspondances, groupes et remplacement.",
+        "pt_BR": "Testa uma expressão regular JavaScript: correspondências, grupos e substituição.",
+        "ru": "Проверяет регулярное выражение JavaScript: совпадения, группы и замену."
+      }
+    },
+    "sql-format": {
+      "order": 21,
+      "title": {
+        "de": "SQL-Formatierer",
+        "en": "SQL Formatter",
+        "es": "Formateador de SQL",
+        "fr": "Formateur SQL",
+        "pt_BR": "Formatador de SQL",
+        "ru": "Форматирование SQL"
+      },
+      "summary": {
+        "de": "Ordnet SQL-Abfragen zum Lesen: Schlüsselwörter, Einrückung, eine Klausel pro Zeile.",
+        "en": "Lay out SQL queries for reading: keywords, indentation, one clause per line.",
+        "es": "Ordena las consultas SQL para leerlas: palabras clave, sangría, una cláusula por línea.",
+        "fr": "Met en forme les requêtes SQL pour la lecture : mots-clés, indentation, une clause par ligne.",
+        "pt_BR": "Organiza consultas SQL para leitura: palavras-chave, recuo, uma cláusula por linha.",
+        "ru": "Раскладывает SQL-запросы для чтения: ключевые слова, отступы, по одному предложению в строке."
+      }
+    },
+    "string-inspector": {
+      "order": 28,
+      "title": {
+        "de": "String-Inspektor",
+        "en": "String Inspector",
+        "es": "Inspector de cadenas",
+        "fr": "Inspecteur de chaînes",
+        "pt_BR": "Inspetor de strings",
+        "ru": "Инспектор строк"
+      },
+      "summary": {
+        "de": "Zählt Zeichen, Bytes und Wörter und macht unsichtbare und ähnlich aussehende Zeichen sichtbar.",
+        "en": "Count characters, bytes and words, and reveal invisible and look-alike characters.",
+        "es": "Cuenta caracteres, bytes y palabras, y revela los caracteres invisibles y los que se parecen a otros.",
+        "fr": "Compte les caractères, les octets et les mots, et révèle les caractères invisibles et ceux qui en imitent d’autres.",
+        "pt_BR": "Conta caracteres, bytes e palavras e revela caracteres invisíveis e parecidos com outros.",
+        "ru": "Считает символы, байты и слова и показывает невидимые и похожие на другие символы."
+      }
+    },
+    "subnet": {
+      "order": 40,
+      "title": {
+        "de": "Subnetzrechner",
+        "en": "Subnet Calculator",
+        "es": "Calculadora de subredes",
+        "fr": "Calculateur de sous-réseaux",
+        "pt_BR": "Calculadora de sub-redes",
+        "ru": "Калькулятор подсетей"
+      },
+      "summary": {
+        "de": "IPv4- und IPv6-CIDR-Blöcke: Masken, Bereiche, Host-Anzahlen; zuordnen, aufteilen und zusammenfassen.",
+        "en": "IPv4 and IPv6 CIDR blocks: masks, ranges, host counts; match, split and summarize.",
+        "es": "Bloques CIDR IPv4 e IPv6: máscaras, rangos, número de hosts; asociar, dividir y resumir.",
+        "fr": "Blocs CIDR IPv4 et IPv6 : masques, plages, nombre d’hôtes ; associer, diviser et résumer.",
+        "pt_BR": "Blocos CIDR IPv4 e IPv6: máscaras, intervalos, número de hosts; associar, dividir e resumir.",
+        "ru": "Блоки CIDR для IPv4 и IPv6: маски, диапазоны, число хостов; сопоставление, разделение и агрегация."
+      }
+    },
+    "svg-to-css": {
+      "order": 34,
+      "title": {
+        "de": "SVG zu CSS",
+        "en": "SVG to CSS",
+        "es": "SVG a CSS",
+        "fr": "SVG vers CSS",
+        "pt_BR": "SVG para CSS",
+        "ru": "SVG в CSS"
+      },
+      "summary": {
+        "de": "Wandelt ein SVG in einen Data-URI für die CSS-Eigenschaften background-image und mask-image um.",
+        "en": "Turn an SVG into a data URI for CSS background-image or mask-image.",
+        "es": "Convierte un SVG en un data URI para las propiedades CSS background-image y mask-image.",
+        "fr": "Transforme un SVG en data URI pour les propriétés CSS background-image et mask-image.",
+        "pt_BR": "Transforma um SVG em um data URI para as propriedades CSS background-image e mask-image.",
+        "ru": "Превращает SVG в data URI для CSS-свойств background-image и mask-image."
+      }
+    },
+    "text-diff": {
+      "order": 10,
+      "title": {
+        "de": "Textvergleich",
+        "en": "Text Diff",
+        "es": "Comparar textos",
+        "fr": "Comparer des textes",
+        "pt_BR": "Comparar textos",
+        "ru": "Сравнение текстов"
+      },
+      "summary": {
+        "de": "Vergleicht zwei Texte nebeneinander. Öffnet „Code vergleichen“.",
+        "en": "Compare two texts side by side. Opens Compare code.",
+        "es": "Compara dos textos lado a lado. Abre «Comparar código».",
+        "fr": "Compare deux textes côte à côte. Ouvre « Comparer du code ».",
+        "pt_BR": "Compara dois textos lado a lado. Abre “Comparar código”.",
+        "ru": "Сравнивает два текста рядом. Открывает «Сравнение кода»."
+      }
+    },
+    "unix-time": {
+      "order": 5,
+      "title": {
+        "de": "Unix Time",
+        "en": "Unix Time",
+        "es": "Unix Time",
+        "fr": "Unix Time",
+        "pt_BR": "Unix Time",
+        "ru": "Unix Time"
+      },
+      "summary": {
+        "de": "Wandelt einen Unix-Zeitstempel in ein Datum um und ein Datum in einen Zeitstempel, in jeder Zeitzone.",
+        "en": "Turn a Unix timestamp into a date and a date into a timestamp, in any time zone.",
+        "es": "Convierte una marca de tiempo Unix en una fecha y una fecha en una marca de tiempo, en cualquier zona horaria.",
+        "fr": "Convertit un horodatage Unix en date et une date en horodatage, dans n’importe quel fuseau horaire.",
+        "pt_BR": "Converte um timestamp Unix em data e uma data em timestamp, em qualquer fuso horário.",
+        "ru": "Превращает метку времени Unix в дату, а дату — в метку времени, в любом часовом поясе."
+      }
+    },
+    "url": {
+      "order": 3,
+      "title": {
+        "de": "URL",
+        "en": "URL",
+        "es": "URL",
+        "fr": "URL",
+        "pt_BR": "URL",
+        "ru": "URL"
+      },
+      "summary": {
+        "de": "Codiert und decodiert Text per Prozentkodierung, zerlegt eine URL in ihre Teile und listet ihre Abfrage auf.",
+        "en": "Percent-encode and decode text, split a URL into parts and list its query.",
+        "es": "Codifica y decodifica texto con porcentajes, divide una URL en partes y lista su consulta.",
+        "fr": "Encode et décode du texte en pourcentage, découpe une URL en parties et liste sa requête.",
+        "pt_BR": "Codifica e decodifica texto com porcentagem, divide uma URL em partes e lista sua consulta.",
+        "ru": "Кодирует и декодирует текст в процентной записи, разбирает URL на части и показывает его запрос."
+      }
+    },
+    "uuid": {
+      "order": 6,
+      "title": {
+        "de": "UUID / ULID",
+        "en": "UUID / ULID",
+        "es": "UUID / ULID",
+        "fr": "UUID / ULID",
+        "pt_BR": "UUID / ULID",
+        "ru": "UUID / ULID"
+      },
+      "summary": {
+        "de": "Erzeugt UUIDs (v4, v7, v5, v3) und ULIDs oder untersucht eine: Version, Variante, Zeit.",
+        "en": "Generate UUIDs (v4, v7, v5, v3) and ULIDs, or inspect one: version, variant, time.",
+        "es": "Genera UUID (v4, v7, v5, v3) y ULID, o inspecciona uno: versión, variante, hora.",
+        "fr": "Générez des UUID (v4, v7, v5, v3) et des ULID, ou inspectez-en un : version, variante, heure.",
+        "pt_BR": "Gera UUIDs (v4, v7, v5, v3) e ULIDs, ou inspeciona um: versão, variante, hora.",
+        "ru": "Создаёт UUID (v4, v7, v5, v3) и ULID или разбирает готовый: версию, вариант, время."
+      }
+    },
+    "x509": {
+      "order": 26,
+      "title": {
+        "de": "X.509-Zertifikat",
+        "en": "X.509 Certificate",
+        "es": "Certificado X.509",
+        "fr": "Certificat X.509",
+        "pt_BR": "Certificado X.509",
+        "ru": "Сертификат X.509"
+      },
+      "summary": {
+        "de": "Liest ein PEM- oder DER-Zertifikat: Namen, Daten, Schlüssel, Erweiterungen, Fingerabdrücke.",
+        "en": "Read a PEM or DER certificate: names, dates, key, extensions, fingerprints.",
+        "es": "Lee un certificado PEM o DER: nombres, fechas, clave, extensiones, huellas.",
+        "fr": "Lit un certificat PEM ou DER : noms, dates, clé, extensions, empreintes.",
+        "pt_BR": "Lê um certificado PEM ou DER: nomes, datas, chave, extensões, impressões digitais.",
+        "ru": "Читает сертификат PEM или DER: имена, даты, ключ, расширения, отпечатки."
+      }
+    },
+    "yaml-json": {
+      "order": 11,
+      "title": {
+        "de": "YAML und JSON",
+        "en": "YAML and JSON",
+        "es": "YAML y JSON",
+        "fr": "YAML et JSON",
+        "pt_BR": "YAML e JSON",
+        "ru": "YAML и JSON"
+      },
+      "summary": {
+        "de": "Wandelt YAML in JSON um und zurück, mit Zeile und Spalte jedes Fehlers.",
+        "en": "Convert YAML to JSON and back, with the line and column of every error.",
+        "es": "Convierte YAML a JSON y viceversa, con la línea y la columna de cada error.",
+        "fr": "Convertit le YAML en JSON et inversement, avec la ligne et la colonne de chaque erreur.",
+        "pt_BR": "Converte YAML em JSON e vice-versa, com a linha e a coluna de cada erro.",
+        "ru": "Преобразует YAML в JSON и обратно и показывает строку и столбец каждой ошибки."
+      }
+    }
+  }
+}

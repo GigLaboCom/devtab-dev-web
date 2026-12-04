@@ -32,7 +32,10 @@ links it (`<link rel="describedby">`).
    (`index: false` in `src/lib/serverPages.ts`) is explained there by kind,
    never linked. It is a `###` note above the lists: llmstxt.org (v2.1)
    keeps `##` sections for lists of links.
-4. When the framing changed, set `framingModified` to today.
+4. When the framing changed, set `framingModified` to today. The tool
+   pages (`src/lib/tools/pages.ts`) are listed under `## Tools` (and
+   `## Tools in <language>`), each only in the languages it is written in,
+   by its own title and description; `tests/tools.test.ts` checks them.
 5. `pnpm check`. `tests/llms.test.ts` starts the built server and proves:
    the headers; every item of a `##` section is a link; every indexed page
    in every locale is listed once with its catalogue's words, no other page

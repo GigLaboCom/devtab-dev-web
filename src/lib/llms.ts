@@ -21,7 +21,7 @@
 import type { IndexedPage } from './seo.ts';
 
 /** The day the curated framing below last changed; the sitemap dates /llms.txt from it and the pages. */
-export const framingModified = '2026-12-03';
+export const framingModified = '2026-12-04';
 
 /**
  * How long a cache may keep /llms.txt or a twin: an hour, and a day more
@@ -56,6 +56,18 @@ export interface LlmsInput {
   url: (locale: string, path: string) => string;
   /** A page's Markdown twin's absolute URL in a locale, when twins exist. */
   twin?: (locale: string, path: string) => string;
+  /**
+   * The tool pages (src/lib/tools/pages.ts), each in the languages it is
+   * written in only, with its title and description in each and its date.
+   */
+  tools?: readonly LlmsToolPage[];
+}
+
+export interface LlmsToolPage {
+  readonly path: string;
+  readonly locales: readonly string[];
+  readonly modified: Readonly<Partial<Record<string, string>>>;
+  readonly text: (locale: string) => { title: string; description: string };
 }
 
 /**
@@ -86,6 +98,11 @@ export function llmsTxt(input: LlmsInput): string {
     `- Plans and prices are on the plans page (${input.url(main, 'pro/')}), served from the live catalogue; this file does not repeat them, and the plans page's Markdown version gives them as the page shows them at the time of the request.`,
     "- The home page's text is a placeholder until the product's own texts are written: rely on the titles and descriptions listed here.",
     '- Every page lists its translations as `hreflang` alternates, and the sitemap repeats them.',
+    ...(input.tools && input.tools.length > 0
+      ? [
+          `- A tool page (${input.url(main, input.tools[0].path)}) describes one tool of the extension: what it does, its settings with their values and defaults, its limits and what stays on the computer; the settings, defaults and limits are read from the extension's code. A tool page exists only in the languages its text is written in, and lists only those as alternates; a page marked as a draft says so, and its text may change.`,
+        ]
+      : []),
     ...(input.twin
       ? [
           `- Every page listed here has a Markdown version: append \`index.md\` to its address (${input.twin(main, '')}), or replace its last slash with \`.md\`${example ? ` (${new URL(`${example.path.replace(/\/$/, '')}.md`, input.siteUrl).href} for ${input.url(main, example.path)})` : ''}. Each entry below names it. It is the same page as plain text, with every link absolute; it is served as \`text/markdown\` with a \`Link: rel="canonical"\` header back to the page, and an address that is no page's twin is not found.`,
@@ -107,10 +124,21 @@ export function llmsTxt(input: LlmsInput): string {
       return `- [${oneLine(title)}](${input.url(locale, page.path)}): ${oneLine(description)} (updated ${page.modified})${twin}`;
     });
 
+  const tools = (locale: string) =>
+    (input.tools ?? [])
+      .filter(page => page.locales.includes(locale))
+      .map(page => {
+        const { title, description } = page.text(locale);
+        const twin = input.twin ? ` Markdown: ${input.twin(locale, page.path)}` : '';
+        return `- [${oneLine(title)}](${input.url(locale, page.path)}): ${oneLine(description)} (updated ${page.modified[locale]})${twin}`;
+      });
+
   lines.push(`## Pages`, '', ...section(main), '');
+  if (tools(main).length > 0) lines.push(`## Tools`, '', ...tools(main), '');
   for (const locale of others) {
     const { own, english } = input.languageNames[locale];
     lines.push(`## Pages in ${english} (${own}, ${locale})`, '', ...section(locale), '');
+    if (tools(locale).length > 0) lines.push(`## Tools in ${english} (${own}, ${locale})`, '', ...tools(locale), '');
   }
   return lines.join('\n');
 }
