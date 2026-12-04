@@ -3,7 +3,7 @@
  "version": 1,
  "from": {
   "version": "0.0.1",
-  "commit": "dbd3d6d",
+  "commit": "10e1b07",
   "dirty": false
  },
  "tool": "hash",
@@ -856,7 +856,7 @@
        "sha256 hash"
       ]
      },
-     "title": "Hash generator for MD5, SHA-1, SHA-256 and HMAC",
+     "title": "Hash generator for MD5, SHA-256 and HMAC",
      "description": "MD5, SHA-1, SHA-256, SHA-384 and SHA-512 of text, hex, Base64 or a file, and their HMAC with your key. Compare with an expected hash. Nothing is sent.",
      "draft": true,
      "keywords": [
@@ -895,7 +895,7 @@
    },
    "pages": {
     "en": {
-     "front": "689d9a87814fbe13",
+     "front": "6499837e7017de72",
      "sections": {
       "_top": {
        "text": "ff6d15958ff77c3c",

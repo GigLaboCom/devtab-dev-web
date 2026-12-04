@@ -3,7 +3,7 @@
  "version": 1,
  "from": {
   "version": "0.0.1",
-  "commit": "dbd3d6d",
+  "commit": "10e1b07",
   "dirty": false
  },
  "tool": "code-format",
@@ -957,7 +957,7 @@
        "prettier formatter"
       ]
      },
-     "title": "Code formatter for JavaScript, CSS, HTML, XML and more",
+     "title": "Code formatter for JavaScript, CSS, HTML, XML",
      "description": "Format JavaScript, TypeScript, CSS, HTML, XML, Markdown and YAML in a browser tab with Prettier. Errors name the line; the code is never sent anywhere.",
      "draft": true,
      "keywords": [
@@ -1002,7 +1002,7 @@
    },
    "pages": {
     "en": {
-     "front": "1b1bec265a48e3b1",
+     "front": "0ab7432446f89c1c",
      "sections": {
       "_top": {
        "text": "7b06f35d79102977",

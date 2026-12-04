@@ -3,7 +3,7 @@
  "version": 1,
  "from": {
   "version": "0.0.1",
-  "commit": "dbd3d6d",
+  "commit": "10e1b07",
   "dirty": false
  },
  "tool": "backslash-escape",
@@ -823,7 +823,7 @@
        "unescape string"
       ]
      },
-     "title": "String escape and unescape for JSON, JavaScript, Python, C",
+     "title": "String escape and unescape: JSON, JS, Python, C",
      "description": "Escape text for a string literal or turn \\n, \\\" and \\u escapes back into text, in the rules of JSON, JavaScript, Python or C. Nothing leaves the tab.",
      "draft": true,
      "keywords": [
@@ -862,7 +862,7 @@
    },
    "pages": {
     "en": {
-     "front": "8d1200d603e65f06",
+     "front": "ec6d322b5f3faa32",
      "sections": {
       "_top": {
        "text": "399b851b6e2c95da",

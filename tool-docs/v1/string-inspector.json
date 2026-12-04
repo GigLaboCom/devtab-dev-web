@@ -3,7 +3,7 @@
  "version": 1,
  "from": {
   "version": "0.0.1",
-  "commit": "dbd3d6d",
+  "commit": "10e1b07",
   "dirty": false
  },
  "tool": "string-inspector",
@@ -987,7 +987,7 @@
        "invisible character detector"
       ]
      },
-     "title": "String inspector: characters, bytes, invisible characters",
+     "title": "String inspector: bytes, invisible characters",
      "description": "Count characters, code points and UTF-8 bytes of a string, and find invisible characters, direction controls and look-alikes. Nothing leaves your computer.",
      "draft": true,
      "keywords": [
@@ -1031,7 +1031,7 @@
    },
    "pages": {
     "en": {
-     "front": "7110564d5ca86e8e",
+     "front": "686ee10901219fc0",
      "sections": {
       "_top": {
        "text": "b76ad03eb3619d46",

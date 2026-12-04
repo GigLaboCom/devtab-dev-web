@@ -3,7 +3,7 @@
  "version": 1,
  "from": {
   "version": "0.0.1",
-  "commit": "dbd3d6d",
+  "commit": "10e1b07",
   "dirty": false
  },
  "tool": "image-convert",
@@ -1533,7 +1533,7 @@
        "favicon generator"
       ]
      },
-     "title": "Image converter for PNG, JPEG, WebP and favicons",
+     "title": "Image converter: PNG, JPEG, WebP and favicons",
      "description": "Convert images between PNG, JPEG and WebP, resize them, draw SVG at any size, and make favicon.ico and icon sets. The pictures never leave your computer.",
      "draft": true,
      "keywords": [
@@ -1572,7 +1572,7 @@
    },
    "pages": {
     "en": {
-     "front": "8ea4475327425228",
+     "front": "a8f55724d0bdeed8",
      "sections": {
       "_top": {
        "text": "6cf877cbd6bb2770",

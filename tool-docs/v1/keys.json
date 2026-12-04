@@ -3,7 +3,7 @@
  "version": 1,
  "from": {
   "version": "0.0.1",
-  "commit": "dbd3d6d",
+  "commit": "10e1b07",
   "dirty": false
  },
  "tool": "keys",
@@ -1847,7 +1847,7 @@
        "pem to jwk"
       ]
      },
-     "title": "SSH and JWK key pair generator and key inspector",
+     "title": "SSH and JWK key pair generator and inspector",
      "description": "Generate Ed25519, ECDSA and RSA key pairs, convert keys between PEM, JWK and OpenSSH, and compare fingerprints in a browser tab. Private keys are never kept.",
      "draft": true,
      "keywords": [
@@ -1883,7 +1883,7 @@
    },
    "pages": {
     "en": {
-     "front": "330d41597f2b366b",
+     "front": "2346b33abfceba8e",
      "sections": {
       "_top": {
        "text": "d1cbe6afc5914a83",

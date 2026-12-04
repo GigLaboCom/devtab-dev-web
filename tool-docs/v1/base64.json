@@ -3,7 +3,7 @@
  "version": 1,
  "from": {
   "version": "0.0.1",
-  "commit": "dbd3d6d",
+  "commit": "10e1b07",
   "dirty": false
  },
  "tool": "base64",
@@ -721,7 +721,7 @@
        "base64 decode"
       ]
      },
-     "title": "Base64 encoder and decoder, standard and URL-safe",
+     "title": "Base64 encoder and decoder, also URL-safe",
      "description": "Encode text to Base64 or decode it back, in the standard or the URL-safe alphabet, with or without padding. It all happens in the tab: nothing is sent.",
      "draft": true,
      "keywords": [
@@ -759,7 +759,7 @@
    },
    "pages": {
     "en": {
-     "front": "b2de2123d587bd96",
+     "front": "57a1c2396794b9d1",
      "sections": {
       "_top": {
        "text": "79e2d3e96d5c1176",

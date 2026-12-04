@@ -3,7 +3,7 @@
  "version": 1,
  "from": {
   "version": "0.0.1",
-  "commit": "dbd3d6d",
+  "commit": "10e1b07",
   "dirty": false
  },
  "tool": "curl-to-code",
@@ -739,7 +739,7 @@
        "curl converter"
       ]
      },
-     "title": "Convert curl to code for fetch, Python, Go and more",
+     "title": "Curl to code for fetch, Python, Go and more",
      "description": "Turn a curl command into code for fetch, axios, Python, Java, C#, PHP, Go, Rust and other clients. The command is read in the tab; nothing is sent or run.",
      "draft": true,
      "keywords": [
@@ -781,7 +781,7 @@
    },
    "pages": {
     "en": {
-     "front": "26bad40ea8976587",
+     "front": "470a5630ade704eb",
      "sections": {
       "_top": {
        "text": "493e3ffd0989ee9e",

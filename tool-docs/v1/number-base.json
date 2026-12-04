@@ -3,7 +3,7 @@
  "version": 1,
  "from": {
   "version": "0.0.1",
-  "commit": "dbd3d6d",
+  "commit": "10e1b07",
   "dirty": false
  },
  "tool": "number-base",
@@ -913,7 +913,7 @@
        "hex to decimal"
       ]
      },
-     "title": "Number base converter: binary, octal, decimal, hex",
+     "title": "Number base converter: binary, octal, hex",
      "description": "Convert a whole number between binary, octal, decimal, hex and any base up to 36, with two's complement and bytes. Exact for any length, offline.",
      "draft": true,
      "keywords": [
@@ -956,7 +956,7 @@
    },
    "pages": {
     "en": {
-     "front": "d554fc6f5a1f6645",
+     "front": "701e07406647f956",
      "sections": {
       "_top": {
        "text": "38fec32575ab3a1e",

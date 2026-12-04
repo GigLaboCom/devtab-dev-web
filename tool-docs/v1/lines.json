@@ -3,7 +3,7 @@
  "version": 1,
  "from": {
   "version": "0.0.1",
-  "commit": "dbd3d6d",
+  "commit": "10e1b07",
   "dirty": false
  },
  "tool": "lines",
@@ -289,7 +289,7 @@
    "definition.summary": "Sortiert, dedupliziert, trimmt, filtert, nummeriert und verbindet Textzeilen.",
    "history.kinds.process": "Verarbeitet",
    "history.records": "Die Zeilen, die Sie eingegeben oder eingefügt haben, die Schritte mit ihren Optionen und das Ergebnis.",
-   "history.never": "Text über 8 MB oder 200.000 Zeilen (das Tool lehnt ihn ab). Zeilen werden unverschlüsselt gespeichert – ein Master-Passwort verschlüsselt sie nicht.",
+   "history.never": "Text über 8.388.608 Zeichen oder 200.000 Zeilen (das Tool lehnt ihn ab). Zeilen werden unverschlüsselt gespeichert – ein Master-Passwort verschlüsselt sie nicht.",
    "steps.title": "Schritte",
    "steps.hint": "Von oben nach unten angewendet.",
    "steps.split": "Zeilen teilen",
@@ -385,7 +385,7 @@
    "messages.added": "{count} hinzugefügt",
    "messages.removed": "{count} entfernt",
    "messages.noChange": "keine Änderung",
-   "errors.tooLarge": "Der Text ist größer als 8 MB. Dieses Tool verarbeitet Texte bis 8 MB.",
+   "errors.tooLarge": "Der Text ist länger als 8.388.608 Zeichen. Dieses Tool verarbeitet Texte bis 8.388.608 Zeichen.",
    "errors.tooManyLines": {
     "one": "Der Text hat {count} Zeile. Dieses Tool verarbeitet bis zu {max} Zeilen.",
     "other": "Der Text hat {count} Zeilen. Dieses Tool verarbeitet bis zu {max} Zeilen."
@@ -418,7 +418,7 @@
    "definition.summary": "Sort, deduplicate, trim, filter, number and join lines of text.",
    "history.kinds.process": "Processed",
    "history.records": "The lines you typed or pasted, the steps with their options, and the result.",
-   "history.never": "Text over 8 MB or 200,000 lines (the tool refuses it). Lines are kept in clear — a master password does not encrypt them.",
+   "history.never": "Text over 8,388,608 characters or 200,000 lines (the tool refuses it). Lines are kept in clear — a master password does not encrypt them.",
    "steps.title": "Steps",
    "steps.hint": "Applied from top to bottom.",
    "steps.split": "Split lines",
@@ -514,7 +514,7 @@
    "messages.added": "{count} added",
    "messages.removed": "{count} removed",
    "messages.noChange": "no change",
-   "errors.tooLarge": "Text is larger than 8 MB. This tool works with up to 8 MB.",
+   "errors.tooLarge": "Text is longer than 8,388,608 characters. This tool works with up to 8,388,608 characters.",
    "errors.tooManyLines": {
     "one": "Text has {count} line. This tool works with up to {max} lines.",
     "other": "Text has {count} lines. This tool works with up to {max} lines."
@@ -547,7 +547,7 @@
    "definition.summary": "Ordena, deduplica, recorta, filtra, numera y une líneas de texto.",
    "history.kinds.process": "Procesado",
    "history.records": "Las líneas que escribiste o pegaste, los pasos con sus opciones y el resultado.",
-   "history.never": "Un texto de más de 8 MB o 200 000 líneas (la herramienta lo rechaza). Las líneas se guardan sin cifrar: una contraseña maestra no las cifra.",
+   "history.never": "Un texto de más de 8 388 608 caracteres o 200 000 líneas (la herramienta lo rechaza). Las líneas se guardan sin cifrar: una contraseña maestra no las cifra.",
    "steps.title": "Pasos",
    "steps.hint": "Se aplican de arriba abajo.",
    "steps.split": "Dividir líneas",
@@ -644,7 +644,7 @@
    "messages.added": "añadidas: {count}",
    "messages.removed": "eliminadas: {count}",
    "messages.noChange": "sin cambios",
-   "errors.tooLarge": "El texto es mayor que 8 MB. Esta herramienta admite hasta 8 MB.",
+   "errors.tooLarge": "El texto es más largo que 8 388 608 caracteres. Esta herramienta admite hasta 8 388 608 caracteres.",
    "errors.tooManyLines": {
     "one": "El texto tiene {count} línea. Esta herramienta admite hasta {max} líneas.",
     "many": "El texto tiene {count} de líneas. Esta herramienta admite hasta {max} líneas.",
@@ -679,7 +679,7 @@
    "definition.summary": "Trie, dédoublonne, rogne, filtre, numérote et joint des lignes de texte.",
    "history.kinds.process": "Traité",
    "history.records": "Les lignes que vous avez saisies ou collées, les étapes avec leurs options et le résultat.",
-   "history.never": "Un texte de plus de 8 Mo ou de 200 000 lignes (l’outil le refuse). Les lignes sont conservées en clair : un mot de passe principal ne les chiffre pas.",
+   "history.never": "Un texte de plus de 8 388 608 caractères ou de 200 000 lignes (l’outil le refuse). Les lignes sont conservées en clair : un mot de passe principal ne les chiffre pas.",
    "steps.title": "Étapes",
    "steps.hint": "Appliquées de haut en bas.",
    "steps.split": "Diviser les lignes",
@@ -776,7 +776,7 @@
    "messages.added": "ajoutées : {count}",
    "messages.removed": "supprimées : {count}",
    "messages.noChange": "aucun changement",
-   "errors.tooLarge": "Le texte dépasse 8 Mo. Cet outil accepte jusqu’à 8 Mo.",
+   "errors.tooLarge": "Le texte dépasse 8 388 608 caractères. Cet outil accepte jusqu’à 8 388 608 caractères.",
    "errors.tooManyLines": {
     "one": "Le texte compte {count} ligne. Cet outil accepte jusqu’à {max} lignes.",
     "many": "Le texte compte {count} de lignes. Cet outil accepte jusqu’à {max} lignes.",
@@ -811,7 +811,7 @@
    "definition.summary": "Ordena, remove duplicatas, apara, filtra, numera e une linhas de texto.",
    "history.kinds.process": "Processado",
    "history.records": "As linhas que você digitou ou colou, os passos com suas opções e o resultado.",
-   "history.never": "Um texto acima de 8 MB ou 200.000 linhas (a ferramenta o recusa). As linhas são guardadas sem criptografia: a senha mestra não as criptografa.",
+   "history.never": "Um texto acima de 8.388.608 caracteres ou 200.000 linhas (a ferramenta o recusa). As linhas são guardadas sem criptografia: a senha mestra não as criptografa.",
    "steps.title": "Passos",
    "steps.hint": "Aplicados de cima para baixo.",
    "steps.split": "Dividir linhas",
@@ -908,7 +908,7 @@
    "messages.added": "adicionadas: {count}",
    "messages.removed": "removidas: {count}",
    "messages.noChange": "sem alterações",
-   "errors.tooLarge": "O texto é maior que 8 MB. Esta ferramenta aceita até 8 MB.",
+   "errors.tooLarge": "O texto é mais longo que 8.388.608 caracteres. Esta ferramenta aceita até 8.388.608 caracteres.",
    "errors.tooManyLines": {
     "one": "O texto tem {count} linha. Esta ferramenta aceita até {max} linhas.",
     "many": "O texto tem {count} de linhas. Esta ferramenta aceita até {max} linhas.",
@@ -943,7 +943,7 @@
    "definition.summary": "Сортирует, убирает дубликаты, обрезает, фильтрует, нумерует и объединяет строки текста.",
    "history.kinds.process": "Обработано",
    "history.records": "Строки, которые вы ввели или вставили, шаги с их параметрами и результат.",
-   "history.never": "Текст больше 8 МБ или 200 000 строк (инструмент его не принимает). Строки хранятся открыто — мастер-пароль их не шифрует.",
+   "history.never": "Текст длиннее 8 388 608 знаков или 200 000 строк (инструмент его не принимает). Строки хранятся открыто — мастер-пароль их не шифрует.",
    "steps.title": "Шаги",
    "steps.hint": "Применяются сверху вниз.",
    "steps.split": "Разделить строки",
@@ -1041,7 +1041,7 @@
    "messages.added": "добавлено: {count}",
    "messages.removed": "удалено: {count}",
    "messages.noChange": "без изменений",
-   "errors.tooLarge": "Текст больше 8 МБ. Этот инструмент работает с текстом до 8 МБ.",
+   "errors.tooLarge": "Текст длиннее 8 388 608 знаков. Этот инструмент работает с текстом до 8 388 608 знаков.",
    "errors.tooManyLines": {
     "one": "В тексте {count} строка. Этот инструмент работает максимум с {max} строк.",
     "few": "В тексте {count} строки. Этот инструмент работает максимум с {max} строк.",
