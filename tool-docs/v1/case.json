@@ -1,0 +1,570 @@
+{
+ "generator": "devtab tool-docs v1 (scripts/tool-docs.mjs)",
+ "version": 1,
+ "from": {
+  "version": "0.0.1",
+  "commit": "dbd3d6d",
+  "dirty": false
+ },
+ "tool": "case",
+ "order": 14,
+ "output": {
+  "origin": "input"
+ },
+ "detect": false,
+ "shortcut": null,
+ "keywords": [
+  "case",
+  "camelcase",
+  "pascalcase",
+  "snake_case",
+  "kebab-case",
+  "constant",
+  "title case",
+  "sentence case",
+  "upper",
+  "lower",
+  "identifier",
+  "rename"
+ ],
+ "title": {
+  "de": "Schreibweisen-Umwandler",
+  "en": "Case Converter",
+  "es": "Conversor de mayúsculas y formatos",
+  "fr": "Convertisseur de casse",
+  "pt_BR": "Conversor de caixa",
+  "ru": "Преобразователь регистра"
+ },
+ "summary": {
+  "de": "Wandelt Text und Bezeichner in camelCase, snake_case, kebab-case und andere Schreibweisen um.",
+  "en": "Convert text and identifiers to camelCase, snake_case, kebab-case and other cases.",
+  "es": "Convierte texto e identificadores a camelCase, snake_case, kebab-case y otros formatos.",
+  "fr": "Convertit du texte et des identifiants en camelCase, snake_case, kebab-case et autres formes.",
+  "pt_BR": "Converte texto e identificadores para camelCase, snake_case, kebab-case e outras formas.",
+  "ru": "Преобразует текст и идентификаторы в camelCase, snake_case, kebab-case и другие виды записи."
+ },
+ "settings": [],
+ "limits": {
+  "LIVE_INPUT": 65536,
+  "MAX_INPUT": 524288,
+  "SETTLE_MS": 300
+ },
+ "history": {
+  "kinds": [
+   "convert"
+  ],
+  "secretKinds": []
+ },
+ "ui": {
+  "de": {
+   "definition.title": "Schreibweisen-Umwandler",
+   "definition.summary": "Wandelt Text und Bezeichner in camelCase, snake_case, kebab-case und andere Schreibweisen um.",
+   "history.kinds.convert": "Umgewandelt",
+   "history.records": "Der eingegebene oder eingefügte Text und die Schreibweise, die Sie kopiert haben.",
+   "history.never": "Die umgewandelten Ergebnisse (sie werden aus dem Text neu berechnet) und ein Text über 512 KB (das Tool lehnt ihn ab).",
+   "panes.text": "Text",
+   "placeholders.input": "Namen oder Text einfügen, einen pro Zeile",
+   "messages.hint": "Jede Zeile wird für sich umgewandelt. Wörter werden an Leerzeichen, Satzzeichen, _ - . / und bei Wechseln der Groß-/Kleinschreibung getrennt.",
+   "messages.tooLarge": "Der Text ist größer als 512 KB. Der Schreibweisen-Umwandler verarbeitet bis zu 512 KB.",
+   "messages.cases": "Schreibweisen",
+   "messages.copy": "{name} kopieren",
+   "messages.copied": "{name} kopiert",
+   "restore.locked": "Dieser Eintrag ist verschlüsselt: Entsperren Sie den Verlauf, um ihn zu öffnen.",
+   "restore.newer": "Dieser Eintrag wurde von einer neueren Version des Tools gespeichert.",
+   "restore.failed": "Dieser Eintrag konnte nicht geöffnet werden.",
+   "restore.opened": "Aus dem Verlauf geöffnet: {label}.",
+   "restore.anEntry": "ein Eintrag",
+   "entry.characters": {
+    "one": "{count} Zeichen",
+    "other": "{count} Zeichen"
+   },
+   "entry.lines": {
+    "one": "{count} Zeile",
+    "other": "{count} Zeilen"
+   },
+   "entry.copiedForm": "{form} kopiert"
+  },
+  "en": {
+   "definition.title": "Case Converter",
+   "definition.summary": "Convert text and identifiers to camelCase, snake_case, kebab-case and other cases.",
+   "history.kinds.convert": "Converted",
+   "history.records": "The text you typed or pasted, and which case you copied.",
+   "history.never": "The converted results (they are worked out again from the text) and a text over 512 KB (the tool refuses it).",
+   "panes.text": "Text",
+   "placeholders.input": "Paste names or text, one per line",
+   "messages.hint": "Each line is converted on its own. Words split at spaces, punctuation, _ - . / and at case changes.",
+   "messages.tooLarge": "Text is larger than 512 KB. Case Converter works with up to 512 KB.",
+   "messages.cases": "Cases",
+   "messages.copy": "Copy {name}",
+   "messages.copied": "Copied {name}",
+   "restore.locked": "This entry is encrypted: unlock the history to open it.",
+   "restore.newer": "This entry was kept by a newer version of the tool.",
+   "restore.failed": "This entry could not be opened.",
+   "restore.opened": "Opened from History: {label}.",
+   "restore.anEntry": "an entry",
+   "entry.characters": {
+    "one": "{count} character",
+    "other": "{count} characters"
+   },
+   "entry.lines": {
+    "one": "{count} line",
+    "other": "{count} lines"
+   },
+   "entry.copiedForm": "copied {form}"
+  },
+  "es": {
+   "definition.title": "Conversor de mayúsculas y formatos",
+   "definition.summary": "Convierte texto e identificadores a camelCase, snake_case, kebab-case y otros formatos.",
+   "history.kinds.convert": "Convertido",
+   "history.records": "El texto que escribiste o pegaste y el formato que copiaste.",
+   "history.never": "Los resultados convertidos (se calculan de nuevo a partir del texto) y un texto de más de 512 KB (la herramienta lo rechaza).",
+   "panes.text": "Texto",
+   "placeholders.input": "Pega nombres o texto, uno por línea",
+   "messages.hint": "Cada línea se convierte por separado. Las palabras se separan en espacios, signos de puntuación, _ - . / y en los cambios entre mayúsculas y minúsculas.",
+   "messages.tooLarge": "El texto supera los 512 KB. El conversor trabaja con hasta 512 KB.",
+   "messages.cases": "Formatos",
+   "messages.copy": "Copiar {name}",
+   "messages.copied": "Copiado {name}",
+   "restore.locked": "Esta entrada está cifrada: desbloquea el historial para abrirla.",
+   "restore.newer": "Esta entrada la guardó una versión más reciente de la herramienta.",
+   "restore.failed": "No se pudo abrir esta entrada.",
+   "restore.opened": "Abierto desde el historial: {label}.",
+   "restore.anEntry": "una entrada",
+   "entry.characters": {
+    "one": "{count} carácter",
+    "many": "{count} caracteres",
+    "other": "{count} caracteres"
+   },
+   "entry.lines": {
+    "one": "{count} línea",
+    "many": "{count} líneas",
+    "other": "{count} líneas"
+   },
+   "entry.copiedForm": "copiado {form}"
+  },
+  "fr": {
+   "definition.title": "Convertisseur de casse",
+   "definition.summary": "Convertit du texte et des identifiants en camelCase, snake_case, kebab-case et autres formes.",
+   "history.kinds.convert": "Converti",
+   "history.records": "Le texte que vous avez saisi ou collé, et la forme que vous avez copiée.",
+   "history.never": "Les résultats convertis (ils sont recalculés à partir du texte) et un texte de plus de 512 Ko (l’outil le refuse).",
+   "panes.text": "Texte",
+   "placeholders.input": "Collez des noms ou du texte, un par ligne",
+   "messages.hint": "Chaque ligne est convertie séparément. Les mots se séparent aux espaces, à la ponctuation, à _ - . / et aux changements de casse.",
+   "messages.tooLarge": "Le texte dépasse 512 Ko. Le convertisseur de casse traite jusqu’à 512 Ko.",
+   "messages.cases": "Formes",
+   "messages.copy": "Copier {name}",
+   "messages.copied": "{name} copié",
+   "restore.locked": "Cette entrée est chiffrée : déverrouillez l’historique pour l’ouvrir.",
+   "restore.newer": "Cette entrée a été conservée par une version plus récente de l’outil.",
+   "restore.failed": "Impossible d’ouvrir cette entrée.",
+   "restore.opened": "Ouvert depuis l’historique : {label}.",
+   "restore.anEntry": "une entrée",
+   "entry.characters": {
+    "one": "{count} caractère",
+    "many": "{count} caractères",
+    "other": "{count} caractères"
+   },
+   "entry.lines": {
+    "one": "{count} ligne",
+    "many": "{count} lignes",
+    "other": "{count} lignes"
+   },
+   "entry.copiedForm": "{form} copié"
+  },
+  "pt_BR": {
+   "definition.title": "Conversor de caixa",
+   "definition.summary": "Converte texto e identificadores para camelCase, snake_case, kebab-case e outras formas.",
+   "history.kinds.convert": "Convertido",
+   "history.records": "O texto que você digitou ou colou e a forma que você copiou.",
+   "history.never": "Os resultados convertidos (eles são calculados de novo a partir do texto) e um texto acima de 512 KB (a ferramenta o recusa).",
+   "panes.text": "Texto",
+   "placeholders.input": "Cole nomes ou texto, um por linha",
+   "messages.hint": "Cada linha é convertida separadamente. As palavras são separadas em espaços, pontuação, _ - . / e nas mudanças de maiúsculas e minúsculas.",
+   "messages.tooLarge": "O texto é maior que 512 KB. O conversor de caixa trabalha com até 512 KB.",
+   "messages.cases": "Formas",
+   "messages.copy": "Copiar {name}",
+   "messages.copied": "{name} copiado",
+   "restore.locked": "Esta entrada está criptografada: desbloqueie o histórico para abri-la.",
+   "restore.newer": "Esta entrada foi guardada por uma versão mais nova da ferramenta.",
+   "restore.failed": "Não foi possível abrir esta entrada.",
+   "restore.opened": "Aberto do histórico: {label}.",
+   "restore.anEntry": "uma entrada",
+   "entry.characters": {
+    "one": "{count} caractere",
+    "many": "{count} caracteres",
+    "other": "{count} caracteres"
+   },
+   "entry.lines": {
+    "one": "{count} linha",
+    "many": "{count} linhas",
+    "other": "{count} linhas"
+   },
+   "entry.copiedForm": "{form} copiado"
+  },
+  "ru": {
+   "definition.title": "Преобразователь регистра",
+   "definition.summary": "Преобразует текст и идентификаторы в camelCase, snake_case, kebab-case и другие виды записи.",
+   "history.kinds.convert": "Преобразовано",
+   "history.records": "Введённый или вставленный текст и то, какую запись вы скопировали.",
+   "history.never": "Результаты преобразования (они строятся заново из текста) и текст больше 512 КБ (инструмент его не принимает).",
+   "panes.text": "Текст",
+   "placeholders.input": "Вставьте названия или текст, по одному в строке",
+   "messages.hint": "Каждая строка преобразуется отдельно. Слова разделяются по пробелам, знакам препинания, _ - . / и по смене регистра.",
+   "messages.tooLarge": "Текст больше 512 КБ. Преобразователь регистра работает с текстом до 512 КБ.",
+   "messages.cases": "Виды записи",
+   "messages.copy": "Копировать {name}",
+   "messages.copied": "Скопировано: {name}",
+   "restore.locked": "Эта запись зашифрована: чтобы открыть её, разблокируйте историю.",
+   "restore.newer": "Эту запись сохранила более новая версия инструмента.",
+   "restore.failed": "Не удалось открыть эту запись.",
+   "restore.opened": "Открыто из истории: {label}.",
+   "restore.anEntry": "запись",
+   "entry.characters": {
+    "one": "{count} знак",
+    "few": "{count} знака",
+    "many": "{count} знаков",
+    "other": "{count} знака"
+   },
+   "entry.lines": {
+    "one": "{count} строка",
+    "few": "{count} строки",
+    "many": "{count} строк",
+    "other": "{count} строки"
+   },
+   "entry.copiedForm": "скопировано: {form}"
+  }
+ },
+ "kit": {
+  "de": {
+   "copy.copy": "Kopieren",
+   "copy.copied": "Kopiert",
+   "copy.notCopied": "Nicht kopiert",
+   "copy.copyName": "{name} kopieren",
+   "toolPage.resetSettings": "Einstellungen zurücksetzen",
+   "toolPage.settingsReset": "Einstellungen auf die Standardwerte zurückgesetzt.",
+   "shown.characters": {
+    "one": "Angezeigt werden die ersten {shown} von {count} Zeichen.",
+    "other": "Angezeigt werden die ersten {shown} von {count} Zeichen."
+   },
+   "shown.lines": {
+    "one": "Angezeigt werden die ersten {shown} von {count} Zeile.",
+    "other": "Angezeigt werden die ersten {shown} von {count} Zeilen."
+   },
+   "shown.copyTakesAll": "„Kopieren“ kopiert alles.",
+   "shown.copyAndSaveTakeAll": "„Kopieren“ und „Speichern“ nehmen alles."
+  },
+  "en": {
+   "copy.copy": "Copy",
+   "copy.copied": "Copied",
+   "copy.notCopied": "Not copied",
+   "copy.copyName": "Copy {name}",
+   "toolPage.resetSettings": "Reset settings",
+   "toolPage.settingsReset": "Settings reset to defaults.",
+   "shown.characters": {
+    "one": "Showing the first {shown} of {count} character.",
+    "other": "Showing the first {shown} of {count} characters."
+   },
+   "shown.lines": {
+    "one": "Showing the first {shown} of {count} line.",
+    "other": "Showing the first {shown} of {count} lines."
+   },
+   "shown.copyTakesAll": "Copy copies all.",
+   "shown.copyAndSaveTakeAll": "Copy and Save take all."
+  },
+  "es": {
+   "copy.copy": "Copiar",
+   "copy.copied": "Copiado",
+   "copy.notCopied": "No copiado",
+   "copy.copyName": "Copiar {name}",
+   "toolPage.resetSettings": "Restablecer la configuración",
+   "toolPage.settingsReset": "Configuración restablecida a los valores predeterminados.",
+   "shown.characters": {
+    "one": "Se muestran los primeros {shown} de {count} carácter.",
+    "many": "Se muestran los primeros {shown} de {count} de caracteres.",
+    "other": "Se muestran los primeros {shown} de {count} caracteres."
+   },
+   "shown.lines": {
+    "one": "Se muestran las primeras {shown} de {count} línea.",
+    "many": "Se muestran las primeras {shown} de {count} de líneas.",
+    "other": "Se muestran las primeras {shown} de {count} líneas."
+   },
+   "shown.copyTakesAll": "Copiar copia todo.",
+   "shown.copyAndSaveTakeAll": "Copiar y Guardar toman todo."
+  },
+  "fr": {
+   "copy.copy": "Copier",
+   "copy.copied": "Copié",
+   "copy.notCopied": "Non copié",
+   "copy.copyName": "Copier {name}",
+   "toolPage.resetSettings": "Réinitialiser les paramètres",
+   "toolPage.settingsReset": "Paramètres réinitialisés aux valeurs par défaut.",
+   "shown.characters": {
+    "one": "Affichage des {shown} premiers sur {count} caractère.",
+    "many": "Affichage des {shown} premiers sur {count} de caractères.",
+    "other": "Affichage des {shown} premiers sur {count} caractères."
+   },
+   "shown.lines": {
+    "one": "Affichage des {shown} premières sur {count} ligne.",
+    "many": "Affichage des {shown} premières sur {count} de lignes.",
+    "other": "Affichage des {shown} premières sur {count} lignes."
+   },
+   "shown.copyTakesAll": "Copier copie tout.",
+   "shown.copyAndSaveTakeAll": "Copier et Enregistrer prennent tout."
+  },
+  "pt_BR": {
+   "copy.copy": "Copiar",
+   "copy.copied": "Copiado",
+   "copy.notCopied": "Não copiado",
+   "copy.copyName": "Copiar {name}",
+   "toolPage.resetSettings": "Redefinir configurações",
+   "toolPage.settingsReset": "Configurações redefinidas para o padrão.",
+   "shown.characters": {
+    "one": "Mostrando os primeiros {shown} de {count} caractere.",
+    "many": "Mostrando os primeiros {shown} de {count} de caracteres.",
+    "other": "Mostrando os primeiros {shown} de {count} caracteres."
+   },
+   "shown.lines": {
+    "one": "Mostrando as primeiras {shown} de {count} linha.",
+    "many": "Mostrando as primeiras {shown} de {count} de linhas.",
+    "other": "Mostrando as primeiras {shown} de {count} linhas."
+   },
+   "shown.copyTakesAll": "Copiar copia tudo.",
+   "shown.copyAndSaveTakeAll": "Copiar e Salvar levam tudo."
+  },
+  "ru": {
+   "copy.copy": "Копировать",
+   "copy.copied": "Скопировано",
+   "copy.notCopied": "Не скопировано",
+   "copy.copyName": "Копировать: {name}",
+   "toolPage.resetSettings": "Сбросить настройки",
+   "toolPage.settingsReset": "Настройки сброшены к значениям по умолчанию.",
+   "shown.characters": {
+    "one": "Показаны первые {shown} из {count} символа.",
+    "few": "Показаны первые {shown} из {count} символов.",
+    "many": "Показаны первые {shown} из {count} символов.",
+    "other": "Показаны первые {shown} из {count} символа."
+   },
+   "shown.lines": {
+    "one": "Показаны первые {shown} из {count} строки.",
+    "few": "Показаны первые {shown} из {count} строк.",
+    "many": "Показаны первые {shown} из {count} строк.",
+    "other": "Показаны первые {shown} из {count} строки."
+   },
+   "shown.copyTakesAll": "«Копировать» копирует всё.",
+   "shown.copyAndSaveTakeAll": "«Копировать» и «Сохранить» берут всё."
+  }
+ },
+ "docs": {
+  "tour": {
+   "version": 1,
+   "tool": "case",
+   "env": {
+    "clock": "2026-01-15T10:00:00Z"
+   },
+   "tours": [
+    {
+     "id": "main",
+     "film": true,
+     "steps": [
+      {
+       "id": "open",
+       "do": "hold",
+       "silent": true,
+       "hold": 1000
+      },
+      {
+       "id": "paste",
+       "do": "paste",
+       "at": "ui:panes.text",
+       "text": "XMLHttpRequest",
+       "expect": [
+        {
+         "at": {
+          "at": "ui:messages.copy",
+          "with": {
+           "name": "kebab-case"
+          }
+         },
+         "state": "enabled"
+        }
+       ],
+       "shot": "converted",
+       "hold": 5600
+      },
+      {
+       "id": "title",
+       "do": "show",
+       "at": {
+        "at": "ui:messages.copy",
+        "with": {
+         "name": "Title Case"
+        }
+       },
+       "zoom": 1.4,
+       "hold": 5800
+      },
+      {
+       "id": "copy",
+       "do": "click",
+       "at": {
+        "at": "ui:messages.copy",
+        "with": {
+         "name": "kebab-case"
+        }
+       },
+       "expect": [
+        {
+         "copied": "xml-http-request"
+        },
+        {
+         "at": {
+          "at": "ui:messages.copied",
+          "with": {
+           "name": "kebab-case"
+          }
+         },
+         "state": "visible"
+        }
+       ],
+       "shot": "copied",
+       "hold": 3600
+      }
+     ]
+    },
+    {
+     "id": "lines",
+     "steps": [
+      {
+       "id": "paste",
+       "do": "paste",
+       "at": "ui:panes.text",
+       "text": "firstName\nlast_name\ndate-of-birth",
+       "expect": [
+        {
+         "at": {
+          "at": "ui:messages.copy",
+          "with": {
+           "name": "snake_case"
+          }
+         },
+         "state": "enabled"
+        }
+       ],
+       "shot": "lines",
+       "hold": 6200
+      },
+      {
+       "id": "copy",
+       "do": "click",
+       "at": {
+        "at": "ui:messages.copy",
+        "with": {
+         "name": "snake_case"
+        }
+       },
+       "expect": [
+        {
+         "copied": "first_name\nlast_name\ndate_of_birth"
+        }
+       ],
+       "hold": 3600
+      }
+     ]
+    }
+   ]
+  },
+  "pages": {
+   "en": {
+    "front": {
+     "slug": "case",
+     "params": {
+      "demo": {
+       "tour": "main",
+       "poster": "converted"
+      },
+      "settings": {},
+      "limits": [
+       "MAX_INPUT",
+       "LIVE_INPUT"
+      ],
+      "related": [
+       "lines",
+       "string-inspector",
+       "json-to-code",
+       "backslash-escape"
+      ],
+      "keyphrases": [
+       "case converter",
+       "camelcase to snake_case"
+      ]
+     },
+     "title": "Case converter for camelCase, snake_case and kebab-case",
+     "description": "Convert names and text to camelCase, PascalCase, snake_case, kebab-case, Title Case and eight other cases at once, line by line, in a browser tab.",
+     "draft": true,
+     "keywords": [
+      "case converter",
+      "camelcase converter",
+      "snake case converter",
+      "kebab case",
+      "pascal case",
+      "title case",
+      "convert case"
+     ]
+    },
+    "body": "\n# Case converter\n\n{{facts.summary}}\n\n{{media.demo}}\n\n{{facts.title}} shows a name or a text in thirteen cases at once, from camelCase to UPPER CASE, each with its own\n{{kit:copy.copy}} button. There is nothing to choose: paste, and copy the form you need.\n\nIt works in the browser tab, offline: the text is never sent anywhere.\n\n## How it works {#how}\n\nType or paste into {{ui:panes.text}}. Each line is converted on its own, so a list of names stays a list. A name is cut\ninto words at spaces, at punctuation, at `_ - . /` and where the case changes; letters in capitals stay one word, so\n`XMLHttpRequest` is `XML`, `Http` and `Request`, and a digit stays with the word before it.\n\nThe forms built from words drop the punctuation between them. lower case and UPPER CASE only change the letters and keep\neverything else as it is. A line with no words gives an empty form, and its {{kit:copy.copy}} is off.\n\nText of up to {{facts.limits.LIVE_INPUT}} characters is converted as you type; a larger one a moment after you stop. The\ntool takes up to {{facts.limits.MAX_INPUT}} characters.\n\n## Step by step {#steps}\n\n### Convert a name {#tour.main}\n\n1. Paste a name: every case is shown at once, one under another. {#step.main.paste}\n2. Title Case keeps a word in capitals as it is: `XML Http Request`. {#step.main.title}\n3. Each case has its own {{kit:copy.copy}} button. {#step.main.copy}\n\n### Convert a list {#tour.lines}\n\n{{media.shot.lines}}\n\n1. Paste several names, one per line: each line is converted on its own. {#step.lines.paste}\n2. {{kit:copy.copy}} takes every line of the form. {#step.lines.copy}\n\n## Limits {#limits}\n\n{{facts.limits}}\n\n## What stays on your computer {#privacy}\n\n{{facts.history}}\n\n## Related tools {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   }
+  },
+  "lock": {
+   "version": 1,
+   "tool": "case",
+   "facts": "e1f325377946cfb3",
+   "tours": {
+    "main": {
+     "source": "b96db2460deb0e6c",
+     "checkpoints": {
+      "converted": "fd3850a57b75ff95",
+      "copied": "5a457f1186c4ef99"
+     }
+    },
+    "lines": {
+     "source": "7aad18a1870c9bcf",
+     "checkpoints": {
+      "lines": "cb35bb34433ee778"
+     }
+    }
+   },
+   "pages": {
+    "en": {
+     "front": "f90b5cc092bc6b28",
+     "sections": {
+      "_top": {
+       "text": "7353da8821dd2b55",
+       "refs": "1d4d1c322b2719f8"
+      },
+      "how": {
+       "text": "4cda58417ef95dd9",
+       "refs": "b04c93a7918bd552"
+      },
+      "steps": {
+       "text": "b78c985eee5d3d53",
+       "refs": "65307f5ead02534c"
+      },
+      "limits": {
+       "text": "2378afb4fd3d0607",
+       "refs": "93b6571506e69d04"
+      },
+      "privacy": {
+       "text": "30f2b5a4b1ffe292",
+       "refs": "4650a78357f15afb"
+      },
+      "related": {
+       "text": "a80875a5ef6ed01d",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    }
+   }
+  }
+ }
+}

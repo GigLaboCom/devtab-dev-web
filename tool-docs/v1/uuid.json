@@ -1,0 +1,1254 @@
+{
+ "generator": "devtab tool-docs v1 (scripts/tool-docs.mjs)",
+ "version": 1,
+ "from": {
+  "version": "0.0.1",
+  "commit": "dbd3d6d",
+  "dirty": false
+ },
+ "tool": "uuid",
+ "order": 6,
+ "output": {
+  "origin": "generated",
+  "copies": "lines"
+ },
+ "detect": true,
+ "shortcut": null,
+ "keywords": [
+  "uuid",
+  "guid",
+  "ulid",
+  "v4",
+  "v7",
+  "v5",
+  "v3",
+  "generate",
+  "decode",
+  "timestamp",
+  "rfc 9562"
+ ],
+ "title": {
+  "de": "UUID / ULID",
+  "en": "UUID / ULID",
+  "es": "UUID / ULID",
+  "fr": "UUID / ULID",
+  "pt_BR": "UUID / ULID",
+  "ru": "UUID / ULID"
+ },
+ "summary": {
+  "de": "Erzeugt UUIDs (v4, v7, v5, v3) und ULIDs oder untersucht eine: Version, Variante, Zeit.",
+  "en": "Generate UUIDs (v4, v7, v5, v3) and ULIDs, or inspect one: version, variant, time.",
+  "es": "Genera UUID (v4, v7, v5, v3) y ULID, o inspecciona uno: versión, variante, hora.",
+  "fr": "Générez des UUID (v4, v7, v5, v3) et des ULID, ou inspectez-en un : version, variante, heure.",
+  "pt_BR": "Gera UUIDs (v4, v7, v5, v3) e ULIDs, ou inspeciona um: versão, variante, hora.",
+  "ru": "Создаёт UUID (v4, v7, v5, v3) и ULID или разбирает готовый: версию, вариант, время."
+ },
+ "settings": [
+  {
+   "default": "v4",
+   "field": "type",
+   "kind": "oneOf",
+   "values": [
+    "v4",
+    "v7",
+    "ulid",
+    "v5",
+    "v3",
+    "nil",
+    "max"
+   ]
+  },
+  {
+   "default": 1,
+   "field": "count",
+   "kind": "integer",
+   "range": {
+    "max": 1000,
+    "min": 1
+   }
+  },
+  {
+   "default": "standard",
+   "field": "format",
+   "kind": "oneOf",
+   "values": [
+    "standard",
+    "no-hyphens",
+    "braces",
+    "urn"
+   ]
+  },
+  {
+   "default": false,
+   "field": "uppercase",
+   "kind": "boolean"
+  },
+  {
+   "default": "dns",
+   "field": "namespace",
+   "kind": "oneOf",
+   "values": [
+    "dns",
+    "url",
+    "oid",
+    "x500",
+    "custom"
+   ]
+  },
+  {
+   "default": "",
+   "field": "customNamespace",
+   "kind": "text",
+   "max": 64
+  }
+ ],
+ "limits": {
+  "MAX_COUNT": 1000,
+  "MAX_NAME": 65536
+ },
+ "history": {
+  "kinds": [
+   "generate",
+   "inspect"
+  ],
+  "secretKinds": []
+ },
+ "ui": {
+  "de": {
+   "definition.title": "UUID / ULID",
+   "definition.summary": "Erzeugt UUIDs (v4, v7, v5, v3) und ULIDs oder untersucht eine: Version, Variante, Zeit.",
+   "history.kinds.generate": "Erzeugt",
+   "history.kinds.inspect": "Untersucht",
+   "history.records": "Die Kennungen, die Sie erzeugt oder untersucht haben, mit Typ und Format, bei UUID v3 und v5 auch Namespace und Name.",
+   "history.never": "Sonst nichts. Kennungen werden im Klartext gespeichert – ein Master-Passwort verschlüsselt sie nicht.",
+   "generate.title": "Erzeugen",
+   "generate.type": "Typ",
+   "generate.count": "Anzahl",
+   "generate.format": "Format",
+   "generate.uppercase": "Großbuchstaben",
+   "generate.namespace": "Namespace",
+   "generate.customNamespace": "Eigener Namespace",
+   "generate.name": "Name",
+   "generate.result": "Ergebnis",
+   "generate.generate": "Generieren",
+   "generate.copy": "Kopieren",
+   "generate.copyAll": "Alles kopieren",
+   "generate.identifiers": "Erzeugte Kennungen",
+   "generate.v3Hint": "UUID v5 ist v3 vorzuziehen (RFC 9562, §5.3).",
+   "types.v4": "UUID v4 (zufällig)",
+   "types.v7": "UUID v7 (nach Zeit sortiert)",
+   "types.ulid": "ULID",
+   "types.v5": "UUID v5 (Name, SHA-1)",
+   "types.v3": "UUID v3 (Name, MD5)",
+   "types.nil": "Nil-UUID",
+   "types.max": "Max-UUID",
+   "formats.standard": "Standard",
+   "formats.noHyphens": "Ohne Bindestriche",
+   "formats.braces": "Geschweifte Klammern",
+   "formats.urn": "URN",
+   "namespaces.custom": "Eigener…",
+   "errors.count": "Die Anzahl muss eine ganze Zahl von 1 bis 1000 sein.",
+   "errors.namespace": "Der Namespace muss eine UUID sein.",
+   "errors.ulidOverflow": "Der Zufallsteil der ULID ist innerhalb einer Millisekunde übergelaufen. Versuchen Sie es erneut.",
+   "errors.clockRange": "Die Uhr liegt außerhalb dessen, was UUID v7 und ULID speichern können.",
+   "announce.one": "Neue Kennung erzeugt",
+   "announce.oneCopied": "Neue Kennung erzeugt und kopiert",
+   "announce.oneNotCopied": "Neue Kennung erzeugt, nicht automatisch kopiert",
+   "announce.many": {
+    "one": "{count} neue Kennung erzeugt",
+    "other": "{count} neue Kennungen erzeugt"
+   },
+   "announce.manyCopied": {
+    "one": "{count} neue Kennung erzeugt und kopiert",
+    "other": "{count} neue Kennungen erzeugt und kopiert"
+   },
+   "announce.manyNotCopied": {
+    "one": "{count} neue Kennung erzeugt, nicht automatisch kopiert",
+    "other": "{count} neue Kennungen erzeugt, nicht automatisch kopiert"
+   },
+   "restore.locked": "Dieser Eintrag ist verschlüsselt: Entsperren Sie den Verlauf, um ihn zu öffnen.",
+   "restore.newerSchema": "Dieser Eintrag stammt aus einer neueren Version des Tools.",
+   "restore.failed": "Dieser Eintrag konnte nicht geöffnet werden.",
+   "restore.opened": "Aus dem Verlauf geöffnet: {label}.",
+   "restore.anEntry": "ein Eintrag",
+   "entry.nil": "Nil-UUID",
+   "entry.max": "Max-UUID",
+   "entry.emptyName": "(leerer Name)",
+   "entry.identifiers": {
+    "one": "{count} Kennung",
+    "other": "{count} Kennungen"
+   },
+   "inspect.title": "Untersuchen",
+   "inspect.paste": "UUID oder ULID einfügen",
+   "inspect.inspection": "Untersuchung",
+   "inspect.rows.kind": "Art",
+   "inspect.rows.standard": "Standard",
+   "inspect.rows.time": "Zeit",
+   "inspect.rows.random": "Zufallsteil",
+   "inspect.rows.asUuid": "Als UUID",
+   "inspect.rows.version": "Version",
+   "inspect.rows.variant": "Variante",
+   "inspect.rows.clockSequence": "Clock-Sequenz",
+   "inspect.rows.node": "Knoten",
+   "inspect.rows.fields": "Felder",
+   "inspect.rows.asUlid": "Als ULID",
+   "inspect.copy.time": "Zeit kopieren",
+   "inspect.copy.standard": "Standardform kopieren",
+   "inspect.copy.asUuid": "Als UUID kopieren",
+   "inspect.copy.asUlid": "Als ULID kopieren",
+   "inspect.values.nil": "Nil-UUID (RFC 9562, §5.9)",
+   "inspect.values.max": "Max-UUID (RFC 9562, §5.10)",
+   "inspect.values.noVersion": "Für diese Variante nicht definiert",
+   "inspect.values.version": "{version} — {name}",
+   "inspect.values.unknownVersion": "Unbekannt (in RFC 9562 nicht definiert)",
+   "inspect.values.versions.v1": "Zeitbasiert, gregorianisch",
+   "inspect.values.versions.v2": "DCE Security",
+   "inspect.values.versions.v3": "Namensbasiert (MD5)",
+   "inspect.values.versions.v4": "Zufällig",
+   "inspect.values.versions.v5": "Namensbasiert (SHA-1)",
+   "inspect.values.versions.v6": "Zeitbasiert, gregorianisch, umsortiert",
+   "inspect.values.versions.v7": "Zeitbasiert, Unix",
+   "inspect.values.versions.v8": "Benutzerdefiniert",
+   "inspect.values.variants.ncs": "NCS (reserviert)",
+   "inspect.values.variants.rfc9562": "RFC 9562",
+   "inspect.values.variants.microsoft": "Microsoft (reserviert)",
+   "inspect.values.variants.future": "Für die Zukunft reserviert",
+   "inspect.values.fields.dce": "DCE Security: Die Felder werden nicht dekodiert.",
+   "inspect.values.fields.nameBased": "Namensbasiert: Der Name lässt sich aus der UUID nicht wiederherstellen.",
+   "inspect.values.fields.random": "122 Zufallsbits",
+   "inspect.values.fields.custom": "Eigenes Layout: Nur Version und Variante sind definiert.",
+   "inspect.notes.asUlid": "Dieselben 128 Bit in ULID-Schreibweise; die Zeit darin ist nur bei UUID v7 aussagekräftig.",
+   "inspect.notes.asUuid": "Diese UUID-Schreibweise hat keine Version nach RFC 9562: Die ULID-Bits sind nicht wie eine UUID angeordnet.",
+   "inspect.notes.multicast": "zufälliger Knoten (Multicast-Bit gesetzt, RFC 9562, §6.10)",
+   "inspect.notes.counter": "Ein Generator darf in rand_a und rand_b einen Zähler führen (RFC 9562, §6.2).",
+   "inspect.errors.onePerLine": "Fügen Sie genau eine UUID oder ULID ein.",
+   "inspect.errors.length": {
+    "one": "Keine UUID oder ULID: {count} Zeichen; eine UUID hat 36 mit Bindestrichen oder 32 ohne, eine ULID hat 26.",
+    "other": "Keine UUID oder ULID: {count} Zeichen; eine UUID hat 36 mit Bindestrichen oder 32 ohne, eine ULID hat 26."
+   },
+   "inspect.errors.lengthLong": "Keine UUID oder ULID: mehr als 100 Zeichen; eine UUID hat 36 mit Bindestrichen oder 32 ohne, eine ULID hat 26.",
+   "inspect.errors.hyphen": "Keine UUID: An Position {position} wird „-“ erwartet.",
+   "inspect.errors.notHex": "Keine UUID: „{char}“ an Position {position} ist keine Hexadezimalziffer.",
+   "inspect.errors.ulidExcluded": "Keine ULID: „{char}“ an Position {position} wird in ULIDs nicht verwendet (I, L, O und U sind ausgeschlossen).",
+   "inspect.errors.ulidCharacter": "Keine ULID: „{char}“ an Position {position} ist kein Crockford-Base32-Zeichen.",
+   "inspect.errors.ulidFirst": "Keine ULID: Das erste Zeichen muss 0–7 sein; größere Werte passen nicht in 128 Bit."
+  },
+  "en": {
+   "definition.title": "UUID / ULID",
+   "definition.summary": "Generate UUIDs (v4, v7, v5, v3) and ULIDs, or inspect one: version, variant, time.",
+   "history.kinds.generate": "Generated",
+   "history.kinds.inspect": "Inspected",
+   "history.records": "The identifiers you generated or inspected, with the type and format, and the namespace and name of UUID v3 and v5.",
+   "history.never": "Nothing else. Identifiers are kept in clear — a master password does not encrypt them.",
+   "generate.title": "Generate",
+   "generate.type": "Type",
+   "generate.count": "How many",
+   "generate.format": "Format",
+   "generate.uppercase": "Uppercase",
+   "generate.namespace": "Namespace",
+   "generate.customNamespace": "Custom namespace",
+   "generate.name": "Name",
+   "generate.result": "Result",
+   "generate.generate": "Generate",
+   "generate.copy": "Copy",
+   "generate.copyAll": "Copy all",
+   "generate.identifiers": "Generated identifiers",
+   "generate.v3Hint": "UUID v5 is preferred over v3 (RFC 9562 §5.3).",
+   "types.v4": "UUID v4 (random)",
+   "types.v7": "UUID v7 (time-ordered)",
+   "types.ulid": "ULID",
+   "types.v5": "UUID v5 (name, SHA-1)",
+   "types.v3": "UUID v3 (name, MD5)",
+   "types.nil": "Nil UUID",
+   "types.max": "Max UUID",
+   "formats.standard": "Standard",
+   "formats.noHyphens": "No hyphens",
+   "formats.braces": "Braces",
+   "formats.urn": "URN",
+   "namespaces.custom": "Custom…",
+   "errors.count": "How many must be a whole number from 1 to 1,000.",
+   "errors.namespace": "Namespace must be a UUID.",
+   "errors.ulidOverflow": "ULID random part overflowed within one millisecond. Try again.",
+   "errors.clockRange": "The clock is beyond what UUID v7 / ULID can store.",
+   "announce.one": "New identifier generated",
+   "announce.oneCopied": "New identifier generated and copied",
+   "announce.oneNotCopied": "New identifier generated, not copied automatically",
+   "announce.many": {
+    "one": "{count} new identifier generated",
+    "other": "{count} new identifiers generated"
+   },
+   "announce.manyCopied": {
+    "one": "{count} new identifier generated and copied",
+    "other": "{count} new identifiers generated and copied"
+   },
+   "announce.manyNotCopied": {
+    "one": "{count} new identifier generated, not copied automatically",
+    "other": "{count} new identifiers generated, not copied automatically"
+   },
+   "restore.locked": "This entry is encrypted: unlock the history to open it.",
+   "restore.newerSchema": "This entry was kept by a newer version of the tool.",
+   "restore.failed": "This entry could not be opened.",
+   "restore.opened": "Opened from History: {label}.",
+   "restore.anEntry": "an entry",
+   "entry.nil": "Nil UUID",
+   "entry.max": "Max UUID",
+   "entry.emptyName": "(empty name)",
+   "entry.identifiers": {
+    "one": "{count} identifier",
+    "other": "{count} identifiers"
+   },
+   "inspect.title": "Inspect",
+   "inspect.paste": "Paste a UUID or ULID",
+   "inspect.inspection": "Inspection",
+   "inspect.rows.kind": "Kind",
+   "inspect.rows.standard": "Standard",
+   "inspect.rows.time": "Time",
+   "inspect.rows.random": "Random",
+   "inspect.rows.asUuid": "As UUID",
+   "inspect.rows.version": "Version",
+   "inspect.rows.variant": "Variant",
+   "inspect.rows.clockSequence": "Clock sequence",
+   "inspect.rows.node": "Node",
+   "inspect.rows.fields": "Fields",
+   "inspect.rows.asUlid": "As ULID",
+   "inspect.copy.time": "Copy time",
+   "inspect.copy.standard": "Copy standard",
+   "inspect.copy.asUuid": "Copy as UUID",
+   "inspect.copy.asUlid": "Copy as ULID",
+   "inspect.values.nil": "Nil UUID (RFC 9562 §5.9)",
+   "inspect.values.max": "Max UUID (RFC 9562 §5.10)",
+   "inspect.values.noVersion": "Not defined for this variant",
+   "inspect.values.version": "{version} — {name}",
+   "inspect.values.unknownVersion": "Unknown (not defined by RFC 9562)",
+   "inspect.values.versions.v1": "Gregorian time-based",
+   "inspect.values.versions.v2": "DCE Security",
+   "inspect.values.versions.v3": "Name-based (MD5)",
+   "inspect.values.versions.v4": "Random",
+   "inspect.values.versions.v5": "Name-based (SHA-1)",
+   "inspect.values.versions.v6": "Reordered Gregorian time-based",
+   "inspect.values.versions.v7": "Unix time-based",
+   "inspect.values.versions.v8": "Custom",
+   "inspect.values.variants.ncs": "NCS (reserved)",
+   "inspect.values.variants.rfc9562": "RFC 9562",
+   "inspect.values.variants.microsoft": "Microsoft (reserved)",
+   "inspect.values.variants.future": "Reserved for future use",
+   "inspect.values.fields.dce": "DCE Security: fields are not decoded.",
+   "inspect.values.fields.nameBased": "Name-based: the name can't be recovered from the UUID.",
+   "inspect.values.fields.random": "122 random bits",
+   "inspect.values.fields.custom": "Custom layout: only version and variant are defined.",
+   "inspect.notes.asUlid": "Same 128 bits in ULID notation; the time in it is meaningful only for UUID v7.",
+   "inspect.notes.asUuid": "This UUID notation has no RFC 9562 version: ULID bits are not laid out as a UUID.",
+   "inspect.notes.multicast": "random node (multicast bit set, RFC 9562 §6.10)",
+   "inspect.notes.counter": "A generator may keep a counter in rand_a and rand_b (RFC 9562 §6.2).",
+   "inspect.errors.onePerLine": "Paste one UUID or ULID.",
+   "inspect.errors.length": {
+    "one": "Not a UUID or ULID: {count} character; a UUID has 36 with hyphens or 32 without, a ULID has 26.",
+    "other": "Not a UUID or ULID: {count} characters; a UUID has 36 with hyphens or 32 without, a ULID has 26."
+   },
+   "inspect.errors.lengthLong": "Not a UUID or ULID: more than 100 characters; a UUID has 36 with hyphens or 32 without, a ULID has 26.",
+   "inspect.errors.hyphen": "Not a UUID: expected \"-\" at position {position}.",
+   "inspect.errors.notHex": "Not a UUID: \"{char}\" at position {position} is not a hex digit.",
+   "inspect.errors.ulidExcluded": "Not a ULID: \"{char}\" at position {position} is not used in ULIDs (I, L, O and U are excluded).",
+   "inspect.errors.ulidCharacter": "Not a ULID: \"{char}\" at position {position} is not a Crockford Base32 character.",
+   "inspect.errors.ulidFirst": "Not a ULID: the first character must be 0–7; larger values don't fit in 128 bits."
+  },
+  "es": {
+   "definition.title": "UUID / ULID",
+   "definition.summary": "Genera UUID (v4, v7, v5, v3) y ULID, o inspecciona uno: versión, variante, hora.",
+   "history.kinds.generate": "Generado",
+   "history.kinds.inspect": "Inspeccionado",
+   "history.records": "Los identificadores que generaste o inspeccionaste, con el tipo y el formato y, en UUID v3 y v5, el espacio de nombres y el nombre.",
+   "history.never": "Nada más. Los identificadores se guardan sin cifrar: una contraseña maestra no los cifra.",
+   "generate.title": "Generar",
+   "generate.type": "Tipo",
+   "generate.count": "Cuántos",
+   "generate.format": "Formato",
+   "generate.uppercase": "Mayúsculas",
+   "generate.namespace": "Espacio de nombres",
+   "generate.customNamespace": "Espacio de nombres propio",
+   "generate.name": "Nombre",
+   "generate.result": "Resultado",
+   "generate.generate": "Generar",
+   "generate.copy": "Copiar",
+   "generate.copyAll": "Copiar todo",
+   "generate.identifiers": "Identificadores generados",
+   "generate.v3Hint": "Es preferible UUID v5 a v3 (RFC 9562, §5.3).",
+   "types.v4": "UUID v4 (aleatorio)",
+   "types.v7": "UUID v7 (ordenado por hora)",
+   "types.ulid": "ULID",
+   "types.v5": "UUID v5 (nombre, SHA-1)",
+   "types.v3": "UUID v3 (nombre, MD5)",
+   "types.nil": "UUID nulo",
+   "types.max": "UUID máximo",
+   "formats.standard": "Estándar",
+   "formats.noHyphens": "Sin guiones",
+   "formats.braces": "Con llaves",
+   "formats.urn": "URN",
+   "namespaces.custom": "Propio…",
+   "errors.count": "Cuántos debe ser un número entero de 1 a 1000.",
+   "errors.namespace": "El espacio de nombres debe ser un UUID.",
+   "errors.ulidOverflow": "La parte aleatoria del ULID se desbordó dentro de un mismo milisegundo. Inténtalo de nuevo.",
+   "errors.clockRange": "El reloj está fuera de lo que UUID v7 y ULID pueden guardar.",
+   "announce.one": "Nuevo identificador generado",
+   "announce.oneCopied": "Nuevo identificador generado y copiado",
+   "announce.oneNotCopied": "Nuevo identificador generado, no copiado automáticamente",
+   "announce.many": {
+    "one": "{count} nuevo identificador generado",
+    "many": "{count} de nuevos identificadores generados",
+    "other": "{count} nuevos identificadores generados"
+   },
+   "announce.manyCopied": {
+    "one": "{count} nuevo identificador generado y copiado",
+    "many": "{count} de nuevos identificadores generados y copiados",
+    "other": "{count} nuevos identificadores generados y copiados"
+   },
+   "announce.manyNotCopied": {
+    "one": "{count} nuevo identificador generado, no copiado automáticamente",
+    "many": "{count} de nuevos identificadores generados, no copiados automáticamente",
+    "other": "{count} nuevos identificadores generados, no copiados automáticamente"
+   },
+   "restore.locked": "Esta entrada está cifrada: desbloquea el historial para abrirla.",
+   "restore.newerSchema": "Esta entrada la guardó una versión más reciente de la herramienta.",
+   "restore.failed": "No se pudo abrir esta entrada.",
+   "restore.opened": "Abierto desde el historial: {label}.",
+   "restore.anEntry": "una entrada",
+   "entry.nil": "UUID nulo",
+   "entry.max": "UUID máximo",
+   "entry.emptyName": "(nombre vacío)",
+   "entry.identifiers": {
+    "one": "{count} identificador",
+    "many": "{count} de identificadores",
+    "other": "{count} identificadores"
+   },
+   "inspect.title": "Inspeccionar",
+   "inspect.paste": "Pega un UUID o ULID",
+   "inspect.inspection": "Inspección",
+   "inspect.rows.kind": "Clase",
+   "inspect.rows.standard": "Estándar",
+   "inspect.rows.time": "Hora",
+   "inspect.rows.random": "Parte aleatoria",
+   "inspect.rows.asUuid": "Como UUID",
+   "inspect.rows.version": "Versión",
+   "inspect.rows.variant": "Variante",
+   "inspect.rows.clockSequence": "Secuencia de reloj",
+   "inspect.rows.node": "Nodo",
+   "inspect.rows.fields": "Campos",
+   "inspect.rows.asUlid": "Como ULID",
+   "inspect.copy.time": "Copiar hora",
+   "inspect.copy.standard": "Copiar formato estándar",
+   "inspect.copy.asUuid": "Copiar como UUID",
+   "inspect.copy.asUlid": "Copiar como ULID",
+   "inspect.values.nil": "UUID nulo (RFC 9562, §5.9)",
+   "inspect.values.max": "UUID máximo (RFC 9562, §5.10)",
+   "inspect.values.noVersion": "No definida para esta variante",
+   "inspect.values.version": "{version} — {name}",
+   "inspect.values.unknownVersion": "Desconocida (no definida en RFC 9562)",
+   "inspect.values.versions.v1": "Basada en la hora, calendario gregoriano",
+   "inspect.values.versions.v2": "DCE Security",
+   "inspect.values.versions.v3": "Basada en el nombre (MD5)",
+   "inspect.values.versions.v4": "Aleatoria",
+   "inspect.values.versions.v5": "Basada en el nombre (SHA-1)",
+   "inspect.values.versions.v6": "Basada en la hora, calendario gregoriano, reordenada",
+   "inspect.values.versions.v7": "Basada en la hora Unix",
+   "inspect.values.versions.v8": "Personalizada",
+   "inspect.values.variants.ncs": "NCS (reservada)",
+   "inspect.values.variants.rfc9562": "RFC 9562",
+   "inspect.values.variants.microsoft": "Microsoft (reservada)",
+   "inspect.values.variants.future": "Reservada para uso futuro",
+   "inspect.values.fields.dce": "DCE Security: los campos no se decodifican.",
+   "inspect.values.fields.nameBased": "Basada en el nombre: el nombre no se puede recuperar del UUID.",
+   "inspect.values.fields.random": "122 bits aleatorios",
+   "inspect.values.fields.custom": "Estructura propia: solo se definen la versión y la variante.",
+   "inspect.notes.asUlid": "Los mismos 128 bits en notación ULID; la hora que contiene solo tiene sentido en UUID v7.",
+   "inspect.notes.asUuid": "Esta notación UUID no tiene versión según RFC 9562: los bits del ULID no están dispuestos como un UUID.",
+   "inspect.notes.multicast": "nodo aleatorio (bit multicast activado, RFC 9562, §6.10)",
+   "inspect.notes.counter": "Un generador puede llevar un contador en rand_a y rand_b (RFC 9562, §6.2).",
+   "inspect.errors.onePerLine": "Pega un solo UUID o ULID.",
+   "inspect.errors.length": {
+    "one": "No es un UUID ni un ULID: {count} carácter; un UUID tiene 36 con guiones o 32 sin ellos, un ULID tiene 26.",
+    "many": "No es un UUID ni un ULID: {count} de caracteres; un UUID tiene 36 con guiones o 32 sin ellos, un ULID tiene 26.",
+    "other": "No es un UUID ni un ULID: {count} caracteres; un UUID tiene 36 con guiones o 32 sin ellos, un ULID tiene 26."
+   },
+   "inspect.errors.lengthLong": "No es un UUID ni un ULID: más de 100 caracteres; un UUID tiene 36 con guiones o 32 sin ellos, un ULID tiene 26.",
+   "inspect.errors.hyphen": "No es un UUID: en la posición {position} se esperaba «-».",
+   "inspect.errors.notHex": "No es un UUID: «{char}» en la posición {position} no es un dígito hexadecimal.",
+   "inspect.errors.ulidExcluded": "No es un ULID: «{char}» en la posición {position} no se usa en los ULID (se excluyen I, L, O y U).",
+   "inspect.errors.ulidCharacter": "No es un ULID: «{char}» en la posición {position} no es un carácter de Crockford Base32.",
+   "inspect.errors.ulidFirst": "No es un ULID: el primer carácter debe ser de 0 a 7; los valores mayores no caben en 128 bits."
+  },
+  "fr": {
+   "definition.title": "UUID / ULID",
+   "definition.summary": "Générez des UUID (v4, v7, v5, v3) et des ULID, ou inspectez-en un : version, variante, heure.",
+   "history.kinds.generate": "Généré",
+   "history.kinds.inspect": "Inspecté",
+   "history.records": "Les identifiants que vous avez générés ou inspectés, avec le type et le format et, pour UUID v3 et v5, l’espace de noms et le nom.",
+   "history.never": "Rien d’autre. Les identifiants sont conservés en clair : un mot de passe principal ne les chiffre pas.",
+   "generate.title": "Générer",
+   "generate.type": "Type",
+   "generate.count": "Combien",
+   "generate.format": "Format",
+   "generate.uppercase": "Majuscules",
+   "generate.namespace": "Espace de noms",
+   "generate.customNamespace": "Espace de noms personnalisé",
+   "generate.name": "Nom",
+   "generate.result": "Résultat",
+   "generate.generate": "Générer",
+   "generate.copy": "Copier",
+   "generate.copyAll": "Tout copier",
+   "generate.identifiers": "Identifiants générés",
+   "generate.v3Hint": "UUID v5 est préférable à v3 (RFC 9562, §5.3).",
+   "types.v4": "UUID v4 (aléatoire)",
+   "types.v7": "UUID v7 (ordonné par l’heure)",
+   "types.ulid": "ULID",
+   "types.v5": "UUID v5 (nom, SHA-1)",
+   "types.v3": "UUID v3 (nom, MD5)",
+   "types.nil": "UUID nul",
+   "types.max": "UUID max",
+   "formats.standard": "Standard",
+   "formats.noHyphens": "Sans tirets",
+   "formats.braces": "Entre accolades",
+   "formats.urn": "URN",
+   "namespaces.custom": "Personnalisé…",
+   "errors.count": "Combien doit être un nombre entier de 1 à 1000.",
+   "errors.namespace": "L’espace de noms doit être un UUID.",
+   "errors.ulidOverflow": "La partie aléatoire de l’ULID a débordé dans la même milliseconde. Réessayez.",
+   "errors.clockRange": "L’horloge dépasse ce que UUID v7 et ULID peuvent stocker.",
+   "announce.one": "Nouvel identifiant généré",
+   "announce.oneCopied": "Nouvel identifiant généré et copié",
+   "announce.oneNotCopied": "Nouvel identifiant généré, non copié automatiquement",
+   "announce.many": {
+    "one": "{count} nouvel identifiant généré",
+    "many": "{count} de nouveaux identifiants générés",
+    "other": "{count} nouveaux identifiants générés"
+   },
+   "announce.manyCopied": {
+    "one": "{count} nouvel identifiant généré et copié",
+    "many": "{count} de nouveaux identifiants générés et copiés",
+    "other": "{count} nouveaux identifiants générés et copiés"
+   },
+   "announce.manyNotCopied": {
+    "one": "{count} nouvel identifiant généré, non copié automatiquement",
+    "many": "{count} de nouveaux identifiants générés, non copiés automatiquement",
+    "other": "{count} nouveaux identifiants générés, non copiés automatiquement"
+   },
+   "restore.locked": "Cette entrée est chiffrée : déverrouillez l’historique pour l’ouvrir.",
+   "restore.newerSchema": "Cette entrée a été enregistrée par une version plus récente de l’outil.",
+   "restore.failed": "Impossible d’ouvrir cette entrée.",
+   "restore.opened": "Ouvert depuis l’historique : {label}.",
+   "restore.anEntry": "une entrée",
+   "entry.nil": "UUID nul",
+   "entry.max": "UUID max",
+   "entry.emptyName": "(nom vide)",
+   "entry.identifiers": {
+    "one": "{count} identifiant",
+    "many": "{count} d’identifiants",
+    "other": "{count} identifiants"
+   },
+   "inspect.title": "Inspecter",
+   "inspect.paste": "Collez un UUID ou un ULID",
+   "inspect.inspection": "Inspection",
+   "inspect.rows.kind": "Nature",
+   "inspect.rows.standard": "Standard",
+   "inspect.rows.time": "Heure",
+   "inspect.rows.random": "Partie aléatoire",
+   "inspect.rows.asUuid": "En UUID",
+   "inspect.rows.version": "Version",
+   "inspect.rows.variant": "Variante",
+   "inspect.rows.clockSequence": "Séquence d’horloge",
+   "inspect.rows.node": "Nœud",
+   "inspect.rows.fields": "Champs",
+   "inspect.rows.asUlid": "En ULID",
+   "inspect.copy.time": "Copier l’heure",
+   "inspect.copy.standard": "Copier le format standard",
+   "inspect.copy.asUuid": "Copier en UUID",
+   "inspect.copy.asUlid": "Copier en ULID",
+   "inspect.values.nil": "UUID nul (RFC 9562, §5.9)",
+   "inspect.values.max": "UUID max (RFC 9562, §5.10)",
+   "inspect.values.noVersion": "Non définie pour cette variante",
+   "inspect.values.version": "{version} — {name}",
+   "inspect.values.unknownVersion": "Inconnue (non définie par la RFC 9562)",
+   "inspect.values.versions.v1": "Basée sur l’heure, calendrier grégorien",
+   "inspect.values.versions.v2": "DCE Security",
+   "inspect.values.versions.v3": "Basée sur le nom (MD5)",
+   "inspect.values.versions.v4": "Aléatoire",
+   "inspect.values.versions.v5": "Basée sur le nom (SHA-1)",
+   "inspect.values.versions.v6": "Basée sur l’heure, calendrier grégorien, réordonnée",
+   "inspect.values.versions.v7": "Basée sur l’heure Unix",
+   "inspect.values.versions.v8": "Personnalisée",
+   "inspect.values.variants.ncs": "NCS (réservée)",
+   "inspect.values.variants.rfc9562": "RFC 9562",
+   "inspect.values.variants.microsoft": "Microsoft (réservée)",
+   "inspect.values.variants.future": "Réservée pour un usage futur",
+   "inspect.values.fields.dce": "DCE Security : les champs ne sont pas décodés.",
+   "inspect.values.fields.nameBased": "Basée sur le nom : le nom ne peut pas être retrouvé à partir de l’UUID.",
+   "inspect.values.fields.random": "122 bits aléatoires",
+   "inspect.values.fields.custom": "Disposition personnalisée : seules la version et la variante sont définies.",
+   "inspect.notes.asUlid": "Les mêmes 128 bits en notation ULID ; l’heure qu’elle contient n’a de sens que pour UUID v7.",
+   "inspect.notes.asUuid": "Cette notation UUID n’a pas de version RFC 9562 : les bits d’un ULID ne sont pas disposés comme ceux d’un UUID.",
+   "inspect.notes.multicast": "nœud aléatoire (bit multicast activé, RFC 9562, §6.10)",
+   "inspect.notes.counter": "Un générateur peut tenir un compteur dans rand_a et rand_b (RFC 9562, §6.2).",
+   "inspect.errors.onePerLine": "Collez un seul UUID ou ULID.",
+   "inspect.errors.length": {
+    "one": "Ce n’est ni un UUID ni un ULID : {count} caractère ; un UUID en compte 36 avec des tirets ou 32 sans, un ULID en compte 26.",
+    "many": "Ce n’est ni un UUID ni un ULID : {count} de caractères ; un UUID en compte 36 avec des tirets ou 32 sans, un ULID en compte 26.",
+    "other": "Ce n’est ni un UUID ni un ULID : {count} caractères ; un UUID en compte 36 avec des tirets ou 32 sans, un ULID en compte 26."
+   },
+   "inspect.errors.lengthLong": "Ce n’est ni un UUID ni un ULID : plus de 100 caractères ; un UUID en compte 36 avec des tirets ou 32 sans, un ULID en compte 26.",
+   "inspect.errors.hyphen": "Ce n’est pas un UUID : « - » attendu à la position {position}.",
+   "inspect.errors.notHex": "Ce n’est pas un UUID : « {char} » à la position {position} n’est pas un chiffre hexadécimal.",
+   "inspect.errors.ulidExcluded": "Ce n’est pas un ULID : « {char} » à la position {position} n’est pas utilisé dans les ULID (I, L, O et U sont exclus).",
+   "inspect.errors.ulidCharacter": "Ce n’est pas un ULID : « {char} » à la position {position} n’est pas un caractère Crockford Base32.",
+   "inspect.errors.ulidFirst": "Ce n’est pas un ULID : le premier caractère doit être compris entre 0 et 7 ; les valeurs plus grandes ne tiennent pas dans 128 bits."
+  },
+  "pt_BR": {
+   "definition.title": "UUID / ULID",
+   "definition.summary": "Gera UUIDs (v4, v7, v5, v3) e ULIDs, ou inspeciona um: versão, variante, hora.",
+   "history.kinds.generate": "Gerado",
+   "history.kinds.inspect": "Inspecionado",
+   "history.records": "Os identificadores que você gerou ou inspecionou, com o tipo e o formato e, no UUID v3 e v5, o namespace e o nome.",
+   "history.never": "Nada além disso. Os identificadores são guardados sem criptografia: uma senha mestra não os criptografa.",
+   "generate.title": "Gerar",
+   "generate.type": "Tipo",
+   "generate.count": "Quantos",
+   "generate.format": "Formato",
+   "generate.uppercase": "Maiúsculas",
+   "generate.namespace": "Namespace",
+   "generate.customNamespace": "Namespace próprio",
+   "generate.name": "Nome",
+   "generate.result": "Resultado",
+   "generate.generate": "Gerar",
+   "generate.copy": "Copiar",
+   "generate.copyAll": "Copiar tudo",
+   "generate.identifiers": "Identificadores gerados",
+   "generate.v3Hint": "O UUID v5 é preferível ao v3 (RFC 9562, §5.3).",
+   "types.v4": "UUID v4 (aleatório)",
+   "types.v7": "UUID v7 (ordenado por hora)",
+   "types.ulid": "ULID",
+   "types.v5": "UUID v5 (nome, SHA-1)",
+   "types.v3": "UUID v3 (nome, MD5)",
+   "types.nil": "UUID nulo",
+   "types.max": "UUID máximo",
+   "formats.standard": "Padrão",
+   "formats.noHyphens": "Sem hifens",
+   "formats.braces": "Entre chaves",
+   "formats.urn": "URN",
+   "namespaces.custom": "Próprio…",
+   "errors.count": "Quantos deve ser um número inteiro de 1 a 1000.",
+   "errors.namespace": "O namespace deve ser um UUID.",
+   "errors.ulidOverflow": "A parte aleatória do ULID estourou dentro de um mesmo milissegundo. Tente de novo.",
+   "errors.clockRange": "O relógio está fora do que o UUID v7 e o ULID conseguem guardar.",
+   "announce.one": "Novo identificador gerado",
+   "announce.oneCopied": "Novo identificador gerado e copiado",
+   "announce.oneNotCopied": "Novo identificador gerado, não copiado automaticamente",
+   "announce.many": {
+    "one": "{count} novo identificador gerado",
+    "many": "{count} de novos identificadores gerados",
+    "other": "{count} novos identificadores gerados"
+   },
+   "announce.manyCopied": {
+    "one": "{count} novo identificador gerado e copiado",
+    "many": "{count} de novos identificadores gerados e copiados",
+    "other": "{count} novos identificadores gerados e copiados"
+   },
+   "announce.manyNotCopied": {
+    "one": "{count} novo identificador gerado, não copiado automaticamente",
+    "many": "{count} de novos identificadores gerados, não copiados automaticamente",
+    "other": "{count} novos identificadores gerados, não copiados automaticamente"
+   },
+   "restore.locked": "Esta entrada está criptografada: desbloqueie o histórico para abri-la.",
+   "restore.newerSchema": "Esta entrada foi salva por uma versão mais recente da ferramenta.",
+   "restore.failed": "Não foi possível abrir esta entrada.",
+   "restore.opened": "Aberto do histórico: {label}.",
+   "restore.anEntry": "uma entrada",
+   "entry.nil": "UUID nulo",
+   "entry.max": "UUID máximo",
+   "entry.emptyName": "(nome vazio)",
+   "entry.identifiers": {
+    "one": "{count} identificador",
+    "many": "{count} de identificadores",
+    "other": "{count} identificadores"
+   },
+   "inspect.title": "Inspecionar",
+   "inspect.paste": "Cole um UUID ou ULID",
+   "inspect.inspection": "Inspeção",
+   "inspect.rows.kind": "Tipo",
+   "inspect.rows.standard": "Padrão",
+   "inspect.rows.time": "Hora",
+   "inspect.rows.random": "Parte aleatória",
+   "inspect.rows.asUuid": "Como UUID",
+   "inspect.rows.version": "Versão",
+   "inspect.rows.variant": "Variante",
+   "inspect.rows.clockSequence": "Sequência do relógio",
+   "inspect.rows.node": "Nó",
+   "inspect.rows.fields": "Campos",
+   "inspect.rows.asUlid": "Como ULID",
+   "inspect.copy.time": "Copiar hora",
+   "inspect.copy.standard": "Copiar formato padrão",
+   "inspect.copy.asUuid": "Copiar como UUID",
+   "inspect.copy.asUlid": "Copiar como ULID",
+   "inspect.values.nil": "UUID nulo (RFC 9562, §5.9)",
+   "inspect.values.max": "UUID máximo (RFC 9562, §5.10)",
+   "inspect.values.noVersion": "Não definida para esta variante",
+   "inspect.values.version": "{version} — {name}",
+   "inspect.values.unknownVersion": "Desconhecida (não definida pela RFC 9562)",
+   "inspect.values.versions.v1": "Baseada em hora, calendário gregoriano",
+   "inspect.values.versions.v2": "DCE Security",
+   "inspect.values.versions.v3": "Baseada em nome (MD5)",
+   "inspect.values.versions.v4": "Aleatória",
+   "inspect.values.versions.v5": "Baseada em nome (SHA-1)",
+   "inspect.values.versions.v6": "Baseada em hora, calendário gregoriano, reordenada",
+   "inspect.values.versions.v7": "Baseada em hora Unix",
+   "inspect.values.versions.v8": "Personalizada",
+   "inspect.values.variants.ncs": "NCS (reservada)",
+   "inspect.values.variants.rfc9562": "RFC 9562",
+   "inspect.values.variants.microsoft": "Microsoft (reservada)",
+   "inspect.values.variants.future": "Reservada para uso futuro",
+   "inspect.values.fields.dce": "DCE Security: os campos não são decodificados.",
+   "inspect.values.fields.nameBased": "Baseada em nome: o nome não pode ser recuperado a partir do UUID.",
+   "inspect.values.fields.random": "122 bits aleatórios",
+   "inspect.values.fields.custom": "Layout próprio: só a versão e a variante são definidas.",
+   "inspect.notes.asUlid": "Os mesmos 128 bits na notação ULID; a hora nela só faz sentido para o UUID v7.",
+   "inspect.notes.asUuid": "Esta notação UUID não tem versão da RFC 9562: os bits do ULID não estão dispostos como um UUID.",
+   "inspect.notes.multicast": "nó aleatório (bit multicast ativado, RFC 9562, §6.10)",
+   "inspect.notes.counter": "Um gerador pode manter um contador em rand_a e rand_b (RFC 9562, §6.2).",
+   "inspect.errors.onePerLine": "Cole um único UUID ou ULID.",
+   "inspect.errors.length": {
+    "one": "Não é um UUID nem um ULID: {count} caractere; um UUID tem 36 com hifens ou 32 sem, um ULID tem 26.",
+    "many": "Não é um UUID nem um ULID: {count} de caracteres; um UUID tem 36 com hifens ou 32 sem, um ULID tem 26.",
+    "other": "Não é um UUID nem um ULID: {count} caracteres; um UUID tem 36 com hifens ou 32 sem, um ULID tem 26."
+   },
+   "inspect.errors.lengthLong": "Não é um UUID nem um ULID: mais de 100 caracteres; um UUID tem 36 com hifens ou 32 sem, um ULID tem 26.",
+   "inspect.errors.hyphen": "Não é um UUID: era esperado “-” na posição {position}.",
+   "inspect.errors.notHex": "Não é um UUID: “{char}” na posição {position} não é um dígito hexadecimal.",
+   "inspect.errors.ulidExcluded": "Não é um ULID: “{char}” na posição {position} não é usado em ULIDs (I, L, O e U são excluídos).",
+   "inspect.errors.ulidCharacter": "Não é um ULID: “{char}” na posição {position} não é um caractere Crockford Base32.",
+   "inspect.errors.ulidFirst": "Não é um ULID: o primeiro caractere deve ser de 0 a 7; valores maiores não cabem em 128 bits."
+  },
+  "ru": {
+   "definition.title": "UUID / ULID",
+   "definition.summary": "Создаёт UUID (v4, v7, v5, v3) и ULID или разбирает готовый: версию, вариант, время.",
+   "history.kinds.generate": "Сгенерировано",
+   "history.kinds.inspect": "Разобрано",
+   "history.records": "Идентификаторы, которые вы сгенерировали или разобрали, с типом и форматом, а для UUID v3 и v5 — ещё пространство имён и имя.",
+   "history.never": "Больше ничего. Идентификаторы хранятся в открытом виде — мастер-пароль их не шифрует.",
+   "generate.title": "Генерация",
+   "generate.type": "Тип",
+   "generate.count": "Сколько",
+   "generate.format": "Формат",
+   "generate.uppercase": "Заглавные",
+   "generate.namespace": "Пространство имён",
+   "generate.customNamespace": "Своё пространство имён",
+   "generate.name": "Имя",
+   "generate.result": "Результат",
+   "generate.generate": "Сгенерировать",
+   "generate.copy": "Копировать",
+   "generate.copyAll": "Копировать всё",
+   "generate.identifiers": "Сгенерированные идентификаторы",
+   "generate.v3Hint": "UUID v5 предпочтительнее v3 (RFC 9562, §5.3).",
+   "types.v4": "UUID v4 (случайный)",
+   "types.v7": "UUID v7 (по времени)",
+   "types.ulid": "ULID",
+   "types.v5": "UUID v5 (имя, SHA-1)",
+   "types.v3": "UUID v3 (имя, MD5)",
+   "types.nil": "Нулевой UUID",
+   "types.max": "Максимальный UUID",
+   "formats.standard": "Стандартный",
+   "formats.noHyphens": "Без дефисов",
+   "formats.braces": "В скобках",
+   "formats.urn": "URN",
+   "namespaces.custom": "Своё…",
+   "errors.count": "Количество — целое число от 1 до 1000.",
+   "errors.namespace": "Пространство имён должно быть UUID.",
+   "errors.ulidOverflow": "Случайная часть ULID переполнилась в пределах одной миллисекунды. Попробуйте ещё раз.",
+   "errors.clockRange": "Часы вышли за пределы, которые умещаются в UUID v7 и ULID.",
+   "announce.one": "Сгенерирован новый идентификатор",
+   "announce.oneCopied": "Сгенерирован и скопирован новый идентификатор",
+   "announce.oneNotCopied": "Сгенерирован новый идентификатор, автоматически не скопирован",
+   "announce.many": {
+    "one": "Сгенерирован {count} новый идентификатор",
+    "few": "Сгенерировано {count} новых идентификатора",
+    "many": "Сгенерировано {count} новых идентификаторов",
+    "other": "Сгенерировано {count} нового идентификатора"
+   },
+   "announce.manyCopied": {
+    "one": "Сгенерирован и скопирован {count} новый идентификатор",
+    "few": "Сгенерировано и скопировано {count} новых идентификатора",
+    "many": "Сгенерировано и скопировано {count} новых идентификаторов",
+    "other": "Сгенерировано и скопировано {count} нового идентификатора"
+   },
+   "announce.manyNotCopied": {
+    "one": "Сгенерирован {count} новый идентификатор, автоматически не скопирован",
+    "few": "Сгенерировано {count} новых идентификатора, автоматически не скопированы",
+    "many": "Сгенерировано {count} новых идентификаторов, автоматически не скопированы",
+    "other": "Сгенерировано {count} нового идентификатора, автоматически не скопированы"
+   },
+   "restore.locked": "Эта запись зашифрована: разблокируйте историю, чтобы её открыть.",
+   "restore.newerSchema": "Эту запись сохранила более новая версия инструмента.",
+   "restore.failed": "Эту запись не удалось открыть.",
+   "restore.opened": "Открыто из истории: {label}.",
+   "restore.anEntry": "запись",
+   "entry.nil": "Нулевой UUID",
+   "entry.max": "Максимальный UUID",
+   "entry.emptyName": "(пустое имя)",
+   "entry.identifiers": {
+    "one": "{count} идентификатор",
+    "few": "{count} идентификатора",
+    "many": "{count} идентификаторов",
+    "other": "{count} идентификатора"
+   },
+   "inspect.title": "Разбор",
+   "inspect.paste": "Вставьте UUID или ULID",
+   "inspect.inspection": "Разбор идентификатора",
+   "inspect.rows.kind": "Вид",
+   "inspect.rows.standard": "Стандартный",
+   "inspect.rows.time": "Время",
+   "inspect.rows.random": "Случайная часть",
+   "inspect.rows.asUuid": "Как UUID",
+   "inspect.rows.version": "Версия",
+   "inspect.rows.variant": "Вариант",
+   "inspect.rows.clockSequence": "Счётчик часов",
+   "inspect.rows.node": "Узел",
+   "inspect.rows.fields": "Поля",
+   "inspect.rows.asUlid": "Как ULID",
+   "inspect.copy.time": "Копировать время",
+   "inspect.copy.standard": "Копировать стандартную запись",
+   "inspect.copy.asUuid": "Копировать как UUID",
+   "inspect.copy.asUlid": "Копировать как ULID",
+   "inspect.values.nil": "Нулевой UUID (RFC 9562, §5.9)",
+   "inspect.values.max": "Максимальный UUID (RFC 9562, §5.10)",
+   "inspect.values.noVersion": "Для этого варианта не определена",
+   "inspect.values.version": "{version} — {name}",
+   "inspect.values.unknownVersion": "Неизвестная (в RFC 9562 не определена)",
+   "inspect.values.versions.v1": "По времени, григорианский календарь",
+   "inspect.values.versions.v2": "DCE Security",
+   "inspect.values.versions.v3": "По имени (MD5)",
+   "inspect.values.versions.v4": "Случайная",
+   "inspect.values.versions.v5": "По имени (SHA-1)",
+   "inspect.values.versions.v6": "По времени, григорианский календарь, с перестановкой",
+   "inspect.values.versions.v7": "По времени Unix",
+   "inspect.values.versions.v8": "Своя раскладка",
+   "inspect.values.variants.ncs": "NCS (зарезервирован)",
+   "inspect.values.variants.rfc9562": "RFC 9562",
+   "inspect.values.variants.microsoft": "Microsoft (зарезервирован)",
+   "inspect.values.variants.future": "Зарезервирован на будущее",
+   "inspect.values.fields.dce": "DCE Security: поля не разбираются.",
+   "inspect.values.fields.nameBased": "По имени: имя из UUID восстановить нельзя.",
+   "inspect.values.fields.random": "122 случайных бита",
+   "inspect.values.fields.custom": "Своя раскладка: определены только версия и вариант.",
+   "inspect.notes.asUlid": "Те же 128 бит в записи ULID; время в ней имеет смысл только для UUID v7.",
+   "inspect.notes.asUuid": "У такой записи UUID нет версии по RFC 9562: биты ULID не разложены как UUID.",
+   "inspect.notes.multicast": "случайный узел (установлен бит multicast, RFC 9562, §6.10)",
+   "inspect.notes.counter": "Генератор может хранить счётчик в rand_a и rand_b (RFC 9562, §6.2).",
+   "inspect.errors.onePerLine": "Вставьте один UUID или ULID.",
+   "inspect.errors.length": {
+    "one": "Это не UUID и не ULID: {count} символ; у UUID их 36 с дефисами или 32 без, у ULID — 26.",
+    "few": "Это не UUID и не ULID: {count} символа; у UUID их 36 с дефисами или 32 без, у ULID — 26.",
+    "many": "Это не UUID и не ULID: {count} символов; у UUID их 36 с дефисами или 32 без, у ULID — 26.",
+    "other": "Это не UUID и не ULID: {count} символа; у UUID их 36 с дефисами или 32 без, у ULID — 26."
+   },
+   "inspect.errors.lengthLong": "Это не UUID и не ULID: больше 100 символов; у UUID их 36 с дефисами или 32 без, у ULID — 26.",
+   "inspect.errors.hyphen": "Это не UUID: на позиции {position} ожидается «-».",
+   "inspect.errors.notHex": "Это не UUID: «{char}» на позиции {position} — не шестнадцатеричная цифра.",
+   "inspect.errors.ulidExcluded": "Это не ULID: «{char}» на позиции {position} в ULID не используется (буквы I, L, O и U исключены).",
+   "inspect.errors.ulidCharacter": "Это не ULID: «{char}» на позиции {position} — не символ Crockford Base32.",
+   "inspect.errors.ulidFirst": "Это не ULID: первый символ должен быть от 0 до 7, большие значения не умещаются в 128 бит."
+  }
+ },
+ "kit": {
+  "de": {
+   "copy.copy": "Kopieren",
+   "copy.copied": "Kopiert",
+   "copy.notCopied": "Nicht kopiert",
+   "copy.copyName": "{name} kopieren",
+   "toolPage.resetSettings": "Einstellungen zurücksetzen",
+   "toolPage.settingsReset": "Einstellungen auf die Standardwerte zurückgesetzt.",
+   "shown.characters": {
+    "one": "Angezeigt werden die ersten {shown} von {count} Zeichen.",
+    "other": "Angezeigt werden die ersten {shown} von {count} Zeichen."
+   },
+   "shown.lines": {
+    "one": "Angezeigt werden die ersten {shown} von {count} Zeile.",
+    "other": "Angezeigt werden die ersten {shown} von {count} Zeilen."
+   },
+   "shown.copyTakesAll": "„Kopieren“ kopiert alles.",
+   "shown.copyAndSaveTakeAll": "„Kopieren“ und „Speichern“ nehmen alles."
+  },
+  "en": {
+   "copy.copy": "Copy",
+   "copy.copied": "Copied",
+   "copy.notCopied": "Not copied",
+   "copy.copyName": "Copy {name}",
+   "toolPage.resetSettings": "Reset settings",
+   "toolPage.settingsReset": "Settings reset to defaults.",
+   "shown.characters": {
+    "one": "Showing the first {shown} of {count} character.",
+    "other": "Showing the first {shown} of {count} characters."
+   },
+   "shown.lines": {
+    "one": "Showing the first {shown} of {count} line.",
+    "other": "Showing the first {shown} of {count} lines."
+   },
+   "shown.copyTakesAll": "Copy copies all.",
+   "shown.copyAndSaveTakeAll": "Copy and Save take all."
+  },
+  "es": {
+   "copy.copy": "Copiar",
+   "copy.copied": "Copiado",
+   "copy.notCopied": "No copiado",
+   "copy.copyName": "Copiar {name}",
+   "toolPage.resetSettings": "Restablecer la configuración",
+   "toolPage.settingsReset": "Configuración restablecida a los valores predeterminados.",
+   "shown.characters": {
+    "one": "Se muestran los primeros {shown} de {count} carácter.",
+    "many": "Se muestran los primeros {shown} de {count} de caracteres.",
+    "other": "Se muestran los primeros {shown} de {count} caracteres."
+   },
+   "shown.lines": {
+    "one": "Se muestran las primeras {shown} de {count} línea.",
+    "many": "Se muestran las primeras {shown} de {count} de líneas.",
+    "other": "Se muestran las primeras {shown} de {count} líneas."
+   },
+   "shown.copyTakesAll": "Copiar copia todo.",
+   "shown.copyAndSaveTakeAll": "Copiar y Guardar toman todo."
+  },
+  "fr": {
+   "copy.copy": "Copier",
+   "copy.copied": "Copié",
+   "copy.notCopied": "Non copié",
+   "copy.copyName": "Copier {name}",
+   "toolPage.resetSettings": "Réinitialiser les paramètres",
+   "toolPage.settingsReset": "Paramètres réinitialisés aux valeurs par défaut.",
+   "shown.characters": {
+    "one": "Affichage des {shown} premiers sur {count} caractère.",
+    "many": "Affichage des {shown} premiers sur {count} de caractères.",
+    "other": "Affichage des {shown} premiers sur {count} caractères."
+   },
+   "shown.lines": {
+    "one": "Affichage des {shown} premières sur {count} ligne.",
+    "many": "Affichage des {shown} premières sur {count} de lignes.",
+    "other": "Affichage des {shown} premières sur {count} lignes."
+   },
+   "shown.copyTakesAll": "Copier copie tout.",
+   "shown.copyAndSaveTakeAll": "Copier et Enregistrer prennent tout."
+  },
+  "pt_BR": {
+   "copy.copy": "Copiar",
+   "copy.copied": "Copiado",
+   "copy.notCopied": "Não copiado",
+   "copy.copyName": "Copiar {name}",
+   "toolPage.resetSettings": "Redefinir configurações",
+   "toolPage.settingsReset": "Configurações redefinidas para o padrão.",
+   "shown.characters": {
+    "one": "Mostrando os primeiros {shown} de {count} caractere.",
+    "many": "Mostrando os primeiros {shown} de {count} de caracteres.",
+    "other": "Mostrando os primeiros {shown} de {count} caracteres."
+   },
+   "shown.lines": {
+    "one": "Mostrando as primeiras {shown} de {count} linha.",
+    "many": "Mostrando as primeiras {shown} de {count} de linhas.",
+    "other": "Mostrando as primeiras {shown} de {count} linhas."
+   },
+   "shown.copyTakesAll": "Copiar copia tudo.",
+   "shown.copyAndSaveTakeAll": "Copiar e Salvar levam tudo."
+  },
+  "ru": {
+   "copy.copy": "Копировать",
+   "copy.copied": "Скопировано",
+   "copy.notCopied": "Не скопировано",
+   "copy.copyName": "Копировать: {name}",
+   "toolPage.resetSettings": "Сбросить настройки",
+   "toolPage.settingsReset": "Настройки сброшены к значениям по умолчанию.",
+   "shown.characters": {
+    "one": "Показаны первые {shown} из {count} символа.",
+    "few": "Показаны первые {shown} из {count} символов.",
+    "many": "Показаны первые {shown} из {count} символов.",
+    "other": "Показаны первые {shown} из {count} символа."
+   },
+   "shown.lines": {
+    "one": "Показаны первые {shown} из {count} строки.",
+    "few": "Показаны первые {shown} из {count} строк.",
+    "many": "Показаны первые {shown} из {count} строк.",
+    "other": "Показаны первые {shown} из {count} строки."
+   },
+   "shown.copyTakesAll": "«Копировать» копирует всё.",
+   "shown.copyAndSaveTakeAll": "«Копировать» и «Сохранить» берут всё."
+  }
+ },
+ "docs": {
+  "tour": {
+   "version": 1,
+   "tool": "uuid",
+   "env": {
+    "clock": "2026-01-15T10:00:00Z",
+    "seed": 9562
+   },
+   "tours": [
+    {
+     "id": "main",
+     "film": true,
+     "steps": [
+      {
+       "id": "open",
+       "do": "hold",
+       "silent": true,
+       "hold": 1000
+      },
+      {
+       "id": "type",
+       "do": "choose",
+       "at": "ui:generate.type",
+       "option": "ui:types.v7",
+       "expect": [
+        {
+         "at": "ui:generate.identifiers",
+         "value": "019bc119-0100-7631-854f-814dda1dfd6d"
+        }
+       ],
+       "hold": 3600
+      },
+      {
+       "id": "count",
+       "do": "paste",
+       "at": "ui:generate.count",
+       "text": "5",
+       "expect": [
+        {
+         "at": "ui:generate.identifiers",
+         "value": "019bc119-0100-7632-a4a5-2722a62369ac\n019bc119-0100-7633-b49b-482c27052745\n019bc119-0100-7634-87da-89a6360943ee\n019bc119-0100-7635-857c-049a402b225c\n019bc119-0100-7636-be10-16da99e8bd83"
+        }
+       ],
+       "focus": "ui:generate.identifiers",
+       "shot": "batch",
+       "hold": 5300
+      },
+      {
+       "id": "copy",
+       "do": "click",
+       "at": "ui:generate.copyAll",
+       "expect": [
+        {
+         "copied": "019bc119-0100-7632-a4a5-2722a62369ac\n019bc119-0100-7633-b49b-482c27052745\n019bc119-0100-7634-87da-89a6360943ee\n019bc119-0100-7635-857c-049a402b225c\n019bc119-0100-7636-be10-16da99e8bd83"
+        }
+       ],
+       "hold": 4000
+      },
+      {
+       "id": "inspect",
+       "do": "paste",
+       "at": "ui:inspect.paste",
+       "text": "019bc119-0100-7632-a4a5-2722a62369ac",
+       "expect": [
+        {
+         "at": "ui:inspect.inspection",
+         "says": "ui:inspect.values.version",
+         "with": {
+          "version": 7,
+          "name": "ui:inspect.values.versions.v7"
+         }
+        }
+       ],
+       "focus": "ui:inspect.inspection",
+       "shot": "inspected",
+       "hold": 5400
+      }
+     ]
+    },
+    {
+     "id": "named",
+     "steps": [
+      {
+       "id": "type",
+       "do": "choose",
+       "at": "ui:generate.type",
+       "option": "ui:types.v5",
+       "expect": [
+        {
+         "at": "ui:generate.namespace",
+         "state": "visible"
+        }
+       ],
+       "hold": 6600
+      },
+      {
+       "id": "name",
+       "do": "paste",
+       "at": "ui:generate.name",
+       "text": "www.example.com",
+       "expect": [
+        {
+         "at": "ui:generate.identifiers",
+         "value": "2ed6657d-e927-568b-95e1-2665a8aea6a2"
+        }
+       ],
+       "shot": "v5",
+       "hold": 5700
+      },
+      {
+       "id": "md5",
+       "do": "choose",
+       "at": "ui:generate.type",
+       "option": "ui:types.v3",
+       "expect": [
+        {
+         "at": "ui:generate.identifiers",
+         "value": "5df41881-3aed-3515-88a7-2f4a814cf09e"
+        },
+        {
+         "at": "doc:page",
+         "says": "ui:generate.v3Hint"
+        }
+       ],
+       "shot": "v3",
+       "hold": 6500
+      }
+     ]
+    }
+   ]
+  },
+  "pages": {
+   "en": {
+    "front": {
+     "slug": "uuid",
+     "params": {
+      "demo": {
+       "tour": "main",
+       "poster": "batch"
+      },
+      "settings": {
+       "type": {
+        "label": "ui:generate.type",
+        "values": {
+         "v4": "ui:types.v4",
+         "v7": "ui:types.v7",
+         "ulid": "ui:types.ulid",
+         "v5": "ui:types.v5",
+         "v3": "ui:types.v3",
+         "nil": "ui:types.nil",
+         "max": "ui:types.max"
+        }
+       },
+       "count": {
+        "label": "ui:generate.count",
+        "shot": "batch"
+       },
+       "format": {
+        "label": "ui:generate.format",
+        "values": {
+         "standard": "ui:formats.standard",
+         "no-hyphens": "ui:formats.noHyphens",
+         "braces": "ui:formats.braces",
+         "urn": "ui:formats.urn"
+        }
+       },
+       "uppercase": {
+        "label": "ui:generate.uppercase"
+       },
+       "namespace": {
+        "label": "ui:generate.namespace",
+        "values": {
+         "dns": "DNS",
+         "url": "URL",
+         "oid": "OID",
+         "x500": "X.500",
+         "custom": "ui:namespaces.custom"
+        },
+        "shot": "v5"
+       },
+       "customNamespace": {
+        "label": "ui:generate.customNamespace"
+       }
+      },
+      "limits": [
+       "MAX_COUNT",
+       "MAX_NAME"
+      ],
+      "related": [
+       "random-string",
+       "password",
+       "hash",
+       "unix-time",
+       "jwt"
+      ],
+      "keyphrases": [
+       "uuid generator",
+       "uuid decoder"
+      ]
+     },
+     "title": "UUID and ULID generator and decoder",
+     "description": "Generate UUID v4, v7, v5 and v3 or ULIDs, one or a thousand at a time, and inspect one: its version, variant and the time inside it. Runs in the tab.",
+     "draft": true,
+     "keywords": [
+      "uuid generator",
+      "uuid v4",
+      "uuid v7",
+      "ulid generator",
+      "uuid decoder",
+      "guid generator",
+      "uuid v5"
+     ]
+    },
+    "body": "\n# UUID and ULID generator and decoder\n\n{{facts.summary}}\n\n{{media.demo}}\n\nThe UUID / ULID tool makes identifiers and reads them. {{ui:generate.title}} makes UUIDs of versions 4, 7, 5 and 3,\nthe nil and the max UUID, and ULIDs, one at a time or in a batch. {{ui:inspect.title}} reads a UUID or a ULID you paste:\nits version, its variant, the time inside it and the same 128 bits written the other way.\n\nIt runs in the browser tab and works offline. The random bits come from the browser's cryptographic generator, and\nnothing is sent anywhere.\n\n## How it works {#how}\n\nChoose what to make in {{ui:generate.type}}. For {{ui:types.v4}}, {{ui:types.v7}} and {{ui:types.ulid}} a new batch is\nmade when the tool opens, when you change the type or {{ui:generate.count}}, and when you press\n{{ui:generate.generate}}. {{ui:generate.format}} and {{ui:generate.uppercase}} rewrite the identifiers shown and make no\nnew ones. {{ui:generate.copy}}, or {{ui:generate.copyAll}} for a batch, copies them one per line.\n\nUUID v7 and ULID begin with the time in milliseconds, so they sort in the order they were made. On one page each new\nUUID v7 is greater than the one before, even within the same millisecond.\n\n{{ui:types.v5}} and {{ui:types.v3}} are made from a {{ui:generate.namespace}} and a {{ui:generate.name}}: the same pair\nalways gives the same UUID. {{ui:types.nil}} and {{ui:types.max}} are the two fixed values of RFC 9562.\n\nPaste one identifier into {{ui:inspect.paste}}: with or without hyphens, in braces, with the urn:uuid: prefix, in any\ncase. The table names its kind, version and variant, shows the time of UUID v1, v6, v7 and ULID in UTC, in local time\nand relative to now, and gives the same identifier as a ULID or as a UUID. A wrong length or character is named with its\nposition.\n\n## Step by step {#steps}\n\n### A batch of UUID v7, then one inspected {#tour.main}\n\n1. Choose {{ui:types.v7}}. {#step.main.type}\n2. Make five: they sort in the order they were made. {#step.main.count}\n3. {{ui:generate.copyAll}} copies them, one per line. {#step.main.copy}\n4. Paste one into {{ui:inspect.title}}: it shows when it was made. {#step.main.inspect}\n\n### Name-based UUIDs {#tour.named}\n\n{{media.shot.v5}}\n\n1. Choose {{ui:types.v5}}: the namespace and the name appear. {#step.named.type}\n2. The same namespace and name always give the same UUID. {#step.named.name}\n3. {{ui:types.v3}} uses MD5 instead of SHA-1; v5 is preferred. {#step.named.md5}\n\n## Settings {#settings}\n\n{{facts.settings}}\n\n- What is made. {{ui:types.v4}} is 122 random bits; {{ui:types.v7}} and {{ui:types.ulid}} begin with the time;\n  {{ui:types.v5}} and {{ui:types.v3}} come from a namespace and a name. {#setting.type}\n- How many identifiers of a random type are made at once, one per line. {#setting.count}\n- How a UUID is written: with hyphens, without them, in braces, or as a URN. A ULID has one form only. {#setting.format}\n- Writes the hex digits of a UUID in upper case. The urn:uuid: prefix stays in lower case. {#setting.uppercase}\n- The namespace of UUID v5 and v3: one of the four RFC 9562 defines, or your own. {#setting.namespace}\n- Your own namespace, a UUID, used with {{ui:namespaces.custom}}. It is kept for the next time. {#setting.customNamespace}\n\n## Limits {#limits}\n\n{{facts.limits}}\n\n## What stays on your computer {#privacy}\n\n{{facts.history}}\n\n## From the new tab {#new-tab}\n\n{{facts.newTab}}\n\n## Related tools {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   }
+  },
+  "lock": {
+   "version": 1,
+   "tool": "uuid",
+   "facts": "72f8d82c2c80ed86",
+   "tours": {
+    "main": {
+     "source": "050057d8b37622e6",
+     "checkpoints": {
+      "batch": "f320e11ec032f684",
+      "inspected": "6cfd1119c4146ed9"
+     }
+    },
+    "named": {
+     "source": "3a71c33aa168451f",
+     "checkpoints": {
+      "v5": "2f7d276000bf1f54",
+      "v3": "34ab40a5b2968377"
+     }
+    }
+   },
+   "pages": {
+    "en": {
+     "front": "f8cf175cd77980d3",
+     "sections": {
+      "_top": {
+       "text": "b37c3bd8c5e7e093",
+       "refs": "a6d1ec82844ba34a"
+      },
+      "how": {
+       "text": "b32e7ecc226eb4d1",
+       "refs": "79961d36c2077c38"
+      },
+      "steps": {
+       "text": "dc058d73a3e3134d",
+       "refs": "e596d6839537fa3c"
+      },
+      "settings": {
+       "text": "1d5e546f328118bd",
+       "refs": "c9872d17d45e8e09"
+      },
+      "limits": {
+       "text": "2378afb4fd3d0607",
+       "refs": "93b6571506e69d04"
+      },
+      "privacy": {
+       "text": "30f2b5a4b1ffe292",
+       "refs": "4650a78357f15afb"
+      },
+      "new-tab": {
+       "text": "0ec3284bedd6dc44",
+       "refs": "241a95032ba48577"
+      },
+      "related": {
+       "text": "a80875a5ef6ed01d",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    }
+   }
+  }
+ }
+}

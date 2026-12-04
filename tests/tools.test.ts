@@ -34,7 +34,7 @@ import { parseMediaName, readToolMedia } from '../src/lib/tools/media.ts';
 import { toolPage, type ToolPageModel } from '../src/lib/tools/page.ts';
 import { toolDefaultLocale, toolPagesWith, type ToolPageEntry } from '../src/lib/tools/pages.ts';
 import { toolTwin } from '../src/lib/tools/twin.ts';
-import { twinPaths } from '../src/lib/twins.ts';
+import { cell, twinPaths } from '../src/lib/twins.ts';
 import { startBuiltServer } from './built-server.ts';
 import { tags, text } from './html.ts';
 import { catalogues, headProblems, ldJsonProblems, pathOf, titlePixels, urlOf } from './seo.ts';
@@ -204,10 +204,11 @@ test('a draft shows its mark; every reference is resolved; every setting of the 
         assert.ok(main.includes(row.label), `${where}: the setting ${row.label}`);
         assert.ok(main.includes(row.default), `${where}: the default of ${row.label}`);
       }
-      // Built without media: the video's place says it is being made.
+      // Built without media: the video's place, on a page that has one, says it is being made.
+      const demo = model.blocks.some(block => block.t === 'video');
       assert.equal(tags(html, 'video').length, 0, `${where}: no video without media`);
-      assert.ok(html.includes('data-media-placeholder="video"'), `${where}: the video's placeholder`);
-      assert.ok(main.includes(t.videoPending), `${where}: the placeholder's words`);
+      assert.equal(html.includes('data-media-placeholder="video"'), demo, `${where}: the video's placeholder`);
+      assert.equal(main.includes(t.videoPending), demo, `${where}: the placeholder's words`);
     }
   }
 });
@@ -281,6 +282,21 @@ test('every limit a tool page lists has its sentence in every language of the si
       }
     }
   }
+});
+
+test('Lines names its limits as fields of its LIMITS object, in a line and in the list', () => {
+  const lines = toolPages.find(page => page.id === 'lines') as ToolPageEntry;
+  const doc = docOf('lines');
+  assert.deepEqual(doc.docs?.pages.en?.front.params.limits?.slice(0, 4), [
+    'LIMITS.maxLines',
+    'LIMITS.maxChars',
+    'LIMITS.liveLines',
+    'LIMITS.liveChars',
+  ]);
+  const html = text(readFileSync(join(dist, pathOf('en', lines.path), 'index.html'), 'utf8'));
+  const max = new Intl.NumberFormat('en').format(doc.limits['LIMITS.maxLines'] as number);
+  assert.ok(html.includes(`takes up to ${max} lines`), 'a line says LIMITS.maxLines');
+  assert.ok(html.includes(catalogues.en.tools.limits['LIMITS.maxLines'].replace('{value}', max)), 'the list says it');
 });
 
 test('with media, the demo is a muted player with its poster and subtitles, and a shot is a picture', () => {
@@ -359,7 +375,7 @@ test('every tool page has a twin in its languages, the same text at both address
       assert.equal(body.includes('draft: true'), model.draft, `${where}: the draft in its front matter`);
       const settings = model.blocks.find(block => block.t === 'settings');
       for (const row of settings?.t === 'settings' ? settings.rows : []) {
-        assert.ok(body.includes(`**${row.label}**`), `${where}: the setting ${row.label}`);
+        assert.ok(body.includes(`**${cell(row.label)}**`), `${where}: the setting ${row.label}`);
       }
     }
   }

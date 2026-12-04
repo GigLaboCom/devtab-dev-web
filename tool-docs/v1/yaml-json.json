@@ -1,0 +1,1068 @@
+{
+ "generator": "devtab tool-docs v1 (scripts/tool-docs.mjs)",
+ "version": 1,
+ "from": {
+  "version": "0.0.1",
+  "commit": "dbd3d6d",
+  "dirty": false
+ },
+ "tool": "yaml-json",
+ "order": 11,
+ "output": {
+  "origin": "input"
+ },
+ "detect": true,
+ "shortcut": null,
+ "keywords": [
+  "yaml",
+  "yml",
+  "json",
+  "yaml to json",
+  "json to yaml",
+  "convert",
+  "kubernetes",
+  "docker compose",
+  "openapi",
+  "anchors"
+ ],
+ "title": {
+  "de": "YAML und JSON",
+  "en": "YAML and JSON",
+  "es": "YAML y JSON",
+  "fr": "YAML et JSON",
+  "pt_BR": "YAML e JSON",
+  "ru": "YAML и JSON"
+ },
+ "summary": {
+  "de": "Wandelt YAML in JSON um und zurück, mit Zeile und Spalte jedes Fehlers.",
+  "en": "Convert YAML to JSON and back, with the line and column of every error.",
+  "es": "Convierte YAML a JSON y viceversa, con la línea y la columna de cada error.",
+  "fr": "Convertit le YAML en JSON et inversement, avec la ligne et la colonne de chaque erreur.",
+  "pt_BR": "Converte YAML em JSON e vice-versa, com a linha e a coluna de cada erro.",
+  "ru": "Преобразует YAML в JSON и обратно и показывает строку и столбец каждой ошибки."
+ },
+ "settings": [
+  {
+   "default": "yaml-to-json",
+   "field": "direction",
+   "kind": "oneOf",
+   "values": [
+    "yaml-to-json",
+    "json-to-yaml"
+   ]
+  },
+  {
+   "default": "1.2",
+   "field": "version",
+   "kind": "oneOf",
+   "values": [
+    "1.2",
+    "1.1"
+   ]
+  },
+  {
+   "default": 2,
+   "field": "jsonIndent",
+   "kind": "oneOf",
+   "values": [
+    2,
+    4,
+    "tab",
+    "minify"
+   ]
+  },
+  {
+   "default": 2,
+   "field": "yamlIndent",
+   "kind": "oneOf",
+   "values": [
+    2,
+    4
+   ]
+  }
+ ],
+ "limits": {
+  "LIVE_INPUT": 65536,
+  "MAX_INPUT": 8388608,
+  "SETTLE_MS": 150,
+  "MAX_DEPTH": 1000
+ },
+ "history": {
+  "kinds": [
+   "to-json",
+   "to-yaml"
+  ],
+  "secretKinds": []
+ },
+ "ui": {
+  "de": {
+   "definition.title": "YAML und JSON",
+   "definition.summary": "Wandelt YAML in JSON um und zurück, mit Zeile und Spalte jedes Fehlers.",
+   "history.kinds.to-json": "YAML → JSON",
+   "history.kinds.to-yaml": "JSON → YAML",
+   "history.records": "Das YAML oder JSON, das Sie eingegeben, eingefügt oder geöffnet haben, die Richtung, die YAML-Version und die Einrückung sowie das Ergebnis.",
+   "history.never": "Eine Eingabe über 8 MB (das Tool lehnt sie ab). YAML und JSON werden unverschlüsselt so gespeichert, wie sie geschrieben sind, samt darin enthaltener Geheimnisse — ein Master-Passwort verschlüsselt sie nicht.",
+   "options.direction": "Richtung",
+   "options.version": "YAML-Version",
+   "options.yamlVersion": "YAML {version}",
+   "options.indent": "Einrückung",
+   "options.spaces": {
+    "one": "{count} Leerzeichen",
+    "other": "{count} Leerzeichen"
+   },
+   "options.tab": "Tabulator",
+   "options.minified": "Minimiert",
+   "options.swap": "Tauschen",
+   "options.run": "Ausführen",
+   "options.cancel": "Abbrechen",
+   "options.openFile": "Datei öffnen",
+   "options.save": "Speichern",
+   "messages.tooLarge": "Die Eingabe ist größer als 8 MB. Dieses Tool wandelt bis zu 8 MB um.",
+   "messages.large": "Große Eingabe: Drücken Sie „Ausführen“ (Ctrl+Enter), um sie umzuwandeln.",
+   "messages.converting": "Umwandlung läuft …",
+   "messages.stopped": "Die Umwandlung wurde angehalten: {reason}",
+   "messages.stoppedPlain": "Die Umwandlung wurde angehalten.",
+   "messages.valid": "Gültiges {name}",
+   "messages.noDocument": "Kein YAML-Dokument.",
+   "messages.errorAt": "Zeile {line}, Spalte {column}: {message}",
+   "messages.errorAtMore": "Zeile {line}, Spalte {column}: {message} (und {count} weitere)",
+   "messages.summary": {
+    "one": "Ergebnis: {size}, {count} Zeile. Zu groß, um es hier anzuzeigen.",
+    "other": "Ergebnis: {size}, {count} Zeilen. Zu groß, um es hier anzuzeigen."
+   },
+   "messages.bytes": {
+    "one": "{count} Byte",
+    "other": "{count} Bytes"
+   },
+   "messages.kilobytes": "{size} KB",
+   "messages.megabytes": "{size} MB",
+   "notes.lostInJson": "JSON kennt keine Kommentare, Anker, Tags oder YAML-Stile: Sie werden nicht übernommen.",
+   "notes.aliasesExpanded": "Aliase wurden aufgelöst und Merge-Schlüssel (<<) angewendet: JSON kennt keine Verweise.",
+   "notes.documents": {
+    "one": "{count} YAML-Dokument wurde zu einem JSON-Array mit {count} Element.",
+    "other": "{count} YAML-Dokumente wurden zu einem JSON-Array mit {count} Elementen."
+   },
+   "notes.unknownTag": "Unbekanntes Tag {tag} in Zeile {line}, Spalte {column} wurde verworfen; der Wert bleibt als einfaches YAML erhalten.",
+   "notes.unknownTags": {
+    "one": "{count} unbekanntes Tag wurde verworfen, zuerst {tag} in Zeile {line}, Spalte {column}; der Wert bleibt als einfaches YAML erhalten.",
+    "other": "{count} unbekannte Tags wurden verworfen, zuerst {tag} in Zeile {line}, Spalte {column}; die Werte bleiben als einfaches YAML erhalten."
+   },
+   "notes.inexactNumbers": {
+    "one": "{count} Zahl bleibt so erhalten, wie sie geschrieben wurde, lässt sich aber nicht exakt als Double darstellen (RFC 8259 §6): JSON.parse in JavaScript würde sie ändern.",
+    "other": "{count} Zahlen bleiben so erhalten, wie sie geschrieben wurden, lassen sich aber nicht exakt als Double darstellen (RFC 8259 §6): JSON.parse in JavaScript würde sie ändern."
+   },
+   "errors.aliasBomb": "Aliase werden zu mehr als {count} Knoten aufgelöst: abgelehnt (eine Alias-Bombe?)",
+   "errors.tooDeep": "Verschachtelung tiefer als {max} Ebenen",
+   "errors.tooDeepParser": "Verschachtelung zu tief für den YAML-Parser: Hier ist ihm der Stack ausgegangen",
+   "errors.tooDeepPrinter": "Verschachtelung zu tief für die YAML-Ausgabe: Hier ist der Stack ausgegangen",
+   "errors.tooDeepConvert": "Verschachtelung zu tief zum Umwandeln: Der Stack ist ausgegangen",
+   "errors.resultTooLarge": "das JSON wäre länger als 64 Mi Zeichen: abgelehnt",
+   "errors.mergeNeedsMaps": "ein Merge-Schlüssel (<<) braucht eine Map oder eine Liste von Maps",
+   "errors.complexKey": "ein Schlüssel, der selbst eine Map oder eine Sequenz ist, hat in JSON keine Entsprechung",
+   "errors.unknownAlias": "unbekannter Alias *{name}",
+   "errors.aliasCycle": "Alias *{name} verweist auf einen Knoten, der ihn enthält: JSON kennt keine Zyklen",
+   "errors.duplicateJsonKey": "zwei Schlüssel werden in JSON zu {key}",
+   "errors.duplicateYamlKey": "doppelter Schlüssel {key}: YAML verlangt eindeutige Schlüssel",
+   "errors.notFinite": "{source} hat in JSON keine Entsprechung: JSON-Zahlen sind endlich (RFC 8259 §6)",
+   "errors.tagMismatch": "der Wert passt nicht zu seinem Tag {tag}",
+   "restore.locked": "Dieser Eintrag ist verschlüsselt: Entsperren Sie den Verlauf, um ihn zu öffnen.",
+   "restore.newerSchema": "Dieser Eintrag stammt aus einer neueren Version des Tools.",
+   "restore.failed": "Dieser Eintrag konnte nicht geöffnet werden.",
+   "restore.opened": "Aus dem Verlauf geöffnet: {label}.",
+   "restore.anEntry": "ein Eintrag",
+   "entry.fromYaml": "YAML {version} → JSON",
+   "entry.toYaml": "JSON → YAML",
+   "entry.errorAt": "Fehler in Zeile {line}, Spalte {column}",
+   "entry.documents": {
+    "one": "{count} Dokument",
+    "other": "{count} Dokumente"
+   },
+   "entry.characters": {
+    "one": "{count} Zeichen",
+    "other": "{count} Zeichen"
+   },
+   "entry.copied": "kopiert",
+   "entry.saved": "gespeichert",
+   "entry.swapped": "getauscht"
+  },
+  "en": {
+   "definition.title": "YAML and JSON",
+   "definition.summary": "Convert YAML to JSON and back, with the line and column of every error.",
+   "history.kinds.to-json": "YAML → JSON",
+   "history.kinds.to-yaml": "JSON → YAML",
+   "history.records": "The YAML or JSON you typed, pasted or opened, the direction, YAML version and indent, and the result.",
+   "history.never": "An input over 8 MB (the tool refuses it). YAML and JSON are kept in clear as written, secrets in them included — a master password does not encrypt them.",
+   "options.direction": "Direction",
+   "options.version": "YAML version",
+   "options.yamlVersion": "YAML {version}",
+   "options.indent": "Indent",
+   "options.spaces": {
+    "one": "{count} space",
+    "other": "{count} spaces"
+   },
+   "options.tab": "Tab",
+   "options.minified": "Minified",
+   "options.swap": "Swap",
+   "options.run": "Run",
+   "options.cancel": "Cancel",
+   "options.openFile": "Open file",
+   "options.save": "Save",
+   "messages.tooLarge": "Input is larger than 8 MB. This tool converts up to 8 MB.",
+   "messages.large": "Large input: press Run (Ctrl+Enter) to convert it.",
+   "messages.converting": "Converting…",
+   "messages.stopped": "The conversion stopped: {reason}",
+   "messages.stoppedPlain": "The conversion stopped.",
+   "messages.valid": "Valid {name}",
+   "messages.noDocument": "No YAML document.",
+   "messages.errorAt": "Line {line}, column {column}: {message}",
+   "messages.errorAtMore": "Line {line}, column {column}: {message} (and {count} more)",
+   "messages.summary": {
+    "one": "Result: {size}, {count} line. Too large to show here.",
+    "other": "Result: {size}, {count} lines. Too large to show here."
+   },
+   "messages.bytes": {
+    "one": "{count} byte",
+    "other": "{count} bytes"
+   },
+   "messages.kilobytes": "{size} KB",
+   "messages.megabytes": "{size} MB",
+   "notes.lostInJson": "JSON has no comments, anchors, tags or YAML styles: they are not carried over.",
+   "notes.aliasesExpanded": "Aliases were expanded and merge keys (<<) applied: JSON has no references.",
+   "notes.documents": {
+    "one": "{count} YAML document became a JSON array of {count} item.",
+    "other": "{count} YAML documents became a JSON array of {count} items."
+   },
+   "notes.unknownTag": "Unknown tag {tag} at line {line}, column {column} was dropped; the value is kept as plain YAML.",
+   "notes.unknownTags": {
+    "one": "{count} unknown tag was dropped, the first: {tag} at line {line}, column {column}; the value is kept as plain YAML.",
+    "other": "{count} unknown tags were dropped, the first: {tag} at line {line}, column {column}; the values are kept as plain YAML."
+   },
+   "notes.inexactNumbers": {
+    "one": "{count} number is kept as written but can't be held exactly by a double (RFC 8259 §6): JSON.parse in JavaScript would change it.",
+    "other": "{count} numbers are kept as written but can't be held exactly by a double (RFC 8259 §6): JSON.parse in JavaScript would change them."
+   },
+   "errors.aliasBomb": "aliases expand to more than {count} nodes: refusing (an alias bomb?)",
+   "errors.tooDeep": "nesting deeper than {max} levels",
+   "errors.tooDeepParser": "nesting too deep for the YAML parser: it ran out of stack here",
+   "errors.tooDeepPrinter": "nesting too deep for the YAML printer: it ran out of stack here",
+   "errors.tooDeepConvert": "nesting too deep to convert: it ran out of stack",
+   "errors.resultTooLarge": "the JSON would be longer than 64 Mi characters: refusing",
+   "errors.mergeNeedsMaps": "a merge key (<<) needs a mapping or a list of mappings",
+   "errors.complexKey": "a key that is a mapping or a sequence has no JSON equivalent",
+   "errors.unknownAlias": "unknown alias *{name}",
+   "errors.aliasCycle": "alias *{name} refers to a node that contains it: JSON has no cycles",
+   "errors.duplicateJsonKey": "two keys become {key} in JSON",
+   "errors.duplicateYamlKey": "duplicate key {key}: YAML requires unique keys",
+   "errors.notFinite": "{source} has no JSON equivalent: JSON numbers are finite (RFC 8259 §6)",
+   "errors.tagMismatch": "the value does not fit its tag {tag}",
+   "restore.locked": "This entry is encrypted: unlock the history to open it.",
+   "restore.newerSchema": "This entry was kept by a newer version of the tool.",
+   "restore.failed": "This entry could not be opened.",
+   "restore.opened": "Opened from History: {label}.",
+   "restore.anEntry": "an entry",
+   "entry.fromYaml": "YAML {version} → JSON",
+   "entry.toYaml": "JSON → YAML",
+   "entry.errorAt": "error at line {line}, column {column}",
+   "entry.documents": {
+    "one": "{count} document",
+    "other": "{count} documents"
+   },
+   "entry.characters": {
+    "one": "{count} character",
+    "other": "{count} characters"
+   },
+   "entry.copied": "copied",
+   "entry.saved": "saved",
+   "entry.swapped": "swapped"
+  },
+  "es": {
+   "definition.title": "YAML y JSON",
+   "definition.summary": "Convierte YAML a JSON y viceversa, con la línea y la columna de cada error.",
+   "history.kinds.to-json": "YAML → JSON",
+   "history.kinds.to-yaml": "JSON → YAML",
+   "history.records": "El YAML o JSON que escribiste, pegaste o abriste, la dirección, la versión de YAML y la sangría, y el resultado.",
+   "history.never": "Una entrada de más de 8 MB (la herramienta la rechaza). YAML y JSON se guardan en claro tal como están escritos, con los secretos que contengan: una contraseña maestra no los cifra.",
+   "options.direction": "Dirección",
+   "options.version": "Versión de YAML",
+   "options.yamlVersion": "YAML {version}",
+   "options.indent": "Sangría",
+   "options.spaces": {
+    "one": "{count} espacio",
+    "many": "{count} espacios",
+    "other": "{count} espacios"
+   },
+   "options.tab": "Tabulación",
+   "options.minified": "Minificado",
+   "options.swap": "Intercambiar",
+   "options.run": "Ejecutar",
+   "options.cancel": "Cancelar",
+   "options.openFile": "Abrir archivo",
+   "options.save": "Guardar",
+   "messages.tooLarge": "La entrada supera los 8 MB. Esta herramienta convierte hasta 8 MB.",
+   "messages.large": "Entrada grande: pulsa «Ejecutar» (Ctrl+Enter) para convertirla.",
+   "messages.converting": "Convirtiendo…",
+   "messages.stopped": "La conversión se detuvo: {reason}",
+   "messages.stoppedPlain": "La conversión se detuvo.",
+   "messages.valid": "{name} válido",
+   "messages.noDocument": "No hay ningún documento YAML.",
+   "messages.errorAt": "Línea {line}, columna {column}: {message}",
+   "messages.errorAtMore": "Línea {line}, columna {column}: {message} (y {count} más)",
+   "messages.summary": {
+    "one": "Resultado: {size}, {count} línea. Demasiado grande para mostrarlo aquí.",
+    "many": "Resultado: {size}, {count} líneas. Demasiado grande para mostrarlo aquí.",
+    "other": "Resultado: {size}, {count} líneas. Demasiado grande para mostrarlo aquí."
+   },
+   "messages.bytes": {
+    "one": "{count} byte",
+    "many": "{count} bytes",
+    "other": "{count} bytes"
+   },
+   "messages.kilobytes": "{size} KB",
+   "messages.megabytes": "{size} MB",
+   "notes.lostInJson": "JSON no tiene comentarios, anclas, etiquetas ni estilos de YAML: no se conservan.",
+   "notes.aliasesExpanded": "Los alias se expandieron y las claves de combinación (<<) se aplicaron: JSON no tiene referencias.",
+   "notes.documents": {
+    "one": "{count} documento YAML se convirtió en un array JSON de {count} elemento.",
+    "many": "{count} documentos YAML se convirtieron en un array JSON de {count} elementos.",
+    "other": "{count} documentos YAML se convirtieron en un array JSON de {count} elementos."
+   },
+   "notes.unknownTag": "Se descartó la etiqueta desconocida {tag} en la línea {line}, columna {column}; el valor se conserva como YAML simple.",
+   "notes.unknownTags": {
+    "one": "Se descartó {count} etiqueta desconocida, la primera: {tag} en la línea {line}, columna {column}; el valor se conserva como YAML simple.",
+    "many": "Se descartaron {count} etiquetas desconocidas, la primera: {tag} en la línea {line}, columna {column}; los valores se conservan como YAML simple.",
+    "other": "Se descartaron {count} etiquetas desconocidas, la primera: {tag} en la línea {line}, columna {column}; los valores se conservan como YAML simple."
+   },
+   "notes.inexactNumbers": {
+    "one": "{count} número se conserva tal como está escrito, pero un double no puede representarlo con exactitud (RFC 8259 §6): JSON.parse de JavaScript lo cambiaría.",
+    "many": "{count} números se conservan tal como están escritos, pero un double no puede representarlos con exactitud (RFC 8259 §6): JSON.parse de JavaScript los cambiaría.",
+    "other": "{count} números se conservan tal como están escritos, pero un double no puede representarlos con exactitud (RFC 8259 §6): JSON.parse de JavaScript los cambiaría."
+   },
+   "errors.aliasBomb": "los alias se expanden a más de {count} nodos: se rechaza (¿una bomba de alias?)",
+   "errors.tooDeep": "anidamiento de más de {max} niveles",
+   "errors.tooDeepParser": "anidamiento demasiado profundo para el analizador de YAML: aquí se quedó sin pila",
+   "errors.tooDeepPrinter": "anidamiento demasiado profundo para el generador de YAML: aquí se quedó sin pila",
+   "errors.tooDeepConvert": "anidamiento demasiado profundo para convertir: se quedó sin pila",
+   "errors.resultTooLarge": "el JSON tendría más de 64 Mi caracteres: se rechaza",
+   "errors.mergeNeedsMaps": "una clave de combinación (<<) necesita un mapa o una lista de mapas",
+   "errors.complexKey": "una clave que es un mapa o una secuencia no tiene equivalente en JSON",
+   "errors.unknownAlias": "alias desconocido *{name}",
+   "errors.aliasCycle": "el alias *{name} se refiere a un nodo que lo contiene: JSON no tiene ciclos",
+   "errors.duplicateJsonKey": "dos claves se convierten en {key} en JSON",
+   "errors.duplicateYamlKey": "clave duplicada {key}: YAML exige claves únicas",
+   "errors.notFinite": "{source} no tiene equivalente en JSON: los números de JSON son finitos (RFC 8259 §6)",
+   "errors.tagMismatch": "el valor no encaja con su etiqueta {tag}",
+   "restore.locked": "Esta entrada está cifrada: desbloquea el historial para abrirla.",
+   "restore.newerSchema": "Esta entrada la guardó una versión más reciente de la herramienta.",
+   "restore.failed": "No se pudo abrir esta entrada.",
+   "restore.opened": "Abierto desde el historial: {label}.",
+   "restore.anEntry": "una entrada",
+   "entry.fromYaml": "YAML {version} → JSON",
+   "entry.toYaml": "JSON → YAML",
+   "entry.errorAt": "error en la línea {line}, columna {column}",
+   "entry.documents": {
+    "one": "{count} documento",
+    "many": "{count} documentos",
+    "other": "{count} documentos"
+   },
+   "entry.characters": {
+    "one": "{count} carácter",
+    "many": "{count} caracteres",
+    "other": "{count} caracteres"
+   },
+   "entry.copied": "copiado",
+   "entry.saved": "guardado",
+   "entry.swapped": "intercambiado"
+  },
+  "fr": {
+   "definition.title": "YAML et JSON",
+   "definition.summary": "Convertit le YAML en JSON et inversement, avec la ligne et la colonne de chaque erreur.",
+   "history.kinds.to-json": "YAML → JSON",
+   "history.kinds.to-yaml": "JSON → YAML",
+   "history.records": "Le YAML ou le JSON que vous avez saisi, collé ou ouvert, le sens, la version de YAML et l’indentation, ainsi que le résultat.",
+   "history.never": "Une entrée de plus de 8 Mo (l’outil la refuse). Le YAML et le JSON sont conservés en clair tels qu’écrits, secrets compris : un mot de passe principal ne les chiffre pas.",
+   "options.direction": "Sens",
+   "options.version": "Version de YAML",
+   "options.yamlVersion": "YAML {version}",
+   "options.indent": "Indentation",
+   "options.spaces": {
+    "one": "{count} espace",
+    "many": "{count} espaces",
+    "other": "{count} espaces"
+   },
+   "options.tab": "Tabulation",
+   "options.minified": "Minifié",
+   "options.swap": "Inverser",
+   "options.run": "Exécuter",
+   "options.cancel": "Annuler",
+   "options.openFile": "Ouvrir un fichier",
+   "options.save": "Enregistrer",
+   "messages.tooLarge": "L’entrée dépasse 8 Mo. Cet outil convertit jusqu’à 8 Mo.",
+   "messages.large": "Entrée volumineuse : appuyez sur « Exécuter » (Ctrl+Enter) pour la convertir.",
+   "messages.converting": "Conversion en cours…",
+   "messages.stopped": "La conversion s’est arrêtée : {reason}",
+   "messages.stoppedPlain": "La conversion s’est arrêtée.",
+   "messages.valid": "{name} valide",
+   "messages.noDocument": "Aucun document YAML.",
+   "messages.errorAt": "Ligne {line}, colonne {column} : {message}",
+   "messages.errorAtMore": "Ligne {line}, colonne {column} : {message} (et {count} de plus)",
+   "messages.summary": {
+    "one": "Résultat : {size}, {count} ligne. Trop volumineux pour être affiché ici.",
+    "many": "Résultat : {size}, {count} lignes. Trop volumineux pour être affiché ici.",
+    "other": "Résultat : {size}, {count} lignes. Trop volumineux pour être affiché ici."
+   },
+   "messages.bytes": {
+    "one": "{count} octet",
+    "many": "{count} octets",
+    "other": "{count} octets"
+   },
+   "messages.kilobytes": "{size} Ko",
+   "messages.megabytes": "{size} Mo",
+   "notes.lostInJson": "JSON n’a ni commentaires, ni ancres, ni étiquettes, ni styles YAML : ils ne sont pas repris.",
+   "notes.aliasesExpanded": "Les alias ont été développés et les clés de fusion (<<) appliquées : JSON n’a pas de références.",
+   "notes.documents": {
+    "one": "{count} document YAML est devenu un tableau JSON de {count} élément.",
+    "many": "{count} documents YAML sont devenus un tableau JSON de {count} éléments.",
+    "other": "{count} documents YAML sont devenus un tableau JSON de {count} éléments."
+   },
+   "notes.unknownTag": "L’étiquette inconnue {tag} à la ligne {line}, colonne {column} a été ignorée ; la valeur est conservée comme du YAML simple.",
+   "notes.unknownTags": {
+    "one": "{count} étiquette inconnue a été ignorée, la première : {tag} à la ligne {line}, colonne {column} ; la valeur est conservée comme du YAML simple.",
+    "many": "{count} étiquettes inconnues ont été ignorées, la première : {tag} à la ligne {line}, colonne {column} ; les valeurs sont conservées comme du YAML simple.",
+    "other": "{count} étiquettes inconnues ont été ignorées, la première : {tag} à la ligne {line}, colonne {column} ; les valeurs sont conservées comme du YAML simple."
+   },
+   "notes.inexactNumbers": {
+    "one": "{count} nombre est conservé tel qu’écrit, mais un double ne peut pas le représenter exactement (RFC 8259 §6) : JSON.parse de JavaScript le modifierait.",
+    "many": "{count} nombres sont conservés tels qu’écrits, mais un double ne peut pas les représenter exactement (RFC 8259 §6) : JSON.parse de JavaScript les modifierait.",
+    "other": "{count} nombres sont conservés tels qu’écrits, mais un double ne peut pas les représenter exactement (RFC 8259 §6) : JSON.parse de JavaScript les modifierait."
+   },
+   "errors.aliasBomb": "les alias se développent en plus de {count} nœuds : refusé (une bombe d’alias ?)",
+   "errors.tooDeep": "imbrication de plus de {max} niveaux",
+   "errors.tooDeepParser": "imbrication trop profonde pour l’analyseur YAML : il a manqué de pile ici",
+   "errors.tooDeepPrinter": "imbrication trop profonde pour l’écriture du YAML : la pile s’est épuisée ici",
+   "errors.tooDeepConvert": "imbrication trop profonde pour être convertie : la pile s’est épuisée",
+   "errors.resultTooLarge": "le JSON dépasserait 64 Mi caractères : refusé",
+   "errors.mergeNeedsMaps": "une clé de fusion (<<) exige une table ou une liste de tables",
+   "errors.complexKey": "une clé qui est elle-même une table ou une séquence n’a pas d’équivalent en JSON",
+   "errors.unknownAlias": "alias inconnu *{name}",
+   "errors.aliasCycle": "l’alias *{name} renvoie à un nœud qui le contient : JSON n’a pas de cycles",
+   "errors.duplicateJsonKey": "deux clés deviennent {key} en JSON",
+   "errors.duplicateYamlKey": "clé en double {key} : YAML exige des clés uniques",
+   "errors.notFinite": "{source} n’a pas d’équivalent en JSON : les nombres JSON sont finis (RFC 8259 §6)",
+   "errors.tagMismatch": "la valeur ne correspond pas à son étiquette {tag}",
+   "restore.locked": "Cette entrée est chiffrée : déverrouillez l’historique pour l’ouvrir.",
+   "restore.newerSchema": "Cette entrée a été enregistrée par une version plus récente de l’outil.",
+   "restore.failed": "Impossible d’ouvrir cette entrée.",
+   "restore.opened": "Ouvert depuis l’historique : {label}.",
+   "restore.anEntry": "une entrée",
+   "entry.fromYaml": "YAML {version} → JSON",
+   "entry.toYaml": "JSON → YAML",
+   "entry.errorAt": "erreur à la ligne {line}, colonne {column}",
+   "entry.documents": {
+    "one": "{count} document",
+    "many": "{count} documents",
+    "other": "{count} documents"
+   },
+   "entry.characters": {
+    "one": "{count} caractère",
+    "many": "{count} caractères",
+    "other": "{count} caractères"
+   },
+   "entry.copied": "copié",
+   "entry.saved": "enregistré",
+   "entry.swapped": "inversé"
+  },
+  "pt_BR": {
+   "definition.title": "YAML e JSON",
+   "definition.summary": "Converte YAML em JSON e vice-versa, com a linha e a coluna de cada erro.",
+   "history.kinds.to-json": "YAML → JSON",
+   "history.kinds.to-yaml": "JSON → YAML",
+   "history.records": "O YAML ou JSON que você digitou, colou ou abriu, a direção, a versão do YAML e o recuo, e o resultado.",
+   "history.never": "Uma entrada acima de 8 MB (a ferramenta a recusa). YAML e JSON são guardados em claro, como foram escritos, com os segredos que houver neles — uma senha mestra não os criptografa.",
+   "options.direction": "Direção",
+   "options.version": "Versão do YAML",
+   "options.yamlVersion": "YAML {version}",
+   "options.indent": "Recuo",
+   "options.spaces": {
+    "one": "{count} espaço",
+    "many": "{count} espaços",
+    "other": "{count} espaços"
+   },
+   "options.tab": "Tabulação",
+   "options.minified": "Minificado",
+   "options.swap": "Trocar",
+   "options.run": "Executar",
+   "options.cancel": "Cancelar",
+   "options.openFile": "Abrir arquivo",
+   "options.save": "Salvar",
+   "messages.tooLarge": "A entrada tem mais de 8 MB. Esta ferramenta converte até 8 MB.",
+   "messages.large": "Entrada grande: pressione “Executar” (Ctrl+Enter) para convertê-la.",
+   "messages.converting": "Convertendo…",
+   "messages.stopped": "A conversão parou: {reason}",
+   "messages.stoppedPlain": "A conversão parou.",
+   "messages.valid": "{name} válido",
+   "messages.noDocument": "Nenhum documento YAML.",
+   "messages.errorAt": "Linha {line}, coluna {column}: {message}",
+   "messages.errorAtMore": "Linha {line}, coluna {column}: {message} (e mais {count})",
+   "messages.summary": {
+    "one": "Resultado: {size}, {count} linha. Grande demais para mostrar aqui.",
+    "many": "Resultado: {size}, {count} linhas. Grande demais para mostrar aqui.",
+    "other": "Resultado: {size}, {count} linhas. Grande demais para mostrar aqui."
+   },
+   "messages.bytes": {
+    "one": "{count} byte",
+    "many": "{count} bytes",
+    "other": "{count} bytes"
+   },
+   "messages.kilobytes": "{size} KB",
+   "messages.megabytes": "{size} MB",
+   "notes.lostInJson": "JSON não tem comentários, âncoras, tags nem estilos do YAML: eles não são levados adiante.",
+   "notes.aliasesExpanded": "Os aliases foram expandidos e as chaves de mesclagem (<<) aplicadas: JSON não tem referências.",
+   "notes.documents": {
+    "one": "{count} documento YAML virou um array JSON de {count} item.",
+    "many": "{count} documentos YAML viraram um array JSON de {count} itens.",
+    "other": "{count} documentos YAML viraram um array JSON de {count} itens."
+   },
+   "notes.unknownTag": "A tag desconhecida {tag} na linha {line}, coluna {column} foi descartada; o valor é mantido como YAML simples.",
+   "notes.unknownTags": {
+    "one": "{count} tag desconhecida foi descartada, a primeira: {tag} na linha {line}, coluna {column}; o valor é mantido como YAML simples.",
+    "many": "{count} tags desconhecidas foram descartadas, a primeira: {tag} na linha {line}, coluna {column}; os valores são mantidos como YAML simples.",
+    "other": "{count} tags desconhecidas foram descartadas, a primeira: {tag} na linha {line}, coluna {column}; os valores são mantidos como YAML simples."
+   },
+   "notes.inexactNumbers": {
+    "one": "{count} número é mantido como foi escrito, mas um double não consegue representá-lo com exatidão (RFC 8259 §6): o JSON.parse do JavaScript o alteraria.",
+    "many": "{count} números são mantidos como foram escritos, mas um double não consegue representá-los com exatidão (RFC 8259 §6): o JSON.parse do JavaScript os alteraria.",
+    "other": "{count} números são mantidos como foram escritos, mas um double não consegue representá-los com exatidão (RFC 8259 §6): o JSON.parse do JavaScript os alteraria."
+   },
+   "errors.aliasBomb": "os aliases se expandem para mais de {count} nós: recusado (uma bomba de aliases?)",
+   "errors.tooDeep": "aninhamento mais profundo que {max} níveis",
+   "errors.tooDeepParser": "aninhamento fundo demais para o analisador de YAML: aqui ele ficou sem pilha",
+   "errors.tooDeepPrinter": "aninhamento fundo demais para a saída em YAML: aqui a pilha acabou",
+   "errors.tooDeepConvert": "aninhamento fundo demais para converter: a pilha acabou",
+   "errors.resultTooLarge": "o JSON teria mais de 64 Mi caracteres: recusado",
+   "errors.mergeNeedsMaps": "uma chave de mesclagem (<<) precisa de um mapa ou de uma lista de mapas",
+   "errors.complexKey": "uma chave que é um mapa ou uma sequência não tem equivalente em JSON",
+   "errors.unknownAlias": "alias desconhecido *{name}",
+   "errors.aliasCycle": "o alias *{name} se refere a um nó que o contém: JSON não tem ciclos",
+   "errors.duplicateJsonKey": "duas chaves viram {key} em JSON",
+   "errors.duplicateYamlKey": "chave duplicada {key}: o YAML exige chaves únicas",
+   "errors.notFinite": "{source} não tem equivalente em JSON: os números do JSON são finitos (RFC 8259 §6)",
+   "errors.tagMismatch": "o valor não combina com a sua tag {tag}",
+   "restore.locked": "Esta entrada está criptografada: desbloqueie o histórico para abri-la.",
+   "restore.newerSchema": "Esta entrada foi salva por uma versão mais recente da ferramenta.",
+   "restore.failed": "Não foi possível abrir esta entrada.",
+   "restore.opened": "Aberto do histórico: {label}.",
+   "restore.anEntry": "uma entrada",
+   "entry.fromYaml": "YAML {version} → JSON",
+   "entry.toYaml": "JSON → YAML",
+   "entry.errorAt": "erro na linha {line}, coluna {column}",
+   "entry.documents": {
+    "one": "{count} documento",
+    "many": "{count} documentos",
+    "other": "{count} documentos"
+   },
+   "entry.characters": {
+    "one": "{count} caractere",
+    "many": "{count} caracteres",
+    "other": "{count} caracteres"
+   },
+   "entry.copied": "copiado",
+   "entry.saved": "salvo",
+   "entry.swapped": "trocado"
+  },
+  "ru": {
+   "definition.title": "YAML и JSON",
+   "definition.summary": "Преобразует YAML в JSON и обратно и показывает строку и столбец каждой ошибки.",
+   "history.kinds.to-json": "YAML → JSON",
+   "history.kinds.to-yaml": "JSON → YAML",
+   "history.records": "YAML или JSON, который вы ввели, вставили или открыли, направление, версия YAML и отступ, а также результат.",
+   "history.never": "Ввод больше 8 МБ (инструмент его отклоняет). YAML и JSON хранятся открытым текстом как есть, вместе с секретами в них — мастер-пароль их не шифрует.",
+   "options.direction": "Направление",
+   "options.version": "Версия YAML",
+   "options.yamlVersion": "YAML {version}",
+   "options.indent": "Отступ",
+   "options.spaces": {
+    "one": "{count} пробел",
+    "few": "{count} пробела",
+    "many": "{count} пробелов",
+    "other": "{count} пробела"
+   },
+   "options.tab": "Табуляция",
+   "options.minified": "В одну строку",
+   "options.swap": "Поменять",
+   "options.run": "Запустить",
+   "options.cancel": "Отмена",
+   "options.openFile": "Открыть файл",
+   "options.save": "Сохранить",
+   "messages.tooLarge": "Ввод больше 8 МБ. Этот инструмент преобразует до 8 МБ.",
+   "messages.large": "Большой ввод: нажмите «Запустить» (Ctrl+Enter), чтобы преобразовать его.",
+   "messages.converting": "Преобразование…",
+   "messages.stopped": "Преобразование остановлено: {reason}",
+   "messages.stoppedPlain": "Преобразование остановлено.",
+   "messages.valid": "{name} корректен",
+   "messages.noDocument": "Нет YAML-документа.",
+   "messages.errorAt": "Строка {line}, столбец {column}: {message}",
+   "messages.errorAtMore": "Строка {line}, столбец {column}: {message} (и ещё {count})",
+   "messages.summary": {
+    "one": "Результат: {size}, {count} строка. Слишком большой, чтобы показать его здесь.",
+    "few": "Результат: {size}, {count} строки. Слишком большой, чтобы показать его здесь.",
+    "many": "Результат: {size}, {count} строк. Слишком большой, чтобы показать его здесь.",
+    "other": "Результат: {size}, {count} строки. Слишком большой, чтобы показать его здесь."
+   },
+   "messages.bytes": {
+    "one": "{count} байт",
+    "few": "{count} байта",
+    "many": "{count} байт",
+    "other": "{count} байта"
+   },
+   "messages.kilobytes": "{size} КБ",
+   "messages.megabytes": "{size} МБ",
+   "notes.lostInJson": "В JSON нет комментариев, якорей, тегов и стилей YAML: они не переносятся.",
+   "notes.aliasesExpanded": "Алиасы развёрнуты, ключи слияния (<<) применены: в JSON нет ссылок.",
+   "notes.documents": {
+    "one": "{count} YAML-документ стал JSON-массивом из {count} элемента.",
+    "few": "{count} YAML-документа стали JSON-массивом из {count} элементов.",
+    "many": "{count} YAML-документов стали JSON-массивом из {count} элементов.",
+    "other": "{count} YAML-документа стали JSON-массивом из {count} элемента."
+   },
+   "notes.unknownTag": "Неизвестный тег {tag} в строке {line}, столбце {column} отброшен; значение сохранено как обычный YAML.",
+   "notes.unknownTags": {
+    "one": "Отброшено неизвестных тегов: {count}, первый: {tag} в строке {line}, столбце {column}; значения сохранены как обычный YAML.",
+    "few": "Отброшено неизвестных тегов: {count}, первый: {tag} в строке {line}, столбце {column}; значения сохранены как обычный YAML.",
+    "many": "Отброшено неизвестных тегов: {count}, первый: {tag} в строке {line}, столбце {column}; значения сохранены как обычный YAML.",
+    "other": "Отброшено неизвестных тегов: {count}, первый: {tag} в строке {line}, столбце {column}; значения сохранены как обычный YAML."
+   },
+   "notes.inexactNumbers": {
+    "one": "{count} число сохранено как записано, но не может быть точно представлено числом двойной точности (RFC 8259 §6): JSON.parse в JavaScript изменил бы его.",
+    "few": "{count} числа сохранены как записаны, но не могут быть точно представлены числами двойной точности (RFC 8259 §6): JSON.parse в JavaScript изменил бы их.",
+    "many": "{count} чисел сохранено как записаны, но они не могут быть точно представлены числами двойной точности (RFC 8259 §6): JSON.parse в JavaScript изменил бы их.",
+    "other": "{count} числа сохранены как записаны, но не могут быть точно представлены числами двойной точности (RFC 8259 §6): JSON.parse в JavaScript изменил бы их."
+   },
+   "errors.aliasBomb": "алиасы разворачиваются больше чем в {count} узлов: отказ (бомба из алиасов?)",
+   "errors.tooDeep": "вложенность глубже {max} уровней",
+   "errors.tooDeepParser": "слишком глубокая вложенность для парсера YAML: здесь у него закончился стек",
+   "errors.tooDeepPrinter": "слишком глубокая вложенность для вывода YAML: здесь закончился стек",
+   "errors.tooDeepConvert": "слишком глубокая вложенность для преобразования: закончился стек",
+   "errors.resultTooLarge": "JSON был бы длиннее 64 Mi символов: отказ",
+   "errors.mergeNeedsMaps": "ключ слияния (<<) требует словарь или список словарей",
+   "errors.complexKey": "ключ, который сам является словарём или последовательностью, не имеет эквивалента в JSON",
+   "errors.unknownAlias": "неизвестный алиас *{name}",
+   "errors.aliasCycle": "алиас *{name} ссылается на узел, который его содержит: в JSON нет циклов",
+   "errors.duplicateJsonKey": "два ключа превращаются в {key} в JSON",
+   "errors.duplicateYamlKey": "повторяющийся ключ {key}: в YAML ключи должны быть уникальными",
+   "errors.notFinite": "{source} не имеет эквивалента в JSON: числа JSON конечны (RFC 8259 §6)",
+   "errors.tagMismatch": "значение не подходит к своему тегу {tag}",
+   "restore.locked": "Эта запись зашифрована: разблокируйте историю, чтобы её открыть.",
+   "restore.newerSchema": "Эту запись сохранила более новая версия инструмента.",
+   "restore.failed": "Эту запись не удалось открыть.",
+   "restore.opened": "Открыто из истории: {label}.",
+   "restore.anEntry": "запись",
+   "entry.fromYaml": "YAML {version} → JSON",
+   "entry.toYaml": "JSON → YAML",
+   "entry.errorAt": "ошибка в строке {line}, столбце {column}",
+   "entry.documents": {
+    "one": "{count} документ",
+    "few": "{count} документа",
+    "many": "{count} документов",
+    "other": "{count} документа"
+   },
+   "entry.characters": {
+    "one": "{count} символ",
+    "few": "{count} символа",
+    "many": "{count} символов",
+    "other": "{count} символа"
+   },
+   "entry.copied": "скопировано",
+   "entry.saved": "сохранено",
+   "entry.swapped": "поменяно местами"
+  }
+ },
+ "kit": {
+  "de": {
+   "copy.copy": "Kopieren",
+   "copy.copied": "Kopiert",
+   "copy.notCopied": "Nicht kopiert",
+   "copy.copyName": "{name} kopieren",
+   "toolPage.resetSettings": "Einstellungen zurücksetzen",
+   "toolPage.settingsReset": "Einstellungen auf die Standardwerte zurückgesetzt.",
+   "shown.characters": {
+    "one": "Angezeigt werden die ersten {shown} von {count} Zeichen.",
+    "other": "Angezeigt werden die ersten {shown} von {count} Zeichen."
+   },
+   "shown.lines": {
+    "one": "Angezeigt werden die ersten {shown} von {count} Zeile.",
+    "other": "Angezeigt werden die ersten {shown} von {count} Zeilen."
+   },
+   "shown.copyTakesAll": "„Kopieren“ kopiert alles.",
+   "shown.copyAndSaveTakeAll": "„Kopieren“ und „Speichern“ nehmen alles."
+  },
+  "en": {
+   "copy.copy": "Copy",
+   "copy.copied": "Copied",
+   "copy.notCopied": "Not copied",
+   "copy.copyName": "Copy {name}",
+   "toolPage.resetSettings": "Reset settings",
+   "toolPage.settingsReset": "Settings reset to defaults.",
+   "shown.characters": {
+    "one": "Showing the first {shown} of {count} character.",
+    "other": "Showing the first {shown} of {count} characters."
+   },
+   "shown.lines": {
+    "one": "Showing the first {shown} of {count} line.",
+    "other": "Showing the first {shown} of {count} lines."
+   },
+   "shown.copyTakesAll": "Copy copies all.",
+   "shown.copyAndSaveTakeAll": "Copy and Save take all."
+  },
+  "es": {
+   "copy.copy": "Copiar",
+   "copy.copied": "Copiado",
+   "copy.notCopied": "No copiado",
+   "copy.copyName": "Copiar {name}",
+   "toolPage.resetSettings": "Restablecer la configuración",
+   "toolPage.settingsReset": "Configuración restablecida a los valores predeterminados.",
+   "shown.characters": {
+    "one": "Se muestran los primeros {shown} de {count} carácter.",
+    "many": "Se muestran los primeros {shown} de {count} de caracteres.",
+    "other": "Se muestran los primeros {shown} de {count} caracteres."
+   },
+   "shown.lines": {
+    "one": "Se muestran las primeras {shown} de {count} línea.",
+    "many": "Se muestran las primeras {shown} de {count} de líneas.",
+    "other": "Se muestran las primeras {shown} de {count} líneas."
+   },
+   "shown.copyTakesAll": "Copiar copia todo.",
+   "shown.copyAndSaveTakeAll": "Copiar y Guardar toman todo."
+  },
+  "fr": {
+   "copy.copy": "Copier",
+   "copy.copied": "Copié",
+   "copy.notCopied": "Non copié",
+   "copy.copyName": "Copier {name}",
+   "toolPage.resetSettings": "Réinitialiser les paramètres",
+   "toolPage.settingsReset": "Paramètres réinitialisés aux valeurs par défaut.",
+   "shown.characters": {
+    "one": "Affichage des {shown} premiers sur {count} caractère.",
+    "many": "Affichage des {shown} premiers sur {count} de caractères.",
+    "other": "Affichage des {shown} premiers sur {count} caractères."
+   },
+   "shown.lines": {
+    "one": "Affichage des {shown} premières sur {count} ligne.",
+    "many": "Affichage des {shown} premières sur {count} de lignes.",
+    "other": "Affichage des {shown} premières sur {count} lignes."
+   },
+   "shown.copyTakesAll": "Copier copie tout.",
+   "shown.copyAndSaveTakeAll": "Copier et Enregistrer prennent tout."
+  },
+  "pt_BR": {
+   "copy.copy": "Copiar",
+   "copy.copied": "Copiado",
+   "copy.notCopied": "Não copiado",
+   "copy.copyName": "Copiar {name}",
+   "toolPage.resetSettings": "Redefinir configurações",
+   "toolPage.settingsReset": "Configurações redefinidas para o padrão.",
+   "shown.characters": {
+    "one": "Mostrando os primeiros {shown} de {count} caractere.",
+    "many": "Mostrando os primeiros {shown} de {count} de caracteres.",
+    "other": "Mostrando os primeiros {shown} de {count} caracteres."
+   },
+   "shown.lines": {
+    "one": "Mostrando as primeiras {shown} de {count} linha.",
+    "many": "Mostrando as primeiras {shown} de {count} de linhas.",
+    "other": "Mostrando as primeiras {shown} de {count} linhas."
+   },
+   "shown.copyTakesAll": "Copiar copia tudo.",
+   "shown.copyAndSaveTakeAll": "Copiar e Salvar levam tudo."
+  },
+  "ru": {
+   "copy.copy": "Копировать",
+   "copy.copied": "Скопировано",
+   "copy.notCopied": "Не скопировано",
+   "copy.copyName": "Копировать: {name}",
+   "toolPage.resetSettings": "Сбросить настройки",
+   "toolPage.settingsReset": "Настройки сброшены к значениям по умолчанию.",
+   "shown.characters": {
+    "one": "Показаны первые {shown} из {count} символа.",
+    "few": "Показаны первые {shown} из {count} символов.",
+    "many": "Показаны первые {shown} из {count} символов.",
+    "other": "Показаны первые {shown} из {count} символа."
+   },
+   "shown.lines": {
+    "one": "Показаны первые {shown} из {count} строки.",
+    "few": "Показаны первые {shown} из {count} строк.",
+    "many": "Показаны первые {shown} из {count} строк.",
+    "other": "Показаны первые {shown} из {count} строки."
+   },
+   "shown.copyTakesAll": "«Копировать» копирует всё.",
+   "shown.copyAndSaveTakeAll": "«Копировать» и «Сохранить» берут всё."
+  }
+ },
+ "docs": {
+  "tour": {
+   "version": 1,
+   "tool": "yaml-json",
+   "env": {
+    "clock": "2026-01-15T10:00:00Z"
+   },
+   "tours": [
+    {
+     "id": "main",
+     "film": true,
+     "steps": [
+      {
+       "id": "open",
+       "do": "hold",
+       "silent": true,
+       "hold": 1000
+      },
+      {
+       "id": "paste",
+       "do": "paste",
+       "at": "doc:input",
+       "text": "apiVersion: v1\nkind: Pod\nmetadata:\n  name: web",
+       "expect": [
+        {
+         "at": "doc:status",
+         "says": "ui:messages.valid",
+         "with": {
+          "name": "YAML"
+         }
+        },
+        {
+         "at": "doc:output",
+         "value": "{\n  \"apiVersion\": \"v1\",\n  \"kind\": \"Pod\",\n  \"metadata\": {\n    \"name\": \"web\"\n  }\n}"
+        }
+       ],
+       "focus": "doc:panes",
+       "shot": "converted",
+       "hold": 4500
+      },
+      {
+       "id": "minify",
+       "do": "choose",
+       "at": "ui:options.indent",
+       "option": "ui:options.minified",
+       "expect": [
+        {
+         "at": "doc:output",
+         "value": "{\"apiVersion\":\"v1\",\"kind\":\"Pod\",\"metadata\":{\"name\":\"web\"}}"
+        }
+       ],
+       "focus": "doc:output",
+       "shot": "minified",
+       "hold": 5100
+      },
+      {
+       "id": "swap",
+       "do": "click",
+       "at": "ui:options.swap",
+       "expect": [
+        {
+         "at": "doc:status",
+         "says": "ui:messages.valid",
+         "with": {
+          "name": "JSON"
+         }
+        },
+        {
+         "at": "doc:output",
+         "value": "apiVersion: v1\nkind: Pod\nmetadata:\n  name: web\n"
+        }
+       ],
+       "focus": "doc:panes",
+       "shot": "swapped",
+       "hold": 4200
+      }
+     ]
+    },
+    {
+     "id": "anchors",
+     "steps": [
+      {
+       "id": "merge",
+       "do": "paste",
+       "at": "doc:input",
+       "text": "x-defaults: &defaults\n  image: nginx:1.27\n  restart: always\nservices:\n  web:\n    <<: *defaults\n    restart: on-failure",
+       "expect": [
+        {
+         "at": "doc:page",
+         "says": "ui:notes.aliasesExpanded"
+        },
+        {
+         "at": "doc:output",
+         "value": "{\n  \"x-defaults\": {\n    \"image\": \"nginx:1.27\",\n    \"restart\": \"always\"\n  },\n  \"services\": {\n    \"web\": {\n      \"image\": \"nginx:1.27\",\n      \"restart\": \"on-failure\"\n    }\n  }\n}"
+        }
+       ],
+       "shot": "anchors",
+       "hold": 7900
+      }
+     ]
+    },
+    {
+     "id": "error",
+     "steps": [
+      {
+       "id": "indent",
+       "do": "paste",
+       "at": "doc:input",
+       "text": "a:\n  b: 1\n c: 2",
+       "expect": [
+        {
+         "at": "doc:status",
+         "says": "ui:messages.errorAt",
+         "with": {
+          "line": 3,
+          "column": 1,
+          "message": "All mapping items must start at the same column"
+         }
+        }
+       ],
+       "shot": "error",
+       "hold": 6100
+      }
+     ]
+    }
+   ]
+  },
+  "pages": {
+   "en": {
+    "front": {
+     "slug": "yaml-json",
+     "params": {
+      "demo": {
+       "tour": "main",
+       "poster": "converted"
+      },
+      "settings": {
+       "direction": {
+        "label": "ui:options.direction",
+        "values": {
+         "yaml-to-json": "YAML → JSON",
+         "json-to-yaml": "JSON → YAML"
+        },
+        "shot": "swapped"
+       },
+       "version": {
+        "label": "ui:options.version",
+        "values": {
+         "1.2": "YAML 1.2",
+         "1.1": "YAML 1.1"
+        }
+       },
+       "jsonIndent": {
+        "label": "ui:options.indent",
+        "values": {
+         "2": "2",
+         "4": "4",
+         "tab": "ui:options.tab",
+         "minify": "ui:options.minified"
+        },
+        "shot": "minified"
+       },
+       "yamlIndent": {
+        "label": "ui:options.indent",
+        "values": {
+         "2": "2",
+         "4": "4"
+        }
+       }
+      },
+      "limits": [
+       "MAX_INPUT",
+       "LIVE_INPUT",
+       "MAX_DEPTH"
+      ],
+      "related": [
+       "json",
+       "json-query",
+       "json-schema",
+       "json-csv",
+       "json-to-code"
+      ],
+      "keyphrases": [
+       "yaml to json",
+       "json to yaml"
+      ]
+     },
+     "title": "YAML to JSON converter, and JSON to YAML",
+     "description": "Convert YAML to JSON and JSON to YAML in a browser tab. Errors name the line and column, anchors are expanded, and nothing you paste leaves your computer.",
+     "draft": true,
+     "keywords": [
+      "yaml to json",
+      "json to yaml",
+      "yaml converter",
+      "yaml validator",
+      "yaml parser",
+      "convert yaml"
+     ]
+    },
+    "body": "\n# YAML to JSON converter, and JSON to YAML\n\n{{facts.summary}}\n\n{{media.demo}}\n\nThe YAML and JSON tool converts YAML to JSON and JSON to YAML as you type. It reads YAML 1.2 or 1.1, expands anchors\nand merge keys, turns several YAML documents into a JSON array, and names the line and the column of an error.\n\nIt runs in the browser tab, in a background worker, and works offline: the text is never sent anywhere. Numbers stay\nas written, so a 20-digit id is not rounded, and keys keep their order.\n\n## How it works {#how}\n\nChoose the direction at the top, then paste or type into the left pane, or open a .yaml, .yml or .json file with\n{{ui:options.openFile}}. The result appears on the right, and the line under the input says whether the text is valid.\nAn error names its line and column; press it to put the caret there.\n\nInput of up to {{facts.limits.LIVE_INPUT}} characters is converted as you type. A larger one waits for\n{{ui:options.run}} (Ctrl+Enter), and {{ui:options.cancel}} stops it. The tool takes up to\n{{facts.limits.MAX_INPUT}} characters.\n\nJSON has no comments, anchors, tags or YAML styles. Notes under the result say what was not carried over, that aliases\nwere expanded, how many documents became an array, and which numbers a JavaScript double cannot hold exactly.\n\nFrom JSON to YAML, a string that a YAML 1.1 parser would read as something else, such as \"yes\" or \"on\", is written in\nquotes, so older parsers read it back as the same string.\n\n{{ui:options.swap}} puts the result into the input and turns the direction around. {{kit:copy.copy}} and\n{{ui:options.save}} take the result.\n\n## Step by step {#steps}\n\n### Convert, minify, swap {#tour.main}\n\n1. Paste YAML: it becomes JSON as you type. {#step.main.paste}\n2. Choose {{ui:options.minified}} in {{ui:options.indent}} for JSON on one line. {#step.main.minify}\n3. {{ui:options.swap}} turns the result back into YAML. {#step.main.swap}\n\n### Anchors and merge keys {#tour.anchors}\n\n1. Each alias is expanded and each merge key applied; the service's own keys win. {#step.anchors.merge}\n\n### An error {#tour.error}\n\n{{media.shot.error}}\n\n1. A key out of line: the tool names the line and the column. {#step.error.indent}\n\n## Settings {#settings}\n\n{{facts.settings}}\n\n- Which way the text is converted. {{ui:options.swap}} turns it around and takes the result along. {#setting.direction}\n- How YAML is read. YAML 1.1 reads yes, no, on and off as booleans and 010 as an octal number, as older parsers do. A\n  %YAML directive in the document wins over this setting. {#setting.version}\n- The JSON's indent in spaces, a tab, or {{ui:options.minified}}: one line without spaces. {#setting.jsonIndent}\n- The YAML's indent in spaces, from JSON to YAML. {#setting.yamlIndent}\n\n## Limits {#limits}\n\n{{facts.limits}}\n\n## What stays on your computer {#privacy}\n\n{{facts.history}}\n\n## From the new tab {#new-tab}\n\n{{facts.newTab}}\n\n## Related tools {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   }
+  },
+  "lock": {
+   "version": 1,
+   "tool": "yaml-json",
+   "facts": "36ee18b41d71cab7",
+   "tours": {
+    "main": {
+     "source": "7c59ef7cb4094794",
+     "checkpoints": {
+      "converted": "c1a43288105955cf",
+      "minified": "e612ed1a745de226",
+      "swapped": "daae27929c97ced5"
+     }
+    },
+    "anchors": {
+     "source": "19c82ea306c06595",
+     "checkpoints": {
+      "anchors": "833d33f95a8345c4"
+     }
+    },
+    "error": {
+     "source": "a48598243e579c17",
+     "checkpoints": {
+      "error": "bcda8d6173d0f360"
+     }
+    }
+   },
+   "pages": {
+    "en": {
+     "front": "38927eec8771f711",
+     "sections": {
+      "_top": {
+       "text": "0dc7d94a78e8f9b8",
+       "refs": "592d07f3dacecafe"
+      },
+      "how": {
+       "text": "464829d434caf80e",
+       "refs": "ae57d7412cea1f4e"
+      },
+      "steps": {
+       "text": "de2776ad6707059c",
+       "refs": "86b7ea284b70a174"
+      },
+      "settings": {
+       "text": "f1baa5ee01b1bb79",
+       "refs": "8d210cc69a9b36a9"
+      },
+      "limits": {
+       "text": "2378afb4fd3d0607",
+       "refs": "93b6571506e69d04"
+      },
+      "privacy": {
+       "text": "30f2b5a4b1ffe292",
+       "refs": "4650a78357f15afb"
+      },
+      "new-tab": {
+       "text": "0ec3284bedd6dc44",
+       "refs": "241a95032ba48577"
+      },
+      "related": {
+       "text": "a80875a5ef6ed01d",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    }
+   }
+  }
+ }
+}

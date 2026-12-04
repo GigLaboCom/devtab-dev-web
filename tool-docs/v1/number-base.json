@@ -1,0 +1,998 @@
+{
+ "generator": "devtab tool-docs v1 (scripts/tool-docs.mjs)",
+ "version": 1,
+ "from": {
+  "version": "0.0.1",
+  "commit": "dbd3d6d",
+  "dirty": false
+ },
+ "tool": "number-base",
+ "order": 15,
+ "output": {
+  "origin": "input"
+ },
+ "detect": true,
+ "shortcut": null,
+ "keywords": [
+  "number",
+  "base",
+  "radix",
+  "binary",
+  "octal",
+  "decimal",
+  "hex",
+  "two's complement",
+  "bigint",
+  "0x"
+ ],
+ "title": {
+  "de": "Zahlensysteme",
+  "en": "Number Bases",
+  "es": "Bases numéricas",
+  "fr": "Bases numériques",
+  "pt_BR": "Bases numéricas",
+  "ru": "Системы счисления"
+ },
+ "summary": {
+  "de": "Wandelt eine ganze Zahl zwischen binär, oktal, dezimal, hexadezimal und jeder Basis bis 36 um.",
+  "en": "Convert a whole number between binary, octal, decimal, hex and any base up to 36.",
+  "es": "Convierte un número entero entre binario, octal, decimal, hexadecimal y cualquier base hasta 36.",
+  "fr": "Convertit un nombre entier entre binaire, octal, décimal, hexadécimal et n’importe quelle base jusqu’à 36.",
+  "pt_BR": "Converte um número inteiro entre binário, octal, decimal, hexadecimal e qualquer base até 36.",
+  "ru": "Переводит целое число между двоичной, восьмеричной, десятичной, шестнадцатеричной и любой системой счисления до 36."
+ },
+ "settings": [
+  {
+   "default": "sign",
+   "field": "negative",
+   "kind": "oneOf",
+   "values": [
+    "sign",
+    "twos"
+   ]
+  },
+  {
+   "default": 32,
+   "field": "width",
+   "kind": "oneOf",
+   "values": [
+    8,
+    16,
+    32,
+    64
+   ]
+  },
+  {
+   "default": false,
+   "field": "uppercase",
+   "kind": "boolean"
+  },
+  {
+   "default": false,
+   "field": "grouped",
+   "kind": "boolean"
+  },
+  {
+   "default": false,
+   "field": "prefixes",
+   "kind": "boolean"
+  },
+  {
+   "default": 36,
+   "field": "radix",
+   "kind": "integer",
+   "range": {
+    "max": 36,
+    "min": 2
+   }
+  }
+ ],
+ "limits": {
+  "MAX_DIGITS": 10000,
+  "MAX_SHOWN_BYTES": 64,
+  "MIN_RADIX": 2,
+  "MAX_RADIX": 36
+ },
+ "history": {
+  "kinds": [
+   "convert"
+  ],
+  "secretKinds": []
+ },
+ "ui": {
+  "de": {
+   "definition.title": "Zahlensysteme",
+   "definition.summary": "Wandelt eine ganze Zahl zwischen binär, oktal, dezimal, hexadezimal und jeder Basis bis 36 um.",
+   "history.kinds.convert": "Umgewandelt",
+   "history.records": "Die Zahlen, die Sie eingegeben oder eingefügt haben, das Feld und die Basis, in denen sie gelesen wurden, die Optionen und die gelesene Zahl.",
+   "history.never": "Sonst nichts. Einträge werden im Klartext gespeichert – ein Master-Passwort verschlüsselt sie nicht.",
+   "options.negative": "Negative Zahlen",
+   "options.sign": "Minuszeichen",
+   "options.twos": "Zweierkomplement",
+   "options.width": "Breite",
+   "options.bits": {
+    "one": "{count} Bit",
+    "other": "{count} Bit"
+   },
+   "options.uppercase": "Großbuchstaben",
+   "options.grouped": "Ziffern gruppieren",
+   "options.prefixes": "Präfixe",
+   "fields.binary": "Binär",
+   "fields.octal": "Oktal",
+   "fields.decimal": "Dezimal",
+   "fields.hexadecimal": "Hexadezimal",
+   "fields.base": "Basis",
+   "fields.baseNumber": "Zahl zur Basis N",
+   "fields.baseNumberN": "Zahl zur Basis {n}",
+   "fields.copyBinary": "Binär kopieren",
+   "fields.copyOctal": "Oktal kopieren",
+   "fields.copyDecimal": "Dezimal kopieren",
+   "fields.copyHexadecimal": "Hexadezimal kopieren",
+   "fields.copyBase": "Zur Basis kopieren",
+   "fields.copyBaseN": "Zur Basis {n} kopieren",
+   "details.label": "Details",
+   "details.signed": "Mit Vorzeichen",
+   "details.unsigned": "Ohne Vorzeichen",
+   "details.bitLength": "Bitlänge",
+   "details.byteLength": "Bytelänge",
+   "details.bytesBigEndian": "Bytes (Big-Endian)",
+   "details.bytesLittleEndian": "Bytes (Little-Endian)",
+   "details.copySigned": "Mit Vorzeichen kopieren",
+   "details.copyUnsigned": "Ohne Vorzeichen kopieren",
+   "details.copyBitLength": "Bitlänge kopieren",
+   "details.copyByteLength": "Bytelänge kopieren",
+   "details.copyBytesBigEndian": "Bytes (Big-Endian) kopieren",
+   "details.copyBytesLittleEndian": "Bytes (Little-Endian) kopieren",
+   "details.noBytes": "Wechseln Sie zum Zweierkomplement, um die Bytes einer negativen Zahl zu sehen.",
+   "details.more": {
+    "one": "… ({count} Byte)",
+    "other": "… ({count} Bytes)"
+   },
+   "errors.column": "Spalte {column}: {message}",
+   "errors.radix": "Die Basis muss eine ganze Zahl von 2 bis 36 sein",
+   "errors.fraction": "nur ganze Zahlen: Brüche werden nicht unterstützt",
+   "errors.exponent": "nur ganze Zahlen: Exponentialschreibweise (1e3) wird nicht unterstützt",
+   "errors.noDigits": "geben Sie nach dem Vorzeichen oder Präfix Ziffern ein",
+   "errors.commas": "Kommas müssen Dreiergruppen von Ziffern trennen, wie in 1,000,000",
+   "errors.comma": "„,“ ist hier nicht erlaubt; gruppieren Sie Ziffern mit _ oder einem Leerzeichen",
+   "errors.tooLong": "zu lang: bis zu {max} Ziffern",
+   "errors.notADigit": "„{char}“ ist keine Ziffer zur Basis {radix}",
+   "errors.notADigitPrefix": "„{char}“ ist keine Ziffer zur Basis {radix}; Zahlen mit {prefix}… gehören in das Feld „{field}“",
+   "errors.doesNotFit": {
+    "one": "passt nicht in {count} Bit: Der Bereich ist {min} bis {max}",
+    "other": "passt nicht in {count} Bit: Der Bereich ist {min} bis {max}"
+   },
+   "restore.locked": "Dieser Eintrag ist verschlüsselt: Entsperren Sie den Verlauf, um ihn zu öffnen.",
+   "restore.newerSchema": "Dieser Eintrag stammt aus einer neueren Version des Tools.",
+   "restore.failed": "Dieser Eintrag konnte nicht geöffnet werden.",
+   "restore.opened": "Aus dem Verlauf geöffnet: {label}.",
+   "restore.anEntry": "ein Eintrag",
+   "entry.base": "Basis {radix}",
+   "entry.twos": {
+    "one": "Zweierkomplement, {count} Bit",
+    "other": "Zweierkomplement, {count} Bit"
+   }
+  },
+  "en": {
+   "definition.title": "Number Bases",
+   "definition.summary": "Convert a whole number between binary, octal, decimal, hex and any base up to 36.",
+   "history.kinds.convert": "Converted",
+   "history.records": "The numbers you typed or pasted, the field and base they were read in, the options, and the number read.",
+   "history.never": "Nothing else. Entries are kept in clear — a master password does not encrypt them.",
+   "options.negative": "Negative numbers",
+   "options.sign": "Minus sign",
+   "options.twos": "Two's complement",
+   "options.width": "Width",
+   "options.bits": {
+    "one": "{count} bits",
+    "other": "{count} bits"
+   },
+   "options.uppercase": "Uppercase",
+   "options.grouped": "Group digits",
+   "options.prefixes": "Prefixes",
+   "fields.binary": "Binary",
+   "fields.octal": "Octal",
+   "fields.decimal": "Decimal",
+   "fields.hexadecimal": "Hexadecimal",
+   "fields.base": "Base",
+   "fields.baseNumber": "Number in base N",
+   "fields.baseNumberN": "Number in base {n}",
+   "fields.copyBinary": "Copy binary",
+   "fields.copyOctal": "Copy octal",
+   "fields.copyDecimal": "Copy decimal",
+   "fields.copyHexadecimal": "Copy hexadecimal",
+   "fields.copyBase": "Copy base",
+   "fields.copyBaseN": "Copy base {n}",
+   "details.label": "Details",
+   "details.signed": "Signed",
+   "details.unsigned": "Unsigned",
+   "details.bitLength": "Bit length",
+   "details.byteLength": "Byte length",
+   "details.bytesBigEndian": "Bytes (big-endian)",
+   "details.bytesLittleEndian": "Bytes (little-endian)",
+   "details.copySigned": "Copy signed",
+   "details.copyUnsigned": "Copy unsigned",
+   "details.copyBitLength": "Copy bit length",
+   "details.copyByteLength": "Copy byte length",
+   "details.copyBytesBigEndian": "Copy bytes (big-endian)",
+   "details.copyBytesLittleEndian": "Copy bytes (little-endian)",
+   "details.noBytes": "Switch to two's complement to see the bytes of a negative number.",
+   "details.more": {
+    "one": "… ({count} bytes)",
+    "other": "… ({count} bytes)"
+   },
+   "errors.column": "Column {column}: {message}",
+   "errors.radix": "Base must be a whole number from 2 to 36",
+   "errors.fraction": "only whole numbers: fractions are not supported",
+   "errors.exponent": "only whole numbers: exponent notation (1e3) is not supported",
+   "errors.noDigits": "enter digits after the sign or prefix",
+   "errors.commas": "commas must separate groups of three digits, as in 1,000,000",
+   "errors.comma": "\",\" is not allowed here; use _ or a space to group digits",
+   "errors.tooLong": "too long: up to {max} digits",
+   "errors.notADigit": "\"{char}\" is not a base-{radix} digit",
+   "errors.notADigitPrefix": "\"{char}\" is not a base-{radix} digit; {prefix}… numbers go in the {field} field",
+   "errors.doesNotFit": {
+    "one": "does not fit in {count} bits: the range is {min} to {max}",
+    "other": "does not fit in {count} bits: the range is {min} to {max}"
+   },
+   "restore.locked": "This entry is encrypted: unlock the history to open it.",
+   "restore.newerSchema": "This entry was kept by a newer version of the tool.",
+   "restore.failed": "This entry could not be opened.",
+   "restore.opened": "Opened from History: {label}.",
+   "restore.anEntry": "an entry",
+   "entry.base": "Base {radix}",
+   "entry.twos": {
+    "one": "two's complement, {count} bits",
+    "other": "two's complement, {count} bits"
+   }
+  },
+  "es": {
+   "definition.title": "Bases numéricas",
+   "definition.summary": "Convierte un número entero entre binario, octal, decimal, hexadecimal y cualquier base hasta 36.",
+   "history.kinds.convert": "Convertido",
+   "history.records": "Los números que escribiste o pegaste, el campo y la base en que se leyeron, las opciones y el número leído.",
+   "history.never": "Nada más. Las entradas se guardan en claro: una contraseña maestra no las cifra.",
+   "options.negative": "Números negativos",
+   "options.sign": "Signo menos",
+   "options.twos": "Complemento a dos",
+   "options.width": "Ancho",
+   "options.bits": {
+    "one": "{count} bit",
+    "many": "{count} de bits",
+    "other": "{count} bits"
+   },
+   "options.uppercase": "Mayúsculas",
+   "options.grouped": "Agrupar dígitos",
+   "options.prefixes": "Prefijos",
+   "fields.binary": "Binario",
+   "fields.octal": "Octal",
+   "fields.decimal": "Decimal",
+   "fields.hexadecimal": "Hexadecimal",
+   "fields.base": "Base",
+   "fields.baseNumber": "Número en base N",
+   "fields.baseNumberN": "Número en base {n}",
+   "fields.copyBinary": "Copiar binario",
+   "fields.copyOctal": "Copiar octal",
+   "fields.copyDecimal": "Copiar decimal",
+   "fields.copyHexadecimal": "Copiar hexadecimal",
+   "fields.copyBase": "Copiar base",
+   "fields.copyBaseN": "Copiar base {n}",
+   "details.label": "Detalles",
+   "details.signed": "Con signo",
+   "details.unsigned": "Sin signo",
+   "details.bitLength": "Longitud en bits",
+   "details.byteLength": "Longitud en bytes",
+   "details.bytesBigEndian": "Bytes (big-endian)",
+   "details.bytesLittleEndian": "Bytes (little-endian)",
+   "details.copySigned": "Copiar con signo",
+   "details.copyUnsigned": "Copiar sin signo",
+   "details.copyBitLength": "Copiar longitud en bits",
+   "details.copyByteLength": "Copiar longitud en bytes",
+   "details.copyBytesBigEndian": "Copiar bytes (big-endian)",
+   "details.copyBytesLittleEndian": "Copiar bytes (little-endian)",
+   "details.noBytes": "Cambia a complemento a dos para ver los bytes de un número negativo.",
+   "details.more": {
+    "one": "… ({count} byte)",
+    "many": "… ({count} de bytes)",
+    "other": "… ({count} bytes)"
+   },
+   "errors.column": "Columna {column}: {message}",
+   "errors.radix": "La base debe ser un número entero de 2 a 36",
+   "errors.fraction": "solo números enteros: no se admiten fracciones",
+   "errors.exponent": "solo números enteros: no se admite la notación exponencial (1e3)",
+   "errors.noDigits": "escribe dígitos después del signo o del prefijo",
+   "errors.commas": "las comas deben separar grupos de tres dígitos, como en 1,000,000",
+   "errors.comma": "«,» no se permite aquí; usa _ o un espacio para agrupar dígitos",
+   "errors.tooLong": "demasiado largo: hasta {max} dígitos",
+   "errors.notADigit": "«{char}» no es un dígito en base {radix}",
+   "errors.notADigitPrefix": "«{char}» no es un dígito en base {radix}; los números con {prefix}… van en el campo «{field}»",
+   "errors.doesNotFit": {
+    "one": "no cabe en {count} bit: el rango es de {min} a {max}",
+    "many": "no cabe en {count} de bits: el rango es de {min} a {max}",
+    "other": "no cabe en {count} bits: el rango es de {min} a {max}"
+   },
+   "restore.locked": "Esta entrada está cifrada: desbloquea el historial para abrirla.",
+   "restore.newerSchema": "Esta entrada la guardó una versión más reciente de la herramienta.",
+   "restore.failed": "No se pudo abrir esta entrada.",
+   "restore.opened": "Abierto desde el historial: {label}.",
+   "restore.anEntry": "una entrada",
+   "entry.base": "Base {radix}",
+   "entry.twos": {
+    "one": "complemento a dos, {count} bit",
+    "many": "complemento a dos, {count} de bits",
+    "other": "complemento a dos, {count} bits"
+   }
+  },
+  "fr": {
+   "definition.title": "Bases numériques",
+   "definition.summary": "Convertit un nombre entier entre binaire, octal, décimal, hexadécimal et n’importe quelle base jusqu’à 36.",
+   "history.kinds.convert": "Converti",
+   "history.records": "Les nombres que vous avez saisis ou collés, le champ et la base dans lesquels ils ont été lus, les options et le nombre lu.",
+   "history.never": "Rien d’autre. Les entrées sont conservées en clair : un mot de passe principal ne les chiffre pas.",
+   "options.negative": "Nombres négatifs",
+   "options.sign": "Signe moins",
+   "options.twos": "Complément à deux",
+   "options.width": "Largeur",
+   "options.bits": {
+    "one": "{count} bit",
+    "many": "{count} de bits",
+    "other": "{count} bits"
+   },
+   "options.uppercase": "Majuscules",
+   "options.grouped": "Grouper les chiffres",
+   "options.prefixes": "Préfixes",
+   "fields.binary": "Binaire",
+   "fields.octal": "Octal",
+   "fields.decimal": "Décimal",
+   "fields.hexadecimal": "Hexadécimal",
+   "fields.base": "Base",
+   "fields.baseNumber": "Nombre en base N",
+   "fields.baseNumberN": "Nombre en base {n}",
+   "fields.copyBinary": "Copier le binaire",
+   "fields.copyOctal": "Copier l’octal",
+   "fields.copyDecimal": "Copier le décimal",
+   "fields.copyHexadecimal": "Copier l’hexadécimal",
+   "fields.copyBase": "Copier la base",
+   "fields.copyBaseN": "Copier la base {n}",
+   "details.label": "Détails",
+   "details.signed": "Signé",
+   "details.unsigned": "Non signé",
+   "details.bitLength": "Longueur en bits",
+   "details.byteLength": "Longueur en octets",
+   "details.bytesBigEndian": "Octets (big-endian)",
+   "details.bytesLittleEndian": "Octets (little-endian)",
+   "details.copySigned": "Copier signé",
+   "details.copyUnsigned": "Copier non signé",
+   "details.copyBitLength": "Copier la longueur en bits",
+   "details.copyByteLength": "Copier la longueur en octets",
+   "details.copyBytesBigEndian": "Copier les octets (big-endian)",
+   "details.copyBytesLittleEndian": "Copier les octets (little-endian)",
+   "details.noBytes": "Passez au complément à deux pour voir les octets d’un nombre négatif.",
+   "details.more": {
+    "one": "… ({count} octet)",
+    "many": "… ({count} d’octets)",
+    "other": "… ({count} octets)"
+   },
+   "errors.column": "Colonne {column} : {message}",
+   "errors.radix": "La base doit être un nombre entier de 2 à 36",
+   "errors.fraction": "nombres entiers uniquement : les fractions ne sont pas prises en charge",
+   "errors.exponent": "nombres entiers uniquement : la notation exponentielle (1e3) n’est pas prise en charge",
+   "errors.noDigits": "saisissez des chiffres après le signe ou le préfixe",
+   "errors.commas": "les virgules doivent séparer des groupes de trois chiffres, comme dans 1,000,000",
+   "errors.comma": "« , » n’est pas autorisée ici ; utilisez _ ou une espace pour grouper les chiffres",
+   "errors.tooLong": "trop long : jusqu’à {max} chiffres",
+   "errors.notADigit": "« {char} » n’est pas un chiffre en base {radix}",
+   "errors.notADigitPrefix": "« {char} » n’est pas un chiffre en base {radix} ; les nombres avec {prefix}… vont dans le champ « {field} »",
+   "errors.doesNotFit": {
+    "one": "ne tient pas sur {count} bit : la plage va de {min} à {max}",
+    "many": "ne tient pas sur {count} de bits : la plage va de {min} à {max}",
+    "other": "ne tient pas sur {count} bits : la plage va de {min} à {max}"
+   },
+   "restore.locked": "Cette entrée est chiffrée : déverrouillez l’historique pour l’ouvrir.",
+   "restore.newerSchema": "Cette entrée a été enregistrée par une version plus récente de l’outil.",
+   "restore.failed": "Impossible d’ouvrir cette entrée.",
+   "restore.opened": "Ouvert depuis l’historique : {label}.",
+   "restore.anEntry": "une entrée",
+   "entry.base": "Base {radix}",
+   "entry.twos": {
+    "one": "complément à deux, {count} bit",
+    "many": "complément à deux, {count} de bits",
+    "other": "complément à deux, {count} bits"
+   }
+  },
+  "pt_BR": {
+   "definition.title": "Bases numéricas",
+   "definition.summary": "Converte um número inteiro entre binário, octal, decimal, hexadecimal e qualquer base até 36.",
+   "history.kinds.convert": "Convertido",
+   "history.records": "Os números que você digitou ou colou, o campo e a base em que foram lidos, as opções e o número lido.",
+   "history.never": "Nada mais. As entradas são guardadas em texto claro: uma senha mestra não as criptografa.",
+   "options.negative": "Números negativos",
+   "options.sign": "Sinal de menos",
+   "options.twos": "Complemento de dois",
+   "options.width": "Largura",
+   "options.bits": {
+    "one": "{count} bit",
+    "many": "{count} de bits",
+    "other": "{count} bits"
+   },
+   "options.uppercase": "Maiúsculas",
+   "options.grouped": "Agrupar dígitos",
+   "options.prefixes": "Prefixos",
+   "fields.binary": "Binário",
+   "fields.octal": "Octal",
+   "fields.decimal": "Decimal",
+   "fields.hexadecimal": "Hexadecimal",
+   "fields.base": "Base",
+   "fields.baseNumber": "Número na base N",
+   "fields.baseNumberN": "Número na base {n}",
+   "fields.copyBinary": "Copiar binário",
+   "fields.copyOctal": "Copiar octal",
+   "fields.copyDecimal": "Copiar decimal",
+   "fields.copyHexadecimal": "Copiar hexadecimal",
+   "fields.copyBase": "Copiar base",
+   "fields.copyBaseN": "Copiar base {n}",
+   "details.label": "Detalhes",
+   "details.signed": "Com sinal",
+   "details.unsigned": "Sem sinal",
+   "details.bitLength": "Comprimento em bits",
+   "details.byteLength": "Comprimento em bytes",
+   "details.bytesBigEndian": "Bytes (big-endian)",
+   "details.bytesLittleEndian": "Bytes (little-endian)",
+   "details.copySigned": "Copiar com sinal",
+   "details.copyUnsigned": "Copiar sem sinal",
+   "details.copyBitLength": "Copiar comprimento em bits",
+   "details.copyByteLength": "Copiar comprimento em bytes",
+   "details.copyBytesBigEndian": "Copiar bytes (big-endian)",
+   "details.copyBytesLittleEndian": "Copiar bytes (little-endian)",
+   "details.noBytes": "Mude para complemento de dois para ver os bytes de um número negativo.",
+   "details.more": {
+    "one": "… ({count} byte)",
+    "many": "… ({count} de bytes)",
+    "other": "… ({count} bytes)"
+   },
+   "errors.column": "Coluna {column}: {message}",
+   "errors.radix": "A base deve ser um número inteiro de 2 a 36",
+   "errors.fraction": "apenas números inteiros: frações não são suportadas",
+   "errors.exponent": "apenas números inteiros: a notação exponencial (1e3) não é suportada",
+   "errors.noDigits": "digite dígitos depois do sinal ou do prefixo",
+   "errors.commas": "as vírgulas devem separar grupos de três dígitos, como em 1,000,000",
+   "errors.comma": "“,” não é permitida aqui; use _ ou um espaço para agrupar dígitos",
+   "errors.tooLong": "longo demais: até {max} dígitos",
+   "errors.notADigit": "“{char}” não é um dígito na base {radix}",
+   "errors.notADigitPrefix": "“{char}” não é um dígito na base {radix}; números com {prefix}… vão no campo “{field}”",
+   "errors.doesNotFit": {
+    "one": "não cabe em {count} bit: o intervalo é de {min} a {max}",
+    "many": "não cabe em {count} de bits: o intervalo é de {min} a {max}",
+    "other": "não cabe em {count} bits: o intervalo é de {min} a {max}"
+   },
+   "restore.locked": "Esta entrada está criptografada: desbloqueie o histórico para abri-la.",
+   "restore.newerSchema": "Esta entrada foi salva por uma versão mais recente da ferramenta.",
+   "restore.failed": "Não foi possível abrir esta entrada.",
+   "restore.opened": "Aberto do histórico: {label}.",
+   "restore.anEntry": "uma entrada",
+   "entry.base": "Base {radix}",
+   "entry.twos": {
+    "one": "complemento de dois, {count} bit",
+    "many": "complemento de dois, {count} de bits",
+    "other": "complemento de dois, {count} bits"
+   }
+  },
+  "ru": {
+   "definition.title": "Системы счисления",
+   "definition.summary": "Переводит целое число между двоичной, восьмеричной, десятичной, шестнадцатеричной и любой системой счисления до 36.",
+   "history.kinds.convert": "Преобразовано",
+   "history.records": "Числа, которые вы ввели или вставили, поле и основание, в которых они прочитаны, параметры и прочитанное число.",
+   "history.never": "Больше ничего. Записи хранятся открытым текстом — мастер-пароль их не шифрует.",
+   "options.negative": "Отрицательные числа",
+   "options.sign": "Знак минус",
+   "options.twos": "Дополнительный код",
+   "options.width": "Ширина",
+   "options.bits": {
+    "one": "{count} бит",
+    "few": "{count} бита",
+    "many": "{count} бит",
+    "other": "{count} бита"
+   },
+   "options.uppercase": "Заглавные",
+   "options.grouped": "Группировать цифры",
+   "options.prefixes": "Префиксы",
+   "fields.binary": "Двоичная",
+   "fields.octal": "Восьмеричная",
+   "fields.decimal": "Десятичная",
+   "fields.hexadecimal": "Шестнадцатеричная",
+   "fields.base": "Основание",
+   "fields.baseNumber": "Число по основанию N",
+   "fields.baseNumberN": "Число по основанию {n}",
+   "fields.copyBinary": "Копировать двоичное",
+   "fields.copyOctal": "Копировать восьмеричное",
+   "fields.copyDecimal": "Копировать десятичное",
+   "fields.copyHexadecimal": "Копировать шестнадцатеричное",
+   "fields.copyBase": "Копировать по основанию",
+   "fields.copyBaseN": "Копировать по основанию {n}",
+   "details.label": "Подробности",
+   "details.signed": "Со знаком",
+   "details.unsigned": "Без знака",
+   "details.bitLength": "Длина в битах",
+   "details.byteLength": "Длина в байтах",
+   "details.bytesBigEndian": "Байты (big-endian)",
+   "details.bytesLittleEndian": "Байты (little-endian)",
+   "details.copySigned": "Копировать со знаком",
+   "details.copyUnsigned": "Копировать без знака",
+   "details.copyBitLength": "Копировать длину в битах",
+   "details.copyByteLength": "Копировать длину в байтах",
+   "details.copyBytesBigEndian": "Копировать байты (big-endian)",
+   "details.copyBytesLittleEndian": "Копировать байты (little-endian)",
+   "details.noBytes": "Переключитесь на дополнительный код, чтобы увидеть байты отрицательного числа.",
+   "details.more": {
+    "one": "… ({count} байт)",
+    "few": "… ({count} байта)",
+    "many": "… ({count} байт)",
+    "other": "… ({count} байта)"
+   },
+   "errors.column": "Столбец {column}: {message}",
+   "errors.radix": "Основание — целое число от 2 до 36",
+   "errors.fraction": "только целые числа: дроби не поддерживаются",
+   "errors.exponent": "только целые числа: экспоненциальная запись (1e3) не поддерживается",
+   "errors.noDigits": "введите цифры после знака или префикса",
+   "errors.commas": "запятые должны разделять группы из трёх цифр, как в 1,000,000",
+   "errors.comma": "«,» здесь не допускается; для группировки цифр используйте _ или пробел",
+   "errors.tooLong": "слишком длинное: до {max} цифр",
+   "errors.notADigit": "«{char}» — не цифра в системе с основанием {radix}",
+   "errors.notADigitPrefix": "«{char}» — не цифра в системе с основанием {radix}; числа с {prefix}… вводятся в поле «{field}»",
+   "errors.doesNotFit": {
+    "one": "не помещается в {count} бит: диапазон от {min} до {max}",
+    "few": "не помещается в {count} бита: диапазон от {min} до {max}",
+    "many": "не помещается в {count} бит: диапазон от {min} до {max}",
+    "other": "не помещается в {count} бита: диапазон от {min} до {max}"
+   },
+   "restore.locked": "Эта запись зашифрована: разблокируйте историю, чтобы её открыть.",
+   "restore.newerSchema": "Эту запись сохранила более новая версия инструмента.",
+   "restore.failed": "Эту запись не удалось открыть.",
+   "restore.opened": "Открыто из истории: {label}.",
+   "restore.anEntry": "запись",
+   "entry.base": "Основание {radix}",
+   "entry.twos": {
+    "one": "дополнительный код, {count} бит",
+    "few": "дополнительный код, {count} бита",
+    "many": "дополнительный код, {count} бит",
+    "other": "дополнительный код, {count} бита"
+   }
+  }
+ },
+ "kit": {
+  "de": {
+   "copy.copy": "Kopieren",
+   "copy.copied": "Kopiert",
+   "copy.notCopied": "Nicht kopiert",
+   "copy.copyName": "{name} kopieren",
+   "toolPage.resetSettings": "Einstellungen zurücksetzen",
+   "toolPage.settingsReset": "Einstellungen auf die Standardwerte zurückgesetzt.",
+   "shown.characters": {
+    "one": "Angezeigt werden die ersten {shown} von {count} Zeichen.",
+    "other": "Angezeigt werden die ersten {shown} von {count} Zeichen."
+   },
+   "shown.lines": {
+    "one": "Angezeigt werden die ersten {shown} von {count} Zeile.",
+    "other": "Angezeigt werden die ersten {shown} von {count} Zeilen."
+   },
+   "shown.copyTakesAll": "„Kopieren“ kopiert alles.",
+   "shown.copyAndSaveTakeAll": "„Kopieren“ und „Speichern“ nehmen alles."
+  },
+  "en": {
+   "copy.copy": "Copy",
+   "copy.copied": "Copied",
+   "copy.notCopied": "Not copied",
+   "copy.copyName": "Copy {name}",
+   "toolPage.resetSettings": "Reset settings",
+   "toolPage.settingsReset": "Settings reset to defaults.",
+   "shown.characters": {
+    "one": "Showing the first {shown} of {count} character.",
+    "other": "Showing the first {shown} of {count} characters."
+   },
+   "shown.lines": {
+    "one": "Showing the first {shown} of {count} line.",
+    "other": "Showing the first {shown} of {count} lines."
+   },
+   "shown.copyTakesAll": "Copy copies all.",
+   "shown.copyAndSaveTakeAll": "Copy and Save take all."
+  },
+  "es": {
+   "copy.copy": "Copiar",
+   "copy.copied": "Copiado",
+   "copy.notCopied": "No copiado",
+   "copy.copyName": "Copiar {name}",
+   "toolPage.resetSettings": "Restablecer la configuración",
+   "toolPage.settingsReset": "Configuración restablecida a los valores predeterminados.",
+   "shown.characters": {
+    "one": "Se muestran los primeros {shown} de {count} carácter.",
+    "many": "Se muestran los primeros {shown} de {count} de caracteres.",
+    "other": "Se muestran los primeros {shown} de {count} caracteres."
+   },
+   "shown.lines": {
+    "one": "Se muestran las primeras {shown} de {count} línea.",
+    "many": "Se muestran las primeras {shown} de {count} de líneas.",
+    "other": "Se muestran las primeras {shown} de {count} líneas."
+   },
+   "shown.copyTakesAll": "Copiar copia todo.",
+   "shown.copyAndSaveTakeAll": "Copiar y Guardar toman todo."
+  },
+  "fr": {
+   "copy.copy": "Copier",
+   "copy.copied": "Copié",
+   "copy.notCopied": "Non copié",
+   "copy.copyName": "Copier {name}",
+   "toolPage.resetSettings": "Réinitialiser les paramètres",
+   "toolPage.settingsReset": "Paramètres réinitialisés aux valeurs par défaut.",
+   "shown.characters": {
+    "one": "Affichage des {shown} premiers sur {count} caractère.",
+    "many": "Affichage des {shown} premiers sur {count} de caractères.",
+    "other": "Affichage des {shown} premiers sur {count} caractères."
+   },
+   "shown.lines": {
+    "one": "Affichage des {shown} premières sur {count} ligne.",
+    "many": "Affichage des {shown} premières sur {count} de lignes.",
+    "other": "Affichage des {shown} premières sur {count} lignes."
+   },
+   "shown.copyTakesAll": "Copier copie tout.",
+   "shown.copyAndSaveTakeAll": "Copier et Enregistrer prennent tout."
+  },
+  "pt_BR": {
+   "copy.copy": "Copiar",
+   "copy.copied": "Copiado",
+   "copy.notCopied": "Não copiado",
+   "copy.copyName": "Copiar {name}",
+   "toolPage.resetSettings": "Redefinir configurações",
+   "toolPage.settingsReset": "Configurações redefinidas para o padrão.",
+   "shown.characters": {
+    "one": "Mostrando os primeiros {shown} de {count} caractere.",
+    "many": "Mostrando os primeiros {shown} de {count} de caracteres.",
+    "other": "Mostrando os primeiros {shown} de {count} caracteres."
+   },
+   "shown.lines": {
+    "one": "Mostrando as primeiras {shown} de {count} linha.",
+    "many": "Mostrando as primeiras {shown} de {count} de linhas.",
+    "other": "Mostrando as primeiras {shown} de {count} linhas."
+   },
+   "shown.copyTakesAll": "Copiar copia tudo.",
+   "shown.copyAndSaveTakeAll": "Copiar e Salvar levam tudo."
+  },
+  "ru": {
+   "copy.copy": "Копировать",
+   "copy.copied": "Скопировано",
+   "copy.notCopied": "Не скопировано",
+   "copy.copyName": "Копировать: {name}",
+   "toolPage.resetSettings": "Сбросить настройки",
+   "toolPage.settingsReset": "Настройки сброшены к значениям по умолчанию.",
+   "shown.characters": {
+    "one": "Показаны первые {shown} из {count} символа.",
+    "few": "Показаны первые {shown} из {count} символов.",
+    "many": "Показаны первые {shown} из {count} символов.",
+    "other": "Показаны первые {shown} из {count} символа."
+   },
+   "shown.lines": {
+    "one": "Показаны первые {shown} из {count} строки.",
+    "few": "Показаны первые {shown} из {count} строк.",
+    "many": "Показаны первые {shown} из {count} строк.",
+    "other": "Показаны первые {shown} из {count} строки."
+   },
+   "shown.copyTakesAll": "«Копировать» копирует всё.",
+   "shown.copyAndSaveTakeAll": "«Копировать» и «Сохранить» берут всё."
+  }
+ },
+ "docs": {
+  "tour": {
+   "version": 1,
+   "tool": "number-base",
+   "env": {
+    "clock": "2026-01-15T10:00:00Z"
+   },
+   "tours": [
+    {
+     "id": "main",
+     "film": true,
+     "steps": [
+      {
+       "id": "open",
+       "do": "hold",
+       "silent": true,
+       "hold": 1000
+      },
+      {
+       "id": "hex",
+       "do": "paste",
+       "at": "ui:fields.hexadecimal",
+       "text": "0xFF",
+       "expect": [
+        {
+         "at": "ui:fields.binary",
+         "value": "11111111"
+        },
+        {
+         "at": "ui:fields.octal",
+         "value": "377"
+        },
+        {
+         "at": "ui:fields.decimal",
+         "value": "255"
+        },
+        {
+         "at": {
+          "at": "ui:fields.baseNumberN",
+          "with": {
+           "n": 36
+          }
+         },
+         "value": "73"
+        }
+       ],
+       "shot": "converted",
+       "hold": 4700
+      },
+      {
+       "id": "twos",
+       "do": "choose",
+       "at": "ui:options.negative",
+       "option": "ui:options.twos",
+       "expect": [
+        {
+         "at": "ui:options.width",
+         "state": "enabled"
+        }
+       ],
+       "hold": 4900
+      },
+      {
+       "id": "decimal",
+       "do": "paste",
+       "at": "ui:fields.decimal",
+       "text": "-2147024891",
+       "expect": [
+        {
+         "at": "ui:fields.hexadecimal",
+         "value": "80070005"
+        },
+        {
+         "at": "ui:details.label",
+         "says": "2147942405"
+        }
+       ],
+       "shot": "twos-complement",
+       "hold": 4900
+      },
+      {
+       "id": "copy",
+       "do": "click",
+       "at": "ui:fields.copyHexadecimal",
+       "expect": [
+        {
+         "copied": "80070005"
+        }
+       ],
+       "hold": 4000
+      }
+     ]
+    },
+    {
+     "id": "grouping",
+     "steps": [
+      {
+       "id": "commas",
+       "do": "paste",
+       "at": "ui:fields.decimal",
+       "text": "1,000,000",
+       "expect": [
+        {
+         "at": "ui:fields.binary",
+         "value": "11110100001001000000"
+        }
+       ],
+       "hold": 5400
+      },
+      {
+       "id": "group",
+       "do": "click",
+       "at": "ui:options.grouped",
+       "expect": [
+        {
+         "at": "ui:options.grouped",
+         "state": "checked"
+        },
+        {
+         "at": "ui:fields.binary",
+         "value": "1111 0100 0010 0100 0000"
+        }
+       ],
+       "shot": "grouped",
+       "hold": 5400
+      }
+     ]
+    },
+    {
+     "id": "errors",
+     "steps": [
+      {
+       "id": "fraction",
+       "do": "paste",
+       "at": "ui:fields.decimal",
+       "text": "12.5",
+       "expect": [
+        {
+         "at": "doc:page",
+         "says": "ui:errors.column",
+         "with": {
+          "column": 3,
+          "message": "ui:errors.fraction"
+         }
+        },
+        {
+         "at": "ui:fields.binary",
+         "value": ""
+        }
+       ],
+       "shot": "fraction",
+       "hold": 5900
+      },
+      {
+       "id": "exponent",
+       "do": "paste",
+       "at": "ui:fields.decimal",
+       "text": "1e3",
+       "expect": [
+        {
+         "at": "doc:page",
+         "says": "ui:errors.column",
+         "with": {
+          "column": 2,
+          "message": "ui:errors.exponent"
+         }
+        }
+       ],
+       "shot": "exponent",
+       "hold": 5600
+      }
+     ]
+    }
+   ]
+  },
+  "pages": {
+   "en": {
+    "front": {
+     "slug": "number-base",
+     "params": {
+      "demo": {
+       "tour": "main",
+       "poster": "twos-complement"
+      },
+      "settings": {
+       "negative": {
+        "label": "ui:options.negative",
+        "values": {
+         "sign": "ui:options.sign",
+         "twos": "ui:options.twos"
+        },
+        "shot": "twos-complement"
+       },
+       "width": {
+        "label": "ui:options.width",
+        "values": {
+         "8": "8",
+         "16": "16",
+         "32": "32",
+         "64": "64"
+        }
+       },
+       "uppercase": {
+        "label": "ui:options.uppercase"
+       },
+       "grouped": {
+        "label": "ui:options.grouped",
+        "shot": "grouped"
+       },
+       "prefixes": {
+        "label": "ui:options.prefixes"
+       },
+       "radix": {
+        "label": "ui:fields.base"
+       }
+      },
+      "limits": [
+       "MAX_DIGITS",
+       "MIN_RADIX",
+       "MAX_RADIX",
+       "MAX_SHOWN_BYTES"
+      ],
+      "related": [
+       "data-units",
+       "hex-ascii",
+       "subnet",
+       "color",
+       "unix-time"
+      ],
+      "keyphrases": [
+       "number base converter",
+       "hex to decimal"
+      ]
+     },
+     "title": "Number base converter: binary, octal, decimal, hex",
+     "description": "Convert a whole number between binary, octal, decimal, hex and any base up to 36, with two's complement and bytes. Exact for any length, offline.",
+     "draft": true,
+     "keywords": [
+      "number base converter",
+      "binary converter",
+      "hex to decimal",
+      "decimal to binary",
+      "two's complement calculator",
+      "radix converter"
+     ]
+    },
+    "body": "\n# Number base converter\n\n{{facts.summary}}\n\n{{media.demo}}\n\nThe Number Bases tool shows one whole number in binary, octal, decimal, hexadecimal and one more base of your choice, up\nto 36. It reads negative numbers with a minus sign or as two's complement, and shows the number's bytes.\n\nThe numbers are exact at any length: a 30-digit number is not rounded. Everything happens in the browser tab, offline.\n\n## How it works {#how}\n\nType or paste a number into any field: {{ui:fields.binary}}, {{ui:fields.octal}}, {{ui:fields.decimal}},\n{{ui:fields.hexadecimal}} or {{ui:fields.base}}. That field keeps your text as typed; the other four show the number in\ntheir base. The base of the last field is the number beside its name, from {{facts.limits.MIN_RADIX}} to\n{{facts.limits.MAX_RADIX}}.\n\nA prefix such as `0x`, `0o` or `0b` is understood in its own field. Spaces, `_` and `'` between digits are skipped, and\nso are commas between thousands in {{ui:fields.decimal}}. When a character does not belong, the message under the field\nnames its column and says why.\n\nUnder the fields, {{ui:details.label}} shows the length in bits and bytes and the bytes both ways. With\n{{ui:options.twos}} it also shows the number read as {{ui:details.signed}} and as {{ui:details.unsigned}}. Each field\nand each row has its own copy button.\n\n## Step by step {#steps}\n\n### Convert a number, and a negative one in two's complement {#tour.main}\n\n1. Paste a hex number: it shows in every base. {#step.main.hex}\n2. Choose {{ui:options.twos}} for negative numbers. {#step.main.twos}\n3. A negative number becomes its 32-bit pattern. {#step.main.decimal}\n4. Each field has its own copy button. {#step.main.copy}\n\n### Commas and groups of digits {#tour.grouping}\n\n1. Commas between groups of three digits are accepted. {#step.grouping.commas}\n2. {{ui:options.grouped}} splits the binary into groups of four. {#step.grouping.group}\n\n### What is not a whole number {#tour.errors}\n\n{{media.shot.fraction}}\n\n1. A fraction is refused, and the message names the column. {#step.errors.fraction}\n2. So is exponent notation: only whole numbers are read. {#step.errors.exponent}\n\n## Settings {#settings}\n\n{{facts.settings}}\n\n- {{ui:options.sign}} reads and writes `-255`. {{ui:options.twos}} writes a negative number as the bit pattern a\n  computer stores, and reads a pattern with its top bit set as negative. {#setting.negative}\n- The number of bits in {{ui:options.twos}} mode: 8, 16, 32 or 64. A number that does not fit is refused, and the\n  message gives the range. {#setting.width}\n- Writes the digits above 9 as capital letters: `FF` instead of `ff`. {#setting.uppercase}\n- Splits the digits into groups: four in binary and hex, three in octal, thousands with commas in decimal. Copy takes\n  the number without them. {#setting.grouped}\n- Writes `0b`, `0o` and `0x` in front of the binary, octal and hex numbers. {#setting.prefixes}\n- The base of the last field, from {{facts.limits.MIN_RADIX}} to {{facts.limits.MAX_RADIX}}. {#setting.radix}\n\n## Limits {#limits}\n\n{{facts.limits}}\n\n## What stays on your computer {#privacy}\n\n{{facts.history}}\n\n## From the new tab {#new-tab}\n\n{{facts.newTab}}\n\n## Related tools {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   }
+  },
+  "lock": {
+   "version": 1,
+   "tool": "number-base",
+   "facts": "3478c126806bdb2c",
+   "tours": {
+    "main": {
+     "source": "0afdb9e1d542d85b",
+     "checkpoints": {
+      "converted": "a53622e521a1cf4c",
+      "twos-complement": "7cc447c5ad0f48e0"
+     }
+    },
+    "grouping": {
+     "source": "8d418c083be7aa4a",
+     "checkpoints": {
+      "grouped": "a875aab5a9d84a54"
+     }
+    },
+    "errors": {
+     "source": "0819dda06a8d39e1",
+     "checkpoints": {
+      "fraction": "7d6fe2359829d625",
+      "exponent": "c70a494b8755b122"
+     }
+    }
+   },
+   "pages": {
+    "en": {
+     "front": "d554fc6f5a1f6645",
+     "sections": {
+      "_top": {
+       "text": "38fec32575ab3a1e",
+       "refs": "ee04d9d88d3edd21"
+      },
+      "how": {
+       "text": "bb50f1bd8909054e",
+       "refs": "8918a1753718b693"
+      },
+      "steps": {
+       "text": "2b3750a6fb0a4285",
+       "refs": "cd60cdef14856e78"
+      },
+      "settings": {
+       "text": "26a56eb1fbae3035",
+       "refs": "e1641c6c0619c6d0"
+      },
+      "limits": {
+       "text": "2378afb4fd3d0607",
+       "refs": "93b6571506e69d04"
+      },
+      "privacy": {
+       "text": "30f2b5a4b1ffe292",
+       "refs": "4650a78357f15afb"
+      },
+      "new-tab": {
+       "text": "0ec3284bedd6dc44",
+       "refs": "241a95032ba48577"
+      },
+      "related": {
+       "text": "a80875a5ef6ed01d",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    }
+   }
+  }
+ }
+}

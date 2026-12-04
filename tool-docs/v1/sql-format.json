@@ -1,0 +1,1009 @@
+{
+ "generator": "devtab tool-docs v1 (scripts/tool-docs.mjs)",
+ "version": 1,
+ "from": {
+  "version": "0.0.1",
+  "commit": "dbd3d6d",
+  "dirty": false
+ },
+ "tool": "sql-format",
+ "order": 21,
+ "output": {
+  "origin": "input"
+ },
+ "detect": true,
+ "shortcut": null,
+ "keywords": [
+  "sql",
+  "format",
+  "pretty",
+  "beautify",
+  "query",
+  "postgresql",
+  "mysql",
+  "sqlite",
+  "sql server",
+  "oracle",
+  "bigquery"
+ ],
+ "title": {
+  "de": "SQL-Formatierer",
+  "en": "SQL Formatter",
+  "es": "Formateador de SQL",
+  "fr": "Formateur SQL",
+  "pt_BR": "Formatador de SQL",
+  "ru": "Форматирование SQL"
+ },
+ "summary": {
+  "de": "Ordnet SQL-Abfragen zum Lesen: Schlüsselwörter, Einrückung, eine Klausel pro Zeile.",
+  "en": "Lay out SQL queries for reading: keywords, indentation, one clause per line.",
+  "es": "Ordena las consultas SQL para leerlas: palabras clave, sangría, una cláusula por línea.",
+  "fr": "Met en forme les requêtes SQL pour la lecture : mots-clés, indentation, une clause par ligne.",
+  "pt_BR": "Organiza consultas SQL para leitura: palavras-chave, recuo, uma cláusula por linha.",
+  "ru": "Раскладывает SQL-запросы для чтения: ключевые слова, отступы, по одному предложению в строке."
+ },
+ "settings": [
+  {
+   "default": "sql",
+   "field": "dialect",
+   "kind": "oneOf",
+   "values": [
+    "sql",
+    "postgresql",
+    "mysql",
+    "mariadb",
+    "sqlite",
+    "transactsql",
+    "plsql",
+    "bigquery",
+    "snowflake",
+    "redshift",
+    "spark",
+    "trino",
+    "duckdb",
+    "clickhouse"
+   ]
+  },
+  {
+   "default": "upper",
+   "field": "keywordCase",
+   "kind": "oneOf",
+   "values": [
+    "upper",
+    "lower",
+    "preserve"
+   ]
+  },
+  {
+   "default": 2,
+   "field": "indent",
+   "kind": "oneOf",
+   "values": [
+    2,
+    4,
+    "tab"
+   ]
+  },
+  {
+   "default": "standard",
+   "field": "layout",
+   "kind": "oneOf",
+   "values": [
+    "standard",
+    "tabularLeft",
+    "tabularRight"
+   ]
+  }
+ ],
+ "limits": {
+  "LIVE_INPUT": 32768,
+  "MAX_INPUT": 2097152,
+  "SETTLE_MS": 150,
+  "MAX_NESTING": 200
+ },
+ "history": {
+  "kinds": [
+   "format",
+   "credentials"
+  ],
+  "secretKinds": [
+   "credentials"
+  ]
+ },
+ "ui": {
+  "de": {
+   "definition.title": "SQL-Formatierer",
+   "definition.summary": "Ordnet SQL-Abfragen zum Lesen: Schlüsselwörter, Einrückung, eine Klausel pro Zeile.",
+   "history.kinds.format": "Formatiert",
+   "history.kinds.credentials": "Mit Zugangsdaten",
+   "history.records": "Das SQL, das Sie eingegeben, eingefügt oder geöffnet haben, der Dialekt und die Optionen sowie das formatierte Ergebnis. Eine Abfrage mit einem Passwort oder geheimen Schlüssel (IDENTIFIED BY, PASSWORD …) wird nur verschlüsselt gespeichert, mit einem Master-Passwort.",
+   "history.never": "Eine Eingabe über 2 MB (das Tool lehnt sie ab). Eine Abfrage mit einem Passwort oder geheimen Schlüssel, wenn kein Master-Passwort gesetzt oder der Verlauf gesperrt ist. Andere Daten in Abfragen werden so gespeichert, wie sie eingegeben wurden.",
+   "options.dialect": "Dialekt",
+   "options.keywordCase": "Schreibweise der Schlüsselwörter",
+   "options.indent": "Einrückung",
+   "options.layout": "Layout",
+   "options.run": "Ausführen",
+   "options.cancel": "Abbrechen",
+   "options.openFile": "Datei öffnen",
+   "options.save": "Speichern",
+   "dialects.standard": "Standard-SQL",
+   "keywordCases.upper": "GROSS",
+   "keywordCases.lower": "klein",
+   "keywordCases.preserve": "Beibehalten",
+   "indents.spaces": {
+    "one": "{count} Leerzeichen",
+    "other": "{count} Leerzeichen"
+   },
+   "indents.tab": "Tab",
+   "layouts.standard": "Standard",
+   "layouts.tabularLeft": "Tabellarisch links",
+   "layouts.tabularRight": "Tabellarisch rechts",
+   "panes.formatted": "Formatiert",
+   "panes.notChecked": "Das Formatieren prüft nicht, ob die Abfrage gültig ist.",
+   "panes.summary": {
+    "one": "Ergebnis: {size}, {count} Zeile. Zu groß, um es hier anzuzeigen.",
+    "other": "Ergebnis: {size}, {count} Zeilen. Zu groß, um es hier anzuzeigen."
+   },
+   "sizes.bytes": {
+    "one": "{count} Byte",
+    "other": "{count} Bytes"
+   },
+   "sizes.kilobytes": "{value} KB",
+   "sizes.megabytes": "{value} MB",
+   "messages.tooLarge": "Die Eingabe ist größer als 2 MB. Dieses Tool formatiert bis zu 2 MB.",
+   "messages.large": "Große Eingabe: Drücken Sie „Ausführen“ (Ctrl+Enter), um sie zu formatieren.",
+   "messages.timedOut": {
+    "one": "Das Formatieren hat länger als {count} Sekunde gedauert und wurde abgebrochen.",
+    "other": "Das Formatieren hat länger als {count} Sekunden gedauert und wurde abgebrochen."
+   },
+   "messages.stopped": "Der Formatierer wurde angehalten: {message}",
+   "messages.loading": "Der {dialect}-Formatierer wird geladen …",
+   "messages.formatting": "Wird formatiert …",
+   "messages.notUtf8": "Die Datei ist kein gültiger UTF-8-Text.",
+   "errors.at": "Zeile {line}, Spalte {column}: {text}",
+   "errors.unexpected": "unerwartetes Zeichen „{text}“",
+   "errors.endsTooEarly": "die Abfrage endet zu früh (eine nicht geschlossene Klammer oder CASE?)",
+   "errors.tooDeep": "die Abfrage ist zu tief verschachtelt, um sie zu formatieren",
+   "errors.unclosedComment": "nicht geschlossener Kommentar: /* ohne */",
+   "errors.nestedTooDeep": {
+    "one": "Klammern sind tiefer als {count} Ebene verschachtelt: Der Formatierer würde zu lange brauchen",
+    "other": "Klammern sind tiefer als {count} Ebenen verschachtelt: Der Formatierer würde zu lange brauchen"
+   },
+   "errors.changed": "der Formatierer würde die Abfrage hier ändern, deshalb wird nichts angezeigt",
+   "errors.dialectHint": ". Standard-SQL kennt diese Syntax nicht; versuchen Sie {dialects}.",
+   "restore.locked": "Dieser Eintrag ist verschlüsselt: Entsperren Sie den Verlauf, um ihn zu öffnen.",
+   "restore.newerSchema": "Dieser Eintrag stammt aus einer neueren Version des Tools.",
+   "restore.failed": "Dieser Eintrag konnte nicht geöffnet werden.",
+   "restore.opened": "Aus dem Verlauf geöffnet: {label}.",
+   "restore.anEntry": "ein Eintrag",
+   "entry.error": "Fehler",
+   "entry.errorAt": "Fehler in Zeile {line}, Spalte {column}",
+   "entry.characters": {
+    "one": "{count} Zeichen",
+    "other": "{count} Zeichen"
+   },
+   "entry.copied": "kopiert",
+   "entry.saved": "gespeichert",
+   "entry.ran": "ausgeführt"
+  },
+  "en": {
+   "definition.title": "SQL Formatter",
+   "definition.summary": "Lay out SQL queries for reading: keywords, indentation, one clause per line.",
+   "history.kinds.format": "Formatted",
+   "history.kinds.credentials": "With credentials",
+   "history.records": "The SQL you typed, pasted or opened, the dialect and options, and the formatted result. A query with a password or secret key in it (IDENTIFIED BY, PASSWORD …) is kept only encrypted, with a master password.",
+   "history.never": "An input over 2 MB (the tool refuses it). A query with a password or secret key when no master password is set or the history is locked. Other data in queries is kept as typed.",
+   "options.dialect": "Dialect",
+   "options.keywordCase": "Keyword case",
+   "options.indent": "Indent",
+   "options.layout": "Layout",
+   "options.run": "Run",
+   "options.cancel": "Cancel",
+   "options.openFile": "Open file",
+   "options.save": "Save",
+   "dialects.standard": "Standard SQL",
+   "keywordCases.upper": "UPPER",
+   "keywordCases.lower": "lower",
+   "keywordCases.preserve": "Preserve",
+   "indents.spaces": {
+    "one": "{count} space",
+    "other": "{count} spaces"
+   },
+   "indents.tab": "Tab",
+   "layouts.standard": "Standard",
+   "layouts.tabularLeft": "Tabular left",
+   "layouts.tabularRight": "Tabular right",
+   "panes.formatted": "Formatted",
+   "panes.notChecked": "Formatting doesn't check that the query is valid.",
+   "panes.summary": {
+    "one": "Result: {size}, {count} line. Too large to show here.",
+    "other": "Result: {size}, {count} lines. Too large to show here."
+   },
+   "sizes.bytes": {
+    "one": "{count} byte",
+    "other": "{count} bytes"
+   },
+   "sizes.kilobytes": "{value} KB",
+   "sizes.megabytes": "{value} MB",
+   "messages.tooLarge": "Input is larger than 2 MB. This tool formats up to 2 MB.",
+   "messages.large": "Large input: press Run (Ctrl+Enter) to format it.",
+   "messages.timedOut": {
+    "one": "Formatting took longer than {count} second and was stopped.",
+    "other": "Formatting took longer than {count} seconds and was stopped."
+   },
+   "messages.stopped": "The formatter stopped: {message}",
+   "messages.loading": "Loading the {dialect} formatter…",
+   "messages.formatting": "Formatting…",
+   "messages.notUtf8": "The file is not valid UTF-8 text.",
+   "errors.at": "Line {line}, column {column}: {text}",
+   "errors.unexpected": "unexpected \"{text}\"",
+   "errors.endsTooEarly": "the query ends too early (an unclosed parenthesis or CASE?)",
+   "errors.tooDeep": "the query is nested too deeply to lay out",
+   "errors.unclosedComment": "unclosed comment: /* without */",
+   "errors.nestedTooDeep": {
+    "one": "brackets nest more than {count} level deep: the formatter would take too long",
+    "other": "brackets nest more than {count} levels deep: the formatter would take too long"
+   },
+   "errors.changed": "the formatter would change the query here, so nothing is shown",
+   "errors.dialectHint": ". Standard SQL doesn't have this syntax; try {dialects}.",
+   "restore.locked": "This entry is encrypted: unlock the history to open it.",
+   "restore.newerSchema": "This entry was kept by a newer version of the tool.",
+   "restore.failed": "This entry could not be opened.",
+   "restore.opened": "Opened from History: {label}.",
+   "restore.anEntry": "an entry",
+   "entry.error": "error",
+   "entry.errorAt": "error at line {line}, column {column}",
+   "entry.characters": {
+    "one": "{count} character",
+    "other": "{count} characters"
+   },
+   "entry.copied": "copied",
+   "entry.saved": "saved",
+   "entry.ran": "ran"
+  },
+  "es": {
+   "definition.title": "Formateador de SQL",
+   "definition.summary": "Ordena las consultas SQL para leerlas: palabras clave, sangría, una cláusula por línea.",
+   "history.kinds.format": "Formateado",
+   "history.kinds.credentials": "Con credenciales",
+   "history.records": "El SQL que escribiste, pegaste o abriste, el dialecto y las opciones, y el resultado formateado. Una consulta con una contraseña o una clave secreta (IDENTIFIED BY, PASSWORD …) se guarda solo cifrada, con una contraseña maestra.",
+   "history.never": "Una entrada de más de 2 MB (la herramienta la rechaza). Una consulta con una contraseña o una clave secreta cuando no hay contraseña maestra o el historial está bloqueado. Los demás datos de las consultas se guardan tal como se escribieron.",
+   "options.dialect": "Dialecto",
+   "options.keywordCase": "Mayúsculas de palabras clave",
+   "options.indent": "Sangría",
+   "options.layout": "Diseño",
+   "options.run": "Ejecutar",
+   "options.cancel": "Cancelar",
+   "options.openFile": "Abrir archivo",
+   "options.save": "Guardar",
+   "dialects.standard": "SQL estándar",
+   "keywordCases.upper": "MAYÚSC.",
+   "keywordCases.lower": "minúsc.",
+   "keywordCases.preserve": "Conservar",
+   "indents.spaces": {
+    "one": "{count} espacio",
+    "many": "{count} espacios",
+    "other": "{count} espacios"
+   },
+   "indents.tab": "Tabulación",
+   "layouts.standard": "Estándar",
+   "layouts.tabularLeft": "Tabular, izquierda",
+   "layouts.tabularRight": "Tabular, derecha",
+   "panes.formatted": "Formateado",
+   "panes.notChecked": "Formatear no comprueba que la consulta sea válida.",
+   "panes.summary": {
+    "one": "Resultado: {size}, {count} línea. Demasiado grande para mostrarlo aquí.",
+    "many": "Resultado: {size}, {count} líneas. Demasiado grande para mostrarlo aquí.",
+    "other": "Resultado: {size}, {count} líneas. Demasiado grande para mostrarlo aquí."
+   },
+   "sizes.bytes": {
+    "one": "{count} byte",
+    "many": "{count} bytes",
+    "other": "{count} bytes"
+   },
+   "sizes.kilobytes": "{value} KB",
+   "sizes.megabytes": "{value} MB",
+   "messages.tooLarge": "La entrada supera 2 MB. Esta herramienta formatea hasta 2 MB.",
+   "messages.large": "Entrada grande: pulsa «Ejecutar» (Ctrl+Enter) para formatearla.",
+   "messages.timedOut": {
+    "one": "El formateo tardó más de {count} segundo y se detuvo.",
+    "many": "El formateo tardó más de {count} segundos y se detuvo.",
+    "other": "El formateo tardó más de {count} segundos y se detuvo."
+   },
+   "messages.stopped": "El formateador se detuvo: {message}",
+   "messages.loading": "Cargando el formateador de {dialect}…",
+   "messages.formatting": "Formateando…",
+   "messages.notUtf8": "El archivo no es texto UTF-8 válido.",
+   "errors.at": "Línea {line}, columna {column}: {text}",
+   "errors.unexpected": "«{text}» inesperado",
+   "errors.endsTooEarly": "la consulta termina demasiado pronto (¿un paréntesis o CASE sin cerrar?)",
+   "errors.tooDeep": "la consulta está demasiado anidada para formatearla",
+   "errors.unclosedComment": "comentario sin cerrar: /* sin */",
+   "errors.nestedTooDeep": {
+    "one": "los paréntesis se anidan a más de {count} nivel de profundidad: el formateador tardaría demasiado",
+    "many": "los paréntesis se anidan a más de {count} niveles de profundidad: el formateador tardaría demasiado",
+    "other": "los paréntesis se anidan a más de {count} niveles de profundidad: el formateador tardaría demasiado"
+   },
+   "errors.changed": "el formateador cambiaría la consulta aquí, así que no se muestra nada",
+   "errors.dialectHint": ". El SQL estándar no tiene esta sintaxis; prueba {dialects}.",
+   "restore.locked": "Esta entrada está cifrada: desbloquea el historial para abrirla.",
+   "restore.newerSchema": "Esta entrada la guardó una versión más reciente de la herramienta.",
+   "restore.failed": "No se pudo abrir esta entrada.",
+   "restore.opened": "Abierto desde el historial: {label}.",
+   "restore.anEntry": "una entrada",
+   "entry.error": "error",
+   "entry.errorAt": "error en la línea {line}, columna {column}",
+   "entry.characters": {
+    "one": "{count} carácter",
+    "many": "{count} caracteres",
+    "other": "{count} caracteres"
+   },
+   "entry.copied": "copiado",
+   "entry.saved": "guardado",
+   "entry.ran": "ejecutado"
+  },
+  "fr": {
+   "definition.title": "Formateur SQL",
+   "definition.summary": "Met en forme les requêtes SQL pour la lecture : mots-clés, indentation, une clause par ligne.",
+   "history.kinds.format": "Formaté",
+   "history.kinds.credentials": "Avec identifiants",
+   "history.records": "Le SQL que vous avez saisi, collé ou ouvert, le dialecte et les options, ainsi que le résultat formaté. Une requête contenant un mot de passe ou une clé secrète (IDENTIFIED BY, PASSWORD …) n’est conservée que chiffrée, avec un mot de passe principal.",
+   "history.never": "Une entrée de plus de 2 Mo (l’outil la refuse). Une requête contenant un mot de passe ou une clé secrète quand aucun mot de passe principal n’est défini ou que l’historique est verrouillé. Les autres données des requêtes sont conservées telles que saisies.",
+   "options.dialect": "Dialecte",
+   "options.keywordCase": "Casse des mots-clés",
+   "options.indent": "Indentation",
+   "options.layout": "Disposition",
+   "options.run": "Exécuter",
+   "options.cancel": "Annuler",
+   "options.openFile": "Ouvrir un fichier",
+   "options.save": "Enregistrer",
+   "dialects.standard": "SQL standard",
+   "keywordCases.upper": "MAJUSCULES",
+   "keywordCases.lower": "minuscules",
+   "keywordCases.preserve": "Conserver",
+   "indents.spaces": {
+    "one": "{count} espace",
+    "many": "{count} espaces",
+    "other": "{count} espaces"
+   },
+   "indents.tab": "Tabulation",
+   "layouts.standard": "Standard",
+   "layouts.tabularLeft": "Tabulaire, gauche",
+   "layouts.tabularRight": "Tabulaire, droite",
+   "panes.formatted": "Formaté",
+   "panes.notChecked": "La mise en forme ne vérifie pas que la requête est valide.",
+   "panes.summary": {
+    "one": "Résultat : {size}, {count} ligne. Trop volumineux pour être affiché ici.",
+    "many": "Résultat : {size}, {count} lignes. Trop volumineux pour être affiché ici.",
+    "other": "Résultat : {size}, {count} lignes. Trop volumineux pour être affiché ici."
+   },
+   "sizes.bytes": {
+    "one": "{count} octet",
+    "many": "{count} octets",
+    "other": "{count} octets"
+   },
+   "sizes.kilobytes": "{value} Ko",
+   "sizes.megabytes": "{value} Mo",
+   "messages.tooLarge": "L’entrée dépasse 2 Mo. Cet outil formate jusqu’à 2 Mo.",
+   "messages.large": "Entrée volumineuse : appuyez sur « Exécuter » (Ctrl+Enter) pour la formater.",
+   "messages.timedOut": {
+    "one": "Le formatage a pris plus de {count} seconde et a été arrêté.",
+    "many": "Le formatage a pris plus de {count} secondes et a été arrêté.",
+    "other": "Le formatage a pris plus de {count} secondes et a été arrêté."
+   },
+   "messages.stopped": "Le formateur s’est arrêté : {message}",
+   "messages.loading": "Chargement du formateur {dialect}…",
+   "messages.formatting": "Formatage en cours…",
+   "messages.notUtf8": "Le fichier n’est pas un texte UTF-8 valide.",
+   "errors.at": "Ligne {line}, colonne {column} : {text}",
+   "errors.unexpected": "« {text} » inattendu",
+   "errors.endsTooEarly": "la requête se termine trop tôt (une parenthèse ou un CASE non fermé ?)",
+   "errors.tooDeep": "la requête est imbriquée trop profondément pour être mise en forme",
+   "errors.unclosedComment": "commentaire non fermé : /* sans */",
+   "errors.nestedTooDeep": {
+    "one": "les parenthèses sont imbriquées sur plus de {count} niveau : le formateur serait trop long",
+    "many": "les parenthèses sont imbriquées sur plus de {count} niveaux : le formateur serait trop long",
+    "other": "les parenthèses sont imbriquées sur plus de {count} niveaux : le formateur serait trop long"
+   },
+   "errors.changed": "le formateur modifierait la requête ici, donc rien n’est affiché",
+   "errors.dialectHint": ". Le SQL standard n’a pas cette syntaxe ; essayez {dialects}.",
+   "restore.locked": "Cette entrée est chiffrée : déverrouillez l’historique pour l’ouvrir.",
+   "restore.newerSchema": "Cette entrée a été enregistrée par une version plus récente de l’outil.",
+   "restore.failed": "Impossible d’ouvrir cette entrée.",
+   "restore.opened": "Ouvert depuis l’historique : {label}.",
+   "restore.anEntry": "une entrée",
+   "entry.error": "erreur",
+   "entry.errorAt": "erreur à la ligne {line}, colonne {column}",
+   "entry.characters": {
+    "one": "{count} caractère",
+    "many": "{count} caractères",
+    "other": "{count} caractères"
+   },
+   "entry.copied": "copié",
+   "entry.saved": "enregistré",
+   "entry.ran": "exécuté"
+  },
+  "pt_BR": {
+   "definition.title": "Formatador de SQL",
+   "definition.summary": "Organiza consultas SQL para leitura: palavras-chave, recuo, uma cláusula por linha.",
+   "history.kinds.format": "Formatado",
+   "history.kinds.credentials": "Com credenciais",
+   "history.records": "O SQL que você digitou, colou ou abriu, o dialeto e as opções, e o resultado formatado. Uma consulta com senha ou chave secreta (IDENTIFIED BY, PASSWORD …) é guardada só criptografada, com uma senha mestra.",
+   "history.never": "Uma entrada acima de 2 MB (a ferramenta a recusa). Uma consulta com senha ou chave secreta quando não há senha mestra ou o histórico está bloqueado. Os demais dados das consultas são guardados como digitados.",
+   "options.dialect": "Dialeto",
+   "options.keywordCase": "Caixa das palavras-chave",
+   "options.indent": "Recuo",
+   "options.layout": "Layout",
+   "options.run": "Executar",
+   "options.cancel": "Cancelar",
+   "options.openFile": "Abrir arquivo",
+   "options.save": "Salvar",
+   "dialects.standard": "SQL padrão",
+   "keywordCases.upper": "MAIÚSCULAS",
+   "keywordCases.lower": "minúsculas",
+   "keywordCases.preserve": "Preservar",
+   "indents.spaces": {
+    "one": "{count} espaço",
+    "many": "{count} espaços",
+    "other": "{count} espaços"
+   },
+   "indents.tab": "Tabulação",
+   "layouts.standard": "Padrão",
+   "layouts.tabularLeft": "Tabular, esquerda",
+   "layouts.tabularRight": "Tabular, direita",
+   "panes.formatted": "Formatado",
+   "panes.notChecked": "A formatação não verifica se a consulta é válida.",
+   "panes.summary": {
+    "one": "Resultado: {size}, {count} linha. Grande demais para mostrar aqui.",
+    "many": "Resultado: {size}, {count} linhas. Grande demais para mostrar aqui.",
+    "other": "Resultado: {size}, {count} linhas. Grande demais para mostrar aqui."
+   },
+   "sizes.bytes": {
+    "one": "{count} byte",
+    "many": "{count} bytes",
+    "other": "{count} bytes"
+   },
+   "sizes.kilobytes": "{value} KB",
+   "sizes.megabytes": "{value} MB",
+   "messages.tooLarge": "A entrada é maior que 2 MB. Esta ferramenta formata até 2 MB.",
+   "messages.large": "Entrada grande: pressione “Executar” (Ctrl+Enter) para formatá-la.",
+   "messages.timedOut": {
+    "one": "A formatação levou mais de {count} segundo e foi interrompida.",
+    "many": "A formatação levou mais de {count} segundos e foi interrompida.",
+    "other": "A formatação levou mais de {count} segundos e foi interrompida."
+   },
+   "messages.stopped": "O formatador parou: {message}",
+   "messages.loading": "Carregando o formatador de {dialect}…",
+   "messages.formatting": "Formatando…",
+   "messages.notUtf8": "O arquivo não é um texto UTF-8 válido.",
+   "errors.at": "Linha {line}, coluna {column}: {text}",
+   "errors.unexpected": "“{text}” inesperado",
+   "errors.endsTooEarly": "a consulta termina cedo demais (um parêntese ou CASE sem fechar?)",
+   "errors.tooDeep": "a consulta tem aninhamento profundo demais para ser formatada",
+   "errors.unclosedComment": "comentário não fechado: /* sem */",
+   "errors.nestedTooDeep": {
+    "one": "os parênteses têm mais de {count} nível de aninhamento: o formatador demoraria demais",
+    "many": "os parênteses têm mais de {count} níveis de aninhamento: o formatador demoraria demais",
+    "other": "os parênteses têm mais de {count} níveis de aninhamento: o formatador demoraria demais"
+   },
+   "errors.changed": "o formatador alteraria a consulta aqui, então nada é mostrado",
+   "errors.dialectHint": ". O SQL padrão não tem essa sintaxe; tente {dialects}.",
+   "restore.locked": "Esta entrada está criptografada: desbloqueie o histórico para abri-la.",
+   "restore.newerSchema": "Esta entrada foi salva por uma versão mais recente da ferramenta.",
+   "restore.failed": "Não foi possível abrir esta entrada.",
+   "restore.opened": "Aberto do histórico: {label}.",
+   "restore.anEntry": "uma entrada",
+   "entry.error": "erro",
+   "entry.errorAt": "erro na linha {line}, coluna {column}",
+   "entry.characters": {
+    "one": "{count} caractere",
+    "many": "{count} caracteres",
+    "other": "{count} caracteres"
+   },
+   "entry.copied": "copiado",
+   "entry.saved": "salvo",
+   "entry.ran": "executado"
+  },
+  "ru": {
+   "definition.title": "Форматирование SQL",
+   "definition.summary": "Раскладывает SQL-запросы для чтения: ключевые слова, отступы, по одному предложению в строке.",
+   "history.kinds.format": "Отформатировано",
+   "history.kinds.credentials": "С учётными данными",
+   "history.records": "SQL, который вы ввели, вставили или открыли, диалект и параметры, а также отформатированный результат. Запрос с паролем или секретным ключом (IDENTIFIED BY, PASSWORD …) хранится только в зашифрованном виде, с мастер-паролем.",
+   "history.never": "Ввод больше 2 МБ (инструмент его отклоняет). Запрос с паролем или секретным ключом, если мастер-пароль не задан или история заблокирована. Остальные данные в запросах хранятся как введены.",
+   "options.dialect": "Диалект",
+   "options.keywordCase": "Регистр ключевых слов",
+   "options.indent": "Отступ",
+   "options.layout": "Раскладка",
+   "options.run": "Запустить",
+   "options.cancel": "Отмена",
+   "options.openFile": "Открыть файл",
+   "options.save": "Сохранить",
+   "dialects.standard": "Стандартный SQL",
+   "keywordCases.upper": "ЗАГЛАВНЫЕ",
+   "keywordCases.lower": "строчные",
+   "keywordCases.preserve": "Как есть",
+   "indents.spaces": {
+    "one": "{count} пробел",
+    "few": "{count} пробела",
+    "many": "{count} пробелов",
+    "other": "{count} пробела"
+   },
+   "indents.tab": "Табуляция",
+   "layouts.standard": "Стандартная",
+   "layouts.tabularLeft": "Таблично слева",
+   "layouts.tabularRight": "Таблично справа",
+   "panes.formatted": "Отформатировано",
+   "panes.notChecked": "Форматирование не проверяет, что запрос корректен.",
+   "panes.summary": {
+    "one": "Результат: {size}, {count} строка. Слишком велик, чтобы показать его здесь.",
+    "few": "Результат: {size}, {count} строки. Слишком велик, чтобы показать его здесь.",
+    "many": "Результат: {size}, {count} строк. Слишком велик, чтобы показать его здесь.",
+    "other": "Результат: {size}, {count} строки. Слишком велик, чтобы показать его здесь."
+   },
+   "sizes.bytes": {
+    "one": "{count} байт",
+    "few": "{count} байта",
+    "many": "{count} байт",
+    "other": "{count} байта"
+   },
+   "sizes.kilobytes": "{value} КБ",
+   "sizes.megabytes": "{value} МБ",
+   "messages.tooLarge": "Ввод больше 2 МБ. Инструмент форматирует до 2 МБ.",
+   "messages.large": "Большой ввод: нажмите «Запустить» (Ctrl+Enter), чтобы отформатировать его.",
+   "messages.timedOut": {
+    "one": "Форматирование длилось дольше {count} секунды и было остановлено.",
+    "few": "Форматирование длилось дольше {count} секунд и было остановлено.",
+    "many": "Форматирование длилось дольше {count} секунд и было остановлено.",
+    "other": "Форматирование длилось дольше {count} секунды и было остановлено."
+   },
+   "messages.stopped": "Форматировщик остановился: {message}",
+   "messages.loading": "Загрузка форматировщика {dialect}…",
+   "messages.formatting": "Форматирование…",
+   "messages.notUtf8": "Файл не является корректным текстом в UTF-8.",
+   "errors.at": "Строка {line}, столбец {column}: {text}",
+   "errors.unexpected": "неожиданный фрагмент «{text}»",
+   "errors.endsTooEarly": "запрос заканчивается слишком рано (незакрытая скобка или CASE?)",
+   "errors.tooDeep": "запрос слишком глубоко вложен, чтобы его отформатировать",
+   "errors.unclosedComment": "незакрытый комментарий: /* без */",
+   "errors.nestedTooDeep": {
+    "one": "скобки вложены глубже, чем на {count} уровень: форматирование заняло бы слишком много времени",
+    "few": "скобки вложены глубже, чем на {count} уровня: форматирование заняло бы слишком много времени",
+    "many": "скобки вложены глубже, чем на {count} уровней: форматирование заняло бы слишком много времени",
+    "other": "скобки вложены глубже, чем на {count} уровня: форматирование заняло бы слишком много времени"
+   },
+   "errors.changed": "форматировщик изменил бы здесь запрос, поэтому ничего не показано",
+   "errors.dialectHint": ". В стандартном SQL такого синтаксиса нет; попробуйте {dialects}.",
+   "restore.locked": "Эта запись зашифрована: разблокируйте историю, чтобы её открыть.",
+   "restore.newerSchema": "Эту запись сохранила более новая версия инструмента.",
+   "restore.failed": "Эту запись не удалось открыть.",
+   "restore.opened": "Открыто из истории: {label}.",
+   "restore.anEntry": "запись",
+   "entry.error": "ошибка",
+   "entry.errorAt": "ошибка в строке {line}, столбце {column}",
+   "entry.characters": {
+    "one": "{count} символ",
+    "few": "{count} символа",
+    "many": "{count} символов",
+    "other": "{count} символа"
+   },
+   "entry.copied": "скопировано",
+   "entry.saved": "сохранено",
+   "entry.ran": "запущено"
+  }
+ },
+ "kit": {
+  "de": {
+   "copy.copy": "Kopieren",
+   "copy.copied": "Kopiert",
+   "copy.notCopied": "Nicht kopiert",
+   "copy.copyName": "{name} kopieren",
+   "toolPage.resetSettings": "Einstellungen zurücksetzen",
+   "toolPage.settingsReset": "Einstellungen auf die Standardwerte zurückgesetzt.",
+   "shown.characters": {
+    "one": "Angezeigt werden die ersten {shown} von {count} Zeichen.",
+    "other": "Angezeigt werden die ersten {shown} von {count} Zeichen."
+   },
+   "shown.lines": {
+    "one": "Angezeigt werden die ersten {shown} von {count} Zeile.",
+    "other": "Angezeigt werden die ersten {shown} von {count} Zeilen."
+   },
+   "shown.copyTakesAll": "„Kopieren“ kopiert alles.",
+   "shown.copyAndSaveTakeAll": "„Kopieren“ und „Speichern“ nehmen alles."
+  },
+  "en": {
+   "copy.copy": "Copy",
+   "copy.copied": "Copied",
+   "copy.notCopied": "Not copied",
+   "copy.copyName": "Copy {name}",
+   "toolPage.resetSettings": "Reset settings",
+   "toolPage.settingsReset": "Settings reset to defaults.",
+   "shown.characters": {
+    "one": "Showing the first {shown} of {count} character.",
+    "other": "Showing the first {shown} of {count} characters."
+   },
+   "shown.lines": {
+    "one": "Showing the first {shown} of {count} line.",
+    "other": "Showing the first {shown} of {count} lines."
+   },
+   "shown.copyTakesAll": "Copy copies all.",
+   "shown.copyAndSaveTakeAll": "Copy and Save take all."
+  },
+  "es": {
+   "copy.copy": "Copiar",
+   "copy.copied": "Copiado",
+   "copy.notCopied": "No copiado",
+   "copy.copyName": "Copiar {name}",
+   "toolPage.resetSettings": "Restablecer la configuración",
+   "toolPage.settingsReset": "Configuración restablecida a los valores predeterminados.",
+   "shown.characters": {
+    "one": "Se muestran los primeros {shown} de {count} carácter.",
+    "many": "Se muestran los primeros {shown} de {count} de caracteres.",
+    "other": "Se muestran los primeros {shown} de {count} caracteres."
+   },
+   "shown.lines": {
+    "one": "Se muestran las primeras {shown} de {count} línea.",
+    "many": "Se muestran las primeras {shown} de {count} de líneas.",
+    "other": "Se muestran las primeras {shown} de {count} líneas."
+   },
+   "shown.copyTakesAll": "Copiar copia todo.",
+   "shown.copyAndSaveTakeAll": "Copiar y Guardar toman todo."
+  },
+  "fr": {
+   "copy.copy": "Copier",
+   "copy.copied": "Copié",
+   "copy.notCopied": "Non copié",
+   "copy.copyName": "Copier {name}",
+   "toolPage.resetSettings": "Réinitialiser les paramètres",
+   "toolPage.settingsReset": "Paramètres réinitialisés aux valeurs par défaut.",
+   "shown.characters": {
+    "one": "Affichage des {shown} premiers sur {count} caractère.",
+    "many": "Affichage des {shown} premiers sur {count} de caractères.",
+    "other": "Affichage des {shown} premiers sur {count} caractères."
+   },
+   "shown.lines": {
+    "one": "Affichage des {shown} premières sur {count} ligne.",
+    "many": "Affichage des {shown} premières sur {count} de lignes.",
+    "other": "Affichage des {shown} premières sur {count} lignes."
+   },
+   "shown.copyTakesAll": "Copier copie tout.",
+   "shown.copyAndSaveTakeAll": "Copier et Enregistrer prennent tout."
+  },
+  "pt_BR": {
+   "copy.copy": "Copiar",
+   "copy.copied": "Copiado",
+   "copy.notCopied": "Não copiado",
+   "copy.copyName": "Copiar {name}",
+   "toolPage.resetSettings": "Redefinir configurações",
+   "toolPage.settingsReset": "Configurações redefinidas para o padrão.",
+   "shown.characters": {
+    "one": "Mostrando os primeiros {shown} de {count} caractere.",
+    "many": "Mostrando os primeiros {shown} de {count} de caracteres.",
+    "other": "Mostrando os primeiros {shown} de {count} caracteres."
+   },
+   "shown.lines": {
+    "one": "Mostrando as primeiras {shown} de {count} linha.",
+    "many": "Mostrando as primeiras {shown} de {count} de linhas.",
+    "other": "Mostrando as primeiras {shown} de {count} linhas."
+   },
+   "shown.copyTakesAll": "Copiar copia tudo.",
+   "shown.copyAndSaveTakeAll": "Copiar e Salvar levam tudo."
+  },
+  "ru": {
+   "copy.copy": "Копировать",
+   "copy.copied": "Скопировано",
+   "copy.notCopied": "Не скопировано",
+   "copy.copyName": "Копировать: {name}",
+   "toolPage.resetSettings": "Сбросить настройки",
+   "toolPage.settingsReset": "Настройки сброшены к значениям по умолчанию.",
+   "shown.characters": {
+    "one": "Показаны первые {shown} из {count} символа.",
+    "few": "Показаны первые {shown} из {count} символов.",
+    "many": "Показаны первые {shown} из {count} символов.",
+    "other": "Показаны первые {shown} из {count} символа."
+   },
+   "shown.lines": {
+    "one": "Показаны первые {shown} из {count} строки.",
+    "few": "Показаны первые {shown} из {count} строк.",
+    "many": "Показаны первые {shown} из {count} строк.",
+    "other": "Показаны первые {shown} из {count} строки."
+   },
+   "shown.copyTakesAll": "«Копировать» копирует всё.",
+   "shown.copyAndSaveTakeAll": "«Копировать» и «Сохранить» берут всё."
+  }
+ },
+ "docs": {
+  "tour": {
+   "version": 1,
+   "tool": "sql-format",
+   "env": {
+    "clock": "2026-01-15T10:00:00Z"
+   },
+   "tours": [
+    {
+     "id": "main",
+     "film": true,
+     "steps": [
+      {
+       "id": "open",
+       "do": "hold",
+       "silent": true,
+       "hold": 1000
+      },
+      {
+       "id": "paste",
+       "do": "paste",
+       "at": "doc:input",
+       "text": "select id, email from customers where active = 1 and age > 18 order by email",
+       "expect": [
+        {
+         "at": "ui:panes.formatted",
+         "value": "SELECT\n  id,\n  email\nFROM\n  customers\nWHERE\n  active = 1\n  AND age > 18\nORDER BY\n  email"
+        }
+       ],
+       "shot": "formatted",
+       "hold": 4800
+      },
+      {
+       "id": "lower",
+       "do": "click",
+       "at": "ui:keywordCases.lower",
+       "expect": [
+        {
+         "at": "ui:panes.formatted",
+         "value": "select\n  id,\n  email\nfrom\n  customers\nwhere\n  active = 1\n  and age > 18\norder by\n  email"
+        }
+       ],
+       "focus": "ui:panes.formatted",
+       "shot": "lower",
+       "hold": 4100
+      },
+      {
+       "id": "layout",
+       "do": "choose",
+       "at": "ui:options.layout",
+       "option": "ui:layouts.tabularLeft",
+       "expect": [
+        {
+         "at": "ui:panes.formatted",
+         "value": "select    id,\n          email\nfrom      customers\nwhere     active = 1\nand       age > 18\norder by  email"
+        }
+       ],
+       "focus": "ui:panes.formatted",
+       "shot": "tabular",
+       "hold": 4900
+      },
+      {
+       "id": "copy",
+       "do": "click",
+       "at": "kit:copy.copy",
+       "expect": [
+        {
+         "copied": "select    id,\n          email\nfrom      customers\nwhere     active = 1\nand       age > 18\norder by  email"
+        }
+       ],
+       "hold": 4300
+      }
+     ]
+    },
+    {
+     "id": "unclosed",
+     "steps": [
+      {
+       "id": "error",
+       "do": "paste",
+       "at": "doc:input",
+       "text": "select (a from t",
+       "expect": [
+        {
+         "at": "doc:status",
+         "says": "ui:errors.at",
+         "with": {
+          "line": 1,
+          "column": 17,
+          "text": "ui:errors.endsTooEarly"
+         }
+        }
+       ],
+       "shot": "unclosed",
+       "hold": 6900
+      }
+     ]
+    },
+    {
+     "id": "dialect",
+     "steps": [
+      {
+       "id": "error",
+       "do": "paste",
+       "at": "doc:input",
+       "text": "select created::date from t",
+       "expect": [
+        {
+         "at": "ui:panes.formatted",
+         "value": ""
+        },
+        {
+         "at": "doc:error",
+         "state": "visible"
+        }
+       ],
+       "shot": "dialect-error",
+       "hold": 7200
+      },
+      {
+       "id": "choose",
+       "do": "press",
+       "at": "ui:options.dialect",
+       "keys": "p",
+       "expect": [
+        {
+         "at": "ui:panes.formatted",
+         "value": "SELECT\n  created::date\nFROM\n  t"
+        }
+       ],
+       "shot": "dialect-postgresql",
+       "hold": 5500
+      }
+     ]
+    }
+   ]
+  },
+  "pages": {
+   "en": {
+    "front": {
+     "slug": "sql-format",
+     "params": {
+      "demo": {
+       "tour": "main",
+       "poster": "formatted"
+      },
+      "settings": {
+       "dialect": {
+        "label": "ui:options.dialect",
+        "values": {
+         "sql": "ui:dialects.standard",
+         "postgresql": "PostgreSQL",
+         "mysql": "MySQL",
+         "mariadb": "MariaDB",
+         "sqlite": "SQLite",
+         "transactsql": "SQL Server",
+         "plsql": "Oracle PL/SQL",
+         "bigquery": "BigQuery",
+         "snowflake": "Snowflake",
+         "redshift": "Redshift",
+         "spark": "Spark",
+         "trino": "Trino",
+         "duckdb": "DuckDB",
+         "clickhouse": "ClickHouse"
+        },
+        "shot": "dialect-postgresql"
+       },
+       "keywordCase": {
+        "label": "ui:options.keywordCase",
+        "values": {
+         "upper": "ui:keywordCases.upper",
+         "lower": "ui:keywordCases.lower",
+         "preserve": "ui:keywordCases.preserve"
+        },
+        "shot": "lower"
+       },
+       "indent": {
+        "label": "ui:options.indent",
+        "values": {
+         "2": "2",
+         "4": "4",
+         "tab": "ui:indents.tab"
+        }
+       },
+       "layout": {
+        "label": "ui:options.layout",
+        "values": {
+         "standard": "ui:layouts.standard",
+         "tabularLeft": "ui:layouts.tabularLeft",
+         "tabularRight": "ui:layouts.tabularRight"
+        },
+        "shot": "tabular"
+       }
+      },
+      "limits": [
+       "LIVE_INPUT",
+       "MAX_INPUT",
+       "MAX_NESTING"
+      ],
+      "related": [
+       "code-format",
+       "json",
+       "yaml-json",
+       "text-diff",
+       "regexp"
+      ],
+      "keyphrases": [
+       "sql formatter",
+       "format sql"
+      ]
+     },
+     "title": "SQL formatter for 14 dialects",
+     "description": "Format SQL queries for reading: one clause per line, keyword case and indentation, 14 dialects. It runs in the browser tab: your query is never sent.",
+     "draft": true,
+     "keywords": [
+      "sql formatter",
+      "format sql",
+      "sql beautifier",
+      "pretty print sql",
+      "postgresql formatter",
+      "mysql formatter"
+     ]
+    },
+    "body": "\n# SQL formatter for 14 dialects\n\n{{facts.summary}}\n\n{{media.demo}}\n\nThe SQL Formatter lays a query out for reading: each clause on its own line, the columns and conditions indented under\nit, the keywords in the case you choose. It runs in the browser tab and works offline: the query is never sent\nanywhere, which matters when it holds names, data or a password.\n\nIt changes the layout and nothing else. Comments stay where they were, and names and strings are kept as written.\nFormatting does not check that the query is valid: a query the database would refuse can still be laid out.\n\n## How it works {#how}\n\nPaste or type a query into the field on the left, or open a `.sql` file with {{ui:options.openFile}}. The formatted\nquery appears in {{ui:panes.formatted}} a moment after the last edit. {{kit:copy.copy}} puts it on the clipboard,\n{{ui:options.save}} saves it as a file.\n\nChoose the {{ui:options.dialect}} your database speaks: PostgreSQL's `::`, MySQL's backticks or SQL Server's square\nbrackets are errors in {{ui:dialects.standard}}. When the query does not parse, the message under it names the line and\nthe column; press it to put the caret there. When the syntax belongs to other dialects, the message names them.\n\nFormatting runs in a background worker, so the page keeps answering. A query of up to {{facts.limits.LIVE_INPUT}}\ncharacters is formatted as you type; a larger one waits for {{ui:options.run}} (Ctrl+Enter). The tool takes up to\n{{facts.limits.MAX_INPUT}} characters.\n\n## Step by step {#steps}\n\n### Format a query {#tour.main}\n\n1. Paste a query: one clause per line, at once. {#step.main.paste}\n2. Choose {{ui:keywordCases.lower}} for lowercase keywords. {#step.main.lower}\n3. {{ui:layouts.tabularLeft}} aligns the keywords in a column. {#step.main.layout}\n4. {{kit:copy.copy}} puts the result on the clipboard. {#step.main.copy}\n\n### An unclosed parenthesis {#tour.unclosed}\n\n1. An unclosed parenthesis: the message names the line and the column. {#step.unclosed.error}\n\n### Choose the dialect {#tour.dialect}\n\n{{media.shot.dialect-error}}\n\n1. {{ui:dialects.standard}} has no `::`; the message names dialects that do. {#step.dialect.error}\n2. Choose PostgreSQL in {{ui:options.dialect}}: the query is laid out. {#step.dialect.choose}\n\n## Settings {#settings}\n\n{{facts.settings}}\n\n- The SQL dialect of the query: which keywords, quotes and operators the formatter knows. {#setting.dialect}\n- How keywords and data types are written. {{ui:keywordCases.preserve}} keeps them as typed. Names of tables,\n  columns and functions are never changed. {#setting.keywordCase}\n- How far each level is indented: 2 or 4 spaces, or a tab. {{ui:indents.tab}} is not offered with a tabular layout,\n  which aligns with spaces. {#setting.indent}\n- {{ui:layouts.standard}} puts the contents of each clause on the lines under it. {{ui:layouts.tabularLeft}} and\n  {{ui:layouts.tabularRight}} put the keywords in a column of their own, aligned to the left or to the right, and the\n  contents next to them. {#setting.layout}\n\n## Limits {#limits}\n\n{{facts.limits}}\n\n## What stays on your computer {#privacy}\n\n{{facts.history}}\n\n## From the new tab {#new-tab}\n\n{{facts.newTab}}\n\n## Related tools {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   }
+  },
+  "lock": {
+   "version": 1,
+   "tool": "sql-format",
+   "facts": "0d4f41b59b74a9d6",
+   "tours": {
+    "main": {
+     "source": "aede01f46ec90a9e",
+     "checkpoints": {
+      "formatted": "07a971b71c1812ee",
+      "lower": "637faa7da04146a2",
+      "tabular": "0084346aa660f48f"
+     }
+    },
+    "unclosed": {
+     "source": "c587ae794991827f",
+     "checkpoints": {
+      "unclosed": "80b03fed00c8bfed"
+     }
+    },
+    "dialect": {
+     "source": "eb34e15c81903e2e",
+     "checkpoints": {
+      "dialect-error": "2115cf8656ddd689",
+      "dialect-postgresql": "5deba98bdc4b9734"
+     }
+    }
+   },
+   "pages": {
+    "en": {
+     "front": "aea0623b335bd7cd",
+     "sections": {
+      "_top": {
+       "text": "34621164a0f92ed9",
+       "refs": "5cda84833a745024"
+      },
+      "how": {
+       "text": "b4bfea1f86d5449f",
+       "refs": "5592771ca3c3caa9"
+      },
+      "steps": {
+       "text": "ddebd84ad0a0e8ee",
+       "refs": "2284f318f1f83ed4"
+      },
+      "settings": {
+       "text": "e08323ad4317dfa9",
+       "refs": "ae3db5f147642c25"
+      },
+      "limits": {
+       "text": "2378afb4fd3d0607",
+       "refs": "93b6571506e69d04"
+      },
+      "privacy": {
+       "text": "30f2b5a4b1ffe292",
+       "refs": "4650a78357f15afb"
+      },
+      "new-tab": {
+       "text": "0ec3284bedd6dc44",
+       "refs": "241a95032ba48577"
+      },
+      "related": {
+       "text": "a80875a5ef6ed01d",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,776 @@
+{
+ "generator": "devtab tool-docs v1 (scripts/tool-docs.mjs)",
+ "version": 1,
+ "from": {
+  "version": "0.0.1",
+  "commit": "dbd3d6d",
+  "dirty": false
+ },
+ "tool": "color",
+ "order": 13,
+ "output": {
+  "origin": "input"
+ },
+ "detect": true,
+ "shortcut": null,
+ "keywords": [
+  "color",
+  "colour",
+  "hex",
+  "rgb",
+  "hsl",
+  "hwb",
+  "lab",
+  "lch",
+  "oklab",
+  "oklch",
+  "display-p3",
+  "contrast",
+  "wcag",
+  "css"
+ ],
+ "title": {
+  "de": "Farbe",
+  "en": "Color",
+  "es": "Color",
+  "fr": "Couleur",
+  "pt_BR": "Cor",
+  "ru": "Цвет"
+ },
+ "summary": {
+  "de": "Wandelt eine CSS-Farbe zwischen Hex, RGB, HSL, OKLCH und mehr um; prüft den Kontrast.",
+  "en": "Convert a CSS colour between hex, rgb, hsl, oklch and more; check contrast.",
+  "es": "Convierte un color CSS entre hex, rgb, hsl, oklch y más; comprueba el contraste.",
+  "fr": "Convertit une couleur CSS entre hex, rgb, hsl, oklch et plus encore ; vérifie le contraste.",
+  "pt_BR": "Converte uma cor CSS entre hex, rgb, hsl, oklch e mais; verifica o contraste.",
+  "ru": "Преобразует цвет CSS между hex, rgb, hsl, oklch и другими записями; проверяет контрастность."
+ },
+ "settings": [],
+ "limits": {
+  "MAX_INPUT": 200
+ },
+ "history": {
+  "kinds": [
+   "convert"
+  ],
+  "secretKinds": []
+ },
+ "ui": {
+  "de": {
+   "definition.title": "Farbe",
+   "definition.summary": "Wandelt eine CSS-Farbe zwischen Hex, RGB, HSL, OKLCH und mehr um; prüft den Kontrast.",
+   "history.kinds.convert": "Umgewandelt",
+   "history.records": "Die eingegebene Farbe und der Hintergrund, so wie getippt.",
+   "history.never": "Nichts sonst: Die Formate, der Name und der Kontrast werden beim Öffnen eines Eintrags neu berechnet.",
+   "panes.color": "Farbe",
+   "panes.contrast": "Kontrast",
+   "options.pickColor": "Farbe wählen",
+   "options.pickFromScreen": "Vom Bildschirm aufnehmen",
+   "options.background": "Hintergrund",
+   "options.pickBackground": "Hintergrundfarbe wählen",
+   "options.swap": "Tauschen",
+   "options.swapLabel": "Farbe und Hintergrund tauschen",
+   "table.formats": "Formate",
+   "table.format": "Format",
+   "table.value": "Wert",
+   "table.copy": "Kopieren",
+   "table.name": "Name",
+   "table.nearest": "≈ {name}",
+   "checks.aaNormal": "AA · normaler Text",
+   "checks.aaLarge": "AA · großer Text",
+   "checks.aaaNormal": "AAA · normaler Text",
+   "checks.aaaLarge": "AAA · großer Text",
+   "checks.nonText": "UI-Komponenten und Grafiken",
+   "checks.pass": "Ja",
+   "checks.fail": "Nein",
+   "checks.list": "WCAG-Prüfungen",
+   "checks.ratio": "{value}:1",
+   "swatch.none": "Keine Farbe",
+   "swatch.plain": "Farbfeld: {hex}",
+   "swatch.split": "Farbfeld: {written} wie angegeben, {hex} in sRGB",
+   "swatch.asWritten": "Wie angegeben",
+   "swatch.sample": "Beispiel: Text {foreground} auf {background}",
+   "swatch.normalText": "Normaler Text",
+   "swatch.largeText": "Großer Text",
+   "messages.gamutP3": "Außerhalb von sRGB, innerhalb von Display P3. Die sRGB-Formate zeigen die nächste Farbe nach dem Gamut-Mapping von CSS Color 4: {hex}. Browser beschneiden sie stattdessen: {clipped}.",
+   "messages.gamutOut": "Außerhalb von sRGB und Display P3. Die sRGB-Formate zeigen die nächste Farbe nach dem Gamut-Mapping von CSS Color 4: {hex}. Browser beschneiden sie stattdessen: {clipped}.",
+   "messages.foregroundBlended": "Die Textfarbe ist halbtransparent: Für den Kontrast wird sie mit dem Hintergrund gemischt ({color}).",
+   "messages.backgroundBlended": "Der Hintergrund ist halbtransparent: Für den Kontrast wird er über Weiß gelegt ({color}).",
+   "messages.readAs": "Gelesen als #{hex}",
+   "errors.notAColour": "Keine CSS-Farbe. Versuchen Sie #ff8800, rgb(255 136 0), hsl(32 100% 50%) oder oklch(74% 0.18 56).",
+   "errors.unsupported": "Relative Farben, color-mix(), light-dark() und device-cmyk() werden nicht unterstützt.",
+   "errors.tooLong": "Die Farbe ist länger als {max} Zeichen.",
+   "errors.pageKeyword": "{keyword} hängt von der Seite ab; geben Sie eine konkrete Farbe ein.",
+   "restore.locked": "Dieser Eintrag ist verschlüsselt: Entsperren Sie den Verlauf, um ihn zu öffnen.",
+   "restore.newer": "Dieser Eintrag wurde von einer neueren Version des Tools gespeichert.",
+   "restore.failed": "Dieser Eintrag konnte nicht geöffnet werden.",
+   "restore.opened": "Aus dem Verlauf geöffnet: {label}.",
+   "restore.anEntry": "ein Eintrag",
+   "entry.on": "{color} auf {background}"
+  },
+  "en": {
+   "definition.title": "Color",
+   "definition.summary": "Convert a CSS colour between hex, rgb, hsl, oklch and more; check contrast.",
+   "history.kinds.convert": "Converted",
+   "history.records": "The colour and the background you entered, as typed.",
+   "history.never": "Nothing else: the formats, the name and the contrast are worked out again when an entry opens.",
+   "panes.color": "Color",
+   "panes.contrast": "Contrast",
+   "options.pickColor": "Pick a colour",
+   "options.pickFromScreen": "Pick from screen",
+   "options.background": "Background",
+   "options.pickBackground": "Pick a background colour",
+   "options.swap": "Swap",
+   "options.swapLabel": "Swap colour and background",
+   "table.formats": "Formats",
+   "table.format": "Format",
+   "table.value": "Value",
+   "table.copy": "Copy",
+   "table.name": "Name",
+   "table.nearest": "≈ {name}",
+   "checks.aaNormal": "AA · normal text",
+   "checks.aaLarge": "AA · large text",
+   "checks.aaaNormal": "AAA · normal text",
+   "checks.aaaLarge": "AAA · large text",
+   "checks.nonText": "UI components and graphics",
+   "checks.pass": "Pass",
+   "checks.fail": "Fail",
+   "checks.list": "WCAG checks",
+   "checks.ratio": "{value}:1",
+   "swatch.none": "No colour",
+   "swatch.plain": "Swatch: {hex}",
+   "swatch.split": "Swatch: {written} as written, {hex} in sRGB",
+   "swatch.asWritten": "As written",
+   "swatch.sample": "Sample: text {foreground} on {background}",
+   "swatch.normalText": "Normal text",
+   "swatch.largeText": "Large text",
+   "messages.gamutP3": "Outside sRGB, inside Display P3. The sRGB formats show the closest colour by CSS Color 4 gamut mapping: {hex}. Browsers clip it instead: {clipped}.",
+   "messages.gamutOut": "Outside sRGB and Display P3. The sRGB formats show the closest colour by CSS Color 4 gamut mapping: {hex}. Browsers clip it instead: {clipped}.",
+   "messages.foregroundBlended": "The text colour is semi-transparent: contrast uses it blended over the background ({color}).",
+   "messages.backgroundBlended": "The background is semi-transparent: contrast uses it over white ({color}).",
+   "messages.readAs": "Read as #{hex}",
+   "errors.notAColour": "Not a CSS colour. Try #ff8800, rgb(255 136 0), hsl(32 100% 50%) or oklch(74% 0.18 56).",
+   "errors.unsupported": "Relative colours, color-mix(), light-dark() and device-cmyk() are not supported.",
+   "errors.tooLong": "The colour is longer than {max} characters.",
+   "errors.pageKeyword": "{keyword} depends on the page; enter a concrete colour.",
+   "restore.locked": "This entry is encrypted: unlock the history to open it.",
+   "restore.newer": "This entry was kept by a newer version of the tool.",
+   "restore.failed": "This entry could not be opened.",
+   "restore.opened": "Opened from History: {label}.",
+   "restore.anEntry": "an entry",
+   "entry.on": "{color} on {background}"
+  },
+  "es": {
+   "definition.title": "Color",
+   "definition.summary": "Convierte un color CSS entre hex, rgb, hsl, oklch y más; comprueba el contraste.",
+   "history.kinds.convert": "Convertido",
+   "history.records": "El color y el fondo que introdujiste, tal como los escribiste.",
+   "history.never": "Nada más: los formatos, el nombre y el contraste se calculan de nuevo al abrir una entrada.",
+   "panes.color": "Color",
+   "panes.contrast": "Contraste",
+   "options.pickColor": "Elegir un color",
+   "options.pickFromScreen": "Tomar de la pantalla",
+   "options.background": "Fondo",
+   "options.pickBackground": "Elegir un color de fondo",
+   "options.swap": "Intercambiar",
+   "options.swapLabel": "Intercambiar color y fondo",
+   "table.formats": "Formatos",
+   "table.format": "Formato",
+   "table.value": "Valor",
+   "table.copy": "Copiar",
+   "table.name": "Nombre",
+   "table.nearest": "≈ {name}",
+   "checks.aaNormal": "AA · texto normal",
+   "checks.aaLarge": "AA · texto grande",
+   "checks.aaaNormal": "AAA · texto normal",
+   "checks.aaaLarge": "AAA · texto grande",
+   "checks.nonText": "Componentes de interfaz y gráficos",
+   "checks.pass": "Sí",
+   "checks.fail": "No",
+   "checks.list": "Comprobaciones WCAG",
+   "checks.ratio": "{value}:1",
+   "swatch.none": "Sin color",
+   "swatch.plain": "Muestra: {hex}",
+   "swatch.split": "Muestra: {written} tal como se escribió, {hex} en sRGB",
+   "swatch.asWritten": "Como se escribió",
+   "swatch.sample": "Ejemplo: texto {foreground} sobre {background}",
+   "swatch.normalText": "Texto normal",
+   "swatch.largeText": "Texto grande",
+   "messages.gamutP3": "Fuera de sRGB, dentro de Display P3. Los formatos sRGB muestran el color más cercano según la asignación de gama de CSS Color 4: {hex}. Los navegadores lo recortan en su lugar: {clipped}.",
+   "messages.gamutOut": "Fuera de sRGB y de Display P3. Los formatos sRGB muestran el color más cercano según la asignación de gama de CSS Color 4: {hex}. Los navegadores lo recortan en su lugar: {clipped}.",
+   "messages.foregroundBlended": "El color del texto es semitransparente: el contraste lo usa mezclado con el fondo ({color}).",
+   "messages.backgroundBlended": "El fondo es semitransparente: el contraste lo usa sobre blanco ({color}).",
+   "messages.readAs": "Leído como #{hex}",
+   "errors.notAColour": "No es un color CSS. Prueba #ff8800, rgb(255 136 0), hsl(32 100% 50%) u oklch(74% 0.18 56).",
+   "errors.unsupported": "No se admiten los colores relativos, color-mix(), light-dark() ni device-cmyk().",
+   "errors.tooLong": "El color tiene más de {max} caracteres.",
+   "errors.pageKeyword": "{keyword} depende de la página; introduce un color concreto.",
+   "restore.locked": "Esta entrada está cifrada: desbloquea el historial para abrirla.",
+   "restore.newer": "Esta entrada la guardó una versión más reciente de la herramienta.",
+   "restore.failed": "No se pudo abrir esta entrada.",
+   "restore.opened": "Abierto desde el historial: {label}.",
+   "restore.anEntry": "una entrada",
+   "entry.on": "{color} sobre {background}"
+  },
+  "fr": {
+   "definition.title": "Couleur",
+   "definition.summary": "Convertit une couleur CSS entre hex, rgb, hsl, oklch et plus encore ; vérifie le contraste.",
+   "history.kinds.convert": "Converti",
+   "history.records": "La couleur et l’arrière-plan que vous avez saisis, tels que tapés.",
+   "history.never": "Rien d’autre : les formats, le nom et le contraste sont recalculés à l’ouverture d’une entrée.",
+   "panes.color": "Couleur",
+   "panes.contrast": "Contraste",
+   "options.pickColor": "Choisir une couleur",
+   "options.pickFromScreen": "Prélever à l’écran",
+   "options.background": "Arrière-plan",
+   "options.pickBackground": "Choisir une couleur d’arrière-plan",
+   "options.swap": "Inverser",
+   "options.swapLabel": "Inverser la couleur et l’arrière-plan",
+   "table.formats": "Formats",
+   "table.format": "Format",
+   "table.value": "Valeur",
+   "table.copy": "Copier",
+   "table.name": "Nom",
+   "table.nearest": "≈ {name}",
+   "checks.aaNormal": "AA · texte normal",
+   "checks.aaLarge": "AA · grand texte",
+   "checks.aaaNormal": "AAA · texte normal",
+   "checks.aaaLarge": "AAA · grand texte",
+   "checks.nonText": "Composants d’interface et graphiques",
+   "checks.pass": "Oui",
+   "checks.fail": "Non",
+   "checks.list": "Vérifications WCAG",
+   "checks.ratio": "{value}:1",
+   "swatch.none": "Aucune couleur",
+   "swatch.plain": "Échantillon : {hex}",
+   "swatch.split": "Échantillon : {written} tel qu’écrit, {hex} en sRGB",
+   "swatch.asWritten": "Tel qu’écrit",
+   "swatch.sample": "Exemple : texte {foreground} sur {background}",
+   "swatch.normalText": "Texte normal",
+   "swatch.largeText": "Grand texte",
+   "messages.gamutP3": "Hors sRGB, dans Display P3. Les formats sRGB montrent la couleur la plus proche selon le mappage de gamut de CSS Color 4 : {hex}. Les navigateurs la tronquent plutôt : {clipped}.",
+   "messages.gamutOut": "Hors sRGB et Display P3. Les formats sRGB montrent la couleur la plus proche selon le mappage de gamut de CSS Color 4 : {hex}. Les navigateurs la tronquent plutôt : {clipped}.",
+   "messages.foregroundBlended": "La couleur du texte est semi-transparente : le contraste la mélange avec l’arrière-plan ({color}).",
+   "messages.backgroundBlended": "L’arrière-plan est semi-transparent : le contraste le pose sur du blanc ({color}).",
+   "messages.readAs": "Lu comme #{hex}",
+   "errors.notAColour": "Ce n’est pas une couleur CSS. Essayez #ff8800, rgb(255 136 0), hsl(32 100% 50%) ou oklch(74% 0.18 56).",
+   "errors.unsupported": "Les couleurs relatives, color-mix(), light-dark() et device-cmyk() ne sont pas prises en charge.",
+   "errors.tooLong": "La couleur dépasse {max} caractères.",
+   "errors.pageKeyword": "{keyword} dépend de la page ; saisissez une couleur concrète.",
+   "restore.locked": "Cette entrée est chiffrée : déverrouillez l’historique pour l’ouvrir.",
+   "restore.newer": "Cette entrée a été conservée par une version plus récente de l’outil.",
+   "restore.failed": "Impossible d’ouvrir cette entrée.",
+   "restore.opened": "Ouvert depuis l’historique : {label}.",
+   "restore.anEntry": "une entrée",
+   "entry.on": "{color} sur {background}"
+  },
+  "pt_BR": {
+   "definition.title": "Cor",
+   "definition.summary": "Converte uma cor CSS entre hex, rgb, hsl, oklch e mais; verifica o contraste.",
+   "history.kinds.convert": "Convertido",
+   "history.records": "A cor e o fundo que você informou, como digitados.",
+   "history.never": "Nada além disso: os formatos, o nome e o contraste são calculados de novo quando uma entrada é aberta.",
+   "panes.color": "Cor",
+   "panes.contrast": "Contraste",
+   "options.pickColor": "Escolher uma cor",
+   "options.pickFromScreen": "Capturar da tela",
+   "options.background": "Fundo",
+   "options.pickBackground": "Escolher uma cor de fundo",
+   "options.swap": "Trocar",
+   "options.swapLabel": "Trocar cor e fundo",
+   "table.formats": "Formatos",
+   "table.format": "Formato",
+   "table.value": "Valor",
+   "table.copy": "Copiar",
+   "table.name": "Nome",
+   "table.nearest": "≈ {name}",
+   "checks.aaNormal": "AA · texto normal",
+   "checks.aaLarge": "AA · texto grande",
+   "checks.aaaNormal": "AAA · texto normal",
+   "checks.aaaLarge": "AAA · texto grande",
+   "checks.nonText": "Componentes de interface e gráficos",
+   "checks.pass": "Sim",
+   "checks.fail": "Não",
+   "checks.list": "Verificações WCAG",
+   "checks.ratio": "{value}:1",
+   "swatch.none": "Sem cor",
+   "swatch.plain": "Amostra: {hex}",
+   "swatch.split": "Amostra: {written} como escrito, {hex} em sRGB",
+   "swatch.asWritten": "Como escrito",
+   "swatch.sample": "Exemplo: texto {foreground} sobre {background}",
+   "swatch.normalText": "Texto normal",
+   "swatch.largeText": "Texto grande",
+   "messages.gamutP3": "Fora do sRGB, dentro do Display P3. Os formatos sRGB mostram a cor mais próxima pelo mapeamento de gamut do CSS Color 4: {hex}. Os navegadores a cortam em vez disso: {clipped}.",
+   "messages.gamutOut": "Fora do sRGB e do Display P3. Os formatos sRGB mostram a cor mais próxima pelo mapeamento de gamut do CSS Color 4: {hex}. Os navegadores a cortam em vez disso: {clipped}.",
+   "messages.foregroundBlended": "A cor do texto é semitransparente: o contraste a usa misturada com o fundo ({color}).",
+   "messages.backgroundBlended": "O fundo é semitransparente: o contraste o usa sobre branco ({color}).",
+   "messages.readAs": "Lido como #{hex}",
+   "errors.notAColour": "Não é uma cor CSS. Tente #ff8800, rgb(255 136 0), hsl(32 100% 50%) ou oklch(74% 0.18 56).",
+   "errors.unsupported": "Cores relativas, color-mix(), light-dark() e device-cmyk() não são compatíveis.",
+   "errors.tooLong": "A cor tem mais de {max} caracteres.",
+   "errors.pageKeyword": "{keyword} depende da página; informe uma cor concreta.",
+   "restore.locked": "Esta entrada está criptografada: desbloqueie o histórico para abri-la.",
+   "restore.newer": "Esta entrada foi guardada por uma versão mais nova da ferramenta.",
+   "restore.failed": "Não foi possível abrir esta entrada.",
+   "restore.opened": "Aberto do histórico: {label}.",
+   "restore.anEntry": "uma entrada",
+   "entry.on": "{color} sobre {background}"
+  },
+  "ru": {
+   "definition.title": "Цвет",
+   "definition.summary": "Преобразует цвет CSS между hex, rgb, hsl, oklch и другими записями; проверяет контрастность.",
+   "history.kinds.convert": "Преобразовано",
+   "history.records": "Введённые цвет и фон — в том виде, как набраны.",
+   "history.never": "Ничего больше: записи цвета, имя и контрастность вычисляются заново при открытии записи.",
+   "panes.color": "Цвет",
+   "panes.contrast": "Контрастность",
+   "options.pickColor": "Выбрать цвет",
+   "options.pickFromScreen": "Взять с экрана",
+   "options.background": "Фон",
+   "options.pickBackground": "Выбрать цвет фона",
+   "options.swap": "Поменять",
+   "options.swapLabel": "Поменять местами цвет и фон",
+   "table.formats": "Записи цвета",
+   "table.format": "Запись",
+   "table.value": "Значение",
+   "table.copy": "Копировать",
+   "table.name": "Название",
+   "table.nearest": "≈ {name}",
+   "checks.aaNormal": "AA · обычный текст",
+   "checks.aaLarge": "AA · крупный текст",
+   "checks.aaaNormal": "AAA · обычный текст",
+   "checks.aaaLarge": "AAA · крупный текст",
+   "checks.nonText": "Элементы интерфейса и графика",
+   "checks.pass": "Да",
+   "checks.fail": "Нет",
+   "checks.list": "Проверки WCAG",
+   "checks.ratio": "{value}:1",
+   "swatch.none": "Нет цвета",
+   "swatch.plain": "Образец: {hex}",
+   "swatch.split": "Образец: {written} как записан, {hex} в sRGB",
+   "swatch.asWritten": "Как записан",
+   "swatch.sample": "Образец: текст {foreground} на {background}",
+   "swatch.normalText": "Обычный текст",
+   "swatch.largeText": "Крупный текст",
+   "messages.gamutP3": "Вне sRGB, внутри Display P3. Записи sRGB показывают ближайший цвет по сжатию гаммы CSS Color 4: {hex}. Браузеры вместо этого обрезают цвет: {clipped}.",
+   "messages.gamutOut": "Вне sRGB и Display P3. Записи sRGB показывают ближайший цвет по сжатию гаммы CSS Color 4: {hex}. Браузеры вместо этого обрезают цвет: {clipped}.",
+   "messages.foregroundBlended": "Цвет текста полупрозрачный: для контрастности он смешивается с фоном ({color}).",
+   "messages.backgroundBlended": "Фон полупрозрачный: для контрастности он накладывается на белый ({color}).",
+   "messages.readAs": "Прочитано как #{hex}",
+   "errors.notAColour": "Это не цвет CSS. Попробуйте #ff8800, rgb(255 136 0), hsl(32 100% 50%) или oklch(74% 0.18 56).",
+   "errors.unsupported": "Относительные цвета, color-mix(), light-dark() и device-cmyk() не поддерживаются.",
+   "errors.tooLong": "Цвет длиннее {max} знаков.",
+   "errors.pageKeyword": "{keyword} зависит от страницы; введите конкретный цвет.",
+   "restore.locked": "Эта запись зашифрована: чтобы открыть её, разблокируйте историю.",
+   "restore.newer": "Эту запись сохранила более новая версия инструмента.",
+   "restore.failed": "Не удалось открыть эту запись.",
+   "restore.opened": "Открыто из истории: {label}.",
+   "restore.anEntry": "запись",
+   "entry.on": "{color} на {background}"
+  }
+ },
+ "kit": {
+  "de": {
+   "copy.copy": "Kopieren",
+   "copy.copied": "Kopiert",
+   "copy.notCopied": "Nicht kopiert",
+   "copy.copyName": "{name} kopieren",
+   "toolPage.resetSettings": "Einstellungen zurücksetzen",
+   "toolPage.settingsReset": "Einstellungen auf die Standardwerte zurückgesetzt.",
+   "shown.characters": {
+    "one": "Angezeigt werden die ersten {shown} von {count} Zeichen.",
+    "other": "Angezeigt werden die ersten {shown} von {count} Zeichen."
+   },
+   "shown.lines": {
+    "one": "Angezeigt werden die ersten {shown} von {count} Zeile.",
+    "other": "Angezeigt werden die ersten {shown} von {count} Zeilen."
+   },
+   "shown.copyTakesAll": "„Kopieren“ kopiert alles.",
+   "shown.copyAndSaveTakeAll": "„Kopieren“ und „Speichern“ nehmen alles."
+  },
+  "en": {
+   "copy.copy": "Copy",
+   "copy.copied": "Copied",
+   "copy.notCopied": "Not copied",
+   "copy.copyName": "Copy {name}",
+   "toolPage.resetSettings": "Reset settings",
+   "toolPage.settingsReset": "Settings reset to defaults.",
+   "shown.characters": {
+    "one": "Showing the first {shown} of {count} character.",
+    "other": "Showing the first {shown} of {count} characters."
+   },
+   "shown.lines": {
+    "one": "Showing the first {shown} of {count} line.",
+    "other": "Showing the first {shown} of {count} lines."
+   },
+   "shown.copyTakesAll": "Copy copies all.",
+   "shown.copyAndSaveTakeAll": "Copy and Save take all."
+  },
+  "es": {
+   "copy.copy": "Copiar",
+   "copy.copied": "Copiado",
+   "copy.notCopied": "No copiado",
+   "copy.copyName": "Copiar {name}",
+   "toolPage.resetSettings": "Restablecer la configuración",
+   "toolPage.settingsReset": "Configuración restablecida a los valores predeterminados.",
+   "shown.characters": {
+    "one": "Se muestran los primeros {shown} de {count} carácter.",
+    "many": "Se muestran los primeros {shown} de {count} de caracteres.",
+    "other": "Se muestran los primeros {shown} de {count} caracteres."
+   },
+   "shown.lines": {
+    "one": "Se muestran las primeras {shown} de {count} línea.",
+    "many": "Se muestran las primeras {shown} de {count} de líneas.",
+    "other": "Se muestran las primeras {shown} de {count} líneas."
+   },
+   "shown.copyTakesAll": "Copiar copia todo.",
+   "shown.copyAndSaveTakeAll": "Copiar y Guardar toman todo."
+  },
+  "fr": {
+   "copy.copy": "Copier",
+   "copy.copied": "Copié",
+   "copy.notCopied": "Non copié",
+   "copy.copyName": "Copier {name}",
+   "toolPage.resetSettings": "Réinitialiser les paramètres",
+   "toolPage.settingsReset": "Paramètres réinitialisés aux valeurs par défaut.",
+   "shown.characters": {
+    "one": "Affichage des {shown} premiers sur {count} caractère.",
+    "many": "Affichage des {shown} premiers sur {count} de caractères.",
+    "other": "Affichage des {shown} premiers sur {count} caractères."
+   },
+   "shown.lines": {
+    "one": "Affichage des {shown} premières sur {count} ligne.",
+    "many": "Affichage des {shown} premières sur {count} de lignes.",
+    "other": "Affichage des {shown} premières sur {count} lignes."
+   },
+   "shown.copyTakesAll": "Copier copie tout.",
+   "shown.copyAndSaveTakeAll": "Copier et Enregistrer prennent tout."
+  },
+  "pt_BR": {
+   "copy.copy": "Copiar",
+   "copy.copied": "Copiado",
+   "copy.notCopied": "Não copiado",
+   "copy.copyName": "Copiar {name}",
+   "toolPage.resetSettings": "Redefinir configurações",
+   "toolPage.settingsReset": "Configurações redefinidas para o padrão.",
+   "shown.characters": {
+    "one": "Mostrando os primeiros {shown} de {count} caractere.",
+    "many": "Mostrando os primeiros {shown} de {count} de caracteres.",
+    "other": "Mostrando os primeiros {shown} de {count} caracteres."
+   },
+   "shown.lines": {
+    "one": "Mostrando as primeiras {shown} de {count} linha.",
+    "many": "Mostrando as primeiras {shown} de {count} de linhas.",
+    "other": "Mostrando as primeiras {shown} de {count} linhas."
+   },
+   "shown.copyTakesAll": "Copiar copia tudo.",
+   "shown.copyAndSaveTakeAll": "Copiar e Salvar levam tudo."
+  },
+  "ru": {
+   "copy.copy": "Копировать",
+   "copy.copied": "Скопировано",
+   "copy.notCopied": "Не скопировано",
+   "copy.copyName": "Копировать: {name}",
+   "toolPage.resetSettings": "Сбросить настройки",
+   "toolPage.settingsReset": "Настройки сброшены к значениям по умолчанию.",
+   "shown.characters": {
+    "one": "Показаны первые {shown} из {count} символа.",
+    "few": "Показаны первые {shown} из {count} символов.",
+    "many": "Показаны первые {shown} из {count} символов.",
+    "other": "Показаны первые {shown} из {count} символа."
+   },
+   "shown.lines": {
+    "one": "Показаны первые {shown} из {count} строки.",
+    "few": "Показаны первые {shown} из {count} строк.",
+    "many": "Показаны первые {shown} из {count} строк.",
+    "other": "Показаны первые {shown} из {count} строки."
+   },
+   "shown.copyTakesAll": "«Копировать» копирует всё.",
+   "shown.copyAndSaveTakeAll": "«Копировать» и «Сохранить» берут всё."
+  }
+ },
+ "docs": {
+  "tour": {
+   "version": 1,
+   "tool": "color",
+   "env": {
+    "clock": "2026-01-15T10:00:00Z"
+   },
+   "tours": [
+    {
+     "id": "main",
+     "film": true,
+     "steps": [
+      {
+       "id": "open",
+       "do": "hold",
+       "silent": true,
+       "hold": 1000
+      },
+      {
+       "id": "color",
+       "do": "paste",
+       "at": {
+        "at": "ui:panes.color",
+        "role": "textbox"
+       },
+       "text": "#ff8800",
+       "expect": [
+        {
+         "at": {
+          "at": "ui:swatch.plain",
+          "with": {
+           "hex": "#ff8800"
+          }
+         },
+         "state": "visible"
+        },
+        {
+         "at": "ui:table.formats",
+         "says": "oklch(74.42% 0.1812 56.46)"
+        }
+       ],
+       "focus": "ui:table.formats",
+       "shot": "converted",
+       "hold": 6800
+      },
+      {
+       "id": "copy",
+       "do": "click",
+       "at": {
+        "name": [
+         "kit:copy.copy",
+         " ",
+         "OKLCH"
+        ],
+        "role": "button"
+       },
+       "expect": [
+        {
+         "copied": "oklch(74.42% 0.1812 56.46)"
+        }
+       ],
+       "hold": 3600
+      },
+      {
+       "id": "background",
+       "do": "paste",
+       "at": {
+        "at": "ui:options.background",
+        "role": "textbox"
+       },
+       "text": "#000000",
+       "expect": [
+        {
+         "at": "doc:ratio",
+         "says": "ui:checks.ratio",
+         "with": {
+          "value": {
+           "number": 8.77,
+           "decimals": 2
+          }
+         }
+        }
+       ],
+       "focus": "doc:ratio",
+       "shot": "contrast",
+       "hold": 5800
+      }
+     ]
+    },
+    {
+     "id": "contrast",
+     "steps": [
+      {
+       "id": "grey",
+       "do": "paste",
+       "at": {
+        "at": "ui:panes.color",
+        "role": "textbox"
+       },
+       "text": "#777777",
+       "expect": [
+        {
+         "at": "doc:ratio",
+         "says": "ui:checks.ratio",
+         "with": {
+          "value": {
+           "number": 4.47,
+           "decimals": 2
+          }
+         }
+        }
+       ],
+       "focus": "doc:ratio",
+       "shot": "contrast-fail",
+       "hold": 6900
+      },
+      {
+       "id": "darker",
+       "do": "paste",
+       "at": {
+        "at": "ui:panes.color",
+        "role": "textbox"
+       },
+       "text": "#767676",
+       "expect": [
+        {
+         "at": "doc:ratio",
+         "says": "ui:checks.ratio",
+         "with": {
+          "value": {
+           "number": 4.54,
+           "decimals": 2
+          }
+         }
+        }
+       ],
+       "focus": "doc:ratio",
+       "shot": "contrast-pass",
+       "hold": 5200
+      }
+     ]
+    },
+    {
+     "id": "gamut",
+     "steps": [
+      {
+       "id": "wide",
+       "do": "paste",
+       "at": {
+        "at": "ui:panes.color",
+        "role": "textbox"
+       },
+       "text": "oklch(70% 0.4 150)",
+       "expect": [
+        {
+         "at": "doc:gamut",
+         "says": "ui:messages.gamutOut",
+         "with": {
+          "hex": "#00c248",
+          "clipped": "#00d600"
+         }
+        },
+        {
+         "at": {
+          "at": "ui:swatch.split",
+          "with": {
+           "written": "oklch(0.7 0.4 150)",
+           "hex": "#00c248"
+          }
+         },
+         "state": "visible"
+        }
+       ],
+       "focus": "doc:gamut",
+       "shot": "gamut",
+       "hold": 8400
+      }
+     ]
+    }
+   ]
+  },
+  "pages": {
+   "en": {
+    "front": {
+     "slug": "color",
+     "params": {
+      "demo": {
+       "tour": "main",
+       "poster": "converted"
+      },
+      "settings": {},
+      "limits": [
+       "MAX_INPUT"
+      ],
+      "related": [
+       "svg-to-css",
+       "number-base",
+       "hex-ascii",
+       "image-convert"
+      ],
+      "keyphrases": [
+       "color converter",
+       "contrast checker"
+      ]
+     },
+     "title": "CSS colour converter and contrast checker",
+     "description": "Convert a CSS colour between hex, rgb, hsl, oklch, lab and Display P3, see its nearest name and check its WCAG contrast. Nothing leaves your computer.",
+     "draft": true,
+     "keywords": [
+      "color converter",
+      "hex to rgb",
+      "rgb to hex",
+      "hex to oklch",
+      "hsl converter",
+      "contrast checker",
+      "wcag contrast"
+     ]
+    },
+    "body": "\n# CSS colour converter and contrast checker\n\n{{facts.summary}}\n\n{{media.demo}}\n\nThe Color tool reads a colour in any CSS Color 4 notation and writes it in all the others: HEX, RGB, HSL, HWB, LAB,\nLCH, OKLAB, OKLCH and Display P3, with the CSS name of the colour or the nearest one. Below, it checks the colour as\ntext on a background against the WCAG contrast levels.\n\nIt works in the browser tab, offline. Nothing you type is sent anywhere.\n\n## How it works {#how}\n\nType or paste a colour into {{ui:panes.color}}, or choose one with {{ui:options.pickColor}}. Where Chrome allows it,\n{{ui:options.pickFromScreen}} takes the colour of any pixel on the screen. A hex without `#`, such as `ff8800`, is read\nas hex, and the tool says so under the field.\n\nThe table shows the colour in every notation, each with its own {{kit:copy.copy}} button. LAB, LCH, OKLAB and OKLCH\ndescribe the colour as written. HEX, RGB, HSL and HWB are sRGB: a colour outside sRGB is brought into it by the gamut\nmapping of CSS Color 4, and a line under the swatch says so and names the colour a browser would paint instead.\n\n{{ui:panes.contrast}} takes the colour as the text and {{ui:options.background}} as what is behind it, white at first.\nIt shows a sample, the contrast ratio and five WCAG checks. A semi-transparent colour is blended first, and a note\nsays with what. {{ui:options.swap}} exchanges the two fields.\n\n## Step by step {#steps}\n\n### Convert a colour and check its contrast {#tour.main}\n\n1. Paste a colour: every notation is worked out at once, with the nearest CSS name. {#step.main.color}\n2. Each row has its own {{kit:copy.copy}} button. {#step.main.copy}\n3. On black the contrast is 8.77:1, and every WCAG check passes. {#step.main.background}\n\n### Just enough contrast {#tour.contrast}\n\n1. Grey `#777777` on white gives 4.47:1: not enough for normal text at level AA. {#step.contrast.grey}\n2. One step darker, `#767676` gives 4.54:1 and passes. {#step.contrast.darker}\n\n### A colour outside sRGB {#tour.gamut}\n\n{{media.shot.gamut}}\n\n1. A colour no sRGB screen can show: the swatch shows it as written beside its closest sRGB colour. {#step.gamut.wide}\n\n## Limits {#limits}\n\n{{facts.limits}}\n\n## What stays on your computer {#privacy}\n\n{{facts.history}}\n\n## From the new tab {#new-tab}\n\n{{facts.newTab}}\n\n## Related tools {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   }
+  },
+  "lock": {
+   "version": 1,
+   "tool": "color",
+   "facts": "f57504a6459737ae",
+   "tours": {
+    "main": {
+     "source": "3be3291960abb78a",
+     "checkpoints": {
+      "converted": "1fbed0be99dc0b34",
+      "contrast": "54d07d8643a05a22"
+     }
+    },
+    "contrast": {
+     "source": "cc8fd31ec5ce075f",
+     "checkpoints": {
+      "contrast-fail": "d166042e024a04ea",
+      "contrast-pass": "cf6e13c2ea368465"
+     }
+    },
+    "gamut": {
+     "source": "7fa350404fbc18e7",
+     "checkpoints": {
+      "gamut": "9421e3ec046dd0d5"
+     }
+    }
+   },
+   "pages": {
+    "en": {
+     "front": "1ae6e138dd2fc2ef",
+     "sections": {
+      "_top": {
+       "text": "fbec952e61f8d33d",
+       "refs": "497d98224b740cfb"
+      },
+      "how": {
+       "text": "ff11b792fe54e8af",
+       "refs": "f0b22c32508c7343"
+      },
+      "steps": {
+       "text": "42aebbd4429e6d2a",
+       "refs": "893161257e248e77"
+      },
+      "limits": {
+       "text": "2378afb4fd3d0607",
+       "refs": "93b6571506e69d04"
+      },
+      "privacy": {
+       "text": "30f2b5a4b1ffe292",
+       "refs": "4650a78357f15afb"
+      },
+      "new-tab": {
+       "text": "0ec3284bedd6dc44",
+       "refs": "241a95032ba48577"
+      },
+      "related": {
+       "text": "a80875a5ef6ed01d",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    }
+   }
+  }
+ }
+}

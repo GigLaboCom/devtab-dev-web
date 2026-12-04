@@ -1,0 +1,280 @@
+{
+ "generator": "devtab tool-docs v1 (scripts/tool-docs.mjs)",
+ "version": 1,
+ "from": {
+  "version": "0.0.1",
+  "commit": "dbd3d6d",
+  "dirty": false
+ },
+ "tool": "text-diff",
+ "order": 10,
+ "output": {
+  "origin": "input"
+ },
+ "detect": false,
+ "shortcut": null,
+ "keywords": [
+  "diff",
+  "text diff",
+  "compare",
+  "difference",
+  "changes",
+  "side by side",
+  "merge"
+ ],
+ "title": {
+  "de": "Textvergleich",
+  "en": "Text Diff",
+  "es": "Comparar textos",
+  "fr": "Comparer des textes",
+  "pt_BR": "Comparar textos",
+  "ru": "Сравнение текстов"
+ },
+ "summary": {
+  "de": "Vergleicht zwei Texte nebeneinander. Öffnet „Code vergleichen“.",
+  "en": "Compare two texts side by side. Opens Compare code.",
+  "es": "Compara dos textos lado a lado. Abre «Comparar código».",
+  "fr": "Compare deux textes côte à côte. Ouvre « Comparer du code ».",
+  "pt_BR": "Compara dois textos lado a lado. Abre “Comparar código”.",
+  "ru": "Сравнивает два текста рядом. Открывает «Сравнение кода»."
+ },
+ "settings": [],
+ "limits": {},
+ "history": {
+  "kinds": [],
+  "secretKinds": []
+ },
+ "ui": {
+  "de": {
+   "definition.title": "Textvergleich",
+   "definition.summary": "Vergleicht zwei Texte nebeneinander. Öffnet „Code vergleichen“.",
+   "history.records": "Nichts: Der Textvergleich öffnet nur „Code vergleichen“, das ebenfalls nichts speichert.",
+   "history.never": "Die Texte, die Sie vergleichen.",
+   "messages.unavailable": "Der Textvergleich öffnet „Code vergleichen“, den Nebeneinander-Vergleich zweier Texte. Er ist hier nicht verfügbar."
+  },
+  "en": {
+   "definition.title": "Text Diff",
+   "definition.summary": "Compare two texts side by side. Opens Compare code.",
+   "history.records": "Nothing: Text Diff only opens Compare code, which keeps nothing either.",
+   "history.never": "The texts you compare.",
+   "messages.unavailable": "Text Diff opens Compare code, the side-by-side comparison of two texts. It is not available here."
+  },
+  "es": {
+   "definition.title": "Comparar textos",
+   "definition.summary": "Compara dos textos lado a lado. Abre «Comparar código».",
+   "history.records": "Nada: «Comparar textos» solo abre «Comparar código», que tampoco guarda nada.",
+   "history.never": "Los textos que comparas.",
+   "messages.unavailable": "«Comparar textos» abre «Comparar código», la comparación de dos textos lado a lado. No está disponible aquí."
+  },
+  "fr": {
+   "definition.title": "Comparer des textes",
+   "definition.summary": "Compare deux textes côte à côte. Ouvre « Comparer du code ».",
+   "history.records": "Rien : « Comparer des textes » ouvre seulement « Comparer du code », qui ne conserve rien non plus.",
+   "history.never": "Les textes que vous comparez.",
+   "messages.unavailable": "« Comparer des textes » ouvre « Comparer du code », la comparaison de deux textes côte à côte. Elle n’est pas disponible ici."
+  },
+  "pt_BR": {
+   "definition.title": "Comparar textos",
+   "definition.summary": "Compara dois textos lado a lado. Abre “Comparar código”.",
+   "history.records": "Nada: “Comparar textos” só abre “Comparar código”, que também não guarda nada.",
+   "history.never": "Os textos que você compara.",
+   "messages.unavailable": "“Comparar textos” abre “Comparar código”, a comparação de dois textos lado a lado. Ela não está disponível aqui."
+  },
+  "ru": {
+   "definition.title": "Сравнение текстов",
+   "definition.summary": "Сравнивает два текста рядом. Открывает «Сравнение кода».",
+   "history.records": "Ничего: «Сравнение текстов» лишь открывает «Сравнение кода», которое тоже ничего не хранит.",
+   "history.never": "Тексты, которые вы сравниваете.",
+   "messages.unavailable": "«Сравнение текстов» открывает «Сравнение кода» — сравнение двух текстов рядом. Здесь оно недоступно."
+  }
+ },
+ "kit": {
+  "de": {
+   "copy.copy": "Kopieren",
+   "copy.copied": "Kopiert",
+   "copy.notCopied": "Nicht kopiert",
+   "copy.copyName": "{name} kopieren",
+   "toolPage.resetSettings": "Einstellungen zurücksetzen",
+   "toolPage.settingsReset": "Einstellungen auf die Standardwerte zurückgesetzt.",
+   "shown.characters": {
+    "one": "Angezeigt werden die ersten {shown} von {count} Zeichen.",
+    "other": "Angezeigt werden die ersten {shown} von {count} Zeichen."
+   },
+   "shown.lines": {
+    "one": "Angezeigt werden die ersten {shown} von {count} Zeile.",
+    "other": "Angezeigt werden die ersten {shown} von {count} Zeilen."
+   },
+   "shown.copyTakesAll": "„Kopieren“ kopiert alles.",
+   "shown.copyAndSaveTakeAll": "„Kopieren“ und „Speichern“ nehmen alles."
+  },
+  "en": {
+   "copy.copy": "Copy",
+   "copy.copied": "Copied",
+   "copy.notCopied": "Not copied",
+   "copy.copyName": "Copy {name}",
+   "toolPage.resetSettings": "Reset settings",
+   "toolPage.settingsReset": "Settings reset to defaults.",
+   "shown.characters": {
+    "one": "Showing the first {shown} of {count} character.",
+    "other": "Showing the first {shown} of {count} characters."
+   },
+   "shown.lines": {
+    "one": "Showing the first {shown} of {count} line.",
+    "other": "Showing the first {shown} of {count} lines."
+   },
+   "shown.copyTakesAll": "Copy copies all.",
+   "shown.copyAndSaveTakeAll": "Copy and Save take all."
+  },
+  "es": {
+   "copy.copy": "Copiar",
+   "copy.copied": "Copiado",
+   "copy.notCopied": "No copiado",
+   "copy.copyName": "Copiar {name}",
+   "toolPage.resetSettings": "Restablecer la configuración",
+   "toolPage.settingsReset": "Configuración restablecida a los valores predeterminados.",
+   "shown.characters": {
+    "one": "Se muestran los primeros {shown} de {count} carácter.",
+    "many": "Se muestran los primeros {shown} de {count} de caracteres.",
+    "other": "Se muestran los primeros {shown} de {count} caracteres."
+   },
+   "shown.lines": {
+    "one": "Se muestran las primeras {shown} de {count} línea.",
+    "many": "Se muestran las primeras {shown} de {count} de líneas.",
+    "other": "Se muestran las primeras {shown} de {count} líneas."
+   },
+   "shown.copyTakesAll": "Copiar copia todo.",
+   "shown.copyAndSaveTakeAll": "Copiar y Guardar toman todo."
+  },
+  "fr": {
+   "copy.copy": "Copier",
+   "copy.copied": "Copié",
+   "copy.notCopied": "Non copié",
+   "copy.copyName": "Copier {name}",
+   "toolPage.resetSettings": "Réinitialiser les paramètres",
+   "toolPage.settingsReset": "Paramètres réinitialisés aux valeurs par défaut.",
+   "shown.characters": {
+    "one": "Affichage des {shown} premiers sur {count} caractère.",
+    "many": "Affichage des {shown} premiers sur {count} de caractères.",
+    "other": "Affichage des {shown} premiers sur {count} caractères."
+   },
+   "shown.lines": {
+    "one": "Affichage des {shown} premières sur {count} ligne.",
+    "many": "Affichage des {shown} premières sur {count} de lignes.",
+    "other": "Affichage des {shown} premières sur {count} lignes."
+   },
+   "shown.copyTakesAll": "Copier copie tout.",
+   "shown.copyAndSaveTakeAll": "Copier et Enregistrer prennent tout."
+  },
+  "pt_BR": {
+   "copy.copy": "Copiar",
+   "copy.copied": "Copiado",
+   "copy.notCopied": "Não copiado",
+   "copy.copyName": "Copiar {name}",
+   "toolPage.resetSettings": "Redefinir configurações",
+   "toolPage.settingsReset": "Configurações redefinidas para o padrão.",
+   "shown.characters": {
+    "one": "Mostrando os primeiros {shown} de {count} caractere.",
+    "many": "Mostrando os primeiros {shown} de {count} de caracteres.",
+    "other": "Mostrando os primeiros {shown} de {count} caracteres."
+   },
+   "shown.lines": {
+    "one": "Mostrando as primeiras {shown} de {count} linha.",
+    "many": "Mostrando as primeiras {shown} de {count} de linhas.",
+    "other": "Mostrando as primeiras {shown} de {count} linhas."
+   },
+   "shown.copyTakesAll": "Copiar copia tudo.",
+   "shown.copyAndSaveTakeAll": "Copiar e Salvar levam tudo."
+  },
+  "ru": {
+   "copy.copy": "Копировать",
+   "copy.copied": "Скопировано",
+   "copy.notCopied": "Не скопировано",
+   "copy.copyName": "Копировать: {name}",
+   "toolPage.resetSettings": "Сбросить настройки",
+   "toolPage.settingsReset": "Настройки сброшены к значениям по умолчанию.",
+   "shown.characters": {
+    "one": "Показаны первые {shown} из {count} символа.",
+    "few": "Показаны первые {shown} из {count} символов.",
+    "many": "Показаны первые {shown} из {count} символов.",
+    "other": "Показаны первые {shown} из {count} символа."
+   },
+   "shown.lines": {
+    "one": "Показаны первые {shown} из {count} строки.",
+    "few": "Показаны первые {shown} из {count} строк.",
+    "many": "Показаны первые {shown} из {count} строк.",
+    "other": "Показаны первые {shown} из {count} строки."
+   },
+   "shown.copyTakesAll": "«Копировать» копирует всё.",
+   "shown.copyAndSaveTakeAll": "«Копировать» и «Сохранить» берут всё."
+  }
+ },
+ "docs": {
+  "tour": null,
+  "pages": {
+   "en": {
+    "front": {
+     "slug": "compare-code",
+     "aliases": [
+      "/tools/text-diff/"
+     ],
+     "params": {
+      "settings": {},
+      "related": [
+       "json",
+       "yaml-json",
+       "sql-format",
+       "code-format",
+       "lines"
+      ],
+      "keyphrases": [
+       "text diff",
+       "compare code",
+       "diff checker"
+      ]
+     },
+     "title": "Compare code — diff two texts side by side",
+     "description": "Compare two files or two pasted texts side by side, with syntax highlighting and live editing. The comparison runs in your browser tab; nothing is sent.",
+     "draft": true,
+     "keywords": [
+      "text diff",
+      "diff checker",
+      "compare text",
+      "compare code",
+      "compare two files",
+      "side by side diff",
+      "diff tool"
+     ]
+    },
+    "body": "\n# Compare code — diff two texts side by side\n\n{{facts.summary}}\n\nText Diff is the way to Compare code from the tools: open it from the list of tools, the search or the palette, and the\nextension goes straight to Compare code, the comparison of two texts. There is one comparison in DevTab.Dev, and it is\nthe same one you use for code.\n\nCompare code shows the original on the left and the changed text on the right. Changed blocks are coloured, the lines\nare numbered on both sides, and a counter says how many blocks changed and how many lines were added and removed. The\ntexts are highlighted in the language you choose; the language is picked from the file name when there is one.\n\n## How it works {#how}\n\nDrop one or two files on the page, open them, paste a text on each side, or switch a side to editing and type. With two\nfiles dropped at once, the first one is the original. The comparison follows every edit, and a side you edited can be\nsaved to a file.\n\nThe comparison runs in the browser tab, in a module compiled from Rust, and works offline: the texts are never sent\nanywhere and are not stored. Until you bring your own texts, an example is shown.\n\n## What stays on your computer {#privacy}\n\n{{facts.history}}\n\n## Related tools {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   }
+  },
+  "lock": {
+   "version": 1,
+   "tool": "text-diff",
+   "facts": "58a16458eed48399",
+   "tours": {},
+   "pages": {
+    "en": {
+     "front": "8148425212a6fc39",
+     "sections": {
+      "_top": {
+       "text": "05ad838b1e686fc4",
+       "refs": "3c8ac390f906fe5e"
+      },
+      "how": {
+       "text": "e75a84e1516792f1"
+      },
+      "privacy": {
+       "text": "30f2b5a4b1ffe292",
+       "refs": "4650a78357f15afb"
+      },
+      "related": {
+       "text": "a80875a5ef6ed01d",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    }
+   }
+  }
+ }
+}

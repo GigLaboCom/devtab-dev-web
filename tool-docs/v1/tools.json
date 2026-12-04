@@ -2,7 +2,7 @@
   "generator": "script/tool-docs-sync.ts",
   "from": {
     "version": "0.0.1",
-    "commit": "3da2914",
+    "commit": "dbd3d6d",
     "dirty": false
   },
   "tools": {

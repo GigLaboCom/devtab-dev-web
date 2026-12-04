@@ -1,0 +1,1069 @@
+{
+ "generator": "devtab tool-docs v1 (scripts/tool-docs.mjs)",
+ "version": 1,
+ "from": {
+  "version": "0.0.1",
+  "commit": "dbd3d6d",
+  "dirty": false
+ },
+ "tool": "string-inspector",
+ "order": 28,
+ "output": {
+  "origin": "input"
+ },
+ "detect": true,
+ "shortcut": null,
+ "keywords": [
+  "string",
+  "length",
+  "count",
+  "characters",
+  "bytes",
+  "utf-8",
+  "utf-16",
+  "code point",
+  "grapheme",
+  "unicode",
+  "invisible",
+  "zero width",
+  "homoglyph"
+ ],
+ "title": {
+  "de": "String-Inspektor",
+  "en": "String Inspector",
+  "es": "Inspector de cadenas",
+  "fr": "Inspecteur de chaînes",
+  "pt_BR": "Inspetor de strings",
+  "ru": "Инспектор строк"
+ },
+ "summary": {
+  "de": "Zählt Zeichen, Bytes und Wörter und macht unsichtbare und ähnlich aussehende Zeichen sichtbar.",
+  "en": "Count characters, bytes and words, and reveal invisible and look-alike characters.",
+  "es": "Cuenta caracteres, bytes y palabras, y revela los caracteres invisibles y los que se parecen a otros.",
+  "fr": "Compte les caractères, les octets et les mots, et révèle les caractères invisibles et ceux qui en imitent d’autres.",
+  "pt_BR": "Conta caracteres, bytes e palavras e revela caracteres invisíveis e parecidos com outros.",
+  "ru": "Считает символы, байты и слова и показывает невидимые и похожие на другие символы."
+ },
+ "settings": [],
+ "limits": {
+  "LIVE_INPUT": 65536,
+  "MAX_INPUT": 1048576,
+  "SETTLE_MS": 300,
+  "MAX_VISIBLE": 10000,
+  "MAX_ROWS": 1000,
+  "MAX_WORD_SHOWN": 40,
+  "MAX_MARK_RUN": 256,
+  "MAX_MIXED_WORDS": 3
+ },
+ "history": {
+  "kinds": [
+   "inspect"
+  ],
+  "secretKinds": []
+ },
+ "ui": {
+  "de": {
+   "definition.title": "String-Inspektor",
+   "definition.summary": "Zählt Zeichen, Bytes und Wörter und macht unsichtbare und ähnlich aussehende Zeichen sichtbar.",
+   "history.kinds.inspect": "Untersucht",
+   "history.records": "Der Text, den Sie eingegeben oder eingefügt haben, und ob Sie die Zusammenfassung oder die Tabelle kopiert haben.",
+   "history.never": "Die Zählwerte, Warnungen und die Tabelle (sie werden aus dem Text neu berechnet) und ein Text über 1 MB (das Tool lehnt ihn ab).",
+   "panes.text": "Text",
+   "panes.placeholder": "Fügen Sie eine zu untersuchende Zeichenfolge ein",
+   "panes.tooLarge": "Der Text ist größer als 1 MB. Der String-Inspektor verarbeitet bis zu 1 MB.",
+   "panes.counting": "Wird gezählt …",
+   "panes.summary": "Zusammenfassung",
+   "panes.copySummary": "Zusammenfassung kopieren",
+   "panes.visible": "Sichtbarer Text",
+   "panes.visibleRegion": "Der Text mit markierten unsichtbaren Zeichen",
+   "panes.characters": "Zeichen",
+   "panes.tableRegion": "Zeichen, eine Zeile pro Codepunkt",
+   "panes.copyTable": "Tabelle kopieren",
+   "panes.warnings": "Warnungen",
+   "panes.unicode": "Gezählt mit den Unicode-Daten dieses Browsers ({version}).",
+   "panes.versionLater": "{version} oder neuer",
+   "panes.versionOlder": "älter als {version}",
+   "summary.graphemes": "Zeichen",
+   "summary.codePoints": "Codepunkte",
+   "summary.utf16Units": "UTF-16-Codeeinheiten",
+   "summary.utf8Bytes": "UTF-8-Bytes",
+   "summary.utf16Bytes": "UTF-16-Bytes",
+   "summary.words": "Wörter",
+   "summary.lines": "Zeilen",
+   "summary.normalization": "Normalisierung",
+   "summary.nfcAndNfd": "NFC und NFD",
+   "summary.neither": "Keine von beiden",
+   "summary.notChecked": "Nicht geprüft",
+   "forms.notChecked": "Normalisierung nicht geprüft: Der Text hat eine Folge von mehr als {max} kombinierenden Zeichen.",
+   "forms.changes": "{form} verändert ihn: {points}, {bytes}",
+   "forms.leaves": "{form} lässt ihn unverändert",
+   "forms.separator": "; ",
+   "forms.codePoints": {
+    "one": "{count} Codepunkt",
+    "other": "{count} Codepunkte"
+   },
+   "forms.utf8Bytes": {
+    "one": "{count} UTF-8-Byte",
+    "other": "{count} UTF-8-Bytes"
+   },
+   "warnings.invisible": {
+    "one": "{count} unsichtbares Zeichen: {list}.",
+    "other": "{count} unsichtbare Zeichen: {list}."
+   },
+   "warnings.bidi": "Bidirektionale Steuerzeichen ({list}) können die Reihenfolge ändern, in der Text angezeigt wird.",
+   "warnings.mixed": {
+    "one": "Gemischte Schriften in {count} Wort:",
+    "other": "Gemischte Schriften in {count} Wörtern:"
+   },
+   "warnings.lookalikes": {
+    "one": "{count} Zeichen sieht aus wie ASCII: {list}.",
+    "other": "{count} Zeichen sehen aus wie ASCII: {list}."
+   },
+   "warnings.loneSurrogates": {
+    "one": "{count} einzelnes Surrogat: kein gültiges Unicode. UTF-8 zählt jedes als U+FFFD (3 Bytes).",
+    "other": "{count} einzelne Surrogate: kein gültiges Unicode. UTF-8 zählt jedes als U+FFFD (3 Bytes)."
+   },
+   "warnings.unusual": {
+    "one": "{count} Codepunkt ist privat, nicht zugewiesen oder ein Nichtzeichen: {list}.",
+    "other": "{count} Codepunkte sind privat, nicht zugewiesen oder Nichtzeichen: {list}."
+   },
+   "warnings.andMore": {
+    "one": "{shown} und {count} weitere Art",
+    "other": "{shown} und {count} weitere Arten"
+   },
+   "limits.shown": {
+    "one": "Angezeigt werden die ersten {shown} von {count} Codepunkt.",
+    "other": "Angezeigt werden die ersten {shown} von {count} Codepunkten."
+   },
+   "table.index": "Nr.",
+   "table.char": "Zeichen",
+   "table.codePoint": "Codepunkt",
+   "table.name": "Name",
+   "table.category": "Kategorie",
+   "table.script": "Schrift",
+   "table.escape": "Escape",
+   "table.looksLike": "sieht aus wie {char}",
+   "restore.locked": "Dieser Eintrag ist verschlüsselt: Entsperren Sie den Verlauf, um ihn zu öffnen.",
+   "restore.newerSchema": "Dieser Eintrag stammt aus einer neueren Version des Tools.",
+   "restore.failed": "Dieser Eintrag konnte nicht geöffnet werden.",
+   "restore.opened": "Aus dem Verlauf geöffnet: {label}.",
+   "restore.anEntry": "ein Eintrag",
+   "entry.characters": {
+    "one": "{count} Zeichen",
+    "other": "{count} Zeichen"
+   },
+   "entry.utf8Bytes": {
+    "one": "{count} UTF-8-Byte",
+    "other": "{count} UTF-8-Bytes"
+   },
+   "entry.invisible": "{count} unsichtbar",
+   "entry.copiedSummary": "Zusammenfassung kopiert",
+   "entry.copiedTable": "Tabelle kopiert"
+  },
+  "en": {
+   "definition.title": "String Inspector",
+   "definition.summary": "Count characters, bytes and words, and reveal invisible and look-alike characters.",
+   "history.kinds.inspect": "Inspected",
+   "history.records": "The text you typed or pasted, and whether you copied the summary or the table.",
+   "history.never": "The counts, warnings and table (they are worked out again from the text) and a text over 1 MB (the tool refuses it).",
+   "panes.text": "Text",
+   "panes.placeholder": "Paste a string to inspect",
+   "panes.tooLarge": "Text is larger than 1 MB. String Inspector works with up to 1 MB.",
+   "panes.counting": "Counting…",
+   "panes.summary": "Summary",
+   "panes.copySummary": "Copy summary",
+   "panes.visible": "Visible text",
+   "panes.visibleRegion": "The text with its invisible characters marked",
+   "panes.characters": "Characters",
+   "panes.tableRegion": "Characters, one row per code point",
+   "panes.copyTable": "Copy table",
+   "panes.warnings": "Warnings",
+   "panes.unicode": "Counted with this browser’s Unicode data ({version}).",
+   "panes.versionLater": "{version} or later",
+   "panes.versionOlder": "older than {version}",
+   "summary.graphemes": "Characters",
+   "summary.codePoints": "Code points",
+   "summary.utf16Units": "UTF-16 code units",
+   "summary.utf8Bytes": "UTF-8 bytes",
+   "summary.utf16Bytes": "UTF-16 bytes",
+   "summary.words": "Words",
+   "summary.lines": "Lines",
+   "summary.normalization": "Normalization",
+   "summary.nfcAndNfd": "NFC and NFD",
+   "summary.neither": "Neither",
+   "summary.notChecked": "Not checked",
+   "forms.notChecked": "Normalization not checked: the text has a run of more than {max} combining marks.",
+   "forms.changes": "{form} changes it: {points}, {bytes}",
+   "forms.leaves": "{form} leaves it as it is",
+   "forms.separator": "; ",
+   "forms.codePoints": {
+    "one": "{count} code point",
+    "other": "{count} code points"
+   },
+   "forms.utf8Bytes": {
+    "one": "{count} UTF-8 byte",
+    "other": "{count} UTF-8 bytes"
+   },
+   "warnings.invisible": {
+    "one": "{count} invisible character: {list}.",
+    "other": "{count} invisible characters: {list}."
+   },
+   "warnings.bidi": "Bidirectional controls ({list}) can change the order in which text is displayed.",
+   "warnings.mixed": {
+    "one": "Mixed scripts in {count} word:",
+    "other": "Mixed scripts in {count} words:"
+   },
+   "warnings.lookalikes": {
+    "one": "{count} character looks like ASCII: {list}.",
+    "other": "{count} characters look like ASCII: {list}."
+   },
+   "warnings.loneSurrogates": {
+    "one": "{count} lone surrogate: not valid Unicode. UTF-8 counts each as U+FFFD (3 bytes).",
+    "other": "{count} lone surrogates: not valid Unicode. UTF-8 counts each as U+FFFD (3 bytes)."
+   },
+   "warnings.unusual": {
+    "one": "{count} code point is private-use, unassigned or noncharacters: {list}.",
+    "other": "{count} code points are private-use, unassigned or noncharacters: {list}."
+   },
+   "warnings.andMore": {
+    "one": "{shown} and {count} more kind",
+    "other": "{shown} and {count} more kinds"
+   },
+   "limits.shown": {
+    "one": "Showing the first {shown} of {count} code point.",
+    "other": "Showing the first {shown} of {count} code points."
+   },
+   "table.index": "#",
+   "table.char": "Char",
+   "table.codePoint": "Code point",
+   "table.name": "Name",
+   "table.category": "Category",
+   "table.script": "Script",
+   "table.escape": "Escape",
+   "table.looksLike": "looks like {char}",
+   "restore.locked": "This entry is encrypted: unlock the history to open it.",
+   "restore.newerSchema": "This entry was kept by a newer version of the tool.",
+   "restore.failed": "This entry could not be opened.",
+   "restore.opened": "Opened from History: {label}.",
+   "restore.anEntry": "an entry",
+   "entry.characters": {
+    "one": "{count} character",
+    "other": "{count} characters"
+   },
+   "entry.utf8Bytes": {
+    "one": "{count} UTF-8 byte",
+    "other": "{count} UTF-8 bytes"
+   },
+   "entry.invisible": "{count} invisible",
+   "entry.copiedSummary": "copied summary",
+   "entry.copiedTable": "copied table"
+  },
+  "es": {
+   "definition.title": "Inspector de cadenas",
+   "definition.summary": "Cuenta caracteres, bytes y palabras, y revela los caracteres invisibles y los que se parecen a otros.",
+   "history.kinds.inspect": "Inspeccionado",
+   "history.records": "El texto que escribiste o pegaste, y si copiaste el resumen o la tabla.",
+   "history.never": "Los recuentos, las advertencias y la tabla (se calculan de nuevo a partir del texto) y un texto de más de 1 MB (la herramienta lo rechaza).",
+   "panes.text": "Texto",
+   "panes.placeholder": "Pega una cadena para inspeccionarla",
+   "panes.tooLarge": "El texto supera 1 MB. El inspector de cadenas trabaja con hasta 1 MB.",
+   "panes.counting": "Contando…",
+   "panes.summary": "Resumen",
+   "panes.copySummary": "Copiar resumen",
+   "panes.visible": "Texto visible",
+   "panes.visibleRegion": "El texto con sus caracteres invisibles marcados",
+   "panes.characters": "Caracteres",
+   "panes.tableRegion": "Caracteres, una fila por punto de código",
+   "panes.copyTable": "Copiar tabla",
+   "panes.warnings": "Advertencias",
+   "panes.unicode": "Contado con los datos Unicode de este navegador ({version}).",
+   "panes.versionLater": "{version} o posterior",
+   "panes.versionOlder": "anterior a {version}",
+   "summary.graphemes": "Caracteres",
+   "summary.codePoints": "Puntos de código",
+   "summary.utf16Units": "Unidades de código UTF-16",
+   "summary.utf8Bytes": "Bytes UTF-8",
+   "summary.utf16Bytes": "Bytes UTF-16",
+   "summary.words": "Palabras",
+   "summary.lines": "Líneas",
+   "summary.normalization": "Normalización",
+   "summary.nfcAndNfd": "NFC y NFD",
+   "summary.neither": "Ninguna",
+   "summary.notChecked": "Sin comprobar",
+   "forms.notChecked": "Normalización sin comprobar: el texto tiene una secuencia de más de {max} marcas combinantes.",
+   "forms.changes": "{form} lo cambia: {points}, {bytes}",
+   "forms.leaves": "{form} lo deja como está",
+   "forms.separator": "; ",
+   "forms.codePoints": {
+    "one": "{count} punto de código",
+    "many": "{count} puntos de código",
+    "other": "{count} puntos de código"
+   },
+   "forms.utf8Bytes": {
+    "one": "{count} byte UTF-8",
+    "many": "{count} bytes UTF-8",
+    "other": "{count} bytes UTF-8"
+   },
+   "warnings.invisible": {
+    "one": "{count} carácter invisible: {list}.",
+    "many": "{count} caracteres invisibles: {list}.",
+    "other": "{count} caracteres invisibles: {list}."
+   },
+   "warnings.bidi": "Los controles bidireccionales ({list}) pueden cambiar el orden en que se muestra el texto.",
+   "warnings.mixed": {
+    "one": "Alfabetos mezclados en {count} palabra:",
+    "many": "Alfabetos mezclados en {count} palabras:",
+    "other": "Alfabetos mezclados en {count} palabras:"
+   },
+   "warnings.lookalikes": {
+    "one": "{count} carácter se parece a ASCII: {list}.",
+    "many": "{count} caracteres se parecen a ASCII: {list}.",
+    "other": "{count} caracteres se parecen a ASCII: {list}."
+   },
+   "warnings.loneSurrogates": {
+    "one": "{count} sustituto suelto: no es Unicode válido. UTF-8 cuenta cada uno como U+FFFD (3 bytes).",
+    "many": "{count} sustitutos sueltos: no son Unicode válido. UTF-8 cuenta cada uno como U+FFFD (3 bytes).",
+    "other": "{count} sustitutos sueltos: no son Unicode válido. UTF-8 cuenta cada uno como U+FFFD (3 bytes)."
+   },
+   "warnings.unusual": {
+    "one": "{count} punto de código es de uso privado, no asignado o un no carácter: {list}.",
+    "many": "{count} puntos de código son de uso privado, no asignados o no caracteres: {list}.",
+    "other": "{count} puntos de código son de uso privado, no asignados o no caracteres: {list}."
+   },
+   "warnings.andMore": {
+    "one": "{shown} y {count} tipo más",
+    "many": "{shown} y {count} tipos más",
+    "other": "{shown} y {count} tipos más"
+   },
+   "limits.shown": {
+    "one": "Se muestran los primeros {shown} de {count} punto de código.",
+    "many": "Se muestran los primeros {shown} de {count} puntos de código.",
+    "other": "Se muestran los primeros {shown} de {count} puntos de código."
+   },
+   "table.index": "N.º",
+   "table.char": "Carácter",
+   "table.codePoint": "Punto de código",
+   "table.name": "Nombre",
+   "table.category": "Categoría",
+   "table.script": "Escritura",
+   "table.escape": "Escape",
+   "table.looksLike": "se parece a {char}",
+   "restore.locked": "Esta entrada está cifrada: desbloquea el historial para abrirla.",
+   "restore.newerSchema": "Esta entrada la guardó una versión más reciente de la herramienta.",
+   "restore.failed": "No se pudo abrir esta entrada.",
+   "restore.opened": "Abierto desde el historial: {label}.",
+   "restore.anEntry": "una entrada",
+   "entry.characters": {
+    "one": "{count} carácter",
+    "many": "{count} caracteres",
+    "other": "{count} caracteres"
+   },
+   "entry.utf8Bytes": {
+    "one": "{count} byte UTF-8",
+    "many": "{count} bytes UTF-8",
+    "other": "{count} bytes UTF-8"
+   },
+   "entry.invisible": "{count} invisibles",
+   "entry.copiedSummary": "resumen copiado",
+   "entry.copiedTable": "tabla copiada"
+  },
+  "fr": {
+   "definition.title": "Inspecteur de chaînes",
+   "definition.summary": "Compte les caractères, les octets et les mots, et révèle les caractères invisibles et ceux qui en imitent d’autres.",
+   "history.kinds.inspect": "Inspecté",
+   "history.records": "Le texte que vous avez saisi ou collé, et si vous avez copié le résumé ou le tableau.",
+   "history.never": "Les décomptes, les avertissements et le tableau (ils sont recalculés à partir du texte) et un texte de plus de 1 Mo (l’outil le refuse).",
+   "panes.text": "Texte",
+   "panes.placeholder": "Collez une chaîne à inspecter",
+   "panes.tooLarge": "Le texte dépasse 1 Mo. L’inspecteur de chaînes accepte jusqu’à 1 Mo.",
+   "panes.counting": "Décompte en cours…",
+   "panes.summary": "Résumé",
+   "panes.copySummary": "Copier le résumé",
+   "panes.visible": "Texte visible",
+   "panes.visibleRegion": "Le texte avec ses caractères invisibles signalés",
+   "panes.characters": "Caractères",
+   "panes.tableRegion": "Caractères, une ligne par point de code",
+   "panes.copyTable": "Copier le tableau",
+   "panes.warnings": "Avertissements",
+   "panes.unicode": "Compté avec les données Unicode de ce navigateur ({version}).",
+   "panes.versionLater": "{version} ou plus récent",
+   "panes.versionOlder": "antérieur à {version}",
+   "summary.graphemes": "Caractères",
+   "summary.codePoints": "Points de code",
+   "summary.utf16Units": "Unités de code UTF-16",
+   "summary.utf8Bytes": "Octets UTF-8",
+   "summary.utf16Bytes": "Octets UTF-16",
+   "summary.words": "Mots",
+   "summary.lines": "Lignes",
+   "summary.normalization": "Normalisation",
+   "summary.nfcAndNfd": "NFC et NFD",
+   "summary.neither": "Aucune des deux",
+   "summary.notChecked": "Non vérifiée",
+   "forms.notChecked": "Normalisation non vérifiée : le texte contient une suite de plus de {max} signes combinants.",
+   "forms.changes": "{form} le modifie : {points}, {bytes}",
+   "forms.leaves": "{form} le laisse tel quel",
+   "forms.separator": "; ",
+   "forms.codePoints": {
+    "one": "{count} point de code",
+    "many": "{count} points de code",
+    "other": "{count} points de code"
+   },
+   "forms.utf8Bytes": {
+    "one": "{count} octet UTF-8",
+    "many": "{count} octets UTF-8",
+    "other": "{count} octets UTF-8"
+   },
+   "warnings.invisible": {
+    "one": "{count} caractère invisible : {list}.",
+    "many": "{count} caractères invisibles : {list}.",
+    "other": "{count} caractères invisibles : {list}."
+   },
+   "warnings.bidi": "Les contrôles bidirectionnels ({list}) peuvent changer l’ordre d’affichage du texte.",
+   "warnings.mixed": {
+    "one": "Écritures mélangées dans {count} mot :",
+    "many": "Écritures mélangées dans {count} mots :",
+    "other": "Écritures mélangées dans {count} mots :"
+   },
+   "warnings.lookalikes": {
+    "one": "{count} caractère ressemble à de l’ASCII : {list}.",
+    "many": "{count} caractères ressemblent à de l’ASCII : {list}.",
+    "other": "{count} caractères ressemblent à de l’ASCII : {list}."
+   },
+   "warnings.loneSurrogates": {
+    "one": "{count} demi-codet isolé : Unicode non valide. UTF-8 compte chacun comme U+FFFD (3 octets).",
+    "many": "{count} demi-codets isolés : Unicode non valide. UTF-8 compte chacun comme U+FFFD (3 octets).",
+    "other": "{count} demi-codets isolés : Unicode non valide. UTF-8 compte chacun comme U+FFFD (3 octets)."
+   },
+   "warnings.unusual": {
+    "one": "{count} point de code est à usage privé, non attribué ou un non-caractère : {list}.",
+    "many": "{count} points de code sont à usage privé, non attribués ou des non-caractères : {list}.",
+    "other": "{count} points de code sont à usage privé, non attribués ou des non-caractères : {list}."
+   },
+   "warnings.andMore": {
+    "one": "{shown} et {count} autre type",
+    "many": "{shown} et {count} autres types",
+    "other": "{shown} et {count} autres types"
+   },
+   "limits.shown": {
+    "one": "Affichage des {shown} premiers sur {count} point de code.",
+    "many": "Affichage des {shown} premiers sur {count} points de code.",
+    "other": "Affichage des {shown} premiers sur {count} points de code."
+   },
+   "table.index": "N°",
+   "table.char": "Caractère",
+   "table.codePoint": "Point de code",
+   "table.name": "Nom",
+   "table.category": "Catégorie",
+   "table.script": "Écriture",
+   "table.escape": "Échappement",
+   "table.looksLike": "ressemble à {char}",
+   "restore.locked": "Cette entrée est chiffrée : déverrouillez l’historique pour l’ouvrir.",
+   "restore.newerSchema": "Cette entrée a été enregistrée par une version plus récente de l’outil.",
+   "restore.failed": "Impossible d’ouvrir cette entrée.",
+   "restore.opened": "Ouvert depuis l’historique : {label}.",
+   "restore.anEntry": "une entrée",
+   "entry.characters": {
+    "one": "{count} caractère",
+    "many": "{count} caractères",
+    "other": "{count} caractères"
+   },
+   "entry.utf8Bytes": {
+    "one": "{count} octet UTF-8",
+    "many": "{count} octets UTF-8",
+    "other": "{count} octets UTF-8"
+   },
+   "entry.invisible": "{count} invisibles",
+   "entry.copiedSummary": "résumé copié",
+   "entry.copiedTable": "tableau copié"
+  },
+  "pt_BR": {
+   "definition.title": "Inspetor de strings",
+   "definition.summary": "Conta caracteres, bytes e palavras e revela caracteres invisíveis e parecidos com outros.",
+   "history.kinds.inspect": "Inspecionado",
+   "history.records": "O texto que você digitou ou colou, e se você copiou o resumo ou a tabela.",
+   "history.never": "As contagens, os avisos e a tabela (eles são calculados de novo a partir do texto) e um texto com mais de 1 MB (a ferramenta o recusa).",
+   "panes.text": "Texto",
+   "panes.placeholder": "Cole uma string para inspecionar",
+   "panes.tooLarge": "O texto tem mais de 1 MB. O Inspetor de strings trabalha com até 1 MB.",
+   "panes.counting": "Contando…",
+   "panes.summary": "Resumo",
+   "panes.copySummary": "Copiar resumo",
+   "panes.visible": "Texto visível",
+   "panes.visibleRegion": "O texto com os caracteres invisíveis marcados",
+   "panes.characters": "Caracteres",
+   "panes.tableRegion": "Caracteres, uma linha por ponto de código",
+   "panes.copyTable": "Copiar tabela",
+   "panes.warnings": "Avisos",
+   "panes.unicode": "Contado com os dados Unicode deste navegador ({version}).",
+   "panes.versionLater": "{version} ou mais recente",
+   "panes.versionOlder": "anterior à {version}",
+   "summary.graphemes": "Caracteres",
+   "summary.codePoints": "Pontos de código",
+   "summary.utf16Units": "Unidades de código UTF-16",
+   "summary.utf8Bytes": "Bytes UTF-8",
+   "summary.utf16Bytes": "Bytes UTF-16",
+   "summary.words": "Palavras",
+   "summary.lines": "Linhas",
+   "summary.normalization": "Normalização",
+   "summary.nfcAndNfd": "NFC e NFD",
+   "summary.neither": "Nenhuma",
+   "summary.notChecked": "Não verificada",
+   "forms.notChecked": "Normalização não verificada: o texto tem uma sequência com mais de {max} marcas combinantes.",
+   "forms.changes": "{form} o altera: {points}, {bytes}",
+   "forms.leaves": "{form} o deixa como está",
+   "forms.separator": "; ",
+   "forms.codePoints": {
+    "one": "{count} ponto de código",
+    "many": "{count} pontos de código",
+    "other": "{count} pontos de código"
+   },
+   "forms.utf8Bytes": {
+    "one": "{count} byte UTF-8",
+    "many": "{count} bytes UTF-8",
+    "other": "{count} bytes UTF-8"
+   },
+   "warnings.invisible": {
+    "one": "{count} caractere invisível: {list}.",
+    "many": "{count} caracteres invisíveis: {list}.",
+    "other": "{count} caracteres invisíveis: {list}."
+   },
+   "warnings.bidi": "Controles bidirecionais ({list}) podem mudar a ordem em que o texto é exibido.",
+   "warnings.mixed": {
+    "one": "Escritas misturadas em {count} palavra:",
+    "many": "Escritas misturadas em {count} palavras:",
+    "other": "Escritas misturadas em {count} palavras:"
+   },
+   "warnings.lookalikes": {
+    "one": "{count} caractere parece ASCII: {list}.",
+    "many": "{count} caracteres parecem ASCII: {list}.",
+    "other": "{count} caracteres parecem ASCII: {list}."
+   },
+   "warnings.loneSurrogates": {
+    "one": "{count} substituto isolado: não é Unicode válido. O UTF-8 conta cada um como U+FFFD (3 bytes).",
+    "many": "{count} substitutos isolados: não são Unicode válido. O UTF-8 conta cada um como U+FFFD (3 bytes).",
+    "other": "{count} substitutos isolados: não são Unicode válido. O UTF-8 conta cada um como U+FFFD (3 bytes)."
+   },
+   "warnings.unusual": {
+    "one": "{count} ponto de código é de uso privado, não atribuído ou um não caractere: {list}.",
+    "many": "{count} pontos de código são de uso privado, não atribuídos ou não caracteres: {list}.",
+    "other": "{count} pontos de código são de uso privado, não atribuídos ou não caracteres: {list}."
+   },
+   "warnings.andMore": {
+    "one": "{shown} e mais {count} tipo",
+    "many": "{shown} e mais {count} tipos",
+    "other": "{shown} e mais {count} tipos"
+   },
+   "limits.shown": {
+    "one": "Mostrando os primeiros {shown} de {count} ponto de código.",
+    "many": "Mostrando os primeiros {shown} de {count} pontos de código.",
+    "other": "Mostrando os primeiros {shown} de {count} pontos de código."
+   },
+   "table.index": "N.º",
+   "table.char": "Caractere",
+   "table.codePoint": "Ponto de código",
+   "table.name": "Nome",
+   "table.category": "Categoria",
+   "table.script": "Escrita",
+   "table.escape": "Escape",
+   "table.looksLike": "parece {char}",
+   "restore.locked": "Esta entrada está criptografada: desbloqueie o histórico para abri-la.",
+   "restore.newerSchema": "Esta entrada foi salva por uma versão mais recente da ferramenta.",
+   "restore.failed": "Não foi possível abrir esta entrada.",
+   "restore.opened": "Aberto do histórico: {label}.",
+   "restore.anEntry": "uma entrada",
+   "entry.characters": {
+    "one": "{count} caractere",
+    "many": "{count} caracteres",
+    "other": "{count} caracteres"
+   },
+   "entry.utf8Bytes": {
+    "one": "{count} byte UTF-8",
+    "many": "{count} bytes UTF-8",
+    "other": "{count} bytes UTF-8"
+   },
+   "entry.invisible": "{count} invisíveis",
+   "entry.copiedSummary": "resumo copiado",
+   "entry.copiedTable": "tabela copiada"
+  },
+  "ru": {
+   "definition.title": "Инспектор строк",
+   "definition.summary": "Считает символы, байты и слова и показывает невидимые и похожие на другие символы.",
+   "history.kinds.inspect": "Проверено",
+   "history.records": "Текст, который вы ввели или вставили, и то, скопировали ли вы сводку или таблицу.",
+   "history.never": "Подсчёты, предупреждения и таблицу (они вычисляются заново из текста) и текст больше 1 МБ (инструмент его отклоняет).",
+   "panes.text": "Текст",
+   "panes.placeholder": "Вставьте строку для проверки",
+   "panes.tooLarge": "Текст больше 1 МБ. Инспектор строк работает с текстом до 1 МБ.",
+   "panes.counting": "Подсчёт…",
+   "panes.summary": "Сводка",
+   "panes.copySummary": "Копировать сводку",
+   "panes.visible": "Видимый текст",
+   "panes.visibleRegion": "Текст с отмеченными невидимыми символами",
+   "panes.characters": "Символы",
+   "panes.tableRegion": "Символы, по строке на кодовую точку",
+   "panes.copyTable": "Копировать таблицу",
+   "panes.warnings": "Предупреждения",
+   "panes.unicode": "Подсчёт по данным Unicode этого браузера ({version}).",
+   "panes.versionLater": "{version} или новее",
+   "panes.versionOlder": "старше {version}",
+   "summary.graphemes": "Символы",
+   "summary.codePoints": "Кодовые точки",
+   "summary.utf16Units": "Кодовые единицы UTF-16",
+   "summary.utf8Bytes": "Байты UTF-8",
+   "summary.utf16Bytes": "Байты UTF-16",
+   "summary.words": "Слова",
+   "summary.lines": "Строки",
+   "summary.normalization": "Нормализация",
+   "summary.nfcAndNfd": "NFC и NFD",
+   "summary.neither": "Ни та, ни другая",
+   "summary.notChecked": "Не проверялась",
+   "forms.notChecked": "Нормализация не проверялась: в тексте больше {max} комбинируемых знаков подряд.",
+   "forms.changes": "{form} меняет текст: {points}, {bytes}",
+   "forms.leaves": "{form} оставляет текст как есть",
+   "forms.separator": "; ",
+   "forms.codePoints": {
+    "one": "{count} кодовая точка",
+    "few": "{count} кодовые точки",
+    "many": "{count} кодовых точек",
+    "other": "{count} кодовой точки"
+   },
+   "forms.utf8Bytes": {
+    "one": "{count} байт UTF-8",
+    "few": "{count} байта UTF-8",
+    "many": "{count} байт UTF-8",
+    "other": "{count} байта UTF-8"
+   },
+   "warnings.invisible": {
+    "one": "Невидимых символов: {count} — {list}.",
+    "few": "Невидимых символов: {count} — {list}.",
+    "many": "Невидимых символов: {count} — {list}.",
+    "other": "Невидимых символов: {count} — {list}."
+   },
+   "warnings.bidi": "Управляющие символы двунаправленного письма ({list}) могут менять порядок, в котором показывается текст.",
+   "warnings.mixed": {
+    "one": "Смешение алфавитов в словах: {count} —",
+    "few": "Смешение алфавитов в словах: {count} —",
+    "many": "Смешение алфавитов в словах: {count} —",
+    "other": "Смешение алфавитов в словах: {count} —"
+   },
+   "warnings.lookalikes": {
+    "one": "Символов, похожих на ASCII: {count} — {list}.",
+    "few": "Символов, похожих на ASCII: {count} — {list}.",
+    "many": "Символов, похожих на ASCII: {count} — {list}.",
+    "other": "Символов, похожих на ASCII: {count} — {list}."
+   },
+   "warnings.loneSurrogates": {
+    "one": "Одиночных суррогатов: {count} — это недопустимый Unicode. UTF-8 считает каждый за U+FFFD (3 байта).",
+    "few": "Одиночных суррогатов: {count} — это недопустимый Unicode. UTF-8 считает каждый за U+FFFD (3 байта).",
+    "many": "Одиночных суррогатов: {count} — это недопустимый Unicode. UTF-8 считает каждый за U+FFFD (3 байта).",
+    "other": "Одиночных суррогатов: {count} — это недопустимый Unicode. UTF-8 считает каждый за U+FFFD (3 байта)."
+   },
+   "warnings.unusual": {
+    "one": "Кодовых точек из области частного использования, неназначенных или не символов: {count} — {list}.",
+    "few": "Кодовых точек из области частного использования, неназначенных или не символов: {count} — {list}.",
+    "many": "Кодовых точек из области частного использования, неназначенных или не символов: {count} — {list}.",
+    "other": "Кодовых точек из области частного использования, неназначенных или не символов: {count} — {list}."
+   },
+   "warnings.andMore": {
+    "one": "{shown} и ещё видов: {count}",
+    "few": "{shown} и ещё видов: {count}",
+    "many": "{shown} и ещё видов: {count}",
+    "other": "{shown} и ещё видов: {count}"
+   },
+   "limits.shown": {
+    "one": "Показаны первые {shown} из {count} кодовых точек.",
+    "few": "Показаны первые {shown} из {count} кодовых точек.",
+    "many": "Показаны первые {shown} из {count} кодовых точек.",
+    "other": "Показаны первые {shown} из {count} кодовых точек."
+   },
+   "table.index": "№",
+   "table.char": "Символ",
+   "table.codePoint": "Кодовая точка",
+   "table.name": "Название",
+   "table.category": "Категория",
+   "table.script": "Письмо",
+   "table.escape": "Экранирование",
+   "table.looksLike": "похож на {char}",
+   "restore.locked": "Эта запись зашифрована: разблокируйте историю, чтобы её открыть.",
+   "restore.newerSchema": "Эту запись сохранила более новая версия инструмента.",
+   "restore.failed": "Эту запись не удалось открыть.",
+   "restore.opened": "Открыто из истории: {label}.",
+   "restore.anEntry": "запись",
+   "entry.characters": {
+    "one": "{count} символ",
+    "few": "{count} символа",
+    "many": "{count} символов",
+    "other": "{count} символа"
+   },
+   "entry.utf8Bytes": {
+    "one": "{count} байт UTF-8",
+    "few": "{count} байта UTF-8",
+    "many": "{count} байт UTF-8",
+    "other": "{count} байта UTF-8"
+   },
+   "entry.invisible": "невидимых: {count}",
+   "entry.copiedSummary": "сводка скопирована",
+   "entry.copiedTable": "таблица скопирована"
+  }
+ },
+ "kit": {
+  "de": {
+   "copy.copy": "Kopieren",
+   "copy.copied": "Kopiert",
+   "copy.notCopied": "Nicht kopiert",
+   "copy.copyName": "{name} kopieren",
+   "toolPage.resetSettings": "Einstellungen zurücksetzen",
+   "toolPage.settingsReset": "Einstellungen auf die Standardwerte zurückgesetzt.",
+   "shown.characters": {
+    "one": "Angezeigt werden die ersten {shown} von {count} Zeichen.",
+    "other": "Angezeigt werden die ersten {shown} von {count} Zeichen."
+   },
+   "shown.lines": {
+    "one": "Angezeigt werden die ersten {shown} von {count} Zeile.",
+    "other": "Angezeigt werden die ersten {shown} von {count} Zeilen."
+   },
+   "shown.copyTakesAll": "„Kopieren“ kopiert alles.",
+   "shown.copyAndSaveTakeAll": "„Kopieren“ und „Speichern“ nehmen alles."
+  },
+  "en": {
+   "copy.copy": "Copy",
+   "copy.copied": "Copied",
+   "copy.notCopied": "Not copied",
+   "copy.copyName": "Copy {name}",
+   "toolPage.resetSettings": "Reset settings",
+   "toolPage.settingsReset": "Settings reset to defaults.",
+   "shown.characters": {
+    "one": "Showing the first {shown} of {count} character.",
+    "other": "Showing the first {shown} of {count} characters."
+   },
+   "shown.lines": {
+    "one": "Showing the first {shown} of {count} line.",
+    "other": "Showing the first {shown} of {count} lines."
+   },
+   "shown.copyTakesAll": "Copy copies all.",
+   "shown.copyAndSaveTakeAll": "Copy and Save take all."
+  },
+  "es": {
+   "copy.copy": "Copiar",
+   "copy.copied": "Copiado",
+   "copy.notCopied": "No copiado",
+   "copy.copyName": "Copiar {name}",
+   "toolPage.resetSettings": "Restablecer la configuración",
+   "toolPage.settingsReset": "Configuración restablecida a los valores predeterminados.",
+   "shown.characters": {
+    "one": "Se muestran los primeros {shown} de {count} carácter.",
+    "many": "Se muestran los primeros {shown} de {count} de caracteres.",
+    "other": "Se muestran los primeros {shown} de {count} caracteres."
+   },
+   "shown.lines": {
+    "one": "Se muestran las primeras {shown} de {count} línea.",
+    "many": "Se muestran las primeras {shown} de {count} de líneas.",
+    "other": "Se muestran las primeras {shown} de {count} líneas."
+   },
+   "shown.copyTakesAll": "Copiar copia todo.",
+   "shown.copyAndSaveTakeAll": "Copiar y Guardar toman todo."
+  },
+  "fr": {
+   "copy.copy": "Copier",
+   "copy.copied": "Copié",
+   "copy.notCopied": "Non copié",
+   "copy.copyName": "Copier {name}",
+   "toolPage.resetSettings": "Réinitialiser les paramètres",
+   "toolPage.settingsReset": "Paramètres réinitialisés aux valeurs par défaut.",
+   "shown.characters": {
+    "one": "Affichage des {shown} premiers sur {count} caractère.",
+    "many": "Affichage des {shown} premiers sur {count} de caractères.",
+    "other": "Affichage des {shown} premiers sur {count} caractères."
+   },
+   "shown.lines": {
+    "one": "Affichage des {shown} premières sur {count} ligne.",
+    "many": "Affichage des {shown} premières sur {count} de lignes.",
+    "other": "Affichage des {shown} premières sur {count} lignes."
+   },
+   "shown.copyTakesAll": "Copier copie tout.",
+   "shown.copyAndSaveTakeAll": "Copier et Enregistrer prennent tout."
+  },
+  "pt_BR": {
+   "copy.copy": "Copiar",
+   "copy.copied": "Copiado",
+   "copy.notCopied": "Não copiado",
+   "copy.copyName": "Copiar {name}",
+   "toolPage.resetSettings": "Redefinir configurações",
+   "toolPage.settingsReset": "Configurações redefinidas para o padrão.",
+   "shown.characters": {
+    "one": "Mostrando os primeiros {shown} de {count} caractere.",
+    "many": "Mostrando os primeiros {shown} de {count} de caracteres.",
+    "other": "Mostrando os primeiros {shown} de {count} caracteres."
+   },
+   "shown.lines": {
+    "one": "Mostrando as primeiras {shown} de {count} linha.",
+    "many": "Mostrando as primeiras {shown} de {count} de linhas.",
+    "other": "Mostrando as primeiras {shown} de {count} linhas."
+   },
+   "shown.copyTakesAll": "Copiar copia tudo.",
+   "shown.copyAndSaveTakeAll": "Copiar e Salvar levam tudo."
+  },
+  "ru": {
+   "copy.copy": "Копировать",
+   "copy.copied": "Скопировано",
+   "copy.notCopied": "Не скопировано",
+   "copy.copyName": "Копировать: {name}",
+   "toolPage.resetSettings": "Сбросить настройки",
+   "toolPage.settingsReset": "Настройки сброшены к значениям по умолчанию.",
+   "shown.characters": {
+    "one": "Показаны первые {shown} из {count} символа.",
+    "few": "Показаны первые {shown} из {count} символов.",
+    "many": "Показаны первые {shown} из {count} символов.",
+    "other": "Показаны первые {shown} из {count} символа."
+   },
+   "shown.lines": {
+    "one": "Показаны первые {shown} из {count} строки.",
+    "few": "Показаны первые {shown} из {count} строк.",
+    "many": "Показаны первые {shown} из {count} строк.",
+    "other": "Показаны первые {shown} из {count} строки."
+   },
+   "shown.copyTakesAll": "«Копировать» копирует всё.",
+   "shown.copyAndSaveTakeAll": "«Копировать» и «Сохранить» берут всё."
+  }
+ },
+ "docs": {
+  "tour": {
+   "version": 1,
+   "tool": "string-inspector",
+   "env": {
+    "clock": "2026-01-15T10:00:00Z"
+   },
+   "tours": [
+    {
+     "id": "main",
+     "film": true,
+     "steps": [
+      {
+       "id": "open",
+       "do": "hold",
+       "silent": true,
+       "hold": 1000
+      },
+      {
+       "id": "counts",
+       "do": "paste",
+       "at": "ui:panes.text",
+       "text": "Привет мир",
+       "expect": [
+        {
+         "at": "doc:summary",
+         "says": "10"
+        },
+        {
+         "at": "doc:summary",
+         "says": "19"
+        },
+        {
+         "at": "doc:summary",
+         "says": "20"
+        },
+        {
+         "at": "ui:panes.visibleRegion",
+         "state": "visible"
+        }
+       ],
+       "shot": "counts",
+       "hold": 5400
+      },
+      {
+       "id": "invisible",
+       "do": "paste",
+       "at": "ui:panes.text",
+       "text": "api​_key",
+       "expect": [
+        {
+         "at": "ui:panes.warnings",
+         "says": "ui:warnings.invisible",
+         "with": {
+          "count": 1,
+          "list": "ZWSP"
+         }
+        }
+       ],
+       "shot": "invisible",
+       "hold": 6300
+      },
+      {
+       "id": "table",
+       "do": "show",
+       "at": "ui:panes.tableRegion",
+       "expect": [
+        {
+         "at": "ui:panes.tableRegion",
+         "says": "U+200B"
+        }
+       ],
+       "zoom": 1.3,
+       "shot": "table",
+       "hold": 6400
+      }
+     ]
+    },
+    {
+     "id": "bidi",
+     "steps": [
+      {
+       "id": "controls",
+       "do": "paste",
+       "at": "ui:panes.text",
+       "text": "abc‮def‬",
+       "expect": [
+        {
+         "at": "ui:panes.warnings",
+         "says": "ui:warnings.bidi",
+         "with": {
+          "list": "RLO, PDF"
+         }
+        },
+        {
+         "at": "ui:panes.visibleRegion",
+         "state": "visible"
+        }
+       ],
+       "shot": "bidi",
+       "hold": 6500
+      }
+     ]
+    },
+    {
+     "id": "lookalikes",
+     "steps": [
+      {
+       "id": "quotes",
+       "do": "paste",
+       "at": "ui:panes.text",
+       "text": "“Hello” — world",
+       "expect": [
+        {
+         "at": "ui:panes.warnings",
+         "says": "ui:warnings.lookalikes",
+         "with": {
+          "count": 3,
+          "list": "“ → \", ” → \", — → -"
+         }
+        },
+        {
+         "at": "ui:panes.visibleRegion",
+         "state": "visible"
+        }
+       ],
+       "shot": "lookalikes",
+       "hold": 6500
+      }
+     ]
+    }
+   ]
+  },
+  "pages": {
+   "en": {
+    "front": {
+     "slug": "string-inspector",
+     "params": {
+      "demo": {
+       "tour": "main",
+       "poster": "invisible"
+      },
+      "settings": {},
+      "limits": [
+       "LIVE_INPUT",
+       "MAX_INPUT",
+       "MAX_VISIBLE",
+       "MAX_ROWS"
+      ],
+      "related": [
+       "hex-ascii",
+       "html-entities",
+       "backslash-escape",
+       "case",
+       "text-diff"
+      ],
+      "keyphrases": [
+       "string length",
+       "invisible character detector"
+      ]
+     },
+     "title": "String inspector: characters, bytes, invisible characters",
+     "description": "Count characters, code points and UTF-8 bytes of a string, and find invisible characters, direction controls and look-alikes. Nothing leaves your computer.",
+     "draft": true,
+     "keywords": [
+      "character counter",
+      "string length",
+      "utf-8 byte counter",
+      "invisible characters",
+      "zero width space",
+      "homoglyph detector",
+      "unicode inspector"
+     ]
+    },
+    "body": "\n# String inspector: characters, bytes, invisible characters\n\n{{facts.summary}}\n\n{{media.demo}}\n\nThe String Inspector says how long a text is in every sense that matters to a programmer: characters as a reader sees\nthem, Unicode code points, UTF-16 code units, UTF-8 and UTF-16 bytes, words and lines. It also shows what the eye does\nnot: zero width spaces, byte order marks, controls that reorder the text, and letters of other scripts that look like\nLatin ones.\n\nIt runs in the browser tab and works offline: the text is never sent anywhere. The counts follow the Unicode data of\nthis browser, and the tool says which version that is.\n\n## How it works {#how}\n\nPaste or type a string into {{ui:panes.text}}. {{ui:panes.summary}} gives the counts at once, and says whether the text\nis already in the NFC or NFD normalization form. When something in the text is suspicious, a line under the summary\nsays what: invisible characters, bidirectional controls, words that mix scripts, characters that look like ASCII, lone\nsurrogates, private-use or unassigned code points.\n\n{{ui:panes.visible}} shows the text with each invisible character replaced by a small mark with its short name, such as\nZWSP or RLO. No direction control reaches the page, so a hidden one cannot reorder what you read. Below it,\n{{ui:panes.characters}} has a row per code point: its number, category, script, UTF-8 and UTF-16 bytes and an escape for\ncode. Names are given for printable ASCII and for the characters the tool marks.\n\n{{ui:panes.copySummary}} and {{ui:panes.copyTable}} copy the counts and the table, the table as tab-separated text.\n\nA text of up to {{facts.limits.LIVE_INPUT}} UTF-16 code units is inspected on every change; a longer one a moment after\nthe last edit, in a background worker, so the page keeps answering. The tool takes up to {{facts.limits.MAX_INPUT}}\ncode units.\n\n## Step by step {#steps}\n\n### Count a string and find what is hidden in it {#tour.main}\n\n1. Paste a text: 10 characters take 19 bytes in UTF-8. {#step.main.counts}\n2. An invisible character gets a warning and a mark in the text. {#step.main.invisible}\n3. The table shows each code point: its number, script and bytes. {#step.main.table}\n\n### Direction controls {#tour.bidi}\n\n{{media.shot.bidi}}\n\n1. Controls that reorder the text, as in Trojan Source, are named. {#step.bidi.controls}\n\n### Look-alike characters {#tour.lookalikes}\n\n1. Typographic quotes and dashes that look like ASCII are listed. {#step.lookalikes.quotes}\n\n## Limits {#limits}\n\n{{facts.limits}}\n\n## What stays on your computer {#privacy}\n\n{{facts.history}}\n\n## From the new tab {#new-tab}\n\n{{facts.newTab}}\n\n## Related tools {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   }
+  },
+  "lock": {
+   "version": 1,
+   "tool": "string-inspector",
+   "facts": "978a076eaa05eaa3",
+   "tours": {
+    "main": {
+     "source": "50cb102686ec2db2",
+     "checkpoints": {
+      "counts": "83571ffb2698d50d",
+      "invisible": "509ae4b4cfb610e1",
+      "table": "509ae4b4cfb610e1"
+     }
+    },
+    "bidi": {
+     "source": "5c7a3673093edf35",
+     "checkpoints": {
+      "bidi": "c0d1ffe3b0bdd867"
+     }
+    },
+    "lookalikes": {
+     "source": "19ba8b7937dc869a",
+     "checkpoints": {
+      "lookalikes": "54038058113e2eac"
+     }
+    }
+   },
+   "pages": {
+    "en": {
+     "front": "7110564d5ca86e8e",
+     "sections": {
+      "_top": {
+       "text": "b76ad03eb3619d46",
+       "refs": "c656191819248ef6"
+      },
+      "how": {
+       "text": "cb0e2a3171eea6e5",
+       "refs": "60cead45bc740d0b"
+      },
+      "steps": {
+       "text": "c530b420ca797bd4",
+       "refs": "9a4f339675dafb8d"
+      },
+      "limits": {
+       "text": "2378afb4fd3d0607",
+       "refs": "93b6571506e69d04"
+      },
+      "privacy": {
+       "text": "30f2b5a4b1ffe292",
+       "refs": "4650a78357f15afb"
+      },
+      "new-tab": {
+       "text": "0ec3284bedd6dc44",
+       "refs": "241a95032ba48577"
+      },
+      "related": {
+       "text": "a80875a5ef6ed01d",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    }
+   }
+  }
+ }
+}

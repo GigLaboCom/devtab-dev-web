@@ -1,0 +1,978 @@
+{
+ "generator": "devtab tool-docs v1 (scripts/tool-docs.mjs)",
+ "version": 1,
+ "from": {
+  "version": "0.0.1",
+  "commit": "dbd3d6d",
+  "dirty": false
+ },
+ "tool": "url",
+ "order": 3,
+ "output": {
+  "origin": "input"
+ },
+ "detect": true,
+ "shortcut": null,
+ "keywords": [
+  "url",
+  "uri",
+  "encode",
+  "decode",
+  "percent",
+  "query",
+  "parameters",
+  "parse",
+  "encodeURIComponent"
+ ],
+ "title": {
+  "de": "URL",
+  "en": "URL",
+  "es": "URL",
+  "fr": "URL",
+  "pt_BR": "URL",
+  "ru": "URL"
+ },
+ "summary": {
+  "de": "Codiert und decodiert Text per Prozentkodierung, zerlegt eine URL in ihre Teile und listet ihre Abfrage auf.",
+  "en": "Percent-encode and decode text, split a URL into parts and list its query.",
+  "es": "Codifica y decodifica texto con porcentajes, divide una URL en partes y lista su consulta.",
+  "fr": "Encode et décode du texte en pourcentage, découpe une URL en parties et liste sa requête.",
+  "pt_BR": "Codifica e decodifica texto com porcentagem, divide uma URL em partes e lista sua consulta.",
+  "ru": "Кодирует и декодирует текст в процентной записи, разбирает URL на части и показывает его запрос."
+ },
+ "settings": [
+  {
+   "default": "encode",
+   "field": "mode",
+   "kind": "oneOf",
+   "values": [
+    "encode",
+    "decode",
+    "parse"
+   ]
+  },
+  {
+   "default": "component",
+   "field": "style",
+   "kind": "oneOf",
+   "values": [
+    "component",
+    "form",
+    "whole"
+   ]
+  },
+  {
+   "default": false,
+   "field": "plusAsSpace",
+   "kind": "boolean"
+  }
+ ],
+ "limits": {
+  "MAX_INPUT": 5242880,
+  "MAX_PARSE_INPUT": 1048576,
+  "LIVE_INPUT": 262144,
+  "MAX_PARAM_ROWS": 1000
+ },
+ "history": {
+  "kinds": [
+   "encode",
+   "decode",
+   "parse",
+   "credentials"
+  ],
+  "secretKinds": [
+   "credentials"
+  ]
+ },
+ "ui": {
+  "de": {
+   "definition.title": "URL",
+   "definition.summary": "Codiert und decodiert Text per Prozentkodierung, zerlegt eine URL in ihre Teile und listet ihre Abfrage auf.",
+   "history.kinds.encode": "Codiert",
+   "history.kinds.decode": "Decodiert",
+   "history.kinds.parse": "Zerlegt",
+   "history.kinds.credentials": "Mit Zugangsdaten",
+   "history.records": "Der Text, den Sie codiert, decodiert oder zerlegt haben, der Modus mit seiner Option und das Ergebnis. Eine URL mit Benutzername oder Passwort wird nur verschlüsselt gespeichert, mit einem Master-Passwort.",
+   "history.never": "Eine URL mit Benutzername oder Passwort, wenn kein Master-Passwort gesetzt oder der Verlauf gesperrt ist. Tokens in einer Abfrage werden nicht erkannt und so gespeichert, wie Sie sie eingegeben haben.",
+   "options.mode": "Modus",
+   "options.encode": "Codieren",
+   "options.decode": "Decodieren",
+   "options.parse": "Zerlegen",
+   "options.encodeAs": "Codieren als",
+   "options.styleComponent": "Komponente",
+   "options.styleForm": "Formular (+ für Leerzeichen)",
+   "options.styleWhole": "Ganze URL",
+   "options.plusAsSpace": "+ als Leerzeichen decodieren",
+   "options.swap": "Tauschen",
+   "panes.input": "Eingabe",
+   "panes.result": "Ergebnis",
+   "panes.url": "URL",
+   "placeholders.encode": "Zu codierender Text",
+   "placeholders.decode": "Text mit %XX zum Decodieren",
+   "placeholders.parse": "https://example.com/path?query=value#fragment",
+   "messages.tooLarge": "Die Eingabe ist größer als 5 MB. Dieses Tool verarbeitet bis zu 5 MB.",
+   "messages.tooLong": "Die URL ist länger als 1 MB. Das Zerlegen funktioniert bis zu 1 MB.",
+   "messages.malformed": {
+    "one": "{count} fehlerhafte %-Sequenz unverändert belassen.",
+    "other": "{count} fehlerhafte %-Sequenzen unverändert belassen."
+   },
+   "messages.invalidUtf8": "Ungültiges UTF-8 durch U+FFFD ersetzt.",
+   "messages.removedWhitespace": "Tabulatoren und Zeilenumbrüche innerhalb der URL wurden entfernt.",
+   "errors.notAbsolute": "Keine absolute URL: Ergänzen Sie ein Schema wie https://",
+   "errors.notValid": "Keine gültige URL.",
+   "parse.normalized": "Normalisierte URL",
+   "parse.parts": "Teile",
+   "parse.partNames.protocol": "Schema",
+   "parse.partNames.username": "Benutzername",
+   "parse.partNames.password": "Passwort",
+   "parse.partNames.hostname": "Host",
+   "parse.partNames.port": "Port",
+   "parse.partNames.origin": "Origin",
+   "parse.partNames.pathname": "Pfad",
+   "parse.partNames.search": "Abfrage",
+   "parse.partNames.hash": "Fragment",
+   "parse.empty": "leer",
+   "parse.default": "Standard",
+   "parse.decoded": "Decodiert:",
+   "parse.queryParameters": "Abfrageparameter ({count})",
+   "parse.queryTable": "Abfrageparameter",
+   "parse.number": "Nr.",
+   "parse.name": "Name",
+   "parse.value": "Wert",
+   "parse.copyValue": "Wert kopieren: {name}",
+   "parse.copyJson": "JSON kopieren",
+   "parse.none": "Keine Abfrageparameter.",
+   "parse.showing": {
+    "one": "Die ersten {shown} von {count} Parameter werden angezeigt. „JSON kopieren“ kopiert alle.",
+    "other": "Die ersten {shown} von {count} Parametern werden angezeigt. „JSON kopieren“ kopiert alle."
+   },
+   "restore.locked": "Dieser Eintrag ist verschlüsselt: Entsperren Sie den Verlauf, um ihn zu öffnen.",
+   "restore.newerSchema": "Dieser Eintrag wurde von einer neueren Version des Tools gespeichert.",
+   "restore.failed": "Dieser Eintrag konnte nicht geöffnet werden.",
+   "restore.opened": "Aus dem Verlauf geöffnet: {label}.",
+   "restore.anEntry": "ein Eintrag",
+   "entry.styleComponent": "Komponente",
+   "entry.styleForm": "Formular",
+   "entry.styleWhole": "Ganze URL",
+   "entry.plusAsSpace": "+ als Leerzeichen",
+   "entry.characters": {
+    "one": "{count} Zeichen",
+    "other": "{count} Zeichen"
+   }
+  },
+  "en": {
+   "definition.title": "URL",
+   "definition.summary": "Percent-encode and decode text, split a URL into parts and list its query.",
+   "history.kinds.encode": "Encoded",
+   "history.kinds.decode": "Decoded",
+   "history.kinds.parse": "Parsed",
+   "history.kinds.credentials": "With credentials",
+   "history.records": "The text you encoded, decoded or parsed, the mode and its option, and the result. A URL with a user name or password in it is kept only encrypted, with a master password.",
+   "history.never": "A URL with a user name or password when no master password is set or the history is locked. Tokens in a query are not recognised and are kept as typed.",
+   "options.mode": "Mode",
+   "options.encode": "Encode",
+   "options.decode": "Decode",
+   "options.parse": "Parse",
+   "options.encodeAs": "Encode as",
+   "options.styleComponent": "Component",
+   "options.styleForm": "Form (+ for spaces)",
+   "options.styleWhole": "Whole URL",
+   "options.plusAsSpace": "Decode + as space",
+   "options.swap": "Swap",
+   "panes.input": "Input",
+   "panes.result": "Result",
+   "panes.url": "URL",
+   "placeholders.encode": "Text to encode",
+   "placeholders.decode": "Text with %XX to decode",
+   "placeholders.parse": "https://example.com/path?query=value#fragment",
+   "messages.tooLarge": "Input is larger than 5 MB. This tool works with up to 5 MB.",
+   "messages.tooLong": "URL is longer than 1 MB. Parse works with up to 1 MB.",
+   "messages.malformed": {
+    "one": "{count} malformed % sequence left as is.",
+    "other": "{count} malformed % sequences left as is."
+   },
+   "messages.invalidUtf8": "Invalid UTF-8 replaced with U+FFFD.",
+   "messages.removedWhitespace": "Tabs and line breaks inside the URL were removed.",
+   "errors.notAbsolute": "Not an absolute URL: add a scheme such as https://",
+   "errors.notValid": "Not a valid URL.",
+   "parse.normalized": "Normalized URL",
+   "parse.parts": "Parts",
+   "parse.partNames.protocol": "Scheme",
+   "parse.partNames.username": "Username",
+   "parse.partNames.password": "Password",
+   "parse.partNames.hostname": "Host",
+   "parse.partNames.port": "Port",
+   "parse.partNames.origin": "Origin",
+   "parse.partNames.pathname": "Path",
+   "parse.partNames.search": "Query",
+   "parse.partNames.hash": "Fragment",
+   "parse.empty": "empty",
+   "parse.default": "default",
+   "parse.decoded": "Decoded:",
+   "parse.queryParameters": "Query parameters ({count})",
+   "parse.queryTable": "Query parameters",
+   "parse.number": "#",
+   "parse.name": "Name",
+   "parse.value": "Value",
+   "parse.copyValue": "Copy value of {name}",
+   "parse.copyJson": "Copy JSON",
+   "parse.none": "No query parameters.",
+   "parse.showing": {
+    "one": "Showing the first {shown} of {count} parameter. Copy JSON copies all.",
+    "other": "Showing the first {shown} of {count} parameters. Copy JSON copies all."
+   },
+   "restore.locked": "This entry is encrypted: unlock the history to open it.",
+   "restore.newerSchema": "This entry was kept by a newer version of the tool.",
+   "restore.failed": "This entry could not be opened.",
+   "restore.opened": "Opened from History: {label}.",
+   "restore.anEntry": "an entry",
+   "entry.styleComponent": "Component",
+   "entry.styleForm": "Form",
+   "entry.styleWhole": "Whole URL",
+   "entry.plusAsSpace": "+ as space",
+   "entry.characters": {
+    "one": "{count} character",
+    "other": "{count} characters"
+   }
+  },
+  "es": {
+   "definition.title": "URL",
+   "definition.summary": "Codifica y decodifica texto con porcentajes, divide una URL en partes y lista su consulta.",
+   "history.kinds.encode": "Codificado",
+   "history.kinds.decode": "Decodificado",
+   "history.kinds.parse": "Analizado",
+   "history.kinds.credentials": "Con credenciales",
+   "history.records": "El texto que codificaste, decodificaste o analizaste, el modo con su opción y el resultado. Una URL con nombre de usuario o contraseña se guarda solo cifrada, con una contraseña maestra.",
+   "history.never": "Una URL con nombre de usuario o contraseña si no hay contraseña maestra o el historial está bloqueado. Los tokens de una consulta no se reconocen y se guardan tal como los escribiste.",
+   "options.mode": "Modo",
+   "options.encode": "Codificar",
+   "options.decode": "Decodificar",
+   "options.parse": "Analizar",
+   "options.encodeAs": "Codificar como",
+   "options.styleComponent": "Componente",
+   "options.styleForm": "Formulario (+ para espacios)",
+   "options.styleWhole": "URL completa",
+   "options.plusAsSpace": "Decodificar + como espacio",
+   "options.swap": "Intercambiar",
+   "panes.input": "Entrada",
+   "panes.result": "Resultado",
+   "panes.url": "URL",
+   "placeholders.encode": "Texto para codificar",
+   "placeholders.decode": "Texto con %XX para decodificar",
+   "placeholders.parse": "https://example.com/path?query=value#fragment",
+   "messages.tooLarge": "La entrada supera los 5 MB. Esta herramienta admite hasta 5 MB.",
+   "messages.tooLong": "La URL supera 1 MB. Analizar admite hasta 1 MB.",
+   "messages.malformed": {
+    "one": "{count} secuencia % mal formada se dejó tal cual.",
+    "many": "{count} secuencias % mal formadas se dejaron tal cual.",
+    "other": "{count} secuencias % mal formadas se dejaron tal cual."
+   },
+   "messages.invalidUtf8": "UTF-8 no válido sustituido por U+FFFD.",
+   "messages.removedWhitespace": "Se quitaron los tabuladores y saltos de línea dentro de la URL.",
+   "errors.notAbsolute": "No es una URL absoluta: añade un esquema como https://",
+   "errors.notValid": "No es una URL válida.",
+   "parse.normalized": "URL normalizada",
+   "parse.parts": "Partes",
+   "parse.partNames.protocol": "Esquema",
+   "parse.partNames.username": "Usuario",
+   "parse.partNames.password": "Contraseña",
+   "parse.partNames.hostname": "Host",
+   "parse.partNames.port": "Puerto",
+   "parse.partNames.origin": "Origen",
+   "parse.partNames.pathname": "Ruta",
+   "parse.partNames.search": "Consulta",
+   "parse.partNames.hash": "Fragmento",
+   "parse.empty": "vacío",
+   "parse.default": "predeterminado",
+   "parse.decoded": "Decodificado:",
+   "parse.queryParameters": "Parámetros de la consulta ({count})",
+   "parse.queryTable": "Parámetros de la consulta",
+   "parse.number": "N.º",
+   "parse.name": "Nombre",
+   "parse.value": "Valor",
+   "parse.copyValue": "Copiar valor de {name}",
+   "parse.copyJson": "Copiar JSON",
+   "parse.none": "No hay parámetros de consulta.",
+   "parse.showing": {
+    "one": "Se muestran los primeros {shown} de {count} parámetro. «Copiar JSON» los copia todos.",
+    "many": "Se muestran los primeros {shown} de {count} parámetros. «Copiar JSON» los copia todos.",
+    "other": "Se muestran los primeros {shown} de {count} parámetros. «Copiar JSON» los copia todos."
+   },
+   "restore.locked": "Esta entrada está cifrada: desbloquea el historial para abrirla.",
+   "restore.newerSchema": "Esta entrada la guardó una versión más reciente de la herramienta.",
+   "restore.failed": "No se pudo abrir esta entrada.",
+   "restore.opened": "Abierto desde el historial: {label}.",
+   "restore.anEntry": "una entrada",
+   "entry.styleComponent": "Componente",
+   "entry.styleForm": "Formulario",
+   "entry.styleWhole": "URL completa",
+   "entry.plusAsSpace": "+ como espacio",
+   "entry.characters": {
+    "one": "{count} carácter",
+    "many": "{count} caracteres",
+    "other": "{count} caracteres"
+   }
+  },
+  "fr": {
+   "definition.title": "URL",
+   "definition.summary": "Encode et décode du texte en pourcentage, découpe une URL en parties et liste sa requête.",
+   "history.kinds.encode": "Encodé",
+   "history.kinds.decode": "Décodé",
+   "history.kinds.parse": "Analysé",
+   "history.kinds.credentials": "Avec identifiants",
+   "history.records": "Le texte que vous avez encodé, décodé ou analysé, le mode avec son option et le résultat. Une URL contenant un nom d’utilisateur ou un mot de passe n’est conservée que chiffrée, avec un mot de passe principal.",
+   "history.never": "Une URL contenant un nom d’utilisateur ou un mot de passe lorsqu’aucun mot de passe principal n’est défini ou que l’historique est verrouillé. Les jetons d’une requête ne sont pas reconnus et sont conservés tels que saisis.",
+   "options.mode": "Mode",
+   "options.encode": "Encoder",
+   "options.decode": "Décoder",
+   "options.parse": "Analyser",
+   "options.encodeAs": "Encoder comme",
+   "options.styleComponent": "Composant",
+   "options.styleForm": "Formulaire (+ pour les espaces)",
+   "options.styleWhole": "URL entière",
+   "options.plusAsSpace": "Décoder + comme espace",
+   "options.swap": "Inverser",
+   "panes.input": "Entrée",
+   "panes.result": "Résultat",
+   "panes.url": "URL",
+   "placeholders.encode": "Texte à encoder",
+   "placeholders.decode": "Texte avec %XX à décoder",
+   "placeholders.parse": "https://example.com/path?query=value#fragment",
+   "messages.tooLarge": "L’entrée dépasse 5 Mo. Cet outil traite jusqu’à 5 Mo.",
+   "messages.tooLong": "L’URL dépasse 1 Mo. L’analyse accepte jusqu’à 1 Mo.",
+   "messages.malformed": {
+    "one": "{count} séquence % malformée laissée telle quelle.",
+    "many": "{count} séquences % malformées laissées telles quelles.",
+    "other": "{count} séquences % malformées laissées telles quelles."
+   },
+   "messages.invalidUtf8": "UTF-8 invalide remplacé par U+FFFD.",
+   "messages.removedWhitespace": "Les tabulations et les sauts de ligne à l’intérieur de l’URL ont été supprimés.",
+   "errors.notAbsolute": "Ce n’est pas une URL absolue : ajoutez un schéma tel que https://",
+   "errors.notValid": "Ce n’est pas une URL valide.",
+   "parse.normalized": "URL normalisée",
+   "parse.parts": "Parties",
+   "parse.partNames.protocol": "Schéma",
+   "parse.partNames.username": "Nom d’utilisateur",
+   "parse.partNames.password": "Mot de passe",
+   "parse.partNames.hostname": "Hôte",
+   "parse.partNames.port": "Port",
+   "parse.partNames.origin": "Origine",
+   "parse.partNames.pathname": "Chemin",
+   "parse.partNames.search": "Requête",
+   "parse.partNames.hash": "Fragment",
+   "parse.empty": "vide",
+   "parse.default": "par défaut",
+   "parse.decoded": "Décodé :",
+   "parse.queryParameters": "Paramètres de la requête ({count})",
+   "parse.queryTable": "Paramètres de la requête",
+   "parse.number": "N°",
+   "parse.name": "Nom",
+   "parse.value": "Valeur",
+   "parse.copyValue": "Copier la valeur de {name}",
+   "parse.copyJson": "Copier le JSON",
+   "parse.none": "Aucun paramètre de requête.",
+   "parse.showing": {
+    "one": "Affichage des {shown} premiers sur {count} paramètre. « Copier le JSON » les copie tous.",
+    "many": "Affichage des {shown} premiers sur {count} paramètres. « Copier le JSON » les copie tous.",
+    "other": "Affichage des {shown} premiers sur {count} paramètres. « Copier le JSON » les copie tous."
+   },
+   "restore.locked": "Cette entrée est chiffrée : déverrouillez l’historique pour l’ouvrir.",
+   "restore.newerSchema": "Cette entrée a été enregistrée par une version plus récente de l’outil.",
+   "restore.failed": "Impossible d’ouvrir cette entrée.",
+   "restore.opened": "Ouvert depuis l’historique : {label}.",
+   "restore.anEntry": "une entrée",
+   "entry.styleComponent": "Composant",
+   "entry.styleForm": "Formulaire",
+   "entry.styleWhole": "URL entière",
+   "entry.plusAsSpace": "+ comme espace",
+   "entry.characters": {
+    "one": "{count} caractère",
+    "many": "{count} caractères",
+    "other": "{count} caractères"
+   }
+  },
+  "pt_BR": {
+   "definition.title": "URL",
+   "definition.summary": "Codifica e decodifica texto com porcentagem, divide uma URL em partes e lista sua consulta.",
+   "history.kinds.encode": "Codificado",
+   "history.kinds.decode": "Decodificado",
+   "history.kinds.parse": "Analisado",
+   "history.kinds.credentials": "Com credenciais",
+   "history.records": "O texto que você codificou, decodificou ou analisou, o modo com sua opção e o resultado. Uma URL com nome de usuário ou senha é guardada somente criptografada, com uma senha mestra.",
+   "history.never": "Uma URL com nome de usuário ou senha quando não há senha mestra ou o histórico está bloqueado. Os tokens de uma consulta não são reconhecidos e são guardados como foram digitados.",
+   "options.mode": "Modo",
+   "options.encode": "Codificar",
+   "options.decode": "Decodificar",
+   "options.parse": "Analisar",
+   "options.encodeAs": "Codificar como",
+   "options.styleComponent": "Componente",
+   "options.styleForm": "Formulário (+ para espaços)",
+   "options.styleWhole": "URL inteira",
+   "options.plusAsSpace": "Decodificar + como espaço",
+   "options.swap": "Trocar",
+   "panes.input": "Entrada",
+   "panes.result": "Resultado",
+   "panes.url": "URL",
+   "placeholders.encode": "Texto para codificar",
+   "placeholders.decode": "Texto com %XX para decodificar",
+   "placeholders.parse": "https://example.com/path?query=value#fragment",
+   "messages.tooLarge": "A entrada tem mais de 5 MB. Esta ferramenta aceita até 5 MB.",
+   "messages.tooLong": "A URL tem mais de 1 MB. A análise aceita até 1 MB.",
+   "messages.malformed": {
+    "one": "{count} sequência % malformada foi deixada como está.",
+    "many": "{count} sequências % malformadas foram deixadas como estão.",
+    "other": "{count} sequências % malformadas foram deixadas como estão."
+   },
+   "messages.invalidUtf8": "UTF-8 inválido substituído por U+FFFD.",
+   "messages.removedWhitespace": "Tabulações e quebras de linha dentro da URL foram removidas.",
+   "errors.notAbsolute": "Não é uma URL absoluta: adicione um esquema como https://",
+   "errors.notValid": "Não é uma URL válida.",
+   "parse.normalized": "URL normalizada",
+   "parse.parts": "Partes",
+   "parse.partNames.protocol": "Esquema",
+   "parse.partNames.username": "Nome de usuário",
+   "parse.partNames.password": "Senha",
+   "parse.partNames.hostname": "Host",
+   "parse.partNames.port": "Porta",
+   "parse.partNames.origin": "Origem",
+   "parse.partNames.pathname": "Caminho",
+   "parse.partNames.search": "Consulta",
+   "parse.partNames.hash": "Fragmento",
+   "parse.empty": "vazio",
+   "parse.default": "padrão",
+   "parse.decoded": "Decodificado:",
+   "parse.queryParameters": "Parâmetros da consulta ({count})",
+   "parse.queryTable": "Parâmetros da consulta",
+   "parse.number": "N.º",
+   "parse.name": "Nome",
+   "parse.value": "Valor",
+   "parse.copyValue": "Copiar valor de {name}",
+   "parse.copyJson": "Copiar JSON",
+   "parse.none": "Nenhum parâmetro de consulta.",
+   "parse.showing": {
+    "one": "Mostrando os primeiros {shown} de {count} parâmetro. “Copiar JSON” copia todos.",
+    "many": "Mostrando os primeiros {shown} de {count} parâmetros. “Copiar JSON” copia todos.",
+    "other": "Mostrando os primeiros {shown} de {count} parâmetros. “Copiar JSON” copia todos."
+   },
+   "restore.locked": "Esta entrada está criptografada: desbloqueie o histórico para abri-la.",
+   "restore.newerSchema": "Esta entrada foi guardada por uma versão mais recente da ferramenta.",
+   "restore.failed": "Não foi possível abrir esta entrada.",
+   "restore.opened": "Aberto do histórico: {label}.",
+   "restore.anEntry": "uma entrada",
+   "entry.styleComponent": "Componente",
+   "entry.styleForm": "Formulário",
+   "entry.styleWhole": "URL inteira",
+   "entry.plusAsSpace": "+ como espaço",
+   "entry.characters": {
+    "one": "{count} caractere",
+    "many": "{count} caracteres",
+    "other": "{count} caracteres"
+   }
+  },
+  "ru": {
+   "definition.title": "URL",
+   "definition.summary": "Кодирует и декодирует текст в процентной записи, разбирает URL на части и показывает его запрос.",
+   "history.kinds.encode": "Закодировано",
+   "history.kinds.decode": "Декодировано",
+   "history.kinds.parse": "Разобрано",
+   "history.kinds.credentials": "С учётными данными",
+   "history.records": "Текст, который вы кодировали, декодировали или разбирали, режим с его параметром и результат. URL с именем пользователя или паролем хранится только в зашифрованном виде, с мастер-паролем.",
+   "history.never": "URL с именем пользователя или паролем, если мастер-пароль не задан или история заблокирована. Токены в запросе не распознаются и хранятся как введены.",
+   "options.mode": "Режим",
+   "options.encode": "Закодировать",
+   "options.decode": "Декодировать",
+   "options.parse": "Разобрать",
+   "options.encodeAs": "Кодировать как",
+   "options.styleComponent": "Компонент",
+   "options.styleForm": "Форма (+ вместо пробелов)",
+   "options.styleWhole": "Весь URL",
+   "options.plusAsSpace": "Декодировать + как пробел",
+   "options.swap": "Поменять",
+   "panes.input": "Ввод",
+   "panes.result": "Результат",
+   "panes.url": "URL",
+   "placeholders.encode": "Текст для кодирования",
+   "placeholders.decode": "Текст с %XX для декодирования",
+   "placeholders.parse": "https://example.com/path?query=value#fragment",
+   "messages.tooLarge": "Ввод больше 5 МБ. Этот инструмент работает с вводом до 5 МБ.",
+   "messages.tooLong": "URL длиннее 1 МБ. Разбор работает с URL до 1 МБ.",
+   "messages.malformed": {
+    "one": "{count} неверная последовательность % оставлена как есть.",
+    "few": "{count} неверные последовательности % оставлены как есть.",
+    "many": "{count} неверных последовательностей % оставлено как есть.",
+    "other": "{count} неверной последовательности % оставлено как есть."
+   },
+   "messages.invalidUtf8": "Недопустимый UTF-8 заменён на U+FFFD.",
+   "messages.removedWhitespace": "Табуляции и переводы строк внутри URL удалены.",
+   "errors.notAbsolute": "Это не абсолютный URL: добавьте схему, например https://",
+   "errors.notValid": "Это не допустимый URL.",
+   "parse.normalized": "Нормализованный URL",
+   "parse.parts": "Части",
+   "parse.partNames.protocol": "Схема",
+   "parse.partNames.username": "Имя пользователя",
+   "parse.partNames.password": "Пароль",
+   "parse.partNames.hostname": "Хост",
+   "parse.partNames.port": "Порт",
+   "parse.partNames.origin": "Источник (origin)",
+   "parse.partNames.pathname": "Путь",
+   "parse.partNames.search": "Запрос",
+   "parse.partNames.hash": "Фрагмент",
+   "parse.empty": "пусто",
+   "parse.default": "по умолчанию",
+   "parse.decoded": "Декодировано:",
+   "parse.queryParameters": "Параметры запроса ({count})",
+   "parse.queryTable": "Параметры запроса",
+   "parse.number": "№",
+   "parse.name": "Имя",
+   "parse.value": "Значение",
+   "parse.copyValue": "Копировать значение: {name}",
+   "parse.copyJson": "Копировать JSON",
+   "parse.none": "Параметров запроса нет.",
+   "parse.showing": {
+    "one": "Показаны первые {shown} из {count} параметра. «Копировать JSON» копирует все.",
+    "few": "Показаны первые {shown} из {count} параметров. «Копировать JSON» копирует все.",
+    "many": "Показаны первые {shown} из {count} параметров. «Копировать JSON» копирует все.",
+    "other": "Показаны первые {shown} из {count} параметров. «Копировать JSON» копирует все."
+   },
+   "restore.locked": "Эта запись зашифрована: разблокируйте историю, чтобы её открыть.",
+   "restore.newerSchema": "Эту запись сохранила более новая версия инструмента.",
+   "restore.failed": "Эту запись не удалось открыть.",
+   "restore.opened": "Открыто из истории: {label}.",
+   "restore.anEntry": "запись",
+   "entry.styleComponent": "Компонент",
+   "entry.styleForm": "Форма",
+   "entry.styleWhole": "Весь URL",
+   "entry.plusAsSpace": "+ как пробел",
+   "entry.characters": {
+    "one": "{count} символ",
+    "few": "{count} символа",
+    "many": "{count} символов",
+    "other": "{count} символа"
+   }
+  }
+ },
+ "kit": {
+  "de": {
+   "copy.copy": "Kopieren",
+   "copy.copied": "Kopiert",
+   "copy.notCopied": "Nicht kopiert",
+   "copy.copyName": "{name} kopieren",
+   "toolPage.resetSettings": "Einstellungen zurücksetzen",
+   "toolPage.settingsReset": "Einstellungen auf die Standardwerte zurückgesetzt.",
+   "shown.characters": {
+    "one": "Angezeigt werden die ersten {shown} von {count} Zeichen.",
+    "other": "Angezeigt werden die ersten {shown} von {count} Zeichen."
+   },
+   "shown.lines": {
+    "one": "Angezeigt werden die ersten {shown} von {count} Zeile.",
+    "other": "Angezeigt werden die ersten {shown} von {count} Zeilen."
+   },
+   "shown.copyTakesAll": "„Kopieren“ kopiert alles.",
+   "shown.copyAndSaveTakeAll": "„Kopieren“ und „Speichern“ nehmen alles."
+  },
+  "en": {
+   "copy.copy": "Copy",
+   "copy.copied": "Copied",
+   "copy.notCopied": "Not copied",
+   "copy.copyName": "Copy {name}",
+   "toolPage.resetSettings": "Reset settings",
+   "toolPage.settingsReset": "Settings reset to defaults.",
+   "shown.characters": {
+    "one": "Showing the first {shown} of {count} character.",
+    "other": "Showing the first {shown} of {count} characters."
+   },
+   "shown.lines": {
+    "one": "Showing the first {shown} of {count} line.",
+    "other": "Showing the first {shown} of {count} lines."
+   },
+   "shown.copyTakesAll": "Copy copies all.",
+   "shown.copyAndSaveTakeAll": "Copy and Save take all."
+  },
+  "es": {
+   "copy.copy": "Copiar",
+   "copy.copied": "Copiado",
+   "copy.notCopied": "No copiado",
+   "copy.copyName": "Copiar {name}",
+   "toolPage.resetSettings": "Restablecer la configuración",
+   "toolPage.settingsReset": "Configuración restablecida a los valores predeterminados.",
+   "shown.characters": {
+    "one": "Se muestran los primeros {shown} de {count} carácter.",
+    "many": "Se muestran los primeros {shown} de {count} de caracteres.",
+    "other": "Se muestran los primeros {shown} de {count} caracteres."
+   },
+   "shown.lines": {
+    "one": "Se muestran las primeras {shown} de {count} línea.",
+    "many": "Se muestran las primeras {shown} de {count} de líneas.",
+    "other": "Se muestran las primeras {shown} de {count} líneas."
+   },
+   "shown.copyTakesAll": "Copiar copia todo.",
+   "shown.copyAndSaveTakeAll": "Copiar y Guardar toman todo."
+  },
+  "fr": {
+   "copy.copy": "Copier",
+   "copy.copied": "Copié",
+   "copy.notCopied": "Non copié",
+   "copy.copyName": "Copier {name}",
+   "toolPage.resetSettings": "Réinitialiser les paramètres",
+   "toolPage.settingsReset": "Paramètres réinitialisés aux valeurs par défaut.",
+   "shown.characters": {
+    "one": "Affichage des {shown} premiers sur {count} caractère.",
+    "many": "Affichage des {shown} premiers sur {count} de caractères.",
+    "other": "Affichage des {shown} premiers sur {count} caractères."
+   },
+   "shown.lines": {
+    "one": "Affichage des {shown} premières sur {count} ligne.",
+    "many": "Affichage des {shown} premières sur {count} de lignes.",
+    "other": "Affichage des {shown} premières sur {count} lignes."
+   },
+   "shown.copyTakesAll": "Copier copie tout.",
+   "shown.copyAndSaveTakeAll": "Copier et Enregistrer prennent tout."
+  },
+  "pt_BR": {
+   "copy.copy": "Copiar",
+   "copy.copied": "Copiado",
+   "copy.notCopied": "Não copiado",
+   "copy.copyName": "Copiar {name}",
+   "toolPage.resetSettings": "Redefinir configurações",
+   "toolPage.settingsReset": "Configurações redefinidas para o padrão.",
+   "shown.characters": {
+    "one": "Mostrando os primeiros {shown} de {count} caractere.",
+    "many": "Mostrando os primeiros {shown} de {count} de caracteres.",
+    "other": "Mostrando os primeiros {shown} de {count} caracteres."
+   },
+   "shown.lines": {
+    "one": "Mostrando as primeiras {shown} de {count} linha.",
+    "many": "Mostrando as primeiras {shown} de {count} de linhas.",
+    "other": "Mostrando as primeiras {shown} de {count} linhas."
+   },
+   "shown.copyTakesAll": "Copiar copia tudo.",
+   "shown.copyAndSaveTakeAll": "Copiar e Salvar levam tudo."
+  },
+  "ru": {
+   "copy.copy": "Копировать",
+   "copy.copied": "Скопировано",
+   "copy.notCopied": "Не скопировано",
+   "copy.copyName": "Копировать: {name}",
+   "toolPage.resetSettings": "Сбросить настройки",
+   "toolPage.settingsReset": "Настройки сброшены к значениям по умолчанию.",
+   "shown.characters": {
+    "one": "Показаны первые {shown} из {count} символа.",
+    "few": "Показаны первые {shown} из {count} символов.",
+    "many": "Показаны первые {shown} из {count} символов.",
+    "other": "Показаны первые {shown} из {count} символа."
+   },
+   "shown.lines": {
+    "one": "Показаны первые {shown} из {count} строки.",
+    "few": "Показаны первые {shown} из {count} строк.",
+    "many": "Показаны первые {shown} из {count} строк.",
+    "other": "Показаны первые {shown} из {count} строки."
+   },
+   "shown.copyTakesAll": "«Копировать» копирует всё.",
+   "shown.copyAndSaveTakeAll": "«Копировать» и «Сохранить» берут всё."
+  }
+ },
+ "docs": {
+  "tour": {
+   "version": 1,
+   "tool": "url",
+   "env": {
+    "clock": "2026-01-15T10:00:00Z"
+   },
+   "tours": [
+    {
+     "id": "main",
+     "film": true,
+     "steps": [
+      {
+       "id": "open",
+       "do": "hold",
+       "silent": true,
+       "hold": 1000
+      },
+      {
+       "id": "parse",
+       "do": "click",
+       "at": "ui:options.parse",
+       "expect": [
+        {
+         "at": "ui:options.parse",
+         "state": "checked"
+        },
+        {
+         "at": {
+          "at": "ui:panes.url",
+          "role": "textbox"
+         },
+         "state": "visible"
+        }
+       ],
+       "hold": 2000
+      },
+      {
+       "id": "paste",
+       "do": "paste",
+       "at": {
+        "at": "ui:panes.url",
+        "role": "textbox"
+       },
+       "text": "https://api.example.com/search?q=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82&page=2&tag=a&tag=b",
+       "expect": [
+        {
+         "at": "ui:parse.partNames.hostname",
+         "says": "api.example.com"
+        },
+        {
+         "at": "ui:parse.partNames.pathname",
+         "says": "/search"
+        }
+       ],
+       "shot": "parsed",
+       "hold": 4900
+      },
+      {
+       "id": "query",
+       "do": "show",
+       "at": "ui:parse.queryTable",
+       "expect": [
+        {
+         "at": "ui:parse.queryTable",
+         "says": "Привет"
+        }
+       ],
+       "zoom": 1.3,
+       "shot": "query",
+       "hold": 4800
+      },
+      {
+       "id": "json",
+       "do": "click",
+       "at": "ui:parse.copyJson",
+       "expect": [
+        {
+         "copied": "{\n  \"q\": \"Привет\",\n  \"page\": \"2\",\n  \"tag\": [\n    \"a\",\n    \"b\"\n  ]\n}"
+        }
+       ],
+       "hold": 4600
+      }
+     ]
+    },
+    {
+     "id": "encode",
+     "steps": [
+      {
+       "id": "component",
+       "do": "paste",
+       "at": "ui:panes.input",
+       "text": "https://example.com/мой файл.pdf",
+       "expect": [
+        {
+         "at": "ui:panes.result",
+         "value": "https%3A%2F%2Fexample.com%2F%D0%BC%D0%BE%D0%B9%20%D1%84%D0%B0%D0%B9%D0%BB.pdf"
+        }
+       ],
+       "shot": "encoded",
+       "hold": 8800
+      },
+      {
+       "id": "whole",
+       "do": "choose",
+       "at": "ui:options.encodeAs",
+       "option": "ui:options.styleWhole",
+       "expect": [
+        {
+         "at": "ui:panes.result",
+         "value": "https://example.com/%D0%BC%D0%BE%D0%B9%20%D1%84%D0%B0%D0%B9%D0%BB.pdf"
+        }
+       ],
+       "shot": "whole-url",
+       "hold": 4600
+      }
+     ]
+    },
+    {
+     "id": "decode",
+     "steps": [
+      {
+       "id": "mode",
+       "do": "click",
+       "at": "ui:options.decode",
+       "expect": [
+        {
+         "at": "ui:options.decode",
+         "state": "checked"
+        },
+        {
+         "at": "ui:options.plusAsSpace",
+         "state": "unchecked"
+        }
+       ],
+       "hold": 4500
+      },
+      {
+       "id": "text",
+       "do": "paste",
+       "at": "ui:panes.input",
+       "text": "name=John+Smith%21",
+       "expect": [
+        {
+         "at": "ui:panes.result",
+         "value": "name=John+Smith!"
+        }
+       ],
+       "hold": 3600
+      },
+      {
+       "id": "plus",
+       "do": "click",
+       "at": "ui:options.plusAsSpace",
+       "expect": [
+        {
+         "at": "ui:options.plusAsSpace",
+         "state": "checked"
+        },
+        {
+         "at": "ui:panes.result",
+         "value": "name=John Smith!"
+        }
+       ],
+       "shot": "plus-as-space",
+       "hold": 6800
+      }
+     ]
+    }
+   ]
+  },
+  "pages": {
+   "en": {
+    "front": {
+     "slug": "url",
+     "params": {
+      "demo": {
+       "tour": "main",
+       "poster": "parsed"
+      },
+      "settings": {
+       "mode": {
+        "label": "ui:options.mode",
+        "values": {
+         "encode": "ui:options.encode",
+         "decode": "ui:options.decode",
+         "parse": "ui:options.parse"
+        }
+       },
+       "style": {
+        "label": "ui:options.encodeAs",
+        "values": {
+         "component": "ui:options.styleComponent",
+         "form": "ui:options.styleForm",
+         "whole": "ui:options.styleWhole"
+        },
+        "shot": "whole-url"
+       },
+       "plusAsSpace": {
+        "label": "ui:options.plusAsSpace",
+        "shot": "plus-as-space"
+       }
+      },
+      "limits": [
+       "MAX_INPUT",
+       "LIVE_INPUT",
+       "MAX_PARSE_INPUT",
+       "MAX_PARAM_ROWS"
+      ],
+      "related": [
+       "base64",
+       "html-entities",
+       "backslash-escape",
+       "curl-to-code",
+       "json"
+      ],
+      "keyphrases": [
+       "url encoder",
+       "url decoder",
+       "url parser"
+      ]
+     },
+     "title": "URL encoder, decoder and parser",
+     "description": "Percent-encode and decode text, split a URL into its parts and read its query parameters as a table or JSON. Runs in the tab: nothing is sent.",
+     "draft": true,
+     "keywords": [
+      "url encoder",
+      "url decoder",
+      "percent encoding",
+      "urlencode",
+      "url parser",
+      "query string parser"
+     ]
+    },
+    "body": "\n# URL encoder, decoder and parser\n\n{{facts.summary}}\n\n{{media.demo}}\n\nThe URL tool has three modes. {{ui:options.encode}} percent-encodes text as UTF-8, {{ui:options.decode}} turns `%XX`\nback into characters, and {{ui:options.parse}} splits a URL into its parts and lists the parameters of its query.\n\nIt works in the browser tab, offline. Nothing you type becomes a link, and no address is opened or fetched.\n\n## How it works {#how}\n\nIn {{ui:options.encode}} and {{ui:options.decode}}, type or paste into {{ui:panes.input}}; {{ui:panes.result}} changes as\nyou type. {{ui:options.swap}} moves the result into the input and switches between the two modes. When decoding, a `%`\nwithout two hex digits after it is left as it is, and bytes that are not UTF-8 become U+FFFD; a line under the result\nsays so.\n\nIn {{ui:options.parse}}, paste a URL into {{ui:panes.url}}. The tool reads it as the browser does and shows\n{{ui:parse.normalized}}, then each part with its own copy button: a default port is marked, an encoded path is also shown\ndecoded. The query is decoded into a table of names and values, in their order; a name that repeats keeps every value.\n{{ui:parse.copyJson}} copies the parameters as JSON, with the values of a repeated name in a list. A text that is not an\nabsolute URL is refused with the reason.\n\n## Step by step {#steps}\n\n### Parse a URL {#tour.main}\n\n1. Choose {{ui:options.parse}}. {#step.main.parse}\n2. Paste a URL: each part gets a row of its own. {#step.main.paste}\n3. The query is decoded: one row per parameter. {#step.main.query}\n4. {{ui:parse.copyJson}}: a repeated name becomes a list. {#step.main.json}\n\n### Encode a URL {#tour.encode}\n\n1. {{ui:options.styleComponent}} encodes the slashes and the colon too: the result fits into a query parameter.\n   {#step.encode.component}\n2. {{ui:options.styleWhole}} keeps them and encodes the rest. {#step.encode.whole}\n\n### Decode a form value {#tour.decode}\n\n{{media.shot.plus-as-space}}\n\n1. {{ui:options.decode}} turns `%XX` back into characters. {#step.decode.mode}\n2. A plus sign stays a plus sign. {#step.decode.text}\n3. With {{ui:options.plusAsSpace}} on, plus signs become spaces, as in a form. {#step.decode.plus}\n\n## Settings {#settings}\n\n{{facts.settings}}\n\n- {{ui:options.encode}}, {{ui:options.decode}} or {{ui:options.parse}}. {#setting.mode}\n- What {{ui:options.encode}} leaves as it is. {{ui:options.styleComponent}} keeps only letters, digits and `-._~`, for a\n  value inside a URL. {{ui:options.styleForm}} writes a space as `+`, as a form does. {{ui:options.styleWhole}} also\n  keeps the characters that build a URL, such as `:/?&=#`, and the `%XX` already there. {#setting.style}\n- In {{ui:options.decode}} mode, reads `+` as a space, as in a form's data. {#setting.plusAsSpace}\n\n## Limits {#limits}\n\n{{facts.limits}}\n\n## What stays on your computer {#privacy}\n\n{{facts.history}}\n\n## From the new tab {#new-tab}\n\n{{facts.newTab}}\n\n## Related tools {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   }
+  },
+  "lock": {
+   "version": 1,
+   "tool": "url",
+   "facts": "161da66e516373ae",
+   "tours": {
+    "main": {
+     "source": "b87feff1f40b282f",
+     "checkpoints": {
+      "parsed": "62c2689359ab6c4b",
+      "query": "62c2689359ab6c4b"
+     }
+    },
+    "encode": {
+     "source": "4471dc7bf75dd924",
+     "checkpoints": {
+      "encoded": "5cda8ff526820696",
+      "whole-url": "42cae101f47142d7"
+     }
+    },
+    "decode": {
+     "source": "ab478e578c76c76d",
+     "checkpoints": {
+      "plus-as-space": "5dd21646d4663267"
+     }
+    }
+   },
+   "pages": {
+    "en": {
+     "front": "c9b7a32872e60bb5",
+     "sections": {
+      "_top": {
+       "text": "06c383c1eea86624",
+       "refs": "e14f0a5794d92543"
+      },
+      "how": {
+       "text": "57bd7fbd14065d53",
+       "refs": "7dfa4df2a0df0e00"
+      },
+      "steps": {
+       "text": "d42ff2487ab824a4",
+       "refs": "14e157852eafc926"
+      },
+      "settings": {
+       "text": "e26ae97189588413",
+       "refs": "57695983f1e1f966"
+      },
+      "limits": {
+       "text": "2378afb4fd3d0607",
+       "refs": "93b6571506e69d04"
+      },
+      "privacy": {
+       "text": "30f2b5a4b1ffe292",
+       "refs": "4650a78357f15afb"
+      },
+      "new-tab": {
+       "text": "0ec3284bedd6dc44",
+       "refs": "241a95032ba48577"
+      },
+      "related": {
+       "text": "a80875a5ef6ed01d",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    }
+   }
+  }
+ }
+}

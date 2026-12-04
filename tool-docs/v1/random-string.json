@@ -1,0 +1,1217 @@
+{
+ "generator": "devtab tool-docs v1 (scripts/tool-docs.mjs)",
+ "version": 1,
+ "from": {
+  "version": "0.0.1",
+  "commit": "dbd3d6d",
+  "dirty": false
+ },
+ "tool": "random-string",
+ "order": 29,
+ "output": {
+  "origin": "generated",
+  "copies": "lines"
+ },
+ "detect": false,
+ "shortcut": null,
+ "keywords": [
+  "random",
+  "string",
+  "token",
+  "secret",
+  "key",
+  "hex",
+  "bytes",
+  "nonce",
+  "salt",
+  "alphanumeric"
+ ],
+ "title": {
+  "de": "Zufalls-String",
+  "en": "Random String",
+  "es": "Cadena aleatoria",
+  "fr": "Chaîne aléatoire",
+  "pt_BR": "String aleatória",
+  "ru": "Случайная строка"
+ },
+ "summary": {
+  "de": "Zufällige Strings und Bytes für Tokens, Schlüssel und Testdaten.",
+  "en": "Random strings and bytes for tokens, keys and test data.",
+  "es": "Cadenas y bytes aleatorios para tokens, claves y datos de prueba.",
+  "fr": "Chaînes et octets aléatoires pour jetons, clés et données de test.",
+  "pt_BR": "Strings e bytes aleatórios para tokens, chaves e dados de teste.",
+  "ru": "Случайные строки и байты для токенов, ключей и тестовых данных."
+ },
+ "settings": [
+  {
+   "default": "chars",
+   "field": "mode",
+   "kind": "oneOf",
+   "values": [
+    "chars",
+    "bytes"
+   ]
+  },
+  {
+   "default": "alnum",
+   "field": "preset",
+   "kind": "oneOf",
+   "values": [
+    "alnum",
+    "lower-digits",
+    "letters",
+    "digits",
+    "hex",
+    "HEX",
+    "base64url",
+    "crockford",
+    "custom"
+   ]
+  },
+  {
+   "default": "",
+   "field": "custom",
+   "kind": "text",
+   "max": 2050
+  },
+  {
+   "default": 32,
+   "field": "length",
+   "kind": "integer",
+   "range": {
+    "max": 1024,
+    "min": 1
+   }
+  },
+  {
+   "default": 32,
+   "field": "bytes",
+   "kind": "integer",
+   "range": {
+    "max": 1024,
+    "min": 1
+   }
+  },
+  {
+   "default": "hex",
+   "field": "encoding",
+   "kind": "oneOf",
+   "values": [
+    "hex",
+    "HEX",
+    "base64",
+    "base64url"
+   ]
+  },
+  {
+   "default": 10,
+   "field": "count",
+   "kind": "integer",
+   "range": {
+    "max": 10000,
+    "min": 1
+   }
+  }
+ ],
+ "limits": {
+  "LIMITS.length": 1024,
+  "LIMITS.bytes": 1024,
+  "LIMITS.count": 10000,
+  "LIMITS.total": 1000000,
+  "LIMITS.alphabet": 1024,
+  "LIVE_TOTAL": 100000,
+  "SETTLE_MS": 300
+ },
+ "history": {
+  "kinds": [
+   "generated"
+  ],
+  "secretKinds": [
+   "generated"
+  ]
+ },
+ "ui": {
+  "de": {
+   "definition.title": "Zufalls-String",
+   "definition.summary": "Zufällige Strings und Bytes für Tokens, Schlüssel und Testdaten.",
+   "history.kinds.generated": "Erzeugt",
+   "history.records": "Die Strings und Bytes, die Sie erzeugt oder kopiert haben, mit ihren Einstellungen – nur verschlüsselt, wenn ein Master-Passwort festgelegt und der Verlauf entsperrt ist.",
+   "history.never": "Erzeugte Strings ohne Master-Passwort oder solange der Verlauf gesperrt ist, ein Stapel über 1 MiB und nie im Klartext.",
+   "mode.label": "Modus",
+   "mode.characters": "Zeichen",
+   "mode.bytes": "Bytes",
+   "options.alphabet": "Alphabet",
+   "options.customAlphabet": "Eigenes Alphabet",
+   "options.customPlaceholder": "z. B. ACGT",
+   "options.length": "Länge",
+   "options.bytes": "Bytes",
+   "options.encoding": "Kodierung",
+   "options.count": "Anzahl",
+   "presets.alnum": "Buchstaben und Ziffern",
+   "presets.lower-digits": "Kleinbuchstaben und Ziffern",
+   "presets.letters": "Buchstaben",
+   "presets.digits": "Ziffern",
+   "presets.hex": "Hex, klein",
+   "presets.HEX": "Hex, groß",
+   "presets.base64url": "Base64url-Alphabet",
+   "presets.crockford": "Crockford Base32",
+   "presets.custom": "Benutzerdefiniert",
+   "encodings.hex": "Hex (klein)",
+   "encodings.HEX": "Hex (groß)",
+   "result.generate": "Generieren",
+   "result.generating": "Wird generiert …",
+   "result.copy": "Kopieren",
+   "result.copyAll": "Alles kopieren",
+   "result.strings": "Erzeugte Strings",
+   "result.string": "Erzeugter String",
+   "result.stringN": "Erzeugter String {n}",
+   "result.copyN": "String {n} kopieren",
+   "entropy": {
+    "one": "{count} Bit Entropie pro String",
+    "other": "{count} Bit Entropie pro String"
+   },
+   "announce.generated": {
+    "one": "{count} String erzeugt",
+    "other": "{count} Strings erzeugt"
+   },
+   "announce.copied": {
+    "one": "{count} String erzeugt und kopiert",
+    "other": "{count} Strings erzeugt und kopiert"
+   },
+   "announce.notCopied": {
+    "one": "{count} String erzeugt, nicht automatisch kopiert",
+    "other": "{count} Strings erzeugt, nicht automatisch kopiert"
+   },
+   "errors.length": "Die Länge muss eine ganze Zahl von 1 bis {max} sein.",
+   "errors.bytes": "„Bytes“ muss eine ganze Zahl von 1 bis {max} sein.",
+   "errors.count": "„Anzahl“ muss eine ganze Zahl von 1 bis {max} sein.",
+   "errors.totalChars": "Zu viel auf einmal: Länge × Anzahl darf höchstens {max} betragen.",
+   "errors.totalBytes": "Zu viel auf einmal: Bytes × Anzahl darf höchstens {max} betragen.",
+   "errors.customEmpty": "Geben Sie die zu verwendenden Zeichen ein.",
+   "errors.customTwo": "Das Alphabet braucht mindestens 2 verschiedene Zeichen.",
+   "errors.customSpace": "Entfernen Sie Leerzeichen und Zeilenumbrüche aus dem Alphabet.",
+   "errors.customMany": "Das Alphabet darf höchstens {max} Zeichen enthalten.",
+   "errors.customHalf": "Entfernen Sie {symbol} aus dem Alphabet: Es ist kein ganzes Zeichen.",
+   "errors.customJoins": "Entfernen Sie {symbol} aus dem Alphabet: Es verbindet sich mit dem Nachbarzeichen.",
+   "errors.quoted": "„{text}“",
+   "errors.random": "Der Browser hat keine Zufallszahlen geliefert.",
+   "hint.made": "In diesem Tab mit dem kryptografischen Zufallsgenerator des Browsers erzeugt.",
+   "hint.keptOff": "Erzeugte Strings werden nicht gespeichert (der Verlauf ist aus).",
+   "hint.keptUnlocked": "Erzeugte Strings werden verschlüsselt in diesem Browser gespeichert.",
+   "hint.keptLocked": "Erzeugte Strings werden nicht gespeichert, solange der Verlauf gesperrt ist.",
+   "hint.keptNoPassword": "Erzeugte Strings werden nicht gespeichert (kein Master-Passwort).",
+   "restore.locked": "Dieser Eintrag ist verschlüsselt: Entsperren Sie den Verlauf, um ihn zu öffnen.",
+   "restore.newerSchema": "Dieser Eintrag stammt aus einer neueren Version des Tools.",
+   "restore.failed": "Dieser Eintrag konnte nicht geöffnet werden.",
+   "restore.opened": "Aus dem Verlauf geöffnet: {label}.",
+   "restore.anEntry": "ein Eintrag",
+   "entry.string": "String",
+   "entry.strings": {
+    "one": "{count} String",
+    "other": "{count} Strings"
+   },
+   "entry.characters": {
+    "one": "{count} Zeichen",
+    "other": "{count} Zeichen"
+   },
+   "entry.bytes": {
+    "one": "{count} Byte",
+    "other": "{count} Bytes"
+   },
+   "entry.customAlphabet": "Eigenes Alphabet",
+   "entry.bits": {
+    "one": "{count} Bit",
+    "other": "{count} Bit"
+   }
+  },
+  "en": {
+   "definition.title": "Random String",
+   "definition.summary": "Random strings and bytes for tokens, keys and test data.",
+   "history.kinds.generated": "Generated",
+   "history.records": "The strings and bytes you generated or copied, with their settings — only encrypted, with a master password set and the history unlocked.",
+   "history.never": "Generated strings without a master password or while the history is locked, a batch over 1 MiB, and nothing in clear.",
+   "mode.label": "Mode",
+   "mode.characters": "Characters",
+   "mode.bytes": "Bytes",
+   "options.alphabet": "Alphabet",
+   "options.customAlphabet": "Custom alphabet",
+   "options.customPlaceholder": "e.g. ACGT",
+   "options.length": "Length",
+   "options.bytes": "Bytes",
+   "options.encoding": "Encoding",
+   "options.count": "How many",
+   "presets.alnum": "Letters and digits",
+   "presets.lower-digits": "Lowercase letters and digits",
+   "presets.letters": "Letters",
+   "presets.digits": "Digits",
+   "presets.hex": "Hex, lowercase",
+   "presets.HEX": "Hex, uppercase",
+   "presets.base64url": "Base64url alphabet",
+   "presets.crockford": "Crockford Base32",
+   "presets.custom": "Custom",
+   "encodings.hex": "Hex (lowercase)",
+   "encodings.HEX": "Hex (uppercase)",
+   "result.generate": "Generate",
+   "result.generating": "Generating…",
+   "result.copy": "Copy",
+   "result.copyAll": "Copy all",
+   "result.strings": "Generated strings",
+   "result.string": "Generated string",
+   "result.stringN": "Generated string {n}",
+   "result.copyN": "Copy string {n}",
+   "entropy": {
+    "one": "{count} bit of entropy per string",
+    "other": "{count} bits of entropy per string"
+   },
+   "announce.generated": {
+    "one": "{count} string generated",
+    "other": "{count} strings generated"
+   },
+   "announce.copied": {
+    "one": "{count} string generated and copied",
+    "other": "{count} strings generated and copied"
+   },
+   "announce.notCopied": {
+    "one": "{count} string generated, not copied automatically",
+    "other": "{count} strings generated, not copied automatically"
+   },
+   "errors.length": "Length must be a whole number from 1 to {max}.",
+   "errors.bytes": "Bytes must be a whole number from 1 to {max}.",
+   "errors.count": "How many must be a whole number from 1 to {max}.",
+   "errors.totalChars": "Too much at once: length × how many must be at most {max}.",
+   "errors.totalBytes": "Too much at once: bytes × how many must be at most {max}.",
+   "errors.customEmpty": "Type the characters to use.",
+   "errors.customTwo": "The alphabet needs at least 2 different characters.",
+   "errors.customSpace": "Remove spaces and line breaks from the alphabet.",
+   "errors.customMany": "The alphabet can have at most {max} characters.",
+   "errors.customHalf": "Remove {symbol} from the alphabet: it is not a whole character.",
+   "errors.customJoins": "Remove {symbol} from the alphabet: it joins the character next to it.",
+   "errors.quoted": "\"{text}\"",
+   "errors.random": "Could not get random numbers from the browser.",
+   "hint.made": "Made in this tab with the browser's cryptographic random generator.",
+   "hint.keptOff": "Generated strings are not kept (history is off).",
+   "hint.keptUnlocked": "Generated strings are kept encrypted in this browser.",
+   "hint.keptLocked": "Generated strings are not kept while the history is locked.",
+   "hint.keptNoPassword": "Generated strings are not kept (no master password).",
+   "restore.locked": "This entry is encrypted: unlock the history to open it.",
+   "restore.newerSchema": "This entry was kept by a newer version of the tool.",
+   "restore.failed": "This entry could not be opened.",
+   "restore.opened": "Opened from History: {label}.",
+   "restore.anEntry": "an entry",
+   "entry.string": "String",
+   "entry.strings": {
+    "one": "{count} string",
+    "other": "{count} strings"
+   },
+   "entry.characters": {
+    "one": "{count} character",
+    "other": "{count} characters"
+   },
+   "entry.bytes": {
+    "one": "{count} byte",
+    "other": "{count} bytes"
+   },
+   "entry.customAlphabet": "Custom alphabet",
+   "entry.bits": {
+    "one": "{count} bit",
+    "other": "{count} bits"
+   }
+  },
+  "es": {
+   "definition.title": "Cadena aleatoria",
+   "definition.summary": "Cadenas y bytes aleatorios para tokens, claves y datos de prueba.",
+   "history.kinds.generated": "Generado",
+   "history.records": "Las cadenas y los bytes que generaste o copiaste, con su configuración, solo cifrados, con una contraseña maestra establecida y el historial desbloqueado.",
+   "history.never": "Las cadenas generadas sin contraseña maestra o mientras el historial está bloqueado, un lote de más de 1 MiB, y nunca sin cifrar.",
+   "mode.label": "Modo",
+   "mode.characters": "Caracteres",
+   "mode.bytes": "Bytes",
+   "options.alphabet": "Alfabeto",
+   "options.customAlphabet": "Alfabeto personalizado",
+   "options.customPlaceholder": "p. ej. ACGT",
+   "options.length": "Longitud",
+   "options.bytes": "Bytes",
+   "options.encoding": "Codificación",
+   "options.count": "Cuántas",
+   "presets.alnum": "Letras y dígitos",
+   "presets.lower-digits": "Letras minúsculas y dígitos",
+   "presets.letters": "Letras",
+   "presets.digits": "Dígitos",
+   "presets.hex": "Hex, minúsculas",
+   "presets.HEX": "Hex, mayúsculas",
+   "presets.base64url": "Alfabeto Base64url",
+   "presets.crockford": "Crockford Base32",
+   "presets.custom": "Personalizado",
+   "encodings.hex": "Hex (minúsculas)",
+   "encodings.HEX": "Hex (mayúsculas)",
+   "result.generate": "Generar",
+   "result.generating": "Generando…",
+   "result.copy": "Copiar",
+   "result.copyAll": "Copiar todo",
+   "result.strings": "Cadenas generadas",
+   "result.string": "Cadena generada",
+   "result.stringN": "Cadena generada {n}",
+   "result.copyN": "Copiar cadena {n}",
+   "entropy": {
+    "one": "{count} bit de entropía por cadena",
+    "many": "{count} de bits de entropía por cadena",
+    "other": "{count} bits de entropía por cadena"
+   },
+   "announce.generated": {
+    "one": "{count} cadena generada",
+    "many": "{count} de cadenas generadas",
+    "other": "{count} cadenas generadas"
+   },
+   "announce.copied": {
+    "one": "{count} cadena generada y copiada",
+    "many": "{count} de cadenas generadas y copiadas",
+    "other": "{count} cadenas generadas y copiadas"
+   },
+   "announce.notCopied": {
+    "one": "{count} cadena generada, no copiada automáticamente",
+    "many": "{count} de cadenas generadas, no copiadas automáticamente",
+    "other": "{count} cadenas generadas, no copiadas automáticamente"
+   },
+   "errors.length": "La longitud debe ser un número entero de 1 a {max}.",
+   "errors.bytes": "«Bytes» debe ser un número entero de 1 a {max}.",
+   "errors.count": "«Cuántas» debe ser un número entero de 1 a {max}.",
+   "errors.totalChars": "Demasiado a la vez: longitud × cuántas debe ser como máximo {max}.",
+   "errors.totalBytes": "Demasiado a la vez: bytes × cuántas debe ser como máximo {max}.",
+   "errors.customEmpty": "Escribe los caracteres que usar.",
+   "errors.customTwo": "El alfabeto necesita al menos 2 caracteres distintos.",
+   "errors.customSpace": "Quita los espacios y los saltos de línea del alfabeto.",
+   "errors.customMany": "El alfabeto puede tener como máximo {max} caracteres.",
+   "errors.customHalf": "Quita {symbol} del alfabeto: no es un carácter completo.",
+   "errors.customJoins": "Quita {symbol} del alfabeto: se une al carácter contiguo.",
+   "errors.quoted": "«{text}»",
+   "errors.random": "No se pudieron obtener números aleatorios del navegador.",
+   "hint.made": "Creadas en esta pestaña con el generador aleatorio criptográfico del navegador.",
+   "hint.keptOff": "Las cadenas generadas no se guardan (el historial está desactivado).",
+   "hint.keptUnlocked": "Las cadenas generadas se guardan cifradas en este navegador.",
+   "hint.keptLocked": "Las cadenas generadas no se guardan mientras el historial está bloqueado.",
+   "hint.keptNoPassword": "Las cadenas generadas no se guardan (no hay contraseña maestra).",
+   "restore.locked": "Esta entrada está cifrada: desbloquea el historial para abrirla.",
+   "restore.newerSchema": "Esta entrada la guardó una versión más reciente de la herramienta.",
+   "restore.failed": "No se pudo abrir esta entrada.",
+   "restore.opened": "Abierto desde el historial: {label}.",
+   "restore.anEntry": "una entrada",
+   "entry.string": "Cadena",
+   "entry.strings": {
+    "one": "{count} cadena",
+    "many": "{count} de cadenas",
+    "other": "{count} cadenas"
+   },
+   "entry.characters": {
+    "one": "{count} carácter",
+    "many": "{count} de caracteres",
+    "other": "{count} caracteres"
+   },
+   "entry.bytes": {
+    "one": "{count} byte",
+    "many": "{count} de bytes",
+    "other": "{count} bytes"
+   },
+   "entry.customAlphabet": "Alfabeto personalizado",
+   "entry.bits": {
+    "one": "{count} bit",
+    "many": "{count} de bits",
+    "other": "{count} bits"
+   }
+  },
+  "fr": {
+   "definition.title": "Chaîne aléatoire",
+   "definition.summary": "Chaînes et octets aléatoires pour jetons, clés et données de test.",
+   "history.kinds.generated": "Généré",
+   "history.records": "Les chaînes et les octets que vous avez générés ou copiés, avec leurs paramètres — uniquement chiffrés, avec un mot de passe principal défini et l’historique déverrouillé.",
+   "history.never": "Les chaînes générées sans mot de passe principal ou tant que l’historique est verrouillé, un lot de plus de 1 Mio, et jamais en clair.",
+   "mode.label": "Mode",
+   "mode.characters": "Caractères",
+   "mode.bytes": "Octets",
+   "options.alphabet": "Alphabet",
+   "options.customAlphabet": "Alphabet personnalisé",
+   "options.customPlaceholder": "p. ex. ACGT",
+   "options.length": "Longueur",
+   "options.bytes": "Octets",
+   "options.encoding": "Encodage",
+   "options.count": "Combien",
+   "presets.alnum": "Lettres et chiffres",
+   "presets.lower-digits": "Lettres minuscules et chiffres",
+   "presets.letters": "Lettres",
+   "presets.digits": "Chiffres",
+   "presets.hex": "Hex, minuscules",
+   "presets.HEX": "Hex, majuscules",
+   "presets.base64url": "Alphabet Base64url",
+   "presets.crockford": "Crockford Base32",
+   "presets.custom": "Personnalisé",
+   "encodings.hex": "Hex (minuscules)",
+   "encodings.HEX": "Hex (majuscules)",
+   "result.generate": "Générer",
+   "result.generating": "Génération…",
+   "result.copy": "Copier",
+   "result.copyAll": "Tout copier",
+   "result.strings": "Chaînes générées",
+   "result.string": "Chaîne générée",
+   "result.stringN": "Chaîne générée {n}",
+   "result.copyN": "Copier la chaîne {n}",
+   "entropy": {
+    "one": "{count} bit d’entropie par chaîne",
+    "many": "{count} de bits d’entropie par chaîne",
+    "other": "{count} bits d’entropie par chaîne"
+   },
+   "announce.generated": {
+    "one": "{count} chaîne générée",
+    "many": "{count} de chaînes générées",
+    "other": "{count} chaînes générées"
+   },
+   "announce.copied": {
+    "one": "{count} chaîne générée et copiée",
+    "many": "{count} de chaînes générées et copiées",
+    "other": "{count} chaînes générées et copiées"
+   },
+   "announce.notCopied": {
+    "one": "{count} chaîne générée, non copiée automatiquement",
+    "many": "{count} de chaînes générées, non copiées automatiquement",
+    "other": "{count} chaînes générées, non copiées automatiquement"
+   },
+   "errors.length": "La longueur doit être un nombre entier de 1 à {max}.",
+   "errors.bytes": "« Octets » doit être un nombre entier de 1 à {max}.",
+   "errors.count": "« Combien » doit être un nombre entier de 1 à {max}.",
+   "errors.totalChars": "Trop à la fois : longueur × combien doit être au plus {max}.",
+   "errors.totalBytes": "Trop à la fois : octets × combien doit être au plus {max}.",
+   "errors.customEmpty": "Saisissez les caractères à utiliser.",
+   "errors.customTwo": "L’alphabet doit contenir au moins 2 caractères différents.",
+   "errors.customSpace": "Retirez les espaces et les sauts de ligne de l’alphabet.",
+   "errors.customMany": "L’alphabet peut contenir au plus {max} caractères.",
+   "errors.customHalf": "Retirez {symbol} de l’alphabet : ce n’est pas un caractère entier.",
+   "errors.customJoins": "Retirez {symbol} de l’alphabet : il se joint au caractère voisin.",
+   "errors.quoted": "« {text} »",
+   "errors.random": "Impossible d’obtenir des nombres aléatoires du navigateur.",
+   "hint.made": "Créées dans cet onglet avec le générateur aléatoire cryptographique du navigateur.",
+   "hint.keptOff": "Les chaînes générées ne sont pas conservées (l’historique est désactivé).",
+   "hint.keptUnlocked": "Les chaînes générées sont conservées chiffrées dans ce navigateur.",
+   "hint.keptLocked": "Les chaînes générées ne sont pas conservées tant que l’historique est verrouillé.",
+   "hint.keptNoPassword": "Les chaînes générées ne sont pas conservées (pas de mot de passe principal).",
+   "restore.locked": "Cette entrée est chiffrée : déverrouillez l’historique pour l’ouvrir.",
+   "restore.newerSchema": "Cette entrée a été enregistrée par une version plus récente de l’outil.",
+   "restore.failed": "Impossible d’ouvrir cette entrée.",
+   "restore.opened": "Ouvert depuis l’historique : {label}.",
+   "restore.anEntry": "une entrée",
+   "entry.string": "Chaîne",
+   "entry.strings": {
+    "one": "{count} chaîne",
+    "many": "{count} de chaînes",
+    "other": "{count} chaînes"
+   },
+   "entry.characters": {
+    "one": "{count} caractère",
+    "many": "{count} de caractères",
+    "other": "{count} caractères"
+   },
+   "entry.bytes": {
+    "one": "{count} octet",
+    "many": "{count} d’octets",
+    "other": "{count} octets"
+   },
+   "entry.customAlphabet": "Alphabet personnalisé",
+   "entry.bits": {
+    "one": "{count} bit",
+    "many": "{count} de bits",
+    "other": "{count} bits"
+   }
+  },
+  "pt_BR": {
+   "definition.title": "String aleatória",
+   "definition.summary": "Strings e bytes aleatórios para tokens, chaves e dados de teste.",
+   "history.kinds.generated": "Gerado",
+   "history.records": "As strings e os bytes que você gerou ou copiou, com suas configurações — só criptografados, com uma senha mestra definida e o histórico desbloqueado.",
+   "history.never": "Strings geradas sem senha mestra ou enquanto o histórico está bloqueado, um lote acima de 1 MiB, e nunca sem criptografia.",
+   "mode.label": "Modo",
+   "mode.characters": "Caracteres",
+   "mode.bytes": "Bytes",
+   "options.alphabet": "Alfabeto",
+   "options.customAlphabet": "Alfabeto personalizado",
+   "options.customPlaceholder": "ex.: ACGT",
+   "options.length": "Comprimento",
+   "options.bytes": "Bytes",
+   "options.encoding": "Codificação",
+   "options.count": "Quantas",
+   "presets.alnum": "Letras e dígitos",
+   "presets.lower-digits": "Letras minúsculas e dígitos",
+   "presets.letters": "Letras",
+   "presets.digits": "Dígitos",
+   "presets.hex": "Hex, minúsculas",
+   "presets.HEX": "Hex, maiúsculas",
+   "presets.base64url": "Alfabeto Base64url",
+   "presets.crockford": "Crockford Base32",
+   "presets.custom": "Personalizado",
+   "encodings.hex": "Hex (minúsculas)",
+   "encodings.HEX": "Hex (maiúsculas)",
+   "result.generate": "Gerar",
+   "result.generating": "Gerando…",
+   "result.copy": "Copiar",
+   "result.copyAll": "Copiar tudo",
+   "result.strings": "Strings geradas",
+   "result.string": "String gerada",
+   "result.stringN": "String gerada {n}",
+   "result.copyN": "Copiar string {n}",
+   "entropy": {
+    "one": "{count} bit de entropia por string",
+    "many": "{count} de bits de entropia por string",
+    "other": "{count} bits de entropia por string"
+   },
+   "announce.generated": {
+    "one": "{count} string gerada",
+    "many": "{count} de strings geradas",
+    "other": "{count} strings geradas"
+   },
+   "announce.copied": {
+    "one": "{count} string gerada e copiada",
+    "many": "{count} de strings geradas e copiadas",
+    "other": "{count} strings geradas e copiadas"
+   },
+   "announce.notCopied": {
+    "one": "{count} string gerada, não copiada automaticamente",
+    "many": "{count} de strings geradas, não copiadas automaticamente",
+    "other": "{count} strings geradas, não copiadas automaticamente"
+   },
+   "errors.length": "O comprimento deve ser um número inteiro de 1 a {max}.",
+   "errors.bytes": "“Bytes” deve ser um número inteiro de 1 a {max}.",
+   "errors.count": "“Quantas” deve ser um número inteiro de 1 a {max}.",
+   "errors.totalChars": "Demais de uma vez: comprimento × quantas deve ser no máximo {max}.",
+   "errors.totalBytes": "Demais de uma vez: bytes × quantas deve ser no máximo {max}.",
+   "errors.customEmpty": "Digite os caracteres a usar.",
+   "errors.customTwo": "O alfabeto precisa de pelo menos 2 caracteres diferentes.",
+   "errors.customSpace": "Remova espaços e quebras de linha do alfabeto.",
+   "errors.customMany": "O alfabeto pode ter no máximo {max} caracteres.",
+   "errors.customHalf": "Remova {symbol} do alfabeto: não é um caractere inteiro.",
+   "errors.customJoins": "Remova {symbol} do alfabeto: ele se junta ao caractere vizinho.",
+   "errors.quoted": "“{text}”",
+   "errors.random": "Não foi possível obter números aleatórios do navegador.",
+   "hint.made": "Criadas nesta guia com o gerador aleatório criptográfico do navegador.",
+   "hint.keptOff": "As strings geradas não são guardadas (o histórico está desativado).",
+   "hint.keptUnlocked": "As strings geradas são guardadas criptografadas neste navegador.",
+   "hint.keptLocked": "As strings geradas não são guardadas enquanto o histórico está bloqueado.",
+   "hint.keptNoPassword": "As strings geradas não são guardadas (sem senha mestra).",
+   "restore.locked": "Esta entrada está criptografada: desbloqueie o histórico para abri-la.",
+   "restore.newerSchema": "Esta entrada foi salva por uma versão mais recente da ferramenta.",
+   "restore.failed": "Não foi possível abrir esta entrada.",
+   "restore.opened": "Aberto do histórico: {label}.",
+   "restore.anEntry": "uma entrada",
+   "entry.string": "String",
+   "entry.strings": {
+    "one": "{count} string",
+    "many": "{count} de strings",
+    "other": "{count} strings"
+   },
+   "entry.characters": {
+    "one": "{count} caractere",
+    "many": "{count} de caracteres",
+    "other": "{count} caracteres"
+   },
+   "entry.bytes": {
+    "one": "{count} byte",
+    "many": "{count} de bytes",
+    "other": "{count} bytes"
+   },
+   "entry.customAlphabet": "Alfabeto personalizado",
+   "entry.bits": {
+    "one": "{count} bit",
+    "many": "{count} de bits",
+    "other": "{count} bits"
+   }
+  },
+  "ru": {
+   "definition.title": "Случайная строка",
+   "definition.summary": "Случайные строки и байты для токенов, ключей и тестовых данных.",
+   "history.kinds.generated": "Сгенерировано",
+   "history.records": "Строки и байты, которые вы сгенерировали или скопировали, с их настройками — только в зашифрованном виде, когда задан мастер-пароль и история разблокирована.",
+   "history.never": "Сгенерированные строки без мастер-пароля или пока история заблокирована, набор больше 1 МиБ и ничего — в открытом виде.",
+   "mode.label": "Режим",
+   "mode.characters": "Символы",
+   "mode.bytes": "Байты",
+   "options.alphabet": "Алфавит",
+   "options.customAlphabet": "Свой алфавит",
+   "options.customPlaceholder": "напр. ACGT",
+   "options.length": "Длина",
+   "options.bytes": "Байты",
+   "options.encoding": "Кодирование",
+   "options.count": "Сколько",
+   "presets.alnum": "Буквы и цифры",
+   "presets.lower-digits": "Строчные буквы и цифры",
+   "presets.letters": "Буквы",
+   "presets.digits": "Цифры",
+   "presets.hex": "Hex, строчные",
+   "presets.HEX": "Hex, заглавные",
+   "presets.base64url": "Алфавит Base64url",
+   "presets.crockford": "Crockford Base32",
+   "presets.custom": "Свой",
+   "encodings.hex": "Hex (строчные)",
+   "encodings.HEX": "Hex (заглавные)",
+   "result.generate": "Сгенерировать",
+   "result.generating": "Генерация…",
+   "result.copy": "Копировать",
+   "result.copyAll": "Копировать всё",
+   "result.strings": "Сгенерированные строки",
+   "result.string": "Сгенерированная строка",
+   "result.stringN": "Сгенерированная строка {n}",
+   "result.copyN": "Копировать строку {n}",
+   "entropy": {
+    "one": "{count} бит энтропии на строку",
+    "few": "{count} бита энтропии на строку",
+    "many": "{count} бит энтропии на строку",
+    "other": "{count} бита энтропии на строку"
+   },
+   "announce.generated": {
+    "one": "Сгенерирована {count} строка",
+    "few": "Сгенерировано {count} строки",
+    "many": "Сгенерировано {count} строк",
+    "other": "Сгенерировано {count} строки"
+   },
+   "announce.copied": {
+    "one": "Сгенерирована и скопирована {count} строка",
+    "few": "Сгенерировано и скопировано {count} строки",
+    "many": "Сгенерировано и скопировано {count} строк",
+    "other": "Сгенерировано и скопировано {count} строки"
+   },
+   "announce.notCopied": {
+    "one": "Сгенерирована {count} строка, автоматически не скопирована",
+    "few": "Сгенерировано {count} строки, автоматически не скопированы",
+    "many": "Сгенерировано {count} строк, автоматически не скопированы",
+    "other": "Сгенерировано {count} строки, автоматически не скопированы"
+   },
+   "errors.length": "Длина — целое число от 1 до {max}.",
+   "errors.bytes": "«Байты» — целое число от 1 до {max}.",
+   "errors.count": "«Сколько» — целое число от 1 до {max}.",
+   "errors.totalChars": "Слишком много за раз: длина × «Сколько» должно быть не больше {max}.",
+   "errors.totalBytes": "Слишком много за раз: байты × «Сколько» должно быть не больше {max}.",
+   "errors.customEmpty": "Введите символы для использования.",
+   "errors.customTwo": "В алфавите нужно минимум 2 разных символа.",
+   "errors.customSpace": "Уберите из алфавита пробелы и переводы строк.",
+   "errors.customMany": "В алфавите может быть не больше {max} символов.",
+   "errors.customHalf": "Уберите {symbol} из алфавита: это не целый символ.",
+   "errors.customJoins": "Уберите {symbol} из алфавита: он сливается с соседним символом.",
+   "errors.quoted": "«{text}»",
+   "errors.random": "Не удалось получить случайные числа от браузера.",
+   "hint.made": "Создаются в этой вкладке криптографическим генератором случайных чисел браузера.",
+   "hint.keptOff": "Сгенерированные строки не сохраняются (история выключена).",
+   "hint.keptUnlocked": "Сгенерированные строки хранятся в этом браузере в зашифрованном виде.",
+   "hint.keptLocked": "Сгенерированные строки не сохраняются, пока история заблокирована.",
+   "hint.keptNoPassword": "Сгенерированные строки не сохраняются (нет мастер-пароля).",
+   "restore.locked": "Эта запись зашифрована: разблокируйте историю, чтобы её открыть.",
+   "restore.newerSchema": "Эту запись сохранила более новая версия инструмента.",
+   "restore.failed": "Эту запись не удалось открыть.",
+   "restore.opened": "Открыто из истории: {label}.",
+   "restore.anEntry": "запись",
+   "entry.string": "Строка",
+   "entry.strings": {
+    "one": "{count} строка",
+    "few": "{count} строки",
+    "many": "{count} строк",
+    "other": "{count} строки"
+   },
+   "entry.characters": {
+    "one": "{count} символ",
+    "few": "{count} символа",
+    "many": "{count} символов",
+    "other": "{count} символа"
+   },
+   "entry.bytes": {
+    "one": "{count} байт",
+    "few": "{count} байта",
+    "many": "{count} байт",
+    "other": "{count} байта"
+   },
+   "entry.customAlphabet": "Свой алфавит",
+   "entry.bits": {
+    "one": "{count} бит",
+    "few": "{count} бита",
+    "many": "{count} бит",
+    "other": "{count} бита"
+   }
+  }
+ },
+ "kit": {
+  "de": {
+   "copy.copy": "Kopieren",
+   "copy.copied": "Kopiert",
+   "copy.notCopied": "Nicht kopiert",
+   "copy.copyName": "{name} kopieren",
+   "toolPage.resetSettings": "Einstellungen zurücksetzen",
+   "toolPage.settingsReset": "Einstellungen auf die Standardwerte zurückgesetzt.",
+   "shown.characters": {
+    "one": "Angezeigt werden die ersten {shown} von {count} Zeichen.",
+    "other": "Angezeigt werden die ersten {shown} von {count} Zeichen."
+   },
+   "shown.lines": {
+    "one": "Angezeigt werden die ersten {shown} von {count} Zeile.",
+    "other": "Angezeigt werden die ersten {shown} von {count} Zeilen."
+   },
+   "shown.copyTakesAll": "„Kopieren“ kopiert alles.",
+   "shown.copyAndSaveTakeAll": "„Kopieren“ und „Speichern“ nehmen alles."
+  },
+  "en": {
+   "copy.copy": "Copy",
+   "copy.copied": "Copied",
+   "copy.notCopied": "Not copied",
+   "copy.copyName": "Copy {name}",
+   "toolPage.resetSettings": "Reset settings",
+   "toolPage.settingsReset": "Settings reset to defaults.",
+   "shown.characters": {
+    "one": "Showing the first {shown} of {count} character.",
+    "other": "Showing the first {shown} of {count} characters."
+   },
+   "shown.lines": {
+    "one": "Showing the first {shown} of {count} line.",
+    "other": "Showing the first {shown} of {count} lines."
+   },
+   "shown.copyTakesAll": "Copy copies all.",
+   "shown.copyAndSaveTakeAll": "Copy and Save take all."
+  },
+  "es": {
+   "copy.copy": "Copiar",
+   "copy.copied": "Copiado",
+   "copy.notCopied": "No copiado",
+   "copy.copyName": "Copiar {name}",
+   "toolPage.resetSettings": "Restablecer la configuración",
+   "toolPage.settingsReset": "Configuración restablecida a los valores predeterminados.",
+   "shown.characters": {
+    "one": "Se muestran los primeros {shown} de {count} carácter.",
+    "many": "Se muestran los primeros {shown} de {count} de caracteres.",
+    "other": "Se muestran los primeros {shown} de {count} caracteres."
+   },
+   "shown.lines": {
+    "one": "Se muestran las primeras {shown} de {count} línea.",
+    "many": "Se muestran las primeras {shown} de {count} de líneas.",
+    "other": "Se muestran las primeras {shown} de {count} líneas."
+   },
+   "shown.copyTakesAll": "Copiar copia todo.",
+   "shown.copyAndSaveTakeAll": "Copiar y Guardar toman todo."
+  },
+  "fr": {
+   "copy.copy": "Copier",
+   "copy.copied": "Copié",
+   "copy.notCopied": "Non copié",
+   "copy.copyName": "Copier {name}",
+   "toolPage.resetSettings": "Réinitialiser les paramètres",
+   "toolPage.settingsReset": "Paramètres réinitialisés aux valeurs par défaut.",
+   "shown.characters": {
+    "one": "Affichage des {shown} premiers sur {count} caractère.",
+    "many": "Affichage des {shown} premiers sur {count} de caractères.",
+    "other": "Affichage des {shown} premiers sur {count} caractères."
+   },
+   "shown.lines": {
+    "one": "Affichage des {shown} premières sur {count} ligne.",
+    "many": "Affichage des {shown} premières sur {count} de lignes.",
+    "other": "Affichage des {shown} premières sur {count} lignes."
+   },
+   "shown.copyTakesAll": "Copier copie tout.",
+   "shown.copyAndSaveTakeAll": "Copier et Enregistrer prennent tout."
+  },
+  "pt_BR": {
+   "copy.copy": "Copiar",
+   "copy.copied": "Copiado",
+   "copy.notCopied": "Não copiado",
+   "copy.copyName": "Copiar {name}",
+   "toolPage.resetSettings": "Redefinir configurações",
+   "toolPage.settingsReset": "Configurações redefinidas para o padrão.",
+   "shown.characters": {
+    "one": "Mostrando os primeiros {shown} de {count} caractere.",
+    "many": "Mostrando os primeiros {shown} de {count} de caracteres.",
+    "other": "Mostrando os primeiros {shown} de {count} caracteres."
+   },
+   "shown.lines": {
+    "one": "Mostrando as primeiras {shown} de {count} linha.",
+    "many": "Mostrando as primeiras {shown} de {count} de linhas.",
+    "other": "Mostrando as primeiras {shown} de {count} linhas."
+   },
+   "shown.copyTakesAll": "Copiar copia tudo.",
+   "shown.copyAndSaveTakeAll": "Copiar e Salvar levam tudo."
+  },
+  "ru": {
+   "copy.copy": "Копировать",
+   "copy.copied": "Скопировано",
+   "copy.notCopied": "Не скопировано",
+   "copy.copyName": "Копировать: {name}",
+   "toolPage.resetSettings": "Сбросить настройки",
+   "toolPage.settingsReset": "Настройки сброшены к значениям по умолчанию.",
+   "shown.characters": {
+    "one": "Показаны первые {shown} из {count} символа.",
+    "few": "Показаны первые {shown} из {count} символов.",
+    "many": "Показаны первые {shown} из {count} символов.",
+    "other": "Показаны первые {shown} из {count} символа."
+   },
+   "shown.lines": {
+    "one": "Показаны первые {shown} из {count} строки.",
+    "few": "Показаны первые {shown} из {count} строк.",
+    "many": "Показаны первые {shown} из {count} строк.",
+    "other": "Показаны первые {shown} из {count} строки."
+   },
+   "shown.copyTakesAll": "«Копировать» копирует всё.",
+   "shown.copyAndSaveTakeAll": "«Копировать» и «Сохранить» берут всё."
+  }
+ },
+ "docs": {
+  "tour": {
+   "version": 1,
+   "tool": "random-string",
+   "env": {
+    "clock": "2026-01-15T10:00:00Z",
+    "seed": 20260115
+   },
+   "tours": [
+    {
+     "id": "main",
+     "film": true,
+     "steps": [
+      {
+       "id": "open",
+       "do": "hold",
+       "silent": true,
+       "hold": 1000
+      },
+      {
+       "id": "strings",
+       "do": "show",
+       "at": "ui:result.strings",
+       "expect": [
+        {
+         "at": {
+          "at": "ui:result.stringN",
+          "with": {
+           "n": 1
+          }
+         },
+         "says": "824cnZlATx9o3cwrNn6IsmeczKS1RyGd"
+        },
+        {
+         "at": {
+          "at": "ui:result.stringN",
+          "with": {
+           "n": 10
+          }
+         },
+         "says": "Qw1mFismyc7BtpqLo77IJ3rORd3fuvGf"
+        },
+        {
+         "at": "doc:entropy",
+         "says": "ui:entropy",
+         "with": {
+          "count": 190
+         }
+        }
+       ],
+       "shot": "strings",
+       "hold": 5500
+      },
+      {
+       "id": "bytes",
+       "do": "click",
+       "at": {
+        "at": "ui:mode.bytes",
+        "role": "radio"
+       },
+       "expect": [
+        {
+         "at": {
+          "at": "ui:mode.bytes",
+          "role": "radio"
+         },
+         "state": "checked"
+        },
+        {
+         "at": {
+          "at": "ui:result.stringN",
+          "with": {
+           "n": 1
+          }
+         },
+         "says": "740924c9e72399067d03e4db653a83ae6a72505d503d5a62376ac46b56326ac2"
+        },
+        {
+         "at": "doc:entropy",
+         "says": "ui:entropy",
+         "with": {
+          "count": 256
+         }
+        }
+       ],
+       "focus": "ui:result.strings",
+       "shot": "bytes",
+       "hold": 4400
+      },
+      {
+       "id": "count",
+       "do": "paste",
+       "at": "ui:options.count",
+       "text": "1",
+       "expect": [
+        {
+         "at": "ui:result.string",
+         "says": "b4a992073bacd014612a977b76346c74239ae7e32cd4de183e76b40d344ab22d"
+        }
+       ],
+       "focus": "ui:result.string",
+       "shot": "key",
+       "hold": 4000
+      },
+      {
+       "id": "copy",
+       "do": "click",
+       "at": "ui:result.copy",
+       "expect": [
+        {
+         "copied": "b4a992073bacd014612a977b76346c74239ae7e32cd4de183e76b40d344ab22d"
+        }
+       ],
+       "hold": 3600
+      }
+     ]
+    },
+    {
+     "id": "alphabet",
+     "steps": [
+      {
+       "id": "crockford",
+       "do": "choose",
+       "at": "ui:options.alphabet",
+       "option": "ui:presets.crockford",
+       "expect": [
+        {
+         "at": {
+          "at": "ui:result.stringN",
+          "with": {
+           "n": 1
+          }
+         },
+         "says": "96VEX2B2FNA9JZK1JKC7CVBNDXA8QG37"
+        },
+        {
+         "at": "doc:entropy",
+         "says": "ui:entropy",
+         "with": {
+          "count": 160
+         }
+        }
+       ],
+       "shot": "crockford",
+       "hold": 4600
+      },
+      {
+       "id": "length",
+       "do": "paste",
+       "at": "ui:options.length",
+       "text": "8",
+       "expect": [
+        {
+         "at": {
+          "at": "ui:result.stringN",
+          "with": {
+           "n": 1
+          }
+         },
+         "says": "7MVM3RDD"
+        },
+        {
+         "at": "doc:entropy",
+         "says": "ui:entropy",
+         "with": {
+          "count": 40
+         }
+        }
+       ],
+       "shot": "codes",
+       "hold": 5000
+      },
+      {
+       "id": "custom",
+       "do": "choose",
+       "at": "ui:options.alphabet",
+       "option": "ui:presets.custom",
+       "expect": [
+        {
+         "at": "ui:options.customAlphabet",
+         "state": "visible"
+        }
+       ],
+       "hold": 4200
+      },
+      {
+       "id": "acgt",
+       "do": "paste",
+       "at": "ui:options.customAlphabet",
+       "text": "ACGT",
+       "expect": [
+        {
+         "at": "ui:options.customAlphabet",
+         "value": "ACGT"
+        },
+        {
+         "at": {
+          "at": "ui:result.stringN",
+          "with": {
+           "n": 1
+          }
+         },
+         "says": "AAGGGCCA"
+        },
+        {
+         "at": "doc:entropy",
+         "says": "ui:entropy",
+         "with": {
+          "count": 16
+         }
+        }
+       ],
+       "shot": "custom",
+       "hold": 5000
+      }
+     ]
+    }
+   ]
+  },
+  "pages": {
+   "en": {
+    "front": {
+     "slug": "random-string",
+     "params": {
+      "demo": {
+       "tour": "main",
+       "poster": "bytes"
+      },
+      "settings": {
+       "mode": {
+        "label": "ui:mode.label",
+        "values": {
+         "chars": "ui:mode.characters",
+         "bytes": "ui:mode.bytes"
+        }
+       },
+       "preset": {
+        "label": "ui:options.alphabet",
+        "values": {
+         "alnum": "ui:presets.alnum",
+         "lower-digits": "ui:presets.lower-digits",
+         "letters": "ui:presets.letters",
+         "digits": "ui:presets.digits",
+         "hex": "ui:presets.hex",
+         "HEX": "ui:presets.HEX",
+         "base64url": "ui:presets.base64url",
+         "crockford": "ui:presets.crockford",
+         "custom": "ui:presets.custom"
+        },
+        "shot": "codes"
+       },
+       "custom": {
+        "label": "ui:options.customAlphabet",
+        "shot": "custom"
+       },
+       "length": {
+        "label": "ui:options.length"
+       },
+       "bytes": {
+        "label": "ui:options.bytes"
+       },
+       "encoding": {
+        "label": "ui:options.encoding",
+        "values": {
+         "hex": "ui:encodings.hex",
+         "HEX": "ui:encodings.HEX",
+         "base64": "Base64",
+         "base64url": "Base64url"
+        }
+       },
+       "count": {
+        "label": "ui:options.count",
+        "shot": "strings"
+       }
+      },
+      "limits": [
+       "LIVE_TOTAL"
+      ],
+      "related": [
+       "password",
+       "uuid",
+       "keys",
+       "hash",
+       "base64"
+      ],
+      "keyphrases": [
+       "random string generator",
+       "random hex generator"
+      ]
+     },
+     "title": "Random string and token generator",
+     "description": "Generate random strings from a chosen alphabet, or random bytes in hex or Base64, for tokens, keys and test data. Made in the tab, never sent anywhere.",
+     "draft": true,
+     "keywords": [
+      "random string generator",
+      "random token",
+      "random hex",
+      "random bytes",
+      "api key generator",
+      "secret generator"
+     ]
+    },
+    "body": "\n# Random string and token generator\n\n{{facts.summary}}\n\n{{media.demo}}\n\nThe Random String tool makes strings for programs: tokens, secrets, identifiers, test data. Draw characters from a\nready alphabet or your own, or take raw bytes written in hex or Base64. One string or thousands at once.\n\nEverything is made in the browser tab with the browser's cryptographic random generator. Nothing is sent anywhere, and\nthe tool works offline.\n\n## How it works {#how}\n\nThe tool opens with strings ready. In {{ui:mode.characters}} mode choose the {{ui:options.alphabet}} and the\n{{ui:options.length}}; in {{ui:mode.bytes}} mode choose how many {{ui:options.bytes}} and the {{ui:options.encoding}}.\nEvery change makes new strings at once, and {{ui:result.generate}} makes new ones with the same settings. A line under\nthe buttons gives the entropy of each string in bits.\n\nUp to {{facts.limits.LIVE_TOTAL}} characters in all are made on every change; a larger batch is made a moment after you\nstop typing. A long batch is shown in one field, ready to copy.\n\n## Step by step {#steps}\n\n### Strings, then a key in hex {#tour.main}\n\n1. Ten strings of letters and digits are ready at once. {#step.main.strings}\n2. {{ui:mode.bytes}} gives random bytes in hex instead. {#step.main.bytes}\n3. Set {{ui:options.count}} to 1 for a single key. {#step.main.count}\n4. {{ui:result.copy}} puts it on the clipboard. {#step.main.copy}\n\n### Choose the alphabet {#tour.alphabet}\n\n1. {{ui:presets.crockford}} leaves out I, L, O and U. {#step.alphabet.crockford}\n2. A shorter {{ui:options.length}} gives codes easy to read out. {#step.alphabet.length}\n3. {{ui:presets.custom}} takes any characters you type. {#step.alphabet.custom}\n4. Four letters: two bits of entropy a character. {#step.alphabet.acgt}\n\n## Settings {#settings}\n\n{{facts.settings}}\n\n- {{ui:mode.characters}} draws characters from an alphabet. {{ui:mode.bytes}} takes random bytes and writes them in an\n  encoding. {#setting.mode}\n- The characters to draw from: a ready alphabet, or {{ui:presets.custom}}. {#setting.preset}\n- Your own alphabet for {{ui:presets.custom}}: at least two different characters, no spaces. A repeated character is\n  used once. {#setting.custom}\n- How many characters each string has, in {{ui:mode.characters}} mode. {#setting.length}\n- How many random bytes each string holds, in {{ui:mode.bytes}} mode. {#setting.bytes}\n- How the bytes are written. {#setting.encoding}\n- How many strings to make at once, one per line when copied. {#setting.count}\n\n## Limits {#limits}\n\n{{facts.limits}}\n\n## What stays on your computer {#privacy}\n\n{{facts.history}}\n\n## Related tools {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   }
+  },
+  "lock": {
+   "version": 1,
+   "tool": "random-string",
+   "facts": "84448d1c7affa658",
+   "tours": {
+    "main": {
+     "source": "702408b9afd970e6",
+     "checkpoints": {
+      "strings": "4648a6f7815fc62e",
+      "bytes": "caed660ca8843541",
+      "key": "b35772f405b00629"
+     }
+    },
+    "alphabet": {
+     "source": "faf579049a6b9905",
+     "checkpoints": {
+      "crockford": "533a15788a65f7be",
+      "codes": "a95ebcc3e7c7baec",
+      "custom": "0d80abdb6997ca9e"
+     }
+    }
+   },
+   "pages": {
+    "en": {
+     "front": "439f279fd30de790",
+     "sections": {
+      "_top": {
+       "text": "a02a9ab3e45220d2",
+       "refs": "52bff70c29a6663b"
+      },
+      "how": {
+       "text": "ea452e153a69f284",
+       "refs": "648b133aa85f56ac"
+      },
+      "steps": {
+       "text": "50a26b86effcadc1",
+       "refs": "414c7575cefa508d"
+      },
+      "settings": {
+       "text": "a544861bb4a029c1",
+       "refs": "0d599f083c15ec20"
+      },
+      "limits": {
+       "text": "2378afb4fd3d0607",
+       "refs": "93b6571506e69d04"
+      },
+      "privacy": {
+       "text": "30f2b5a4b1ffe292",
+       "refs": "4650a78357f15afb"
+      },
+      "related": {
+       "text": "a80875a5ef6ed01d",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    }
+   }
+  }
+ }
+}
