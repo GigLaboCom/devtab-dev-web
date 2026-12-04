@@ -112,6 +112,13 @@ export default defineConfig({
 
   vite: {
     plugins: [tailwindcss()],
+    build: {
+      // No asset becomes a `data:` URL: the policy (`default-src 'self'`, no `data:`) would block it, as it blocked
+      // the 2 KB Cyrillic-extended face of JetBrains Mono that Vite used to inline below its 4 KB limit. Every font,
+      // picture and other file is served from the site instead. Scripts and stylesheets (.js, .css) keep the default:
+      // Astro may still put a small one into the page itself, where the policy allows it by its hash.
+      assetsInlineLimit: file => (/\.(?:m?js|css)$/.test(file) ? undefined : false),
+    },
     define: {
       'import.meta.env.DEVTAB_TOOL_MEDIA_MANIFEST': JSON.stringify(JSON.stringify(toolMedia.manifest)),
       // Whether this build makes the tool pages that are drafts (src/lib/tools/pages.ts), as Hugo's --buildDrafts.

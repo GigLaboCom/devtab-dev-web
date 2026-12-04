@@ -269,6 +269,19 @@ test('the built pages load nothing from another host', () => {
   assert.deepEqual(foreign, []);
 });
 
+test('nothing is built in as a data: URL, which the policy blocks', () => {
+  // `default-src 'self'` with no `data:`: a font, picture or other file inlined as `data:` would not load
+  // (astro.config.mjs, vite.build.assetsInlineLimit).
+  const inlined = [...files(dist, '.html'), ...files(dist, '.css'), ...files(dist, '.js')].flatMap(file =>
+    [
+      ...readFileSync(file, 'utf8').matchAll(
+        /url\(\s*['"]?data:[^,;)'"]{0,40}|\b(?:src|href|srcset|poster)="data:[^,;"]{0,40}/gi,
+      ),
+    ].map(([reference]) => `${relative(dist, file)}: ${reference}`),
+  );
+  assert.deepEqual(inlined, []);
+});
+
 test('every page carries the content security policy, and nothing on it breaks the policy', () => {
   const problems = files(dist, '.html').flatMap(file =>
     cspProblems(readFileSync(file, 'utf8')).map(problem => `${relative(dist, file)}: ${problem}`),

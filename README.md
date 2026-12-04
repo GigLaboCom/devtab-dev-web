@@ -578,7 +578,11 @@ A build given a GA4 id is the one exception: its policy adds Google's hosts
 to `script-src`, `connect-src` and `img-src`, and the hashes of the two
 analytics scripts ([Analytics and cookies](#analytics-and-cookies)).
 A `style` attribute or a page's own script in its markup would be blocked:
-style with Tailwind classes. `pnpm test` checks every page's policy.
+style with Tailwind classes. So would a `data:` URL: the build inlines no
+font, picture or other file as one (`vite.build.assetsInlineLimit` in
+`astro.config.mjs`; small scripts and stylesheets may still go into the page,
+allowed by their hashes), and the policy does not allow `data:`. `pnpm test`
+checks every page's policy and that the build has no `data:` URL.
 
 ## Styling
 
