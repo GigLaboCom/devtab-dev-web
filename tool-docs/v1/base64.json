@@ -3,7 +3,7 @@
  "version": 1,
  "from": {
   "version": "0.0.1",
-  "commit": "9bfc96c",
+  "commit": "e7acf3f",
   "dirty": false
  },
  "tool": "base64",
@@ -93,7 +93,7 @@
    "history.kinds.encode": "Kodiert",
    "history.kinds.decode": "Dekodiert",
    "history.records": "Der eingegebene oder eingefügte Text bzw. das Base64, die Richtung, das Alphabet, das Padding, die Zeilenlänge und das Ergebnis.",
-   "history.never": "Eine Eingabe über 5 MB (das Tool lehnt sie ab). Base64 und das Dekodierte werden unverschlüsselt gespeichert – ein Master-Passwort verschlüsselt sie nicht.",
+   "history.never": "Eine Eingabe über 5.242.880 Zeichen (das Tool lehnt sie ab). Base64 und das Dekodierte werden unverschlüsselt gespeichert – ein Master-Passwort verschlüsselt sie nicht.",
    "options.direction": "Richtung",
    "options.encode": "Kodieren",
    "options.decode": "Dekodieren",
@@ -109,7 +109,7 @@
    "panes.result": "Ergebnis",
    "panes.toEncode": "Zu kodierender Text",
    "panes.toDecode": "Zu dekodierendes Base64",
-   "messages.tooLarge": "Die Eingabe ist größer als 5 MB. Dieses Tool verarbeitet bis zu 5 MB.",
+   "messages.tooLarge": "Die Eingabe ist länger als {max} Zeichen. Dieses Tool verarbeitet bis zu {max} Zeichen.",
    "messages.notUtf8": {
     "one": "Kein UTF-8-Text: {count} Byte wird hexadezimal angezeigt.",
     "other": "Kein UTF-8-Text: {count} Bytes werden hexadezimal angezeigt."
@@ -146,7 +146,7 @@
    "history.kinds.encode": "Encoded",
    "history.kinds.decode": "Decoded",
    "history.records": "The text or Base64 you typed or pasted, the direction, alphabet, padding and line length, and the result.",
-   "history.never": "An input over 5 MB (the tool refuses it). Base64 and what it decodes to are kept in clear — a master password does not encrypt them.",
+   "history.never": "An input over 5,242,880 characters (the tool refuses it). Base64 and what it decodes to are kept in clear — a master password does not encrypt them.",
    "options.direction": "Direction",
    "options.encode": "Encode",
    "options.decode": "Decode",
@@ -162,7 +162,7 @@
    "panes.result": "Result",
    "panes.toEncode": "Text to encode",
    "panes.toDecode": "Base64 to decode",
-   "messages.tooLarge": "Input is larger than 5 MB. This tool works with up to 5 MB.",
+   "messages.tooLarge": "Input is longer than {max} characters. This tool works with up to {max} characters.",
    "messages.notUtf8": {
     "one": "Not UTF-8 text: showing {count} byte as hex.",
     "other": "Not UTF-8 text: showing {count} bytes as hex."
@@ -199,7 +199,7 @@
    "history.kinds.encode": "Codificado",
    "history.kinds.decode": "Decodificado",
    "history.records": "El texto o Base64 que escribiste o pegaste, la dirección, el alfabeto, el relleno, la longitud de línea y el resultado.",
-   "history.never": "Una entrada de más de 5 MB (la herramienta la rechaza). El Base64 y lo que se decodifica de él se guardan sin cifrar: la contraseña maestra no los cifra.",
+   "history.never": "Una entrada de más de 5.242.880 caracteres (la herramienta la rechaza). El Base64 y lo que se decodifica de él se guardan sin cifrar: la contraseña maestra no los cifra.",
    "options.direction": "Dirección",
    "options.encode": "Codificar",
    "options.decode": "Decodificar",
@@ -215,7 +215,7 @@
    "panes.result": "Resultado",
    "panes.toEncode": "Texto para codificar",
    "panes.toDecode": "Base64 para decodificar",
-   "messages.tooLarge": "La entrada supera los 5 MB. Esta herramienta trabaja con hasta 5 MB.",
+   "messages.tooLarge": "La entrada supera los {max} caracteres. Esta herramienta trabaja con hasta {max} caracteres.",
    "messages.notUtf8": {
     "one": "No es texto UTF-8: se muestra {count} byte en hexadecimal.",
     "many": "No es texto UTF-8: se muestran {count} bytes en hexadecimal.",
@@ -254,7 +254,7 @@
    "history.kinds.encode": "Encodé",
    "history.kinds.decode": "Décodé",
    "history.records": "Le texte ou le Base64 que vous avez saisi ou collé, le sens, l’alphabet, le remplissage, la longueur de ligne et le résultat.",
-   "history.never": "Une entrée de plus de 5 Mo (l’outil la refuse). Le Base64 et ce qu’il donne une fois décodé sont conservés en clair : un mot de passe principal ne les chiffre pas.",
+   "history.never": "Une entrée de plus de 5 242 880 caractères (l’outil la refuse). Le Base64 et ce qu’il donne une fois décodé sont conservés en clair : un mot de passe principal ne les chiffre pas.",
    "options.direction": "Sens",
    "options.encode": "Encoder",
    "options.decode": "Décoder",
@@ -270,7 +270,7 @@
    "panes.result": "Résultat",
    "panes.toEncode": "Texte à encoder",
    "panes.toDecode": "Base64 à décoder",
-   "messages.tooLarge": "L’entrée dépasse 5 Mo. Cet outil accepte jusqu’à 5 Mo.",
+   "messages.tooLarge": "L’entrée dépasse {max} caractères. Cet outil accepte jusqu’à {max} caractères.",
    "messages.notUtf8": {
     "one": "Pas du texte UTF-8 : {count} octet affiché en hexadécimal.",
     "many": "Pas du texte UTF-8 : {count} octets affichés en hexadécimal.",
@@ -309,7 +309,7 @@
    "history.kinds.encode": "Codificado",
    "history.kinds.decode": "Decodificado",
    "history.records": "O texto ou Base64 que você digitou ou colou, a direção, o alfabeto, o preenchimento, o comprimento da linha e o resultado.",
-   "history.never": "Uma entrada acima de 5 MB (a ferramenta a recusa). O Base64 e o que ele decodifica são guardados sem criptografia: a senha mestra não os criptografa.",
+   "history.never": "Uma entrada acima de 5.242.880 caracteres (a ferramenta a recusa). O Base64 e o que ele decodifica são guardados sem criptografia: a senha mestra não os criptografa.",
    "options.direction": "Direção",
    "options.encode": "Codificar",
    "options.decode": "Decodificar",
@@ -325,7 +325,7 @@
    "panes.result": "Resultado",
    "panes.toEncode": "Texto para codificar",
    "panes.toDecode": "Base64 para decodificar",
-   "messages.tooLarge": "A entrada tem mais de 5 MB. Esta ferramenta trabalha com até 5 MB.",
+   "messages.tooLarge": "A entrada tem mais de {max} caracteres. Esta ferramenta trabalha com até {max} caracteres.",
    "messages.notUtf8": {
     "one": "Não é texto UTF-8: mostrando {count} byte em hexadecimal.",
     "many": "Não é texto UTF-8: mostrando {count} bytes em hexadecimal.",
@@ -364,7 +364,7 @@
    "history.kinds.encode": "Закодировано",
    "history.kinds.decode": "Декодировано",
    "history.records": "Текст или Base64, которые вы ввели или вставили, направление, алфавит, дополнение, длина строки и результат.",
-   "history.never": "Ввод больше 5 МБ (инструмент его не принимает). Base64 и то, что из него декодировано, хранятся открыто — мастер-пароль их не шифрует.",
+   "history.never": "Ввод больше 5 242 880 знаков (инструмент его не принимает). Base64 и то, что из него декодировано, хранятся открыто — мастер-пароль их не шифрует.",
    "options.direction": "Направление",
    "options.encode": "Закодировать",
    "options.decode": "Декодировать",
@@ -380,7 +380,7 @@
    "panes.result": "Результат",
    "panes.toEncode": "Текст для кодирования",
    "panes.toDecode": "Base64 для декодирования",
-   "messages.tooLarge": "Ввод больше 5 МБ. Этот инструмент работает с вводом до 5 МБ.",
+   "messages.tooLarge": "Ввод длиннее {max} знаков. Этот инструмент работает с вводом до {max} знаков.",
    "messages.notUtf8": {
     "one": "Это не текст в UTF-8: показан {count} байт в шестнадцатеричном виде.",
     "few": "Это не текст в UTF-8: показаны {count} байта в шестнадцатеричном виде.",
@@ -726,7 +726,7 @@
       "decode base64 to text"
      ]
     },
-    "body": "\n# Base64 encoder and decoder\n\n{{facts.summary}}\n\n{{media.demo}}\n\nThe Base64 tool turns text into Base64 and Base64 back into text. The text is taken as UTF-8, so any language and any\nemoji come back the same.\n\nIt works in the browser tab, offline: neither the text nor the Base64 is sent anywhere.\n\n## How it works {#how}\n\nIn {{ui:options.encode}} mode, type or paste text into {{ui:panes.input}}; the Base64 appears in {{ui:panes.result}}\nas you type. Choose the {{ui:options.alphabet}}, whether to add {{ui:options.padding}}, and a {{ui:options.lineLength}}\nif the Base64 should be cut into lines.\n\nIn {{ui:options.decode}} mode there is nothing to choose: the tool takes both alphabets, with or without padding, and\nskips spaces and line breaks, so a block copied from a PEM file decodes whole. An error names the line and the column of\nthe first wrong character, and the result stays empty. Bytes that are not UTF-8 text are shown as hex, and a note says\nso.\n\n{{ui:options.swap}} moves the result into the input and turns to the other mode. Input of up to\n{{facts.limits.LIVE_INPUT}} characters is worked on as you type, a larger one a moment after you stop. The tool takes up\nto {{facts.limits.MAX_INPUT}} characters.\n\n## Step by step {#steps}\n\n### Encode, make it URL-safe, decode back {#tour.main}\n\n1. Paste text: it is encoded at once. {#step.main.paste}\n2. {{ui:options.urlSafe}} writes `-` and `_` instead of `+` and `/`, and turns {{ui:options.padding}} off.\n   {#step.main.alphabet}\n3. {{ui:options.swap}} decodes the result: the same text comes back. {#step.main.swap}\n\n### Decode, and a wrong character {#tour.decode}\n\n{{media.shot.error}}\n\n1. In {{ui:options.decode}} mode, paste Base64: the text appears. {#step.decode.paste}\n2. An `=` where no padding belongs: the error names the line and the column. {#step.decode.padding}\n\n## Settings {#settings}\n\n{{facts.settings}}\n\n- {{ui:options.encode}} turns text into Base64, {{ui:options.decode}} turns Base64 back into text. {#setting.mode}\n- {{ui:options.standard}} uses `+` and `/`. {{ui:options.urlSafe}} uses `-` and `_`, which can stand in a web address\n  or a file name without escaping. Changing it also sets {{ui:options.padding}} the way that alphabet usually has it.\n  {#setting.alphabet}\n- Adds `=` at the end so the length is a multiple of four. {#setting.padding}\n- Cuts the Base64 into lines of 64 characters (as in PEM files) or 76 (as in email), or leaves it on one line.\n  {#setting.lineLength}\n\n## Limits {#limits}\n\n{{facts.limits}}\n\n## What stays on your computer {#privacy}\n\n{{facts.history}}\n\n## From the new tab {#new-tab}\n\n{{facts.newTab}}\n\n## Related tools {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+    "body": "\n# Base64 encoder and decoder\n\n{{facts.summary}}\n\n{{media.demo}}\n\nThe Base64 tool turns text into Base64 and Base64 back into text. The text is taken as UTF-8, so any language and any\nemoji come back the same.\n\nIt works in the browser tab, offline: neither the text nor the Base64 is sent anywhere.\n\n## How it works {#how}\n\nIn {{ui:options.encode}} mode, type or paste text into {{ui:panes.input}}; the Base64 appears in {{ui:panes.result}}\nas you type. Choose the {{ui:options.alphabet}}, whether to add {{ui:options.padding}}, and a {{ui:options.lineLength}}\nif the Base64 should be cut into lines.\n\nIn {{ui:options.decode}} mode there is nothing to choose: the tool takes both alphabets, with or without padding, and\nskips spaces and line breaks, so a block copied from a PEM file decodes whole. An error names the line and the column of\nthe first wrong character, and the result stays empty. Bytes that are not UTF-8 text are shown as hex, and a note says\nso.\n\n{{ui:options.swap}} moves the result into the input and turns to the other mode. Input of up to\n{{facts.limits.LIVE_INPUT}} characters is worked on as you type, a larger one a moment after you stop. The tool takes up\nto {{facts.limits.MAX_INPUT}} characters.\n\n## Step by step {#steps}\n\n### Encode, make it URL-safe, decode back {#tour.main}\n\n1. Paste text: it is encoded at once. {#step.main.paste}\n2. {{ui:options.urlSafe}} writes `-` and `_` instead of `+` and `/`, and turns {{ui:options.padding}} off.\n   {#step.main.alphabet}\n3. {{ui:options.swap}} decodes the result: the same text comes back. {#step.main.swap}\n\n### Decode, and a wrong character {#tour.decode}\n\n{{media.shot.error}}\n\n1. In {{ui:options.decode}} mode, paste Base64: the text appears. {#step.decode.paste}\n2. An `=` where no padding belongs: the error names the line and the column. {#step.decode.padding}\n\n## Settings {#settings}\n\n{{facts.settings}}\n\n- {{ui:options.encode}} turns text into Base64, {{ui:options.decode}} turns Base64 back into text. {#setting.mode}\n- {{ui:options.standard}} uses `+` and `/`. {{ui:options.urlSafe}} uses `-` and `_`, which can stand in a web address\n  or a file name without escaping. Changing it also sets {{ui:options.padding}} the way that alphabet usually has it.\n  {#setting.alphabet}\n- Adds `=` at the end so the length is a multiple of four. {#setting.padding}\n- Cuts the Base64 into lines of 64 characters (as in PEM files) or 76 (as in email), or leaves it on one line.\n  {#setting.lineLength}\n\n## Limits {#limits}\n\n{{facts.limits}}\n\n## What stays on your computer {#privacy}\n\n{{facts.history}}\n\n## From the new tab {#new-tab}\n\n{{facts.newTab}}\n\n## Questions and answers {#faq}\n\n### Is Base64 encryption? {#faq.encryption}\n\nNo. Base64 writes bytes with 64 printable characters, and anyone can turn it back without a key: paste\n`YWRtaW46c2VjcmV0` in {{ui:options.decode}} mode and `admin:secret` appears. The standard says so: Base64 hides\neasily recognized information such as passwords from the eye, but gives no confidentiality\n([RFC 4648, section 12](https://www.rfc-editor.org/rfc/rfc4648.html#section-12)).\n\n### Is the text I paste sent anywhere? {#faq.sent}\n\nNo. The tool encodes and decodes in the browser tab, and its code makes no network request, so it works offline too.\nWith Pro, the history keeps the text or Base64, the options and the result in this browser, in clear: a master password\ndoes not encrypt them. An input larger than the tool takes is not kept.\n\n### What is the difference between {{ui:options.standard}} and {{ui:options.urlSafe}}? {#faq.alphabets}\n\nOnly two characters. {{ui:options.standard}} uses `+` and `/`\n([RFC 4648, section 4](https://www.rfc-editor.org/rfc/rfc4648.html#section-4)); {{ui:options.urlSafe}}, also called\nbase64url, uses `-` and `_`, which can stand in a web address or a file name without escaping\n([RFC 4648, section 5](https://www.rfc-editor.org/rfc/rfc4648.html#section-5)). The parts of a JSON Web Token are base64url\n([RFC 7515, section 2](https://www.rfc-editor.org/rfc/rfc7515.html#section-2)). Choosing an\nalphabet also sets {{ui:options.padding}}: on for {{ui:options.standard}}, off for {{ui:options.urlSafe}}. In\n{{ui:options.decode}} mode the tool takes both alphabets, even mixed in one input.\n\n### What is the = at the end, and can I leave it out? {#faq.padding}\n\nBase64 turns every 3 bytes into 4 characters. When the last group has only 1 or 2 bytes, it ends with `==` or `=` so\nthe length is a multiple of four ([RFC 4648, section 4](https://www.rfc-editor.org/rfc/rfc4648.html#section-4)). Padding can\nbe left out where the length is known some other way, as base64url in addresses usually does\n([RFC 4648, sections 3.2 and 5](https://www.rfc-editor.org/rfc/rfc4648.html#section-3.2)). {{ui:options.padding}} decides it\nwhen encoding; decoding takes Base64 with or without it.\n\n### What do the error messages mean? {#faq.messages}\n\nAn error names the line and the column of the first wrong character, and the result stays empty.\n\n- {{ui:errors.misplacedPadding}}: an `=` stands before the end, or the length with it is not a multiple of four. Typing\n  `=` after `YWRtaW46c2VjcmV0` gives it at line 1, column 17.\n- {{ui:errors.oneTooMany}}: one character is left over after the groups of four. One character holds 6 bits, less than\n  a byte ([RFC 4648, section 4](https://www.rfc-editor.org/rfc/rfc4648.html#section-4)), so a character was lost or added.\n- An invalid character, quoted: it is in neither alphabet, and Base64 must be refused then\n  ([RFC 4648, section 3.3](https://www.rfc-editor.org/rfc/rfc4648.html#section-3.3)). Spaces, tabs and line breaks are\n  skipped; a character you cannot see, such as a no-break space, is named by its code point (`U+00A0`).\n- {{ui:errors.dataUrl}} The input starts with `data:`; {{tool:base64-image}} shows the image in it.\n\n### Why is the result shown as hex? {#faq.hex}\n\nThe decoded bytes are not UTF-8 text: an image, an archive, a key, or a broken UTF-8 sequence. The tool shows them\nas hex, and a note says so and counts the bytes. {{tool:base64-file}} saves such bytes as a file. When the text starts\nwith a byte order mark, it stays in the text and the tool says {{ui:messages.bom}}\n\n### Does it work with emoji and text in any language? {#faq.unicode}\n\nYes. The text is taken as UTF-8 both ways, so any language and any emoji come back the same after a round trip. A lone\nsurrogate, half of a character that UTF-8 cannot write, is encoded as U+FFFD, the replacement character.\n\n### Why cut Base64 into lines of 64 or 76 characters? {#faq.lines}\n\nSome formats ask for it: PEM files use lines of 64 characters and MIME email lines of 76. Elsewhere Base64 should have\nno line breaks ([RFC 4648, section 3.1](https://www.rfc-editor.org/rfc/rfc4648.html#section-3.1)), so\n{{ui:options.lineLength}} is {{facts.defaults.lineLength}} by default. Decoding skips line breaks, so a block copied\nfrom a PEM file decodes whole.\n\n### How long a text can it take? {#faq.limits}\n\nUp to {{facts.limits.MAX_INPUT}} characters; above that the tool says {{ui:messages.tooLarge max=MAX_INPUT}} Up to\n{{facts.limits.LIVE_INPUT}} characters are worked on as you type, a larger input a moment after you stop.\n\n### Which standard does it follow? {#faq.standard}\n\n[RFC 4648](https://www.rfc-editor.org/rfc/rfc4648.html): Base64 in section 4, base64url in section 5, padding in section\n3.2. The tool's tests check the standard's test vectors\n([section 10](https://www.rfc-editor.org/rfc/rfc4648.html#section-10)) both ways, in both alphabets.\n\n## Related tools {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
    }
   },
   "links": {
@@ -777,7 +777,7 @@
   "lock": {
    "version": 1,
    "tool": "base64",
-   "facts": "77ff4d13464764a4",
+   "facts": "ad46366af89da620",
    "links": "4a9c3f0b61b9c440",
    "tours": {
     "main": {
@@ -827,6 +827,10 @@
       "new-tab": {
        "text": "0ec3284bedd6dc44",
        "refs": "241a95032ba48577"
+      },
+      "faq": {
+       "text": "fa452ae5aa0ff314",
+       "refs": "23ad771f80465149"
       },
       "related": {
        "text": "a80875a5ef6ed01d",

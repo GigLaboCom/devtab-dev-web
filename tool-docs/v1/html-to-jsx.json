@@ -3,7 +3,7 @@
  "version": 1,
  "from": {
   "version": "0.0.1",
-  "commit": "9bfc96c",
+  "commit": "e7acf3f",
   "dirty": false
  },
  "tool": "html-to-jsx",
@@ -65,12 +65,12 @@
    "definition.summary": "Wandelt HTML- oder SVG-Markup in JSX für React um.",
    "history.kinds.convert": "Umgewandelt",
    "history.records": "Das HTML, das Sie eingegeben oder eingefügt haben, ob es in eine Komponente gepackt wurde, und das JSX.",
-   "history.never": "Eine leere Eingabe und eine Eingabe über 4 MB (das Tool lehnt sie ab). Was gespeichert wird, liegt im Klartext — ein Master-Passwort verschlüsselt es nicht.",
+   "history.never": "Eine leere Eingabe und eine Eingabe über 4.194.304 Zeichen (das Tool lehnt sie ab). Was gespeichert wird, liegt im Klartext — ein Master-Passwort verschlüsselt es nicht.",
    "options.component": "In eine Komponente packen",
    "options.convert": "Umwandeln",
    "options.working": "Läuft …",
    "status.large": "Große Eingabe: Klicken Sie auf „Umwandeln“ (Ctrl+Enter).",
-   "status.tooLarge": "Die Eingabe ist größer als 4 MB.",
+   "status.tooLarge": "Die Eingabe ist länger als {max} Zeichen.",
    "status.tooDeep": {
     "one": "Die Eingabe verschachtelt Elemente tiefer als {count} Ebene.",
     "other": "Die Eingabe verschachtelt Elemente tiefer als {count} Ebenen."
@@ -104,12 +104,12 @@
    "definition.summary": "Convert HTML or SVG markup to JSX for React.",
    "history.kinds.convert": "Converted",
    "history.records": "The HTML you typed or pasted, whether it was wrapped in a component, and the JSX.",
-   "history.never": "An empty input, and an input over 4 MB (the tool refuses it). What is kept is kept in clear — a master password does not encrypt it.",
+   "history.never": "An empty input, and an input over 4,194,304 characters (the tool refuses it). What is kept is kept in clear — a master password does not encrypt it.",
    "options.component": "Wrap in a component",
    "options.convert": "Convert",
    "options.working": "Working…",
    "status.large": "Large input: press Convert (Ctrl+Enter).",
-   "status.tooLarge": "Input is larger than 4 MB.",
+   "status.tooLarge": "Input is longer than {max} characters.",
    "status.tooDeep": {
     "one": "Input nests elements more than {count} level deep.",
     "other": "Input nests elements more than {count} levels deep."
@@ -143,12 +143,12 @@
    "definition.summary": "Convierte marcado HTML o SVG en JSX para React.",
    "history.kinds.convert": "Convertido",
    "history.records": "El HTML que escribiste o pegaste, si se envolvió en un componente, y el JSX.",
-   "history.never": "Una entrada vacía y una entrada de más de 4 MB (la herramienta la rechaza). Lo que se guarda queda en claro: una contraseña maestra no lo cifra.",
+   "history.never": "Una entrada vacía y una entrada de más de 4.194.304 caracteres (la herramienta la rechaza). Lo que se guarda queda en claro: una contraseña maestra no lo cifra.",
    "options.component": "Envolver en un componente",
    "options.convert": "Convertir",
    "options.working": "Trabajando…",
    "status.large": "Entrada grande: pulsa «Convertir» (Ctrl+Enter).",
-   "status.tooLarge": "La entrada pesa más de 4 MB.",
+   "status.tooLarge": "La entrada supera los {max} caracteres.",
    "status.tooDeep": {
     "one": "La entrada anida elementos a más de {count} nivel.",
     "many": "La entrada anida elementos a más de {count} de niveles.",
@@ -185,12 +185,12 @@
    "definition.summary": "Convertit du balisage HTML ou SVG en JSX pour React.",
    "history.kinds.convert": "Converti",
    "history.records": "Le HTML que vous avez saisi ou collé, s’il a été enveloppé dans un composant, et le JSX.",
-   "history.never": "Une entrée vide et une entrée de plus de 4 Mo (l’outil la refuse). Ce qui est conservé l’est en clair : un mot de passe principal ne le chiffre pas.",
+   "history.never": "Une entrée vide et une entrée de plus de 4 194 304 caractères (l’outil la refuse). Ce qui est conservé l’est en clair : un mot de passe principal ne le chiffre pas.",
    "options.component": "Envelopper dans un composant",
    "options.convert": "Convertir",
    "options.working": "En cours…",
    "status.large": "Grande entrée : cliquez sur « Convertir » (Ctrl+Enter).",
-   "status.tooLarge": "L’entrée dépasse 4 Mo.",
+   "status.tooLarge": "L’entrée dépasse {max} caractères.",
    "status.tooDeep": {
     "one": "L’entrée imbrique les éléments sur plus de {count} niveau.",
     "many": "L’entrée imbrique les éléments sur plus de {count} de niveaux.",
@@ -227,12 +227,12 @@
    "definition.summary": "Converte marcação HTML ou SVG em JSX para React.",
    "history.kinds.convert": "Convertido",
    "history.records": "O HTML que você digitou ou colou, se foi envolvido em um componente, e o JSX.",
-   "history.never": "Uma entrada vazia e uma entrada acima de 4 MB (a ferramenta a recusa). O que é guardado fica em claro: uma senha mestra não o criptografa.",
+   "history.never": "Uma entrada vazia e uma entrada acima de 4.194.304 caracteres (a ferramenta a recusa). O que é guardado fica em claro: uma senha mestra não o criptografa.",
    "options.component": "Envolver em um componente",
    "options.convert": "Converter",
    "options.working": "Trabalhando…",
    "status.large": "Entrada grande: clique em “Converter” (Ctrl+Enter).",
-   "status.tooLarge": "A entrada tem mais de 4 MB.",
+   "status.tooLarge": "A entrada tem mais de {max} caracteres.",
    "status.tooDeep": {
     "one": "A entrada aninha elementos em mais de {count} nível.",
     "many": "A entrada aninha elementos em mais de {count} de níveis.",
@@ -269,12 +269,12 @@
    "definition.summary": "Преобразует разметку HTML или SVG в JSX для React.",
    "history.kinds.convert": "Преобразовано",
    "history.records": "HTML, который вы ввели или вставили, было ли оно обёрнуто в компонент, и JSX.",
-   "history.never": "Пустой ввод и ввод больше 4 МБ (инструмент его отклоняет). Что сохранено, хранится в открытом виде — мастер-пароль его не шифрует.",
+   "history.never": "Пустой ввод и ввод больше 4 194 304 знаков (инструмент его отклоняет). Что сохранено, хранится в открытом виде — мастер-пароль его не шифрует.",
    "options.component": "Обернуть в компонент",
    "options.convert": "Преобразовать",
    "options.working": "Работаю…",
    "status.large": "Большой ввод: нажмите «Преобразовать» (Ctrl+Enter).",
-   "status.tooLarge": "Ввод больше 4 МБ.",
+   "status.tooLarge": "Ввод длиннее {max} знаков.",
    "status.tooDeep": {
     "one": "Элементы во вводе вложены глубже {count} уровня.",
     "few": "Элементы во вводе вложены глубже {count} уровней.",
@@ -566,7 +566,7 @@
       "classname"
      ]
     },
-    "body": "\n# HTML to JSX converter\n\n{{facts.summary}}\n\n{{media.demo}}\n\nThe HTML to JSX tool turns a piece of markup — a layout from a design, an icon, an example from documentation — into\nJSX you can put into a React component. It runs in the browser tab and works offline: the markup is never sent anywhere.\n\nThe markup is read by the browser's own HTML parser, so unclosed and misplaced tags are fixed the way a page fixes\nthem. Nothing in it runs and nothing loads.\n\n## How it works {#how}\n\nPaste or type HTML or SVG on the left. The JSX appears on the right at once:\n\n- `class` becomes `className`, `for` becomes `htmlFor`, `tabindex` becomes `tabIndex`, `stroke-width` becomes\n  `strokeWidth`; `data-*` and `aria-*` stay as they are.\n- `style=\"…\"` becomes a style object, and `<br>` becomes `<br />`.\n- `checked` and `value` on a form field become `defaultChecked` and `defaultValue`, so React does not warn about a\n  field without `onChange`.\n- An inline handler such as `onclick=\"save()\"` becomes an arrow function with the same code. A note asks you to check\n  it.\n- Comments become `{/* … */}`, and curly braces in text are escaped.\n- Several elements side by side are wrapped in `<>…</>`. A whole page gives the contents of its `<body>`.\n\nNotes under the result say what changed beyond the names, or what was left out.\n\nInput of up to {{facts.limits.LIVE_INPUT}} characters is converted on every change. A larger one waits for\n{{ui:options.convert}} (Ctrl+Enter). The tool takes up to {{facts.limits.MAX_INPUT}} characters.\n\n## Step by step {#steps}\n\n### Convert a form field and wrap it in a component {#tour.main}\n\n1. Paste HTML. `class`, `for` and `style` become JSX at once, and a note asks you to check the handler.\n   {#step.main.paste}\n2. Turn on {{ui:options.component}}: the JSX goes inside a function component. {#step.main.component}\n3. {{kit:copy.copy}} puts the result on the clipboard. {#step.main.copy}\n\n### A whole page with an SVG icon {#tour.page}\n\n{{media.shot.document}}\n\n1. Paste a whole page: the result is the contents of its body, and SVG attributes get their React names.\n   {#step.page.document}\n\n## Settings {#settings}\n\n{{facts.settings}}\n\n- Wraps the JSX in `export default function Component() { return (…); }`, ready to save as a file.\n  {#setting.component}\n\n## Limits {#limits}\n\n{{facts.limits}}\n\n## What stays on your computer {#privacy}\n\n{{facts.history}}\n\n## Related tools {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+    "body": "\n# HTML to JSX converter\n\n{{facts.summary}}\n\n{{media.demo}}\n\nThe HTML to JSX tool turns a piece of markup — a layout from a design, an icon, an example from documentation — into\nJSX you can put into a React component. It runs in the browser tab and works offline: the markup is never sent anywhere.\n\nThe markup is read by the browser's own HTML parser, so unclosed and misplaced tags are fixed the way a page fixes\nthem. Nothing in it runs and nothing loads.\n\n## How it works {#how}\n\nPaste or type HTML or SVG on the left. The JSX appears on the right at once:\n\n- `class` becomes `className`, `for` becomes `htmlFor`, `tabindex` becomes `tabIndex`, `stroke-width` becomes\n  `strokeWidth`; `data-*` and `aria-*` stay as they are.\n- `style=\"…\"` becomes a style object, and `<br>` becomes `<br />`.\n- `checked` and `value` on a form field become `defaultChecked` and `defaultValue`, so React does not warn about a\n  field without `onChange`.\n- An inline handler such as `onclick=\"save()\"` becomes an arrow function with the same code. A note asks you to check\n  it.\n- Comments become `{/* … */}`, and curly braces in text are escaped.\n- Several elements side by side are wrapped in `<>…</>`. A whole page gives the contents of its `<body>`.\n\nNotes under the result say what changed beyond the names, or what was left out.\n\nInput of up to {{facts.limits.LIVE_INPUT}} characters is converted on every change. A larger one waits for\n{{ui:options.convert}} (Ctrl+Enter). The tool takes up to {{facts.limits.MAX_INPUT}} characters.\n\n## Step by step {#steps}\n\n### Convert a form field and wrap it in a component {#tour.main}\n\n1. Paste HTML. `class`, `for` and `style` become JSX at once, and a note asks you to check the handler.\n   {#step.main.paste}\n2. Turn on {{ui:options.component}}: the JSX goes inside a function component. {#step.main.component}\n3. {{kit:copy.copy}} puts the result on the clipboard. {#step.main.copy}\n\n### A whole page with an SVG icon {#tour.page}\n\n{{media.shot.document}}\n\n1. Paste a whole page: the result is the contents of its body, and SVG attributes get their React names.\n   {#step.page.document}\n\n## Settings {#settings}\n\n{{facts.settings}}\n\n- Wraps the JSX in `export default function Component() { return (…); }`, ready to save as a file.\n  {#setting.component}\n\n## Limits {#limits}\n\n{{facts.limits}}\n\n## What stays on your computer {#privacy}\n\n{{facts.history}}\n\n## Questions and answers {#faq}\n\n### Which attributes does it rename? {#faq.attributes}\n\nThose whose React name differs, from React's own table of names: `class` becomes `className`, `for` `htmlFor`,\n`tabindex` `tabIndex`, `charset` `charSet`, `stroke-width` `strokeWidth`, `xlink:href` `xlinkHref`, `viewbox`\n`viewBox`. `id`, `href`, `role`, `data-*`, `aria-*` and names React does not know, such as `hx-get`, stay as written.\nBesides the names:\n\n- A flag such as `disabled` or `open` is written bare, whatever its value: in HTML its presence is what counts, so\n  `disabled=\"false\"` is still disabled ([MDN](https://developer.mozilla.org/en-US/docs/Glossary/Boolean/HTML)).\n- A number becomes `{2}` in a property React types as a number, such as `colSpan` or `tabIndex`, only when it is\n  written as JavaScript writes it; `007` stays a string.\n- On a custom element, such as `<my-el>`, every name stays as written except `class`.\n- A name JSX cannot write, such as `@click` or `:class`, goes into a spread object: `{...{ '@click': 'go()' }}`.\n\n### How does it convert the style attribute? {#faq.style}\n\n`style=\"…\"` ([MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/style)) becomes an\nobject: `margin-top` becomes `marginTop`, `-webkit-line-clamp` `WebkitLineClamp`, `-ms-flex` `msFlex`, and a custom\nproperty such as `--gap` stays a quoted key. Values stay strings, as written, except `0` and numbers in the properties\nwhere React adds no unit, such as `opacity`, `zIndex` or `lineHeight`. A semicolon inside quotes or `url(…)` does not\nsplit a declaration. When a property repeats, the last one wins, as in CSS. A React style object cannot carry\n`!important`, so it is dropped, and the tool says {{ui:notes.important}}\n\n### Why does every empty tag end with />? {#faq.self-closing}\n\nJSX closes every element. A void element such as `<br>`, `<img>` or `<input>`\n([MDN](https://developer.mozilla.org/en-US/docs/Glossary/Void_element)) becomes `<br />`, and any element without\nchildren is written the same way: `<div></div>` becomes `<div />`.\n\n### Why did value become defaultValue? {#faq.default-value}\n\nOn `<input>`, `<select>` and `<textarea>`, `value` becomes `defaultValue` and `checked` becomes `defaultChecked`, so the\nfield starts with that value and the person can still change it. The text inside a `<textarea>` becomes its\n`defaultValue`. An `<option>` marked `selected` moves to its `<select>`, and the tool says {{ui:notes.selected}} A\nsingle select takes the last option marked selected, which is the one a browser shows; a `multiple` one takes all of\nthem, as an array. On other elements, such as `<button>`, `value` stays `value`.\n\n### What happens to onclick and other inline handlers? {#faq.handlers}\n\nAn event attribute that React knows becomes an arrow function with the same code: `onclick=\"save()\"` becomes\n`onClick={() => { save() }}`, with `(event)` when the code uses `event`. `ondblclick` becomes `onDoubleClick`,\n`onfocusin` `onFocus`, `onfocusout` `onBlur`. A note counts the handlers and asks you to check them, because the code\nis not rewritten. An event attribute React does not know is left out, and so is code whose brackets, quotes or comments\ndo not close; notes name them. A `<script>` keeps its code in a template literal, and the tool says {{ui:notes.script}}\n\n### How are comments, text and spaces written? {#faq.text}\n\nA comment becomes `{/* … */}`; a `*/` inside it becomes `* /`, so it cannot end the comment early. `{`, `}`, `<` and\n`>` in text become `{'{'}` and the like, and a no-break space becomes `&nbsp;`. Other characters, such as `©`, Cyrillic\nor emoji, stay as they are. Spaces and line breaks are kept the way a browser shows them: a run of them is one space,\nand the ones at the edges of a block go. The text of a `<pre>` is kept exactly, in a template literal.\n\n### Can it convert a whole page or an SVG file? {#faq.document}\n\nYes. Input that starts with `<!doctype` or `<html` gives the contents of its `<body>`, and the tool says\n{{ui:notes.document}} SVG attributes get their React names, and the spaces between shapes, which are only layout, go.\nSeveral elements side by side are wrapped in a fragment, `<>…</>`, and {{ui:options.component}} puts the result inside\na function component. A table row or cell pasted alone is read inside a table, so it is not lost.\n\n### What if my HTML is broken? {#faq.broken}\n\nThe markup is read by the browser's own HTML parser, so it is fixed the way a page fixes it: an unclosed `<div>` is\nclosed, and misnested tags such as `<b><i>x</b></i>` become `<b><i>x</i></b>`. There is no error message; the result\nis what the browser built. An element whose name JSX cannot write is left out with its contents kept, and a note names\nit.\n\n### Does pasted HTML run or load anything? {#faq.safe}\n\nNo. The tool parses the markup with the browser's `DOMParser` into a document that is never shown\n([MDN](https://developer.mozilla.org/en-US/docs/Web/API/DOMParser/parseFromString)): its scripts and handlers do not run,\nand its images, frames, linked files and `url()` in styles are not fetched — the tool's browser tests check that no\nrequest is made. The tool's own code makes no network request, so it works offline. With Pro, the history keeps the\nHTML and the JSX in this browser, in clear: a master password does not encrypt them.\n\n### How large an input can it take? {#faq.limits}\n\nUp to {{facts.limits.MAX_INPUT}} characters; above that, {{ui:status.tooLarge max=MAX_INPUT}} Up to {{facts.limits.LIVE_INPUT}}\ncharacters are converted on every change; a larger input says {{ui:status.large}} Markup that nests elements deeper\nthan {{facts.limits.MAX_NESTING}} levels, counting `<html>` and `<body>`, is refused before it is parsed: beyond that\nChrome's parser stops nesting, and the result would not be the nesting you wrote.\n\n## Related tools {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
    }
   },
   "links": {
@@ -611,7 +611,7 @@
   "lock": {
    "version": 1,
    "tool": "html-to-jsx",
-   "facts": "eb96df047852d93d",
+   "facts": "260ea84c5091bb70",
    "links": "f75a8be09640735a",
    "tours": {
     "main": {
@@ -655,6 +655,10 @@
       "privacy": {
        "text": "30f2b5a4b1ffe292",
        "refs": "4650a78357f15afb"
+      },
+      "faq": {
+       "text": "bd7dad3b80d46745",
+       "refs": "0faf42051c4c79b1"
       },
       "related": {
        "text": "a80875a5ef6ed01d",

@@ -3,7 +3,7 @@
  "version": 1,
  "from": {
   "version": "0.0.1",
-  "commit": "9bfc96c",
+  "commit": "e7acf3f",
   "dirty": false
  },
  "tool": "hex-ascii",
@@ -114,7 +114,7 @@
    "history.kinds.to-hex": "Text → Hex",
    "history.kinds.to-text": "Hex → Text",
    "history.records": "Der Text oder das Hex, das Sie eingegeben oder eingefügt haben, die Richtung, Kodierung und das Format und das Ergebnis.",
-   "history.never": "Eine Eingabe über den Grenzen (1 MB Text, 5 MB Hex: das Tool lehnt sie ab). Hex und Text werden unverschlüsselt gespeichert — ein Master-Passwort verschlüsselt sie nicht.",
+   "history.never": "Eine Eingabe über den Grenzen (1.048.576 Zeichen Text, 5.242.880 Zeichen Hex: das Tool lehnt sie ab). Hex und Text werden unverschlüsselt gespeichert — ein Master-Passwort verschlüsselt sie nicht.",
    "options.direction": "Richtung",
    "options.toHex": "Text zu Hex",
    "options.toText": "Hex zu Text",
@@ -140,8 +140,8 @@
     "other": "{count} Bytes"
    },
    "errors.placed": "Zeile {line}, Spalte {column}: {message}",
-   "errors.textTooLarge": "Der Text ist größer als 1 MB. „Text zu Hex“ verarbeitet bis zu 1 MB.",
-   "errors.hexTooLarge": "Die Eingabe ist größer als 5 MB. „Hex zu Text“ verarbeitet bis zu 5 MB.",
+   "errors.textTooLarge": "Der Text ist länger als {max} Zeichen. „Text zu Hex“ verarbeitet bis zu {max} Zeichen.",
+   "errors.hexTooLarge": "Die Eingabe ist länger als {max} Zeichen. „Hex zu Text“ verarbeitet bis zu {max} Zeichen.",
    "errors.notHexDigit": "{char} ist keine Hexadezimalziffer",
    "errors.hexOdd": "ungerade Anzahl von Hexadezimalziffern in „{chunk}“",
    "errors.escapeEmpty": "\\x ohne Hexadezimalziffern",
@@ -186,7 +186,7 @@
    "history.kinds.to-hex": "Text → hex",
    "history.kinds.to-text": "Hex → text",
    "history.records": "The text or hex you typed or pasted, the direction, encoding and format, and the result.",
-   "history.never": "An input over the limits (1 MB of text, 5 MB of hex: the tool refuses it). Hex and text are kept in clear — a master password does not encrypt them.",
+   "history.never": "An input over the limits (1,048,576 characters of text, 5,242,880 characters of hex: the tool refuses it). Hex and text are kept in clear — a master password does not encrypt them.",
    "options.direction": "Direction",
    "options.toHex": "Text to hex",
    "options.toText": "Hex to text",
@@ -212,8 +212,8 @@
     "other": "{count} bytes"
    },
    "errors.placed": "Line {line}, column {column}: {message}",
-   "errors.textTooLarge": "Text is larger than 1 MB. Text to hex works with up to 1 MB.",
-   "errors.hexTooLarge": "Input is larger than 5 MB. Hex to text works with up to 5 MB.",
+   "errors.textTooLarge": "Text is longer than {max} characters. Text to hex works with up to {max} characters.",
+   "errors.hexTooLarge": "Input is longer than {max} characters. Hex to text works with up to {max} characters.",
    "errors.notHexDigit": "{char} is not a hex digit",
    "errors.hexOdd": "odd number of hex digits in \"{chunk}\"",
    "errors.escapeEmpty": "\\x without hex digits",
@@ -258,7 +258,7 @@
    "history.kinds.to-hex": "Texto → hex",
    "history.kinds.to-text": "Hex → texto",
    "history.records": "El texto o el hex que escribiste o pegaste, la dirección, la codificación y el formato, y el resultado.",
-   "history.never": "Una entrada por encima de los límites (1 MB de texto, 5 MB de hex: la herramienta la rechaza). El hex y el texto se guardan sin cifrar — una contraseña maestra no los cifra.",
+   "history.never": "Una entrada por encima de los límites (1.048.576 caracteres de texto, 5.242.880 caracteres de hex: la herramienta la rechaza). El hex y el texto se guardan sin cifrar — una contraseña maestra no los cifra.",
    "options.direction": "Dirección",
    "options.toHex": "Texto a hex",
    "options.toText": "Hex a texto",
@@ -285,8 +285,8 @@
     "other": "{count} bytes"
    },
    "errors.placed": "Línea {line}, columna {column}: {message}",
-   "errors.textTooLarge": "El texto supera 1 MB. «Texto a hex» admite hasta 1 MB.",
-   "errors.hexTooLarge": "La entrada supera 5 MB. «Hex a texto» admite hasta 5 MB.",
+   "errors.textTooLarge": "El texto supera {max} caracteres. «Texto a hex» admite hasta {max} caracteres.",
+   "errors.hexTooLarge": "La entrada supera {max} caracteres. «Hex a texto» admite hasta {max} caracteres.",
    "errors.notHexDigit": "{char} no es un dígito hexadecimal",
    "errors.hexOdd": "número impar de dígitos hexadecimales en «{chunk}»",
    "errors.escapeEmpty": "\\x sin dígitos hexadecimales",
@@ -335,7 +335,7 @@
    "history.kinds.to-hex": "Texte → hex",
    "history.kinds.to-text": "Hex → texte",
    "history.records": "Le texte ou l’hexadécimal que vous avez saisi ou collé, le sens, l’encodage et le format, et le résultat.",
-   "history.never": "Une entrée au-delà des limites (1 Mo de texte, 5 Mo d’hexadécimal : l’outil la refuse). L’hexadécimal et le texte sont conservés en clair — un mot de passe principal ne les chiffre pas.",
+   "history.never": "Une entrée au-delà des limites (1 048 576 caractères de texte, 5 242 880 caractères d’hexadécimal : l’outil la refuse). L’hexadécimal et le texte sont conservés en clair — un mot de passe principal ne les chiffre pas.",
    "options.direction": "Sens",
    "options.toHex": "Texte en hex",
    "options.toText": "Hex en texte",
@@ -362,8 +362,8 @@
     "other": "{count} octets"
    },
    "errors.placed": "Ligne {line}, colonne {column} : {message}",
-   "errors.textTooLarge": "Le texte dépasse 1 Mo. « Texte en hex » accepte jusqu’à 1 Mo.",
-   "errors.hexTooLarge": "L’entrée dépasse 5 Mo. « Hex en texte » accepte jusqu’à 5 Mo.",
+   "errors.textTooLarge": "Le texte dépasse {max} caractères. « Texte en hex » accepte jusqu’à {max} caractères.",
+   "errors.hexTooLarge": "L’entrée dépasse {max} caractères. « Hex en texte » accepte jusqu’à {max} caractères.",
    "errors.notHexDigit": "{char} n’est pas un chiffre hexadécimal",
    "errors.hexOdd": "nombre impair de chiffres hexadécimaux dans « {chunk} »",
    "errors.escapeEmpty": "\\x sans chiffres hexadécimaux",
@@ -412,7 +412,7 @@
    "history.kinds.to-hex": "Texto → hex",
    "history.kinds.to-text": "Hex → texto",
    "history.records": "O texto ou o hex que você digitou ou colou, a direção, a codificação e o formato, e o resultado.",
-   "history.never": "Uma entrada acima dos limites (1 MB de texto, 5 MB de hex: a ferramenta a recusa). Hex e texto são guardados sem criptografia — uma senha mestra não os criptografa.",
+   "history.never": "Uma entrada acima dos limites (1.048.576 caracteres de texto, 5.242.880 caracteres de hex: a ferramenta a recusa). Hex e texto são guardados sem criptografia — uma senha mestra não os criptografa.",
    "options.direction": "Direção",
    "options.toHex": "Texto para hex",
    "options.toText": "Hex para texto",
@@ -439,8 +439,8 @@
     "other": "{count} bytes"
    },
    "errors.placed": "Linha {line}, coluna {column}: {message}",
-   "errors.textTooLarge": "O texto tem mais de 1 MB. “Texto para hex” aceita até 1 MB.",
-   "errors.hexTooLarge": "A entrada tem mais de 5 MB. “Hex para texto” aceita até 5 MB.",
+   "errors.textTooLarge": "O texto tem mais de {max} caracteres. “Texto para hex” aceita até {max} caracteres.",
+   "errors.hexTooLarge": "A entrada tem mais de {max} caracteres. “Hex para texto” aceita até {max} caracteres.",
    "errors.notHexDigit": "{char} não é um dígito hexadecimal",
    "errors.hexOdd": "número ímpar de dígitos hexadecimais em “{chunk}”",
    "errors.escapeEmpty": "\\x sem dígitos hexadecimais",
@@ -489,7 +489,7 @@
    "history.kinds.to-hex": "Текст → hex",
    "history.kinds.to-text": "Hex → текст",
    "history.records": "Текст или hex, который вы ввели или вставили, направление, кодировка и формат и результат.",
-   "history.never": "Ввод сверх пределов (1 МБ текста, 5 МБ hex: инструмент его отклоняет). Hex и текст хранятся в открытом виде — мастер-пароль их не шифрует.",
+   "history.never": "Ввод сверх пределов (1 048 576 знаков текста, 5 242 880 знаков hex: инструмент его отклоняет). Hex и текст хранятся в открытом виде — мастер-пароль их не шифрует.",
    "options.direction": "Направление",
    "options.toHex": "Текст в hex",
    "options.toText": "Hex в текст",
@@ -517,8 +517,8 @@
     "other": "{count} байта"
    },
    "errors.placed": "Строка {line}, столбец {column}: {message}",
-   "errors.textTooLarge": "Текст больше 1 МБ. «Текст в hex» работает с текстом до 1 МБ.",
-   "errors.hexTooLarge": "Ввод больше 5 МБ. «Hex в текст» работает с вводом до 5 МБ.",
+   "errors.textTooLarge": "Текст длиннее {max} знаков. «Текст в hex» работает с текстом до {max} знаков.",
+   "errors.hexTooLarge": "Ввод длиннее {max} знаков. «Hex в текст» работает с вводом до {max} знаков.",
    "errors.notHexDigit": "{char} — не шестнадцатеричная цифра",
    "errors.hexOdd": "нечётное число шестнадцатеричных цифр в «{chunk}»",
    "errors.escapeEmpty": "после \\x нет шестнадцатеричных цифр",
@@ -916,7 +916,7 @@
       "hexdump"
      ]
     },
-    "body": "\n# Hex to text and text to hex converter\n\n{{facts.summary}}\n\n{{media.demo}}\n\nThe Hex and Text tool shows the bytes of a text in hex and reads hex back as text. It counts the bytes, says where the\nbytes are not valid in the chosen encoding, and shows control characters as symbols.\n\nIt works in the browser tab, offline: nothing you paste is sent anywhere.\n\n## How it works {#how}\n\nIn {{ui:options.toHex}} mode the text is turned into bytes in the chosen {{ui:options.encoding}} and written in hex in\nthe chosen {{ui:options.format}}. The text is taken as it is, without trimming; a line break is the byte `0a`.\n\nIn {{ui:options.toText}} mode the tool reads hex in many shapes: `48656c6c6f`, `48 65 6c`, `0x48, 0x65`, `\\x48\\x65`, a\nC array with its braces. Spaces, commas and line breaks separate bytes. An error names the line and the column. Bytes\nthat are not valid in the encoding are shown as U+FFFD, and a note names the first one.\n\n{{ui:options.swap}} puts the result into the input and turns the direction around. The result follows every edit up to\n{{facts.limits.LIVE_INPUT}} characters; a larger input is converted after a short pause.\n\n## Step by step {#steps}\n\n### Text to hex and back {#tour.main}\n\n1. Type text: its bytes appear in hex, with their count. {#step.main.text}\n2. {{ui:options.format}} writes the bytes spaced, with colons, as a C array or as a dump. {#step.main.format}\n3. {{ui:options.swap}} reads the hex back as text. {#step.main.swap}\n4. Copy the result. {#step.main.copy}\n\n### Bytes from another encoding {#tour.encoding}\n\n{{media.shot.not-utf8}}\n\n1. {{ui:options.toText}} reads bytes written in hex. {#step.encoding.direction}\n2. A byte that is not UTF-8 shows as U+FFFD, and a note names its place. {#step.encoding.bytes}\n3. In ISO-8859-1 every byte is one character. {#step.encoding.latin1}\n\n## Settings {#settings}\n\n{{facts.settings}}\n\n- Whether the tool turns text into hex or hex into text. {{ui:options.swap}} changes it too. {#setting.mode}\n- How text becomes bytes and back. One encoding serves both directions. {#setting.encoding}\n- How {{ui:options.toHex}} writes the bytes: together, spaced, with colons or commas, as a C array, as `\\x` escapes,\n  or as a dump with offsets and text. {#setting.format}\n- Writes the hex digits in upper case. {#setting.uppercase}\n- Breaks the hex into lines of so many bytes. Not used by {{ui:formats.dump}}, which always has 16. {#setting.bytesPerLine}\n\n## Limits {#limits}\n\n{{facts.limits}}\n\n## What stays on your computer {#privacy}\n\n{{facts.history}}\n\n## From the new tab {#new-tab}\n\n{{facts.newTab}}\n\n## Related tools {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+    "body": "\n# Hex to text and text to hex converter\n\n{{facts.summary}}\n\n{{media.demo}}\n\nThe Hex and Text tool shows the bytes of a text in hex and reads hex back as text. It counts the bytes, says where the\nbytes are not valid in the chosen encoding, and shows control characters as symbols.\n\nIt works in the browser tab, offline: nothing you paste is sent anywhere.\n\n## How it works {#how}\n\nIn {{ui:options.toHex}} mode the text is turned into bytes in the chosen {{ui:options.encoding}} and written in hex in\nthe chosen {{ui:options.format}}. The text is taken as it is, without trimming; a line break is the byte `0a`.\n\nIn {{ui:options.toText}} mode the tool reads hex in many shapes: `48656c6c6f`, `48 65 6c`, `0x48, 0x65`, `\\x48\\x65`, a\nC array with its braces. Spaces, commas and line breaks separate bytes. An error names the line and the column. Bytes\nthat are not valid in the encoding are shown as U+FFFD, and a note names the first one.\n\n{{ui:options.swap}} puts the result into the input and turns the direction around. The result follows every edit up to\n{{facts.limits.LIVE_INPUT}} characters; a larger input is converted after a short pause.\n\n## Step by step {#steps}\n\n### Text to hex and back {#tour.main}\n\n1. Type text: its bytes appear in hex, with their count. {#step.main.text}\n2. {{ui:options.format}} writes the bytes spaced, with colons, as a C array or as a dump. {#step.main.format}\n3. {{ui:options.swap}} reads the hex back as text. {#step.main.swap}\n4. Copy the result. {#step.main.copy}\n\n### Bytes from another encoding {#tour.encoding}\n\n{{media.shot.not-utf8}}\n\n1. {{ui:options.toText}} reads bytes written in hex. {#step.encoding.direction}\n2. A byte that is not UTF-8 shows as U+FFFD, and a note names its place. {#step.encoding.bytes}\n3. In ISO-8859-1 every byte is one character. {#step.encoding.latin1}\n\n## Settings {#settings}\n\n{{facts.settings}}\n\n- Whether the tool turns text into hex or hex into text. {{ui:options.swap}} changes it too. {#setting.mode}\n- How text becomes bytes and back. One encoding serves both directions. {#setting.encoding}\n- How {{ui:options.toHex}} writes the bytes: together, spaced, with colons or commas, as a C array, as `\\x` escapes,\n  or as a dump with offsets and text. {#setting.format}\n- Writes the hex digits in upper case. {#setting.uppercase}\n- Breaks the hex into lines of so many bytes. Not used by {{ui:formats.dump}}, which always has 16. {#setting.bytesPerLine}\n\n## Limits {#limits}\n\n{{facts.limits}}\n\n## What stays on your computer {#privacy}\n\n{{facts.history}}\n\n## From the new tab {#new-tab}\n\n{{facts.newTab}}\n\n## Questions and answers {#faq}\n\n### Why does the text show � instead of some characters? {#faq.replacement}\n\nThe bytes are not valid text in the chosen {{ui:options.encoding}}. Each invalid sequence is shown as U+FFFD, the\nreplacement character, and a note names the byte where the trouble starts. In UTF-8 it may be text written in another\nencoding, such as `e9` for é in ISO-8859-1, or a character cut in the middle\n([RFC 3629, section 3](https://www.rfc-editor.org/rfc/rfc3629.html#section-3)). In UTF-16 it is an unpaired surrogate or an\nodd last byte ([RFC 2781, section 2](https://www.rfc-editor.org/rfc/rfc2781.html#section-2)). Choose ISO-8859-1 to see every\nbyte as one character.\n\n### What forms of hex can it read? {#faq.input}\n\nDigits together (`48656c6c6f`) or in groups, with `0x` before each byte or a whole run, `\\x` escapes, and a C array with\nits braces. Spaces, line breaks, commas, colons, semicolons, hyphens and brackets separate bytes, and the forms can be\nmixed; upper and lower case are both read. The output of `xxd` or `hexdump -C` is not: {{ui:errors.dump}}\n\n### What do the error messages mean? {#faq.errors}\n\nEach error names the line and the column.\n\n- A character is not a hex digit: a typo, or a letter after `f`. A character nobody can see is named by its code point,\n  such as U+200B.\n- An odd number of hex digits: a group lacks half of a byte, and the error quotes the group.\n- {{ui:errors.prefixEmpty}}, {{ui:errors.escapeEmpty}}: a prefix with nothing after it.\n- In {{ui:options.toHex}}, a character is not in ISO-8859-1: that encoding has only the first 256 code points. Choose\n  UTF-8 or UTF-16 for it.\n\n### What is the difference between hex and text? {#faq.bytes}\n\nText is characters; a file or a message holds bytes, and hex writes each byte as two digits from `00` to `ff`. An\nencoding maps one to the other. An ASCII character ([RFC 20](https://www.rfc-editor.org/rfc/rfc20.html)) is one byte in\nUTF-8 and in ISO-8859-1: `H` is `48`. Other characters take two to four bytes in UTF-8, so `é€😀` is 9 bytes. In UTF-16\nevery character takes two or four. The tool counts the bytes under the hex.\n\n### Which encoding should I choose? {#faq.encodings}\n\nThe one the bytes were written in. UTF-8 ([RFC 3629](https://www.rfc-editor.org/rfc/rfc3629.html)) is the default. UTF-16\nLE and BE ([RFC 2781](https://www.rfc-editor.org/rfc/rfc2781.html)) differ in the order of the two bytes of each code unit;\n{{ui:options.toHex}} writes them with no byte order mark. ISO-8859-1 makes each byte one character, byte for code\npoint; it is not windows-1252, which browsers mean by the label `latin1`\n([MDN: encodings](https://developer.mozilla.org/en-US/docs/Web/API/Encoding_API/Encodings)). {{ui:options.toText}}\nkeeps a byte order mark at the start and says {{ui:notes.bom}}\n\n### Why do some characters show as symbols? {#faq.controls}\n\nThey are control characters, such as NUL, a carriage return or DEL, which have no shape of their own. The result shows\nthem as symbols such as ␀ and ␍, and a note says how many; tabs and line feeds stay as they are. C1 control characters\n(U+0080 to U+009F) have no symbols and stay invisible. {{kit:copy.copy}} and {{ui:options.swap}} take the real\ncharacters, not the symbols.\n\n### Can it convert a hex number to decimal? {#faq.number}\n\nNo: it reads hex as bytes of text. {{tool:number-base}} converts a number between hex, decimal and other bases.\n\n### How large an input can it take? {#faq.limits}\n\n{{ui:options.toHex}} takes up to {{facts.limits.MAX_TEXT_INPUT}} characters; more, and the tool says\n{{ui:errors.textTooLarge max=MAX_TEXT_INPUT}} {{ui:options.toText}} takes up to {{facts.limits.MAX_HEX_INPUT}} characters; more:\n{{ui:errors.hexTooLarge max=MAX_HEX_INPUT}} The result follows every edit up to {{facts.limits.LIVE_INPUT}} characters, and a larger\ninput is converted {{facts.limits.SETTLE_MS}} ms after the last edit.\n\n### Is what I paste sent anywhere? {#faq.sent}\n\nNo. The tool converts in the browser tab, and its code makes no network request, so it works offline too. With Pro,\nthe history keeps the text or the hex you typed, with the options and the result, in this browser. They are kept in\nclear: a master password does not encrypt them. An input over the limits is not kept.\n\n## Related tools {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
    }
   },
   "links": {
@@ -961,7 +961,7 @@
   "lock": {
    "version": 1,
    "tool": "hex-ascii",
-   "facts": "ec45d9c8b329d19e",
+   "facts": "01877621a8f1144e",
    "links": "007abd55560c5cc4",
    "tours": {
     "main": {
@@ -1011,6 +1011,10 @@
       "new-tab": {
        "text": "0ec3284bedd6dc44",
        "refs": "241a95032ba48577"
+      },
+      "faq": {
+       "text": "da276e28939a3e07",
+       "refs": "cdc8e1a585278bd8"
       },
       "related": {
        "text": "a80875a5ef6ed01d",

@@ -3,7 +3,7 @@
  "version": 1,
  "from": {
   "version": "0.0.1",
-  "commit": "9bfc96c",
+  "commit": "e7acf3f",
   "dirty": false
  },
  "tool": "subnet",
@@ -63,6 +63,7 @@
  ],
  "limits": {
   "MAX_FIELD": 1000,
+  "DETECT_MAX": 65536,
   "MAX_LIST_CHARS": 8388608,
   "MAX_ENTRIES": 500000,
   "LIVE_ENTRIES": 2000,
@@ -88,7 +89,7 @@
    "history.kinds.match": "Zugeordnet",
    "history.kinds.summarize": "Zusammengefasst",
    "history.records": "Der Block, den Sie erklärt oder aufgeteilt haben (mit der Art der Aufteilung), und die Listen aus Adressen und Blöcken, die Sie zugeordnet oder zusammengefasst haben, mit dem Ergebnis.",
-   "history.never": "Eine Liste über 8 MB oder 500.000 Einträgen (das Tool nimmt sie nicht an) und der kopierte Text selbst. Wird unverschlüsselt gespeichert — ein Master-Passwort verschlüsselt ihn nicht.",
+   "history.never": "Eine Liste über 8.388.608 Zeichen oder 500.000 Einträgen (das Tool nimmt sie nicht an) und der kopierte Text selbst. Wird unverschlüsselt gespeichert — ein Master-Passwort verschlüsselt ihn nicht.",
    "tasks.label": "Aufgabe",
    "tasks.explain": "Erklären",
    "tasks.match": "Zuordnen",
@@ -171,8 +172,8 @@
     "one": "{n} Zeile konnte nicht gelesen werden und fehlt im Ergebnis.",
     "other": "{n} Zeilen konnten nicht gelesen werden und fehlen im Ergebnis."
    },
-   "lists.tooLong": "Die Liste ist länger als 8 MB.",
-   "lists.tooMany": "Die Liste hat mehr als 500.000 Einträge.",
+   "lists.tooLong": "Die Liste ist länger als {max} Zeichen.",
+   "lists.tooMany": "Die Liste hat mehr als {max} Einträge.",
    "lists.error": "Zeile {line}: {message}",
    "lists.errorMore": {
     "one": "Zeile {line}: {message} (und {count} weitere Zeile, die nicht gelesen werden konnte)",
@@ -287,7 +288,7 @@
    "history.kinds.match": "Matched",
    "history.kinds.summarize": "Summarized",
    "history.records": "The block you explained or split (with how it was split), and the lists of addresses and blocks you matched or summarized, with the outcome.",
-   "history.never": "A list over 8 MB or 500,000 entries (the tool does not take it), and the copied text itself. Kept in clear — a master password does not encrypt it.",
+   "history.never": "A list over 8,388,608 characters or 500,000 entries (the tool does not take it), and the copied text itself. Kept in clear — a master password does not encrypt it.",
    "tasks.label": "Task",
    "tasks.explain": "Explain",
    "tasks.match": "Match",
@@ -370,8 +371,8 @@
     "one": "{n} line could not be read and is not in the result.",
     "other": "{n} lines could not be read and are not in the result."
    },
-   "lists.tooLong": "The list is longer than 8 MB.",
-   "lists.tooMany": "The list has more than 500,000 entries.",
+   "lists.tooLong": "The list is longer than {max} characters.",
+   "lists.tooMany": "The list has more than {max} entries.",
    "lists.error": "Line {line}: {message}",
    "lists.errorMore": {
     "one": "Line {line}: {message} (and {count} more line that could not be read)",
@@ -486,7 +487,7 @@
    "history.kinds.match": "Asociado",
    "history.kinds.summarize": "Resumido",
    "history.records": "El bloque que explicaste o dividiste (con la forma de dividirlo) y las listas de direcciones y bloques que asociaste o resumiste, con el resultado.",
-   "history.never": "Una lista de más de 8 MB o 500 000 entradas (la herramienta no la acepta) y el propio texto copiado. Se guarda en claro: una contraseña maestra no lo cifra.",
+   "history.never": "Una lista de más de 8.388.608 caracteres o 500 000 entradas (la herramienta no la acepta) y el propio texto copiado. Se guarda en claro: una contraseña maestra no lo cifra.",
    "tasks.label": "Tarea",
    "tasks.explain": "Explicar",
    "tasks.match": "Asociar",
@@ -578,8 +579,8 @@
     "many": "{n} líneas no se pudieron leer y no están en el resultado.",
     "other": "{n} líneas no se pudieron leer y no están en el resultado."
    },
-   "lists.tooLong": "La lista supera los 8 MB.",
-   "lists.tooMany": "La lista tiene más de 500 000 entradas.",
+   "lists.tooLong": "La lista supera los {max} caracteres.",
+   "lists.tooMany": "La lista tiene más de {max} entradas.",
    "lists.error": "Línea {line}: {message}",
    "lists.errorMore": {
     "one": "Línea {line}: {message} (y {count} línea más que no se pudo leer)",
@@ -700,7 +701,7 @@
    "history.kinds.match": "Associé",
    "history.kinds.summarize": "Résumé",
    "history.records": "Le bloc que vous avez expliqué ou divisé (avec la manière de le diviser), et les listes d’adresses et de blocs que vous avez associées ou résumées, avec le résultat.",
-   "history.never": "Une liste de plus de 8 Mo ou de 500 000 entrées (l’outil ne l’accepte pas) et le texte copié lui-même. Conservé en clair : un mot de passe principal ne le chiffre pas.",
+   "history.never": "Une liste de plus de 8 388 608 caractères ou de 500 000 entrées (l’outil ne l’accepte pas) et le texte copié lui-même. Conservé en clair : un mot de passe principal ne le chiffre pas.",
    "tasks.label": "Tâche",
    "tasks.explain": "Expliquer",
    "tasks.match": "Associer",
@@ -792,8 +793,8 @@
     "many": "{n} lignes n’ont pas pu être lues et ne sont pas dans le résultat.",
     "other": "{n} lignes n’ont pas pu être lues et ne sont pas dans le résultat."
    },
-   "lists.tooLong": "La liste dépasse 8 Mo.",
-   "lists.tooMany": "La liste compte plus de 500 000 entrées.",
+   "lists.tooLong": "La liste dépasse {max} caractères.",
+   "lists.tooMany": "La liste compte plus de {max} entrées.",
    "lists.error": "Ligne {line} : {message}",
    "lists.errorMore": {
     "one": "Ligne {line} : {message} (et {count} autre ligne qui n’a pas pu être lue)",
@@ -914,7 +915,7 @@
    "history.kinds.match": "Associado",
    "history.kinds.summarize": "Resumido",
    "history.records": "O bloco que você explicou ou dividiu (com a forma de dividi-lo) e as listas de endereços e blocos que você associou ou resumiu, com o resultado.",
-   "history.never": "Uma lista com mais de 8 MB ou 500.000 entradas (a ferramenta não a aceita) e o próprio texto copiado. Guardado em claro — uma senha mestra não o criptografa.",
+   "history.never": "Uma lista com mais de 8.388.608 caracteres ou 500.000 entradas (a ferramenta não a aceita) e o próprio texto copiado. Guardado em claro — uma senha mestra não o criptografa.",
    "tasks.label": "Tarefa",
    "tasks.explain": "Explicar",
    "tasks.match": "Associar",
@@ -1006,8 +1007,8 @@
     "many": "{n} linhas não puderam ser lidas e não estão no resultado.",
     "other": "{n} linhas não puderam ser lidas e não estão no resultado."
    },
-   "lists.tooLong": "A lista tem mais de 8 MB.",
-   "lists.tooMany": "A lista tem mais de 500.000 entradas.",
+   "lists.tooLong": "A lista tem mais de {max} caracteres.",
+   "lists.tooMany": "A lista tem mais de {max} entradas.",
    "lists.error": "Linha {line}: {message}",
    "lists.errorMore": {
     "one": "Linha {line}: {message} (e mais {count} linha que não pôde ser lida)",
@@ -1128,7 +1129,7 @@
    "history.kinds.match": "Сопоставлено",
    "history.kinds.summarize": "Агрегировано",
    "history.records": "Блок, который вы разбирали или делили (с тем, как он разделён), и списки адресов и блоков, которые вы сопоставляли или агрегировали, с итогом.",
-   "history.never": "Список больше 8 МБ или 500 000 записей (инструмент его не принимает) и сам скопированный текст. Хранится открытым текстом — мастер-пароль его не шифрует.",
+   "history.never": "Список больше 8 388 608 знаков или 500 000 записей (инструмент его не принимает) и сам скопированный текст. Хранится открытым текстом — мастер-пароль его не шифрует.",
    "tasks.label": "Задача",
    "tasks.explain": "Разбор",
    "tasks.match": "Сопоставление",
@@ -1229,8 +1230,8 @@
     "many": "Не удалось прочитать строк: {n}. Их нет в результате.",
     "other": "Не удалось прочитать строк: {n}. Их нет в результате."
    },
-   "lists.tooLong": "Список длиннее 8 МБ.",
-   "lists.tooMany": "В списке больше 500 000 записей.",
+   "lists.tooLong": "Список длиннее {max} знаков.",
+   "lists.tooMany": "В списке больше {max} записей.",
    "lists.error": "Строка {line}: {message}",
    "lists.errorMore": {
     "one": "Строка {line}: {message} (и ещё строк, которые не удалось прочитать: {count})",
@@ -1773,7 +1774,7 @@
       "summarize cidr"
      ]
     },
-    "body": "\n# Subnet calculator for IPv4 and IPv6\n\n{{facts.summary}}\n\n{{media.demo}}\n\nThe Subnet Calculator reads an IPv4 or IPv6 block and shows what it holds: the network, the netmask and the wildcard\nmask, the first and the last address, the broadcast address, the usable hosts and the bits in binary. It splits a block\ninto smaller ones, tells which block each address of a list falls into, and turns a list of blocks and ranges into the\nfewest blocks that cover them.\n\nAn address is only a number here: the tool works offline in the browser tab, nothing is sent and nothing is looked up.\n\n## How it works {#how}\n\nChoose a task in {{ui:tasks.label}}. In {{ui:tasks.explain}}, type a block into {{ui:fields.block}}: a CIDR block, an\naddress with a netmask or a wildcard mask, or one address. The rows follow every edit, each with its own copy button.\nAn address with host bits set is read as its block, and a note under the field says so.\n\n{{ui:tasks.split}} keeps the same block and divides it by a new prefix length or by a number of subnets. The table is\npaged, and a split of up to {{facts.limits.MAX_COPY_ROWS}} subnets can be copied whole. {{ui:tasks.match}} takes a list\nof addresses and a list of blocks and gives each address the narrowest block that holds it. {{ui:tasks.summarize}}\nmerges blocks, addresses and ranges into as few blocks as possible.\n\nA list of up to {{facts.limits.LIVE_ENTRIES}} entries is worked out on every edit. A longer one is handled in a\nbackground worker a moment after you stop typing, so the page keeps answering.\n\n## Step by step {#steps}\n\n### Explain a block and split it {#tour.main}\n\n1. Paste an address with its prefix: its block is explained. {#step.main.paste}\n2. {{ui:tasks.split}} keeps the block. {#step.main.split}\n3. A new prefix of 24 cuts it into four subnets. {#step.main.prefix}\n4. {{ui:split.copySubnets}} puts them on the clipboard. {#step.main.copy}\n\n### Split into a number of subnets {#tour.count}\n\n1. {{ui:fields.byCount}} asks how many subnets you need. {#step.count.by}\n2. For three, the block is cut into four equal ones: the nearest power of two. {#step.count.number}\n\n### Match addresses to blocks {#tour.match}\n\n1. Paste the addresses, one per line. {#step.match.addresses}\n2. Paste the blocks: each address gets the narrowest block that holds it. {#step.match.blocks}\n3. {{ui:match.copyOutside}} copies the addresses that are in no block. {#step.match.outside}\n\n### Summarize a list {#tour.summarize}\n\n1. Paste blocks one per line: neighbours are merged into one block. {#step.summarize.list}\n2. {{ui:summarize.copyAll}} puts the result on the clipboard. {#step.summarize.copy}\n\n## Settings {#settings}\n\n{{facts.settings}}\n\n- The task the tool opens with: the one you used last. {#setting.task}\n- How {{ui:tasks.split}} divides a block: into subnets of a new prefix length, or into at least a number of subnets.\n  {#setting.by}\n\n## Limits {#limits}\n\n{{facts.limits}}\n\n## What stays on your computer {#privacy}\n\n{{facts.history}}\n\n## From the new tab {#new-tab}\n\n{{facts.newTab}}\n\n## Related tools {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+    "body": "\n# Subnet calculator for IPv4 and IPv6\n\n{{facts.summary}}\n\n{{media.demo}}\n\nThe Subnet Calculator reads an IPv4 or IPv6 block and shows what it holds: the network, the netmask and the wildcard\nmask, the first and the last address, the broadcast address, the usable hosts and the bits in binary. It splits a block\ninto smaller ones, tells which block each address of a list falls into, and turns a list of blocks and ranges into the\nfewest blocks that cover them.\n\nAn address is only a number here: the tool works offline in the browser tab, nothing is sent and nothing is looked up.\n\n## How it works {#how}\n\nChoose a task in {{ui:tasks.label}}. In {{ui:tasks.explain}}, type a block into {{ui:fields.block}}: a CIDR block, an\naddress with a netmask or a wildcard mask, or one address. The rows follow every edit, each with its own copy button.\nAn address with host bits set is read as its block, and a note under the field says so.\n\n{{ui:tasks.split}} keeps the same block and divides it by a new prefix length or by a number of subnets. The table is\npaged, and a split of up to {{facts.limits.MAX_COPY_ROWS}} subnets can be copied whole. {{ui:tasks.match}} takes a list\nof addresses and a list of blocks and gives each address the narrowest block that holds it. {{ui:tasks.summarize}}\nmerges blocks, addresses and ranges into as few blocks as possible.\n\nA list of up to {{facts.limits.LIVE_ENTRIES}} entries is worked out on every edit. A longer one is handled in a\nbackground worker a moment after you stop typing, so the page keeps answering.\n\n## Step by step {#steps}\n\n### Explain a block and split it {#tour.main}\n\n1. Paste an address with its prefix: its block is explained. {#step.main.paste}\n2. {{ui:tasks.split}} keeps the block. {#step.main.split}\n3. A new prefix of 24 cuts it into four subnets. {#step.main.prefix}\n4. {{ui:split.copySubnets}} puts them on the clipboard. {#step.main.copy}\n\n### Split into a number of subnets {#tour.count}\n\n1. {{ui:fields.byCount}} asks how many subnets you need. {#step.count.by}\n2. For three, the block is cut into four equal ones: the nearest power of two. {#step.count.number}\n\n### Match addresses to blocks {#tour.match}\n\n1. Paste the addresses, one per line. {#step.match.addresses}\n2. Paste the blocks: each address gets the narrowest block that holds it. {#step.match.blocks}\n3. {{ui:match.copyOutside}} copies the addresses that are in no block. {#step.match.outside}\n\n### Summarize a list {#tour.summarize}\n\n1. Paste blocks one per line: neighbours are merged into one block. {#step.summarize.list}\n2. {{ui:summarize.copyAll}} puts the result on the clipboard. {#step.summarize.copy}\n\n## Settings {#settings}\n\n{{facts.settings}}\n\n- The task the tool opens with: the one you used last. {#setting.task}\n- How {{ui:tasks.split}} divides a block: into subnets of a new prefix length, or into at least a number of subnets.\n  {#setting.by}\n\n## Limits {#limits}\n\n{{facts.limits}}\n\n## What stays on your computer {#privacy}\n\n{{facts.history}}\n\n## From the new tab {#new-tab}\n\n{{facts.newTab}}\n\n## Questions and answers {#faq}\n\n### How many usable hosts are in a subnet? {#faq.hosts}\n\nA block of prefix length n has 2^(32 − n) IPv4 addresses, or 2^(128 − n) IPv6 addresses. In {{ui:tasks.explain}},\n{{ui:rows.addresses}} gives the number exactly, and {{ui:rows.hostCount}} gives the usable hosts with the rule under it:\n\n- IPv4: {{ui:explain.hostsAllBut4}} A /24 has 256 addresses and 254 usable hosts, a /30 has 4 and 2.\n- A /31: {{ui:explain.hostsPointToPoint4}} ([RFC 3021, section 2](https://www.rfc-editor.org/rfc/rfc3021.html#section-2))\n- A /32 or a /128: {{ui:explain.hostsOne}}\n- IPv6: {{ui:explain.hostsAllBut6}} ([RFC 4291, section 2.6.1](https://www.rfc-editor.org/rfc/rfc4291.html#section-2.6.1))\n- A /127: {{ui:explain.hostsPointToPoint6}} ([RFC 6164, section 5](https://www.rfc-editor.org/rfc/rfc6164.html#section-5))\n\nAn IPv6 /64 has 2^64 addresses. A block shorter than /64 also shows {{ui:rows.networks64}}: how many /64 networks it\nholds.\n\n### What are the network and broadcast addresses? {#faq.broadcast}\n\nThe network address is the first address of the block, with every host bit 0; the tool shows it in {{ui:rows.network}}\nwith the prefix length, and in {{ui:rows.first}}. The broadcast address of an IPv4 block is the last address, with\nevery host bit 1, also shown in {{ui:rows.last}}. A /31 and a /32 have none. For a /31 the row says\n{{ui:explain.noBroadcast31}} For a /32: {{ui:explain.noBroadcast32}} IPv6 has no broadcast address, so an IPv6 block\nhas no such row.\n\n### How do I turn a CIDR block into a range of addresses, and a range into blocks? {#faq.range}\n\nA block's range is its {{ui:rows.first}} and {{ui:rows.last}} in {{ui:tasks.explain}}; {{ui:rows.hosts}} gives the range\na host may take. The other way, write the range as `a - b` in {{ui:tasks.summarize}}: it gives the fewest CIDR blocks\nthat cover exactly those addresses. A range typed into {{ui:fields.block}} is answered with\n{{ui:messages.rangeNotBlock}} {{ui:fields.summarizeRange}} takes it there. {{ui:tasks.summarize}} also merges a whole\nlist: blocks, addresses and ranges, one per line or separated by commas; overlapping and adjacent ones become one, and\nIPv4 and IPv6 are summarized apart.\n\n### What is a wildcard mask? {#faq.wildcard}\n\nA netmask turned over: zeros for the network bits, ones for the host bits, as Cisco writes it. The wildcard mask of a\n/24 (255.255.255.0) is 0.0.0.255. {{ui:tasks.explain}} shows {{ui:rows.wildcard}} for every IPv4 block. In\n{{ui:fields.block}} you may give either mask after the address: ones then zeros is read as a netmask, zeros then ones\nas a wildcard mask, and a note says which. A mask that is neither, such as 255.0.255.0, is refused as not contiguous.\nTwo masks read both ways are taken as netmasks, with a note, such as\n{{logic:0.0.0.0 is read as a netmask (/0). As a wildcard mask (Cisco) it would mean one address: write /32 for that.}}\n\n### Is an address private or public? {#faq.private}\n\n{{ui:rows.kind}} names the narrowest entry of IANA's address registries that holds the block, such as the\nspecial-purpose ones ([IPv4](https://www.iana.org/assignments/iana-ipv4-special-registry),\n[IPv6](https://www.iana.org/assignments/iana-ipv6-special-registry)), with its RFC and whether the registry marks it\nglobally reachable. 10.0.0.0/8, 172.16.0.0/12 and 192.168.0.0/16 are {{logic:Private-Use}}\n([RFC 1918, section 3](https://www.rfc-editor.org/rfc/rfc1918.html#section-3)); 100.64.0.0/10 is\n{{logic:Shared Address Space (carrier-grade NAT)}}; fc00::/7 is {{logic:Unique-Local}}. An IPv4 block in no special\nrange is {{logic:Global unicast}}, and a block that holds special ranges without lying inside one is {{logic:Mixed}}.\nThe registries are copied into the tool, as read on {{logic:2026-11-22}}: nothing is looked up.\n\n### Why does it say host bits are set? {#faq.host-bits}\n\n`10.0.12.5/22` is an address inside a block, not the block: its host bits are not all 0. The tool clears them, explains\nthe block `10.0.12.0/22`, and a note under {{ui:fields.block}} says how it read it. The address you typed keeps its own\n{{ui:rows.address}} row, and {{ui:rows.binary}} shows its bits. In a list, such lines are read the same way, with one\nnote for all of them.\n\n### Which formats can I type, and why is 010.0.0.1 refused? {#faq.formats}\n\n{{ui:fields.blockHint}} An IPv6 block takes a prefix length only:\n{{logic:An IPv6 block takes a prefix length (/48), not a mask.}} An IPv6 address may be written in any form of\n[RFC 4291, section 2.2](https://www.rfc-editor.org/rfc/rfc4291.html#section-2.2), and may carry a zone index after `%`\n([RFC 4007, section 11](https://www.rfc-editor.org/rfc/rfc4007.html#section-11)); in brackets the zone is written `%25`\n([RFC 6874, section 2](https://www.rfc-editor.org/rfc/rfc6874.html#section-2)). A port after an address\n(`192.0.2.1:443`, `[2001:db8::1]:443`) is checked and set aside, with a note.\n\nIPv4 is read as four decimal parts of 0 to 255, nothing else. Older forms that programs read differently are refused,\nand the message says what such a program would make of them: a part with a leading zero, which\n[`inet_addr`](https://pubs.opengroup.org/onlinepubs/9799919799/functions/inet_addr.html) reads as octal (`010.0.0.1`\ncan be 10.0.0.1 or 8.0.0.1); a hexadecimal part (`0x0a`); an address of two or three parts, where zeros are filled in\n(`10.1` reads as 10.0.0.1); a single number. The message names the column of the mistake (in a list, the line).\n\n### What is the difference between {{ui:tasks.split}} and {{ui:tasks.match}}? {#faq.modes}\n\n{{ui:tasks.split}} cuts the block of {{ui:fields.block}} into equal subnets. By {{ui:fields.byPrefix}}, a /22 split at\n/24 gives four /24 subnets. By {{ui:fields.byCount}}, the tool takes the next power of two: three subnets give four, and\nthe summary line says how many are spare. {{ui:tasks.match}} takes a list of addresses and a list of blocks,\nand gives each address the narrowest block that holds it, as a router chooses the longest prefix; {{ui:tables.inBlocks}}\nsays how many blocks hold it. An IPv4 address matches only IPv4 blocks: `::ffff:10.0.0.1` is an IPv6 address and is\nnot in 10.0.0.0/8.\n\n### How large a list can it take? {#faq.limits}\n\n{{ui:fields.block}} takes up to {{facts.limits.MAX_FIELD}} characters. A list of {{ui:tasks.match}} or\n{{ui:tasks.summarize}} takes up to {{facts.limits.MAX_ENTRIES}} entries and {{facts.limits.MAX_LIST_CHARS}} characters;\nabove that the tool says {{ui:lists.tooMany max=MAX_ENTRIES}} or {{ui:lists.tooLong max=MAX_LIST_CHARS}} Up to {{facts.limits.LIVE_ENTRIES}} entries are\nworked out on every edit; a longer list goes to a background worker, so the page keeps answering. A split of any size\nis shown page by page, and up to {{facts.limits.MAX_COPY_ROWS}} subnets can be copied at once.\n\n### Does it work offline? Is anything sent? {#faq.sent}\n\nYes, it works offline, and nothing is sent: every calculation runs in the browser tab, and the tool's code makes no\nnetwork request. {{ui:rows.reverse}} is only written out: {{ui:explain.reverseNote}} With Pro, the history keeps the\nblocks and lists you work on in this browser, in clear: a master password does not encrypt it.\n\n## Related tools {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
    }
   },
   "links": {
@@ -1812,7 +1813,7 @@
   "lock": {
    "version": 1,
    "tool": "subnet",
-   "facts": "0729259b0e1d3e28",
+   "facts": "41c61c03f1b3742f",
    "links": "3e79cfb2b610cc41",
    "tours": {
     "main": {
@@ -1872,6 +1873,10 @@
       "new-tab": {
        "text": "0ec3284bedd6dc44",
        "refs": "241a95032ba48577"
+      },
+      "faq": {
+       "text": "193207bc73f9de0d",
+       "refs": "50b24293a8a1d7de"
       },
       "related": {
        "text": "a80875a5ef6ed01d",

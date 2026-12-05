@@ -3,7 +3,7 @@
  "version": 1,
  "from": {
   "version": "0.0.1",
-  "commit": "9bfc96c",
+  "commit": "e7acf3f",
   "dirty": false
  },
  "tool": "json-query",
@@ -41,6 +41,7 @@
  },
  "settings": [],
  "limits": {
+  "DETECT_MAX": 1000,
   "MAX_NODES": 1000000,
   "MAX_QUERY": 10000,
   "MAX_NESTING": 64,
@@ -65,7 +66,7 @@
    "history.kinds.edit": "Bearbeitung",
    "history.kinds.result": "Ergebnis",
    "history.records": "Das JSON-Dokument und die Abfrage, die Sie eingegeben oder eingefügt haben, und jedes kopierte Ergebnis mit der Abfrage und der Anzahl der Ergebnisse.",
-   "history.never": "Ein Dokument über 16 MB (das Tool nimmt es nicht an) und den kopierten Text selbst. Was gespeichert wird, liegt im Klartext wie geschrieben — ein Master-Passwort verschlüsselt es nicht.",
+   "history.never": "Ein Dokument über 16.777.216 Zeichen (das Tool nimmt es nicht an) und den kopierten Text selbst. Was gespeichert wird, liegt im Klartext wie geschrieben — ein Master-Passwort verschlüsselt es nicht.",
    "fields.query": "Abfrage",
    "fields.document": "Dokument",
    "fields.results": "Ergebnisse",
@@ -74,14 +75,17 @@
    "table.copy": "Kopieren",
    "hint": "JSONPath, wie RFC 9535 es definiert: $.name, ['name'], [0], [-1], [0:2], *, .., [?@.price < 10], length(), count(), match(), search(), value().",
    "running": "Läuft …",
-   "allow": "10 Sekunden erlauben",
+   "allow": {
+    "one": "{count} Sekunde erlauben",
+    "other": "{count} Sekunden erlauben"
+   },
    "count.none": "Keine Ergebnisse",
    "count.noneLower": "keine Ergebnisse",
    "count.results": {
     "one": "{count} Ergebnis",
     "other": "{count} Ergebnisse"
    },
-   "status.documentTooLong": "Das Dokument ist länger als 16 MB. Die JSON-Abfrage arbeitet mit bis zu 16 MB.",
+   "status.documentTooLong": "Das Dokument ist länger als {max} Zeichen. Die JSON-Abfrage arbeitet mit bis zu {max} Zeichen.",
    "status.staleQueryNone": "Die Abfrage hat einen Fehler. Die letzte gültige Abfrage, {query}, ergab keine Ergebnisse.",
    "status.staleQuery": "Die Abfrage hat einen Fehler. Angezeigt: {results} der letzten gültigen Abfrage: {query}",
    "status.staleDocumentNone": "Das Dokument hat einen Fehler. Das letzte gültige Dokument ergab keine Ergebnisse.",
@@ -97,8 +101,8 @@
     "one": "{shown} von {count} Ergebnis angezeigt.",
     "other": "{shown} von {count} Ergebnissen angezeigt."
    },
-   "status.valuesTooLarge": "Die Werte sind zusammen länger als 16 MB: Schränken Sie die Abfrage ein, um sie zu kopieren.",
-   "status.pathsTooLarge": "Die Pfade sind zusammen länger als 16 MB: Schränken Sie die Abfrage ein, um sie zu kopieren.",
+   "status.valuesTooLarge": "Die Werte sind zusammen länger als {max} Zeichen: Schränken Sie die Abfrage ein, um sie zu kopieren.",
+   "status.pathsTooLarge": "Die Pfade sind zusammen länger als {max} Zeichen: Schränken Sie die Abfrage ein, um sie zu kopieren.",
    "status.lonePath": "Ein Pfad enthält ein einzelnes Surrogat (\\ud800): RFC 9535 kann es nicht schreiben, daher ist dieser Pfad keine gültige Abfrage.",
    "status.documentError": "Zeile {line}, Spalte {column}: {message}",
    "errors.position": "Position {position}: {message}",
@@ -150,7 +154,7 @@
    "errors.notComparison": "! gilt für eine Abfrage, eine Funktion oder eine Klammer, nicht für einen Vergleich: Schreiben Sie !(…)",
    "errors.atOutsideFilter": "@ ist der aktuelle Knoten und wird in einem Filter verwendet: Eine Abfrage beginnt mit $",
    "errors.dollarStart": "eine Abfrage beginnt mit $ (dem Wurzelknoten)",
-   "errors.tooManyNodes": "Die Abfrage wählt mehr als 1.000.000 Knoten aus. Schränken Sie sie ein.",
+   "errors.tooManyNodes": "Die Abfrage wählt mehr als {max} Knoten aus. Schränken Sie sie ein.",
    "expected.index": "ein Index",
    "expected.selector": "ein Selektor: ein Name in Anführungszeichen, *, ein Index, ein Ausschnitt oder ein Filter",
    "expected.commaOrBracket": "\",\" oder \"]\"",
@@ -198,7 +202,7 @@
    "history.kinds.edit": "Edit",
    "history.kinds.result": "Result",
    "history.records": "The JSON document and the query you typed or pasted, and each result you copied, with the query and the number of results.",
-   "history.never": "A document over 16 MB (the tool does not take it), and the copied text itself. Kept in clear as written — a master password does not encrypt it.",
+   "history.never": "A document over 16,777,216 characters (the tool does not take it), and the copied text itself. Kept in clear as written — a master password does not encrypt it.",
    "fields.query": "Query",
    "fields.document": "Document",
    "fields.results": "Results",
@@ -207,14 +211,17 @@
    "table.copy": "Copy",
    "hint": "JSONPath as RFC 9535 defines it: $.name, ['name'], [0], [-1], [0:2], *, .., [?@.price < 10], length(), count(), match(), search(), value().",
    "running": "Running…",
-   "allow": "Allow 10 seconds",
+   "allow": {
+    "one": "Allow {count} second",
+    "other": "Allow {count} seconds"
+   },
    "count.none": "No results",
    "count.noneLower": "no results",
    "count.results": {
     "one": "{count} result",
     "other": "{count} results"
    },
-   "status.documentTooLong": "The document is longer than 16 MB. JSON Query works with up to 16 MB.",
+   "status.documentTooLong": "The document is longer than {max} characters. JSON Query works with up to {max} characters.",
    "status.staleQueryNone": "The query has an error. The last valid query, {query}, gave no results.",
    "status.staleQuery": "The query has an error. Showing {results} of the last valid query: {query}",
    "status.staleDocumentNone": "The document has an error. The last valid document gave no results.",
@@ -230,8 +237,8 @@
     "one": "Showing {shown} of {count} result.",
     "other": "Showing {shown} of {count} results."
    },
-   "status.valuesTooLarge": "The values are longer than 16 MB together: narrow the query to copy them.",
-   "status.pathsTooLarge": "The paths are longer than 16 MB together: narrow the query to copy them.",
+   "status.valuesTooLarge": "The values are longer than {max} characters together: narrow the query to copy them.",
+   "status.pathsTooLarge": "The paths are longer than {max} characters together: narrow the query to copy them.",
    "status.lonePath": "A path holds a lone surrogate (\\ud800): RFC 9535 cannot write it, so this path is not a valid query.",
    "status.documentError": "Line {line}, column {column}: {message}",
    "errors.position": "Position {position}: {message}",
@@ -283,7 +290,7 @@
    "errors.notComparison": "! applies to a query, a function or a parenthesis, not to a comparison: write !(…)",
    "errors.atOutsideFilter": "@ is the current node, used inside a filter: a query starts with $",
    "errors.dollarStart": "a query starts with $ (the root node)",
-   "errors.tooManyNodes": "The query selects more than 1,000,000 nodes. Narrow it.",
+   "errors.tooManyNodes": "The query selects more than {max} nodes. Narrow it.",
    "expected.index": "an index",
    "expected.selector": "a selector: a quoted name, *, an index, a slice or a filter",
    "expected.commaOrBracket": "\",\" or \"]\"",
@@ -331,7 +338,7 @@
    "history.kinds.edit": "Edición",
    "history.kinds.result": "Resultado",
    "history.records": "El documento JSON y la consulta que escribiste o pegaste, y cada resultado que copiaste, con la consulta y el número de resultados.",
-   "history.never": "Un documento de más de 16 MB (la herramienta no lo acepta) y el propio texto copiado. Lo que se guarda queda en claro tal como está: una contraseña maestra no lo cifra.",
+   "history.never": "Un documento de más de 16.777.216 caracteres (la herramienta no lo acepta) y el propio texto copiado. Lo que se guarda queda en claro tal como está: una contraseña maestra no lo cifra.",
    "fields.query": "Consulta",
    "fields.document": "Documento",
    "fields.results": "Resultados",
@@ -340,7 +347,11 @@
    "table.copy": "Copiar",
    "hint": "JSONPath tal como lo define el RFC 9535: $.name, ['name'], [0], [-1], [0:2], *, .., [?@.price < 10], length(), count(), match(), search(), value().",
    "running": "Ejecutando…",
-   "allow": "Permitir 10 segundos",
+   "allow": {
+    "one": "Permitir {count} segundo",
+    "many": "Permitir {count} de segundos",
+    "other": "Permitir {count} segundos"
+   },
    "count.none": "Sin resultados",
    "count.noneLower": "sin resultados",
    "count.results": {
@@ -348,7 +359,7 @@
     "many": "{count} de resultados",
     "other": "{count} resultados"
    },
-   "status.documentTooLong": "El documento pesa más de 16 MB. Consulta JSON funciona con hasta 16 MB.",
+   "status.documentTooLong": "El documento supera los {max} caracteres. Consulta JSON funciona con hasta {max} caracteres.",
    "status.staleQueryNone": "La consulta tiene un error. La última consulta válida, {query}, no dio resultados.",
    "status.staleQuery": "La consulta tiene un error. Se muestran {results} de la última consulta válida: {query}",
    "status.staleDocumentNone": "El documento tiene un error. El último documento válido no dio resultados.",
@@ -366,8 +377,8 @@
     "many": "Se muestran {shown} de {count} de resultados.",
     "other": "Se muestran {shown} de {count} resultados."
    },
-   "status.valuesTooLarge": "Los valores juntos pesan más de 16 MB: acota la consulta para copiarlos.",
-   "status.pathsTooLarge": "Las rutas juntas pesan más de 16 MB: acota la consulta para copiarlas.",
+   "status.valuesTooLarge": "Los valores juntos superan los {max} caracteres: acota la consulta para copiarlos.",
+   "status.pathsTooLarge": "Las rutas juntas superan los {max} caracteres: acota la consulta para copiarlas.",
    "status.lonePath": "Una ruta contiene un sustituto suelto (\\ud800): el RFC 9535 no puede escribirlo, así que esta ruta no es una consulta válida.",
    "status.documentError": "Línea {line}, columna {column}: {message}",
    "errors.position": "Posición {position}: {message}",
@@ -421,7 +432,7 @@
    "errors.notComparison": "! se aplica a una consulta, una función o un paréntesis, no a una comparación: escribe !(…)",
    "errors.atOutsideFilter": "@ es el nodo actual y se usa dentro de un filtro: una consulta empieza por $",
    "errors.dollarStart": "una consulta empieza por $ (el nodo raíz)",
-   "errors.tooManyNodes": "La consulta selecciona más de 1.000.000 de nodos. Acótala.",
+   "errors.tooManyNodes": "La consulta selecciona más de {max} nodos. Acótala.",
    "expected.index": "un índice",
    "expected.selector": "un selector: un nombre entre comillas, *, un índice, un segmento o un filtro",
    "expected.commaOrBracket": "\",\" o \"]\"",
@@ -472,7 +483,7 @@
    "history.kinds.edit": "Modification",
    "history.kinds.result": "Résultat",
    "history.records": "Le document JSON et la requête que vous avez saisis ou collés, et chaque résultat copié, avec la requête et le nombre de résultats.",
-   "history.never": "Un document de plus de 16 Mo (l’outil ne le prend pas) et le texte copié lui-même. Ce qui est conservé l’est en clair tel quel : un mot de passe principal ne le chiffre pas.",
+   "history.never": "Un document de plus de 16 777 216 caractères (l’outil ne le prend pas) et le texte copié lui-même. Ce qui est conservé l’est en clair tel quel : un mot de passe principal ne le chiffre pas.",
    "fields.query": "Requête",
    "fields.document": "Document",
    "fields.results": "Résultats",
@@ -481,7 +492,11 @@
    "table.copy": "Copier",
    "hint": "JSONPath tel que le définit la RFC 9535 : $.name, ['name'], [0], [-1], [0:2], *, .., [?@.price < 10], length(), count(), match(), search(), value().",
    "running": "Exécution…",
-   "allow": "Autoriser 10 secondes",
+   "allow": {
+    "one": "Autoriser {count} seconde",
+    "many": "Autoriser {count} de secondes",
+    "other": "Autoriser {count} secondes"
+   },
    "count.none": "Aucun résultat",
    "count.noneLower": "aucun résultat",
    "count.results": {
@@ -489,7 +504,7 @@
     "many": "{count} de résultats",
     "other": "{count} résultats"
    },
-   "status.documentTooLong": "Le document dépasse 16 Mo. Requête JSON travaille jusqu’à 16 Mo.",
+   "status.documentTooLong": "Le document dépasse {max} caractères. Requête JSON travaille jusqu’à {max} caractères.",
    "status.staleQueryNone": "La requête contient une erreur. La dernière requête valide, {query}, n’a donné aucun résultat.",
    "status.staleQuery": "La requête contient une erreur. Affichage de {results} de la dernière requête valide : {query}",
    "status.staleDocumentNone": "Le document contient une erreur. Le dernier document valide n’a donné aucun résultat.",
@@ -507,8 +522,8 @@
     "many": "Affichage de {shown} sur {count} de résultats.",
     "other": "Affichage de {shown} sur {count} résultats."
    },
-   "status.valuesTooLarge": "Les valeurs font ensemble plus de 16 Mo : restreignez la requête pour les copier.",
-   "status.pathsTooLarge": "Les chemins font ensemble plus de 16 Mo : restreignez la requête pour les copier.",
+   "status.valuesTooLarge": "Les valeurs font ensemble plus de {max} caractères : restreignez la requête pour les copier.",
+   "status.pathsTooLarge": "Les chemins font ensemble plus de {max} caractères : restreignez la requête pour les copier.",
    "status.lonePath": "Un chemin contient un demi-codet isolé (\\ud800) : la RFC 9535 ne peut pas l’écrire, ce chemin n’est donc pas une requête valide.",
    "status.documentError": "Ligne {line}, colonne {column} : {message}",
    "errors.position": "Position {position} : {message}",
@@ -562,7 +577,7 @@
    "errors.notComparison": "! s’applique à une requête, une fonction ou une parenthèse, pas à une comparaison : écrivez !(…)",
    "errors.atOutsideFilter": "@ est le nœud courant, utilisé dans un filtre : une requête commence par $",
    "errors.dollarStart": "une requête commence par $ (le nœud racine)",
-   "errors.tooManyNodes": "La requête sélectionne plus de 1 000 000 de nœuds. Restreignez-la.",
+   "errors.tooManyNodes": "La requête sélectionne plus de {max} nœuds. Restreignez-la.",
    "expected.index": "un indice",
    "expected.selector": "un sélecteur : un nom entre guillemets, *, un indice, une tranche ou un filtre",
    "expected.commaOrBracket": "\",\" ou \"]\"",
@@ -613,7 +628,7 @@
    "history.kinds.edit": "Edição",
    "history.kinds.result": "Resultado",
    "history.records": "O documento JSON e a consulta que você digitou ou colou, e cada resultado copiado, com a consulta e o número de resultados.",
-   "history.never": "Um documento acima de 16 MB (a ferramenta não o aceita) e o próprio texto copiado. O que é guardado fica em claro como foi escrito: uma senha mestra não o criptografa.",
+   "history.never": "Um documento acima de 16.777.216 caracteres (a ferramenta não o aceita) e o próprio texto copiado. O que é guardado fica em claro como foi escrito: uma senha mestra não o criptografa.",
    "fields.query": "Consulta",
    "fields.document": "Documento",
    "fields.results": "Resultados",
@@ -622,7 +637,11 @@
    "table.copy": "Copiar",
    "hint": "JSONPath como define a RFC 9535: $.name, ['name'], [0], [-1], [0:2], *, .., [?@.price < 10], length(), count(), match(), search(), value().",
    "running": "Executando…",
-   "allow": "Permitir 10 segundos",
+   "allow": {
+    "one": "Permitir {count} segundo",
+    "many": "Permitir {count} de segundos",
+    "other": "Permitir {count} segundos"
+   },
    "count.none": "Sem resultados",
    "count.noneLower": "sem resultados",
    "count.results": {
@@ -630,7 +649,7 @@
     "many": "{count} de resultados",
     "other": "{count} resultados"
    },
-   "status.documentTooLong": "O documento tem mais de 16 MB. A consulta JSON funciona com até 16 MB.",
+   "status.documentTooLong": "O documento tem mais de {max} caracteres. A consulta JSON funciona com até {max} caracteres.",
    "status.staleQueryNone": "A consulta tem um erro. A última consulta válida, {query}, não deu resultados.",
    "status.staleQuery": "A consulta tem um erro. Mostrando {results} da última consulta válida: {query}",
    "status.staleDocumentNone": "O documento tem um erro. O último documento válido não deu resultados.",
@@ -648,8 +667,8 @@
     "many": "Mostrando {shown} de {count} de resultados.",
     "other": "Mostrando {shown} de {count} resultados."
    },
-   "status.valuesTooLarge": "Os valores juntos têm mais de 16 MB: restrinja a consulta para copiá-los.",
-   "status.pathsTooLarge": "Os caminhos juntos têm mais de 16 MB: restrinja a consulta para copiá-los.",
+   "status.valuesTooLarge": "Os valores juntos têm mais de {max} caracteres: restrinja a consulta para copiá-los.",
+   "status.pathsTooLarge": "Os caminhos juntos têm mais de {max} caracteres: restrinja a consulta para copiá-los.",
    "status.lonePath": "Um caminho contém um substituto isolado (\\ud800): a RFC 9535 não consegue escrevê-lo, então este caminho não é uma consulta válida.",
    "status.documentError": "Linha {line}, coluna {column}: {message}",
    "errors.position": "Posição {position}: {message}",
@@ -703,7 +722,7 @@
    "errors.notComparison": "! se aplica a uma consulta, uma função ou um parêntese, não a uma comparação: escreva !(…)",
    "errors.atOutsideFilter": "@ é o nó atual, usado dentro de um filtro: uma consulta começa com $",
    "errors.dollarStart": "uma consulta começa com $ (o nó raiz)",
-   "errors.tooManyNodes": "A consulta seleciona mais de 1.000.000 de nós. Restrinja-a.",
+   "errors.tooManyNodes": "A consulta seleciona mais de {max} nós. Restrinja-a.",
    "expected.index": "um índice",
    "expected.selector": "um seletor: um nome entre aspas, *, um índice, uma fatia ou um filtro",
    "expected.commaOrBracket": "\",\" ou \"]\"",
@@ -754,7 +773,7 @@
    "history.kinds.edit": "Правка",
    "history.kinds.result": "Результат",
    "history.records": "Документ JSON и запрос, которые вы ввели или вставили, и каждый скопированный результат — с запросом и числом результатов.",
-   "history.never": "Документ больше 16 МБ (инструмент его не принимает) и сам скопированный текст. Что сохранено, хранится в открытом виде как написано — мастер-пароль его не шифрует.",
+   "history.never": "Документ больше 16 777 216 знаков (инструмент его не принимает) и сам скопированный текст. Что сохранено, хранится в открытом виде как написано — мастер-пароль его не шифрует.",
    "fields.query": "Запрос",
    "fields.document": "Документ",
    "fields.results": "Результаты",
@@ -763,7 +782,12 @@
    "table.copy": "Копировать",
    "hint": "JSONPath в том виде, как его определяет RFC 9535: $.name, ['name'], [0], [-1], [0:2], *, .., [?@.price < 10], length(), count(), match(), search(), value().",
    "running": "Выполняется…",
-   "allow": "Разрешить 10 секунд",
+   "allow": {
+    "one": "Разрешить {count} секунду",
+    "few": "Разрешить {count} секунды",
+    "many": "Разрешить {count} секунд",
+    "other": "Разрешить {count} секунды"
+   },
    "count.none": "Нет результатов",
    "count.noneLower": "нет результатов",
    "count.results": {
@@ -772,7 +796,7 @@
     "many": "{count} результатов",
     "other": "{count} результата"
    },
-   "status.documentTooLong": "Документ длиннее 16 МБ. JSON-запросы работают с документами до 16 МБ.",
+   "status.documentTooLong": "Документ длиннее {max} знаков. JSON-запросы работают с документами до {max} знаков.",
    "status.staleQueryNone": "В запросе ошибка. Последний верный запрос, {query}, не дал результатов.",
    "status.staleQuery": "В запросе ошибка. Показано: {results} от последнего верного запроса: {query}",
    "status.staleDocumentNone": "В документе ошибка. Последний верный документ не дал результатов.",
@@ -792,8 +816,8 @@
     "many": "Показано {shown} из {count} результатов.",
     "other": "Показано {shown} из {count} результата."
    },
-   "status.valuesTooLarge": "Значения вместе длиннее 16 МБ: сузьте запрос, чтобы скопировать их.",
-   "status.pathsTooLarge": "Пути вместе длиннее 16 МБ: сузьте запрос, чтобы скопировать их.",
+   "status.valuesTooLarge": "Значения вместе длиннее {max} знаков: сузьте запрос, чтобы скопировать их.",
+   "status.pathsTooLarge": "Пути вместе длиннее {max} знаков: сузьте запрос, чтобы скопировать их.",
    "status.lonePath": "В пути одиночный суррогат (\\ud800): RFC 9535 не может его записать, поэтому этот путь не годится как запрос.",
    "status.documentError": "Строка {line}, столбец {column}: {message}",
    "errors.position": "Позиция {position}: {message}",
@@ -849,7 +873,7 @@
    "errors.notComparison": "! применяется к запросу, функции или скобке, а не к сравнению: напишите !(…)",
    "errors.atOutsideFilter": "@ — текущий узел, он используется внутри фильтра: запрос начинается с $",
    "errors.dollarStart": "запрос начинается с $ (корневой узел)",
-   "errors.tooManyNodes": "Запрос выбирает больше 1 000 000 узлов. Сузьте его.",
+   "errors.tooManyNodes": "Запрос выбирает больше {max} узлов. Сузьте его.",
    "expected.index": "индекс",
    "expected.selector": "селектор: имя в кавычках, *, индекс, срез или фильтр",
    "expected.commaOrBracket": "\",\" или \"]\"",
@@ -1196,7 +1220,7 @@
       "extract from json"
      ]
     },
-    "body": "\n# JSONPath tester (RFC 9535)\n\n{{facts.summary}}\n\n{{media.demo}}\n\nJSON Query runs a JSONPath query on a JSON document and lists every node it selects: its normalized path and its value.\nThe query language is the one RFC 9535 defines, with its five functions: length(), count(), match(), search() and\nvalue(). The tool runs in the browser tab and works offline: the document is never sent anywhere.\n\nValues are shown as the document writes them. Numbers are compared exactly, so a 20-digit id is neither rounded nor\nconfused with its neighbour, and a key that repeats is kept.\n\n## How it works {#how}\n\nPaste a document into {{ui:fields.document}} and type a query into {{ui:fields.query}}. There is no button to press:\nthe query runs a moment after you stop typing, and {{ui:fields.results}} lists the nodes in the order RFC 9535 gives,\neach with its {{ui:table.path}} and its {{ui:table.value}} on one line.\n\nThe query is checked on every key. An error names its position, the place is marked under the field, and a click on the\nmessage selects it. Until the query is valid again, the results of the last valid query stay, and the line above them\nsays so.\n\n{{ui:options.copyValues}} copies every value as a JSON array indented by two spaces; {{ui:options.copyPaths}} copies the\npaths, one per line. Both take all the results, not only the rows shown. The icons in each row copy one path or one\nvalue.\n\nThe query runs in a background worker, so the page keeps answering. A query that takes longer than\n{{facts.limits.TIMEOUT_MS}} ms is stopped; {{ui:allow}} runs it once more with a longer limit.\n\n## Step by step {#steps}\n\n### Select values from a document {#tour.main}\n\n1. Paste a JSON document into {{ui:fields.document}}. {#step.main.document}\n2. Type a query: each match appears with its path and its value. {#step.main.query}\n3. A filter keeps what passes a test: the titles of books under 10. {#step.main.filter}\n4. {{ui:options.copyValues}} copies every value as a JSON array. {#step.main.copy}\n\n### Large numbers, compared exactly {#tour.exact}\n\n{{media.shot.exact}}\n\n1. The two ids differ only in the last digit. {#step.exact.document}\n2. The filter selects one of them, and a note says the numbers are kept as written. {#step.exact.query}\n3. The copied value is the number as written, not rounded. {#step.exact.copy}\n\n## Limits {#limits}\n\n{{facts.limits}}\n\n## What stays on your computer {#privacy}\n\n{{facts.history}}\n\n## From the new tab {#new-tab}\n\n{{facts.newTab}}\n\n## Related tools {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+    "body": "\n# JSONPath tester (RFC 9535)\n\n{{facts.summary}}\n\n{{media.demo}}\n\nJSON Query runs a JSONPath query on a JSON document and lists every node it selects: its normalized path and its value.\nThe query language is the one RFC 9535 defines, with its five functions: length(), count(), match(), search() and\nvalue(). The tool runs in the browser tab and works offline: the document is never sent anywhere.\n\nValues are shown as the document writes them. Numbers are compared exactly, so a 20-digit id is neither rounded nor\nconfused with its neighbour, and a key that repeats is kept.\n\n## How it works {#how}\n\nPaste a document into {{ui:fields.document}} and type a query into {{ui:fields.query}}. There is no button to press:\nthe query runs a moment after you stop typing, and {{ui:fields.results}} lists the nodes in the order RFC 9535 gives,\neach with its {{ui:table.path}} and its {{ui:table.value}} on one line.\n\nThe query is checked on every key. An error names its position, the place is marked under the field, and a click on the\nmessage selects it. Until the query is valid again, the results of the last valid query stay, and the line above them\nsays so.\n\n{{ui:options.copyValues}} copies every value as a JSON array indented by two spaces; {{ui:options.copyPaths}} copies the\npaths, one per line. Both take all the results, not only the rows shown. The icons in each row copy one path or one\nvalue.\n\nThe query runs in a background worker, so the page keeps answering. A query that takes longer than\n{{facts.limits.TIMEOUT_MS}} ms is stopped; a button next to the message runs it once more with a longer limit.\n\n## Step by step {#steps}\n\n### Select values from a document {#tour.main}\n\n1. Paste a JSON document into {{ui:fields.document}}. {#step.main.document}\n2. Type a query: each match appears with its path and its value. {#step.main.query}\n3. A filter keeps what passes a test: the titles of books under 10. {#step.main.filter}\n4. {{ui:options.copyValues}} copies every value as a JSON array. {#step.main.copy}\n\n### Large numbers, compared exactly {#tour.exact}\n\n{{media.shot.exact}}\n\n1. The two ids differ only in the last digit. {#step.exact.document}\n2. The filter selects one of them, and a note says the numbers are kept as written. {#step.exact.query}\n3. The copied value is the number as written, not rounded. {#step.exact.copy}\n\n## Limits {#limits}\n\n{{facts.limits}}\n\n## What stays on your computer {#privacy}\n\n{{facts.history}}\n\n## From the new tab {#new-tab}\n\n{{facts.newTab}}\n\n## Questions and answers {#faq}\n\n### Which query language does it use? {#faq.language}\n\nJSONPath as [RFC 9535](https://www.rfc-editor.org/rfc/rfc9535.html) defines it, the whole standard: its grammar, the rules\nfor function arguments ([section 2.4.3](https://www.rfc-editor.org/rfc/rfc9535.html#section-2.4.3)) and its five functions,\nlength(), count(), match(), search() and value(). The tool passes every case of the RFC 9535 compliance test suite,\nthe valid queries and the invalid ones. It reads no other query language: a jq filter or a JMESPath expression is an\nerror. The document is strict JSON ([RFC 8259](https://www.rfc-editor.org/rfc/rfc8259.html)).\n\n### How do I filter by a value? {#faq.filter}\n\nWith a filter selector, `[?…]` ([RFC 9535, section 2.3.5](https://www.rfc-editor.org/rfc/rfc9535.html#section-2.3.5)):\n`$.store.book[?@.price < 10]` keeps the books under 10, and `@` is the item being tested. A string goes in single or\ndouble quotes: `[?@.author == 'Tolkien']`. Conditions join with `&&` and `||`, `!` negates, and parentheses group, so\nthe older form `[?(@.price < 10)]` works too. `[?@.isbn]` keeps the items that have the key, `[?!@.isbn]` those that do\nnot. There is no `contains` or `in` operator: `[?search(@.title, 'Ring')]` finds a part of a string, and\n`[?@.tags[?@ == 'red']]` keeps the items whose array holds the value. Values of different types are never equal:\n`13 == '13'` is false.\n\n### Why can't I compare @.* or @..price in a filter? {#faq.singular}\n\nA comparison takes one value on each side, so RFC 9535 allows only a query that selects at most one node: names and\nindexes, such as `@.price` or `@[0]`\n([section 2.3.5.1](https://www.rfc-editor.org/rfc/rfc9535.html#section-2.3.5.1)). A wildcard, `..`, a slice or a list of\nselectors can select several, and the tool says {{ui:errors.notComparable}}. To test whether any of them matches, nest a\nfilter: `[?@.tags[?@ == 'red']]`. To test how many there are, use count(): `[?count(@.tags[*]) > 2]`.\n\n### What do the error messages mean? {#faq.messages}\n\nThe tool names the position of the first error and marks it under the field. The most frequent ones:\n\n- {{ui:errors.useEq}}: `=` alone is not an operator, nor is `=~` of other JSONPath libraries; a pattern goes into\n  match() or search().\n- {{ui:errors.useAnd}} and {{ui:errors.useOr}}: `&` and `|` alone are not operators.\n- {{ui:errors.dollarStart}}: every query starts with `$`.\n- {{ui:errors.atOutsideFilter}}\n- {{ui:errors.literalsLowercase}}\n- {{ui:errors.literalAlone}}\n- {{ui:errors.notComparison}}\n- {{ui:errors.spacesBefore}} and {{ui:errors.spacesAfter}}: RFC 9535 allows no spaces around a query.\n\nUntil the query is valid again, the results of the last valid query stay.\n\n### How do I get the length of an array or count the matches? {#faq.count}\n\nA JSONPath query selects nodes of the document; it does not compute a number. The tool says how many results a query\ngives, so `$.store.book[*]` shows the number of books. length() and count() work inside a filter: `[?length(@.tags) > 2]`\nkeeps the items with more than two tags ([RFC 9535, sections 2.4.4 and 2.4.5](https://www.rfc-editor.org/rfc/rfc9535.html#section-2.4.4)).\n`$.store.book.length` is not the length: it selects a member named `length`, and gives no results when there is none.\n\n### How do I get the last element of an array? {#faq.last}\n\nWith a negative index: `$.store.book[-1]` is the last book, `[-2]` the one before it. A slice takes several:\n`[-2:]` is the last two, `[0:3]` the first three\n([RFC 9535, sections 2.3.3 and 2.3.4](https://www.rfc-editor.org/rfc/rfc9535.html#section-2.3.3)). The script expression\n`[(@.length-1)]` of earlier JSONPath articles is not part of RFC 9535: the tool says that it expected a selector there.\n\n### How do I select a key with a dot or a space, or see the key names? {#faq.names}\n\nWrite the name in brackets and quotes: `$['a.b']`, `$['first name']`; inside the quotes the escapes are those of a JSON\nstring ([RFC 9535, section 2.3.1](https://www.rfc-editor.org/rfc/rfc9535.html#section-2.3.1)). RFC 9535 selects values, not\nnames, so there is no selector of key names such as `~`. Each result's {{ui:table.path}} ends with its name instead:\n`$.config.*` lists the members of `config`, and {{ui:options.copyPaths}} copies their paths, one per line. The paths are\nthe normalized paths of [section 2.7](https://www.rfc-editor.org/rfc/rfc9535.html#section-2.7), such as\n`$['store']['book'][0]`.\n\n### Why does match() with \\d find nothing? {#faq.regex}\n\nmatch() and search() take an I-Regexp ([RFC 9485](https://www.rfc-editor.org/rfc/rfc9485.html)), a small pattern language\nthat every JSONPath implementation can run alike. It has no `\\d`, `\\w` or `\\s`, no `(?:…)` groups and no lazy\nquantifiers. A pattern outside it is not an error: the function is false for every node, and a note under the query\nnames the reason, such as {{logic:\\d is not part of it (write [0-9])}}. match() tests the whole string and search() any\npart of it ([RFC 9535, sections 2.4.6 and 2.4.7](https://www.rfc-editor.org/rfc/rfc9535.html#section-2.4.6)); `.` matches\nany character but a line break.\n\n### How large a document can it take? {#faq.limits}\n\nUp to {{facts.limits.MAX_DOCUMENT}} characters; above that the tool says {{ui:status.documentTooLong max=MAX_DOCUMENT}} A query is up\nto {{facts.limits.MAX_QUERY}} characters and up to {{facts.limits.MAX_NESTING}} levels deep. The first\n{{facts.limits.MAX_ROWS}} results are shown; the copy buttons take all of them, up to {{facts.limits.MAX_COPY}}\ncharacters. A query that selects more than {{facts.limits.MAX_NODES}} nodes stops with a message, and one that runs\nlonger than {{facts.limits.TIMEOUT_MS}} ms is stopped: a button next to the message runs it once more with a limit of\n{{facts.limits.LONG_TIMEOUT_MS}} ms.\n\n### Is the JSON I paste sent anywhere? {#faq.sent}\n\nNo. The query runs in a background worker of the browser tab, and the tool's code makes no network request, so it\nworks offline too. With Pro, the history keeps the document and the query in this browser, in clear: a master password\ndoes not encrypt them.\n\n## Related tools {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
    }
   },
   "links": {
@@ -1241,7 +1265,7 @@
   "lock": {
    "version": 1,
    "tool": "json-query",
-   "facts": "ccd9038117a84219",
+   "facts": "3a8259ccc2c73802",
    "links": "348864b13ee4bbd9",
    "tours": {
     "main": {
@@ -1267,8 +1291,8 @@
        "refs": "4c361f4378824458"
       },
       "how": {
-       "text": "40b45963db8983d9",
-       "refs": "a4261f401a67cbad"
+       "text": "0cda1a16281f7a18",
+       "refs": "1d4c25a23078f718"
       },
       "steps": {
        "text": "70b17c0f2fdd58fa",
@@ -1285,6 +1309,10 @@
       "new-tab": {
        "text": "0ec3284bedd6dc44",
        "refs": "241a95032ba48577"
+      },
+      "faq": {
+       "text": "d593671e18445f8e",
+       "refs": "0abb87a16efc69ec"
       },
       "related": {
        "text": "a80875a5ef6ed01d",

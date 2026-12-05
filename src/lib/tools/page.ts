@@ -11,7 +11,10 @@
  * double braces that this module resolves on the page's language:
  *
  * - in a line: `{{ui:<key>}}`, `{{kit:<key>}}` (the name of a control, in the
- *   tool's or the kit's catalogue), `{{tool:<id>}}` (another tool, a link
+ *   tool's or the kit's catalogue), `{{ui:<key> max=<limit>}}` (a message of
+ *   the tool's that takes a limit: `{max}` filled with that limit's number,
+ *   `{{ui:messages.tooLarge max=MAX_INPUT}}`; any parameter, any number of
+ *   them; `count` also picks the plural form), `{{tool:<id>}}` (another tool, a link
  *   when it has a page in this language), `{{facts.limits.<name>}}` (a
  *   constant, `MAX_INPUT`, or a field of the logic's `LIMITS` object,
  *   `LIMITS.maxLines`: `LimitName` of docs.ts),
@@ -200,6 +203,8 @@ const BLOCKS = new Set([
   'media.demo',
 ]);
 const MARKER = /\s*\{#([A-Za-z0-9_.-]+)\}\s*$/;
+/** `ui:<key> <name>=<limit> …`: a message of the tool's with its parameters filled by limits. */
+const UI_WITH_LIMITS = /^ui:([A-Za-z0-9_.-]+)((?:\s+[a-z][A-Za-z0-9]*=\S+)+)$/;
 
 const fill = (text: string, values: Record<string, string>) =>
   text.replace(/\{(\w+)\}/g, (whole, name: string) => values[name] ?? whole);
@@ -273,6 +278,8 @@ export function toolPage(input: ToolPageInput): ToolPageModel {
   const front = page.front;
   const where = `${doc.tool} (${locale})`;
   const number = (value: number) => new Intl.NumberFormat(locale).format(value);
+  /** A limit's number; a year (`MIN_YEAR`) without a group separator, as the extension's check writes it. */
+  const limitNumber = (name: string, value: number) => (/(?:^|_)YEAR$/.test(name) ? String(value) : number(value));
   const tours = doc.docs?.tour?.tours ?? [];
   const links = doc.docs?.links;
   if (!links) throw new Error(`${where}: no links (category, related tools) in the export`);
@@ -308,6 +315,24 @@ export function toolPage(input: ToolPageInput): ToolPageModel {
   /** One reference in a line, as pieces of it. */
   const reference = (ref: string): Inline => {
     let match: RegExpExecArray | null;
+    if ((match = UI_WITH_LIMITS.exec(ref))) {
+      const key = match[1];
+      const word = doc.ui[code]?.[key];
+      if (word === undefined) throw new Error(`${where}: no ${key} in the tool’s catalogue`);
+      const values: Record<string, string> = {};
+      let count: number | undefined;
+      for (const [, name, limit] of match[2].matchAll(/([a-z][A-Za-z0-9]*)=(\S+)/g)) {
+        const value = LIMIT_NAME.test(limit) ? doc.limits[limit] : undefined;
+        if (value === undefined) throw new Error(`${where}: the tool has no limit ${limit}`);
+        values[name] = limitNumber(limit, value);
+        if (name === 'count') count = value;
+      }
+      const text =
+        typeof word === 'string'
+          ? word
+          : ((count === undefined ? undefined : word[new Intl.PluralRules(locale).select(count)]) ?? word.other);
+      return { t: 'name', text: fill(text, values) };
+    }
     if ((match = /^ui:(.+)$/.exec(ref))) return { t: 'name', text: catalogueWord(doc.ui, match[1], 'tool’s') };
     if ((match = /^kit:(.+)$/.exec(ref))) return { t: 'name', text: catalogueWord(doc.kit, match[1], 'kit’s') };
     if ((match = /^tool:(.+)$/.exec(ref))) {
@@ -321,7 +346,7 @@ export function toolPage(input: ToolPageInput): ToolPageModel {
     if ((match = /^facts\.limits\.(.+)$/.exec(ref)) && LIMIT_NAME.test(match[1])) {
       const value = doc.limits[match[1]];
       if (value === undefined) throw new Error(`${where}: the tool has no limit ${match[1]}`);
-      return { t: 'text', text: number(value) };
+      return { t: 'text', text: limitNumber(match[1], value) };
     }
     if ((match = /^facts\.defaults\.(.+)$/.exec(ref))) {
       const setting = doc.settings.find(s => s.field === match?.[1]);
@@ -420,7 +445,7 @@ export function toolPage(input: ToolPageInput): ToolPageModel {
           if (!sentence) throw new Error(`${where}: the site has no sentence for the limit ${name} (tools.limits)`);
           const value = doc.limits[name];
           if (value === undefined) throw new Error(`${where}: the tool has no limit ${name}`);
-          return fill(sentence, { value: number(value) });
+          return fill(sentence, { value: limitNumber(name, value) });
         }),
       };
     }

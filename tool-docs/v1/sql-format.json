@@ -3,7 +3,7 @@
  "version": 1,
  "from": {
   "version": "0.0.1",
-  "commit": "9bfc96c",
+  "commit": "e7acf3f",
   "dirty": false
  },
  "tool": "sql-format",
@@ -99,7 +99,10 @@
   "LIVE_INPUT": 32768,
   "MAX_INPUT": 2097152,
   "SETTLE_MS": 150,
-  "MAX_NESTING": 200
+  "TIME_LIMIT_MS": 15000,
+  "MAX_NESTING": 200,
+  "SHOW_RESULT_CHARS": 8388608,
+  "SHOW_RESULT_LINES": 200000
  },
  "history": {
   "kinds": [
@@ -117,7 +120,7 @@
    "history.kinds.format": "Formatiert",
    "history.kinds.credentials": "Mit Zugangsdaten",
    "history.records": "Das SQL, das Sie eingegeben, eingefügt oder geöffnet haben, der Dialekt und die Optionen sowie das formatierte Ergebnis. Eine Abfrage mit einem Passwort oder geheimen Schlüssel (IDENTIFIED BY, PASSWORD …) wird nur verschlüsselt gespeichert, mit einem Master-Passwort.",
-   "history.never": "Eine Eingabe über 2 MB (das Tool lehnt sie ab). Eine Abfrage mit einem Passwort oder geheimen Schlüssel, wenn kein Master-Passwort gesetzt oder der Verlauf gesperrt ist. Andere Daten in Abfragen werden so gespeichert, wie sie eingegeben wurden.",
+   "history.never": "Eine Eingabe über 2.097.152 Zeichen (das Tool lehnt sie ab). Eine Abfrage mit einem Passwort oder geheimen Schlüssel, wenn kein Master-Passwort gesetzt oder der Verlauf gesperrt ist. Andere Daten in Abfragen werden so gespeichert, wie sie eingegeben wurden.",
    "options.dialect": "Dialekt",
    "options.keywordCase": "Schreibweise der Schlüsselwörter",
    "options.indent": "Einrückung",
@@ -150,7 +153,7 @@
    },
    "sizes.kilobytes": "{value} KB",
    "sizes.megabytes": "{value} MB",
-   "messages.tooLarge": "Die Eingabe ist größer als 2 MB. Dieses Tool formatiert bis zu 2 MB.",
+   "messages.tooLarge": "Die Eingabe ist länger als {max} Zeichen. Dieses Tool formatiert bis zu {max} Zeichen.",
    "messages.large": "Große Eingabe: Drücken Sie „Ausführen“ (Ctrl+Enter), um sie zu formatieren.",
    "messages.timedOut": {
     "one": "Das Formatieren hat länger als {count} Sekunde gedauert und wurde abgebrochen.",
@@ -192,7 +195,7 @@
    "history.kinds.format": "Formatted",
    "history.kinds.credentials": "With credentials",
    "history.records": "The SQL you typed, pasted or opened, the dialect and options, and the formatted result. A query with a password or secret key in it (IDENTIFIED BY, PASSWORD …) is kept only encrypted, with a master password.",
-   "history.never": "An input over 2 MB (the tool refuses it). A query with a password or secret key when no master password is set or the history is locked. Other data in queries is kept as typed.",
+   "history.never": "An input over 2,097,152 characters (the tool refuses it). A query with a password or secret key when no master password is set or the history is locked. Other data in queries is kept as typed.",
    "options.dialect": "Dialect",
    "options.keywordCase": "Keyword case",
    "options.indent": "Indent",
@@ -225,7 +228,7 @@
    },
    "sizes.kilobytes": "{value} KB",
    "sizes.megabytes": "{value} MB",
-   "messages.tooLarge": "Input is larger than 2 MB. This tool formats up to 2 MB.",
+   "messages.tooLarge": "Input is longer than {max} characters. This tool formats up to {max} characters.",
    "messages.large": "Large input: press Run (Ctrl+Enter) to format it.",
    "messages.timedOut": {
     "one": "Formatting took longer than {count} second and was stopped.",
@@ -267,7 +270,7 @@
    "history.kinds.format": "Formateado",
    "history.kinds.credentials": "Con credenciales",
    "history.records": "El SQL que escribiste, pegaste o abriste, el dialecto y las opciones, y el resultado formateado. Una consulta con una contraseña o una clave secreta (IDENTIFIED BY, PASSWORD …) se guarda solo cifrada, con una contraseña maestra.",
-   "history.never": "Una entrada de más de 2 MB (la herramienta la rechaza). Una consulta con una contraseña o una clave secreta cuando no hay contraseña maestra o el historial está bloqueado. Los demás datos de las consultas se guardan tal como se escribieron.",
+   "history.never": "Una entrada de más de 2.097.152 caracteres (la herramienta la rechaza). Una consulta con una contraseña o una clave secreta cuando no hay contraseña maestra o el historial está bloqueado. Los demás datos de las consultas se guardan tal como se escribieron.",
    "options.dialect": "Dialecto",
    "options.keywordCase": "Mayúsculas de palabras clave",
    "options.indent": "Sangría",
@@ -303,7 +306,7 @@
    },
    "sizes.kilobytes": "{value} KB",
    "sizes.megabytes": "{value} MB",
-   "messages.tooLarge": "La entrada supera 2 MB. Esta herramienta formatea hasta 2 MB.",
+   "messages.tooLarge": "La entrada supera los {max} caracteres. Esta herramienta formatea hasta {max} caracteres.",
    "messages.large": "Entrada grande: pulsa «Ejecutar» (Ctrl+Enter) para formatearla.",
    "messages.timedOut": {
     "one": "El formateo tardó más de {count} segundo y se detuvo.",
@@ -348,7 +351,7 @@
    "history.kinds.format": "Formaté",
    "history.kinds.credentials": "Avec identifiants",
    "history.records": "Le SQL que vous avez saisi, collé ou ouvert, le dialecte et les options, ainsi que le résultat formaté. Une requête contenant un mot de passe ou une clé secrète (IDENTIFIED BY, PASSWORD …) n’est conservée que chiffrée, avec un mot de passe principal.",
-   "history.never": "Une entrée de plus de 2 Mo (l’outil la refuse). Une requête contenant un mot de passe ou une clé secrète quand aucun mot de passe principal n’est défini ou que l’historique est verrouillé. Les autres données des requêtes sont conservées telles que saisies.",
+   "history.never": "Une entrée de plus de 2 097 152 caractères (l’outil la refuse). Une requête contenant un mot de passe ou une clé secrète quand aucun mot de passe principal n’est défini ou que l’historique est verrouillé. Les autres données des requêtes sont conservées telles que saisies.",
    "options.dialect": "Dialecte",
    "options.keywordCase": "Casse des mots-clés",
    "options.indent": "Indentation",
@@ -384,7 +387,7 @@
    },
    "sizes.kilobytes": "{value} Ko",
    "sizes.megabytes": "{value} Mo",
-   "messages.tooLarge": "L’entrée dépasse 2 Mo. Cet outil formate jusqu’à 2 Mo.",
+   "messages.tooLarge": "L’entrée dépasse {max} caractères. Cet outil formate jusqu’à {max} caractères.",
    "messages.large": "Entrée volumineuse : appuyez sur « Exécuter » (Ctrl+Enter) pour la formater.",
    "messages.timedOut": {
     "one": "Le formatage a pris plus de {count} seconde et a été arrêté.",
@@ -429,7 +432,7 @@
    "history.kinds.format": "Formatado",
    "history.kinds.credentials": "Com credenciais",
    "history.records": "O SQL que você digitou, colou ou abriu, o dialeto e as opções, e o resultado formatado. Uma consulta com senha ou chave secreta (IDENTIFIED BY, PASSWORD …) é guardada só criptografada, com uma senha mestra.",
-   "history.never": "Uma entrada acima de 2 MB (a ferramenta a recusa). Uma consulta com senha ou chave secreta quando não há senha mestra ou o histórico está bloqueado. Os demais dados das consultas são guardados como digitados.",
+   "history.never": "Uma entrada acima de 2.097.152 caracteres (a ferramenta a recusa). Uma consulta com senha ou chave secreta quando não há senha mestra ou o histórico está bloqueado. Os demais dados das consultas são guardados como digitados.",
    "options.dialect": "Dialeto",
    "options.keywordCase": "Caixa das palavras-chave",
    "options.indent": "Recuo",
@@ -465,7 +468,7 @@
    },
    "sizes.kilobytes": "{value} KB",
    "sizes.megabytes": "{value} MB",
-   "messages.tooLarge": "A entrada é maior que 2 MB. Esta ferramenta formata até 2 MB.",
+   "messages.tooLarge": "A entrada tem mais de {max} caracteres. Esta ferramenta formata até {max} caracteres.",
    "messages.large": "Entrada grande: pressione “Executar” (Ctrl+Enter) para formatá-la.",
    "messages.timedOut": {
     "one": "A formatação levou mais de {count} segundo e foi interrompida.",
@@ -510,7 +513,7 @@
    "history.kinds.format": "Отформатировано",
    "history.kinds.credentials": "С учётными данными",
    "history.records": "SQL, который вы ввели, вставили или открыли, диалект и параметры, а также отформатированный результат. Запрос с паролем или секретным ключом (IDENTIFIED BY, PASSWORD …) хранится только в зашифрованном виде, с мастер-паролем.",
-   "history.never": "Ввод больше 2 МБ (инструмент его отклоняет). Запрос с паролем или секретным ключом, если мастер-пароль не задан или история заблокирована. Остальные данные в запросах хранятся как введены.",
+   "history.never": "Ввод больше 2 097 152 знаков (инструмент его отклоняет). Запрос с паролем или секретным ключом, если мастер-пароль не задан или история заблокирована. Остальные данные в запросах хранятся как введены.",
    "options.dialect": "Диалект",
    "options.keywordCase": "Регистр ключевых слов",
    "options.indent": "Отступ",
@@ -549,7 +552,7 @@
    },
    "sizes.kilobytes": "{value} КБ",
    "sizes.megabytes": "{value} МБ",
-   "messages.tooLarge": "Ввод больше 2 МБ. Инструмент форматирует до 2 МБ.",
+   "messages.tooLarge": "Ввод длиннее {max} знаков. Инструмент форматирует до {max} знаков.",
    "messages.large": "Большой ввод: нажмите «Запустить» (Ctrl+Enter), чтобы отформатировать его.",
    "messages.timedOut": {
     "one": "Форматирование длилось дольше {count} секунды и было остановлено.",
@@ -928,7 +931,7 @@
       "mysql formatter"
      ]
     },
-    "body": "\n# SQL formatter for 14 dialects\n\n{{facts.summary}}\n\n{{media.demo}}\n\nThe SQL Formatter lays a query out for reading: each clause on its own line, the columns and conditions indented under\nit, the keywords in the case you choose. It runs in the browser tab and works offline: the query is never sent\nanywhere, which matters when it holds names, data or a password.\n\nIt changes the layout and nothing else. Comments stay where they were, and names and strings are kept as written.\nFormatting does not check that the query is valid: a query the database would refuse can still be laid out.\n\n## How it works {#how}\n\nPaste or type a query into the field on the left, or open a `.sql` file with {{ui:options.openFile}}. The formatted\nquery appears in {{ui:panes.formatted}} a moment after the last edit. {{kit:copy.copy}} puts it on the clipboard,\n{{ui:options.save}} saves it as a file.\n\nChoose the {{ui:options.dialect}} your database speaks: PostgreSQL's `::`, MySQL's backticks or SQL Server's square\nbrackets are errors in {{ui:dialects.standard}}. When the query does not parse, the message under it names the line and\nthe column; press it to put the caret there. When the syntax belongs to other dialects, the message names them.\n\nFormatting runs in a background worker, so the page keeps answering. A query of up to {{facts.limits.LIVE_INPUT}}\ncharacters is formatted as you type; a larger one waits for {{ui:options.run}} (Ctrl+Enter). The tool takes up to\n{{facts.limits.MAX_INPUT}} characters.\n\n## Step by step {#steps}\n\n### Format a query {#tour.main}\n\n1. Paste a query: one clause per line, at once. {#step.main.paste}\n2. Choose {{ui:keywordCases.lower}} for lowercase keywords. {#step.main.lower}\n3. {{ui:layouts.tabularLeft}} aligns the keywords in a column. {#step.main.layout}\n4. {{kit:copy.copy}} puts the result on the clipboard. {#step.main.copy}\n\n### An unclosed parenthesis {#tour.unclosed}\n\n1. An unclosed parenthesis: the message names the line and the column. {#step.unclosed.error}\n\n### Choose the dialect {#tour.dialect}\n\n{{media.shot.dialect-error}}\n\n1. {{ui:dialects.standard}} has no `::`; the message names dialects that do. {#step.dialect.error}\n2. Choose PostgreSQL in {{ui:options.dialect}}: the query is laid out. {#step.dialect.choose}\n\n## Settings {#settings}\n\n{{facts.settings}}\n\n- The SQL dialect of the query: which keywords, quotes and operators the formatter knows. {#setting.dialect}\n- How keywords and data types are written. {{ui:keywordCases.preserve}} keeps them as typed. Names of tables,\n  columns and functions are never changed. {#setting.keywordCase}\n- How far each level is indented: 2 or 4 spaces, or a tab. {{ui:indents.tab}} is not offered with a tabular layout,\n  which aligns with spaces. {#setting.indent}\n- {{ui:layouts.standard}} puts the contents of each clause on the lines under it. {{ui:layouts.tabularLeft}} and\n  {{ui:layouts.tabularRight}} put the keywords in a column of their own, aligned to the left or to the right, and the\n  contents next to them. {#setting.layout}\n\n## Limits {#limits}\n\n{{facts.limits}}\n\n## What stays on your computer {#privacy}\n\n{{facts.history}}\n\n## From the new tab {#new-tab}\n\n{{facts.newTab}}\n\n## Related tools {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+    "body": "\n# SQL formatter for 14 dialects\n\n{{facts.summary}}\n\n{{media.demo}}\n\nThe SQL Formatter lays a query out for reading: each clause on its own line, the columns and conditions indented under\nit, the keywords in the case you choose. It runs in the browser tab and works offline: the query is never sent\nanywhere, which matters when it holds names, data or a password.\n\nIt changes the layout and nothing else. Comments stay where they were, and names and strings are kept as written.\nFormatting does not check that the query is valid: a query the database would refuse can still be laid out.\n\n## How it works {#how}\n\nPaste or type a query into the field on the left, or open a `.sql` file with {{ui:options.openFile}}. The formatted\nquery appears in {{ui:panes.formatted}} a moment after the last edit. {{kit:copy.copy}} puts it on the clipboard,\n{{ui:options.save}} saves it as a file.\n\nChoose the {{ui:options.dialect}} your database speaks: PostgreSQL's `::`, MySQL's backticks or SQL Server's square\nbrackets are errors in {{ui:dialects.standard}}. When the query does not parse, the message under it names the line and\nthe column; press it to put the caret there. When the syntax belongs to other dialects, the message names them.\n\nFormatting runs in a background worker, so the page keeps answering. A query of up to {{facts.limits.LIVE_INPUT}}\ncharacters is formatted as you type; a larger one waits for {{ui:options.run}} (Ctrl+Enter). The tool takes up to\n{{facts.limits.MAX_INPUT}} characters.\n\n## Step by step {#steps}\n\n### Format a query {#tour.main}\n\n1. Paste a query: one clause per line, at once. {#step.main.paste}\n2. Choose {{ui:keywordCases.lower}} for lowercase keywords. {#step.main.lower}\n3. {{ui:layouts.tabularLeft}} aligns the keywords in a column. {#step.main.layout}\n4. {{kit:copy.copy}} puts the result on the clipboard. {#step.main.copy}\n\n### An unclosed parenthesis {#tour.unclosed}\n\n1. An unclosed parenthesis: the message names the line and the column. {#step.unclosed.error}\n\n### Choose the dialect {#tour.dialect}\n\n{{media.shot.dialect-error}}\n\n1. {{ui:dialects.standard}} has no `::`; the message names dialects that do. {#step.dialect.error}\n2. Choose PostgreSQL in {{ui:options.dialect}}: the query is laid out. {#step.dialect.choose}\n\n## Settings {#settings}\n\n{{facts.settings}}\n\n- The SQL dialect of the query: which keywords, quotes and operators the formatter knows. {#setting.dialect}\n- How keywords and data types are written. {{ui:keywordCases.preserve}} keeps them as typed. Names of tables,\n  columns and functions are never changed. {#setting.keywordCase}\n- How far each level is indented: 2 or 4 spaces, or a tab. {{ui:indents.tab}} is not offered with a tabular layout,\n  which aligns with spaces. {#setting.indent}\n- {{ui:layouts.standard}} puts the contents of each clause on the lines under it. {{ui:layouts.tabularLeft}} and\n  {{ui:layouts.tabularRight}} put the keywords in a column of their own, aligned to the left or to the right, and the\n  contents next to them. {#setting.layout}\n\n## Limits {#limits}\n\n{{facts.limits}}\n\n## What stays on your computer {#privacy}\n\n{{facts.history}}\n\n## From the new tab {#new-tab}\n\n{{facts.newTab}}\n\n## Questions and answers {#faq}\n\n### Does it check that my SQL is valid? {#faq.valid}\n\nNo: {{ui:panes.notChecked}} The formatter reads the query only as far as it needs to lay it out. A query the database\nwould refuse, with a column that does not exist or even words that are not SQL, is still laid out. Only what it cannot\nread in the chosen {{ui:options.dialect}} stops it, with a message that names the line and the column.\n\n### What do the error messages mean? {#faq.errors}\n\nEach message starts with the line and the column; press it to put the caret there.\n\n- {{ui:errors.endsTooEarly}}: the query stops before a parenthesis, a `CASE` or a statement is closed.\n- An unexpected piece of the query, in quotes: the formatter cannot read it here. A closing parenthesis too many is\n  `\")\"`; a `CASE` without `END` stops at the word after it; a string without its closing quote is shown from the quote.\n- {{ui:errors.unclosedComment}}: a block comment that never closes.\n- Brackets nested more than {{facts.limits.MAX_NESTING}} levels deep are refused before formatting, which would take\n  too long; {{ui:errors.tooDeep}} is said when the formatter runs out of stack on deep nesting.\n- {{ui:errors.changed}}: the result would differ from your query in more than spaces, line breaks and keyword case,\n  so it is not shown.\n- {{ui:messages.notUtf8}} A file must be UTF-8.\n\n### Why does it say Standard SQL does not have this syntax? {#faq.dialect}\n\n{{ui:dialects.standard}} has no syntax of a particular database. When the query does not parse there and shows a sign\nof another dialect outside its strings and comments, the message names the dialects to try:\n\n- a backtick: {{logic:MySQL}}, {{logic:MariaDB}}, {{logic:BigQuery}}, {{logic:Spark}}, {{logic:ClickHouse}};\n- `::`: {{logic:PostgreSQL}}, {{logic:Redshift}}, {{logic:DuckDB}}, {{logic:Snowflake}};\n- a name in square brackets: {{logic:SQL Server}};\n- `#` at the start of a line: {{logic:MySQL}}, {{logic:MariaDB}};\n- `$1`: {{logic:PostgreSQL}}, {{logic:DuckDB}}.\n\nChoose your database in {{ui:options.dialect}} and the query is laid out.\n\n### Which SQL dialects does it support? {#faq.dialects}\n\n{{ui:dialects.standard}}, {{logic:PostgreSQL}}, {{logic:MySQL}}, {{logic:MariaDB}}, {{logic:SQLite}}, {{logic:SQL\nServer}} (T-SQL), {{logic:Oracle PL/SQL}}, {{logic:BigQuery}}, {{logic:Snowflake}}, {{logic:Redshift}}, {{logic:Spark}},\n{{logic:Trino}}, {{logic:DuckDB}} and {{logic:ClickHouse}}; {{facts.defaults.dialect}} by default. The dialect decides\nwhich quotes, comments, operators and keywords the formatter knows. `#`, for example, starts a comment in\n{{logic:MySQL}}, {{logic:MariaDB}}, {{logic:BigQuery}} and {{logic:ClickHouse}}, is an operator in {{logic:PostgreSQL}},\n{{logic:SQL Server}} and {{logic:Redshift}}, and is an error in the others. Query parameters stay as written: `?`,\n`:name`, `@name`, `$1`, or {{logic:ClickHouse}}'s `{id:UInt32}`.\n\n### Will formatting change my query? {#faq.changes}\n\nOnly its layout and, unless you choose {{ui:keywordCases.preserve}}, the case of keywords and data types. Comments stay\nwhere they were, a block comment over several lines comes out byte for byte, and strings, quoted names and numbers are\nkept as written. Names of tables, columns and functions keep their case. Before the result is shown, it is compared\nwith your query word by word; if anything else differs, the tool says {{ui:errors.changed}} instead. Line breaks in the\nresult are line feeds, while a line break inside a string is kept as it was.\n\n### How do the layouts and the keyword case differ? {#faq.modes}\n\n{{ui:layouts.standard}}, the default, puts each clause on its own line and its columns and conditions indented under\nit. {{ui:layouts.tabularLeft}} and {{ui:layouts.tabularRight}} put the keywords in a column of their own, aligned to\nthe left or to the right, with their contents next to them; they align with spaces, so {{ui:indents.tab}} is not offered\nwith them. {{ui:options.keywordCase}} is {{facts.defaults.keywordCase}} by default, or {{ui:keywordCases.lower}}, or\n{{ui:keywordCases.preserve}} to keep keywords as typed. A comma stays at the end of its line: there is no option to\nput commas first.\n\n### Can it format several statements at once? {#faq.statements}\n\nYes. Statements separated by `;` are laid out one after another, with an empty line between them. In\n{{logic:Oracle PL/SQL}}, the statements between `BEGIN` and `END` are laid out each on its own, without being indented\nunder the block.\n\n### Can I keep part of a query as it is? {#faq.disable}\n\nYes. Text between the comments `/* sql-formatter-disable */` and `/* sql-formatter-enable */` comes out as it stands.\n\n### How large a query can it take? {#faq.limits}\n\nUp to {{facts.limits.MAX_INPUT}} characters; above that the tool says {{ui:messages.tooLarge max=MAX_INPUT}} A query of up to\n{{facts.limits.LIVE_INPUT}} characters is formatted as you type. A larger one says {{ui:messages.large}} Formatting\nruns in a background worker, so the page keeps answering, and a run that takes too long is stopped. A very long result\nis not shown in the field, but {{kit:copy.copy}} and {{ui:options.save}} still take all of it.\n\n### Is my query sent anywhere? {#faq.sent}\n\nNo. The query is formatted in a worker of the browser tab, and the tool's code makes no network request, so it works\noffline too. With Pro, the history keeps the query, the options and the result in this browser. A query with a password\nor a secret key written in it, such as `IDENTIFIED BY` or `PASSWORD '…'`, is kept only encrypted with a master\npassword, and not at all without one or while the history is locked. Other data in a query is kept as typed.\n\n## Related tools {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
    }
   },
   "links": {
@@ -967,7 +970,7 @@
   "lock": {
    "version": 1,
    "tool": "sql-format",
-   "facts": "0d4f41b59b74a9d6",
+   "facts": "f3d6650aac5899cc",
    "links": "610dcac064f01735",
    "tours": {
     "main": {
@@ -1023,6 +1026,10 @@
       "new-tab": {
        "text": "0ec3284bedd6dc44",
        "refs": "241a95032ba48577"
+      },
+      "faq": {
+       "text": "63066aa92cf1df87",
+       "refs": "735985d83d931761"
       },
       "related": {
        "text": "a80875a5ef6ed01d",

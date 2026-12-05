@@ -3,7 +3,7 @@
  "version": 1,
  "from": {
   "version": "0.0.1",
-  "commit": "9bfc96c",
+  "commit": "e7acf3f",
   "dirty": false
  },
  "tool": "backslash-escape",
@@ -100,7 +100,7 @@
    "history.kinds.escape": "Maskiert",
    "history.kinds.unescape": "Maskierung aufgehoben",
    "history.records": "Der eingegebene oder eingefügte Text, die Richtung, Dialekt, Anführungszeichen und Optionen sowie das Ergebnis.",
-   "history.never": "Eine Eingabe über 5 MB (das Tool lehnt sie ab). Text und Ergebnis werden unverschlüsselt gespeichert – ein Master-Passwort verschlüsselt sie nicht.",
+   "history.never": "Eine Eingabe über 5.242.880 Zeichen (das Tool lehnt sie ab). Text und Ergebnis werden unverschlüsselt gespeichert – ein Master-Passwort verschlüsselt sie nicht.",
    "options.mode": "Modus",
    "options.escape": "Maskieren",
    "options.unescape": "Maskierung aufheben",
@@ -116,7 +116,7 @@
    "panes.result": "Ergebnis",
    "placeholders.escape": "Zu maskierender Text",
    "placeholders.unescape": "Text mit \\n, \\\" und anderen Escape-Sequenzen",
-   "messages.tooLarge": "Die Eingabe ist größer als 5 MB. Dieses Tool verarbeitet bis zu 5 MB.",
+   "messages.tooLarge": "Die Eingabe ist länger als {max} Zeichen. Dieses Tool verarbeitet bis zu {max} Zeichen.",
    "messages.invalidUtf8": "Bytes aus \\x- und Oktal-Sequenzen sind kein gültiges UTF-8: als U+FFFD angezeigt.",
    "messages.unfinished": "Konnte nicht abgeschlossen werden: {message}",
    "messages.errorAt": "Zeile {line}, Spalte {column}: {message}",
@@ -168,7 +168,7 @@
    "history.kinds.escape": "Escaped",
    "history.kinds.unescape": "Unescaped",
    "history.records": "The text you typed or pasted, the direction, dialect, quote and options, and the result.",
-   "history.never": "An input over 5 MB (the tool refuses it). The text and the result are kept in clear — a master password does not encrypt them.",
+   "history.never": "An input over 5,242,880 characters (the tool refuses it). The text and the result are kept in clear — a master password does not encrypt them.",
    "options.mode": "Mode",
    "options.escape": "Escape",
    "options.unescape": "Unescape",
@@ -184,7 +184,7 @@
    "panes.result": "Result",
    "placeholders.escape": "Text to escape",
    "placeholders.unescape": "Text with \\n, \\\" and other escapes",
-   "messages.tooLarge": "Input is larger than 5 MB. This tool works with up to 5 MB.",
+   "messages.tooLarge": "Input is longer than {max} characters. This tool works with up to {max} characters.",
    "messages.invalidUtf8": "Bytes from \\x and octal escapes are not valid UTF-8: shown as U+FFFD.",
    "messages.unfinished": "Could not finish: {message}",
    "messages.errorAt": "Line {line}, column {column}: {message}",
@@ -236,7 +236,7 @@
    "history.kinds.escape": "Escapado",
    "history.kinds.unescape": "Escape revertido",
    "history.records": "El texto que escribiste o pegaste, la dirección, el dialecto, las comillas y las opciones, y el resultado.",
-   "history.never": "Una entrada de más de 5 MB (la herramienta la rechaza). El texto y el resultado se guardan sin cifrar: una contraseña maestra no los cifra.",
+   "history.never": "Una entrada de más de 5.242.880 caracteres (la herramienta la rechaza). El texto y el resultado se guardan sin cifrar: una contraseña maestra no los cifra.",
    "options.mode": "Modo",
    "options.escape": "Escapar",
    "options.unescape": "Revertir escape",
@@ -252,7 +252,7 @@
    "panes.result": "Resultado",
    "placeholders.escape": "Texto para escapar",
    "placeholders.unescape": "Texto con \\n, \\\" y otros escapes",
-   "messages.tooLarge": "La entrada supera los 5 MB. Esta herramienta trabaja con hasta 5 MB.",
+   "messages.tooLarge": "La entrada supera los {max} caracteres. Esta herramienta trabaja con hasta {max} caracteres.",
    "messages.invalidUtf8": "Los bytes de los escapes \\x y octales no son UTF-8 válido: se muestran como U+FFFD.",
    "messages.unfinished": "No se pudo terminar: {message}",
    "messages.errorAt": "Línea {line}, columna {column}: {message}",
@@ -306,7 +306,7 @@
    "history.kinds.escape": "Échappé",
    "history.kinds.unescape": "Échappement annulé",
    "history.records": "Le texte que vous avez saisi ou collé, le sens, le dialecte, les guillemets et les options, ainsi que le résultat.",
-   "history.never": "Une entrée de plus de 5 Mo (l’outil la refuse). Le texte et le résultat sont conservés en clair : un mot de passe principal ne les chiffre pas.",
+   "history.never": "Une entrée de plus de 5 242 880 caractères (l’outil la refuse). Le texte et le résultat sont conservés en clair : un mot de passe principal ne les chiffre pas.",
    "options.mode": "Mode",
    "options.escape": "Échapper",
    "options.unescape": "Annuler l’échappement",
@@ -322,7 +322,7 @@
    "panes.result": "Résultat",
    "placeholders.escape": "Texte à échapper",
    "placeholders.unescape": "Texte avec \\n, \\\" et d’autres séquences d’échappement",
-   "messages.tooLarge": "L’entrée dépasse 5 Mo. Cet outil traite jusqu’à 5 Mo.",
+   "messages.tooLarge": "L’entrée dépasse {max} caractères. Cet outil traite jusqu’à {max} caractères.",
    "messages.invalidUtf8": "Les octets issus des séquences \\x et octales ne sont pas de l’UTF-8 valide : affichés comme U+FFFD.",
    "messages.unfinished": "Impossible de terminer : {message}",
    "messages.errorAt": "Ligne {line}, colonne {column} : {message}",
@@ -376,7 +376,7 @@
    "history.kinds.escape": "Escapado",
    "history.kinds.unescape": "Escape desfeito",
    "history.records": "O texto que você digitou ou colou, o sentido, o dialeto, as aspas e as opções, e o resultado.",
-   "history.never": "Uma entrada acima de 5 MB (a ferramenta a recusa). O texto e o resultado são guardados sem criptografia: a senha mestra não os criptografa.",
+   "history.never": "Uma entrada acima de 5.242.880 caracteres (a ferramenta a recusa). O texto e o resultado são guardados sem criptografia: a senha mestra não os criptografa.",
    "options.mode": "Modo",
    "options.escape": "Escapar",
    "options.unescape": "Desfazer escape",
@@ -392,7 +392,7 @@
    "panes.result": "Resultado",
    "placeholders.escape": "Texto para escapar",
    "placeholders.unescape": "Texto com \\n, \\\" e outros escapes",
-   "messages.tooLarge": "A entrada é maior que 5 MB. Esta ferramenta trabalha com até 5 MB.",
+   "messages.tooLarge": "A entrada tem mais de {max} caracteres. Esta ferramenta trabalha com até {max} caracteres.",
    "messages.invalidUtf8": "Os bytes dos escapes \\x e octais não são UTF-8 válido: exibidos como U+FFFD.",
    "messages.unfinished": "Não foi possível concluir: {message}",
    "messages.errorAt": "Linha {line}, coluna {column}: {message}",
@@ -446,7 +446,7 @@
    "history.kinds.escape": "Экранировано",
    "history.kinds.unescape": "Экранирование снято",
    "history.records": "Введённый или вставленный текст, направление, диалект, кавычки и параметры, а также результат.",
-   "history.never": "Ввод больше 5 МБ (инструмент его не принимает). Текст и результат хранятся открыто — мастер-пароль их не шифрует.",
+   "history.never": "Ввод больше 5 242 880 знаков (инструмент его не принимает). Текст и результат хранятся открыто — мастер-пароль их не шифрует.",
    "options.mode": "Режим",
    "options.escape": "Экранировать",
    "options.unescape": "Снять экранирование",
@@ -462,7 +462,7 @@
    "panes.result": "Результат",
    "placeholders.escape": "Текст для экранирования",
    "placeholders.unescape": "Текст с \\n, \\\" и другими экранированными символами",
-   "messages.tooLarge": "Ввод больше 5 МБ. Инструмент работает с текстом до 5 МБ.",
+   "messages.tooLarge": "Ввод длиннее {max} знаков. Инструмент работает с текстом до {max} знаков.",
    "messages.invalidUtf8": "Байты из \\x и восьмеричных последовательностей — не корректный UTF-8: показаны как U+FFFD.",
    "messages.unfinished": "Не удалось завершить: {message}",
    "messages.errorAt": "Строка {line}, столбец {column}: {message}",
@@ -829,7 +829,7 @@
       "escape quotes"
      ]
     },
-    "body": "\n# String escape and unescape\n\n{{facts.summary}}\n\n{{media.demo}}\n\n{{facts.title}} writes text as the inside of a string literal, or reads a literal back into text. Line breaks, tabs,\nquotes and backslashes get the escapes the chosen language uses, and an error names the line and the column of the\nescape that is wrong.\n\nIt works in the browser tab, offline: the text is never sent anywhere.\n\n## How it works {#how}\n\nChoose {{ui:options.escape}} or {{ui:options.unescape}} and the {{ui:options.dialect}}: JSON, JavaScript, Python or\nC / C++. Each has its own set of escapes, and the result is what that language itself would write or read. Type or\npaste into {{ui:panes.input}}; the result appears in {{ui:panes.result}} as you type.\n\nIn {{ui:options.unescape}} mode an escape the dialect does not know is an error, shown under the input with its line and\ncolumn, and the result stays empty. When the escape exists in another dialect, the message says in which. Python keeps an\nunknown escape with its backslash, as Python does, and a note under the result says so.\n\n{{ui:options.swap}} moves the result into the input and turns to the other mode, to check that the text comes back the\nsame. Input of up to {{facts.limits.LIVE_INPUT}} characters is worked on as you type; a larger one a moment after you\nstop, in a background worker. The tool takes up to {{facts.limits.MAX_INPUT}} characters.\n\n## Step by step {#steps}\n\n### Escape text and get it back {#tour.main}\n\n1. Paste text: the line break and the quotes are escaped for a JSON string. {#step.main.paste}\n2. {{ui:options.nonAscii}} writes € as `\\u20ac`. {#step.main.ascii}\n3. {{ui:options.swap}} unescapes the result back: it is the same text as at the start. {#step.main.swap}\n\n### An unfinished escape {#tour.unescape}\n\n{{media.shot.error}}\n\n1. `\\u` needs four hex digits: the error names the line and the column. {#step.unescape.broken}\n2. Add the missing digit, and the result appears. {#step.unescape.fix}\n\n## Settings {#settings}\n\n{{facts.settings}}\n\n- {{ui:options.escape}} turns text into the inside of a literal. {{ui:options.unescape}} reads a literal back into text.\n  {#setting.mode}\n- Whose rules to follow: which escapes are written and which are read. {#setting.dialect}\n- In {{ui:options.escape}} mode, the quote that gets a backslash and, with {{ui:options.withQuotes}}, goes around the\n  result. Only JavaScript and Python have a choice; a new dialect starts from the double quote. {#setting.quote}\n- In {{ui:options.escape}} mode, writes every character above U+007F as an escape, so the result is plain ASCII.\n  {#setting.nonAscii}\n- {{ui:options.escape}} puts the quotes around the result. {{ui:options.unescape}} expects the input in quotes and takes\n  them off. {#setting.withQuotes}\n\n## Limits {#limits}\n\n{{facts.limits}}\n\n## What stays on your computer {#privacy}\n\n{{facts.history}}\n\n## From the new tab {#new-tab}\n\n{{facts.newTab}}\n\n## Related tools {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+    "body": "\n# String escape and unescape\n\n{{facts.summary}}\n\n{{media.demo}}\n\n{{facts.title}} writes text as the inside of a string literal, or reads a literal back into text. Line breaks, tabs,\nquotes and backslashes get the escapes the chosen language uses, and an error names the line and the column of the\nescape that is wrong.\n\nIt works in the browser tab, offline: the text is never sent anywhere.\n\n## How it works {#how}\n\nChoose {{ui:options.escape}} or {{ui:options.unescape}} and the {{ui:options.dialect}}: JSON, JavaScript, Python or\nC / C++. Each has its own set of escapes, and the result is what that language itself would write or read. Type or\npaste into {{ui:panes.input}}; the result appears in {{ui:panes.result}} as you type.\n\nIn {{ui:options.unescape}} mode an escape the dialect does not know is an error, shown under the input with its line and\ncolumn, and the result stays empty. When the escape exists in another dialect, the message says in which. Python keeps an\nunknown escape with its backslash, as Python does, and a note under the result says so.\n\n{{ui:options.swap}} moves the result into the input and turns to the other mode, to check that the text comes back the\nsame. Input of up to {{facts.limits.LIVE_INPUT}} characters is worked on as you type; a larger one a moment after you\nstop, in a background worker. The tool takes up to {{facts.limits.MAX_INPUT}} characters.\n\n## Step by step {#steps}\n\n### Escape text and get it back {#tour.main}\n\n1. Paste text: the line break and the quotes are escaped for a JSON string. {#step.main.paste}\n2. {{ui:options.nonAscii}} writes € as `\\u20ac`. {#step.main.ascii}\n3. {{ui:options.swap}} unescapes the result back: it is the same text as at the start. {#step.main.swap}\n\n### An unfinished escape {#tour.unescape}\n\n{{media.shot.error}}\n\n1. `\\u` needs four hex digits: the error names the line and the column. {#step.unescape.broken}\n2. Add the missing digit, and the result appears. {#step.unescape.fix}\n\n## Settings {#settings}\n\n{{facts.settings}}\n\n- {{ui:options.escape}} turns text into the inside of a literal. {{ui:options.unescape}} reads a literal back into text.\n  {#setting.mode}\n- Whose rules to follow: which escapes are written and which are read. {#setting.dialect}\n- In {{ui:options.escape}} mode, the quote that gets a backslash and, with {{ui:options.withQuotes}}, goes around the\n  result. Only JavaScript and Python have a choice; a new dialect starts from the double quote. {#setting.quote}\n- In {{ui:options.escape}} mode, writes every character above U+007F as an escape, so the result is plain ASCII.\n  {#setting.nonAscii}\n- {{ui:options.escape}} puts the quotes around the result. {{ui:options.unescape}} expects the input in quotes and takes\n  them off. {#setting.withQuotes}\n\n## Limits {#limits}\n\n{{facts.limits}}\n\n## What stays on your computer {#privacy}\n\n{{facts.history}}\n\n## From the new tab {#new-tab}\n\n{{facts.newTab}}\n\n## Questions and answers {#faq}\n\n### Which characters does JSON escape? {#faq.json}\n\nA JSON string must escape the quotation mark, the backslash and the control characters U+0000 to U+001F\n([RFC 8259, section 7](https://www.rfc-editor.org/rfc/rfc8259.html#section-7)). With JSON in {{ui:options.escape}} mode, the\ntool writes `\\\"`, `\\\\`, the short forms `\\b`, `\\f`, `\\n`, `\\r` and `\\t`, and `\\u` with four hex digits for the other\ncontrol characters, such as `\\u0007`. Everything else stays as it is: the result is what JavaScript's\n[JSON.stringify](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/stringify) writes\nbetween its quotes. {{ui:options.withQuotes}} puts the quotes around it.\n\n### Why is the forward slash sometimes escaped? {#faq.slash}\n\nJSON allows `\\/` but does not require it: `/` is not one of the characters that must be escaped\n([RFC 8259, section 7](https://www.rfc-editor.org/rfc/rfc8259.html#section-7)). The tool never writes `\\/`, and in\n{{ui:options.unescape}} mode it reads `\\/` back as `/`, in JSON and in JavaScript. Python keeps `\\/` with its backslash,\nand C / C++ does not know it.\n\n### How do I write € or an emoji as an escape? {#faq.unicode}\n\nTurn on {{ui:options.nonAscii}}: every character above U+007F becomes an escape, and the result is plain ASCII: with\nJSON, € becomes `\\u20ac`. Each dialect writes `café 😀` its own way:\n\n- JSON and JavaScript: `caf\\u00e9 \\ud83d\\ude00`. A character above U+FFFF is two `\\u` escapes, a surrogate pair.\n- Python: `caf\\xe9 \\U0001f600`.\n- C / C++: `caf\\303\\251 \\360\\237\\230\\200`, the character's UTF-8 bytes in octal.\n\nIn {{ui:options.unescape}} mode the tool reads these escapes back into the characters.\n\n### What does \"unknown escape\" mean? {#faq.unknown}\n\nThe input has a backslash before a character the chosen dialect has no escape for. The error names the line, the column\nand the escape, and says in which other dialect it is an escape: `\\x41` with JSON gives\n`unknown escape \"\\x\" in JSON. It is an escape in JavaScript, Python, C / C++.` JSON knows only `\\\"`, `\\\\`, `\\/`, `\\b`,\n`\\f`, `\\n`, `\\r`, `\\t` and `\\u` with four hex digits ([RFC 8259, section 7](https://www.rfc-editor.org/rfc/rfc8259.html#section-7)),\nso `\\'` is an error in JSON. C / C++ refuses an unknown escape too. JavaScript reads any other character after a\nbackslash as the character itself, so `\\q` is `q`\n([ECMA-262, String Literals](https://tc39.es/ecma262/#sec-literals-string-literals)).\n\n### Why does Python keep an unknown escape with its backslash? {#faq.python}\n\nPython itself keeps an escape it does not know as it is: `\\d` stays a backslash and a `d`. The tool does the same, and a\nnote under the result lists the escapes it kept, so that you can see them.\n\n### What do the other error messages mean? {#faq.messages}\n\nEach error names the line and the column of the backslash, and the result stays empty until it is fixed.\n\n- {{ui:errors.u4}}: `\\u` is followed by fewer than four hex digits, such as `\\u00e`.\n- {{ui:errors.loneBackslash}}: the last character is a backslash with nothing to escape.\n- {{ui:errors.jsonLineBreak}}: JavaScript, Python and C / C++ read a backslash before a line break as a line\n  continuation; JSON does not.\n- {{ui:errors.octalJs}}: `\\101` or `\\8` in JavaScript, where octal escapes are not allowed.\n- {{ui:errors.u8}}: in Python and C / C++, `\\U` takes exactly eight hex digits, such as `\\U0001F600`.\n- {{ui:errors.named}}: Python's `\\N{BULLET}` names a character, and the tool cannot read names.\n- {{ui:errors.xByte}} and {{ui:errors.octalByte}}: in C / C++ such an escape is one byte.\n- With {{ui:options.withQuotes}} on in {{ui:options.unescape}} mode, input that does not start and end with the same\n  quote of the dialect is an error.\n\n### How do JSON, JavaScript, Python and C escapes differ? {#faq.dialects}\n\nEach dialect writes what that language itself writes:\n\n- JSON: only the escapes JSON has, and the double quote.\n- JavaScript: also `\\v`, `\\0`, and `\\x` with two hex digits for other control characters; the quote can be\n  {{ui:quotes.double}}, {{ui:quotes.single}} or {{ui:quotes.backtick}}, and in a template `${` is escaped too.\n- Python: of the short forms only `\\t`, `\\n` and `\\r`, and `\\x` for the other control characters; the quote can be\n  {{ui:quotes.double}} or {{ui:quotes.single}}.\n- C / C++: the short forms with `\\a`, other control characters as three octal digits, and the double quote.\n\nIn {{ui:options.unescape}} mode the dialects also read differently: see the unknown escapes above.\n\n### What is the difference between {{ui:options.escape}} and {{ui:options.unescape}}? {#faq.modes}\n\n{{ui:options.escape}} turns text into the inside of a string literal; it takes any text and has no errors.\n{{ui:options.unescape}} reads a literal back into text and names the first escape it cannot read. {{ui:options.swap}}\nputs the result into the input and turns to the other mode: the text comes back the same.\n\n### Is the text I paste sent anywhere? {#faq.sent}\n\nNo. The tool escapes and unescapes in the browser tab, and its code makes no network request, so it works offline too.\nIn {{ui:options.unescape}} mode the tool reads the escapes itself: your text is never run as code. With Pro, the history\nkeeps the text, the options and the result in this browser, in clear: a master password does not encrypt them.\n\n### How much text can it take? {#faq.limits}\n\nUp to {{facts.limits.MAX_INPUT}} characters; above that the tool says {{ui:messages.tooLarge max=MAX_INPUT}} Up to\n{{facts.limits.LIVE_INPUT}} characters are worked on as you type. A larger input is worked on a moment after you stop,\nin a background worker, so the page keeps answering.\n\n## Related tools {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
    }
   },
   "links": {
@@ -880,7 +880,7 @@
   "lock": {
    "version": 1,
    "tool": "backslash-escape",
-   "facts": "a85e1c48aa734676",
+   "facts": "f4b52786564af425",
    "links": "b7761a306ba59515",
    "tours": {
     "main": {
@@ -930,6 +930,10 @@
       "new-tab": {
        "text": "0ec3284bedd6dc44",
        "refs": "241a95032ba48577"
+      },
+      "faq": {
+       "text": "813d745ced8c3ced",
+       "refs": "2eff736e1eada1cf"
       },
       "related": {
        "text": "a80875a5ef6ed01d",

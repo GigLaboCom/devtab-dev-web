@@ -3,7 +3,7 @@
  "version": 1,
  "from": {
   "version": "0.0.1",
-  "commit": "9bfc96c",
+  "commit": "e7acf3f",
   "dirty": false
  },
  "tool": "json-schema",
@@ -93,6 +93,7 @@
   }
  ],
  "limits": {
+  "DETECT_MAX": 1048576,
   "MAX_ENUM": 20,
   "MAX_DOCUMENT": 16777216,
   "MAX_SCHEMA": 4194304,
@@ -131,7 +132,10 @@
    "options.enums": "Enums",
    "options.formats": "Formate",
    "options.noAdditional": "Keine zusätzlichen Eigenschaften",
-   "options.allowLong": "10 Sekunden erlauben",
+   "options.allowLong": {
+    "one": "{count} Sekunde erlauben",
+    "other": "{count} Sekunden erlauben"
+   },
    "options.validateWithIt": "Damit validieren",
    "options.addReferenced": "Referenziertes Schema hinzufügen",
    "panes.schema": "Schema",
@@ -370,7 +374,10 @@
    "options.enums": "Enums",
    "options.formats": "Formats",
    "options.noAdditional": "No additional properties",
-   "options.allowLong": "Allow 10 seconds",
+   "options.allowLong": {
+    "one": "Allow {count} second",
+    "other": "Allow {count} seconds"
+   },
    "options.validateWithIt": "Validate with it",
    "options.addReferenced": "Add a referenced schema",
    "panes.schema": "Schema",
@@ -609,7 +616,11 @@
    "options.enums": "Enums",
    "options.formats": "Formatos",
    "options.noAdditional": "Sin propiedades adicionales",
-   "options.allowLong": "Permitir 10 segundos",
+   "options.allowLong": {
+    "one": "Permitir {count} segundo",
+    "many": "Permitir {count} de segundos",
+    "other": "Permitir {count} segundos"
+   },
    "options.validateWithIt": "Validar con él",
    "options.addReferenced": "Añadir un esquema referenciado",
    "panes.schema": "Esquema",
@@ -875,7 +886,11 @@
    "options.enums": "Enums",
    "options.formats": "Formats",
    "options.noAdditional": "Aucune propriété supplémentaire",
-   "options.allowLong": "Autoriser 10 secondes",
+   "options.allowLong": {
+    "one": "Autoriser {count} seconde",
+    "many": "Autoriser {count} de secondes",
+    "other": "Autoriser {count} secondes"
+   },
    "options.validateWithIt": "Valider avec",
    "options.addReferenced": "Ajouter un schéma référencé",
    "panes.schema": "Schéma",
@@ -1141,7 +1156,11 @@
    "options.enums": "Enums",
    "options.formats": "Formatos",
    "options.noAdditional": "Sem propriedades adicionais",
-   "options.allowLong": "Permitir 10 segundos",
+   "options.allowLong": {
+    "one": "Permitir {count} segundo",
+    "many": "Permitir {count} de segundos",
+    "other": "Permitir {count} segundos"
+   },
    "options.validateWithIt": "Validar com ele",
    "options.addReferenced": "Adicionar um esquema referenciado",
    "panes.schema": "Esquema",
@@ -1407,7 +1426,12 @@
    "options.enums": "Enum",
    "options.formats": "Форматы",
    "options.noAdditional": "Без дополнительных свойств",
-   "options.allowLong": "Разрешить 10 секунд",
+   "options.allowLong": {
+    "one": "Разрешить {count} секунду",
+    "few": "Разрешить {count} секунды",
+    "many": "Разрешить {count} секунд",
+    "other": "Разрешить {count} секунды"
+   },
    "options.validateWithIt": "Проверить по ней",
    "options.addReferenced": "Добавить схему по ссылке",
    "panes.schema": "Схема",
@@ -2032,7 +2056,7 @@
       "openapi schema"
      ]
     },
-    "body": "\n# JSON Schema validator and generator\n\n{{facts.summary}}\n\n{{media.demo}}\n\nJSON Schema checks a JSON document against a schema and lists every violation: where it is in the document, what is\nwrong, and which keyword of the schema says so. It also does the reverse: it writes a schema from one or more sample\ndocuments. It runs in the browser tab and works offline, and it never fetches anything: schemas that a `$ref` points to\nare pasted on the page.\n\nNumbers are compared exactly: 0.3 is a multiple of 0.1, and a 20-digit number is not rounded. When a key repeats in the\ndocument, every value is checked.\n\n## How it works {#how}\n\nIn {{ui:options.validate}}, paste the schema into {{ui:panes.schema}} and the document into {{ui:panes.document}}. There\nis no button to press: the check runs a moment after you stop typing. The line under the schema names its draft, read\nfrom `$schema`, or from {{ui:options.draftWithoutSchema}} when the schema has none.\n\nThe schema is checked against its meta-schema first. If it has mistakes, they are listed under\n{{ui:panes.problems}}, and the document is checked once the schema is valid.\n\nOtherwise the tool says {{ui:messages.valid}} or lists the {{ui:panes.violations}}. Each row has the place in the\ndocument (a JSON Pointer with its line and column), a sentence on what to fix, and the keyword's place in the schema.\nA failed `anyOf` or `oneOf` shows the cause in each branch under it. Click the place to put the caret there.\n{{ui:panes.copyViolations}} copies them all as text, one per line.\n\nA `$ref` to another file is never fetched: the tool names it. {{ui:options.addReferenced}} opens a field for that\nschema; it is found by its `$id`.\n\n{{ui:options.generateSchema}} takes one or more JSON values in {{ui:panes.samples}}, one after another (JSON Lines works).\nThe schema gets the types it saw; a property is required when every sample has it. {{ui:options.validateWithIt}} moves\nthe schema to {{ui:options.validate}}.\n\nThe work runs in a background worker, so the page keeps answering. A check that takes longer than\n{{facts.limits.TIMEOUT_MS}} ms is stopped; {{ui:options.allowLong}} runs it once more with a longer limit.\n\n## Step by step {#steps}\n\n### Find what breaks a document {#tour.main}\n\n1. Paste a schema. The line under it names the draft. {#step.main.schema}\n2. Paste the document: each violation shows where it is and what to fix. {#step.main.document}\n3. Click the place to put the caret there. {#step.main.place}\n4. Fix the value: the document is valid. {#step.main.fix}\n\n### Generate a schema from samples {#tour.generate}\n\n{{media.shot.generated}}\n\n1. Choose {{ui:options.generateSchema}}. {#step.generate.task}\n2. Paste samples: the schema has their types; what all share is required. {#step.generate.samples}\n3. {{ui:options.validateWithIt}} takes the schema to {{ui:options.validate}}. {#step.generate.validate}\n\n## Settings {#settings}\n\n{{facts.settings}}\n\n- {{ui:options.validate}} checks a document against a schema; {{ui:options.generateSchema}} writes a schema from\n  samples. {#setting.task}\n- The draft for a schema without `$schema`. A schema that names its draft is read by that draft. {#setting.draft}\n- Checks `format` (dates, email addresses, host names, IP addresses, URIs, UUIDs and the rest) instead of treating it\n  as a note, in every draft. {#setting.formats}\n- The draft the generated schema is written for: its `$schema` and the keywords it may use. {#setting.inferDraft}\n- A position that holds only strings, with up to {{facts.limits.MAX_ENUM}} different values, gets an `enum` (a single\n  value gets a `const`). {#setting.enums}\n- A position of strings that share a format gets that `format`. {#setting.inferFormats}\n- Adds `\"additionalProperties\": false` to every object. {#setting.closed}\n\n## Limits {#limits}\n\n{{facts.limits}}\n\n## What stays on your computer {#privacy}\n\n{{facts.history}}\n\n## From the new tab {#new-tab}\n\n{{facts.newTab}}\n\n## Related tools {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+    "body": "\n# JSON Schema validator and generator\n\n{{facts.summary}}\n\n{{media.demo}}\n\nJSON Schema checks a JSON document against a schema and lists every violation: where it is in the document, what is\nwrong, and which keyword of the schema says so. It also does the reverse: it writes a schema from one or more sample\ndocuments. It runs in the browser tab and works offline, and it never fetches anything: schemas that a `$ref` points to\nare pasted on the page.\n\nNumbers are compared exactly: 0.3 is a multiple of 0.1, and a 20-digit number is not rounded. When a key repeats in the\ndocument, every value is checked.\n\n## How it works {#how}\n\nIn {{ui:options.validate}}, paste the schema into {{ui:panes.schema}} and the document into {{ui:panes.document}}. There\nis no button to press: the check runs a moment after you stop typing. The line under the schema names its draft, read\nfrom `$schema`, or from {{ui:options.draftWithoutSchema}} when the schema has none.\n\nThe schema is checked against its meta-schema first. If it has mistakes, they are listed under\n{{ui:panes.problems}}, and the document is checked once the schema is valid.\n\nOtherwise the tool says {{ui:messages.valid}} or lists the {{ui:panes.violations}}. Each row has the place in the\ndocument (a JSON Pointer with its line and column), a sentence on what to fix, and the keyword's place in the schema.\nA failed `anyOf` or `oneOf` shows the cause in each branch under it. Click the place to put the caret there.\n{{ui:panes.copyViolations}} copies them all as text, one per line.\n\nA `$ref` to another file is never fetched: the tool names it. {{ui:options.addReferenced}} opens a field for that\nschema; it is found by its `$id`.\n\n{{ui:options.generateSchema}} takes one or more JSON values in {{ui:panes.samples}}, one after another (JSON Lines works).\nThe schema gets the types it saw; a property is required when every sample has it. {{ui:options.validateWithIt}} moves\nthe schema to {{ui:options.validate}}.\n\nThe work runs in a background worker, so the page keeps answering. A check that takes longer than\n{{facts.limits.TIMEOUT_MS}} ms is stopped; a button next to the message runs it once more with a longer limit.\n\n## Step by step {#steps}\n\n### Find what breaks a document {#tour.main}\n\n1. Paste a schema. The line under it names the draft. {#step.main.schema}\n2. Paste the document: each violation shows where it is and what to fix. {#step.main.document}\n3. Click the place to put the caret there. {#step.main.place}\n4. Fix the value: the document is valid. {#step.main.fix}\n\n### Generate a schema from samples {#tour.generate}\n\n{{media.shot.generated}}\n\n1. Choose {{ui:options.generateSchema}}. {#step.generate.task}\n2. Paste samples: the schema has their types; what all share is required. {#step.generate.samples}\n3. {{ui:options.validateWithIt}} takes the schema to {{ui:options.validate}}. {#step.generate.validate}\n\n## Settings {#settings}\n\n{{facts.settings}}\n\n- {{ui:options.validate}} checks a document against a schema; {{ui:options.generateSchema}} writes a schema from\n  samples. {#setting.task}\n- The draft for a schema without `$schema`. A schema that names its draft is read by that draft. {#setting.draft}\n- Checks `format` (dates, email addresses, host names, IP addresses, URIs, UUIDs and the rest) instead of treating it\n  as a note, in every draft. {#setting.formats}\n- The draft the generated schema is written for: its `$schema` and the keywords it may use. {#setting.inferDraft}\n- A position that holds only strings, with up to {{facts.limits.MAX_ENUM}} different values, gets an `enum` (a single\n  value gets a `const`). {#setting.enums}\n- A position of strings that share a format gets that `format`. {#setting.inferFormats}\n- Adds `\"additionalProperties\": false` to every object. {#setting.closed}\n\n## Limits {#limits}\n\n{{facts.limits}}\n\n## What stays on your computer {#privacy}\n\n{{facts.history}}\n\n## From the new tab {#new-tab}\n\n{{facts.newTab}}\n\n## Questions and answers {#faq}\n\n### Why is my document valid when a value breaks its `format`? {#faq.format}\n\nBecause `format` is a note until you ask for the check: the standard says that format validation must be off by default\n([JSON Schema 2020-12 Validation, section 7.2.1](https://datatracker.ietf.org/doc/html/draft-bhutton-json-schema-validation-01#section-7.2.1)).\nTurn on {{ui:options.checkFormats}}, and `date-time`, `date`, `time`, `duration`, `email`, `hostname`, `ipv4`, `ipv6`,\n`uri`, `uuid`, `regex` and the other formats of the standard are checked, in every draft. A schema whose meta-schema\nnames the format-assertion vocabulary has its formats checked with the switch off too. A format the standard does not\ndefine is never checked. Internationalized host names are checked without the Bidi rule of\n[RFC 5893](https://www.rfc-editor.org/rfc/rfc5893.html).\n\n### Why does it say a property is not allowed? {#faq.additional}\n\nTwo keywords forbid properties, and the violation names the one that did. `additionalProperties` sees only `properties`\nand `patternProperties` of the same schema object\n([JSON Schema 2020-12, section 10.3.2.3](https://datatracker.ietf.org/doc/html/draft-bhutton-json-schema-01#section-10.3.2.3)):\na property declared in an `allOf` branch or in a schema that `$ref` points to is additional to it. From 2019-09 on,\n`unevaluatedProperties` sees every property that the subschemas applied in place have evaluated, those of `allOf` and\n`$ref` included ([section 11.3](https://datatracker.ietf.org/doc/html/draft-bhutton-json-schema-01#section-11.3)). To\nextend a closed schema with `allOf`, write `\"unevaluatedProperties\": false` once at the top instead of\n`\"additionalProperties\": false` in each part.\n\n### What does a violation of `oneOf` or `anyOf` mean? {#faq.oneof}\n\n`anyOf` needs at least one of its schemas to match, `oneOf` exactly one\n([JSON Schema 2020-12, section 10.2.1](https://datatracker.ietf.org/doc/html/draft-bhutton-json-schema-01#section-10.2.1)).\nWhen a value matches more than one schema of a `oneOf`, the violation says how many and which, counted from 0 as in the\nkeyword's place: the schemas overlap, and `anyOf` may be what you meant. When it matches none, the causes in each\nbranch are listed under the violation. If only one branch has the value's type, its own violations are shown instead,\nsince that is the branch you meant.\n\n### Why is a `$ref` not resolved? {#faq.ref}\n\nThe tool never fetches a schema: a `$ref` to another file is an identifier, and the standard says a validator should\nnot assume a network request\n([JSON Schema 2020-12, section 8.2.3](https://datatracker.ietf.org/doc/html/draft-bhutton-json-schema-01#section-8.2.3)).\nSuch a reference is listed under {{ui:panes.problems}} with the `$id` the missing schema must have. Press\n{{ui:options.addReferenced}}:\n{{ui:messages.referencedHint}} You can add up to {{facts.limits.MAX_REFERENCED}}. A referenced schema without `$id`\nsays {{ui:notes.noId}} A `$ref` inside the schema that points to nothing in it is a problem of the schema too.\n\n### Which drafts does it support, and how does it choose one? {#faq.drafts}\n\n[2020-12](https://datatracker.ietf.org/doc/html/draft-bhutton-json-schema-01),\n[2019-09](https://datatracker.ietf.org/doc/html/draft-handrews-json-schema-02),\n[draft 7](https://datatracker.ietf.org/doc/html/draft-handrews-json-schema-01),\n[draft 6](https://datatracker.ietf.org/doc/html/draft-wright-json-schema-01) and\n[draft 4](https://datatracker.ietf.org/doc/html/draft-zyp-json-schema-04). The draft is read from the schema's\n`$schema`, with http or https, with or without the closing `#`; a schema without `$schema` is read by\n{{ui:options.draftWithoutSchema}}, {{facts.defaults.draft}} by default. The line under the schema says which draft it\nis and where it came from. The schema is first checked against that draft's meta-schema, and its mistakes are listed\nunder {{ui:panes.problems}}. Every required test of the official JSON-Schema-Test-Suite passes in all five drafts.\n\n### Why does `pattern` match a value it should not? {#faq.pattern}\n\nA pattern is not anchored: `[a-z]+` matches `\"abc1\"`, because part of it matches. Write `^[a-z]+$` to match the whole\nvalue. Patterns are JavaScript regular expressions with the `u` flag\n([JSON Schema 2020-12, section 6.4](https://datatracker.ietf.org/doc/html/draft-bhutton-json-schema-01#section-6.4)).\nA pattern that is not a valid regular expression is a problem of the schema, with the browser's reason.\n\n### Why does it say validation takes too long? {#faq.slow}\n\nA check that runs longer than {{facts.limits.TIMEOUT_MS}} ms is stopped, so the page keeps answering. The usual cause is\na `pattern` such as `(a+)+`, which some strings make a regular expression try for a very long time.\nThe button next to the message runs the check once more with a limit of {{facts.limits.LONG_TIMEOUT_MS}} ms. The checks of\nformats take time in proportion to the string.\n\n### How large a schema and document can it take? {#faq.limits}\n\nA schema, and each referenced schema, of up to {{facts.limits.MAX_SCHEMA}} characters; a document, or samples, of up to\n{{facts.limits.MAX_DOCUMENT}}. The page shows the first {{facts.limits.MAX_ROWS}} violations, and\n{{ui:panes.copyViolations}} copies up to {{facts.limits.MAX_VIOLATIONS}}; past that the list stops and says so, and\nwhether the document is valid is still decided.\n\n### Are my schema and document sent anywhere? {#faq.sent}\n\nNo. The check runs in a background worker of the browser tab, its code makes no network request, and a `$ref` is never\nfetched, so it works offline too. With Pro, the history keeps the schema, the document, the referenced schemas and the\nsamples in this browser, in clear: a master password does not encrypt them.\n\n### How does it generate a schema from JSON? {#faq.generate}\n\n{{ui:options.generateSchema}} reads one or more JSON values in {{ui:panes.samples}}. Each position gets the types its\nvalues have: `integer` when every number is whole. Objects are merged, and a property is required when every object at\nthat place has it. `enum`, `format` and `\"additionalProperties\": false` are added only when you turn on\n{{ui:options.enums}}, {{ui:options.formats}} or {{ui:options.noAdditional}}; a position with more than\n{{facts.limits.MAX_ENUM}} different strings gets no `enum`. Every sample is valid against the schema made from it, and\n{{ui:options.validateWithIt}} lets you check more documents with it.\n\n## Related tools {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
    }
   },
   "links": {
@@ -2077,7 +2101,7 @@
   "lock": {
    "version": 1,
    "tool": "json-schema",
-   "facts": "01b54f9d5ab7fc9b",
+   "facts": "fa095c97d088d521",
    "links": "94c298664090672b",
    "tours": {
     "main": {
@@ -2103,8 +2127,8 @@
        "refs": "6755772efff00cf7"
       },
       "how": {
-       "text": "5a5e5ad1fb67cf20",
-       "refs": "eb9eec8fd4224749"
+       "text": "028fd79fb2eb95cc",
+       "refs": "4fa074a050afde6e"
       },
       "steps": {
        "text": "2a9d9a0cd48bc5d0",
@@ -2125,6 +2149,10 @@
       "new-tab": {
        "text": "0ec3284bedd6dc44",
        "refs": "241a95032ba48577"
+      },
+      "faq": {
+       "text": "9acaaed2916c40ba",
+       "refs": "ddc4252a5bfe4e36"
       },
       "related": {
        "text": "a80875a5ef6ed01d",

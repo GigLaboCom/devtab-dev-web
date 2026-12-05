@@ -3,7 +3,7 @@
  "version": 1,
  "from": {
   "version": "0.0.1",
-  "commit": "9bfc96c",
+  "commit": "e7acf3f",
   "dirty": false
  },
  "tool": "uuid",
@@ -147,7 +147,7 @@
    "formats.braces": "Geschweifte Klammern",
    "formats.urn": "URN",
    "namespaces.custom": "Eigener…",
-   "errors.count": "Die Anzahl muss eine ganze Zahl von 1 bis 1000 sein.",
+   "errors.count": "Die Anzahl muss eine ganze Zahl von 1 bis {max} sein.",
    "errors.namespace": "Der Namespace muss eine UUID sein.",
    "errors.ulidOverflow": "Der Zufallsteil der ULID ist innerhalb einer Millisekunde übergelaufen. Versuchen Sie es erneut.",
    "errors.clockRange": "Die Uhr liegt außerhalb dessen, was UUID v7 und ULID speichern können.",
@@ -266,7 +266,7 @@
    "formats.braces": "Braces",
    "formats.urn": "URN",
    "namespaces.custom": "Custom…",
-   "errors.count": "How many must be a whole number from 1 to 1,000.",
+   "errors.count": "How many must be a whole number from 1 to {max}.",
    "errors.namespace": "Namespace must be a UUID.",
    "errors.ulidOverflow": "ULID random part overflowed within one millisecond. Try again.",
    "errors.clockRange": "The clock is beyond what UUID v7 / ULID can store.",
@@ -385,7 +385,7 @@
    "formats.braces": "Con llaves",
    "formats.urn": "URN",
    "namespaces.custom": "Propio…",
-   "errors.count": "Cuántos debe ser un número entero de 1 a 1000.",
+   "errors.count": "Cuántos debe ser un número entero de 1 a {max}.",
    "errors.namespace": "El espacio de nombres debe ser un UUID.",
    "errors.ulidOverflow": "La parte aleatoria del ULID se desbordó dentro de un mismo milisegundo. Inténtalo de nuevo.",
    "errors.clockRange": "El reloj está fuera de lo que UUID v7 y ULID pueden guardar.",
@@ -509,7 +509,7 @@
    "formats.braces": "Entre accolades",
    "formats.urn": "URN",
    "namespaces.custom": "Personnalisé…",
-   "errors.count": "Combien doit être un nombre entier de 1 à 1000.",
+   "errors.count": "Combien doit être un nombre entier de 1 à {max}.",
    "errors.namespace": "L’espace de noms doit être un UUID.",
    "errors.ulidOverflow": "La partie aléatoire de l’ULID a débordé dans la même milliseconde. Réessayez.",
    "errors.clockRange": "L’horloge dépasse ce que UUID v7 et ULID peuvent stocker.",
@@ -633,7 +633,7 @@
    "formats.braces": "Entre chaves",
    "formats.urn": "URN",
    "namespaces.custom": "Próprio…",
-   "errors.count": "Quantos deve ser um número inteiro de 1 a 1000.",
+   "errors.count": "Quantos deve ser um número inteiro de 1 a {max}.",
    "errors.namespace": "O namespace deve ser um UUID.",
    "errors.ulidOverflow": "A parte aleatória do ULID estourou dentro de um mesmo milissegundo. Tente de novo.",
    "errors.clockRange": "O relógio está fora do que o UUID v7 e o ULID conseguem guardar.",
@@ -757,7 +757,7 @@
    "formats.braces": "В скобках",
    "formats.urn": "URN",
    "namespaces.custom": "Своё…",
-   "errors.count": "Количество — целое число от 1 до 1000.",
+   "errors.count": "Количество — целое число от 1 до {max}.",
    "errors.namespace": "Пространство имён должно быть UUID.",
    "errors.ulidOverflow": "Случайная часть ULID переполнилась в пределах одной миллисекунды. Попробуйте ещё раз.",
    "errors.clockRange": "Часы вышли за пределы, которые умещаются в UUID v7 и ULID.",
@@ -1181,7 +1181,7 @@
       "uuid v5"
      ]
     },
-    "body": "\n# UUID and ULID generator and decoder\n\n{{facts.summary}}\n\n{{media.demo}}\n\nThe UUID / ULID tool makes identifiers and reads them. {{ui:generate.title}} makes UUIDs of versions 4, 7, 5 and 3,\nthe nil and the max UUID, and ULIDs, one at a time or in a batch. {{ui:inspect.title}} reads a UUID or a ULID you paste:\nits version, its variant, the time inside it and the same 128 bits written the other way.\n\nIt runs in the browser tab and works offline. The random bits come from the browser's cryptographic generator, and\nnothing is sent anywhere.\n\n## How it works {#how}\n\nChoose what to make in {{ui:generate.type}}. For {{ui:types.v4}}, {{ui:types.v7}} and {{ui:types.ulid}} a new batch is\nmade when the tool opens, when you change the type or {{ui:generate.count}}, and when you press\n{{ui:generate.generate}}. {{ui:generate.format}} and {{ui:generate.uppercase}} rewrite the identifiers shown and make no\nnew ones. {{ui:generate.copy}}, or {{ui:generate.copyAll}} for a batch, copies them one per line.\n\nUUID v7 and ULID begin with the time in milliseconds, so they sort in the order they were made. On one page each new\nUUID v7 is greater than the one before, even within the same millisecond.\n\n{{ui:types.v5}} and {{ui:types.v3}} are made from a {{ui:generate.namespace}} and a {{ui:generate.name}}: the same pair\nalways gives the same UUID. {{ui:types.nil}} and {{ui:types.max}} are the two fixed values of RFC 9562.\n\nPaste one identifier into {{ui:inspect.paste}}: with or without hyphens, in braces, with the urn:uuid: prefix, in any\ncase. The table names its kind, version and variant, shows the time of UUID v1, v6, v7 and ULID in UTC, in local time\nand relative to now, and gives the same identifier as a ULID or as a UUID. A wrong length or character is named with its\nposition.\n\n## Step by step {#steps}\n\n### A batch of UUID v7, then one inspected {#tour.main}\n\n1. Choose {{ui:types.v7}}. {#step.main.type}\n2. Make five: they sort in the order they were made. {#step.main.count}\n3. {{ui:generate.copyAll}} copies them, one per line. {#step.main.copy}\n4. Paste one into {{ui:inspect.title}}: it shows when it was made. {#step.main.inspect}\n\n### Name-based UUIDs {#tour.named}\n\n{{media.shot.v5}}\n\n1. Choose {{ui:types.v5}}: the namespace and the name appear. {#step.named.type}\n2. The same namespace and name always give the same UUID. {#step.named.name}\n3. {{ui:types.v3}} uses MD5 instead of SHA-1; v5 is preferred. {#step.named.md5}\n\n## Settings {#settings}\n\n{{facts.settings}}\n\n- What is made. {{ui:types.v4}} is 122 random bits; {{ui:types.v7}} and {{ui:types.ulid}} begin with the time;\n  {{ui:types.v5}} and {{ui:types.v3}} come from a namespace and a name. {#setting.type}\n- How many identifiers of a random type are made at once, one per line. {#setting.count}\n- How a UUID is written: with hyphens, without them, in braces, or as a URN. A ULID has one form only. {#setting.format}\n- Writes the hex digits of a UUID in upper case. The urn:uuid: prefix stays in lower case. {#setting.uppercase}\n- The namespace of UUID v5 and v3: one of the four RFC 9562 defines, or your own. {#setting.namespace}\n- Your own namespace, a UUID, used with {{ui:namespaces.custom}}. It is kept for the next time. {#setting.customNamespace}\n\n## Limits {#limits}\n\n{{facts.limits}}\n\n## What stays on your computer {#privacy}\n\n{{facts.history}}\n\n## From the new tab {#new-tab}\n\n{{facts.newTab}}\n\n## Related tools {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+    "body": "\n# UUID and ULID generator and decoder\n\n{{facts.summary}}\n\n{{media.demo}}\n\nThe UUID / ULID tool makes identifiers and reads them. {{ui:generate.title}} makes UUIDs of versions 4, 7, 5 and 3,\nthe nil and the max UUID, and ULIDs, one at a time or in a batch. {{ui:inspect.title}} reads a UUID or a ULID you paste:\nits version, its variant, the time inside it and the same 128 bits written the other way.\n\nIt runs in the browser tab and works offline. The random bits come from the browser's cryptographic generator, and\nnothing is sent anywhere.\n\n## How it works {#how}\n\nChoose what to make in {{ui:generate.type}}. For {{ui:types.v4}}, {{ui:types.v7}} and {{ui:types.ulid}} a new batch is\nmade when the tool opens, when you change the type or {{ui:generate.count}}, and when you press\n{{ui:generate.generate}}. {{ui:generate.format}} and {{ui:generate.uppercase}} rewrite the identifiers shown and make no\nnew ones. {{ui:generate.copy}}, or {{ui:generate.copyAll}} for a batch, copies them one per line.\n\nUUID v7 and ULID begin with the time in milliseconds, so they sort in the order they were made. On one page each new\nUUID v7 is greater than the one before, even within the same millisecond.\n\n{{ui:types.v5}} and {{ui:types.v3}} are made from a {{ui:generate.namespace}} and a {{ui:generate.name}}: the same pair\nalways gives the same UUID. {{ui:types.nil}} and {{ui:types.max}} are the two fixed values of RFC 9562.\n\nPaste one identifier into {{ui:inspect.paste}}: with or without hyphens, in braces, with the urn:uuid: prefix, in any\ncase. The table names its kind, version and variant, shows the time of UUID v1, v6, v7 and ULID in UTC, in local time\nand relative to now, and gives the same identifier as a ULID or as a UUID. A wrong length or character is named with its\nposition.\n\n## Step by step {#steps}\n\n### A batch of UUID v7, then one inspected {#tour.main}\n\n1. Choose {{ui:types.v7}}. {#step.main.type}\n2. Make five: they sort in the order they were made. {#step.main.count}\n3. {{ui:generate.copyAll}} copies them, one per line. {#step.main.copy}\n4. Paste one into {{ui:inspect.title}}: it shows when it was made. {#step.main.inspect}\n\n### Name-based UUIDs {#tour.named}\n\n{{media.shot.v5}}\n\n1. Choose {{ui:types.v5}}: the namespace and the name appear. {#step.named.type}\n2. The same namespace and name always give the same UUID. {#step.named.name}\n3. {{ui:types.v3}} uses MD5 instead of SHA-1; v5 is preferred. {#step.named.md5}\n\n## Settings {#settings}\n\n{{facts.settings}}\n\n- What is made. {{ui:types.v4}} is 122 random bits; {{ui:types.v7}} and {{ui:types.ulid}} begin with the time;\n  {{ui:types.v5}} and {{ui:types.v3}} come from a namespace and a name. {#setting.type}\n- How many identifiers of a random type are made at once, one per line. {#setting.count}\n- How a UUID is written: with hyphens, without them, in braces, or as a URN. A ULID has one form only. {#setting.format}\n- Writes the hex digits of a UUID in upper case. The urn:uuid: prefix stays in lower case. {#setting.uppercase}\n- The namespace of UUID v5 and v3: one of the four RFC 9562 defines, or your own. {#setting.namespace}\n- Your own namespace, a UUID, used with {{ui:namespaces.custom}}. It is kept for the next time. {#setting.customNamespace}\n\n## Limits {#limits}\n\n{{facts.limits}}\n\n## What stays on your computer {#privacy}\n\n{{facts.history}}\n\n## From the new tab {#new-tab}\n\n{{facts.newTab}}\n\n## Questions and answers {#faq}\n\n### What is the difference between UUID v4, UUID v7 and ULID? {#faq.modes}\n\n{{ui:types.v4}} is 122 random bits and nothing else\n([RFC 9562, section 5.4](https://www.rfc-editor.org/rfc/rfc9562.html#section-5.4)). {{ui:types.v7}} begins with the time in\nmilliseconds in its first 48 bits, then a counter and random bits\n([RFC 9562, section 5.7](https://www.rfc-editor.org/rfc/rfc9562.html#section-5.7)). {{ui:types.ulid}} has the same 48 bits of\ntime and 80 random bits, written in 26 characters. As the time comes first, UUID v7 and ULID sort in the order they were\nmade, as text and as bytes, which keeps new database keys near each other in an index\n([RFC 9562, section 6.11](https://www.rfc-editor.org/rfc/rfc9562.html#section-6.11)). On one page each new UUID v7 is\ngreater than the one before, even within the same millisecond; a ULID made in the same millisecond is the one before\nplus one.\n\n### Can two UUIDs be the same? {#faq.collision}\n\nA UUID v4 is 122 random bits from the browser's\n[`crypto.getRandomValues`](https://developer.mozilla.org/en-US/docs/Web/API/Crypto/getRandomValues), a cryptographically\nsecure generator, as RFC 9562 asks ([section 6.9](https://www.rfc-editor.org/rfc/rfc9562.html#section-6.9)). A repeat is\npossible in principle, and the RFC asks you to weigh what one would cost in your application\n([section 6.7](https://www.rfc-editor.org/rfc/rfc9562.html#section-6.7)). UUID v7 and ULID made on one page never repeat:\neach is greater than the one before. UUID v5 and v3 repeat on purpose: the same namespace and name give the same UUID.\n\n### How do UUID v5 and v3 work? {#faq.named}\n\nThey hash a {{ui:generate.namespace}} and a {{ui:generate.name}}: SHA-1 for v5, MD5 for v3\n([RFC 9562, section 5.5](https://www.rfc-editor.org/rfc/rfc9562.html#section-5.5) and\n[section 5.3](https://www.rfc-editor.org/rfc/rfc9562.html#section-5.3)). The same pair always gives the same UUID: the DNS\nnamespace and `www.example.com` give `2ed6657d-e927-568b-95e1-2665a8aea6a2`, the example of\n[RFC 9562, appendix A.4](https://www.rfc-editor.org/rfc/rfc9562.html#appendix-A.4). The name is taken as typed, in UTF-8: a\nspace before it gives another UUID. DNS, URL, OID and X.500 are the namespaces of\n[section 6.6](https://www.rfc-editor.org/rfc/rfc9562.html#section-6.6); with {{ui:namespaces.custom}} any UUID is a\nnamespace, and anything else says {{ui:errors.namespace}} {{ui:generate.v3Hint}}\n\n### Is a GUID the same as a UUID? {#faq.guid}\n\nYes. RFC 9562 defines UUIDs, also known as GUIDs\n([section 1](https://www.rfc-editor.org/rfc/rfc9562.html#section-1)). The tool reads a GUID in braces and in upper case, and\nwrites one with {{ui:formats.braces}} and {{ui:generate.uppercase}}.\n\n### How long is a UUID, and is it upper or lower case? {#faq.format}\n\n128 bits, written as 32 hex digits, or 36 characters with the four hyphens\n([RFC 9562, section 4](https://www.rfc-editor.org/rfc/rfc9562.html#section-4)). Upper case, lower case and mixed case are\nthe same UUID. {{ui:generate.format}} writes it as {{ui:formats.standard}}, {{ui:formats.noHyphens}},\n{{ui:formats.braces}} or {{ui:formats.urn}} with `urn:uuid:`, and {{ui:generate.uppercase}} changes the hex digits\nonly. {{ui:types.nil}} is all zeros and {{ui:types.max}} all ones\n([sections 5.9](https://www.rfc-editor.org/rfc/rfc9562.html#section-5.9) and\n[5.10](https://www.rfc-editor.org/rfc/rfc9562.html#section-5.10)). A ULID is 26 characters in one form only.\n\n### Can I get the time out of a UUID? {#faq.time}\n\nOut of UUID v1, v6 and v7 and a ULID, yes. Paste it into {{ui:inspect.title}}: the {{ui:inspect.rows.time}} row shows\nwhen it was made, in UTC, in local time and relative to now. UUID v1 and v6 count 100-nanosecond intervals since\n1582-10-15 ([RFC 9562, section 5.1](https://www.rfc-editor.org/rfc/rfc9562.html#section-5.1)); UUID v7 and ULID count\nmilliseconds since 1970. For v1 and v6 the tool also shows the {{ui:inspect.rows.clockSequence}} and the\n{{ui:inspect.rows.node}}. UUID v4 has no time: its {{ui:inspect.rows.fields}} row says\n{{ui:inspect.values.fields.random}}. From v5 and v3: {{ui:inspect.values.fields.nameBased}}\n\n### Can it turn a UUID into a ULID and back? {#faq.convert}\n\nYes: both are 128 bits. {{ui:inspect.title}} shows {{ui:inspect.rows.asUlid}} for a UUID and {{ui:inspect.rows.asUuid}}\nfor a ULID, each with a copy button. {{ui:inspect.notes.asUlid}} For a ULID whose bits do not form a UUID v7, the note\nsays {{ui:inspect.notes.asUuid}}\n\n### What do the messages of {{ui:inspect.title}} mean? {#faq.messages}\n\n- A wrong length: a UUID has 36 characters with hyphens or 32 without, a ULID has 26. The tool says how many it got.\n  Spaces at the edges, the `urn:uuid:` prefix and braces are taken off first.\n- A missing hyphen or a character that is not a hex digit is named with its position, counted from 1.\n- A ULID uses Crockford Base32, without the letters I, L, O and U; another character is named with its position.\n- {{ui:inspect.errors.ulidFirst}}\n- {{ui:inspect.errors.onePerLine}} The text has more than one line.\n\n### How many can it make at once? {#faq.limits}\n\nUp to {{facts.limits.MAX_COUNT}} in one batch; otherwise {{ui:errors.count max=MAX_COUNT}} The name of UUID v5 and v3 takes up to\n{{facts.limits.MAX_NAME}} characters. Two messages are rare: {{ui:errors.ulidOverflow}} The 80 random bits of a ULID\nare counted up within one millisecond, and the count ran past its end. {{ui:errors.clockRange}} The 48 bits of time hold\nmilliseconds up to the year 10889.\n\n### Is it safe to generate UUIDs here? {#faq.safe}\n\nThe random bits come from the browser's cryptographic generator, SHA-1 for v5 from its Web Crypto, and the tool's code\nmakes no network request, so it works offline. With Pro, the history keeps the identifiers you generated or inspected,\nwith the namespace and name of UUID v5 and v3, in clear: a master password does not encrypt them. A UUID is an\nidentifier, not a secret: RFC 9562 says not to assume UUIDs are hard to guess or use them as security capabilities\n([section 8](https://www.rfc-editor.org/rfc/rfc9562.html#section-8)).\n\n## Related tools {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
    }
   },
   "links": {
@@ -1226,7 +1226,7 @@
   "lock": {
    "version": 1,
    "tool": "uuid",
-   "facts": "72f8d82c2c80ed86",
+   "facts": "ce9efe8dd073d018",
    "links": "c0c3ff83e6845092",
    "tours": {
     "main": {
@@ -1275,6 +1275,10 @@
       "new-tab": {
        "text": "0ec3284bedd6dc44",
        "refs": "241a95032ba48577"
+      },
+      "faq": {
+       "text": "d763142c041c87f3",
+       "refs": "90783ea880fb4ae1"
       },
       "related": {
        "text": "a80875a5ef6ed01d",

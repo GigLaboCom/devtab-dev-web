@@ -3,7 +3,7 @@
  "version": 1,
  "from": {
   "version": "0.0.1",
-  "commit": "9bfc96c",
+  "commit": "e7acf3f",
   "dirty": false
  },
  "tool": "html-preview",
@@ -70,7 +70,7 @@
    "definition.summary": "Zeigt eingefügtes HTML mit seinen Stilen. Skripte laufen nie, und nichts wird geladen.",
    "history.kinds.preview": "Angesehen",
    "history.records": "Das HTML, das Sie eingegeben oder eingefügt haben, die gewählte Breite und wann Sie das geprüfte HTML kopiert haben.",
-   "history.never": "Was die Vorschau zeigte (sie wird aus dem HTML neu gezeichnet), und Text über 1 MB (das Tool lehnt ihn ab). Was gespeichert wird, liegt im Klartext — ein Master-Passwort verschlüsselt es nicht.",
+   "history.never": "Was die Vorschau zeigte (sie wird aus dem HTML neu gezeichnet), und Text über 1.048.576 Zeichen (das Tool lehnt ihn ab). Was gespeichert wird, liegt im Klartext — ein Master-Passwort verschlüsselt es nicht.",
    "options.width": "Breite",
    "options.fit": "Einpassen",
    "options.copy": "HTML kopieren",
@@ -78,8 +78,8 @@
    "panes.frame": "HTML-Vorschau",
    "placeholders.html": "<p>HTML hier einfügen</p>",
    "hint": "Skripte werden nicht ausgeführt. Bilder, Schriften und externe Stile werden nicht geladen. Links öffnen sich in einem neuen Tab.",
-   "errors.tooLarge": "Das HTML ist größer als 1 MB. Die HTML-Vorschau arbeitet mit bis zu 1 MB.",
-   "errors.tooDeep": "Die HTML-Elemente sind tiefer als 512 Ebenen verschachtelt. Die HTML-Vorschau arbeitet mit bis zu 512 Ebenen.",
+   "errors.tooLarge": "Das HTML ist länger als {max} Zeichen. Die HTML-Vorschau arbeitet mit bis zu {max} Zeichen.",
+   "errors.tooDeep": "Die HTML-Elemente sind tiefer als {max} Ebenen verschachtelt. Die HTML-Vorschau arbeitet mit bis zu {max} Ebenen.",
    "removed.line": "Nicht angezeigt: {list}.",
    "removed.scripts": {
     "one": "{count} Skript",
@@ -125,7 +125,7 @@
    "definition.summary": "Render pasted HTML with its styles. Scripts never run and nothing is loaded.",
    "history.kinds.preview": "Previewed",
    "history.records": "The HTML you typed or pasted, the width you chose, and when you copied the checked HTML.",
-   "history.never": "What the preview showed (it is drawn again from the HTML), or a text over 1 MB (the tool refuses it). What is kept is kept in clear — a master password does not encrypt it.",
+   "history.never": "What the preview showed (it is drawn again from the HTML), or a text over 1,048,576 characters (the tool refuses it). What is kept is kept in clear — a master password does not encrypt it.",
    "options.width": "Width",
    "options.fit": "Fit",
    "options.copy": "Copy HTML",
@@ -133,8 +133,8 @@
    "panes.frame": "HTML preview",
    "placeholders.html": "<p>Paste HTML here</p>",
    "hint": "Scripts are not run. Images, fonts and external styles are not loaded. Links open in a new tab.",
-   "errors.tooLarge": "HTML is larger than 1 MB. HTML Preview works with up to 1 MB.",
-   "errors.tooDeep": "HTML nests elements more than 512 levels deep. HTML Preview works with up to 512 levels.",
+   "errors.tooLarge": "HTML is longer than {max} characters. HTML Preview works with up to {max} characters.",
+   "errors.tooDeep": "HTML nests elements more than {max} levels deep. HTML Preview works with up to {max} levels.",
    "removed.line": "Not shown: {list}.",
    "removed.scripts": {
     "one": "{count} script",
@@ -180,7 +180,7 @@
    "definition.summary": "Muestra el HTML pegado con sus estilos. Los scripts nunca se ejecutan y no se carga nada.",
    "history.kinds.preview": "Visto",
    "history.records": "El HTML que escribiste o pegaste, el ancho que elegiste y cuándo copiaste el HTML comprobado.",
-   "history.never": "Lo que mostró la vista previa (se dibuja de nuevo a partir del HTML) o un texto de más de 1 MB (la herramienta lo rechaza). Lo que se guarda queda en claro: una contraseña maestra no lo cifra.",
+   "history.never": "Lo que mostró la vista previa (se dibuja de nuevo a partir del HTML) o un texto de más de 1.048.576 caracteres (la herramienta lo rechaza). Lo que se guarda queda en claro: una contraseña maestra no lo cifra.",
    "options.width": "Ancho",
    "options.fit": "Ajustar",
    "options.copy": "Copiar HTML",
@@ -188,8 +188,8 @@
    "panes.frame": "Vista previa de HTML",
    "placeholders.html": "<p>Pega el HTML aquí</p>",
    "hint": "Los scripts no se ejecutan. Las imágenes, las fuentes y los estilos externos no se cargan. Los enlaces se abren en una pestaña nueva.",
-   "errors.tooLarge": "El HTML pesa más de 1 MB. La vista previa de HTML funciona con hasta 1 MB.",
-   "errors.tooDeep": "El HTML anida elementos a más de 512 niveles. La vista previa de HTML funciona con hasta 512 niveles.",
+   "errors.tooLarge": "El HTML supera los {max} caracteres. La vista previa de HTML funciona con hasta {max} caracteres.",
+   "errors.tooDeep": "El HTML anida elementos a más de {max} niveles. La vista previa de HTML funciona con hasta {max} niveles.",
    "removed.line": "No se muestra: {list}.",
    "removed.scripts": {
     "one": "{count} script",
@@ -243,7 +243,7 @@
    "definition.summary": "Affiche le HTML collé avec ses styles. Les scripts ne s’exécutent jamais et rien n’est chargé.",
    "history.kinds.preview": "Prévisualisé",
    "history.records": "Le HTML que vous avez saisi ou collé, la largeur choisie et le moment où vous avez copié le HTML vérifié.",
-   "history.never": "Ce que l’aperçu a montré (il est redessiné à partir du HTML) ou un texte de plus de 1 Mo (l’outil le refuse). Ce qui est conservé l’est en clair : un mot de passe principal ne le chiffre pas.",
+   "history.never": "Ce que l’aperçu a montré (il est redessiné à partir du HTML) ou un texte de plus de 1 048 576 caractères (l’outil le refuse). Ce qui est conservé l’est en clair : un mot de passe principal ne le chiffre pas.",
    "options.width": "Largeur",
    "options.fit": "Ajuster",
    "options.copy": "Copier le HTML",
@@ -251,8 +251,8 @@
    "panes.frame": "Aperçu HTML",
    "placeholders.html": "<p>Collez le HTML ici</p>",
    "hint": "Les scripts ne sont pas exécutés. Les images, les polices et les styles externes ne sont pas chargés. Les liens s’ouvrent dans un nouvel onglet.",
-   "errors.tooLarge": "Le HTML dépasse 1 Mo. L’aperçu HTML travaille jusqu’à 1 Mo.",
-   "errors.tooDeep": "Le HTML imbrique les éléments sur plus de 512 niveaux. L’aperçu HTML travaille jusqu’à 512 niveaux.",
+   "errors.tooLarge": "Le HTML dépasse {max} caractères. L’aperçu HTML travaille jusqu’à {max} caractères.",
+   "errors.tooDeep": "Le HTML imbrique les éléments sur plus de {max} niveaux. L’aperçu HTML travaille jusqu’à {max} niveaux.",
    "removed.line": "Non affiché : {list}.",
    "removed.scripts": {
     "one": "{count} script",
@@ -306,7 +306,7 @@
    "definition.summary": "Mostra o HTML colado com seus estilos. Scripts nunca são executados e nada é carregado.",
    "history.kinds.preview": "Visualizado",
    "history.records": "O HTML que você digitou ou colou, a largura escolhida e quando você copiou o HTML verificado.",
-   "history.never": "O que a prévia mostrou (ela é desenhada de novo a partir do HTML) ou um texto acima de 1 MB (a ferramenta o recusa). O que é guardado fica em claro: uma senha mestra não o criptografa.",
+   "history.never": "O que a prévia mostrou (ela é desenhada de novo a partir do HTML) ou um texto acima de 1.048.576 caracteres (a ferramenta o recusa). O que é guardado fica em claro: uma senha mestra não o criptografa.",
    "options.width": "Largura",
    "options.fit": "Ajustar",
    "options.copy": "Copiar HTML",
@@ -314,8 +314,8 @@
    "panes.frame": "Prévia de HTML",
    "placeholders.html": "<p>Cole o HTML aqui</p>",
    "hint": "Scripts não são executados. Imagens, fontes e estilos externos não são carregados. Os links abrem em uma nova guia.",
-   "errors.tooLarge": "O HTML tem mais de 1 MB. A prévia de HTML funciona com até 1 MB.",
-   "errors.tooDeep": "O HTML aninha elementos em mais de 512 níveis. A prévia de HTML funciona com até 512 níveis.",
+   "errors.tooLarge": "O HTML tem mais de {max} caracteres. A prévia de HTML funciona com até {max} caracteres.",
+   "errors.tooDeep": "O HTML aninha elementos em mais de {max} níveis. A prévia de HTML funciona com até {max} níveis.",
    "removed.line": "Não mostrado: {list}.",
    "removed.scripts": {
     "one": "{count} script",
@@ -369,7 +369,7 @@
    "definition.summary": "Показывает вставленный HTML со стилями. Скрипты не выполняются, ничего не загружается.",
    "history.kinds.preview": "Просмотрено",
    "history.records": "HTML, который вы ввели или вставили, выбранная ширина и момент, когда вы скопировали проверенный HTML.",
-   "history.never": "То, что показал предпросмотр (он рисуется заново из HTML), и текст больше 1 МБ (инструмент его отклоняет). Что сохранено, хранится в открытом виде — мастер-пароль его не шифрует.",
+   "history.never": "То, что показал предпросмотр (он рисуется заново из HTML), и текст больше 1 048 576 знаков (инструмент его отклоняет). Что сохранено, хранится в открытом виде — мастер-пароль его не шифрует.",
    "options.width": "Ширина",
    "options.fit": "По ширине",
    "options.copy": "Копировать HTML",
@@ -377,8 +377,8 @@
    "panes.frame": "Предпросмотр HTML",
    "placeholders.html": "<p>Вставьте HTML сюда</p>",
    "hint": "Скрипты не выполняются. Изображения, шрифты и внешние стили не загружаются. Ссылки открываются в новой вкладке.",
-   "errors.tooLarge": "HTML больше 1 МБ. Предпросмотр HTML работает с HTML до 1 МБ.",
-   "errors.tooDeep": "Элементы HTML вложены глубже 512 уровней. Предпросмотр HTML работает с вложенностью до 512 уровней.",
+   "errors.tooLarge": "HTML длиннее {max} знаков. Предпросмотр HTML работает с HTML до {max} знаков.",
+   "errors.tooDeep": "Элементы HTML вложены глубже {max} уровней. Предпросмотр HTML работает с вложенностью до {max} уровней.",
    "removed.line": "Не показано: {list}.",
    "removed.scripts": {
     "one": "{count} скрипт",
@@ -692,7 +692,7 @@
       "view html"
      ]
     },
-    "body": "\n# HTML preview without scripts\n\n{{facts.summary}}\n\n{{media.demo}}\n\nThe HTML Preview tool shows how a piece of HTML looks with its styles: a fragment of an email, a template, a part of a\npage, a server's answer. It runs in the browser tab: the HTML is never sent anywhere, and nothing it names is loaded.\n\n## How it works {#how}\n\nPaste or type HTML on the left. The preview on the right follows every change. It keeps the HTML's own styles — a\n`<style>` element and `style` attributes — and leaves out everything that would run or load:\n\n- scripts and event handlers are removed;\n- an image is shown as a frame with its `alt` text and the size from its `width` and `height`;\n- external stylesheets, `@import` and `url(…)` in CSS are not loaded;\n- embedded frames and objects are removed, and media sources are not loaded;\n- a link opens only by a click, in a new tab, and only for `http`, `https` and `mailto` addresses.\n\nThe line above the preview says what was not shown. The preview is a sandboxed frame without scripts, with a policy\nthat lets nothing load; even if something slipped through the check, it could not run.\n\n{{ui:options.copy}} copies the checked HTML as one document: what the preview shows, without scripts and handlers, with\nthe image frames in place of the images.\n\nInput of up to {{facts.limits.LIVE_INPUT}} characters is drawn on every change; a larger one a moment after you stop\ntyping. The tool takes up to {{facts.limits.MAX_INPUT}} characters.\n\n## Step by step {#steps}\n\n### Look at an email {#tour.main}\n\n1. Paste HTML. The preview keeps its styles, and the line above it says what was not shown. {#step.main.paste}\n2. A narrower {{ui:options.width}} shows how the layout looks on a phone. {#step.main.width}\n3. {{ui:options.copy}} copies the checked HTML, without the script and with a frame for the image.\n   {#step.main.copy}\n\n## Settings {#settings}\n\n{{facts.settings}}\n\n- How wide the preview is. {{ui:options.fit}} takes the width of the column; a fixed width wider than the column\n  scrolls sideways. {#setting.width}\n\n## Limits {#limits}\n\n{{facts.limits}}\n\n## What stays on your computer {#privacy}\n\n{{facts.history}}\n\n## From the new tab {#new-tab}\n\n{{facts.newTab}}\n\n## Related tools {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+    "body": "\n# HTML preview without scripts\n\n{{facts.summary}}\n\n{{media.demo}}\n\nThe HTML Preview tool shows how a piece of HTML looks with its styles: a fragment of an email, a template, a part of a\npage, a server's answer. It runs in the browser tab: the HTML is never sent anywhere, and nothing it names is loaded.\n\n## How it works {#how}\n\nPaste or type HTML on the left. The preview on the right follows every change. It keeps the HTML's own styles — a\n`<style>` element and `style` attributes — and leaves out everything that would run or load:\n\n- scripts and event handlers are removed;\n- an image is shown as a frame with its `alt` text and the size from its `width` and `height`;\n- external stylesheets, `@import` and `url(…)` in CSS are not loaded;\n- embedded frames and objects are removed, and media sources are not loaded;\n- a link opens only by a click, in a new tab, and only for `http`, `https` and `mailto` addresses.\n\nThe line above the preview says what was not shown. The preview is a sandboxed frame without scripts, with a policy\nthat lets nothing load; even if something slipped through the check, it could not run.\n\n{{ui:options.copy}} copies the checked HTML as one document: what the preview shows, without scripts and handlers, with\nthe image frames in place of the images.\n\nInput of up to {{facts.limits.LIVE_INPUT}} characters is drawn on every change; a larger one a moment after you stop\ntyping. The tool takes up to {{facts.limits.MAX_INPUT}} characters.\n\n## Step by step {#steps}\n\n### Look at an email {#tour.main}\n\n1. Paste HTML. The preview keeps its styles, and the line above it says what was not shown. {#step.main.paste}\n2. A narrower {{ui:options.width}} shows how the layout looks on a phone. {#step.main.width}\n3. {{ui:options.copy}} copies the checked HTML, without the script and with a frame for the image.\n   {#step.main.copy}\n\n## Settings {#settings}\n\n{{facts.settings}}\n\n- How wide the preview is. {{ui:options.fit}} takes the width of the column; a fixed width wider than the column\n  scrolls sideways. {#setting.width}\n\n## Limits {#limits}\n\n{{facts.limits}}\n\n## What stays on your computer {#privacy}\n\n{{facts.history}}\n\n## From the new tab {#new-tab}\n\n{{facts.newTab}}\n\n## Questions and answers {#faq}\n\n### Is it safe to paste HTML here? {#faq.safe}\n\nYes: the tool is built to show HTML you do not trust. Three layers stand between it and your browser. First the tool\nchecks the HTML and removes scripts, event handlers, frames and objects, and every attribute that would load or send\nsomething. Then the preview is an [iframe with a sandbox](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/iframe#sandbox)\nthat allows only `allow-same-origin`, so that the page can put the checked HTML into it, and `allow-popups` with\n`allow-popups-to-escape-sandbox`, so that a link opens in a normal tab. Without `allow-scripts` nothing in the frame\nruns; without `allow-forms` no form is sent. Last, the frame has its own\n[Content Security Policy](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy),\n`default-src 'none'`: no script, style sheet, image, font, media, frame or connection may load. Even if something slipped\nthrough the check, it could neither run nor load. The HTML is never sent anywhere, and the tool works offline. With Pro,\nthe history keeps the HTML you typed or pasted in clear: a master password does not encrypt it.\n\n### Does the preview load images, fonts or anything else from the network? {#faq.load}\n\nNo. An image, also one written as a `data:` address, is shown as a dashed frame with its `alt` text and the size from\nits `width` and `height`; hover the frame to see the address that was not loaded. External style sheets, `@import`,\n`url(…)` in CSS, the sources of `@font-face`, the sources of video and audio, frames and objects are left out; a font\ninstalled on your computer is still used by its name. A link loads nothing until you click it. The line above the\npreview counts what was not shown, and the line under it says: {{ui:hint}}\n\n### Why does my JavaScript not run? {#faq.scripts}\n\nThe tool shows HTML without running it: `<script>` elements and `on…` event handlers are removed and counted in the\nline above the preview, and a `javascript:` link does not open. Buttons and fields stay, and you can type into a field,\nbut a form is never sent: its `action` is removed, and a press that would send it is held back.\n\n### Why are my styles not applied? {#faq.css}\n\n`<style>` elements and `style` attributes are kept and applied. A style sheet linked with `<link rel=\"stylesheet\">` or\n`@import` is not loaded, so its rules are missing; CSS pasted into a `<style>` element works. A declaration or a rule\nthat holds `url(…)`, `image-set()` or another way to load is cut out whole, and the rest is kept as written. The CSS is\nread as a browser reads it, by [CSS Syntax Level 3](https://www.w3.org/TR/css-syntax-3/), so an address hidden behind an\nescape is found too. The preview is a light page whatever the theme of DevTab.Dev, as a browser shows HTML without\nstyles.\n\n### Which links open? {#faq.links}\n\nLinks to `http`, `https` and `mailto` addresses open by a click, in a new tab, without an opener and without a referrer.\nAny other link — a relative address, an anchor such as `#top`, a `javascript:` address — is shown as text that does not\nopen; hover it to see its address. Such links are counted in the line above the preview.\n\n### Will an email look the same as in a mail client? {#faq.clients}\n\nThe preview is your browser drawing the HTML with its own styles; it does not imitate any mail client. A narrower\n{{ui:options.width}} shows the layout on a phone's width: the media queries of the HTML follow the width of the\npreview.\n\n### What does {{ui:options.copy}} copy? {#faq.copy}\n\nThe checked HTML as one document: `<!doctype html>`, one `<style>` element with the style sheets, and the body with its\n`style` attributes — what the preview shows, without scripts and handlers, with the image frames in place of the\nimages. A comment that holds markup, such as a conditional comment for Outlook, is left out.\n\n### How large an HTML can it take? {#faq.limits}\n\nUp to {{facts.limits.MAX_INPUT}} characters; above that the tool says {{ui:errors.tooLarge max=MAX_INPUT}} Up to\n{{facts.limits.LIVE_INPUT}} characters, the preview follows every change; a larger input is drawn\n{{facts.limits.SETTLE_MS}} ms after you stop typing. Elements nested deeper than {{facts.limits.MAX_DEPTH}} levels:\n{{ui:errors.tooDeep max=MAX_DEPTH}}\n\n## Related tools {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
    }
   },
   "links": {
@@ -737,7 +737,7 @@
   "lock": {
    "version": 1,
    "tool": "html-preview",
-   "facts": "b18d39c58c6c97c8",
+   "facts": "03ba476232f035fb",
    "links": "876ea60e830845a9",
    "tours": {
     "main": {
@@ -779,6 +779,10 @@
       "new-tab": {
        "text": "0ec3284bedd6dc44",
        "refs": "241a95032ba48577"
+      },
+      "faq": {
+       "text": "d77615d15a63a3f2",
+       "refs": "3d594067b61640b7"
       },
       "related": {
        "text": "a80875a5ef6ed01d",

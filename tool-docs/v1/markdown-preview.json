@@ -3,7 +3,7 @@
  "version": 1,
  "from": {
   "version": "0.0.1",
-  "commit": "9bfc96c",
+  "commit": "e7acf3f",
   "dirty": false
  },
  "tool": "markdown-preview",
@@ -57,12 +57,12 @@
    "definition.summary": "Zeigt, wie Markdown dargestellt wird. Es wird nichts geladen und nichts ausgeführt.",
    "history.kinds.preview": "Vorschau angezeigt",
    "history.records": "Das Markdown, das Sie eingegeben oder eingefügt haben, und den Zeitpunkt, an dem Sie sein HTML kopiert haben.",
-   "history.never": "Das HTML der Vorschau (es wird aus dem Markdown neu erzeugt) und einen Text über 1 MB (das Tool lehnt ihn ab). Was gespeichert wird, wird unverschlüsselt gespeichert – ein Master-Passwort verschlüsselt es nicht.",
+   "history.never": "Das HTML der Vorschau (es wird aus dem Markdown neu erzeugt) und einen Text über 1.048.576 Zeichen (das Tool lehnt ihn ab). Was gespeichert wird, wird unverschlüsselt gespeichert – ein Master-Passwort verschlüsselt es nicht.",
    "panes.preview": "Vorschau",
    "panes.copyHtml": "HTML kopieren",
    "panes.placeholder": "# Markdown hier einfügen",
    "panes.empty": "Hier erscheint die Vorschau.",
-   "errors.tooLarge": "Der Text ist größer als 1 MB. Die Markdown-Vorschau verarbeitet Texte bis 1 MB.",
+   "errors.tooLarge": "Der Text ist länger als {max} Zeichen. Die Markdown-Vorschau verarbeitet Texte bis {max} Zeichen.",
    "restore.locked": "Dieser Eintrag ist verschlüsselt: Entsperren Sie den Verlauf, um ihn zu öffnen.",
    "restore.newerSchema": "Dieser Eintrag wurde von einer neueren Version des Tools gespeichert.",
    "restore.failed": "Dieser Eintrag konnte nicht geöffnet werden.",
@@ -79,12 +79,12 @@
    "definition.summary": "See how Markdown renders. Nothing is loaded and nothing runs.",
    "history.kinds.preview": "Previewed",
    "history.records": "The Markdown you typed or pasted, and when you copied its HTML.",
-   "history.never": "The preview’s HTML (it is drawn again from the Markdown), or a text over 1 MB (the tool refuses it). What is kept is kept in clear — a master password does not encrypt it.",
+   "history.never": "The preview’s HTML (it is drawn again from the Markdown), or a text over 1,048,576 characters (the tool refuses it). What is kept is kept in clear — a master password does not encrypt it.",
    "panes.preview": "Preview",
    "panes.copyHtml": "Copy HTML",
    "panes.placeholder": "# Paste Markdown here",
    "panes.empty": "The preview appears here.",
-   "errors.tooLarge": "Text is larger than 1 MB. Markdown Preview works with up to 1 MB.",
+   "errors.tooLarge": "Text is longer than {max} characters. Markdown Preview works with up to {max} characters.",
    "restore.locked": "This entry is encrypted: unlock the history to open it.",
    "restore.newerSchema": "This entry was kept by a newer version of the tool.",
    "restore.failed": "This entry could not be opened.",
@@ -101,12 +101,12 @@
    "definition.summary": "Muestra cómo se ve el Markdown. No se carga nada y no se ejecuta nada.",
    "history.kinds.preview": "Vista previa",
    "history.records": "El Markdown que escribiste o pegaste, y el momento en que copiaste su HTML.",
-   "history.never": "El HTML de la vista previa (se vuelve a dibujar a partir del Markdown) ni un texto de más de 1 MB (la herramienta lo rechaza). Lo que se guarda se guarda sin cifrar: una contraseña maestra no lo cifra.",
+   "history.never": "El HTML de la vista previa (se vuelve a dibujar a partir del Markdown) ni un texto de más de 1.048.576 caracteres (la herramienta lo rechaza). Lo que se guarda se guarda sin cifrar: una contraseña maestra no lo cifra.",
    "panes.preview": "Vista previa",
    "panes.copyHtml": "Copiar HTML",
    "panes.placeholder": "# Pega el Markdown aquí",
    "panes.empty": "Aquí aparece la vista previa.",
-   "errors.tooLarge": "El texto es mayor que 1 MB. La vista previa de Markdown admite hasta 1 MB.",
+   "errors.tooLarge": "El texto es más largo que {max} caracteres. La vista previa de Markdown admite hasta {max} caracteres.",
    "restore.locked": "Esta entrada está cifrada: desbloquea el historial para abrirla.",
    "restore.newerSchema": "Esta entrada la guardó una versión más reciente de la herramienta.",
    "restore.failed": "No se pudo abrir esta entrada.",
@@ -124,12 +124,12 @@
    "definition.summary": "Montre comment le Markdown s’affiche. Rien n’est chargé et rien ne s’exécute.",
    "history.kinds.preview": "Aperçu affiché",
    "history.records": "Le Markdown que vous avez saisi ou collé, et le moment où vous avez copié son HTML.",
-   "history.never": "Le HTML de l’aperçu (il est redessiné à partir du Markdown) ni un texte de plus de 1 Mo (l’outil le refuse). Ce qui est conservé l’est en clair : un mot de passe principal ne le chiffre pas.",
+   "history.never": "Le HTML de l’aperçu (il est redessiné à partir du Markdown) ni un texte de plus de 1 048 576 caractères (l’outil le refuse). Ce qui est conservé l’est en clair : un mot de passe principal ne le chiffre pas.",
    "panes.preview": "Aperçu",
    "panes.copyHtml": "Copier le HTML",
    "panes.placeholder": "# Collez le Markdown ici",
    "panes.empty": "L’aperçu apparaît ici.",
-   "errors.tooLarge": "Le texte dépasse 1 Mo. L’aperçu Markdown accepte jusqu’à 1 Mo.",
+   "errors.tooLarge": "Le texte dépasse {max} caractères. L’aperçu Markdown accepte jusqu’à {max} caractères.",
    "restore.locked": "Cette entrée est chiffrée : déverrouillez l’historique pour l’ouvrir.",
    "restore.newerSchema": "Cette entrée a été conservée par une version plus récente de l’outil.",
    "restore.failed": "Cette entrée n’a pas pu être ouverte.",
@@ -147,12 +147,12 @@
    "definition.summary": "Mostra como o Markdown é exibido. Nada é carregado e nada é executado.",
    "history.kinds.preview": "Prévia exibida",
    "history.records": "O Markdown que você digitou ou colou, e o momento em que você copiou o HTML dele.",
-   "history.never": "O HTML da prévia (ele é desenhado de novo a partir do Markdown) nem um texto acima de 1 MB (a ferramenta o recusa). O que é guardado fica sem criptografia: a senha mestra não o criptografa.",
+   "history.never": "O HTML da prévia (ele é desenhado de novo a partir do Markdown) nem um texto acima de 1.048.576 caracteres (a ferramenta o recusa). O que é guardado fica sem criptografia: a senha mestra não o criptografa.",
    "panes.preview": "Prévia",
    "panes.copyHtml": "Copiar HTML",
    "panes.placeholder": "# Cole o Markdown aqui",
    "panes.empty": "A prévia aparece aqui.",
-   "errors.tooLarge": "O texto é maior que 1 MB. A prévia de Markdown aceita até 1 MB.",
+   "errors.tooLarge": "O texto é mais longo que {max} caracteres. A prévia de Markdown aceita até {max} caracteres.",
    "restore.locked": "Esta entrada está criptografada: desbloqueie o histórico para abri-la.",
    "restore.newerSchema": "Esta entrada foi guardada por uma versão mais nova da ferramenta.",
    "restore.failed": "Não foi possível abrir esta entrada.",
@@ -170,12 +170,12 @@
    "definition.summary": "Показывает, как отображается Markdown. Ничего не загружается и ничего не выполняется.",
    "history.kinds.preview": "Просмотрено",
    "history.records": "Markdown, который вы ввели или вставили, и момент, когда вы скопировали его HTML.",
-   "history.never": "HTML предпросмотра (он строится заново из Markdown) и текст больше 1 МБ (инструмент его не принимает). Сохранённое хранится открыто — мастер-пароль его не шифрует.",
+   "history.never": "HTML предпросмотра (он строится заново из Markdown) и текст больше 1 048 576 знаков (инструмент его не принимает). Сохранённое хранится открыто — мастер-пароль его не шифрует.",
    "panes.preview": "Предпросмотр",
    "panes.copyHtml": "Копировать HTML",
    "panes.placeholder": "# Вставьте Markdown сюда",
    "panes.empty": "Здесь появится предпросмотр.",
-   "errors.tooLarge": "Текст больше 1 МБ. Предпросмотр Markdown работает с текстом до 1 МБ.",
+   "errors.tooLarge": "Текст длиннее {max} знаков. Предпросмотр Markdown работает с текстом до {max} знаков.",
    "restore.locked": "Эта запись зашифрована: разблокируйте историю, чтобы её открыть.",
    "restore.newerSchema": "Эту запись сохранила более новая версия инструмента.",
    "restore.failed": "Эту запись не удалось открыть.",
@@ -419,7 +419,7 @@
       "markdown editor"
      ]
     },
-    "body": "\n# Markdown preview\n\n{{facts.summary}}\n\n{{media.demo}}\n\nThe Markdown Preview tool shows how a README, a pull request description or a reply looks before you send it: headings,\nlists, tables, code, quotes, links and task lists.\n\nThe preview loads nothing and runs nothing. An image is not fetched, a script is not run, and a link opens only when you\nclick it, in a new tab. The text stays in the browser tab, and the tool works offline.\n\n## How it works {#how}\n\nType or paste Markdown on the left. The preview on the right follows every edit. Text over\n{{facts.limits.LIVE_INPUT}} characters is drawn a moment after you stop typing, in a background worker, so the page\nkeeps answering. The tool takes up to {{facts.limits.MAX_INPUT}} characters.\n\nIn place of an image the preview draws a frame with the image's text; hover over it to see the address that was not\nloaded. A link to another file of a repository, such as `./CONTRIBUTING.md`, is shown but does not open. HTML written\ninside the Markdown is shown as text, not run.\n\n{{ui:panes.copyHtml}} copies the HTML of the preview as it is drawn, to paste into an email or a CMS.\n\n## Step by step {#steps}\n\n### Preview a README and copy its HTML {#tour.main}\n\n1. Paste Markdown: the preview draws it at once. {#step.main.paste}\n2. The image is not loaded: a frame shows its text instead. {#step.main.image}\n3. {{ui:panes.copyHtml}} copies the preview's HTML. {#step.main.copy}\n\n### HTML inside Markdown {#tour.raw}\n\n{{media.shot.raw-html}}\n\n1. HTML tags in the Markdown are shown as text, not run. {#step.raw.paste}\n2. The copied HTML has them as text too. {#step.raw.copy}\n\n## Limits {#limits}\n\n{{facts.limits}}\n\n## What stays on your computer {#privacy}\n\n{{facts.history}}\n\n## Related tools {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+    "body": "\n# Markdown preview\n\n{{facts.summary}}\n\n{{media.demo}}\n\nThe Markdown Preview tool shows how a README, a pull request description or a reply looks before you send it: headings,\nlists, tables, code, quotes, links and task lists.\n\nThe preview loads nothing and runs nothing. An image is not fetched, a script is not run, and a link opens only when you\nclick it, in a new tab. The text stays in the browser tab, and the tool works offline.\n\n## How it works {#how}\n\nType or paste Markdown on the left. The preview on the right follows every edit. Text over\n{{facts.limits.LIVE_INPUT}} characters is drawn a moment after you stop typing, in a background worker, so the page\nkeeps answering. The tool takes up to {{facts.limits.MAX_INPUT}} characters.\n\nIn place of an image the preview draws a frame with the image's text; hover over it to see the address that was not\nloaded. A link to another file of a repository, such as `./CONTRIBUTING.md`, is shown but does not open. HTML written\ninside the Markdown is shown as text, not run.\n\n{{ui:panes.copyHtml}} copies the HTML of the preview as it is drawn, to paste into an email or a CMS.\n\n## Step by step {#steps}\n\n### Preview a README and copy its HTML {#tour.main}\n\n1. Paste Markdown: the preview draws it at once. {#step.main.paste}\n2. The image is not loaded: a frame shows its text instead. {#step.main.image}\n3. {{ui:panes.copyHtml}} copies the preview's HTML. {#step.main.copy}\n\n### HTML inside Markdown {#tour.raw}\n\n{{media.shot.raw-html}}\n\n1. HTML tags in the Markdown are shown as text, not run. {#step.raw.paste}\n2. The copied HTML has them as text too. {#step.raw.copy}\n\n## Limits {#limits}\n\n{{facts.limits}}\n\n## What stays on your computer {#privacy}\n\n{{facts.history}}\n\n## Questions and answers {#faq}\n\n### Which Markdown does it follow? {#faq.flavour}\n\n[CommonMark 0.31.2](https://spec.commonmark.org/0.31.2/), with tables, strikethrough with two tildes (`~~text~~`) and\ntask lists of [GitHub Flavored Markdown](https://github.github.com/gfm/). An address with `https://` or `http://` and a\nmail address become links; `www.example.com` without a scheme stays text. The tool's tests run every example of the\nCommonMark specification: they render as the specification says, except where the tool shows HTML as text, draws an\nimage as a frame, or makes a link of an address. Footnotes, math, diagrams, heading ids and colours in code are not\nsupported: a footnote mark such as `[^1]` shows as a link that does not open, and a fenced block keeps its language only\nas a class.\n\n### Why is a single line break ignored? {#faq.breaks}\n\nInside a paragraph, a single line break is a soft break and shows as a space\n([CommonMark, soft line breaks](https://spec.commonmark.org/0.31.2/#soft-line-breaks)). To break the line, end it with\ntwo spaces or a backslash ([hard line breaks](https://spec.commonmark.org/0.31.2/#hard-line-breaks)); an empty line\nstarts a new paragraph. `<br>` is HTML, and the preview shows it as text.\n\n### Why is my table not shown as a table? {#faq.tables}\n\nA table needs a header row and, right under it, a delimiter row such as `|---|---|` with as many cells as the header\n([GitHub Flavored Markdown, tables](https://github.github.com/gfm/#tables-extension-)). Without the delimiter row, or\nwith another number of cells in it, the lines stay a paragraph. The pipes at the ends of a row may be left out, colons\nin the delimiter row align a column, and here a table may follow a line of text without an empty line between them. A\npipe inside a cell is written `\\|`, in code too. A cell cannot hold a line break: `<br>` shows as text.\n\n### Why is my heading or list not shown? {#faq.blocks}\n\n- `#Title` is text: a heading needs a space after the `#`\n  ([CommonMark, ATX headings](https://spec.commonmark.org/0.31.2/#atx-headings)).\n- A numbered list that starts right after a line of text must start with `1.`; `2.` there is part of the paragraph\n  ([CommonMark, lists](https://spec.commonmark.org/0.31.2/#lists)).\n- A nested item is indented as far as the text of the item above it, two spaces under `- `; with one space it is the\n  next item of the same list ([CommonMark, list items](https://spec.commonmark.org/0.31.2/#list-items)).\n\n### Why are images not shown? {#faq.images}\n\nThe preview loads nothing, so opening a text never contacts a server. In place of an image it draws a frame with the\nimage's alternative text; hover over the frame to see the address that was not loaded. An image's size cannot be set\neither: the `<img>` tag that would set it is HTML, shown as text.\n\n### Why is my HTML shown as text? {#faq.html}\n\nHTML written inside the Markdown is never run, so a pasted text cannot run a script or load anything. A tag, a comment\n`<!-- … -->`, `<details>` or `<br>` shows as the text you wrote. CommonMark allows such HTML\n([HTML blocks](https://spec.commonmark.org/0.31.2/#html-blocks)); this preview turns it off on purpose.\n\n### Why does a link not open? {#faq.links}\n\nOnly `https:`, `http:` and `mailto:` links open, in a new tab, when you click them. A link to another file of a\nrepository, such as `./CONTRIBUTING.md`, and a link to a heading, such as `#install`, are shown but do not open; hover\nto see the address. A `javascript:` or `data:` link stays as the text you wrote.\n\n### What does {{ui:panes.copyHtml}} copy? {#faq.copy}\n\nThe HTML of the preview as it is drawn: only the elements and attributes the preview keeps, links with `target=\"_blank\"`\nand `rel=\"noopener noreferrer\"`, images as frames, and column alignment as classes instead of styles. It is ready to\npaste into an email or a CMS.\n\n### How large a text can it take? {#faq.limits}\n\nUp to {{facts.limits.MAX_INPUT}} characters; a larger one: {{ui:errors.tooLarge max=MAX_INPUT}} Up to {{facts.limits.LIVE_INPUT}}\ncharacters the preview follows every edit; a longer text is drawn {{facts.limits.SETTLE_MS}} ms after you stop typing,\nin a background worker.\n\n### Is my text sent anywhere? {#faq.sent}\n\nNo. The preview is drawn in the browser tab, the tool's code makes no network request, it loads no image and runs no\nscript, and it works offline. With Pro, the history keeps the Markdown in this browser, in clear: a master password does\nnot encrypt it.\n\n## Related tools {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
    }
   },
   "links": {
@@ -458,7 +458,7 @@
   "lock": {
    "version": 1,
    "tool": "markdown-preview",
-   "facts": "366c5155f20dc60d",
+   "facts": "95f5cba785ad1972",
    "links": "59cf4fcfe9baf2be",
    "tours": {
     "main": {
@@ -497,6 +497,10 @@
       "privacy": {
        "text": "30f2b5a4b1ffe292",
        "refs": "4650a78357f15afb"
+      },
+      "faq": {
+       "text": "3550f670139e6c8d",
+       "refs": "5209631a915982b9"
       },
       "related": {
        "text": "a80875a5ef6ed01d",
