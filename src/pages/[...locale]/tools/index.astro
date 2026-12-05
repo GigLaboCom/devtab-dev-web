@@ -1,0 +1,81 @@
+---
+/**
+ * The list of tools, /tools/ (src/lib/tools/pages.ts, `toolIndexWith`; the
+ * model is src/lib/tools/list.ts): the tool pages of a language by category,
+ * each by its page's title and the tool's summary, a section per category
+ * (`#<category>`, where a tool page's foot points). Built in each language
+ * that has a tool page; where a language has only drafts, it lists them and
+ * shows the draft's mark. Its breadcrumb: the home page, this list.
+ */
+import { getRelativeLocaleUrl } from 'astro:i18n';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ToolCrumbs from '../../../components/tools/ToolCrumbs.astro';
+import { defaultLocale, localePath, messages, type Locale } from '../../../i18n';
+import { toolDocs } from '../../../lib/tools/data';
+import { toolList } from '../../../lib/tools/list';
+import { toolIndex, type ToolIndexEntry } from '../../../lib/tools/pages';
+
+export const getStaticPaths = () =>
+  (toolIndex?.locales ?? []).map(locale => ({
+    params: { locale: locale === defaultLocale ? undefined : localePath(locale) },
+    props: { locale, entry: toolIndex },
+  }));
+
+const { locale, entry } = Astro.props as { locale: Locale; entry: ToolIndexEntry };
+const t = messages(locale).tools;
+const list = toolList({
+  entry,
+  locale,
+  words: t,
+  docOf: id => toolDocs[id],
+  hrefOf: page => getRelativeLocaleUrl(locale, page.path),
+});
+const breadcrumbs = [
+  { name: t.crumbs.home, path: '' },
+  { name: t.index.crumb, path: entry.path },
+];
+---
+
+<BaseLayout
+  locale={locale}
+  doc={{
+    path: entry.path,
+    title: list.title,
+    description: list.description,
+    modified: entry.modified[locale] ?? '',
+    locales: entry.locales,
+    defaultLocale: entry.locales.includes(defaultLocale) ? defaultLocale : (entry.locales[0] ?? defaultLocale),
+    breadcrumbs,
+  }}>
+  <ToolCrumbs
+    label={t.crumbs.label}
+    crumbs={breadcrumbs.map(crumb => ({ name: crumb.name, href: getRelativeLocaleUrl(locale, crumb.path) }))}
+  />
+  <article class="mt-6 hyphens-auto break-words" data-tool-list>
+    {list.draft && (
+      <p class="flex flex-wrap items-center gap-3 rounded-xl border border-dashed border-border-strong bg-accent-soft px-4 py-3 text-sm">
+        <span class="rounded-full bg-accent px-2.5 py-0.5 font-mono text-[0.6875rem] font-semibold tracking-[0.18em] text-accent-foreground uppercase">
+          {t.draft}
+        </span>
+        <span class="text-muted-foreground">{t.draftNote}</span>
+      </p>
+    )}
+    <h1 class="mt-4 text-4xl font-extrabold tracking-tight sm:text-5xl">{list.heading}</h1>
+    <p class="mt-5 text-lg leading-relaxed text-muted-foreground">{list.lead}</p>
+    {list.categories.map(category => (
+      <section id={category.id} class="mt-12">
+        <h2 class="text-2xl font-bold tracking-tight">{category.name}</h2>
+        <ul class="mt-5 grid gap-3 sm:grid-cols-2">
+          {category.items.map(item => (
+            <li class="rounded-2xl border border-border bg-card p-4">
+              <a href={item.href} class="font-semibold text-accent hover:text-foreground">
+                {item.title}
+              </a>
+              <p class="mt-1 text-sm leading-relaxed text-muted-foreground">{item.summary}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </article>
+</BaseLayout>

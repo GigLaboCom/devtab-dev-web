@@ -22,7 +22,7 @@ import { framingModified } from '../lib/llms';
 import { indexedPages } from '../lib/seo';
 import { toolModel } from '../lib/tools/data';
 import { toolLd } from '../lib/tools/ld';
-import { toolDefaultLocale, toolPages } from '../lib/tools/pages';
+import { toolDefaultLocale, toolIndex, toolPages } from '../lib/tools/pages';
 
 const escapeXml = (value: string) =>
   value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -81,10 +81,33 @@ export const GET: APIRoute = ({ site }) => {
       );
     }
   }
+  // The list of tools by category, in its languages, after the pages it lists.
+  if (toolIndex) {
+    const index = toolIndex;
+    const xDefault = index.locales.includes(defaultLocale) ? defaultLocale : index.locales[0];
+    const alternates = [
+      ...index.locales.map(locale => [locale, getAbsoluteLocaleUrl(locale, index.path)]),
+      ['x-default', getAbsoluteLocaleUrl(xDefault, index.path)],
+    ]
+      .map(([hreflang, href]) => `    <xhtml:link rel="alternate" hreflang="${hreflang}" href="${escapeXml(href)}"/>`)
+      .join('\n');
+    for (const locale of index.locales) {
+      entries.push(
+        [
+          '  <url>',
+          `    <loc>${escapeXml(getAbsoluteLocaleUrl(locale, index.path))}</loc>`,
+          `    <lastmod>${index.modified[locale]}</lastmod>`,
+          alternates,
+          '  </url>',
+        ].join('\n'),
+      );
+    }
+  }
   const llmsModified = [
     framingModified,
     ...indexedPages.map(page => page.modified),
     ...toolPages.flatMap(page => Object.values(page.modified)),
+    ...Object.values(toolIndex?.modified ?? {}),
   ]
     .sort()
     .at(-1);

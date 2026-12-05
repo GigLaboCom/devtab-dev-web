@@ -12,7 +12,7 @@ import { messages, type Locale } from '../../i18n';
 import type { ToolExport, ToolsIndex } from './docs';
 import type { MediaManifest } from './media';
 import { toolPage, type ToolPageModel } from './page';
-import { toolPageIn, type ToolPageEntry } from './pages';
+import { mayLink, toolIndex, toolListed, toolPages, type ToolPageEntry } from './pages';
 
 const files = import.meta.glob<ToolExport>(['../../../tool-docs/v1/*.json', '!../../../tool-docs/v1/tools.json'], {
   eager: true,
@@ -40,15 +40,19 @@ export function toolModel(page: ToolPageEntry, locale: Locale): ToolPageModel {
     const doc = toolDocs[page.id];
     if (!doc)
       throw new Error(`No tool-docs/v1/${page.id}.json for the page ${page.path}: run script/tool-docs-sync.ts`);
+    const draft = page.drafts.includes(locale);
+    const list = toolIndex && toolIndex.locales.includes(locale) && (draft || !toolIndex.drafts.includes(locale));
     model = toolPage({
       doc,
       locale,
       index: toolsIndex,
       words: messages(locale).tools,
       pageOf: id => {
-        const other = toolPageIn(id, locale);
-        return other ? getRelativeLocaleUrl(locale, other.path) : undefined;
+        const other = toolPages.find(entry => entry.id === id);
+        return other && mayLink(draft, other, locale) ? getRelativeLocaleUrl(locale, other.path) : undefined;
       },
+      listPath: list && toolIndex ? getRelativeLocaleUrl(locale, toolIndex.path) : undefined,
+      listed: list ? toolListed(page.id, locale) : false,
       media: toolMedia[page.id],
     });
     models.set(key, model);

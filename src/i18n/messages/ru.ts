@@ -671,6 +671,34 @@ export default {
     subtitles: 'Субтитры',
     shot: 'Картинка шага: {title}.',
     shotPending: 'Картинка этого шага ещё делается.',
+    /** The breadcrumb of a tool page and of the list of tools: its label for screen readers, the first step. */
+    crumbs: {
+      label: 'Навигационная цепочка',
+      home: 'Главная',
+    },
+    /** The tools' categories (packages/tools/docs/links.yaml of the extension), by id, in the list's order. */
+    categories: {
+      formatting: 'Форматирование и проверка',
+      encoding: 'Кодирование',
+      converters: 'Конвертеры',
+      security: 'Безопасность и криптография',
+      text: 'Текст',
+      web: 'Веб',
+      'time-numbers': 'Время и числа',
+      generators: 'Генераторы',
+    },
+    /** A tool page's foot: its category in the list of tools, and the whole list. */
+    inCategory: 'Категория: {category}',
+    allTools: 'Все инструменты',
+    /** /tools/: the tool pages by category. */
+    index: {
+      crumb: 'Инструменты',
+      title: 'Инструменты разработчика по категориям',
+      description:
+        'Инструменты DevTab.Dev, расширения Chrome для разработчиков, по категориям: форматирование, кодирование, конвертеры, криптография, текст, веб, время.',
+      heading: 'Инструменты',
+      lead: 'Каждый инструмент, у которого есть своя страница, по категориям: что он делает, его настройки и пределы, прочитанные из его кода.',
+    },
   },
   notFound: {
     title: 'Страница не найдена',

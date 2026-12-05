@@ -57,6 +57,8 @@ interface DocPage {
   defaultLocale: Locale;
   /** A tool page's own structured data: the tool, its film, its questions (src/lib/tools/ld.ts). */
   ld?: ToolLd | undefined;
+  /** The steps of the page's visible breadcrumb, home first, this page last: the `BreadcrumbList` says the same. */
+  breadcrumbs?: readonly { name: string; path: string }[] | undefined;
 }
 
 const { locale, page, doc, wide = false, landing = false, refresh } = Astro.props;
@@ -90,10 +92,12 @@ const ldJson =
           modified: doc ? doc.modified : modifiedOf(page as PageId | ServerPageId),
           image: new URL(`/${card.file}`, origin).href,
           logo: { url: new URL(`/${LOGO.file}`, origin).href, width: LOGO.width, height: LOGO.height },
-          breadcrumbs: breadcrumbPaths(path, level => level === path || pageAt(level) !== undefined).map(level => ({
-            name: level === path && doc ? doc.title : t.pages[pageAt(level) ?? 'home'].title,
-            url: getAbsoluteLocaleUrl(locale, level),
-          })),
+          breadcrumbs: doc?.breadcrumbs
+            ? doc.breadcrumbs.map(crumb => ({ name: crumb.name, url: getAbsoluteLocaleUrl(locale, crumb.path) }))
+            : breadcrumbPaths(path, level => level === path || pageAt(level) !== undefined).map(level => ({
+                name: level === path && doc ? doc.title : t.pages[pageAt(level) ?? 'home'].title,
+                url: getAbsoluteLocaleUrl(locale, level),
+              })),
           software: page === 'home' ? { name: t.site.name, description } : undefined,
           tool: doc?.ld,
         }),

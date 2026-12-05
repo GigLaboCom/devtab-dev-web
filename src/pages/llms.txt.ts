@@ -13,7 +13,7 @@ import { supportedLocales } from '../i18n/config';
 import { llmsHeaders, llmsTxt } from '../lib/llms';
 import { indexedPages } from '../lib/seo';
 import { toolModel } from '../lib/tools/data';
-import { toolPages } from '../lib/tools/pages';
+import { toolIndex, toolPages } from '../lib/tools/pages';
 import { twinUrl } from '../lib/twins';
 
 export const prerender = false;
@@ -31,12 +31,25 @@ export const GET: APIRoute = ({ site }) =>
       text: (locale, id) => messages(locale as (typeof locales)[number]).pages[id],
       url: (locale, path) => getAbsoluteLocaleUrl(locale, path),
       twin: (locale, path) => twinUrl(getAbsoluteLocaleUrl(locale, path)),
-      tools: toolPages.map(page => ({
-        path: page.path,
-        locales: page.locales,
-        modified: page.modified,
-        text: locale => toolModel(page, locale as (typeof locales)[number]),
-      })),
+      tools: [
+        ...toolPages.map(page => ({
+          path: page.path,
+          locales: page.locales,
+          modified: page.modified,
+          text: (locale: string) => toolModel(page, locale as (typeof locales)[number]),
+        })),
+        // The list of tools by category, after the pages it lists.
+        ...(toolIndex
+          ? [
+              {
+                path: toolIndex.path,
+                locales: toolIndex.locales,
+                modified: toolIndex.modified,
+                text: (locale: string) => messages(locale as (typeof locales)[number]).tools.index,
+              },
+            ]
+          : []),
+      ],
     }),
     { headers: llmsHeaders },
   );

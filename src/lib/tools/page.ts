@@ -82,9 +82,22 @@ export type Block =
       readonly items: readonly {
         readonly id: string;
         readonly title: string;
-        readonly summary: string;
+        /** Why to go there: the reason of the extension's links, in the page's language. */
+        readonly reason: string;
         readonly href?: string;
       }[];
+    }
+  | {
+      /** The page's foot: its category in the list of tools, and the list. */
+      readonly t: 'category';
+      readonly id: string;
+      readonly name: string;
+      /** "Category: {category}", split around the name. */
+      readonly before: string;
+      readonly after: string;
+      readonly href?: string;
+      readonly all: string;
+      readonly allHref?: string;
     }
   | {
       readonly t: 'video';
@@ -128,6 +141,9 @@ export interface ToolWords {
   readonly subtitles: string;
   readonly shot: string;
   readonly shotPending: string;
+  readonly categories: Readonly<Record<string, string>>;
+  readonly inCategory: string;
+  readonly allTools: string;
 }
 
 export interface ToolPageInput {
@@ -136,8 +152,12 @@ export interface ToolPageInput {
   readonly locale: string;
   readonly index: ToolsIndex;
   readonly words: ToolWords;
-  /** A tool's page's site path in this language (`/tools/json/`), when it has one. */
+  /** A tool's page's site path in this language (`/tools/json/`), when this page may link it. */
   readonly pageOf: (id: string) => string | undefined;
+  /** The list of tools' site path in this language (`/tools/`), when this page may link it. */
+  readonly listPath?: string | undefined;
+  /** Whether that list shows this tool (its category's section, `#<category>`, is there). */
+  readonly listed?: boolean;
   readonly media?: ToolMedia;
 }
 
@@ -162,6 +182,8 @@ export interface ToolPageModel {
   readonly summary: string;
   /** The questions and answers, in the page's order; empty without a `{#faq}` section. */
   readonly faq: readonly FaqEntry[];
+  /** The tool's category (the extension's links). */
+  readonly category: string;
 }
 
 /** Whether a link leaves the site: an absolute address, which the page marks `nofollow noopener` and opens apart. */
@@ -244,7 +266,7 @@ export function parseBlocks(body: string): Raw[] {
 
 /** A tool's page, in one language, as blocks. */
 export function toolPage(input: ToolPageInput): ToolPageModel {
-  const { doc, locale, index, words, pageOf, media } = input;
+  const { doc, locale, index, words, pageOf, media, listPath, listed = false } = input;
   const code = exportCode(locale);
   const page = doc.docs?.pages[code];
   if (!page) throw new Error(`${doc.tool}: no page in ${locale}`);
@@ -252,6 +274,11 @@ export function toolPage(input: ToolPageInput): ToolPageModel {
   const where = `${doc.tool} (${locale})`;
   const number = (value: number) => new Intl.NumberFormat(locale).format(value);
   const tours = doc.docs?.tour?.tours ?? [];
+  const links = doc.docs?.links;
+  if (!links) throw new Error(`${where}: no links (category, related tools) in the export`);
+  const categoryName = words.categories[links.category];
+  if (!categoryName)
+    throw new Error(`${where}: the site has no name for the category ${links.category} (tools.categories)`);
 
   const catalogueWord = (catalogue: Readonly<Record<string, Catalogue>>, key: string, which: string) => {
     const text = wordText(catalogue[code]?.[key]);
@@ -424,12 +451,11 @@ export function toolPage(input: ToolPageInput): ToolPageModel {
     if (ref === 'facts.related') {
       return {
         t: 'related',
-        items: front.params.related.map(id => ({
-          id,
-          title: toolTitle(id),
-          summary: index.tools[id]?.summary[code] ?? index.tools[id]?.summary.en ?? '',
-          href: pageOf(id),
-        })),
+        items: links.related.map(({ tool, reason }) => {
+          const why = reason[code];
+          if (!why) throw new Error(`${where}: no reason in ${code} for the related tool ${tool}`);
+          return { id: tool, title: toolTitle(tool), reason: why, href: pageOf(tool) };
+        }),
       };
     }
     if (ref === 'media.demo') {
@@ -507,6 +533,19 @@ export function toolPage(input: ToolPageInput): ToolPageModel {
   for (const entry of faq) {
     if (entry.answer.length === 0) throw new Error(`${where}: the question {#faq.${entry.id}} has no answer`);
   }
+  const [before = '', after = ''] = words.inCategory.split('{category}');
+  // Right under the related tools, else at the foot.
+  const related = blocks.findIndex(block => block.t === 'related');
+  blocks.splice(related >= 0 ? related + 1 : blocks.length, 0, {
+    t: 'category',
+    id: links.category,
+    name: categoryName,
+    before,
+    after,
+    href: listPath && listed ? `${listPath}#${links.category}` : undefined,
+    all: words.allTools,
+    allHref: listPath,
+  });
   const first = blocks[0];
   for (const field of does.keys()) {
     if (!doc.settings.some(setting => setting.field === field))
@@ -524,6 +563,7 @@ export function toolPage(input: ToolPageInput): ToolPageModel {
     heading: first?.t === 'heading' && first.level === 1 ? plainText(first.content) : front.title,
     summary: doc.summary[code] ?? doc.summary.en,
     faq,
+    category: links.category,
   };
 }
 

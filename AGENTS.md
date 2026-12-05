@@ -305,6 +305,9 @@ obligations.
   no longer shows FAQ results; it is there for other readers). A link out
   of a tool page carries `rel="nofollow noopener"` and opens in a new tab.
   The sitemap lists a published film with its page (the video extension).
+  A tool page and `/tools/` show a breadcrumb (home › tools › page) whose
+  steps are their `BreadcrumbList`, word for word; every step but the last
+  is a built page. A page that is no draft never links a draft.
 - The sitemap lists exactly the indexed pages (the prerendered ones and
   the server's with `index: true`) in every locale, each with its
   `<lastmod>` and its alternates in every locale and `x-default`, and

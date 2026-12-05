@@ -9,6 +9,7 @@
  * Pure, no Astro import: the route passes the addresses.
  */
 import { cell, plain, twinUrl } from '../twins.ts';
+import type { ToolListModel } from './list.ts';
 import type { MediaFile } from './media.ts';
 import { inlineText, type Block, type Inline, type ToolPageModel, type ToolWords } from './page.ts';
 
@@ -72,7 +73,7 @@ export function toolTwin(input: ToolTwinInput): string {
       case 'related':
         return block.items.map(
           item =>
-            `- ${item.href ? `[${plain(item.title)}](${absolute(item.href)})` : plain(item.title)}${item.summary ? `: ${plain(item.summary)}` : ''}`,
+            `- ${item.href ? `[${plain(item.title)}](${absolute(item.href)})` : plain(item.title)}${item.reason ? `: ${plain(item.reason)}` : ''}`,
         );
       case 'video': {
         const video = block.video;
@@ -83,6 +84,10 @@ export function toolTwin(input: ToolTwinInput): string {
           ...(video.poster ? ['', `![${plain(block.title)}](${file(video.poster)})`] : []),
         ];
       }
+      case 'category':
+        return [
+          `${plain(block.before)}${block.href ? `[${plain(block.name)}](${absolute(block.href)})` : plain(block.name)}${plain(block.after)}${block.allHref ? ` · [${plain(block.all)}](${absolute(block.allHref)})` : ''}`,
+        ];
       case 'shot':
         return block.file
           ? [`![${plain(block.caption)}](${file(block.file)})`]
@@ -112,6 +117,53 @@ export function toolTwin(input: ToolTwinInput): string {
     '',
     plain(model.description),
     ...body.flatMap(block => ['', ...render(block)]),
+    '',
+    '## Related',
+    '',
+    `- This page: ${input.pageUrl}`,
+    ...input.others.map(other => `- ${plain(other.name)} (${other.locale}): ${twinUrl(other.url)}`),
+    `- The site for agents: ${input.llms}`,
+    '',
+  ].join('\n');
+}
+
+export interface ToolListTwinInput {
+  readonly model: ToolListModel;
+  readonly words: ToolWords;
+  readonly pageUrl: string;
+  readonly origin: string;
+  readonly modified: string;
+  readonly others: readonly { readonly locale: string; readonly name: string; readonly url: string }[];
+  readonly llms: string;
+}
+
+/** The Markdown twin of the list of tools (src/lib/tools/list.ts): the same sections, links and lines as the page. */
+export function toolListTwin(input: ToolListTwinInput): string {
+  const { model, words, origin } = input;
+  const absolute = (href: string) => new URL(href, origin).href;
+  return [
+    '---',
+    `title: ${JSON.stringify(model.title)}`,
+    `description: ${JSON.stringify(model.description)}`,
+    `canonical: ${input.pageUrl}`,
+    `locale: ${model.locale}`,
+    `modified: ${input.modified}`,
+    ...(model.draft ? ['draft: true'] : []),
+    '---',
+    '',
+    `# ${plain(model.heading)}`,
+    '',
+    `> Markdown version of ${input.pageUrl}: the same page, as plain text, for agents.`,
+    `> The map of the whole site: ${input.llms}`,
+    ...(model.draft ? ['', `*${plain(words.draft)}: ${plain(words.draftNote)}*`] : []),
+    '',
+    plain(model.lead),
+    ...model.categories.flatMap(category => [
+      '',
+      `## ${plain(category.name)}`,
+      '',
+      ...category.items.map(item => `- [${plain(item.title)}](${absolute(item.href)}): ${plain(item.summary)}`),
+    ]),
     '',
     '## Related',
     '',

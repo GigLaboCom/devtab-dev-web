@@ -827,6 +827,24 @@ change, or Hugo's `lastmod` when the page gives one, never the build's) and
   the build. `{{logic:…}}` is a string of the tool's logic, shown as code;
   a link out (`[words](https://…)`, first sources only, which the extension
   checks) opens in a new tab with `rel="nofollow noopener"`.
+- **Links between the tools, the list and the breadcrumbs.** The extension's
+  `packages/tools/docs/links.yaml` gives every tool its category and 3 to 5
+  related tools, each with the reason to go there in the page's language;
+  the export carries them (`docs.links`). A page's "Related tools" shows
+  each with its reason, and its foot names its category, a link to its
+  section of `/tools/`. `/tools/` (`src/pages/[...locale]/tools/index.astro`,
+  `src/lib/tools/list.ts`) lists the tool pages of a language by category
+  (`tools.categories` names them in six languages), by each page's title
+  and the tool's summary; it is built in each language that has a tool
+  page, with its twin, sitemap entry and /llms.txt line, and dated by the
+  newest of its own words (`toolIndexFramingModified`) and its pages. No
+  page of a category of its own: a category is a section of the list
+  (`/tools/#encoding`), so that a language with few pages gets no thin
+  pages. Every tool page and the list show a breadcrumb (home › tools ›
+  page), the same steps as their `BreadcrumbList`. A page that is no
+  draft never links a draft: the list shows the pages that are no drafts,
+  and only where a language has nothing else does it list drafts and
+  carry the draft's mark itself.
 - **Questions and structured data.** A page's `## … {#faq}` section holds
   questions (`### …? {#faq.<id>}`) and their answers, shown as written. The
   page's JSON-LD adds the tool as a `SoftwareApplication`, its questions as

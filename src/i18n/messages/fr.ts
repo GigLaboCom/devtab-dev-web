@@ -683,6 +683,34 @@ export default {
     subtitles: 'Sous-titres',
     shot: 'Image d’une étape : {title}.',
     shotPending: 'L’image de cette étape est en cours de réalisation.',
+    /** The breadcrumb of a tool page and of the list of tools: its label for screen readers, the first step. */
+    crumbs: {
+      label: 'Fil d’Ariane',
+      home: 'Accueil',
+    },
+    /** The tools' categories (packages/tools/docs/links.yaml of the extension), by id, in the list's order. */
+    categories: {
+      formatting: 'Formatage et validation',
+      encoding: 'Encodage',
+      converters: 'Convertisseurs',
+      security: 'Sécurité et cryptographie',
+      text: 'Texte',
+      web: 'Web',
+      'time-numbers': 'Temps et nombres',
+      generators: 'Générateurs',
+    },
+    /** A tool page's foot: its category in the list of tools, and the whole list. */
+    inCategory: 'Catégorie : {category}',
+    allTools: 'Tous les outils',
+    /** /tools/: the tool pages by category. */
+    index: {
+      crumb: 'Outils',
+      title: 'Outils de développeur par catégorie',
+      description:
+        'Les outils de DevTab.Dev, une extension Chrome pour développeurs, par catégorie : formatage, encodage, convertisseurs, crypto, texte, web, temps et générateurs.',
+      heading: 'Outils',
+      lead: 'Chaque outil qui a sa propre page, par catégorie : ce qu’il fait, ses réglages et ses limites, lus dans son code.',
+    },
   },
   notFound: {
     title: 'Page introuvable',

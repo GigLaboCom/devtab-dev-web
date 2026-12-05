@@ -63,7 +63,6 @@ export interface Front {
     readonly demo?: { readonly tour: string; readonly poster: string };
     readonly settings: Readonly<Record<string, SettingParams>>;
     readonly limits?: readonly LimitName[];
-    readonly related: readonly string[];
     readonly keyphrases?: readonly string[];
   };
 }
@@ -80,6 +79,17 @@ export interface Tour {
   readonly id: string;
   readonly film?: boolean;
   readonly steps: readonly TourStep[];
+}
+
+/**
+ * A tool's links (the extension's `packages/tools/docs/links.yaml`): its
+ * category, the categories' order, and its related tools, each with the
+ * reason to go there by language (the export's codes: `pt_BR`).
+ */
+export interface ToolLinks {
+  readonly categories: readonly string[];
+  readonly category: string;
+  readonly related: readonly { readonly tool: string; readonly reason: Readonly<Record<string, string>> }[];
 }
 
 export interface ToolExport {
@@ -101,6 +111,7 @@ export interface ToolExport {
   readonly docs?: {
     readonly tour: { readonly tours: readonly Tour[] } | null;
     readonly pages: Readonly<Record<string, { readonly front: Front; readonly body: string }>>;
+    readonly links?: ToolLinks | null;
   };
 }
 
@@ -158,6 +169,12 @@ export function pageHash(
     ui: doc.ui[code],
     kit: doc.kit[code],
     tours: doc.docs?.tour,
+    links: doc.docs?.links
+      ? {
+          category: doc.docs.links.category,
+          related: doc.docs.links.related.map(({ tool, reason }) => [tool, reason[code]]),
+        }
+      : null,
     titles: Object.fromEntries(Object.entries(titles).map(([id, title]) => [id, title[code] ?? title.en])),
     version: doc.from.version,
   };

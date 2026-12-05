@@ -683,6 +683,34 @@ export default {
     subtitles: 'Untertitel',
     shot: 'Bild eines Schritts: {title}.',
     shotPending: 'Das Bild zu diesem Schritt entsteht gerade.',
+    /** The breadcrumb of a tool page and of the list of tools: its label for screen readers, the first step. */
+    crumbs: {
+      label: 'Brotkrümelnavigation',
+      home: 'Startseite',
+    },
+    /** The tools' categories (packages/tools/docs/links.yaml of the extension), by id, in the list's order. */
+    categories: {
+      formatting: 'Formatierung & Validierung',
+      encoding: 'Kodierung',
+      converters: 'Konverter',
+      security: 'Sicherheit & Krypto',
+      text: 'Text',
+      web: 'Web',
+      'time-numbers': 'Zeit & Zahlen',
+      generators: 'Generatoren',
+    },
+    /** A tool page's foot: its category in the list of tools, and the whole list. */
+    inCategory: 'Kategorie: {category}',
+    allTools: 'Alle Tools',
+    /** /tools/: the tool pages by category. */
+    index: {
+      crumb: 'Tools',
+      title: 'Entwickler-Tools nach Kategorie',
+      description:
+        'Die Tools von DevTab.Dev, einer Chrome-Erweiterung für Entwickler, nach Kategorie: Formatierung, Kodierung, Konverter, Krypto, Text, Web, Zeit und Generatoren.',
+      heading: 'Tools',
+      lead: 'Jedes Tool mit eigener Seite, nach Kategorie: was es tut, seine Einstellungen und seine Grenzen, aus seinem Code gelesen.',
+    },
   },
   notFound: {
     title: 'Seite nicht gefunden',
