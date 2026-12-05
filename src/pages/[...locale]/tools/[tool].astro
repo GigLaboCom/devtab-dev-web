@@ -7,13 +7,22 @@
  * script/tool-docs-sync.ts); the facts in it (settings, defaults, limits,
  * the names of the controls) come from the tool's code and catalogues; the
  * video and the pictures are this build's media, or placeholders. A page
- * whose front matter says `draft: true` shows the draft's mark.
+ * whose front matter says `draft: true` shows the draft's mark. Above it,
+ * the breadcrumb: the home page, the list of tools (/tools/), the page — the
+ * same steps as its `BreadcrumbList`.
  */
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import ToolBlocks from '../../../components/tools/ToolBlocks.astro';
+import ToolCrumbs from '../../../components/tools/ToolCrumbs.astro';
+import ToolInline from '../../../components/tools/ToolInline.astro';
+import WithAside from '../../../components/WithAside.astro';
+import { inlineText, type Block } from '../../../lib/tools/page';
+import { getRelativeLocaleUrl } from 'astro:i18n';
 import { defaultLocale, localePath, messages, type Locale } from '../../../i18n';
 import { toolModel } from '../../../lib/tools/data';
-import { toolDefaultLocale, toolPages, type ToolPageEntry } from '../../../lib/tools/pages';
+import { toolLd } from '../../../lib/tools/ld';
+import { siteUrl } from '../../../lib/site';
+import { toolDefaultLocale, toolIndex, toolPages, type ToolPageEntry } from '../../../lib/tools/pages';
 
 export const getStaticPaths = () =>
   toolPages.flatMap(page =>
@@ -29,6 +38,30 @@ export const getStaticPaths = () =>
 const { locale, page } = Astro.props as { locale: Locale; page: ToolPageEntry };
 const t = messages(locale).tools;
 const model = toolModel(page, locale);
+const modified = page.modified[locale] ?? '';
+const ld = toolLd({ model, origin: new URL('/', Astro.site ?? siteUrl).href, modified });
+// Home › Tools › this page; the list only where this page may link it (a page that is no draft never links a draft).
+const listLinked =
+  toolIndex !== undefined &&
+  toolIndex.locales.includes(locale) &&
+  (page.drafts.includes(locale) || !toolIndex.drafts.includes(locale));
+// At `lg` and wider, two columns (src/components/WithAside.astro): the text, the video, the settings and the questions
+// in the main one; beside them, sticky, the table of contents by the page's sections, then the related tools with
+// their reasons and the category. Below `lg`, the related tools follow the text, as before.
+const inAside = (block: Block) =>
+  (block.t === 'heading' && block.id === 'related') || block.t === 'related' || block.t === 'category';
+const main = model.blocks.filter(block => !inAside(block));
+const relatedHeading = model.blocks.find(block => block.t === 'heading' && block.id === 'related');
+const related = model.blocks.find(block => block.t === 'related');
+const category = model.blocks.filter(block => block.t === 'category');
+const sections = main.flatMap(block =>
+  block.t === 'heading' && block.level === 2 && block.id ? [{ id: block.id, text: inlineText(block.content) }] : [],
+);
+const breadcrumbs = [
+  { name: t.crumbs.home, path: '' },
+  ...(listLinked && toolIndex ? [{ name: t.index.crumb, path: toolIndex.path }] : []),
+  { name: model.title, path: page.path },
+];
 ---
 
 <BaseLayout
@@ -37,19 +70,55 @@ const model = toolModel(page, locale);
     path: page.path,
     title: model.title,
     description: model.description,
-    modified: page.modified[locale] ?? '',
+    modified,
     locales: page.locales,
     defaultLocale: toolDefaultLocale(page),
+    ld,
+    breadcrumbs,
   }}>
-  <article class="hyphens-auto break-words" data-tool={page.id}>
-    {model.draft && (
-      <p class="flex flex-wrap items-center gap-3 rounded-xl border border-dashed border-border-strong bg-accent-soft px-4 py-3 text-sm">
-        <span class="rounded-full bg-accent px-2.5 py-0.5 font-mono text-[0.6875rem] font-semibold tracking-[0.18em] text-accent-foreground uppercase">
-          {t.draft}
-        </span>
-        <span class="text-muted-foreground">{t.draftNote}</span>
-      </p>
-    )}
-    <ToolBlocks locale={locale} blocks={model.blocks} />
-  </article>
+  <ToolCrumbs
+    label={t.crumbs.label}
+    crumbs={breadcrumbs.map(crumb => ({ name: crumb.name, href: getRelativeLocaleUrl(locale, crumb.path) }))}
+  />
+  <div class="mt-6">
+    <WithAside label={messages(locale).site.onThisPage} sections={sections}>
+      <article class="hyphens-auto break-words" data-tool={page.id}>
+        {model.draft && (
+          <p class="flex flex-wrap items-center gap-3 rounded-xl border border-dashed border-border-strong bg-accent-soft px-4 py-3 text-sm">
+            <span class="rounded-full bg-accent px-2.5 py-0.5 font-mono text-[0.6875rem] font-semibold tracking-[0.18em] text-accent-foreground uppercase">
+              {t.draft}
+            </span>
+            <span class="text-muted-foreground">{t.draftNote}</span>
+          </p>
+        )}
+        <ToolBlocks locale={locale} blocks={main} />
+      </article>
+      {(related || category.length > 0) && (
+        <div slot="aside" data-tool-aside class="hyphens-auto break-words">
+          {relatedHeading?.t === 'heading' && (
+            <h2 id={relatedHeading.id} class="text-lg font-semibold tracking-tight">
+              <ToolInline content={relatedHeading.content} />
+            </h2>
+          )}
+          {related?.t === 'related' && (
+            <ul class="mt-4 flex flex-col gap-4">
+              {related.items.map(item => (
+                <li>
+                  {item.href ? (
+                    <a href={item.href} class="font-semibold text-accent hover:text-foreground">
+                      {item.title}
+                    </a>
+                  ) : (
+                    <span class="font-semibold">{item.title}</span>
+                  )}
+                  <p class="mt-1 text-sm leading-relaxed text-muted-foreground">{item.reason}</p>
+                </li>
+              ))}
+            </ul>
+          )}
+          <ToolBlocks locale={locale} blocks={category} />
+        </div>
+      )}
+    </WithAside>
+  </div>
 </BaseLayout>

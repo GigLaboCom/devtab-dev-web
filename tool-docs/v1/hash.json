@@ -3,7 +3,7 @@
  "version": 1,
  "from": {
   "version": "0.0.1",
-  "commit": "10e1b07",
+  "commit": "9bfc96c",
   "dirty": false
  },
  "tool": "hash",
@@ -845,12 +845,6 @@
        "LIVE_BYTES",
        "MAX_INPUT_BYTES"
       ],
-      "related": [
-       "password-hash",
-       "hex-ascii",
-       "base64",
-       "jwt"
-      ],
       "keyphrases": [
        "hash generator",
        "sha256 hash"
@@ -873,10 +867,50 @@
     "body": "\n# Hash generator for MD5, SHA-1, SHA-256 and HMAC\n\n{{facts.summary}}\n\n{{media.demo}}\n\nThe Hash tool computes five hashes at once: MD5, SHA-1, SHA-256, SHA-384 and SHA-512. It hashes text, bytes written as\nhex or Base64, or a file of any size. With {{ui:options.hmac}} on, it computes the HMAC of each with your key.\n\nIt works in the browser tab, offline. Neither the input nor the key is sent anywhere.\n\n## How it works {#how}\n\nChoose what {{ui:options.input}} is: {{ui:options.modeText}}, Hex, Base64 or {{ui:options.modeFile}}. Text is hashed\nas UTF-8, exactly as it is in the field: spaces and line breaks are bytes too. The tool says so when the text ends\nwith a line break or starts or ends with a space. Text up to {{facts.limits.LIVE_BYTES}} bytes is hashed on every change; larger input waits for\na pause in typing. Text, hex and Base64 take up to {{facts.limits.MAX_INPUT_BYTES}} bytes.\n\nA file is read in pieces in the background, with the percentage, the speed and the time left. Its size is not limited,\nand its contents never go into the history.\n\nPaste a hash you expect into {{ui:panes.compare}}: hex in any case or Base64, also with a file name after it as\nchecksum files write it. The row that matches is marked {{ui:compare.match}}.\n\nMD5 and SHA-1 are not collision-resistant: use them only to compare with existing checksums.\n\n## Step by step {#steps}\n\n### Hash a text and check it {#tour.main}\n\n1. Type or paste text: its five hashes appear at once. {#step.main.text}\n2. A line break at the end is part of the hashed bytes, and the tool says so. {#step.main.newline}\n3. Paste the expected hash into {{ui:panes.compare}}: the row that matches is marked. {#step.main.compare}\n4. Copy the hash you need. {#step.main.copy}\n\n### HMAC with a key {#tour.hmac}\n\n{{media.shot.hmac}}\n\n1. Type the message. {#step.hmac.text}\n2. Turn on {{ui:options.hmac}}: the hashes wait for a key. {#step.hmac.on}\n3. Type the key: each row shows its HMAC. {#step.hmac.key}\n\n## Settings {#settings}\n\n{{facts.settings}}\n\n- How the input is read: as UTF-8 text, as bytes written in hex or Base64, or as a file. {#setting.inputFormat}\n- How the hashes are written: hex in lower or upper case, or Base64. Changing it does not hash again.\n  {#setting.output}\n- Computes the HMAC of each algorithm with the key instead of the plain hash. The key itself is never saved.\n  {#setting.hmac}\n- How the HMAC key is read: as UTF-8 text, hex or Base64. {#setting.keyFormat}\n\n## Limits {#limits}\n\n{{facts.limits}}\n\n## What stays on your computer {#privacy}\n\n{{facts.history}}\n\n## Related tools {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
    }
   },
+  "links": {
+   "categories": [
+    "formatting",
+    "encoding",
+    "converters",
+    "security",
+    "text",
+    "web",
+    "time-numbers",
+    "generators"
+   ],
+   "category": "security",
+   "related": [
+    {
+     "tool": "password-hash",
+     "reason": {
+      "en": "For passwords, use bcrypt, Argon2, scrypt or PBKDF2 instead."
+     }
+    },
+    {
+     "tool": "jwt",
+     "reason": {
+      "en": "An HS256 token is signed with HMAC-SHA-256: check one with its secret."
+     }
+    },
+    {
+     "tool": "x509",
+     "reason": {
+      "en": "A certificate's fingerprints are hashes of it."
+     }
+    },
+    {
+     "tool": "random-string",
+     "reason": {
+      "en": "Random bytes for an HMAC key."
+     }
+    }
+   ]
+  },
   "lock": {
    "version": 1,
    "tool": "hash",
    "facts": "9c401829a75c258b",
+   "links": "52e5239396299d7b",
    "tours": {
     "main": {
      "source": "b3819ba291413179",
@@ -895,7 +929,7 @@
    },
    "pages": {
     "en": {
-     "front": "6499837e7017de72",
+     "front": "542b4a7b9ee83a00",
      "sections": {
       "_top": {
        "text": "ff6d15958ff77c3c",

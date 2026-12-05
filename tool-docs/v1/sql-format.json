@@ -3,7 +3,7 @@
  "version": 1,
  "from": {
   "version": "0.0.1",
-  "commit": "10e1b07",
+  "commit": "9bfc96c",
   "dirty": false
  },
  "tool": "sql-format",
@@ -911,13 +911,6 @@
        "MAX_INPUT",
        "MAX_NESTING"
       ],
-      "related": [
-       "code-format",
-       "json",
-       "yaml-json",
-       "text-diff",
-       "regexp"
-      ],
       "keyphrases": [
        "sql formatter",
        "format sql"
@@ -938,10 +931,44 @@
     "body": "\n# SQL formatter for 14 dialects\n\n{{facts.summary}}\n\n{{media.demo}}\n\nThe SQL Formatter lays a query out for reading: each clause on its own line, the columns and conditions indented under\nit, the keywords in the case you choose. It runs in the browser tab and works offline: the query is never sent\nanywhere, which matters when it holds names, data or a password.\n\nIt changes the layout and nothing else. Comments stay where they were, and names and strings are kept as written.\nFormatting does not check that the query is valid: a query the database would refuse can still be laid out.\n\n## How it works {#how}\n\nPaste or type a query into the field on the left, or open a `.sql` file with {{ui:options.openFile}}. The formatted\nquery appears in {{ui:panes.formatted}} a moment after the last edit. {{kit:copy.copy}} puts it on the clipboard,\n{{ui:options.save}} saves it as a file.\n\nChoose the {{ui:options.dialect}} your database speaks: PostgreSQL's `::`, MySQL's backticks or SQL Server's square\nbrackets are errors in {{ui:dialects.standard}}. When the query does not parse, the message under it names the line and\nthe column; press it to put the caret there. When the syntax belongs to other dialects, the message names them.\n\nFormatting runs in a background worker, so the page keeps answering. A query of up to {{facts.limits.LIVE_INPUT}}\ncharacters is formatted as you type; a larger one waits for {{ui:options.run}} (Ctrl+Enter). The tool takes up to\n{{facts.limits.MAX_INPUT}} characters.\n\n## Step by step {#steps}\n\n### Format a query {#tour.main}\n\n1. Paste a query: one clause per line, at once. {#step.main.paste}\n2. Choose {{ui:keywordCases.lower}} for lowercase keywords. {#step.main.lower}\n3. {{ui:layouts.tabularLeft}} aligns the keywords in a column. {#step.main.layout}\n4. {{kit:copy.copy}} puts the result on the clipboard. {#step.main.copy}\n\n### An unclosed parenthesis {#tour.unclosed}\n\n1. An unclosed parenthesis: the message names the line and the column. {#step.unclosed.error}\n\n### Choose the dialect {#tour.dialect}\n\n{{media.shot.dialect-error}}\n\n1. {{ui:dialects.standard}} has no `::`; the message names dialects that do. {#step.dialect.error}\n2. Choose PostgreSQL in {{ui:options.dialect}}: the query is laid out. {#step.dialect.choose}\n\n## Settings {#settings}\n\n{{facts.settings}}\n\n- The SQL dialect of the query: which keywords, quotes and operators the formatter knows. {#setting.dialect}\n- How keywords and data types are written. {{ui:keywordCases.preserve}} keeps them as typed. Names of tables,\n  columns and functions are never changed. {#setting.keywordCase}\n- How far each level is indented: 2 or 4 spaces, or a tab. {{ui:indents.tab}} is not offered with a tabular layout,\n  which aligns with spaces. {#setting.indent}\n- {{ui:layouts.standard}} puts the contents of each clause on the lines under it. {{ui:layouts.tabularLeft}} and\n  {{ui:layouts.tabularRight}} put the keywords in a column of their own, aligned to the left or to the right, and the\n  contents next to them. {#setting.layout}\n\n## Limits {#limits}\n\n{{facts.limits}}\n\n## What stays on your computer {#privacy}\n\n{{facts.history}}\n\n## From the new tab {#new-tab}\n\n{{facts.newTab}}\n\n## Related tools {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
    }
   },
+  "links": {
+   "categories": [
+    "formatting",
+    "encoding",
+    "converters",
+    "security",
+    "text",
+    "web",
+    "time-numbers",
+    "generators"
+   ],
+   "category": "formatting",
+   "related": [
+    {
+     "tool": "code-format",
+     "reason": {
+      "en": "Format JavaScript, CSS, HTML, XML, Markdown and YAML."
+     }
+    },
+    {
+     "tool": "json",
+     "reason": {
+      "en": "Format and validate the JSON a query returns."
+     }
+    },
+    {
+     "tool": "text-diff",
+     "reason": {
+      "en": "Compare two queries side by side."
+     }
+    }
+   ]
+  },
   "lock": {
    "version": 1,
    "tool": "sql-format",
    "facts": "0d4f41b59b74a9d6",
+   "links": "610dcac064f01735",
    "tours": {
     "main": {
      "source": "aede01f46ec90a9e",
@@ -967,7 +994,7 @@
    },
    "pages": {
     "en": {
-     "front": "aea0623b335bd7cd",
+     "front": "235b66fa3d32e50c",
      "sections": {
       "_top": {
        "text": "34621164a0f92ed9",

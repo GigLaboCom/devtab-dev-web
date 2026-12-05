@@ -57,7 +57,7 @@ const steps = (plan: (typeof cards)[number]) => {
 };
 ---
 
-<BaseLayout locale={locale} page="pro" wide>
+<BaseLayout locale={locale} page="pro">
   <h1 class="text-4xl font-semibold tracking-tight sm:text-5xl">{t.heading}</h1>
   {catalogue === null && <p class="mt-4 text-lg">{t.unavailable}</p>}
   {catalogue !== null && cards.length === 0 && <p class="mt-4 text-lg">{t.empty}</p>}

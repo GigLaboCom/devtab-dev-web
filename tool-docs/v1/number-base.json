@@ -3,7 +3,7 @@
  "version": 1,
  "from": {
   "version": "0.0.1",
-  "commit": "10e1b07",
+  "commit": "9bfc96c",
   "dirty": false
  },
  "tool": "number-base",
@@ -901,13 +901,6 @@
        "MAX_RADIX",
        "MAX_SHOWN_BYTES"
       ],
-      "related": [
-       "data-units",
-       "hex-ascii",
-       "subnet",
-       "color",
-       "unix-time"
-      ],
       "keyphrases": [
        "number base converter",
        "hex to decimal"
@@ -928,10 +921,56 @@
     "body": "\n# Number base converter\n\n{{facts.summary}}\n\n{{media.demo}}\n\nThe Number Bases tool shows one whole number in binary, octal, decimal, hexadecimal and one more base of your choice, up\nto 36. It reads negative numbers with a minus sign or as two's complement, and shows the number's bytes.\n\nThe numbers are exact at any length: a 30-digit number is not rounded. Everything happens in the browser tab, offline.\n\n## How it works {#how}\n\nType or paste a number into any field: {{ui:fields.binary}}, {{ui:fields.octal}}, {{ui:fields.decimal}},\n{{ui:fields.hexadecimal}} or {{ui:fields.base}}. That field keeps your text as typed; the other four show the number in\ntheir base. The base of the last field is the number beside its name, from {{facts.limits.MIN_RADIX}} to\n{{facts.limits.MAX_RADIX}}.\n\nA prefix such as `0x`, `0o` or `0b` is understood in its own field. Spaces, `_` and `'` between digits are skipped, and\nso are commas between thousands in {{ui:fields.decimal}}. When a character does not belong, the message under the field\nnames its column and says why.\n\nUnder the fields, {{ui:details.label}} shows the length in bits and bytes and the bytes both ways. With\n{{ui:options.twos}} it also shows the number read as {{ui:details.signed}} and as {{ui:details.unsigned}}. Each field\nand each row has its own copy button.\n\n## Step by step {#steps}\n\n### Convert a number, and a negative one in two's complement {#tour.main}\n\n1. Paste a hex number: it shows in every base. {#step.main.hex}\n2. Choose {{ui:options.twos}} for negative numbers. {#step.main.twos}\n3. A negative number becomes its 32-bit pattern. {#step.main.decimal}\n4. Each field has its own copy button. {#step.main.copy}\n\n### Commas and groups of digits {#tour.grouping}\n\n1. Commas between groups of three digits are accepted. {#step.grouping.commas}\n2. {{ui:options.grouped}} splits the binary into groups of four. {#step.grouping.group}\n\n### What is not a whole number {#tour.errors}\n\n{{media.shot.fraction}}\n\n1. A fraction is refused, and the message names the column. {#step.errors.fraction}\n2. So is exponent notation: only whole numbers are read. {#step.errors.exponent}\n\n## Settings {#settings}\n\n{{facts.settings}}\n\n- {{ui:options.sign}} reads and writes `-255`. {{ui:options.twos}} writes a negative number as the bit pattern a\n  computer stores, and reads a pattern with its top bit set as negative. {#setting.negative}\n- The number of bits in {{ui:options.twos}} mode: 8, 16, 32 or 64. A number that does not fit is refused, and the\n  message gives the range. {#setting.width}\n- Writes the digits above 9 as capital letters: `FF` instead of `ff`. {#setting.uppercase}\n- Splits the digits into groups: four in binary and hex, three in octal, thousands with commas in decimal. Copy takes\n  the number without them. {#setting.grouped}\n- Writes `0b`, `0o` and `0x` in front of the binary, octal and hex numbers. {#setting.prefixes}\n- The base of the last field, from {{facts.limits.MIN_RADIX}} to {{facts.limits.MAX_RADIX}}. {#setting.radix}\n\n## Limits {#limits}\n\n{{facts.limits}}\n\n## What stays on your computer {#privacy}\n\n{{facts.history}}\n\n## From the new tab {#new-tab}\n\n{{facts.newTab}}\n\n## Related tools {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
    }
   },
+  "links": {
+   "categories": [
+    "formatting",
+    "encoding",
+    "converters",
+    "security",
+    "text",
+    "web",
+    "time-numbers",
+    "generators"
+   ],
+   "category": "time-numbers",
+   "related": [
+    {
+     "tool": "hex-ascii",
+     "reason": {
+      "en": "Turn text into hex bytes and back."
+     }
+    },
+    {
+     "tool": "data-units",
+     "reason": {
+      "en": "Bytes, KB and KiB, bits and bytes — exact."
+     }
+    },
+    {
+     "tool": "subnet",
+     "reason": {
+      "en": "IPv4 and IPv6 masks, ranges and host counts."
+     }
+    },
+    {
+     "tool": "color",
+     "reason": {
+      "en": "A hex colour is three numbers in base 16."
+     }
+    },
+    {
+     "tool": "unix-time",
+     "reason": {
+      "en": "A Unix timestamp is a number: see its date."
+     }
+    }
+   ]
+  },
   "lock": {
    "version": 1,
    "tool": "number-base",
    "facts": "3478c126806bdb2c",
+   "links": "bae10f650bcfad85",
    "tours": {
     "main": {
      "source": "0afdb9e1d542d85b",
@@ -956,7 +995,7 @@
    },
    "pages": {
     "en": {
-     "front": "701e07406647f956",
+     "front": "f72539e23a4a1b50",
      "sections": {
       "_top": {
        "text": "38fec32575ab3a1e",

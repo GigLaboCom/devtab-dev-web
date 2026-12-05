@@ -9,15 +9,20 @@
  * of its framing and the pages it lists: it repeats no page, so it is a
  * document of its own. The tool pages (src/lib/tools/pages.ts) follow, each
  * in the languages it is written in, with the date of each language and
- * alternates among those languages only. The tests check it against the
- * pages the build actually wrote and the server's pages.
+ * alternates among those languages only. A tool page whose film this
+ * build publishes, with its poster, carries it as a video entry (Google's
+ * video sitemap extension): the same title, steps, poster, file, length and
+ * day as the page's VideoObject (src/lib/tools/ld.ts). The tests check it
+ * against the pages the build actually wrote and the server's pages.
  */
 import type { APIRoute } from 'astro';
 import { getAbsoluteLocaleUrl } from 'astro:i18n';
 import { defaultLocale, locales } from '../i18n';
 import { framingModified } from '../lib/llms';
 import { indexedPages } from '../lib/seo';
-import { toolDefaultLocale, toolPages } from '../lib/tools/pages';
+import { toolModel } from '../lib/tools/data';
+import { toolLd } from '../lib/tools/ld';
+import { toolDefaultLocale, toolIndex, toolPages } from '../lib/tools/pages';
 
 const escapeXml = (value: string) =>
   value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -48,11 +53,50 @@ export const GET: APIRoute = ({ site }) => {
       .map(([hreflang, href]) => `    <xhtml:link rel="alternate" hreflang="${hreflang}" href="${escapeXml(href)}"/>`)
       .join('\n');
     for (const locale of page.locales) {
+      const video = toolLd({
+        model: toolModel(page, locale),
+        origin: new URL('/', site).href,
+        modified: page.modified[locale] ?? '',
+      }).video;
       entries.push(
         [
           '  <url>',
           `    <loc>${escapeXml(getAbsoluteLocaleUrl(locale, page.path))}</loc>`,
           `    <lastmod>${page.modified[locale]}</lastmod>`,
+          alternates,
+          ...(video
+            ? [
+                '    <video:video>',
+                `      <video:thumbnail_loc>${escapeXml(video.thumbnailUrl)}</video:thumbnail_loc>`,
+                `      <video:title>${escapeXml(video.name)}</video:title>`,
+                `      <video:description>${escapeXml(video.description.slice(0, 2048))}</video:description>`,
+                `      <video:content_loc>${escapeXml(video.contentUrl)}</video:content_loc>`,
+                `      <video:duration>${Math.min(28800, Math.max(1, video.seconds))}</video:duration>`,
+                `      <video:publication_date>${video.uploadDate}</video:publication_date>`,
+                '    </video:video>',
+              ]
+            : []),
+          '  </url>',
+        ].join('\n'),
+      );
+    }
+  }
+  // The list of tools by category, in its languages, after the pages it lists.
+  if (toolIndex) {
+    const index = toolIndex;
+    const xDefault = index.locales.includes(defaultLocale) ? defaultLocale : index.locales[0];
+    const alternates = [
+      ...index.locales.map(locale => [locale, getAbsoluteLocaleUrl(locale, index.path)]),
+      ['x-default', getAbsoluteLocaleUrl(xDefault, index.path)],
+    ]
+      .map(([hreflang, href]) => `    <xhtml:link rel="alternate" hreflang="${hreflang}" href="${escapeXml(href)}"/>`)
+      .join('\n');
+    for (const locale of index.locales) {
+      entries.push(
+        [
+          '  <url>',
+          `    <loc>${escapeXml(getAbsoluteLocaleUrl(locale, index.path))}</loc>`,
+          `    <lastmod>${index.modified[locale]}</lastmod>`,
           alternates,
           '  </url>',
         ].join('\n'),
@@ -63,6 +107,7 @@ export const GET: APIRoute = ({ site }) => {
     framingModified,
     ...indexedPages.map(page => page.modified),
     ...toolPages.flatMap(page => Object.values(page.modified)),
+    ...Object.values(toolIndex?.modified ?? {}),
   ]
     .sort()
     .at(-1);
@@ -76,7 +121,7 @@ export const GET: APIRoute = ({ site }) => {
   );
   const xml = [
     '<?xml version="1.0" encoding="UTF-8"?>',
-    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">',
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">',
     ...entries,
     '</urlset>',
     '',

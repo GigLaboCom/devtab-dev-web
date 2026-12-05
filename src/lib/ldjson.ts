@@ -12,11 +12,21 @@
  * - `BreadcrumbList`: the home page and every page on the way down the path,
  *   by their titles (none on the home page itself);
  * - on the home page, `SoftwareApplication`: the extension, a Chrome
- *   (`BrowserApplication`) application by name and description only.
+ *   (`BrowserApplication`) application by name and description only;
+ * - on a tool page (`tool`, src/lib/tools/ld.ts): the tool as a
+ *   `SoftwareApplication` (`DeveloperApplication`, in Chrome) by the page's
+ *   heading and the line under it; its film as a `VideoObject` when the build
+ *   publishes it with its poster (name, steps, poster, file, length, the
+ *   page's date as the day it was put up); its questions as a `FAQPage`, the
+ *   same words the page shows. Google shows neither an FAQ nor a how-to rich
+ *   result any more (FAQ since 2026-05-07, how-to since 2023-09-13): the
+ *   FAQPage is for the other readers of schema.org, and the steps stay text,
+ *   with no `HowTo`.
  *
  * Only what is true and shown: no price, offer, rating or review (the plans'
- * prices come from the API and the home page's copy is a placeholder), no
- * FAQ or how-to. Pure, no Astro import, so that the tests run it too.
+ * prices come from the API, the home page's copy is a placeholder, and no
+ * page shows a price), no how-to. Pure, no Astro import, so that the tests
+ * run it too.
  */
 
 export interface LdJsonInput {
@@ -43,7 +53,33 @@ export interface LdJsonInput {
   breadcrumbs: readonly { name: string; url: string }[];
   /** On the home page: the extension the site is about. */
   software?: { name: string; description: string };
+  /** On a tool page: the tool, its film and its questions (src/lib/tools/ld.ts). */
+  tool?: ToolLd;
 }
+
+/** A tool page's structured data: only what the page shows. */
+export interface ToolLd {
+  /** The page's heading and the line under it. */
+  name: string;
+  description: string;
+  /** The film, when the build publishes it with its poster. */
+  video?: {
+    name: string;
+    description: string;
+    thumbnailUrl: string;
+    contentUrl: string;
+    /** Its length in whole seconds, as the page's caption says it. */
+    seconds: number;
+    /** YYYY-MM-DD. */
+    uploadDate: string;
+  };
+  /** The questions and answers; an answer is the small HTML a FAQ answer may hold. */
+  faq: readonly { question: string; answer: string }[];
+}
+
+/** A length in seconds as ISO 8601: `PT22S`, `PT1M54S`. */
+export const isoDuration = (seconds: number) =>
+  seconds >= 60 ? `PT${Math.floor(seconds / 60)}M${seconds % 60}S` : `PT${seconds}S`;
 
 type Node = Record<string, unknown>;
 
@@ -54,6 +90,9 @@ export function pageGraph(input: LdJsonInput): { '@context': string; '@graph': N
   const breadcrumb = `${input.url}#breadcrumb`;
   const software = `${input.siteUrl}#software`;
   const withBreadcrumbs = input.breadcrumbs.length > 1;
+  const tool = input.tool;
+  const app = `${input.url}#app`;
+  const video = `${input.url}#video`;
 
   const graph: Node[] = [
     // The page first: an audit takes the first node whose `url` is the page as the page's own.
@@ -70,6 +109,8 @@ export function pageGraph(input: LdJsonInput): { '@context': string; '@graph': N
       primaryImageOfPage: { '@type': 'ImageObject', url: input.image },
       ...(withBreadcrumbs ? { breadcrumb: { '@id': breadcrumb } } : {}),
       ...(input.software ? { about: { '@id': software } } : {}),
+      ...(tool ? { about: { '@id': app } } : {}),
+      ...(tool?.video ? { video: { '@id': video } } : {}),
     },
     {
       '@type': 'WebSite',
@@ -111,6 +152,48 @@ export function pageGraph(input: LdJsonInput): { '@context': string; '@graph': N
       image: input.image,
       publisher: { '@id': organization },
     });
+  }
+  if (tool) {
+    graph.push({
+      '@type': 'SoftwareApplication',
+      '@id': app,
+      name: tool.name,
+      description: tool.description,
+      applicationCategory: 'DeveloperApplication',
+      operatingSystem: 'Chrome',
+      url: input.url,
+      inLanguage: input.locale,
+      publisher: { '@id': organization },
+      ...(tool.video ? { subjectOf: { '@id': video } } : {}),
+    });
+    if (tool.video) {
+      graph.push({
+        '@type': 'VideoObject',
+        '@id': video,
+        name: tool.video.name,
+        description: tool.video.description,
+        thumbnailUrl: [tool.video.thumbnailUrl],
+        contentUrl: tool.video.contentUrl,
+        encodingFormat: 'video/mp4',
+        duration: isoDuration(tool.video.seconds),
+        uploadDate: tool.video.uploadDate,
+        inLanguage: input.locale,
+        publisher: { '@id': organization },
+      });
+    }
+    if (tool.faq.length > 0) {
+      graph.push({
+        '@type': 'FAQPage',
+        '@id': `${input.url}#faq`,
+        inLanguage: input.locale,
+        isPartOf: { '@id': webpage },
+        mainEntity: tool.faq.map(entry => ({
+          '@type': 'Question',
+          name: entry.question,
+          acceptedAnswer: { '@type': 'Answer', text: entry.answer },
+        })),
+      });
+    }
   }
   return { '@context': 'https://schema.org', '@graph': graph };
 }

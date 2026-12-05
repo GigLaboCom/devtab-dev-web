@@ -23,9 +23,11 @@ import { gaId } from '../lib/analytics';
 import { plans } from '../lib/api/client';
 import { operator } from '../lib/operator';
 import { indexedPages, type IndexedPage } from '../lib/seo';
-import { toolModel } from '../lib/tools/data';
-import { toolPages, type ToolPageEntry } from '../lib/tools/pages';
-import { toolTwin } from '../lib/tools/twin';
+import { getRelativeLocaleUrl } from 'astro:i18n';
+import { toolDocs, toolModel } from '../lib/tools/data';
+import { toolList } from '../lib/tools/list';
+import { toolIndex, toolPages, type ToolPageEntry } from '../lib/tools/pages';
+import { toolListTwin, toolTwin } from '../lib/tools/twin';
 import { liveTwinCache, twin, twinHeaders, twinNotFound, twinPaths } from '../lib/twins';
 
 export const prerender = false;
@@ -48,6 +50,15 @@ const toolTwins = new Map<string, { locale: Locale; page: ToolPageEntry }>(
       twinPaths(locale === defaultLocale ? '' : `${localePath(locale)}/`, page.path).map(
         path => [path, { locale, page }] as const,
       ),
+    ),
+  ),
+);
+
+/** The list of tools' twins' site paths, to their locale. */
+const listTwins = new Map<string, Locale>(
+  (toolIndex?.locales ?? []).flatMap(locale =>
+    twinPaths(locale === defaultLocale ? '' : `${localePath(locale)}/`, toolIndex?.path ?? 'tools/').map(
+      path => [path, locale] as const,
     ),
   ),
 );
@@ -85,6 +96,35 @@ export const GET: APIRoute = async ({ params, site }) => {
       llms,
     });
     return new Response(text, { headers: twinHeaders(locale, pageUrl, llms) });
+  }
+  const listLocale = listTwins.get(`${params.twin ?? ''}.md`);
+  if (listLocale && toolIndex && site) {
+    const index = toolIndex;
+    const pageUrl = getAbsoluteLocaleUrl(listLocale, index.path);
+    const llms = new URL('/llms.txt', site).href;
+    const words = messages(listLocale).tools;
+    const text = toolListTwin({
+      model: toolList({
+        entry: index,
+        locale: listLocale,
+        words,
+        docOf: id => toolDocs[id],
+        hrefOf: page => getRelativeLocaleUrl(listLocale, page.path),
+      }),
+      words,
+      pageUrl,
+      origin: new URL('/', site).href,
+      modified: index.modified[listLocale] ?? '',
+      others: index.locales
+        .filter(other => other !== listLocale)
+        .map(other => ({
+          locale: other,
+          name: messages(other).language.name,
+          url: getAbsoluteLocaleUrl(other, index.path),
+        })),
+      llms,
+    });
+    return new Response(text, { headers: twinHeaders(listLocale, pageUrl, llms) });
   }
   const found = twins.get(`${params.twin ?? ''}.md`);
   if (!found || !site) return twinNotFound();

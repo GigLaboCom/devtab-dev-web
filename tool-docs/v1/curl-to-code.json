@@ -3,7 +3,7 @@
  "version": 1,
  "from": {
   "version": "0.0.1",
-  "commit": "10e1b07",
+  "commit": "9bfc96c",
   "dirty": false
  },
  "tool": "curl-to-code",
@@ -727,13 +727,6 @@
        "MAX_INPUT",
        "LIVE_INPUT"
       ],
-      "related": [
-       "json-to-code",
-       "url",
-       "json",
-       "base64",
-       "jwt"
-      ],
       "keyphrases": [
        "curl to code",
        "curl converter"
@@ -754,10 +747,56 @@
     "body": "\n# Convert curl to code for fetch, Python, Go and more\n\n{{facts.summary}}\n\n{{media.demo}}\n\ncURL to Code takes a curl command, from \"Copy as cURL\" in the browser's developer tools, from an API's documentation\nor from a terminal, and writes code that sends the same request: the method, the address, the headers, the body, the\ncredentials and the timeout. What the chosen client cannot express is not dropped silently: a list under the code says\nwhat was left out.\n\nThe command is only read. Nothing is sent, no address is opened, and the code is never run.\n\n## How it works {#how}\n\nPaste a command into {{ui:panes.command}}. The code appears in {{ui:panes.code}} as you type, for the client chosen in\n{{ui:options.target}}. The tool reads the command the way a shell would: single and double quotes, `$'…'` strings, lines\ncontinued with a backslash, and the carets of a command copied for Windows `cmd`.\n\nWhen the command cannot be read, the line under it names the line and the column of the problem; press it to put the\ncaret there. When the code holds a password or a token from the command, a note under the code says so.\n\nA command of up to {{facts.limits.LIVE_INPUT}} characters is converted on every change. A larger one waits for\n{{ui:buttons.convert}} (Ctrl+Enter) and is converted in a background worker.\n\n## Step by step {#steps}\n\n### Turn a request into code {#tour.main}\n\n1. Paste a curl command: the same request appears as JavaScript fetch code. {#step.main.paste}\n2. Choose Python (requests) in {{ui:options.target}}: the request in Python. {#step.main.python}\n3. {{kit:copy.copy}} puts the code on the clipboard. {#step.main.copy}\n\n### Shell variables and credentials {#tour.variables}\n\n{{media.shot.variables}}\n\n1. A shell variable stays in the code as written, and a note says the code holds credentials. {#step.variables.paste}\n\n### Not a curl command {#tour.error}\n\n1. A command that is not curl is refused, and the code stays empty. {#step.error.paste}\n\n## Settings {#settings}\n\n{{facts.settings}}\n\n- The language and the HTTP client the code is written for. {#setting.target}\n\n## Limits {#limits}\n\n{{facts.limits}}\n\n## What stays on your computer {#privacy}\n\n{{facts.history}}\n\n## From the new tab {#new-tab}\n\n{{facts.newTab}}\n\n## Related tools {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
    }
   },
+  "links": {
+   "categories": [
+    "formatting",
+    "encoding",
+    "converters",
+    "security",
+    "text",
+    "web",
+    "time-numbers",
+    "generators"
+   ],
+   "category": "converters",
+   "related": [
+    {
+     "tool": "json-to-code",
+     "reason": {
+      "en": "Generate types for the JSON the request returns."
+     }
+    },
+    {
+     "tool": "url",
+     "reason": {
+      "en": "Split the request's URL into parts and list its query."
+     }
+    },
+    {
+     "tool": "json",
+     "reason": {
+      "en": "Format the JSON body of the request."
+     }
+    },
+    {
+     "tool": "jwt",
+     "reason": {
+      "en": "Decode the bearer token of its Authorization header."
+     }
+    },
+    {
+     "tool": "base64",
+     "reason": {
+      "en": "Decode a Basic Authorization header: it is Base64."
+     }
+    }
+   ]
+  },
   "lock": {
    "version": 1,
    "tool": "curl-to-code",
    "facts": "dbb2120c6531bc54",
+   "links": "0eb4139daf22d3ae",
    "tours": {
     "main": {
      "source": "820102e6f58fe41b",
@@ -781,7 +820,7 @@
    },
    "pages": {
     "en": {
-     "front": "470a5630ade704eb",
+     "front": "8a24e382d24852e8",
      "sections": {
       "_top": {
        "text": "493e3ffd0989ee9e",

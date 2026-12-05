@@ -1,0 +1,53 @@
+---
+/**
+ * A page's content beside its aside, at `lg` and wider: the content in the
+ * main column, and a sticky column with the page's table of contents (by its
+ * sections' anchors) and whatever the page adds there (a tool page: its
+ * category and related tools). Below `lg`, one column: the content, then
+ * the aside's own content; the table of contents, a second way to the same
+ * headings, shows only beside the content. A page with three sections or
+ * fewer and nothing else for the aside gets no aside.
+ */
+interface Props {
+  /** The table of contents' name (`site.onThisPage`). */
+  label: string;
+  /** The page's sections: their anchors and headings. */
+  sections: readonly { id: string; text: string }[];
+}
+
+const { label, sections } = Astro.props;
+const toc = sections.length > 3;
+const extra = Astro.slots.has('aside');
+const aside = toc || extra;
+---
+
+{aside ? (
+  <div class="lg:grid lg:grid-cols-[minmax(0,1fr)_17rem] lg:gap-12">
+    <div class="min-w-0">
+      <slot />
+    </div>
+    <aside class="mt-14 lg:sticky lg:top-24 lg:mt-0 lg:max-h-[calc(100dvh-7rem)] lg:self-start lg:overflow-y-auto">
+      {toc && (
+        <nav aria-label={label} data-toc class="hidden border-l border-border pl-4 text-sm lg:block">
+          <p class="font-mono text-[0.6875rem] tracking-[0.18em] text-muted-foreground uppercase">{label}</p>
+          <ul class="mt-3 flex flex-col gap-2">
+            {sections.map(section => (
+              <li>
+                <a href={`#${section.id}`} class="text-muted-foreground hover:text-foreground">
+                  {section.text}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )}
+      {extra && (
+        <div class={toc ? 'lg:mt-8' : ''}>
+          <slot name="aside" />
+        </div>
+      )}
+    </aside>
+  </div>
+) : (
+  <slot />
+)}

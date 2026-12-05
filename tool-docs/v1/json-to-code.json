@@ -3,7 +3,7 @@
  "version": 1,
  "from": {
   "version": "0.0.1",
-  "commit": "10e1b07",
+  "commit": "9bfc96c",
   "dirty": false
  },
  "tool": "json-to-code",
@@ -631,13 +631,6 @@
        "LIVE_INPUT",
        "MAX_INPUT"
       ],
-      "related": [
-       "json",
-       "json-schema",
-       "yaml-json",
-       "json-query",
-       "curl-to-code"
-      ],
       "keyphrases": [
        "json to typescript",
        "json to go struct"
@@ -660,10 +653,50 @@
     "body": "\n# JSON to TypeScript, Go, Rust and Python types\n\n{{facts.summary}}\n\n{{media.demo}}\n\nJSON to Code reads a sample of JSON, such as an API response or a log record, and writes the type declarations that\ndescribe it: TypeScript interfaces, Go structs with `json` tags, Rust structs for `serde`, or a Python `TypedDict`. It\nruns in the browser tab and works offline: the sample is never sent anywhere.\n\nThe types come from the sample alone. An integer stays an integer and a fraction becomes a float, so a 20-digit id is\nan unsigned 64-bit integer in Go and Rust, not a rounded number. Strings stay strings, even when they look like dates.\n\n## How it works {#how}\n\nPaste or type JSON into {{ui:panes.sample}}. The declarations appear in {{ui:panes.result}} at once. Each nested object\nbecomes a type of its own, named after its key; the top one is named by {{ui:options.rootType}}. Choose the language in\n{{ui:options.language}}; {{ui:options.declaration}} and {{ui:options.export}} apply to TypeScript only and keep their\nvalues while another language is chosen.\n\nSeveral JSON values one after another, such as JSON Lines, are samples of one type. A key that some of them lack becomes\noptional, and a value that is `null` in some of them makes its type allow `null`; a note under the result says how many\nsamples were merged. Comments and trailing commas are accepted, as in a config file. When the sample is not valid JSON,\nthe line under it names the line and the column of the error; press it to put the caret there.\n\nA sample of up to {{facts.limits.LIVE_INPUT}} characters is read on every change. A larger one waits for\n{{ui:options.generate}} (Ctrl+Enter) and is read in a background worker, so the page keeps answering. The tool takes up\nto {{facts.limits.MAX_INPUT}} characters.\n\n## Step by step {#steps}\n\n### From a sample to Go structs {#tour.main}\n\n1. Paste JSON: its TypeScript types appear at once. {#step.main.paste}\n2. {{ui:options.rootType}} names the top type. {#step.main.root}\n3. Choose Go for structs with json tags. {#step.main.go}\n4. {{kit:copy.copy}} takes the result. {#step.main.copy}\n\n### Several samples {#tour.merge}\n\n{{media.shot.merged}}\n\n1. Paste two samples: a key one of them lacks becomes optional. {#step.merge.samples}\n2. Turn off {{ui:options.export}} to drop the word export. {#step.merge.export}\n\n## Settings {#settings}\n\n{{facts.settings}}\n\n- The language of the result: TypeScript interfaces, Go structs with `json` tags, Rust structs with `serde` attributes,\n  or Python `TypedDict` classes. {#setting.language}\n- TypeScript only: write each object as an `interface` or as a `type` alias. {#setting.declaration}\n- TypeScript only: put `export` before every declaration. {#setting.exportTypes}\n\n## Limits {#limits}\n\n{{facts.limits}}\n\n## What stays on your computer {#privacy}\n\n{{facts.history}}\n\n## Related tools {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
    }
   },
+  "links": {
+   "categories": [
+    "formatting",
+    "encoding",
+    "converters",
+    "security",
+    "text",
+    "web",
+    "time-numbers",
+    "generators"
+   ],
+   "category": "converters",
+   "related": [
+    {
+     "tool": "json",
+     "reason": {
+      "en": "Format and validate the sample first."
+     }
+    },
+    {
+     "tool": "json-schema",
+     "reason": {
+      "en": "Generate a JSON Schema from samples instead of types."
+     }
+    },
+    {
+     "tool": "curl-to-code",
+     "reason": {
+      "en": "Turn the request that returns the JSON into code."
+     }
+    },
+    {
+     "tool": "yaml-json",
+     "reason": {
+      "en": "A sample in YAML? Convert it to JSON."
+     }
+    }
+   ]
+  },
   "lock": {
    "version": 1,
    "tool": "json-to-code",
    "facts": "bf6d05d9b2492302",
+   "links": "2864e4ea31c01c92",
    "tours": {
     "main": {
      "source": "c7d1d28e598eb6f1",
@@ -682,7 +715,7 @@
    },
    "pages": {
     "en": {
-     "front": "14d80a5290d39160",
+     "front": "78b97781fb986abb",
      "sections": {
       "_top": {
        "text": "313bb39e705d618e",

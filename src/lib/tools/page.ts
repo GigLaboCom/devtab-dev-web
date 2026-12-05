@@ -15,7 +15,16 @@
  *   when it has a page in this language), `{{facts.limits.<name>}}` (a
  *   constant, `MAX_INPUT`, or a field of the logic's `LIMITS` object,
  *   `LIMITS.maxLines`: `LimitName` of docs.ts),
- *   `{{facts.defaults.<field>}}`, `{{facts.summary}}`, `{{facts.title}}`;
+ *   `{{facts.defaults.<field>}}`, `{{facts.summary}}`, `{{facts.title}}`,
+ *   `{{logic:<text>}}` (a string of the tool's logic as it is, English on
+ *   every page: the scanner's detail of a syntax error; shown as code);
+ * - `[words](https://…)`: a link out, to a first source only (the extension
+ *   checks the hosts); the page marks it `nofollow noopener` and opens it in
+ *   a new tab (`externalLink`); anything but an https address or a site path
+ *   stops the build;
+ * - `## … {#faq}`: the questions, each `### …? {#faq.<id>}` with its answer
+ *   under it, shown as they are written and given to the structured data as
+ *   a `FAQPage` (the model's `faq`);
  * - alone on a line, a block: `{{facts.settings}}` (the table of settings:
  *   names, values and defaults from the code, and the line "what it does"
  *   from the list items `{#setting.<field>}`), `{{facts.limits}}`,
@@ -73,9 +82,22 @@ export type Block =
       readonly items: readonly {
         readonly id: string;
         readonly title: string;
-        readonly summary: string;
+        /** Why to go there: the reason of the extension's links, in the page's language. */
+        readonly reason: string;
         readonly href?: string;
       }[];
+    }
+  | {
+      /** The page's foot: its category in the list of tools, and the list. */
+      readonly t: 'category';
+      readonly id: string;
+      readonly name: string;
+      /** "Category: {category}", split around the name. */
+      readonly before: string;
+      readonly after: string;
+      readonly href?: string;
+      readonly all: string;
+      readonly allHref?: string;
     }
   | {
       readonly t: 'video';
@@ -85,6 +107,8 @@ export type Block =
       readonly caption: string;
       readonly seconds: number;
       readonly video?: ToolVideo;
+      /** The tour's steps' captions, as the list "step by step" shows them: the video's description. */
+      readonly captions: readonly string[];
     }
   | { readonly t: 'shot'; readonly name: string; readonly caption: string; readonly file?: MediaFile };
 
@@ -117,6 +141,9 @@ export interface ToolWords {
   readonly subtitles: string;
   readonly shot: string;
   readonly shotPending: string;
+  readonly categories: Readonly<Record<string, string>>;
+  readonly inCategory: string;
+  readonly allTools: string;
 }
 
 export interface ToolPageInput {
@@ -125,9 +152,20 @@ export interface ToolPageInput {
   readonly locale: string;
   readonly index: ToolsIndex;
   readonly words: ToolWords;
-  /** A tool's page's site path in this language (`/tools/json/`), when it has one. */
+  /** A tool's page's site path in this language (`/tools/json/`), when this page may link it. */
   readonly pageOf: (id: string) => string | undefined;
+  /** The list of tools' site path in this language (`/tools/`), when this page may link it. */
+  readonly listPath?: string | undefined;
+  /** Whether that list shows this tool (its category's section, `#<category>`, is there). */
+  readonly listed?: boolean;
   readonly media?: ToolMedia;
+}
+
+/** A question of the page's `{#faq}` section and its answer, the blocks under it until the next heading. */
+export interface FaqEntry {
+  readonly id: string;
+  readonly question: readonly Inline[];
+  readonly answer: readonly Block[];
 }
 
 export interface ToolPageModel {
@@ -138,7 +176,18 @@ export interface ToolPageModel {
   readonly description: string;
   readonly draft: boolean;
   readonly blocks: readonly Block[];
+  /** The page's own `#` heading, as it reads. */
+  readonly heading: string;
+  /** The line under it: the tool's summary. */
+  readonly summary: string;
+  /** The questions and answers, in the page's order; empty without a `{#faq}` section. */
+  readonly faq: readonly FaqEntry[];
+  /** The tool's category (the extension's links). */
+  readonly category: string;
 }
+
+/** Whether a link leaves the site: an absolute address, which the page marks `nofollow noopener` and opens apart. */
+export const externalLink = (href: string) => /^https?:\/\//.test(href);
 
 const BLOCKS = new Set([
   'facts.settings',
@@ -217,7 +266,7 @@ export function parseBlocks(body: string): Raw[] {
 
 /** A tool's page, in one language, as blocks. */
 export function toolPage(input: ToolPageInput): ToolPageModel {
-  const { doc, locale, index, words, pageOf, media } = input;
+  const { doc, locale, index, words, pageOf, media, listPath, listed = false } = input;
   const code = exportCode(locale);
   const page = doc.docs?.pages[code];
   if (!page) throw new Error(`${doc.tool}: no page in ${locale}`);
@@ -225,6 +274,11 @@ export function toolPage(input: ToolPageInput): ToolPageModel {
   const where = `${doc.tool} (${locale})`;
   const number = (value: number) => new Intl.NumberFormat(locale).format(value);
   const tours = doc.docs?.tour?.tours ?? [];
+  const links = doc.docs?.links;
+  if (!links) throw new Error(`${where}: no links (category, related tools) in the export`);
+  const categoryName = words.categories[links.category];
+  if (!categoryName)
+    throw new Error(`${where}: the site has no name for the category ${links.category} (tools.categories)`);
 
   const catalogueWord = (catalogue: Readonly<Record<string, Catalogue>>, key: string, which: string) => {
     const text = wordText(catalogue[code]?.[key]);
@@ -261,6 +315,7 @@ export function toolPage(input: ToolPageInput): ToolPageModel {
       const text = toolTitle(match[1]);
       return href ? { t: 'link', text, href } : { t: 'text', text };
     }
+    if ((match = /^logic:(.+)$/s.exec(ref))) return { t: 'code', text: match[1] };
     if (ref === 'facts.summary') return { t: 'text', text: doc.summary[code] ?? doc.summary.en };
     if (ref === 'facts.title') return { t: 'text', text: doc.title[code] ?? doc.title.en };
     if ((match = /^facts\.limits\.(.+)$/.exec(ref)) && LIMIT_NAME.test(match[1])) {
@@ -287,6 +342,8 @@ export function toolPage(input: ToolPageInput): ToolPageModel {
       else if (match[2] !== undefined) pieces.push({ t: 'strong', text: match[2] });
       else if (match[3] !== undefined) pieces.push({ t: 'em', text: match[3] });
       else if (match[4] !== undefined) pieces.push({ t: 'code', text: match[4] });
+      else if (!/^(?:https:\/\/|\/)/.test(match[6]))
+        throw new Error(`${where}: the link ${match[6]} is neither an https address nor a site path`);
       else pieces.push({ t: 'link', text: match[5], href: match[6] });
       at = match.index + match[0].length;
     }
@@ -312,6 +369,13 @@ export function toolPage(input: ToolPageInput): ToolPageModel {
     ),
   );
   const htmlId = (id: string | undefined) => id?.replace(/\./g, '-');
+  /** A tour's steps' captions, from the list items `{#step.<tour>.<step>}`, as they read. */
+  const stepCaptions = (tour: string) =>
+    raw.flatMap(block =>
+      block.t === 'list'
+        ? block.items.filter(item => item.id?.startsWith(`step.${tour}.`)).map(item => plainText(inline(item.text)))
+        : [],
+    );
 
   const settingsRows = (): SettingRow[] =>
     doc.settings.flatMap(setting => {
@@ -387,12 +451,11 @@ export function toolPage(input: ToolPageInput): ToolPageModel {
     if (ref === 'facts.related') {
       return {
         t: 'related',
-        items: front.params.related.map(id => ({
-          id,
-          title: toolTitle(id),
-          summary: index.tools[id]?.summary[code] ?? index.tools[id]?.summary.en ?? '',
-          href: pageOf(id),
-        })),
+        items: links.related.map(({ tool, reason }) => {
+          const why = reason[code];
+          if (!why) throw new Error(`${where}: no reason in ${code} for the related tool ${tool}`);
+          return { id: tool, title: toolTitle(tool), reason: why, href: pageOf(tool) };
+        }),
       };
     }
     if (ref === 'media.demo') {
@@ -411,6 +474,7 @@ export function toolPage(input: ToolPageInput): ToolPageModel {
         caption: fill(words.video, { title, seconds: number(seconds) }),
         seconds,
         video,
+        captions: stepCaptions(demo.tour),
       };
     }
     const shot = /^media\.shot\.(.+)$/.exec(ref);
@@ -430,10 +494,23 @@ export function toolPage(input: ToolPageInput): ToolPageModel {
   };
 
   const blocks: Block[] = [];
+  const faq: { id: string; question: Inline[]; answer: Block[] }[] = [];
+  /** The question whose answer the blocks now go to, while in the `{#faq}` section. */
+  let asked: { answer: Block[] } | undefined;
   for (const item of raw) {
-    if (item.t === 'heading')
-      blocks.push({ t: 'heading', level: item.level, id: htmlId(item.id), content: inline(item.text) });
-    else if (item.t === 'paragraph') {
+    const before = blocks.length;
+    if (item.t === 'heading') {
+      const content = inline(item.text);
+      blocks.push({ t: 'heading', level: item.level, id: htmlId(item.id), content });
+      asked = undefined;
+      if (item.id?.startsWith('faq.')) {
+        const entry = { id: item.id.slice('faq.'.length), question: content, answer: [] };
+        faq.push(entry);
+        asked = entry;
+      }
+      continue;
+    }
+    if (item.t === 'paragraph') {
       blocks.push({
         t: 'paragraph',
         content: inline(item.text),
@@ -451,7 +528,25 @@ export function toolPage(input: ToolPageInput): ToolPageModel {
       const built = block(item.ref);
       if (built) blocks.push(built);
     }
+    if (asked) asked.answer.push(...blocks.slice(before));
   }
+  for (const entry of faq) {
+    if (entry.answer.length === 0) throw new Error(`${where}: the question {#faq.${entry.id}} has no answer`);
+  }
+  const [before = '', after = ''] = words.inCategory.split('{category}');
+  // Right under the related tools, else at the foot.
+  const related = blocks.findIndex(block => block.t === 'related');
+  blocks.splice(related >= 0 ? related + 1 : blocks.length, 0, {
+    t: 'category',
+    id: links.category,
+    name: categoryName,
+    before,
+    after,
+    href: listPath && listed ? `${listPath}#${links.category}` : undefined,
+    all: words.allTools,
+    allHref: listPath,
+  });
+  const first = blocks[0];
   for (const field of does.keys()) {
     if (!doc.settings.some(setting => setting.field === field))
       throw new Error(`${where}: a line for no setting ${field}`);
@@ -465,6 +560,10 @@ export function toolPage(input: ToolPageInput): ToolPageModel {
     description: front.description,
     draft: front.draft === true,
     blocks,
+    heading: first?.t === 'heading' && first.level === 1 ? plainText(first.content) : front.title,
+    summary: doc.summary[code] ?? doc.summary.en,
+    faq,
+    category: links.category,
   };
 }
 

@@ -3,7 +3,7 @@
  "version": 1,
  "from": {
   "version": "0.0.1",
-  "commit": "10e1b07",
+  "commit": "9bfc96c",
   "dirty": false
  },
  "tool": "random-string",
@@ -1128,13 +1128,6 @@
       "limits": [
        "LIVE_TOTAL"
       ],
-      "related": [
-       "password",
-       "uuid",
-       "keys",
-       "hash",
-       "base64"
-      ],
       "keyphrases": [
        "random string generator",
        "random hex generator"
@@ -1155,10 +1148,50 @@
     "body": "\n# Random string and token generator\n\n{{facts.summary}}\n\n{{media.demo}}\n\nThe Random String tool makes strings for programs: tokens, secrets, identifiers, test data. Draw characters from a\nready alphabet or your own, or take raw bytes written in hex or Base64. One string or thousands at once.\n\nEverything is made in the browser tab with the browser's cryptographic random generator. Nothing is sent anywhere, and\nthe tool works offline.\n\n## How it works {#how}\n\nThe tool opens with strings ready. In {{ui:mode.characters}} mode choose the {{ui:options.alphabet}} and the\n{{ui:options.length}}; in {{ui:mode.bytes}} mode choose how many {{ui:options.bytes}} and the {{ui:options.encoding}}.\nEvery change makes new strings at once, and {{ui:result.generate}} makes new ones with the same settings. A line under\nthe buttons gives the entropy of each string in bits.\n\nUp to {{facts.limits.LIVE_TOTAL}} characters in all are made on every change; a larger batch is made a moment after you\nstop typing. A long batch is shown in one field, ready to copy.\n\n## Step by step {#steps}\n\n### Strings, then a key in hex {#tour.main}\n\n1. Ten strings of letters and digits are ready at once. {#step.main.strings}\n2. {{ui:mode.bytes}} gives random bytes in hex instead. {#step.main.bytes}\n3. Set {{ui:options.count}} to 1 for a single key. {#step.main.count}\n4. {{ui:result.copy}} puts it on the clipboard. {#step.main.copy}\n\n### Choose the alphabet {#tour.alphabet}\n\n1. {{ui:presets.crockford}} leaves out I, L, O and U. {#step.alphabet.crockford}\n2. A shorter {{ui:options.length}} gives codes easy to read out. {#step.alphabet.length}\n3. {{ui:presets.custom}} takes any characters you type. {#step.alphabet.custom}\n4. Four letters: two bits of entropy a character. {#step.alphabet.acgt}\n\n## Settings {#settings}\n\n{{facts.settings}}\n\n- {{ui:mode.characters}} draws characters from an alphabet. {{ui:mode.bytes}} takes random bytes and writes them in an\n  encoding. {#setting.mode}\n- The characters to draw from: a ready alphabet, or {{ui:presets.custom}}. {#setting.preset}\n- Your own alphabet for {{ui:presets.custom}}: at least two different characters, no spaces. A repeated character is\n  used once. {#setting.custom}\n- How many characters each string has, in {{ui:mode.characters}} mode. {#setting.length}\n- How many random bytes each string holds, in {{ui:mode.bytes}} mode. {#setting.bytes}\n- How the bytes are written. {#setting.encoding}\n- How many strings to make at once, one per line when copied. {#setting.count}\n\n## Limits {#limits}\n\n{{facts.limits}}\n\n## What stays on your computer {#privacy}\n\n{{facts.history}}\n\n## Related tools {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
    }
   },
+  "links": {
+   "categories": [
+    "formatting",
+    "encoding",
+    "converters",
+    "security",
+    "text",
+    "web",
+    "time-numbers",
+    "generators"
+   ],
+   "category": "generators",
+   "related": [
+    {
+     "tool": "password",
+     "reason": {
+      "en": "Passwords and passphrases, kept only encrypted."
+     }
+    },
+    {
+     "tool": "uuid",
+     "reason": {
+      "en": "UUIDs and ULIDs rather than random strings."
+     }
+    },
+    {
+     "tool": "hash",
+     "reason": {
+      "en": "Compute an HMAC with the random key."
+     }
+    },
+    {
+     "tool": "lorem-ipsum",
+     "reason": {
+      "en": "Placeholder words and sentences rather than random characters."
+     }
+    }
+   ]
+  },
   "lock": {
    "version": 1,
    "tool": "random-string",
    "facts": "84448d1c7affa658",
+   "links": "451c329768ebcb3f",
    "tours": {
     "main": {
      "source": "702408b9afd970e6",
@@ -1179,7 +1212,7 @@
    },
    "pages": {
     "en": {
-     "front": "439f279fd30de790",
+     "front": "cab0304902616702",
      "sections": {
       "_top": {
        "text": "a02a9ab3e45220d2",

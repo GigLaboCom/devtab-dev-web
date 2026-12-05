@@ -3,7 +3,7 @@
  "version": 1,
  "from": {
   "version": "0.0.1",
-  "commit": "10e1b07",
+  "commit": "9bfc96c",
   "dirty": false
  },
  "tool": "json-query",
@@ -1178,13 +1178,6 @@
        "TIMEOUT_MS",
        "LONG_TIMEOUT_MS"
       ],
-      "related": [
-       "json",
-       "json-schema",
-       "yaml-json",
-       "json-csv",
-       "json-to-code"
-      ],
       "keyphrases": [
        "jsonpath tester",
        "jsonpath evaluator"
@@ -1206,10 +1199,50 @@
     "body": "\n# JSONPath tester (RFC 9535)\n\n{{facts.summary}}\n\n{{media.demo}}\n\nJSON Query runs a JSONPath query on a JSON document and lists every node it selects: its normalized path and its value.\nThe query language is the one RFC 9535 defines, with its five functions: length(), count(), match(), search() and\nvalue(). The tool runs in the browser tab and works offline: the document is never sent anywhere.\n\nValues are shown as the document writes them. Numbers are compared exactly, so a 20-digit id is neither rounded nor\nconfused with its neighbour, and a key that repeats is kept.\n\n## How it works {#how}\n\nPaste a document into {{ui:fields.document}} and type a query into {{ui:fields.query}}. There is no button to press:\nthe query runs a moment after you stop typing, and {{ui:fields.results}} lists the nodes in the order RFC 9535 gives,\neach with its {{ui:table.path}} and its {{ui:table.value}} on one line.\n\nThe query is checked on every key. An error names its position, the place is marked under the field, and a click on the\nmessage selects it. Until the query is valid again, the results of the last valid query stay, and the line above them\nsays so.\n\n{{ui:options.copyValues}} copies every value as a JSON array indented by two spaces; {{ui:options.copyPaths}} copies the\npaths, one per line. Both take all the results, not only the rows shown. The icons in each row copy one path or one\nvalue.\n\nThe query runs in a background worker, so the page keeps answering. A query that takes longer than\n{{facts.limits.TIMEOUT_MS}} ms is stopped; {{ui:allow}} runs it once more with a longer limit.\n\n## Step by step {#steps}\n\n### Select values from a document {#tour.main}\n\n1. Paste a JSON document into {{ui:fields.document}}. {#step.main.document}\n2. Type a query: each match appears with its path and its value. {#step.main.query}\n3. A filter keeps what passes a test: the titles of books under 10. {#step.main.filter}\n4. {{ui:options.copyValues}} copies every value as a JSON array. {#step.main.copy}\n\n### Large numbers, compared exactly {#tour.exact}\n\n{{media.shot.exact}}\n\n1. The two ids differ only in the last digit. {#step.exact.document}\n2. The filter selects one of them, and a note says the numbers are kept as written. {#step.exact.query}\n3. The copied value is the number as written, not rounded. {#step.exact.copy}\n\n## Limits {#limits}\n\n{{facts.limits}}\n\n## What stays on your computer {#privacy}\n\n{{facts.history}}\n\n## From the new tab {#new-tab}\n\n{{facts.newTab}}\n\n## Related tools {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
    }
   },
+  "links": {
+   "categories": [
+    "formatting",
+    "encoding",
+    "converters",
+    "security",
+    "text",
+    "web",
+    "time-numbers",
+    "generators"
+   ],
+   "category": "formatting",
+   "related": [
+    {
+     "tool": "json",
+     "reason": {
+      "en": "Format and validate the JSON first."
+     }
+    },
+    {
+     "tool": "json-schema",
+     "reason": {
+      "en": "Validate the JSON against a JSON Schema."
+     }
+    },
+    {
+     "tool": "json-csv",
+     "reason": {
+      "en": "Turn a JSON array of matches into CSV."
+     }
+    },
+    {
+     "tool": "json-to-code",
+     "reason": {
+      "en": "Generate types from the JSON."
+     }
+    }
+   ]
+  },
   "lock": {
    "version": 1,
    "tool": "json-query",
    "facts": "ccd9038117a84219",
+   "links": "348864b13ee4bbd9",
    "tours": {
     "main": {
      "source": "be3948f74f396d6c",
@@ -1227,7 +1260,7 @@
    },
    "pages": {
     "en": {
-     "front": "f5fa4b5bbe69f95a",
+     "front": "cda4b0d2325bfd37",
      "sections": {
       "_top": {
        "text": "65991dad6a92ec04",

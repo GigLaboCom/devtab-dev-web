@@ -3,7 +3,7 @@
  "version": 1,
  "from": {
   "version": "0.0.1",
-  "commit": "10e1b07",
+  "commit": "9bfc96c",
   "dirty": false
  },
  "tool": "json-csv",
@@ -1349,13 +1349,6 @@
        "MAX_INPUT",
        "MAX_DEPTH"
       ],
-      "related": [
-       "json",
-       "yaml-json",
-       "json-query",
-       "json-to-code",
-       "json-schema"
-      ],
       "keyphrases": [
        "json to csv",
        "csv to json"
@@ -1376,10 +1369,50 @@
     "body": "\n# JSON to CSV and CSV to JSON\n\n{{facts.summary}}\n\n{{media.demo}}\n\nThe JSON and CSV tool turns a JSON array into a table that a spreadsheet opens, and a CSV file back into JSON. It runs\nin the browser tab and works offline: the data is never sent anywhere.\n\nNumbers keep the digits they were written with, so a 20-digit id is not rounded. Columns follow the order in which the\nkeys first appear, and a nested object becomes columns named with dots, such as `address.city`.\n\n## How it works {#how}\n\nChoose {{ui:history.kinds.to-csv}} or {{ui:history.kinds.to-json}}, then paste the text, or open a file with\n{{ui:options.openFile}}. A `.json` file switches to {{ui:history.kinds.to-csv}}, a `.csv` or `.tsv` file to\n{{ui:history.kinds.to-json}}. The result appears at once. Under the input the tool says whether the input is valid, or\nnames the line and the column of the first error. Notes under the result give the size of the table and say what CSV\ncannot keep.\n\n{{ui:options.swap}} puts the result into the input and turns the direction around, with the same delimiter. Input of up\nto {{facts.limits.LIVE_INPUT}} characters is converted on every change; a larger one waits for {{ui:options.run}} and is\nconverted in a background worker. The tool takes up to {{facts.limits.MAX_INPUT}} characters.\n\n## Step by step {#steps}\n\n### From JSON to CSV and back {#tour.main}\n\n1. Paste a JSON array: each key becomes a column, nested ones with dots. {#step.main.paste}\n2. Choose {{ui:delimiters.semicolon}} for a spreadsheet that reads decimal commas. {#step.main.delimiter}\n3. {{ui:options.swap}} turns the CSV back into JSON. {#step.main.swap}\n4. {{ui:options.nest}} rebuilds the nested object from the dotted column. {#step.main.nest}\n\n### Open a CSV file from a spreadsheet {#tour.file}\n\n1. Open a CSV file: the delimiter is found, and a zip code keeps its leading zero. {#step.file.open}\n2. Without {{ui:options.detectTypes}}, every value stays a string. {#step.file.types}\n\n## Settings {#settings}\n\n{{facts.settings}}\n\n- Which way the tool converts. Opening a file chooses it for that visit only. {#setting.direction}\n- In {{ui:history.kinds.to-csv}}, writes the column names as the first line. In {{ui:history.kinds.to-json}}, reads the\n  first line as the names; without it every row becomes an array. {#setting.header}\n- The character between the fields of the CSV the tool writes. {#setting.csvDelimiter}\n- Turns a nested object into columns named with dots. Off, the object is written into one cell as JSON text.\n  {#setting.csvFlatten}\n- What ends each line of the CSV. CRLF is what the CSV standard (RFC 4180) asks for. {#setting.csvNewline}\n- Puts every field in quotes, not only the ones that need them. {#setting.csvQuoteAll}\n- A cell that starts with = + - @ or a tab gets a ' in front, so a spreadsheet shows it as text and does not run it as a\n  formula. {#setting.csvProtectFormulas}\n- Adds a byte order mark at the start of the saved file, so Excel reads it as UTF-8. {{kit:copy.copy}} is not changed.\n  {#setting.csvBom}\n- The delimiter of the CSV the tool reads. {{ui:delimiters.auto}} finds it from the text and says which one it chose.\n  {#setting.jsonDelimiter}\n- Writes numbers and true or false as JSON values. A number with a leading zero, such as 01234, stays a string.\n  {#setting.jsonDetectTypes}\n- What an empty cell becomes: null, an empty string, or no key at all. {#setting.jsonEmpty}\n- Turns a column such as `address.city` into a nested object. {#setting.jsonNest}\n- How the JSON result is indented, or one line without spaces. {#setting.jsonIndent}\n\n## Limits {#limits}\n\n{{facts.limits}}\n\n## What stays on your computer {#privacy}\n\n{{facts.history}}\n\n## From the new tab {#new-tab}\n\n{{facts.newTab}}\n\n## Related tools {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
    }
   },
+  "links": {
+   "categories": [
+    "formatting",
+    "encoding",
+    "converters",
+    "security",
+    "text",
+    "web",
+    "time-numbers",
+    "generators"
+   ],
+   "category": "converters",
+   "related": [
+    {
+     "tool": "json",
+     "reason": {
+      "en": "Format and validate the JSON."
+     }
+    },
+    {
+     "tool": "yaml-json",
+     "reason": {
+      "en": "Convert the JSON to YAML."
+     }
+    },
+    {
+     "tool": "json-query",
+     "reason": {
+      "en": "Pick the array out of a larger JSON with JSONPath."
+     }
+    },
+    {
+     "tool": "lines",
+     "reason": {
+      "en": "Sort, deduplicate and filter lines of text."
+     }
+    }
+   ]
+  },
   "lock": {
    "version": 1,
    "tool": "json-csv",
    "facts": "8ac2bd2cb44ac320",
+   "links": "45aad812b373a66d",
    "tours": {
     "main": {
      "source": "eab01cb869a7e501",
@@ -1400,7 +1433,7 @@
    },
    "pages": {
     "en": {
-     "front": "2724a21ae67bf5b8",
+     "front": "7f02870c5a332c6f",
      "sections": {
       "_top": {
        "text": "b2f236f42c7501b5",

@@ -3,7 +3,7 @@
  "version": 1,
  "from": {
   "version": "0.0.1",
-  "commit": "10e1b07",
+  "commit": "9bfc96c",
   "dirty": false
  },
  "tool": "date-calc",
@@ -1608,12 +1608,6 @@
        "MAX_INPUT",
        "MAX_ZONES"
       ],
-      "related": [
-       "unix-time",
-       "cron",
-       "number-base",
-       "data-units"
-      ],
       "keyphrases": [
        "date calculator",
        "days between dates"
@@ -1634,10 +1628,44 @@
     "body": "\n# Date calculator and time zone converter\n\n{{facts.summary}}\n\n{{media.demo}}\n\nThe Date Calculator has three parts on one page: {{ui:parts.difference}}, {{ui:parts.shift}} and\n{{ui:parts.zones}}. Each moment field has its own time zone and a {{ui:moment.now}} button. It runs in the browser tab\nand works offline.\n\nIt counts with the time zone rules of your browser. When the clocks change between two moments, the tool says so and\nshows where calendar days and exact time part.\n\n## How it works {#how}\n\nA moment field takes a date (`2024-03-31`), a date and time (`2024-03-31T14:30`), a moment with an offset or a zone\n(`2024-03-31T14:30:00Z`), or a Unix timestamp in seconds or milliseconds. A date and time without an offset is read in\nthe zone chosen beside the field. Under the field the tool says how it read the text, or why it could not.\n\n{{ui:parts.difference}} gives the length from {{ui:fields.from}} to {{ui:fields.to}} three ways:\n{{ui:rows.calendar}} in years, months and days, {{ui:rows.calendarDays}}, and {{ui:rows.exact}} in days of 24 hours.\nBelow are the totals in one unit each and two ISO 8601 durations. Calendar units are counted on the clocks of the zone\nof {{ui:fields.from}}.\n\n{{ui:parts.shift}} moves {{ui:fields.start}} by a {{ui:fields.duration}}: `1h30m`, `90 min`, `2 weeks`, `-3d` or ISO\n8601 such as `P3DT4H`. A day is a calendar day, so one day across a clock change can be 23 or 25 hours. A month from\n31 January ends on the last day of February, and the tool says so.\n\n{{ui:parts.zones}} shows one moment in every zone of your list: the local time, the offset and whether daylight saving\ntime is in effect. You build the list yourself and can reorder it.\n\nNothing follows the clock: an empty field stays empty, and {{ui:moment.now}} writes the current second once.\n\n## Step by step {#steps}\n\n### Time between two moments {#tour.main}\n\n1. Type the first moment in {{ui:fields.from}}. The tool says how it read it. {#step.main.from}\n2. Type the second in {{ui:fields.to}}: the difference appears in calendar units and in exact time. {#step.main.to}\n3. The totals give the same length in one unit each. {#step.main.totals}\n4. Copy any row, here the ISO 8601 duration. {#step.main.copy}\n\n### Add or subtract a duration {#tour.shift}\n\n1. {{ui:moment.now}} writes the current moment into {{ui:fields.start}}, to the second. {#step.shift.now}\n2. Type a duration. A month from 31 January ends on the last day of February, and the tool says so.\n   {#step.shift.duration}\n3. {{ui:operation.subtract}} goes back by the same duration. {#step.shift.subtract}\n\n### One moment in many time zones {#tour.zones}\n\n{{media.shot.zones}}\n\n1. Type a moment in {{ui:fields.moment}}: each zone of the list shows its local time. {#step.zones.moment}\n2. Search a zone in {{ui:fields.addZone}} and press Enter to add it to the list. {#step.zones.add}\n3. {{ui:table.copyAll}} copies the moment in every zone, one line each. {#step.zones.copyAll}\n\n## Settings {#settings}\n\n{{facts.settings}}\n\n- The zones of the {{ui:parts.zones}} part, in your order: at first your browser's zone and UTC. {#setting.zones}\n- Whether {{ui:parts.shift}} adds the duration or subtracts it. {#setting.operation}\n\n## Limits {#limits}\n\n{{facts.limits}}\n\n## What stays on your computer {#privacy}\n\n{{facts.history}}\n\n## From the new tab {#new-tab}\n\n{{facts.newTab}}\n\n## Related tools {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
    }
   },
+  "links": {
+   "categories": [
+    "formatting",
+    "encoding",
+    "converters",
+    "security",
+    "text",
+    "web",
+    "time-numbers",
+    "generators"
+   ],
+   "category": "time-numbers",
+   "related": [
+    {
+     "tool": "unix-time",
+     "reason": {
+      "en": "Turn a Unix timestamp into a date, and back."
+     }
+    },
+    {
+     "tool": "cron",
+     "reason": {
+      "en": "List the next runs of a cron expression."
+     }
+    },
+    {
+     "tool": "data-units",
+     "reason": {
+      "en": "How long a transfer of a given size takes."
+     }
+    }
+   ]
+  },
   "lock": {
    "version": 1,
    "tool": "date-calc",
    "facts": "140571efc1cd4ad8",
+   "links": "566919b65be57612",
    "tours": {
     "main": {
      "source": "fca965026a8c5111",
@@ -1661,7 +1689,7 @@
    },
    "pages": {
     "en": {
-     "front": "0f9ce76f8f52eb32",
+     "front": "64e3cd7e038c3d21",
      "sections": {
       "_top": {
        "text": "0f4f4edada1f4b0e",

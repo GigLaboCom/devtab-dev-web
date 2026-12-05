@@ -3,7 +3,7 @@
  "version": 1,
  "from": {
   "version": "0.0.1",
-  "commit": "10e1b07",
+  "commit": "9bfc96c",
   "dirty": false
  },
  "tool": "html-preview",
@@ -675,13 +675,6 @@
        "LIVE_INPUT",
        "MAX_DEPTH"
       ],
-      "related": [
-       "markdown-preview",
-       "html-entities",
-       "html-to-jsx",
-       "code-format",
-       "svg-to-css"
-      ],
       "keyphrases": [
        "html preview",
        "html viewer"
@@ -702,10 +695,50 @@
     "body": "\n# HTML preview without scripts\n\n{{facts.summary}}\n\n{{media.demo}}\n\nThe HTML Preview tool shows how a piece of HTML looks with its styles: a fragment of an email, a template, a part of a\npage, a server's answer. It runs in the browser tab: the HTML is never sent anywhere, and nothing it names is loaded.\n\n## How it works {#how}\n\nPaste or type HTML on the left. The preview on the right follows every change. It keeps the HTML's own styles — a\n`<style>` element and `style` attributes — and leaves out everything that would run or load:\n\n- scripts and event handlers are removed;\n- an image is shown as a frame with its `alt` text and the size from its `width` and `height`;\n- external stylesheets, `@import` and `url(…)` in CSS are not loaded;\n- embedded frames and objects are removed, and media sources are not loaded;\n- a link opens only by a click, in a new tab, and only for `http`, `https` and `mailto` addresses.\n\nThe line above the preview says what was not shown. The preview is a sandboxed frame without scripts, with a policy\nthat lets nothing load; even if something slipped through the check, it could not run.\n\n{{ui:options.copy}} copies the checked HTML as one document: what the preview shows, without scripts and handlers, with\nthe image frames in place of the images.\n\nInput of up to {{facts.limits.LIVE_INPUT}} characters is drawn on every change; a larger one a moment after you stop\ntyping. The tool takes up to {{facts.limits.MAX_INPUT}} characters.\n\n## Step by step {#steps}\n\n### Look at an email {#tour.main}\n\n1. Paste HTML. The preview keeps its styles, and the line above it says what was not shown. {#step.main.paste}\n2. A narrower {{ui:options.width}} shows how the layout looks on a phone. {#step.main.width}\n3. {{ui:options.copy}} copies the checked HTML, without the script and with a frame for the image.\n   {#step.main.copy}\n\n## Settings {#settings}\n\n{{facts.settings}}\n\n- How wide the preview is. {{ui:options.fit}} takes the width of the column; a fixed width wider than the column\n  scrolls sideways. {#setting.width}\n\n## Limits {#limits}\n\n{{facts.limits}}\n\n## What stays on your computer {#privacy}\n\n{{facts.history}}\n\n## From the new tab {#new-tab}\n\n{{facts.newTab}}\n\n## Related tools {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
    }
   },
+  "links": {
+   "categories": [
+    "formatting",
+    "encoding",
+    "converters",
+    "security",
+    "text",
+    "web",
+    "time-numbers",
+    "generators"
+   ],
+   "category": "web",
+   "related": [
+    {
+     "tool": "markdown-preview",
+     "reason": {
+      "en": "See how Markdown renders."
+     }
+    },
+    {
+     "tool": "html-entities",
+     "reason": {
+      "en": "Escape text for HTML, or decode character references."
+     }
+    },
+    {
+     "tool": "html-to-jsx",
+     "reason": {
+      "en": "Convert the HTML to JSX for React."
+     }
+    },
+    {
+     "tool": "code-format",
+     "reason": {
+      "en": "Format the HTML."
+     }
+    }
+   ]
+  },
   "lock": {
    "version": 1,
    "tool": "html-preview",
    "facts": "b18d39c58c6c97c8",
+   "links": "876ea60e830845a9",
    "tours": {
     "main": {
      "source": "63f96feb08cb5f86",
@@ -717,7 +750,7 @@
    },
    "pages": {
     "en": {
-     "front": "b689d96acfaaf998",
+     "front": "94047697fa0ffc91",
      "sections": {
       "_top": {
        "text": "7b3a7b65f91ccb2c",

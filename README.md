@@ -135,8 +135,10 @@ src/lib/auth/             sign-in's settings and methods, the Supabase server cl
 src/middleware.ts         reads the session on the pages that need it
 src/env.d.ts              what the middleware gives a page (`locals.auth`)
 src/lib/api/schema.gen.ts the internal API's types, written by script/gen
-src/layouts/              <html lang>, title, canonical URL, alternates, share tags, structured data
-src/components/           the header, the language and theme switches; auth/: the sign-in pages' card, Google link;
+src/layouts/              <html lang>, title, canonical URL, alternates, share tags, structured data; the content in
+                          the header's container (max-w-6xl), text at a measure of ~80ch (`.measure`)
+src/components/           the header, the language and theme switches; WithAside: the sticky aside with the table of
+                          contents at lg (tool, legal and cookie pages); auth/: the sign-in pages' card, Google link;
                           tools/: a tool page's blocks, settings table and video
 src/pages/[...locale]/    the localised pages; pro/ and the sign-in pages are rendered by the server
 src/pages/auth/           the sign-in endpoints: sign-in (mail), password, google, callback, signout
@@ -725,9 +727,10 @@ indexed pages once: the prerendered ones and the server's with
   and description, the page's date, its share card), the `WebSite` and the
   `Organization` that publishes it (the 512-pixel icon as its logo), the
   breadcrumb down the path, and on the home page the extension as a
-  `SoftwareApplication` (`BrowserApplication`, Chrome). No price, offer,
-  rating or review: the prices come from the API and the home page's copy
-  is a placeholder. A `<script type="application/ld+json">` is data, not a
+  `SoftwareApplication` (`BrowserApplication`, Chrome); on a tool page the
+  tool, its film and its questions (see [Tool pages](#tool-pages)). No price,
+  offer, rating or review: the prices come from the API and the home page's
+  copy is a placeholder. A `<script type="application/ld+json">` is data, not a
   script: the content security policy does not apply to it.
 - **Sitemap and robots.** `/sitemap.xml` lists every indexed page in every
   locale with its `<lastmod>` and its alternates (every locale and
@@ -823,7 +826,33 @@ change, or Hugo's `lastmod` when the page gives one, never the build's) and
   the tool's logic (`MAX_INPUT`) or a field of its `LIMITS` object
   (`LIMITS.maxLines`). One name may be a limit of several tools, so its
   sentence says what any of them measures. An unresolved reference stops
-  the build.
+  the build. `{{logic:…}}` is a string of the tool's logic, shown as code;
+  a link out (`[words](https://…)`, first sources only, which the extension
+  checks) opens in a new tab with `rel="nofollow noopener"`.
+- **Links between the tools, the list and the breadcrumbs.** The extension's
+  `packages/tools/docs/links.yaml` gives every tool its category and 3 to 5
+  related tools, each with the reason to go there in the page's language;
+  the export carries them (`docs.links`). A page's "Related tools" shows
+  each with its reason, and its foot names its category, a link to its
+  section of `/tools/`. `/tools/` (`src/pages/[...locale]/tools/index.astro`,
+  `src/lib/tools/list.ts`) lists the tool pages of a language by category
+  (`tools.categories` names them in six languages), by each page's title
+  and the tool's summary; it is built in each language that has a tool
+  page, with its twin, sitemap entry and /llms.txt line, and dated by the
+  newest of its own words (`toolIndexFramingModified`) and its pages. No
+  page of a category of its own: a category is a section of the list
+  (`/tools/#encoding`), so that a language with few pages gets no thin
+  pages. Every tool page and the list show a breadcrumb (home › tools ›
+  page), the same steps as their `BreadcrumbList`. A page that is no
+  draft never links a draft: the list shows the pages that are no drafts,
+  and only where a language has nothing else does it list drafts and
+  carry the draft's mark itself.
+- **Questions and structured data.** A page's `## … {#faq}` section holds
+  questions (`### …? {#faq.<id>}`) and their answers, shown as written. The
+  page's JSON-LD adds the tool as a `SoftwareApplication`, its questions as
+  a `FAQPage` and, when the build publishes the film with its poster, a
+  `VideoObject` (`src/lib/tools/ld.ts`); the sitemap gives the same film as
+  a video entry. No `HowTo`: Google no longer shows it.
 - **Drafts.** A page with `draft: true` in its front matter is built only
   when the build is given `DEVTAB_BUILD_DRAFTS=1`, as Hugo's
   `--buildDrafts`. Without it the page is nowhere: no page (404), no twin,

@@ -3,7 +3,7 @@
  "version": 1,
  "from": {
   "version": "0.0.1",
-  "commit": "10e1b07",
+  "commit": "9bfc96c",
   "dirty": false
  },
  "tool": "json-schema",
@@ -2015,13 +2015,6 @@
        "TIMEOUT_MS",
        "LONG_TIMEOUT_MS"
       ],
-      "related": [
-       "json",
-       "json-query",
-       "json-to-code",
-       "yaml-json",
-       "json-csv"
-      ],
       "keyphrases": [
        "json schema validator",
        "json schema generator"
@@ -2042,10 +2035,50 @@
     "body": "\n# JSON Schema validator and generator\n\n{{facts.summary}}\n\n{{media.demo}}\n\nJSON Schema checks a JSON document against a schema and lists every violation: where it is in the document, what is\nwrong, and which keyword of the schema says so. It also does the reverse: it writes a schema from one or more sample\ndocuments. It runs in the browser tab and works offline, and it never fetches anything: schemas that a `$ref` points to\nare pasted on the page.\n\nNumbers are compared exactly: 0.3 is a multiple of 0.1, and a 20-digit number is not rounded. When a key repeats in the\ndocument, every value is checked.\n\n## How it works {#how}\n\nIn {{ui:options.validate}}, paste the schema into {{ui:panes.schema}} and the document into {{ui:panes.document}}. There\nis no button to press: the check runs a moment after you stop typing. The line under the schema names its draft, read\nfrom `$schema`, or from {{ui:options.draftWithoutSchema}} when the schema has none.\n\nThe schema is checked against its meta-schema first. If it has mistakes, they are listed under\n{{ui:panes.problems}}, and the document is checked once the schema is valid.\n\nOtherwise the tool says {{ui:messages.valid}} or lists the {{ui:panes.violations}}. Each row has the place in the\ndocument (a JSON Pointer with its line and column), a sentence on what to fix, and the keyword's place in the schema.\nA failed `anyOf` or `oneOf` shows the cause in each branch under it. Click the place to put the caret there.\n{{ui:panes.copyViolations}} copies them all as text, one per line.\n\nA `$ref` to another file is never fetched: the tool names it. {{ui:options.addReferenced}} opens a field for that\nschema; it is found by its `$id`.\n\n{{ui:options.generateSchema}} takes one or more JSON values in {{ui:panes.samples}}, one after another (JSON Lines works).\nThe schema gets the types it saw; a property is required when every sample has it. {{ui:options.validateWithIt}} moves\nthe schema to {{ui:options.validate}}.\n\nThe work runs in a background worker, so the page keeps answering. A check that takes longer than\n{{facts.limits.TIMEOUT_MS}} ms is stopped; {{ui:options.allowLong}} runs it once more with a longer limit.\n\n## Step by step {#steps}\n\n### Find what breaks a document {#tour.main}\n\n1. Paste a schema. The line under it names the draft. {#step.main.schema}\n2. Paste the document: each violation shows where it is and what to fix. {#step.main.document}\n3. Click the place to put the caret there. {#step.main.place}\n4. Fix the value: the document is valid. {#step.main.fix}\n\n### Generate a schema from samples {#tour.generate}\n\n{{media.shot.generated}}\n\n1. Choose {{ui:options.generateSchema}}. {#step.generate.task}\n2. Paste samples: the schema has their types; what all share is required. {#step.generate.samples}\n3. {{ui:options.validateWithIt}} takes the schema to {{ui:options.validate}}. {#step.generate.validate}\n\n## Settings {#settings}\n\n{{facts.settings}}\n\n- {{ui:options.validate}} checks a document against a schema; {{ui:options.generateSchema}} writes a schema from\n  samples. {#setting.task}\n- The draft for a schema without `$schema`. A schema that names its draft is read by that draft. {#setting.draft}\n- Checks `format` (dates, email addresses, host names, IP addresses, URIs, UUIDs and the rest) instead of treating it\n  as a note, in every draft. {#setting.formats}\n- The draft the generated schema is written for: its `$schema` and the keywords it may use. {#setting.inferDraft}\n- A position that holds only strings, with up to {{facts.limits.MAX_ENUM}} different values, gets an `enum` (a single\n  value gets a `const`). {#setting.enums}\n- A position of strings that share a format gets that `format`. {#setting.inferFormats}\n- Adds `\"additionalProperties\": false` to every object. {#setting.closed}\n\n## Limits {#limits}\n\n{{facts.limits}}\n\n## What stays on your computer {#privacy}\n\n{{facts.history}}\n\n## From the new tab {#new-tab}\n\n{{facts.newTab}}\n\n## Related tools {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
    }
   },
+  "links": {
+   "categories": [
+    "formatting",
+    "encoding",
+    "converters",
+    "security",
+    "text",
+    "web",
+    "time-numbers",
+    "generators"
+   ],
+   "category": "formatting",
+   "related": [
+    {
+     "tool": "json",
+     "reason": {
+      "en": "Format and validate the JSON before checking it against the schema."
+     }
+    },
+    {
+     "tool": "json-to-code",
+     "reason": {
+      "en": "Generate TypeScript, Go, Rust or Python types from the same sample."
+     }
+    },
+    {
+     "tool": "json-query",
+     "reason": {
+      "en": "Query the JSON with JSONPath."
+     }
+    },
+    {
+     "tool": "yaml-json",
+     "reason": {
+      "en": "Convert a document between YAML and JSON."
+     }
+    }
+   ]
+  },
   "lock": {
    "version": 1,
    "tool": "json-schema",
    "facts": "01b54f9d5ab7fc9b",
+   "links": "94c298664090672b",
    "tours": {
     "main": {
      "source": "9fc9d4a723a33fdf",
@@ -2063,7 +2096,7 @@
    },
    "pages": {
     "en": {
-     "front": "494e42e861c63f3e",
+     "front": "cf0837bf1c047dca",
      "sections": {
       "_top": {
        "text": "bb147293b9e97a05",

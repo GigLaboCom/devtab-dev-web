@@ -3,7 +3,7 @@
  "version": 1,
  "from": {
   "version": "0.0.1",
-  "commit": "10e1b07",
+  "commit": "9bfc96c",
   "dirty": false
  },
  "tool": "lines",
@@ -1599,13 +1599,6 @@
        "LIMITS.liveChars",
        "SETTLE_MS"
       ],
-      "related": [
-       "case",
-       "text-diff",
-       "string-inspector",
-       "json-csv",
-       "random-string"
-      ],
       "keyphrases": [
        "sort lines",
        "remove duplicate lines"
@@ -1628,10 +1621,50 @@
     "body": "\n# Sort, deduplicate and clean up lines of text\n\n{{facts.summary}}\n\n{{media.demo}}\n\nLines takes a list, such as addresses, ids, file names or log lines, and runs it through steps you turn on: split,\ntrim, filter, remove blank lines, handle duplicates, sort, add a prefix and a suffix, number, join. It runs in the\nbrowser tab and works offline: the text is never sent anywhere.\n\n## How it works {#how}\n\nPaste or type the text into {{ui:panes.input}}. The result appears in {{ui:panes.result}} at once and follows every\nchange. Each step under {{ui:steps.title}} is a checkbox with its options; the steps are applied from top to bottom, in\nthe order the page shows. With every step off, the result is the input.\n\nThe steps that change the number of lines, {{ui:steps.split}}, {{ui:steps.filter}}, {{ui:steps.blank}} and\n{{ui:steps.duplicates}}, say how many lines they added or removed. Under the result the tool says how many lines came in\nand how many went out. {{ui:panes.useAsInput}} puts the result into the input and turns every step off, for a second\npass in another order.\n\nA text of up to {{facts.limits.LIMITS.liveLines}} lines and {{facts.limits.LIMITS.liveChars}} characters is processed\non every change. A larger one is processed in a background worker {{facts.limits.SETTLE_MS}} ms after the last change,\nso the page keeps answering. The tool takes up to {{facts.limits.LIMITS.maxLines}} lines and\n{{facts.limits.LIMITS.maxChars}} characters.\n\n## Step by step {#steps}\n\n### Clean up a list of addresses {#tour.main}\n\n1. Paste a list, one item per line. {#step.main.paste}\n2. {{ui:steps.trim}} takes the spaces off both ends. {#step.main.trim}\n3. {{ui:steps.duplicates}} drops the repeats and counts them. {#step.main.duplicates}\n4. {{ui:steps.order}} sorts what is left from A to Z. {#step.main.order}\n\n### Natural order {#tour.natural}\n\n{{media.shot.natural}}\n\n1. Paste file names. {#step.natural.paste}\n2. {{ui:steps.order}} sorts them character by character: file10 before file2. {#step.natural.order}\n3. {{ui:choices.sortBy.natural}} reads the numbers as numbers. {#step.natural.natural}\n\n### A list for SQL {#tour.sql}\n\n{{media.shot.joined}}\n\n1. Paste ids, one per line. {#step.sql.paste}\n2. Turn on {{ui:steps.affix}}. {#step.sql.affix}\n3. Put a quote in {{ui:options.prefix}}. {#step.sql.prefix}\n4. And one in {{ui:options.suffix}}. {#step.sql.suffix}\n5. {{ui:steps.join}}: the list for an SQL IN (…). {#step.sql.join}\n\n## Settings {#settings}\n\n{{facts.settings}}\n\n- Splits every line at a separator, so a comma-separated list becomes one item per line. {#setting.splitEnabled}\n- The separator {{ui:steps.split}} cuts at. {#setting.splitOn}\n- The separator for {{ui:choices.splitOn.custom}}, taken literally. {#setting.splitCustom}\n- Removes spaces, tabs and other blank characters at the ends of every line. {#setting.trimEnabled}\n- Which ends {{ui:steps.trim}} cleans. {#setting.trimEnds}\n- Also turns every run of spaces inside a line into one space. {#setting.trimCollapse}\n- Keeps or removes the lines that contain a text. The text itself is not saved. {#setting.filterEnabled}\n- Whether {{ui:steps.filter}} keeps or removes the lines that match. {#setting.filterMode}\n- Tells capital letters from small ones when {{ui:steps.filter}} looks for its text. {#setting.filterMatchCase}\n- Removes empty lines and lines of spaces only. {#setting.blankEnabled}\n- Every blank line, or only the second and later ones of each run. {#setting.blankMode}\n- Finds lines that repeat anywhere in the list, not only next to each other. {#setting.duplicatesEnabled}\n- What to keep: the first of each line, only the lines that repeat, only the lines that do not, or each line once with\n  the number of times it occurs and a tab before it. {#setting.duplicatesMode}\n- Treats Apple and apple as the same line. {#setting.duplicatesIgnoreCase}\n- Treats lines that differ only in spaces and tabs as the same line. {#setting.duplicatesIgnoreWhitespace}\n- Sorts, reverses or shuffles the lines. {#setting.orderEnabled}\n- {{ui:choices.orderKind.sort}}, {{ui:choices.orderKind.reverse}} or {{ui:choices.orderKind.shuffle}}. A shuffle stays\n  the same while you edit other steps; {{ui:options.shuffleAgain}} draws a new one. {#setting.orderKind}\n- How {{ui:choices.orderKind.sort}} compares lines: as text, with numbers inside read as numbers, by the number at the\n  start, by length, or by Unicode code point (the order of `LC_ALL=C sort`). Lines that compare equal keep their order.\n  {#setting.orderSort}\n- Sorts from the end: Z to A, the largest number first. {#setting.orderDescending}\n- For {{ui:choices.sortBy.alphabetical}} and {{ui:choices.sortBy.natural}}: when two lines differ only in case, the one\n  with the capital comes first. {#setting.orderUppercaseFirst}\n- Adds a text before and after every line. {#setting.affixEnabled}\n- The text before every line, taken literally. {#setting.affixPrefix}\n- The text after every line, taken literally. {#setting.affixSuffix}\n- Puts a number at the start of every line. {#setting.numberEnabled}\n- What follows the number. {#setting.numberFormat}\n- The first number. {#setting.numberStart}\n- Lines the numbers up when they have different widths. {#setting.numberPad}\n- Joins all the lines into one, with a separator between them. {#setting.joinEnabled}\n- The separator {{ui:steps.join}} puts between the lines. {#setting.joinWith}\n- The separator for {{ui:choices.joinWith.custom}}, taken literally. {#setting.joinCustom}\n\n## Limits {#limits}\n\n{{facts.limits}}\n\n## What stays on your computer {#privacy}\n\n{{facts.history}}\n\n## Related tools {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
    }
   },
+  "links": {
+   "categories": [
+    "formatting",
+    "encoding",
+    "converters",
+    "security",
+    "text",
+    "web",
+    "time-numbers",
+    "generators"
+   ],
+   "category": "text",
+   "related": [
+    {
+     "tool": "case",
+     "reason": {
+      "en": "Change the case of identifiers."
+     }
+    },
+    {
+     "tool": "text-diff",
+     "reason": {
+      "en": "Compare two lists side by side."
+     }
+    },
+    {
+     "tool": "string-inspector",
+     "reason": {
+      "en": "Reveal invisible characters that make two lines differ."
+     }
+    },
+    {
+     "tool": "json-csv",
+     "reason": {
+      "en": "Turn CSV into a JSON array, or JSON into CSV."
+     }
+    }
+   ]
+  },
   "lock": {
    "version": 1,
    "tool": "lines",
    "facts": "01ca172dfcd62c2f",
+   "links": "8dcb0ac6c4052534",
    "tours": {
     "main": {
      "source": "5e18b8c91cf5ca2b",
@@ -1655,7 +1688,7 @@
    },
    "pages": {
     "en": {
-     "front": "d1feb5907b7b715b",
+     "front": "aef6f9adb14718d9",
      "sections": {
       "_top": {
        "text": "99609862eb06f237",

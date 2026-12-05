@@ -71,6 +71,7 @@ const headingClass: Record<number, string> = {
   if (block.t === 'facts') {
     return block.paragraphs.map(paragraph => (
       <p
+        data-facts={block.name}
         class={
           block.name === 'checked'
             ? 'mt-14 border-t border-border pt-6 text-sm text-muted-foreground'
@@ -92,13 +93,35 @@ const headingClass: Record<number, string> = {
             ) : (
               <span class="font-semibold">{item.title}</span>
             )}
-            <p class="mt-1 text-sm leading-relaxed text-muted-foreground">{item.summary}</p>
+            <p class="mt-1 text-sm leading-relaxed text-muted-foreground">{item.reason}</p>
           </li>
         ))}
       </ul>
     );
   }
   if (block.t === 'video') return <ToolDemo locale={locale} block={block} />;
+  if (block.t === 'category') {
+    return (
+      <p class="mt-6 flex flex-wrap gap-x-4 gap-y-1 text-sm text-muted-foreground" data-tool-category={block.id}>
+        <span>
+          {block.before}
+          {block.href ? (
+            <a href={block.href} class="font-semibold text-accent hover:text-foreground">
+              {block.name}
+            </a>
+          ) : (
+            <span class="font-semibold">{block.name}</span>
+          )}
+          {block.after}
+        </span>
+        {block.allHref && (
+          <a href={block.allHref} class="text-accent hover:text-foreground">
+            {block.all}
+          </a>
+        )}
+      </p>
+    );
+  }
   return (
     <figure class="mt-5">
       {block.file ? (

@@ -17,7 +17,7 @@ import { framingModified } from '../src/lib/llms.ts';
 import { indexedPages } from '../src/lib/seo.ts';
 import { serverPages } from '../src/lib/serverPages.ts';
 import { siteUrl } from '../src/lib/site.ts';
-import { toolDefaultLocale, toolPages } from '../src/lib/tools/pages.ts';
+import { toolDefaultLocale, toolIndex, toolPages } from '../src/lib/tools/pages.ts';
 import { twinPaths } from '../src/lib/twins.ts';
 import { cspProblems } from './csp.ts';
 import { decode, tags } from './html.ts';
@@ -55,7 +55,7 @@ const serverPaths = new Set([
       twinPaths(locale === defaultLocale ? '' : `${locale.toLowerCase()}/`, page.path).map(path => `/${path}`),
     ),
   ),
-  ...toolPages.flatMap(page =>
+  ...[...toolPages, ...(toolIndex ? [toolIndex] : [])].flatMap(page =>
     page.locales.flatMap(locale =>
       twinPaths(locale === defaultLocale ? '' : `${locale.toLowerCase()}/`, page.path).map(path => `/${path}`),
     ),
@@ -119,6 +119,8 @@ test('every built page is a listed page, apart from the 404', () => {
     ...pagePaths.flatMap(path => locales.map(locale => fileOf(locale, path))),
     // A tool page, in the languages it is written in (src/lib/tools/pages.ts, from tool-docs/pages.json).
     ...toolPages.flatMap(page => page.locales.map(locale => fileOf(locale, page.path))),
+    // The list of tools, in the languages that have a tool page.
+    ...(toolIndex?.locales ?? []).map(locale => fileOf(locale, 'tools/')),
   ]);
   const unlisted = files(dist, '.html').filter(file => !expected.has(file) && relative(dist, file) !== '404.html');
   assert.deepEqual(
@@ -126,6 +128,23 @@ test('every built page is a listed page, apart from the 404', () => {
     [],
     'add these pages to src/lib/pages.ts',
   );
+});
+
+test('the content of every page but the home page sits in the container of the header and the footer', () => {
+  const container = (classes: string | undefined) =>
+    ['mx-auto', 'max-w-6xl', 'px-4', 'sm:px-6'].every(name => (classes ?? '').split(/\s+/).includes(name));
+  for (const file of files(dist, '.html')) {
+    const html = readFileSync(file, 'utf8');
+    const where = relative(dist, file);
+    const header = /<header\b[\s\S]*?<div class="([^"]*)"/.exec(html)?.[1];
+    const footer = /<footer\b[\s\S]*?<div class="([^"]*)"/.exec(html)?.[1];
+    assert.ok(container(header) && container(footer), `${where}: the header's and the footer's container`);
+    const main = tags(html, 'main')[0]?.get('class') ?? '';
+    // The home page lays out its own full-width sections, each in the same container.
+    if (main.includes('flex-1') && !main.includes('max-w-')) continue;
+    assert.ok(container(main), `${where}: <main> is in the same container (${main})`);
+    assert.ok(main.split(/\s+/).includes('measure'), `${where}: its text keeps the reading measure`);
+  }
 });
 
 test('the sitemap lists every indexed URL once, with its date and all its alternates, and /llms.txt', () => {
@@ -161,17 +180,32 @@ test('the sitemap lists every indexed URL once, with its date and all its altern
       ],
     })),
   );
+  const index = (toolIndex?.locales ?? []).map(locale => ({
+    loc: urlOf(locale, 'tools/'),
+    lastmod: toolIndex?.modified[locale],
+    alternates: [
+      ...(toolIndex?.locales ?? []).map(other => [other, urlOf(other, 'tools/')]),
+      [
+        'x-default',
+        urlOf(
+          toolIndex?.locales.includes(defaultLocale) ? defaultLocale : (toolIndex?.locales[0] ?? defaultLocale),
+          'tools/',
+        ),
+      ],
+    ],
+  }));
   const llms = { loc: `${origin}/llms.txt`, lastmod: undefined as string | undefined, alternates: [] };
   llms.lastmod = [
     framingModified,
     ...indexedPages.map(page => page.modified),
     ...toolPages.flatMap(page => Object.values(page.modified)),
+    ...Object.values(toolIndex?.modified ?? {}),
   ]
     .sort()
     .at(-1);
   assert.deepEqual(
     entries,
-    [...expected, ...tools, llms],
+    [...expected, ...tools, ...index, llms],
     'the pages, the tool pages, then /llms.txt, dated by its newest page or framing',
   );
 });

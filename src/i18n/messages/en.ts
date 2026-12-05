@@ -11,6 +11,8 @@ const en = {
   site: {
     name: wordmark,
     skipToContent: 'Skip to content',
+    /** The name of a page's table of contents (src/components/WithAside.astro). */
+    onThisPage: 'On this page',
     themeSystem: 'Theme: as the system’s. Switch to light',
     themeLight: 'Theme: light. Switch to dark',
     themeDark: 'Theme: dark. Switch to the system’s',
@@ -868,6 +870,34 @@ const en = {
     subtitles: 'Subtitles',
     shot: 'Picture of a step: {title}.',
     shotPending: 'The picture of this step is being made.',
+    /** The breadcrumb of a tool page and of the list of tools: its label for screen readers, the first step. */
+    crumbs: {
+      label: 'Breadcrumb',
+      home: 'Home',
+    },
+    /** The tools' categories (packages/tools/docs/links.yaml of the extension), by id, in the list's order. */
+    categories: {
+      formatting: 'Formatting & validation',
+      encoding: 'Encoding',
+      converters: 'Converters',
+      security: 'Security & crypto',
+      text: 'Text',
+      web: 'Web',
+      'time-numbers': 'Time & numbers',
+      generators: 'Generators',
+    },
+    /** A tool page's foot: its category in the list of tools, and the whole list. */
+    inCategory: 'Category: {category}',
+    allTools: 'All tools',
+    /** /tools/: the tool pages by category. */
+    index: {
+      crumb: 'Tools',
+      title: 'Developer tools by category',
+      description:
+        'The tools of DevTab.Dev, a Chrome extension for developers, by category: formatting, encoding, converters, crypto, text, web, time and generators.',
+      heading: 'Tools',
+      lead: 'Each tool that has its own page, by category: what it does, its settings and its limits, read from its code.',
+    },
   },
   notFound: {
     title: 'Page not found',

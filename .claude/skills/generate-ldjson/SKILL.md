@@ -28,6 +28,9 @@ every build. Nothing is written by hand per page: the graph follows from
 | `Organization`        | every page   | the publisher: the wordmark, the origin, `logo` = `LOGO` (512 px icon)                                                                                                          |
 | `BreadcrumbList`      | not the home | home → each level of the path that is a page → this page, by titles                                                                                                             |
 | `SoftwareApplication` | home only    | the extension: wordmark, the home description, `BrowserApplication`, `operatingSystem: Chrome`                                                                                  |
+| `SoftwareApplication` | tool pages   | the tool (`src/lib/tools/ld.ts`): the page's `#` heading, its summary, `DeveloperApplication`, `operatingSystem: Chrome`; no price                                              |
+| `VideoObject`         | tool pages   | only when the build publishes the film and its poster: the tour's title, its steps' captions, poster, mp4, `duration` as the caption rounds it, `uploadDate` = `modified`       |
+| `FAQPage`             | tool pages   | the page's `{#faq}` questions and answers, the words it shows (an answer as small HTML: paragraphs, lists, links, emphasis)                                                     |
 
 The `WebPage` is first because an audit takes the first node whose `url` is
 the page as the page's own (its dates and name).
@@ -38,8 +41,10 @@ the page as the page's own (its dates and name).
    the catalogue's strings, never reworded. No `offers`, `price`,
    `aggregateRating`, `review`: the prices come from the API at request time
    and the home page's copy is a placeholder. The test refuses these keys.
-2. **No `FAQPage`, no `HowTo`**: Google no longer shows their rich results
-   for sites like this one, and they add a "must match the page" risk.
+2. **No `HowTo`**: Google shows none since 2023-09-13. `FAQPage` only on a
+   tool page, from its own `{#faq}` section (the owner's word), though
+   Google no longer shows FAQ results either (since 2026-05-07): it is for
+   the other readers of schema.org; the test checks it says the page's words.
 3. **One date.** `dateModified` is the page's `modified`, the same value as
    the sitemap's `<lastmod>`. Never the build time. Bump `modified` when the
    page's visible text changes (markup or catalogue, any locale).

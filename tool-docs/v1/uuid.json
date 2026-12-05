@@ -3,7 +3,7 @@
  "version": 1,
  "from": {
   "version": "0.0.1",
-  "commit": "10e1b07",
+  "commit": "9bfc96c",
   "dirty": false
  },
  "tool": "uuid",
@@ -980,6 +980,7 @@
    "tool": "uuid",
    "env": {
     "clock": "2026-01-15T10:00:00Z",
+    "clockStands": true,
     "seed": 9562
    },
    "tours": [
@@ -1162,13 +1163,6 @@
        "MAX_COUNT",
        "MAX_NAME"
       ],
-      "related": [
-       "random-string",
-       "password",
-       "hash",
-       "unix-time",
-       "jwt"
-      ],
       "keyphrases": [
        "uuid generator",
        "uuid decoder"
@@ -1190,20 +1184,60 @@
     "body": "\n# UUID and ULID generator and decoder\n\n{{facts.summary}}\n\n{{media.demo}}\n\nThe UUID / ULID tool makes identifiers and reads them. {{ui:generate.title}} makes UUIDs of versions 4, 7, 5 and 3,\nthe nil and the max UUID, and ULIDs, one at a time or in a batch. {{ui:inspect.title}} reads a UUID or a ULID you paste:\nits version, its variant, the time inside it and the same 128 bits written the other way.\n\nIt runs in the browser tab and works offline. The random bits come from the browser's cryptographic generator, and\nnothing is sent anywhere.\n\n## How it works {#how}\n\nChoose what to make in {{ui:generate.type}}. For {{ui:types.v4}}, {{ui:types.v7}} and {{ui:types.ulid}} a new batch is\nmade when the tool opens, when you change the type or {{ui:generate.count}}, and when you press\n{{ui:generate.generate}}. {{ui:generate.format}} and {{ui:generate.uppercase}} rewrite the identifiers shown and make no\nnew ones. {{ui:generate.copy}}, or {{ui:generate.copyAll}} for a batch, copies them one per line.\n\nUUID v7 and ULID begin with the time in milliseconds, so they sort in the order they were made. On one page each new\nUUID v7 is greater than the one before, even within the same millisecond.\n\n{{ui:types.v5}} and {{ui:types.v3}} are made from a {{ui:generate.namespace}} and a {{ui:generate.name}}: the same pair\nalways gives the same UUID. {{ui:types.nil}} and {{ui:types.max}} are the two fixed values of RFC 9562.\n\nPaste one identifier into {{ui:inspect.paste}}: with or without hyphens, in braces, with the urn:uuid: prefix, in any\ncase. The table names its kind, version and variant, shows the time of UUID v1, v6, v7 and ULID in UTC, in local time\nand relative to now, and gives the same identifier as a ULID or as a UUID. A wrong length or character is named with its\nposition.\n\n## Step by step {#steps}\n\n### A batch of UUID v7, then one inspected {#tour.main}\n\n1. Choose {{ui:types.v7}}. {#step.main.type}\n2. Make five: they sort in the order they were made. {#step.main.count}\n3. {{ui:generate.copyAll}} copies them, one per line. {#step.main.copy}\n4. Paste one into {{ui:inspect.title}}: it shows when it was made. {#step.main.inspect}\n\n### Name-based UUIDs {#tour.named}\n\n{{media.shot.v5}}\n\n1. Choose {{ui:types.v5}}: the namespace and the name appear. {#step.named.type}\n2. The same namespace and name always give the same UUID. {#step.named.name}\n3. {{ui:types.v3}} uses MD5 instead of SHA-1; v5 is preferred. {#step.named.md5}\n\n## Settings {#settings}\n\n{{facts.settings}}\n\n- What is made. {{ui:types.v4}} is 122 random bits; {{ui:types.v7}} and {{ui:types.ulid}} begin with the time;\n  {{ui:types.v5}} and {{ui:types.v3}} come from a namespace and a name. {#setting.type}\n- How many identifiers of a random type are made at once, one per line. {#setting.count}\n- How a UUID is written: with hyphens, without them, in braces, or as a URN. A ULID has one form only. {#setting.format}\n- Writes the hex digits of a UUID in upper case. The urn:uuid: prefix stays in lower case. {#setting.uppercase}\n- The namespace of UUID v5 and v3: one of the four RFC 9562 defines, or your own. {#setting.namespace}\n- Your own namespace, a UUID, used with {{ui:namespaces.custom}}. It is kept for the next time. {#setting.customNamespace}\n\n## Limits {#limits}\n\n{{facts.limits}}\n\n## What stays on your computer {#privacy}\n\n{{facts.history}}\n\n## From the new tab {#new-tab}\n\n{{facts.newTab}}\n\n## Related tools {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
    }
   },
+  "links": {
+   "categories": [
+    "formatting",
+    "encoding",
+    "converters",
+    "security",
+    "text",
+    "web",
+    "time-numbers",
+    "generators"
+   ],
+   "category": "generators",
+   "related": [
+    {
+     "tool": "random-string",
+     "reason": {
+      "en": "Random strings and bytes for tokens, keys and test data."
+     }
+    },
+    {
+     "tool": "unix-time",
+     "reason": {
+      "en": "Turn the time part of a v7 UUID into a date."
+     }
+    },
+    {
+     "tool": "hash",
+     "reason": {
+      "en": "A v5 UUID is made with SHA-1, a v3 with MD5: compute those hashes."
+     }
+    },
+    {
+     "tool": "password",
+     "reason": {
+      "en": "Secret passwords rather than ids."
+     }
+    }
+   ]
+  },
   "lock": {
    "version": 1,
    "tool": "uuid",
    "facts": "72f8d82c2c80ed86",
+   "links": "c0c3ff83e6845092",
    "tours": {
     "main": {
-     "source": "050057d8b37622e6",
+     "source": "b7a4132c2d483451",
      "checkpoints": {
       "batch": "f320e11ec032f684",
       "inspected": "6cfd1119c4146ed9"
      }
     },
     "named": {
-     "source": "3a71c33aa168451f",
+     "source": "e808ff1d669031e3",
      "checkpoints": {
       "v5": "2f7d276000bf1f54",
       "v3": "34ab40a5b2968377"
@@ -1212,7 +1246,7 @@
    },
    "pages": {
     "en": {
-     "front": "f8cf175cd77980d3",
+     "front": "8a6f1dee314f5e14",
      "sections": {
       "_top": {
        "text": "b37c3bd8c5e7e093",

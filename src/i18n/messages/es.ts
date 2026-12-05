@@ -11,6 +11,8 @@ export default {
   site: {
     name: wordmark,
     skipToContent: 'Saltar al contenido',
+    /** The name of a page's table of contents (src/components/WithAside.astro). */
+    onThisPage: 'En esta página',
     themeSystem: 'Tema: como el del sistema. Cambiar a claro',
     themeLight: 'Tema: claro. Cambiar a oscuro',
     themeDark: 'Tema: oscuro. Cambiar al del sistema',
@@ -667,6 +669,34 @@ export default {
     subtitles: 'Subtítulos',
     shot: 'Imagen de un paso: {title}.',
     shotPending: 'La imagen de este paso se está preparando.',
+    /** The breadcrumb of a tool page and of the list of tools: its label for screen readers, the first step. */
+    crumbs: {
+      label: 'Ruta de navegación',
+      home: 'Inicio',
+    },
+    /** The tools' categories (packages/tools/docs/links.yaml of the extension), by id, in the list's order. */
+    categories: {
+      formatting: 'Formato y validación',
+      encoding: 'Codificación',
+      converters: 'Conversores',
+      security: 'Seguridad y criptografía',
+      text: 'Texto',
+      web: 'Web',
+      'time-numbers': 'Tiempo y números',
+      generators: 'Generadores',
+    },
+    /** A tool page's foot: its category in the list of tools, and the whole list. */
+    inCategory: 'Categoría: {category}',
+    allTools: 'Todas las herramientas',
+    /** /tools/: the tool pages by category. */
+    index: {
+      crumb: 'Herramientas',
+      title: 'Herramientas para desarrolladores',
+      description:
+        'Herramientas de DevTab.Dev, extensión de Chrome para desarrolladores, por categoría: formato, codificación, conversores, cripto, texto, web, hora y generadores.',
+      heading: 'Herramientas',
+      lead: 'Cada herramienta que tiene su propia página, por categoría: qué hace, sus ajustes y sus límites, leídos de su código.',
+    },
   },
   notFound: {
     title: 'Página no encontrada',

@@ -12,7 +12,7 @@ import { defaultLocale, locales, messages, type Locale } from '../i18n';
 import { pages, type PageId } from '../lib/pages';
 import { serverPages, type ServerPageId } from '../lib/serverPages';
 import { consentScript, gaId, gtagBootstrap, gtagSrc } from '../lib/analytics';
-import { breadcrumbPaths, ldJsonText, pageGraph } from '../lib/ldjson';
+import { breadcrumbPaths, ldJsonText, pageGraph, type ToolLd } from '../lib/ldjson';
 import { documentTitle, modifiedOf, pageAt } from '../lib/seo';
 import { LOGO, shareCard } from '../brand/icons';
 import { siteUrl } from '../lib/site';
@@ -34,8 +34,6 @@ interface Props {
    * others to their home page). Instead of `page`.
    */
   doc?: DocPage | undefined;
-  /** A wider column (the plans' cards); the reading width otherwise. */
-  wide?: boolean;
   /** The full width, the page's sections laying themselves out (the home page). */
   landing?: boolean;
   /**
@@ -55,10 +53,13 @@ interface DocPage {
   locales: readonly Locale[];
   /** The language of the `x-default` alternate. */
   defaultLocale: Locale;
+  /** A tool page's own structured data: the tool, its film, its questions (src/lib/tools/ld.ts). */
+  ld?: ToolLd | undefined;
+  /** The steps of the page's visible breadcrumb, home first, this page last: the `BreadcrumbList` says the same. */
+  breadcrumbs?: readonly { name: string; path: string }[] | undefined;
 }
 
-const { locale, page, doc, wide = false, landing = false, refresh } = Astro.props;
-const column = wide ? 'max-w-5xl' : 'max-w-3xl';
+const { locale, page, doc, landing = false, refresh } = Astro.props;
 const t = messages(locale);
 const server = page !== undefined && page in serverPages ? serverPages[page as ServerPageId] : undefined;
 const path = doc ? doc.path : page === undefined ? undefined : (server?.path ?? pages[page as PageId].path);
@@ -88,11 +89,14 @@ const ldJson =
           modified: doc ? doc.modified : modifiedOf(page as PageId | ServerPageId),
           image: new URL(`/${card.file}`, origin).href,
           logo: { url: new URL(`/${LOGO.file}`, origin).href, width: LOGO.width, height: LOGO.height },
-          breadcrumbs: breadcrumbPaths(path, level => level === path || pageAt(level) !== undefined).map(level => ({
-            name: level === path && doc ? doc.title : t.pages[pageAt(level) ?? 'home'].title,
-            url: getAbsoluteLocaleUrl(locale, level),
-          })),
+          breadcrumbs: doc?.breadcrumbs
+            ? doc.breadcrumbs.map(crumb => ({ name: crumb.name, url: getAbsoluteLocaleUrl(locale, crumb.path) }))
+            : breadcrumbPaths(path, level => level === path || pageAt(level) !== undefined).map(level => ({
+                name: level === path && doc ? doc.title : t.pages[pageAt(level) ?? 'home'].title,
+                url: getAbsoluteLocaleUrl(locale, level),
+              })),
           software: page === 'home' ? { name: t.site.name, description } : undefined,
+          tool: doc?.ld,
         }),
       );
 ---
@@ -160,7 +164,9 @@ const ldJson =
         <slot />
       </main>
     ) : (
-      <main id="main" class={`relative mx-auto flex w-full ${column} flex-1 flex-col justify-center px-6 py-16`}>
+      <main
+        id="main"
+        class="measure relative mx-auto flex w-full max-w-6xl flex-1 flex-col justify-center px-4 py-16 sm:px-6">
         <slot />
       </main>
     )}

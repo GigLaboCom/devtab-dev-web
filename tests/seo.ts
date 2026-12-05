@@ -76,6 +76,71 @@ export interface ExpectedPage {
   image: string;
   /** Names and URLs of the breadcrumb, home first; none on the home page. */
   breadcrumbs: { name: string; url: string }[];
+  /**
+   * A tool page's own nodes: the tool by the page's heading and summary, its
+   * questions (as the page shows them, the answer's words without its tags)
+   * and its film, if the build publishes it.
+   */
+  tool?: {
+    name: string;
+    description: string;
+    faq: { question: string; answer: string }[];
+    video?: { name: string; thumbnailUrl: string; contentUrl: string; uploadDate: string };
+  };
+}
+
+/** The words of an answer's HTML (src/lib/tools/ld.ts writes it), as a reader sees them. */
+const answerWords = (html: string) =>
+  html
+    .replace(/<\/(p|li)>/g, ' ')
+    .replace(/<[^>]+>/g, '')
+    .replace(/&quot;/g, '"')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&amp;/g, '&')
+    .replace(/\s+/g, ' ')
+    .trim();
+
+/**
+ * The properties a node of these types needs, by schema.org and Google's
+ * guidelines (developers.google.com/search/docs/appearance/structured-data):
+ * a VideoObject's name, thumbnail, upload date (and the file, its length);
+ * a question's name and accepted answer's text; an application's name.
+ */
+function nodeProblems(node: Node): string[] {
+  const problems: string[] = [];
+  const type = String(node['@type']);
+  const need = (field: string, test: (value: unknown) => boolean) => {
+    if (!test(node[field])) problems.push(`${type} ${field} is ${JSON.stringify(node[field])}`);
+  };
+  const text = (value: unknown) => typeof value === 'string' && value.trim() !== '';
+  const absolute = (value: unknown) => typeof value === 'string' && /^https:\/\/[^/]+\//.test(value);
+  if (type === 'VideoObject') {
+    need('name', text);
+    need('description', text);
+    need('thumbnailUrl', value => Array.isArray(value) && value.length > 0 && value.every(absolute));
+    need('contentUrl', absolute);
+    need(
+      'uploadDate',
+      value => typeof value === 'string' && /^\d{4}-\d{2}-\d{2}(T[\d:]+(Z|[+-]\d{2}:\d{2}))?$/.test(value),
+    );
+    need('duration', value => typeof value === 'string' && /^PT(\d+M)?\d+S$/.test(value));
+  }
+  if (type === 'FAQPage') {
+    const entities = node.mainEntity as Node[] | undefined;
+    if (!Array.isArray(entities) || entities.length === 0) problems.push('a FAQPage without questions');
+    for (const entity of entities ?? []) {
+      const answer = entity.acceptedAnswer as Node | undefined;
+      if (entity['@type'] !== 'Question' || !text(entity.name)) problems.push('a question without its name');
+      if (answer?.['@type'] !== 'Answer' || !text(answer.text)) problems.push(`no answer to ${String(entity.name)}`);
+    }
+  }
+  if (type === 'SoftwareApplication') {
+    need('name', text);
+    need('applicationCategory', text);
+    need('operatingSystem', text);
+  }
+  return problems;
 }
 
 /** What a page's structured data must say: its catalogue's title and description, its date, its way down. */
@@ -148,9 +213,47 @@ export function ldJsonProblems(html: string, expected: ExpectedPage): string[] {
       problems.push('applicationCategory is not BrowserApplication');
     if (app.operatingSystem !== 'Chrome') problems.push('operatingSystem is not Chrome');
     if (app.description !== expected.description) problems.push("the extension's description is not the page's");
+  } else if (expected.tool) {
+    const app = one('SoftwareApplication');
+    if (app.name !== expected.tool.name) problems.push(`the tool is ${String(app.name)}, not ${expected.tool.name}`);
+    if (app.description !== expected.tool.description)
+      problems.push("the tool's description is not the page's summary");
+    if (app.applicationCategory !== 'DeveloperApplication')
+      problems.push('applicationCategory is not DeveloperApplication');
+    if (app.operatingSystem !== 'Chrome') problems.push('operatingSystem is not Chrome');
   } else if (software.length > 0) {
-    problems.push('a SoftwareApplication off the home page');
+    problems.push('a SoftwareApplication off the home page and the tool pages');
   }
+
+  const faqs = byType('FAQPage');
+  const asked = expected.tool?.faq ?? [];
+  if (asked.length === 0 && faqs.length > 0) problems.push('a FAQPage on a page without questions');
+  if (asked.length > 0) {
+    const shown = ((one('FAQPage').mainEntity as Node[] | undefined) ?? []).map(entity => ({
+      question: entity.name,
+      answer: answerWords(String((entity.acceptedAnswer as Node | undefined)?.text ?? '')),
+    }));
+    // The same words, whatever the whitespace the markup puts between them.
+    const bare = (list: { question: unknown; answer: unknown }[]) =>
+      JSON.stringify(
+        list.map(({ question, answer }) => [String(question), String(answer)].map(w => w.replace(/\s+/g, ''))),
+      );
+    if (bare(shown) !== bare(asked))
+      problems.push(`the FAQPage says ${JSON.stringify(shown)}, the page ${JSON.stringify(asked)}`);
+  }
+  const videos = byType('VideoObject');
+  const film = expected.tool?.video;
+  if (!film && videos.length > 0) problems.push('a VideoObject on a page without its film');
+  if (film) {
+    const node = one('VideoObject');
+    for (const field of ['name', 'contentUrl', 'uploadDate'] as const) {
+      if (node[field] !== film[field])
+        problems.push(`VideoObject ${field} is ${String(node[field])}, not ${film[field]}`);
+    }
+    if (JSON.stringify(node.thumbnailUrl) !== JSON.stringify([film.thumbnailUrl]))
+      problems.push('VideoObject thumbnailUrl');
+  }
+  for (const node of graph) problems.push(...nodeProblems(node));
 
   const crumbs = byType('BreadcrumbList');
   const items = ((crumbs[0]?.itemListElement as Node[] | undefined) ?? []).map(item => ({
@@ -161,11 +264,11 @@ export function ldJsonProblems(html: string, expected: ExpectedPage): string[] {
     problems.push(`breadcrumbs ${JSON.stringify(items)}, not ${JSON.stringify(expected.breadcrumbs)}`);
   }
 
-  // Nothing the site cannot back: no price, offer, rating or review, no FAQ or how-to.
+  // Nothing the site cannot back: no price, offer, rating or review, no how-to (Google shows none since 2023).
   const forbidden = ['offers', 'price', 'priceCurrency', 'aggregateRating', 'review', 'reviews', 'ratingValue'];
   for (const key of keys(block)) if (forbidden.includes(key)) problems.push(`claims ${key}`);
   for (const node of graph) {
-    if (['FAQPage', 'HowTo', 'Product', 'Review'].includes(String(node['@type']))) {
+    if (['HowTo', 'Product', 'Review'].includes(String(node['@type']))) {
       problems.push(`a ${String(node['@type'])} node`);
     }
   }

@@ -84,3 +84,67 @@ export const toolDefaultLocale = (page: ToolPageEntry): Locale =>
 /** The tool page of a tool in a language, if it has one there. */
 export const toolPageIn = (id: string, locale: Locale): ToolPageEntry | undefined =>
   toolPages.find(page => page.id === id && page.locales.includes(locale));
+
+/**
+ * Whether a page may link a tool page in a language: the target is built
+ * there, and a page that is no draft never links a draft (a draft is built
+ * only with `DEVTAB_BUILD_DRAFTS=1`; a page that is no draft is published
+ * without it, where the link would lead nowhere).
+ */
+export const mayLink = (fromDraft: boolean, target: ToolPageEntry, locale: Locale): boolean =>
+  target.locales.includes(locale) && (fromDraft || !target.drafts.includes(locale));
+
+/** The day the list of tools' own words last changed (`tools.index` of the catalogue). */
+export const toolIndexFramingModified = '2026-12-05';
+
+/**
+ * `/tools/`: the tool pages of a language, by category, in each language
+ * that has a tool page. It lists the pages that are no drafts; where a
+ * language has only drafts (a build with `DEVTAB_BUILD_DRAFTS=1`), it lists
+ * them and is a draft itself, so that no page that is no draft links a
+ * draft. Its date in a language is the newest of its own words' day and the
+ * days of the pages it lists.
+ */
+export interface ToolIndexEntry {
+  readonly path: string;
+  readonly locales: readonly Locale[];
+  readonly modified: Readonly<Partial<Record<Locale, string>>>;
+  readonly listed: Readonly<Partial<Record<Locale, readonly ToolPageEntry[]>>>;
+  /** The languages where it lists only drafts. */
+  readonly drafts: readonly Locale[];
+}
+
+export function toolIndexWith(pages: readonly ToolPageEntry[]): ToolIndexEntry | undefined {
+  const listed: Partial<Record<Locale, readonly ToolPageEntry[]>> = {};
+  const drafts: Locale[] = [];
+  for (const locale of locales) {
+    const built = pages.filter(page => page.locales.includes(locale));
+    const published = built.filter(page => !page.drafts.includes(locale));
+    if (published.length > 0) listed[locale] = published;
+    else if (built.length > 0) {
+      listed[locale] = built;
+      drafts.push(locale);
+    }
+  }
+  const its = locales.filter(locale => listed[locale] !== undefined);
+  if (its.length === 0) return undefined;
+  return {
+    path: 'tools/',
+    locales: its,
+    modified: Object.fromEntries(
+      its.map(locale => [
+        locale,
+        [toolIndexFramingModified, ...(listed[locale] ?? []).map(page => page.modified[locale] ?? '')].sort().at(-1),
+      ]),
+    ),
+    listed,
+    drafts,
+  };
+}
+
+/** The list of tools of this build, if it has a tool page. */
+export const toolIndex: ToolIndexEntry | undefined = toolIndexWith(toolPages);
+
+/** Whether the list of tools of this build lists a tool in a language (its category's section is there). */
+export const toolListed = (id: string, locale: Locale): boolean =>
+  toolIndex?.listed[locale]?.some(page => page.id === id) ?? false;

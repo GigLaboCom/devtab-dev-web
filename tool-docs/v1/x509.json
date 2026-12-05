@@ -3,7 +3,7 @@
  "version": 1,
  "from": {
   "version": "0.0.1",
-  "commit": "10e1b07",
+  "commit": "9bfc96c",
   "dirty": false
  },
  "tool": "x509",
@@ -1052,13 +1052,6 @@
        "MAX_CERTIFICATES",
        "MAX_BLOCKS"
       ],
-      "related": [
-       "jwt",
-       "keys",
-       "base64",
-       "hash",
-       "hex-ascii"
-      ],
       "keyphrases": [
        "certificate decoder",
        "x509 decoder"
@@ -1079,10 +1072,50 @@
     "body": "\n# X.509 certificate decoder for PEM and DER\n\n{{facts.summary}}\n\n{{media.demo}}\n\nThe X.509 Certificate tool reads a certificate and shows what is in it: the subject and the issuer, the dates it is\nvalid between, the public key, every extension and the fingerprints. Several certificates in one text, such as a chain,\nare read together.\n\nIt reads and nothing more. It checks no signature, consults no trust store and does not ask about revocation. It runs\nin the browser tab and makes no network request: the addresses in a certificate are shown as text, not as links.\n\nPrivate keys are never read. A private key block pasted with a certificate is skipped, and the tool asks you to remove\nit from the field; the history never keeps it.\n\n## How it works {#how}\n\nPaste a PEM block or Base64 DER into {{ui:panes.input}}, or open a .pem, .crt, .cer or .der file with\n{{ui:panes.openFile}} or by dropping it. Text around the blocks, such as the output of openssl s_client -showcerts, is\nskipped. The certificate is read as you type.\n\nThe summary gives the subject's common name and says whether the certificate is valid, expired or not valid yet, and\nfor how long. Below it come the subject and the issuer, attribute by attribute and as an RFC 4514 string; the two dates\nin UTC, in local time and relative to now; the public key with its SPKI SHA-256 pin; the extensions, decoded; the\nSHA-256 and SHA-1 fingerprints; and the version, the serial number and the signature algorithm. Each value worth taking\nhas its own copy button, and {{ui:details.copyPem}} gives the certificate back as PEM.\n\nWith two or more certificates, numbered buttons show one at a time, and a line says whether the next certificate issued\nit. That is decided by the names alone: the signature is not checked.\n\nThe tool warns about what RFC 5280 does not allow, such as a negative serial number or an extension that appears twice,\nand about weak keys and signature algorithms.\n\n## Step by step {#steps}\n\n### Read a certificate {#tour.main}\n\n1. Paste a certificate: the summary says how long it stays valid. {#step.main.paste}\n2. Each date is shown in UTC, in local time and from now. {#step.main.validity}\n3. The fingerprints are computed in the tab, ready to copy. {#step.main.fingerprint}\n\n### Two certificates in one text {#tour.chain}\n\n{{media.shot.expired}}\n\n1. Paste two certificates: the first is shown, and its line says the second did not issue it. {#step.chain.paste}\n2. Switch to the second: it has expired, and the tool says when. {#step.chain.second}\n\n## Limits {#limits}\n\n{{facts.limits}}\n\n## What stays on your computer {#privacy}\n\n{{facts.history}}\n\n## From the new tab {#new-tab}\n\n{{facts.newTab}}\n\n## Related tools {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
    }
   },
+  "links": {
+   "categories": [
+    "formatting",
+    "encoding",
+    "converters",
+    "security",
+    "text",
+    "web",
+    "time-numbers",
+    "generators"
+   ],
+   "category": "security",
+   "related": [
+    {
+     "tool": "keys",
+     "reason": {
+      "en": "Generate a key pair, or convert keys between PEM, JWK and OpenSSH."
+     }
+    },
+    {
+     "tool": "jwt",
+     "reason": {
+      "en": "Check a token signed with the certificate's key."
+     }
+    },
+    {
+     "tool": "base64",
+     "reason": {
+      "en": "PEM is Base64 between two lines: decode it."
+     }
+    },
+    {
+     "tool": "hash",
+     "reason": {
+      "en": "Compute other hashes of the certificate's file."
+     }
+    }
+   ]
+  },
   "lock": {
    "version": 1,
    "tool": "x509",
    "facts": "ad64c579e5621493",
+   "links": "22e38c2d847aad35",
    "tours": {
     "main": {
      "source": "dd32b97d6395c250",
@@ -1101,7 +1134,7 @@
    },
    "pages": {
     "en": {
-     "front": "11f4da4c01aff54b",
+     "front": "d1b096193195df87",
      "sections": {
       "_top": {
        "text": "da23a00a5de95325",

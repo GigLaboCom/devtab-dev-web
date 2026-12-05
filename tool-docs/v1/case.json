@@ -3,7 +3,7 @@
  "version": 1,
  "from": {
   "version": "0.0.1",
-  "commit": "10e1b07",
+  "commit": "9bfc96c",
   "dirty": false
  },
  "tool": "case",
@@ -488,12 +488,6 @@
        "MAX_INPUT",
        "LIVE_INPUT"
       ],
-      "related": [
-       "lines",
-       "string-inspector",
-       "json-to-code",
-       "backslash-escape"
-      ],
       "keyphrases": [
        "case converter",
        "camelcase to snake_case"
@@ -515,10 +509,44 @@
     "body": "\n# Case converter\n\n{{facts.summary}}\n\n{{media.demo}}\n\n{{facts.title}} shows a name or a text in thirteen cases at once, from camelCase to UPPER CASE, each with its own\n{{kit:copy.copy}} button. There is nothing to choose: paste, and copy the form you need.\n\nIt works in the browser tab, offline: the text is never sent anywhere.\n\n## How it works {#how}\n\nType or paste into {{ui:panes.text}}. Each line is converted on its own, so a list of names stays a list. A name is cut\ninto words at spaces, at punctuation, at `_ - . /` and where the case changes; letters in capitals stay one word, so\n`XMLHttpRequest` is `XML`, `Http` and `Request`, and a digit stays with the word before it.\n\nThe forms built from words drop the punctuation between them. lower case and UPPER CASE only change the letters and keep\neverything else as it is. A line with no words gives an empty form, and its {{kit:copy.copy}} is off.\n\nText of up to {{facts.limits.LIVE_INPUT}} characters is converted as you type; a larger one a moment after you stop. The\ntool takes up to {{facts.limits.MAX_INPUT}} characters.\n\n## Step by step {#steps}\n\n### Convert a name {#tour.main}\n\n1. Paste a name: every case is shown at once, one under another. {#step.main.paste}\n2. Title Case keeps a word in capitals as it is: `XML Http Request`. {#step.main.title}\n3. Each case has its own {{kit:copy.copy}} button. {#step.main.copy}\n\n### Convert a list {#tour.lines}\n\n{{media.shot.lines}}\n\n1. Paste several names, one per line: each line is converted on its own. {#step.lines.paste}\n2. {{kit:copy.copy}} takes every line of the form. {#step.lines.copy}\n\n## Limits {#limits}\n\n{{facts.limits}}\n\n## What stays on your computer {#privacy}\n\n{{facts.history}}\n\n## Related tools {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
    }
   },
+  "links": {
+   "categories": [
+    "formatting",
+    "encoding",
+    "converters",
+    "security",
+    "text",
+    "web",
+    "time-numbers",
+    "generators"
+   ],
+   "category": "text",
+   "related": [
+    {
+     "tool": "lines",
+     "reason": {
+      "en": "Sort, deduplicate and join many identifiers, one per line."
+     }
+    },
+    {
+     "tool": "string-inspector",
+     "reason": {
+      "en": "Count characters and reveal invisible ones."
+     }
+    },
+    {
+     "tool": "text-diff",
+     "reason": {
+      "en": "Compare the text before and after."
+     }
+    }
+   ]
+  },
   "lock": {
    "version": 1,
    "tool": "case",
    "facts": "e1f325377946cfb3",
+   "links": "cc79e7e87e5feb28",
    "tours": {
     "main": {
      "source": "b96db2460deb0e6c",
@@ -536,7 +564,7 @@
    },
    "pages": {
     "en": {
-     "front": "b4519c88d10bf653",
+     "front": "6b89c67865c851dd",
      "sections": {
       "_top": {
        "text": "7353da8821dd2b55",
