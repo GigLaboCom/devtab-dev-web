@@ -725,9 +725,10 @@ indexed pages once: the prerendered ones and the server's with
   and description, the page's date, its share card), the `WebSite` and the
   `Organization` that publishes it (the 512-pixel icon as its logo), the
   breadcrumb down the path, and on the home page the extension as a
-  `SoftwareApplication` (`BrowserApplication`, Chrome). No price, offer,
-  rating or review: the prices come from the API and the home page's copy
-  is a placeholder. A `<script type="application/ld+json">` is data, not a
+  `SoftwareApplication` (`BrowserApplication`, Chrome); on a tool page the
+  tool, its film and its questions (see [Tool pages](#tool-pages)). No price,
+  offer, rating or review: the prices come from the API and the home page's
+  copy is a placeholder. A `<script type="application/ld+json">` is data, not a
   script: the content security policy does not apply to it.
 - **Sitemap and robots.** `/sitemap.xml` lists every indexed page in every
   locale with its `<lastmod>` and its alternates (every locale and
@@ -823,7 +824,15 @@ change, or Hugo's `lastmod` when the page gives one, never the build's) and
   the tool's logic (`MAX_INPUT`) or a field of its `LIMITS` object
   (`LIMITS.maxLines`). One name may be a limit of several tools, so its
   sentence says what any of them measures. An unresolved reference stops
-  the build.
+  the build. `{{logic:…}}` is a string of the tool's logic, shown as code;
+  a link out (`[words](https://…)`, first sources only, which the extension
+  checks) opens in a new tab with `rel="nofollow noopener"`.
+- **Questions and structured data.** A page's `## … {#faq}` section holds
+  questions (`### …? {#faq.<id>}`) and their answers, shown as written. The
+  page's JSON-LD adds the tool as a `SoftwareApplication`, its questions as
+  a `FAQPage` and, when the build publishes the film with its poster, a
+  `VideoObject` (`src/lib/tools/ld.ts`); the sitemap gives the same film as
+  a video entry. No `HowTo`: Google no longer shows it.
 - **Drafts.** A page with `draft: true` in its front matter is built only
   when the build is given `DEVTAB_BUILD_DRAFTS=1`, as Hugo's
   `--buildDrafts`. Without it the page is nowhere: no page (404), no twin,

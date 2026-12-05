@@ -31,7 +31,9 @@ import {
 import { siteUrl } from '../src/lib/site.ts';
 import { exportCode, LIMIT_NAME, type ToolExport, type ToolsIndex } from '../src/lib/tools/docs.ts';
 import { parseMediaName, readToolMedia } from '../src/lib/tools/media.ts';
-import { toolPage, type ToolPageModel } from '../src/lib/tools/page.ts';
+import { externalLink, inlineText, toolPage, type ToolPageModel } from '../src/lib/tools/page.ts';
+import { htmlText, toolLd } from '../src/lib/tools/ld.ts';
+import { isoDuration, ldJsonText, pageGraph } from '../src/lib/ldjson.ts';
 import { toolDefaultLocale, toolPagesWith, type ToolPageEntry } from '../src/lib/tools/pages.ts';
 import { toolTwin } from '../src/lib/tools/twin.ts';
 import { cell, twinPaths } from '../src/lib/twins.ts';
@@ -62,6 +64,13 @@ function modelOf(page: ToolPageEntry, locale: Locale, media?: Parameters<typeof 
     },
     media,
   });
+}
+
+/** A page's questions as a reader sees them: the text of each `{#faq.<id>}` heading and of what follows it. */
+function visibleQuestions(html: string): { question: string; answer: string }[] {
+  return [...html.matchAll(/<h3 id="faq-[^"]+"[^>]*>([\s\S]*?)<\/h3>([\s\S]*?)(?=<h[1-3][\s>]|$)/g)].map(
+    ([, question, answer]) => ({ question: text(question), answer: text(answer.replace(/<section[\s\S]*$/, '')) }),
+  );
 }
 
 const base = await startBuiltServer({}, 'dist-drafts');
@@ -170,10 +179,13 @@ test('every tool page shows its head, alternates among its own languages, and it
             { name: t.pages.home.title, url: urlOf(locale, '') },
             { name: model.title, url: urlOf(locale, page.path) },
           ],
+          // The questions as the page shows them: each heading and the text under it, read from the HTML.
+          tool: { name: model.heading, description: model.summary, faq: visibleQuestions(html) },
         }),
         [],
         `${where}: JSON-LD`,
       );
+      assert.equal(visibleQuestions(html).length, model.faq.length, `${where}: every question is on the page`);
       // The language switch: the page in its languages, every other language's home page.
       assert.deepEqual(
         tags(html, 'a')
@@ -329,6 +341,153 @@ test('with media, the demo is a muted player with its poster and subtitles, and 
   });
   assert.ok(twin.includes(`${origin}/media/tools/json/main.en.0123456789.mp4`));
   assert.ok(twin.includes(`](${origin}/media/tools/json/comment-refused.en.0123456789.webp)`));
+});
+
+test('with media, the structured data has the film: poster, file, length, the page’s day; without a poster, none', () => {
+  const json = toolPages.find(page => page.id === 'json') as ToolPageEntry;
+  const video = {
+    mp4: { url: '/media/tools/json/main.en.0123456789.mp4', bytes: 1 },
+    seconds: 21.833,
+    poster: { url: '/media/tools/json/main.en.poster.0123456789.webp', bytes: 1 },
+  };
+  const model = modelOf(json, 'en', { videos: { main: { en: video } }, shots: {} });
+  const ld = toolLd({ model, origin: `${origin}/`, modified: '2026-12-05' });
+  const demo = model.blocks.find(block => block.t === 'video');
+  assert.ok(demo?.t === 'video');
+  assert.deepEqual(ld.video, {
+    name: demo.title,
+    description: demo.captions.join(' '),
+    thumbnailUrl: `${origin}${video.poster.url}`,
+    contentUrl: `${origin}${video.mp4.url}`,
+    seconds: 22,
+    uploadDate: '2026-12-05',
+  });
+  // The steps the description reads are the captions of the tour's steps on the page.
+  const steps = model.blocks.flatMap(block =>
+    block.t === 'list'
+      ? block.items.filter(item => item.id?.startsWith('step-main-')).map(item => inlineText(item.content))
+      : [],
+  );
+  assert.deepEqual(demo.captions, steps);
+  assert.equal(isoDuration(22), 'PT22S');
+  assert.equal(isoDuration(114), 'PT1M54S');
+  const url = urlOf('en', json.path);
+  const graph = pageGraph({
+    locale: 'en',
+    locales,
+    siteUrl: `${origin}/`,
+    siteName: catalogues.en.site.name,
+    url,
+    name: model.title,
+    description: model.description,
+    modified: '2026-12-05',
+    image: `${origin}/og.png`,
+    logo: { url: `${origin}/logo.png`, width: 512, height: 512 },
+    breadcrumbs: [
+      { name: catalogues.en.pages.home.title, url: urlOf('en', '') },
+      { name: model.title, url },
+    ],
+    tool: ld,
+  });
+  const html = `<script type="application/ld+json">${ldJsonText(graph)}</script>`;
+  assert.deepEqual(
+    ldJsonProblems(html, {
+      locale: 'en',
+      url,
+      name: model.title,
+      description: model.description,
+      modified: '2026-12-05',
+      home: false,
+      image: `${origin}/og.png`,
+      breadcrumbs: [
+        { name: catalogues.en.pages.home.title, url: urlOf('en', '') },
+        { name: model.title, url },
+      ],
+      tool: {
+        name: model.heading,
+        description: model.summary,
+        faq: ld.faq.map(entry => ({ question: entry.question, answer: htmlText(entry.answer) })),
+        video: {
+          name: demo.title,
+          thumbnailUrl: `${origin}${video.poster.url}`,
+          contentUrl: `${origin}${video.mp4.url}`,
+          uploadDate: '2026-12-05',
+        },
+      },
+    }),
+    [],
+  );
+  const withoutPoster = { mp4: video.mp4, seconds: video.seconds };
+  assert.equal(
+    toolLd({ model: modelOf(json, 'en', { videos: { main: { en: withoutPoster } }, shots: {} }), origin, modified: '' })
+      .video,
+    undefined,
+  );
+});
+
+test('the questions: each heading {#faq.<id>} with its answer, the logic’s words as code, links out marked', () => {
+  const json = toolPages.find(page => page.id === 'json') as ToolPageEntry;
+  const model = modelOf(json, 'en');
+  assert.ok(model.faq.length >= 6 && model.faq.length <= 10, `${model.faq.length} questions`);
+  for (const entry of model.faq) {
+    assert.match(inlineText(entry.question), /\?$/);
+    assert.ok(entry.answer.length > 0 && entry.answer.every(block => block.t === 'paragraph' || block.t === 'list'));
+  }
+  const invalid = model.faq.find(entry => entry.id === 'invalid');
+  const pieces = invalid?.answer.flatMap(block =>
+    block.t === 'list' ? block.items.flatMap(item => item.content) : block.t === 'paragraph' ? block.content : [],
+  );
+  assert.ok(pieces?.some(piece => piece.t === 'code' && piece.text === 'trailing comma'));
+  assert.ok(pieces?.some(piece => piece.t === 'link' && externalLink(piece.href)));
+  // The answer's HTML says what the page says, its links absolute.
+  const ld = toolLd({ model, origin: `${origin}/`, modified: '' });
+  assert.match(ld.faq[0]?.answer ?? '', /<a href="https:\/\/www\.rfc-editor\.org\/rfc\/rfc8259#section-4">/);
+  assert.equal(externalLink('/tools/jwt/'), false);
+  // A link that is neither https nor a site path stops the build.
+  const doc = docOf('json');
+  const broken = {
+    ...doc,
+    docs: {
+      ...doc.docs!,
+      pages: {
+        ...doc.docs!.pages,
+        en: { ...doc.docs!.pages.en!, body: `${doc.docs!.pages.en!.body}\n[RFC](http://example.com/)\n` },
+      },
+    },
+  } as ToolExport;
+  assert.throws(
+    () => toolPage({ doc: broken, locale: 'en', index, words: catalogues.en.tools, pageOf: () => undefined }),
+    /the link http:\/\/example\.com\/ is neither an https address nor a site path/,
+  );
+});
+
+test('a link out of a tool page opens apart with rel="nofollow noopener"; a link within the site does not', () => {
+  let out = 0;
+  for (const page of toolPages) {
+    for (const locale of page.locales) {
+      const where = pathOf(locale, page.path);
+      const html = readFileSync(join(dist, where, 'index.html'), 'utf8');
+      const main = html.replace(/^[\s\S]*<main\b/, '<main').replace(/<\/main>[\s\S]*$/, '');
+      for (const link of tags(main, 'a')) {
+        const href = link.get('href') ?? '';
+        if (/^https?:/.test(href)) {
+          out++;
+          assert.match(href, /^https:\/\//, `${where}: ${href}`);
+          assert.equal(link.get('rel'), 'nofollow noopener', `${where}: rel of ${href}`);
+          assert.equal(link.get('target'), '_blank', `${where}: target of ${href}`);
+        } else {
+          assert.equal(link.get('target'), undefined, `${where}: ${href} opens in the same tab`);
+        }
+      }
+    }
+  }
+  assert.ok(out > 0, 'the pages link out');
+});
+
+test('the sitemap names no video in a build without media, and declares the video namespace', async () => {
+  const sitemap = await (await fetch(`${base}/sitemap.xml`)).text();
+  assert.match(sitemap, /xmlns:video="http:\/\/www\.google\.com\/schemas\/sitemap-video\/1\.1"/);
+  assert.doesNotMatch(sitemap, /<video:video>/);
 });
 
 test('every tool page has a twin in its languages, the same text at both addresses, and none in the others', async () => {

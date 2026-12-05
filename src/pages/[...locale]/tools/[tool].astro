@@ -13,6 +13,8 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
 import ToolBlocks from '../../../components/tools/ToolBlocks.astro';
 import { defaultLocale, localePath, messages, type Locale } from '../../../i18n';
 import { toolModel } from '../../../lib/tools/data';
+import { toolLd } from '../../../lib/tools/ld';
+import { siteUrl } from '../../../lib/site';
 import { toolDefaultLocale, toolPages, type ToolPageEntry } from '../../../lib/tools/pages';
 
 export const getStaticPaths = () =>
@@ -29,6 +31,8 @@ export const getStaticPaths = () =>
 const { locale, page } = Astro.props as { locale: Locale; page: ToolPageEntry };
 const t = messages(locale).tools;
 const model = toolModel(page, locale);
+const modified = page.modified[locale] ?? '';
+const ld = toolLd({ model, origin: new URL('/', Astro.site ?? siteUrl).href, modified });
 ---
 
 <BaseLayout
@@ -37,9 +41,10 @@ const model = toolModel(page, locale);
     path: page.path,
     title: model.title,
     description: model.description,
-    modified: page.modified[locale] ?? '',
+    modified,
     locales: page.locales,
     defaultLocale: toolDefaultLocale(page),
+    ld,
   }}>
   <article class="hyphens-auto break-words" data-tool={page.id}>
     {model.draft && (

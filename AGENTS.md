@@ -296,8 +296,15 @@ obligations.
   descriptions are the page's visible title and description, word for
   word. Never put a price, an offer, a rating, a review, a feature or any
   other product fact into structured data, /llms.txt, a twin or a card
-  unless the page itself shows it and it is true; no `FAQPage` or
-  `HowTo`.
+  unless the page itself shows it and it is true; no `HowTo` (Google
+  shows none since 2023). A tool page alone adds its own nodes
+  (`src/lib/tools/ld.ts`, by the owner's word): the tool as a
+  `SoftwareApplication` (its heading and summary, no price), its film as a
+  `VideoObject` only when the build publishes the file and its poster, and
+  its `{#faq}` questions as a `FAQPage` in the words the page shows (Google
+  no longer shows FAQ results; it is there for other readers). A link out
+  of a tool page carries `rel="nofollow noopener"` and opens in a new tab.
+  The sitemap lists a published film with its page (the video extension).
 - The sitemap lists exactly the indexed pages (the prerendered ones and
   the server's with `index: true`) in every locale, each with its
   `<lastmod>` and its alternates in every locale and `x-default`, and

@@ -12,7 +12,7 @@ import { defaultLocale, locales, messages, type Locale } from '../i18n';
 import { pages, type PageId } from '../lib/pages';
 import { serverPages, type ServerPageId } from '../lib/serverPages';
 import { consentScript, gaId, gtagBootstrap, gtagSrc } from '../lib/analytics';
-import { breadcrumbPaths, ldJsonText, pageGraph } from '../lib/ldjson';
+import { breadcrumbPaths, ldJsonText, pageGraph, type ToolLd } from '../lib/ldjson';
 import { documentTitle, modifiedOf, pageAt } from '../lib/seo';
 import { LOGO, shareCard } from '../brand/icons';
 import { siteUrl } from '../lib/site';
@@ -55,6 +55,8 @@ interface DocPage {
   locales: readonly Locale[];
   /** The language of the `x-default` alternate. */
   defaultLocale: Locale;
+  /** A tool page's own structured data: the tool, its film, its questions (src/lib/tools/ld.ts). */
+  ld?: ToolLd | undefined;
 }
 
 const { locale, page, doc, wide = false, landing = false, refresh } = Astro.props;
@@ -93,6 +95,7 @@ const ldJson =
             url: getAbsoluteLocaleUrl(locale, level),
           })),
           software: page === 'home' ? { name: t.site.name, description } : undefined,
+          tool: doc?.ld,
         }),
       );
 ---

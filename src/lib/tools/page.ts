@@ -15,7 +15,16 @@
  *   when it has a page in this language), `{{facts.limits.<name>}}` (a
  *   constant, `MAX_INPUT`, or a field of the logic's `LIMITS` object,
  *   `LIMITS.maxLines`: `LimitName` of docs.ts),
- *   `{{facts.defaults.<field>}}`, `{{facts.summary}}`, `{{facts.title}}`;
+ *   `{{facts.defaults.<field>}}`, `{{facts.summary}}`, `{{facts.title}}`,
+ *   `{{logic:<text>}}` (a string of the tool's logic as it is, English on
+ *   every page: the scanner's detail of a syntax error; shown as code);
+ * - `[words](https://…)`: a link out, to a first source only (the extension
+ *   checks the hosts); the page marks it `nofollow noopener` and opens it in
+ *   a new tab (`externalLink`); anything but an https address or a site path
+ *   stops the build;
+ * - `## … {#faq}`: the questions, each `### …? {#faq.<id>}` with its answer
+ *   under it, shown as they are written and given to the structured data as
+ *   a `FAQPage` (the model's `faq`);
  * - alone on a line, a block: `{{facts.settings}}` (the table of settings:
  *   names, values and defaults from the code, and the line "what it does"
  *   from the list items `{#setting.<field>}`), `{{facts.limits}}`,
@@ -85,6 +94,8 @@ export type Block =
       readonly caption: string;
       readonly seconds: number;
       readonly video?: ToolVideo;
+      /** The tour's steps' captions, as the list "step by step" shows them: the video's description. */
+      readonly captions: readonly string[];
     }
   | { readonly t: 'shot'; readonly name: string; readonly caption: string; readonly file?: MediaFile };
 
@@ -130,6 +141,13 @@ export interface ToolPageInput {
   readonly media?: ToolMedia;
 }
 
+/** A question of the page's `{#faq}` section and its answer, the blocks under it until the next heading. */
+export interface FaqEntry {
+  readonly id: string;
+  readonly question: readonly Inline[];
+  readonly answer: readonly Block[];
+}
+
 export interface ToolPageModel {
   readonly id: string;
   readonly locale: string;
@@ -138,7 +156,16 @@ export interface ToolPageModel {
   readonly description: string;
   readonly draft: boolean;
   readonly blocks: readonly Block[];
+  /** The page's own `#` heading, as it reads. */
+  readonly heading: string;
+  /** The line under it: the tool's summary. */
+  readonly summary: string;
+  /** The questions and answers, in the page's order; empty without a `{#faq}` section. */
+  readonly faq: readonly FaqEntry[];
 }
+
+/** Whether a link leaves the site: an absolute address, which the page marks `nofollow noopener` and opens apart. */
+export const externalLink = (href: string) => /^https?:\/\//.test(href);
 
 const BLOCKS = new Set([
   'facts.settings',
@@ -261,6 +288,7 @@ export function toolPage(input: ToolPageInput): ToolPageModel {
       const text = toolTitle(match[1]);
       return href ? { t: 'link', text, href } : { t: 'text', text };
     }
+    if ((match = /^logic:(.+)$/s.exec(ref))) return { t: 'code', text: match[1] };
     if (ref === 'facts.summary') return { t: 'text', text: doc.summary[code] ?? doc.summary.en };
     if (ref === 'facts.title') return { t: 'text', text: doc.title[code] ?? doc.title.en };
     if ((match = /^facts\.limits\.(.+)$/.exec(ref)) && LIMIT_NAME.test(match[1])) {
@@ -287,6 +315,8 @@ export function toolPage(input: ToolPageInput): ToolPageModel {
       else if (match[2] !== undefined) pieces.push({ t: 'strong', text: match[2] });
       else if (match[3] !== undefined) pieces.push({ t: 'em', text: match[3] });
       else if (match[4] !== undefined) pieces.push({ t: 'code', text: match[4] });
+      else if (!/^(?:https:\/\/|\/)/.test(match[6]))
+        throw new Error(`${where}: the link ${match[6]} is neither an https address nor a site path`);
       else pieces.push({ t: 'link', text: match[5], href: match[6] });
       at = match.index + match[0].length;
     }
@@ -312,6 +342,13 @@ export function toolPage(input: ToolPageInput): ToolPageModel {
     ),
   );
   const htmlId = (id: string | undefined) => id?.replace(/\./g, '-');
+  /** A tour's steps' captions, from the list items `{#step.<tour>.<step>}`, as they read. */
+  const stepCaptions = (tour: string) =>
+    raw.flatMap(block =>
+      block.t === 'list'
+        ? block.items.filter(item => item.id?.startsWith(`step.${tour}.`)).map(item => plainText(inline(item.text)))
+        : [],
+    );
 
   const settingsRows = (): SettingRow[] =>
     doc.settings.flatMap(setting => {
@@ -411,6 +448,7 @@ export function toolPage(input: ToolPageInput): ToolPageModel {
         caption: fill(words.video, { title, seconds: number(seconds) }),
         seconds,
         video,
+        captions: stepCaptions(demo.tour),
       };
     }
     const shot = /^media\.shot\.(.+)$/.exec(ref);
@@ -430,10 +468,23 @@ export function toolPage(input: ToolPageInput): ToolPageModel {
   };
 
   const blocks: Block[] = [];
+  const faq: { id: string; question: Inline[]; answer: Block[] }[] = [];
+  /** The question whose answer the blocks now go to, while in the `{#faq}` section. */
+  let asked: { answer: Block[] } | undefined;
   for (const item of raw) {
-    if (item.t === 'heading')
-      blocks.push({ t: 'heading', level: item.level, id: htmlId(item.id), content: inline(item.text) });
-    else if (item.t === 'paragraph') {
+    const before = blocks.length;
+    if (item.t === 'heading') {
+      const content = inline(item.text);
+      blocks.push({ t: 'heading', level: item.level, id: htmlId(item.id), content });
+      asked = undefined;
+      if (item.id?.startsWith('faq.')) {
+        const entry = { id: item.id.slice('faq.'.length), question: content, answer: [] };
+        faq.push(entry);
+        asked = entry;
+      }
+      continue;
+    }
+    if (item.t === 'paragraph') {
       blocks.push({
         t: 'paragraph',
         content: inline(item.text),
@@ -451,7 +502,12 @@ export function toolPage(input: ToolPageInput): ToolPageModel {
       const built = block(item.ref);
       if (built) blocks.push(built);
     }
+    if (asked) asked.answer.push(...blocks.slice(before));
   }
+  for (const entry of faq) {
+    if (entry.answer.length === 0) throw new Error(`${where}: the question {#faq.${entry.id}} has no answer`);
+  }
+  const first = blocks[0];
   for (const field of does.keys()) {
     if (!doc.settings.some(setting => setting.field === field))
       throw new Error(`${where}: a line for no setting ${field}`);
@@ -465,6 +521,9 @@ export function toolPage(input: ToolPageInput): ToolPageModel {
     description: front.description,
     draft: front.draft === true,
     blocks,
+    heading: first?.t === 'heading' && first.level === 1 ? plainText(first.content) : front.title,
+    summary: doc.summary[code] ?? doc.summary.en,
+    faq,
   };
 }
 
