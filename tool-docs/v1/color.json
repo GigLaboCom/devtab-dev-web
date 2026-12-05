@@ -3,7 +3,7 @@
  "version": 1,
  "from": {
   "version": "0.0.1",
-  "commit": "e9a2756a",
+  "commit": "8342b57b",
   "dirty": false
  },
  "tool": "color",
@@ -851,7 +851,7 @@
        "проверка контрастности"
       ]
      },
-     "title": "Конвертер цвета CSS и проверка контрастности",
+     "title": "Конвертер цвета CSS и контрастность",
      "description": "Переводите цвет CSS между hex, rgb, hsl, oklch, lab и Display P3, смотрите ближайшее имя и проверяйте контрастность по WCAG. Ничто не покидает компьютер.",
      "draft": true,
      "keywords": [
@@ -1129,7 +1129,7 @@
      }
     },
     "ru": {
-     "front": "5ca736e5dada1e07",
+     "front": "e791996fe7337604",
      "sections": {
       "_top": {
        "text": "f8ae8290da68f0c1",

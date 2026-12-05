@@ -3,7 +3,7 @@
  "version": 1,
  "from": {
   "version": "0.0.1",
-  "commit": "e9a2756a",
+  "commit": "8342b57b",
   "dirty": false
  },
  "tool": "keys",
@@ -1841,7 +1841,7 @@
        "pem to jwk"
       ]
      },
-     "title": "SSH- und JWK-Schlüsselpaare erzeugen und prüfen",
+     "title": "SSH- und JWK-Schlüssel erzeugen und prüfen",
      "description": "Ed25519-, ECDSA- und RSA-Schlüsselpaare erzeugen, zwischen PEM, JWK und OpenSSH umwandeln, Fingerprints vergleichen. Private Schlüssel werden nie gespeichert.",
      "draft": true,
      "keywords": [
@@ -2394,7 +2394,7 @@
    },
    "pages": {
     "de": {
-     "front": "6e1d590307be4a76",
+     "front": "69c4aeee82ca884a",
      "sections": {
       "_top": {
        "text": "24dd109fe0040cfe",

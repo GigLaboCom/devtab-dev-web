@@ -3,7 +3,7 @@
  "version": 1,
  "from": {
   "version": "0.0.1",
-  "commit": "e9a2756a",
+  "commit": "8342b57b",
   "dirty": false
  },
  "tool": "image-convert",
@@ -1759,7 +1759,7 @@
        "generador de favicon"
       ]
      },
-     "title": "Conversor de imágenes: PNG, JPEG, WebP, iconos",
+     "title": "Conversor de imágenes: PNG, JPEG, WebP",
      "description": "Convierte imágenes entre PNG, JPEG y WebP, cambia su tamaño, dibuja SVG a cualquier tamaño y crea favicon.ico y conjuntos de iconos. Nada sale de tu ordenador.",
      "draft": true,
      "keywords": [
@@ -2108,7 +2108,7 @@
        "генератор фавиконок"
       ]
      },
-     "title": "Конвертер изображений: PNG, JPEG, WebP, ICO",
+     "title": "Конвертер изображений: PNG, JPEG, WebP",
      "description": "Конвертируйте изображения между PNG, JPEG и WebP, меняйте размер, рисуйте SVG в любом размере, делайте favicon.ico и наборы значков. Всё на вашем компьютере.",
      "draft": true,
      "keywords": [
@@ -2281,7 +2281,7 @@
      }
     },
     "es": {
-     "front": "659500b8b7586bc6",
+     "front": "727a87461cb21dc6",
      "sections": {
       "_top": {
        "text": "458d1a46d9f338c4",
@@ -2392,7 +2392,7 @@
      }
     },
     "ru": {
-     "front": "e663ae0d85722f58",
+     "front": "7b6f8181d0228876",
      "sections": {
       "_top": {
        "text": "3695d34fb0635c20",

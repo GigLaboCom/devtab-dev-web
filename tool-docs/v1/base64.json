@@ -3,7 +3,7 @@
  "version": 1,
  "from": {
   "version": "0.0.1",
-  "commit": "e9a2756a",
+  "commit": "8342b57b",
   "dirty": false
  },
  "tool": "base64",
@@ -714,7 +714,7 @@
        "base64 dekodieren"
       ]
      },
-     "title": "Base64 kodieren und dekodieren, auch URL-sicher",
+     "title": "Base64 kodieren und dekodieren, URL-sicher",
      "description": "Text in Base64 kodieren oder zurück dekodieren, im Standard- oder URL-sicheren Alphabet, mit oder ohne Padding. Alles geschieht im Tab: Nichts wird gesendet.",
      "draft": true,
      "keywords": [
@@ -1018,7 +1018,7 @@
        "base64 декодировать"
       ]
      },
-     "title": "Base64: кодирование и декодирование, URL-safe",
+     "title": "Base64: кодировать, декодировать, URL-safe",
      "description": "Кодируйте текст в Base64 или декодируйте обратно, в стандартном или URL-safe алфавите, с заполнением или без. Всё происходит во вкладке: ничего не отправляется.",
      "draft": true,
      "keywords": [
@@ -1128,7 +1128,7 @@
    },
    "pages": {
     "de": {
-     "front": "936eae274b3021cd",
+     "front": "2164401399149bc3",
      "sections": {
       "_top": {
        "text": "0b34c6281fd91108",
@@ -1333,7 +1333,7 @@
      }
     },
     "ru": {
-     "front": "bad7b510d810e579",
+     "front": "a3554171aaa1ad02",
      "sections": {
       "_top": {
        "text": "47f9a60f6e3f1b2a",

@@ -3,7 +3,7 @@
  "version": 1,
  "from": {
   "version": "0.0.1",
-  "commit": "e9a2756a",
+  "commit": "8342b57b",
   "dirty": false
  },
  "tool": "html-entities",
@@ -931,7 +931,7 @@
        "декодировать html"
       ]
      },
-     "title": "Кодирование и декодирование HTML-сущностей",
+     "title": "Кодирование HTML-сущностей и обратно",
      "description": "Экранируйте текст для HTML и декодируйте &amp;, &eacute; и &#233; обратно в символы так, как их читает браузер. Работает во вкладке браузера, без сети.",
      "draft": true,
      "keywords": [
@@ -1235,7 +1235,7 @@
      }
     },
     "ru": {
-     "front": "1f998d5c6f8f2d66",
+     "front": "6a91f45950be506a",
      "sections": {
       "_top": {
        "text": "cefc20a591f5b993",

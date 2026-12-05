@@ -3,7 +3,7 @@
  "version": 1,
  "from": {
   "version": "0.0.1",
-  "commit": "e9a2756a",
+  "commit": "8342b57b",
   "dirty": false
  },
  "tool": "case",
@@ -493,7 +493,7 @@
        "camelcase in snake_case"
       ]
      },
-     "title": "Schreibweisen umwandeln: camelCase, snake_case",
+     "title": "Schreibweisen: camelCase, snake_case",
      "description": "Namen und Text zeilenweise gleichzeitig in camelCase, PascalCase, snake_case, kebab-case, Title Case und acht weitere Schreibweisen umwandeln, im Browser-Tab.",
      "draft": true,
      "keywords": [
@@ -746,7 +746,7 @@
    },
    "pages": {
     "de": {
-     "front": "a94bff4d20815e01",
+     "front": "67133433a2f3fff1",
      "sections": {
       "_top": {
        "text": "bf4aac4eb9745a57",

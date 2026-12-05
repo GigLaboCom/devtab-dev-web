@@ -3,7 +3,7 @@
  "version": 1,
  "from": {
   "version": "0.0.1",
-  "commit": "e9a2756a",
+  "commit": "8342b57b",
   "dirty": false
  },
  "tool": "json-csv",
@@ -1803,7 +1803,7 @@
        "csv para json"
       ]
      },
-     "title": "Conversor de JSON para CSV e de CSV para JSON",
+     "title": "Conversor de JSON para CSV e vice-versa",
      "description": "Transforme um array JSON em CSV para Excel ou Google Sheets, e o CSV de volta em JSON. Os números ficam como escritos, e a tabela não sai do seu computador.",
      "draft": true,
      "keywords": [
@@ -2176,7 +2176,7 @@
      }
     },
     "pt_BR": {
-     "front": "753fae93d464a021",
+     "front": "9ab3d62600e9caaf",
      "sections": {
       "_top": {
        "text": "5f0c40d815c99a9a",
