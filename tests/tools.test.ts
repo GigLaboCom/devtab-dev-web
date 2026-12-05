@@ -38,7 +38,7 @@ import {
   TITLE_MAX_PIXELS,
 } from '../src/lib/seo.ts';
 import { siteUrl } from '../src/lib/site.ts';
-import { exportCode, LIMIT_NAME, type ToolExport, type ToolsIndex } from '../src/lib/tools/docs.ts';
+import { exportCode, LIMIT_NAME, type Catalogue, type ToolExport, type ToolsIndex } from '../src/lib/tools/docs.ts';
 import { parseMediaName, readToolMedia } from '../src/lib/tools/media.ts';
 import { externalLink, inlineText, toolPage, type ToolPageModel } from '../src/lib/tools/page.ts';
 import { htmlText, toolLd } from '../src/lib/tools/ld.ts';
@@ -228,7 +228,14 @@ test('a draft shows its mark; every reference is resolved; every setting of the 
       const html = readFileSync(join(dist, where, 'index.html'), 'utf8');
       const main = text(html.replace(/^[\s\S]*<main\b/, '<main').replace(/<\/main>[\s\S]*$/, ''));
       assert.equal(main.includes(t.draftNote), model.draft, `${where}: the draft's mark`);
-      assert.doesNotMatch(main, /\{\{|\{#|\}\}/, `${where}: an unresolved reference`);
+      // Code is shown as written: `{...{ '@click': 'go()' }}` on HTML to JSX is JSX, not a reference.
+      const prose = text(
+        html
+          .replace(/^[\s\S]*<main\b/, '<main')
+          .replace(/<\/main>[\s\S]*$/, '')
+          .replace(/<code\b[^>]*>[\s\S]*?<\/code>/g, ''),
+      );
+      assert.doesNotMatch(prose, /\{\{|\{#|\}\}/, `${where}: an unresolved reference`);
       const settings = model.blocks.find(block => block.t === 'settings');
       const shown = doc.settings.filter(setting => !model.front.params.settings[setting.field]?.hide);
       assert.equal(settings?.t === 'settings' ? settings.rows.length : 0, shown.length, `${where}: a row per setting`);
@@ -299,6 +306,65 @@ test('a limit is a constant or a field of the logic’s LIMITS object, and both 
   // A name that is not a limit's is an unknown reference; a limit the logic lacks stops the build.
   assert.throws(() => build('# JSON\n\nUp to {{facts.limits.LIMITS.max.lines}}.\n'), /unknown reference/);
   assert.throws(() => build('# JSON\n\nUp to {{facts.limits.LIMITS.maxWords}}.\n'), /has no limit LIMITS\.maxWords/);
+});
+
+test('a message of the tool that takes a limit: its parameter filled with the limit, in the page’s language', () => {
+  const json = docOf('json');
+  const page = json.docs?.pages.en;
+  assert.ok(page);
+  const ui = (message: Catalogue[string]) => ({ ...json.ui, en: { ...json.ui.en, 'messages.demo': message } });
+  const build = (body: string, message: Catalogue[string] = 'Longer than {max} characters.') =>
+    toolPage({
+      doc: {
+        ...json,
+        ui: ui(message),
+        docs: { tour: null, pages: { en: { front: page.front, body } }, links: json.docs?.links ?? null },
+      },
+      locale: 'en',
+      index,
+      words: catalogues.en.tools,
+      pageOf: () => undefined,
+    });
+  const said = (body: string, message?: Catalogue[string]) =>
+    build(body, message)
+      .blocks.flatMap(block => (block.t === 'paragraph' ? block.content.map(piece => piece.text) : []))
+      .join('');
+  const max = new Intl.NumberFormat('en').format(json.limits.MAX_INPUT);
+  assert.ok(
+    said('# JSON\n\nIt says {{ui:messages.demo max=MAX_INPUT}}\n').includes(`It says Longer than ${max} characters.`),
+  );
+  assert.ok(
+    said('# JSON\n\n{{ui:messages.demo count=MAX_INPUT}}\n', { one: '{count} line', other: '{count} lines' }).includes(
+      `${max} lines`,
+    ),
+  );
+  // A year is written without a group separator, in a message and alone.
+  const withYear = { ...json, limits: { ...json.limits, MIN_YEAR: 1970 } };
+  const yearPage = toolPage({
+    doc: {
+      ...withYear,
+      ui: ui('From {max}.'),
+      docs: {
+        tour: null,
+        pages: {
+          en: { front: page.front, body: '# JSON\n\n{{ui:messages.demo max=MIN_YEAR}} {{facts.limits.MIN_YEAR}}\n' },
+        },
+        links: json.docs?.links ?? null,
+      },
+    },
+    locale: 'en',
+    index,
+    words: catalogues.en.tools,
+    pageOf: () => undefined,
+  });
+  assert.ok(
+    yearPage.blocks
+      .flatMap(block => (block.t === 'paragraph' ? block.content.map(piece => piece.text) : []))
+      .join('')
+      .includes('From 1970. 1970'),
+  );
+  assert.throws(() => build('# JSON\n\n{{ui:messages.demo max=MAX_NOTHING}}\n'), /has no limit MAX_NOTHING/);
+  assert.throws(() => build('# JSON\n\n{{ui:messages.none max=MAX_INPUT}}\n'), /no messages\.none/);
 });
 
 test('every limit a tool page lists has its sentence in every language of the site', () => {
@@ -462,7 +528,7 @@ test('the questions: each heading {#faq.<id>} with its answer, the logic’s wor
   assert.ok(pieces?.some(piece => piece.t === 'link' && externalLink(piece.href)));
   // The answer's HTML says what the page says, its links absolute.
   const ld = toolLd({ model, origin: `${origin}/`, modified: '' });
-  assert.match(ld.faq[0]?.answer ?? '', /<a href="https:\/\/www\.rfc-editor\.org\/rfc\/rfc8259#section-4">/);
+  assert.match(ld.faq[0]?.answer ?? '', /<a href="https:\/\/www\.rfc-editor\.org\/rfc\/rfc8259\.html#section-4">/);
   assert.equal(externalLink('/tools/jwt/'), false);
   // A link that is neither https nor a site path stops the build.
   const doc = docOf('json');
