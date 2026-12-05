@@ -3,7 +3,7 @@
  "version": 1,
  "from": {
   "version": "0.0.1",
-  "commit": "2736cdc",
+  "commit": "9bfc96c",
   "dirty": false
  },
  "tool": "base64-file",
@@ -1653,13 +1653,6 @@
        "MAX_TEXT_BYTES",
        "LIVE_CHARS"
       ],
-      "related": [
-       "base64",
-       "base64-image",
-       "x509",
-       "hash",
-       "compress"
-      ],
       "keyphrases": [
        "file to base64",
        "base64 to file"
@@ -1680,10 +1673,50 @@
     "body": "\n# Base64 file encoder and decoder\n\n{{facts.summary}}\n\n{{media.demo}}\n\nBase64 File encodes a file of any kind as Base64 or as a data URI, and turns Base64 back into a file you can save. It is\nfor a certificate, an archive, a PDF or a font that has to go into JSON, YAML, an environment variable or a Kubernetes\nsecret, or that came out of one.\n\nIt works in the browser tab, offline. The file is read on your computer and is never sent anywhere. What is decoded is\nnever shown, run or loaded: it is only named and saved.\n\n## How it works {#how}\n\nIn {{ui:options.encode}} mode, drop a file on the page, paste it, or press {{ui:drop.choose}}. The tool names its type\nby its first bytes; when the bytes say nothing, by the file's extension. It shows the type, the size and the length of\nthe Base64, and the Base64 in {{ui:panes.result}}. A name that does not match the bytes, such as a PDF called\nphoto.png, gets a note.\n\nIn {{ui:options.decode}} mode, paste Base64 in either alphabet, with or without padding and line breaks, a data URI or a\nPEM block, or open a text file with {{ui:buttons.openTextFile}}. The tool names the type and the size of the bytes and\nsuggests a {{ui:options.fileName}} with the right extension; {{ui:buttons.saveFile}} saves them. For text,\n{{ui:buttons.showText}} shows it in a read-only field.\n\nA large file is read in parts in a background worker, so the page keeps answering. {{kit:copy.copy}} takes a result of\nup to 16 Mi characters; a longer one is saved as a text file with {{ui:buttons.save}}.\n\n## Step by step {#steps}\n\n### Encode a file {#tour.main}\n\n1. Choose a file: the tool names its type by the bytes and shows its Base64. {#step.main.file}\n2. Choose {{ui:options.dataUri}} in {{ui:options.output}}: the Base64 gets the file's type in front. {#step.main.dataUri}\n3. {{kit:copy.copy}} puts the result on the clipboard. {#step.main.copy}\n\n### Decode Base64 into a file {#tour.decode}\n\n{{media.shot.decoded}}\n\n1. {{ui:options.decode}} takes Base64 or a data URI. {#step.decode.mode}\n2. Paste a data URI: the tool names the file and takes its name from the URI. {#step.decode.paste}\n\n## Settings {#settings}\n\n{{facts.settings}}\n\n- {{ui:options.encode}} turns a file into Base64; {{ui:options.decode}} turns Base64 into a file. {#setting.mode}\n- Base64 alone, or a data URI: `data:`, the type, `;base64,` and the Base64. The type can be corrected in\n  {{ui:options.type}}. A data URI always uses the standard alphabet with padding and no line breaks, so the other options\n  are hidden. {#setting.form}\n- {{ui:options.urlSafe}} writes `-` and `_` instead of `+` and `/`, for addresses and file names. Changing it sets\n  {{ui:options.padding}} to the alphabet's usual choice. {#setting.alphabet}\n- Adds `=` at the end so the length is a multiple of 4. {#setting.padding}\n- Breaks the Base64 into lines: 64 characters, as in PEM, or 76, as in e-mail. {#setting.lineLength}\n\n## Limits {#limits}\n\n{{facts.limits}}\n\n## What stays on your computer {#privacy}\n\n{{facts.history}}\n\n## From the new tab {#new-tab}\n\n{{facts.newTab}}\n\n## Related tools {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
    }
   },
+  "links": {
+   "categories": [
+    "formatting",
+    "encoding",
+    "converters",
+    "security",
+    "text",
+    "web",
+    "time-numbers",
+    "generators"
+   ],
+   "category": "encoding",
+   "related": [
+    {
+     "tool": "base64",
+     "reason": {
+      "en": "Encode and decode text rather than a file."
+     }
+    },
+    {
+     "tool": "base64-image",
+     "reason": {
+      "en": "For an image, see it and get its data URI."
+     }
+    },
+    {
+     "tool": "compress",
+     "reason": {
+      "en": "Decompress gzip, zlib, deflate, zstd or brotli given in Base64."
+     }
+    },
+    {
+     "tool": "hash",
+     "reason": {
+      "en": "Hash the same file with MD5, SHA-1 or SHA-2."
+     }
+    }
+   ]
+  },
   "lock": {
    "version": 1,
    "tool": "base64-file",
    "facts": "a2c657eed32697f6",
+   "links": "7970f98742e10bc7",
    "tours": {
     "main": {
      "source": "a57880e7f9f58a80",
@@ -1701,7 +1734,7 @@
    },
    "pages": {
     "en": {
-     "front": "4dd2fe6e44189b98",
+     "front": "94b50173186ee7e2",
      "sections": {
       "_top": {
        "text": "2bd307553911ddea",

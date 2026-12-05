@@ -3,7 +3,7 @@
  "version": 1,
  "from": {
   "version": "0.0.1",
-  "commit": "2736cdc",
+  "commit": "9bfc96c",
   "dirty": false
  },
  "tool": "base64",
@@ -709,13 +709,6 @@
        "MAX_INPUT",
        "LIVE_INPUT"
       ],
-      "related": [
-       "base64-file",
-       "base64-image",
-       "url",
-       "hex-ascii",
-       "jwt"
-      ],
       "keyphrases": [
        "base64 encode",
        "base64 decode"
@@ -736,10 +729,56 @@
     "body": "\n# Base64 encoder and decoder\n\n{{facts.summary}}\n\n{{media.demo}}\n\nThe Base64 tool turns text into Base64 and Base64 back into text. The text is taken as UTF-8, so any language and any\nemoji come back the same.\n\nIt works in the browser tab, offline: neither the text nor the Base64 is sent anywhere.\n\n## How it works {#how}\n\nIn {{ui:options.encode}} mode, type or paste text into {{ui:panes.input}}; the Base64 appears in {{ui:panes.result}}\nas you type. Choose the {{ui:options.alphabet}}, whether to add {{ui:options.padding}}, and a {{ui:options.lineLength}}\nif the Base64 should be cut into lines.\n\nIn {{ui:options.decode}} mode there is nothing to choose: the tool takes both alphabets, with or without padding, and\nskips spaces and line breaks, so a block copied from a PEM file decodes whole. An error names the line and the column of\nthe first wrong character, and the result stays empty. Bytes that are not UTF-8 text are shown as hex, and a note says\nso.\n\n{{ui:options.swap}} moves the result into the input and turns to the other mode. Input of up to\n{{facts.limits.LIVE_INPUT}} characters is worked on as you type, a larger one a moment after you stop. The tool takes up\nto {{facts.limits.MAX_INPUT}} characters.\n\n## Step by step {#steps}\n\n### Encode, make it URL-safe, decode back {#tour.main}\n\n1. Paste text: it is encoded at once. {#step.main.paste}\n2. {{ui:options.urlSafe}} writes `-` and `_` instead of `+` and `/`, and turns {{ui:options.padding}} off.\n   {#step.main.alphabet}\n3. {{ui:options.swap}} decodes the result: the same text comes back. {#step.main.swap}\n\n### Decode, and a wrong character {#tour.decode}\n\n{{media.shot.error}}\n\n1. In {{ui:options.decode}} mode, paste Base64: the text appears. {#step.decode.paste}\n2. An `=` where no padding belongs: the error names the line and the column. {#step.decode.padding}\n\n## Settings {#settings}\n\n{{facts.settings}}\n\n- {{ui:options.encode}} turns text into Base64, {{ui:options.decode}} turns Base64 back into text. {#setting.mode}\n- {{ui:options.standard}} uses `+` and `/`. {{ui:options.urlSafe}} uses `-` and `_`, which can stand in a web address\n  or a file name without escaping. Changing it also sets {{ui:options.padding}} the way that alphabet usually has it.\n  {#setting.alphabet}\n- Adds `=` at the end so the length is a multiple of four. {#setting.padding}\n- Cuts the Base64 into lines of 64 characters (as in PEM files) or 76 (as in email), or leaves it on one line.\n  {#setting.lineLength}\n\n## Limits {#limits}\n\n{{facts.limits}}\n\n## What stays on your computer {#privacy}\n\n{{facts.history}}\n\n## From the new tab {#new-tab}\n\n{{facts.newTab}}\n\n## Related tools {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
    }
   },
+  "links": {
+   "categories": [
+    "formatting",
+    "encoding",
+    "converters",
+    "security",
+    "text",
+    "web",
+    "time-numbers",
+    "generators"
+   ],
+   "category": "encoding",
+   "related": [
+    {
+     "tool": "base64-file",
+     "reason": {
+      "en": "Encode a whole file, or decode Base64 back into a file."
+     }
+    },
+    {
+     "tool": "base64-image",
+     "reason": {
+      "en": "Turn an image into a data URI, or a data URI back into an image."
+     }
+    },
+    {
+     "tool": "url",
+     "reason": {
+      "en": "Percent-encode text for a URL instead."
+     }
+    },
+    {
+     "tool": "hex-ascii",
+     "reason": {
+      "en": "See text as hex bytes, or hex as text."
+     }
+    },
+    {
+     "tool": "jwt",
+     "reason": {
+      "en": "Decode a JSON Web Token: its parts are Base64url."
+     }
+    }
+   ]
+  },
   "lock": {
    "version": 1,
    "tool": "base64",
    "facts": "77ff4d13464764a4",
+   "links": "4a9c3f0b61b9c440",
    "tours": {
     "main": {
      "source": "9cd86f6e4fddd108",
@@ -759,7 +798,7 @@
    },
    "pages": {
     "en": {
-     "front": "57a1c2396794b9d1",
+     "front": "691aadf64fbc1ed1",
      "sections": {
       "_top": {
        "text": "79e2d3e96d5c1176",

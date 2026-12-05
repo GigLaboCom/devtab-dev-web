@@ -3,7 +3,7 @@
  "version": 1,
  "from": {
   "version": "0.0.1",
-  "commit": "2736cdc",
+  "commit": "9bfc96c",
   "dirty": false
  },
  "tool": "code-format",
@@ -945,13 +945,6 @@
       "limits": [
        "LIVE_INPUT"
       ],
-      "related": [
-       "json",
-       "sql-format",
-       "yaml-json",
-       "html-to-jsx",
-       "markdown-preview"
-      ],
       "keyphrases": [
        "code formatter",
        "prettier formatter"
@@ -973,10 +966,56 @@
     "body": "\n# Code formatter for JavaScript, CSS, HTML, XML and more\n\n{{facts.summary}}\n\n{{media.demo}}\n\nThe Code Formatter lays out code that came on one line or in someone else's style. Eight of its languages are formatted\nby Prettier, XML by the tool's own printer after a strict well-formedness check. It runs in the browser tab and works\noffline: the code is never sent anywhere.\n\nIt changes the layout, not the meaning. In XML an element with text in it stays on one line, because a line break\nthere would change the text.\n\n## How it works {#how}\n\nPaste or type code into {{ui:panes.code}}, or open a file with {{ui:options.openFile}}. With {{ui:options.language}} on\n{{ui:options.auto}}, the tool recognises the language from the text and names it in the list. The result appears in\n{{ui:panes.formatted}}. When the code does not parse, the line under it names the line and the column of the first\nerror; press the error to put the caret there.\n\nCode of up to {{facts.limits.LIVE_INPUT}} characters is formatted a moment after you stop typing, and at once after an\noption changes. Larger code waits for {{ui:options.run}} (Ctrl+Enter), and {{ui:options.cancel}} stops it. Each\nlanguage has its own upper limit; code over it is refused. The work happens in a background worker, so the page keeps\nanswering.\n\nUnder the language list, a second row shows only the options of the chosen language. {{kit:copy.copy}} and\n{{ui:buttons.save}} take the result; a saved file gets the language's extension.\n\n## Step by step {#steps}\n\n### Put a function in your project's style {#tour.main}\n\n1. Paste code. {{ui:options.auto}} recognises JavaScript, and the code is formatted at once. {#step.main.paste}\n2. Choose {{ui:options.quoteSingle}} quotes: the strings change, nothing else. {#step.main.quotes}\n3. Turn off {{ui:options.semicolons}}: the statements end without them. {#step.main.semicolons}\n\n### Find a syntax error {#tour.error}\n\n{{media.shot.error}}\n\n1. A syntax error is named with its line and column. Press it to put the caret there. {#step.error.paste}\n\n### Indent XML {#tour.xml}\n\n1. XML on one line: each element starts a line, an element with text stays whole. {#step.xml.paste}\n2. Choose {{ui:options.spaces4}} in {{ui:options.indent}}. {#step.xml.indent}\n\n## Settings {#settings}\n\n{{facts.settings}}\n\nThe tool keeps one set of options for every language: {{ui:options.quotes}} chosen for JavaScript also applies to CSS.\n\n- {{ui:options.auto}} recognises the language from the start of the text. Choose a language when the tool cannot tell,\n  or to format the text as another one. {#setting.language}\n- How far each level is indented. YAML does not allow tabs: with {{ui:options.tab}} chosen, YAML gets 2 spaces.\n  {#setting.indent}\n- The width Prettier keeps lines within when it can. XML has no line width. {#setting.lineWidth}\n- JavaScript and TypeScript: end statements with a semicolon. {#setting.semi}\n- Strings in {{ui:options.quoteDouble}} or {{ui:options.quoteSingle}} quotes: JavaScript, TypeScript, CSS, SCSS, LESS\n  and YAML. {#setting.singleQuote}\n- JavaScript and TypeScript, in a list that spans lines: a comma after the last item wherever the syntax allows\n  ({{ui:options.trailingAll}}), only in arrays and objects ({{ui:options.trailingEs5}}), or never\n  ({{ui:options.trailingNone}}). {#setting.trailingComma}\n- HTML: how spaces between tags are treated. {{ui:options.whitespaceCss}} follows each element's CSS display,\n  {{ui:options.whitespaceStrict}} keeps every space as meaningful, {{ui:options.whitespaceIgnore}} treats them as\n  layout. {#setting.whitespace}\n- Markdown: whether long lines of text are wrapped at the line width, joined, or kept as written. {#setting.proseWrap}\n\n## Limits {#limits}\n\n{{facts.limits}}\n\n## What stays on your computer {#privacy}\n\n{{facts.history}}\n\n## From the new tab {#new-tab}\n\n{{facts.newTab}}\n\n## Related tools {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
    }
   },
+  "links": {
+   "categories": [
+    "formatting",
+    "encoding",
+    "converters",
+    "security",
+    "text",
+    "web",
+    "time-numbers",
+    "generators"
+   ],
+   "category": "formatting",
+   "related": [
+    {
+     "tool": "json",
+     "reason": {
+      "en": "JSON alone: format, validate and minify it, numbers kept as written."
+     }
+    },
+    {
+     "tool": "sql-format",
+     "reason": {
+      "en": "Lay out SQL queries for reading."
+     }
+    },
+    {
+     "tool": "html-to-jsx",
+     "reason": {
+      "en": "Convert HTML or SVG markup to JSX for React."
+     }
+    },
+    {
+     "tool": "markdown-preview",
+     "reason": {
+      "en": "See how the Markdown renders."
+     }
+    },
+    {
+     "tool": "text-diff",
+     "reason": {
+      "en": "Compare two versions side by side."
+     }
+    }
+   ]
+  },
   "lock": {
    "version": 1,
    "tool": "code-format",
    "facts": "fd2cf8865f1a5f36",
+   "links": "d8c1882c4f62f5a2",
    "tours": {
     "main": {
      "source": "7b0cc35f9376f6a5",
@@ -1002,7 +1041,7 @@
    },
    "pages": {
     "en": {
-     "front": "0ab7432446f89c1c",
+     "front": "e770945db029e670",
      "sections": {
       "_top": {
        "text": "7b06f35d79102977",

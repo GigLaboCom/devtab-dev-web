@@ -5,12 +5,12 @@
       "order": 1,
       "locales": {
         "en": {
-          "hash": "fe4ff901b1aee4d6",
+          "hash": "3ab6a077c366a913",
           "modified": "2026-12-05",
           "draft": true
         },
         "ru": {
-          "hash": "e5d032b8f9c4b05a",
+          "hash": "1f5c816fcb530fd0",
           "modified": "2026-12-05",
           "draft": true
         }
@@ -21,8 +21,8 @@
       "order": 2,
       "locales": {
         "en": {
-          "hash": "cf395446b79c8a6c",
-          "modified": "2026-12-04",
+          "hash": "addb0a8d9dcb510f",
+          "modified": "2026-12-05",
           "draft": true
         }
       }
@@ -32,8 +32,8 @@
       "order": 3,
       "locales": {
         "en": {
-          "hash": "f914ed714934d68e",
-          "modified": "2026-12-04",
+          "hash": "0f5201ab0098ca34",
+          "modified": "2026-12-05",
           "draft": true
         }
       }
@@ -43,12 +43,12 @@
       "order": 4,
       "locales": {
         "en": {
-          "hash": "ad06352815fe78b7",
+          "hash": "64b9c40d74464560",
           "modified": "2026-12-05",
           "draft": true
         },
         "ru": {
-          "hash": "229b636be3c11992",
+          "hash": "29fb7e57f0701654",
           "modified": "2026-12-05",
           "draft": true
         }
@@ -59,8 +59,8 @@
       "order": 5,
       "locales": {
         "en": {
-          "hash": "f5ec24487126a24e",
-          "modified": "2026-12-04",
+          "hash": "b3398f451b42cd08",
+          "modified": "2026-12-05",
           "draft": true
         }
       }
@@ -70,7 +70,7 @@
       "order": 6,
       "locales": {
         "en": {
-          "hash": "47a8e7146bf4b581",
+          "hash": "3d56360644cc2756",
           "modified": "2026-12-05",
           "draft": true
         }
@@ -81,8 +81,8 @@
       "order": 7,
       "locales": {
         "en": {
-          "hash": "0a911ebcf9ffbaa9",
-          "modified": "2026-12-04",
+          "hash": "85d96c1eab6a2fc1",
+          "modified": "2026-12-05",
           "draft": true
         }
       }
@@ -92,8 +92,8 @@
       "order": 8,
       "locales": {
         "en": {
-          "hash": "892674425a37ab2c",
-          "modified": "2026-12-04",
+          "hash": "56caaba299555d70",
+          "modified": "2026-12-05",
           "draft": true
         }
       }
@@ -103,8 +103,8 @@
       "order": 9,
       "locales": {
         "en": {
-          "hash": "88fb0326fdee8bc3",
-          "modified": "2026-12-04",
+          "hash": "3e9f5b89b8035b43",
+          "modified": "2026-12-05",
           "draft": true
         }
       }
@@ -114,8 +114,8 @@
       "order": 10,
       "locales": {
         "en": {
-          "hash": "23573f4218a4ad3f",
-          "modified": "2026-12-04",
+          "hash": "69c09e872167399b",
+          "modified": "2026-12-05",
           "draft": true
         }
       }
@@ -125,8 +125,8 @@
       "order": 11,
       "locales": {
         "en": {
-          "hash": "fa11d7caf811a8de",
-          "modified": "2026-12-04",
+          "hash": "37fc493e171696ca",
+          "modified": "2026-12-05",
           "draft": true
         }
       }
@@ -136,8 +136,8 @@
       "order": 12,
       "locales": {
         "en": {
-          "hash": "114bb10aba3a5b28",
-          "modified": "2026-12-04",
+          "hash": "c0acc68802729582",
+          "modified": "2026-12-05",
           "draft": true
         }
       }
@@ -147,8 +147,8 @@
       "order": 13,
       "locales": {
         "en": {
-          "hash": "f049980877d1cbba",
-          "modified": "2026-12-04",
+          "hash": "9a63f5a036842118",
+          "modified": "2026-12-05",
           "draft": true
         }
       }
@@ -158,8 +158,8 @@
       "order": 14,
       "locales": {
         "en": {
-          "hash": "18a98d9133cc55e8",
-          "modified": "2026-12-04",
+          "hash": "f793b8d2b4e74b49",
+          "modified": "2026-12-05",
           "draft": true
         }
       }
@@ -169,8 +169,8 @@
       "order": 15,
       "locales": {
         "en": {
-          "hash": "b5eec1bc8b839ca5",
-          "modified": "2026-12-04",
+          "hash": "08abc2ce788e9642",
+          "modified": "2026-12-05",
           "draft": true
         }
       }
@@ -180,8 +180,8 @@
       "order": 16,
       "locales": {
         "en": {
-          "hash": "e4146e93609f6313",
-          "modified": "2026-12-04",
+          "hash": "c8b740cc84b98f92",
+          "modified": "2026-12-05",
           "draft": true
         }
       }
@@ -191,8 +191,8 @@
       "order": 17,
       "locales": {
         "en": {
-          "hash": "a8753ec47b4e4495",
-          "modified": "2026-12-04",
+          "hash": "beaa94b8dd888f24",
+          "modified": "2026-12-05",
           "draft": true
         }
       }
@@ -202,8 +202,8 @@
       "order": 18,
       "locales": {
         "en": {
-          "hash": "aac2d8796ff2b99a",
-          "modified": "2026-12-04",
+          "hash": "262be65afd8df6b3",
+          "modified": "2026-12-05",
           "draft": true
         }
       }
@@ -213,8 +213,8 @@
       "order": 19,
       "locales": {
         "en": {
-          "hash": "1177177d80aad77d",
-          "modified": "2026-12-04",
+          "hash": "9cc238314cfb6a26",
+          "modified": "2026-12-05",
           "draft": true
         }
       }
@@ -224,8 +224,8 @@
       "order": 20,
       "locales": {
         "en": {
-          "hash": "925db00f1907c148",
-          "modified": "2026-12-04",
+          "hash": "ac99b4c8054f46ea",
+          "modified": "2026-12-05",
           "draft": true
         }
       }
@@ -235,8 +235,8 @@
       "order": 21,
       "locales": {
         "en": {
-          "hash": "dddc7958b62e3989",
-          "modified": "2026-12-04",
+          "hash": "c5364ba19a21dd88",
+          "modified": "2026-12-05",
           "draft": true
         }
       }
@@ -246,8 +246,8 @@
       "order": 22,
       "locales": {
         "en": {
-          "hash": "38a290b20ee76f61",
-          "modified": "2026-12-04",
+          "hash": "e9c41f1b8ee2aac9",
+          "modified": "2026-12-05",
           "draft": true
         }
       }
@@ -257,8 +257,8 @@
       "order": 23,
       "locales": {
         "en": {
-          "hash": "9a6268d11cd5df7a",
-          "modified": "2026-12-04",
+          "hash": "188c4a8c2629888f",
+          "modified": "2026-12-05",
           "draft": true
         }
       }
@@ -268,8 +268,8 @@
       "order": 24,
       "locales": {
         "en": {
-          "hash": "173dd6f86344d637",
-          "modified": "2026-12-04",
+          "hash": "191c23c670dc5550",
+          "modified": "2026-12-05",
           "draft": true
         }
       }
@@ -279,8 +279,8 @@
       "order": 25,
       "locales": {
         "en": {
-          "hash": "a74914cce432110c",
-          "modified": "2026-12-04",
+          "hash": "7c08201353699686",
+          "modified": "2026-12-05",
           "draft": true
         }
       }
@@ -290,8 +290,8 @@
       "order": 26,
       "locales": {
         "en": {
-          "hash": "2792acafcf278b36",
-          "modified": "2026-12-04",
+          "hash": "4827bb38dfa412f1",
+          "modified": "2026-12-05",
           "draft": true
         }
       }
@@ -301,8 +301,8 @@
       "order": 27,
       "locales": {
         "en": {
-          "hash": "d4f0acabe4837638",
-          "modified": "2026-12-04",
+          "hash": "93b65c084505df96",
+          "modified": "2026-12-05",
           "draft": true
         }
       }
@@ -312,8 +312,8 @@
       "order": 28,
       "locales": {
         "en": {
-          "hash": "e12bb7a60ad17cae",
-          "modified": "2026-12-04",
+          "hash": "5bd7b5e60f08e7e3",
+          "modified": "2026-12-05",
           "draft": true
         }
       }
@@ -323,8 +323,8 @@
       "order": 29,
       "locales": {
         "en": {
-          "hash": "916b0ef27383ddf0",
-          "modified": "2026-12-04",
+          "hash": "519150f965f8459c",
+          "modified": "2026-12-05",
           "draft": true
         }
       }
@@ -334,8 +334,8 @@
       "order": 30,
       "locales": {
         "en": {
-          "hash": "44378adec64785bb",
-          "modified": "2026-12-04",
+          "hash": "e417ffaf43b8ffc7",
+          "modified": "2026-12-05",
           "draft": true
         }
       }
@@ -345,8 +345,8 @@
       "order": 31,
       "locales": {
         "en": {
-          "hash": "f1f40e9ff9d1ef33",
-          "modified": "2026-12-04",
+          "hash": "c60264cf07b49ff5",
+          "modified": "2026-12-05",
           "draft": true
         }
       }
@@ -356,8 +356,8 @@
       "order": 32,
       "locales": {
         "en": {
-          "hash": "1313e497fae13188",
-          "modified": "2026-12-04",
+          "hash": "8c74a5b1ba065805",
+          "modified": "2026-12-05",
           "draft": true
         }
       }
@@ -367,8 +367,8 @@
       "order": 33,
       "locales": {
         "en": {
-          "hash": "a1559f65e87472c9",
-          "modified": "2026-12-04",
+          "hash": "3b6fb417b7948289",
+          "modified": "2026-12-05",
           "draft": true
         }
       }
@@ -378,8 +378,8 @@
       "order": 34,
       "locales": {
         "en": {
-          "hash": "b475c6979f318c1a",
-          "modified": "2026-12-04",
+          "hash": "434767205e734021",
+          "modified": "2026-12-05",
           "draft": true
         }
       }
@@ -389,8 +389,8 @@
       "order": 35,
       "locales": {
         "en": {
-          "hash": "2ed36988ba452ca1",
-          "modified": "2026-12-04",
+          "hash": "0d50d88921ea5fc3",
+          "modified": "2026-12-05",
           "draft": true
         }
       }
@@ -400,8 +400,8 @@
       "order": 36,
       "locales": {
         "en": {
-          "hash": "df85fa03bb38f7d5",
-          "modified": "2026-12-04",
+          "hash": "168d9e4abc80e9d0",
+          "modified": "2026-12-05",
           "draft": true
         }
       }
@@ -411,8 +411,8 @@
       "order": 37,
       "locales": {
         "en": {
-          "hash": "67394beba7cbb2b7",
-          "modified": "2026-12-04",
+          "hash": "f03d08ef05758c37",
+          "modified": "2026-12-05",
           "draft": true
         }
       }
@@ -422,8 +422,8 @@
       "order": 38,
       "locales": {
         "en": {
-          "hash": "2b57b531885544d9",
-          "modified": "2026-12-04",
+          "hash": "6f21c9070240bb61",
+          "modified": "2026-12-05",
           "draft": true
         }
       }
@@ -433,8 +433,8 @@
       "order": 39,
       "locales": {
         "en": {
-          "hash": "498d9a510494657d",
-          "modified": "2026-12-04",
+          "hash": "246e9c306eb17349",
+          "modified": "2026-12-05",
           "draft": true
         }
       }
@@ -444,8 +444,8 @@
       "order": 40,
       "locales": {
         "en": {
-          "hash": "48f33d8610a013e6",
-          "modified": "2026-12-04",
+          "hash": "3862248c132de651",
+          "modified": "2026-12-05",
           "draft": true
         }
       }
@@ -455,8 +455,8 @@
       "order": 41,
       "locales": {
         "en": {
-          "hash": "336ffe0b8cf149e8",
-          "modified": "2026-12-04",
+          "hash": "e11b90b11ca5eb0e",
+          "modified": "2026-12-05",
           "draft": true
         }
       }
@@ -466,8 +466,8 @@
       "order": 42,
       "locales": {
         "en": {
-          "hash": "b2fc02c062a24108",
-          "modified": "2026-12-04",
+          "hash": "1c081fc58b983aa4",
+          "modified": "2026-12-05",
           "draft": true
         }
       }
@@ -477,8 +477,8 @@
       "order": 43,
       "locales": {
         "en": {
-          "hash": "dcbda8f05319cbf2",
-          "modified": "2026-12-04",
+          "hash": "acf0d494654b1007",
+          "modified": "2026-12-05",
           "draft": true
         }
       }
@@ -488,7 +488,7 @@
       "order": 44,
       "locales": {
         "en": {
-          "hash": "2e7692dd4cd0b816",
+          "hash": "e05abc354bdf5d2a",
           "modified": "2026-12-05",
           "draft": true
         }

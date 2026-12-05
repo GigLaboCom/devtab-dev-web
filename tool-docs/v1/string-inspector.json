@@ -3,7 +3,7 @@
  "version": 1,
  "from": {
   "version": "0.0.1",
-  "commit": "2736cdc",
+  "commit": "9bfc96c",
   "dirty": false
  },
  "tool": "string-inspector",
@@ -975,13 +975,6 @@
        "MAX_VISIBLE",
        "MAX_ROWS"
       ],
-      "related": [
-       "hex-ascii",
-       "html-entities",
-       "backslash-escape",
-       "case",
-       "text-diff"
-      ],
       "keyphrases": [
        "string length",
        "invisible character detector"
@@ -1003,10 +996,50 @@
     "body": "\n# String inspector: characters, bytes, invisible characters\n\n{{facts.summary}}\n\n{{media.demo}}\n\nThe String Inspector says how long a text is in every sense that matters to a programmer: characters as a reader sees\nthem, Unicode code points, UTF-16 code units, UTF-8 and UTF-16 bytes, words and lines. It also shows what the eye does\nnot: zero width spaces, byte order marks, controls that reorder the text, and letters of other scripts that look like\nLatin ones.\n\nIt runs in the browser tab and works offline: the text is never sent anywhere. The counts follow the Unicode data of\nthis browser, and the tool says which version that is.\n\n## How it works {#how}\n\nPaste or type a string into {{ui:panes.text}}. {{ui:panes.summary}} gives the counts at once, and says whether the text\nis already in the NFC or NFD normalization form. When something in the text is suspicious, a line under the summary\nsays what: invisible characters, bidirectional controls, words that mix scripts, characters that look like ASCII, lone\nsurrogates, private-use or unassigned code points.\n\n{{ui:panes.visible}} shows the text with each invisible character replaced by a small mark with its short name, such as\nZWSP or RLO. No direction control reaches the page, so a hidden one cannot reorder what you read. Below it,\n{{ui:panes.characters}} has a row per code point: its number, category, script, UTF-8 and UTF-16 bytes and an escape for\ncode. Names are given for printable ASCII and for the characters the tool marks.\n\n{{ui:panes.copySummary}} and {{ui:panes.copyTable}} copy the counts and the table, the table as tab-separated text.\n\nA text of up to {{facts.limits.LIVE_INPUT}} UTF-16 code units is inspected on every change; a longer one a moment after\nthe last edit, in a background worker, so the page keeps answering. The tool takes up to {{facts.limits.MAX_INPUT}}\ncode units.\n\n## Step by step {#steps}\n\n### Count a string and find what is hidden in it {#tour.main}\n\n1. Paste a text: 10 characters take 19 bytes in UTF-8. {#step.main.counts}\n2. An invisible character gets a warning and a mark in the text. {#step.main.invisible}\n3. The table shows each code point: its number, script and bytes. {#step.main.table}\n\n### Direction controls {#tour.bidi}\n\n{{media.shot.bidi}}\n\n1. Controls that reorder the text, as in Trojan Source, are named. {#step.bidi.controls}\n\n### Look-alike characters {#tour.lookalikes}\n\n1. Typographic quotes and dashes that look like ASCII are listed. {#step.lookalikes.quotes}\n\n## Limits {#limits}\n\n{{facts.limits}}\n\n## What stays on your computer {#privacy}\n\n{{facts.history}}\n\n## From the new tab {#new-tab}\n\n{{facts.newTab}}\n\n## Related tools {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
    }
   },
+  "links": {
+   "categories": [
+    "formatting",
+    "encoding",
+    "converters",
+    "security",
+    "text",
+    "web",
+    "time-numbers",
+    "generators"
+   ],
+   "category": "text",
+   "related": [
+    {
+     "tool": "hex-ascii",
+     "reason": {
+      "en": "See the text's bytes as hex."
+     }
+    },
+    {
+     "tool": "backslash-escape",
+     "reason": {
+      "en": "Escape the text for a string literal."
+     }
+    },
+    {
+     "tool": "html-entities",
+     "reason": {
+      "en": "Write characters as HTML character references."
+     }
+    },
+    {
+     "tool": "lines",
+     "reason": {
+      "en": "Sort, deduplicate and trim lines of text."
+     }
+    }
+   ]
+  },
   "lock": {
    "version": 1,
    "tool": "string-inspector",
    "facts": "978a076eaa05eaa3",
+   "links": "24cb1f0f5822c517",
    "tours": {
     "main": {
      "source": "50cb102686ec2db2",
@@ -1031,7 +1064,7 @@
    },
    "pages": {
     "en": {
-     "front": "686ee10901219fc0",
+     "front": "0943d661c6cd106d",
      "sections": {
       "_top": {
        "text": "b76ad03eb3619d46",

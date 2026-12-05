@@ -3,7 +3,7 @@
  "version": 1,
  "from": {
   "version": "0.0.1",
-  "commit": "2736cdc",
+  "commit": "9bfc96c",
   "dirty": false
  },
  "tool": "color",
@@ -683,12 +683,6 @@
       "limits": [
        "MAX_INPUT"
       ],
-      "related": [
-       "svg-to-css",
-       "number-base",
-       "hex-ascii",
-       "image-convert"
-      ],
       "keyphrases": [
        "color converter",
        "contrast checker"
@@ -710,10 +704,44 @@
     "body": "\n# CSS colour converter and contrast checker\n\n{{facts.summary}}\n\n{{media.demo}}\n\nThe Color tool reads a colour in any CSS Color 4 notation and writes it in all the others: HEX, RGB, HSL, HWB, LAB,\nLCH, OKLAB, OKLCH and Display P3, with the CSS name of the colour or the nearest one. Below, it checks the colour as\ntext on a background against the WCAG contrast levels.\n\nIt works in the browser tab, offline. Nothing you type is sent anywhere.\n\n## How it works {#how}\n\nType or paste a colour into {{ui:panes.color}}, or choose one with {{ui:options.pickColor}}. Where Chrome allows it,\n{{ui:options.pickFromScreen}} takes the colour of any pixel on the screen. A hex without `#`, such as `ff8800`, is read\nas hex, and the tool says so under the field.\n\nThe table shows the colour in every notation, each with its own {{kit:copy.copy}} button. LAB, LCH, OKLAB and OKLCH\ndescribe the colour as written. HEX, RGB, HSL and HWB are sRGB: a colour outside sRGB is brought into it by the gamut\nmapping of CSS Color 4, and a line under the swatch says so and names the colour a browser would paint instead.\n\n{{ui:panes.contrast}} takes the colour as the text and {{ui:options.background}} as what is behind it, white at first.\nIt shows a sample, the contrast ratio and five WCAG checks. A semi-transparent colour is blended first, and a note\nsays with what. {{ui:options.swap}} exchanges the two fields.\n\n## Step by step {#steps}\n\n### Convert a colour and check its contrast {#tour.main}\n\n1. Paste a colour: every notation is worked out at once, with the nearest CSS name. {#step.main.color}\n2. Each row has its own {{kit:copy.copy}} button. {#step.main.copy}\n3. On black the contrast is 8.77:1, and every WCAG check passes. {#step.main.background}\n\n### Just enough contrast {#tour.contrast}\n\n1. Grey `#777777` on white gives 4.47:1: not enough for normal text at level AA. {#step.contrast.grey}\n2. One step darker, `#767676` gives 4.54:1 and passes. {#step.contrast.darker}\n\n### A colour outside sRGB {#tour.gamut}\n\n{{media.shot.gamut}}\n\n1. A colour no sRGB screen can show: the swatch shows it as written beside its closest sRGB colour. {#step.gamut.wide}\n\n## Limits {#limits}\n\n{{facts.limits}}\n\n## What stays on your computer {#privacy}\n\n{{facts.history}}\n\n## From the new tab {#new-tab}\n\n{{facts.newTab}}\n\n## Related tools {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
    }
   },
+  "links": {
+   "categories": [
+    "formatting",
+    "encoding",
+    "converters",
+    "security",
+    "text",
+    "web",
+    "time-numbers",
+    "generators"
+   ],
+   "category": "web",
+   "related": [
+    {
+     "tool": "svg-to-css",
+     "reason": {
+      "en": "Turn an SVG into a data URI for CSS."
+     }
+    },
+    {
+     "tool": "image-convert",
+     "reason": {
+      "en": "Convert images between PNG, JPEG and WebP."
+     }
+    },
+    {
+     "tool": "number-base",
+     "reason": {
+      "en": "Convert a hex number to decimal and back."
+     }
+    }
+   ]
+  },
   "lock": {
    "version": 1,
    "tool": "color",
    "facts": "f57504a6459737ae",
+   "links": "bf77e10da1138c60",
    "tours": {
     "main": {
      "source": "3be3291960abb78a",
@@ -738,7 +766,7 @@
    },
    "pages": {
     "en": {
-     "front": "1ae6e138dd2fc2ef",
+     "front": "28a11417b7e4d4ae",
      "sections": {
       "_top": {
        "text": "fbec952e61f8d33d",

@@ -3,7 +3,7 @@
  "version": 1,
  "from": {
   "version": "0.0.1",
-  "commit": "2736cdc",
+  "commit": "9bfc96c",
   "dirty": false
  },
  "tool": "lorem-ipsum",
@@ -671,13 +671,6 @@
        "MAX_SENTENCES",
        "MAX_PARAGRAPHS"
       ],
-      "related": [
-       "random-string",
-       "password",
-       "uuid",
-       "lines",
-       "case"
-      ],
       "keyphrases": [
        "lorem ipsum generator",
        "placeholder text"
@@ -697,10 +690,44 @@
     "body": "\n# Lorem ipsum generator\n\n{{facts.summary}}\n\n{{media.demo}}\n\nThe Lorem Ipsum tool makes placeholder text of the length you need: for a layout, an email template, a test of a page or\na row of a database. Nobody will take it for real text.\n\nThe words come from the classic Lorem ipsum paragraph, put together at random. The text is made in the browser tab and\nworks offline.\n\n## How it works {#how}\n\nThe tool opens with three paragraphs already made. Choose {{ui:units.words}}, {{ui:units.sentences}} or\n{{ui:units.paragraphs}} and type how many into {{ui:options.count}}: the text follows at once. The line under the result\ncounts its words and characters.\n\nA change of a setting keeps the random choices made so far. Ask for four paragraphs instead of three, and the first\nthree stay as they were. {{ui:options.generate}} makes a new text with the same settings. {{kit:copy.copy}} puts the\nwhole result on the clipboard.\n\n## Step by step {#steps}\n\n### Words, the classic opening and a random one {#tour.main}\n\n1. {{ui:units.words}}: three words, from the classic opening. {#step.main.words}\n2. More words: after the opening, they are random. {#step.main.count}\n3. Turn off {{ui:options.startWithLorem}}: all random. {#step.main.opening}\n4. {{kit:copy.copy}} takes the whole text. {#step.main.copy}\n\n### A count out of range {#tour.count}\n\n1. More than {{facts.limits.MAX_PARAGRAPHS}} paragraphs is refused: the text stays as it was. {#step.count.tooMany}\n2. In range again: the first paragraph is the same. {#step.count.inRange}\n3. {{ui:options.generate}} makes a new text with the same settings. {#step.count.generate}\n\n## Settings {#settings}\n\n{{facts.settings}}\n\n- What the count counts: words, sentences or paragraphs. A count above the new unit's limit becomes that limit.\n  {#setting.unit}\n- How many words, sentences or paragraphs to make. {#setting.count}\n- Starts the text with `Lorem ipsum dolor sit amet, consectetur adipiscing elit.` Turned off, every word is random.\n  {#setting.startWithLorem}\n- {{ui:formats.plain}} puts an empty line between paragraphs. HTML puts each paragraph in a `<p>` tag. {#setting.format}\n\n## Limits {#limits}\n\n{{facts.limits}}\n\n## What stays on your computer {#privacy}\n\n{{facts.history}}\n\n## Related tools {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
    }
   },
+  "links": {
+   "categories": [
+    "formatting",
+    "encoding",
+    "converters",
+    "security",
+    "text",
+    "web",
+    "time-numbers",
+    "generators"
+   ],
+   "category": "generators",
+   "related": [
+    {
+     "tool": "random-string",
+     "reason": {
+      "en": "Random strings for test data."
+     }
+    },
+    {
+     "tool": "uuid",
+     "reason": {
+      "en": "Ids for test records."
+     }
+    },
+    {
+     "tool": "string-inspector",
+     "reason": {
+      "en": "Count the words and characters of the text."
+     }
+    }
+   ]
+  },
   "lock": {
    "version": 1,
    "tool": "lorem-ipsum",
    "facts": "da0d37dd55d00cf6",
+   "links": "7cd14c33289f1c56",
    "tours": {
     "main": {
      "source": "e433878f15a2a9be",
@@ -721,7 +748,7 @@
    },
    "pages": {
     "en": {
-     "front": "fd75d4cda5eb06ff",
+     "front": "d1a25fb763d3c9f8",
      "sections": {
       "_top": {
        "text": "0c046ff5941c5a4a",

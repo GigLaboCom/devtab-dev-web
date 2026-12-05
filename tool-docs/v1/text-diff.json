@@ -3,7 +3,7 @@
  "version": 1,
  "from": {
   "version": "0.0.1",
-  "commit": "2736cdc",
+  "commit": "9bfc96c",
   "dirty": false
  },
  "tool": "text-diff",
@@ -219,13 +219,6 @@
      ],
      "params": {
       "settings": {},
-      "related": [
-       "json",
-       "yaml-json",
-       "sql-format",
-       "code-format",
-       "lines"
-      ],
       "keyphrases": [
        "text diff",
        "compare code",
@@ -248,14 +241,54 @@
     "body": "\n# Compare code — diff two texts side by side\n\n{{facts.summary}}\n\nText Diff is the way to Compare code from the tools: open it from the list of tools, the search or the palette, and the\nextension goes straight to Compare code, the comparison of two texts. There is one comparison in DevTab.Dev, and it is\nthe same one you use for code.\n\nCompare code shows the original on the left and the changed text on the right. Changed blocks are coloured, the lines\nare numbered on both sides, and a counter says how many blocks changed and how many lines were added and removed. The\ntexts are highlighted in the language you choose; the language is picked from the file name when there is one.\n\n## How it works {#how}\n\nDrop one or two files on the page, open them, paste a text on each side, or switch a side to editing and type. With two\nfiles dropped at once, the first one is the original. The comparison follows every edit, and a side you edited can be\nsaved to a file.\n\nThe comparison runs in the browser tab, in a module compiled from Rust, and works offline: the texts are never sent\nanywhere and are not stored. Until you bring your own texts, an example is shown.\n\n## What stays on your computer {#privacy}\n\n{{facts.history}}\n\n## Related tools {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
    }
   },
+  "links": {
+   "categories": [
+    "formatting",
+    "encoding",
+    "converters",
+    "security",
+    "text",
+    "web",
+    "time-numbers",
+    "generators"
+   ],
+   "category": "text",
+   "related": [
+    {
+     "tool": "json",
+     "reason": {
+      "en": "Sort the keys of two JSON documents before comparing them."
+     }
+    },
+    {
+     "tool": "code-format",
+     "reason": {
+      "en": "Format both texts the same way first."
+     }
+    },
+    {
+     "tool": "lines",
+     "reason": {
+      "en": "Sort both lists before comparing them."
+     }
+    },
+    {
+     "tool": "sql-format",
+     "reason": {
+      "en": "Lay out two queries the same way first."
+     }
+    }
+   ]
+  },
   "lock": {
    "version": 1,
    "tool": "text-diff",
    "facts": "58a16458eed48399",
+   "links": "3cf714e506eeb44f",
    "tours": {},
    "pages": {
     "en": {
-     "front": "8148425212a6fc39",
+     "front": "01bb468dcae659fd",
      "sections": {
       "_top": {
        "text": "05ad838b1e686fc4",

@@ -3,7 +3,7 @@
  "version": 1,
  "from": {
   "version": "0.0.1",
-  "commit": "2736cdc",
+  "commit": "9bfc96c",
   "dirty": false
  },
  "tool": "base64-image",
@@ -865,13 +865,6 @@
        "LIVE_INPUT_CHARS",
        "MAX_PREVIEW_PIXELS"
       ],
-      "related": [
-       "base64-file",
-       "base64",
-       "image-convert",
-       "svg-to-css",
-       "html-preview"
-      ],
       "keyphrases": [
        "image to base64",
        "base64 to image"
@@ -892,10 +885,50 @@
     "body": "\n# Base64 image encoder and data URI decoder\n\n{{facts.summary}}\n\n{{media.demo}}\n\nBase64 Image puts an icon or a picture into HTML, CSS or JSON as text, and shows the image hidden in a data URI. It\ntakes PNG, JPEG, GIF, WebP, AVIF, BMP, ICO and SVG.\n\nIt works in the browser tab, offline. The image is read on your computer and is never sent anywhere, and the tool never\nfetches an address.\n\n## How it works {#how}\n\nIn {{ui:options.encode}} mode, drop an image on the page, paste it, or press {{ui:drop.choose}}. The tool names the\nformat by the bytes, not by the file's name, and shows a preview with the type, the dimensions, the size and the length\nof the Base64. {{ui:panes.result}} holds the image in the form chosen in {{ui:options.output}}.\n\nIn {{ui:options.decode}} mode, paste a data URI or bare Base64; a `url(…)` from CSS or an `<img>` tag with its `src`\nworks too. The tool shows the image with the same facts. When the data URI declares another type than the bytes are,\nit says so. {{ui:buttons.saveImage}} saves the image with the right extension, {{ui:buttons.copyDataUri}} copies it as a\ndata URI with the true type, and {{ui:buttons.copyImage}} copies the picture itself.\n\nAn SVG is shown as an image: its scripts do not run and its links are not loaded. If it has any, a note warns that\nthey may run when the saved file is opened in a browser.\n\n## Step by step {#steps}\n\n### Put an icon into CSS {#tour.main}\n\n1. Choose an image: it is shown with its type, size and data URI. {#step.main.image}\n2. In {{ui:options.output}}, CSS url() wraps the data URI for a style sheet. {#step.main.css}\n3. {{kit:copy.copy}} puts the result on the clipboard. {#step.main.copy}\n\n### See the image in a data URI {#tour.decode}\n\n{{media.shot.declared}}\n\n1. {{ui:options.decode}} takes a data URI or Base64. {#step.decode.mode}\n2. Paste a data URI: the image is shown, and a wrong declared type is named. {#step.decode.paste}\n\n## Settings {#settings}\n\n{{facts.settings}}\n\n- {{ui:options.encode}} turns an image into text; {{ui:options.decode}} turns text back into an image. {#setting.mode}\n- How {{ui:panes.result}} holds the image: a data URI, Base64 alone, an HTML `<img>` tag with the width and height, or\n  a CSS `url()`. {#setting.form}\n- For Base64 alone: one line, or lines of 64 or 76 characters. {#setting.lineLength}\n\n## Limits {#limits}\n\n{{facts.limits}}\n\n## What stays on your computer {#privacy}\n\n{{facts.history}}\n\n## From the new tab {#new-tab}\n\n{{facts.newTab}}\n\n## Related tools {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
    }
   },
+  "links": {
+   "categories": [
+    "formatting",
+    "encoding",
+    "converters",
+    "security",
+    "text",
+    "web",
+    "time-numbers",
+    "generators"
+   ],
+   "category": "encoding",
+   "related": [
+    {
+     "tool": "base64-file",
+     "reason": {
+      "en": "Any other file to Base64 or a data URI."
+     }
+    },
+    {
+     "tool": "image-convert",
+     "reason": {
+      "en": "Convert or resize the image before encoding it."
+     }
+    },
+    {
+     "tool": "svg-to-css",
+     "reason": {
+      "en": "An SVG as a data URI for CSS background-image or mask-image."
+     }
+    },
+    {
+     "tool": "base64",
+     "reason": {
+      "en": "Encode and decode text."
+     }
+    }
+   ]
+  },
   "lock": {
    "version": 1,
    "tool": "base64-image",
    "facts": "d0db7d410c57809d",
+   "links": "3c30ccd20d87045d",
    "tours": {
     "main": {
      "source": "c0d4569170820a66",
@@ -913,7 +946,7 @@
    },
    "pages": {
     "en": {
-     "front": "88016f347f5070d4",
+     "front": "5503bf0bdbc40967",
      "sections": {
       "_top": {
        "text": "87c74cabc36a7616",

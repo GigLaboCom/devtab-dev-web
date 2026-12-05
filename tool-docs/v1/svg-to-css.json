@@ -3,7 +3,7 @@
  "version": 1,
  "from": {
   "version": "0.0.1",
-  "commit": "2736cdc",
+  "commit": "9bfc96c",
   "dirty": false
  },
  "tool": "svg-to-css",
@@ -739,13 +739,6 @@
        "MAX_INPUT",
        "LIVE_INPUT"
       ],
-      "related": [
-       "base64-image",
-       "url",
-       "base64",
-       "html-entities",
-       "image-convert"
-      ],
       "keyphrases": [
        "svg to css",
        "svg data uri"
@@ -766,10 +759,50 @@
     "body": "\n# SVG to CSS data URI converter\n\n{{facts.summary}}\n\n{{media.demo}}\n\nThe SVG to CSS tool turns an SVG into a `data:` URI and writes it as a CSS line: a `background-image`, a `mask-image`,\na bare `url()` or the URI alone. It shows the length of the URI in both encodings and a preview of the image.\n\nIt works in the browser tab, offline: the SVG is never sent anywhere. The preview shows the SVG as an image, so a\nscript in it does not run and an external file does not load.\n\n## How it works {#how}\n\nPaste or type an SVG into the left field, drop a file on it, or open one with {{ui:options.openFile}}. The CSS appears\non the right at once, with a line that gives its length and the length in the other encoding. Under it a preview shows\nthe image on a checkerboard, and for `mask-image` also the shape as a mask.\n\nWith {{ui:options.minify}} on, the tool drops what a browser does not need: the XML declaration, comments, the doctype\nand the white space between tags. Text, attribute values and the `viewBox` stay as they are. If the root element lacks\nthe SVG namespace the tool adds it, since a data URI does not render without it, and a note says so.\n\nIf the SVG is not well-formed XML, the line under the input names the line and the column of the error; press it to\nput the caret there. An SVG of up to {{facts.limits.LIVE_INPUT}} characters is converted on every edit, a larger one a\nmoment after you stop typing, in a background worker. The tool takes up to {{facts.limits.MAX_INPUT}} characters.\n\n## Step by step {#steps}\n\n### Convert an SVG for CSS {#tour.main}\n\n1. Paste an SVG: the CSS is ready at once, without the XML header and the comment. {#step.main.paste}\n2. In Base64 this URI is longer; the line below gives both lengths. {#step.main.base64}\n3. {{kit:copy.copy}} puts the CSS on the clipboard. {#step.main.copy}\n\n### An icon as a mask {#tour.mask}\n\n1. As `mask-image`, the preview also shows the shape painted in the text colour. {#step.mask.output}\n\n### Fixes and errors {#tour.errors}\n\n1. An SVG copied from a web page often lacks its namespace: the tool adds it and says so. {#step.errors.xmlns}\n2. A tag left open: the tool names the line and the column, and gives no CSS. {#step.errors.broken}\n\n## Settings {#settings}\n\n{{facts.settings}}\n\n- What the result is: a whole `background-image` or `mask-image` declaration, a `url()` value, or the bare data URI.\n  {#setting.output}\n- How the SVG is written in the URI. URL-encoded keeps it readable and is usually shorter for plain ASCII; Base64 can be\n  shorter when the SVG holds much text in other alphabets. {#setting.encoding}\n- Removes what does not change the picture: the XML declaration, comments, the doctype, white space between tags.\n  {#setting.minify}\n\n## Limits {#limits}\n\n{{facts.limits}}\n\n## What stays on your computer {#privacy}\n\n{{facts.history}}\n\n## From the new tab {#new-tab}\n\n{{facts.newTab}}\n\n## Related tools {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
    }
   },
+  "links": {
+   "categories": [
+    "formatting",
+    "encoding",
+    "converters",
+    "security",
+    "text",
+    "web",
+    "time-numbers",
+    "generators"
+   ],
+   "category": "web",
+   "related": [
+    {
+     "tool": "base64-image",
+     "reason": {
+      "en": "Turn any image into a data URI."
+     }
+    },
+    {
+     "tool": "image-convert",
+     "reason": {
+      "en": "Rasterise the SVG to PNG, JPEG or WebP instead."
+     }
+    },
+    {
+     "tool": "html-to-jsx",
+     "reason": {
+      "en": "Use the SVG in React as JSX instead."
+     }
+    },
+    {
+     "tool": "color",
+     "reason": {
+      "en": "Convert a CSS colour between hex, rgb, hsl and oklch."
+     }
+    }
+   ]
+  },
   "lock": {
    "version": 1,
    "tool": "svg-to-css",
    "facts": "c1c8c85198b37f35",
+   "links": "98b9a28153efb9ce",
    "tours": {
     "main": {
      "source": "97f57d644d10933e",
@@ -794,7 +827,7 @@
    },
    "pages": {
     "en": {
-     "front": "3949a161e5c19762",
+     "front": "ff2cf9289c2d26a9",
      "sections": {
       "_top": {
        "text": "33ddd534d3f78790",

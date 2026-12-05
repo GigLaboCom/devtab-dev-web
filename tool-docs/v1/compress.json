@@ -3,7 +3,7 @@
  "version": 1,
  "from": {
   "version": "0.0.1",
-  "commit": "2736cdc",
+  "commit": "9bfc96c",
   "dirty": false
  },
  "tool": "compress",
@@ -1509,13 +1509,6 @@
        "MAX_OUTPUT",
        "MAX_KEPT_INPUT"
       ],
-      "related": [
-       "base64",
-       "base64-file",
-       "hex-ascii",
-       "hash",
-       "string-inspector"
-      ],
       "keyphrases": [
        "gzip decompress",
        "decompress base64 gzip"
@@ -1537,10 +1530,50 @@
     "body": "\n# Decompress gzip, zlib, zstd and brotli offline\n\n{{facts.summary}}\n\n{{media.demo}}\n\nThe tool opens compressed values found in a log, a cookie, a message queue or a response body (`H4sI…`, `eJz…`,\n`KLUv/…`) and shows what is inside, with the sizes before and after. It also goes the other way and prepares such a\nvalue for a test.\n\nIt works in the browser tab, offline. Neither the input nor the result is sent anywhere.\n\n## How it works {#how}\n\nIn {{ui:options.decompress}} mode, paste Base64 or hex into {{ui:panes.input}}, or give it a file: choose\n{{ui:inputs.file}} and drop one, or paste a file anywhere on the page. With the format on {{ui:formats.auto}}, gzip,\nzlib and zstd are recognised by their first bytes. Raw deflate and brotli have no signature: choose them in\n{{ui:options.format}}.\n\nThe result is shown as text when its bytes are UTF-8 text, otherwise in hex; {{ui:options.view}} switches between\nthem. The line under the panes gives the format, the sizes and the ratio, and for gzip the fields of its header follow.\nWhen the result is compressed data itself, {{ui:buttons.decompressAgain}} opens it the same way.\n\nA result too large to show is previewed, and {{ui:buttons.save}} writes it to a file as it is made. The work runs in\nbackground workers, so the page keeps answering. The tool stops at {{facts.limits.MAX_OUTPUT}} bytes of output, so a\ndecompression bomb cannot fill the memory.\n\nIn {{ui:options.compress}} mode, text, hex, Base64 or a file becomes gzip, zlib, raw deflate, zstd or brotli, shown in\nBase64 or hex. The same input always gives the same bytes: the gzip header carries no name and no time unless you ask\nfor them.\n\n## Step by step {#steps}\n\n### Decompress a gzip value {#tour.main}\n\n1. Paste Base64. gzip is recognised by its first bytes, and the text inside is shown. {#step.main.paste}\n2. The gzip header: no file name and no time here, written on Unix. {#step.main.header}\n3. {{kit:copy.copy}} puts the text on the clipboard. {#step.main.copy}\n\n### Brotli has no signature {#tour.brotli}\n\n{{media.shot.not-recognised}}\n\n1. brotli has no signature, so the format is not recognised. {#step.brotli.paste}\n2. Choose brotli in {{ui:options.format}}: the text appears. {#step.brotli.choose}\n\n### Compress text {#tour.compress}\n\n1. Switch to {{ui:options.compress}}. {#step.compress.direction}\n2. Enter text: the gzip data appears in Base64, with its sizes. {#step.compress.text}\n\n## Settings {#settings}\n\n{{facts.settings}}\n\n- Which way the tool works. Each direction keeps its own input. {#setting.direction}\n- {{ui:options.decompress}}: the format of the data. {{ui:formats.auto}} reads the first bytes. {#setting.dFormat}\n- {{ui:options.compress}}: the format to write. {#setting.cFormat}\n- zstd only: a higher level gives smaller data and takes longer. {#setting.zstdLevel}\n- brotli only: a higher quality gives smaller data and takes longer. {#setting.brotliQuality}\n- gzip of a file only: writes the file's name and modification time into the header, as gzip does by default.\n  {#setting.keepName}\n- {{ui:options.decompress}}: how the input is written, or a file. {#setting.dInput}\n- {{ui:options.compress}}: how the input is written, or a file. {#setting.cInput}\n- {{ui:options.decompress}}: how the result is shown. Text when its bytes are UTF-8 text, otherwise hex, unless you\n  choose. {#setting.view}\n- {{ui:options.compress}}: how the compressed bytes are written. {#setting.encoding}\n\n## Limits {#limits}\n\n{{facts.limits}}\n\n## What stays on your computer {#privacy}\n\n{{facts.history}}\n\n## From the new tab {#new-tab}\n\n{{facts.newTab}}\n\n## Related tools {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
    }
   },
+  "links": {
+   "categories": [
+    "formatting",
+    "encoding",
+    "converters",
+    "security",
+    "text",
+    "web",
+    "time-numbers",
+    "generators"
+   ],
+   "category": "encoding",
+   "related": [
+    {
+     "tool": "base64-file",
+     "reason": {
+      "en": "Turn a file into Base64, or Base64 back into a file."
+     }
+    },
+    {
+     "tool": "base64",
+     "reason": {
+      "en": "Decode Base64 that holds text rather than compressed data."
+     }
+    },
+    {
+     "tool": "hex-ascii",
+     "reason": {
+      "en": "See text as hex bytes, or hex as text."
+     }
+    },
+    {
+     "tool": "data-units",
+     "reason": {
+      "en": "Work out sizes in KB and KiB, and how long a transfer takes."
+     }
+    }
+   ]
+  },
   "lock": {
    "version": 1,
    "tool": "compress",
    "facts": "abba6e47c0631827",
+   "links": "783b93688415003b",
    "tours": {
     "main": {
      "source": "2a66036ac481e3f3",
@@ -1565,7 +1598,7 @@
    },
    "pages": {
     "en": {
-     "front": "f3ccbc17de94d1b8",
+     "front": "b875103a5076fdc8",
      "sections": {
       "_top": {
        "text": "773a63e9d8759f0e",

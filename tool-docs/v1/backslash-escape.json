@@ -3,7 +3,7 @@
  "version": 1,
  "from": {
   "version": "0.0.1",
-  "commit": "2736cdc",
+  "commit": "9bfc96c",
   "dirty": false
  },
  "tool": "backslash-escape",
@@ -811,13 +811,6 @@
        "MAX_INPUT",
        "LIVE_INPUT"
       ],
-      "related": [
-       "json",
-       "string-inspector",
-       "url",
-       "html-entities",
-       "base64"
-      ],
       "keyphrases": [
        "escape string",
        "unescape string"
@@ -839,10 +832,56 @@
     "body": "\n# String escape and unescape\n\n{{facts.summary}}\n\n{{media.demo}}\n\n{{facts.title}} writes text as the inside of a string literal, or reads a literal back into text. Line breaks, tabs,\nquotes and backslashes get the escapes the chosen language uses, and an error names the line and the column of the\nescape that is wrong.\n\nIt works in the browser tab, offline: the text is never sent anywhere.\n\n## How it works {#how}\n\nChoose {{ui:options.escape}} or {{ui:options.unescape}} and the {{ui:options.dialect}}: JSON, JavaScript, Python or\nC / C++. Each has its own set of escapes, and the result is what that language itself would write or read. Type or\npaste into {{ui:panes.input}}; the result appears in {{ui:panes.result}} as you type.\n\nIn {{ui:options.unescape}} mode an escape the dialect does not know is an error, shown under the input with its line and\ncolumn, and the result stays empty. When the escape exists in another dialect, the message says in which. Python keeps an\nunknown escape with its backslash, as Python does, and a note under the result says so.\n\n{{ui:options.swap}} moves the result into the input and turns to the other mode, to check that the text comes back the\nsame. Input of up to {{facts.limits.LIVE_INPUT}} characters is worked on as you type; a larger one a moment after you\nstop, in a background worker. The tool takes up to {{facts.limits.MAX_INPUT}} characters.\n\n## Step by step {#steps}\n\n### Escape text and get it back {#tour.main}\n\n1. Paste text: the line break and the quotes are escaped for a JSON string. {#step.main.paste}\n2. {{ui:options.nonAscii}} writes € as `\\u20ac`. {#step.main.ascii}\n3. {{ui:options.swap}} unescapes the result back: it is the same text as at the start. {#step.main.swap}\n\n### An unfinished escape {#tour.unescape}\n\n{{media.shot.error}}\n\n1. `\\u` needs four hex digits: the error names the line and the column. {#step.unescape.broken}\n2. Add the missing digit, and the result appears. {#step.unescape.fix}\n\n## Settings {#settings}\n\n{{facts.settings}}\n\n- {{ui:options.escape}} turns text into the inside of a literal. {{ui:options.unescape}} reads a literal back into text.\n  {#setting.mode}\n- Whose rules to follow: which escapes are written and which are read. {#setting.dialect}\n- In {{ui:options.escape}} mode, the quote that gets a backslash and, with {{ui:options.withQuotes}}, goes around the\n  result. Only JavaScript and Python have a choice; a new dialect starts from the double quote. {#setting.quote}\n- In {{ui:options.escape}} mode, writes every character above U+007F as an escape, so the result is plain ASCII.\n  {#setting.nonAscii}\n- {{ui:options.escape}} puts the quotes around the result. {{ui:options.unescape}} expects the input in quotes and takes\n  them off. {#setting.withQuotes}\n\n## Limits {#limits}\n\n{{facts.limits}}\n\n## What stays on your computer {#privacy}\n\n{{facts.history}}\n\n## From the new tab {#new-tab}\n\n{{facts.newTab}}\n\n## Related tools {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
    }
   },
+  "links": {
+   "categories": [
+    "formatting",
+    "encoding",
+    "converters",
+    "security",
+    "text",
+    "web",
+    "time-numbers",
+    "generators"
+   ],
+   "category": "encoding",
+   "related": [
+    {
+     "tool": "json",
+     "reason": {
+      "en": "Format and validate the JSON the string goes into."
+     }
+    },
+    {
+     "tool": "html-entities",
+     "reason": {
+      "en": "Escape text for HTML instead."
+     }
+    },
+    {
+     "tool": "url",
+     "reason": {
+      "en": "Percent-encode text for a URL instead."
+     }
+    },
+    {
+     "tool": "string-inspector",
+     "reason": {
+      "en": "Find invisible and look-alike characters in the text."
+     }
+    },
+    {
+     "tool": "regexp",
+     "reason": {
+      "en": "Test a regular expression before writing it into a string."
+     }
+    }
+   ]
+  },
   "lock": {
    "version": 1,
    "tool": "backslash-escape",
    "facts": "a85e1c48aa734676",
+   "links": "b7761a306ba59515",
    "tours": {
     "main": {
      "source": "334ebd384ea979f7",
@@ -862,7 +901,7 @@
    },
    "pages": {
     "en": {
-     "front": "ec6d322b5f3faa32",
+     "front": "e50117cc17b8ea60",
      "sections": {
       "_top": {
        "text": "399b851b6e2c95da",

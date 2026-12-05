@@ -3,7 +3,7 @@
  "version": 1,
  "from": {
   "version": "0.0.1",
-  "commit": "2736cdc",
+  "commit": "9bfc96c",
   "dirty": false
  },
  "tool": "qr",
@@ -1126,13 +1126,6 @@
        "MAX_SIDE",
        "MAX_PNG_SIDE"
       ],
-      "related": [
-       "base64-image",
-       "url",
-       "image-convert",
-       "password",
-       "string-inspector"
-      ],
       "keyphrases": [
        "qr code generator",
        "qr code reader"
@@ -1153,10 +1146,50 @@
     "body": "\n# QR code generator and reader\n\n{{facts.summary}}\n\n{{media.demo}}\n\nThe QR Code tool makes a code from any text, such as a link or a token, or from the details of a Wi-Fi network. It also\nreads the code in a screenshot or a photo and shows what it holds.\n\nIt works in the browser tab, offline. The text, the Wi-Fi password and the images you give it are never uploaded.\n\n## How it works {#how}\n\nIn {{ui:mode.generate}} mode, type or paste text into {{ui:make.text}}. The code is drawn as you type, and the line under\nit gives its version, size, level and length. Save it with {{ui:make.downloadSvg}} or {{ui:make.downloadPng}}, put it on\nthe clipboard with {{ui:make.copyImage}}, or copy what it holds with {{ui:make.copyText}}. For a network, switch to Wi-Fi\nand fill in {{ui:make.networkName}}, {{ui:make.security}} and {{ui:make.password}}: the tool writes the Wi-Fi string a\nphone understands and draws its code.\n\nIn {{ui:mode.read}} mode, drop an image on the page, paste it, or press {{ui:read.choose}}. The tool finds the code and\nshows its text in {{ui:read.content}}. A link is shown as text and is never opened. A Wi-Fi code is also shown as a\ntable, with the password hidden until you ask for it.\n\n## Step by step {#steps}\n\n### Make a code and read one {#tour.main}\n\n1. Paste a link: its code appears at once. {#step.main.text}\n2. Level H survives more damage; the code grows. {#step.main.level}\n3. {{ui:mode.read}} shows the text of the code in an image. {#step.main.image}\n4. {{kit:copy.copy}} takes the text. {#step.main.copy}\n\n## Settings {#settings}\n\n{{facts.settings}}\n\n- {{ui:mode.generate}} makes a code; {{ui:mode.read}} reads one from an image. {#setting.mode}\n- What a code is made from: any text, or the details of a Wi-Fi network. {#setting.content}\n- How much of the code can be damaged or covered and still be read. A higher level makes a larger code.\n  {#setting.level}\n- The white border around the code, in modules. Scanners expect 4; some fail with less. {#setting.quiet}\n- Pixels per module of the PNG file and of the copied image. {#setting.px}\n\n## Limits {#limits}\n\n{{facts.limits}}\n\n## What stays on your computer {#privacy}\n\n{{facts.history}}\n\n## Related tools {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
    }
   },
+  "links": {
+   "categories": [
+    "formatting",
+    "encoding",
+    "converters",
+    "security",
+    "text",
+    "web",
+    "time-numbers",
+    "generators"
+   ],
+   "category": "generators",
+   "related": [
+    {
+     "tool": "image-convert",
+     "reason": {
+      "en": "Convert the QR image to another format or size."
+     }
+    },
+    {
+     "tool": "base64-image",
+     "reason": {
+      "en": "Turn the QR image into a data URI."
+     }
+    },
+    {
+     "tool": "url",
+     "reason": {
+      "en": "Percent-encode or split the URL you put in the code."
+     }
+    },
+    {
+     "tool": "password",
+     "reason": {
+      "en": "Generate the Wi-Fi password the code carries."
+     }
+    }
+   ]
+  },
   "lock": {
    "version": 1,
    "tool": "qr",
    "facts": "e969552b262d1e31",
+   "links": "8ab86c46d11125c1",
    "tours": {
     "main": {
      "source": "1e03c4dd78f02139",
@@ -1169,7 +1202,7 @@
    },
    "pages": {
     "en": {
-     "front": "e9fb67d65820e418",
+     "front": "987d5543a77c2cd3",
      "sections": {
       "_top": {
        "text": "5550c717bda4018b",

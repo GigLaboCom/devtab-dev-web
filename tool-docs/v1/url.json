@@ -3,7 +3,7 @@
  "version": 1,
  "from": {
   "version": "0.0.1",
-  "commit": "2736cdc",
+  "commit": "9bfc96c",
   "dirty": false
  },
  "tool": "url",
@@ -880,13 +880,6 @@
        "MAX_PARSE_INPUT",
        "MAX_PARAM_ROWS"
       ],
-      "related": [
-       "base64",
-       "html-entities",
-       "backslash-escape",
-       "curl-to-code",
-       "json"
-      ],
       "keyphrases": [
        "url encoder",
        "url decoder",
@@ -908,10 +901,50 @@
     "body": "\n# URL encoder, decoder and parser\n\n{{facts.summary}}\n\n{{media.demo}}\n\nThe URL tool has three modes. {{ui:options.encode}} percent-encodes text as UTF-8, {{ui:options.decode}} turns `%XX`\nback into characters, and {{ui:options.parse}} splits a URL into its parts and lists the parameters of its query.\n\nIt works in the browser tab, offline. Nothing you type becomes a link, and no address is opened or fetched.\n\n## How it works {#how}\n\nIn {{ui:options.encode}} and {{ui:options.decode}}, type or paste into {{ui:panes.input}}; {{ui:panes.result}} changes as\nyou type. {{ui:options.swap}} moves the result into the input and switches between the two modes. When decoding, a `%`\nwithout two hex digits after it is left as it is, and bytes that are not UTF-8 become U+FFFD; a line under the result\nsays so.\n\nIn {{ui:options.parse}}, paste a URL into {{ui:panes.url}}. The tool reads it as the browser does and shows\n{{ui:parse.normalized}}, then each part with its own copy button: a default port is marked, an encoded path is also shown\ndecoded. The query is decoded into a table of names and values, in their order; a name that repeats keeps every value.\n{{ui:parse.copyJson}} copies the parameters as JSON, with the values of a repeated name in a list. A text that is not an\nabsolute URL is refused with the reason.\n\n## Step by step {#steps}\n\n### Parse a URL {#tour.main}\n\n1. Choose {{ui:options.parse}}. {#step.main.parse}\n2. Paste a URL: each part gets a row of its own. {#step.main.paste}\n3. The query is decoded: one row per parameter. {#step.main.query}\n4. {{ui:parse.copyJson}}: a repeated name becomes a list. {#step.main.json}\n\n### Encode a URL {#tour.encode}\n\n1. {{ui:options.styleComponent}} encodes the slashes and the colon too: the result fits into a query parameter.\n   {#step.encode.component}\n2. {{ui:options.styleWhole}} keeps them and encodes the rest. {#step.encode.whole}\n\n### Decode a form value {#tour.decode}\n\n{{media.shot.plus-as-space}}\n\n1. {{ui:options.decode}} turns `%XX` back into characters. {#step.decode.mode}\n2. A plus sign stays a plus sign. {#step.decode.text}\n3. With {{ui:options.plusAsSpace}} on, plus signs become spaces, as in a form. {#step.decode.plus}\n\n## Settings {#settings}\n\n{{facts.settings}}\n\n- {{ui:options.encode}}, {{ui:options.decode}} or {{ui:options.parse}}. {#setting.mode}\n- What {{ui:options.encode}} leaves as it is. {{ui:options.styleComponent}} keeps only letters, digits and `-._~`, for a\n  value inside a URL. {{ui:options.styleForm}} writes a space as `+`, as a form does. {{ui:options.styleWhole}} also\n  keeps the characters that build a URL, such as `:/?&=#`, and the `%XX` already there. {#setting.style}\n- In {{ui:options.decode}} mode, reads `+` as a space, as in a form's data. {#setting.plusAsSpace}\n\n## Limits {#limits}\n\n{{facts.limits}}\n\n## What stays on your computer {#privacy}\n\n{{facts.history}}\n\n## From the new tab {#new-tab}\n\n{{facts.newTab}}\n\n## Related tools {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
    }
   },
+  "links": {
+   "categories": [
+    "formatting",
+    "encoding",
+    "converters",
+    "security",
+    "text",
+    "web",
+    "time-numbers",
+    "generators"
+   ],
+   "category": "encoding",
+   "related": [
+    {
+     "tool": "base64",
+     "reason": {
+      "en": "Base64, standard or URL-safe, rather than percent-encoding."
+     }
+    },
+    {
+     "tool": "html-entities",
+     "reason": {
+      "en": "Escape text for HTML instead of a URL."
+     }
+    },
+    {
+     "tool": "backslash-escape",
+     "reason": {
+      "en": "Escape text for a string literal instead."
+     }
+    },
+    {
+     "tool": "curl-to-code",
+     "reason": {
+      "en": "Turn a curl command into fetch, Python, Go and other code."
+     }
+    }
+   ]
+  },
   "lock": {
    "version": 1,
    "tool": "url",
    "facts": "161da66e516373ae",
+   "links": "6055dcc2a08ff1f7",
    "tours": {
     "main": {
      "source": "b87feff1f40b282f",
@@ -936,7 +969,7 @@
    },
    "pages": {
     "en": {
-     "front": "c9b7a32872e60bb5",
+     "front": "fe31a447374b9e9d",
      "sections": {
       "_top": {
        "text": "06c383c1eea86624",

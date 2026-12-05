@@ -3,7 +3,7 @@
  "version": 1,
  "from": {
   "version": "0.0.1",
-  "commit": "2736cdc",
+  "commit": "9bfc96c",
   "dirty": false
  },
  "tool": "cron",
@@ -889,11 +889,6 @@
       "limits": [
        "MAX_INPUT"
       ],
-      "related": [
-       "unix-time",
-       "date-calc",
-       "regexp"
-      ],
       "keyphrases": [
        "cron expression explainer",
        "cron next runs"
@@ -914,10 +909,44 @@
     "body": "\n# Cron expression explainer with next run times\n\n{{facts.summary}}\n\n{{media.demo}}\n\nThe Cron tool reads a cron expression, says which dialect it took it for, describes the schedule in words and lists\nthe next times it runs, with how long until each.\n\nIt works in the browser tab, offline. Nothing you type is sent anywhere.\n\n## How it works {#how}\n\nType or paste an expression into {{ui:options.expression}}. Under the field the tool says how it read it: Unix cron\nwith 5 fields, cron with seconds with 6, or Quartz with 6 or 7. A macro such as `@daily` is expanded, and a whole\ncrontab line is accepted: the command after the fifth field is ignored. An error names the column where it is.\n\nBelow come the description in words, notes where cron's rules are easy to misread, and the table of the next runs in\nthe chosen {{ui:options.timeZone}}. Around a change of daylight saving time the table marks the runs that move, and a\nline explains what cron does then. {{ui:buttons.copyDescription}} and {{ui:buttons.copyRuns}} put either on the\nclipboard; the runs are copied as ISO 8601 times with their offset.\n\n## Step by step {#steps}\n\n### Read an expression and its next runs {#tour.main}\n\n1. Paste an expression: the tool says how it read it and describes it in words. {#step.main.expression}\n2. The next runs, with how long until each: the first is in 14 hours. {#step.main.runs}\n3. {{ui:buttons.copyRuns}} copies them as ISO 8601 times. {#step.main.copy}\n\n### Day of month or day of week {#tour.dayOr}\n\n1. When both day fields are set, cron runs on either day, and a note says so. {#step.dayOr.both}\n\n### A line from a crontab {#tour.crontab}\n\n{{media.shot.crontab}}\n\n1. A whole crontab line is read too: the command after the fifth field is ignored. {#step.crontab.line}\n\n## Settings {#settings}\n\n{{facts.settings}}\n\n- How the fields are read. {{ui:dialects.auto}} goes by their number: 5 is Unix cron, 7 is Quartz, and 6 is Quartz\n  when a day field is `?`, cron with seconds otherwise. Choose a dialect to read the expression by its rules only.\n  {#setting.dialect}\n- The zone the next runs are counted and shown in. Your own zone and UTC are at the top of the list. {#setting.timeZone}\n- How many next runs the table lists. {#setting.runs}\n\n## Limits {#limits}\n\n{{facts.limits}}\n\n## What stays on your computer {#privacy}\n\n{{facts.history}}\n\n## From the new tab {#new-tab}\n\n{{facts.newTab}}\n\n## Related tools {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
    }
   },
+  "links": {
+   "categories": [
+    "formatting",
+    "encoding",
+    "converters",
+    "security",
+    "text",
+    "web",
+    "time-numbers",
+    "generators"
+   ],
+   "category": "time-numbers",
+   "related": [
+    {
+     "tool": "unix-time",
+     "reason": {
+      "en": "Turn a run's moment into a Unix timestamp, in any time zone."
+     }
+    },
+    {
+     "tool": "date-calc",
+     "reason": {
+      "en": "Add a duration to a moment, or count the time between two."
+     }
+    },
+    {
+     "tool": "lines",
+     "reason": {
+      "en": "Sort and deduplicate the lines of a crontab."
+     }
+    }
+   ]
+  },
   "lock": {
    "version": 1,
    "tool": "cron",
    "facts": "30e4035fa9e583bd",
+   "links": "b414d5a8ac4efaaf",
    "tours": {
     "main": {
      "source": "43d89715a53c4930",
@@ -941,7 +970,7 @@
    },
    "pages": {
     "en": {
-     "front": "5f09824512b144cf",
+     "front": "27531765b9b6e54a",
      "sections": {
       "_top": {
        "text": "16170e82a9e86c87",

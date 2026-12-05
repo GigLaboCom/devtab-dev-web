@@ -3,7 +3,7 @@
  "version": 1,
  "from": {
   "version": "0.0.1",
-  "commit": "2736cdc",
+  "commit": "9bfc96c",
   "dirty": false
  },
  "tool": "yaml-json",
@@ -971,13 +971,6 @@
        "LIVE_INPUT",
        "MAX_DEPTH"
       ],
-      "related": [
-       "json",
-       "json-query",
-       "json-schema",
-       "json-csv",
-       "json-to-code"
-      ],
       "keyphrases": [
        "yaml to json",
        "json to yaml"
@@ -998,10 +991,50 @@
     "body": "\n# YAML to JSON converter, and JSON to YAML\n\n{{facts.summary}}\n\n{{media.demo}}\n\nThe YAML and JSON tool converts YAML to JSON and JSON to YAML as you type. It reads YAML 1.2 or 1.1, expands anchors\nand merge keys, turns several YAML documents into a JSON array, and names the line and the column of an error.\n\nIt runs in the browser tab, in a background worker, and works offline: the text is never sent anywhere. Numbers stay\nas written, so a 20-digit id is not rounded, and keys keep their order.\n\n## How it works {#how}\n\nChoose the direction at the top, then paste or type into the left pane, or open a .yaml, .yml or .json file with\n{{ui:options.openFile}}. The result appears on the right, and the line under the input says whether the text is valid.\nAn error names its line and column; press it to put the caret there.\n\nInput of up to {{facts.limits.LIVE_INPUT}} characters is converted as you type. A larger one waits for\n{{ui:options.run}} (Ctrl+Enter), and {{ui:options.cancel}} stops it. The tool takes up to\n{{facts.limits.MAX_INPUT}} characters.\n\nJSON has no comments, anchors, tags or YAML styles. Notes under the result say what was not carried over, that aliases\nwere expanded, how many documents became an array, and which numbers a JavaScript double cannot hold exactly.\n\nFrom JSON to YAML, a string that a YAML 1.1 parser would read as something else, such as \"yes\" or \"on\", is written in\nquotes, so older parsers read it back as the same string.\n\n{{ui:options.swap}} puts the result into the input and turns the direction around. {{kit:copy.copy}} and\n{{ui:options.save}} take the result.\n\n## Step by step {#steps}\n\n### Convert, minify, swap {#tour.main}\n\n1. Paste YAML: it becomes JSON as you type. {#step.main.paste}\n2. Choose {{ui:options.minified}} in {{ui:options.indent}} for JSON on one line. {#step.main.minify}\n3. {{ui:options.swap}} turns the result back into YAML. {#step.main.swap}\n\n### Anchors and merge keys {#tour.anchors}\n\n1. Each alias is expanded and each merge key applied; the service's own keys win. {#step.anchors.merge}\n\n### An error {#tour.error}\n\n{{media.shot.error}}\n\n1. A key out of line: the tool names the line and the column. {#step.error.indent}\n\n## Settings {#settings}\n\n{{facts.settings}}\n\n- Which way the text is converted. {{ui:options.swap}} turns it around and takes the result along. {#setting.direction}\n- How YAML is read. YAML 1.1 reads yes, no, on and off as booleans and 010 as an octal number, as older parsers do. A\n  %YAML directive in the document wins over this setting. {#setting.version}\n- The JSON's indent in spaces, a tab, or {{ui:options.minified}}: one line without spaces. {#setting.jsonIndent}\n- The YAML's indent in spaces, from JSON to YAML. {#setting.yamlIndent}\n\n## Limits {#limits}\n\n{{facts.limits}}\n\n## What stays on your computer {#privacy}\n\n{{facts.history}}\n\n## From the new tab {#new-tab}\n\n{{facts.newTab}}\n\n## Related tools {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
    }
   },
+  "links": {
+   "categories": [
+    "formatting",
+    "encoding",
+    "converters",
+    "security",
+    "text",
+    "web",
+    "time-numbers",
+    "generators"
+   ],
+   "category": "converters",
+   "related": [
+    {
+     "tool": "json",
+     "reason": {
+      "en": "Format, validate and minify the JSON."
+     }
+    },
+    {
+     "tool": "json-schema",
+     "reason": {
+      "en": "Validate the JSON against a JSON Schema."
+     }
+    },
+    {
+     "tool": "json-query",
+     "reason": {
+      "en": "Query the JSON with JSONPath."
+     }
+    },
+    {
+     "tool": "json-csv",
+     "reason": {
+      "en": "Turn a JSON array into CSV."
+     }
+    }
+   ]
+  },
   "lock": {
    "version": 1,
    "tool": "yaml-json",
    "facts": "36ee18b41d71cab7",
+   "links": "7ded5aa07b523e67",
    "tours": {
     "main": {
      "source": "7c59ef7cb4094794",
@@ -1026,7 +1059,7 @@
    },
    "pages": {
     "en": {
-     "front": "38927eec8771f711",
+     "front": "c2a2addd373bad11",
      "sections": {
       "_top": {
        "text": "0dc7d94a78e8f9b8",

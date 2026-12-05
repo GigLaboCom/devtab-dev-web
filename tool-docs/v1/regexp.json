@@ -3,7 +3,7 @@
  "version": 1,
  "from": {
   "version": "0.0.1",
-  "commit": "2736cdc",
+  "commit": "9bfc96c",
   "dirty": false
  },
  "tool": "regexp",
@@ -1015,13 +1015,6 @@
        "TIMEOUT_MS",
        "LONG_TIMEOUT_MS"
       ],
-      "related": [
-       "text-diff",
-       "backslash-escape",
-       "string-inspector",
-       "case",
-       "lines"
-      ],
       "keyphrases": [
        "regex tester",
        "javascript regex tester"
@@ -1042,10 +1035,50 @@
     "body": "\n# Regex tester for JavaScript regular expressions\n\n{{facts.summary}}\n\n{{media.demo}}\n\nThe RegExp tool runs a regular expression on a text and shows every match, the groups of each match and, if you ask,\nthe text after a replacement. It runs in the browser tab and works offline: the pattern and the text are never sent\nanywhere.\n\nThe expression is the browser's own: what JavaScript's `new RegExp` accepts in this browser works here, and nothing\nelse. There is no emulation of other dialects (PCRE, Python, Java).\n\n## How it works {#how}\n\nWrite the pattern into {{ui:panes.pattern}} without the slashes, and paste the text into {{ui:panes.testText}}. Turn\nthe flags on and off with the buttons next to {{ui:options.flags}}. The pattern is checked as you type: an error of its\nsyntax is shown under the field at once.\n\nThe matches appear a moment after the last edit: highlighted in {{ui:panes.matchesInText}} and listed in\n{{ui:panes.matches}} with their line, column and range. Choose a match in either place to see its groups in\n{{ui:panes.groups}}, by number and by name. A group that took no part in the match says {{ui:table.noMatch}}.\n\nMatching runs in a background worker. A pattern that takes too long on the text, such as `(a+)+`, is stopped, and the\npage keeps answering; you may let it run longer once.\n\nTurn on {{ui:options.replace}} to write a replacement: `$1` or `$<name>` is a group, `$&` is the whole match. The\nresult appears below. {{ui:options.copyRegex}} copies the pattern as a literal, `/source/flags`; {{ui:options.copyMatches}}\ncopies every match, one per line.\n\n## Step by step {#steps}\n\n### Find dates and reorder them {#tour.main}\n\n1. Paste a text. {#step.main.text}\n2. Write a pattern: both dates are highlighted. {#step.main.pattern}\n3. Choose the second match to see its groups. {#step.main.select}\n4. With {{ui:options.replace}} on, $3.$2.$1 puts the day first. {#step.main.replacement}\n\n### Named groups {#tour.named}\n\n1. Named groups show their names in {{ui:panes.groups}}. {#step.named.pattern}\n2. In the replacement, $<host> and $<user> take the groups by name. {#step.named.replacement}\n\n### A pattern that takes too long {#tour.stopped}\n\n{{media.shot.stopped}}\n\n1. A pattern that backtracks for ever is stopped, and the page keeps answering. {#step.stopped.pattern}\n\n## Settings {#settings}\n\n{{facts.settings}}\n\n- The flags of the expression: {{ui:flags.g}}, {{ui:flags.i}}, {{ui:flags.m}}, {{ui:flags.s}}, {{ui:flags.u}},\n  {{ui:flags.v}} and {{ui:flags.y}}. `u` and `v` cannot be on together: turning one on turns the other off.\n  {#setting.flags}\n- Shows the replacement field and the result of the replacement. {#setting.replace}\n\n## Limits {#limits}\n\n{{facts.limits}}\n\n## What stays on your computer {#privacy}\n\n{{facts.history}}\n\n## Related tools {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
    }
   },
+  "links": {
+   "categories": [
+    "formatting",
+    "encoding",
+    "converters",
+    "security",
+    "text",
+    "web",
+    "time-numbers",
+    "generators"
+   ],
+   "category": "text",
+   "related": [
+    {
+     "tool": "backslash-escape",
+     "reason": {
+      "en": "Escape the pattern for a string literal."
+     }
+    },
+    {
+     "tool": "string-inspector",
+     "reason": {
+      "en": "Reveal invisible characters that keep a pattern from matching."
+     }
+    },
+    {
+     "tool": "lines",
+     "reason": {
+      "en": "Sort, deduplicate and filter lines of text."
+     }
+    },
+    {
+     "tool": "case",
+     "reason": {
+      "en": "Convert identifiers between camelCase, snake_case and kebab-case."
+     }
+    }
+   ]
+  },
   "lock": {
    "version": 1,
    "tool": "regexp",
    "facts": "022cbef14a5fdd28",
+   "links": "85f8d2a042a8b81d",
    "tours": {
     "main": {
      "source": "241a9a544f85d505",
@@ -1071,7 +1104,7 @@
    },
    "pages": {
     "en": {
-     "front": "a33b9ecbc64b4503",
+     "front": "cc4cd6701e1c5657",
      "sections": {
       "_top": {
        "text": "c4e899f5a6c78043",

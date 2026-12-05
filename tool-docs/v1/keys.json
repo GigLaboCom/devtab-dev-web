@@ -3,7 +3,7 @@
  "version": 1,
  "from": {
   "version": "0.0.1",
-  "commit": "2736cdc",
+  "commit": "9bfc96c",
   "dirty": false
  },
  "tool": "keys",
@@ -1835,13 +1835,6 @@
        "MAX_KEYS",
        "MAX_RSA_BITS"
       ],
-      "related": [
-       "x509",
-       "jwt",
-       "hash",
-       "password-hash",
-       "base64"
-      ],
       "keyphrases": [
        "ssh key generator",
        "pem to jwk"
@@ -1864,10 +1857,44 @@
     "body": "\n# SSH and JWK key pair generator and key inspector\n\n{{facts.summary}}\n\n{{media.demo}}\n\nKey Pairs makes new key pairs and reads the keys you already have. It writes a key in the forms people need, PEM,\nOpenSSH and JWK, and shows the fingerprints people compare. It runs in the browser tab and works offline: no key is sent\nanywhere.\n\nA new pair is made by the browser's own Web Crypto, only when you ask. The private key lives in the page's memory: it\ngoes when you leave the page or press {{ui:options.clear}}, and it is never saved, not in the history and not in the\nsettings.\n\n## How it works {#how}\n\nIn {{ui:options.generate}} mode, choose the {{ui:options.algorithm}}: Ed25519, ECDSA P-256, P-384 or P-521, RSA or\nX25519 (where the browser has it). For RSA, choose the {{ui:options.size}} and the {{ui:options.jwkAlgorithm}} the JWK\nforms name. A {{ui:options.comment}} goes at the end of the OpenSSH line. Press {{ui:options.generate}}: the tool shows\nthe public key, the fingerprints and the private key, hidden until {{ui:key.showPrivate}}. {{kit:copy.copy}} and\n{{ui:key.save}} work without showing it, and {{ui:key.save}} uses the usual file names, such as `id_ed25519` and\n`id_ed25519.pub`.\n\nIn {{ui:options.inspect}} mode, paste a key: a PEM block (public key, PKCS#1, PKCS#8, SEC1 or an OpenSSH private key\nfile), a JWK or a JWK Set, OpenSSH public key lines, or bare Base64 DER. The tool says what the key is, shows the public\nkey in every form and the fingerprints, and for a private key the private key in every form. Up to\n{{facts.limits.MAX_KEYS}} keys are read at once, with a switch between them. A key encrypted with a password is\nrecognised and named, but not decrypted.\n\nThe fingerprints are the ones other programs print: the OpenSSH `SHA256:` of `ssh-keygen -l`, the legacy `MD5:`, the\nSHA-256 of the SubjectPublicKeyInfo in hex and Base64, and the JWK thumbprint of RFC 7638.\n\n## Step by step {#steps}\n\n### Read a key you have {#tour.main}\n\n1. {{ui:options.inspect}} reads a key you already have. {#step.main.inspect}\n2. Paste a PEM key: it shows as an OpenSSH line. {#step.main.paste}\n3. {{ui:key.fingerprints}} to compare with ssh-keygen -l and a JWKS. {#step.main.fingerprints}\n4. {{kit:copy.copy}} takes the OpenSSH line. {#step.main.copy}\n\n### Generate a pair {#tour.generate}\n\n1. A {{ui:options.comment}} goes at the end of the OpenSSH line. {#step.generate.comment}\n2. {{ui:options.generate}}: the browser makes the pair; the private key stays hidden. {#step.generate.generate}\n\n## Settings {#settings}\n\n{{facts.settings}}\n\n- {{ui:options.generate}} makes a new pair; {{ui:options.inspect}} reads a key you paste. A key opened from the new tab\n  opens in {{ui:options.inspect}}. {#setting.mode}\n- The kind of pair {{ui:options.generate}} makes. Ed25519 is the default; X25519 is for key agreement, not\n  for signatures. {#setting.algorithm}\n- The length of a new RSA key, in bits. {#setting.size}\n- The `alg` the JWK forms of a new RSA key name, and the use it is made for: signatures (RS256, PS256) or encryption\n  (RSA-OAEP-256). {#setting.rsaAlg}\n- Adds a `kid` to the JWK forms: the key's RFC 7638 thumbprint. {#setting.addKid}\n- The form of the public key shown, copied and saved. A key that has no such form shows its first one.\n  {#setting.publicForm}\n- The form of the private key shown, copied and saved: PKCS#8, the traditional PEM of the key's type, an OpenSSH private\n  key file or a JWK. {#setting.privateForm}\n\n## Limits {#limits}\n\n{{facts.limits}}\n\n## What stays on your computer {#privacy}\n\n{{facts.history}}\n\n## From the new tab {#new-tab}\n\n{{facts.newTab}}\n\n## Related tools {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
    }
   },
+  "links": {
+   "categories": [
+    "formatting",
+    "encoding",
+    "converters",
+    "security",
+    "text",
+    "web",
+    "time-numbers",
+    "generators"
+   ],
+   "category": "security",
+   "related": [
+    {
+     "tool": "x509",
+     "reason": {
+      "en": "Read a certificate's names, dates, key and fingerprints."
+     }
+    },
+    {
+     "tool": "jwt",
+     "reason": {
+      "en": "Check a token's signature with the public key."
+     }
+    },
+    {
+     "tool": "base64",
+     "reason": {
+      "en": "A PEM key is Base64 between two lines: decode it."
+     }
+    }
+   ]
+  },
   "lock": {
    "version": 1,
    "tool": "keys",
    "facts": "f2ffbe6555345fda",
+   "links": "a2a0129863719edd",
    "tours": {
     "main": {
      "source": "8bb0cb656dcbc591",
@@ -1883,7 +1910,7 @@
    },
    "pages": {
     "en": {
-     "front": "2346b33abfceba8e",
+     "front": "d684b73515fe58a8",
      "sections": {
       "_top": {
        "text": "d1cbe6afc5914a83",
