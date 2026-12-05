@@ -85,9 +85,11 @@ function modelOf(page: ToolPageEntry, locale: Locale, media?: Parameters<typeof 
 
 /** A page's questions as a reader sees them: the text of each `{#faq.<id>}` heading and of what follows it. */
 function visibleQuestions(html: string): { question: string; answer: string }[] {
-  return [...html.matchAll(/<h3 id="faq-[^"]+"[^>]*>([\s\S]*?)<\/h3>([\s\S]*?)(?=<h[1-3][\s>]|$)/g)].map(
-    ([, question, answer]) => ({ question: text(question), answer: text(answer.replace(/<section[\s\S]*$/, '')) }),
-  );
+  return [
+    ...html.matchAll(
+      /<h3 id="faq-[^"]+"[^>]*>([\s\S]*?)<\/h3>([\s\S]*?)(?=<h[1-3][\s>]|<\/article>|<p[^>]*data-facts=|$)/g,
+    ),
+  ].map(([, question, answer]) => ({ question: text(question), answer: text(answer.replace(/<section[\s\S]*$/, '')) }));
 }
 
 const base = await startBuiltServer({}, 'dist-drafts');

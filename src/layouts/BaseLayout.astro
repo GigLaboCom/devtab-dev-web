@@ -34,8 +34,6 @@ interface Props {
    * others to their home page). Instead of `page`.
    */
   doc?: DocPage | undefined;
-  /** A wider column (the plans' cards); the reading width otherwise. */
-  wide?: boolean;
   /** The full width, the page's sections laying themselves out (the home page). */
   landing?: boolean;
   /**
@@ -61,8 +59,7 @@ interface DocPage {
   breadcrumbs?: readonly { name: string; path: string }[] | undefined;
 }
 
-const { locale, page, doc, wide = false, landing = false, refresh } = Astro.props;
-const column = wide ? 'max-w-5xl' : 'max-w-3xl';
+const { locale, page, doc, landing = false, refresh } = Astro.props;
 const t = messages(locale);
 const server = page !== undefined && page in serverPages ? serverPages[page as ServerPageId] : undefined;
 const path = doc ? doc.path : page === undefined ? undefined : (server?.path ?? pages[page as PageId].path);
@@ -167,7 +164,9 @@ const ldJson =
         <slot />
       </main>
     ) : (
-      <main id="main" class={`relative mx-auto flex w-full ${column} flex-1 flex-col justify-center px-6 py-16`}>
+      <main
+        id="main"
+        class="measure relative mx-auto flex w-full max-w-6xl flex-1 flex-col justify-center px-4 py-16 sm:px-6">
         <slot />
       </main>
     )}

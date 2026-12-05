@@ -10,6 +10,7 @@ import { fill, messages, type Locale } from '../i18n';
 import { legalValues } from '../lib/operator';
 import { legalPages } from '../lib/legal';
 import { pages, type PageId } from '../lib/pages';
+import WithAside from './WithAside.astro';
 
 interface Section {
   heading: string;
@@ -28,42 +29,46 @@ const t = messages(locale);
 const values = legalValues();
 const text = (value: string) => fill(value, values);
 const others = legalPages.filter(id => id !== page);
+// The sections' anchors, for the table of contents beside the text at `lg` (src/components/WithAside.astro).
+const sections = document.sections.map((section, i) => ({ id: `section-${i + 1}`, text: section.heading }));
 ---
 
-<article class="hyphens-auto break-words">
-  <p class="eyebrow">{document.updated}</p>
-  <h1 class="mt-4 text-4xl font-extrabold tracking-tight sm:text-5xl">{document.heading}</h1>
-  <p class="mt-5 text-lg leading-relaxed text-muted-foreground">{text(document.intro)}</p>
-  <ol class="mt-12 flex flex-col gap-10">
-    {document.sections.map((section, i) => (
-      <li>
-        <h2 class="flex items-baseline gap-3 text-xl font-bold tracking-tight sm:text-2xl">
-          <span class="font-mono text-sm text-accent">{String(i + 1).padStart(2, '0')}</span>
-          <span>{section.heading}</span>
-        </h2>
-        {section.paragraphs.map(paragraph => (
-          <p class="mt-3 leading-relaxed text-muted-foreground">{text(paragraph)}</p>
-        ))}
-        {section.items.length > 0 && (
-          <ul class="mt-3 flex list-disc flex-col gap-2 pl-5 leading-relaxed text-muted-foreground marker:text-accent">
-            {section.items.map(item => (
-              <li>{text(item)}</li>
-            ))}
-          </ul>
-        )}
-      </li>
-    ))}
-  </ol>
-  <nav aria-label={t.legal.label} class="mt-14 border-t border-border pt-6">
-    <p class="font-mono text-[0.6875rem] tracking-[0.18em] text-muted-foreground uppercase">{t.legal.related}</p>
-    <ul class="mt-3 flex flex-wrap gap-2">
-      {others.map(id => (
-        <li>
-          <a href={getRelativeLocaleUrl(locale, pages[id].path)} class="btn btn-sm btn-ghost">
-            {t.pages[id].title}
-          </a>
+<WithAside label={t.site.onThisPage} sections={sections}>
+  <article class="hyphens-auto break-words">
+    <p class="eyebrow">{document.updated}</p>
+    <h1 class="mt-4 text-4xl font-extrabold tracking-tight sm:text-5xl">{document.heading}</h1>
+    <p class="mt-5 text-lg leading-relaxed text-muted-foreground">{text(document.intro)}</p>
+    <ol class="mt-12 flex flex-col gap-10">
+      {document.sections.map((section, i) => (
+        <li id={`section-${i + 1}`}>
+          <h2 class="flex items-baseline gap-3 text-xl font-bold tracking-tight sm:text-2xl">
+            <span class="font-mono text-sm text-accent">{String(i + 1).padStart(2, '0')}</span>
+            <span>{section.heading}</span>
+          </h2>
+          {section.paragraphs.map(paragraph => (
+            <p class="mt-3 leading-relaxed text-muted-foreground">{text(paragraph)}</p>
+          ))}
+          {section.items.length > 0 && (
+            <ul class="mt-3 flex list-disc flex-col gap-2 pl-5 leading-relaxed text-muted-foreground marker:text-accent">
+              {section.items.map(item => (
+                <li>{text(item)}</li>
+              ))}
+            </ul>
+          )}
         </li>
       ))}
-    </ul>
-  </nav>
-</article>
+    </ol>
+    <nav aria-label={t.legal.label} class="mt-14 border-t border-border pt-6">
+      <p class="font-mono text-[0.6875rem] tracking-[0.18em] text-muted-foreground uppercase">{t.legal.related}</p>
+      <ul class="mt-3 flex flex-wrap gap-2">
+        {others.map(id => (
+          <li>
+            <a href={getRelativeLocaleUrl(locale, pages[id].path)} class="btn btn-sm btn-ghost">
+              {t.pages[id].title}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  </article>
+</WithAside>

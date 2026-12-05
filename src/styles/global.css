@@ -60,6 +60,16 @@
  * tokens; these only give the pieces their shape and motion.
  */
 @layer components {
+  /*
+   * The reading measure: a page's content sits in the header's and the
+   * footer's container (BaseLayout), but a paragraph or a list item stays
+   * within about 80 characters. A class with its own width (a card, a
+   * centred line) wins: `:where` adds no weight.
+   */
+  .measure :where(p, li, dd, blockquote, figcaption) {
+    max-width: 80ch;
+  }
+
   /* Buttons: a pill, the brand gradient for the main action, a hairline for the other. */
   .btn {
     display: inline-flex;

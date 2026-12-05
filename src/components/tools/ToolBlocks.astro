@@ -71,6 +71,7 @@ const headingClass: Record<number, string> = {
   if (block.t === 'facts') {
     return block.paragraphs.map(paragraph => (
       <p
+        data-facts={block.name}
         class={
           block.name === 'checked'
             ? 'mt-14 border-t border-border pt-6 text-sm text-muted-foreground'

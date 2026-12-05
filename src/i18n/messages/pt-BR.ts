@@ -12,6 +12,8 @@ export default {
   site: {
     name: wordmark,
     skipToContent: 'Pular para o conteúdo',
+    /** The name of a page's table of contents (src/components/WithAside.astro). */
+    onThisPage: 'Nesta página',
     themeSystem: 'Tema: o do sistema. Mudar para claro',
     themeLight: 'Tema: claro. Mudar para escuro',
     themeDark: 'Tema: escuro. Mudar para o do sistema',

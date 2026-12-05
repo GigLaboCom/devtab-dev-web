@@ -130,6 +130,23 @@ test('every built page is a listed page, apart from the 404', () => {
   );
 });
 
+test('the content of every page but the home page sits in the container of the header and the footer', () => {
+  const container = (classes: string | undefined) =>
+    ['mx-auto', 'max-w-6xl', 'px-4', 'sm:px-6'].every(name => (classes ?? '').split(/\s+/).includes(name));
+  for (const file of files(dist, '.html')) {
+    const html = readFileSync(file, 'utf8');
+    const where = relative(dist, file);
+    const header = /<header\b[\s\S]*?<div class="([^"]*)"/.exec(html)?.[1];
+    const footer = /<footer\b[\s\S]*?<div class="([^"]*)"/.exec(html)?.[1];
+    assert.ok(container(header) && container(footer), `${where}: the header's and the footer's container`);
+    const main = tags(html, 'main')[0]?.get('class') ?? '';
+    // The home page lays out its own full-width sections, each in the same container.
+    if (main.includes('flex-1') && !main.includes('max-w-')) continue;
+    assert.ok(container(main), `${where}: <main> is in the same container (${main})`);
+    assert.ok(main.split(/\s+/).includes('measure'), `${where}: its text keeps the reading measure`);
+  }
+});
+
 test('the sitemap lists every indexed URL once, with its date and all its alternates, and /llms.txt', () => {
   const xml = readFileSync(join(dist, 'sitemap.xml'), 'utf8');
   const entries = [...xml.matchAll(/<url>([\s\S]*?)<\/url>/g)].map(([, body]) => ({

@@ -11,6 +11,8 @@ const en = {
   site: {
     name: wordmark,
     skipToContent: 'Skip to content',
+    /** The name of a page's table of contents (src/components/WithAside.astro). */
+    onThisPage: 'On this page',
     themeSystem: 'Theme: as the system’s. Switch to light',
     themeLight: 'Theme: light. Switch to dark',
     themeDark: 'Theme: dark. Switch to the system’s',
