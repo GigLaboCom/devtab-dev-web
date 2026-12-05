@@ -3,7 +3,7 @@
  "version": 1,
  "from": {
   "version": "0.0.1",
-  "commit": "9bfc96c",
+  "commit": "e7acf3f",
   "dirty": false
  },
  "tool": "html-entities",
@@ -89,7 +89,7 @@
    "history.kinds.encode": "Kodiert",
    "history.kinds.decode": "Dekodiert",
    "history.records": "Der Text, den Sie eingegeben oder eingefügt haben, die Richtung, was Kodieren maskiert und wie es Zahlen schreibt, und das Ergebnis.",
-   "history.never": "Eine Eingabe über 5 MB (das Tool lehnt sie ab). Was gespeichert wird, liegt im Klartext — ein Master-Passwort verschlüsselt es nicht.",
+   "history.never": "Eine Eingabe über 5.242.880 Zeichen (das Tool lehnt sie ab). Was gespeichert wird, liegt im Klartext — ein Master-Passwort verschlüsselt es nicht.",
    "options.direction": "Richtung",
    "options.encode": "Kodieren",
    "options.decode": "Dekodieren",
@@ -104,7 +104,7 @@
    "panes.result": "Ergebnis",
    "placeholders.encode": "Text zum Maskieren",
    "placeholders.decode": "Text mit &amp; und anderen Referenzen",
-   "errors.tooLarge": "Die Eingabe ist größer als 5 MB. Dieses Tool arbeitet mit bis zu 5 MB.",
+   "errors.tooLarge": "Die Eingabe ist länger als {max} Zeichen. Dieses Tool arbeitet mit bis zu {max} Zeichen.",
    "notes.encodedAgain": "Die Eingabe enthält schon HTML-Referenzen. Sie werden erneut kodiert: &amp; wird zu &amp;amp;.",
    "notes.keptC1": {
     "one": "{count} C1-Steuerzeichen (U+0080–U+009F) unverändert gelassen: HTML hat dafür keine Referenz.",
@@ -132,7 +132,7 @@
    "history.kinds.encode": "Encoded",
    "history.kinds.decode": "Decoded",
    "history.records": "The text you typed or pasted, the direction, what Encode escapes and how it writes numbers, and the result.",
-   "history.never": "An input over 5 MB (the tool refuses it). What is kept is kept in clear — a master password does not encrypt it.",
+   "history.never": "An input over 5,242,880 characters (the tool refuses it). What is kept is kept in clear — a master password does not encrypt it.",
    "options.direction": "Direction",
    "options.encode": "Encode",
    "options.decode": "Decode",
@@ -147,7 +147,7 @@
    "panes.result": "Result",
    "placeholders.encode": "Text to escape",
    "placeholders.decode": "Text with &amp; and other references",
-   "errors.tooLarge": "Input is larger than 5 MB. This tool works with up to 5 MB.",
+   "errors.tooLarge": "Input is longer than {max} characters. This tool works with up to {max} characters.",
    "notes.encodedAgain": "The input already contains HTML references. They are encoded again: &amp; becomes &amp;amp;.",
    "notes.keptC1": {
     "one": "{count} C1 control character (U+0080–U+009F) left as is: HTML has no reference for them.",
@@ -175,7 +175,7 @@
    "history.kinds.encode": "Codificado",
    "history.kinds.decode": "Decodificado",
    "history.records": "El texto que escribiste o pegaste, la dirección, qué escapa Codificar y cómo escribe los números, y el resultado.",
-   "history.never": "Una entrada de más de 5 MB (la herramienta la rechaza). Lo que se guarda queda en claro: una contraseña maestra no lo cifra.",
+   "history.never": "Una entrada de más de 5.242.880 caracteres (la herramienta la rechaza). Lo que se guarda queda en claro: una contraseña maestra no lo cifra.",
    "options.direction": "Dirección",
    "options.encode": "Codificar",
    "options.decode": "Decodificar",
@@ -190,7 +190,7 @@
    "panes.result": "Resultado",
    "placeholders.encode": "Texto para escapar",
    "placeholders.decode": "Texto con &amp; y otras referencias",
-   "errors.tooLarge": "La entrada es mayor de 5 MB. Esta herramienta funciona con hasta 5 MB.",
+   "errors.tooLarge": "La entrada supera los {max} caracteres. Esta herramienta funciona con hasta {max} caracteres.",
    "notes.encodedAgain": "La entrada ya contiene referencias HTML. Se codifican de nuevo: &amp; pasa a ser &amp;amp;.",
    "notes.keptC1": {
     "one": "{count} carácter de control C1 (U+0080–U+009F) se deja tal cual: HTML no tiene referencia para él.",
@@ -220,7 +220,7 @@
    "history.kinds.encode": "Encodé",
    "history.kinds.decode": "Décodé",
    "history.records": "Le texte que vous avez saisi ou collé, le sens, ce que l’encodage échappe et comment il écrit les nombres, et le résultat.",
-   "history.never": "Une entrée de plus de 5 Mo (l’outil la refuse). Ce qui est conservé l’est en clair : un mot de passe principal ne le chiffre pas.",
+   "history.never": "Une entrée de plus de 5 242 880 caractères (l’outil la refuse). Ce qui est conservé l’est en clair : un mot de passe principal ne le chiffre pas.",
    "options.direction": "Sens",
    "options.encode": "Encoder",
    "options.decode": "Décoder",
@@ -235,7 +235,7 @@
    "panes.result": "Résultat",
    "placeholders.encode": "Texte à échapper",
    "placeholders.decode": "Texte avec &amp; et d’autres références",
-   "errors.tooLarge": "L’entrée dépasse 5 Mo. Cet outil travaille jusqu’à 5 Mo.",
+   "errors.tooLarge": "L’entrée dépasse {max} caractères. Cet outil travaille jusqu’à {max} caractères.",
    "notes.encodedAgain": "L’entrée contient déjà des références HTML. Elles sont encodées de nouveau : &amp; devient &amp;amp;.",
    "notes.keptC1": {
     "one": "{count} caractère de contrôle C1 (U+0080–U+009F) laissé tel quel : HTML n’a pas de référence pour lui.",
@@ -265,7 +265,7 @@
    "history.kinds.encode": "Codificado",
    "history.kinds.decode": "Decodificado",
    "history.records": "O texto que você digitou ou colou, a direção, o que Codificar escapa e como escreve os números, e o resultado.",
-   "history.never": "Uma entrada acima de 5 MB (a ferramenta a recusa). O que é guardado fica em claro: uma senha mestra não o criptografa.",
+   "history.never": "Uma entrada acima de 5.242.880 caracteres (a ferramenta a recusa). O que é guardado fica em claro: uma senha mestra não o criptografa.",
    "options.direction": "Direção",
    "options.encode": "Codificar",
    "options.decode": "Decodificar",
@@ -280,7 +280,7 @@
    "panes.result": "Resultado",
    "placeholders.encode": "Texto para escapar",
    "placeholders.decode": "Texto com &amp; e outras referências",
-   "errors.tooLarge": "A entrada é maior que 5 MB. Esta ferramenta funciona com até 5 MB.",
+   "errors.tooLarge": "A entrada tem mais de {max} caracteres. Esta ferramenta funciona com até {max} caracteres.",
    "notes.encodedAgain": "A entrada já contém referências HTML. Elas são codificadas de novo: &amp; vira &amp;amp;.",
    "notes.keptC1": {
     "one": "{count} caractere de controle C1 (U+0080–U+009F) deixado como está: o HTML não tem referência para ele.",
@@ -310,7 +310,7 @@
    "history.kinds.encode": "Закодировано",
    "history.kinds.decode": "Декодировано",
    "history.records": "Текст, который вы ввели или вставили, направление, что экранирует «Кодировать», как записываются числа, и результат.",
-   "history.never": "Ввод больше 5 МБ (инструмент его отклоняет). Что сохранено, хранится в открытом виде — мастер-пароль его не шифрует.",
+   "history.never": "Ввод больше 5 242 880 знаков (инструмент его отклоняет). Что сохранено, хранится в открытом виде — мастер-пароль его не шифрует.",
    "options.direction": "Направление",
    "options.encode": "Кодировать",
    "options.decode": "Декодировать",
@@ -325,7 +325,7 @@
    "panes.result": "Результат",
    "placeholders.encode": "Текст для экранирования",
    "placeholders.decode": "Текст с &amp; и другими ссылками",
-   "errors.tooLarge": "Ввод больше 5 МБ. Инструмент работает с вводом до 5 МБ.",
+   "errors.tooLarge": "Ввод длиннее {max} знаков. Инструмент работает с вводом до {max} знаков.",
    "notes.encodedAgain": "Во вводе уже есть ссылки HTML. Они кодируются снова: &amp; превращается в &amp;amp;.",
    "notes.keptC1": {
     "one": "{count} управляющий символ C1 (U+0080–U+009F) оставлен как есть: в HTML для него нет ссылки.",
@@ -654,7 +654,7 @@
       "encode html entities"
      ]
     },
-    "body": "\n# HTML entities encoder and decoder\n\n{{facts.summary}}\n\n{{media.demo}}\n\nThe HTML Entities tool turns text into text that is safe to put into HTML, and turns character references back into\ntext. It runs in the browser tab and works offline: the text is never sent anywhere.\n\n{{ui:options.decode}} reads references the way a browser reads the text of a page: named ones such as `&eacute;`,\nnumbers such as `&#233;` and `&#xE9;`, and the old names a browser accepts without a semicolon, such as `&copy 2024`.\n\n## How it works {#how}\n\nChoose {{ui:options.encode}} or {{ui:options.decode}}, then paste or type into {{ui:panes.input}}. The result appears in\n{{ui:panes.result}} at once.\n\n{{ui:options.encode}} replaces `&`, `<`, `>`, `\"` and `'` with references. With {{ui:scopes.nonAscii}} it also writes\nevery character outside ASCII as a number. Notes under the result say what to check: references in the input that were\nencoded again, or names {{ui:options.decode}} does not know, which stay as they are.\n\n{{ui:options.swap}} moves the result into the input and changes the direction, so you can check the way back.\n\nInput of up to {{facts.limits.LIVE_INPUT}} characters is processed on every change; a larger one a moment after you stop\ntyping. The tool takes up to {{facts.limits.MAX_INPUT}} characters.\n\n## Step by step {#steps}\n\n### Escape text for HTML {#tour.main}\n\n1. Paste text. The characters that HTML treats as markup become references at once. {#step.main.paste}\n2. With {{ui:scopes.nonAscii}}, every character outside ASCII becomes a number too. {#step.main.scope}\n3. {{ui:formats.hex}} writes the numbers in hexadecimal. {#step.main.format}\n4. {{kit:copy.copy}} puts the result on the clipboard. {#step.main.copy}\n\n### Decode references {#tour.decode}\n\n{{media.shot.decoded}}\n\n1. Text that is already escaped gets escaped again, and a note says so. {#step.decode.again}\n2. {{ui:options.decode}} gives the text back. A name the tool does not know stays as it is, and a note names it.\n   {#step.decode.decode}\n\n## Settings {#settings}\n\n{{facts.settings}}\n\n- {{ui:options.encode}} escapes text for HTML. {{ui:options.decode}} turns references back into characters.\n  {#setting.mode}\n- {{ui:scopes.special}} replaces only the characters that HTML treats as markup. {{ui:scopes.nonAscii}} also writes every\n  other character outside ASCII as a numeric reference, for a page or an email that must stay plain ASCII.\n  {#setting.scope}\n- How {{ui:scopes.nonAscii}} writes the numbers: `&#233;` or `&#xE9;`. {#setting.format}\n\n## Limits {#limits}\n\n{{facts.limits}}\n\n## What stays on your computer {#privacy}\n\n{{facts.history}}\n\n## From the new tab {#new-tab}\n\n{{facts.newTab}}\n\n## Related tools {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+    "body": "\n# HTML entities encoder and decoder\n\n{{facts.summary}}\n\n{{media.demo}}\n\nThe HTML Entities tool turns text into text that is safe to put into HTML, and turns character references back into\ntext. It runs in the browser tab and works offline: the text is never sent anywhere.\n\n{{ui:options.decode}} reads references the way a browser reads the text of a page: named ones such as `&eacute;`,\nnumbers such as `&#233;` and `&#xE9;`, and the old names a browser accepts without a semicolon, such as `&copy 2024`.\n\n## How it works {#how}\n\nChoose {{ui:options.encode}} or {{ui:options.decode}}, then paste or type into {{ui:panes.input}}. The result appears in\n{{ui:panes.result}} at once.\n\n{{ui:options.encode}} replaces `&`, `<`, `>`, `\"` and `'` with references. With {{ui:scopes.nonAscii}} it also writes\nevery character outside ASCII as a number. Notes under the result say what to check: references in the input that were\nencoded again, or names {{ui:options.decode}} does not know, which stay as they are.\n\n{{ui:options.swap}} moves the result into the input and changes the direction, so you can check the way back.\n\nInput of up to {{facts.limits.LIVE_INPUT}} characters is processed on every change; a larger one a moment after you stop\ntyping. The tool takes up to {{facts.limits.MAX_INPUT}} characters.\n\n## Step by step {#steps}\n\n### Escape text for HTML {#tour.main}\n\n1. Paste text. The characters that HTML treats as markup become references at once. {#step.main.paste}\n2. With {{ui:scopes.nonAscii}}, every character outside ASCII becomes a number too. {#step.main.scope}\n3. {{ui:formats.hex}} writes the numbers in hexadecimal. {#step.main.format}\n4. {{kit:copy.copy}} puts the result on the clipboard. {#step.main.copy}\n\n### Decode references {#tour.decode}\n\n{{media.shot.decoded}}\n\n1. Text that is already escaped gets escaped again, and a note says so. {#step.decode.again}\n2. {{ui:options.decode}} gives the text back. A name the tool does not know stays as it is, and a note names it.\n   {#step.decode.decode}\n\n## Settings {#settings}\n\n{{facts.settings}}\n\n- {{ui:options.encode}} escapes text for HTML. {{ui:options.decode}} turns references back into characters.\n  {#setting.mode}\n- {{ui:scopes.special}} replaces only the characters that HTML treats as markup. {{ui:scopes.nonAscii}} also writes every\n  other character outside ASCII as a numeric reference, for a page or an email that must stay plain ASCII.\n  {#setting.scope}\n- How {{ui:scopes.nonAscii}} writes the numbers: `&#233;` or `&#xE9;`. {#setting.format}\n\n## Limits {#limits}\n\n{{facts.limits}}\n\n## What stays on your computer {#privacy}\n\n{{facts.history}}\n\n## From the new tab {#new-tab}\n\n{{facts.newTab}}\n\n## Questions and answers {#faq}\n\n### Which characters does it escape? {#faq.which}\n\n{{ui:options.encode}} always replaces `&` with `&amp;`, `<` with `&lt;`, `>` with `&gt;`, `\"` with `&quot;` and `'`\nwith `&#39;`: `<` starts a tag, `&` starts a reference, and the quotes end an attribute value\n([MDN: Character reference](https://developer.mozilla.org/en-US/docs/Glossary/Character_reference)). Every other\ncharacter stays as it is. With {{ui:scopes.nonAscii}}, every character outside ASCII becomes a number as well, for a\npage or an email that must stay plain ASCII; the controls U+0080–U+009F stay as they are, and a note counts them,\nbecause HTML has no reference for them.\n\n### Why `&#39;` and not `&apos;`? {#faq.apos}\n\n`&apos;` is not in HTML 4 ([HTML 4.01, character entity references](https://www.w3.org/TR/html401/sgml/entities.html)),\nwhile XML has it ([XML 1.0, section 4.6](https://www.w3.org/TR/xml/#sec-predefined-ent)); `&#39;` is read by every\nHTML and XML. Beyond the five, {{ui:options.encode}} writes numbers, never names: a character often has several names,\nand a number is read by HTML and XML alike. {{ui:options.decode}} reads `&apos;` too.\n\n### Is the result safe to put into a page? {#faq.safe}\n\nIn the text of an element and in an attribute value in double or single quotes, yes: the five characters that HTML\ntreats as markup are all replaced, so the text cannot open a tag, start a reference or end the value. The tool does not\nknow where the text goes, and escapes for these two places only.\n\n### Why does `&copy 2024` decode without a semicolon? {#faq.semicolon}\n\nBrowsers read 106 old names without the semicolon, and {{ui:options.decode}} reads text as a browser reads the text\nof a page: `&copy 2024` is `© 2024`, and `&notin` is `¬in`, the longest old name that fits. Other names need the\nsemicolon: `&hellip` stays as it is. So a link written in page text as `?a=1&copy=2` reads `?a=1©=2`: write `&` in\nan address as `&amp;`.\n\n### Why is a reference left as it is? {#faq.unknown}\n\n{{ui:options.decode}} knows every named reference of the HTML Standard, 2,125 names. A name it does not know is kept as\nwritten, and a note under the result lists it. Names are case-sensitive: `&eacute;` is `é`, `&Eacute;` is `É`, and\n`&EACUTE;` is not a name. A misspelling such as `&nbps;` stays too.\n\n### Why do I still see `&amp;` after decoding? {#faq.again}\n\nThe text was escaped twice: `&amp;amp;` decodes once, as a browser does, to `&amp;`. Paste the result into\n{{ui:panes.input}} and decode it again. The other way, if you encode text that already has references, the tool\nsays {{ui:notes.encodedAgain}}\n\n### What is the difference between {{ui:formats.decimal}} and {{ui:formats.hex}}? {#faq.numbers}\n\nOnly the way the number is written: `é` is `&#233;` in {{ui:formats.decimal}} and `&#xE9;` in {{ui:formats.hex}},\nwithout leading zeros and with capital letters. Both mean the same character\n([MDN: Character reference](https://developer.mozilla.org/en-US/docs/Glossary/Character_reference)). A character\noutside the Basic Multilingual Plane, such as an emoji, is one reference, never two halves of a surrogate pair.\n\n### Why does `&#150;` decode to a dash? {#faq.c1}\n\nA number from 128 to 159 is read as the Windows-1252 character with that code, as a browser reads it (the five codes\nWindows-1252 leaves empty stay controls): `&#128;` is `€` and `&#150;` is `–`. A number that is not a character — 0, a\nsurrogate, or one past U+10FFFF — becomes `�`.\n\n### Is the text I paste sent anywhere? {#faq.sent}\n\nNo. The tool encodes and decodes in the browser tab, its code makes no network request, and the table of names comes\nwith the extension, so it works offline. With Pro, the history keeps the text and the result in this browser, in clear:\na master password does not encrypt it.\n\n### How large a text can it take? {#faq.limits}\n\nUp to {{facts.limits.MAX_INPUT}} characters; above that the tool says {{ui:errors.tooLarge max=MAX_INPUT}} Up to\n{{facts.limits.LIVE_INPUT}} characters the result follows every change; a larger text is processed a moment after you\nstop typing.\n\n## Related tools {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
    }
   },
   "links": {
@@ -699,7 +699,7 @@
   "lock": {
    "version": 1,
    "tool": "html-entities",
-   "facts": "83eda082c036363a",
+   "facts": "605c75e28628fefb",
    "links": "8c25a703b655d098",
    "tours": {
     "main": {
@@ -749,6 +749,10 @@
       "new-tab": {
        "text": "0ec3284bedd6dc44",
        "refs": "241a95032ba48577"
+      },
+      "faq": {
+       "text": "f2bc97fc84d9ee38",
+       "refs": "99941899aa4d0579"
       },
       "related": {
        "text": "a80875a5ef6ed01d",

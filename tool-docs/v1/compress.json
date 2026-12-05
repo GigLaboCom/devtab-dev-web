@@ -3,7 +3,7 @@
  "version": 1,
  "from": {
   "version": "0.0.1",
-  "commit": "9bfc96c",
+  "commit": "e7acf3f",
   "dirty": false
  },
  "tool": "compress",
@@ -175,6 +175,9 @@
   "LIVE_INPUT": 262144,
   "SETTLE_MS": 300,
   "MAX_OUTPUT": 1073741824,
+  "SHOW_BYTES": 1048576,
+  "CHUNK_BYTES": 1048576,
+  "BROTLI_COMPRESS_MAX": 16777216,
   "MAX_KEPT_INPUT": 1048576
  },
  "history": {
@@ -282,7 +285,7 @@
    "errors.hexOdd": "ungerade Anzahl von Hexadezimalziffern in „{chunk}“",
    "errors.hexEscapeEmpty": "\\x ohne Hexadezimalziffern",
    "errors.hexPrefixEmpty": "0x ohne Hexadezimalziffern",
-   "errors.textTooLarge": "Die Eingabe ist größer als 16 MB. Verwenden Sie für große Eingaben „Datei“.",
+   "errors.textTooLarge": "Die Eingabe ist länger als {max} Zeichen. Verwenden Sie für große Eingaben „Datei“.",
    "errors.fileEmpty": "Die Datei ist leer: Es gibt nichts zu dekomprimieren.",
    "errors.notRecognised": "Das Format wird nicht erkannt: Die Daten beginnen nicht wie gzip (1f 8b), zlib (78 9c, 78 da, …) oder zstd (28 b5 2f fd). Rohes Deflate und brotli haben keine Signatur: Wählen Sie das Format.",
    "errors.notGzip": "Das sind keine gzip-Daten: Sie beginnen nicht mit 1f 8b.",
@@ -426,7 +429,7 @@
    "errors.hexOdd": "odd number of hex digits in \"{chunk}\"",
    "errors.hexEscapeEmpty": "\\x without hex digits",
    "errors.hexPrefixEmpty": "0x without hex digits",
-   "errors.textTooLarge": "Input is larger than 16 MB. Use File for large inputs.",
+   "errors.textTooLarge": "Input is longer than {max} characters. Use File for large inputs.",
    "errors.fileEmpty": "The file is empty: there is nothing to decompress.",
    "errors.notRecognised": "The format is not recognised: the data does not start like gzip (1f 8b), zlib (78 9c, 78 da, …) or zstd (28 b5 2f fd). Raw deflate and brotli have no signature: choose the format.",
    "errors.notGzip": "This is not gzip data: it does not start with 1f 8b.",
@@ -575,7 +578,7 @@
    "errors.hexOdd": "número impar de dígitos hexadecimales en «{chunk}»",
    "errors.hexEscapeEmpty": "\\x sin dígitos hexadecimales",
    "errors.hexPrefixEmpty": "0x sin dígitos hexadecimales",
-   "errors.textTooLarge": "La entrada supera los 16 MB. Usa «Archivo» para entradas grandes.",
+   "errors.textTooLarge": "La entrada supera los {max} caracteres. Usa «Archivo» para entradas grandes.",
    "errors.fileEmpty": "El archivo está vacío: no hay nada que descomprimir.",
    "errors.notRecognised": "No se reconoce el formato: los datos no empiezan como gzip (1f 8b), zlib (78 9c, 78 da, …) o zstd (28 b5 2f fd). Deflate sin formato y brotli no tienen firma: elige el formato.",
    "errors.notGzip": "No son datos gzip: no empiezan por 1f 8b.",
@@ -724,7 +727,7 @@
    "errors.hexOdd": "nombre impair de chiffres hexadécimaux dans « {chunk} »",
    "errors.hexEscapeEmpty": "\\x sans chiffres hexadécimaux",
    "errors.hexPrefixEmpty": "0x sans chiffres hexadécimaux",
-   "errors.textTooLarge": "L’entrée dépasse 16 Mo. Utilisez « Fichier » pour les grandes entrées.",
+   "errors.textTooLarge": "L’entrée dépasse {max} caractères. Utilisez « Fichier » pour les grandes entrées.",
    "errors.fileEmpty": "Le fichier est vide : il n’y a rien à décompresser.",
    "errors.notRecognised": "Le format n’est pas reconnu : les données ne commencent pas comme du gzip (1f 8b), du zlib (78 9c, 78 da, …) ou du zstd (28 b5 2f fd). Le deflate brut et le brotli n’ont pas de signature : choisissez le format.",
    "errors.notGzip": "Ce ne sont pas des données gzip : elles ne commencent pas par 1f 8b.",
@@ -873,7 +876,7 @@
    "errors.hexOdd": "número ímpar de dígitos hexadecimais em “{chunk}”",
    "errors.hexEscapeEmpty": "\\x sem dígitos hexadecimais",
    "errors.hexPrefixEmpty": "0x sem dígitos hexadecimais",
-   "errors.textTooLarge": "A entrada tem mais de 16 MB. Use “Arquivo” para entradas grandes.",
+   "errors.textTooLarge": "A entrada tem mais de {max} caracteres. Use “Arquivo” para entradas grandes.",
    "errors.fileEmpty": "O arquivo está vazio: não há nada para descompactar.",
    "errors.notRecognised": "O formato não foi reconhecido: os dados não começam como gzip (1f 8b), zlib (78 9c, 78 da, …) ou zstd (28 b5 2f fd). Deflate bruto e brotli não têm assinatura: escolha o formato.",
    "errors.notGzip": "Estes não são dados gzip: eles não começam com 1f 8b.",
@@ -1027,7 +1030,7 @@
    "errors.hexOdd": "нечётное число шестнадцатеричных цифр в «{chunk}»",
    "errors.hexEscapeEmpty": "после \\x нет шестнадцатеричных цифр",
    "errors.hexPrefixEmpty": "после 0x нет шестнадцатеричных цифр",
-   "errors.textTooLarge": "Ввод больше 16 МБ. Для больших данных выберите «Файл».",
+   "errors.textTooLarge": "Ввод длиннее {max} знаков. Для больших данных выберите «Файл».",
    "errors.fileEmpty": "Файл пуст: распаковывать нечего.",
    "errors.notRecognised": "Формат не определён: данные не начинаются как gzip (1f 8b), zlib (78 9c, 78 da, …) или zstd (28 b5 2f fd). У сырого deflate и brotli нет сигнатуры: выберите формат.",
    "errors.notGzip": "Это не данные gzip: они не начинаются с 1f 8b.",
@@ -1527,7 +1530,7 @@
       "gzip compress"
      ]
     },
-    "body": "\n# Decompress gzip, zlib, zstd and brotli offline\n\n{{facts.summary}}\n\n{{media.demo}}\n\nThe tool opens compressed values found in a log, a cookie, a message queue or a response body (`H4sI…`, `eJz…`,\n`KLUv/…`) and shows what is inside, with the sizes before and after. It also goes the other way and prepares such a\nvalue for a test.\n\nIt works in the browser tab, offline. Neither the input nor the result is sent anywhere.\n\n## How it works {#how}\n\nIn {{ui:options.decompress}} mode, paste Base64 or hex into {{ui:panes.input}}, or give it a file: choose\n{{ui:inputs.file}} and drop one, or paste a file anywhere on the page. With the format on {{ui:formats.auto}}, gzip,\nzlib and zstd are recognised by their first bytes. Raw deflate and brotli have no signature: choose them in\n{{ui:options.format}}.\n\nThe result is shown as text when its bytes are UTF-8 text, otherwise in hex; {{ui:options.view}} switches between\nthem. The line under the panes gives the format, the sizes and the ratio, and for gzip the fields of its header follow.\nWhen the result is compressed data itself, {{ui:buttons.decompressAgain}} opens it the same way.\n\nA result too large to show is previewed, and {{ui:buttons.save}} writes it to a file as it is made. The work runs in\nbackground workers, so the page keeps answering. The tool stops at {{facts.limits.MAX_OUTPUT}} bytes of output, so a\ndecompression bomb cannot fill the memory.\n\nIn {{ui:options.compress}} mode, text, hex, Base64 or a file becomes gzip, zlib, raw deflate, zstd or brotli, shown in\nBase64 or hex. The same input always gives the same bytes: the gzip header carries no name and no time unless you ask\nfor them.\n\n## Step by step {#steps}\n\n### Decompress a gzip value {#tour.main}\n\n1. Paste Base64. gzip is recognised by its first bytes, and the text inside is shown. {#step.main.paste}\n2. The gzip header: no file name and no time here, written on Unix. {#step.main.header}\n3. {{kit:copy.copy}} puts the text on the clipboard. {#step.main.copy}\n\n### Brotli has no signature {#tour.brotli}\n\n{{media.shot.not-recognised}}\n\n1. brotli has no signature, so the format is not recognised. {#step.brotli.paste}\n2. Choose brotli in {{ui:options.format}}: the text appears. {#step.brotli.choose}\n\n### Compress text {#tour.compress}\n\n1. Switch to {{ui:options.compress}}. {#step.compress.direction}\n2. Enter text: the gzip data appears in Base64, with its sizes. {#step.compress.text}\n\n## Settings {#settings}\n\n{{facts.settings}}\n\n- Which way the tool works. Each direction keeps its own input. {#setting.direction}\n- {{ui:options.decompress}}: the format of the data. {{ui:formats.auto}} reads the first bytes. {#setting.dFormat}\n- {{ui:options.compress}}: the format to write. {#setting.cFormat}\n- zstd only: a higher level gives smaller data and takes longer. {#setting.zstdLevel}\n- brotli only: a higher quality gives smaller data and takes longer. {#setting.brotliQuality}\n- gzip of a file only: writes the file's name and modification time into the header, as gzip does by default.\n  {#setting.keepName}\n- {{ui:options.decompress}}: how the input is written, or a file. {#setting.dInput}\n- {{ui:options.compress}}: how the input is written, or a file. {#setting.cInput}\n- {{ui:options.decompress}}: how the result is shown. Text when its bytes are UTF-8 text, otherwise hex, unless you\n  choose. {#setting.view}\n- {{ui:options.compress}}: how the compressed bytes are written. {#setting.encoding}\n\n## Limits {#limits}\n\n{{facts.limits}}\n\n## What stays on your computer {#privacy}\n\n{{facts.history}}\n\n## From the new tab {#new-tab}\n\n{{facts.newTab}}\n\n## Related tools {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+    "body": "\n# Decompress gzip, zlib, zstd and brotli offline\n\n{{facts.summary}}\n\n{{media.demo}}\n\nThe tool opens compressed values found in a log, a cookie, a message queue or a response body (`H4sI…`, `eJz…`,\n`KLUv/…`) and shows what is inside, with the sizes before and after. It also goes the other way and prepares such a\nvalue for a test.\n\nIt works in the browser tab, offline. Neither the input nor the result is sent anywhere.\n\n## How it works {#how}\n\nIn {{ui:options.decompress}} mode, paste Base64 or hex into {{ui:panes.input}}, or give it a file: choose\n{{ui:inputs.file}} and drop one, or paste a file anywhere on the page. With the format on {{ui:formats.auto}}, gzip,\nzlib and zstd are recognised by their first bytes. Raw deflate and brotli have no signature: choose them in\n{{ui:options.format}}.\n\nThe result is shown as text when its bytes are UTF-8 text, otherwise in hex; {{ui:options.view}} switches between\nthem. The line under the panes gives the format, the sizes and the ratio, and for gzip the fields of its header follow.\nWhen the result is compressed data itself, {{ui:buttons.decompressAgain}} opens it the same way.\n\nA result too large to show is previewed, and {{ui:buttons.save}} writes it to a file as it is made. The work runs in\nbackground workers, so the page keeps answering. The tool stops at {{facts.limits.MAX_OUTPUT}} bytes of output, so a\ndecompression bomb cannot fill the memory.\n\nIn {{ui:options.compress}} mode, text, hex, Base64 or a file becomes gzip, zlib, raw deflate, zstd or brotli, shown in\nBase64 or hex. The same input always gives the same bytes: the gzip header carries no name and no time unless you ask\nfor them.\n\n## Step by step {#steps}\n\n### Decompress a gzip value {#tour.main}\n\n1. Paste Base64. gzip is recognised by its first bytes, and the text inside is shown. {#step.main.paste}\n2. The gzip header: no file name and no time here, written on Unix. {#step.main.header}\n3. {{kit:copy.copy}} puts the text on the clipboard. {#step.main.copy}\n\n### Brotli has no signature {#tour.brotli}\n\n{{media.shot.not-recognised}}\n\n1. brotli has no signature, so the format is not recognised. {#step.brotli.paste}\n2. Choose brotli in {{ui:options.format}}: the text appears. {#step.brotli.choose}\n\n### Compress text {#tour.compress}\n\n1. Switch to {{ui:options.compress}}. {#step.compress.direction}\n2. Enter text: the gzip data appears in Base64, with its sizes. {#step.compress.text}\n\n## Settings {#settings}\n\n{{facts.settings}}\n\n- Which way the tool works. Each direction keeps its own input. {#setting.direction}\n- {{ui:options.decompress}}: the format of the data. {{ui:formats.auto}} reads the first bytes. {#setting.dFormat}\n- {{ui:options.compress}}: the format to write. {#setting.cFormat}\n- zstd only: a higher level gives smaller data and takes longer. {#setting.zstdLevel}\n- brotli only: a higher quality gives smaller data and takes longer. {#setting.brotliQuality}\n- gzip of a file only: writes the file's name and modification time into the header, as gzip does by default.\n  {#setting.keepName}\n- {{ui:options.decompress}}: how the input is written, or a file. {#setting.dInput}\n- {{ui:options.compress}}: how the input is written, or a file. {#setting.cInput}\n- {{ui:options.decompress}}: how the result is shown. Text when its bytes are UTF-8 text, otherwise hex, unless you\n  choose. {#setting.view}\n- {{ui:options.compress}}: how the compressed bytes are written. {#setting.encoding}\n\n## Limits {#limits}\n\n{{facts.limits}}\n\n## What stays on your computer {#privacy}\n\n{{facts.history}}\n\n## From the new tab {#new-tab}\n\n{{facts.newTab}}\n\n## Questions and answers {#faq}\n\n### Why does it say the format is not recognised? {#faq.unrecognised}\n\n{{ui:formats.auto}} looks only at the first bytes: gzip starts with `1f 8b`\n([RFC 1952, section 2](https://www.rfc-editor.org/rfc/rfc1952.html#section-2)), zlib with a two-byte header whose check\nholds ([RFC 1950, section 2](https://www.rfc-editor.org/rfc/rfc1950.html#section-2)), zstd with `28 b5 2f fd`\n([RFC 8878, section 3.1.1](https://www.rfc-editor.org/rfc/rfc8878.html#section-3.1.1)). Raw deflate and brotli start with\nno such bytes, so the tool says {{ui:errors.notRecognised}} Choose the format in {{ui:options.format}}. If the input is\nwritten the other way, the tool says {{ui:hints.base64}} or {{ui:hints.hex}}\n\n### What do H4sI, eJz and KLUv/ at the start mean? {#faq.prefixes}\n\nThey are the first bytes of a format written in Base64. gzip's `1f 8b 08` becomes `H4sI`, zlib's usual header `78 9c`\nbecomes `eJ`, as in `eJz…`, and zstd's `28 b5 2f fd` becomes `KLUv/`. Paste such a value with\n{{ui:options.inputEncoding}} on Base64 and {{ui:formats.auto}} finds the format.\n\n### What is the difference between gzip, zlib and raw deflate? {#faq.wrappers}\n\nAll three hold the same deflate data ([RFC 1951](https://www.rfc-editor.org/rfc/rfc1951.html)). Raw deflate is that data\nalone. zlib adds a two-byte header and an Adler-32 checksum at the end\n([RFC 1950](https://www.rfc-editor.org/rfc/rfc1950.html#section-2)). gzip adds a longer header, which can carry a file name\nand a time, and a CRC-32 and the length at the end ([RFC 1952](https://www.rfc-editor.org/rfc/rfc1952.html#section-2)); the\ntool shows the header's fields under the result. The HTTP coding called `deflate` is zlib, not raw deflate\n([RFC 9110, section 8.4.1.2](https://www.rfc-editor.org/rfc/rfc9110.html#section-8.4.1.2)).\n\n### What do the error messages mean? {#faq.messages}\n\n- {{ui:errors.truncated}} zstd and brotli say it in their own words: {{ui:errors.zstdTruncated}}\n  {{ui:errors.brotliTruncated}}\n- {{ui:errors.gzipCrc}} {{ui:errors.gzipLength}} {{ui:errors.zlibAdler}} {{ui:errors.zstdChecksum}} The checksum\n  at the end is the format's own check that the data came through whole.\n- {{ui:errors.invalidDeflate}}\n- {{ui:errors.notGzip}} {{ui:errors.notZstd}} The format was chosen by hand, and the data starts otherwise.\n- A zlib stream may need a preset dictionary that is not part of the data; the tool names its id and cannot go on.\n- An error in the Base64 or the hex names the line and the column of the first wrong character.\n\n### Why did the decompression stop? {#faq.bomb}\n\nSmall compressed data can unpack to an enormous result. The tool stops at {{facts.limits.MAX_OUTPUT}} bytes of output\nand says how much input gave that much output, and at what ratio, so a page never fills the memory. For the same\nreason it refuses a zstd frame that asks for a large window: {{ui:errors.zstdWindow}}\n\n### Why is the result shown in hex and not as text? {#faq.hex}\n\nThe result is shown as text only when its bytes are valid UTF-8; otherwise it is hex, and a note says from which byte\nit is not text, or where a NUL byte is. {{ui:options.view}} shows it as text, hex or Base64 anyway. When the result is\ncompressed data itself, a note says so and {{ui:buttons.decompressAgain}} opens it.\n\n### Can I choose the compression level? {#faq.level}\n\nFor zstd, choose its {{ui:options.level}}, {{facts.defaults.zstdLevel}} by default; for brotli, its\n{{ui:options.quality}}, {{facts.defaults.brotliQuality}} by default. gzip, zlib and raw deflate are made by the\nbrowser's [CompressionStream](https://developer.mozilla.org/en-US/docs/Web/API/CompressionStream/CompressionStream), which takes\nno level. The same input always gives the same bytes: the gzip header carries no name and no time unless\n{{ui:options.keepName}} is on.\n\n### How large an input can it take? {#faq.limits}\n\nIn the text field, up to {{facts.limits.MAX_TEXT_INPUT}} characters; above that the tool says\n{{ui:errors.textTooLarge max=MAX_TEXT_INPUT}} A file has no such limit: it is read a piece at a time. The output stops at\n{{facts.limits.MAX_OUTPUT}} bytes. Brotli compression is the exception: {{ui:errors.brotliTooLarge}} Up to\n{{facts.limits.LIVE_INPUT}} characters the result follows every change; a larger input is worked on when you stop\ntyping.\n\n### Is my data uploaded anywhere? {#faq.sent}\n\nNo. The tool decompresses and compresses in the browser tab, in background workers; the zstd and brotli code is part of\nthe tool, and its code makes no network request, so it works offline too. With Pro, the history keeps in this browser\nwhat you decompressed or compressed, the format, the options and the sizes, in clear: a master password does not\nencrypt them. An input over {{facts.limits.MAX_KEPT_INPUT}} bytes, a file's name and the result are never kept.\n\n### Which standards does it follow? {#faq.standards}\n\n[RFC 1951](https://www.rfc-editor.org/rfc/rfc1951.html) (deflate), [RFC 1950](https://www.rfc-editor.org/rfc/rfc1950.html)\n(zlib), [RFC 1952](https://www.rfc-editor.org/rfc/rfc1952.html) (gzip), [RFC 8878](https://www.rfc-editor.org/rfc/rfc8878.html)\n(zstd) and [RFC 7932](https://www.rfc-editor.org/rfc/rfc7932.html) (brotli). Several gzip members are decompressed one after\nanother, and bytes after the end of the data are ignored with a note.\n\n## Related tools {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
    }
   },
   "links": {
@@ -1572,7 +1575,7 @@
   "lock": {
    "version": 1,
    "tool": "compress",
-   "facts": "abba6e47c0631827",
+   "facts": "45d1dd487c9fe4da",
    "links": "783b93688415003b",
    "tours": {
     "main": {
@@ -1627,6 +1630,10 @@
       "new-tab": {
        "text": "0ec3284bedd6dc44",
        "refs": "241a95032ba48577"
+      },
+      "faq": {
+       "text": "10d7891d23720cd8",
+       "refs": "301b44dda3430290"
       },
       "related": {
        "text": "a80875a5ef6ed01d",

@@ -3,7 +3,7 @@
  "version": 1,
  "from": {
   "version": "0.0.1",
-  "commit": "9bfc96c",
+  "commit": "e7acf3f",
   "dirty": false
  },
  "tool": "case",
@@ -61,11 +61,11 @@
    "definition.summary": "Wandelt Text und Bezeichner in camelCase, snake_case, kebab-case und andere Schreibweisen um.",
    "history.kinds.convert": "Umgewandelt",
    "history.records": "Der eingegebene oder eingefügte Text und die Schreibweise, die Sie kopiert haben.",
-   "history.never": "Die umgewandelten Ergebnisse (sie werden aus dem Text neu berechnet) und ein Text über 512 KB (das Tool lehnt ihn ab).",
+   "history.never": "Die umgewandelten Ergebnisse (sie werden aus dem Text neu berechnet) und ein Text über 524.288 Zeichen (das Tool lehnt ihn ab).",
    "panes.text": "Text",
    "placeholders.input": "Namen oder Text einfügen, einen pro Zeile",
    "messages.hint": "Jede Zeile wird für sich umgewandelt. Wörter werden an Leerzeichen, Satzzeichen, _ - . / und bei Wechseln der Groß-/Kleinschreibung getrennt.",
-   "messages.tooLarge": "Der Text ist größer als 512 KB. Der Schreibweisen-Umwandler verarbeitet bis zu 512 KB.",
+   "messages.tooLarge": "Der Text ist länger als {max} Zeichen. Der Schreibweisen-Umwandler verarbeitet bis zu {max} Zeichen.",
    "messages.cases": "Schreibweisen",
    "messages.copy": "{name} kopieren",
    "messages.copied": "{name} kopiert",
@@ -89,11 +89,11 @@
    "definition.summary": "Convert text and identifiers to camelCase, snake_case, kebab-case and other cases.",
    "history.kinds.convert": "Converted",
    "history.records": "The text you typed or pasted, and which case you copied.",
-   "history.never": "The converted results (they are worked out again from the text) and a text over 512 KB (the tool refuses it).",
+   "history.never": "The converted results (they are worked out again from the text) and a text over 524,288 characters (the tool refuses it).",
    "panes.text": "Text",
    "placeholders.input": "Paste names or text, one per line",
    "messages.hint": "Each line is converted on its own. Words split at spaces, punctuation, _ - . / and at case changes.",
-   "messages.tooLarge": "Text is larger than 512 KB. Case Converter works with up to 512 KB.",
+   "messages.tooLarge": "Text is longer than {max} characters. Case Converter works with up to {max} characters.",
    "messages.cases": "Cases",
    "messages.copy": "Copy {name}",
    "messages.copied": "Copied {name}",
@@ -117,11 +117,11 @@
    "definition.summary": "Convierte texto e identificadores a camelCase, snake_case, kebab-case y otros formatos.",
    "history.kinds.convert": "Convertido",
    "history.records": "El texto que escribiste o pegaste y el formato que copiaste.",
-   "history.never": "Los resultados convertidos (se calculan de nuevo a partir del texto) y un texto de más de 512 KB (la herramienta lo rechaza).",
+   "history.never": "Los resultados convertidos (se calculan de nuevo a partir del texto) y un texto de más de 524.288 caracteres (la herramienta lo rechaza).",
    "panes.text": "Texto",
    "placeholders.input": "Pega nombres o texto, uno por línea",
    "messages.hint": "Cada línea se convierte por separado. Las palabras se separan en espacios, signos de puntuación, _ - . / y en los cambios entre mayúsculas y minúsculas.",
-   "messages.tooLarge": "El texto supera los 512 KB. El conversor trabaja con hasta 512 KB.",
+   "messages.tooLarge": "El texto supera los {max} caracteres. El conversor trabaja con hasta {max} caracteres.",
    "messages.cases": "Formatos",
    "messages.copy": "Copiar {name}",
    "messages.copied": "Copiado {name}",
@@ -147,11 +147,11 @@
    "definition.summary": "Convertit du texte et des identifiants en camelCase, snake_case, kebab-case et autres formes.",
    "history.kinds.convert": "Converti",
    "history.records": "Le texte que vous avez saisi ou collé, et la forme que vous avez copiée.",
-   "history.never": "Les résultats convertis (ils sont recalculés à partir du texte) et un texte de plus de 512 Ko (l’outil le refuse).",
+   "history.never": "Les résultats convertis (ils sont recalculés à partir du texte) et un texte de plus de 524 288 caractères (l’outil le refuse).",
    "panes.text": "Texte",
    "placeholders.input": "Collez des noms ou du texte, un par ligne",
    "messages.hint": "Chaque ligne est convertie séparément. Les mots se séparent aux espaces, à la ponctuation, à _ - . / et aux changements de casse.",
-   "messages.tooLarge": "Le texte dépasse 512 Ko. Le convertisseur de casse traite jusqu’à 512 Ko.",
+   "messages.tooLarge": "Le texte dépasse {max} caractères. Le convertisseur de casse traite jusqu’à {max} caractères.",
    "messages.cases": "Formes",
    "messages.copy": "Copier {name}",
    "messages.copied": "{name} copié",
@@ -177,11 +177,11 @@
    "definition.summary": "Converte texto e identificadores para camelCase, snake_case, kebab-case e outras formas.",
    "history.kinds.convert": "Convertido",
    "history.records": "O texto que você digitou ou colou e a forma que você copiou.",
-   "history.never": "Os resultados convertidos (eles são calculados de novo a partir do texto) e um texto acima de 512 KB (a ferramenta o recusa).",
+   "history.never": "Os resultados convertidos (eles são calculados de novo a partir do texto) e um texto acima de 524.288 caracteres (a ferramenta o recusa).",
    "panes.text": "Texto",
    "placeholders.input": "Cole nomes ou texto, um por linha",
    "messages.hint": "Cada linha é convertida separadamente. As palavras são separadas em espaços, pontuação, _ - . / e nas mudanças de maiúsculas e minúsculas.",
-   "messages.tooLarge": "O texto é maior que 512 KB. O conversor de caixa trabalha com até 512 KB.",
+   "messages.tooLarge": "O texto tem mais de {max} caracteres. O conversor de caixa trabalha com até {max} caracteres.",
    "messages.cases": "Formas",
    "messages.copy": "Copiar {name}",
    "messages.copied": "{name} copiado",
@@ -207,11 +207,11 @@
    "definition.summary": "Преобразует текст и идентификаторы в camelCase, snake_case, kebab-case и другие виды записи.",
    "history.kinds.convert": "Преобразовано",
    "history.records": "Введённый или вставленный текст и то, какую запись вы скопировали.",
-   "history.never": "Результаты преобразования (они строятся заново из текста) и текст больше 512 КБ (инструмент его не принимает).",
+   "history.never": "Результаты преобразования (они строятся заново из текста) и текст больше 524 288 знаков (инструмент его не принимает).",
    "panes.text": "Текст",
    "placeholders.input": "Вставьте названия или текст, по одному в строке",
    "messages.hint": "Каждая строка преобразуется отдельно. Слова разделяются по пробелам, знакам препинания, _ - . / и по смене регистра.",
-   "messages.tooLarge": "Текст больше 512 КБ. Преобразователь регистра работает с текстом до 512 КБ.",
+   "messages.tooLarge": "Текст длиннее {max} знаков. Преобразователь регистра работает с текстом до {max} знаков.",
    "messages.cases": "Виды записи",
    "messages.copy": "Копировать {name}",
    "messages.copied": "Скопировано: {name}",
@@ -506,7 +506,7 @@
       "convert case"
      ]
     },
-    "body": "\n# Case converter\n\n{{facts.summary}}\n\n{{media.demo}}\n\n{{facts.title}} shows a name or a text in thirteen cases at once, from camelCase to UPPER CASE, each with its own\n{{kit:copy.copy}} button. There is nothing to choose: paste, and copy the form you need.\n\nIt works in the browser tab, offline: the text is never sent anywhere.\n\n## How it works {#how}\n\nType or paste into {{ui:panes.text}}. Each line is converted on its own, so a list of names stays a list. A name is cut\ninto words at spaces, at punctuation, at `_ - . /` and where the case changes; letters in capitals stay one word, so\n`XMLHttpRequest` is `XML`, `Http` and `Request`, and a digit stays with the word before it.\n\nThe forms built from words drop the punctuation between them. lower case and UPPER CASE only change the letters and keep\neverything else as it is. A line with no words gives an empty form, and its {{kit:copy.copy}} is off.\n\nText of up to {{facts.limits.LIVE_INPUT}} characters is converted as you type; a larger one a moment after you stop. The\ntool takes up to {{facts.limits.MAX_INPUT}} characters.\n\n## Step by step {#steps}\n\n### Convert a name {#tour.main}\n\n1. Paste a name: every case is shown at once, one under another. {#step.main.paste}\n2. Title Case keeps a word in capitals as it is: `XML Http Request`. {#step.main.title}\n3. Each case has its own {{kit:copy.copy}} button. {#step.main.copy}\n\n### Convert a list {#tour.lines}\n\n{{media.shot.lines}}\n\n1. Paste several names, one per line: each line is converted on its own. {#step.lines.paste}\n2. {{kit:copy.copy}} takes every line of the form. {#step.lines.copy}\n\n## Limits {#limits}\n\n{{facts.limits}}\n\n## What stays on your computer {#privacy}\n\n{{facts.history}}\n\n## Related tools {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+    "body": "\n# Case converter\n\n{{facts.summary}}\n\n{{media.demo}}\n\n{{facts.title}} shows a name or a text in thirteen cases at once, from camelCase to UPPER CASE, each with its own\n{{kit:copy.copy}} button. There is nothing to choose: paste, and copy the form you need.\n\nIt works in the browser tab, offline: the text is never sent anywhere.\n\n## How it works {#how}\n\nType or paste into {{ui:panes.text}}. Each line is converted on its own, so a list of names stays a list. A name is cut\ninto words at spaces, at punctuation, at `_ - . /` and where the case changes; letters in capitals stay one word, so\n`XMLHttpRequest` is `XML`, `Http` and `Request`, and a digit stays with the word before it.\n\nThe forms built from words drop the punctuation between them. lower case and UPPER CASE only change the letters and keep\neverything else as it is. A line with no words gives an empty form, and its {{kit:copy.copy}} is off.\n\nText of up to {{facts.limits.LIVE_INPUT}} characters is converted as you type; a larger one a moment after you stop. The\ntool takes up to {{facts.limits.MAX_INPUT}} characters.\n\n## Step by step {#steps}\n\n### Convert a name {#tour.main}\n\n1. Paste a name: every case is shown at once, one under another. {#step.main.paste}\n2. Title Case keeps a word in capitals as it is: `XML Http Request`. {#step.main.title}\n3. Each case has its own {{kit:copy.copy}} button. {#step.main.copy}\n\n### Convert a list {#tour.lines}\n\n{{media.shot.lines}}\n\n1. Paste several names, one per line: each line is converted on its own. {#step.lines.paste}\n2. {{kit:copy.copy}} takes every line of the form. {#step.lines.copy}\n\n## Limits {#limits}\n\n{{facts.limits}}\n\n## What stays on your computer {#privacy}\n\n{{facts.history}}\n\n## Questions and answers {#faq}\n\n### What is the difference between camelCase, PascalCase, snake_case and kebab-case? {#faq.cases}\n\nThey join the same words in different ways. For `user id`:\n\n- {{logic:camelCase}}: the first word in lower case, the others with a capital, nothing between: `userId`.\n- {{logic:PascalCase}}: every word with a capital: `UserId`.\n- {{logic:snake_case}} and {{logic:CONSTANT_CASE}}: words joined with `_`, in lower or in upper case: `user_id`,\n  `USER_ID`.\n- {{logic:kebab-case}}, {{logic:UPPER-KEBAB-CASE}} and {{logic:Train-Case}}: words joined with `-`: `user-id`,\n  `USER-ID`, `User-Id`.\n- {{logic:dot.case}} and {{logic:path/case}}: words joined with `.` or `/`: `user.id`, `user/id`.\n- {{logic:Title Case}} and {{logic:Sentence case}}: words with spaces, for text: `User Id`, `User id`.\n- {{logic:lower case}} and {{logic:UPPER CASE}}: the whole line with only its letters changed.\n\nThe tool shows all of them at once.\n\n### How does it split a name into words? {#faq.words}\n\nAt spaces, at punctuation, at `_ - . /` and where the case changes: `firstName` is `first` and `Name`. Capitals in a row\nare one word, and the last of them starts the next word when a lower-case letter follows: `XMLHttpRequest` is `XML`,\n`Http` and `Request`. A digit stays with the letters before it: `base64Encode` is `base64` and `Encode`, and `v2Api` is\n`v2` and `Api`. Separators at the start or the end, or several in a row, make no empty words, so `_private` gives\n`private`.\n\n### What happens to acronyms like ID or HTTP? {#faq.acronyms}\n\nIn the forms for code an acronym becomes a word like the others: `getID` gives `getId` in {{logic:camelCase}} and\n`get_id` in {{logic:snake_case}}; `HTTPServer` gives `httpServer` and `HttpServer`. {{logic:Title Case}} and\n{{logic:Sentence case}} keep an acronym in capitals: `Get ID`, `HTTP server`. A line written all in capitals is not kept\nthat way: `USE HTTP` gives `Use Http` in {{logic:Title Case}}.\n\n### Which words does Title Case keep in lower case? {#faq.title}\n\nInside a line, the articles `a`, `an` and `the`; the conjunctions `and`, `but`, `or`, `nor`, `for`, `so` and `yet`; and\nthe short prepositions `as`, `at`, `by`, `in`, `of`, `off`, `on`, `per`, `to`, `up`, `via` and `vs`. The first and the\nlast word always get a capital: `of mice and men` gives `Of Mice and Men`. {{logic:Sentence case}} gives a capital only\nto the first word and adds no full stop.\n\n### Can I convert camelCase back to snake_case? {#faq.back}\n\nYes: paste the camelCase name, and {{logic:snake_case}} is among the forms. Some names do not come back exactly, because\njoining words with nothing between them loses where they met: `a b c` in {{logic:camelCase}} is `aBC`, which reads back\nas `a` and `BC`, and `version 2` is `version2`, one word.\n\n### Can it convert a list of names at once? {#faq.lines}\n\nYes. Each line is converted on its own, and the line breaks stay where they were, so a list stays a list. Empty lines\nstay too; in the forms built from words, spaces at the start of a line go. {{kit:copy.copy}} takes every line of the form.\n\n### What happens to apostrophes, punctuation and emoji? {#faq.punctuation}\n\nThe forms built from words keep only the words. An apostrophe inside a word stays in {{logic:Title Case}} and\n{{logic:Sentence case}} and goes in the forms for code: `don't` gives `DONT` in {{logic:CONSTANT_CASE}}. An emoji or\nanother sign between letters separates words: `foo😀bar` gives `fooBar`. {{logic:lower case}} and {{logic:UPPER CASE}}\nchange only the letters and keep everything else, emoji included.\n\n### Does it work with letters other than English? {#faq.unicode}\n\nYes. Letters of any script are word characters, so `привет мир` gives `приветМир` in {{logic:camelCase}}. Letters are\nchanged by the Unicode case mappings, the same in every language\n([ECMA-262, String.prototype.toLowerCase](https://tc39.es/ecma262/#sec-string.prototype.tolowercase)): `istanbul` gives\n`ISTANBUL`, not the Turkish `İSTANBUL`, and Greek `ΟΣ` gives `Ος` with its final sigma. Letters without case, such as\nChinese, are not split by case.\n\n### Is the text I paste sent anywhere? {#faq.sent}\n\nNo. The tool converts in the browser tab, and its code makes no network request, so it works offline too. With Pro, the\nhistory keeps the text you typed or pasted and which case you copied, in this browser; the converted forms are never\nkept, they are worked out again from the text.\n\n### How much text can it take? {#faq.limits}\n\nUp to {{facts.limits.MAX_INPUT}} characters; above that the tool says {{ui:messages.tooLarge max=MAX_INPUT}} Up to\n{{facts.limits.LIVE_INPUT}} characters are converted as you type, a larger text a moment after you stop.\n\n## Related tools {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
    }
   },
   "links": {
@@ -545,7 +545,7 @@
   "lock": {
    "version": 1,
    "tool": "case",
-   "facts": "e1f325377946cfb3",
+   "facts": "b0b6821f3742f644",
    "links": "cc79e7e87e5feb28",
    "tours": {
     "main": {
@@ -585,6 +585,10 @@
       "privacy": {
        "text": "30f2b5a4b1ffe292",
        "refs": "4650a78357f15afb"
+      },
+      "faq": {
+       "text": "61b40e44bf6d3f4d",
+       "refs": "470ed9faef2e73e6"
       },
       "related": {
        "text": "a80875a5ef6ed01d",

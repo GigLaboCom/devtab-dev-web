@@ -3,7 +3,7 @@
  "version": 1,
  "from": {
   "version": "0.0.1",
-  "commit": "9bfc96c",
+  "commit": "e7acf3f",
   "dirty": false
  },
  "tool": "curl-to-code",
@@ -101,7 +101,7 @@
    "panes.command": "curl-Befehl",
    "panes.code": "Code",
    "status.large": "Großer Befehl: Drücken Sie „Umwandeln“ (Strg+Eingabe).",
-   "status.tooLarge": "Der Befehl ist größer als 16 MB.",
+   "status.tooLarge": "Der Befehl ist länger als {max} Zeichen.",
    "status.error": "Zeile {line}, Spalte {column}: {message}",
    "status.writerNotLoaded": "Der Generator für {target} wurde nicht geladen: {detail}",
    "status.convertStopped": "Umwandlung angehalten: {detail}",
@@ -161,7 +161,7 @@
    "panes.command": "curl command",
    "panes.code": "Code",
    "status.large": "Large command: press Convert (Ctrl+Enter).",
-   "status.tooLarge": "Command is larger than 16 MB.",
+   "status.tooLarge": "Command is longer than {max} characters.",
    "status.error": "Line {line}, column {column}: {message}",
    "status.writerNotLoaded": "The {target} writer did not load: {detail}",
    "status.convertStopped": "Convert stopped: {detail}",
@@ -221,7 +221,7 @@
    "panes.command": "Comando curl",
    "panes.code": "Código",
    "status.large": "Comando grande: pulsa «Convertir» (Ctrl+Intro).",
-   "status.tooLarge": "El comando supera los 16 MB.",
+   "status.tooLarge": "El comando supera los {max} caracteres.",
    "status.error": "Línea {line}, columna {column}: {message}",
    "status.writerNotLoaded": "El generador de {target} no se cargó: {detail}",
    "status.convertStopped": "La conversión se detuvo: {detail}",
@@ -281,7 +281,7 @@
    "panes.command": "Commande curl",
    "panes.code": "Code",
    "status.large": "Commande volumineuse : appuyez sur « Convertir » (Ctrl+Entrée).",
-   "status.tooLarge": "La commande dépasse 16 Mo.",
+   "status.tooLarge": "La commande dépasse {max} caractères.",
    "status.error": "Ligne {line}, colonne {column} : {message}",
    "status.writerNotLoaded": "Le générateur pour {target} n’a pas été chargé : {detail}",
    "status.convertStopped": "Conversion interrompue : {detail}",
@@ -341,7 +341,7 @@
    "panes.command": "Comando curl",
    "panes.code": "Código",
    "status.large": "Comando grande: pressione “Converter” (Ctrl+Enter).",
-   "status.tooLarge": "O comando tem mais de 16 MB.",
+   "status.tooLarge": "O comando tem mais de {max} caracteres.",
    "status.error": "Linha {line}, coluna {column}: {message}",
    "status.writerNotLoaded": "O gerador de {target} não foi carregado: {detail}",
    "status.convertStopped": "A conversão foi interrompida: {detail}",
@@ -401,7 +401,7 @@
    "panes.command": "Команда curl",
    "panes.code": "Код",
    "status.large": "Большая команда: нажмите «Преобразовать» (Ctrl+Enter).",
-   "status.tooLarge": "Команда больше 16 МБ.",
+   "status.tooLarge": "Команда длиннее {max} знаков.",
    "status.error": "Строка {line}, столбец {column}: {message}",
    "status.writerNotLoaded": "Генератор для {target} не загрузился: {detail}",
    "status.convertStopped": "Преобразование остановлено: {detail}",
@@ -744,7 +744,7 @@
       "copy as curl"
      ]
     },
-    "body": "\n# Convert curl to code for fetch, Python, Go and more\n\n{{facts.summary}}\n\n{{media.demo}}\n\ncURL to Code takes a curl command, from \"Copy as cURL\" in the browser's developer tools, from an API's documentation\nor from a terminal, and writes code that sends the same request: the method, the address, the headers, the body, the\ncredentials and the timeout. What the chosen client cannot express is not dropped silently: a list under the code says\nwhat was left out.\n\nThe command is only read. Nothing is sent, no address is opened, and the code is never run.\n\n## How it works {#how}\n\nPaste a command into {{ui:panes.command}}. The code appears in {{ui:panes.code}} as you type, for the client chosen in\n{{ui:options.target}}. The tool reads the command the way a shell would: single and double quotes, `$'…'` strings, lines\ncontinued with a backslash, and the carets of a command copied for Windows `cmd`.\n\nWhen the command cannot be read, the line under it names the line and the column of the problem; press it to put the\ncaret there. When the code holds a password or a token from the command, a note under the code says so.\n\nA command of up to {{facts.limits.LIVE_INPUT}} characters is converted on every change. A larger one waits for\n{{ui:buttons.convert}} (Ctrl+Enter) and is converted in a background worker.\n\n## Step by step {#steps}\n\n### Turn a request into code {#tour.main}\n\n1. Paste a curl command: the same request appears as JavaScript fetch code. {#step.main.paste}\n2. Choose Python (requests) in {{ui:options.target}}: the request in Python. {#step.main.python}\n3. {{kit:copy.copy}} puts the code on the clipboard. {#step.main.copy}\n\n### Shell variables and credentials {#tour.variables}\n\n{{media.shot.variables}}\n\n1. A shell variable stays in the code as written, and a note says the code holds credentials. {#step.variables.paste}\n\n### Not a curl command {#tour.error}\n\n1. A command that is not curl is refused, and the code stays empty. {#step.error.paste}\n\n## Settings {#settings}\n\n{{facts.settings}}\n\n- The language and the HTTP client the code is written for. {#setting.target}\n\n## Limits {#limits}\n\n{{facts.limits}}\n\n## What stays on your computer {#privacy}\n\n{{facts.history}}\n\n## From the new tab {#new-tab}\n\n{{facts.newTab}}\n\n## Related tools {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+    "body": "\n# Convert curl to code for fetch, Python, Go and more\n\n{{facts.summary}}\n\n{{media.demo}}\n\ncURL to Code takes a curl command, from \"Copy as cURL\" in the browser's developer tools, from an API's documentation\nor from a terminal, and writes code that sends the same request: the method, the address, the headers, the body, the\ncredentials and the timeout. What the chosen client cannot express is not dropped silently: a list under the code says\nwhat was left out.\n\nThe command is only read. Nothing is sent, no address is opened, and the code is never run.\n\n## How it works {#how}\n\nPaste a command into {{ui:panes.command}}. The code appears in {{ui:panes.code}} as you type, for the client chosen in\n{{ui:options.target}}. The tool reads the command the way a shell would: single and double quotes, `$'…'` strings, lines\ncontinued with a backslash, and the carets of a command copied for Windows `cmd`.\n\nWhen the command cannot be read, the line under it names the line and the column of the problem; press it to put the\ncaret there. When the code holds a password or a token from the command, a note under the code says so.\n\nA command of up to {{facts.limits.LIVE_INPUT}} characters is converted on every change. A larger one waits for\n{{ui:buttons.convert}} (Ctrl+Enter) and is converted in a background worker.\n\n## Step by step {#steps}\n\n### Turn a request into code {#tour.main}\n\n1. Paste a curl command: the same request appears as JavaScript fetch code. {#step.main.paste}\n2. Choose Python (requests) in {{ui:options.target}}: the request in Python. {#step.main.python}\n3. {{kit:copy.copy}} puts the code on the clipboard. {#step.main.copy}\n\n### Shell variables and credentials {#tour.variables}\n\n{{media.shot.variables}}\n\n1. A shell variable stays in the code as written, and a note says the code holds credentials. {#step.variables.paste}\n\n### Not a curl command {#tour.error}\n\n1. A command that is not curl is refused, and the code stays empty. {#step.error.paste}\n\n## Settings {#settings}\n\n{{facts.settings}}\n\n- The language and the HTTP client the code is written for. {#setting.target}\n\n## Limits {#limits}\n\n{{facts.limits}}\n\n## What stays on your computer {#privacy}\n\n{{facts.history}}\n\n## From the new tab {#new-tab}\n\n{{facts.newTab}}\n\n## Questions and answers {#faq}\n\n### Is it safe to paste a command with a token or cookies? {#faq.safe}\n\nThe command stays in the tab: the tool only reads it, never sends the request, never opens the address and never runs\nthe code, and its own code makes no network request, so it works offline. When the code holds credentials from the\ncommand, from an `Authorization`, `Cookie` or `Proxy-Authorization` header or from `-u`, a note under it says\n{{ui:credentials.note}} The warnings under the code never repeat a password or the value of such a header. With Pro, the\nhistory keeps commands and their code only encrypted with a master password; without an unlocked master password,\ncommands are not kept.\n\n### Which languages and clients can it write? {#faq.targets}\n\nSeventeen, chosen in {{ui:options.target}}: {{logic:JavaScript (fetch)}}, {{logic:Node.js (fetch)}},\n{{logic:Node.js (axios)}}, {{logic:Python (requests)}}, {{logic:Python (http.client)}}, {{logic:HTTPie}}, {{logic:wget}},\n{{logic:Java (HttpClient)}}, {{logic:C# (HttpClient)}}, {{logic:PHP (cURL)}},\n{{logic:PowerShell (Invoke-WebRequest)}}, {{logic:Go (net/http)}}, {{logic:Rust (reqwest)}}, {{logic:Kotlin (OkHttp)}},\n{{logic:Dart (http)}}, {{logic:Ruby (Net::HTTP)}} and {{logic:Swift (URLSession)}}. The tool opens on\n{{facts.defaults.target}} and remembers the last one you chose.\n\n### Which curl options does it translate? {#faq.options}\n\nThe ones that make the request ([curl's manual](https://curl.se/docs/manpage.html)): the method (`-X`, `-G`, `-I`),\nheaders (`-H`, `-A`, `-e`, `-b`, `--oauth2-bearer`), the body (`-d`, `--data-raw`, `--data-binary`,\n`--data-urlencode`, `--json`, `-F`, `--form-string`, `-T`), credentials (`-u`), `-k`, `-m`, `--compressed` and `-L`.\n`-u user:password` is sent as Basic credentials in an `Authorization` header\n([RFC 7617, section 2](https://www.rfc-editor.org/rfc/rfc7617.html#section-2)), each client in its own way. Options that\nchange only what curl itself prints, such as `-s`, `-v`, `-i` or `-o`, are dropped without a word. Any other option curl knows, such as a proxy or a\nclient certificate, is named under the code as not translated, and an option curl does not know is named as unknown.\n\n### Why does the code send POST when the command has no -X? {#faq.method}\n\nBecause curl does. `-d` and its kin send the data with POST and the type `application/x-www-form-urlencoded`\n([curl's manual, -d](https://curl.se/docs/manpage.html#-d)); several `-d` are joined with `&`. `--json` adds\n`Content-Type` and `Accept` headers for `application/json` ([--json](https://curl.se/docs/manpage.html#--json)). `-F`\nsends `multipart/form-data` ([-F](https://curl.se/docs/manpage.html#-F)); the client writes that type itself, with its\nboundary, so a `Content-Type` from the command is left out: {{ui:warnings.contentTypeLeftOut}} `-G` puts the data in\nthe address and sends GET ([-G](https://curl.se/docs/manpage.html#-G)), `-I` sends HEAD and `-T` PUT. A header or a\nmethod you give in the command wins, as in curl. An address without a scheme gets `http://`.\n\n### Can I paste \"Copy as cURL\" from the browser's developer tools? {#faq.copy}\n\nYes, in either form. The bash form, with single quotes, `$'…'` strings and lines continued with a backslash, and the\nform for Windows `cmd`, with `^\"` around every value and `^` at the end of a line, give the same request. A `$ `\nprompt in front and `curl.exe` are accepted too. Such a command often carries the browser's cookies: with\n{{logic:JavaScript (fetch)}} the code keeps the `Cookie` header, and the list under the code says that a browser does\nnot let fetch set it ([forbidden request headers](https://developer.mozilla.org/en-US/docs/Glossary/Forbidden_request_header));\nNode.js does.\n\n### What happens to shell variables such as $TOKEN? {#faq.variables}\n\nThey are not expanded, because nothing is run: {{ui:warnings.shellVariables}} The same goes for `$(…)` and for\n`%NAME%` in a command for Windows `cmd`.\n\n### Does it read the files named with @? {#faq.files}\n\nNo, the tool never reads your files. When the whole body is one file (`-d @data.json`, `--json @body.json`), a form\nfield is a file (`-F photo=@photo.png`) or `-T` uploads one, the code reads that file when you run it. With\n{{logic:JavaScript (fetch)}} it says {{logic:The code reads files with node:fs: run it in Node.}} A file the code\ncannot read, such as standard input (`@-`), a file among other `-d` parts or a `-b` cookie file, is left out and named\nunder the code.\n\n### Why is something of my command missing from the code? {#faq.missing}\n\nNot every client can do everything curl does, and the tool says so instead of dropping it: every option, header or\npart of the body it could not write is named in a list under the code. For example, `-k` turns off certificate checks\nin Python, Go and Rust, but in the browser's fetch the list says\n{{logic:-k: fetch cannot skip certificate checks; left out.}} With {{logic:wget}} and a form:\n{{logic:wget cannot send a multipart form (-F); the form is left out.}}\n\n### What do the error messages mean? {#faq.errors}\n\nThe line under the command names the line and the column of the problem; press it to put the caret there.\n\n- {{ui:errors.notCurl}}: the first word, after a `$ ` prompt if there is one, is not `curl` or `curl.exe`.\n- {{ui:errors.noUrl}}: there is no address to send the request to.\n- {{ui:errors.unterminatedSingle}}, {{ui:errors.unterminatedDouble}} or {{ui:errors.unterminatedAnsi}}: a quote is\n  opened and never closed, often because the command was cut off when it was copied.\n- An option at the very end of the command that needs a value, such as `-H` with nothing after it.\n\n### How large a command can it take? {#faq.limits}\n\nUp to {{facts.limits.MAX_INPUT}} characters; above that the tool says {{ui:status.tooLarge max=MAX_INPUT}} Up to\n{{facts.limits.LIVE_INPUT}} characters the code follows every change. A larger command says {{ui:status.large}} and is\nconverted in a background worker, so the page keeps answering.\n\n## Related tools {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
    }
   },
   "links": {
@@ -795,7 +795,7 @@
   "lock": {
    "version": 1,
    "tool": "curl-to-code",
-   "facts": "dbb2120c6531bc54",
+   "facts": "de3dcb6fde3ac472",
    "links": "0eb4139daf22d3ae",
    "tours": {
     "main": {
@@ -849,6 +849,10 @@
       "new-tab": {
        "text": "0ec3284bedd6dc44",
        "refs": "241a95032ba48577"
+      },
+      "faq": {
+       "text": "92c7e12292eab10d",
+       "refs": "4727ef32bd942b34"
       },
       "related": {
        "text": "a80875a5ef6ed01d",

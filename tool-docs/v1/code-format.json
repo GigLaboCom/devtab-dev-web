@@ -3,7 +3,7 @@
  "version": 1,
  "from": {
   "version": "0.0.1",
-  "commit": "9bfc96c",
+  "commit": "e7acf3f",
   "dirty": false
  },
  "tool": "code-format",
@@ -125,7 +125,9 @@
  ],
  "limits": {
   "LIVE_INPUT": 32768,
-  "SETTLE_MS": 300
+  "SETTLE_MS": 300,
+  "TIME_LIMIT_MS": 15000,
+  "SHOW_RESULT_LINES": 200000
  },
  "history": {
   "kinds": [
@@ -172,7 +174,7 @@
    "placeholders.input": "Code einfügen: JavaScript, CSS, HTML, XML…",
    "buttons.save": "Speichern",
    "status.undetected": "Wählen Sie eine Sprache: Dieser Text sieht keiner davon ähnlich.",
-   "status.tooLarge": "Die Eingabe ist größer als {size}. Die Formatierung verarbeitet bis zu {size} {language}.",
+   "status.tooLarge": "Die Eingabe ist länger als {max} Zeichen. Die Formatierung verarbeitet bis zu {max} Zeichen {language}.",
    "status.large": "Große Eingabe: „Ausführen“ (Strg+Eingabe) drücken, um sie zu formatieren.",
    "status.loading": "Der {language}-Formatierer wird geladen…",
    "status.formatting": "Wird formatiert…",
@@ -180,7 +182,7 @@
    "status.stopped": "Der Formatierer wurde beendet: {reason}",
    "status.noWorkers": "Diese Seite kann den Formatierer nicht starten: Web Worker sind hier nicht verfügbar.",
    "status.tooDeep": "Der Code ist zu tief verschachtelt, um ihn zu formatieren.",
-   "status.resultTooLarge": "Das Ergebnis wäre größer als 64 MB.",
+   "status.resultTooLarge": "Das Ergebnis wäre länger als {max} Zeichen.",
    "status.notUtf8": "Die Datei ist kein gültiger UTF-8-Text.",
    "status.errorAt": "Zeile {line}, Spalte {column}: {message}",
    "status.summary": {
@@ -248,7 +250,7 @@
    "placeholders.input": "Paste code: JavaScript, CSS, HTML, XML…",
    "buttons.save": "Save",
    "status.undetected": "Choose a language: this text doesn't look like any of them.",
-   "status.tooLarge": "Input is larger than {size}. Formatting works with up to {size} of {language}.",
+   "status.tooLarge": "Input is longer than {max} characters. Formatting works with up to {max} characters of {language}.",
    "status.large": "Large input: press Run (Ctrl+Enter) to format it.",
    "status.loading": "Loading the {language} formatter…",
    "status.formatting": "Formatting…",
@@ -256,7 +258,7 @@
    "status.stopped": "The formatter stopped: {reason}",
    "status.noWorkers": "This page cannot start the formatter: workers are not available here.",
    "status.tooDeep": "The code is nested too deeply to format.",
-   "status.resultTooLarge": "The result would be larger than 64 MB.",
+   "status.resultTooLarge": "The result would be longer than {max} characters.",
    "status.notUtf8": "The file is not valid UTF-8 text.",
    "status.errorAt": "Line {line}, column {column}: {message}",
    "status.summary": {
@@ -324,7 +326,7 @@
    "placeholders.input": "Pega código: JavaScript, CSS, HTML, XML…",
    "buttons.save": "Guardar",
    "status.undetected": "Elige un lenguaje: este texto no se parece a ninguno de ellos.",
-   "status.tooLarge": "La entrada supera {size}. El formateo trabaja con hasta {size} de {language}.",
+   "status.tooLarge": "La entrada supera los {max} caracteres. El formateo trabaja con hasta {max} caracteres de {language}.",
    "status.large": "Entrada grande: pulsa «Ejecutar» (Ctrl+Intro) para formatearla.",
    "status.loading": "Cargando el formateador de {language}…",
    "status.formatting": "Formateando…",
@@ -332,7 +334,7 @@
    "status.stopped": "El formateador se detuvo: {reason}",
    "status.noWorkers": "Esta página no puede iniciar el formateador: aquí no hay workers disponibles.",
    "status.tooDeep": "El código tiene un anidamiento demasiado profundo para formatearlo.",
-   "status.resultTooLarge": "El resultado sería mayor de 64 MB.",
+   "status.resultTooLarge": "El resultado tendría más de {max} caracteres.",
    "status.notUtf8": "El archivo no es texto UTF-8 válido.",
    "status.errorAt": "Línea {line}, columna {column}: {message}",
    "status.summary": {
@@ -403,7 +405,7 @@
    "placeholders.input": "Collez du code : JavaScript, CSS, HTML, XML…",
    "buttons.save": "Enregistrer",
    "status.undetected": "Choisissez un langage : ce texte ne ressemble à aucun d’eux.",
-   "status.tooLarge": "L’entrée dépasse {size}. Le formatage traite jusqu’à {size} de {language}.",
+   "status.tooLarge": "L’entrée dépasse {max} caractères. Le formatage traite jusqu’à {max} caractères de {language}.",
    "status.large": "Entrée volumineuse : appuyez sur « Exécuter » (Ctrl+Entrée) pour la formater.",
    "status.loading": "Chargement du formateur {language}…",
    "status.formatting": "Formatage…",
@@ -411,7 +413,7 @@
    "status.stopped": "Le formateur s’est arrêté : {reason}",
    "status.noWorkers": "Cette page ne peut pas démarrer le formateur : les workers n’y sont pas disponibles.",
    "status.tooDeep": "Le code est imbriqué trop profondément pour être formaté.",
-   "status.resultTooLarge": "Le résultat dépasserait 64 Mo.",
+   "status.resultTooLarge": "Le résultat dépasserait {max} caractères.",
    "status.notUtf8": "Le fichier n’est pas un texte UTF-8 valide.",
    "status.errorAt": "Ligne {line}, colonne {column} : {message}",
    "status.summary": {
@@ -482,7 +484,7 @@
    "placeholders.input": "Cole o código: JavaScript, CSS, HTML, XML…",
    "buttons.save": "Salvar",
    "status.undetected": "Escolha uma linguagem: este texto não parece nenhuma delas.",
-   "status.tooLarge": "A entrada é maior que {size}. A formatação trabalha com até {size} de {language}.",
+   "status.tooLarge": "A entrada tem mais de {max} caracteres. A formatação trabalha com até {max} caracteres de {language}.",
    "status.large": "Entrada grande: pressione “Executar” (Ctrl+Enter) para formatá-la.",
    "status.loading": "Carregando o formatador de {language}…",
    "status.formatting": "Formatando…",
@@ -490,7 +492,7 @@
    "status.stopped": "O formatador parou: {reason}",
    "status.noWorkers": "Esta página não consegue iniciar o formatador: workers não estão disponíveis aqui.",
    "status.tooDeep": "O código está aninhado fundo demais para ser formatado.",
-   "status.resultTooLarge": "O resultado seria maior que 64 MB.",
+   "status.resultTooLarge": "O resultado teria mais de {max} caracteres.",
    "status.notUtf8": "O arquivo não é um texto UTF-8 válido.",
    "status.errorAt": "Linha {line}, coluna {column}: {message}",
    "status.summary": {
@@ -561,7 +563,7 @@
    "placeholders.input": "Вставьте код: JavaScript, CSS, HTML, XML…",
    "buttons.save": "Сохранить",
    "status.undetected": "Выберите язык: этот текст не похож ни на один из них.",
-   "status.tooLarge": "Ввод больше {size}. Форматирование работает с кодом на языке {language} до {size}.",
+   "status.tooLarge": "Ввод длиннее {max} знаков. Форматирование работает с кодом на языке {language} до {max} знаков.",
    "status.large": "Большой ввод: нажмите «Запустить» (Ctrl+Enter), чтобы отформатировать его.",
    "status.loading": "Загрузка форматировщика {language}…",
    "status.formatting": "Форматирование…",
@@ -569,7 +571,7 @@
    "status.stopped": "Форматировщик остановился: {reason}",
    "status.noWorkers": "Эта страница не может запустить форматировщик: здесь недоступны веб-воркеры.",
    "status.tooDeep": "Вложенность кода слишком глубокая для форматирования.",
-   "status.resultTooLarge": "Результат был бы больше 64 МБ.",
+   "status.resultTooLarge": "Результат был бы длиннее {max} знаков.",
    "status.notUtf8": "Файл не является текстом в допустимой кодировке UTF-8.",
    "status.errorAt": "Строка {line}, столбец {column}: {message}",
    "status.summary": {
@@ -963,7 +965,7 @@
       "beautify code"
      ]
     },
-    "body": "\n# Code formatter for JavaScript, CSS, HTML, XML and more\n\n{{facts.summary}}\n\n{{media.demo}}\n\nThe Code Formatter lays out code that came on one line or in someone else's style. Eight of its languages are formatted\nby Prettier, XML by the tool's own printer after a strict well-formedness check. It runs in the browser tab and works\noffline: the code is never sent anywhere.\n\nIt changes the layout, not the meaning. In XML an element with text in it stays on one line, because a line break\nthere would change the text.\n\n## How it works {#how}\n\nPaste or type code into {{ui:panes.code}}, or open a file with {{ui:options.openFile}}. With {{ui:options.language}} on\n{{ui:options.auto}}, the tool recognises the language from the text and names it in the list. The result appears in\n{{ui:panes.formatted}}. When the code does not parse, the line under it names the line and the column of the first\nerror; press the error to put the caret there.\n\nCode of up to {{facts.limits.LIVE_INPUT}} characters is formatted a moment after you stop typing, and at once after an\noption changes. Larger code waits for {{ui:options.run}} (Ctrl+Enter), and {{ui:options.cancel}} stops it. Each\nlanguage has its own upper limit; code over it is refused. The work happens in a background worker, so the page keeps\nanswering.\n\nUnder the language list, a second row shows only the options of the chosen language. {{kit:copy.copy}} and\n{{ui:buttons.save}} take the result; a saved file gets the language's extension.\n\n## Step by step {#steps}\n\n### Put a function in your project's style {#tour.main}\n\n1. Paste code. {{ui:options.auto}} recognises JavaScript, and the code is formatted at once. {#step.main.paste}\n2. Choose {{ui:options.quoteSingle}} quotes: the strings change, nothing else. {#step.main.quotes}\n3. Turn off {{ui:options.semicolons}}: the statements end without them. {#step.main.semicolons}\n\n### Find a syntax error {#tour.error}\n\n{{media.shot.error}}\n\n1. A syntax error is named with its line and column. Press it to put the caret there. {#step.error.paste}\n\n### Indent XML {#tour.xml}\n\n1. XML on one line: each element starts a line, an element with text stays whole. {#step.xml.paste}\n2. Choose {{ui:options.spaces4}} in {{ui:options.indent}}. {#step.xml.indent}\n\n## Settings {#settings}\n\n{{facts.settings}}\n\nThe tool keeps one set of options for every language: {{ui:options.quotes}} chosen for JavaScript also applies to CSS.\n\n- {{ui:options.auto}} recognises the language from the start of the text. Choose a language when the tool cannot tell,\n  or to format the text as another one. {#setting.language}\n- How far each level is indented. YAML does not allow tabs: with {{ui:options.tab}} chosen, YAML gets 2 spaces.\n  {#setting.indent}\n- The width Prettier keeps lines within when it can. XML has no line width. {#setting.lineWidth}\n- JavaScript and TypeScript: end statements with a semicolon. {#setting.semi}\n- Strings in {{ui:options.quoteDouble}} or {{ui:options.quoteSingle}} quotes: JavaScript, TypeScript, CSS, SCSS, LESS\n  and YAML. {#setting.singleQuote}\n- JavaScript and TypeScript, in a list that spans lines: a comma after the last item wherever the syntax allows\n  ({{ui:options.trailingAll}}), only in arrays and objects ({{ui:options.trailingEs5}}), or never\n  ({{ui:options.trailingNone}}). {#setting.trailingComma}\n- HTML: how spaces between tags are treated. {{ui:options.whitespaceCss}} follows each element's CSS display,\n  {{ui:options.whitespaceStrict}} keeps every space as meaningful, {{ui:options.whitespaceIgnore}} treats them as\n  layout. {#setting.whitespace}\n- Markdown: whether long lines of text are wrapped at the line width, joined, or kept as written. {#setting.proseWrap}\n\n## Limits {#limits}\n\n{{facts.limits}}\n\n## What stays on your computer {#privacy}\n\n{{facts.history}}\n\n## From the new tab {#new-tab}\n\n{{facts.newTab}}\n\n## Related tools {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+    "body": "\n# Code formatter for JavaScript, CSS, HTML, XML and more\n\n{{facts.summary}}\n\n{{media.demo}}\n\nThe Code Formatter lays out code that came on one line or in someone else's style. Eight of its languages are formatted\nby Prettier, XML by the tool's own printer after a strict well-formedness check. It runs in the browser tab and works\noffline: the code is never sent anywhere.\n\nIt changes the layout, not the meaning. In XML an element with text in it stays on one line, because a line break\nthere would change the text.\n\n## How it works {#how}\n\nPaste or type code into {{ui:panes.code}}, or open a file with {{ui:options.openFile}}. With {{ui:options.language}} on\n{{ui:options.auto}}, the tool recognises the language from the text and names it in the list. The result appears in\n{{ui:panes.formatted}}. When the code does not parse, the line under it names the line and the column of the first\nerror; press the error to put the caret there.\n\nCode of up to {{facts.limits.LIVE_INPUT}} characters is formatted a moment after you stop typing, and at once after an\noption changes. Larger code waits for {{ui:options.run}} (Ctrl+Enter), and {{ui:options.cancel}} stops it. Each\nlanguage has its own upper limit; code over it is refused. The work happens in a background worker, so the page keeps\nanswering.\n\nUnder the language list, a second row shows only the options of the chosen language. {{kit:copy.copy}} and\n{{ui:buttons.save}} take the result; a saved file gets the language's extension.\n\n## Step by step {#steps}\n\n### Put a function in your project's style {#tour.main}\n\n1. Paste code. {{ui:options.auto}} recognises JavaScript, and the code is formatted at once. {#step.main.paste}\n2. Choose {{ui:options.quoteSingle}} quotes: the strings change, nothing else. {#step.main.quotes}\n3. Turn off {{ui:options.semicolons}}: the statements end without them. {#step.main.semicolons}\n\n### Find a syntax error {#tour.error}\n\n{{media.shot.error}}\n\n1. A syntax error is named with its line and column. Press it to put the caret there. {#step.error.paste}\n\n### Indent XML {#tour.xml}\n\n1. XML on one line: each element starts a line, an element with text stays whole. {#step.xml.paste}\n2. Choose {{ui:options.spaces4}} in {{ui:options.indent}}. {#step.xml.indent}\n\n## Settings {#settings}\n\n{{facts.settings}}\n\nThe tool keeps one set of options for every language: {{ui:options.quotes}} chosen for JavaScript also applies to CSS.\n\n- {{ui:options.auto}} recognises the language from the start of the text. Choose a language when the tool cannot tell,\n  or to format the text as another one. {#setting.language}\n- How far each level is indented. YAML does not allow tabs: with {{ui:options.tab}} chosen, YAML gets 2 spaces.\n  {#setting.indent}\n- The width Prettier keeps lines within when it can. XML has no line width. {#setting.lineWidth}\n- JavaScript and TypeScript: end statements with a semicolon. {#setting.semi}\n- Strings in {{ui:options.quoteDouble}} or {{ui:options.quoteSingle}} quotes: JavaScript, TypeScript, CSS, SCSS, LESS\n  and YAML. {#setting.singleQuote}\n- JavaScript and TypeScript, in a list that spans lines: a comma after the last item wherever the syntax allows\n  ({{ui:options.trailingAll}}), only in arrays and objects ({{ui:options.trailingEs5}}), or never\n  ({{ui:options.trailingNone}}). {#setting.trailingComma}\n- HTML: how spaces between tags are treated. {{ui:options.whitespaceCss}} follows each element's CSS display,\n  {{ui:options.whitespaceStrict}} keeps every space as meaningful, {{ui:options.whitespaceIgnore}} treats them as\n  layout. {#setting.whitespace}\n- Markdown: whether long lines of text are wrapped at the line width, joined, or kept as written. {#setting.proseWrap}\n\n## Limits {#limits}\n\n{{facts.limits}}\n\n## What stays on your computer {#privacy}\n\n{{facts.history}}\n\n## From the new tab {#new-tab}\n\n{{facts.newTab}}\n\n## Questions and answers {#faq}\n\n### Which languages can it format? {#faq.languages}\n\nJavaScript (JSX included), TypeScript (TSX included), CSS, SCSS, LESS, HTML, Markdown and YAML, with Prettier, and XML\nwith the tool's own printer. In HTML, code inside `<script>`, `<style>` and `style` attributes is formatted too. In\nMarkdown, code blocks stay as written. JSON is not one of its languages: {{tool:json}} formats it.\n\n### Why does it not recognise my code? {#faq.undetected}\n\nWith {{ui:options.language}} on {{ui:options.auto}}, the tool looks at the start of the text. When it recognises none of\nits languages, it says {{ui:status.undetected}} Choose the language in the list, and the code is formatted as that\nlanguage. JSON gets the same message: this tool leaves it to {{tool:json}}.\n\n### How do I find a syntax error? {#faq.errors}\n\nWhen the code does not parse, the line under it names the line and the column of the first error with the parser's\nmessage, such as `Unexpected token` in JavaScript or `unclosed tag: b` in XML. Press it to put the caret there. HTML is\nread by HTML's rules, not XML's: `<div><p>x</div>` is no error, and the result is `<div><p>x</p></div>`.\n\n### Why does it say \"undefined entity\" in XML? {#faq.entity}\n\nAn entity such as `&nbsp;` is not defined in XML, which has only five named entities: `&amp;`, `&lt;`, `&gt;`, `&apos;` and `&quot;`\n([XML 1.0, section 4.6](https://www.w3.org/TR/xml/#sec-predefined-ent)). `&nbsp;` is HTML's. Write `&#160;` instead, or\ndeclare the entity in the DOCTYPE, between its brackets: the tool knows the entities declared there. Before it prints, the tool\nchecks that the XML is well-formed ([XML 1.0, section 2.1](https://www.w3.org/TR/xml/#sec-well-formed)); it does not\nvalidate it against a DTD.\n\n### Why does an element with text stay on one line? {#faq.xml}\n\nBecause a line break inside it would change its text: an XML processor passes every character that is not markup to the\napplication ([XML 1.0, section 2.10](https://www.w3.org/TR/xml/#sec-white-space)). An element that holds only other\nelements gets one child per line, a level deeper. An element with text, CDATA or `xml:space=\"preserve\"` stays on one\nline with its content as written, and spaces inside text are kept.\n\n### Can I use single quotes in JavaScript but double quotes in CSS? {#faq.quotes}\n\nNo. The tool keeps one set of options for every language, so {{ui:options.quotes}} chosen for JavaScript also applies to\nCSS, SCSS, LESS and YAML. Choosing {{ui:options.quoteSingle}} changes the quotes of the strings, nothing else.\n\n### What do the {{ui:options.trailingCommas}} choices mean? {#faq.trailing}\n\nThey apply to JavaScript and TypeScript, and only to a list that is broken over several lines; a list that fits on one\nline gets no trailing comma. {{ui:options.trailingAll}} puts a comma after the last item wherever the syntax allows,\nthe arguments of a function call included. {{ui:options.trailingEs5}} puts it only in arrays and objects.\n{{ui:options.trailingNone}} never puts it.\n\n### Why does YAML get spaces when I choose {{ui:options.tab}}? {#faq.yaml}\n\nYAML does not allow tabs in indentation ([YAML 1.2.2, section 6.1](https://yaml.org/spec/1.2.2/#61-indentation-spaces)).\nWith {{ui:options.tab}} chosen, YAML is indented with {{ui:options.spaces2}}, and your choice stays for the other\nlanguages.\n\n### Is the code I paste sent anywhere? {#faq.sent}\n\nNo. The tool formats in the browser tab, and its code makes no network request, so it works offline too. Prettier's\nmodules ship with the tool and load from it, only for the language you format. With Pro, the history keeps the\ncode, its language, the options and the result in this browser, in clear as written, secrets in it included: a master\npassword does not encrypt it.\n\n### How large a file can it format? {#faq.limits}\n\nUp to {{facts.limits.LIVE_INPUT}} characters, the code is formatted a moment after you stop typing. Larger code waits:\n{{ui:status.large}} Each language has its own upper limit, lower for Markdown and LESS, whose formatting slows down\nfaster as the code grows; above it the tool says how much it takes. Formatting that runs too long is stopped, and code nested too deeply\nsays {{ui:status.tooDeep}}\n\n## Related tools {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
    }
   },
   "links": {
@@ -1014,7 +1016,7 @@
   "lock": {
    "version": 1,
    "tool": "code-format",
-   "facts": "fd2cf8865f1a5f36",
+   "facts": "d1925f29e4e03289",
    "links": "d8c1882c4f62f5a2",
    "tours": {
     "main": {
@@ -1070,6 +1072,10 @@
       "new-tab": {
        "text": "0ec3284bedd6dc44",
        "refs": "241a95032ba48577"
+      },
+      "faq": {
+       "text": "6e60137c4532336b",
+       "refs": "7ada5090ab6c2278"
       },
       "related": {
        "text": "a80875a5ef6ed01d",

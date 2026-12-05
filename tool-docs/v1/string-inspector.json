@@ -3,7 +3,7 @@
  "version": 1,
  "from": {
   "version": "0.0.1",
-  "commit": "9bfc96c",
+  "commit": "e7acf3f",
   "dirty": false
  },
  "tool": "string-inspector",
@@ -67,10 +67,10 @@
    "definition.summary": "Zählt Zeichen, Bytes und Wörter und macht unsichtbare und ähnlich aussehende Zeichen sichtbar.",
    "history.kinds.inspect": "Untersucht",
    "history.records": "Der Text, den Sie eingegeben oder eingefügt haben, und ob Sie die Zusammenfassung oder die Tabelle kopiert haben.",
-   "history.never": "Die Zählwerte, Warnungen und die Tabelle (sie werden aus dem Text neu berechnet) und ein Text über 1 MB (das Tool lehnt ihn ab).",
+   "history.never": "Die Zählwerte, Warnungen und die Tabelle (sie werden aus dem Text neu berechnet) und ein Text über 1.048.576 Zeichen (das Tool lehnt ihn ab).",
    "panes.text": "Text",
    "panes.placeholder": "Fügen Sie eine zu untersuchende Zeichenfolge ein",
-   "panes.tooLarge": "Der Text ist größer als 1 MB. Der String-Inspektor verarbeitet bis zu 1 MB.",
+   "panes.tooLarge": "Der Text ist länger als {max} Zeichen. Der String-Inspektor verarbeitet bis zu {max} Zeichen.",
    "panes.counting": "Wird gezählt …",
    "panes.summary": "Zusammenfassung",
    "panes.copySummary": "Zusammenfassung kopieren",
@@ -165,10 +165,10 @@
    "definition.summary": "Count characters, bytes and words, and reveal invisible and look-alike characters.",
    "history.kinds.inspect": "Inspected",
    "history.records": "The text you typed or pasted, and whether you copied the summary or the table.",
-   "history.never": "The counts, warnings and table (they are worked out again from the text) and a text over 1 MB (the tool refuses it).",
+   "history.never": "The counts, warnings and table (they are worked out again from the text) and a text over 1,048,576 characters (the tool refuses it).",
    "panes.text": "Text",
    "panes.placeholder": "Paste a string to inspect",
-   "panes.tooLarge": "Text is larger than 1 MB. String Inspector works with up to 1 MB.",
+   "panes.tooLarge": "Text is longer than {max} characters. String Inspector works with up to {max} characters.",
    "panes.counting": "Counting…",
    "panes.summary": "Summary",
    "panes.copySummary": "Copy summary",
@@ -263,10 +263,10 @@
    "definition.summary": "Cuenta caracteres, bytes y palabras, y revela los caracteres invisibles y los que se parecen a otros.",
    "history.kinds.inspect": "Inspeccionado",
    "history.records": "El texto que escribiste o pegaste, y si copiaste el resumen o la tabla.",
-   "history.never": "Los recuentos, las advertencias y la tabla (se calculan de nuevo a partir del texto) y un texto de más de 1 MB (la herramienta lo rechaza).",
+   "history.never": "Los recuentos, las advertencias y la tabla (se calculan de nuevo a partir del texto) y un texto de más de 1.048.576 caracteres (la herramienta lo rechaza).",
    "panes.text": "Texto",
    "panes.placeholder": "Pega una cadena para inspeccionarla",
-   "panes.tooLarge": "El texto supera 1 MB. El inspector de cadenas trabaja con hasta 1 MB.",
+   "panes.tooLarge": "El texto supera los {max} caracteres. El inspector de cadenas trabaja con hasta {max} caracteres.",
    "panes.counting": "Contando…",
    "panes.summary": "Resumen",
    "panes.copySummary": "Copiar resumen",
@@ -372,10 +372,10 @@
    "definition.summary": "Compte les caractères, les octets et les mots, et révèle les caractères invisibles et ceux qui en imitent d’autres.",
    "history.kinds.inspect": "Inspecté",
    "history.records": "Le texte que vous avez saisi ou collé, et si vous avez copié le résumé ou le tableau.",
-   "history.never": "Les décomptes, les avertissements et le tableau (ils sont recalculés à partir du texte) et un texte de plus de 1 Mo (l’outil le refuse).",
+   "history.never": "Les décomptes, les avertissements et le tableau (ils sont recalculés à partir du texte) et un texte de plus de 1 048 576 caractères (l’outil le refuse).",
    "panes.text": "Texte",
    "panes.placeholder": "Collez une chaîne à inspecter",
-   "panes.tooLarge": "Le texte dépasse 1 Mo. L’inspecteur de chaînes accepte jusqu’à 1 Mo.",
+   "panes.tooLarge": "Le texte dépasse {max} caractères. L’inspecteur de chaînes accepte jusqu’à {max} caractères.",
    "panes.counting": "Décompte en cours…",
    "panes.summary": "Résumé",
    "panes.copySummary": "Copier le résumé",
@@ -481,10 +481,10 @@
    "definition.summary": "Conta caracteres, bytes e palavras e revela caracteres invisíveis e parecidos com outros.",
    "history.kinds.inspect": "Inspecionado",
    "history.records": "O texto que você digitou ou colou, e se você copiou o resumo ou a tabela.",
-   "history.never": "As contagens, os avisos e a tabela (eles são calculados de novo a partir do texto) e um texto com mais de 1 MB (a ferramenta o recusa).",
+   "history.never": "As contagens, os avisos e a tabela (eles são calculados de novo a partir do texto) e um texto com mais de 1.048.576 caracteres (a ferramenta o recusa).",
    "panes.text": "Texto",
    "panes.placeholder": "Cole uma string para inspecionar",
-   "panes.tooLarge": "O texto tem mais de 1 MB. O Inspetor de strings trabalha com até 1 MB.",
+   "panes.tooLarge": "O texto tem mais de {max} caracteres. O Inspetor de strings trabalha com até {max} caracteres.",
    "panes.counting": "Contando…",
    "panes.summary": "Resumo",
    "panes.copySummary": "Copiar resumo",
@@ -590,10 +590,10 @@
    "definition.summary": "Считает символы, байты и слова и показывает невидимые и похожие на другие символы.",
    "history.kinds.inspect": "Проверено",
    "history.records": "Текст, который вы ввели или вставили, и то, скопировали ли вы сводку или таблицу.",
-   "history.never": "Подсчёты, предупреждения и таблицу (они вычисляются заново из текста) и текст больше 1 МБ (инструмент его отклоняет).",
+   "history.never": "Подсчёты, предупреждения и таблицу (они вычисляются заново из текста) и текст больше 1 048 576 знаков (инструмент его отклоняет).",
    "panes.text": "Текст",
    "panes.placeholder": "Вставьте строку для проверки",
-   "panes.tooLarge": "Текст больше 1 МБ. Инспектор строк работает с текстом до 1 МБ.",
+   "panes.tooLarge": "Текст длиннее {max} знаков. Инспектор строк работает с текстом до {max} знаков.",
    "panes.counting": "Подсчёт…",
    "panes.summary": "Сводка",
    "panes.copySummary": "Копировать сводку",
@@ -993,7 +993,7 @@
       "unicode inspector"
      ]
     },
-    "body": "\n# String inspector: characters, bytes, invisible characters\n\n{{facts.summary}}\n\n{{media.demo}}\n\nThe String Inspector says how long a text is in every sense that matters to a programmer: characters as a reader sees\nthem, Unicode code points, UTF-16 code units, UTF-8 and UTF-16 bytes, words and lines. It also shows what the eye does\nnot: zero width spaces, byte order marks, controls that reorder the text, and letters of other scripts that look like\nLatin ones.\n\nIt runs in the browser tab and works offline: the text is never sent anywhere. The counts follow the Unicode data of\nthis browser, and the tool says which version that is.\n\n## How it works {#how}\n\nPaste or type a string into {{ui:panes.text}}. {{ui:panes.summary}} gives the counts at once, and says whether the text\nis already in the NFC or NFD normalization form. When something in the text is suspicious, a line under the summary\nsays what: invisible characters, bidirectional controls, words that mix scripts, characters that look like ASCII, lone\nsurrogates, private-use or unassigned code points.\n\n{{ui:panes.visible}} shows the text with each invisible character replaced by a small mark with its short name, such as\nZWSP or RLO. No direction control reaches the page, so a hidden one cannot reorder what you read. Below it,\n{{ui:panes.characters}} has a row per code point: its number, category, script, UTF-8 and UTF-16 bytes and an escape for\ncode. Names are given for printable ASCII and for the characters the tool marks.\n\n{{ui:panes.copySummary}} and {{ui:panes.copyTable}} copy the counts and the table, the table as tab-separated text.\n\nA text of up to {{facts.limits.LIVE_INPUT}} UTF-16 code units is inspected on every change; a longer one a moment after\nthe last edit, in a background worker, so the page keeps answering. The tool takes up to {{facts.limits.MAX_INPUT}}\ncode units.\n\n## Step by step {#steps}\n\n### Count a string and find what is hidden in it {#tour.main}\n\n1. Paste a text: 10 characters take 19 bytes in UTF-8. {#step.main.counts}\n2. An invisible character gets a warning and a mark in the text. {#step.main.invisible}\n3. The table shows each code point: its number, script and bytes. {#step.main.table}\n\n### Direction controls {#tour.bidi}\n\n{{media.shot.bidi}}\n\n1. Controls that reorder the text, as in Trojan Source, are named. {#step.bidi.controls}\n\n### Look-alike characters {#tour.lookalikes}\n\n1. Typographic quotes and dashes that look like ASCII are listed. {#step.lookalikes.quotes}\n\n## Limits {#limits}\n\n{{facts.limits}}\n\n## What stays on your computer {#privacy}\n\n{{facts.history}}\n\n## From the new tab {#new-tab}\n\n{{facts.newTab}}\n\n## Related tools {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+    "body": "\n# String inspector: characters, bytes, invisible characters\n\n{{facts.summary}}\n\n{{media.demo}}\n\nThe String Inspector says how long a text is in every sense that matters to a programmer: characters as a reader sees\nthem, Unicode code points, UTF-16 code units, UTF-8 and UTF-16 bytes, words and lines. It also shows what the eye does\nnot: zero width spaces, byte order marks, controls that reorder the text, and letters of other scripts that look like\nLatin ones.\n\nIt runs in the browser tab and works offline: the text is never sent anywhere. The counts follow the Unicode data of\nthis browser, and the tool says which version that is.\n\n## How it works {#how}\n\nPaste or type a string into {{ui:panes.text}}. {{ui:panes.summary}} gives the counts at once, and says whether the text\nis already in the NFC or NFD normalization form. When something in the text is suspicious, a line under the summary\nsays what: invisible characters, bidirectional controls, words that mix scripts, characters that look like ASCII, lone\nsurrogates, private-use or unassigned code points.\n\n{{ui:panes.visible}} shows the text with each invisible character replaced by a small mark with its short name, such as\nZWSP or RLO. No direction control reaches the page, so a hidden one cannot reorder what you read. Below it,\n{{ui:panes.characters}} has a row per code point: its number, category, script, UTF-8 and UTF-16 bytes and an escape for\ncode. Names are given for printable ASCII and for the characters the tool marks.\n\n{{ui:panes.copySummary}} and {{ui:panes.copyTable}} copy the counts and the table, the table as tab-separated text.\n\nA text of up to {{facts.limits.LIVE_INPUT}} UTF-16 code units is inspected on every change; a longer one a moment after\nthe last edit, in a background worker, so the page keeps answering. The tool takes up to {{facts.limits.MAX_INPUT}}\ncode units.\n\n## Step by step {#steps}\n\n### Count a string and find what is hidden in it {#tour.main}\n\n1. Paste a text: 10 characters take 19 bytes in UTF-8. {#step.main.counts}\n2. An invisible character gets a warning and a mark in the text. {#step.main.invisible}\n3. The table shows each code point: its number, script and bytes. {#step.main.table}\n\n### Direction controls {#tour.bidi}\n\n{{media.shot.bidi}}\n\n1. Controls that reorder the text, as in Trojan Source, are named. {#step.bidi.controls}\n\n### Look-alike characters {#tour.lookalikes}\n\n1. Typographic quotes and dashes that look like ASCII are listed. {#step.lookalikes.quotes}\n\n## Limits {#limits}\n\n{{facts.limits}}\n\n## What stays on your computer {#privacy}\n\n{{facts.history}}\n\n## From the new tab {#new-tab}\n\n{{facts.newTab}}\n\n## Questions and answers {#faq}\n\n### Why is the character count different from the length in JavaScript? {#faq.length}\n\nThey count different things, and the tool gives each. {{ui:summary.graphemes}} are what a reader sees as one\ncharacter ([UAX #29, grapheme clusters](https://www.unicode.org/reports/tr29/#Grapheme_Cluster_Boundaries)).\n{{ui:summary.codePoints}} are Unicode characters. {{ui:summary.utf16Units}} are what\n[`String.length`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/length) gives\nin JavaScript. A thumbs-up 👍 is 1 character, 1 code point and 2 UTF-16 code units. With a skin tone 👍🏽 it is still\n1 character, but 2 code points and 4 code units. `é` written as `e` and a combining accent is 1 character and 2 code\npoints.\n\n### How many bytes does a string take in UTF-8? {#faq.bytes}\n\n{{ui:summary.utf8Bytes}} gives it. A code point takes 1 to 4 bytes in UTF-8 ([RFC 3629, section\n3](https://www.rfc-editor.org/rfc/rfc3629.html#section-3)): ASCII 1, Cyrillic 2, Chinese 3, and a code point above U+FFFF, as\nmost emoji are, 4. So `Привет мир`, 10 characters, takes 19 bytes. {{ui:summary.utf16Bytes}} are always twice the UTF-16\ncode units. A lone surrogate, half of a UTF-16 pair, is not valid Unicode: the tool warns of it, and counts it in UTF-8\nas U+FFFD, 3 bytes, as the browser's encoder writes it.\n\n### How do I find a zero width space or other invisible characters? {#faq.invisible}\n\nPaste the text. A warning lists the invisible characters by their short names and how many times each occurs, and\n{{ui:panes.visible}} shows each one in its place as a mark: ZWSP for a zero width space, BOM for U+FEFF, NBSP for a\nno-break space, TAB, CR, SHY for a soft hyphen. Marked are control characters, spaces other than the plain space, format\ncharacters, joiners, direction controls, fillers, variation selectors and tag characters. The plain space and the line\nbreak are never marked. A joiner or a variation selector inside an emoji is part of the emoji and is not marked. The\ntool does not change the text, and there is no button that removes them: {{ui:panes.characters}} gives each character's\n{{ui:table.escape}}, such as `\\u200B`, to search for in your code.\n\n### What is the BOM character at the start of a text? {#faq.bom}\n\nU+FEFF, the byte order mark. Some programs write it at the start of a UTF-8 file, such as a CSV, as a signature\n([RFC 3629, section 6](https://www.rfc-editor.org/rfc/rfc3629.html#section-6)); a program that does not expect it reads it as\npart of the first value. The tool marks it as BOM, warns of it as an invisible character, and counts it as 1 code point\nand 3 UTF-8 bytes.\n\n### What are bidirectional controls, and why does the tool warn about them? {#faq.bidi}\n\nThey are invisible characters that change the order in which text is displayed, such as RLO, the right-to-left\noverride, and the isolates LRI, RLI, FSI and PDI\n([UAX #9, section 2](https://www.unicode.org/reports/tr9/#Directional_Formatting_Characters)). Hidden in source code,\nthey can make it read differently from what it does, as in the Trojan Source attack. The tool names every one it finds.\nNone of them reaches the page: {{ui:panes.visible}} shows a mark in its place, so a hidden one cannot reorder what you\nread.\n\n### Can it detect look-alike characters? {#faq.lookalikes}\n\nYes, two kinds. Characters that look like ASCII are listed with the character they look like: typographic quotes, dashes\nand the minus sign, and full-width forms such as `Ａ`. A word that mixes letters of Latin, Cyrillic, Greek or Armenian,\nsuch as `pаypal` with a Cyrillic `а`, is quoted with the scripts it mixes. A word wholly in Cyrillic or Greek is\nordinary text and gets no warning. In {{ui:panes.characters}}, the {{ui:table.script}} column shows which script each\nletter belongs to.\n\n### What do NFC and NFD mean? {#faq.normalization}\n\nThey are the Unicode normalization forms ([UAX #15](https://www.unicode.org/reports/tr15/#Norm_Forms)). `é` can be one\ncode point, U+00E9 (NFC), or `e` followed by U+0301 (NFD): both look the same, but compare as different strings. The\n{{ui:summary.normalization}} line says whether the text is already NFC, NFD, {{ui:summary.nfcAndNfd}}, or\n{{ui:summary.neither}}. A line under the summary says what NFC, NFD, NFKC and NFKD would change, in code points and\nUTF-8 bytes. NFKC and NFKD also replace compatibility characters, such as a full-width `Ａ` with `A`. A run of more than\n{{facts.limits.MAX_MARK_RUN}} combining marks is {{ui:summary.notChecked}}: normalizing it would hold the tool for\nseconds.\n\n### How long a text can it take? {#faq.limits}\n\nUp to {{facts.limits.MAX_INPUT}} UTF-16 code units; above that the tool says {{ui:panes.tooLarge max=MAX_INPUT}} Up to\n{{facts.limits.LIVE_INPUT}} code units are inspected on every change. A longer text is inspected a moment after the last\nedit, in a background worker, and {{ui:panes.counting}} shows meanwhile. The counts and the warnings cover the whole\ntext; {{ui:panes.visible}} shows the first {{facts.limits.MAX_VISIBLE}} code points and {{ui:panes.characters}} the\nfirst {{facts.limits.MAX_ROWS}}.\n\n### Is the text I paste sent anywhere? {#faq.sent}\n\nNo. The tool counts in the browser tab, its code makes no network request, and the table of character names is part of\nthe tool, so it works offline too. With Pro, the history keeps the text you inspected in this browser, in clear: a\nmaster password does not encrypt it. The History list shows only the counts, never the text.\n\n### Which standards and Unicode version does it follow? {#faq.standards}\n\nThe Unicode data of this browser, and the summary says which version that is. Characters and words follow\n[UAX #29](https://www.unicode.org/reports/tr29/), normalization [UAX #15](https://www.unicode.org/reports/tr15/),\ndirection controls [UAX #9](https://www.unicode.org/reports/tr9/), and the {{ui:table.category}} column the General\nCategory values of [UAX #44](https://www.unicode.org/reports/tr44/#General_Category_Values). Bytes are counted as\n[RFC 3629](https://www.rfc-editor.org/rfc/rfc3629.html#section-3) (UTF-8) and\n[RFC 2781](https://www.rfc-editor.org/rfc/rfc2781.html#section-2) (UTF-16) define them. A code point that is private-use,\nunassigned in this browser's Unicode version, or a noncharacter gets a warning of its own.\n\n## Related tools {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
    }
   },
   "links": {
@@ -1038,7 +1038,7 @@
   "lock": {
    "version": 1,
    "tool": "string-inspector",
-   "facts": "978a076eaa05eaa3",
+   "facts": "42168088168582c3",
    "links": "24cb1f0f5822c517",
    "tours": {
     "main": {
@@ -1089,6 +1089,10 @@
       "new-tab": {
        "text": "0ec3284bedd6dc44",
        "refs": "241a95032ba48577"
+      },
+      "faq": {
+       "text": "33f8aa1625cf10ef",
+       "refs": "52667d1c4e6a3e09"
       },
       "related": {
        "text": "a80875a5ef6ed01d",

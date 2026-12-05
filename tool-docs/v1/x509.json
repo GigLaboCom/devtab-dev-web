@@ -3,7 +3,7 @@
  "version": 1,
  "from": {
   "version": "0.0.1",
-  "commit": "9bfc96c",
+  "commit": "e7acf3f",
   "dirty": false
  },
  "tool": "x509",
@@ -67,8 +67,8 @@
    "panes.openFile": "Datei öffnen",
    "panes.emptyState": "Fügen Sie ein Zertifikat ein oder öffnen Sie eine .pem-, .crt-, .cer- oder .der-Datei.",
    "panes.hint": "Dieses Tool liest Zertifikate. Es prüft weder Signaturen noch Vertrauen oder Sperrung.",
-   "messages.textTooLarge": "Der Text ist größer als 1 MB; Zertifikate sind viel kleiner.",
-   "messages.fileTooLarge": "Diese Datei ist größer als 1 MB; Zertifikate sind viel kleiner.",
+   "messages.textTooLarge": "Der Text ist länger als {max} Zeichen; Zertifikate sind viel kleiner.",
+   "messages.fileTooLarge": "Diese Datei ist größer als {max} Byte; Zertifikate sind viel kleiner.",
    "messages.atLine": "Zeile {line}: {message}",
    "reasons.noCertificate": "Kein Zertifikat gefunden. Fügen Sie einen PEM-Block (-----BEGIN CERTIFICATE-----) oder Base64-DER ein oder öffnen Sie eine .crt- oder .der-Datei.",
    "reasons.privateKeyBlock": "Ein Block mit einem privaten Schlüssel wurde ignoriert. Dieses Tool liest nie private Schlüssel; entfernen Sie ihn aus dem Feld.",
@@ -187,8 +187,8 @@
    "panes.openFile": "Open file",
    "panes.emptyState": "Paste a certificate or open a .pem, .crt, .cer or .der file.",
    "panes.hint": "This tool reads certificates. It does not check signatures, trust or revocation.",
-   "messages.textTooLarge": "The text is larger than 1 MB; certificates are much smaller.",
-   "messages.fileTooLarge": "This file is larger than 1 MB; certificates are much smaller.",
+   "messages.textTooLarge": "The text is longer than {max} characters; certificates are much smaller.",
+   "messages.fileTooLarge": "This file is larger than {max} bytes; certificates are much smaller.",
    "messages.atLine": "Line {line}: {message}",
    "reasons.noCertificate": "No certificate found. Paste a PEM block (-----BEGIN CERTIFICATE-----) or Base64 DER, or open a .crt / .der file.",
    "reasons.privateKeyBlock": "A private key block was ignored. This tool never reads private keys; remove it from the field.",
@@ -307,8 +307,8 @@
    "panes.openFile": "Abrir archivo",
    "panes.emptyState": "Pega un certificado o abre un archivo .pem, .crt, .cer o .der.",
    "panes.hint": "Esta herramienta lee certificados. No comprueba firmas, confianza ni revocación.",
-   "messages.textTooLarge": "El texto supera 1 MB; los certificados son mucho más pequeños.",
-   "messages.fileTooLarge": "Este archivo supera 1 MB; los certificados son mucho más pequeños.",
+   "messages.textTooLarge": "El texto supera los {max} caracteres; los certificados son mucho más pequeños.",
+   "messages.fileTooLarge": "Este archivo supera los {max} bytes; los certificados son mucho más pequeños.",
    "messages.atLine": "Línea {line}: {message}",
    "reasons.noCertificate": "No se encontró ningún certificado. Pega un bloque PEM (-----BEGIN CERTIFICATE-----) o DER en Base64, o abre un archivo .crt o .der.",
    "reasons.privateKeyBlock": "Se ignoró un bloque de clave privada. Esta herramienta nunca lee claves privadas; quítalo del campo.",
@@ -432,8 +432,8 @@
    "panes.openFile": "Ouvrir un fichier",
    "panes.emptyState": "Collez un certificat ou ouvrez un fichier .pem, .crt, .cer ou .der.",
    "panes.hint": "Cet outil lit des certificats. Il ne vérifie ni les signatures, ni la confiance, ni la révocation.",
-   "messages.textTooLarge": "Le texte dépasse 1 Mo ; les certificats sont bien plus petits.",
-   "messages.fileTooLarge": "Ce fichier dépasse 1 Mo ; les certificats sont bien plus petits.",
+   "messages.textTooLarge": "Le texte dépasse {max} caractères ; les certificats sont bien plus petits.",
+   "messages.fileTooLarge": "Ce fichier dépasse {max} octets ; les certificats sont bien plus petits.",
    "messages.atLine": "Ligne {line} : {message}",
    "reasons.noCertificate": "Aucun certificat trouvé. Collez un bloc PEM (-----BEGIN CERTIFICATE-----) ou du DER en Base64, ou ouvrez un fichier .crt ou .der.",
    "reasons.privateKeyBlock": "Un bloc de clé privée a été ignoré. Cet outil ne lit jamais les clés privées ; retirez-le du champ.",
@@ -557,8 +557,8 @@
    "panes.openFile": "Abrir arquivo",
    "panes.emptyState": "Cole um certificado ou abra um arquivo .pem, .crt, .cer ou .der.",
    "panes.hint": "Esta ferramenta lê certificados. Ela não verifica assinaturas, confiança nem revogação.",
-   "messages.textTooLarge": "O texto tem mais de 1 MB; certificados são bem menores.",
-   "messages.fileTooLarge": "Este arquivo tem mais de 1 MB; certificados são bem menores.",
+   "messages.textTooLarge": "O texto tem mais de {max} caracteres; certificados são bem menores.",
+   "messages.fileTooLarge": "Este arquivo tem mais de {max} bytes; certificados são bem menores.",
    "messages.atLine": "Linha {line}: {message}",
    "reasons.noCertificate": "Nenhum certificado encontrado. Cole um bloco PEM (-----BEGIN CERTIFICATE-----) ou DER em Base64, ou abra um arquivo .crt ou .der.",
    "reasons.privateKeyBlock": "Um bloco de chave privada foi ignorado. Esta ferramenta nunca lê chaves privadas; remova-o do campo.",
@@ -682,8 +682,8 @@
    "panes.openFile": "Открыть файл",
    "panes.emptyState": "Вставьте сертификат или откройте файл .pem, .crt, .cer или .der.",
    "panes.hint": "Этот инструмент читает сертификаты. Он не проверяет подписи, доверие и отзыв.",
-   "messages.textTooLarge": "Текст больше 1 МБ; сертификаты намного меньше.",
-   "messages.fileTooLarge": "Этот файл больше 1 МБ; сертификаты намного меньше.",
+   "messages.textTooLarge": "Текст длиннее {max} знаков; сертификаты намного меньше.",
+   "messages.fileTooLarge": "Этот файл больше {max} байт; сертификаты намного меньше.",
    "messages.atLine": "Строка {line}: {message}",
    "reasons.noCertificate": "Сертификат не найден. Вставьте блок PEM (-----BEGIN CERTIFICATE-----) или DER в Base64 либо откройте файл .crt / .der.",
    "reasons.privateKeyBlock": "Блок закрытого ключа пропущен. Этот инструмент никогда не читает закрытые ключи; удалите его из поля.",
@@ -1069,7 +1069,7 @@
       "certificate fingerprint"
      ]
     },
-    "body": "\n# X.509 certificate decoder for PEM and DER\n\n{{facts.summary}}\n\n{{media.demo}}\n\nThe X.509 Certificate tool reads a certificate and shows what is in it: the subject and the issuer, the dates it is\nvalid between, the public key, every extension and the fingerprints. Several certificates in one text, such as a chain,\nare read together.\n\nIt reads and nothing more. It checks no signature, consults no trust store and does not ask about revocation. It runs\nin the browser tab and makes no network request: the addresses in a certificate are shown as text, not as links.\n\nPrivate keys are never read. A private key block pasted with a certificate is skipped, and the tool asks you to remove\nit from the field; the history never keeps it.\n\n## How it works {#how}\n\nPaste a PEM block or Base64 DER into {{ui:panes.input}}, or open a .pem, .crt, .cer or .der file with\n{{ui:panes.openFile}} or by dropping it. Text around the blocks, such as the output of openssl s_client -showcerts, is\nskipped. The certificate is read as you type.\n\nThe summary gives the subject's common name and says whether the certificate is valid, expired or not valid yet, and\nfor how long. Below it come the subject and the issuer, attribute by attribute and as an RFC 4514 string; the two dates\nin UTC, in local time and relative to now; the public key with its SPKI SHA-256 pin; the extensions, decoded; the\nSHA-256 and SHA-1 fingerprints; and the version, the serial number and the signature algorithm. Each value worth taking\nhas its own copy button, and {{ui:details.copyPem}} gives the certificate back as PEM.\n\nWith two or more certificates, numbered buttons show one at a time, and a line says whether the next certificate issued\nit. That is decided by the names alone: the signature is not checked.\n\nThe tool warns about what RFC 5280 does not allow, such as a negative serial number or an extension that appears twice,\nand about weak keys and signature algorithms.\n\n## Step by step {#steps}\n\n### Read a certificate {#tour.main}\n\n1. Paste a certificate: the summary says how long it stays valid. {#step.main.paste}\n2. Each date is shown in UTC, in local time and from now. {#step.main.validity}\n3. The fingerprints are computed in the tab, ready to copy. {#step.main.fingerprint}\n\n### Two certificates in one text {#tour.chain}\n\n{{media.shot.expired}}\n\n1. Paste two certificates: the first is shown, and its line says the second did not issue it. {#step.chain.paste}\n2. Switch to the second: it has expired, and the tool says when. {#step.chain.second}\n\n## Limits {#limits}\n\n{{facts.limits}}\n\n## What stays on your computer {#privacy}\n\n{{facts.history}}\n\n## From the new tab {#new-tab}\n\n{{facts.newTab}}\n\n## Related tools {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+    "body": "\n# X.509 certificate decoder for PEM and DER\n\n{{facts.summary}}\n\n{{media.demo}}\n\nThe X.509 Certificate tool reads a certificate and shows what is in it: the subject and the issuer, the dates it is\nvalid between, the public key, every extension and the fingerprints. Several certificates in one text, such as a chain,\nare read together.\n\nIt reads and nothing more. It checks no signature, consults no trust store and does not ask about revocation. It runs\nin the browser tab and makes no network request: the addresses in a certificate are shown as text, not as links.\n\nPrivate keys are never read. A private key block pasted with a certificate is skipped, and the tool asks you to remove\nit from the field; the history never keeps it.\n\n## How it works {#how}\n\nPaste a PEM block or Base64 DER into {{ui:panes.input}}, or open a .pem, .crt, .cer or .der file with\n{{ui:panes.openFile}} or by dropping it. Text around the blocks, such as the output of openssl s_client -showcerts, is\nskipped. The certificate is read as you type.\n\nThe summary gives the subject's common name and says whether the certificate is valid, expired or not valid yet, and\nfor how long. Below it come the subject and the issuer, attribute by attribute and as an RFC 4514 string; the two dates\nin UTC, in local time and relative to now; the public key with its SPKI SHA-256 pin; the extensions, decoded; the\nSHA-256 and SHA-1 fingerprints; and the version, the serial number and the signature algorithm. Each value worth taking\nhas its own copy button, and {{ui:details.copyPem}} gives the certificate back as PEM.\n\nWith two or more certificates, numbered buttons show one at a time, and a line says whether the next certificate issued\nit. That is decided by the names alone: the signature is not checked.\n\nThe tool warns about what RFC 5280 does not allow, such as a negative serial number or an extension that appears twice,\nand about weak keys and signature algorithms.\n\n## Step by step {#steps}\n\n### Read a certificate {#tour.main}\n\n1. Paste a certificate: the summary says how long it stays valid. {#step.main.paste}\n2. Each date is shown in UTC, in local time and from now. {#step.main.validity}\n3. The fingerprints are computed in the tab, ready to copy. {#step.main.fingerprint}\n\n### Two certificates in one text {#tour.chain}\n\n{{media.shot.expired}}\n\n1. Paste two certificates: the first is shown, and its line says the second did not issue it. {#step.chain.paste}\n2. Switch to the second: it has expired, and the tool says when. {#step.chain.second}\n\n## Limits {#limits}\n\n{{facts.limits}}\n\n## What stays on your computer {#privacy}\n\n{{facts.history}}\n\n## From the new tab {#new-tab}\n\n{{facts.newTab}}\n\n## Questions and answers {#faq}\n\n### Is it safe to paste a certificate here? {#faq.safe}\n\nThe certificate stays in the tab: the tool reads it and computes the fingerprints with the browser's Web Crypto, its\ncode makes no network request, and it works offline. It does not connect to a website, and the addresses a certificate\nholds (OCSP, CA issuers, CRLs) are shown as text, never fetched. Private keys are never read: a private key block\npasted with a certificate is skipped without being decoded, and the tool says {{ui:reasons.privateKeyBlock}} With Pro,\nthe history keeps the certificates you read, written again as PEM, in clear: certificates are public. It never keeps a\nprivate key or the text around the certificates.\n\n### Which formats can it read: PEM, DER, .crt or .cer? {#faq.formats}\n\nAll of them. In text, it reads PEM blocks labeled CERTIFICATE, the older X509 CERTIFICATE and X.509 CERTIFICATE, and\nOpenSSL's TRUSTED CERTIFICATE ([RFC 7468, section 5.1](https://www.rfc-editor.org/rfc/rfc7468.html#section-5.1)); text\naround the blocks is skipped ([section 5.2](https://www.rfc-editor.org/rfc/rfc7468.html#section-5.2)). It also reads Base64\nDER on its own, without the PEM lines, and a PEM copied out of JSON with its line breaks written as `\\n`. A file is read\nas DER when its first byte is 0x30, the start of a DER SEQUENCE, and as text otherwise, whatever its extension: .crt\nand .cer are used for both encodings ([RFC 7468, section 5.3](https://www.rfc-editor.org/rfc/rfc7468.html#section-5.3)).\n\n### Does it check whether a certificate is trusted? {#faq.trust}\n\nNo. {{ui:panes.hint}} Whether a certificate is valid, expired or not valid yet is decided by its dates alone. With two\nor more certificates, the line under each compares its issuer with the next one's subject, byte for byte; when they\ndiffer it says {{ui:summary.notIssuedBy}} Matching names do not prove the signature. The certificates keep the order\nyou pasted, so a chain in the order TLS sends it, the server's certificate first and each next one certifying the one\nbefore ([RFC 8446, section 4.4.2](https://www.rfc-editor.org/rfc/rfc8446.html#section-4.4.2)), is linked on every line but\nthe last. {{ui:summary.selfIssued}} means the issuer and the subject are the same name; whether the certificate signed\nitself is not checked.\n\n### How do I see when a certificate expires? {#faq.expiry}\n\nPaste it: the summary says whether it is valid, expired or not valid yet, and for how long. {{ui:validity.title}} gives\n{{ui:validity.notBefore}} and {{ui:validity.notAfter}} in UTC (ISO 8601), in local time and relative to now, and the\n{{ui:validity.period}} in days. Both dates belong to the period\n([RFC 5280, section 4.1.2.5](https://www.rfc-editor.org/rfc/rfc5280.html#section-4.1.2.5)). A notAfter of 99991231235959Z\nsays {{ui:validity.noExpiry}} A time that is not in RFC 5280's form is shown as written, marked\n{{ui:validity.notRfc5280}}.\n\n### How do I get a certificate's SHA-256 fingerprint? {#faq.fingerprint}\n\n{{ui:sections.fingerprints}} gives {{logic:SHA-256}} and {{logic:SHA-1}} of the certificate's DER in uppercase hex with\ncolons, the form `openssl x509 -fingerprint -sha256` prints; the tool's tests compare them with OpenSSL's. Each has a\ncopy button. A PEM file and the same certificate in DER have the same fingerprints, because they are taken of the DER.\n{{ui:sections.publicKey}} adds the SPKI SHA-256 pin: the SHA-256 of the public key's DER in Base64\n([RFC 7469, section 2.4](https://www.rfc-editor.org/rfc/rfc7469.html#section-2.4)).\n\n### Does it show the subject alternative names? {#faq.san}\n\nYes. {{ui:sections.extensions}} decodes {{logic:Subject alternative names}} entry by entry: DNS names, IP addresses,\nemails, URIs and directory names; a DNS name in Punycode (`xn--`) is also shown in Unicode\n([RFC 5280, section 4.2.1.6](https://www.rfc-editor.org/rfc/rfc5280.html#section-4.2.1.6)). It also decodes\n{{logic:Basic constraints}}, {{logic:Key usage}}, {{logic:Extended key usage}}, {{logic:Subject key identifier}},\n{{logic:Authority key identifier}}, {{logic:Authority information access}}, {{logic:CRL distribution points}},\n{{logic:Certificate policies}}, {{logic:Name constraints}}, {{logic:Issuer alternative names}},\n{{logic:Signed certificate timestamps}} and {{logic:TLS feature}}. A critical extension is marked\n{{ui:extensions.critical}}. Any other extension is shown in hex, and so is one that does not decode, with\n{{logic:Could not decode this extension.}}\n\n### What do its messages mean? {#faq.messages}\n\n- {{ui:reasons.noCertificate}} The text has no PEM BEGIN line and is not Base64 DER.\n- {{ui:reasons.csr}}\n- {{ui:reasons.derPkcs7}}\n- {{ui:reasons.derPkcs12}}\n- {{ui:reasons.derPublicKey}} Or {{ui:reasons.derCrl}}\n- A message that starts with a byte number is where the DER breaks. {{logic:the element is longer than the data left}}\n  comes with a guess that the certificate is truncated: the copy lost its end.\n  {{logic:indefinite length is BER, not DER}}: a certificate is encoded in DER ([RFC 5280, section\n  4.1](https://www.rfc-editor.org/rfc/rfc5280.html#section-4.1)).\n- A block that is not valid Base64 is named with the line and the column of the first wrong character. A block without\n  its END line, or with the END line of another label, is named too.\n- {{ui:reasons.trustSettings}} Bytes left after a certificate are noted too; the certificate is still read.\n\nWith several blocks, each message starts with the line of its block.\n\n### What do the warnings mean? {#faq.warnings}\n\nThey point out what RFC 5280 does not allow or what is weak; the certificate is still shown in full.\n\n- {{ui:warnings.negativeSerial}}\n- {{ui:warnings.longSerial}}\n- {{ui:warnings.algorithmsDiffer}}\n- {{ui:warnings.weakSignature}} It is given for {{logic:RSA PKCS#1 v1.5 with MD5}}, {{logic:RSA PKCS#1 v1.5 with SHA-1}},\n  {{logic:ECDSA with SHA-1}} and RSASSA-PSS with {{logic:SHA-1}}, which is also what PSS parameters that name no hash\n  mean ([RFC 4055, section 3.1](https://www.rfc-editor.org/rfc/rfc4055.html#section-3.1)).\n- {{ui:warnings.weakRsa}}\n- An extension that appears twice ([RFC 5280, section 4.2](https://www.rfc-editor.org/rfc/rfc5280.html#section-4.2)), an\n  extension that writes out \"critical: false\", extensions in a v1 or v2 certificate, and a name whose strings break\n  their type are warned about as well.\n\n### How many certificates can it read at once? {#faq.limits}\n\nUp to {{facts.limits.MAX_CERTIFICATES}} certificates from one input, in the order given, and up to\n{{facts.limits.MAX_BLOCKS}} PEM blocks of any kind; past either, a note says that only the first were read. A text\nlonger than {{facts.limits.MAX_INPUT_BYTES}} characters is not read: {{ui:messages.textTooLarge max=MAX_INPUT_BYTES}} Nor is a file larger\nthan {{facts.limits.MAX_INPUT_BYTES}} bytes: {{ui:messages.fileTooLarge max=MAX_INPUT_BYTES}}\n\n### Which standards does it follow? {#faq.standards}\n\n[RFC 5280](https://www.rfc-editor.org/rfc/rfc5280.html) (the certificate and its extensions; the warnings name its\nsections), [RFC 7468](https://www.rfc-editor.org/rfc/rfc7468.html) (PEM), [RFC 4514](https://www.rfc-editor.org/rfc/rfc4514.html)\n(the subject and the issuer as a string), [RFC 7469](https://www.rfc-editor.org/rfc/rfc7469.html#section-2.4) (the SPKI\npin), [RFC 6962](https://www.rfc-editor.org/rfc/rfc6962.html) (signed certificate timestamps and precertificates) and\n[RFC 7633](https://www.rfc-editor.org/rfc/rfc7633.html) (the TLS feature extension).\n\n## Related tools {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
    }
   },
   "links": {
@@ -1114,7 +1114,7 @@
   "lock": {
    "version": 1,
    "tool": "x509",
-   "facts": "ad64c579e5621493",
+   "facts": "68f1c3fe4478ce01",
    "links": "22e38c2d847aad35",
    "tours": {
     "main": {
@@ -1159,6 +1159,10 @@
       "new-tab": {
        "text": "0ec3284bedd6dc44",
        "refs": "241a95032ba48577"
+      },
+      "faq": {
+       "text": "db19262e70f35448",
+       "refs": "6619819ac0f44aae"
       },
       "related": {
        "text": "a80875a5ef6ed01d",

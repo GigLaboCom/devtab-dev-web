@@ -3,7 +3,7 @@
  "version": 1,
  "from": {
   "version": "0.0.1",
-  "commit": "9bfc96c",
+  "commit": "e7acf3f",
   "dirty": false
  },
  "tool": "base64-file",
@@ -84,11 +84,20 @@
   }
  ],
  "limits": {
+  "DECODE_CHUNK_CHARS": 1048576,
+  "META_MAX_CHARS": 65536,
   "MAX_FILE_BYTES": 2147483648,
   "MAX_TEXT_BYTES": 3221225472,
+  "FIELD_MAX_CHARS": 4194304,
   "LIVE_CHARS": 262144,
   "SETTLE_MS": 300,
-  "MAX_NAME_CHARS": 120
+  "SHOW_WHOLE_CHARS": 1048576,
+  "COPY_MAX_CHARS": 16777216,
+  "SHOW_TEXT_BYTES": 1048576,
+  "MAX_NAME_CHARS": 120,
+  "DIRECTORY_MAX_BYTES": 1048576,
+  "DIRECTORY_MAX_ENTRIES": 10000,
+  "WHOLE_MAX_BYTES": 4194304
  },
  "history": {
   "kinds": [
@@ -1670,7 +1679,7 @@
       "base64 pdf"
      ]
     },
-    "body": "\n# Base64 file encoder and decoder\n\n{{facts.summary}}\n\n{{media.demo}}\n\nBase64 File encodes a file of any kind as Base64 or as a data URI, and turns Base64 back into a file you can save. It is\nfor a certificate, an archive, a PDF or a font that has to go into JSON, YAML, an environment variable or a Kubernetes\nsecret, or that came out of one.\n\nIt works in the browser tab, offline. The file is read on your computer and is never sent anywhere. What is decoded is\nnever shown, run or loaded: it is only named and saved.\n\n## How it works {#how}\n\nIn {{ui:options.encode}} mode, drop a file on the page, paste it, or press {{ui:drop.choose}}. The tool names its type\nby its first bytes; when the bytes say nothing, by the file's extension. It shows the type, the size and the length of\nthe Base64, and the Base64 in {{ui:panes.result}}. A name that does not match the bytes, such as a PDF called\nphoto.png, gets a note.\n\nIn {{ui:options.decode}} mode, paste Base64 in either alphabet, with or without padding and line breaks, a data URI or a\nPEM block, or open a text file with {{ui:buttons.openTextFile}}. The tool names the type and the size of the bytes and\nsuggests a {{ui:options.fileName}} with the right extension; {{ui:buttons.saveFile}} saves them. For text,\n{{ui:buttons.showText}} shows it in a read-only field.\n\nA large file is read in parts in a background worker, so the page keeps answering. {{kit:copy.copy}} takes a result of\nup to 16 Mi characters; a longer one is saved as a text file with {{ui:buttons.save}}.\n\n## Step by step {#steps}\n\n### Encode a file {#tour.main}\n\n1. Choose a file: the tool names its type by the bytes and shows its Base64. {#step.main.file}\n2. Choose {{ui:options.dataUri}} in {{ui:options.output}}: the Base64 gets the file's type in front. {#step.main.dataUri}\n3. {{kit:copy.copy}} puts the result on the clipboard. {#step.main.copy}\n\n### Decode Base64 into a file {#tour.decode}\n\n{{media.shot.decoded}}\n\n1. {{ui:options.decode}} takes Base64 or a data URI. {#step.decode.mode}\n2. Paste a data URI: the tool names the file and takes its name from the URI. {#step.decode.paste}\n\n## Settings {#settings}\n\n{{facts.settings}}\n\n- {{ui:options.encode}} turns a file into Base64; {{ui:options.decode}} turns Base64 into a file. {#setting.mode}\n- Base64 alone, or a data URI: `data:`, the type, `;base64,` and the Base64. The type can be corrected in\n  {{ui:options.type}}. A data URI always uses the standard alphabet with padding and no line breaks, so the other options\n  are hidden. {#setting.form}\n- {{ui:options.urlSafe}} writes `-` and `_` instead of `+` and `/`, for addresses and file names. Changing it sets\n  {{ui:options.padding}} to the alphabet's usual choice. {#setting.alphabet}\n- Adds `=` at the end so the length is a multiple of 4. {#setting.padding}\n- Breaks the Base64 into lines: 64 characters, as in PEM, or 76, as in e-mail. {#setting.lineLength}\n\n## Limits {#limits}\n\n{{facts.limits}}\n\n## What stays on your computer {#privacy}\n\n{{facts.history}}\n\n## From the new tab {#new-tab}\n\n{{facts.newTab}}\n\n## Related tools {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+    "body": "\n# Base64 file encoder and decoder\n\n{{facts.summary}}\n\n{{media.demo}}\n\nBase64 File encodes a file of any kind as Base64 or as a data URI, and turns Base64 back into a file you can save. It is\nfor a certificate, an archive, a PDF or a font that has to go into JSON, YAML, an environment variable or a Kubernetes\nsecret, or that came out of one.\n\nIt works in the browser tab, offline. The file is read on your computer and is never sent anywhere. What is decoded is\nnever shown, run or loaded: it is only named and saved.\n\n## How it works {#how}\n\nIn {{ui:options.encode}} mode, drop a file on the page, paste it, or press {{ui:drop.choose}}. The tool names its type\nby its first bytes; when the bytes say nothing, by the file's extension. It shows the type, the size and the length of\nthe Base64, and the Base64 in {{ui:panes.result}}. A name that does not match the bytes, such as a PDF called\nphoto.png, gets a note.\n\nIn {{ui:options.decode}} mode, paste Base64 in either alphabet, with or without padding and line breaks, a data URI or a\nPEM block, or open a text file with {{ui:buttons.openTextFile}}. The tool names the type and the size of the bytes and\nsuggests a {{ui:options.fileName}} with the right extension; {{ui:buttons.saveFile}} saves them. For text,\n{{ui:buttons.showText}} shows it in a read-only field.\n\nA large file is read in parts in a background worker, so the page keeps answering. {{kit:copy.copy}} takes a result of\nup to {{facts.limits.COPY_MAX_CHARS}} characters; a longer one is saved as a text file with {{ui:buttons.save}}.\n\n## Step by step {#steps}\n\n### Encode a file {#tour.main}\n\n1. Choose a file: the tool names its type by the bytes and shows its Base64. {#step.main.file}\n2. Choose {{ui:options.dataUri}} in {{ui:options.output}}: the Base64 gets the file's type in front. {#step.main.dataUri}\n3. {{kit:copy.copy}} puts the result on the clipboard. {#step.main.copy}\n\n### Decode Base64 into a file {#tour.decode}\n\n{{media.shot.decoded}}\n\n1. {{ui:options.decode}} takes Base64 or a data URI. {#step.decode.mode}\n2. Paste a data URI: the tool names the file and takes its name from the URI. {#step.decode.paste}\n\n## Settings {#settings}\n\n{{facts.settings}}\n\n- {{ui:options.encode}} turns a file into Base64; {{ui:options.decode}} turns Base64 into a file. {#setting.mode}\n- Base64 alone, or a data URI: `data:`, the type, `;base64,` and the Base64. The type can be corrected in\n  {{ui:options.type}}. A data URI always uses the standard alphabet with padding and no line breaks, so the other options\n  are hidden. {#setting.form}\n- {{ui:options.urlSafe}} writes `-` and `_` instead of `+` and `/`, for addresses and file names. Changing it sets\n  {{ui:options.padding}} to the alphabet's usual choice. {#setting.alphabet}\n- Adds `=` at the end so the length is a multiple of 4. {#setting.padding}\n- Breaks the Base64 into lines: 64 characters, as in PEM, or 76, as in e-mail. {#setting.lineLength}\n\n## Limits {#limits}\n\n{{facts.limits}}\n\n## What stays on your computer {#privacy}\n\n{{facts.history}}\n\n## From the new tab {#new-tab}\n\n{{facts.newTab}}\n\n## Questions and answers {#faq}\n\n### Is my file uploaded anywhere? {#faq.sent}\n\nNo. The file is read in the browser tab, and the tool's code makes no network request, so it works offline too. An\naddress pasted in {{ui:options.decode}} mode is not fetched: {{ui:errors.address}} With Pro, the history keeps the file\nof up to 1 MiB in this browser, with its type, size and the options; bytes of an unknown type, which may be a key, only\nwith a master password. It never keeps a private key, the file's name or the Base64 text.\n\n### How do I turn Base64 back into a PDF or another file? {#faq.to-file}\n\nIn {{ui:options.decode}} mode, paste the Base64, a data URI or a PEM block, or open a text file with\n{{ui:buttons.openTextFile}}. The tool names the type by the bytes, for example a PDF by its `%PDF-` header, suggests a\n{{ui:options.fileName}} with the right extension, and {{ui:buttons.saveFile}} saves the file. A data URI's `name` or\n`filename` parameter becomes the file's name.\n\n### How does it know what kind of file it is? {#faq.type}\n\nBy the bytes, not by the name: the first bytes of most formats are a fixed signature. Archives such as DOCX, XLSX, EPUB\nor JAR are told apart by the ZIP directory inside them; certificates and keys by their structure; SVG, HTML, XML, JSON\nand plain text by their text. Only when the bytes say nothing does the file's extension, or the type a data URI\ndeclares, name it. A name or a declared type that does not match the bytes gets a note: a PDF called photo.png is a PDF.\nBytes of no known type are {{ui:types.unknown}}.\n\n### Is it safe to decode a file someone sent me? {#faq.safe}\n\nThe tool never shows, runs or loads what it decodes: it names the bytes and saves them as a download. Only text can be\nshown, with {{ui:buttons.showText}}, in a read-only field. The suggested name is cleaned of anything that could steer\nthe save to another folder or hide in a name: path separators, control and invisible characters, names Windows\nreserves. Opening the saved file is up to you.\n\n### What is a data URI? {#faq.data-uri}\n\nA file written into an address: `data:`, the type, `;base64,` and the Base64\n([RFC 2397, section 3](https://www.rfc-editor.org/rfc/rfc2397.html#section-3)). Choose {{ui:options.dataUri}} in\n{{ui:options.output}}, and the type the tool named goes in front; you can correct it in {{ui:options.type}}, where a type\nmust look like `type/subtype`. A data URI always uses the standard alphabet with padding and no line breaks. For an\nimage, {{tool:base64-image}} also shows the picture.\n\n### Why is the Base64 larger than the file? {#faq.size}\n\nBase64 writes every 3 bytes as 4 characters ([RFC 4648, section 4](https://www.rfc-editor.org/rfc/rfc4648.html#section-4)), so\nit is about a third longer than the file, more with line breaks or the data URI's prefix. The tool shows both:\n{{ui:facts.size}} and {{ui:facts.base64Length}}. The 21-byte PDF in the steps above becomes 28 characters.\n\n### What do the error messages mean? {#faq.messages}\n\nAn error in the Base64 names the line and the column of the first wrong character.\n\n- An invalid character, quoted: it is in neither alphabet. Spaces, tabs and line breaks are skipped; an invisible\n  character is named by its code point.\n- {{ui:errors.misplacedPadding}}: an `=` stands before the end, or the length with it is not a multiple of four.\n- {{ui:errors.oneTooMany}}: one character is left over after the groups of four, so a character was lost or added in\n  copying ([RFC 4648, section 4](https://www.rfc-editor.org/rfc/rfc4648.html#section-4)).\n- {{ui:errors.noComma}}: the input starts with `data:`, but nothing separates the type from the data.\n- {{ui:errors.pemBegin}}: the BEGIN line of a PEM block is broken\n  ([RFC 7468, section 2](https://www.rfc-editor.org/rfc/rfc7468.html#section-2)).\n- That PEM text needs its END line, with the label: the block is cut before its END line, or the END line has another\n  label.\n- {{ui:errors.address}}\n\n### Can it decode a PEM certificate or key? {#faq.pem}\n\nYes. From a PEM block the tool takes the Base64 between the BEGIN and the END line\n([RFC 7468, section 2](https://www.rfc-editor.org/rfc/rfc7468.html#section-2)), names what it is, such as\n{{ui:types.x509}} or {{ui:types.pkcs8}}, and saves the bytes; the label gives the file's name. A private key is never\nkept in the history. {{tool:x509}} reads a certificate's fields.\n\n### How large a file can it take? {#faq.limits}\n\nUp to {{facts.limits.MAX_FILE_BYTES}} bytes to encode, and a text file of Base64 of up to\n{{facts.limits.MAX_TEXT_BYTES}} bytes to decode. A large file is read in parts in a background worker, so the page keeps\nanswering, and {{ui:buttons.cancel}} stops it. Pasted Base64 of up to {{facts.limits.LIVE_CHARS}} characters is decoded\non every change. A result too long for the clipboard is saved as a text file with {{ui:buttons.save}}.\n\n### Which standards does it follow? {#faq.standards}\n\n[RFC 4648](https://www.rfc-editor.org/rfc/rfc4648.html) for Base64 (section 4) and base64url (section 5),\n[RFC 2397](https://www.rfc-editor.org/rfc/rfc2397.html) for data URIs and [RFC 7468](https://www.rfc-editor.org/rfc/rfc7468.html)\nfor PEM blocks.\n\n## Related tools {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
    }
   },
   "links": {
@@ -1715,7 +1724,7 @@
   "lock": {
    "version": 1,
    "tool": "base64-file",
-   "facts": "a2c657eed32697f6",
+   "facts": "0b62c7937bf6c996",
    "links": "7970f98742e10bc7",
    "tours": {
     "main": {
@@ -1741,8 +1750,8 @@
        "refs": "fd3c4999c6838572"
       },
       "how": {
-       "text": "eaaf7f29f4da815a",
-       "refs": "773b8b12b07ecb1e"
+       "text": "ab085fb8bd0f0e8f",
+       "refs": "b4a7d3bbbaa04f47"
       },
       "steps": {
        "text": "ae9df61df3ffcb3a",
@@ -1763,6 +1772,10 @@
       "new-tab": {
        "text": "0ec3284bedd6dc44",
        "refs": "241a95032ba48577"
+      },
+      "faq": {
+       "text": "2376fba45ed317e8",
+       "refs": "ea15107ab285ac9e"
       },
       "related": {
        "text": "a80875a5ef6ed01d",

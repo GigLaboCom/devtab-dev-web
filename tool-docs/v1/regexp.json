@@ -3,7 +3,7 @@
  "version": 1,
  "from": {
   "version": "0.0.1",
-  "commit": "9bfc96c",
+  "commit": "e7acf3f",
   "dirty": false
  },
  "tool": "regexp",
@@ -134,17 +134,14 @@
     "one": "{shown} von {count}+ Treffer angezeigt.",
     "other": "{shown} von {count}+ Treffern angezeigt."
    },
-   "messages.textTooLong": "Der Text ist länger als 1.000.000 Zeichen. RegExp verarbeitet bis zu 1.000.000 Zeichen.",
-   "messages.resultTooLarge": "Das Ergebnis wäre länger als 5.000.000 Zeichen.",
+   "messages.textTooLong": "Der Text ist länger als {max} Zeichen. RegExp verarbeitet bis zu {max} Zeichen.",
+   "messages.resultTooLarge": "Das Ergebnis wäre länger als {max} Zeichen.",
    "messages.stopped": {
     "one": "Nach {count} Sekunde abgebrochen: Das Muster braucht für diesen Text zu lange. Verschachtelte Quantifizierer wie (a+)+ sind oft die Ursache (katastrophales Backtracking).",
     "other": "Nach {count} Sekunden abgebrochen: Das Muster braucht für diesen Text zu lange. Verschachtelte Quantifizierer wie (a+)+ sind oft die Ursache (katastrophales Backtracking)."
    },
    "messages.crashed": "Der reguläre Ausdruck konnte nicht ausgeführt werden: {message}.",
-   "errors.patternTooLong": "Das Muster ist länger als 10.000 Zeichen.",
-   "errors.unknownFlag": "unbekanntes Flag „{flag}“",
-   "errors.flagRepeated": "ein Flag ist doppelt angegeben",
-   "errors.uAndV": "die Flags u und v können nicht zusammen verwendet werden",
+   "errors.patternTooLong": "Das Muster ist länger als {max} Zeichen.",
    "restore.locked": "Dieser Eintrag ist verschlüsselt: Entsperren Sie den Verlauf, um ihn zu öffnen.",
    "restore.newerSchema": "Dieser Eintrag stammt aus einer neueren Version des Tools.",
    "restore.failed": "Dieser Eintrag konnte nicht geöffnet werden.",
@@ -223,17 +220,14 @@
     "one": "Showing {shown} of {count}+ match.",
     "other": "Showing {shown} of {count}+ matches."
    },
-   "messages.textTooLong": "The text is longer than 1,000,000 characters. RegExp works with up to 1,000,000.",
-   "messages.resultTooLarge": "The result would be longer than 5,000,000 characters.",
+   "messages.textTooLong": "The text is longer than {max} characters. RegExp works with up to {max}.",
+   "messages.resultTooLarge": "The result would be longer than {max} characters.",
    "messages.stopped": {
     "one": "Stopped after {count} second: the pattern takes too long on this text. Nested quantifiers such as (a+)+ often cause this (catastrophic backtracking).",
     "other": "Stopped after {count} seconds: the pattern takes too long on this text. Nested quantifiers such as (a+)+ often cause this (catastrophic backtracking)."
    },
    "messages.crashed": "The regular expression could not be run: {message}.",
-   "errors.patternTooLong": "The pattern is longer than 10,000 characters.",
-   "errors.unknownFlag": "unknown flag \"{flag}\"",
-   "errors.flagRepeated": "a flag is repeated",
-   "errors.uAndV": "flags u and v cannot be used together",
+   "errors.patternTooLong": "The pattern is longer than {max} characters.",
    "restore.locked": "This entry is encrypted: unlock the history to open it.",
    "restore.newerSchema": "This entry was kept by a newer version of the tool.",
    "restore.failed": "This entry could not be opened.",
@@ -316,18 +310,15 @@
     "many": "Mostrando {shown} de {count}+ coincidencias.",
     "other": "Mostrando {shown} de {count}+ coincidencias."
    },
-   "messages.textTooLong": "El texto tiene más de 1.000.000 de caracteres. RegExp trabaja con hasta 1.000.000.",
-   "messages.resultTooLarge": "El resultado tendría más de 5.000.000 de caracteres.",
+   "messages.textTooLong": "El texto tiene más de {max} caracteres. RegExp trabaja con hasta {max}.",
+   "messages.resultTooLarge": "El resultado tendría más de {max} caracteres.",
    "messages.stopped": {
     "one": "Detenido tras {count} segundo: el patrón tarda demasiado con este texto. Los cuantificadores anidados como (a+)+ suelen causarlo (retroceso catastrófico).",
     "many": "Detenido tras {count} segundos: el patrón tarda demasiado con este texto. Los cuantificadores anidados como (a+)+ suelen causarlo (retroceso catastrófico).",
     "other": "Detenido tras {count} segundos: el patrón tarda demasiado con este texto. Los cuantificadores anidados como (a+)+ suelen causarlo (retroceso catastrófico)."
    },
    "messages.crashed": "No se pudo ejecutar la expresión regular: {message}.",
-   "errors.patternTooLong": "El patrón tiene más de 10.000 caracteres.",
-   "errors.unknownFlag": "indicador desconocido «{flag}»",
-   "errors.flagRepeated": "un indicador está repetido",
-   "errors.uAndV": "los indicadores u y v no se pueden usar juntos",
+   "errors.patternTooLong": "El patrón tiene más de {max} caracteres.",
    "restore.locked": "Esta entrada está cifrada: desbloquea el historial para abrirla.",
    "restore.newerSchema": "Esta entrada la guardó una versión más reciente de la herramienta.",
    "restore.failed": "No se pudo abrir esta entrada.",
@@ -412,18 +403,15 @@
     "many": "Affichage de {shown} sur {count}+ correspondances.",
     "other": "Affichage de {shown} sur {count}+ correspondances."
    },
-   "messages.textTooLong": "Le texte dépasse 1 000 000 de caractères. RegExp traite jusqu’à 1 000 000 de caractères.",
-   "messages.resultTooLarge": "Le résultat dépasserait 5 000 000 de caractères.",
+   "messages.textTooLong": "Le texte dépasse {max} caractères. RegExp traite jusqu’à {max} caractères.",
+   "messages.resultTooLarge": "Le résultat dépasserait {max} caractères.",
    "messages.stopped": {
     "one": "Arrêté après {count} seconde : le motif met trop de temps sur ce texte. Les quantificateurs imbriqués comme (a+)+ en sont souvent la cause (retour sur trace catastrophique).",
     "many": "Arrêté après {count} secondes : le motif met trop de temps sur ce texte. Les quantificateurs imbriqués comme (a+)+ en sont souvent la cause (retour sur trace catastrophique).",
     "other": "Arrêté après {count} secondes : le motif met trop de temps sur ce texte. Les quantificateurs imbriqués comme (a+)+ en sont souvent la cause (retour sur trace catastrophique)."
    },
    "messages.crashed": "L’expression régulière n’a pas pu être exécutée : {message}.",
-   "errors.patternTooLong": "Le motif dépasse 10 000 caractères.",
-   "errors.unknownFlag": "drapeau inconnu « {flag} »",
-   "errors.flagRepeated": "un drapeau est répété",
-   "errors.uAndV": "les drapeaux u et v ne peuvent pas être utilisés ensemble",
+   "errors.patternTooLong": "Le motif dépasse {max} caractères.",
    "restore.locked": "Cette entrée est chiffrée : déverrouillez l’historique pour l’ouvrir.",
    "restore.newerSchema": "Cette entrée a été enregistrée par une version plus récente de l’outil.",
    "restore.failed": "Impossible d’ouvrir cette entrée.",
@@ -508,18 +496,15 @@
     "many": "Mostrando {shown} de {count}+ correspondências.",
     "other": "Mostrando {shown} de {count}+ correspondências."
    },
-   "messages.textTooLong": "O texto tem mais de 1.000.000 de caracteres. O RegExp trabalha com até 1.000.000.",
-   "messages.resultTooLarge": "O resultado teria mais de 5.000.000 de caracteres.",
+   "messages.textTooLong": "O texto tem mais de {max} caracteres. O RegExp trabalha com até {max}.",
+   "messages.resultTooLarge": "O resultado teria mais de {max} caracteres.",
    "messages.stopped": {
     "one": "Interrompido após {count} segundo: o padrão demora demais neste texto. Quantificadores aninhados como (a+)+ costumam causar isso (backtracking catastrófico).",
     "many": "Interrompido após {count} segundos: o padrão demora demais neste texto. Quantificadores aninhados como (a+)+ costumam causar isso (backtracking catastrófico).",
     "other": "Interrompido após {count} segundos: o padrão demora demais neste texto. Quantificadores aninhados como (a+)+ costumam causar isso (backtracking catastrófico)."
    },
    "messages.crashed": "Não foi possível executar a expressão regular: {message}.",
-   "errors.patternTooLong": "O padrão tem mais de 10.000 caracteres.",
-   "errors.unknownFlag": "flag desconhecida “{flag}”",
-   "errors.flagRepeated": "uma flag está repetida",
-   "errors.uAndV": "as flags u e v não podem ser usadas juntas",
+   "errors.patternTooLong": "O padrão tem mais de {max} caracteres.",
    "restore.locked": "Esta entrada está criptografada: desbloqueie o histórico para abri-la.",
    "restore.newerSchema": "Esta entrada foi salva por uma versão mais recente da ferramenta.",
    "restore.failed": "Não foi possível abrir esta entrada.",
@@ -608,8 +593,8 @@
     "many": "Показано {shown} из {count}+ совпадений.",
     "other": "Показано {shown} из {count}+ совпадения."
    },
-   "messages.textTooLong": "Текст длиннее 1 000 000 символов. RegExp работает с текстом до 1 000 000 символов.",
-   "messages.resultTooLarge": "Результат был бы длиннее 5 000 000 символов.",
+   "messages.textTooLong": "Текст длиннее {max} символов. RegExp работает с текстом до {max} символов.",
+   "messages.resultTooLarge": "Результат был бы длиннее {max} символов.",
    "messages.stopped": {
     "one": "Остановлено через {count} секунду: шаблон слишком долго обрабатывает этот текст. Часто это вызывают вложенные квантификаторы вроде (a+)+ (катастрофический бэктрекинг).",
     "few": "Остановлено через {count} секунды: шаблон слишком долго обрабатывает этот текст. Часто это вызывают вложенные квантификаторы вроде (a+)+ (катастрофический бэктрекинг).",
@@ -617,10 +602,7 @@
     "other": "Остановлено через {count} секунды: шаблон слишком долго обрабатывает этот текст. Часто это вызывают вложенные квантификаторы вроде (a+)+ (катастрофический бэктрекинг)."
    },
    "messages.crashed": "Не удалось выполнить регулярное выражение: {message}.",
-   "errors.patternTooLong": "Шаблон длиннее 10 000 символов.",
-   "errors.unknownFlag": "неизвестный флаг «{flag}»",
-   "errors.flagRepeated": "флаг повторяется",
-   "errors.uAndV": "флаги u и v нельзя использовать вместе",
+   "errors.patternTooLong": "Шаблон длиннее {max} символов.",
    "restore.locked": "Эта запись зашифрована: разблокируйте историю, чтобы её открыть.",
    "restore.newerSchema": "Эту запись сохранила более новая версия инструмента.",
    "restore.failed": "Эту запись не удалось открыть.",
@@ -1032,7 +1014,7 @@
       "named groups"
      ]
     },
-    "body": "\n# Regex tester for JavaScript regular expressions\n\n{{facts.summary}}\n\n{{media.demo}}\n\nThe RegExp tool runs a regular expression on a text and shows every match, the groups of each match and, if you ask,\nthe text after a replacement. It runs in the browser tab and works offline: the pattern and the text are never sent\nanywhere.\n\nThe expression is the browser's own: what JavaScript's `new RegExp` accepts in this browser works here, and nothing\nelse. There is no emulation of other dialects (PCRE, Python, Java).\n\n## How it works {#how}\n\nWrite the pattern into {{ui:panes.pattern}} without the slashes, and paste the text into {{ui:panes.testText}}. Turn\nthe flags on and off with the buttons next to {{ui:options.flags}}. The pattern is checked as you type: an error of its\nsyntax is shown under the field at once.\n\nThe matches appear a moment after the last edit: highlighted in {{ui:panes.matchesInText}} and listed in\n{{ui:panes.matches}} with their line, column and range. Choose a match in either place to see its groups in\n{{ui:panes.groups}}, by number and by name. A group that took no part in the match says {{ui:table.noMatch}}.\n\nMatching runs in a background worker. A pattern that takes too long on the text, such as `(a+)+`, is stopped, and the\npage keeps answering; you may let it run longer once.\n\nTurn on {{ui:options.replace}} to write a replacement: `$1` or `$<name>` is a group, `$&` is the whole match. The\nresult appears below. {{ui:options.copyRegex}} copies the pattern as a literal, `/source/flags`; {{ui:options.copyMatches}}\ncopies every match, one per line.\n\n## Step by step {#steps}\n\n### Find dates and reorder them {#tour.main}\n\n1. Paste a text. {#step.main.text}\n2. Write a pattern: both dates are highlighted. {#step.main.pattern}\n3. Choose the second match to see its groups. {#step.main.select}\n4. With {{ui:options.replace}} on, $3.$2.$1 puts the day first. {#step.main.replacement}\n\n### Named groups {#tour.named}\n\n1. Named groups show their names in {{ui:panes.groups}}. {#step.named.pattern}\n2. In the replacement, $<host> and $<user> take the groups by name. {#step.named.replacement}\n\n### A pattern that takes too long {#tour.stopped}\n\n{{media.shot.stopped}}\n\n1. A pattern that backtracks for ever is stopped, and the page keeps answering. {#step.stopped.pattern}\n\n## Settings {#settings}\n\n{{facts.settings}}\n\n- The flags of the expression: {{ui:flags.g}}, {{ui:flags.i}}, {{ui:flags.m}}, {{ui:flags.s}}, {{ui:flags.u}},\n  {{ui:flags.v}} and {{ui:flags.y}}. `u` and `v` cannot be on together: turning one on turns the other off.\n  {#setting.flags}\n- Shows the replacement field and the result of the replacement. {#setting.replace}\n\n## Limits {#limits}\n\n{{facts.limits}}\n\n## What stays on your computer {#privacy}\n\n{{facts.history}}\n\n## Related tools {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+    "body": "\n# Regex tester for JavaScript regular expressions\n\n{{facts.summary}}\n\n{{media.demo}}\n\nThe RegExp tool runs a regular expression on a text and shows every match, the groups of each match and, if you ask,\nthe text after a replacement. It runs in the browser tab and works offline: the pattern and the text are never sent\nanywhere.\n\nThe expression is the browser's own: what JavaScript's `new RegExp` accepts in this browser works here, and nothing\nelse. There is no emulation of other dialects (PCRE, Python, Java).\n\n## How it works {#how}\n\nWrite the pattern into {{ui:panes.pattern}} without the slashes, and paste the text into {{ui:panes.testText}}. Turn\nthe flags on and off with the buttons next to {{ui:options.flags}}. The pattern is checked as you type: an error of its\nsyntax is shown under the field at once.\n\nThe matches appear a moment after the last edit: highlighted in {{ui:panes.matchesInText}} and listed in\n{{ui:panes.matches}} with their line, column and range. Choose a match in either place to see its groups in\n{{ui:panes.groups}}, by number and by name. A group that took no part in the match says {{ui:table.noMatch}}.\n\nMatching runs in a background worker. A pattern that takes too long on the text, such as `(a+)+`, is stopped, and the\npage keeps answering; you may let it run longer once.\n\nTurn on {{ui:options.replace}} to write a replacement: `$1` or `$<name>` is a group, `$&` is the whole match. The\nresult appears below. {{ui:options.copyRegex}} copies the pattern as a literal, `/source/flags`; {{ui:options.copyMatches}}\ncopies every match, one per line.\n\n## Step by step {#steps}\n\n### Find dates and reorder them {#tour.main}\n\n1. Paste a text. {#step.main.text}\n2. Write a pattern: both dates are highlighted. {#step.main.pattern}\n3. Choose the second match to see its groups. {#step.main.select}\n4. With {{ui:options.replace}} on, $3.$2.$1 puts the day first. {#step.main.replacement}\n\n### Named groups {#tour.named}\n\n1. Named groups show their names in {{ui:panes.groups}}. {#step.named.pattern}\n2. In the replacement, $<host> and $<user> take the groups by name. {#step.named.replacement}\n\n### A pattern that takes too long {#tour.stopped}\n\n{{media.shot.stopped}}\n\n1. A pattern that backtracks for ever is stopped, and the page keeps answering. {#step.stopped.pattern}\n\n## Settings {#settings}\n\n{{facts.settings}}\n\n- The flags of the expression: {{ui:flags.g}}, {{ui:flags.i}}, {{ui:flags.m}}, {{ui:flags.s}}, {{ui:flags.u}},\n  {{ui:flags.v}} and {{ui:flags.y}}. `u` and `v` cannot be on together: turning one on turns the other off.\n  {#setting.flags}\n- Shows the replacement field and the result of the replacement. {#setting.replace}\n\n## Limits {#limits}\n\n{{facts.limits}}\n\n## What stays on your computer {#privacy}\n\n{{facts.history}}\n\n## Questions and answers {#faq}\n\n### Which regex flavor does it use? {#faq.flavor}\n\nJavaScript's, as the browser you run it in has it: the pattern goes to the browser's own `RegExp`\n([ECMAScript, RegExp objects](https://tc39.es/ecma262/#sec-regexp-regular-expression-objects)), and nothing is parsed\nor emulated on top. Named groups `(?<name>…)`, lookahead and lookbehind work. Newer syntax, such as the same group name\nin two branches or modifiers like `(?i:…)`, works where the browser has it; an older browser refuses it with its own\nerror message. Syntax of PCRE, Python or Java that JavaScript does not have is an error or means something else here.\n\n### What do the flags do? {#faq.flags}\n\nThey are JavaScript's flags\n([MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Regular_expressions#advanced_searching_with_flags)):\n\n- `g`, {{ui:flags.g}}: every match. Without it the tool finds only the first match, and a replacement changes only that\n  one. It is on by default. Each search starts again from the start of the text, so the `lastIndex` of an earlier search\n  never carries over, as it does when one `RegExp` with `g` is reused in code.\n- `i`, {{ui:flags.i}}: case does not matter.\n- `m`, {{ui:flags.m}}: `^` and `$` match at the start and the end of every line, not only of the whole text.\n- `s`, {{ui:flags.s}}: the dot `.` matches a line break too.\n- `u`, {{ui:flags.u}}: the pattern works on whole characters, so an emoji is one character, and `\\p{…}` is a Unicode\n  property.\n- `v`, {{ui:flags.v}}: `u` and more: set operations in classes, such as `[\\p{L}--[a-z]]`\n  ([MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/RegExp/unicodeSets#description)).\n  `u` and `v` exclude each other: turning one on turns the other off.\n- `y`, {{ui:flags.y}}: each match must start right where the previous one ended, from the start of the text; the search\n  stops at the first gap\n  ([MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/RegExp/sticky#description)).\n\n### What do the error messages mean? {#faq.errors}\n\nAn error in the pattern is the browser's own message, shown under the field as soon as you type, without the\n`Invalid regular expression: /…/:` start. In Chrome, for example, `a**` says `Nothing to repeat`, `(` says\n`Unterminated group`, `a)` says `Unmatched ')'` and `[a` says `Unterminated character class`: a quantifier with nothing\nbefore it, a group or a class that is not closed. The tool's own messages:\n\n- {{ui:errors.patternTooLong max=MAX_PATTERN}}\n- {{ui:messages.textTooLong max=MAX_TEXT}}\n- {{ui:messages.resultTooLarge max=MAX_RESULT}} The matches are still shown; only the replacement is not.\n\n### Why was my pattern stopped? {#faq.stopped}\n\nMatching runs in a background worker. When it takes longer than {{facts.limits.TIMEOUT_MS}} milliseconds, the worker is\nstopped and the tool says so, so a pattern can never freeze the page. This is usually catastrophic backtracking: nested\nquantifiers such as `(a+)+` try a number of ways that grows exponentially with the text. A button lets the same\npattern run for up to {{facts.limits.LONG_TIMEOUT_MS}} milliseconds once; your next edit goes back to the short limit.\nThe pattern itself is checked at once on every edit: it is parsed, not run, so even such a pattern shows its errors as\nyou type.\n\n### How do I use groups in the replacement? {#faq.replace}\n\nTurn on {{ui:options.replace}}. In {{ui:panes.replaceWith}}, `$1` to `$99` is a group by number, `$<name>` a group by\nname, `$&` the whole match, `` $` `` the text before the match, `$'` the text after it, and `$$` a dollar sign, as\nJavaScript's `replace` reads them ([ECMAScript, GetSubstitution](https://tc39.es/ecma262/#sec-getsubstitution);\n[MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/replace#specifying_a_string_as_the_replacement)).\nA group that took no part in the match gives nothing. `$10` with only one group is group 1 and a `0`. `\\n` is a\nbackslash and an `n`, not a line break: press Enter to put one in. Without `g`, only the first match is replaced.\n\n### Can I paste a regex with slashes, like /abc/gi? {#faq.literal}\n\nYes. Paste it into an empty {{ui:panes.pattern}}, or over all of its text, and the tool takes the pattern from between\nthe slashes and turns on the flags after them: {{ui:hints.pasted}} If you meant the slashes as part of the pattern,\n{{ui:options.keepAsPasted}} puts the text back as you pasted it. Typed by hand, the pattern goes without the slashes.\n{{ui:options.copyRegex}} goes the other way: it copies `/pattern/flags`, ready for JavaScript code.\n\n### Why does \\p{L} not match letters? {#faq.property}\n\n{{ui:hints.property}} Turn on `u` or `v`, and `\\p{L}` matches any letter, `\\p{Script=Cyrillic}` any Cyrillic one\n([MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Regular_expressions/Unicode_character_class_escape#description)).\n\n### Why do positions count an emoji as two? {#faq.positions}\n\nPositions and columns are counted in UTF-16 code units, as JavaScript counts them, and a character outside the Basic\nMultilingual Plane, such as most emoji, takes two\n([MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String#utf-16_characters_unicode_code_points_and_grapheme_clusters)).\nWithout `u` or `v`, the dot takes half of such a character, and the tool warns: {{ui:hints.splitsPair}} Lines are\ncounted by the line feed alone.\n\n### How large a text can it take? {#faq.limits}\n\nA pattern of up to {{facts.limits.MAX_PATTERN}} characters and a text of up to {{facts.limits.MAX_TEXT}}. The first\n{{facts.limits.MAX_MATCHES}} matches are found and highlighted, and the status line says when there are more; the table\nlists the first {{facts.limits.MAX_TABLE_ROWS}} of them. A replacement still goes over every match, past those listed,\nand its result may be up to {{facts.limits.MAX_RESULT}} characters long.\n\n### Is my text sent anywhere? {#faq.sent}\n\nNo. The pattern runs in a worker of the browser tab, and the tool's code makes no network request, so it works offline\ntoo. With Pro, the history keeps the pattern, the flags, the text and the replacement in this browser, in clear: a\nmaster password does not encrypt them.\n\n## Related tools {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
    }
   },
   "links": {
@@ -1077,7 +1059,7 @@
   "lock": {
    "version": 1,
    "tool": "regexp",
-   "facts": "022cbef14a5fdd28",
+   "facts": "bd37cfe7087efddc",
    "links": "85f8d2a042a8b81d",
    "tours": {
     "main": {
@@ -1129,6 +1111,10 @@
       "privacy": {
        "text": "30f2b5a4b1ffe292",
        "refs": "4650a78357f15afb"
+      },
+      "faq": {
+       "text": "68f482cdf935b9ea",
+       "refs": "28733723b5d72fd9"
       },
       "related": {
        "text": "a80875a5ef6ed01d",

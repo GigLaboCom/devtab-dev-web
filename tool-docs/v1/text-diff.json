@@ -3,7 +3,7 @@
  "version": 1,
  "from": {
   "version": "0.0.1",
-  "commit": "9bfc96c",
+  "commit": "e7acf3f",
   "dirty": false
  },
  "tool": "text-diff",
@@ -238,7 +238,7 @@
       "diff tool"
      ]
     },
-    "body": "\n# Compare code — diff two texts side by side\n\n{{facts.summary}}\n\nText Diff is the way to Compare code from the tools: open it from the list of tools, the search or the palette, and the\nextension goes straight to Compare code, the comparison of two texts. There is one comparison in DevTab.Dev, and it is\nthe same one you use for code.\n\nCompare code shows the original on the left and the changed text on the right. Changed blocks are coloured, the lines\nare numbered on both sides, and a counter says how many blocks changed and how many lines were added and removed. The\ntexts are highlighted in the language you choose; the language is picked from the file name when there is one.\n\n## How it works {#how}\n\nDrop one or two files on the page, open them, paste a text on each side, or switch a side to editing and type. With two\nfiles dropped at once, the first one is the original. The comparison follows every edit, and a side you edited can be\nsaved to a file.\n\nThe comparison runs in the browser tab, in a module compiled from Rust, and works offline: the texts are never sent\nanywhere and are not stored. Until you bring your own texts, an example is shown.\n\n## What stays on your computer {#privacy}\n\n{{facts.history}}\n\n## Related tools {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+    "body": "\n# Compare code — diff two texts side by side\n\n{{facts.summary}}\n\nText Diff is the way to Compare code from the tools: open it from the list of tools, the search or the palette, and the\nextension goes straight to Compare code, the comparison of two texts. There is one comparison in DevTab.Dev, and it is\nthe same one you use for code.\n\nCompare code shows the original on the left and the changed text on the right. Changed blocks are coloured, the lines\nare numbered on both sides, and a counter says how many blocks changed and how many lines were added and removed. The\ntexts are highlighted in the language you choose; the language is picked from the file name when there is one.\n\n## How it works {#how}\n\nDrop one or two files on the page, open them, paste a text on each side, or switch a side to editing and type. With two\nfiles dropped at once, the first one is the original. The comparison follows every edit, and a side you edited can be\nsaved to a file.\n\nThe comparison runs in the browser tab, in a module compiled from Rust, and works offline: the texts are never sent\nanywhere and are not stored. Until you bring your own texts, an example is shown.\n\n## What stays on your computer {#privacy}\n\n{{facts.history}}\n\n## Questions and answers {#faq}\n\n### Why does Text Diff open Compare code? {#faq.opens}\n\nDevTab.Dev has one comparison of two texts, Compare code, and Text Diff is the way to it from the tools: the list, the\nsearch and the palette find it by words such as diff, compare and side by side. Text Diff has no page of its own;\nopened, it asks the extension to go to Compare code.\n\n### Will Back take me to where I was? {#faq.back}\n\nYes. Text Diff replaces its own address with Compare code's instead of adding one, so Back returns to the page you were\non before you opened it.\n\n### Is it safe to paste my texts? {#faq.safe}\n\nText Diff itself never sees them: it takes no text, hands nothing over to Compare code, and its code makes no network\nrequest. You bring the texts to Compare code. What the history keeps: {{ui:history.records}}\n\n### Can I open it by pasting a text or a diff on the new tab? {#faq.paste}\n\nNo. A comparison takes two texts, and the new tab sees the one you paste, so Text Diff does not offer itself for a\npasted text. A pasted unified diff is not recognised either. Open Text Diff, or Compare code, and bring both texts\nthere.\n\n### Why does it say it is not available here? {#faq.unavailable}\n\n{{ui:messages.unavailable}} You see this line when the page that shows the tool cannot open Compare code: it has no\ncomparison, or going there failed. In the extension, Text Diff opens Compare code at once.\n\n## Related tools {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
    }
   },
   "links": {
@@ -283,7 +283,7 @@
   "lock": {
    "version": 1,
    "tool": "text-diff",
-   "facts": "58a16458eed48399",
+   "facts": "a0af1e98d6615e98",
    "links": "3cf714e506eeb44f",
    "tours": {},
    "pages": {
@@ -300,6 +300,10 @@
       "privacy": {
        "text": "30f2b5a4b1ffe292",
        "refs": "4650a78357f15afb"
+      },
+      "faq": {
+       "text": "f59d2426145c4269",
+       "refs": "aaf8797cd6a57d52"
       },
       "related": {
        "text": "a80875a5ef6ed01d",

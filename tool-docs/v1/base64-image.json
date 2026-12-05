@@ -3,7 +3,7 @@
  "version": 1,
  "from": {
   "version": "0.0.1",
-  "commit": "9bfc96c",
+  "commit": "e7acf3f",
   "dirty": false
  },
  "tool": "base64-image",
@@ -135,7 +135,7 @@
    "working.reading": "Wird gelesen…",
    "working.decoding": "Wird dekodiert…",
    "messages.fileTooLarge": "Das Bild hat {bytes} Bytes ({size}). Dieses Tool verarbeitet Bilder bis zu 10 MiB.",
-   "messages.inputTooLarge": "Die Eingabe ist größer als 14 MB Base64 (etwa 10 MiB Bild).",
+   "messages.inputTooLarge": "Die Eingabe ist länger als {max} Zeichen Base64 (etwa 10 MiB Bild).",
    "messages.shown": "Angezeigt werden die ersten {shown} von {total} Zeichen. „Kopieren“ kopiert alles.",
    "messages.onlyFirst": "Nur die erste Datei wird verwendet.",
    "messages.unreadable": "Diese Datei konnte nicht gelesen werden.",
@@ -218,7 +218,7 @@
    "working.reading": "Reading…",
    "working.decoding": "Decoding…",
    "messages.fileTooLarge": "The image is {bytes} bytes ({size}). This tool works with images up to 10 MiB.",
-   "messages.inputTooLarge": "Input is larger than 14 MB of Base64 (about 10 MiB of image).",
+   "messages.inputTooLarge": "Input is longer than {max} characters of Base64 (about 10 MiB of image).",
    "messages.shown": "Showing the first {shown} of {total} characters. Copy copies all.",
    "messages.onlyFirst": "Only the first file is used.",
    "messages.unreadable": "This file could not be read.",
@@ -302,7 +302,7 @@
    "working.reading": "Leyendo…",
    "working.decoding": "Decodificando…",
    "messages.fileTooLarge": "La imagen pesa {bytes} bytes ({size}). Esta herramienta trabaja con imágenes de hasta 10 MiB.",
-   "messages.inputTooLarge": "La entrada supera los 14 MB de Base64 (unos 10 MiB de imagen).",
+   "messages.inputTooLarge": "La entrada supera los {max} caracteres de Base64 (unos 10 MiB de imagen).",
    "messages.shown": "Se muestran los primeros {shown} de {total} caracteres. «Copiar» copia todo.",
    "messages.onlyFirst": "Solo se usa el primer archivo.",
    "messages.unreadable": "No se pudo leer este archivo.",
@@ -387,7 +387,7 @@
    "working.reading": "Lecture…",
    "working.decoding": "Décodage…",
    "messages.fileTooLarge": "L’image fait {bytes} octets ({size}). Cet outil traite les images jusqu’à 10 Mio.",
-   "messages.inputTooLarge": "L’entrée dépasse 14 Mo de Base64 (environ 10 Mio d’image).",
+   "messages.inputTooLarge": "L’entrée dépasse {max} caractères de Base64 (environ 10 Mio d’image).",
    "messages.shown": "Affichage des {shown} premiers caractères sur {total}. « Copier » copie tout.",
    "messages.onlyFirst": "Seul le premier fichier est utilisé.",
    "messages.unreadable": "Ce fichier n’a pas pu être lu.",
@@ -472,7 +472,7 @@
    "working.reading": "Lendo…",
    "working.decoding": "Decodificando…",
    "messages.fileTooLarge": "A imagem tem {bytes} bytes ({size}). Esta ferramenta trabalha com imagens de até 10 MiB.",
-   "messages.inputTooLarge": "A entrada é maior que 14 MB de Base64 (cerca de 10 MiB de imagem).",
+   "messages.inputTooLarge": "A entrada tem mais de {max} caracteres de Base64 (cerca de 10 MiB de imagem).",
    "messages.shown": "Mostrando os primeiros {shown} de {total} caracteres. “Copiar” copia tudo.",
    "messages.onlyFirst": "Só o primeiro arquivo é usado.",
    "messages.unreadable": "Não foi possível ler este arquivo.",
@@ -558,7 +558,7 @@
    "working.reading": "Чтение…",
    "working.decoding": "Декодирование…",
    "messages.fileTooLarge": "Размер изображения — {bytes} байт ({size}). Инструмент работает с изображениями до 10 МиБ.",
-   "messages.inputTooLarge": "Ввод больше 14 МБ Base64 (около 10 МиБ изображения).",
+   "messages.inputTooLarge": "Ввод длиннее {max} знаков Base64 (около 10 МиБ изображения).",
    "messages.shown": "Показаны первые {shown} из {total} знаков. «Копировать» копирует всё.",
    "messages.onlyFirst": "Используется только первый файл.",
    "messages.unreadable": "Не удалось прочитать этот файл.",
@@ -882,7 +882,7 @@
       "css background base64"
      ]
     },
-    "body": "\n# Base64 image encoder and data URI decoder\n\n{{facts.summary}}\n\n{{media.demo}}\n\nBase64 Image puts an icon or a picture into HTML, CSS or JSON as text, and shows the image hidden in a data URI. It\ntakes PNG, JPEG, GIF, WebP, AVIF, BMP, ICO and SVG.\n\nIt works in the browser tab, offline. The image is read on your computer and is never sent anywhere, and the tool never\nfetches an address.\n\n## How it works {#how}\n\nIn {{ui:options.encode}} mode, drop an image on the page, paste it, or press {{ui:drop.choose}}. The tool names the\nformat by the bytes, not by the file's name, and shows a preview with the type, the dimensions, the size and the length\nof the Base64. {{ui:panes.result}} holds the image in the form chosen in {{ui:options.output}}.\n\nIn {{ui:options.decode}} mode, paste a data URI or bare Base64; a `url(…)` from CSS or an `<img>` tag with its `src`\nworks too. The tool shows the image with the same facts. When the data URI declares another type than the bytes are,\nit says so. {{ui:buttons.saveImage}} saves the image with the right extension, {{ui:buttons.copyDataUri}} copies it as a\ndata URI with the true type, and {{ui:buttons.copyImage}} copies the picture itself.\n\nAn SVG is shown as an image: its scripts do not run and its links are not loaded. If it has any, a note warns that\nthey may run when the saved file is opened in a browser.\n\n## Step by step {#steps}\n\n### Put an icon into CSS {#tour.main}\n\n1. Choose an image: it is shown with its type, size and data URI. {#step.main.image}\n2. In {{ui:options.output}}, CSS url() wraps the data URI for a style sheet. {#step.main.css}\n3. {{kit:copy.copy}} puts the result on the clipboard. {#step.main.copy}\n\n### See the image in a data URI {#tour.decode}\n\n{{media.shot.declared}}\n\n1. {{ui:options.decode}} takes a data URI or Base64. {#step.decode.mode}\n2. Paste a data URI: the image is shown, and a wrong declared type is named. {#step.decode.paste}\n\n## Settings {#settings}\n\n{{facts.settings}}\n\n- {{ui:options.encode}} turns an image into text; {{ui:options.decode}} turns text back into an image. {#setting.mode}\n- How {{ui:panes.result}} holds the image: a data URI, Base64 alone, an HTML `<img>` tag with the width and height, or\n  a CSS `url()`. {#setting.form}\n- For Base64 alone: one line, or lines of 64 or 76 characters. {#setting.lineLength}\n\n## Limits {#limits}\n\n{{facts.limits}}\n\n## What stays on your computer {#privacy}\n\n{{facts.history}}\n\n## From the new tab {#new-tab}\n\n{{facts.newTab}}\n\n## Related tools {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+    "body": "\n# Base64 image encoder and data URI decoder\n\n{{facts.summary}}\n\n{{media.demo}}\n\nBase64 Image puts an icon or a picture into HTML, CSS or JSON as text, and shows the image hidden in a data URI. It\ntakes PNG, JPEG, GIF, WebP, AVIF, BMP, ICO and SVG.\n\nIt works in the browser tab, offline. The image is read on your computer and is never sent anywhere, and the tool never\nfetches an address.\n\n## How it works {#how}\n\nIn {{ui:options.encode}} mode, drop an image on the page, paste it, or press {{ui:drop.choose}}. The tool names the\nformat by the bytes, not by the file's name, and shows a preview with the type, the dimensions, the size and the length\nof the Base64. {{ui:panes.result}} holds the image in the form chosen in {{ui:options.output}}.\n\nIn {{ui:options.decode}} mode, paste a data URI or bare Base64; a `url(…)` from CSS or an `<img>` tag with its `src`\nworks too. The tool shows the image with the same facts. When the data URI declares another type than the bytes are,\nit says so. {{ui:buttons.saveImage}} saves the image with the right extension, {{ui:buttons.copyDataUri}} copies it as a\ndata URI with the true type, and {{ui:buttons.copyImage}} copies the picture itself.\n\nAn SVG is shown as an image: its scripts do not run and its links are not loaded. If it has any, a note warns that\nthey may run when the saved file is opened in a browser.\n\n## Step by step {#steps}\n\n### Put an icon into CSS {#tour.main}\n\n1. Choose an image: it is shown with its type, size and data URI. {#step.main.image}\n2. In {{ui:options.output}}, CSS url() wraps the data URI for a style sheet. {#step.main.css}\n3. {{kit:copy.copy}} puts the result on the clipboard. {#step.main.copy}\n\n### See the image in a data URI {#tour.decode}\n\n{{media.shot.declared}}\n\n1. {{ui:options.decode}} takes a data URI or Base64. {#step.decode.mode}\n2. Paste a data URI: the image is shown, and a wrong declared type is named. {#step.decode.paste}\n\n## Settings {#settings}\n\n{{facts.settings}}\n\n- {{ui:options.encode}} turns an image into text; {{ui:options.decode}} turns text back into an image. {#setting.mode}\n- How {{ui:panes.result}} holds the image: a data URI, Base64 alone, an HTML `<img>` tag with the width and height, or\n  a CSS `url()`. {#setting.form}\n- For Base64 alone: one line, or lines of 64 or 76 characters. {#setting.lineLength}\n\n## Limits {#limits}\n\n{{facts.limits}}\n\n## What stays on your computer {#privacy}\n\n{{facts.history}}\n\n## From the new tab {#new-tab}\n\n{{facts.newTab}}\n\n## Questions and answers {#faq}\n\n### How do I put a Base64 image into HTML or CSS? {#faq.embed}\n\nIn {{ui:options.encode}} mode, choose the image, then the form in {{ui:options.output}}. HTML `<img>` gives\n`<img src=\"data:image/png;base64,…\" width=\"…\" height=\"…\" alt=\"\">`, with the width and the height read from the image\n(left out when the image does not say them). CSS `url()` gives `url(\"data:…\")` for a style sheet. Both carry a data URI,\nthe image written into the address ([MDN: data: URLs](https://developer.mozilla.org/en-US/docs/Web/URI/Reference/Schemes/data)).\nFor an SVG as a CSS `background-image` or `mask-image`, there is also {{tool:svg-to-css}}.\n\n### How do I see the image in a data URI? {#faq.decode}\n\nIn {{ui:options.decode}} mode, paste the data URI, bare Base64, a CSS `url(…)` or a whole `<img>` tag. The tool shows\nthe image with its type, dimensions and size. {{ui:buttons.saveImage}} saves it with the extension of its real type,\n{{ui:buttons.copyDataUri}} copies it as a data URI with that type, and {{ui:buttons.copyImage}} copies the picture as PNG.\nWhen the data URI declares another type than the bytes are, such as `image/gif` for a PNG, a note says so.\n\n### Which image formats does it take? {#faq.formats}\n\nPNG, JPEG, GIF, WebP, AVIF, BMP, ICO and SVG, told by the bytes and never by the name: a JPEG called logo.png is a JPEG.\nTIFF and HEIC are refused by name, because Chrome cannot show them. Anything else, a PDF or plain text, is\n{{ui:errors.notAnImage}}. {{tool:base64-file}} takes a file of any kind.\n\n### Is it safe to open an SVG from a data URI? {#faq.svg}\n\nHere, yes: the tool shows an SVG only as an image, where a browser runs no script and loads no external file\n([MDN: SVG as an image](https://developer.mozilla.org/en-US/docs/Web/SVG/Guides/SVG_as_an_image)). The extension's tests\npaste hostile SVGs and check that no script runs and no request leaves the browser. Opened as a document, the saved file\ncan act; if the SVG has scripts or external references, the tool says: {{ui:messages.activeSvg}}\n\n### Is my image sent anywhere? {#faq.sent}\n\nNo. The image is read in the browser tab, and the tool's code makes no network request, so it works offline too. An\naddress pasted in {{ui:options.decode}} mode is not fetched: {{ui:errors.address}} With Pro, the history keeps the image\nof up to 1 MiB in this browser, with its type, size, dimensions and the output form, not encrypted. It never keeps the\nfile's name or the Base64 text.\n\n### Why is the Base64 larger than the image? {#faq.size}\n\nBase64 writes every 3 bytes as 4 characters ([RFC 4648, section 4](https://www.rfc-editor.org/rfc/rfc4648.html#section-4)), so\nit is about a third longer than the file: a PNG of 78 bytes is 104 characters. The tool shows both, {{ui:facts.size}}\nand {{ui:facts.base64Length}}. The data URI standard calls the scheme useful only for short values\n([RFC 2397, section 2](https://www.rfc-editor.org/rfc/rfc2397.html#section-2)).\n\n### What do the error messages mean? {#faq.messages}\n\n- {{ui:errors.noComma}}: the input starts with `data:`, but nothing separates the type from the data.\n- {{ui:errors.noSrc}}\n- An invalid character, quoted, with its line and column: it is in no Base64 alphabet. Spaces and line breaks are\n  skipped. {{ui:errors.misplacedPadding}} and {{ui:errors.oneTooMany}} mean the Base64 is cut or has extra characters\n  ([RFC 4648, section 4](https://www.rfc-editor.org/rfc/rfc4648.html#section-4)).\n- {{ui:errors.notAnImage}}: the bytes are not one of the formats it takes.\n- {{ui:preview.damaged}} The type was recognised, but the browser could not draw the picture.\n- No preview for an image whose header claims more than {{facts.limits.MAX_PREVIEW_PIXELS}} pixels: a small file can\n  claim a huge size, and decoding it would take gigabytes. The message names the size the header claims.\n\n### How large an image can it take? {#faq.limits}\n\nA file of up to {{facts.limits.MAX_IMAGE_BYTES}} bytes to encode, and up to {{facts.limits.MAX_INPUT_CHARS}} characters\nto decode; a longer input says {{ui:messages.inputTooLarge max=MAX_INPUT_CHARS}} Up to {{facts.limits.LIVE_INPUT_CHARS}} characters are\ndecoded as you type, a longer input a moment after you stop.\n\n### Which Base64 does it write and read? {#faq.standard}\n\nIt writes the standard alphabet with padding ([RFC 4648, section 4](https://www.rfc-editor.org/rfc/rfc4648.html#section-4)),\nand the data URI with the type the bytes are ([RFC 2397](https://www.rfc-editor.org/rfc/rfc2397.html)).\n{{ui:options.lineLength}} cuts only bare Base64: a data URI, an `<img>` tag and a `url()` stay on one line. It reads both\nthe standard and the URL-safe alphabet, with or without padding and line breaks, and a data URI written with\npercent-escapes instead of Base64.\n\n## Related tools {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
    }
   },
   "links": {
@@ -927,7 +927,7 @@
   "lock": {
    "version": 1,
    "tool": "base64-image",
-   "facts": "d0db7d410c57809d",
+   "facts": "98fbddec9cf08831",
    "links": "3c30ccd20d87045d",
    "tours": {
     "main": {
@@ -975,6 +975,10 @@
       "new-tab": {
        "text": "0ec3284bedd6dc44",
        "refs": "241a95032ba48577"
+      },
+      "faq": {
+       "text": "87a66ba93b0bea72",
+       "refs": "c4a4c9abce4c52f1"
       },
       "related": {
        "text": "a80875a5ef6ed01d",

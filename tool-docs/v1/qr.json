@@ -3,7 +3,7 @@
  "version": 1,
  "from": {
   "version": "0.0.1",
-  "commit": "9bfc96c",
+  "commit": "e7acf3f",
   "dirty": false
  },
  "tool": "qr",
@@ -98,7 +98,8 @@
  ],
  "limits": {
   "MAX_PNG_SIDE": 8192,
-  "MAX_SIDE": 4096
+  "MAX_SIDE": 4096,
+  "TIME_LIMIT_MS": 2000
  },
  "history": {
   "kinds": [
@@ -1143,7 +1144,7 @@
       "decode qr code"
      ]
     },
-    "body": "\n# QR code generator and reader\n\n{{facts.summary}}\n\n{{media.demo}}\n\nThe QR Code tool makes a code from any text, such as a link or a token, or from the details of a Wi-Fi network. It also\nreads the code in a screenshot or a photo and shows what it holds.\n\nIt works in the browser tab, offline. The text, the Wi-Fi password and the images you give it are never uploaded.\n\n## How it works {#how}\n\nIn {{ui:mode.generate}} mode, type or paste text into {{ui:make.text}}. The code is drawn as you type, and the line under\nit gives its version, size, level and length. Save it with {{ui:make.downloadSvg}} or {{ui:make.downloadPng}}, put it on\nthe clipboard with {{ui:make.copyImage}}, or copy what it holds with {{ui:make.copyText}}. For a network, switch to Wi-Fi\nand fill in {{ui:make.networkName}}, {{ui:make.security}} and {{ui:make.password}}: the tool writes the Wi-Fi string a\nphone understands and draws its code.\n\nIn {{ui:mode.read}} mode, drop an image on the page, paste it, or press {{ui:read.choose}}. The tool finds the code and\nshows its text in {{ui:read.content}}. A link is shown as text and is never opened. A Wi-Fi code is also shown as a\ntable, with the password hidden until you ask for it.\n\n## Step by step {#steps}\n\n### Make a code and read one {#tour.main}\n\n1. Paste a link: its code appears at once. {#step.main.text}\n2. Level H survives more damage; the code grows. {#step.main.level}\n3. {{ui:mode.read}} shows the text of the code in an image. {#step.main.image}\n4. {{kit:copy.copy}} takes the text. {#step.main.copy}\n\n## Settings {#settings}\n\n{{facts.settings}}\n\n- {{ui:mode.generate}} makes a code; {{ui:mode.read}} reads one from an image. {#setting.mode}\n- What a code is made from: any text, or the details of a Wi-Fi network. {#setting.content}\n- How much of the code can be damaged or covered and still be read. A higher level makes a larger code.\n  {#setting.level}\n- The white border around the code, in modules. Scanners expect 4; some fail with less. {#setting.quiet}\n- Pixels per module of the PNG file and of the copied image. {#setting.px}\n\n## Limits {#limits}\n\n{{facts.limits}}\n\n## What stays on your computer {#privacy}\n\n{{facts.history}}\n\n## Related tools {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+    "body": "\n# QR code generator and reader\n\n{{facts.summary}}\n\n{{media.demo}}\n\nThe QR Code tool makes a code from any text, such as a link or a token, or from the details of a Wi-Fi network. It also\nreads the code in a screenshot or a photo and shows what it holds.\n\nIt works in the browser tab, offline. The text, the Wi-Fi password and the images you give it are never uploaded.\n\n## How it works {#how}\n\nIn {{ui:mode.generate}} mode, type or paste text into {{ui:make.text}}. The code is drawn as you type, and the line under\nit gives its version, size, level and length. Save it with {{ui:make.downloadSvg}} or {{ui:make.downloadPng}}, put it on\nthe clipboard with {{ui:make.copyImage}}, or copy what it holds with {{ui:make.copyText}}. For a network, switch to Wi-Fi\nand fill in {{ui:make.networkName}}, {{ui:make.security}} and {{ui:make.password}}: the tool writes the Wi-Fi string a\nphone understands and draws its code.\n\nIn {{ui:mode.read}} mode, drop an image on the page, paste it, or press {{ui:read.choose}}. The tool finds the code and\nshows its text in {{ui:read.content}}. A link is shown as text and is never opened. A Wi-Fi code is also shown as a\ntable, with the password hidden until you ask for it.\n\n## Step by step {#steps}\n\n### Make a code and read one {#tour.main}\n\n1. Paste a link: its code appears at once. {#step.main.text}\n2. Level H survives more damage; the code grows. {#step.main.level}\n3. {{ui:mode.read}} shows the text of the code in an image. {#step.main.image}\n4. {{kit:copy.copy}} takes the text. {#step.main.copy}\n\n## Settings {#settings}\n\n{{facts.settings}}\n\n- {{ui:mode.generate}} makes a code; {{ui:mode.read}} reads one from an image. {#setting.mode}\n- What a code is made from: any text, or the details of a Wi-Fi network. {#setting.content}\n- How much of the code can be damaged or covered and still be read. A higher level makes a larger code.\n  {#setting.level}\n- The white border around the code, in modules. Scanners expect 4; some fail with less. {#setting.quiet}\n- Pixels per module of the PNG file and of the copied image. {#setting.px}\n\n## Limits {#limits}\n\n{{facts.limits}}\n\n## What stays on your computer {#privacy}\n\n{{facts.history}}\n\n## Questions and answers {#faq}\n\n### Does a QR code made here expire? {#faq.expire}\n\nNo. The code holds your text itself, such as a link or a Wi-Fi string, with nothing in between: there is no short link\nor redirect that could stop working, and nothing counts the scans. A link in the code works as long as the page it\npoints to does.\n\n### How much text can a QR code hold? {#faq.capacity}\n\nIt depends on the characters and on the level. The tool writes the whole text in one mode: digits only in numeric mode;\ndigits, capital letters, the space and `$ % * + - . / :` in alphanumeric mode; anything else in byte mode, counted in\nUTF-8 bytes. At level L a code holds up to 7,089 digits, 4,296 alphanumeric characters or 2,953 bytes; at level H up to\n3,057, 1,852 or 1,273. The line under the code gives its version, size, level and length, and a text that does not fit\ngets a message with the limit of its mode and level.\n\n### What do the error correction levels mean? {#faq.levels}\n\nHow much of the code can be damaged or covered and still be read: {{ui:levels.L}}, {{ui:levels.M}}, {{ui:levels.Q}} or\n{{ui:levels.H}}. A higher level adds more correction, so the same text makes a larger code; the tool starts at\n{{facts.defaults.level}}.\n\n### How do I make a QR code for Wi-Fi? {#faq.wifi}\n\nSwitch {{ui:make.content}} to Wi-Fi and fill in {{ui:make.networkName}}, {{ui:make.security}} and {{ui:make.password}},\nand mark {{ui:make.hiddenNetwork}} if the network does not show its name. The tool writes the string a phone reads, such\nas `WIFI:T:WPA;S:name;P:password;;`, with a backslash before `\\`, `;`, `,`, `:` and `\"` in the name and the password,\nand draws its code. It warns of a password a phone may refuse:\n\n- {{ui:notes.wpaLength}}\n- {{ui:notes.wpaRawKey}}\n- {{ui:notes.noPassword}}\n\n### Why can't it read my image? {#faq.read}\n\n- {{ui:problems.notFound}}\n- {{ui:problems.unreadable}}\n- {{ui:problems.svg}}\n- {{ui:problems.tooLarge}}\n\nA larger picture is scaled down to {{facts.limits.MAX_SIDE}} pixels on its longest side before it is read. When an image\nholds several codes, the first one found is shown and the tool says how many there are.\n\n### Is it safe to read a QR code here? {#faq.safe}\n\nReading opens nothing: {{ui:read.linkNote}} You see where a link leads before you decide to visit it. A Wi-Fi password\nread from a code stays hidden until you ask for it.\n\n### Is anything uploaded, and does it need the internet? {#faq.sent}\n\nNo. Codes are made and read in the browser tab, the tool's code makes no network request, and it works offline. Images\nare never uploaded and never kept. With Pro, the history keeps the text of the codes you make and read; Wi-Fi details\nand one-time password keys only encrypted, with a master password.\n\n### What is the quiet zone? {#faq.quiet}\n\nThe white border around the code, counted in modules, the squares the code is made of. {{ui:make.quietNote}} The tool\nstarts at {{facts.defaults.quiet}}.\n\n### SVG or PNG? {#faq.formats}\n\n{{ui:make.downloadSvg}} gives a drawing that stays sharp at any size, for print. {{ui:make.downloadPng}} gives pixels:\n{{ui:make.pngSize}} sets how many per module, and the image is at most {{facts.limits.MAX_PNG_SIDE}} pixels on a side.\nThe code is always black on white, in every theme of the page, because it is made for a camera to read.\n\n## Related tools {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
    }
   },
   "links": {
@@ -1188,7 +1189,7 @@
   "lock": {
    "version": 1,
    "tool": "qr",
-   "facts": "e969552b262d1e31",
+   "facts": "03939799958332f0",
    "links": "8ab86c46d11125c1",
    "tours": {
     "main": {
@@ -1227,6 +1228,10 @@
       "privacy": {
        "text": "30f2b5a4b1ffe292",
        "refs": "4650a78357f15afb"
+      },
+      "faq": {
+       "text": "d2da17050a9cd64b",
+       "refs": "54b084b9ab0a0dd0"
       },
       "related": {
        "text": "a80875a5ef6ed01d",
