@@ -3,7 +3,7 @@
  "version": 1,
  "from": {
   "version": "0.0.1",
-  "commit": "10e1b07",
+  "commit": "2736cdc",
   "dirty": false
  },
  "tool": "date-calc",

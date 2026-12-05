@@ -3,7 +3,7 @@
  "version": 1,
  "from": {
   "version": "0.0.1",
-  "commit": "10e1b07",
+  "commit": "2736cdc",
   "dirty": false
  },
  "tool": "image-convert",
@@ -1289,7 +1289,7 @@
         }
        ],
        "shot": "chosen",
-       "hold": 4500
+       "hold": 3200
       },
       {
        "id": "format",
@@ -1302,7 +1302,7 @@
          "value": "80"
         }
        ],
-       "hold": 3500
+       "hold": 2700
       },
       {
        "id": "size",
@@ -1328,7 +1328,7 @@
          "value": "160"
         }
        ],
-       "hold": 4000
+       "hold": 3900
       },
       {
        "id": "convert",
@@ -1358,7 +1358,7 @@
        ],
        "focus": "doc:pane.results",
        "shot": "converted",
-       "hold": 5000
+       "hold": 4600
       }
      ]
     },
@@ -1547,7 +1547,7 @@
       "ico converter"
      ]
     },
-    "body": "\n# Image converter: PNG, JPEG, WebP and icons\n\n{{facts.summary}}\n\n{{media.demo}}\n\nThe Image Converter changes the format and the size of images, draws an SVG at the size you choose, and makes a\nfavicon.ico and sets of PNG icons from one picture. It works in the browser tab, offline: the pictures are never sent\nanywhere.\n\nIt reads PNG, JPEG, WebP, GIF, BMP, ICO, AVIF and SVG, and writes PNG, JPEG and WebP. The type of a file is read from its\nfirst bytes, not from its name.\n\n## How it works {#how}\n\nIn {{ui:options.convert}} mode, add up to {{facts.limits.MAX_FILES}} images with {{ui:drop.imagesChoose}}, by dropping\nthem on the page or by pasting one. Each file is listed with its type, its size in pixels and its size in bytes; a file\nthe tool cannot read says why at once. Choose the format and the size, then press {{ui:options.convert}}. The images are\nconverted one by one in a background worker, and each result shows a preview, its size and its share of the original,\nwith {{ui:options.save}}. Two results or more can be saved together with {{ui:options.saveAll}}.\n\nMetadata is not copied: EXIF (with the camera, the date and the GPS location), comments and colour profiles are left\nout, and colours are converted to sRGB. A photo is turned upright before it is converted.\n\nIn {{ui:options.icons}} mode, give one image — a square of 512 px or more, or an SVG — and press {{ui:options.makeIcons}}.\nThe tool makes favicon.ico with the sizes you tick and the PNG sets you choose, and writes the HTML or manifest lines\nthat link them in {{ui:options.markup}}.\n\n## Step by step {#steps}\n\n### Convert a screenshot to WebP {#tour.main}\n\n1. Choose an image: the list shows its type, size and weight. {#step.main.choose}\n2. Choose WebP in {{ui:options.format}}. {#step.main.format}\n3. Under {{ui:options.size}}, choose {{ui:sizeModes.width}}. {#step.main.size}\n4. Type the width; the height follows the proportions. {#step.main.width}\n5. {{ui:options.convert}} makes the WebP image, ready to save. {#step.main.convert}\n\n### Make a favicon from an SVG {#tour.icons}\n\n1. {{ui:options.icons}} switches to making icons from one image. {#step.icons.task}\n2. Choose an SVG: it is drawn anew at each icon's size. {#step.icons.source}\n3. {{ui:options.makeIcons}} makes the files and the HTML that links them. {#step.icons.make}\n\n## Settings {#settings}\n\n{{facts.settings}}\n\n- Convert images, or make icons from one image. {#setting.task}\n- The format of the results. PNG is lossless; JPEG has no transparency; WebP keeps transparency and can be lossless.\n  {#setting.format}\n- The JPEG encoder's quality, from 1 to 100. Lower makes smaller files with more artefacts. {#setting.jpegQuality}\n- The WebP encoder's quality, kept apart from the JPEG one. {#setting.webpQuality}\n- Writes WebP without loss; the quality field is then off. {#setting.lossless}\n- The colour that fills transparent areas: in a JPEG, and in apple-touch-icon.png of the favicon set.\n  {#setting.background}\n- How the new size is chosen: the original size, a width or a height with the proportions kept, both, or a percentage.\n  {#setting.sizeMode}\n- The width of the results in pixels. {#setting.width}\n- The height of the results in pixels. {#setting.height}\n- The scale in percent. For an SVG, the scale of its own size. {#setting.percent}\n- With both a width and a height: fit the image inside them, fill them and crop the edges, or stretch it.\n  {#setting.fit}\n- Lets a picture grow larger than it is. Without it the tool keeps the original size and says so. An SVG is drawn at any\n  size without it. {#setting.enlarge}\n- The sizes inside favicon.ico, from 16 to 256 pixels. None ticked, no favicon.ico is made. {#setting.icoSizes}\n- How the images inside favicon.ico are written: all as PNG, or BMP up to 48 px for programs that cannot read PNG inside\n  an .ico, such as Windows XP. {#setting.icoImages}\n- The sets of PNG icons to make: the favicons of a site, the icons of a browser extension, the icons of an installable web\n  app. {#setting.sets}\n\n## Limits {#limits}\n\n{{facts.limits}}\n\n## What stays on your computer {#privacy}\n\n{{facts.history}}\n\n## Related tools {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+    "body": "\n# Image converter: PNG, JPEG, WebP and icons\n\n{{facts.summary}}\n\n{{media.demo}}\n\nThe Image Converter changes the format and the size of images, draws an SVG at the size you choose, and makes a\nfavicon.ico and sets of PNG icons from one picture. It works in the browser tab, offline: the pictures are never sent\nanywhere.\n\nIt reads PNG, JPEG, WebP, GIF, BMP, ICO, AVIF and SVG, and writes PNG, JPEG and WebP. The type of a file is read from its\nfirst bytes, not from its name.\n\n## How it works {#how}\n\nIn {{ui:options.convert}} mode, add up to {{facts.limits.MAX_FILES}} images with {{ui:drop.imagesChoose}}, by dropping\nthem on the page or by pasting one. Each file is listed with its type, its size in pixels and its size in bytes; a file\nthe tool cannot read says why at once. Choose the format and the size, then press {{ui:options.convert}}. The images are\nconverted one by one in a background worker, and each result shows a preview, its size and its share of the original,\nwith {{ui:options.save}}. Two results or more can be saved together with {{ui:options.saveAll}}.\n\nMetadata is not copied: EXIF (with the camera, the date and the GPS location), comments and colour profiles are left\nout, and colours are converted to sRGB. A photo is turned upright before it is converted.\n\nIn {{ui:options.icons}} mode, give one image — a square of 512 px or more, or an SVG — and press {{ui:options.makeIcons}}.\nThe tool makes favicon.ico with the sizes you tick and the PNG sets you choose, and writes the HTML or manifest lines\nthat link them in {{ui:options.markup}}.\n\n## Step by step {#steps}\n\n### Convert a screenshot to WebP {#tour.main}\n\n1. Choose an image to convert. {#step.main.choose}\n2. Choose WebP in {{ui:options.format}}. {#step.main.format}\n3. Under {{ui:options.size}}, choose {{ui:sizeModes.width}}. {#step.main.size}\n4. Type the width; the height follows. {#step.main.width}\n5. {{ui:options.convert}} makes the WebP image, ready to save. {#step.main.convert}\n\n### Make a favicon from an SVG {#tour.icons}\n\n1. {{ui:options.icons}} switches to making icons from one image. {#step.icons.task}\n2. Choose an SVG: it is drawn anew at each icon's size. {#step.icons.source}\n3. {{ui:options.makeIcons}} makes the files and the HTML that links them. {#step.icons.make}\n\n## Settings {#settings}\n\n{{facts.settings}}\n\n- Convert images, or make icons from one image. {#setting.task}\n- The format of the results. PNG is lossless; JPEG has no transparency; WebP keeps transparency and can be lossless.\n  {#setting.format}\n- The JPEG encoder's quality, from 1 to 100. Lower makes smaller files with more artefacts. {#setting.jpegQuality}\n- The WebP encoder's quality, kept apart from the JPEG one. {#setting.webpQuality}\n- Writes WebP without loss; the quality field is then off. {#setting.lossless}\n- The colour that fills transparent areas: in a JPEG, and in apple-touch-icon.png of the favicon set.\n  {#setting.background}\n- How the new size is chosen: the original size, a width or a height with the proportions kept, both, or a percentage.\n  {#setting.sizeMode}\n- The width of the results in pixels. {#setting.width}\n- The height of the results in pixels. {#setting.height}\n- The scale in percent. For an SVG, the scale of its own size. {#setting.percent}\n- With both a width and a height: fit the image inside them, fill them and crop the edges, or stretch it.\n  {#setting.fit}\n- Lets a picture grow larger than it is. Without it the tool keeps the original size and says so. An SVG is drawn at any\n  size without it. {#setting.enlarge}\n- The sizes inside favicon.ico, from 16 to 256 pixels. None ticked, no favicon.ico is made. {#setting.icoSizes}\n- How the images inside favicon.ico are written: all as PNG, or BMP up to 48 px for programs that cannot read PNG inside\n  an .ico, such as Windows XP. {#setting.icoImages}\n- The sets of PNG icons to make: the favicons of a site, the icons of a browser extension, the icons of an installable web\n  app. {#setting.sets}\n\n## Limits {#limits}\n\n{{facts.limits}}\n\n## What stays on your computer {#privacy}\n\n{{facts.history}}\n\n## Related tools {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
    }
   },
   "lock": {
@@ -1556,7 +1556,7 @@
    "facts": "9d0d5ff29a59623e",
    "tours": {
     "main": {
-     "source": "47515b67e1e76286",
+     "source": "a8008a8e40e0e10b",
      "checkpoints": {
       "chosen": "c1d796d28d1fd748",
       "converted": "9c59ac28d8368beb"
@@ -1583,7 +1583,7 @@
        "refs": "122f312af001fa3a"
       },
       "steps": {
-       "text": "29cb656942c9decc",
+       "text": "e463b6eda1f0e0ca",
        "refs": "ab77632b14b33dbe"
       },
       "settings": {

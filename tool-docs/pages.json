@@ -5,13 +5,13 @@
       "order": 1,
       "locales": {
         "en": {
-          "hash": "c3cbd531a9cb9c8e",
-          "modified": "2026-12-04",
+          "hash": "fe4ff901b1aee4d6",
+          "modified": "2026-12-05",
           "draft": true
         },
         "ru": {
-          "hash": "5c3ab02655e6eeaa",
-          "modified": "2026-12-04",
+          "hash": "e5d032b8f9c4b05a",
+          "modified": "2026-12-05",
           "draft": true
         }
       }
@@ -43,13 +43,13 @@
       "order": 4,
       "locales": {
         "en": {
-          "hash": "06b5b4d3ad77c123",
-          "modified": "2026-12-04",
+          "hash": "ad06352815fe78b7",
+          "modified": "2026-12-05",
           "draft": true
         },
         "ru": {
-          "hash": "2e76173c16f0380e",
-          "modified": "2026-12-04",
+          "hash": "229b636be3c11992",
+          "modified": "2026-12-05",
           "draft": true
         }
       }
@@ -70,8 +70,8 @@
       "order": 6,
       "locales": {
         "en": {
-          "hash": "1a639652cd33e249",
-          "modified": "2026-12-04",
+          "hash": "47a8e7146bf4b581",
+          "modified": "2026-12-05",
           "draft": true
         }
       }
@@ -488,8 +488,8 @@
       "order": 44,
       "locales": {
         "en": {
-          "hash": "dc7c39b86520dce9",
-          "modified": "2026-12-04",
+          "hash": "2e7692dd4cd0b816",
+          "modified": "2026-12-05",
           "draft": true
         }
       }
