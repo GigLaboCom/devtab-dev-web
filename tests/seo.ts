@@ -85,7 +85,7 @@ export interface ExpectedPage {
     name: string;
     description: string;
     faq: { question: string; answer: string }[];
-    video?: { name: string; thumbnailUrl: string; contentUrl: string; uploadDate: string };
+    video?: { name: string; thumbnailUrl: string; contentUrl: string; uploadDate: string; captionUrl?: string };
   };
 }
 
@@ -252,6 +252,20 @@ export function ldJsonProblems(html: string, expected: ExpectedPage): string[] {
     }
     if (JSON.stringify(node.thumbnailUrl) !== JSON.stringify([film.thumbnailUrl]))
       problems.push('VideoObject thumbnailUrl');
+    // Its subtitles, in the page's language, as schema.org gives machine captions: a MediaObject with its format.
+    const caption = node.caption as Node | undefined;
+    if (film.captionUrl === undefined) {
+      if (caption !== undefined) problems.push('a VideoObject caption the page does not publish');
+    } else if (
+      caption?.['@type'] !== 'MediaObject' ||
+      caption.contentUrl !== film.captionUrl ||
+      caption.encodingFormat !== 'text/vtt' ||
+      caption.inLanguage !== expected.locale
+    ) {
+      problems.push(
+        `VideoObject caption is ${JSON.stringify(caption)}, not ${film.captionUrl} (text/vtt, ${expected.locale})`,
+      );
+    }
   }
   for (const node of graph) problems.push(...nodeProblems(node));
 

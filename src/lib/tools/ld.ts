@@ -7,7 +7,8 @@
  * - its video, when this build publishes the film and its poster: the tour's
  *   title (the video's caption), its steps' captions (the list "step by step"
  *   under it), the poster, the file, its length as the caption rounds it, and
- *   the page's date in this language as the day it was put up;
+ *   the page's date in this language as the day it was put up, and its
+ *   subtitles in this language when the build publishes them;
  * - its questions and answers, as the `{#faq}` section writes them: the
  *   answer as the small HTML a FAQ answer may hold (paragraphs, lists, links,
  *   emphasis), the code and the names of controls as their text.
@@ -86,6 +87,7 @@ export function toolLd({ model, origin, modified }: ToolLdInput): ToolLd {
             contentUrl: absolute(film.video.mp4.url),
             seconds: film.seconds,
             uploadDate: modified,
+            ...(film.video.vtt ? { captionUrl: absolute(film.video.vtt.url) } : {}),
           },
         }
       : {}),

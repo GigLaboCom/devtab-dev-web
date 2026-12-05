@@ -430,11 +430,12 @@ test('with media, the demo is a muted player with its poster and subtitles, and 
   assert.ok(twin.includes(`](${origin}/media/tools/json/comment-refused.en.0123456789.webp)`));
 });
 
-test('with media, the structured data has the film: poster, file, length, the page’s day; without a poster, none', () => {
+test('with media, the structured data has the film: poster, file, length, the page’s day, subtitles; without a poster, none', () => {
   const json = toolPages.find(page => page.id === 'json') as ToolPageEntry;
   const video = {
     mp4: { url: '/media/tools/json/main.en.0123456789.mp4', bytes: 1 },
     seconds: 21.833,
+    vtt: { url: '/media/tools/json/main.en.0123456789.vtt', bytes: 1 },
     poster: { url: '/media/tools/json/main.en.poster.0123456789.webp', bytes: 1 },
   };
   const model = modelOf(json, 'en', { videos: { main: { en: video } }, shots: {} });
@@ -448,6 +449,7 @@ test('with media, the structured data has the film: poster, file, length, the pa
     contentUrl: `${origin}${video.mp4.url}`,
     seconds: 22,
     uploadDate: '2026-12-05',
+    captionUrl: `${origin}${video.vtt.url}`,
   });
   // The steps the description reads are the captions of the tour's steps on the page.
   const steps = model.blocks.flatMap(block =>
@@ -499,6 +501,7 @@ test('with media, the structured data has the film: poster, file, length, the pa
           thumbnailUrl: `${origin}${video.poster.url}`,
           contentUrl: `${origin}${video.mp4.url}`,
           uploadDate: '2026-12-05',
+          captionUrl: `${origin}${video.vtt.url}`,
         },
       },
     }),

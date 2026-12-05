@@ -21,16 +21,16 @@ every build. Nothing is written by hand per page: the graph follows from
 
 ## The graph
 
-| Node                  | On           | Fields and their source                                                                                                                                                         |
-| --------------------- | ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `WebPage` (first)     | every page   | `url` canonical, `name` = `pages.<id>.title`, `description` = `pages.<id>.description`, `inLanguage`, `dateModified` = `modified`, `primaryImageOfPage` = the page's share card |
-| `WebSite`             | every page   | the site's origin, the wordmark, `inLanguage` = every locale                                                                                                                    |
-| `Organization`        | every page   | the publisher: the wordmark, the origin, `logo` = `LOGO` (512 px icon)                                                                                                          |
-| `BreadcrumbList`      | not the home | home → each level of the path that is a page → this page, by titles                                                                                                             |
-| `SoftwareApplication` | home only    | the extension: wordmark, the home description, `BrowserApplication`, `operatingSystem: Chrome`                                                                                  |
-| `SoftwareApplication` | tool pages   | the tool (`src/lib/tools/ld.ts`): the page's `#` heading, its summary, `DeveloperApplication`, `operatingSystem: Chrome`; no price                                              |
-| `VideoObject`         | tool pages   | only when the build publishes the film and its poster: the tour's title, its steps' captions, poster, mp4, `duration` as the caption rounds it, `uploadDate` = `modified`       |
-| `FAQPage`             | tool pages   | the page's `{#faq}` questions and answers, the words it shows (an answer as small HTML: paragraphs, lists, links, emphasis)                                                     |
+| Node                  | On           | Fields and their source                                                                                                                                                                                                                         |
+| --------------------- | ------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `WebPage` (first)     | every page   | `url` canonical, `name` = `pages.<id>.title`, `description` = `pages.<id>.description`, `inLanguage`, `dateModified` = `modified`, `primaryImageOfPage` = the page's share card                                                                 |
+| `WebSite`             | every page   | the site's origin, the wordmark, `inLanguage` = every locale                                                                                                                                                                                    |
+| `Organization`        | every page   | the publisher: the wordmark, the origin, `logo` = `LOGO` (512 px icon)                                                                                                                                                                          |
+| `BreadcrumbList`      | not the home | home → each level of the path that is a page → this page, by titles                                                                                                                                                                             |
+| `SoftwareApplication` | home only    | the extension: wordmark, the home description, `BrowserApplication`, `operatingSystem: Chrome`                                                                                                                                                  |
+| `SoftwareApplication` | tool pages   | the tool (`src/lib/tools/ld.ts`): the page's `#` heading, its summary, `DeveloperApplication`, `operatingSystem: Chrome`; no price                                                                                                              |
+| `VideoObject`         | tool pages   | only when the build publishes the film and its poster: the tour's title, its steps' captions, poster, mp4, `duration` as the caption rounds it, `uploadDate` = `modified`, `caption` (the WebVTT as a `MediaObject`, `text/vtt`) when published |
+| `FAQPage`             | tool pages   | the page's `{#faq}` questions and answers, the words it shows (an answer as small HTML: paragraphs, lists, links, emphasis)                                                                                                                     |
 
 The `WebPage` is first because an audit takes the first node whose `url` is
 the page as the page's own (its dates and name).

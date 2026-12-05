@@ -17,7 +17,8 @@
  *   `SoftwareApplication` (`DeveloperApplication`, in Chrome) by the page's
  *   heading and the line under it; its film as a `VideoObject` when the build
  *   publishes it with its poster (name, steps, poster, file, length, the
- *   page's date as the day it was put up); its questions as a `FAQPage`, the
+ *   page's date as the day it was put up, its subtitles as a `caption`
+ *   when the build publishes them); its questions as a `FAQPage`, the
  *   same words the page shows. Google shows neither an FAQ nor a how-to rich
  *   result any more (FAQ since 2026-05-07, how-to since 2023-09-13): the
  *   FAQPage is for the other readers of schema.org, and the steps stay text,
@@ -72,6 +73,8 @@ export interface ToolLd {
     seconds: number;
     /** YYYY-MM-DD. */
     uploadDate: string;
+    /** Its subtitles (WebVTT, the steps' captions in the page's language), when the build publishes them. */
+    captionUrl?: string;
   };
   /** The questions and answers; an answer is the small HTML a FAQ answer may hold. */
   faq: readonly { question: string; answer: string }[];
@@ -178,6 +181,17 @@ export function pageGraph(input: LdJsonInput): { '@context': string; '@graph': N
         duration: isoDuration(tool.video.seconds),
         uploadDate: tool.video.uploadDate,
         inLanguage: input.locale,
+        // schema.org: subtitles as a MediaObject with their format.
+        ...(tool.video.captionUrl
+          ? {
+              caption: {
+                '@type': 'MediaObject',
+                contentUrl: tool.video.captionUrl,
+                encodingFormat: 'text/vtt',
+                inLanguage: input.locale,
+              },
+            }
+          : {}),
         publisher: { '@id': organization },
       });
     }

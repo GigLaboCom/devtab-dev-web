@@ -851,8 +851,8 @@ change, or Hugo's `lastmod` when the page gives one, never the build's) and
   questions (`### …? {#faq.<id>}`) and their answers, shown as written. The
   page's JSON-LD adds the tool as a `SoftwareApplication`, its questions as
   a `FAQPage` and, when the build publishes the film with its poster, a
-  `VideoObject` (`src/lib/tools/ld.ts`); the sitemap gives the same film as
-  a video entry. No `HowTo`: Google no longer shows it.
+  `VideoObject` in the page's language, with its subtitles as a `caption`
+  (`src/lib/tools/ld.ts`); the sitemap gives the same film as a video entry. No `HowTo`: Google no longer shows it.
 - **Drafts.** A page with `draft: true` in its front matter is built only
   when the build is given `DEVTAB_BUILD_DRAFTS=1`, as Hugo's
   `--buildDrafts`. Without it the page is nowhere: no page (404), no twin,
