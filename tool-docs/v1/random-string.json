@@ -3,7 +3,7 @@
  "version": 1,
  "from": {
   "version": "0.0.1",
-  "commit": "e7acf3f",
+  "commit": "e9a2756a",
   "dirty": false
  },
  "tool": "random-string",
@@ -1070,6 +1070,84 @@
    ]
   },
   "pages": {
+   "de": {
+    "front": {
+     "slug": "random-string",
+     "params": {
+      "demo": {
+       "tour": "main",
+       "poster": "bytes"
+      },
+      "settings": {
+       "mode": {
+        "label": "ui:mode.label",
+        "values": {
+         "chars": "ui:mode.characters",
+         "bytes": "ui:mode.bytes"
+        }
+       },
+       "preset": {
+        "label": "ui:options.alphabet",
+        "values": {
+         "alnum": "ui:presets.alnum",
+         "lower-digits": "ui:presets.lower-digits",
+         "letters": "ui:presets.letters",
+         "digits": "ui:presets.digits",
+         "hex": "ui:presets.hex",
+         "HEX": "ui:presets.HEX",
+         "base64url": "ui:presets.base64url",
+         "crockford": "ui:presets.crockford",
+         "custom": "ui:presets.custom"
+        },
+        "shot": "codes"
+       },
+       "custom": {
+        "label": "ui:options.customAlphabet",
+        "shot": "custom"
+       },
+       "length": {
+        "label": "ui:options.length"
+       },
+       "bytes": {
+        "label": "ui:options.bytes"
+       },
+       "encoding": {
+        "label": "ui:options.encoding",
+        "values": {
+         "hex": "ui:encodings.hex",
+         "HEX": "ui:encodings.HEX",
+         "base64": "Base64",
+         "base64url": "Base64url"
+        }
+       },
+       "count": {
+        "label": "ui:options.count",
+        "shot": "strings"
+       }
+      },
+      "limits": [
+       "LIVE_TOTAL"
+      ],
+      "keyphrases": [
+       "zufallsstring generator",
+       "hex generator"
+      ]
+     },
+     "title": "Zufallsstring- und Token-Generator",
+     "description": "Erzeugen Sie Zufallsstrings aus einem Alphabet oder Zufallsbytes als Hex oder Base64, für Tokens, Schlüssel und Testdaten. Im Tab erzeugt, nie gesendet.",
+     "draft": true,
+     "keywords": [
+      "zufallsstring generator",
+      "zufälliges token",
+      "zufällige hex-zahl",
+      "zufallsbytes",
+      "api-key generator",
+      "passwort generator",
+      "secret generator"
+     ]
+    },
+    "body": "\n# Zufallsstring- und Token-Generator\n\n{{facts.summary}}\n\n{{media.demo}}\n\nDas Werkzeug Random String erzeugt Strings für Programme: Tokens, Secrets, Kennungen, Testdaten. Die Zeichen stammen aus\neinem fertigen oder eigenen Alphabet, oder Sie nehmen rohe Bytes in Hex oder Base64. Ein String oder Tausende auf einmal.\n\nAlles entsteht im Browser-Tab mit dem kryptografischen Zufallsgenerator des Browsers. Nichts wird irgendwohin gesendet,\nund das Werkzeug funktioniert auch offline.\n\n## So funktioniert es {#how}\n\nDas Werkzeug öffnet sich mit fertigen Strings. Im Modus {{ui:mode.characters}} wählen Sie das {{ui:options.alphabet}}\nund die {{ui:options.length}}; im Modus {{ui:mode.bytes}} wählen Sie die Anzahl der {{ui:options.bytes}} und die\n{{ui:options.encoding}}. Jede Änderung erzeugt sofort neue Strings, und {{ui:result.generate}} erzeugt mit denselben\nEinstellungen neue. Eine Zeile unter den Schaltflächen nennt die Entropie jedes Strings in Bit.\n\nBei jeder Änderung werden insgesamt bis zu {{facts.limits.LIVE_TOTAL}} Zeichen erzeugt; ein größerer Stapel entsteht\neinen Moment, nachdem Sie aufgehört haben zu tippen. Ein langer Stapel erscheint in einem Feld, bereit zum Kopieren.\n\n## Schritt für Schritt {#steps}\n\n### Strings, dann ein Schlüssel in Hex {#tour.main}\n\n1. Zehn Strings aus Buchstaben und Ziffern sind sofort da. {#step.main.strings}\n2. {{ui:mode.bytes}} liefert stattdessen Zufallsbytes in Hex. {#step.main.bytes}\n3. {{ui:options.count}} auf 1: ein einzelner Schlüssel. {#step.main.count}\n4. {{ui:result.copy}} legt ihn in die Zwischenablage. {#step.main.copy}\n\n### Das Alphabet wählen {#tour.alphabet}\n\n1. {{ui:presets.crockford}} lässt I, L, O und U weg. {#step.alphabet.crockford}\n2. Eine kürzere {{ui:options.length}} ergibt Codes zum Vorlesen. {#step.alphabet.length}\n3. {{ui:presets.custom}} nimmt beliebige Zeichen. {#step.alphabet.custom}\n4. Vier Buchstaben: zwei Bit Entropie pro Zeichen. {#step.alphabet.acgt}\n\n## Einstellungen {#settings}\n\n{{facts.settings}}\n\n- {{ui:mode.characters}} zieht Zeichen aus einem Alphabet. {{ui:mode.bytes}} nimmt Zufallsbytes und schreibt sie in einer\n  Kodierung. {#setting.mode}\n- Die Zeichen, aus denen gezogen wird: ein fertiges Alphabet oder {{ui:presets.custom}}. {#setting.preset}\n- Ihr eigenes Alphabet für {{ui:presets.custom}}: mindestens zwei verschiedene Zeichen, keine Leerzeichen. Ein\n  wiederholtes Zeichen wird einmal verwendet. {#setting.custom}\n- Wie viele Zeichen jeder String im Modus {{ui:mode.characters}} hat. {#setting.length}\n- Wie viele Zufallsbytes jeder String im Modus {{ui:mode.bytes}} enthält. {#setting.bytes}\n- Wie die Bytes geschrieben werden. {#setting.encoding}\n- Wie viele Strings auf einmal erzeugt werden, beim Kopieren einer pro Zeile. {#setting.count}\n\n## Grenzen {#limits}\n\n{{facts.limits}}\n\n## Was auf Ihrem Computer bleibt {#privacy}\n\n{{facts.history}}\n\n## Fragen und Antworten {#faq}\n\n### Sind die Strings sicher genug für Tokens und Secrets? {#faq.secure}\n\nSie stammen aus dem kryptografischen Zufallsgenerator des Browsers\n([`crypto.getRandomValues`](https://developer.mozilla.org/en-US/docs/Web/API/Crypto/getRandomValues)), nicht aus\n`Math.random`, das nicht für Sicherheitszwecke gedacht ist\n([MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Math/random)). Jedes Zeichen wird\nmit Rejection Sampling gezogen, sodass jedes Zeichen des Alphabets gleich wahrscheinlich ist, egal wie groß es ist; im\nModus {{ui:mode.bytes}} werden die Bytes so geschrieben, wie der Generator sie liefert. Der Code des Werkzeugs sendet\nkeine Netzwerkanfrage und funktioniert offline.\n\n### Wie viele Bit Entropie hat ein String? {#faq.entropy}\n\nDie Zeile unter den Schaltflächen nennt sie für jeden String. Im Modus {{ui:mode.characters}} ist es die Länge mal\nlog2 der Alphabetgröße: Ein Hex-Zeichen ergibt 4 Bit, ein {{ui:presets.base64url}}-Zeichen 6. Im Modus\n{{ui:mode.bytes}} ergibt jedes Byte 8 Bit, gleich welche Kodierung. Mehr Bit machen einen String schwerer zu erraten:\nJedes Bit verdoppelt die Zahl der Strings, die jemand ausprobieren müsste.\n\n### Was ist der Unterschied zwischen {{ui:mode.characters}} und {{ui:mode.bytes}}? {#faq.modes}\n\n{{ui:mode.characters}} zieht jedes Zeichen aus einem Alphabet, sodass Sie die Länge des Strings wählen.\n{{ui:mode.bytes}} nimmt Zufallsbytes und schreibt sie in einer Kodierung, sodass Sie wählen, wie viel Zufall er enthält:\nHex schreibt jedes Byte als zwei Zeichen, Base64 als vier Zeichen für drei Bytes\n([RFC 4648](https://www.rfc-editor.org/rfc/rfc4648.html#section-4)), mit `=` als Auffüllung am Ende, wenn die Bytes keine\nvolle Gruppe ergeben. Base64url verwendet `-` und `_` statt `+` und `/` und hat keine Auffüllung, sodass der String in\neine URL oder einen Dateinamen passt ([RFC 4648, Abschnitt 5](https://www.rfc-editor.org/rfc/rfc4648.html#section-5)).\n\n### Was ist Crockford Base32? {#faq.crockford}\n\nEin Alphabet aus den Ziffern und den Großbuchstaben ohne `I`, `L`, `O` und `U`. In einem von Hand abgeschriebenen String\ngibt es kein `O`, das man für `0` hält, und kein `I` oder `L`, das man für `1` hält.\n\n### Können zwei Strings gleich sein? {#faq.repeat}\n\nJa, grundsätzlich: Jeder String wird für sich gezogen, und das Werkzeug entfernt keine Wiederholungen. Bei wenigen Bit,\netwa bei einem kurzen String aus {{ui:presets.digits}}, ist eine Wiederholung in einem großen Stapel wahrscheinlich; bei\nvielen Bit ist sie nicht zu erwarten.\n\n### Was akzeptiert ein eigenes Alphabet? {#faq.custom}\n\nMindestens zwei verschiedene Zeichen und keine Leerzeichen oder Zeilenumbrüche; ein zweimal getipptes Zeichen wird einmal\nverwendet.\n\n- {{ui:errors.customEmpty}}\n- {{ui:errors.customTwo}}\n- {{ui:errors.customSpace}}\n- Ein kombinierendes Zeichen oder eine Hälfte eines Surrogatpaars wird abgelehnt: Es ist kein ganzes Zeichen, oder es\n  verbindet sich mit dem Zeichen daneben.\n\n### Wie viele Strings kann es auf einmal erzeugen? {#faq.limits}\n\nBis zu {{facts.limits.LIMITS.count}} Strings mit je bis zu {{facts.limits.LIMITS.length}} Zeichen oder\n{{facts.limits.LIMITS.bytes}} Bytes und insgesamt {{facts.limits.LIMITS.total}} Zeichen oder Bytes. Ein eigenes Alphabet\nhat bis zu {{facts.limits.LIMITS.alphabet}} Zeichen. Bei jeder Änderung werden insgesamt bis zu\n{{facts.limits.LIVE_TOTAL}} Zeichen erzeugt; ein größerer Stapel entsteht {{facts.limits.SETTLE_MS}} ms, nachdem Sie\naufgehört haben zu tippen.\n\n### Speichert das Werkzeug die Strings? {#faq.kept}\n\nNur mit Pro, gesetztem Master-Passwort und entsperrtem Verlauf, und dann nur verschlüsselt. Ohne Master-Passwort oder\nbei gesperrtem Verlauf wird nichts gespeichert, und ein Stapel über 1 MiB wird nie gespeichert.\n\n## Ähnliche Werkzeuge {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   },
    "en": {
     "front": {
      "slug": "random-string",
@@ -1146,6 +1224,316 @@
      ]
     },
     "body": "\n# Random string and token generator\n\n{{facts.summary}}\n\n{{media.demo}}\n\nThe Random String tool makes strings for programs: tokens, secrets, identifiers, test data. Draw characters from a\nready alphabet or your own, or take raw bytes written in hex or Base64. One string or thousands at once.\n\nEverything is made in the browser tab with the browser's cryptographic random generator. Nothing is sent anywhere, and\nthe tool works offline.\n\n## How it works {#how}\n\nThe tool opens with strings ready. In {{ui:mode.characters}} mode choose the {{ui:options.alphabet}} and the\n{{ui:options.length}}; in {{ui:mode.bytes}} mode choose how many {{ui:options.bytes}} and the {{ui:options.encoding}}.\nEvery change makes new strings at once, and {{ui:result.generate}} makes new ones with the same settings. A line under\nthe buttons gives the entropy of each string in bits.\n\nUp to {{facts.limits.LIVE_TOTAL}} characters in all are made on every change; a larger batch is made a moment after you\nstop typing. A long batch is shown in one field, ready to copy.\n\n## Step by step {#steps}\n\n### Strings, then a key in hex {#tour.main}\n\n1. Ten strings of letters and digits are ready at once. {#step.main.strings}\n2. {{ui:mode.bytes}} gives random bytes in hex instead. {#step.main.bytes}\n3. Set {{ui:options.count}} to 1 for a single key. {#step.main.count}\n4. {{ui:result.copy}} puts it on the clipboard. {#step.main.copy}\n\n### Choose the alphabet {#tour.alphabet}\n\n1. {{ui:presets.crockford}} leaves out I, L, O and U. {#step.alphabet.crockford}\n2. A shorter {{ui:options.length}} gives codes easy to read out. {#step.alphabet.length}\n3. {{ui:presets.custom}} takes any characters you type. {#step.alphabet.custom}\n4. Four letters: two bits of entropy a character. {#step.alphabet.acgt}\n\n## Settings {#settings}\n\n{{facts.settings}}\n\n- {{ui:mode.characters}} draws characters from an alphabet. {{ui:mode.bytes}} takes random bytes and writes them in an\n  encoding. {#setting.mode}\n- The characters to draw from: a ready alphabet, or {{ui:presets.custom}}. {#setting.preset}\n- Your own alphabet for {{ui:presets.custom}}: at least two different characters, no spaces. A repeated character is\n  used once. {#setting.custom}\n- How many characters each string has, in {{ui:mode.characters}} mode. {#setting.length}\n- How many random bytes each string holds, in {{ui:mode.bytes}} mode. {#setting.bytes}\n- How the bytes are written. {#setting.encoding}\n- How many strings to make at once, one per line when copied. {#setting.count}\n\n## Limits {#limits}\n\n{{facts.limits}}\n\n## What stays on your computer {#privacy}\n\n{{facts.history}}\n\n## Questions and answers {#faq}\n\n### Are the strings secure enough for tokens and secrets? {#faq.secure}\n\nThey come from the browser's cryptographic random generator\n([`crypto.getRandomValues`](https://developer.mozilla.org/en-US/docs/Web/API/Crypto/getRandomValues)), not from\n`Math.random`, which is not meant for security\n([MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Math/random)). Every character\nis drawn with rejection sampling, so each character of the alphabet is equally likely, whatever its size; in\n{{ui:mode.bytes}} mode the bytes are written as the generator gives them. The tool's code makes no network request, and\nit works offline.\n\n### How many bits of entropy does a string have? {#faq.entropy}\n\nThe line under the buttons gives it for each string. In {{ui:mode.characters}} mode it is the length times log2 of the\nalphabet's size: a hex character gives 4 bits, a {{ui:presets.base64url}} character 6. In {{ui:mode.bytes}} mode every\nbyte gives 8 bits, whatever the encoding. More bits make a string harder to guess: each bit doubles the number of\nstrings someone would have to try.\n\n### What is the difference between {{ui:mode.characters}} and {{ui:mode.bytes}}? {#faq.modes}\n\n{{ui:mode.characters}} draws each character from an alphabet, so you choose the length of the string. {{ui:mode.bytes}}\ntakes random bytes and writes them in an encoding, so you choose how much randomness it holds: hex writes each byte as\ntwo characters, Base64 as about one and a third ([RFC 4648](https://www.rfc-editor.org/rfc/rfc4648.html#section-4)), with `=`\npadding at the end when the bytes do not fill a group. Base64url uses `-` and `_` instead of `+` and `/` and has no\npadding, so the string can go into a URL or a file name\n([RFC 4648, section 5](https://www.rfc-editor.org/rfc/rfc4648.html#section-5)).\n\n### What is Crockford Base32? {#faq.crockford}\n\nAn alphabet of the digits and the capital letters without `I`, `L`, `O` and `U`. A string copied by hand has no `O` to\ntake for `0` and no `I` or `L` to take for `1`.\n\n### Can two strings be the same? {#faq.repeat}\n\nYes, in principle: every string is drawn on its own, and the tool does not remove repeats. With few bits, such as a\nshort string of {{ui:presets.digits}}, a repeat in a large batch is likely; with many bits it is not to be expected.\n\n### What does a custom alphabet accept? {#faq.custom}\n\nAt least two different characters and no spaces or line breaks; a character typed twice is used once.\n\n- {{ui:errors.customEmpty}}\n- {{ui:errors.customTwo}}\n- {{ui:errors.customSpace}}\n- A combining mark or half of a surrogate pair is refused: it is not a whole character, or it joins the character next\n  to it.\n\n### How many strings can it make at once? {#faq.limits}\n\nUp to {{facts.limits.LIMITS.count}} strings, each of up to {{facts.limits.LIMITS.length}} characters or\n{{facts.limits.LIMITS.bytes}} bytes, and {{facts.limits.LIMITS.total}} characters or bytes in all. A custom alphabet has\nup to {{facts.limits.LIMITS.alphabet}} characters. Up to {{facts.limits.LIVE_TOTAL}} characters in all are made on every\nchange; a larger batch is made {{facts.limits.SETTLE_MS}} ms after you stop typing.\n\n### Does the tool keep the strings? {#faq.kept}\n\nOnly with Pro, a master password set and the history unlocked, and then only encrypted. Without a master password, or\nwhile the history is locked, nothing is kept, and a batch over 1 MiB is never kept.\n\n## Related tools {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   },
+   "es": {
+    "front": {
+     "slug": "random-string",
+     "params": {
+      "demo": {
+       "tour": "main",
+       "poster": "bytes"
+      },
+      "settings": {
+       "mode": {
+        "label": "ui:mode.label",
+        "values": {
+         "chars": "ui:mode.characters",
+         "bytes": "ui:mode.bytes"
+        }
+       },
+       "preset": {
+        "label": "ui:options.alphabet",
+        "values": {
+         "alnum": "ui:presets.alnum",
+         "lower-digits": "ui:presets.lower-digits",
+         "letters": "ui:presets.letters",
+         "digits": "ui:presets.digits",
+         "hex": "ui:presets.hex",
+         "HEX": "ui:presets.HEX",
+         "base64url": "ui:presets.base64url",
+         "crockford": "ui:presets.crockford",
+         "custom": "ui:presets.custom"
+        },
+        "shot": "codes"
+       },
+       "custom": {
+        "label": "ui:options.customAlphabet",
+        "shot": "custom"
+       },
+       "length": {
+        "label": "ui:options.length"
+       },
+       "bytes": {
+        "label": "ui:options.bytes"
+       },
+       "encoding": {
+        "label": "ui:options.encoding",
+        "values": {
+         "hex": "ui:encodings.hex",
+         "HEX": "ui:encodings.HEX",
+         "base64": "Base64",
+         "base64url": "Base64url"
+        }
+       },
+       "count": {
+        "label": "ui:options.count",
+        "shot": "strings"
+       }
+      },
+      "limits": [
+       "LIVE_TOTAL"
+      ],
+      "keyphrases": [
+       "generador de cadenas aleatorias",
+       "generador de hex aleatorio"
+      ]
+     },
+     "title": "Generador de cadenas aleatorias y tokens",
+     "description": "Genera cadenas aleatorias de un alfabeto a tu elección, o bytes en hex o Base64, para tokens, claves y datos de prueba. Todo en la pestaña.",
+     "draft": true,
+     "keywords": [
+      "generador de cadenas aleatorias",
+      "token aleatorio",
+      "hex aleatorio",
+      "bytes aleatorios",
+      "generador de claves de API",
+      "generador de secretos"
+     ]
+    },
+    "body": "\n# Generador de cadenas aleatorias y tokens\n\n{{facts.summary}}\n\n{{media.demo}}\n\nLa herramienta Random String crea cadenas para programas: tokens, secretos, identificadores, datos de prueba. Toma los\ncaracteres de un alfabeto ya preparado o del tuyo, o toma bytes en bruto escritos en hex o Base64. Una cadena o miles a\nla vez.\n\nTodo se genera en la pestaña del navegador con el generador aleatorio criptográfico del navegador. No se envía nada a\nningún sitio y la herramienta funciona sin conexión.\n\n## Cómo funciona {#how}\n\nLa herramienta se abre con cadenas ya listas. En el modo {{ui:mode.characters}} elige el {{ui:options.alphabet}} y la\n{{ui:options.length}}; en el modo {{ui:mode.bytes}} elige cuántos {{ui:options.bytes}} y la {{ui:options.encoding}}.\nCada cambio genera cadenas nuevas al instante, y {{ui:result.generate}} genera otras nuevas con los mismos ajustes. Una\nlínea bajo los botones da la entropía de cada cadena en bits.\n\nEn cada cambio se generan hasta {{facts.limits.LIVE_TOTAL}} caracteres en total; un lote mayor se genera un momento\ndespués de que dejes de escribir. Un lote largo se muestra en un solo campo, listo para copiar.\n\n## Paso a paso {#steps}\n\n### Cadenas y luego una clave en hex {#tour.main}\n\n1. Diez cadenas de letras y dígitos están listas al instante. {#step.main.strings}\n2. {{ui:mode.bytes}} da en su lugar bytes aleatorios en hex. {#step.main.bytes}\n3. Pon {{ui:options.count}} en 1 para una sola clave. {#step.main.count}\n4. {{ui:result.copy}} la copia al portapapeles. {#step.main.copy}\n\n### Elige el alfabeto {#tour.alphabet}\n\n1. {{ui:presets.crockford}} omite I, L, O y U. {#step.alphabet.crockford}\n2. Una {{ui:options.length}} menor da códigos fáciles de dictar. {#step.alphabet.length}\n3. {{ui:presets.custom}} acepta los caracteres que escribas. {#step.alphabet.custom}\n4. Cuatro letras: dos bits de entropía por carácter. {#step.alphabet.acgt}\n\n## Ajustes {#settings}\n\n{{facts.settings}}\n\n- {{ui:mode.characters}} toma los caracteres de un alfabeto. {{ui:mode.bytes}} toma bytes aleatorios y los escribe en\n  una codificación. {#setting.mode}\n- Los caracteres de los que tomar: un alfabeto ya preparado, o {{ui:presets.custom}}. {#setting.preset}\n- Tu propio alfabeto para {{ui:presets.custom}}: al menos dos caracteres distintos, sin espacios. Un carácter repetido\n  se usa una vez. {#setting.custom}\n- Cuántos caracteres tiene cada cadena, en el modo {{ui:mode.characters}}. {#setting.length}\n- Cuántos bytes aleatorios contiene cada cadena, en el modo {{ui:mode.bytes}}. {#setting.bytes}\n- Cómo se escriben los bytes. {#setting.encoding}\n- Cuántas cadenas crear a la vez, una por línea al copiar. {#setting.count}\n\n## Límites {#limits}\n\n{{facts.limits}}\n\n## Qué se queda en tu ordenador {#privacy}\n\n{{facts.history}}\n\n## Preguntas y respuestas {#faq}\n\n### ¿Son las cadenas lo bastante seguras para tokens y secretos? {#faq.secure}\n\nSalen del generador aleatorio criptográfico del navegador\n([`crypto.getRandomValues`](https://developer.mozilla.org/en-US/docs/Web/API/Crypto/getRandomValues)), no de\n`Math.random`, que no está pensado para la seguridad\n([MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Math/random)). Cada carácter\nse elige con muestreo por rechazo, de modo que todos los caracteres del alfabeto son igual de probables, sea cual sea\nsu tamaño; en el modo {{ui:mode.bytes}} los bytes se escriben tal como los entrega el generador. El código de la\nherramienta no hace ninguna petición de red y funciona sin conexión.\n\n### ¿Cuántos bits de entropía tiene una cadena? {#faq.entropy}\n\nLa línea bajo los botones la da para cada cadena. En el modo {{ui:mode.characters}} es la longitud por el log2 del\ntamaño del alfabeto: un carácter hex da 4 bits, uno de {{ui:presets.base64url}} da 6. En el modo {{ui:mode.bytes}}\ncada byte da 8 bits, sea cual sea la codificación. Cuantos más bits, más difícil es adivinar la cadena: cada bit\nduplica el número de cadenas que alguien tendría que probar.\n\n### ¿Qué diferencia hay entre {{ui:mode.characters}} y {{ui:mode.bytes}}? {#faq.modes}\n\n{{ui:mode.characters}} toma cada carácter de un alfabeto, así que eliges la longitud de la cadena. {{ui:mode.bytes}}\ntoma bytes aleatorios y los escribe en una codificación, así que eliges cuánta aleatoriedad contiene: hex escribe cada\nbyte como dos caracteres, Base64 como uno y un tercio aproximadamente ([RFC 4648](https://www.rfc-editor.org/rfc/rfc4648.html#section-4)), con relleno `=`\nal final cuando los bytes no completan un grupo. Base64url usa `-` y `_` en lugar de `+` y `/` y no tiene relleno, de\nmodo que la cadena puede ir en una URL o en un nombre de archivo\n([RFC 4648, sección 5](https://www.rfc-editor.org/rfc/rfc4648.html#section-5)).\n\n### ¿Qué es Crockford Base32? {#faq.crockford}\n\nUn alfabeto de los dígitos y las letras mayúsculas sin `I`, `L`, `O` ni `U`. En una cadena copiada a mano no hay una\n`O` que se confunda con `0`, ni una `I` o una `L` que se confundan con `1`.\n\n### ¿Pueden dos cadenas ser iguales? {#faq.repeat}\n\nSí, en principio: cada cadena se genera por su cuenta y la herramienta no elimina repeticiones. Con pocos bits, como\nuna cadena corta de {{ui:presets.digits}}, una repetición en un lote grande es probable; con muchos bits no cabe\nesperarla.\n\n### ¿Qué acepta un alfabeto propio? {#faq.custom}\n\nAl menos dos caracteres distintos y ningún espacio ni salto de línea; un carácter escrito dos veces se usa una vez.\n\n- {{ui:errors.customEmpty}}\n- {{ui:errors.customTwo}}\n- {{ui:errors.customSpace}}\n- Se rechaza una marca combinante o la mitad de un par sustituto: no es un carácter completo, o se une al carácter\n  vecino.\n\n### ¿Cuántas cadenas puede crear a la vez? {#faq.limits}\n\nHasta {{facts.limits.LIMITS.count}} cadenas, cada una de hasta {{facts.limits.LIMITS.length}} caracteres o\n{{facts.limits.LIMITS.bytes}} bytes, y {{facts.limits.LIMITS.total}} caracteres o bytes en total. Un alfabeto propio\ntiene hasta {{facts.limits.LIMITS.alphabet}} caracteres. En cada cambio se generan hasta {{facts.limits.LIVE_TOTAL}}\ncaracteres en total; un lote mayor se genera {{facts.limits.SETTLE_MS}} ms después de que dejes de escribir.\n\n### ¿Guarda la herramienta las cadenas? {#faq.kept}\n\nSolo con Pro, con una contraseña maestra establecida y el historial desbloqueado, y entonces solo cifradas. Sin\ncontraseña maestra, o mientras el historial está bloqueado, no se guarda nada, y un lote de más de 1 MiB nunca se\nguarda.\n\n## Herramientas relacionadas {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   },
+   "fr": {
+    "front": {
+     "slug": "random-string",
+     "params": {
+      "demo": {
+       "tour": "main",
+       "poster": "bytes"
+      },
+      "settings": {
+       "mode": {
+        "label": "ui:mode.label",
+        "values": {
+         "chars": "ui:mode.characters",
+         "bytes": "ui:mode.bytes"
+        }
+       },
+       "preset": {
+        "label": "ui:options.alphabet",
+        "values": {
+         "alnum": "ui:presets.alnum",
+         "lower-digits": "ui:presets.lower-digits",
+         "letters": "ui:presets.letters",
+         "digits": "ui:presets.digits",
+         "hex": "ui:presets.hex",
+         "HEX": "ui:presets.HEX",
+         "base64url": "ui:presets.base64url",
+         "crockford": "ui:presets.crockford",
+         "custom": "ui:presets.custom"
+        },
+        "shot": "codes"
+       },
+       "custom": {
+        "label": "ui:options.customAlphabet",
+        "shot": "custom"
+       },
+       "length": {
+        "label": "ui:options.length"
+       },
+       "bytes": {
+        "label": "ui:options.bytes"
+       },
+       "encoding": {
+        "label": "ui:options.encoding",
+        "values": {
+         "hex": "ui:encodings.hex",
+         "HEX": "ui:encodings.HEX",
+         "base64": "Base64",
+         "base64url": "Base64url"
+        }
+       },
+       "count": {
+        "label": "ui:options.count",
+        "shot": "strings"
+       }
+      },
+      "limits": [
+       "LIVE_TOTAL"
+      ],
+      "keyphrases": [
+       "générateur de chaîne aléatoire",
+       "générateur de token aléatoire"
+      ]
+     },
+     "title": "Générateur de chaînes aléatoires et de jetons",
+     "description": "Générez des chaînes aléatoires depuis un alphabet choisi, ou des octets aléatoires en hex ou Base64, pour jetons, clés et données de test. Rien n’est envoyé.",
+     "draft": true,
+     "keywords": [
+      "générateur de chaîne aléatoire",
+      "random string generator",
+      "jeton aléatoire",
+      "générateur de token",
+      "hex aléatoire",
+      "octets aléatoires",
+      "générateur de clé API",
+      "générateur de secret"
+     ]
+    },
+    "body": "\n# Générateur de chaînes aléatoires et de jetons\n\n{{facts.summary}}\n\n{{media.demo}}\n\nL’outil Random String fabrique des chaînes pour les programmes : jetons, secrets, identifiants, données de test.\nTirez les caractères dans un alphabet prêt à l’emploi ou dans le vôtre, ou prenez des octets bruts écrits en\nhexadécimal ou en Base64. Une chaîne ou des milliers à la fois.\n\nTout est produit dans l’onglet du navigateur avec le générateur aléatoire cryptographique du navigateur. Rien n’est\nenvoyé, et l’outil fonctionne hors connexion.\n\n## Comment ça marche {#how}\n\nL’outil s’ouvre avec des chaînes déjà prêtes. En mode {{ui:mode.characters}}, choisissez l’{{ui:options.alphabet}} et\nla {{ui:options.length}} ; en mode {{ui:mode.bytes}}, choisissez le nombre d’{{ui:options.bytes}} et\nl’{{ui:options.encoding}}. Chaque changement produit aussitôt de nouvelles chaînes, et {{ui:result.generate}} en\nproduit d’autres avec les mêmes réglages. Une ligne sous les boutons donne l’entropie de chaque chaîne en bits.\n\nJusqu’à {{facts.limits.LIVE_TOTAL}} caractères au total sont produits à chaque changement ; un lot plus grand est\nproduit un instant après que vous avez cessé de taper. Un long lot s’affiche dans un seul champ, prêt à copier.\n\n## Pas à pas {#steps}\n\n### Des chaînes, puis une clé en hexadécimal {#tour.main}\n\n1. Dix chaînes de lettres et de chiffres sont prêtes. {#step.main.strings}\n2. {{ui:mode.bytes}} donne plutôt des octets en hexadécimal. {#step.main.bytes}\n3. Mettez {{ui:options.count}} à 1 pour une seule clé. {#step.main.count}\n4. {{ui:result.copy}} la place dans le presse-papiers. {#step.main.copy}\n\n### Choisir l’alphabet {#tour.alphabet}\n\n1. {{ui:presets.crockford}} écarte I, L, O et U. {#step.alphabet.crockford}\n2. Une {{ui:options.length}} plus courte donne des codes faciles à dicter. {#step.alphabet.length}\n3. {{ui:presets.custom}} accepte les caractères que vous tapez. {#step.alphabet.custom}\n4. Quatre lettres : deux bits d’entropie par caractère. {#step.alphabet.acgt}\n\n## Réglages {#settings}\n\n{{facts.settings}}\n\n- {{ui:mode.characters}} tire des caractères dans un alphabet. {{ui:mode.bytes}} prend des octets aléatoires et les\n  écrit dans un encodage. {#setting.mode}\n- Les caractères où tirer : un alphabet prêt à l’emploi, ou {{ui:presets.custom}}. {#setting.preset}\n- Votre propre alphabet pour {{ui:presets.custom}} : au moins deux caractères différents, sans espaces. Un caractère\n  répété n’est utilisé qu’une fois. {#setting.custom}\n- Le nombre de caractères de chaque chaîne, en mode {{ui:mode.characters}}. {#setting.length}\n- Le nombre d’octets aléatoires de chaque chaîne, en mode {{ui:mode.bytes}}. {#setting.bytes}\n- La façon dont les octets sont écrits. {#setting.encoding}\n- Le nombre de chaînes à produire à la fois, une par ligne à la copie. {#setting.count}\n\n## Limites {#limits}\n\n{{facts.limits}}\n\n## Ce qui reste sur votre ordinateur {#privacy}\n\n{{facts.history}}\n\n## Questions et réponses {#faq}\n\n### Les chaînes sont-elles assez sûres pour des jetons et des secrets ? {#faq.secure}\n\nElles viennent du générateur aléatoire cryptographique du navigateur\n([`crypto.getRandomValues`](https://developer.mozilla.org/en-US/docs/Web/API/Crypto/getRandomValues)), et non de\n`Math.random`, qui n’est pas conçu pour la sécurité\n([MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Math/random)). Chaque\ncaractère est tiré par échantillonnage avec rejet : chaque caractère de l’alphabet est donc aussi probable que les\nautres, quelle que soit sa taille ; en mode {{ui:mode.bytes}}, les octets sont écrits tels que le générateur les\ndonne. Le code de l’outil ne fait aucune requête réseau, et il fonctionne hors connexion.\n\n### Combien de bits d’entropie une chaîne a-t-elle ? {#faq.entropy}\n\nLa ligne sous les boutons l’indique pour chaque chaîne. En mode {{ui:mode.characters}}, c’est la longueur multipliée\npar le log2 de la taille de l’alphabet : un caractère hexadécimal donne 4 bits, un caractère {{ui:presets.base64url}}\nen donne 6. En mode {{ui:mode.bytes}}, chaque octet donne 8 bits, quel que soit l’encodage. Plus il y a de bits, plus\nla chaîne est difficile à deviner : chaque bit double le nombre de chaînes à essayer.\n\n### Quelle différence entre {{ui:mode.characters}} et {{ui:mode.bytes}} ? {#faq.modes}\n\n{{ui:mode.characters}} tire chaque caractère dans un alphabet : vous choisissez donc la longueur de la chaîne.\n{{ui:mode.bytes}} prend des octets aléatoires et les écrit dans un encodage : vous choisissez donc la quantité\nd’aléa qu’elle contient. L’hexadécimal écrit chaque octet avec deux caractères, le Base64 avec environ un et un tiers\n([RFC 4648](https://www.rfc-editor.org/rfc/rfc4648.html#section-4)), avec un remplissage par `=` à la fin quand les\noctets ne remplissent pas un groupe. Le Base64url utilise `-` et `_` au lieu de `+` et `/` et n’a pas de\nremplissage : la chaîne peut donc figurer dans une URL ou un nom de fichier\n([RFC 4648, section 5](https://www.rfc-editor.org/rfc/rfc4648.html#section-5)).\n\n### Qu’est-ce que le Base32 de Crockford ? {#faq.crockford}\n\nUn alphabet de chiffres et de lettres majuscules sans `I`, `L`, `O` ni `U`. Dans une chaîne recopiée à la main, aucun\n`O` ne peut passer pour un `0`, et aucun `I` ni `L` pour un `1`.\n\n### Deux chaînes peuvent-elles être identiques ? {#faq.repeat}\n\nOui, en principe : chaque chaîne est tirée indépendamment, et l’outil ne supprime pas les doublons. Avec peu de bits,\ncomme une courte chaîne de {{ui:presets.digits}}, un doublon est probable dans un grand lot ; avec beaucoup de bits,\nil n’y a pas lieu de s’y attendre.\n\n### Qu’accepte un alphabet personnalisé ? {#faq.custom}\n\nAu moins deux caractères différents, sans espaces ni sauts de ligne ; un caractère tapé deux fois n’est utilisé\nqu’une fois.\n\n- {{ui:errors.customEmpty}}\n- {{ui:errors.customTwo}}\n- {{ui:errors.customSpace}}\n- Une marque combinante ou une moitié de paire de substitution est refusée : ce n’est pas un caractère entier, ou\n  elle se joint au caractère voisin.\n\n### Combien de chaînes peut-il produire à la fois ? {#faq.limits}\n\nJusqu’à {{facts.limits.LIMITS.count}} chaînes, chacune de {{facts.limits.LIMITS.length}} caractères ou\n{{facts.limits.LIMITS.bytes}} octets au plus, et {{facts.limits.LIMITS.total}} caractères ou octets au total. Un\nalphabet personnalisé compte jusqu’à {{facts.limits.LIMITS.alphabet}} caractères. Jusqu’à\n{{facts.limits.LIVE_TOTAL}} caractères au total sont produits à chaque changement ; un lot plus grand est produit\n{{facts.limits.SETTLE_MS}} ms après que vous avez cessé de taper.\n\n### L’outil conserve-t-il les chaînes ? {#faq.kept}\n\nSeulement avec Pro, un mot de passe principal défini et l’historique déverrouillé, et alors uniquement chiffrées. Sans\nmot de passe principal, ou tant que l’historique est verrouillé, rien n’est conservé, et un lot de plus de 1 Mio n’est\njamais conservé.\n\n## Outils liés {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   },
+   "pt_BR": {
+    "front": {
+     "slug": "random-string",
+     "params": {
+      "demo": {
+       "tour": "main",
+       "poster": "bytes"
+      },
+      "settings": {
+       "mode": {
+        "label": "ui:mode.label",
+        "values": {
+         "chars": "ui:mode.characters",
+         "bytes": "ui:mode.bytes"
+        }
+       },
+       "preset": {
+        "label": "ui:options.alphabet",
+        "values": {
+         "alnum": "ui:presets.alnum",
+         "lower-digits": "ui:presets.lower-digits",
+         "letters": "ui:presets.letters",
+         "digits": "ui:presets.digits",
+         "hex": "ui:presets.hex",
+         "HEX": "ui:presets.HEX",
+         "base64url": "ui:presets.base64url",
+         "crockford": "ui:presets.crockford",
+         "custom": "ui:presets.custom"
+        },
+        "shot": "codes"
+       },
+       "custom": {
+        "label": "ui:options.customAlphabet",
+        "shot": "custom"
+       },
+       "length": {
+        "label": "ui:options.length"
+       },
+       "bytes": {
+        "label": "ui:options.bytes"
+       },
+       "encoding": {
+        "label": "ui:options.encoding",
+        "values": {
+         "hex": "ui:encodings.hex",
+         "HEX": "ui:encodings.HEX",
+         "base64": "Base64",
+         "base64url": "Base64url"
+        }
+       },
+       "count": {
+        "label": "ui:options.count",
+        "shot": "strings"
+       }
+      },
+      "limits": [
+       "LIVE_TOTAL"
+      ],
+      "keyphrases": [
+       "gerador de string aleatória",
+       "gerador de hex aleatório"
+      ]
+     },
+     "title": "Gerador de strings e tokens aleatórios",
+     "description": "Gere strings aleatórias de um alfabeto escolhido, ou bytes aleatórios em hex ou Base64, para tokens, chaves e dados de teste. Feito na guia, nunca enviado.",
+     "draft": true,
+     "keywords": [
+      "gerador de string aleatória",
+      "token aleatório",
+      "hex aleatório",
+      "bytes aleatórios",
+      "gerador de chave de api",
+      "gerador de segredo"
+     ]
+    },
+    "body": "\n# Gerador de strings e tokens aleatórios\n\n{{facts.summary}}\n\n{{media.demo}}\n\nA ferramenta Random String cria strings para programas: tokens, segredos, identificadores, dados de teste. Sorteie\ncaracteres de um alfabeto pronto ou do seu, ou pegue bytes brutos escritos em hex ou Base64. Uma string ou milhares de uma\nvez.\n\nTudo é feito na guia do navegador com o gerador aleatório criptográfico do navegador. Nada é enviado a lugar nenhum, e a\nferramenta funciona offline.\n\n## Como funciona {#how}\n\nA ferramenta abre com strings prontas. No modo {{ui:mode.characters}}, escolha o {{ui:options.alphabet}} e o\n{{ui:options.length}}; no modo {{ui:mode.bytes}}, escolha quantos {{ui:options.bytes}} e a {{ui:options.encoding}}. Cada\nmudança cria strings novas na hora, e {{ui:result.generate}} cria novas com as mesmas configurações. Uma linha abaixo dos\nbotões dá a entropia de cada string em bits.\n\nAté {{facts.limits.LIVE_TOTAL}} caracteres no total são criados a cada mudança; um lote maior é criado um instante depois\nque você para de digitar. Um lote longo aparece em um campo só, pronto para copiar.\n\n## Passo a passo {#steps}\n\n### Strings, depois uma chave em hex {#tour.main}\n\n1. Dez strings de letras e dígitos ficam prontas na hora. {#step.main.strings}\n2. {{ui:mode.bytes}} dá bytes aleatórios em hex. {#step.main.bytes}\n3. Ponha {{ui:options.count}} em 1 para uma chave só. {#step.main.count}\n4. {{ui:result.copy}} a copia. {#step.main.copy}\n\n### Escolher o alfabeto {#tour.alphabet}\n\n1. {{ui:presets.crockford}} deixa de fora I, L, O e U. {#step.alphabet.crockford}\n2. Um {{ui:options.length}} menor dá códigos fáceis de ler em voz alta. {#step.alphabet.length}\n3. {{ui:presets.custom}} aceita os caracteres que você digitar. {#step.alphabet.custom}\n4. Quatro letras: dois bits de entropia por caractere. {#step.alphabet.acgt}\n\n## Configurações {#settings}\n\n{{facts.settings}}\n\n- {{ui:mode.characters}} sorteia caracteres de um alfabeto. {{ui:mode.bytes}} pega bytes aleatórios e os escreve em uma\n  codificação. {#setting.mode}\n- Os caracteres de onde sortear: um alfabeto pronto, ou {{ui:presets.custom}}. {#setting.preset}\n- O seu próprio alfabeto para {{ui:presets.custom}}: pelo menos dois caracteres diferentes, sem espaços. Um caractere\n  repetido é usado uma vez. {#setting.custom}\n- Quantos caracteres cada string tem, no modo {{ui:mode.characters}}. {#setting.length}\n- Quantos bytes aleatórios cada string contém, no modo {{ui:mode.bytes}}. {#setting.bytes}\n- Como os bytes são escritos. {#setting.encoding}\n- Quantas strings criar de uma vez, uma por linha ao copiar. {#setting.count}\n\n## Limites {#limits}\n\n{{facts.limits}}\n\n## O que fica no seu computador {#privacy}\n\n{{facts.history}}\n\n## Perguntas e respostas {#faq}\n\n### As strings são seguras o bastante para tokens e segredos? {#faq.secure}\n\nElas vêm do gerador aleatório criptográfico do navegador\n([`crypto.getRandomValues`](https://developer.mozilla.org/en-US/docs/Web/API/Crypto/getRandomValues)), e não de\n`Math.random`, que não foi feito para segurança\n([MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Math/random)). Cada caractere é\nsorteado com amostragem por rejeição, então cada caractere do alfabeto é igualmente provável, seja qual for o tamanho dele;\nno modo {{ui:mode.bytes}} os bytes são escritos como o gerador os dá. O código da ferramenta não faz nenhuma requisição de\nrede, e ela funciona offline.\n\n### Quantos bits de entropia uma string tem? {#faq.entropy}\n\nA linha abaixo dos botões dá isso para cada string. No modo {{ui:mode.characters}} é o comprimento vezes o log2 do tamanho\ndo alfabeto: um caractere hex dá 4 bits, um caractere {{ui:presets.base64url}} 6. No modo {{ui:mode.bytes}} cada byte dá 8\nbits, seja qual for a codificação. Mais bits tornam uma string mais difícil de adivinhar: cada bit dobra o número de strings\nque alguém precisaria tentar.\n\n### Qual é a diferença entre {{ui:mode.characters}} e {{ui:mode.bytes}}? {#faq.modes}\n\n{{ui:mode.characters}} sorteia cada caractere de um alfabeto, então você escolhe o comprimento da string. {{ui:mode.bytes}}\npega bytes aleatórios e os escreve em uma codificação, então você escolhe quanta aleatoriedade ela contém: o hex escreve cada\nbyte como dois caracteres, o Base64 como cerca de um e um terço\n([RFC 4648](https://www.rfc-editor.org/rfc/rfc4648.html#section-4)), com preenchimento `=` no fim quando os bytes não\ncompletam um grupo. O Base64url usa `-` e `_` no lugar de `+` e `/` e não tem preenchimento, então a string pode ir em uma\nURL ou em um nome de arquivo ([RFC 4648, seção 5](https://www.rfc-editor.org/rfc/rfc4648.html#section-5)).\n\n### O que é o Crockford Base32? {#faq.crockford}\n\nUm alfabeto de dígitos e letras maiúsculas sem `I`, `L`, `O` e `U`. Uma string copiada à mão não tem um `O` para confundir\ncom `0` nem um `I` ou `L` para confundir com `1`.\n\n### Duas strings podem ser iguais? {#faq.repeat}\n\nSim, em princípio: cada string é sorteada por conta própria, e a ferramenta não remove repetições. Com poucos bits, como uma\nstring curta de {{ui:presets.digits}}, uma repetição em um lote grande é provável; com muitos bits não é de se esperar.\n\n### O que um alfabeto próprio aceita? {#faq.custom}\n\nPelo menos dois caracteres diferentes e nenhum espaço ou quebra de linha; um caractere digitado duas vezes é usado uma vez.\n\n- {{ui:errors.customEmpty}}\n- {{ui:errors.customTwo}}\n- {{ui:errors.customSpace}}\n- Uma marca combinante ou metade de um par substituto é recusada: não é um caractere inteiro, ou se junta ao caractere ao\n  lado.\n\n### Quantas strings ele cria de uma vez? {#faq.limits}\n\nAté {{facts.limits.LIMITS.count}} strings, cada uma com até {{facts.limits.LIMITS.length}} caracteres ou\n{{facts.limits.LIMITS.bytes}} bytes, e {{facts.limits.LIMITS.total}} caracteres ou bytes no total. Um alfabeto próprio tem\naté {{facts.limits.LIMITS.alphabet}} caracteres. Até {{facts.limits.LIVE_TOTAL}} caracteres no total são criados a cada\nmudança; um lote maior é criado {{facts.limits.SETTLE_MS}} ms depois que você para de digitar.\n\n### A ferramenta guarda as strings? {#faq.kept}\n\nSó com o Pro, uma senha mestra definida e o histórico desbloqueado, e então somente criptografadas. Sem uma senha mestra, ou\ncom o histórico bloqueado, nada é guardado, e um lote acima de 1 MiB nunca é guardado.\n\n## Ferramentas relacionadas {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   },
+   "ru": {
+    "front": {
+     "slug": "random-string",
+     "params": {
+      "demo": {
+       "tour": "main",
+       "poster": "bytes"
+      },
+      "settings": {
+       "mode": {
+        "label": "ui:mode.label",
+        "values": {
+         "chars": "ui:mode.characters",
+         "bytes": "ui:mode.bytes"
+        }
+       },
+       "preset": {
+        "label": "ui:options.alphabet",
+        "values": {
+         "alnum": "ui:presets.alnum",
+         "lower-digits": "ui:presets.lower-digits",
+         "letters": "ui:presets.letters",
+         "digits": "ui:presets.digits",
+         "hex": "ui:presets.hex",
+         "HEX": "ui:presets.HEX",
+         "base64url": "ui:presets.base64url",
+         "crockford": "ui:presets.crockford",
+         "custom": "ui:presets.custom"
+        },
+        "shot": "codes"
+       },
+       "custom": {
+        "label": "ui:options.customAlphabet",
+        "shot": "custom"
+       },
+       "length": {
+        "label": "ui:options.length"
+       },
+       "bytes": {
+        "label": "ui:options.bytes"
+       },
+       "encoding": {
+        "label": "ui:options.encoding",
+        "values": {
+         "hex": "ui:encodings.hex",
+         "HEX": "ui:encodings.HEX",
+         "base64": "Base64",
+         "base64url": "Base64url"
+        }
+       },
+       "count": {
+        "label": "ui:options.count",
+        "shot": "strings"
+       }
+      },
+      "limits": [
+       "LIVE_TOTAL"
+      ],
+      "keyphrases": [
+       "генератор случайных строк",
+       "генератор случайного hex"
+      ]
+     },
+     "title": "Генератор случайных строк и токенов",
+     "description": "Создавайте случайные строки из выбранного алфавита или случайные байты в hex и Base64 для токенов и ключей. Всё во вкладке, ничего не отправляется.",
+     "draft": true,
+     "keywords": [
+      "генератор случайных строк",
+      "случайный токен",
+      "случайный hex",
+      "случайные байты",
+      "генератор api-ключей",
+      "генератор секретов"
+     ]
+    },
+    "body": "\n# Генератор случайных строк и токенов\n\n{{facts.summary}}\n\n{{media.demo}}\n\nИнструмент Random String делает строки для программ: токены, секреты, идентификаторы, тестовые данные. Символы берутся\nиз готового алфавита или вашего собственного, либо это сырые байты в hex или Base64. Одна строка или тысячи сразу.\n\nВсё создаётся во вкладке браузера криптографическим генератором случайных чисел самого браузера. Ничего никуда не\nотправляется, инструмент работает без сети.\n\n## Как это работает {#how}\n\nИнструмент открывается с готовыми строками. В режиме «{{ui:mode.characters}}» выберите «{{ui:options.alphabet}}» и\n«{{ui:options.length}}», в режиме «{{ui:mode.bytes}}» — сколько «{{ui:options.bytes}}» и «{{ui:options.encoding}}».\nКаждое изменение сразу создаёт новые строки, а «{{ui:result.generate}}» создаёт их заново с теми же настройками. Строка\nпод кнопками показывает энтропию каждой строки в битах.\n\nПри каждом изменении создаётся до {{facts.limits.LIVE_TOTAL}} символов в сумме; большая партия создаётся чуть позже,\nкогда вы перестаёте печатать. Длинная партия показывается одним полем, готовым к копированию.\n\n## Пошагово {#steps}\n\n### Строки, затем ключ в hex {#tour.main}\n\n1. Десять строк из букв и цифр готовы сразу. {#step.main.strings}\n2. «{{ui:mode.bytes}}» вместо этого даёт случайные байты в hex. {#step.main.bytes}\n3. Поставьте «{{ui:options.count}}» равным 1 — получится один ключ. {#step.main.count}\n4. «{{ui:result.copy}}» кладёт его в буфер обмена. {#step.main.copy}\n\n### Выбор алфавита {#tour.alphabet}\n\n1. «{{ui:presets.crockford}}» не содержит I, L, O и U. {#step.alphabet.crockford}\n2. Короткая «{{ui:options.length}}» даёт коды, которые легко продиктовать. {#step.alphabet.length}\n3. «{{ui:presets.custom}}» принимает любые набранные вами символы. {#step.alphabet.custom}\n4. Четыре буквы: два бита энтропии на символ. {#step.alphabet.acgt}\n\n## Настройки {#settings}\n\n{{facts.settings}}\n\n- «{{ui:mode.characters}}» берёт символы из алфавита. «{{ui:mode.bytes}}» берёт случайные байты и записывает их в\n  выбранной кодировке. {#setting.mode}\n- Символы, из которых берутся строки: готовый алфавит или «{{ui:presets.custom}}». {#setting.preset}\n- Ваш алфавит для «{{ui:presets.custom}}»: не меньше двух разных символов, без пробелов. Повторяющийся символ\n  учитывается один раз. {#setting.custom}\n- Сколько символов в каждой строке в режиме «{{ui:mode.characters}}». {#setting.length}\n- Сколько случайных байтов в каждой строке в режиме «{{ui:mode.bytes}}». {#setting.bytes}\n- Как записываются байты. {#setting.encoding}\n- Сколько строк создавать сразу; при копировании каждая на своей строке. {#setting.count}\n\n## Ограничения {#limits}\n\n{{facts.limits}}\n\n## Что остаётся на вашем компьютере {#privacy}\n\n{{facts.history}}\n\n## Вопросы и ответы {#faq}\n\n### Достаточно ли надёжны строки для токенов и секретов? {#faq.secure}\n\nОни берутся из криптографического генератора случайных чисел браузера\n([`crypto.getRandomValues`](https://developer.mozilla.org/en-US/docs/Web/API/Crypto/getRandomValues)), а не из\n`Math.random`, который не предназначен для безопасности\n([MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Math/random)). Каждый символ\nвыбирается с отбраковкой, поэтому все символы алфавита равновероятны при любом его размере; в режиме\n«{{ui:mode.bytes}}» байты записываются так, как их выдал генератор. Код инструмента не делает сетевых запросов и работает\nбез сети.\n\n### Сколько бит энтропии у строки? {#faq.entropy}\n\nСтрока под кнопками показывает это для каждой строки. В режиме «{{ui:mode.characters}}» это длина, умноженная на log2\nразмера алфавита: символ hex даёт 4 бита, символ «{{ui:presets.base64url}}» — 6. В режиме «{{ui:mode.bytes}}» каждый\nбайт даёт 8 бит при любой кодировке. Чем больше бит, тем труднее строку угадать: каждый бит вдвое увеличивает число\nстрок, которые пришлось бы перебирать.\n\n### Чем «{{ui:mode.characters}}» отличается от «{{ui:mode.bytes}}»? {#faq.modes}\n\n«{{ui:mode.characters}}» берёт каждый символ из алфавита, поэтому вы выбираете длину строки. «{{ui:mode.bytes}}» берёт\nслучайные байты и записывает их в кодировке, поэтому вы выбираете, сколько случайности в ней заключено: hex пишет каждый\nбайт двумя символами, Base64 — примерно 1⅓ символа ([RFC 4648](https://www.rfc-editor.org/rfc/rfc4648.html#section-4)),\nс `=` в конце, если байты не заполняют группу. Base64url использует `-` и `_` вместо `+` и `/` и обходится без\nзаполнения, поэтому строку можно поместить в URL или имя файла\n([RFC 4648, раздел 5](https://www.rfc-editor.org/rfc/rfc4648.html#section-5)).\n\n### Что такое Crockford Base32? {#faq.crockford}\n\nАлфавит из цифр и заглавных букв без `I`, `L`, `O` и `U`. В строке, которую переписывают от руки, нет `O`, которую можно\nпринять за `0`, и нет `I` или `L`, которые можно принять за `1`.\n\n### Могут ли две строки совпасть? {#faq.repeat}\n\nВ принципе да: каждая строка создаётся независимо, а повторы инструмент не убирает. При малом числе бит, например у\nкороткой строки из «{{ui:presets.digits}}», повтор в большой партии вероятен; при большом числе бит его ждать не стоит.\n\n### Что принимает собственный алфавит? {#faq.custom}\n\nНе меньше двух разных символов, без пробелов и переводов строки; дважды набранный символ учитывается один раз.\n\n- {{ui:errors.customEmpty}}\n- {{ui:errors.customTwo}}\n- {{ui:errors.customSpace}}\n- Комбинирующий знак или половина суррогатной пары отклоняется: это не целый символ либо он склеивается с соседним.\n\n### Сколько строк можно создать сразу? {#faq.limits}\n\nДо {{facts.limits.LIMITS.count}} строк, каждая до {{facts.limits.LIMITS.length}} символов или\n{{facts.limits.LIMITS.bytes}} байт, и {{facts.limits.LIMITS.total}} символов или байт в сумме. В собственном алфавите\nдо {{facts.limits.LIMITS.alphabet}} символов. При каждом изменении создаётся до {{facts.limits.LIVE_TOTAL}} символов в\nсумме; большая партия создаётся через {{facts.limits.SETTLE_MS}} мс после того, как вы перестали печатать.\n\n### Хранит ли инструмент строки? {#faq.kept}\n\nТолько с Pro, заданным мастер-паролем и разблокированной историей, и только в зашифрованном виде. Без мастер-пароля или\nпока история заблокирована, ничего не хранится, а партия больше 1 МиБ не хранится никогда.\n\n## Связанные инструменты {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
    }
   },
   "links": {
@@ -1164,25 +1552,45 @@
     {
      "tool": "password",
      "reason": {
-      "en": "Passwords and passphrases, kept only encrypted."
+      "en": "Passwords and passphrases, kept only encrypted.",
+      "de": "Passwörter und Passphrasen, nur verschlüsselt gespeichert.",
+      "es": "Contraseñas y frases de contraseña, guardadas solo cifradas.",
+      "fr": "Mots de passe et phrases secrètes, gardés seulement chiffrés.",
+      "pt_BR": "Senhas e frases secretas, guardadas somente criptografadas.",
+      "ru": "Пароли и парольные фразы, которые хранятся только в зашифрованном виде."
      }
     },
     {
      "tool": "uuid",
      "reason": {
-      "en": "UUIDs and ULIDs rather than random strings."
+      "en": "UUIDs and ULIDs rather than random strings.",
+      "de": "UUIDs und ULIDs statt zufälliger Strings.",
+      "es": "UUID y ULID en lugar de cadenas aleatorias.",
+      "fr": "Des UUID et des ULID plutôt que des chaînes aléatoires.",
+      "pt_BR": "UUIDs e ULIDs, e não strings aleatórias.",
+      "ru": "UUID и ULID вместо случайных строк."
      }
     },
     {
      "tool": "hash",
      "reason": {
-      "en": "Compute an HMAC with the random key."
+      "en": "Compute an HMAC with the random key.",
+      "de": "Berechnen Sie einen HMAC mit dem zufälligen Schlüssel.",
+      "es": "Calcula un HMAC con la clave aleatoria.",
+      "fr": "Calculez un HMAC avec la clé aléatoire.",
+      "pt_BR": "Calcule um HMAC com a chave aleatória.",
+      "ru": "Вычислите HMAC со случайным ключом."
      }
     },
     {
      "tool": "lorem-ipsum",
      "reason": {
-      "en": "Placeholder words and sentences rather than random characters."
+      "en": "Placeholder words and sentences rather than random characters.",
+      "de": "Platzhalterwörter und -sätze statt zufälliger Zeichen.",
+      "es": "Palabras y frases de relleno en lugar de caracteres aleatorios.",
+      "fr": "Des mots et des phrases de remplissage plutôt que des caractères aléatoires.",
+      "pt_BR": "Palavras e frases de preenchimento, e não caracteres aleatórios.",
+      "ru": "Слова и предложения-заполнители вместо случайных символов."
      }
     }
    ]
@@ -1191,7 +1599,7 @@
    "version": 1,
    "tool": "random-string",
    "facts": "f4a8bc98cb065313",
-   "links": "451c329768ebcb3f",
+   "links": "07b3f94a22bcc881",
    "tours": {
     "main": {
      "source": "702408b9afd970e6",
@@ -1211,6 +1619,43 @@
     }
    },
    "pages": {
+    "de": {
+     "front": "37c28a798915fd7d",
+     "sections": {
+      "_top": {
+       "text": "afe2d346da1bbffc",
+       "refs": "bd455ae6db82fb71"
+      },
+      "how": {
+       "text": "fc16031de3d775cf",
+       "refs": "7af37b6ba1ab1468"
+      },
+      "steps": {
+       "text": "4207e9326c0c31c5",
+       "refs": "969bc30075912604"
+      },
+      "settings": {
+       "text": "72985563c685b30c",
+       "refs": "695bca535fdf15e9"
+      },
+      "limits": {
+       "text": "6133be9b05cbf074",
+       "refs": "93b6571506e69d04"
+      },
+      "privacy": {
+       "text": "ea371938f89a9553",
+       "refs": "4650a78357f15afb"
+      },
+      "faq": {
+       "text": "3a0974d6917c1e4e",
+       "refs": "c75c1feba6b207ee"
+      },
+      "related": {
+       "text": "1d8f9d74ab155426",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    },
     "en": {
      "front": "cab0304902616702",
      "sections": {
@@ -1244,6 +1689,154 @@
       },
       "related": {
        "text": "a80875a5ef6ed01d",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    },
+    "es": {
+     "front": "b6a807ce72c41f9a",
+     "sections": {
+      "_top": {
+       "text": "20c0c87e75d3944b",
+       "refs": "5d244b8fc49c9c15"
+      },
+      "how": {
+       "text": "357d94be11393928",
+       "refs": "44f38f9bd3d240cf"
+      },
+      "steps": {
+       "text": "4de8d59b3f8bb933",
+       "refs": "6d5eabf4e8628576"
+      },
+      "settings": {
+       "text": "74e02e7a63d40142",
+       "refs": "490e68fa2229962b"
+      },
+      "limits": {
+       "text": "7ac69069aedce3ff",
+       "refs": "93b6571506e69d04"
+      },
+      "privacy": {
+       "text": "c580002b1b9ab248",
+       "refs": "4650a78357f15afb"
+      },
+      "faq": {
+       "text": "3fea0cc9d660f154",
+       "refs": "da0a5cb07a918c1f"
+      },
+      "related": {
+       "text": "80f00eee19b568be",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    },
+    "fr": {
+     "front": "e59500acc967a53a",
+     "sections": {
+      "_top": {
+       "text": "6865f4a5d83b7a07",
+       "refs": "45af6b0d1d14477f"
+      },
+      "how": {
+       "text": "13809dcf609758d4",
+       "refs": "de87599ddd9418dd"
+      },
+      "steps": {
+       "text": "516f46e17f9d6fcb",
+       "refs": "84fb968832e0165b"
+      },
+      "settings": {
+       "text": "809ccb921034ac23",
+       "refs": "093ebaa4d266a758"
+      },
+      "limits": {
+       "text": "cfdb15f7e5934b75",
+       "refs": "93b6571506e69d04"
+      },
+      "privacy": {
+       "text": "a66182140200e9ee",
+       "refs": "4650a78357f15afb"
+      },
+      "faq": {
+       "text": "98244221706162ab",
+       "refs": "3d8a32d1da31460a"
+      },
+      "related": {
+       "text": "9cf45614661c6c72",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    },
+    "pt_BR": {
+     "front": "3679f6e7fa929cc2",
+     "sections": {
+      "_top": {
+       "text": "1ff6035900ccbaf3",
+       "refs": "083f84458a06e68e"
+      },
+      "how": {
+       "text": "937506ea276249d3",
+       "refs": "c7f5d7ab07bba9a5"
+      },
+      "steps": {
+       "text": "9d392e89bdf760ca",
+       "refs": "ab8f1b86f6059f68"
+      },
+      "settings": {
+       "text": "c474d47334d1563e",
+       "refs": "490e68fa2229962b"
+      },
+      "limits": {
+       "text": "cfdb15f7e5934b75",
+       "refs": "93b6571506e69d04"
+      },
+      "privacy": {
+       "text": "1c447220bacbfe78",
+       "refs": "4650a78357f15afb"
+      },
+      "faq": {
+       "text": "32a22895f1cbe88e",
+       "refs": "c3ef8389a0faa3ba"
+      },
+      "related": {
+       "text": "3aa666a26cdf799b",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    },
+    "ru": {
+     "front": "0de690a3fda2ecf1",
+     "sections": {
+      "_top": {
+       "text": "3e204a0972e37b4a",
+       "refs": "5359a5036582f243"
+      },
+      "how": {
+       "text": "ce22cc6cf8d47baf",
+       "refs": "b0265bee26f10001"
+      },
+      "steps": {
+       "text": "cb25d491fd674383",
+       "refs": "7d7a1cab6f329fd3"
+      },
+      "settings": {
+       "text": "0218fb9c247660de",
+       "refs": "6355f71e97907a20"
+      },
+      "limits": {
+       "text": "2186b3c4179f2386",
+       "refs": "93b6571506e69d04"
+      },
+      "privacy": {
+       "text": "a10e21117ad2feb2",
+       "refs": "4650a78357f15afb"
+      },
+      "faq": {
+       "text": "851cc2cf1ee75984",
+       "refs": "c7bb689e2cd4bfe7"
+      },
+      "related": {
+       "text": "bcc10031cbbca41b",
        "refs": "7f8b85dbb5bbf36c"
       }
      }

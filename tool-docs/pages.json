@@ -4,13 +4,33 @@
       "slug": "json",
       "order": 1,
       "locales": {
+        "de": {
+          "hash": "888a0c098bb90c52",
+          "modified": "2026-12-05",
+          "draft": true
+        },
         "en": {
-          "hash": "4c7b2476ad9fac4e",
+          "hash": "57570640ebc26d4b",
+          "modified": "2026-12-05",
+          "draft": true
+        },
+        "es": {
+          "hash": "84d3d7986cde108a",
+          "modified": "2026-12-05",
+          "draft": true
+        },
+        "fr": {
+          "hash": "a5863be38308867a",
+          "modified": "2026-12-05",
+          "draft": true
+        },
+        "pt-BR": {
+          "hash": "851e8acf68e0cca4",
           "modified": "2026-12-05",
           "draft": true
         },
         "ru": {
-          "hash": "4079cc5f616203fd",
+          "hash": "5926ebaa402c5775",
           "modified": "2026-12-05",
           "draft": true
         }
@@ -20,8 +40,33 @@
       "slug": "base64",
       "order": 2,
       "locales": {
+        "de": {
+          "hash": "dd3e5a5078d99f1e",
+          "modified": "2026-12-05",
+          "draft": true
+        },
         "en": {
           "hash": "255f311d4cf03a37",
+          "modified": "2026-12-05",
+          "draft": true
+        },
+        "es": {
+          "hash": "1881d1fdccadaf16",
+          "modified": "2026-12-05",
+          "draft": true
+        },
+        "fr": {
+          "hash": "62066d6a691cb23e",
+          "modified": "2026-12-05",
+          "draft": true
+        },
+        "pt-BR": {
+          "hash": "c4a3e4fb272f7371",
+          "modified": "2026-12-05",
+          "draft": true
+        },
+        "ru": {
+          "hash": "d6fabf5634922e78",
           "modified": "2026-12-05",
           "draft": true
         }
@@ -31,8 +76,33 @@
       "slug": "url",
       "order": 3,
       "locales": {
+        "de": {
+          "hash": "b11f24ecfda1ef23",
+          "modified": "2026-12-05",
+          "draft": true
+        },
         "en": {
           "hash": "89136add4b267859",
+          "modified": "2026-12-05",
+          "draft": true
+        },
+        "es": {
+          "hash": "0167662ab9efed29",
+          "modified": "2026-12-05",
+          "draft": true
+        },
+        "fr": {
+          "hash": "97631464fa03ada1",
+          "modified": "2026-12-05",
+          "draft": true
+        },
+        "pt-BR": {
+          "hash": "6de6872af153147a",
+          "modified": "2026-12-05",
+          "draft": true
+        },
+        "ru": {
+          "hash": "782e9f57e34fe651",
           "modified": "2026-12-05",
           "draft": true
         }
@@ -42,8 +112,28 @@
       "slug": "jwt",
       "order": 4,
       "locales": {
+        "de": {
+          "hash": "d98295aa1ada1968",
+          "modified": "2026-12-05",
+          "draft": true
+        },
         "en": {
           "hash": "06c8e4cbabeb4d69",
+          "modified": "2026-12-05",
+          "draft": true
+        },
+        "es": {
+          "hash": "ab04ff244a5833c7",
+          "modified": "2026-12-05",
+          "draft": true
+        },
+        "fr": {
+          "hash": "0d2c6c72281f548a",
+          "modified": "2026-12-05",
+          "draft": true
+        },
+        "pt-BR": {
+          "hash": "4781bf40f2e06344",
           "modified": "2026-12-05",
           "draft": true
         },
@@ -58,8 +148,33 @@
       "slug": "unix-time",
       "order": 5,
       "locales": {
+        "de": {
+          "hash": "085d0bb1d729ef5a",
+          "modified": "2026-12-05",
+          "draft": true
+        },
         "en": {
           "hash": "b0327310ce25eb35",
+          "modified": "2026-12-05",
+          "draft": true
+        },
+        "es": {
+          "hash": "d115f20eeac31607",
+          "modified": "2026-12-05",
+          "draft": true
+        },
+        "fr": {
+          "hash": "2197ce3947d2549d",
+          "modified": "2026-12-05",
+          "draft": true
+        },
+        "pt-BR": {
+          "hash": "a2d21fefffa0d260",
+          "modified": "2026-12-05",
+          "draft": true
+        },
+        "ru": {
+          "hash": "463411ff9dcb3713",
           "modified": "2026-12-05",
           "draft": true
         }
@@ -69,8 +184,33 @@
       "slug": "uuid",
       "order": 6,
       "locales": {
+        "de": {
+          "hash": "c7405ac48b5b9f72",
+          "modified": "2026-12-05",
+          "draft": true
+        },
         "en": {
           "hash": "6462ef53a1b6efa3",
+          "modified": "2026-12-05",
+          "draft": true
+        },
+        "es": {
+          "hash": "712c2023456c62b0",
+          "modified": "2026-12-05",
+          "draft": true
+        },
+        "fr": {
+          "hash": "096b31b2376274ba",
+          "modified": "2026-12-05",
+          "draft": true
+        },
+        "pt-BR": {
+          "hash": "fed16478456a0477",
+          "modified": "2026-12-05",
+          "draft": true
+        },
+        "ru": {
+          "hash": "11b2cde178dce3a3",
           "modified": "2026-12-05",
           "draft": true
         }
@@ -80,8 +220,33 @@
       "slug": "password",
       "order": 7,
       "locales": {
+        "de": {
+          "hash": "0c95c650389a2522",
+          "modified": "2026-12-05",
+          "draft": true
+        },
         "en": {
           "hash": "42ce341a09697e0e",
+          "modified": "2026-12-05",
+          "draft": true
+        },
+        "es": {
+          "hash": "56bc7ff69e0fd78c",
+          "modified": "2026-12-05",
+          "draft": true
+        },
+        "fr": {
+          "hash": "8dee3a77cb24502a",
+          "modified": "2026-12-05",
+          "draft": true
+        },
+        "pt-BR": {
+          "hash": "c10b5251b5e311fc",
+          "modified": "2026-12-05",
+          "draft": true
+        },
+        "ru": {
+          "hash": "46ba39476505971c",
           "modified": "2026-12-05",
           "draft": true
         }
@@ -91,8 +256,33 @@
       "slug": "hash",
       "order": 8,
       "locales": {
+        "de": {
+          "hash": "e8573814499d785d",
+          "modified": "2026-12-05",
+          "draft": true
+        },
         "en": {
-          "hash": "09b1337ce374da2a",
+          "hash": "6731eaeff9416568",
+          "modified": "2026-12-05",
+          "draft": true
+        },
+        "es": {
+          "hash": "f5987a1c87872240",
+          "modified": "2026-12-05",
+          "draft": true
+        },
+        "fr": {
+          "hash": "2d19bcae696a3c17",
+          "modified": "2026-12-05",
+          "draft": true
+        },
+        "pt-BR": {
+          "hash": "21ba50f10669bca2",
+          "modified": "2026-12-05",
+          "draft": true
+        },
+        "ru": {
+          "hash": "d5c8f46762e6df0a",
           "modified": "2026-12-05",
           "draft": true
         }
@@ -102,8 +292,33 @@
       "slug": "regexp",
       "order": 9,
       "locales": {
+        "de": {
+          "hash": "99af44a37f0595be",
+          "modified": "2026-12-05",
+          "draft": true
+        },
         "en": {
           "hash": "18a64760834ef65d",
+          "modified": "2026-12-05",
+          "draft": true
+        },
+        "es": {
+          "hash": "e9ea73f4775d1851",
+          "modified": "2026-12-05",
+          "draft": true
+        },
+        "fr": {
+          "hash": "5d1c8eafdcbaf787",
+          "modified": "2026-12-05",
+          "draft": true
+        },
+        "pt-BR": {
+          "hash": "400ba3107f09adc9",
+          "modified": "2026-12-05",
+          "draft": true
+        },
+        "ru": {
+          "hash": "becf585bd078c914",
           "modified": "2026-12-05",
           "draft": true
         }
@@ -113,8 +328,33 @@
       "slug": "compare-code",
       "order": 10,
       "locales": {
+        "de": {
+          "hash": "4a80ed629c4661c7",
+          "modified": "2026-12-05",
+          "draft": true
+        },
         "en": {
           "hash": "141a3360e0f86d2a",
+          "modified": "2026-12-05",
+          "draft": true
+        },
+        "es": {
+          "hash": "b9440c49a1dea827",
+          "modified": "2026-12-05",
+          "draft": true
+        },
+        "fr": {
+          "hash": "cf07d9ff0f954c10",
+          "modified": "2026-12-05",
+          "draft": true
+        },
+        "pt-BR": {
+          "hash": "7c8986ddbc16cb9a",
+          "modified": "2026-12-05",
+          "draft": true
+        },
+        "ru": {
+          "hash": "6db94dd19cebe3f4",
           "modified": "2026-12-05",
           "draft": true
         }
@@ -124,8 +364,33 @@
       "slug": "yaml-json",
       "order": 11,
       "locales": {
+        "de": {
+          "hash": "1d5ec93bca151ac9",
+          "modified": "2026-12-05",
+          "draft": true
+        },
         "en": {
-          "hash": "cacece134525d57b",
+          "hash": "68c6691fea5105ef",
+          "modified": "2026-12-05",
+          "draft": true
+        },
+        "es": {
+          "hash": "529baaf85a296868",
+          "modified": "2026-12-05",
+          "draft": true
+        },
+        "fr": {
+          "hash": "c7831c9ef41b817b",
+          "modified": "2026-12-05",
+          "draft": true
+        },
+        "pt-BR": {
+          "hash": "0937eaf1037739d5",
+          "modified": "2026-12-05",
+          "draft": true
+        },
+        "ru": {
+          "hash": "f5ae401ae43d1a8b",
           "modified": "2026-12-05",
           "draft": true
         }
@@ -135,8 +400,33 @@
       "slug": "cron",
       "order": 12,
       "locales": {
+        "de": {
+          "hash": "d17b8d9565bcd0b7",
+          "modified": "2026-12-05",
+          "draft": true
+        },
         "en": {
           "hash": "df4cf2e7a77ba225",
+          "modified": "2026-12-05",
+          "draft": true
+        },
+        "es": {
+          "hash": "616183a4020849de",
+          "modified": "2026-12-05",
+          "draft": true
+        },
+        "fr": {
+          "hash": "058bfebd5d7807e7",
+          "modified": "2026-12-05",
+          "draft": true
+        },
+        "pt-BR": {
+          "hash": "a781c6be2d5fa0f3",
+          "modified": "2026-12-05",
+          "draft": true
+        },
+        "ru": {
+          "hash": "d017568637615eea",
           "modified": "2026-12-05",
           "draft": true
         }
@@ -146,8 +436,33 @@
       "slug": "color",
       "order": 13,
       "locales": {
+        "de": {
+          "hash": "4b137077b9af90fa",
+          "modified": "2026-12-05",
+          "draft": true
+        },
         "en": {
           "hash": "377f1de1a8511a7a",
+          "modified": "2026-12-05",
+          "draft": true
+        },
+        "es": {
+          "hash": "678cb7d676fba1a2",
+          "modified": "2026-12-05",
+          "draft": true
+        },
+        "fr": {
+          "hash": "038b1bc0a400348f",
+          "modified": "2026-12-05",
+          "draft": true
+        },
+        "pt-BR": {
+          "hash": "83fa8b512eac3586",
+          "modified": "2026-12-05",
+          "draft": true
+        },
+        "ru": {
+          "hash": "e21cf88062af8202",
           "modified": "2026-12-05",
           "draft": true
         }
@@ -157,8 +472,33 @@
       "slug": "case",
       "order": 14,
       "locales": {
+        "de": {
+          "hash": "d8da25ef265cdb1f",
+          "modified": "2026-12-05",
+          "draft": true
+        },
         "en": {
           "hash": "f0c8e9007accb59d",
+          "modified": "2026-12-05",
+          "draft": true
+        },
+        "es": {
+          "hash": "ed1f78ce9b1f34bc",
+          "modified": "2026-12-05",
+          "draft": true
+        },
+        "fr": {
+          "hash": "7c8324fd3ce04680",
+          "modified": "2026-12-05",
+          "draft": true
+        },
+        "pt-BR": {
+          "hash": "f57d515a21c13d42",
+          "modified": "2026-12-05",
+          "draft": true
+        },
+        "ru": {
+          "hash": "c6d9844d142bc8b8",
           "modified": "2026-12-05",
           "draft": true
         }
@@ -168,8 +508,33 @@
       "slug": "number-base",
       "order": 15,
       "locales": {
+        "de": {
+          "hash": "2084360a567961b2",
+          "modified": "2026-12-05",
+          "draft": true
+        },
         "en": {
           "hash": "a4a984d8e7dfd1e3",
+          "modified": "2026-12-05",
+          "draft": true
+        },
+        "es": {
+          "hash": "3b10dc552e32052b",
+          "modified": "2026-12-05",
+          "draft": true
+        },
+        "fr": {
+          "hash": "2e47f6a0f2123339",
+          "modified": "2026-12-05",
+          "draft": true
+        },
+        "pt-BR": {
+          "hash": "ba483fe19a7ef0c5",
+          "modified": "2026-12-05",
+          "draft": true
+        },
+        "ru": {
+          "hash": "69a1e338bf271c7f",
           "modified": "2026-12-05",
           "draft": true
         }
@@ -179,8 +544,33 @@
       "slug": "lines",
       "order": 16,
       "locales": {
+        "de": {
+          "hash": "fd7177aefcc15b40",
+          "modified": "2026-12-05",
+          "draft": true
+        },
         "en": {
           "hash": "8a10b90e8e540c28",
+          "modified": "2026-12-05",
+          "draft": true
+        },
+        "es": {
+          "hash": "ab1b56e8bb9cf709",
+          "modified": "2026-12-05",
+          "draft": true
+        },
+        "fr": {
+          "hash": "6125e6f815c9d8b0",
+          "modified": "2026-12-05",
+          "draft": true
+        },
+        "pt-BR": {
+          "hash": "b0a339a18d8a7aab",
+          "modified": "2026-12-05",
+          "draft": true
+        },
+        "ru": {
+          "hash": "c81caa877ded7cc8",
           "modified": "2026-12-05",
           "draft": true
         }
@@ -190,8 +580,33 @@
       "slug": "html-entities",
       "order": 17,
       "locales": {
+        "de": {
+          "hash": "7962d7fac299585c",
+          "modified": "2026-12-05",
+          "draft": true
+        },
         "en": {
           "hash": "e87ef394449ef98e",
+          "modified": "2026-12-05",
+          "draft": true
+        },
+        "es": {
+          "hash": "a826d83ac2affd81",
+          "modified": "2026-12-05",
+          "draft": true
+        },
+        "fr": {
+          "hash": "f46a14a05aef716e",
+          "modified": "2026-12-05",
+          "draft": true
+        },
+        "pt-BR": {
+          "hash": "4eed79c7fca8c5e9",
+          "modified": "2026-12-05",
+          "draft": true
+        },
+        "ru": {
+          "hash": "6c63cccb88b6b4b3",
           "modified": "2026-12-05",
           "draft": true
         }
@@ -201,8 +616,33 @@
       "slug": "backslash-escape",
       "order": 18,
       "locales": {
+        "de": {
+          "hash": "066b6c35fcc1ebae",
+          "modified": "2026-12-05",
+          "draft": true
+        },
         "en": {
           "hash": "6df5a04977a3960e",
+          "modified": "2026-12-05",
+          "draft": true
+        },
+        "es": {
+          "hash": "3238357146688d46",
+          "modified": "2026-12-05",
+          "draft": true
+        },
+        "fr": {
+          "hash": "d1a40a82f0e6e99d",
+          "modified": "2026-12-05",
+          "draft": true
+        },
+        "pt-BR": {
+          "hash": "3a93a07cffb2ad7e",
+          "modified": "2026-12-05",
+          "draft": true
+        },
+        "ru": {
+          "hash": "6d16870e82cb595e",
           "modified": "2026-12-05",
           "draft": true
         }
@@ -212,8 +652,33 @@
       "slug": "hex-ascii",
       "order": 19,
       "locales": {
+        "de": {
+          "hash": "7537910a1e14c414",
+          "modified": "2026-12-05",
+          "draft": true
+        },
         "en": {
           "hash": "991e955632240ac9",
+          "modified": "2026-12-05",
+          "draft": true
+        },
+        "es": {
+          "hash": "19c25aeaf9203512",
+          "modified": "2026-12-05",
+          "draft": true
+        },
+        "fr": {
+          "hash": "66c3792af26b353a",
+          "modified": "2026-12-05",
+          "draft": true
+        },
+        "pt-BR": {
+          "hash": "69f51363f9415851",
+          "modified": "2026-12-05",
+          "draft": true
+        },
+        "ru": {
+          "hash": "7721af73720dca05",
           "modified": "2026-12-05",
           "draft": true
         }
@@ -223,8 +688,33 @@
       "slug": "code-format",
       "order": 20,
       "locales": {
+        "de": {
+          "hash": "8ee583cd61de1f69",
+          "modified": "2026-12-05",
+          "draft": true
+        },
         "en": {
-          "hash": "45472c1f3d245252",
+          "hash": "68ac24268a26b9bf",
+          "modified": "2026-12-05",
+          "draft": true
+        },
+        "es": {
+          "hash": "55ab52f5679b4300",
+          "modified": "2026-12-05",
+          "draft": true
+        },
+        "fr": {
+          "hash": "a599d666fa094049",
+          "modified": "2026-12-05",
+          "draft": true
+        },
+        "pt-BR": {
+          "hash": "36a7c3e7a2e1ae51",
+          "modified": "2026-12-05",
+          "draft": true
+        },
+        "ru": {
+          "hash": "886558289a6ee7cc",
           "modified": "2026-12-05",
           "draft": true
         }
@@ -234,8 +724,33 @@
       "slug": "sql-format",
       "order": 21,
       "locales": {
+        "de": {
+          "hash": "32c56c4954de4509",
+          "modified": "2026-12-05",
+          "draft": true
+        },
         "en": {
-          "hash": "ab72acdf997e1cf2",
+          "hash": "23b36eda308a5f0b",
+          "modified": "2026-12-05",
+          "draft": true
+        },
+        "es": {
+          "hash": "b58d04b846ed267d",
+          "modified": "2026-12-05",
+          "draft": true
+        },
+        "fr": {
+          "hash": "41886169836157d0",
+          "modified": "2026-12-05",
+          "draft": true
+        },
+        "pt-BR": {
+          "hash": "8f57bc2dc2c2d358",
+          "modified": "2026-12-05",
+          "draft": true
+        },
+        "ru": {
+          "hash": "529a4f5598990185",
           "modified": "2026-12-05",
           "draft": true
         }
@@ -245,8 +760,33 @@
       "slug": "json-csv",
       "order": 22,
       "locales": {
+        "de": {
+          "hash": "c33a0b0db8662dbe",
+          "modified": "2026-12-05",
+          "draft": true
+        },
         "en": {
-          "hash": "c3ae57ee9b9c6e00",
+          "hash": "e5aa4d13d520d6d9",
+          "modified": "2026-12-05",
+          "draft": true
+        },
+        "es": {
+          "hash": "84d2f6c56f7c3e45",
+          "modified": "2026-12-05",
+          "draft": true
+        },
+        "fr": {
+          "hash": "878d9a3d7b3dfa7c",
+          "modified": "2026-12-05",
+          "draft": true
+        },
+        "pt-BR": {
+          "hash": "fbae443e3c5cbe0f",
+          "modified": "2026-12-05",
+          "draft": true
+        },
+        "ru": {
+          "hash": "723b5ef851890d7f",
           "modified": "2026-12-05",
           "draft": true
         }
@@ -256,8 +796,33 @@
       "slug": "markdown-preview",
       "order": 23,
       "locales": {
+        "de": {
+          "hash": "f87411af2f7a0f82",
+          "modified": "2026-12-05",
+          "draft": true
+        },
         "en": {
           "hash": "6016240828087358",
+          "modified": "2026-12-05",
+          "draft": true
+        },
+        "es": {
+          "hash": "1fe1012caa73dedb",
+          "modified": "2026-12-05",
+          "draft": true
+        },
+        "fr": {
+          "hash": "b142109114a9c1c0",
+          "modified": "2026-12-05",
+          "draft": true
+        },
+        "pt-BR": {
+          "hash": "fc73a875856495e7",
+          "modified": "2026-12-05",
+          "draft": true
+        },
+        "ru": {
+          "hash": "d2ab2ece02643c23",
           "modified": "2026-12-05",
           "draft": true
         }
@@ -267,8 +832,33 @@
       "slug": "html-preview",
       "order": 24,
       "locales": {
+        "de": {
+          "hash": "665de747b011261b",
+          "modified": "2026-12-05",
+          "draft": true
+        },
         "en": {
           "hash": "d6f1b3599109b549",
+          "modified": "2026-12-05",
+          "draft": true
+        },
+        "es": {
+          "hash": "9ffaa006aa1d8b97",
+          "modified": "2026-12-05",
+          "draft": true
+        },
+        "fr": {
+          "hash": "73c9aefab914c59c",
+          "modified": "2026-12-05",
+          "draft": true
+        },
+        "pt-BR": {
+          "hash": "3accb24f48051980",
+          "modified": "2026-12-05",
+          "draft": true
+        },
+        "ru": {
+          "hash": "1becba402bd0d57e",
           "modified": "2026-12-05",
           "draft": true
         }
@@ -278,8 +868,33 @@
       "slug": "qr",
       "order": 25,
       "locales": {
+        "de": {
+          "hash": "0c1baca2d3f15cef",
+          "modified": "2026-12-05",
+          "draft": true
+        },
         "en": {
-          "hash": "2f0911b249c4e445",
+          "hash": "951e90737262b296",
+          "modified": "2026-12-05",
+          "draft": true
+        },
+        "es": {
+          "hash": "aa6db5bb6e252b21",
+          "modified": "2026-12-05",
+          "draft": true
+        },
+        "fr": {
+          "hash": "3a1eed92a9b2bb2b",
+          "modified": "2026-12-05",
+          "draft": true
+        },
+        "pt-BR": {
+          "hash": "65d4d292f2f99c2c",
+          "modified": "2026-12-05",
+          "draft": true
+        },
+        "ru": {
+          "hash": "878d99d18ed588e9",
           "modified": "2026-12-05",
           "draft": true
         }
@@ -289,8 +904,33 @@
       "slug": "x509",
       "order": 26,
       "locales": {
+        "de": {
+          "hash": "64b2fd8712d75d1c",
+          "modified": "2026-12-05",
+          "draft": true
+        },
         "en": {
-          "hash": "8a75d32a7d044f26",
+          "hash": "ae3a22175e0f259c",
+          "modified": "2026-12-05",
+          "draft": true
+        },
+        "es": {
+          "hash": "f56b0073d815bd44",
+          "modified": "2026-12-05",
+          "draft": true
+        },
+        "fr": {
+          "hash": "386be259f1d95df7",
+          "modified": "2026-12-05",
+          "draft": true
+        },
+        "pt-BR": {
+          "hash": "af268592c80db8b8",
+          "modified": "2026-12-05",
+          "draft": true
+        },
+        "ru": {
+          "hash": "460552390577d75d",
           "modified": "2026-12-05",
           "draft": true
         }
@@ -300,8 +940,33 @@
       "slug": "base64-image",
       "order": 27,
       "locales": {
+        "de": {
+          "hash": "8aebd459e37b9f22",
+          "modified": "2026-12-05",
+          "draft": true
+        },
         "en": {
           "hash": "f2129d043ed88c88",
+          "modified": "2026-12-05",
+          "draft": true
+        },
+        "es": {
+          "hash": "148314e311c5b4e4",
+          "modified": "2026-12-05",
+          "draft": true
+        },
+        "fr": {
+          "hash": "4595d4c380895eca",
+          "modified": "2026-12-05",
+          "draft": true
+        },
+        "pt-BR": {
+          "hash": "2ba000c323ae3005",
+          "modified": "2026-12-05",
+          "draft": true
+        },
+        "ru": {
+          "hash": "74cbdf9b1aa546f9",
           "modified": "2026-12-05",
           "draft": true
         }
@@ -311,8 +976,33 @@
       "slug": "string-inspector",
       "order": 28,
       "locales": {
+        "de": {
+          "hash": "09c4df73c6248fd1",
+          "modified": "2026-12-05",
+          "draft": true
+        },
         "en": {
           "hash": "15e9ab9b32b281db",
+          "modified": "2026-12-05",
+          "draft": true
+        },
+        "es": {
+          "hash": "c93eefb4cfe93219",
+          "modified": "2026-12-05",
+          "draft": true
+        },
+        "fr": {
+          "hash": "6764e7a6c89cc63e",
+          "modified": "2026-12-05",
+          "draft": true
+        },
+        "pt-BR": {
+          "hash": "c90b23c928b8f88d",
+          "modified": "2026-12-05",
+          "draft": true
+        },
+        "ru": {
+          "hash": "a627764723188f3f",
           "modified": "2026-12-05",
           "draft": true
         }
@@ -322,8 +1012,33 @@
       "slug": "random-string",
       "order": 29,
       "locales": {
+        "de": {
+          "hash": "b6db18f51cf7d825",
+          "modified": "2026-12-05",
+          "draft": true
+        },
         "en": {
           "hash": "e7f1f463b6a25a96",
+          "modified": "2026-12-05",
+          "draft": true
+        },
+        "es": {
+          "hash": "b644194b52a79131",
+          "modified": "2026-12-05",
+          "draft": true
+        },
+        "fr": {
+          "hash": "e5073d102c969f51",
+          "modified": "2026-12-05",
+          "draft": true
+        },
+        "pt-BR": {
+          "hash": "bedb3a1280ce2877",
+          "modified": "2026-12-05",
+          "draft": true
+        },
+        "ru": {
+          "hash": "1638f0708b289e52",
           "modified": "2026-12-05",
           "draft": true
         }
@@ -333,8 +1048,33 @@
       "slug": "lorem-ipsum",
       "order": 30,
       "locales": {
+        "de": {
+          "hash": "ee7ab96f2dcbbe7c",
+          "modified": "2026-12-05",
+          "draft": true
+        },
         "en": {
           "hash": "3b9606d74d08d0d0",
+          "modified": "2026-12-05",
+          "draft": true
+        },
+        "es": {
+          "hash": "d86fa7c779b00e18",
+          "modified": "2026-12-05",
+          "draft": true
+        },
+        "fr": {
+          "hash": "995a7a52716e3bc6",
+          "modified": "2026-12-05",
+          "draft": true
+        },
+        "pt-BR": {
+          "hash": "c595c9eaef62354c",
+          "modified": "2026-12-05",
+          "draft": true
+        },
+        "ru": {
+          "hash": "40b168259993d77b",
           "modified": "2026-12-05",
           "draft": true
         }
@@ -344,8 +1084,33 @@
       "slug": "json-to-code",
       "order": 31,
       "locales": {
+        "de": {
+          "hash": "7cb631272dc36718",
+          "modified": "2026-12-05",
+          "draft": true
+        },
         "en": {
           "hash": "9a54eb7c0b35fee7",
+          "modified": "2026-12-05",
+          "draft": true
+        },
+        "es": {
+          "hash": "36f9ea7751564f5d",
+          "modified": "2026-12-05",
+          "draft": true
+        },
+        "fr": {
+          "hash": "515458916a6bfca3",
+          "modified": "2026-12-05",
+          "draft": true
+        },
+        "pt-BR": {
+          "hash": "7a2b1b96bb3ec65b",
+          "modified": "2026-12-05",
+          "draft": true
+        },
+        "ru": {
+          "hash": "3d4bfacc045e6215",
           "modified": "2026-12-05",
           "draft": true
         }
@@ -355,8 +1120,33 @@
       "slug": "curl-to-code",
       "order": 32,
       "locales": {
+        "de": {
+          "hash": "d9280f95ab892f5d",
+          "modified": "2026-12-05",
+          "draft": true
+        },
         "en": {
           "hash": "a2c726d47373cc48",
+          "modified": "2026-12-05",
+          "draft": true
+        },
+        "es": {
+          "hash": "248d1cd087fcb87a",
+          "modified": "2026-12-05",
+          "draft": true
+        },
+        "fr": {
+          "hash": "7a5e78fbc097a24f",
+          "modified": "2026-12-05",
+          "draft": true
+        },
+        "pt-BR": {
+          "hash": "ebc357ced2dba456",
+          "modified": "2026-12-05",
+          "draft": true
+        },
+        "ru": {
+          "hash": "112cf5fac0166d5c",
           "modified": "2026-12-05",
           "draft": true
         }
@@ -366,8 +1156,33 @@
       "slug": "html-to-jsx",
       "order": 33,
       "locales": {
+        "de": {
+          "hash": "efde6b0e3c858b42",
+          "modified": "2026-12-05",
+          "draft": true
+        },
         "en": {
           "hash": "7e60f79f93298383",
+          "modified": "2026-12-05",
+          "draft": true
+        },
+        "es": {
+          "hash": "ea8f840e72212f64",
+          "modified": "2026-12-05",
+          "draft": true
+        },
+        "fr": {
+          "hash": "7a91bbc13ed2df2f",
+          "modified": "2026-12-05",
+          "draft": true
+        },
+        "pt-BR": {
+          "hash": "f88c84b4fc1f29d9",
+          "modified": "2026-12-05",
+          "draft": true
+        },
+        "ru": {
+          "hash": "97ab6f621a61829c",
           "modified": "2026-12-05",
           "draft": true
         }
@@ -377,8 +1192,33 @@
       "slug": "svg-to-css",
       "order": 34,
       "locales": {
+        "de": {
+          "hash": "d3388e8f01fccfc4",
+          "modified": "2026-12-05",
+          "draft": true
+        },
         "en": {
           "hash": "4e117946a36311be",
+          "modified": "2026-12-05",
+          "draft": true
+        },
+        "es": {
+          "hash": "0eaf4463b64541c7",
+          "modified": "2026-12-05",
+          "draft": true
+        },
+        "fr": {
+          "hash": "8fcb83c3508601f5",
+          "modified": "2026-12-05",
+          "draft": true
+        },
+        "pt-BR": {
+          "hash": "5a468237f355d339",
+          "modified": "2026-12-05",
+          "draft": true
+        },
+        "ru": {
+          "hash": "61fa8680f69c9943",
           "modified": "2026-12-05",
           "draft": true
         }
@@ -388,8 +1228,33 @@
       "slug": "json-query",
       "order": 35,
       "locales": {
+        "de": {
+          "hash": "1236ccccffee6055",
+          "modified": "2026-12-05",
+          "draft": true
+        },
         "en": {
           "hash": "e690b99e1c6fb9d8",
+          "modified": "2026-12-05",
+          "draft": true
+        },
+        "es": {
+          "hash": "67645f39a4b2d7a9",
+          "modified": "2026-12-05",
+          "draft": true
+        },
+        "fr": {
+          "hash": "aa93abe9fd049a5c",
+          "modified": "2026-12-05",
+          "draft": true
+        },
+        "pt-BR": {
+          "hash": "3ab44f58bd7141c2",
+          "modified": "2026-12-05",
+          "draft": true
+        },
+        "ru": {
+          "hash": "a2f4e82a29826f51",
           "modified": "2026-12-05",
           "draft": true
         }
@@ -399,8 +1264,33 @@
       "slug": "password-hash",
       "order": 36,
       "locales": {
+        "de": {
+          "hash": "85d76e9dd71509dd",
+          "modified": "2026-12-05",
+          "draft": true
+        },
         "en": {
           "hash": "444cb476d9bf35c7",
+          "modified": "2026-12-05",
+          "draft": true
+        },
+        "es": {
+          "hash": "926c5ce646b39e81",
+          "modified": "2026-12-05",
+          "draft": true
+        },
+        "fr": {
+          "hash": "8ca19995470a1bca",
+          "modified": "2026-12-05",
+          "draft": true
+        },
+        "pt-BR": {
+          "hash": "43840da11ff7aaa1",
+          "modified": "2026-12-05",
+          "draft": true
+        },
+        "ru": {
+          "hash": "f10a4918c7ebd50e",
           "modified": "2026-12-05",
           "draft": true
         }
@@ -410,8 +1300,33 @@
       "slug": "compress",
       "order": 37,
       "locales": {
+        "de": {
+          "hash": "aeb1ff5aad7c61ea",
+          "modified": "2026-12-05",
+          "draft": true
+        },
         "en": {
-          "hash": "48b88611af41b348",
+          "hash": "7ef170954319596f",
+          "modified": "2026-12-05",
+          "draft": true
+        },
+        "es": {
+          "hash": "d09d31684ad88dfd",
+          "modified": "2026-12-05",
+          "draft": true
+        },
+        "fr": {
+          "hash": "e71dfb630883c3b2",
+          "modified": "2026-12-05",
+          "draft": true
+        },
+        "pt-BR": {
+          "hash": "91fe834adc0c7052",
+          "modified": "2026-12-05",
+          "draft": true
+        },
+        "ru": {
+          "hash": "6cf84fab1d9ce700",
           "modified": "2026-12-05",
           "draft": true
         }
@@ -421,8 +1336,33 @@
       "slug": "base64-file",
       "order": 38,
       "locales": {
+        "de": {
+          "hash": "d3c52b434f1c63e1",
+          "modified": "2026-12-05",
+          "draft": true
+        },
         "en": {
           "hash": "0e1a255c0a583bb8",
+          "modified": "2026-12-05",
+          "draft": true
+        },
+        "es": {
+          "hash": "6c734905ad8313f8",
+          "modified": "2026-12-05",
+          "draft": true
+        },
+        "fr": {
+          "hash": "21ccc81ed593d3ee",
+          "modified": "2026-12-05",
+          "draft": true
+        },
+        "pt-BR": {
+          "hash": "225b4ba9f7f5740a",
+          "modified": "2026-12-05",
+          "draft": true
+        },
+        "ru": {
+          "hash": "1e210da4fc7c3bb1",
           "modified": "2026-12-05",
           "draft": true
         }
@@ -432,8 +1372,33 @@
       "slug": "date-calc",
       "order": 39,
       "locales": {
+        "de": {
+          "hash": "a1a956afa221873c",
+          "modified": "2026-12-05",
+          "draft": true
+        },
         "en": {
           "hash": "5efa63d860864dbf",
+          "modified": "2026-12-05",
+          "draft": true
+        },
+        "es": {
+          "hash": "8563e999ee5b73f1",
+          "modified": "2026-12-05",
+          "draft": true
+        },
+        "fr": {
+          "hash": "45571d1282147947",
+          "modified": "2026-12-05",
+          "draft": true
+        },
+        "pt-BR": {
+          "hash": "94e4cb1685d6f7eb",
+          "modified": "2026-12-05",
+          "draft": true
+        },
+        "ru": {
+          "hash": "e0b64fbf1f390f76",
           "modified": "2026-12-05",
           "draft": true
         }
@@ -443,8 +1408,33 @@
       "slug": "subnet",
       "order": 40,
       "locales": {
+        "de": {
+          "hash": "6bc84acc23114ecb",
+          "modified": "2026-12-05",
+          "draft": true
+        },
         "en": {
           "hash": "ac413064a09868db",
+          "modified": "2026-12-05",
+          "draft": true
+        },
+        "es": {
+          "hash": "3e61fc2a0beb912d",
+          "modified": "2026-12-05",
+          "draft": true
+        },
+        "fr": {
+          "hash": "bde4eec78c67ce3b",
+          "modified": "2026-12-05",
+          "draft": true
+        },
+        "pt-BR": {
+          "hash": "590e72ee256fa8bd",
+          "modified": "2026-12-05",
+          "draft": true
+        },
+        "ru": {
+          "hash": "b7d3249875f07e22",
           "modified": "2026-12-05",
           "draft": true
         }
@@ -454,8 +1444,33 @@
       "slug": "data-units",
       "order": 41,
       "locales": {
+        "de": {
+          "hash": "166b9827e221a3f9",
+          "modified": "2026-12-05",
+          "draft": true
+        },
         "en": {
-          "hash": "3741db422925f28a",
+          "hash": "d8835825b4b252b3",
+          "modified": "2026-12-05",
+          "draft": true
+        },
+        "es": {
+          "hash": "b48aa2f71d023317",
+          "modified": "2026-12-05",
+          "draft": true
+        },
+        "fr": {
+          "hash": "383243ae2369e98b",
+          "modified": "2026-12-05",
+          "draft": true
+        },
+        "pt-BR": {
+          "hash": "f3a532d92446681c",
+          "modified": "2026-12-05",
+          "draft": true
+        },
+        "ru": {
+          "hash": "8ecac04c41c7e157",
           "modified": "2026-12-05",
           "draft": true
         }
@@ -465,8 +1480,33 @@
       "slug": "json-schema",
       "order": 42,
       "locales": {
+        "de": {
+          "hash": "f3967ef6e16b684b",
+          "modified": "2026-12-05",
+          "draft": true
+        },
         "en": {
-          "hash": "6f565bb38443b444",
+          "hash": "00ef978d7c1eb4a3",
+          "modified": "2026-12-05",
+          "draft": true
+        },
+        "es": {
+          "hash": "23f4f13ef044b8cf",
+          "modified": "2026-12-05",
+          "draft": true
+        },
+        "fr": {
+          "hash": "8316f818a417c389",
+          "modified": "2026-12-05",
+          "draft": true
+        },
+        "pt-BR": {
+          "hash": "10e578dca0fc9086",
+          "modified": "2026-12-05",
+          "draft": true
+        },
+        "ru": {
+          "hash": "5106d4283127f7be",
           "modified": "2026-12-05",
           "draft": true
         }
@@ -476,8 +1516,33 @@
       "slug": "keys",
       "order": 43,
       "locales": {
+        "de": {
+          "hash": "c2024c97b70dfc7c",
+          "modified": "2026-12-05",
+          "draft": true
+        },
         "en": {
           "hash": "26b6af188e046309",
+          "modified": "2026-12-05",
+          "draft": true
+        },
+        "es": {
+          "hash": "2324632be6cf90ed",
+          "modified": "2026-12-05",
+          "draft": true
+        },
+        "fr": {
+          "hash": "0d90cb3a6b458617",
+          "modified": "2026-12-05",
+          "draft": true
+        },
+        "pt-BR": {
+          "hash": "d23cb8936a5cebfc",
+          "modified": "2026-12-05",
+          "draft": true
+        },
+        "ru": {
+          "hash": "c8f87540112dab7c",
           "modified": "2026-12-05",
           "draft": true
         }
@@ -487,8 +1552,33 @@
       "slug": "image-convert",
       "order": 44,
       "locales": {
+        "de": {
+          "hash": "7a47c3beeb76d41a",
+          "modified": "2026-12-05",
+          "draft": true
+        },
         "en": {
           "hash": "feec399adaad4524",
+          "modified": "2026-12-05",
+          "draft": true
+        },
+        "es": {
+          "hash": "d6667c9919d2736b",
+          "modified": "2026-12-05",
+          "draft": true
+        },
+        "fr": {
+          "hash": "cc9361758cf553bc",
+          "modified": "2026-12-05",
+          "draft": true
+        },
+        "pt-BR": {
+          "hash": "287806a8a3f8de69",
+          "modified": "2026-12-05",
+          "draft": true
+        },
+        "ru": {
+          "hash": "27bfa8c86876d91b",
           "modified": "2026-12-05",
           "draft": true
         }

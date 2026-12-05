@@ -3,7 +3,7 @@
  "version": 1,
  "from": {
   "version": "0.0.1",
-  "commit": "e7acf3f",
+  "commit": "e9a2756a",
   "dirty": false
  },
  "tool": "data-units",
@@ -1370,14 +1370,20 @@
          "says": "12"
         }
        ],
-       "focus": "ui:sections.bytes",
+       "focus": {
+        "at": "ui:sections.bytes",
+        "role": "region"
+       },
        "shot": "converted",
        "hold": 7000
       },
       {
        "id": "bits",
        "do": "show",
-       "at": "ui:sections.bits",
+       "at": {
+        "at": "ui:sections.bits",
+        "role": "region"
+       },
        "shot": "bits",
        "hold": 3500
       },
@@ -1522,6 +1528,74 @@
    ]
   },
   "pages": {
+   "de": {
+    "front": {
+     "slug": "data-units",
+     "params": {
+      "demo": {
+       "tour": "main",
+       "poster": "converted"
+      },
+      "settings": {
+       "task": {
+        "label": "ui:options.task",
+        "values": {
+         "convert": "ui:tasks.convert",
+         "transfer": "ui:tasks.transfer",
+         "suffixes": "ui:tasks.suffixes"
+        }
+       },
+       "reading": {
+        "label": "ui:options.reading",
+        "values": {
+         "decimal": "ui:readings.decimal",
+         "binary": "ui:readings.binary"
+        },
+        "shot": "read-binary"
+       },
+       "digits": {
+        "label": "ui:options.digits",
+        "values": {
+         "3": "3",
+         "6": "6",
+         "9": "9",
+         "12": "12",
+         "15": "15",
+         "exact": "ui:digits.exact"
+        }
+       },
+       "solve": {
+        "label": "ui:options.solve",
+        "values": {
+         "time": "ui:solves.time",
+         "rate": "ui:solves.rate",
+         "size": "ui:solves.size"
+        }
+       }
+      },
+      "limits": [
+       "MAX_TEXT"
+      ],
+      "keyphrases": [
+       "datengrößen umrechnen",
+       "übertragungsdauer berechnen"
+      ]
+     },
+     "title": "Datengrößen umrechnen: KB, KiB, Mbit/s",
+     "description": "Bytes, KB und KiB, MB und MiB, Bits und Mbit/s exakt umrechnen, Übertragungsdauer berechnen. Sagt, wie KB, MB, GB gelesen wurden. Nichts wird gesendet.",
+     "draft": true,
+     "keywords": [
+      "datengrößen umrechnen",
+      "kb in kib",
+      "mb in mib",
+      "gib in gb",
+      "mbit/s in mb/s",
+      "bytes umrechnen",
+      "übertragungsdauer berechnen"
+     ]
+    },
+    "body": "\n# Datengrößen umrechnen, KB und KiB, Mbit/s in MB/s\n\n{{facts.summary}}\n\n{{media.demo}}\n\nDas Tool Datengrößen rechnet eine Größe oder eine Rate auf einmal in alle Einheiten um: dezimal (kB, MB, GB) und binär (KiB, MiB, GiB), Bytes und Bits. Die Zahlen sind exakt, mit ganzen Zahlen und Brüchen berechnet, nicht mit Gleitkomma. Es berechnet auch die Dauer einer Übertragung, die dafür nötige Rate oder die Größe, die sie bewegt.\n\nEs arbeitet im Browser-Tab, offline. Nichts, was Sie eingeben, wird irgendwohin gesendet.\n\n## So funktioniert es {#how}\n\nTippen Sie in {{ui:tasks.convert}} einen Wert in {{ui:fields.value}} ein: eine Größe wie `1.5 GiB` oder `250 MB` oder eine Rate wie `100 Mbps` oder `12.5 MB/s`. Eine Zahl allein sind Bytes; ein kleines `b` ist ein Bit, ein großes `B` ein Byte, und ein Hinweis sagt, wie eine zweifelhafte Einheit gelesen wurde. Darunter steht jede Einheit, jede Zeile mit eigener Kopierschaltfläche; kopiert wird die Zahl ohne Zifferngruppen.\n\nKB, MB und GB bedeuten für die einen Potenzen von 1000 und für andere Potenzen von 1024 (unter anderem für Windows). {{ui:options.reading}} wählt, was gilt, und eine Zeile unter dem Feld sagt, was die andere Lesart ergäbe.\n\n{{ui:tasks.transfer}} nimmt zwei von Größe, Rate und Zeit und berechnet die dritte; {{ui:fields.overhead}} zieht einen Anteil der Rate für den Protokoll-Overhead ab. {{ui:tasks.suffixes}} ist eine Tabelle, wie Programme wie dd, Kubernetes, die JVM und Redis Größensuffixe lesen.\n\n## Schritt für Schritt {#steps}\n\n### Eine Größe umrechnen {#tour.main}\n\n1. Größe einfügen: alle Einheiten auf einmal, dezimal und binär, exakt bis zur letzten Ziffer. {#step.main.value}\n2. Darunter dieselbe Größe in Bits. {#step.main.bits}\n3. Jede Zeile kopiert ihre Zahl, ohne Zifferngruppen. {#step.main.copy}\n\n### Wie MB gelesen wird {#tour.reading}\n\n1. `250 MB` wird dezimal gelesen: 250.000.000 Byte. Die Zeile unter dem Feld sagt, was binär ergäbe. {#step.reading.decimal}\n2. Mit {{ui:readings.binary}} bedeutet MB 1.048.576 Byte, und 250 MB sind genau 250 MiB. {#step.reading.binary}\n\n### Wie lange eine Übertragung dauert {#tour.transfer}\n\n{{media.shot.transfer}}\n\n1. 4,7 GB bei 100 Mbit/s dauern 6 Minuten 16 Sekunden. {#step.transfer.rate}\n2. Jede Zeile kopiert für sich: hier die Zeit als h:mm:ss. {#step.transfer.copy}\n\n## Einstellungen {#settings}\n\n{{facts.settings}}\n\n- Was das Tool tut: einen Wert umrechnen, eine Übertragung berechnen oder zeigen, wie Programme Größensuffixe lesen. {#setting.task}\n- Ob KB, MB, GB Potenzen von 1000 (SI) oder von 1024 (JEDEC, Windows) sind. KiB, MiB, GiB und kB sind nie zweifelhaft. {#setting.reading}\n- {{ui:digits.exact}} zeigt jede Ziffer; eine Zahl signifikanter Stellen rundet die langen, mit ≈ markiert. {#setting.digits}\n- Was von Größe, Rate und Zeit {{ui:tasks.transfer}} aus den anderen beiden berechnet. {#setting.solve}\n\n## Grenzen {#limits}\n\n{{facts.limits}}\n\n## Was auf Ihrem Computer bleibt {#privacy}\n\n{{facts.history}}\n\n## Vom neuen Tab aus {#new-tab}\n\n{{facts.newTab}}\n\n## Fragen und Antworten {#faq}\n\n### Was ist der Unterschied zwischen MB und MiB? {#faq.mib}\n\nkB, MB und GB tragen die SI-Präfixe Kilo, Mega und Giga, die Potenzen von 1000 sind ([SI-Präfixe](https://www.bipm.org/en/measurement-units/si-prefixes)): 1 MB sind 1.000.000 Byte. KiB, MiB und GiB sind die binären Präfixe der IEC, Potenzen von 1024: 1 MiB sind 1.048.576 Byte. KB, MB und GB werden auch für Potenzen von 1024 verwendet, unter anderem von Windows, daher liest das Tool sie nach {{ui:options.reading}}, standardmäßig {{facts.defaults.reading}}, und die Zeile unter dem Feld sagt, was die andere Lesart ergibt: `250 MB` sind 250.000.000 Byte oder, binär, 262.144.000 Byte. Ein kleines `k`, wie in `kB`, ist immer 1000, und Einheiten mit `i` sind immer binär.\n\n### Warum zeigt eine 1-TB-Festplatte 931 GB? {#faq.drive}\n\n1 TB dezimal gelesen sind 1.000.000.000.000 Byte, das sind 931,322574615478515625 GiB. Ein Programm, das in Potenzen von 1024 zählt und das Ergebnis als GB schreibt, zeigt das als 931 GB. Tippen Sie `1 TB` ein, um es in jeder Einheit zu sehen.\n\n### Wie rechne ich Mbit/s in MB/s um? {#faq.mbps}\n\nDurch 8 teilen: Ein Byte hat 8 Bit. `100 Mbps` sind 12,5 MB/s oder 11,920928955078125 MiB/s. Eine Bitrate folgt nicht {{ui:options.reading}}: Verbindungsgeschwindigkeiten sind SI, `100 Mbps` sind also immer 100.000.000 Bit pro Sekunde, während `MB/s` wie bei Größen der Lesart folgt. In einer Einheit ist ein kleines `b` ein Bit und ein großes `B` ein Byte: `20mb` wird als Megabit gelesen, und ein Hinweis sagt das und wie man Megabyte schreibt. Raten gelten pro Sekunde: `Mbps`, `Mbit/s`, `MB/s`, `MiB/s`; `5 MB/h` wird abgelehnt, und das Tool verlangt `MB/s`.\n\n### Wie lange dauert eine Übertragung? {#faq.transfer}\n\n{{ui:tasks.transfer}} nimmt zwei von Größe, Rate und Zeit und berechnet die dritte: `4.7 GB` bei `100 Mbps` dauern 6 Minuten 16 Sekunden. Eine Zeit kann als {{ui:placeholders.time}} geschrieben werden. {{ui:fields.overhead}} zieht einen Anteil der Rate für den Protokoll-Overhead ab: Bei 12,5 % beträgt die effektive Rate 87,5 Mbit/s, und dieselbe Übertragung dauert etwa 7 Minuten 9,714 Sekunden.\n\n### Wie liest es Kommas und Punkte in einer Zahl? {#faq.numbers}\n\nEine Zahl wie `1,500` oder `1.500`, mit einem Zeichen und genau drei Ziffern danach, kann beides bedeuten, daher sagt das Tool, wie es sie gelesen hat: `1,500 MB` als 1500 (ein Komma zwischen Tausendern) und `1.500 MB` als 1,5 (ein Dezimalpunkt), jeweils mit einem Hinweis, wie man das andere schreibt. Sonst ist ein einzelnes Zeichen das Dezimalzeichen: `1,5 GB` sind 1,5 GB. Bei beiden ist das letzte das Dezimalzeichen: `1,234.5` und `1.234,5` sind dasselbe. Leerzeichen und `_` können Ziffern gruppieren, und `1e9 B` ist ein Exponent. Eine Zahl allein sind Bytes: {{ui:notes.noUnit}}\n\n### Was bedeuten die Fehlermeldungen? {#faq.messages}\n\nDie meisten nennen die Spalte, in der das Problem liegt.\n\n- `512m`, `4K` oder `256Mi`: Ein Präfix ohne `B` oder `bit` ist keine Einheit. Das Tool bietet die drei Lesarten an, etwa `4 kB`, `4 KiB` oder `4 kbit`, und verweist auf {{ui:tasks.suffixes}}.\n- Eine unbekannte Einheit wie `XB` wird mit einer Liste der Einheiten abgelehnt, die das Tool kennt.\n- {{ui:errors.negative}} {{ui:errors.sign}}\n- {{ui:errors.noNumber}} {{ui:errors.leadingMark}}\n- {{ui:errors.zeroRate}}\n- Ein Wert mit mehr als {{facts.limits.MAX_TEXT}} Zeichen wird abgelehnt.\n\n### Was bedeuten K, M und G in dd, Kubernetes oder der JVM? {#faq.suffixes}\n\nDas hängt vom Programm ab. {{ui:tasks.suffixes}} listet, wie neun Programme Größensuffixe lesen, jeweils nach ihrer eigenen Dokumentation. Die JVM: {{ui:suffixes.rows.jvm.means}}. Redis: {{ui:suffixes.rows.redis.means}}. Kubernetes-Speicher: {{ui:suffixes.rows.kubernetes.means}}.\n\n### Sind die Zahlen exakt? {#faq.exact}\n\nJa. Das Tool arbeitet mit ganzen Zahlen und Brüchen, nicht mit Gleitkomma, daher sind `1.5 GiB` genau 1.610.612.736 Byte, und ein kleiner Wert wird mit jeder Ziffer geschrieben, nie mit einem Exponenten. Ein Bruch, der nie endet, wird gerundet und mit `≈` markiert; eine Übertragungsdauer nennt auch den exakten Bruch, etwa 3008/7 Sekunden. {{ui:options.digits}} rundet lange Zahlen auf weniger signifikante Stellen; der ganze Teil wird nie gekürzt.\n\n### Wird irgendetwas, das ich eingebe, irgendwohin gesendet? {#faq.sent}\n\nNein. Das Tool berechnet alles im Browser-Tab, und sein Code stellt keine Netzwerkanfrage, es funktioniert also auch offline. Mit Pro speichert der Verlauf in diesem Browser die umgerechneten Werte und die Felder einer Übertragung, mit der Lesart von KB, MB, GB, im Klartext: Ein Master-Passwort verschlüsselt sie nicht.\n\n## Verwandte Tools {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   },
    "en": {
     "front": {
      "slug": "data-units",
@@ -1589,6 +1663,279 @@
      ]
     },
     "body": "\n# Data size converter, KB vs KiB, Mbps to MB/s\n\n{{facts.summary}}\n\n{{media.demo}}\n\nThe Data Units tool converts a size or a rate into every unit at once: decimal (kB, MB, GB) and binary (KiB, MiB,\nGiB), bytes and bits. The numbers are exact, worked out with whole numbers and fractions, not with floating point. It\nalso works out the time a transfer takes, the rate it needs or the size it moves.\n\nIt works in the browser tab, offline. Nothing you type is sent anywhere.\n\n## How it works {#how}\n\nIn {{ui:tasks.convert}}, type a value into {{ui:fields.value}}: a size such as `1.5 GiB` or `250 MB`, or a rate such as\n`100 Mbps` or `12.5 MB/s`. A number alone is bytes; a lower-case `b` is a bit, an upper-case `B` a byte, and a note\nsays how a doubtful unit was read. Every unit is listed below it, each row with its own copy button; a copy is the\nnumber without digit groups.\n\nKB, MB and GB mean powers of 1,000 to some and powers of 1,024 to others (Windows among them).\n{{ui:options.reading}} chooses which, and a line under the field says what the other reading would give.\n\n{{ui:tasks.transfer}} takes two of a size, a rate and a time and works out the third; {{ui:fields.overhead}} takes away\na share of the rate for protocol overhead. {{ui:tasks.suffixes}} is a table of how programs such as dd, Kubernetes,\nthe JVM and Redis read size suffixes.\n\n## Step by step {#steps}\n\n### Convert a size {#tour.main}\n\n1. Paste a size: every unit at once, decimal and binary, exact to the last digit. {#step.main.value}\n2. Below, the same size in bits. {#step.main.bits}\n3. Each row copies its number, without the digit groups. {#step.main.copy}\n\n### How MB is read {#tour.reading}\n\n1. `250 MB` is read as decimal: 250,000,000 bytes. The line under the field says what binary would give.\n   {#step.reading.decimal}\n2. With {{ui:readings.binary}}, MB means 1,048,576 bytes, and 250 MB is exactly 250 MiB. {#step.reading.binary}\n\n### How long a transfer takes {#tour.transfer}\n\n{{media.shot.transfer}}\n\n1. 4.7 GB at 100 Mbps takes 6 minutes 16 seconds. {#step.transfer.rate}\n2. Each line copies on its own: here the time as h:mm:ss. {#step.transfer.copy}\n\n## Settings {#settings}\n\n{{facts.settings}}\n\n- What the tool does: convert a value, work out a transfer, or show how programs read size suffixes. {#setting.task}\n- Whether KB, MB, GB are powers of 1,000 (SI) or of 1,024 (JEDEC, Windows). KiB, MiB, GiB and kB are never in doubt.\n  {#setting.reading}\n- {{ui:digits.exact}} shows every digit; a number of significant digits rounds the long ones, marked with ≈.\n  {#setting.digits}\n- Which of size, rate and time {{ui:tasks.transfer}} works out from the other two. {#setting.solve}\n\n## Limits {#limits}\n\n{{facts.limits}}\n\n## What stays on your computer {#privacy}\n\n{{facts.history}}\n\n## From the new tab {#new-tab}\n\n{{facts.newTab}}\n\n## Questions and answers {#faq}\n\n### What is the difference between MB and MiB? {#faq.mib}\n\nkB, MB and GB carry the SI prefixes kilo, mega and giga, which are powers of 1,000\n([SI prefixes](https://www.bipm.org/en/measurement-units/si-prefixes)): 1 MB is 1,000,000 bytes. KiB, MiB and GiB are\nthe binary prefixes of the IEC, powers of 1,024: 1 MiB is 1,048,576 bytes. KB, MB and GB are also used for powers of\n1,024, Windows among others, so the tool reads them by {{ui:options.reading}}, {{facts.defaults.reading}} by default,\nand the line under the field says what the other reading gives: `250 MB` is 250,000,000 bytes, or 262,144,000 bytes as\nbinary. A lower-case `k`, as in `kB`, is always 1,000, and units with `i` are always binary.\n\n### Why does a 1 TB drive show as 931 GB? {#faq.drive}\n\n1 TB read as decimal is 1,000,000,000,000 bytes, which is 931.322574615478515625 GiB. A program that counts in powers\nof 1,024 and writes the result as GB shows that as 931 GB. Type `1 TB` to see it in every unit.\n\n### How do I convert Mbps to MB/s? {#faq.mbps}\n\nDivide by 8: a byte is 8 bits. `100 Mbps` is 12.5 MB/s, or 11.920928955078125 MiB/s. A bit rate does not follow\n{{ui:options.reading}}: link speeds are SI, so `100 Mbps` is always 100,000,000 bits per second, while `MB/s` follows\nthe reading as sizes do. In a unit, a lower-case `b` is a bit and an upper-case `B` a byte: `20mb` is read as\nmegabits, and a note says so and how to write megabytes. Rates are per second: `Mbps`, `Mbit/s`, `MB/s`, `MiB/s`;\n`5 MB/h` is refused and the tool asks for `MB/s`.\n\n### How long will a transfer take? {#faq.transfer}\n\n{{ui:tasks.transfer}} takes two of a size, a rate and a time and works out the third: `4.7 GB` at `100 Mbps` takes 6\nminutes 16 seconds. A time can be written as {{ui:placeholders.time}}. {{ui:fields.overhead}} takes away a share of the\nrate for protocol overhead: with 12.5 % the effective rate is 87.5 Mbps, and the same transfer takes about 7 minutes\n9.714 seconds.\n\n### How does it read commas and points in a number? {#faq.numbers}\n\nA number such as `1,500` or `1.500`, with one mark and exactly three digits after it, can mean either thing, so the\ntool says how it read it: `1,500 MB` as 1500 (a comma between thousands) and `1.500 MB` as 1.5 (a decimal point), each with a note on how to\nwrite the other. Otherwise a single mark is the decimal mark: `1,5 GB` is 1.5 GB. With both, the last one is the\ndecimal mark: `1,234.5` and `1.234,5` are the same. Spaces and `_` can group digits, and `1e9 B` is an exponent. A\nnumber alone is bytes: {{ui:notes.noUnit}}\n\n### What do the error messages mean? {#faq.messages}\n\nMost name the column where the problem is.\n\n- `512m`, `4K` or `256Mi`: a prefix without `B` or `bit` is not a unit. The tool offers the three readings, such as\n  `4 kB`, `4 KiB` or `4 kbit`, and points to {{ui:tasks.suffixes}}.\n- An unknown unit, such as `XB`, is refused with a list of the units the tool knows.\n- {{ui:errors.negative}} {{ui:errors.sign}}\n- {{ui:errors.noNumber}} {{ui:errors.leadingMark}}\n- {{ui:errors.zeroRate}}\n- A value longer than {{facts.limits.MAX_TEXT}} characters is refused.\n\n### What do K, M and G mean in dd, Kubernetes or the JVM? {#faq.suffixes}\n\nIt depends on the program. {{ui:tasks.suffixes}} lists how nine programs read size suffixes, each from its own\ndocumentation. The JVM: {{ui:suffixes.rows.jvm.means}}. Redis: {{ui:suffixes.rows.redis.means}}. Kubernetes memory:\n{{ui:suffixes.rows.kubernetes.means}}.\n\n### Are the numbers exact? {#faq.exact}\n\nYes. The tool works with whole numbers and fractions, not with floating point, so `1.5 GiB` is exactly 1,610,612,736\nbytes, and a small value is written with every digit, never with an exponent. A fraction that never ends is rounded and\nmarked with `≈`; a transfer time gives the exact fraction too, such as 3008/7 seconds. {{ui:options.digits}} rounds long\nnumbers to fewer significant digits; the whole part is never shortened.\n\n### Is anything I type sent anywhere? {#faq.sent}\n\nNo. The tool works out everything in the browser tab, and its code makes no network request, so it works offline too.\nWith Pro, the history keeps in this browser the values you converted and the fields of a transfer, with how KB, MB, GB\nwere read, in clear: a master password does not encrypt them.\n\n## Related tools {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   },
+   "es": {
+    "front": {
+     "slug": "data-units",
+     "params": {
+      "demo": {
+       "tour": "main",
+       "poster": "converted"
+      },
+      "settings": {
+       "task": {
+        "label": "ui:options.task",
+        "values": {
+         "convert": "ui:tasks.convert",
+         "transfer": "ui:tasks.transfer",
+         "suffixes": "ui:tasks.suffixes"
+        }
+       },
+       "reading": {
+        "label": "ui:options.reading",
+        "values": {
+         "decimal": "ui:readings.decimal",
+         "binary": "ui:readings.binary"
+        },
+        "shot": "read-binary"
+       },
+       "digits": {
+        "label": "ui:options.digits",
+        "values": {
+         "3": "3",
+         "6": "6",
+         "9": "9",
+         "12": "12",
+         "15": "15",
+         "exact": "ui:digits.exact"
+        }
+       },
+       "solve": {
+        "label": "ui:options.solve",
+        "values": {
+         "time": "ui:solves.time",
+         "rate": "ui:solves.rate",
+         "size": "ui:solves.size"
+        }
+       }
+      },
+      "limits": [
+       "MAX_TEXT"
+      ],
+      "keyphrases": [
+       "conversor de tamaños de datos",
+       "calculadora de tiempo de transferencia"
+      ]
+     },
+     "title": "Conversor de tamaños: KB y KiB, Mbps a MB/s",
+     "description": "Convierte bytes, KB y KiB, MB y MiB, bits y Mbps con exactitud, y calcula cuánto tarda una transferencia. Dice cómo se leyeron KB, MB y GB. No se envía nada.",
+     "draft": true,
+     "keywords": [
+      "conversor de tamaños",
+      "kb a kib",
+      "mb a mib",
+      "gib a gb",
+      "mbps a mb/s",
+      "conversor de bytes",
+      "calculadora de tiempo de transferencia"
+     ]
+    },
+    "body": "\n# Conversor de tamaños de datos, KB y KiB, Mbps a MB/s\n\n{{facts.summary}}\n\n{{media.demo}}\n\nLa herramienta Data Units convierte un tamaño o una velocidad a todas las unidades a la vez: decimales (kB, MB, GB) y\nbinarias (KiB, MiB, GiB), bytes y bits. Los números son exactos, calculados con enteros y fracciones, no con coma\nflotante. También calcula el tiempo que tarda una transferencia, la velocidad que necesita o el tamaño que mueve.\n\nFunciona en la pestaña del navegador, sin conexión. Nada de lo que escribes se envía a ningún sitio.\n\n## Cómo funciona {#how}\n\nEn {{ui:tasks.convert}}, escribe un valor en {{ui:fields.value}}: un tamaño como `1.5 GiB` o `250 MB`, o una velocidad\ncomo `100 Mbps` o `12.5 MB/s`. Un número solo son bytes; una `b` minúscula es un bit, una `B` mayúscula un byte, y una\nnota dice cómo se leyó una unidad dudosa. Debajo se listan todas las unidades, cada fila con su propio botón de copiar;\nlo copiado es el número sin separadores de miles.\n\nKB, MB y GB significan potencias de 1,000 para unos y potencias de 1,024 para otros (Windows entre ellos).\n{{ui:options.reading}} elige cuál, y una línea bajo el campo dice qué daría la otra lectura.\n\n{{ui:tasks.transfer}} toma dos de entre un tamaño, una velocidad y un tiempo y calcula el tercero; {{ui:fields.overhead}}\nresta una parte de la velocidad por la sobrecarga del protocolo. {{ui:tasks.suffixes}} es una tabla de cómo leen los\nsufijos de tamaño programas como dd, Kubernetes, la JVM y Redis.\n\n## Paso a paso {#steps}\n\n### Convertir un tamaño {#tour.main}\n\n1. Pega un tamaño: todas las unidades a la vez, decimales y binarias, exactas. {#step.main.value}\n2. Debajo, el mismo tamaño en bits. {#step.main.bits}\n3. Cada fila copia su número, sin los separadores de miles. {#step.main.copy}\n\n### Cómo se lee MB {#tour.reading}\n\n1. `250 MB` se lee como decimal: 250,000,000 bytes. La línea bajo el campo dice qué daría binario.\n   {#step.reading.decimal}\n2. Con {{ui:readings.binary}}, MB son 1,048,576 bytes, y 250 MB son exactamente 250 MiB. {#step.reading.binary}\n\n### Cuánto tarda una transferencia {#tour.transfer}\n\n{{media.shot.transfer}}\n\n1. 4.7 GB a 100 Mbps tardan 6 minutos y 16 segundos. {#step.transfer.rate}\n2. Cada línea se copia por separado: aquí el tiempo como h:mm:ss. {#step.transfer.copy}\n\n## Ajustes {#settings}\n\n{{facts.settings}}\n\n- Qué hace la herramienta: convertir un valor, calcular una transferencia o mostrar cómo leen los programas los sufijos\n  de tamaño. {#setting.task}\n- Si KB, MB y GB son potencias de 1,000 (SI) o de 1,024 (JEDEC, Windows). KiB, MiB, GiB y kB nunca ofrecen duda.\n  {#setting.reading}\n- {{ui:digits.exact}} muestra todos los dígitos; un número de cifras significativas redondea los largos, marcados con ≈.\n  {#setting.digits}\n- Cuál de tamaño, velocidad y tiempo calcula {{ui:tasks.transfer}} a partir de los otros dos. {#setting.solve}\n\n## Límites {#limits}\n\n{{facts.limits}}\n\n## Qué se queda en tu ordenador {#privacy}\n\n{{facts.history}}\n\n## Desde la pestaña nueva {#new-tab}\n\n{{facts.newTab}}\n\n## Preguntas y respuestas {#faq}\n\n### ¿Qué diferencia hay entre MB y MiB? {#faq.mib}\n\nkB, MB y GB llevan los prefijos SI kilo, mega y giga, que son potencias de 1,000\n([prefijos SI](https://www.bipm.org/en/measurement-units/si-prefixes)): 1 MB son 1,000,000 bytes. KiB, MiB y GiB son los\nprefijos binarios de la IEC, potencias de 1,024: 1 MiB son 1,048,576 bytes. KB, MB y GB se usan también para potencias de\n1,024, en Windows entre otros, así que la herramienta los lee según {{ui:options.reading}}, {{facts.defaults.reading}}\npor defecto, y la línea bajo el campo dice qué da la otra lectura: `250 MB` son 250,000,000 bytes, o 262,144,000 bytes en\nbinario. Una `k` minúscula, como en `kB`, es siempre 1,000, y las unidades con `i` son siempre binarias.\n\n### ¿Por qué un disco de 1 TB aparece como 931 GB? {#faq.drive}\n\n1 TB leído como decimal son 1,000,000,000,000 bytes, que son 931.322574615478515625 GiB. Un programa que cuenta en\npotencias de 1,024 y escribe el resultado como GB lo muestra como 931 GB. Escribe `1 TB` para verlo en todas las\nunidades.\n\n### ¿Cómo convierto Mbps a MB/s? {#faq.mbps}\n\nDivide entre 8: un byte son 8 bits. `100 Mbps` son 12.5 MB/s, u 11.920928955078125 MiB/s. Una velocidad en bits no sigue\n{{ui:options.reading}}: las velocidades de enlace son SI, así que `100 Mbps` son siempre 100,000,000 bits por segundo,\nmientras que `MB/s` sigue la lectura igual que los tamaños. En una unidad, una `b` minúscula es un bit y una `B`\nmayúscula un byte: `20mb` se lee como megabits, y una nota lo dice y cómo escribir megabytes. Las velocidades son por\nsegundo: `Mbps`, `Mbit/s`, `MB/s`, `MiB/s`; `5 MB/h` se rechaza y la herramienta pide `MB/s`.\n\n### ¿Cuánto tardará una transferencia? {#faq.transfer}\n\n{{ui:tasks.transfer}} toma dos de entre un tamaño, una velocidad y un tiempo y calcula el tercero: `4.7 GB` a `100 Mbps`\ntardan 6 minutos y 16 segundos. Un tiempo se puede escribir como {{ui:placeholders.time}}. {{ui:fields.overhead}} resta\nuna parte de la velocidad por la sobrecarga del protocolo: con 12.5 % la velocidad efectiva es 87.5 Mbps, y la misma\ntransferencia tarda unos 7 minutos y 9.714 segundos.\n\n### ¿Cómo lee las comas y los puntos de un número? {#faq.numbers}\n\nUn número como `1,500` o `1.500`, con una marca y exactamente tres dígitos después, puede significar dos cosas, así que\nla herramienta dice cómo lo leyó: `1,500 MB` como 1500 (una coma entre millares) y `1.500 MB` como 1.5 (un punto\ndecimal), cada uno con una nota sobre cómo escribir el otro. Si no, una sola marca es la marca decimal: `1,5 GB` es\n1.5 GB. Con las dos, la última es la marca decimal: `1,234.5` y `1.234,5` son lo mismo. Los espacios y `_` pueden agrupar\ndígitos, y `1e9 B` es un exponente. Un número solo son bytes: {{ui:notes.noUnit}}\n\n### ¿Qué significan los mensajes de error? {#faq.messages}\n\nLa mayoría nombra la columna donde está el problema.\n\n- `512m`, `4K` o `256Mi`: un prefijo sin `B` ni `bit` no es una unidad. La herramienta ofrece las tres lecturas, como\n  `4 kB`, `4 KiB` o `4 kbit`, y remite a {{ui:tasks.suffixes}}.\n- Una unidad desconocida, como `XB`, se rechaza con una lista de las unidades que la herramienta conoce.\n- {{ui:errors.negative}} {{ui:errors.sign}}\n- {{ui:errors.noNumber}} {{ui:errors.leadingMark}}\n- {{ui:errors.zeroRate}}\n- Un valor de más de {{facts.limits.MAX_TEXT}} caracteres se rechaza.\n\n### ¿Qué significan K, M y G en dd, Kubernetes o la JVM? {#faq.suffixes}\n\nDepende del programa. {{ui:tasks.suffixes}} lista cómo leen nueve programas los sufijos de tamaño, cada uno según su\npropia documentación. La JVM: {{ui:suffixes.rows.jvm.means}}. Redis: {{ui:suffixes.rows.redis.means}}. La memoria de\nKubernetes: {{ui:suffixes.rows.kubernetes.means}}.\n\n### ¿Son exactos los números? {#faq.exact}\n\nSí. La herramienta trabaja con enteros y fracciones, no con coma flotante, así que `1.5 GiB` son exactamente\n1,610,612,736 bytes, y un valor pequeño se escribe con todos sus dígitos, nunca con exponente. Una fracción que no\ntermina se redondea y se marca con `≈`; el tiempo de una transferencia da también la fracción exacta, como 3008/7\nsegundos. {{ui:options.digits}} redondea los números largos a menos cifras significativas; la parte entera nunca se\nacorta.\n\n### ¿Se envía a algún sitio lo que escribo? {#faq.sent}\n\nNo. La herramienta calcula todo en la pestaña del navegador, y su código no hace ninguna petición de red, así que\nfunciona también sin conexión. Con Pro, el historial guarda en este navegador los valores que convertiste y los campos de\nuna transferencia, con cómo se leyeron KB, MB y GB, en claro: una contraseña maestra no los cifra.\n\n## Herramientas relacionadas {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   },
+   "fr": {
+    "front": {
+     "slug": "data-units",
+     "params": {
+      "demo": {
+       "tour": "main",
+       "poster": "converted"
+      },
+      "settings": {
+       "task": {
+        "label": "ui:options.task",
+        "values": {
+         "convert": "ui:tasks.convert",
+         "transfer": "ui:tasks.transfer",
+         "suffixes": "ui:tasks.suffixes"
+        }
+       },
+       "reading": {
+        "label": "ui:options.reading",
+        "values": {
+         "decimal": "ui:readings.decimal",
+         "binary": "ui:readings.binary"
+        },
+        "shot": "read-binary"
+       },
+       "digits": {
+        "label": "ui:options.digits",
+        "values": {
+         "3": "3",
+         "6": "6",
+         "9": "9",
+         "12": "12",
+         "15": "15",
+         "exact": "ui:digits.exact"
+        }
+       },
+       "solve": {
+        "label": "ui:options.solve",
+        "values": {
+         "time": "ui:solves.time",
+         "rate": "ui:solves.rate",
+         "size": "ui:solves.size"
+        }
+       }
+      },
+      "limits": [
+       "MAX_TEXT"
+      ],
+      "keyphrases": [
+       "convertisseur d’unités de données",
+       "calcul de durée de transfert"
+      ]
+     },
+     "title": "Convertisseur d’unités : Ko, Kio, Mbps",
+     "description": "Convertissez octets, Ko et Kio, Mo et Mio, bits et Mbps exactement, et calculez la durée d’un transfert. Dit comment Ko, Mo, Go ont été lus. Rien n’est envoyé.",
+     "draft": true,
+     "keywords": [
+      "convertisseur d’unités de données",
+      "ko en kio",
+      "mo en mio",
+      "gio en go",
+      "mbps en mo/s",
+      "convertisseur d’octets",
+      "calcul de durée de transfert",
+      "data size converter"
+     ]
+    },
+    "body": "\n# Convertisseur d’unités de données : Ko ou Kio, Mbps en Mo/s\n\n{{facts.summary}}\n\n{{media.demo}}\n\nL’outil Unités de données convertit une taille ou un débit dans toutes les unités à la fois : décimales (ko, Mo, Go) et\nbinaires (Kio, Mio, Gio), octets et bits. Les nombres sont exacts, calculés avec des entiers et des fractions, pas en\nvirgule flottante. Il calcule aussi la durée d’un transfert, le débit qu’il exige ou la taille qu’il déplace.\n\nIl fonctionne dans l’onglet du navigateur, hors ligne. Rien de ce que vous saisissez n’est envoyé.\n\n## Comment ça marche {#how}\n\nDans {{ui:tasks.convert}}, saisissez une valeur dans {{ui:fields.value}} : une taille comme `1.5 GiB` ou `250 MB`, ou un\ndébit comme `100 Mbps` ou `12.5 MB/s`. Un nombre seul est en octets ; un `b` minuscule est un bit, un `B` majuscule un\noctet, et une note dit comment une unité douteuse a été lue. Chaque unité est listée dessous, chaque ligne avec son\npropre bouton de copie ; une copie est le nombre sans groupes de chiffres.\n\nKo, Mo et Go signifient pour les uns des puissances de 1 000 et pour les autres des puissances de 1 024 (Windows\nparmi eux). {{ui:options.reading}} choisit laquelle, et une ligne sous le champ dit ce que donnerait l’autre lecture.\n\n{{ui:tasks.transfer}} prend deux éléments parmi une taille, un débit et une durée et calcule le troisième ;\n{{ui:fields.overhead}} retire une part du débit pour le surcoût du protocole. {{ui:tasks.suffixes}} est un tableau de la\nfaçon dont des programmes comme dd, Kubernetes, la JVM et Redis lisent les suffixes de taille.\n\n## Pas à pas {#steps}\n\n### Convertir une taille {#tour.main}\n\n1. Collez une taille : toutes les unités, décimales et binaires, exactes au dernier chiffre. {#step.main.value}\n2. Dessous, la même taille en bits. {#step.main.bits}\n3. Chaque ligne copie son nombre, sans groupes de chiffres. {#step.main.copy}\n\n### Comment Mo est lu {#tour.reading}\n\n1. `250 MB` est lu en décimal : 250 000 000 octets. La ligne sous le champ dit ce que donnerait le binaire.\n   {#step.reading.decimal}\n2. Avec {{ui:readings.binary}}, Mo signifie 1 048 576 octets, et 250 Mo font exactement 250 Mio. {#step.reading.binary}\n\n### Combien de temps dure un transfert {#tour.transfer}\n\n{{media.shot.transfer}}\n\n1. 4,7 Go à 100 Mbps prennent 6 minutes 16 secondes. {#step.transfer.rate}\n2. Chaque ligne se copie seule : ici la durée en h:mm:ss. {#step.transfer.copy}\n\n## Réglages {#settings}\n\n{{facts.settings}}\n\n- Ce que fait l’outil : convertir une valeur, calculer un transfert, ou montrer comment des programmes lisent les\n  suffixes de taille. {#setting.task}\n- Si Ko, Mo, Go sont des puissances de 1 000 (SI) ou de 1 024 (JEDEC, Windows). Kio, Mio, Gio et ko ne laissent jamais\n  de doute. {#setting.reading}\n- {{ui:digits.exact}} montre tous les chiffres ; un nombre de chiffres significatifs arrondit les longs, marqués par ≈.\n  {#setting.digits}\n- Lequel de la taille, du débit et de la durée {{ui:tasks.transfer}} calcule à partir des deux autres. {#setting.solve}\n\n## Limites {#limits}\n\n{{facts.limits}}\n\n## Ce qui reste sur votre ordinateur {#privacy}\n\n{{facts.history}}\n\n## Depuis le nouvel onglet {#new-tab}\n\n{{facts.newTab}}\n\n## Questions et réponses {#faq}\n\n### Quelle différence entre Mo et Mio ? {#faq.mib}\n\nko, Mo et Go portent les préfixes SI kilo, méga et giga, qui sont des puissances de 1 000\n([préfixes SI](https://www.bipm.org/en/measurement-units/si-prefixes)) : 1 Mo font 1 000 000 octets. Kio, Mio et Gio sont\nles préfixes binaires de l’IEC, des puissances de 1 024 : 1 Mio font 1 048 576 octets. KB, MB et GB servent aussi pour\ndes puissances de 1 024, Windows entre autres, l’outil les lit donc selon {{ui:options.reading}}, {{facts.defaults.reading}}\npar défaut, et la ligne sous le champ dit ce que donne l’autre lecture : `250 MB` font 250 000 000 octets, ou\n262 144 000 octets en binaire. Un `k` minuscule, comme dans `kB`, vaut toujours 1 000, et les unités avec `i` sont\ntoujours binaires.\n\n### Pourquoi un disque de 1 To s’affiche-t-il comme 931 Go ? {#faq.drive}\n\n1 To lu en décimal font 1 000 000 000 000 octets, soit 931,322574615478515625 Gio. Un programme qui compte en\npuissances de 1 024 et écrit le résultat en Go l’affiche comme 931 Go. Saisissez `1 TB` pour le voir dans toutes les\nunités.\n\n### Comment convertir des Mbps en Mo/s ? {#faq.mbps}\n\nDivisez par 8 : un octet fait 8 bits. `100 Mbps` font 12,5 Mo/s, ou 11,920928955078125 Mio/s. Un débit en bits ne suit\npas {{ui:options.reading}} : les vitesses de liaison sont SI, donc `100 Mbps` font toujours 100 000 000 bits par\nseconde, alors que `MB/s` suit la lecture comme les tailles. Dans une unité, un `b` minuscule est un bit et un `B`\nmajuscule un octet : `20mb` est lu comme des mégabits, et une note le dit et dit comment écrire des mégaoctets. Les\ndébits sont par seconde : `Mbps`, `Mbit/s`, `MB/s`, `MiB/s` ; `5 MB/h` est refusé et l’outil demande `MB/s`.\n\n### Combien de temps durera un transfert ? {#faq.transfer}\n\n{{ui:tasks.transfer}} prend deux éléments parmi une taille, un débit et une durée et calcule le troisième : `4.7 GB` à\n`100 Mbps` prennent 6 minutes 16 secondes. Une durée peut s’écrire {{ui:placeholders.time}}. {{ui:fields.overhead}}\nretire une part du débit pour le surcoût du protocole : avec 12,5 %, le débit effectif est de 87,5 Mbps, et le même\ntransfert prend environ 7 minutes 9,714 secondes.\n\n### Comment lit-il les virgules et les points dans un nombre ? {#faq.numbers}\n\nUn nombre comme `1,500` ou `1.500`, avec une marque et exactement trois chiffres après, peut signifier l’un ou l’autre :\nl’outil dit donc comment il l’a lu : `1,500 MB` comme 1500 (une virgule entre les milliers) et `1.500 MB` comme 1,5 (un\npoint décimal), chacun avec une note sur la façon d’écrire l’autre. Sinon, une marque seule est la marque décimale :\n`1,5 GB` font 1,5 Go. Avec les deux, la dernière est la marque décimale : `1,234.5` et `1.234,5` sont identiques. Les\nespaces et `_` peuvent grouper les chiffres, et `1e9 B` est un exposant. Un nombre seul est en octets :\n{{ui:notes.noUnit}}\n\n### Que signifient les messages d’erreur ? {#faq.messages}\n\nLa plupart nomment la colonne où se trouve le problème.\n\n- `512m`, `4K` ou `256Mi` : un préfixe sans `B` ni `bit` n’est pas une unité. L’outil propose les trois lectures, comme\n  `4 kB`, `4 KiB` ou `4 kbit`, et renvoie à {{ui:tasks.suffixes}}.\n- Une unité inconnue, comme `XB`, est refusée avec la liste des unités que l’outil connaît.\n- {{ui:errors.negative}} {{ui:errors.sign}}\n- {{ui:errors.noNumber}} {{ui:errors.leadingMark}}\n- {{ui:errors.zeroRate}}\n- Une valeur de plus de {{facts.limits.MAX_TEXT}} caractères est refusée.\n\n### Que signifient K, M et G dans dd, Kubernetes ou la JVM ? {#faq.suffixes}\n\nCela dépend du programme. {{ui:tasks.suffixes}} liste comment neuf programmes lisent les suffixes de taille, chacun\nd’après sa propre documentation. La JVM : {{ui:suffixes.rows.jvm.means}}. Redis : {{ui:suffixes.rows.redis.means}}.\nMémoire de Kubernetes : {{ui:suffixes.rows.kubernetes.means}}.\n\n### Les nombres sont-ils exacts ? {#faq.exact}\n\nOui. L’outil travaille avec des entiers et des fractions, pas en virgule flottante : `1.5 GiB` font donc exactement\n1 610 612 736 octets, et une petite valeur est écrite avec tous ses chiffres, jamais avec un exposant. Une fraction qui\nne finit jamais est arrondie et marquée par `≈` ; une durée de transfert donne aussi la fraction exacte, comme\n3008/7 secondes. {{ui:options.digits}} arrondit les longs nombres à moins de chiffres significatifs ; la partie entière\nn’est jamais raccourcie.\n\n### Ce que je saisis est-il envoyé quelque part ? {#faq.sent}\n\nNon. L’outil calcule tout dans l’onglet du navigateur, et son code ne fait aucune requête réseau : il fonctionne donc\nhors ligne. Avec Pro, l’historique garde dans ce navigateur les valeurs que vous avez converties et les champs d’un\ntransfert, avec la façon dont KB, MB, GB ont été lus, en clair : un mot de passe principal ne les chiffre pas.\n\n## Outils liés {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   },
+   "pt_BR": {
+    "front": {
+     "slug": "data-units",
+     "params": {
+      "demo": {
+       "tour": "main",
+       "poster": "converted"
+      },
+      "settings": {
+       "task": {
+        "label": "ui:options.task",
+        "values": {
+         "convert": "ui:tasks.convert",
+         "transfer": "ui:tasks.transfer",
+         "suffixes": "ui:tasks.suffixes"
+        }
+       },
+       "reading": {
+        "label": "ui:options.reading",
+        "values": {
+         "decimal": "ui:readings.decimal",
+         "binary": "ui:readings.binary"
+        },
+        "shot": "read-binary"
+       },
+       "digits": {
+        "label": "ui:options.digits",
+        "values": {
+         "3": "3",
+         "6": "6",
+         "9": "9",
+         "12": "12",
+         "15": "15",
+         "exact": "ui:digits.exact"
+        }
+       },
+       "solve": {
+        "label": "ui:options.solve",
+        "values": {
+         "time": "ui:solves.time",
+         "rate": "ui:solves.rate",
+         "size": "ui:solves.size"
+        }
+       }
+      },
+      "limits": [
+       "MAX_TEXT"
+      ],
+      "keyphrases": [
+       "conversor de unidades de dados",
+       "calculadora de tempo de transferência"
+      ]
+     },
+     "title": "Conversor de KB, KiB e Mbps para MB/s",
+     "description": "Converta bytes, KB e KiB, MB e MiB, bits e Mbps com exatidão e calcule quanto tempo leva uma transferência. Diz como KB, MB e GB foram lidos. Nada é enviado.",
+     "draft": true,
+     "keywords": [
+      "conversor de unidades de dados",
+      "kb para kib",
+      "mb para mib",
+      "gib para gb",
+      "mbps para mb/s",
+      "conversor de bytes",
+      "calculadora de tempo de transferência"
+     ]
+    },
+    "body": "\n# Conversor de unidades de dados, KB e KiB, Mbps para MB/s\n\n{{facts.summary}}\n\n{{media.demo}}\n\nA ferramenta Data Units converte um tamanho ou uma taxa para todas as unidades de uma vez: decimais (kB, MB, GB) e\nbinárias (KiB, MiB, GiB), bytes e bits. Os números são exatos, calculados com inteiros e frações, e não com ponto\nflutuante. Também calcula o tempo que uma transferência leva, a taxa de que ela precisa ou o tamanho que ela move.\n\nFunciona na guia do navegador, offline. Nada do que você digita é enviado a lugar nenhum.\n\n## Como funciona {#how}\n\nEm {{ui:tasks.convert}}, digite um valor em {{ui:fields.value}}: um tamanho como `1.5 GiB` ou `250 MB`, ou uma taxa como\n`100 Mbps` ou `12.5 MB/s`. Um número sozinho são bytes; um `b` minúsculo é um bit, um `B` maiúsculo um byte, e uma nota diz\ncomo uma unidade duvidosa foi lida. Todas as unidades aparecem abaixo, cada linha com o seu botão de copiar; a cópia é o\nnúmero sem separação de dígitos.\n\nKB, MB e GB significam potências de 1.000 para uns e de 1.024 para outros (o Windows entre eles).\n{{ui:options.reading}} escolhe qual, e uma linha abaixo do campo diz o que a outra leitura daria.\n\n{{ui:tasks.transfer}} recebe dois entre um tamanho, uma taxa e um tempo e calcula o terceiro; {{ui:fields.overhead}}\ntira da taxa uma parte para a sobrecarga do protocolo. {{ui:tasks.suffixes}} é uma tabela de como programas como dd,\nKubernetes, a JVM e o Redis leem os sufixos de tamanho.\n\n## Passo a passo {#steps}\n\n### Converter um tamanho {#tour.main}\n\n1. Cole um tamanho: todas as unidades de uma vez, decimais e binárias, exatas até o último dígito. {#step.main.value}\n2. Abaixo, o mesmo tamanho em bits. {#step.main.bits}\n3. Cada linha copia o seu número, sem a separação de dígitos. {#step.main.copy}\n\n### Como o MB é lido {#tour.reading}\n\n1. `250 MB` é lido como decimal: 250.000.000 bytes. A linha abaixo do campo diz o que o binário daria.\n   {#step.reading.decimal}\n2. Com {{ui:readings.binary}}, MB significa 1.048.576 bytes, e 250 MB são exatamente 250 MiB. {#step.reading.binary}\n\n### Quanto tempo leva uma transferência {#tour.transfer}\n\n{{media.shot.transfer}}\n\n1. 4,7 GB a 100 Mbps levam 6 minutos e 16 segundos. {#step.transfer.rate}\n2. Cada linha copia por conta própria: aqui o tempo como h:mm:ss. {#step.transfer.copy}\n\n## Configurações {#settings}\n\n{{facts.settings}}\n\n- O que a ferramenta faz: converter um valor, calcular uma transferência ou mostrar como programas leem sufixos de\n  tamanho. {#setting.task}\n- Se KB, MB e GB são potências de 1.000 (SI) ou de 1.024 (JEDEC, Windows). KiB, MiB, GiB e kB nunca deixam dúvida.\n  {#setting.reading}\n- {{ui:digits.exact}} mostra todos os dígitos; um número de algarismos significativos arredonda os longos, marcados com ≈.\n  {#setting.digits}\n- Qual entre tamanho, taxa e tempo {{ui:tasks.transfer}} calcula a partir dos outros dois. {#setting.solve}\n\n## Limites {#limits}\n\n{{facts.limits}}\n\n## O que fica no seu computador {#privacy}\n\n{{facts.history}}\n\n## Da nova guia {#new-tab}\n\n{{facts.newTab}}\n\n## Perguntas e respostas {#faq}\n\n### Qual é a diferença entre MB e MiB? {#faq.mib}\n\nkB, MB e GB levam os prefixos SI quilo, mega e giga, que são potências de 1.000\n([prefixos SI](https://www.bipm.org/en/measurement-units/si-prefixes)): 1 MB são 1.000.000 de bytes. KiB, MiB e GiB são os\nprefixos binários da IEC, potências de 1.024: 1 MiB são 1.048.576 bytes. KB, MB e GB também são usados para potências de\n1.024, no Windows entre outros, então a ferramenta os lê conforme {{ui:options.reading}}, {{facts.defaults.reading}} por\npadrão, e a linha abaixo do campo diz o que a outra leitura dá: `250 MB` são 250.000.000 de bytes, ou 262.144.000 bytes\ncomo binário. Um `k` minúsculo, como em `kB`, é sempre 1.000, e as unidades com `i` são sempre binárias.\n\n### Por que um disco de 1 TB aparece como 931 GB? {#faq.drive}\n\n1 TB lido como decimal são 1.000.000.000.000 de bytes, que são 931,322574615478515625 GiB. Um programa que conta em\npotências de 1.024 e escreve o resultado como GB mostra isso como 931 GB. Digite `1 TB` para ver em todas as unidades.\n\n### Como converto Mbps em MB/s? {#faq.mbps}\n\nDivida por 8: um byte tem 8 bits. `100 Mbps` são 12,5 MB/s, ou 11,920928955078125 MiB/s. Uma taxa de bits não segue\n{{ui:options.reading}}: as velocidades de link são SI, então `100 Mbps` são sempre 100.000.000 de bits por segundo, enquanto\n`MB/s` segue a leitura, como os tamanhos. Em uma unidade, um `b` minúsculo é um bit e um `B` maiúsculo um byte: `20mb` é\nlido como megabits, e uma nota diz isso e como escrever megabytes. As taxas são por segundo: `Mbps`, `Mbit/s`, `MB/s`,\n`MiB/s`; `5 MB/h` é recusado e a ferramenta pede `MB/s`.\n\n### Quanto tempo vai levar uma transferência? {#faq.transfer}\n\n{{ui:tasks.transfer}} recebe dois entre um tamanho, uma taxa e um tempo e calcula o terceiro: `4.7 GB` a `100 Mbps` levam\n6 minutos e 16 segundos. Um tempo pode ser escrito como {{ui:placeholders.time}}. {{ui:fields.overhead}} tira da taxa uma\nparte para a sobrecarga do protocolo: com 12,5 %, a taxa efetiva é 87,5 Mbps, e a mesma transferência leva cerca de 7\nminutos e 9,714 segundos.\n\n### Como ele lê vírgulas e pontos em um número? {#faq.numbers}\n\nUm número como `1,500` ou `1.500`, com uma marca e exatamente três dígitos depois dela, pode significar duas coisas, então\na ferramenta diz como o leu: `1,500 MB` como 1500 (vírgula entre milhares) e `1.500 MB` como 1,5 (ponto decimal), cada um\ncom uma nota de como escrever o outro. Fora isso, uma marca única é a marca decimal: `1,5 GB` são 1,5 GB. Com as duas, a\núltima é a marca decimal: `1,234.5` e `1.234,5` são o mesmo número. Espaços e `_` podem agrupar dígitos, e `1e9 B` é um\nexpoente. Um número sozinho são bytes: {{ui:notes.noUnit}}\n\n### O que significam as mensagens de erro? {#faq.messages}\n\nA maioria nomeia a coluna em que está o problema.\n\n- `512m`, `4K` ou `256Mi`: um prefixo sem `B` ou `bit` não é uma unidade. A ferramenta oferece as três leituras, como\n  `4 kB`, `4 KiB` ou `4 kbit`, e aponta para {{ui:tasks.suffixes}}.\n- Uma unidade desconhecida, como `XB`, é recusada com uma lista das unidades que a ferramenta conhece.\n- {{ui:errors.negative}} {{ui:errors.sign}}\n- {{ui:errors.noNumber}} {{ui:errors.leadingMark}}\n- {{ui:errors.zeroRate}}\n- Um valor com mais de {{facts.limits.MAX_TEXT}} caracteres é recusado.\n\n### O que significam K, M e G no dd, no Kubernetes ou na JVM? {#faq.suffixes}\n\nDepende do programa. {{ui:tasks.suffixes}} lista como nove programas leem os sufixos de tamanho, cada um segundo a sua\nprópria documentação. A JVM: {{ui:suffixes.rows.jvm.means}}. O Redis: {{ui:suffixes.rows.redis.means}}. A memória do\nKubernetes: {{ui:suffixes.rows.kubernetes.means}}.\n\n### Os números são exatos? {#faq.exact}\n\nSim. A ferramenta trabalha com inteiros e frações, e não com ponto flutuante, então `1.5 GiB` são exatamente 1.610.612.736\nbytes, e um valor pequeno é escrito com todos os dígitos, nunca com expoente. Uma fração que nunca termina é arredondada e\nmarcada com `≈`; o tempo de uma transferência também dá a fração exata, como 3008/7 segundos. {{ui:options.digits}}\narredonda números longos para menos algarismos significativos; a parte inteira nunca é encurtada.\n\n### Algo do que eu digito é enviado a algum lugar? {#faq.sent}\n\nNão. A ferramenta calcula tudo na guia do navegador, e o código dela não faz nenhuma requisição de rede, então funciona\noffline também. Com o Pro, o histórico guarda neste navegador os valores que você converteu e os campos de uma\ntransferência, com a forma como KB, MB e GB foram lidos, em texto aberto: uma senha mestra não os criptografa.\n\n## Ferramentas relacionadas {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   },
+   "ru": {
+    "front": {
+     "slug": "data-units",
+     "params": {
+      "demo": {
+       "tour": "main",
+       "poster": "converted"
+      },
+      "settings": {
+       "task": {
+        "label": "ui:options.task",
+        "values": {
+         "convert": "ui:tasks.convert",
+         "transfer": "ui:tasks.transfer",
+         "suffixes": "ui:tasks.suffixes"
+        }
+       },
+       "reading": {
+        "label": "ui:options.reading",
+        "values": {
+         "decimal": "ui:readings.decimal",
+         "binary": "ui:readings.binary"
+        },
+        "shot": "read-binary"
+       },
+       "digits": {
+        "label": "ui:options.digits",
+        "values": {
+         "3": "3",
+         "6": "6",
+         "9": "9",
+         "12": "12",
+         "15": "15",
+         "exact": "ui:digits.exact"
+        }
+       },
+       "solve": {
+        "label": "ui:options.solve",
+        "values": {
+         "time": "ui:solves.time",
+         "rate": "ui:solves.rate",
+         "size": "ui:solves.size"
+        }
+       }
+      },
+      "limits": [
+       "MAX_TEXT"
+      ],
+      "keyphrases": [
+       "конвертер объёма данных",
+       "расчёт времени передачи"
+      ]
+     },
+     "title": "Единицы данных: КБ и КиБ, Мбит/с в МБ/с",
+     "description": "Точно переводите байты, КБ и КиБ, МБ и МиБ, биты и Мбит/с и считайте, сколько занимает передача. Говорит, как прочитаны КБ, МБ, ГБ. Ничего не отправляется.",
+     "draft": true,
+     "keywords": [
+      "конвертер объёма данных",
+      "кб в кибибайты",
+      "мб в мибибайты",
+      "гибибайты в гигабайты",
+      "мбит/с в мб/с",
+      "конвертер байтов",
+      "время передачи данных"
+     ]
+    },
+    "body": "\n# Конвертер единиц данных: КБ и КиБ, Мбит/с в МБ/с\n\n{{facts.summary}}\n\n{{media.demo}}\n\nИнструмент «Единицы данных» переводит объём или скорость сразу во все единицы: десятичные (кБ, МБ, ГБ) и двоичные (КиБ,\nМиБ, ГиБ), байты и биты. Числа точные: они вычисляются целыми числами и дробями, а не с плавающей запятой. Он также\nсчитает время передачи, нужную скорость или переданный объём.\n\nОн работает во вкладке браузера, без сети. Ничто из набранного никуда не отправляется.\n\n## Как это работает {#how}\n\nВ режиме {{ui:tasks.convert}} введите значение в {{ui:fields.value}}: объём вроде `1.5 GiB` или `250 MB` либо скорость\nвроде `100 Mbps` или `12.5 MB/s`. Одно число — это байты; строчная `b` — бит, прописная `B` — байт, а заметка говорит, как\nпрочитана сомнительная единица. Ниже перечислены все единицы, у каждой строки своя кнопка копирования; копируется число\nбез разрядных групп.\n\nКБ, МБ и ГБ одни понимают как степени 1000, другие (в их числе Windows) — как степени 1024. {{ui:options.reading}}\nвыбирает, как именно, а строка под полем говорит, что дало бы другое прочтение.\n\n{{ui:tasks.transfer}} принимает два из трёх — объём, скорость и время — и вычисляет третье; {{ui:fields.overhead}}\nотнимает от скорости долю на накладные расходы протокола. {{ui:tasks.suffixes}} — таблица того, как такие программы,\nкак dd, Kubernetes, JVM и Redis, читают суффиксы размера.\n\n## Пошагово {#steps}\n\n### Переведите объём {#tour.main}\n\n1. Вставьте объём: сразу все единицы, десятичные и двоичные, точно до последней цифры. {#step.main.value}\n2. Ниже тот же объём в битах. {#step.main.bits}\n3. Каждая строка копирует своё число без разрядных групп. {#step.main.copy}\n\n### Как читается МБ {#tour.reading}\n\n1. `250 MB` читается как десятичные: 250 000 000 байт. Строка под полем говорит, что дали бы двоичные.\n   {#step.reading.decimal}\n2. При {{ui:readings.binary}} МБ означает 1 048 576 байт, а 250 МБ — ровно 250 МиБ. {#step.reading.binary}\n\n### Сколько длится передача {#tour.transfer}\n\n{{media.shot.transfer}}\n\n1. 4,7 ГБ при 100 Мбит/с передаются за 6 минут 16 секунд. {#step.transfer.rate}\n2. Каждая строка копируется отдельно: здесь время как ч:мм:сс. {#step.transfer.copy}\n\n## Настройки {#settings}\n\n{{facts.settings}}\n\n- Что делает инструмент: переводит значение, считает передачу или показывает, как программы читают суффиксы размера.\n  {#setting.task}\n- Являются ли КБ, МБ, ГБ степенями 1000 (SI) или 1024 (JEDEC, Windows). КиБ, МиБ, ГиБ и кБ сомнений не вызывают.\n  {#setting.reading}\n- {{ui:digits.exact}} показывает каждую цифру; число значащих цифр округляет длинные, их отмечает ≈. {#setting.digits}\n- Что из объёма, скорости и времени {{ui:tasks.transfer}} вычисляет по двум другим. {#setting.solve}\n\n## Лимиты {#limits}\n\n{{facts.limits}}\n\n## Что остаётся на вашем компьютере {#privacy}\n\n{{facts.history}}\n\n## С новой вкладки {#new-tab}\n\n{{facts.newTab}}\n\n## Вопросы и ответы {#faq}\n\n### Чем отличаются МБ и МиБ? {#faq.mib}\n\nкБ, МБ и ГБ носят приставки SI кило, мега и гига, которые означают степени 1000\n([приставки SI](https://www.bipm.org/en/measurement-units/si-prefixes)): 1 МБ — это 1 000 000 байт. КиБ, МиБ и ГиБ —\nдвоичные приставки IEC, степени 1024: 1 МиБ — это 1 048 576 байт. КБ, МБ и ГБ используют и для степеней 1024, в том числе\nWindows, поэтому инструмент читает их по {{ui:options.reading}}, по умолчанию {{facts.defaults.reading}}, а строка под\nполем говорит, что дало бы другое прочтение: `250 MB` — это 250 000 000 байт или 262 144 000 байт как двоичные. Строчная\n`k`, как в `kB`, всегда означает 1000, а единицы с `i` всегда двоичные.\n\n### Почему диск на 1 ТБ показывается как 931 ГБ? {#faq.drive}\n\n1 ТБ, прочитанный как десятичный, — это 1 000 000 000 000 байт, то есть 931,322574615478515625 ГиБ. Программа, которая\nсчитает степенями 1024 и пишет результат как ГБ, показывает это как 931 ГБ. Введите `1 TB`, чтобы увидеть всё во всех\nединицах.\n\n### Как перевести Мбит/с в МБ/с? {#faq.mbps}\n\nРазделите на 8: в байте 8 бит. `100 Mbps` — это 12,5 МБ/с или 11,920928955078125 МиБ/с. Скорость в битах не зависит от\n{{ui:options.reading}}: скорости каналов даются в SI, так что `100 Mbps` — всегда 100 000 000 бит в секунду, а `MB/s`\nследует прочтению, как и объёмы. В единице строчная `b` — бит, прописная `B` — байт: `20mb` читается как мегабиты, и\nзаметка говорит об этом и о том, как писать мегабайты. Скорости считаются в секунду: `Mbps`, `Mbit/s`, `MB/s`, `MiB/s`;\n`5 MB/h` отклоняется, и инструмент просит `MB/s`.\n\n### Сколько займёт передача? {#faq.transfer}\n\n{{ui:tasks.transfer}} принимает два из трёх — объём, скорость и время — и вычисляет третье: `4.7 GB` при `100 Mbps`\nпередаются за 6 минут 16 секунд. Время можно написать как {{ui:placeholders.time}}. {{ui:fields.overhead}} отнимает от\nскорости долю на накладные расходы протокола: при 12,5 % действующая скорость — 87,5 Мбит/с, и та же передача займёт\nоколо 7 минут 9,714 секунды.\n\n### Как он читает запятые и точки в числе? {#faq.numbers}\n\nЧисло вроде `1,500` или `1.500` — с одним знаком и ровно тремя цифрами после него — может значить и то и другое, поэтому\nинструмент говорит, как его прочёл: `1,500 MB` как 1500 (запятая между тысячами) и `1.500 MB` как 1,5 (десятичная точка),\nс заметкой о том, как написать другое. В остальных случаях единственный знак — десятичный: `1,5 GB` — это 1,5 ГБ. Если\nзнаки оба, десятичный — последний: `1,234.5` и `1.234,5` — одно и то же. Цифры можно группировать пробелами и `_`, а\n`1e9 B` — это показатель степени. Одно число — это байты: {{ui:notes.noUnit}}\n\n### Что значат сообщения об ошибках? {#faq.messages}\n\nБольшинство называет столбец, где проблема.\n\n- `512m`, `4K` или `256Mi`: приставка без `B` или `bit` — не единица. Инструмент предлагает три прочтения, например\n  `4 kB`, `4 KiB` или `4 kbit`, и отсылает к {{ui:tasks.suffixes}}.\n- Неизвестная единица, например `XB`, отклоняется со списком единиц, которые инструмент знает.\n- {{ui:errors.negative}} {{ui:errors.sign}}\n- {{ui:errors.noNumber}} {{ui:errors.leadingMark}}\n- {{ui:errors.zeroRate}}\n- Значение длиннее {{facts.limits.MAX_TEXT}} знаков отклоняется.\n\n### Что значат K, M и G в dd, Kubernetes или JVM? {#faq.suffixes}\n\nЭто зависит от программы. {{ui:tasks.suffixes}} перечисляет, как девять программ читают суффиксы размера, каждая — по\nсвоей документации. JVM: {{ui:suffixes.rows.jvm.means}}. Redis: {{ui:suffixes.rows.redis.means}}. Память Kubernetes:\n{{ui:suffixes.rows.kubernetes.means}}.\n\n### Точны ли числа? {#faq.exact}\n\nДа. Инструмент работает с целыми числами и дробями, а не с плавающей запятой, поэтому `1.5 GiB` — это ровно\n1 610 612 736 байт, а малое значение пишется всеми цифрами, без показателя степени. Бесконечная дробь округляется и\nотмечается `≈`; время передачи даёт и точную дробь, например 3008/7 секунды. {{ui:options.digits}} округляет длинные\nчисла до меньшего числа значащих цифр; целая часть не сокращается никогда.\n\n### Отправляется ли набранное куда-нибудь? {#faq.sent}\n\nНет. Инструмент считает всё во вкладке браузера, а его код не делает сетевых запросов, поэтому он работает и без сети. С\nPro история хранит в этом браузере переведённые значения и поля передачи вместе с тем, как были прочитаны КБ, МБ, ГБ,\nоткрытым текстом: мастер-пароль их не шифрует.\n\n## Похожие инструменты {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
    }
   },
   "links": {
@@ -1607,19 +1954,34 @@
     {
      "tool": "number-base",
      "reason": {
-      "en": "Convert a byte count between hex, binary and decimal."
+      "en": "Convert a byte count between hex, binary and decimal.",
+      "de": "Wandeln Sie eine Byte-Anzahl zwischen Hex, Binär und Dezimal um.",
+      "es": "Convierte una cantidad de bytes entre hexadecimal, binario y decimal.",
+      "fr": "Convertissez un nombre d’octets entre hex, binaire et décimal.",
+      "pt_BR": "Converta uma contagem de bytes entre hex, binário e decimal.",
+      "ru": "Переведите число байт между hex, двоичной и десятичной записью."
      }
     },
     {
      "tool": "compress",
      "reason": {
-      "en": "Compress or decompress data with gzip, zstd or brotli."
+      "en": "Compress or decompress data with gzip, zstd or brotli.",
+      "de": "Komprimieren oder dekomprimieren Sie Daten mit gzip, zstd oder brotli.",
+      "es": "Comprime o descomprime datos con gzip, zstd o brotli.",
+      "fr": "Compressez ou décompressez des données avec gzip, zstd ou brotli.",
+      "pt_BR": "Compacte ou descompacte dados com gzip, zstd ou brotli.",
+      "ru": "Сожмите или распакуйте данные с gzip, zstd или brotli."
      }
     },
     {
      "tool": "base64-file",
      "reason": {
-      "en": "Base64 makes data a third larger: encode a file."
+      "en": "Base64 makes data a third larger: encode a file.",
+      "de": "Base64 macht Daten um ein Drittel größer: Kodieren Sie eine Datei.",
+      "es": "Base64 hace los datos un tercio más grandes: codifica un archivo.",
+      "fr": "Le Base64 agrandit les données d’un tiers : encodez un fichier.",
+      "pt_BR": "O Base64 deixa os dados um terço maiores: codifique um arquivo.",
+      "ru": "Base64 делает данные на треть больше: закодируйте файл."
      }
     }
    ]
@@ -1628,10 +1990,10 @@
    "version": 1,
    "tool": "data-units",
    "facts": "9eb53e0a18ec9e91",
-   "links": "0b9f413859603d59",
+   "links": "5540dbb5ee497c8f",
    "tours": {
     "main": {
-     "source": "d2d83a8e0dafadd4",
+     "source": "ec9371c605c75610",
      "checkpoints": {
       "converted": "04d8957b83114f7a",
       "bits": "04d8957b83114f7a"
@@ -1652,6 +2014,47 @@
     }
    },
    "pages": {
+    "de": {
+     "front": "772c47125666554f",
+     "sections": {
+      "_top": {
+       "text": "aae6cfa74e493b53",
+       "refs": "7666d78e811e0d5a"
+      },
+      "how": {
+       "text": "203c37c7db748f11",
+       "refs": "434edf7537edbff3"
+      },
+      "steps": {
+       "text": "cda8042e7befe8c4",
+       "refs": "cbcb1c04fb04ca9f"
+      },
+      "settings": {
+       "text": "c2e703389f800cea",
+       "refs": "c02fecc384b0a56e"
+      },
+      "limits": {
+       "text": "6133be9b05cbf074",
+       "refs": "93b6571506e69d04"
+      },
+      "privacy": {
+       "text": "ea371938f89a9553",
+       "refs": "4650a78357f15afb"
+      },
+      "new-tab": {
+       "text": "f20da4affd9d2891",
+       "refs": "241a95032ba48577"
+      },
+      "faq": {
+       "text": "f131fd7db6d4abf3",
+       "refs": "009cbb08f285ec53"
+      },
+      "related": {
+       "text": "6e092719422dda30",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    },
     "en": {
      "front": "d684c526e38e9b8e",
      "sections": {
@@ -1689,6 +2092,170 @@
       },
       "related": {
        "text": "a80875a5ef6ed01d",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    },
+    "es": {
+     "front": "8e3a2364d83806f3",
+     "sections": {
+      "_top": {
+       "text": "ae577532684b4039",
+       "refs": "1e9ac6c69de479ab"
+      },
+      "how": {
+       "text": "dfb9e3fcb6682b8b",
+       "refs": "7bd2d506aefab15c"
+      },
+      "steps": {
+       "text": "f5e9b80aded6cd33",
+       "refs": "acc2e4b62d87e95f"
+      },
+      "settings": {
+       "text": "9c53ed8d36ac5d88",
+       "refs": "0391cf5fafdaab2d"
+      },
+      "limits": {
+       "text": "7ac69069aedce3ff",
+       "refs": "93b6571506e69d04"
+      },
+      "privacy": {
+       "text": "c580002b1b9ab248",
+       "refs": "4650a78357f15afb"
+      },
+      "new-tab": {
+       "text": "9489cafc579369af",
+       "refs": "241a95032ba48577"
+      },
+      "faq": {
+       "text": "c54444283eabf0dc",
+       "refs": "7096b14d2d7aab59"
+      },
+      "related": {
+       "text": "80f00eee19b568be",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    },
+    "fr": {
+     "front": "08c88f0ce43619f4",
+     "sections": {
+      "_top": {
+       "text": "7a4069b1797cbcd8",
+       "refs": "b757f635e944bb3e"
+      },
+      "how": {
+       "text": "8129b37dbae60118",
+       "refs": "07356f190924947a"
+      },
+      "steps": {
+       "text": "03c1d24ecb858572",
+       "refs": "8a437d742a68a7a6"
+      },
+      "settings": {
+       "text": "1f682e9d4260aadf",
+       "refs": "44d783cb73af4012"
+      },
+      "limits": {
+       "text": "cfdb15f7e5934b75",
+       "refs": "93b6571506e69d04"
+      },
+      "privacy": {
+       "text": "a66182140200e9ee",
+       "refs": "4650a78357f15afb"
+      },
+      "new-tab": {
+       "text": "175cf136d2f33dd1",
+       "refs": "241a95032ba48577"
+      },
+      "faq": {
+       "text": "cbee2a07a9d06407",
+       "refs": "e959f88d1195032c"
+      },
+      "related": {
+       "text": "9cf45614661c6c72",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    },
+    "pt_BR": {
+     "front": "cb4f7adeed7730c3",
+     "sections": {
+      "_top": {
+       "text": "56e17d6f7c97bc1b",
+       "refs": "5f143a02f2f6954c"
+      },
+      "how": {
+       "text": "450faf244f0584ed",
+       "refs": "a1fbfdf65d4d284c"
+      },
+      "steps": {
+       "text": "af5c89f267f0e5c5",
+       "refs": "f9673e06cda336df"
+      },
+      "settings": {
+       "text": "b2a0823fbadd81b5",
+       "refs": "253799305d840861"
+      },
+      "limits": {
+       "text": "cfdb15f7e5934b75",
+       "refs": "93b6571506e69d04"
+      },
+      "privacy": {
+       "text": "1c447220bacbfe78",
+       "refs": "4650a78357f15afb"
+      },
+      "new-tab": {
+       "text": "bd53cd8df0cb6652",
+       "refs": "241a95032ba48577"
+      },
+      "faq": {
+       "text": "83345afe9f8efaf8",
+       "refs": "647191dc1685fdf7"
+      },
+      "related": {
+       "text": "3aa666a26cdf799b",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    },
+    "ru": {
+     "front": "eb9937cbd69611ed",
+     "sections": {
+      "_top": {
+       "text": "18e702755a6cae7e",
+       "refs": "c01cf21a9a7761c9"
+      },
+      "how": {
+       "text": "f3151e91ddd23bb8",
+       "refs": "54483940a4d99908"
+      },
+      "steps": {
+       "text": "166ecd8876cc8406",
+       "refs": "90cbd9e15bf3bea3"
+      },
+      "settings": {
+       "text": "919aa78c286b60d2",
+       "refs": "76ff07dbb22a58ff"
+      },
+      "limits": {
+       "text": "6e05d57a1298088d",
+       "refs": "93b6571506e69d04"
+      },
+      "privacy": {
+       "text": "a10e21117ad2feb2",
+       "refs": "4650a78357f15afb"
+      },
+      "new-tab": {
+       "text": "7695d015f1190e87",
+       "refs": "241a95032ba48577"
+      },
+      "faq": {
+       "text": "d4929d65e60209df",
+       "refs": "f332b4850a1063e6"
+      },
+      "related": {
+       "text": "228070ec3b187994",
        "refs": "7f8b85dbb5bbf36c"
       }
      }

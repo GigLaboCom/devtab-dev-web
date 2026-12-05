@@ -3,7 +3,7 @@
  "version": 1,
  "from": {
   "version": "0.0.1",
-  "commit": "e7acf3f",
+  "commit": "e9a2756a",
   "dirty": false
  },
  "tool": "x509",
@@ -166,8 +166,8 @@
     "one": "{n} Byte",
     "other": "{n} Bytes"
    },
-   "sizes.kilobytes": "{size} KB",
-   "sizes.megabytes": "{size} MB",
+   "sizes.kilobytes": "{size} KiB",
+   "sizes.megabytes": "{size} MiB",
    "restore.newerSchema": "Dieser Eintrag stammt aus einer neueren Version des Tools.",
    "restore.failed": "Dieser Eintrag konnte nicht geöffnet werden.",
    "restore.opened": "Aus dem Verlauf geöffnet: {label}.",
@@ -286,8 +286,8 @@
     "one": "{n} byte",
     "other": "{n} bytes"
    },
-   "sizes.kilobytes": "{size} KB",
-   "sizes.megabytes": "{size} MB",
+   "sizes.kilobytes": "{size} KiB",
+   "sizes.megabytes": "{size} MiB",
    "restore.newerSchema": "This entry was kept by a newer version of the tool.",
    "restore.failed": "This entry could not be opened.",
    "restore.opened": "Opened from History: {label}.",
@@ -411,8 +411,8 @@
     "many": "{n} bytes",
     "other": "{n} bytes"
    },
-   "sizes.kilobytes": "{size} KB",
-   "sizes.megabytes": "{size} MB",
+   "sizes.kilobytes": "{size} KiB",
+   "sizes.megabytes": "{size} MiB",
    "restore.newerSchema": "Esta entrada la guardó una versión más reciente de la herramienta.",
    "restore.failed": "No se pudo abrir esta entrada.",
    "restore.opened": "Abierto desde el historial: {label}.",
@@ -536,8 +536,8 @@
     "many": "{n} octets",
     "other": "{n} octets"
    },
-   "sizes.kilobytes": "{size} Ko",
-   "sizes.megabytes": "{size} Mo",
+   "sizes.kilobytes": "{size} Kio",
+   "sizes.megabytes": "{size} Mio",
    "restore.newerSchema": "Cette entrée a été enregistrée par une version plus récente de l’outil.",
    "restore.failed": "Impossible d’ouvrir cette entrée.",
    "restore.opened": "Ouvert depuis l’historique : {label}.",
@@ -661,8 +661,8 @@
     "many": "{n} bytes",
     "other": "{n} bytes"
    },
-   "sizes.kilobytes": "{size} KB",
-   "sizes.megabytes": "{size} MB",
+   "sizes.kilobytes": "{size} KiB",
+   "sizes.megabytes": "{size} MiB",
    "restore.newerSchema": "Esta entrada foi salva por uma versão mais recente da ferramenta.",
    "restore.failed": "Não foi possível abrir esta entrada.",
    "restore.opened": "Aberto do histórico: {label}.",
@@ -791,8 +791,8 @@
     "many": "{n} байт",
     "other": "{n} байта"
    },
-   "sizes.kilobytes": "{size} КБ",
-   "sizes.megabytes": "{size} МБ",
+   "sizes.kilobytes": "{size} КиБ",
+   "sizes.megabytes": "{size} МиБ",
    "restore.newerSchema": "Эту запись сохранила более новая версия инструмента.",
    "restore.failed": "Эту запись не удалось открыть.",
    "restore.opened": "Открыто из истории: {label}.",
@@ -1038,6 +1038,39 @@
    ]
   },
   "pages": {
+   "de": {
+    "front": {
+     "slug": "x509",
+     "params": {
+      "demo": {
+       "tour": "main",
+       "poster": "read"
+      },
+      "settings": {},
+      "limits": [
+       "MAX_INPUT_BYTES",
+       "MAX_CERTIFICATES",
+       "MAX_BLOCKS"
+      ],
+      "keyphrases": [
+       "zertifikat decoder",
+       "x509 decoder"
+      ]
+     },
+     "title": "X.509-Zertifikat-Decoder für PEM und DER",
+     "description": "PEM- oder DER-Zertifikat im Tab lesen: Inhaber, Aussteller, Gültigkeit, öffentlicher Schlüssel, Erweiterungen, Fingerabdrücke. Nichts verlässt den Computer.",
+     "draft": true,
+     "keywords": [
+      "x509 decoder",
+      "zertifikat decoder",
+      "pem decoder",
+      "ssl zertifikat prüfen",
+      "crt anzeigen",
+      "zertifikat fingerabdruck"
+     ]
+    },
+    "body": "\n# X.509-Zertifikat-Decoder für PEM und DER\n\n{{facts.summary}}\n\n{{media.demo}}\n\nDas Tool X.509-Zertifikat liest ein Zertifikat und zeigt, was darin steht: den Inhaber und den Aussteller, den Zeitraum, in dem es gültig ist, den öffentlichen Schlüssel, jede Erweiterung und die Fingerabdrücke. Mehrere Zertifikate in einem Text, etwa eine Kette, werden zusammen gelesen.\n\nEs liest und nicht mehr. Es prüft keine Signatur, befragt keinen Vertrauensspeicher und fragt nicht nach Sperrungen. Es läuft im Browser-Tab und stellt keine Netzwerkanfrage: Die Adressen in einem Zertifikat werden als Text gezeigt, nicht als Links.\n\nPrivate Schlüssel werden nie gelesen. Ein mit einem Zertifikat eingefügter Block mit einem privaten Schlüssel wird übersprungen, und das Tool bittet Sie, ihn aus dem Feld zu entfernen; der Verlauf speichert ihn nie.\n\n## So funktioniert es {#how}\n\nFügen Sie einen PEM-Block oder Base64-DER in {{ui:panes.input}} ein oder öffnen Sie eine .pem-, .crt-, .cer- oder .der-Datei mit {{ui:panes.openFile}} oder durch Ablegen. Text um die Blöcke, etwa die Ausgabe von openssl s_client -showcerts, wird übersprungen. Das Zertifikat wird beim Tippen gelesen.\n\nDie Zusammenfassung nennt den Common Name des Inhabers und sagt, ob das Zertifikat gültig, abgelaufen oder noch nicht gültig ist, und wie lange. Darunter folgen der Inhaber und der Aussteller, Attribut für Attribut und als RFC-4514-String; die beiden Daten in UTC, in Ortszeit und relativ zu jetzt; der öffentliche Schlüssel mit seinem SPKI-SHA-256-Pin; die Erweiterungen, dekodiert; die Fingerabdrücke SHA-256 und SHA-1; und die Version, die Seriennummer und der Signaturalgorithmus. Jeder Wert, der sich zu nehmen lohnt, hat eine eigene Kopierschaltfläche, und {{ui:details.copyPem}} gibt das Zertifikat als PEM zurück.\n\nBei zwei oder mehr Zertifikaten zeigen nummerierte Schaltflächen eines nach dem anderen, und eine Zeile sagt, ob das nächste Zertifikat es ausgestellt hat. Das wird allein an den Namen entschieden: Die Signatur wird nicht geprüft.\n\nDas Tool warnt vor dem, was RFC 5280 nicht erlaubt, etwa einer negativen Seriennummer oder einer Erweiterung, die doppelt vorkommt, sowie vor schwachen Schlüsseln und Signaturalgorithmen.\n\n## Schritt für Schritt {#steps}\n\n### Ein Zertifikat lesen {#tour.main}\n\n1. Zertifikat einfügen: Die Zusammenfassung sagt, wie lange es gültig bleibt. {#step.main.paste}\n2. Jedes Datum wird in UTC, in Ortszeit und ab jetzt gezeigt. {#step.main.validity}\n3. Die Fingerabdrücke werden im Tab berechnet, bereit zum Kopieren. {#step.main.fingerprint}\n\n### Zwei Zertifikate in einem Text {#tour.chain}\n\n{{media.shot.expired}}\n\n1. Zwei Zertifikate einfügen: Das erste wird gezeigt, und seine Zeile sagt, dass das zweite es nicht ausgestellt hat. {#step.chain.paste}\n2. Zum zweiten wechseln: Es ist abgelaufen, und das Tool sagt, wann. {#step.chain.second}\n\n## Grenzen {#limits}\n\n{{facts.limits}}\n\n## Was auf Ihrem Computer bleibt {#privacy}\n\n{{facts.history}}\n\n## Vom neuen Tab aus {#new-tab}\n\n{{facts.newTab}}\n\n## Fragen und Antworten {#faq}\n\n### Ist es sicher, hier ein Zertifikat einzufügen? {#faq.safe}\n\nDas Zertifikat bleibt im Tab: Das Tool liest es und berechnet die Fingerabdrücke mit der Web Crypto des Browsers, sein Code stellt keine Netzwerkanfrage, und es funktioniert offline. Es verbindet sich nicht mit einer Website, und die Adressen, die ein Zertifikat enthält (OCSP, CA-Aussteller, CRLs), werden als Text gezeigt, nie abgerufen. Private Schlüssel werden nie gelesen: Ein mit einem Zertifikat eingefügter Block mit einem privaten Schlüssel wird übersprungen, ohne dekodiert zu werden, und das Tool sagt {{ui:reasons.privateKeyBlock}} Mit Pro speichert der Verlauf die gelesenen Zertifikate, wieder als PEM geschrieben, im Klartext: Zertifikate sind öffentlich. Er speichert nie einen privaten Schlüssel oder den Text um die Zertifikate.\n\n### Welche Formate kann es lesen: PEM, DER, .crt oder .cer? {#faq.formats}\n\nAlle. Als Text liest es PEM-Blöcke mit dem Label CERTIFICATE, dem älteren X509 CERTIFICATE und X.509 CERTIFICATE sowie TRUSTED CERTIFICATE von OpenSSL ([RFC 7468, Abschnitt 5.1](https://www.rfc-editor.org/rfc/rfc7468.html#section-5.1)); Text um die Blöcke wird übersprungen ([Abschnitt 5.2](https://www.rfc-editor.org/rfc/rfc7468.html#section-5.2)). Es liest auch Base64-DER allein, ohne die PEM-Zeilen, und ein aus JSON kopiertes PEM, dessen Zeilenumbrüche als `\\n` geschrieben sind. Eine Datei wird als DER gelesen, wenn ihr erstes Byte 0x30 ist, der Anfang einer DER-SEQUENCE, und sonst als Text, unabhängig von ihrer Endung: .crt und .cer werden für beide Kodierungen verwendet ([RFC 7468, Abschnitt 5.3](https://www.rfc-editor.org/rfc/rfc7468.html#section-5.3)).\n\n### Prüft es, ob einem Zertifikat vertraut wird? {#faq.trust}\n\nNein. {{ui:panes.hint}} Ob ein Zertifikat gültig, abgelaufen oder noch nicht gültig ist, entscheiden allein seine Daten. Bei zwei oder mehr Zertifikaten vergleicht die Zeile unter jedem seinen Aussteller mit dem Inhaber des nächsten, Byte für Byte; weichen sie ab, sagt sie {{ui:summary.notIssuedBy}} Übereinstimmende Namen beweisen die Signatur nicht. Die Zertifikate behalten die Reihenfolge, in der Sie sie eingefügt haben, eine Kette in der Reihenfolge, in der TLS sie sendet, das Zertifikat des Servers zuerst und jedes weitere das vorige beglaubigend ([RFC 8446, Abschnitt 4.4.2](https://www.rfc-editor.org/rfc/rfc8446.html#section-4.4.2)), ist also in jeder Zeile außer der letzten verknüpft. {{ui:summary.selfIssued}} heißt, dass Aussteller und Inhaber derselbe Name sind; ob das Zertifikat sich selbst signiert hat, wird nicht geprüft.\n\n### Wie sehe ich, wann ein Zertifikat abläuft? {#faq.expiry}\n\nFügen Sie es ein: Die Zusammenfassung sagt, ob es gültig, abgelaufen oder noch nicht gültig ist, und wie lange. {{ui:validity.title}} nennt {{ui:validity.notBefore}} und {{ui:validity.notAfter}} in UTC (ISO 8601), in Ortszeit und relativ zu jetzt und die {{ui:validity.period}} in Tagen. Beide Daten gehören zum Zeitraum ([RFC 5280, Abschnitt 4.1.2.5](https://www.rfc-editor.org/rfc/rfc5280.html#section-4.1.2.5)). Ein notAfter von 99991231235959Z sagt {{ui:validity.noExpiry}} Eine Zeit, die nicht der Form von RFC 5280 entspricht, wird wie geschrieben gezeigt, markiert mit {{ui:validity.notRfc5280}}.\n\n### Wie erhalte ich den SHA-256-Fingerabdruck eines Zertifikats? {#faq.fingerprint}\n\n{{ui:sections.fingerprints}} liefert {{logic:SHA-256}} und {{logic:SHA-1}} des DER des Zertifikats in Hex-Großbuchstaben mit Doppelpunkten, in der Form, die `openssl x509 -fingerprint -sha256` ausgibt; die Tests des Tools vergleichen sie mit denen von OpenSSL. Jeder hat eine Kopierschaltfläche. Eine PEM-Datei und dasselbe Zertifikat als DER haben dieselben Fingerabdrücke, weil sie vom DER genommen werden. {{ui:sections.publicKey}} fügt den SPKI-SHA-256-Pin hinzu: das SHA-256 des DER des öffentlichen Schlüssels in Base64 ([RFC 7469, Abschnitt 2.4](https://www.rfc-editor.org/rfc/rfc7469.html#section-2.4)).\n\n### Zeigt es die Subject Alternative Names? {#faq.san}\n\nJa. {{ui:sections.extensions}} dekodiert {{logic:Subject alternative names}} Eintrag für Eintrag: DNS-Namen, IP-Adressen, E-Mails, URIs und Verzeichnisnamen; ein DNS-Name in Punycode (`xn--`) wird auch in Unicode gezeigt ([RFC 5280, Abschnitt 4.2.1.6](https://www.rfc-editor.org/rfc/rfc5280.html#section-4.2.1.6)). Es dekodiert außerdem {{logic:Basic constraints}}, {{logic:Key usage}}, {{logic:Extended key usage}}, {{logic:Subject key identifier}}, {{logic:Authority key identifier}}, {{logic:Authority information access}}, {{logic:CRL distribution points}}, {{logic:Certificate policies}}, {{logic:Name constraints}}, {{logic:Issuer alternative names}}, {{logic:Signed certificate timestamps}} und {{logic:TLS feature}}. Eine kritische Erweiterung wird mit {{ui:extensions.critical}} markiert. Jede andere Erweiterung wird in Hex gezeigt, ebenso eine, die sich nicht dekodieren lässt, mit {{logic:Could not decode this extension.}}\n\n### Was bedeuten seine Meldungen? {#faq.messages}\n\n- {{ui:reasons.noCertificate}} Der Text hat keine PEM-BEGIN-Zeile und ist kein Base64-DER.\n- {{ui:reasons.csr}}\n- {{ui:reasons.derPkcs7}}\n- {{ui:reasons.derPkcs12}}\n- {{ui:reasons.derPublicKey}} Oder {{ui:reasons.derCrl}}\n- Eine Meldung, die mit einer Bytenummer beginnt, nennt die Stelle, an der das DER bricht. {{logic:the element is longer than the data left}} kommt mit der Vermutung, dass das Zertifikat abgeschnitten ist: Die Kopie hat ihr Ende verloren. {{logic:indefinite length is BER, not DER}}: Ein Zertifikat wird in DER kodiert ([RFC 5280, Abschnitt 4.1](https://www.rfc-editor.org/rfc/rfc5280.html#section-4.1)).\n- Ein Block, der kein gültiges Base64 ist, wird mit Zeile und Spalte des ersten falschen Zeichens genannt. Ein Block ohne END-Zeile oder mit der END-Zeile eines anderen Labels wird ebenfalls genannt.\n- {{ui:reasons.trustSettings}} Auch Bytes nach einem Zertifikat werden vermerkt; das Zertifikat wird trotzdem gelesen.\n\nBei mehreren Blöcken beginnt jede Meldung mit der Zeile ihres Blocks.\n\n### Was bedeuten die Warnungen? {#faq.warnings}\n\nSie weisen auf das hin, was RFC 5280 nicht erlaubt oder was schwach ist; das Zertifikat wird trotzdem vollständig gezeigt.\n\n- {{ui:warnings.negativeSerial}}\n- {{ui:warnings.longSerial}}\n- {{ui:warnings.algorithmsDiffer}}\n- {{ui:warnings.weakSignature}} Sie wird gegeben für {{logic:RSA PKCS#1 v1.5 with MD5}}, {{logic:RSA PKCS#1 v1.5 with SHA-1}}, {{logic:ECDSA with SHA-1}} und RSASSA-PSS mit {{logic:SHA-1}}, was auch PSS-Parameter bedeuten, die keinen Hash nennen ([RFC 4055, Abschnitt 3.1](https://www.rfc-editor.org/rfc/rfc4055.html#section-3.1)).\n- {{ui:warnings.weakRsa}}\n- Eine Erweiterung, die doppelt vorkommt ([RFC 5280, Abschnitt 4.2](https://www.rfc-editor.org/rfc/rfc5280.html#section-4.2)), eine Erweiterung, die „critical: false“ ausschreibt, Erweiterungen in einem v1- oder v2-Zertifikat und ein Name, dessen Strings ihren Typ verletzen, werden ebenfalls gewarnt.\n\n### Wie viele Zertifikate kann es auf einmal lesen? {#faq.limits}\n\nBis zu {{facts.limits.MAX_CERTIFICATES}} Zertifikate aus einer Eingabe, in der angegebenen Reihenfolge, und bis zu {{facts.limits.MAX_BLOCKS}} PEM-Blöcke beliebiger Art; darüber sagt ein Hinweis, dass nur die ersten gelesen wurden. Ein Text mit mehr als {{facts.limits.MAX_INPUT_BYTES}} Zeichen wird nicht gelesen: {{ui:messages.textTooLarge max=MAX_INPUT_BYTES}} Ebenso wenig eine Datei mit mehr als {{facts.limits.MAX_INPUT_BYTES}} Byte: {{ui:messages.fileTooLarge max=MAX_INPUT_BYTES}}\n\n### Welchen Standards folgt es? {#faq.standards}\n\n[RFC 5280](https://www.rfc-editor.org/rfc/rfc5280.html) (das Zertifikat und seine Erweiterungen; die Warnungen nennen seine Abschnitte), [RFC 7468](https://www.rfc-editor.org/rfc/rfc7468.html) (PEM), [RFC 4514](https://www.rfc-editor.org/rfc/rfc4514.html) (Inhaber und Aussteller als String), [RFC 7469](https://www.rfc-editor.org/rfc/rfc7469.html#section-2.4) (der SPKI-Pin), [RFC 6962](https://www.rfc-editor.org/rfc/rfc6962.html) (Signed Certificate Timestamps und Precertificates) und [RFC 7633](https://www.rfc-editor.org/rfc/rfc7633.html) (die TLS-Feature-Erweiterung).\n\n## Verwandte Tools {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   },
    "en": {
     "front": {
      "slug": "x509",
@@ -1070,6 +1103,139 @@
      ]
     },
     "body": "\n# X.509 certificate decoder for PEM and DER\n\n{{facts.summary}}\n\n{{media.demo}}\n\nThe X.509 Certificate tool reads a certificate and shows what is in it: the subject and the issuer, the dates it is\nvalid between, the public key, every extension and the fingerprints. Several certificates in one text, such as a chain,\nare read together.\n\nIt reads and nothing more. It checks no signature, consults no trust store and does not ask about revocation. It runs\nin the browser tab and makes no network request: the addresses in a certificate are shown as text, not as links.\n\nPrivate keys are never read. A private key block pasted with a certificate is skipped, and the tool asks you to remove\nit from the field; the history never keeps it.\n\n## How it works {#how}\n\nPaste a PEM block or Base64 DER into {{ui:panes.input}}, or open a .pem, .crt, .cer or .der file with\n{{ui:panes.openFile}} or by dropping it. Text around the blocks, such as the output of openssl s_client -showcerts, is\nskipped. The certificate is read as you type.\n\nThe summary gives the subject's common name and says whether the certificate is valid, expired or not valid yet, and\nfor how long. Below it come the subject and the issuer, attribute by attribute and as an RFC 4514 string; the two dates\nin UTC, in local time and relative to now; the public key with its SPKI SHA-256 pin; the extensions, decoded; the\nSHA-256 and SHA-1 fingerprints; and the version, the serial number and the signature algorithm. Each value worth taking\nhas its own copy button, and {{ui:details.copyPem}} gives the certificate back as PEM.\n\nWith two or more certificates, numbered buttons show one at a time, and a line says whether the next certificate issued\nit. That is decided by the names alone: the signature is not checked.\n\nThe tool warns about what RFC 5280 does not allow, such as a negative serial number or an extension that appears twice,\nand about weak keys and signature algorithms.\n\n## Step by step {#steps}\n\n### Read a certificate {#tour.main}\n\n1. Paste a certificate: the summary says how long it stays valid. {#step.main.paste}\n2. Each date is shown in UTC, in local time and from now. {#step.main.validity}\n3. The fingerprints are computed in the tab, ready to copy. {#step.main.fingerprint}\n\n### Two certificates in one text {#tour.chain}\n\n{{media.shot.expired}}\n\n1. Paste two certificates: the first is shown, and its line says the second did not issue it. {#step.chain.paste}\n2. Switch to the second: it has expired, and the tool says when. {#step.chain.second}\n\n## Limits {#limits}\n\n{{facts.limits}}\n\n## What stays on your computer {#privacy}\n\n{{facts.history}}\n\n## From the new tab {#new-tab}\n\n{{facts.newTab}}\n\n## Questions and answers {#faq}\n\n### Is it safe to paste a certificate here? {#faq.safe}\n\nThe certificate stays in the tab: the tool reads it and computes the fingerprints with the browser's Web Crypto, its\ncode makes no network request, and it works offline. It does not connect to a website, and the addresses a certificate\nholds (OCSP, CA issuers, CRLs) are shown as text, never fetched. Private keys are never read: a private key block\npasted with a certificate is skipped without being decoded, and the tool says {{ui:reasons.privateKeyBlock}} With Pro,\nthe history keeps the certificates you read, written again as PEM, in clear: certificates are public. It never keeps a\nprivate key or the text around the certificates.\n\n### Which formats can it read: PEM, DER, .crt or .cer? {#faq.formats}\n\nAll of them. In text, it reads PEM blocks labeled CERTIFICATE, the older X509 CERTIFICATE and X.509 CERTIFICATE, and\nOpenSSL's TRUSTED CERTIFICATE ([RFC 7468, section 5.1](https://www.rfc-editor.org/rfc/rfc7468.html#section-5.1)); text\naround the blocks is skipped ([section 5.2](https://www.rfc-editor.org/rfc/rfc7468.html#section-5.2)). It also reads Base64\nDER on its own, without the PEM lines, and a PEM copied out of JSON with its line breaks written as `\\n`. A file is read\nas DER when its first byte is 0x30, the start of a DER SEQUENCE, and as text otherwise, whatever its extension: .crt\nand .cer are used for both encodings ([RFC 7468, section 5.3](https://www.rfc-editor.org/rfc/rfc7468.html#section-5.3)).\n\n### Does it check whether a certificate is trusted? {#faq.trust}\n\nNo. {{ui:panes.hint}} Whether a certificate is valid, expired or not valid yet is decided by its dates alone. With two\nor more certificates, the line under each compares its issuer with the next one's subject, byte for byte; when they\ndiffer it says {{ui:summary.notIssuedBy}} Matching names do not prove the signature. The certificates keep the order\nyou pasted, so a chain in the order TLS sends it, the server's certificate first and each next one certifying the one\nbefore ([RFC 8446, section 4.4.2](https://www.rfc-editor.org/rfc/rfc8446.html#section-4.4.2)), is linked on every line but\nthe last. {{ui:summary.selfIssued}} means the issuer and the subject are the same name; whether the certificate signed\nitself is not checked.\n\n### How do I see when a certificate expires? {#faq.expiry}\n\nPaste it: the summary says whether it is valid, expired or not valid yet, and for how long. {{ui:validity.title}} gives\n{{ui:validity.notBefore}} and {{ui:validity.notAfter}} in UTC (ISO 8601), in local time and relative to now, and the\n{{ui:validity.period}} in days. Both dates belong to the period\n([RFC 5280, section 4.1.2.5](https://www.rfc-editor.org/rfc/rfc5280.html#section-4.1.2.5)). A notAfter of 99991231235959Z\nsays {{ui:validity.noExpiry}} A time that is not in RFC 5280's form is shown as written, marked\n{{ui:validity.notRfc5280}}.\n\n### How do I get a certificate's SHA-256 fingerprint? {#faq.fingerprint}\n\n{{ui:sections.fingerprints}} gives {{logic:SHA-256}} and {{logic:SHA-1}} of the certificate's DER in uppercase hex with\ncolons, the form `openssl x509 -fingerprint -sha256` prints; the tool's tests compare them with OpenSSL's. Each has a\ncopy button. A PEM file and the same certificate in DER have the same fingerprints, because they are taken of the DER.\n{{ui:sections.publicKey}} adds the SPKI SHA-256 pin: the SHA-256 of the public key's DER in Base64\n([RFC 7469, section 2.4](https://www.rfc-editor.org/rfc/rfc7469.html#section-2.4)).\n\n### Does it show the subject alternative names? {#faq.san}\n\nYes. {{ui:sections.extensions}} decodes {{logic:Subject alternative names}} entry by entry: DNS names, IP addresses,\nemails, URIs and directory names; a DNS name in Punycode (`xn--`) is also shown in Unicode\n([RFC 5280, section 4.2.1.6](https://www.rfc-editor.org/rfc/rfc5280.html#section-4.2.1.6)). It also decodes\n{{logic:Basic constraints}}, {{logic:Key usage}}, {{logic:Extended key usage}}, {{logic:Subject key identifier}},\n{{logic:Authority key identifier}}, {{logic:Authority information access}}, {{logic:CRL distribution points}},\n{{logic:Certificate policies}}, {{logic:Name constraints}}, {{logic:Issuer alternative names}},\n{{logic:Signed certificate timestamps}} and {{logic:TLS feature}}. A critical extension is marked\n{{ui:extensions.critical}}. Any other extension is shown in hex, and so is one that does not decode, with\n{{logic:Could not decode this extension.}}\n\n### What do its messages mean? {#faq.messages}\n\n- {{ui:reasons.noCertificate}} The text has no PEM BEGIN line and is not Base64 DER.\n- {{ui:reasons.csr}}\n- {{ui:reasons.derPkcs7}}\n- {{ui:reasons.derPkcs12}}\n- {{ui:reasons.derPublicKey}} Or {{ui:reasons.derCrl}}\n- A message that starts with a byte number is where the DER breaks. {{logic:the element is longer than the data left}}\n  comes with a guess that the certificate is truncated: the copy lost its end.\n  {{logic:indefinite length is BER, not DER}}: a certificate is encoded in DER ([RFC 5280, section\n  4.1](https://www.rfc-editor.org/rfc/rfc5280.html#section-4.1)).\n- A block that is not valid Base64 is named with the line and the column of the first wrong character. A block without\n  its END line, or with the END line of another label, is named too.\n- {{ui:reasons.trustSettings}} Bytes left after a certificate are noted too; the certificate is still read.\n\nWith several blocks, each message starts with the line of its block.\n\n### What do the warnings mean? {#faq.warnings}\n\nThey point out what RFC 5280 does not allow or what is weak; the certificate is still shown in full.\n\n- {{ui:warnings.negativeSerial}}\n- {{ui:warnings.longSerial}}\n- {{ui:warnings.algorithmsDiffer}}\n- {{ui:warnings.weakSignature}} It is given for {{logic:RSA PKCS#1 v1.5 with MD5}}, {{logic:RSA PKCS#1 v1.5 with SHA-1}},\n  {{logic:ECDSA with SHA-1}} and RSASSA-PSS with {{logic:SHA-1}}, which is also what PSS parameters that name no hash\n  mean ([RFC 4055, section 3.1](https://www.rfc-editor.org/rfc/rfc4055.html#section-3.1)).\n- {{ui:warnings.weakRsa}}\n- An extension that appears twice ([RFC 5280, section 4.2](https://www.rfc-editor.org/rfc/rfc5280.html#section-4.2)), an\n  extension that writes out \"critical: false\", extensions in a v1 or v2 certificate, and a name whose strings break\n  their type are warned about as well.\n\n### How many certificates can it read at once? {#faq.limits}\n\nUp to {{facts.limits.MAX_CERTIFICATES}} certificates from one input, in the order given, and up to\n{{facts.limits.MAX_BLOCKS}} PEM blocks of any kind; past either, a note says that only the first were read. A text\nlonger than {{facts.limits.MAX_INPUT_BYTES}} characters is not read: {{ui:messages.textTooLarge max=MAX_INPUT_BYTES}} Nor is a file larger\nthan {{facts.limits.MAX_INPUT_BYTES}} bytes: {{ui:messages.fileTooLarge max=MAX_INPUT_BYTES}}\n\n### Which standards does it follow? {#faq.standards}\n\n[RFC 5280](https://www.rfc-editor.org/rfc/rfc5280.html) (the certificate and its extensions; the warnings name its\nsections), [RFC 7468](https://www.rfc-editor.org/rfc/rfc7468.html) (PEM), [RFC 4514](https://www.rfc-editor.org/rfc/rfc4514.html)\n(the subject and the issuer as a string), [RFC 7469](https://www.rfc-editor.org/rfc/rfc7469.html#section-2.4) (the SPKI\npin), [RFC 6962](https://www.rfc-editor.org/rfc/rfc6962.html) (signed certificate timestamps and precertificates) and\n[RFC 7633](https://www.rfc-editor.org/rfc/rfc7633.html) (the TLS feature extension).\n\n## Related tools {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   },
+   "es": {
+    "front": {
+     "slug": "x509",
+     "params": {
+      "demo": {
+       "tour": "main",
+       "poster": "read"
+      },
+      "settings": {},
+      "limits": [
+       "MAX_INPUT_BYTES",
+       "MAX_CERTIFICATES",
+       "MAX_BLOCKS"
+      ],
+      "keyphrases": [
+       "decodificador de certificados",
+       "decodificador x509"
+      ]
+     },
+     "title": "Decodificador de certificados X.509 PEM y DER",
+     "description": "Lee un certificado PEM o DER en una pestaña: sujeto, emisor, validez, clave pública, extensiones y huellas. Nada de lo que pegas sale de tu ordenador.",
+     "draft": true,
+     "keywords": [
+      "decodificador x509",
+      "decodificador de certificados",
+      "decodificador pem",
+      "comprobador de certificado ssl",
+      "visor de crt",
+      "huella de certificado"
+     ]
+    },
+    "body": "\n# Decodificador de certificados X.509 PEM y DER\n\n{{facts.summary}}\n\n{{media.demo}}\n\nLa herramienta X.509 Certificate lee un certificado y muestra lo que contiene: el sujeto y el emisor, las fechas entre las\nque es válido, la clave pública, cada extensión y las huellas. Varios certificados en un mismo texto, como una cadena, se\nleen juntos.\n\nLee y nada más. No comprueba ninguna firma, no consulta ningún almacén de confianza y no pregunta por la revocación.\nFunciona en la pestaña del navegador y no hace ninguna petición de red: las direcciones de un certificado se muestran como\ntexto, no como enlaces.\n\nLas claves privadas nunca se leen. Un bloque de clave privada pegado con un certificado se omite, y la herramienta te pide\nque lo quites del campo; el historial nunca lo guarda.\n\n## Cómo funciona {#how}\n\nPega un bloque PEM o DER en Base64 en {{ui:panes.input}}, o abre un archivo .pem, .crt, .cer o .der con\n{{ui:panes.openFile}} o soltándolo. El texto alrededor de los bloques, como la salida de openssl s_client -showcerts, se\nomite. El certificado se lee mientras escribes.\n\nEl resumen da el nombre común del sujeto y dice si el certificado es válido, ha caducado o aún no es válido, y por cuánto\ntiempo. Debajo vienen el sujeto y el emisor, atributo por atributo y como cadena RFC 4514; las dos fechas en UTC, en hora\nlocal y relativas a ahora; la clave pública con su pin SPKI SHA-256; las extensiones, decodificadas; las huellas SHA-256 y\nSHA-1; y la versión, el número de serie y el algoritmo de firma. Cada valor que merece la pena llevarse tiene su propio\nbotón de copiar, y {{ui:details.copyPem}} devuelve el certificado como PEM.\n\nCon dos o más certificados, unos botones numerados muestran uno a la vez, y una línea dice si el siguiente certificado lo\nemitió. Eso lo deciden solo los nombres: la firma no se comprueba.\n\nLa herramienta avisa de lo que la RFC 5280 no permite, como un número de serie negativo o una extensión que aparece dos\nveces, y de claves y algoritmos de firma débiles.\n\n## Paso a paso {#steps}\n\n### Leer un certificado {#tour.main}\n\n1. Pega un certificado: el resumen dice cuánto tiempo sigue siendo válido. {#step.main.paste}\n2. Cada fecha se muestra en UTC, en hora local y desde ahora. {#step.main.validity}\n3. Las huellas se calculan en la pestaña, listas para copiar. {#step.main.fingerprint}\n\n### Dos certificados en un texto {#tour.chain}\n\n{{media.shot.expired}}\n\n1. Pega dos certificados: se muestra el primero, y su línea dice que el segundo no lo emitió. {#step.chain.paste}\n2. Cambia al segundo: ha caducado, y la herramienta dice cuándo. {#step.chain.second}\n\n## Límites {#limits}\n\n{{facts.limits}}\n\n## Qué se queda en tu ordenador {#privacy}\n\n{{facts.history}}\n\n## Desde la pestaña nueva {#new-tab}\n\n{{facts.newTab}}\n\n## Preguntas y respuestas {#faq}\n\n### ¿Es seguro pegar un certificado aquí? {#faq.safe}\n\nEl certificado se queda en la pestaña: la herramienta lo lee y calcula las huellas con el Web Crypto del navegador, su\ncódigo no hace ninguna petición de red, y funciona sin conexión. No se conecta a ningún sitio web, y las direcciones que\ncontiene un certificado (OCSP, emisores de la CA, CRL) se muestran como texto, nunca se descargan. Las claves privadas\nnunca se leen: un bloque de clave privada pegado con un certificado se omite sin decodificarse, y la herramienta dice\n{{ui:reasons.privateKeyBlock}} Con Pro, el historial guarda los certificados que lees, escritos de nuevo como PEM, en\nclaro: los certificados son públicos. Nunca guarda una clave privada ni el texto alrededor de los certificados.\n\n### ¿Qué formatos puede leer: PEM, DER, .crt o .cer? {#faq.formats}\n\nTodos. En texto, lee bloques PEM con la etiqueta CERTIFICATE, las más antiguas X509 CERTIFICATE y X.509 CERTIFICATE, y el\nTRUSTED CERTIFICATE de OpenSSL ([RFC 7468, sección 5.1](https://www.rfc-editor.org/rfc/rfc7468.html#section-5.1)); el\ntexto alrededor de los bloques se omite ([sección 5.2](https://www.rfc-editor.org/rfc/rfc7468.html#section-5.2)). También\nlee DER en Base64 solo, sin las líneas PEM, y un PEM copiado de JSON con sus saltos de línea escritos como `\\n`. Un archivo\nse lee como DER cuando su primer byte es 0x30, el comienzo de una SEQUENCE DER, y como texto en caso contrario, sea cual\nsea su extensión: .crt y .cer se usan para ambas codificaciones\n([RFC 7468, sección 5.3](https://www.rfc-editor.org/rfc/rfc7468.html#section-5.3)).\n\n### ¿Comprueba si un certificado es de confianza? {#faq.trust}\n\nNo. {{ui:panes.hint}} Que un certificado sea válido, haya caducado o aún no sea válido lo deciden solo sus fechas. Con dos\no más certificados, la línea bajo cada uno compara su emisor con el sujeto del siguiente, byte a byte; cuando difieren,\ndice {{ui:summary.notIssuedBy}} Que los nombres coincidan no prueba la firma. Los certificados conservan el orden en que\nlos pegaste, así que una cadena en el orden en que la envía TLS, con el certificado del servidor primero y cada siguiente\ncertificando al anterior ([RFC 8446, sección 4.4.2](https://www.rfc-editor.org/rfc/rfc8446.html#section-4.4.2)), queda\nenlazada en todas las líneas salvo la última. {{ui:summary.selfIssued}} significa que el emisor y el sujeto son el mismo\nnombre; no se comprueba si el certificado se firmó a sí mismo.\n\n### ¿Cómo veo cuándo caduca un certificado? {#faq.expiry}\n\nPégalo: el resumen dice si es válido, ha caducado o aún no es válido, y por cuánto tiempo. {{ui:validity.title}} da\n{{ui:validity.notBefore}} y {{ui:validity.notAfter}} en UTC (ISO 8601), en hora local y relativas a ahora, y el\n{{ui:validity.period}} en días. Ambas fechas pertenecen al periodo\n([RFC 5280, sección 4.1.2.5](https://www.rfc-editor.org/rfc/rfc5280.html#section-4.1.2.5)). Un notAfter de\n99991231235959Z dice {{ui:validity.noExpiry}} Una hora que no está en la forma de la RFC 5280 se muestra como está\nescrita, marcada {{ui:validity.notRfc5280}}.\n\n### ¿Cómo obtengo la huella SHA-256 de un certificado? {#faq.fingerprint}\n\n{{ui:sections.fingerprints}} da {{logic:SHA-256}} y {{logic:SHA-1}} del DER del certificado en hex en mayúsculas con dos\npuntos, la forma que imprime `openssl x509 -fingerprint -sha256`; las pruebas de la herramienta las comparan con las de\nOpenSSL. Cada una tiene un botón de copiar. Un archivo PEM y el mismo certificado en DER tienen las mismas huellas, porque\nse calculan sobre el DER. {{ui:sections.publicKey}} añade el pin SPKI SHA-256: el SHA-256 del DER de la clave pública en\nBase64 ([RFC 7469, sección 2.4](https://www.rfc-editor.org/rfc/rfc7469.html#section-2.4)).\n\n### ¿Muestra los nombres alternativos del sujeto? {#faq.san}\n\nSí. {{ui:sections.extensions}} decodifica {{logic:Subject alternative names}} entrada por entrada: nombres DNS,\ndirecciones IP, correos, URI y nombres de directorio; un nombre DNS en Punycode (`xn--`) se muestra también en Unicode\n([RFC 5280, sección 4.2.1.6](https://www.rfc-editor.org/rfc/rfc5280.html#section-4.2.1.6)). También decodifica\n{{logic:Basic constraints}}, {{logic:Key usage}}, {{logic:Extended key usage}}, {{logic:Subject key identifier}},\n{{logic:Authority key identifier}}, {{logic:Authority information access}}, {{logic:CRL distribution points}},\n{{logic:Certificate policies}}, {{logic:Name constraints}}, {{logic:Issuer alternative names}},\n{{logic:Signed certificate timestamps}} y {{logic:TLS feature}}. Una extensión crítica se marca\n{{ui:extensions.critical}}. Cualquier otra extensión se muestra en hex, y también una que no se decodifica, con\n{{logic:Could not decode this extension.}}\n\n### ¿Qué significan sus mensajes? {#faq.messages}\n\n- {{ui:reasons.noCertificate}} El texto no tiene línea PEM BEGIN y no es DER en Base64.\n- {{ui:reasons.csr}}\n- {{ui:reasons.derPkcs7}}\n- {{ui:reasons.derPkcs12}}\n- {{ui:reasons.derPublicKey}} O {{ui:reasons.derCrl}}\n- Un mensaje que empieza con un número de byte indica dónde se rompe el DER.\n  {{logic:the element is longer than the data left}} viene con la suposición de que el certificado está truncado: la copia\n  perdió su final. {{logic:indefinite length is BER, not DER}}: un certificado se codifica en DER\n  ([RFC 5280, sección 4.1](https://www.rfc-editor.org/rfc/rfc5280.html#section-4.1)).\n- Un bloque que no es Base64 válido se nombra con la línea y la columna del primer carácter incorrecto. También se nombra\n  un bloque sin su línea END, o con la línea END de otra etiqueta.\n- {{ui:reasons.trustSettings}} Los bytes que sobran tras un certificado también se anotan; el certificado se lee igualmente.\n\nCon varios bloques, cada mensaje empieza con la línea de su bloque.\n\n### ¿Qué significan los avisos? {#faq.warnings}\n\nSeñalan lo que la RFC 5280 no permite o lo que es débil; el certificado se muestra igualmente completo.\n\n- {{ui:warnings.negativeSerial}}\n- {{ui:warnings.longSerial}}\n- {{ui:warnings.algorithmsDiffer}}\n- {{ui:warnings.weakSignature}} Se da para {{logic:RSA PKCS#1 v1.5 with MD5}}, {{logic:RSA PKCS#1 v1.5 with SHA-1}},\n  {{logic:ECDSA with SHA-1}} y RSASSA-PSS con {{logic:SHA-1}}, que es también lo que significan unos parámetros PSS que no\n  nombran ningún hash ([RFC 4055, sección 3.1](https://www.rfc-editor.org/rfc/rfc4055.html#section-3.1)).\n- {{ui:warnings.weakRsa}}\n- También se avisa de una extensión que aparece dos veces\n  ([RFC 5280, sección 4.2](https://www.rfc-editor.org/rfc/rfc5280.html#section-4.2)), una extensión que escribe\n  «critical: false», extensiones en un certificado v1 o v2, y un nombre cuyas cadenas rompen su tipo.\n\n### ¿Cuántos certificados puede leer a la vez? {#faq.limits}\n\nHasta {{facts.limits.MAX_CERTIFICATES}} certificados de una entrada, en el orden dado, y hasta {{facts.limits.MAX_BLOCKS}}\nbloques PEM de cualquier clase; pasado uno de los dos, una nota dice que solo se leyeron los primeros. Un texto de más de\n{{facts.limits.MAX_INPUT_BYTES}} caracteres no se lee: {{ui:messages.textTooLarge max=MAX_INPUT_BYTES}} Tampoco un archivo\nde más de {{facts.limits.MAX_INPUT_BYTES}} bytes: {{ui:messages.fileTooLarge max=MAX_INPUT_BYTES}}\n\n### ¿Qué estándares sigue? {#faq.standards}\n\n[RFC 5280](https://www.rfc-editor.org/rfc/rfc5280.html) (el certificado y sus extensiones; los avisos nombran sus\nsecciones), [RFC 7468](https://www.rfc-editor.org/rfc/rfc7468.html) (PEM), [RFC 4514](https://www.rfc-editor.org/rfc/rfc4514.html)\n(el sujeto y el emisor como cadena), [RFC 7469](https://www.rfc-editor.org/rfc/rfc7469.html#section-2.4) (el pin SPKI),\n[RFC 6962](https://www.rfc-editor.org/rfc/rfc6962.html) (marcas de tiempo de certificado firmadas y precertificados) y\n[RFC 7633](https://www.rfc-editor.org/rfc/rfc7633.html) (la extensión TLS feature).\n\n## Herramientas relacionadas {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   },
+   "fr": {
+    "front": {
+     "slug": "x509",
+     "params": {
+      "demo": {
+       "tour": "main",
+       "poster": "read"
+      },
+      "settings": {},
+      "limits": [
+       "MAX_INPUT_BYTES",
+       "MAX_CERTIFICATES",
+       "MAX_BLOCKS"
+      ],
+      "keyphrases": [
+       "décodeur de certificat",
+       "décodeur x509"
+      ]
+     },
+     "title": "Décodeur de certificat X.509 PEM et DER",
+     "description": "Lisez un certificat PEM ou DER dans un onglet : sujet, émetteur, validité, clé publique, extensions et empreintes. Rien ne quitte votre ordinateur.",
+     "draft": true,
+     "keywords": [
+      "décodeur x509",
+      "décodeur de certificat",
+      "décodeur pem",
+      "vérificateur de certificat ssl",
+      "visionneuse crt",
+      "empreinte de certificat",
+      "x509 decoder"
+     ]
+    },
+    "body": "\n# Décodeur de certificat X.509 pour PEM et DER\n\n{{facts.summary}}\n\n{{media.demo}}\n\nL’outil Certificat X.509 lit un certificat et montre ce qu’il contient : le sujet et l’émetteur, les dates entre\nlesquelles il est valide, la clé publique, chaque extension et les empreintes. Plusieurs certificats dans un même texte,\ncomme une chaîne, sont lus ensemble.\n\nIl lit, rien de plus. Il ne vérifie aucune signature, ne consulte aucun magasin de confiance et ne demande rien sur la\nrévocation. Il tourne dans l’onglet du navigateur et ne fait aucune requête réseau : les adresses d’un certificat sont\nmontrées comme du texte, pas comme des liens.\n\nLes clés privées ne sont jamais lues. Un bloc de clé privée collé avec un certificat est ignoré, et l’outil vous demande\nde le retirer du champ ; l’historique ne le garde jamais.\n\n## Comment ça marche {#how}\n\nCollez un bloc PEM ou du DER en Base64 dans {{ui:panes.input}}, ou ouvrez un fichier .pem, .crt, .cer ou .der avec\n{{ui:panes.openFile}} ou en le déposant. Le texte autour des blocs, comme la sortie de openssl s_client -showcerts, est\nignoré. Le certificat est lu au fil de la frappe.\n\nLe résumé donne le nom commun du sujet et dit si le certificat est valide, expiré ou pas encore valide, et pour combien de\ntemps. Dessous viennent le sujet et l’émetteur, attribut par attribut et comme chaîne RFC 4514 ; les deux dates en UTC,\nen heure locale et par rapport à maintenant ; la clé publique avec son empreinte SPKI SHA-256 ; les extensions,\ndécodées ; les empreintes SHA-256 et SHA-1 ; et la version, le numéro de série et l’algorithme de signature. Chaque\nvaleur qui vaut d’être prise a son propre bouton de copie, et {{ui:details.copyPem}} redonne le certificat en PEM.\n\nAvec deux certificats ou plus, des boutons numérotés en montrent un à la fois, et une ligne dit si le certificat suivant\nl’a émis. Cela se décide d’après les noms seuls : la signature n’est pas vérifiée.\n\nL’outil avertit de ce que la RFC 5280 n’autorise pas, comme un numéro de série négatif ou une extension qui apparaît deux\nfois, et des clés et algorithmes de signature faibles.\n\n## Pas à pas {#steps}\n\n### Lire un certificat {#tour.main}\n\n1. Collez un certificat : le résumé dit combien de temps il reste valide. {#step.main.paste}\n2. Chaque date est montrée en UTC, en heure locale et depuis maintenant. {#step.main.validity}\n3. Les empreintes sont calculées dans l’onglet, prêtes à copier. {#step.main.fingerprint}\n\n### Deux certificats dans un même texte {#tour.chain}\n\n{{media.shot.expired}}\n\n1. Collez deux certificats : le premier est montré, et sa ligne dit que le second ne l’a pas émis. {#step.chain.paste}\n2. Passez au second : il a expiré, et l’outil dit quand. {#step.chain.second}\n\n## Limites {#limits}\n\n{{facts.limits}}\n\n## Ce qui reste sur votre ordinateur {#privacy}\n\n{{facts.history}}\n\n## Depuis le nouvel onglet {#new-tab}\n\n{{facts.newTab}}\n\n## Questions et réponses {#faq}\n\n### Peut-on coller un certificat ici sans risque ? {#faq.safe}\n\nLe certificat reste dans l’onglet : l’outil le lit et calcule les empreintes avec le Web Crypto du navigateur, son code\nne fait aucune requête réseau, et il fonctionne hors ligne. Il ne se connecte pas à un site web, et les adresses qu’un\ncertificat contient (OCSP, émetteurs d’AC, CRL) sont montrées comme du texte, jamais récupérées. Les clés privées ne sont\njamais lues : un bloc de clé privée collé avec un certificat est ignoré sans être décodé, et l’outil dit\n{{ui:reasons.privateKeyBlock}} Avec Pro, l’historique garde les certificats que vous avez lus, réécrits en PEM, en\nclair : les certificats sont publics. Il ne garde jamais une clé privée ni le texte autour des certificats.\n\n### Quels formats peut-il lire : PEM, DER, .crt ou .cer ? {#faq.formats}\n\nTous. En texte, il lit les blocs PEM d’étiquette CERTIFICATE, les anciens X509 CERTIFICATE et X.509 CERTIFICATE, et le\nTRUSTED CERTIFICATE d’OpenSSL ([RFC 7468, section 5.1](https://www.rfc-editor.org/rfc/rfc7468.html#section-5.1)) ; le\ntexte autour des blocs est ignoré ([section 5.2](https://www.rfc-editor.org/rfc/rfc7468.html#section-5.2)). Il lit aussi\ndu DER en Base64 seul, sans les lignes PEM, et un PEM copié depuis du JSON avec ses sauts de ligne écrits `\\n`. Un fichier\nest lu comme du DER quand son premier octet est 0x30, le début d’une SEQUENCE DER, et comme du texte sinon, quelle que\nsoit son extension : .crt et .cer servent pour les deux encodages\n([RFC 7468, section 5.3](https://www.rfc-editor.org/rfc/rfc7468.html#section-5.3)).\n\n### Vérifie-t-il si un certificat est de confiance ? {#faq.trust}\n\nNon. {{ui:panes.hint}} Qu’un certificat soit valide, expiré ou pas encore valide est décidé par ses seules dates. Avec\ndeux certificats ou plus, la ligne sous chacun compare son émetteur au sujet du suivant, octet pour octet ; quand ils\ndiffèrent, elle dit {{ui:summary.notIssuedBy}} Des noms qui correspondent ne prouvent pas la signature. Les certificats\ngardent l’ordre où vous les avez collés : une chaîne dans l’ordre où TLS l’envoie, le certificat du serveur en premier et\nchacun suivant certifiant le précédent ([RFC 8446, section 4.4.2](https://www.rfc-editor.org/rfc/rfc8446.html#section-4.4.2)),\nest donc liée sur chaque ligne sauf la dernière. {{ui:summary.selfIssued}} signifie que l’émetteur et le sujet sont le même\nnom ; que le certificat se soit signé lui-même n’est pas vérifié.\n\n### Comment voir quand un certificat expire ? {#faq.expiry}\n\nCollez-le : le résumé dit s’il est valide, expiré ou pas encore valide, et pour combien de temps. {{ui:validity.title}}\ndonne {{ui:validity.notBefore}} et {{ui:validity.notAfter}} en UTC (ISO 8601), en heure locale et par rapport à\nmaintenant, et la {{ui:validity.period}} en jours. Les deux dates appartiennent à la période\n([RFC 5280, section 4.1.2.5](https://www.rfc-editor.org/rfc/rfc5280.html#section-4.1.2.5)). Un notAfter de\n99991231235959Z dit {{ui:validity.noExpiry}} Une heure qui n’est pas dans la forme de la RFC 5280 est montrée telle\nqu’écrite, marquée {{ui:validity.notRfc5280}}.\n\n### Comment obtenir l’empreinte SHA-256 d’un certificat ? {#faq.fingerprint}\n\n{{ui:sections.fingerprints}} donne {{logic:SHA-256}} et {{logic:SHA-1}} du DER du certificat en hex majuscule avec deux-points,\nla forme qu’imprime `openssl x509 -fingerprint -sha256` ; les tests de l’outil les comparent à ceux d’OpenSSL. Chacune a\nun bouton de copie. Un fichier PEM et le même certificat en DER ont les mêmes empreintes, car elles sont prises sur le\nDER. {{ui:sections.publicKey}} ajoute l’empreinte SPKI SHA-256 : le SHA-256 du DER de la clé publique en Base64\n([RFC 7469, section 2.4](https://www.rfc-editor.org/rfc/rfc7469.html#section-2.4)).\n\n### Montre-t-il les autres noms du sujet (SAN) ? {#faq.san}\n\nOui. {{ui:sections.extensions}} décode {{logic:Subject alternative names}} entrée par entrée : noms DNS, adresses IP,\ne-mails, URI et noms d’annuaire ; un nom DNS en Punycode (`xn--`) est aussi montré en Unicode\n([RFC 5280, section 4.2.1.6](https://www.rfc-editor.org/rfc/rfc5280.html#section-4.2.1.6)). Il décode aussi\n{{logic:Basic constraints}}, {{logic:Key usage}}, {{logic:Extended key usage}}, {{logic:Subject key identifier}},\n{{logic:Authority key identifier}}, {{logic:Authority information access}}, {{logic:CRL distribution points}},\n{{logic:Certificate policies}}, {{logic:Name constraints}}, {{logic:Issuer alternative names}},\n{{logic:Signed certificate timestamps}} et {{logic:TLS feature}}. Une extension critique est marquée\n{{ui:extensions.critical}}. Toute autre extension est montrée en hex, de même que celle qui ne se décode pas, avec\n{{logic:Could not decode this extension.}}\n\n### Que signifient ses messages ? {#faq.messages}\n\n- {{ui:reasons.noCertificate}} Le texte n’a pas de ligne PEM BEGIN et n’est pas du DER en Base64.\n- {{ui:reasons.csr}}\n- {{ui:reasons.derPkcs7}}\n- {{ui:reasons.derPkcs12}}\n- {{ui:reasons.derPublicKey}} Ou {{ui:reasons.derCrl}}\n- Un message qui commence par un numéro d’octet est l’endroit où le DER se casse.\n  {{logic:the element is longer than the data left}} vient avec l’idée que le certificat est tronqué : la copie en a\n  perdu la fin. {{logic:indefinite length is BER, not DER}} : un certificat est encodé en DER ([RFC 5280, section\n  4.1](https://www.rfc-editor.org/rfc/rfc5280.html#section-4.1)).\n- Un bloc qui n’est pas du Base64 valide est nommé avec la ligne et la colonne du premier caractère faux. Un bloc sans sa\n  ligne END, ou avec la ligne END d’une autre étiquette, est nommé aussi.\n- {{ui:reasons.trustSettings}} Des octets restants après un certificat sont notés aussi ; le certificat est quand même\n  lu.\n\nAvec plusieurs blocs, chaque message commence par la ligne de son bloc.\n\n### Que signifient les avertissements ? {#faq.warnings}\n\nIls signalent ce que la RFC 5280 n’autorise pas ou ce qui est faible ; le certificat est quand même montré en entier.\n\n- {{ui:warnings.negativeSerial}}\n- {{ui:warnings.longSerial}}\n- {{ui:warnings.algorithmsDiffer}}\n- {{ui:warnings.weakSignature}} Il est donné pour {{logic:RSA PKCS#1 v1.5 with MD5}}, {{logic:RSA PKCS#1 v1.5 with SHA-1}},\n  {{logic:ECDSA with SHA-1}} et RSASSA-PSS avec {{logic:SHA-1}}, ce que signifient aussi des paramètres PSS qui ne nomment\n  aucun hash ([RFC 4055, section 3.1](https://www.rfc-editor.org/rfc/rfc4055.html#section-3.1)).\n- {{ui:warnings.weakRsa}}\n- Une extension qui apparaît deux fois ([RFC 5280, section 4.2](https://www.rfc-editor.org/rfc/rfc5280.html#section-4.2)),\n  une extension qui écrit « critical: false », des extensions dans un certificat v1 ou v2, et un nom dont les chaînes\n  violent leur type sont aussi signalés.\n\n### Combien de certificats peut-il lire à la fois ? {#faq.limits}\n\nJusqu’à {{facts.limits.MAX_CERTIFICATES}} certificats d’une même entrée, dans l’ordre donné, et jusqu’à\n{{facts.limits.MAX_BLOCKS}} blocs PEM de toute sorte ; au-delà de l’un ou l’autre, une note dit que seuls les premiers\nont été lus. Un texte de plus de {{facts.limits.MAX_INPUT_BYTES}} caractères n’est pas lu :\n{{ui:messages.textTooLarge max=MAX_INPUT_BYTES}} Pas plus qu’un fichier de plus de {{facts.limits.MAX_INPUT_BYTES}} octets :\n{{ui:messages.fileTooLarge max=MAX_INPUT_BYTES}}\n\n### Quelles normes suit-il ? {#faq.standards}\n\n[RFC 5280](https://www.rfc-editor.org/rfc/rfc5280.html) (le certificat et ses extensions ; les avertissements nomment ses\nsections), [RFC 7468](https://www.rfc-editor.org/rfc/rfc7468.html) (PEM), [RFC 4514](https://www.rfc-editor.org/rfc/rfc4514.html)\n(le sujet et l’émetteur comme chaîne), [RFC 7469](https://www.rfc-editor.org/rfc/rfc7469.html#section-2.4) (l’empreinte\nSPKI), [RFC 6962](https://www.rfc-editor.org/rfc/rfc6962.html) (horodatages de certificat signés et précertificats) et\n[RFC 7633](https://www.rfc-editor.org/rfc/rfc7633.html) (l’extension TLS feature).\n\n## Outils liés {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   },
+   "pt_BR": {
+    "front": {
+     "slug": "x509",
+     "params": {
+      "demo": {
+       "tour": "main",
+       "poster": "read"
+      },
+      "settings": {},
+      "limits": [
+       "MAX_INPUT_BYTES",
+       "MAX_CERTIFICATES",
+       "MAX_BLOCKS"
+      ],
+      "keyphrases": [
+       "decodificador de certificado",
+       "decodificador x509"
+      ]
+     },
+     "title": "Decodificador de certificado X.509 (PEM e DER)",
+     "description": "Leia um certificado PEM ou DER na guia do navegador: titular, emissor, validade, chave pública, extensões e impressões digitais. Nada sai do computador.",
+     "draft": true,
+     "keywords": [
+      "decodificador x509",
+      "decodificador de certificado",
+      "decodificador pem",
+      "verificador de certificado ssl",
+      "visualizador de crt",
+      "impressão digital de certificado"
+     ]
+    },
+    "body": "\n# Decodificador de certificado X.509 (PEM e DER)\n\n{{facts.summary}}\n\n{{media.demo}}\n\nA ferramenta X.509 Certificate lê um certificado e mostra o que há nele: o titular e o emissor, as datas entre as quais ele\né válido, a chave pública, todas as extensões e as impressões digitais. Vários certificados em um texto, como uma cadeia,\nsão lidos juntos.\n\nEla só lê, e nada mais. Não confere nenhuma assinatura, não consulta nenhum repositório de confiança e não pergunta sobre\nrevogação. Roda na guia do navegador e não faz nenhuma requisição de rede: os endereços em um certificado são mostrados como\ntexto, e não como links.\n\nAs chaves privadas nunca são lidas. Um bloco de chave privada colado junto com um certificado é ignorado, e a ferramenta\npede que você o remova do campo; o histórico nunca o guarda.\n\n## Como funciona {#how}\n\nCole um bloco PEM ou um DER em Base64 em {{ui:panes.input}}, ou abra um arquivo .pem, .crt, .cer ou .der com\n{{ui:panes.openFile}} ou soltando-o. O texto em volta dos blocos, como a saída de openssl s_client -showcerts, é ignorado. O\ncertificado é lido enquanto você digita.\n\nO resumo dá o nome comum do titular e diz se o certificado é válido, expirou ou ainda não é válido, e por quanto tempo.\nAbaixo vêm o titular e o emissor, atributo por atributo e como uma string da RFC 4514; as duas datas em UTC, em horário\nlocal e em relação a agora; a chave pública com o seu pin SPKI SHA-256; as extensões, decodificadas; as impressões digitais\nSHA-256 e SHA-1; e a versão, o número de série e o algoritmo de assinatura. Cada valor que vale a pena levar tem o seu botão\nde copiar, e {{ui:details.copyPem}} devolve o certificado como PEM.\n\nCom dois ou mais certificados, botões numerados mostram um de cada vez, e uma linha diz se o certificado seguinte o emitiu.\nIsso é decidido só pelos nomes: a assinatura não é conferida.\n\nA ferramenta avisa sobre o que a RFC 5280 não permite, como um número de série negativo ou uma extensão que aparece duas\nvezes, e sobre chaves e algoritmos de assinatura fracos.\n\n## Passo a passo {#steps}\n\n### Ler um certificado {#tour.main}\n\n1. Cole um certificado: o resumo diz por quanto tempo ele continua válido. {#step.main.paste}\n2. Cada data aparece em UTC, em horário local e em relação a agora. {#step.main.validity}\n3. As impressões digitais são calculadas na guia, prontas para copiar. {#step.main.fingerprint}\n\n### Dois certificados em um texto {#tour.chain}\n\n{{media.shot.expired}}\n\n1. Cole dois certificados: o primeiro aparece, e a linha dele diz que o segundo não o emitiu. {#step.chain.paste}\n2. Mude para o segundo: ele expirou, e a ferramenta diz quando. {#step.chain.second}\n\n## Limites {#limits}\n\n{{facts.limits}}\n\n## O que fica no seu computador {#privacy}\n\n{{facts.history}}\n\n## Da nova guia {#new-tab}\n\n{{facts.newTab}}\n\n## Perguntas e respostas {#faq}\n\n### É seguro colar um certificado aqui? {#faq.safe}\n\nO certificado fica na guia: a ferramenta o lê e calcula as impressões digitais com o Web Crypto do navegador, o código dela\nnão faz nenhuma requisição de rede, e ela funciona offline. Ela não se conecta a nenhum site, e os endereços que um\ncertificado contém (OCSP, emissores de CA, CRLs) são mostrados como texto, nunca buscados. As chaves privadas nunca são\nlidas: um bloco de chave privada colado junto com um certificado é ignorado sem ser decodificado, e a ferramenta diz\n{{ui:reasons.privateKeyBlock}} Com o Pro, o histórico guarda os certificados que você leu, escritos de novo como PEM, em\ntexto aberto: certificados são públicos. Ele nunca guarda uma chave privada nem o texto em volta dos certificados.\n\n### Que formatos ele lê: PEM, DER, .crt ou .cer? {#faq.formats}\n\nTodos. Em texto, ele lê blocos PEM com o rótulo CERTIFICATE, os mais antigos X509 CERTIFICATE e X.509 CERTIFICATE, e o\nTRUSTED CERTIFICATE do OpenSSL ([RFC 7468, seção 5.1](https://www.rfc-editor.org/rfc/rfc7468.html#section-5.1)); o texto em\nvolta dos blocos é ignorado ([seção 5.2](https://www.rfc-editor.org/rfc/rfc7468.html#section-5.2)). Ele também lê um DER em\nBase64 sozinho, sem as linhas do PEM, e um PEM copiado de um JSON com as quebras de linha escritas como `\\n`. Um arquivo é\nlido como DER quando o seu primeiro byte é 0x30, o início de uma SEQUENCE DER, e como texto nos outros casos, seja qual for a\nextensão: .crt e .cer são usados para as duas codificações\n([RFC 7468, seção 5.3](https://www.rfc-editor.org/rfc/rfc7468.html#section-5.3)).\n\n### Ele confere se um certificado é confiável? {#faq.trust}\n\nNão. {{ui:panes.hint}} Se um certificado é válido, expirou ou ainda não é válido é decidido só pelas datas dele. Com dois ou\nmais certificados, a linha abaixo de cada um compara o emissor dele com o titular do seguinte, byte a byte; quando diferem,\nela diz {{ui:summary.notIssuedBy}} Nomes iguais não provam a assinatura. Os certificados mantêm a ordem em que você os colou,\nentão uma cadeia na ordem em que o TLS a envia, com o certificado do servidor primeiro e cada seguinte certificando o\nanterior ([RFC 8446, seção 4.4.2](https://www.rfc-editor.org/rfc/rfc8446.html#section-4.4.2)), é ligada em todas as linhas\nmenos a última. {{ui:summary.selfIssued}} significa que o emissor e o titular são o mesmo nome; se o certificado assinou a si\nmesmo não é conferido.\n\n### Como vejo quando um certificado expira? {#faq.expiry}\n\nCole-o: o resumo diz se ele é válido, expirou ou ainda não é válido, e por quanto tempo. {{ui:validity.title}} dá\n{{ui:validity.notBefore}} e {{ui:validity.notAfter}} em UTC (ISO 8601), em horário local e em relação a agora, e o\n{{ui:validity.period}} em dias. As duas datas pertencem ao período\n([RFC 5280, seção 4.1.2.5](https://www.rfc-editor.org/rfc/rfc5280.html#section-4.1.2.5)). Um notAfter de 99991231235959Z\ndiz {{ui:validity.noExpiry}} Um horário que não está na forma da RFC 5280 é mostrado como escrito, marcado com\n{{ui:validity.notRfc5280}}.\n\n### Como obtenho a impressão digital SHA-256 de um certificado? {#faq.fingerprint}\n\n{{ui:sections.fingerprints}} dá {{logic:SHA-256}} e {{logic:SHA-1}} do DER do certificado em hex maiúsculo com dois-pontos, a\nforma que `openssl x509 -fingerprint -sha256` imprime; os testes da ferramenta as comparam com as do OpenSSL. Cada uma tem um\nbotão de copiar. Um arquivo PEM e o mesmo certificado em DER têm as mesmas impressões digitais, porque elas são tiradas do\nDER. {{ui:sections.publicKey}} acrescenta o pin SPKI SHA-256: o SHA-256 do DER da chave pública em Base64\n([RFC 7469, seção 2.4](https://www.rfc-editor.org/rfc/rfc7469.html#section-2.4)).\n\n### Ele mostra os nomes alternativos do titular? {#faq.san}\n\nSim. {{ui:sections.extensions}} decodifica {{logic:Subject alternative names}} entrada por entrada: nomes DNS, endereços IP,\ne-mails, URIs e nomes de diretório; um nome DNS em Punycode (`xn--`) também é mostrado em Unicode\n([RFC 5280, seção 4.2.1.6](https://www.rfc-editor.org/rfc/rfc5280.html#section-4.2.1.6)). Ele também decodifica\n{{logic:Basic constraints}}, {{logic:Key usage}}, {{logic:Extended key usage}}, {{logic:Subject key identifier}},\n{{logic:Authority key identifier}}, {{logic:Authority information access}}, {{logic:CRL distribution points}},\n{{logic:Certificate policies}}, {{logic:Name constraints}}, {{logic:Issuer alternative names}},\n{{logic:Signed certificate timestamps}} e {{logic:TLS feature}}. Uma extensão crítica é marcada com\n{{ui:extensions.critical}}. Qualquer outra extensão é mostrada em hex, e também uma que não decodifica, com\n{{logic:Could not decode this extension.}}\n\n### O que significam as mensagens dele? {#faq.messages}\n\n- {{ui:reasons.noCertificate}} O texto não tem uma linha PEM BEGIN e não é um DER em Base64.\n- {{ui:reasons.csr}}\n- {{ui:reasons.derPkcs7}}\n- {{ui:reasons.derPkcs12}}\n- {{ui:reasons.derPublicKey}} Ou {{ui:reasons.derCrl}}\n- Uma mensagem que começa com um número de byte indica onde o DER se quebra.\n  {{logic:the element is longer than the data left}} vem com o palpite de que o certificado está truncado: a cópia perdeu o\n  fim. {{logic:indefinite length is BER, not DER}}: um certificado é codificado em DER\n  ([RFC 5280, seção 4.1](https://www.rfc-editor.org/rfc/rfc5280.html#section-4.1)).\n- Um bloco que não é Base64 válido é nomeado com a linha e a coluna do primeiro caractere errado. Um bloco sem a linha END,\n  ou com a linha END de outro rótulo, também é nomeado.\n- {{ui:reasons.trustSettings}} Bytes que sobram depois de um certificado também são notados; o certificado ainda é lido.\n\nCom vários blocos, cada mensagem começa com a linha do seu bloco.\n\n### O que significam os avisos? {#faq.warnings}\n\nEles apontam o que a RFC 5280 não permite ou o que é fraco; o certificado continua sendo mostrado por inteiro.\n\n- {{ui:warnings.negativeSerial}}\n- {{ui:warnings.longSerial}}\n- {{ui:warnings.algorithmsDiffer}}\n- {{ui:warnings.weakSignature}} Ele aparece para {{logic:RSA PKCS#1 v1.5 with MD5}}, {{logic:RSA PKCS#1 v1.5 with SHA-1}},\n  {{logic:ECDSA with SHA-1}} e RSASSA-PSS com {{logic:SHA-1}}, que é também o que significam parâmetros PSS que não nomeiam\n  nenhum hash ([RFC 4055, seção 3.1](https://www.rfc-editor.org/rfc/rfc4055.html#section-3.1)).\n- {{ui:warnings.weakRsa}}\n- Uma extensão que aparece duas vezes ([RFC 5280, seção 4.2](https://www.rfc-editor.org/rfc/rfc5280.html#section-4.2)), uma\n  extensão que escreve “critical: false”, extensões em um certificado v1 ou v2 e um nome cujas strings quebram o seu tipo\n  também são avisados.\n\n### Quantos certificados ele lê de uma vez? {#faq.limits}\n\nAté {{facts.limits.MAX_CERTIFICATES}} certificados de uma entrada, na ordem dada, e até {{facts.limits.MAX_BLOCKS}} blocos\nPEM de qualquer tipo; passando de qualquer um, uma nota diz que só os primeiros foram lidos. Um texto com mais de\n{{facts.limits.MAX_INPUT_BYTES}} caracteres não é lido: {{ui:messages.textTooLarge max=MAX_INPUT_BYTES}} Um arquivo maior que\n{{facts.limits.MAX_INPUT_BYTES}} bytes também não: {{ui:messages.fileTooLarge max=MAX_INPUT_BYTES}}\n\n### Que padrões ele segue? {#faq.standards}\n\n[RFC 5280](https://www.rfc-editor.org/rfc/rfc5280.html) (o certificado e as suas extensões; os avisos nomeiam as suas\nseções), [RFC 7468](https://www.rfc-editor.org/rfc/rfc7468.html) (PEM), [RFC 4514](https://www.rfc-editor.org/rfc/rfc4514.html)\n(o titular e o emissor como string), [RFC 7469](https://www.rfc-editor.org/rfc/rfc7469.html#section-2.4) (o pin SPKI),\n[RFC 6962](https://www.rfc-editor.org/rfc/rfc6962.html) (carimbos de data e hora de certificado assinados e pré-certificados)\ne [RFC 7633](https://www.rfc-editor.org/rfc/rfc7633.html) (a extensão TLS feature).\n\n## Ferramentas relacionadas {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   },
+   "ru": {
+    "front": {
+     "slug": "x509",
+     "params": {
+      "demo": {
+       "tour": "main",
+       "poster": "read"
+      },
+      "settings": {},
+      "limits": [
+       "MAX_INPUT_BYTES",
+       "MAX_CERTIFICATES",
+       "MAX_BLOCKS"
+      ],
+      "keyphrases": [
+       "декодер сертификатов",
+       "декодер x509"
+      ]
+     },
+     "title": "Декодер сертификатов X.509 в PEM и DER",
+     "description": "Прочитайте сертификат PEM или DER во вкладке браузера: субъект, издатель, срок действия, открытый ключ, расширения и отпечатки. Вставленное остаётся у вас.",
+     "draft": true,
+     "keywords": [
+      "декодер x509",
+      "декодер сертификатов",
+      "декодер pem",
+      "проверка ssl сертификата",
+      "просмотр crt",
+      "отпечаток сертификата"
+     ]
+    },
+    "body": "\n# Декодер сертификатов X.509 в PEM и DER\n\n{{facts.summary}}\n\n{{media.demo}}\n\nИнструмент «Сертификат X.509» читает сертификат и показывает, что в нём: субъект и издателя, даты, между которыми он\nдействителен, открытый ключ, все расширения и отпечатки. Несколько сертификатов в одном тексте, например цепочка,\nчитаются вместе.\n\nОн только читает, и больше ничего. Он не проверяет подписи, не обращается к хранилищу доверенных сертификатов и не\nспрашивает об отзыве. Он работает во вкладке браузера и не делает сетевых запросов: адреса в сертификате показываются как\nтекст, а не как ссылки.\n\nЗакрытые ключи не читаются никогда. Блок закрытого ключа, вставленный вместе с сертификатом, пропускается, а инструмент\nпросит убрать его из поля; история его не хранит.\n\n## Как это работает {#how}\n\nВставьте блок PEM или Base64 DER в {{ui:panes.input}} либо откройте файл .pem, .crt, .cer или .der через\n{{ui:panes.openFile}} или перетаскиванием. Текст вокруг блоков, например вывод openssl s_client -showcerts, пропускается.\nСертификат читается по мере ввода.\n\nСводка называет общее имя субъекта и говорит, действителен ли сертификат, просрочен или ещё не действителен, и на какой\nсрок. Ниже идут субъект и издатель — по атрибутам и строкой RFC 4514; две даты в UTC, по местному времени и относительно\nтекущего; открытый ключ с его закреплением SPKI SHA-256; расширения в расшифрованном виде; отпечатки SHA-256 и SHA-1; а\nтакже версия, серийный номер и алгоритм подписи. У каждого значения, которое стоит взять, своя кнопка копирования, а\n{{ui:details.copyPem}} возвращает сертификат в PEM.\n\nЕсли сертификатов два и больше, пронумерованные кнопки показывают их по одному, а строка говорит, выдал ли его следующий\nсертификат. Это решается только по именам: подпись не проверяется.\n\nИнструмент предупреждает о том, чего RFC 5280 не допускает, например об отрицательном серийном номере или расширении,\nвстречающемся дважды, а также о слабых ключах и алгоритмах подписи.\n\n## Пошагово {#steps}\n\n### Прочтите сертификат {#tour.main}\n\n1. Вставьте сертификат: сводка скажет, как долго он действителен. {#step.main.paste}\n2. Каждая дата показана в UTC, по местному времени и относительно текущего. {#step.main.validity}\n3. Отпечатки вычисляются во вкладке, готовые к копированию. {#step.main.fingerprint}\n\n### Два сертификата в одном тексте {#tour.chain}\n\n{{media.shot.expired}}\n\n1. Вставьте два сертификата: показан первый, и его строка говорит, что второй его не выдавал. {#step.chain.paste}\n2. Переключитесь на второй: он просрочен, и инструмент говорит, когда. {#step.chain.second}\n\n## Лимиты {#limits}\n\n{{facts.limits}}\n\n## Что остаётся на вашем компьютере {#privacy}\n\n{{facts.history}}\n\n## С новой вкладки {#new-tab}\n\n{{facts.newTab}}\n\n## Вопросы и ответы {#faq}\n\n### Безопасно ли вставлять сюда сертификат? {#faq.safe}\n\nСертификат остаётся во вкладке: инструмент читает его и вычисляет отпечатки через Web Crypto браузера, его код не делает\nсетевых запросов, и он работает без сети. Он не подключается к сайту, а адреса в сертификате (OCSP, издатели CA, CRL)\nпоказываются как текст и никогда не запрашиваются. Закрытые ключи не читаются никогда: блок закрытого ключа, вставленный\nвместе с сертификатом, пропускается без декодирования, а инструмент говорит {{ui:reasons.privateKeyBlock}} С Pro история\nхранит прочитанные сертификаты, записанные снова как PEM, открытым текстом: сертификаты публичны. Закрытый ключ и текст\nвокруг сертификатов она не хранит никогда.\n\n### Какие форматы он читает: PEM, DER, .crt или .cer? {#faq.formats}\n\nВсе. В тексте он читает блоки PEM с меткой CERTIFICATE, более старые X509 CERTIFICATE и X.509 CERTIFICATE и TRUSTED\nCERTIFICATE из OpenSSL ([RFC 7468, раздел 5.1](https://www.rfc-editor.org/rfc/rfc7468.html#section-5.1)); текст вокруг\nблоков пропускается ([раздел 5.2](https://www.rfc-editor.org/rfc/rfc7468.html#section-5.2)). Он читает также просто\nBase64 DER без строк PEM и PEM, скопированный из JSON с переводами строк, записанными как `\\n`. Файл читается как DER, если\nего первый байт — 0x30, начало DER SEQUENCE, а иначе как текст, независимо от расширения: .crt и .cer используются для\nобеих кодировок ([RFC 7468, раздел 5.3](https://www.rfc-editor.org/rfc/rfc7468.html#section-5.3)).\n\n### Проверяет ли он, можно ли сертификату доверять? {#faq.trust}\n\nНет. {{ui:panes.hint}} Действителен ли сертификат, просрочен или ещё не действителен, решают только его даты. Если\nсертификатов два и больше, строка под каждым сравнивает его издателя с субъектом следующего байт в байт; если они\nразличаются, она говорит {{ui:summary.notIssuedBy}} Совпадающие имена подпись не доказывают. Сертификаты сохраняют\nпорядок, в котором вы их вставили, так что цепочка в порядке, в каком её присылает TLS, — сертификат сервера первым, а\nкаждый следующий удостоверяет предыдущий ([RFC 8446, раздел 4.4.2](https://www.rfc-editor.org/rfc/rfc8446.html#section-4.4.2)),\n— связана в каждой строке, кроме последней. {{ui:summary.selfIssued}} означает, что издатель и субъект — одно и то же имя;\nподписал ли сертификат сам себя, не проверяется.\n\n### Как узнать, когда истекает сертификат? {#faq.expiry}\n\nВставьте его: сводка скажет, действителен ли он, просрочен или ещё не действителен, и на какой срок. {{ui:validity.title}}\nдаёт {{ui:validity.notBefore}} и {{ui:validity.notAfter}} в UTC (ISO 8601), по местному времени и относительно\nтекущего, а также {{ui:validity.period}} в днях. Обе даты входят в период\n([RFC 5280, раздел 4.1.2.5](https://www.rfc-editor.org/rfc/rfc5280.html#section-4.1.2.5)). notAfter, равное\n99991231235959Z, говорит {{ui:validity.noExpiry}} Время не в форме RFC 5280 показывается как написано, с пометкой\n{{ui:validity.notRfc5280}}.\n\n### Как получить отпечаток SHA-256 сертификата? {#faq.fingerprint}\n\n{{ui:sections.fingerprints}} даёт {{logic:SHA-256}} и {{logic:SHA-1}} от DER сертификата в hex прописными с двоеточиями,\nв том виде, в каком печатает `openssl x509 -fingerprint -sha256`; тесты инструмента сравнивают их с OpenSSL. У каждого\nсвоя кнопка копирования. У файла PEM и того же сертификата в DER отпечатки одинаковы, потому что они берутся от DER.\n{{ui:sections.publicKey}} добавляет закрепление SPKI SHA-256: SHA-256 от DER открытого ключа в Base64\n([RFC 7469, раздел 2.4](https://www.rfc-editor.org/rfc/rfc7469.html#section-2.4)).\n\n### Показывает ли он альтернативные имена субъекта? {#faq.san}\n\nДа. {{ui:sections.extensions}} расшифровывает {{logic:Subject alternative names}} запись за записью: имена DNS, адреса IP,\nэлектронные адреса, URI и каталожные имена; имя DNS в Punycode (`xn--`) показывается ещё и в Unicode\n([RFC 5280, раздел 4.2.1.6](https://www.rfc-editor.org/rfc/rfc5280.html#section-4.2.1.6)). Он расшифровывает также\n{{logic:Basic constraints}}, {{logic:Key usage}}, {{logic:Extended key usage}}, {{logic:Subject key identifier}},\n{{logic:Authority key identifier}}, {{logic:Authority information access}}, {{logic:CRL distribution points}},\n{{logic:Certificate policies}}, {{logic:Name constraints}}, {{logic:Issuer alternative names}},\n{{logic:Signed certificate timestamps}} и {{logic:TLS feature}}. Критичное расширение помечается\n{{ui:extensions.critical}}. Любое другое расширение показывается в hex, как и то, которое не расшифровывается, с\n{{logic:Could not decode this extension.}}\n\n### Что значат его сообщения? {#faq.messages}\n\n- {{ui:reasons.noCertificate}} В тексте нет строки PEM BEGIN, и это не Base64 DER.\n- {{ui:reasons.csr}}\n- {{ui:reasons.derPkcs7}}\n- {{ui:reasons.derPkcs12}}\n- {{ui:reasons.derPublicKey}} Или {{ui:reasons.derCrl}}\n- Сообщение, начинающееся с номера байта, — это место, где ломается DER. {{logic:the element is longer than the data left}}\n  идёт с догадкой, что сертификат обрезан: у копии потерян конец.\n  {{logic:indefinite length is BER, not DER}}: сертификат кодируется в DER ([RFC 5280, раздел\n  4.1](https://www.rfc-editor.org/rfc/rfc5280.html#section-4.1)).\n- Блок, не являющийся корректным Base64, называется со строкой и столбцом первого неверного знака. Блок без строки END\n  или со строкой END другой метки тоже называется.\n- {{ui:reasons.trustSettings}} Байты, оставшиеся после сертификата, тоже отмечаются; сертификат всё равно читается.\n\nЕсли блоков несколько, каждое сообщение начинается со строки его блока.\n\n### Что значат предупреждения? {#faq.warnings}\n\nОни указывают на то, чего RFC 5280 не допускает или что слабо; сертификат всё равно показывается полностью.\n\n- {{ui:warnings.negativeSerial}}\n- {{ui:warnings.longSerial}}\n- {{ui:warnings.algorithmsDiffer}}\n- {{ui:warnings.weakSignature}} Оно даётся для {{logic:RSA PKCS#1 v1.5 with MD5}}, {{logic:RSA PKCS#1 v1.5 with SHA-1}},\n  {{logic:ECDSA with SHA-1}} и RSASSA-PSS с {{logic:SHA-1}}, что означают и параметры PSS, не называющие хеш\n  ([RFC 4055, раздел 3.1](https://www.rfc-editor.org/rfc/rfc4055.html#section-3.1)).\n- {{ui:warnings.weakRsa}}\n- Расширение, встречающееся дважды ([RFC 5280, раздел 4.2](https://www.rfc-editor.org/rfc/rfc5280.html#section-4.2)),\n  расширение, где явно написано «critical: false», расширения в сертификате v1 или v2 и имя, строки которого нарушают\n  свой тип, тоже вызывают предупреждения.\n\n### Сколько сертификатов он может прочитать сразу? {#faq.limits}\n\nДо {{facts.limits.MAX_CERTIFICATES}} сертификатов из одного ввода, в заданном порядке, и до {{facts.limits.MAX_BLOCKS}}\nблоков PEM любого вида; сверх любого из пределов заметка говорит, что прочитаны только первые. Текст длиннее\n{{facts.limits.MAX_INPUT_BYTES}} знаков не читается: {{ui:messages.textTooLarge max=MAX_INPUT_BYTES}} Не читается и файл\nбольше {{facts.limits.MAX_INPUT_BYTES}} байт: {{ui:messages.fileTooLarge max=MAX_INPUT_BYTES}}\n\n### Каким стандартам он следует? {#faq.standards}\n\n[RFC 5280](https://www.rfc-editor.org/rfc/rfc5280.html) (сертификат и его расширения; предупреждения называют его\nразделы), [RFC 7468](https://www.rfc-editor.org/rfc/rfc7468.html) (PEM), [RFC 4514](https://www.rfc-editor.org/rfc/rfc4514.html)\n(субъект и издатель строкой), [RFC 7469](https://www.rfc-editor.org/rfc/rfc7469.html#section-2.4) (закрепление SPKI),\n[RFC 6962](https://www.rfc-editor.org/rfc/rfc6962.html) (подписанные метки времени сертификатов и предсертификаты) и\n[RFC 7633](https://www.rfc-editor.org/rfc/rfc7633.html) (расширение TLS feature).\n\n## Похожие инструменты {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
    }
   },
   "links": {
@@ -1088,25 +1254,45 @@
     {
      "tool": "keys",
      "reason": {
-      "en": "Generate a key pair, or convert keys between PEM, JWK and OpenSSH."
+      "en": "Generate a key pair, or convert keys between PEM, JWK and OpenSSH.",
+      "de": "Erzeugen Sie ein Schlüsselpaar oder wandeln Sie Schlüssel zwischen PEM, JWK, OpenSSH um.",
+      "es": "Genera un par de claves, o convierte claves entre PEM, JWK y OpenSSH.",
+      "fr": "Générez une paire de clés, ou convertissez des clés entre PEM, JWK et OpenSSH.",
+      "pt_BR": "Gere um par de chaves, ou converta chaves entre PEM, JWK e OpenSSH.",
+      "ru": "Создайте пару ключей или преобразуйте ключи между PEM, JWK и OpenSSH."
      }
     },
     {
      "tool": "jwt",
      "reason": {
-      "en": "Check a token signed with the certificate's key."
+      "en": "Check a token signed with the certificate's key.",
+      "de": "Prüfen Sie ein Token, das mit dem Schlüssel des Zertifikats signiert wurde.",
+      "es": "Comprueba un token firmado con la clave del certificado.",
+      "fr": "Vérifiez un jeton signé avec la clé du certificat.",
+      "pt_BR": "Verifique um token assinado com a chave do certificado.",
+      "ru": "Проверьте токен, подписанный ключом сертификата."
      }
     },
     {
      "tool": "base64",
      "reason": {
-      "en": "PEM is Base64 between two lines: decode it."
+      "en": "PEM is Base64 between two lines: decode it.",
+      "de": "PEM ist Base64 zwischen zwei Zeilen: Dekodieren Sie es.",
+      "es": "PEM es Base64 entre dos líneas: decodifícalo.",
+      "fr": "Le PEM est du Base64 entre deux lignes : décodez-le.",
+      "pt_BR": "PEM é Base64 entre duas linhas: decodifique-o.",
+      "ru": "PEM — это Base64 между двумя строками: декодируйте его."
      }
     },
     {
      "tool": "hash",
      "reason": {
-      "en": "Compute other hashes of the certificate's file."
+      "en": "Compute other hashes of the certificate's file.",
+      "de": "Berechnen Sie weitere Hashes der Zertifikatsdatei.",
+      "es": "Calcula otros hashes del archivo del certificado.",
+      "fr": "Calculez d’autres hashs du fichier du certificat.",
+      "pt_BR": "Calcule outros hashes do arquivo do certificado.",
+      "ru": "Вычислите другие хеши файла сертификата."
      }
     }
    ]
@@ -1115,7 +1301,7 @@
    "version": 1,
    "tool": "x509",
    "facts": "68f1c3fe4478ce01",
-   "links": "22e38c2d847aad35",
+   "links": "79c17d04a5b4a443",
    "tours": {
     "main": {
      "source": "dd32b97d6395c250",
@@ -1133,6 +1319,43 @@
     }
    },
    "pages": {
+    "de": {
+     "front": "e97a3ff3e4d68c61",
+     "sections": {
+      "_top": {
+       "text": "c123e5c7311c9ac5",
+       "refs": "fabeb0aa056e4a50"
+      },
+      "how": {
+       "text": "449b73e92427034f",
+       "refs": "f94ed41fe6370276"
+      },
+      "steps": {
+       "text": "280a1fba199c486a",
+       "refs": "5347c1d04bf57b4d"
+      },
+      "limits": {
+       "text": "6133be9b05cbf074",
+       "refs": "93b6571506e69d04"
+      },
+      "privacy": {
+       "text": "ea371938f89a9553",
+       "refs": "4650a78357f15afb"
+      },
+      "new-tab": {
+       "text": "f20da4affd9d2891",
+       "refs": "241a95032ba48577"
+      },
+      "faq": {
+       "text": "14547e47fdf736f4",
+       "refs": "4d6cbe730d2876bc"
+      },
+      "related": {
+       "text": "6e092719422dda30",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    },
     "en": {
      "front": "d1b096193195df87",
      "sections": {
@@ -1166,6 +1389,154 @@
       },
       "related": {
        "text": "a80875a5ef6ed01d",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    },
+    "es": {
+     "front": "0a8b472280e6a661",
+     "sections": {
+      "_top": {
+       "text": "543bcf1610de42e0",
+       "refs": "0aa95a0b0189695c"
+      },
+      "how": {
+       "text": "95a3a296b2e1d98b",
+       "refs": "264539ec5c796577"
+      },
+      "steps": {
+       "text": "848dab095e31b952",
+       "refs": "5347c1d04bf57b4d"
+      },
+      "limits": {
+       "text": "7ac69069aedce3ff",
+       "refs": "93b6571506e69d04"
+      },
+      "privacy": {
+       "text": "c580002b1b9ab248",
+       "refs": "4650a78357f15afb"
+      },
+      "new-tab": {
+       "text": "9489cafc579369af",
+       "refs": "241a95032ba48577"
+      },
+      "faq": {
+       "text": "094ddf53f224412a",
+       "refs": "9e2a635a05749cd8"
+      },
+      "related": {
+       "text": "80f00eee19b568be",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    },
+    "fr": {
+     "front": "1a48803afd729f13",
+     "sections": {
+      "_top": {
+       "text": "dbc2ec172a322b43",
+       "refs": "9ef768a23c236944"
+      },
+      "how": {
+       "text": "70065df3e4288023",
+       "refs": "0473ca18cf23c104"
+      },
+      "steps": {
+       "text": "a3d3c1155366b355",
+       "refs": "5347c1d04bf57b4d"
+      },
+      "limits": {
+       "text": "cfdb15f7e5934b75",
+       "refs": "93b6571506e69d04"
+      },
+      "privacy": {
+       "text": "a66182140200e9ee",
+       "refs": "4650a78357f15afb"
+      },
+      "new-tab": {
+       "text": "175cf136d2f33dd1",
+       "refs": "241a95032ba48577"
+      },
+      "faq": {
+       "text": "3f12696c4e6c1a9c",
+       "refs": "d4f7b05d4cef44bd"
+      },
+      "related": {
+       "text": "9cf45614661c6c72",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    },
+    "pt_BR": {
+     "front": "d5ab458505acf57e",
+     "sections": {
+      "_top": {
+       "text": "d8bf758b87972192",
+       "refs": "35656dc49cea89cf"
+      },
+      "how": {
+       "text": "09a96a331f5994f6",
+       "refs": "dc05d3073d851cac"
+      },
+      "steps": {
+       "text": "d548b8362c026b1f",
+       "refs": "5347c1d04bf57b4d"
+      },
+      "limits": {
+       "text": "cfdb15f7e5934b75",
+       "refs": "93b6571506e69d04"
+      },
+      "privacy": {
+       "text": "1c447220bacbfe78",
+       "refs": "4650a78357f15afb"
+      },
+      "new-tab": {
+       "text": "bd53cd8df0cb6652",
+       "refs": "241a95032ba48577"
+      },
+      "faq": {
+       "text": "19c9e3db01ba6fad",
+       "refs": "9b3b08e68d6c6ca0"
+      },
+      "related": {
+       "text": "3aa666a26cdf799b",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    },
+    "ru": {
+     "front": "5d66325503bb0888",
+     "sections": {
+      "_top": {
+       "text": "a975c27fd0da8ee1",
+       "refs": "83625349e77eae5e"
+      },
+      "how": {
+       "text": "5ba250bbaf2c276a",
+       "refs": "fdd577a4e70efa12"
+      },
+      "steps": {
+       "text": "cd9beeef51b53bbd",
+       "refs": "5347c1d04bf57b4d"
+      },
+      "limits": {
+       "text": "6e05d57a1298088d",
+       "refs": "93b6571506e69d04"
+      },
+      "privacy": {
+       "text": "a10e21117ad2feb2",
+       "refs": "4650a78357f15afb"
+      },
+      "new-tab": {
+       "text": "7695d015f1190e87",
+       "refs": "241a95032ba48577"
+      },
+      "faq": {
+       "text": "5563eca22192c9ff",
+       "refs": "e4ff1ba98e3f55f6"
+      },
+      "related": {
+       "text": "228070ec3b187994",
        "refs": "7f8b85dbb5bbf36c"
       }
      }

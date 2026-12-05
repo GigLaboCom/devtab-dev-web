@@ -3,7 +3,7 @@
  "version": 1,
  "from": {
   "version": "0.0.1",
-  "commit": "e7acf3f",
+  "commit": "e9a2756a",
   "dirty": false
  },
  "tool": "unix-time",
@@ -1033,6 +1033,53 @@
    ]
   },
   "pages": {
+   "de": {
+    "front": {
+     "slug": "unix-time",
+     "params": {
+      "demo": {
+       "tour": "main",
+       "poster": "read"
+      },
+      "settings": {
+       "unit": {
+        "label": "ui:options.unit",
+        "values": {
+         "auto": "ui:options.units.auto",
+         "s": "ui:options.units.s",
+         "ms": "ui:options.units.ms",
+         "us": "ui:options.units.us",
+         "ns": "ui:options.units.ns"
+        },
+        "shot": "milliseconds"
+       },
+       "timeZone": {
+        "label": "ui:options.timeZone",
+        "shot": "berlin"
+       }
+      },
+      "limits": [
+       "MAX_INPUT"
+      ],
+      "keyphrases": [
+       "unix timestamp umrechner",
+       "epoch converter"
+      ]
+     },
+     "title": "Unix-Timestamp-Umrechner",
+     "description": "Unix-Timestamp in Sekunden, Millisekunden oder Nanosekunden in ein Datum umwandeln oder umgekehrt, in jeder Zeitzone. Nichts verlässt den Tab.",
+     "draft": true,
+     "keywords": [
+      "unix timestamp umrechner",
+      "epoch converter",
+      "unix zeit",
+      "timestamp in datum",
+      "datum in timestamp",
+      "epoch millisekunden"
+     ]
+    },
+    "body": "\n# Unix-Timestamp-Umrechner\n\n{{facts.summary}}\n\n{{media.demo}}\n\nDas Tool Unix-Zeit liest ein Feld: einen Unix-Timestamp oder ein als Text geschriebenes Datum. Es zeigt diesen Zeitpunkt auf einmal in jeder gängigen Form: die Zahl in vier Einheiten, ISO 8601, RFC 2822, das HTTP-Datum, ein lesbares Datum, den Wochentag und den Tag des Jahres, die ISO-Woche und wie lange es her ist. Jeder Wert hat eine eigene Kopierschaltfläche.\n\nEs arbeitet im Browser-Tab, offline, und behält jede Ziffer: Ein Timestamp in Nanosekunden wird nicht gerundet.\n\n## So funktioniert es {#how}\n\nTippen oder fügen Sie in {{ui:field.label}} etwas ein. Eine Zahl ist ein Timestamp; ihre Einheit wird an der Zahl der Ziffern erraten, und die Zeile unter dem Feld sagt, wie sie gelesen wurde. Wählen Sie die Einheit selbst in {{ui:options.unit}}, wenn die Vermutung falsch ist. Ein Datum wird als ISO 8601, RFC 2822, HTTP-Datum oder als der Text gelesen, den `Date` von JavaScript ausgibt. Ein Datum ohne Offset wird in der gewählten Zeitzone gelesen.\n\n{{ui:options.timeZone}} fügt eine Zeile mit dem Zeitpunkt in ISO 8601 in dieser Zone hinzu; auch das RFC-2822-Datum und das lesbare Datum werden darin gezeigt. Tippen Sie einen Teil eines Namens, um eine Zone zu finden. Solange Sie keine wählen, nutzt das Tool die Zeitzone Ihres Computers.\n\nEin leeres Feld zeigt die aktuelle Zeit, und die Zeilen ändern sich jede Sekunde. {{ui:field.now}} schreibt den aktuellen Zeitpunkt in das Feld und hält ihn dort an. Ein Text, den das Tool nicht lesen kann, wird unter dem Feld mit dem Grund benannt, oft mit der Schreibweise, die funktioniert.\n\n## Schritt für Schritt {#steps}\n\n### Einen Timestamp in einer anderen Zeitzone lesen {#tour.main}\n\n1. Timestamp einfügen: Das Tool sagt, wie es ihn gelesen hat, und zeigt jede Form. {#step.main.paste}\n2. Eine Zeitzone wählen: Eine Zeile zeigt den Zeitpunkt dort. {#step.main.pick}\n3. Jede Zeile hat eine eigene Kopierschaltfläche. {#step.main.copy}\n\n### Die Einheit wählen {#tour.unit}\n\n1. Zehn Ziffern werden als Sekunden gelesen. {#step.unit.guess}\n2. {{ui:options.units.ms}} wählen: Dieselbe Zahl ist nun ein Zeitpunkt in 1970. {#step.unit.milliseconds}\n\n### Ein Datum mit Schrägstrichen {#tour.slashes}\n\n{{media.shot.slashes-refused}}\n\n1. Ein Datum mit Schrägstrichen wird abgelehnt, mit demselben Datum, mit Bindestrichen geschrieben. {#step.slashes.refused}\n\n## Einstellungen {#settings}\n\n{{facts.settings}}\n\n- Wie eine Zahl gelesen wird. {{ui:options.units.auto}} rät an der Zahl der Ziffern: bis 11 sind Sekunden, bis 14 Millisekunden, bis 17 Mikrosekunden, bis 20 Nanosekunden. {#setting.unit}\n- Die Zone, in der der Zeitpunkt gezeigt und ein Datum ohne Offset gelesen wird. Standardmäßig die Ihres Computers. {#setting.timeZone}\n\n## Grenzen {#limits}\n\n{{facts.limits}}\n\n## Was auf Ihrem Computer bleibt {#privacy}\n\n{{facts.history}}\n\n## Vom neuen Tab aus {#new-tab}\n\n{{facts.newTab}}\n\n## Fragen und Antworten {#faq}\n\n### Ist mein Timestamp in Sekunden oder Millisekunden? {#faq.unit}\n\nSteht {{ui:options.unit}} auf {{ui:options.units.auto}}, rät das Tool an der Zahl der Ziffern: bis 11 sind Sekunden, bis 14 Millisekunden, bis 17 Mikrosekunden und bis 20 Nanosekunden. So sind `1700000000`, zehn Ziffern, Sekunden, und `1700000000000`, dreizehn Ziffern, Millisekunden: derselbe Zeitpunkt. Die Zeile unter dem Feld sagt, wie die Zahl gelesen wurde. Ist die Vermutung falsch, wählen Sie die Einheit selbst, und dieselbe Zahl wird ein anderer Zeitpunkt. Mehr als 20 Ziffern werden abgelehnt. {{ui:options.unit}} gilt nur für Zahlen und ist abgeschaltet, solange das Feld ein Datum enthält.\n\n### Was ist ein Unix-Timestamp? {#faq.what}\n\nDie Zahl der Sekunden seit der Epoche, 1970-01-01T00:00:00Z, wie POSIX sie definiert ([POSIX, 4.19 Seconds Since the Epoch](https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap04.html#tag_04_19)). Sie kann negativ sein: `-1` ist 1969-12-31T23:59:59Z, und frühere Daten sind größere negative Zahlen. Sie kann einen Bruchteil haben: `1700000000.5` ist eine halbe Sekunde nach `1700000000`.\n\n### Zählt die Unix-Zeit Schaltsekunden? {#faq.leap}\n\nNein. POSIX zählt jeden Tag als genau 86.400 Sekunden ([POSIX, 4.19](https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap04.html#tag_04_19)), eine Schaltsekunde hat also keine eigene Zahl. Ein Datum mit Sekunde 60, etwa `2016-12-31T23:59:60Z`, sagt {{ui:notes.leapSecond}}\n\n### Hat ein Unix-Timestamp eine Zeitzone? {#faq.zone}\n\nNein. Er zählt ab einem Zeitpunkt in UTC, dieselbe Zahl ist also überall derselbe Zeitpunkt. Die Zeitzone ändert nur, wie dieser Zeitpunkt geschrieben wird: {{ui:options.timeZone}} fügt eine Zeile mit ISO 8601 in dieser Zone hinzu, und das RFC-2822-Datum, das lesbare Datum, der Wochentag, der Tag des Jahres und die ISO-Woche folgen ihr. Die vier Zahlen, ISO 8601 in UTC und das HTTP-Datum bleiben gleich. Solange Sie keine Zone wählen, nutzt das Tool die Ihres Computers.\n\nEin ohne Offset geschriebenes Datum wird in der gewählten Zone gelesen, und ein Hinweis unter dem Feld sagt es. Eine Zone in Klammern, wie in `2023-11-14T23:13:20[Europe/Berlin]` ([RFC 9557](https://www.rfc-editor.org/rfc/rfc9557.html)), wird stattdessen verwendet. Eine Zeit, die die Uhren bei der Umstellung überspringen oder wiederholen, wird angezeigt: Bei einer Zeit, die zweimal vorkommt, zeigt das Tool die erste und nennt die zweite.\n\n### Welche Datumsformate kann es lesen? {#faq.formats}\n\n- ISO 8601 und RFC 3339, etwa `2023-11-14T22:13:20Z` oder `2023-11-14 23:13:20+01:00`, oder ein Datum allein ([RFC 3339, Abschnitt 5.6](https://www.rfc-editor.org/rfc/rfc3339.html#section-5.6)).\n- RFC 2822, etwa `Tue, 14 Nov 2023 22:13:20 GMT` ([RFC 5322, Abschnitt 3.3](https://www.rfc-editor.org/rfc/rfc5322.html#section-3.3)).\n- Das HTTP-Datum in seinen drei Formen, auch den zwei veralteten ([RFC 9110, Abschnitt 5.6.7](https://www.rfc-editor.org/rfc/rfc9110.html#section-5.6.7)).\n- Den Text, den `Date` von JavaScript ausgibt, etwa `Tue Nov 14 2023 23:13:20 GMT+0100 (Central European Standard Time)`.\n\nAnführungszeichen um den ganzen Text, wie ein aus JSON oder Code kopierter Wert sie hat, werden entfernt.\n\n### Warum wird ein Datum mit Schrägstrichen abgelehnt? {#faq.slashes}\n\nDie Reihenfolge von Tag und Monat unterscheidet sich zwischen Ländern: `03/04/2023` ist in einem der 4. März und in einem anderen der 3. April. Das Tool liest daher kein Datum mit `/` oder `.` und sagt, wie man es mit Bindestrichen schreibt, JJJJ-MM-TT. Sind beide Lesarten möglich, nennt es beide. Passen die Zahlen zu keiner, sagt es {{ui:errors.notReadSlashed}}\n\n### Was bedeuten die anderen Meldungen? {#faq.messages}\n\n- {{ui:errors.exponent}} Eine Zahl wie `1.7e9`.\n- {{ui:errors.decimalComma}} Eine Zahl wie `1700000000,5`.\n- Eine Zahl mit Ziffern-Trennzeichen, etwa `1,700,000,000`: Das Tool gibt sie ohne sie zurück.\n- {{ui:notes.finerDropped}} Ein Bruchteil mit mehr Ziffern, als eine Nanosekunde fasst, etwa `1.0000000001` Sekunden.\n- Eine achtstellige Zahl, die auch ein Datum von 1900 bis 2099 ist, etwa `20231114`, wird als Timestamp gelesen, und ein Hinweis sagt, das Datum mit Bindestrichen zu schreiben.\n- Ein Wochentag, der nicht zum Datum passt, wird angezeigt, und das Datum wird verwendet.\n- {{ui:errors.hours}} {{ui:errors.minutes}} Ein Monat oder Tag, der nicht existiert, wird ebenfalls genannt.\n\n### Kann es Nanosekunden ohne Rundung umrechnen? {#faq.precision}\n\nJa. Das Tool zählt ganze Nanosekunden in großen Ganzzahlen, nicht in einem JavaScript-`Date`, dessen Zeitwert Millisekunden fasst ([ECMAScript, Time Values and Time Range](https://tc39.es/ecma262/#sec-time-values-and-time-range)). So behält `1700000000123456789` jede Ziffer in {{ui:results.rows.nanoseconds}} und ergibt `2023-11-14T22:13:20.123456789Z` in {{ui:results.rows.isoUtc}}.\n\n### Wie erhalte ich den aktuellen Unix-Timestamp? {#faq.now}\n\nLassen Sie das Feld leer: {{ui:field.showingNow}} Die Zeilen ändern sich jede Sekunde. {{ui:field.now}} schreibt den aktuellen Zeitpunkt in das Feld und hält ihn dort an: in Millisekunden bei {{ui:options.units.auto}} oder {{ui:options.units.ms}}, in ganzen Sekunden bei {{ui:options.units.s}}. Bei {{ui:options.units.us}} oder {{ui:options.units.ns}} schreibt es die Millisekunden gefolgt von Nullen.\n\n### Welchen größten Timestamp liest es, und funktioniert es nach 2038? {#faq.limits}\n\nEs funktioniert nach 2038: `2147483647` ist 2038-01-19T03:14:07Z, und die Sekunden danach werden wie jede andere gelesen. Der Bereich ist der der Zeitwerte von JavaScript ([ECMAScript, Time Values and Time Range](https://tc39.es/ecma262/#sec-time-values-and-time-range)); darüber hinaus sagt das Tool {{ui:errors.outOfRange}} Zwei Zeilen haben einen engeren Bereich: Außerhalb davon sagen das RFC-2822-Datum und das HTTP-Datum {{ui:results.years}} Das lesbare Datum sagt {{ui:results.beforeAd}} Das Feld nimmt bis {{facts.limits.MAX_INPUT}} Zeichen.\n\n### Wird das, was ich tippe, irgendwohin gesendet? {#faq.sent}\n\nNein. Das Tool liest und rechnet im Browser-Tab um, und sein Code stellt keine Netzwerkanfrage, es funktioniert also auch offline. Mit Pro speichert der Verlauf die getippten Timestamps und Daten mit Einheit, Zeitzone und gelesenem Zeitpunkt im Klartext: Ein Master-Passwort verschlüsselt sie nicht. Die Einheit und die Zeitzone werden für das nächste Mal gemerkt.\n\n## Verwandte Tools {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   },
    "en": {
     "front": {
      "slug": "unix-time",
@@ -1079,6 +1126,195 @@
      ]
     },
     "body": "\n# Unix timestamp converter\n\n{{facts.summary}}\n\n{{media.demo}}\n\nThe Unix Time tool reads one field: a Unix timestamp or a date written as text. It shows that moment in every common\nform at once: the number in four units, ISO 8601, RFC 2822, the HTTP date, a readable date, the day of the week and of\nthe year, the ISO week and how long ago it was. Each value has its own copy button.\n\nIt works in the browser tab, offline, and keeps every digit: a timestamp in nanoseconds is not rounded.\n\n## How it works {#how}\n\nType or paste into {{ui:field.label}}. A number is a timestamp; its unit is guessed from the number of digits, and the\nline under the field says how it was read. Choose the unit yourself in {{ui:options.unit}} when the guess is wrong. A\ndate is read as ISO 8601, RFC 2822, an HTTP date or the text JavaScript's `Date` prints. A date without an offset is\nread in the chosen time zone.\n\n{{ui:options.timeZone}} adds a row with the moment in ISO 8601 in that zone; the RFC 2822 and the readable date are\nshown in it too. Type part of a name to find a zone. Until you choose one, the tool uses your computer's time zone.\n\nAn empty field shows the time now, and the rows change every second. {{ui:field.now}} writes the current moment into the\nfield and stops it there. A text the tool cannot read is named under the field with the reason, often with the way to\nwrite it.\n\n## Step by step {#steps}\n\n### Read a timestamp in another time zone {#tour.main}\n\n1. Paste a timestamp: the tool says how it read it and shows every form. {#step.main.paste}\n2. Choose a time zone: a row shows the moment there. {#step.main.pick}\n3. Each row has its own copy button. {#step.main.copy}\n\n### Choose the unit {#tour.unit}\n\n1. Ten digits are read as seconds. {#step.unit.guess}\n2. Choose {{ui:options.units.ms}}: the same number is now a moment in 1970. {#step.unit.milliseconds}\n\n### A date with slashes {#tour.slashes}\n\n{{media.shot.slashes-refused}}\n\n1. A date with slashes is refused, with the same date written with dashes. {#step.slashes.refused}\n\n## Settings {#settings}\n\n{{facts.settings}}\n\n- How a number is read. {{ui:options.units.auto}} guesses from the number of digits: up to 11 are seconds, up to 14\n  milliseconds, up to 17 microseconds, up to 20 nanoseconds. {#setting.unit}\n- The zone the moment is shown in and a date without an offset is read in. By default, your computer's. {#setting.timeZone}\n\n## Limits {#limits}\n\n{{facts.limits}}\n\n## What stays on your computer {#privacy}\n\n{{facts.history}}\n\n## From the new tab {#new-tab}\n\n{{facts.newTab}}\n\n## Questions and answers {#faq}\n\n### Is my timestamp in seconds or milliseconds? {#faq.unit}\n\nWith {{ui:options.unit}} on {{ui:options.units.auto}}, the tool guesses from the number of digits: up to 11 are\nseconds, up to 14 milliseconds, up to 17 microseconds and up to 20 nanoseconds. So `1700000000`, ten digits, is seconds,\nand `1700000000000`, thirteen digits, is milliseconds: the same moment. The line under the field says how the number was\nread. When the guess is wrong, choose the unit yourself, and the same number becomes another moment. More than 20 digits\nis refused. {{ui:options.unit}} applies to numbers only and is turned off while the field holds a date.\n\n### What is a Unix timestamp? {#faq.what}\n\nThe number of seconds since the epoch, 1970-01-01T00:00:00Z, as POSIX defines it ([POSIX, 4.19 Seconds Since the\nEpoch](https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap04.html#tag_04_19)). It can be negative: `-1` is\n1969-12-31T23:59:59Z, and earlier dates are larger negative numbers. It can have a fraction: `1700000000.5` is half a\nsecond after `1700000000`.\n\n### Does Unix time count leap seconds? {#faq.leap}\n\nNo. POSIX counts every day as exactly 86,400 seconds ([POSIX,\n4.19](https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap04.html#tag_04_19)), so a leap second has no\nnumber of its own. A date with second 60, such as `2016-12-31T23:59:60Z`, says {{ui:notes.leapSecond}}\n\n### Does a Unix timestamp have a time zone? {#faq.zone}\n\nNo. It counts from a moment in UTC, so the same number is the same moment everywhere. The time zone changes only how\nthat moment is written: {{ui:options.timeZone}} adds a row with ISO 8601 in that zone, and the RFC 2822 date, the\nreadable date, the day of the week, the day of the year and the ISO week follow it. The four numbers, ISO 8601 in UTC\nand the HTTP date stay the same. Until you choose a zone, the tool uses your computer's.\n\nA date written without an offset is read in the chosen zone, and a note under the field says so. A zone in brackets,\nas in `2023-11-14T23:13:20[Europe/Berlin]` ([RFC 9557](https://www.rfc-editor.org/rfc/rfc9557.html)), is used instead. A\ntime that the clocks skip or repeat when they change is pointed out: for a time that happens twice, the tool shows the\nfirst and gives the second.\n\n### Which date formats can it read? {#faq.formats}\n\n- ISO 8601 and RFC 3339, such as `2023-11-14T22:13:20Z` or `2023-11-14 23:13:20+01:00`, or a date alone ([RFC 3339,\n  section 5.6](https://www.rfc-editor.org/rfc/rfc3339.html#section-5.6)).\n- RFC 2822, such as `Tue, 14 Nov 2023 22:13:20 GMT` ([RFC 5322, section\n  3.3](https://www.rfc-editor.org/rfc/rfc5322.html#section-3.3)).\n- The HTTP date in its three forms, the two obsolete ones too ([RFC 9110, section\n  5.6.7](https://www.rfc-editor.org/rfc/rfc9110.html#section-5.6.7)).\n- The text JavaScript's `Date` prints, such as `Tue Nov 14 2023 23:13:20 GMT+0100 (Central European Standard Time)`.\n\nQuotes around the whole text, as a value copied from JSON or code has, are taken off.\n\n### Why is a date with slashes refused? {#faq.slashes}\n\nThe order of the day and the month differs between countries: `03/04/2023` is March 4 in one and April 3 in another. So\nthe tool reads no date with `/` or `.` and says how to write it with dashes, YYYY-MM-DD. When both readings are\npossible, it names both. When the numbers fit neither, it says {{ui:errors.notReadSlashed}}\n\n### What do the other messages mean? {#faq.messages}\n\n- {{ui:errors.exponent}} A number such as `1.7e9`.\n- {{ui:errors.decimalComma}} A number such as `1700000000,5`.\n- A number with digit separators, such as `1,700,000,000`: the tool gives it back without them.\n- {{ui:notes.finerDropped}} A fraction with more digits than reach one nanosecond, such as `1.0000000001` seconds.\n- A number of eight digits that is also a date from 1900 to 2099, such as `20231114`, is read as a timestamp, and a note\n  says to write the date with dashes.\n- A day of the week that does not match the date is pointed out, and the date is used.\n- {{ui:errors.hours}} {{ui:errors.minutes}} A month or a day that does not exist is named too.\n\n### Can it convert nanoseconds without rounding? {#faq.precision}\n\nYes. The tool counts whole nanoseconds in big integers, not in a JavaScript `Date`, whose time value holds milliseconds\n([ECMAScript, Time Values and Time Range](https://tc39.es/ecma262/#sec-time-values-and-time-range)). So\n`1700000000123456789` keeps every digit in {{ui:results.rows.nanoseconds}} and gives `2023-11-14T22:13:20.123456789Z` in\n{{ui:results.rows.isoUtc}}.\n\n### How do I get the current Unix timestamp? {#faq.now}\n\nLeave the field empty: {{ui:field.showingNow}} The rows change every second. {{ui:field.now}} writes the current moment\ninto the field and stops it there: in milliseconds with {{ui:options.units.auto}} or {{ui:options.units.ms}}, in whole\nseconds with {{ui:options.units.s}}. With {{ui:options.units.us}} or {{ui:options.units.ns}} it writes the milliseconds\nfollowed by zeros.\n\n### What is the largest timestamp it reads, and does it work after 2038? {#faq.limits}\n\nIt works after 2038: `2147483647` is 2038-01-19T03:14:07Z, and the seconds after it are read like any other. The range\nis the one of JavaScript's time values ([ECMAScript, Time Values and Time\nRange](https://tc39.es/ecma262/#sec-time-values-and-time-range)); beyond it the tool says {{ui:errors.outOfRange}} Two\nrows have a narrower range: outside it, the RFC 2822 date and the HTTP date say {{ui:results.years}} The readable date\nsays {{ui:results.beforeAd}} The field takes up to {{facts.limits.MAX_INPUT}} characters.\n\n### Is what I type sent anywhere? {#faq.sent}\n\nNo. The tool reads and converts in the browser tab, and its code makes no network request, so it works offline too. With\nPro, the history keeps the timestamps and dates you typed, with the unit, the time zone and the instant read, in clear:\na master password does not encrypt them. The unit and the time zone are remembered for the next time.\n\n## Related tools {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   },
+   "es": {
+    "front": {
+     "slug": "unix-time",
+     "params": {
+      "demo": {
+       "tour": "main",
+       "poster": "read"
+      },
+      "settings": {
+       "unit": {
+        "label": "ui:options.unit",
+        "values": {
+         "auto": "ui:options.units.auto",
+         "s": "ui:options.units.s",
+         "ms": "ui:options.units.ms",
+         "us": "ui:options.units.us",
+         "ns": "ui:options.units.ns"
+        },
+        "shot": "milliseconds"
+       },
+       "timeZone": {
+        "label": "ui:options.timeZone",
+        "shot": "berlin"
+       }
+      },
+      "limits": [
+       "MAX_INPUT"
+      ],
+      "keyphrases": [
+       "conversor de timestamp unix",
+       "conversor de epoch"
+      ]
+     },
+     "title": "Conversor de timestamp Unix",
+     "description": "Convierte un timestamp Unix (segundos, milisegundos o nanosegundos) en fecha, o una fecha en timestamp, en cualquier zona horaria. Nada sale de la pestaña.",
+     "draft": true,
+     "keywords": [
+      "conversor de timestamp unix",
+      "conversor de epoch",
+      "tiempo unix",
+      "timestamp a fecha",
+      "fecha a timestamp",
+      "epoch en milisegundos"
+     ]
+    },
+    "body": "\n# Conversor de timestamp Unix\n\n{{facts.summary}}\n\n{{media.demo}}\n\nLa herramienta Unix Time lee un solo campo: un timestamp Unix o una fecha escrita como texto. Muestra ese momento en todas\nlas formas habituales a la vez: el número en cuatro unidades, ISO 8601, RFC 2822, la fecha HTTP, una fecha legible, el día\nde la semana y del año, la semana ISO y cuánto hace de ello. Cada valor tiene su propio botón de copiar.\n\nFunciona en la pestaña del navegador, sin conexión, y conserva todos los dígitos: un timestamp en nanosegundos no se\nredondea.\n\n## Cómo funciona {#how}\n\nEscribe o pega en {{ui:field.label}}. Un número es un timestamp; su unidad se adivina por el número de dígitos, y la línea\nbajo el campo dice cómo se leyó. Elige tú la unidad en {{ui:options.unit}} cuando la suposición falle. Una fecha se lee\ncomo ISO 8601, RFC 2822, una fecha HTTP o el texto que imprime el `Date` de JavaScript. Una fecha sin desplazamiento se lee\nen la zona horaria elegida.\n\n{{ui:options.timeZone}} añade una fila con el momento en ISO 8601 en esa zona; la fecha RFC 2822 y la fecha legible se\nmuestran también en ella. Escribe parte de un nombre para hallar una zona. Hasta que elijas una, la herramienta usa la\nzona horaria de tu ordenador.\n\nUn campo vacío muestra la hora de ahora, y las filas cambian cada segundo. {{ui:field.now}} escribe el momento actual en el\ncampo y lo deja ahí. Un texto que la herramienta no puede leer se nombra bajo el campo con el motivo, a menudo con la\nmanera de escribirlo.\n\n## Paso a paso {#steps}\n\n### Leer un timestamp en otra zona horaria {#tour.main}\n\n1. Pega un timestamp: la herramienta dice cómo lo leyó y muestra todas las formas. {#step.main.paste}\n2. Elige una zona horaria: una fila muestra el momento allí. {#step.main.pick}\n3. Cada fila tiene su propio botón de copiar. {#step.main.copy}\n\n### Elegir la unidad {#tour.unit}\n\n1. Diez dígitos se leen como segundos. {#step.unit.guess}\n2. Elige {{ui:options.units.ms}}: el mismo número es ahora un momento de 1970. {#step.unit.milliseconds}\n\n### Una fecha con barras {#tour.slashes}\n\n{{media.shot.slashes-refused}}\n\n1. Una fecha con barras se rechaza, con la misma fecha escrita con guiones. {#step.slashes.refused}\n\n## Ajustes {#settings}\n\n{{facts.settings}}\n\n- Cómo se lee un número. {{ui:options.units.auto}} adivina por el número de dígitos: hasta 11 son segundos, hasta 14\n  milisegundos, hasta 17 microsegundos, hasta 20 nanosegundos. {#setting.unit}\n- La zona en que se muestra el momento y en que se lee una fecha sin desplazamiento. Por defecto, la de tu ordenador.\n  {#setting.timeZone}\n\n## Límites {#limits}\n\n{{facts.limits}}\n\n## Qué se queda en tu ordenador {#privacy}\n\n{{facts.history}}\n\n## Desde la pestaña nueva {#new-tab}\n\n{{facts.newTab}}\n\n## Preguntas y respuestas {#faq}\n\n### ¿Mi timestamp está en segundos o en milisegundos? {#faq.unit}\n\nCon {{ui:options.unit}} en {{ui:options.units.auto}}, la herramienta adivina por el número de dígitos: hasta 11 son\nsegundos, hasta 14 milisegundos, hasta 17 microsegundos y hasta 20 nanosegundos. Así, `1700000000`, diez dígitos, son\nsegundos, y `1700000000000`, trece dígitos, son milisegundos: el mismo momento. La línea bajo el campo dice cómo se leyó\nel número. Cuando la suposición falla, elige tú la unidad, y el mismo número pasa a ser otro momento. Más de 20 dígitos se\nrechaza. {{ui:options.unit}} se aplica solo a números y se desactiva mientras el campo contiene una fecha.\n\n### ¿Qué es un timestamp Unix? {#faq.what}\n\nEl número de segundos desde la época, 1970-01-01T00:00:00Z, como lo define POSIX ([POSIX, 4.19 Seconds Since the\nEpoch](https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap04.html#tag_04_19)). Puede ser negativo: `-1` es\n1969-12-31T23:59:59Z, y las fechas anteriores son números negativos mayores. Puede tener una fracción: `1700000000.5` es\nmedio segundo después de `1700000000`.\n\n### ¿Cuenta el tiempo Unix los segundos intercalares? {#faq.leap}\n\nNo. POSIX cuenta cada día como exactamente 86,400 segundos ([POSIX,\n4.19](https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap04.html#tag_04_19)), así que un segundo\nintercalar no tiene número propio. Una fecha con el segundo 60, como `2016-12-31T23:59:60Z`, dice\n{{ui:notes.leapSecond}}\n\n### ¿Tiene zona horaria un timestamp Unix? {#faq.zone}\n\nNo. Cuenta desde un momento en UTC, así que el mismo número es el mismo momento en todas partes. La zona horaria cambia\nsolo cómo se escribe ese momento: {{ui:options.timeZone}} añade una fila con ISO 8601 en esa zona, y la fecha RFC 2822, la\nfecha legible, el día de la semana, el día del año y la semana ISO la siguen. Los cuatro números, ISO 8601 en UTC y la\nfecha HTTP no cambian. Hasta que elijas una zona, la herramienta usa la de tu ordenador.\n\nUna fecha escrita sin desplazamiento se lee en la zona elegida, y una nota bajo el campo lo dice. Una zona entre\ncorchetes, como en `2023-11-14T23:13:20[Europe/Berlin]` ([RFC 9557](https://www.rfc-editor.org/rfc/rfc9557.html)), se usa\nen su lugar. Una hora que los relojes saltan o repiten al cambiar se señala: para una hora que ocurre dos veces, la\nherramienta muestra la primera y da la segunda.\n\n### ¿Qué formatos de fecha puede leer? {#faq.formats}\n\n- ISO 8601 y RFC 3339, como `2023-11-14T22:13:20Z` o `2023-11-14 23:13:20+01:00`, o una fecha sola ([RFC 3339,\n  sección 5.6](https://www.rfc-editor.org/rfc/rfc3339.html#section-5.6)).\n- RFC 2822, como `Tue, 14 Nov 2023 22:13:20 GMT` ([RFC 5322, sección\n  3.3](https://www.rfc-editor.org/rfc/rfc5322.html#section-3.3)).\n- La fecha HTTP en sus tres formas, también las dos obsoletas ([RFC 9110, sección\n  5.6.7](https://www.rfc-editor.org/rfc/rfc9110.html#section-5.6.7)).\n- El texto que imprime el `Date` de JavaScript, como `Tue Nov 14 2023 23:13:20 GMT+0100 (Central European Standard Time)`.\n\nLas comillas alrededor de todo el texto, como las que tiene un valor copiado de JSON o de código, se quitan.\n\n### ¿Por qué se rechaza una fecha con barras? {#faq.slashes}\n\nEl orden del día y el mes difiere entre países: `03/04/2023` es el 4 de marzo en uno y el 3 de abril en otro. Por eso la\nherramienta no lee ninguna fecha con `/` o `.` y dice cómo escribirla con guiones, AAAA-MM-DD. Cuando son posibles ambas\nlecturas, nombra las dos. Cuando los números no encajan en ninguna, dice {{ui:errors.notReadSlashed}}\n\n### ¿Qué significan los demás mensajes? {#faq.messages}\n\n- {{ui:errors.exponent}} Un número como `1.7e9`.\n- {{ui:errors.decimalComma}} Un número como `1700000000,5`.\n- Un número con separadores de dígitos, como `1,700,000,000`: la herramienta lo devuelve sin ellos.\n- {{ui:notes.finerDropped}} Una fracción con más dígitos de los que alcanzan un nanosegundo, como `1.0000000001`\n  segundos.\n- Un número de ocho dígitos que es también una fecha de 1900 a 2099, como `20231114`, se lee como timestamp, y una nota\n  dice que escribas la fecha con guiones.\n- Un día de la semana que no coincide con la fecha se señala, y se usa la fecha.\n- {{ui:errors.hours}} {{ui:errors.minutes}} También se nombra un mes o un día que no existe.\n\n### ¿Puede convertir nanosegundos sin redondear? {#faq.precision}\n\nSí. La herramienta cuenta nanosegundos enteros en enteros grandes, no en un `Date` de JavaScript, cuyo valor de tiempo\nguarda milisegundos ([ECMAScript, Time Values and Time Range](https://tc39.es/ecma262/#sec-time-values-and-time-range)).\nAsí, `1700000000123456789` conserva todos los dígitos en {{ui:results.rows.nanoseconds}} y da\n`2023-11-14T22:13:20.123456789Z` en {{ui:results.rows.isoUtc}}.\n\n### ¿Cómo obtengo el timestamp Unix actual? {#faq.now}\n\nDeja el campo vacío: {{ui:field.showingNow}} Las filas cambian cada segundo. {{ui:field.now}} escribe el momento actual en\nel campo y lo deja ahí: en milisegundos con {{ui:options.units.auto}} o {{ui:options.units.ms}}, en segundos enteros con\n{{ui:options.units.s}}. Con {{ui:options.units.us}} o {{ui:options.units.ns}} escribe los milisegundos seguidos de ceros.\n\n### ¿Cuál es el mayor timestamp que lee, y funciona después de 2038? {#faq.limits}\n\nFunciona después de 2038: `2147483647` es 2038-01-19T03:14:07Z, y los segundos posteriores se leen como cualquier otro. El\nrango es el de los valores de tiempo de JavaScript ([ECMAScript, Time Values and Time\nRange](https://tc39.es/ecma262/#sec-time-values-and-time-range)); más allá, la herramienta dice {{ui:errors.outOfRange}}\nDos filas tienen un rango más estrecho: fuera de él, la fecha RFC 2822 y la fecha HTTP dicen {{ui:results.years}} La\nfecha legible dice {{ui:results.beforeAd}} El campo admite hasta {{facts.limits.MAX_INPUT}} caracteres.\n\n### ¿Se envía a algún sitio lo que escribo? {#faq.sent}\n\nNo. La herramienta lee y convierte en la pestaña del navegador, y su código no hace ninguna petición de red, así que\nfunciona también sin conexión. Con Pro, el historial guarda los timestamps y fechas que escribiste, con la unidad, la zona\nhoraria y el instante leído, en claro: una contraseña maestra no los cifra. La unidad y la zona horaria se recuerdan para\nla próxima vez.\n\n## Herramientas relacionadas {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   },
+   "fr": {
+    "front": {
+     "slug": "unix-time",
+     "params": {
+      "demo": {
+       "tour": "main",
+       "poster": "read"
+      },
+      "settings": {
+       "unit": {
+        "label": "ui:options.unit",
+        "values": {
+         "auto": "ui:options.units.auto",
+         "s": "ui:options.units.s",
+         "ms": "ui:options.units.ms",
+         "us": "ui:options.units.us",
+         "ns": "ui:options.units.ns"
+        },
+        "shot": "milliseconds"
+       },
+       "timeZone": {
+        "label": "ui:options.timeZone",
+        "shot": "berlin"
+       }
+      },
+      "limits": [
+       "MAX_INPUT"
+      ],
+      "keyphrases": [
+       "convertisseur de timestamp unix",
+       "convertisseur epoch"
+      ]
+     },
+     "title": "Convertisseur de timestamp Unix",
+     "description": "Transformez un timestamp Unix en secondes, millisecondes ou nanosecondes en date, ou une date en timestamp, dans tout fuseau. Rien ne quitte l’onglet.",
+     "draft": true,
+     "keywords": [
+      "convertisseur de timestamp unix",
+      "convertisseur epoch",
+      "heure unix",
+      "timestamp en date",
+      "date en timestamp",
+      "epoch en millisecondes",
+      "unix timestamp converter"
+     ]
+    },
+    "body": "\n# Convertisseur de timestamp Unix\n\n{{facts.summary}}\n\n{{media.demo}}\n\nL’outil Heure Unix lit un seul champ : un timestamp Unix ou une date écrite en texte. Il montre ce moment sous toutes les\nformes courantes à la fois : le nombre en quatre unités, ISO 8601, RFC 2822, la date HTTP, une date lisible, le jour de\nla semaine et de l’année, la semaine ISO et il y a combien de temps c’était. Chaque valeur a son propre bouton de copie.\n\nIl fonctionne dans l’onglet du navigateur, hors ligne, et garde chaque chiffre : un timestamp en nanosecondes n’est pas\narrondi.\n\n## Comment ça marche {#how}\n\nSaisissez ou collez dans {{ui:field.label}}. Un nombre est un timestamp ; son unité est devinée d’après le nombre de\nchiffres, et la ligne sous le champ dit comment il a été lu. Choisissez vous-même l’unité dans {{ui:options.unit}}\nquand la déduction est fausse. Une date est lue comme de l’ISO 8601, de la RFC 2822, une date HTTP ou le texte que\n`Date` de JavaScript imprime. Une date sans décalage est lue dans le fuseau horaire choisi.\n\n{{ui:options.timeZone}} ajoute une ligne avec le moment en ISO 8601 dans ce fuseau ; la RFC 2822 et la date lisible sont\naussi montrées dedans. Saisissez une partie d’un nom pour trouver un fuseau. Tant que vous n’en choisissez pas, l’outil\nutilise le fuseau horaire de votre ordinateur.\n\nUn champ vide montre l’heure actuelle, et les lignes changent chaque seconde. {{ui:field.now}} écrit le moment actuel\ndans le champ et l’y arrête. Un texte que l’outil ne peut pas lire est nommé sous le champ avec la raison, souvent avec\nla façon de l’écrire.\n\n## Pas à pas {#steps}\n\n### Lire un timestamp dans un autre fuseau horaire {#tour.main}\n\n1. Collez un timestamp : l’outil dit comment il l’a lu et montre toutes les formes. {#step.main.paste}\n2. Choisissez un fuseau horaire : une ligne montre le moment là-bas. {#step.main.pick}\n3. Chaque ligne a son propre bouton de copie. {#step.main.copy}\n\n### Choisir l’unité {#tour.unit}\n\n1. Dix chiffres : lus comme des secondes. {#step.unit.guess}\n2. Choisissez {{ui:options.units.ms}} : le même nombre est maintenant un moment de 1970. {#step.unit.milliseconds}\n\n### Une date avec des barres obliques {#tour.slashes}\n\n{{media.shot.slashes-refused}}\n\n1. Une date avec des barres obliques est refusée, avec la même date écrite avec des tirets. {#step.slashes.refused}\n\n## Réglages {#settings}\n\n{{facts.settings}}\n\n- Comment un nombre est lu. {{ui:options.units.auto}} devine d’après le nombre de chiffres : jusqu’à 11 ce sont des\n  secondes, jusqu’à 14 des millisecondes, jusqu’à 17 des microsecondes, jusqu’à 20 des nanosecondes. {#setting.unit}\n- Le fuseau dans lequel le moment est montré et une date sans décalage est lue. Par défaut, celui de votre ordinateur.\n  {#setting.timeZone}\n\n## Limites {#limits}\n\n{{facts.limits}}\n\n## Ce qui reste sur votre ordinateur {#privacy}\n\n{{facts.history}}\n\n## Depuis le nouvel onglet {#new-tab}\n\n{{facts.newTab}}\n\n## Questions et réponses {#faq}\n\n### Mon timestamp est-il en secondes ou en millisecondes ? {#faq.unit}\n\nAvec {{ui:options.unit}} sur {{ui:options.units.auto}}, l’outil devine d’après le nombre de chiffres : jusqu’à 11 ce sont\ndes secondes, jusqu’à 14 des millisecondes, jusqu’à 17 des microsecondes et jusqu’à 20 des nanosecondes. Ainsi\n`1700000000`, dix chiffres, est en secondes, et `1700000000000`, treize chiffres, en millisecondes : le même moment. La\nligne sous le champ dit comment le nombre a été lu. Quand la déduction est fausse, choisissez vous-même l’unité, et le\nmême nombre devient un autre moment. Plus de 20 chiffres est refusé. {{ui:options.unit}} ne vaut que pour les nombres\net est désactivée tant que le champ contient une date.\n\n### Qu’est-ce qu’un timestamp Unix ? {#faq.what}\n\nLe nombre de secondes depuis l’époque, 1970-01-01T00:00:00Z, comme le définit POSIX ([POSIX, 4.19 Seconds Since the\nEpoch](https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap04.html#tag_04_19)). Il peut être négatif : `-1`\nest 1969-12-31T23:59:59Z, et les dates plus anciennes sont des nombres négatifs plus grands. Il peut avoir une\nfraction : `1700000000.5` est une demi-seconde après `1700000000`.\n\n### L’heure Unix compte-t-elle les secondes intercalaires ? {#faq.leap}\n\nNon. POSIX compte chaque jour comme exactement 86 400 secondes ([POSIX,\n4.19](https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap04.html#tag_04_19)) : une seconde intercalaire\nn’a donc pas de nombre à elle. Une date avec la seconde 60, comme `2016-12-31T23:59:60Z`, dit {{ui:notes.leapSecond}}\n\n### Un timestamp Unix a-t-il un fuseau horaire ? {#faq.zone}\n\nNon. Il compte depuis un moment en UTC : le même nombre est donc le même moment partout. Le fuseau horaire ne change que\nla façon d’écrire ce moment : {{ui:options.timeZone}} ajoute une ligne avec l’ISO 8601 dans ce fuseau, et la date RFC\n2822, la date lisible, le jour de la semaine, le jour de l’année et la semaine ISO le suivent. Les quatre nombres,\nl’ISO 8601 en UTC et la date HTTP restent les mêmes. Tant que vous ne choisissez pas de fuseau, l’outil utilise celui de\nvotre ordinateur.\n\nUne date écrite sans décalage est lue dans le fuseau choisi, et une note sous le champ le dit. Un fuseau entre crochets,\ncomme dans `2023-11-14T23:13:20[Europe/Berlin]` ([RFC 9557](https://www.rfc-editor.org/rfc/rfc9557.html)), est utilisé à\nla place. Une heure que les horloges sautent ou répètent quand elles changent est signalée : pour une heure qui se\nproduit deux fois, l’outil montre la première et donne la seconde.\n\n### Quels formats de date peut-il lire ? {#faq.formats}\n\n- ISO 8601 et RFC 3339, comme `2023-11-14T22:13:20Z` ou `2023-11-14 23:13:20+01:00`, ou une date seule ([RFC 3339,\n  section 5.6](https://www.rfc-editor.org/rfc/rfc3339.html#section-5.6)).\n- RFC 2822, comme `Tue, 14 Nov 2023 22:13:20 GMT` ([RFC 5322, section\n  3.3](https://www.rfc-editor.org/rfc/rfc5322.html#section-3.3)).\n- La date HTTP sous ses trois formes, les deux obsolètes aussi ([RFC 9110, section\n  5.6.7](https://www.rfc-editor.org/rfc/rfc9110.html#section-5.6.7)).\n- Le texte que `Date` de JavaScript imprime, comme `Tue Nov 14 2023 23:13:20 GMT+0100 (Central European Standard Time)`.\n\nLes guillemets autour de tout le texte, comme en a une valeur copiée depuis du JSON ou du code, sont retirés.\n\n### Pourquoi une date avec des barres obliques est-elle refusée ? {#faq.slashes}\n\nL’ordre du jour et du mois diffère selon les pays : `03/04/2023` est le 4 mars dans l’un et le 3 avril dans l’autre.\nL’outil ne lit donc aucune date avec `/` ou `.` et dit comment l’écrire avec des tirets, AAAA-MM-JJ. Quand les deux\nlectures sont possibles, il nomme les deux. Quand les nombres ne conviennent à aucune, il dit {{ui:errors.notReadSlashed}}\n\n### Que signifient les autres messages ? {#faq.messages}\n\n- {{ui:errors.exponent}} Un nombre comme `1.7e9`.\n- {{ui:errors.decimalComma}} Un nombre comme `1700000000,5`.\n- Un nombre avec des séparateurs de chiffres, comme `1,700,000,000` : l’outil le redonne sans eux.\n- {{ui:notes.finerDropped}} Une fraction avec plus de chiffres que n’en atteint une nanoseconde, comme `1.0000000001`\n  seconde.\n- Un nombre de huit chiffres qui est aussi une date de 1900 à 2099, comme `20231114`, est lu comme un timestamp, et une\n  note dit d’écrire la date avec des tirets.\n- Un jour de la semaine qui ne correspond pas à la date est signalé, et la date est utilisée.\n- {{ui:errors.hours}} {{ui:errors.minutes}} Un mois ou un jour qui n’existe pas est nommé aussi.\n\n### Peut-il convertir des nanosecondes sans arrondi ? {#faq.precision}\n\nOui. L’outil compte des nanosecondes entières en grands entiers, pas dans un `Date` JavaScript, dont la valeur de temps\ntient des millisecondes ([ECMAScript, Time Values and Time Range](https://tc39.es/ecma262/#sec-time-values-and-time-range)).\nAinsi `1700000000123456789` garde chaque chiffre dans {{ui:results.rows.nanoseconds}} et donne\n`2023-11-14T22:13:20.123456789Z` dans {{ui:results.rows.isoUtc}}.\n\n### Comment obtenir le timestamp Unix actuel ? {#faq.now}\n\nLaissez le champ vide : {{ui:field.showingNow}} Les lignes changent chaque seconde. {{ui:field.now}} écrit le moment\nactuel dans le champ et l’y arrête : en millisecondes avec {{ui:options.units.auto}} ou {{ui:options.units.ms}}, en\nsecondes entières avec {{ui:options.units.s}}. Avec {{ui:options.units.us}} ou {{ui:options.units.ns}}, il écrit les\nmillisecondes suivies de zéros.\n\n### Quel est le plus grand timestamp qu’il lit, et fonctionne-t-il après 2038 ? {#faq.limits}\n\nIl fonctionne après 2038 : `2147483647` est 2038-01-19T03:14:07Z, et les secondes suivantes sont lues comme toutes les\nautres. La plage est celle des valeurs de temps de JavaScript ([ECMAScript, Time Values and Time\nRange](https://tc39.es/ecma262/#sec-time-values-and-time-range)) ; au-delà, l’outil dit {{ui:errors.outOfRange}} Deux\nlignes ont une plage plus étroite : en dehors, la date RFC 2822 et la date HTTP disent {{ui:results.years}} La date\nlisible dit {{ui:results.beforeAd}} Le champ prend jusqu’à {{facts.limits.MAX_INPUT}} caractères.\n\n### Ce que je saisis est-il envoyé quelque part ? {#faq.sent}\n\nNon. L’outil lit et convertit dans l’onglet du navigateur, et son code ne fait aucune requête réseau : il fonctionne\ndonc hors ligne. Avec Pro, l’historique garde les timestamps et les dates que vous avez saisis, avec l’unité, le fuseau\nhoraire et l’instant lu, en clair : un mot de passe principal ne les chiffre pas. L’unité et le fuseau horaire sont\nretenus pour la prochaine fois.\n\n## Outils liés {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   },
+   "pt_BR": {
+    "front": {
+     "slug": "unix-time",
+     "params": {
+      "demo": {
+       "tour": "main",
+       "poster": "read"
+      },
+      "settings": {
+       "unit": {
+        "label": "ui:options.unit",
+        "values": {
+         "auto": "ui:options.units.auto",
+         "s": "ui:options.units.s",
+         "ms": "ui:options.units.ms",
+         "us": "ui:options.units.us",
+         "ns": "ui:options.units.ns"
+        },
+        "shot": "milliseconds"
+       },
+       "timeZone": {
+        "label": "ui:options.timeZone",
+        "shot": "berlin"
+       }
+      },
+      "limits": [
+       "MAX_INPUT"
+      ],
+      "keyphrases": [
+       "conversor de timestamp unix",
+       "conversor de epoch"
+      ]
+     },
+     "title": "Conversor de timestamp Unix",
+     "description": "Transforme um timestamp Unix em segundos, milissegundos ou nanossegundos em data, ou uma data em timestamp, em qualquer fuso horário. Nada sai da guia.",
+     "draft": true,
+     "keywords": [
+      "conversor de timestamp unix",
+      "conversor de epoch",
+      "tempo unix",
+      "timestamp para data",
+      "data para timestamp",
+      "epoch em milissegundos"
+     ]
+    },
+    "body": "\n# Conversor de timestamp Unix\n\n{{facts.summary}}\n\n{{media.demo}}\n\nA ferramenta Unix Time lê um campo: um timestamp Unix ou uma data escrita como texto. Ela mostra esse momento em todas as\nformas comuns de uma vez: o número em quatro unidades, ISO 8601, RFC 2822, a data HTTP, uma data legível, o dia da semana e\ndo ano, a semana ISO e há quanto tempo foi. Cada valor tem o seu botão de copiar.\n\nFunciona na guia do navegador, offline, e mantém todos os dígitos: um timestamp em nanossegundos não é arredondado.\n\n## Como funciona {#how}\n\nDigite ou cole em {{ui:field.label}}. Um número é um timestamp; a unidade dele é deduzida pela quantidade de dígitos, e a\nlinha abaixo do campo diz como foi lido. Escolha a unidade você mesmo em {{ui:options.unit}} quando o palpite estiver errado.\nUma data é lida como ISO 8601, RFC 2822, uma data HTTP ou o texto que o `Date` do JavaScript imprime. Uma data sem\ndeslocamento é lida no fuso horário escolhido.\n\n{{ui:options.timeZone}} acrescenta uma linha com o momento em ISO 8601 nesse fuso; a RFC 2822 e a data legível também são\nmostradas nele. Digite parte de um nome para achar um fuso. Até você escolher um, a ferramenta usa o fuso horário do seu\ncomputador.\n\nUm campo vazio mostra a hora de agora, e as linhas mudam a cada segundo. {{ui:field.now}} escreve o momento atual no campo\ne o para ali. Um texto que a ferramenta não consegue ler é nomeado abaixo do campo com o motivo, muitas vezes com o jeito de\nescrevê-lo.\n\n## Passo a passo {#steps}\n\n### Ler um timestamp em outro fuso horário {#tour.main}\n\n1. Cole um timestamp: a ferramenta diz como o leu e mostra todas as formas. {#step.main.paste}\n2. Escolha um fuso horário: uma linha mostra o momento lá. {#step.main.pick}\n3. Cada linha tem o seu botão de copiar. {#step.main.copy}\n\n### Escolher a unidade {#tour.unit}\n\n1. Dez dígitos são lidos como segundos. {#step.unit.guess}\n2. Escolha {{ui:options.units.ms}}: o mesmo número agora é um momento de 1970. {#step.unit.milliseconds}\n\n### Uma data com barras {#tour.slashes}\n\n{{media.shot.slashes-refused}}\n\n1. Uma data com barras é recusada, com a mesma data escrita com hifens. {#step.slashes.refused}\n\n## Configurações {#settings}\n\n{{facts.settings}}\n\n- Como um número é lido. {{ui:options.units.auto}} deduz pela quantidade de dígitos: até 11 são segundos, até 14\n  milissegundos, até 17 microssegundos, até 20 nanossegundos. {#setting.unit}\n- O fuso em que o momento é mostrado e em que uma data sem deslocamento é lida. Por padrão, o do seu computador.\n  {#setting.timeZone}\n\n## Limites {#limits}\n\n{{facts.limits}}\n\n## O que fica no seu computador {#privacy}\n\n{{facts.history}}\n\n## Da nova guia {#new-tab}\n\n{{facts.newTab}}\n\n## Perguntas e respostas {#faq}\n\n### Meu timestamp está em segundos ou milissegundos? {#faq.unit}\n\nCom {{ui:options.unit}} em {{ui:options.units.auto}}, a ferramenta deduz pela quantidade de dígitos: até 11 são segundos,\naté 14 milissegundos, até 17 microssegundos e até 20 nanossegundos. Assim `1700000000`, dez dígitos, são segundos, e\n`1700000000000`, treze dígitos, são milissegundos: o mesmo momento. A linha abaixo do campo diz como o número foi lido.\nQuando o palpite estiver errado, escolha a unidade você mesmo, e o mesmo número vira outro momento. Mais de 20 dígitos é\nrecusado. {{ui:options.unit}} vale só para números e fica desligado enquanto o campo contém uma data.\n\n### O que é um timestamp Unix? {#faq.what}\n\nO número de segundos desde a época, 1970-01-01T00:00:00Z, como o POSIX define ([POSIX, 4.19 Seconds Since the Epoch](https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap04.html#tag_04_19)).\nPode ser negativo: `-1` é 1969-12-31T23:59:59Z, e datas anteriores são números negativos maiores. Pode ter fração:\n`1700000000.5` é meio segundo depois de `1700000000`.\n\n### O tempo Unix conta segundos bissextos? {#faq.leap}\n\nNão. O POSIX conta todo dia como exatamente 86.400 segundos ([POSIX, 4.19](https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap04.html#tag_04_19)),\nentão um segundo bissexto não tem número próprio. Uma data com o segundo 60, como `2016-12-31T23:59:60Z`, diz\n{{ui:notes.leapSecond}}\n\n### Um timestamp Unix tem fuso horário? {#faq.zone}\n\nNão. Ele conta a partir de um momento em UTC, então o mesmo número é o mesmo momento em qualquer lugar. O fuso horário muda\nsó como esse momento é escrito: {{ui:options.timeZone}} acrescenta uma linha com ISO 8601 nesse fuso, e a data RFC 2822, a\ndata legível, o dia da semana, o dia do ano e a semana ISO o acompanham. Os quatro números, o ISO 8601 em UTC e a data HTTP\nficam iguais. Até você escolher um fuso, a ferramenta usa o do seu computador.\n\nUma data escrita sem deslocamento é lida no fuso escolhido, e uma nota abaixo do campo diz isso. Um fuso entre colchetes,\ncomo em `2023-11-14T23:13:20[Europe/Berlin]` ([RFC 9557](https://www.rfc-editor.org/rfc/rfc9557.html)), é usado no lugar.\nUm horário que os relógios pulam ou repetem quando mudam é apontado: para um horário que acontece duas vezes, a ferramenta\nmostra o primeiro e informa o segundo.\n\n### Que formatos de data ele consegue ler? {#faq.formats}\n\n- ISO 8601 e RFC 3339, como `2023-11-14T22:13:20Z` ou `2023-11-14 23:13:20+01:00`, ou uma data sozinha ([RFC 3339, seção 5.6](https://www.rfc-editor.org/rfc/rfc3339.html#section-5.6)).\n- RFC 2822, como `Tue, 14 Nov 2023 22:13:20 GMT` ([RFC 5322, seção 3.3](https://www.rfc-editor.org/rfc/rfc5322.html#section-3.3)).\n- A data HTTP nas suas três formas, as duas obsoletas também ([RFC 9110, seção 5.6.7](https://www.rfc-editor.org/rfc/rfc9110.html#section-5.6.7)).\n- O texto que o `Date` do JavaScript imprime, como `Tue Nov 14 2023 23:13:20 GMT+0100 (Central European Standard Time)`.\n\nAspas em volta do texto inteiro, como as de um valor copiado de JSON ou de código, são retiradas.\n\n### Por que uma data com barras é recusada? {#faq.slashes}\n\nA ordem do dia e do mês difere entre países: `03/04/2023` é 4 de março em um e 3 de abril em outro. Por isso a ferramenta\nnão lê nenhuma data com `/` ou `.` e diz como escrevê-la com hifens, AAAA-MM-DD. Quando as duas leituras são possíveis, ela\nnomeia as duas. Quando os números não servem em nenhuma, ela diz {{ui:errors.notReadSlashed}}\n\n### O que significam as outras mensagens? {#faq.messages}\n\n- {{ui:errors.exponent}} Um número como `1.7e9`.\n- {{ui:errors.decimalComma}} Um número como `1700000000,5`.\n- Um número com separadores de dígitos, como `1,700,000,000`: a ferramenta o devolve sem eles.\n- {{ui:notes.finerDropped}} Uma fração com mais dígitos do que chegam a um nanossegundo, como `1.0000000001` segundos.\n- Um número de oito dígitos que também é uma data de 1900 a 2099, como `20231114`, é lido como timestamp, e uma nota diz\n  para escrever a data com hifens.\n- Um dia da semana que não combina com a data é apontado, e a data é usada.\n- {{ui:errors.hours}} {{ui:errors.minutes}} Um mês ou um dia que não existe também é nomeado.\n\n### Ele converte nanossegundos sem arredondar? {#faq.precision}\n\nSim. A ferramenta conta nanossegundos inteiros em inteiros grandes, e não em um `Date` do JavaScript, cujo valor de tempo\nguarda milissegundos ([ECMAScript, Time Values and Time Range](https://tc39.es/ecma262/#sec-time-values-and-time-range)).\nAssim `1700000000123456789` mantém todos os dígitos em {{ui:results.rows.nanoseconds}} e dá\n`2023-11-14T22:13:20.123456789Z` em {{ui:results.rows.isoUtc}}.\n\n### Como obtenho o timestamp Unix atual? {#faq.now}\n\nDeixe o campo vazio: {{ui:field.showingNow}} As linhas mudam a cada segundo. {{ui:field.now}} escreve o momento atual no\ncampo e o para ali: em milissegundos com {{ui:options.units.auto}} ou {{ui:options.units.ms}}, em segundos inteiros com\n{{ui:options.units.s}}. Com {{ui:options.units.us}} ou {{ui:options.units.ns}} ele escreve os milissegundos seguidos de\nzeros.\n\n### Qual é o maior timestamp que ele lê, e funciona depois de 2038? {#faq.limits}\n\nFunciona depois de 2038: `2147483647` é 2038-01-19T03:14:07Z, e os segundos depois dele são lidos como quaisquer outros. O\nintervalo é o dos valores de tempo do JavaScript ([ECMAScript, Time Values and Time Range](https://tc39.es/ecma262/#sec-time-values-and-time-range));\nalém dele a ferramenta diz {{ui:errors.outOfRange}} Duas linhas têm um intervalo mais estreito: fora dele, a data RFC 2822 e\na data HTTP dizem {{ui:results.years}} A data legível diz {{ui:results.beforeAd}} O campo aceita até\n{{facts.limits.MAX_INPUT}} caracteres.\n\n### O que eu digito é enviado a algum lugar? {#faq.sent}\n\nNão. A ferramenta lê e converte na guia do navegador, e o código dela não faz nenhuma requisição de rede, então funciona\noffline também. Com o Pro, o histórico guarda os timestamps e as datas que você digitou, com a unidade, o fuso horário e o\ninstante lido, em texto aberto: uma senha mestra não os criptografa. A unidade e o fuso horário são lembrados para a\npróxima vez.\n\n## Ferramentas relacionadas {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   },
+   "ru": {
+    "front": {
+     "slug": "unix-time",
+     "params": {
+      "demo": {
+       "tour": "main",
+       "poster": "read"
+      },
+      "settings": {
+       "unit": {
+        "label": "ui:options.unit",
+        "values": {
+         "auto": "ui:options.units.auto",
+         "s": "ui:options.units.s",
+         "ms": "ui:options.units.ms",
+         "us": "ui:options.units.us",
+         "ns": "ui:options.units.ns"
+        },
+        "shot": "milliseconds"
+       },
+       "timeZone": {
+        "label": "ui:options.timeZone",
+        "shot": "berlin"
+       }
+      },
+      "limits": [
+       "MAX_INPUT"
+      ],
+      "keyphrases": [
+       "конвертер unix времени",
+       "конвертер epoch"
+      ]
+     },
+     "title": "Конвертер Unix-времени",
+     "description": "Превращайте метку времени Unix в секундах, миллисекундах или наносекундах в дату, а дату — в метку, в любом часовом поясе. Ничто не покидает вкладку.",
+     "draft": true,
+     "keywords": [
+      "конвертер unix времени",
+      "конвертер epoch",
+      "unix время",
+      "метка времени в дату",
+      "дата в метку времени",
+      "epoch в миллисекундах"
+     ]
+    },
+    "body": "\n# Конвертер Unix-времени\n\n{{facts.summary}}\n\n{{media.demo}}\n\nИнструмент «Unix-время» читает одно поле: метку времени Unix или дату, записанную текстом. Он показывает этот момент\nсразу во всех привычных видах: число в четырёх единицах, ISO 8601, RFC 2822, дату HTTP, читаемую дату, день недели и\nдень года, неделю ISO и то, сколько времени прошло. У каждого значения своя кнопка копирования.\n\nОн работает во вкладке браузера, без сети, и сохраняет каждую цифру: метка в наносекундах не округляется.\n\n## Как это работает {#how}\n\nВведите или вставьте текст в {{ui:field.label}}. Число — это метка времени; её единица угадывается по числу цифр, а\nстрока под полем говорит, как число прочитано. Если догадка неверна, выберите единицу сами в {{ui:options.unit}}. Дата\nчитается как ISO 8601, RFC 2822, дата HTTP или текст, который печатает `Date` в JavaScript. Дата без смещения читается в\nвыбранном часовом поясе.\n\n{{ui:options.timeZone}} добавляет строку с моментом в ISO 8601 в этом поясе; в нём же показываются RFC 2822 и читаемая\nдата. Введите часть названия, чтобы найти пояс. Пока вы не выбрали пояс, инструмент использует часовой пояс вашего\nкомпьютера.\n\nПустое поле показывает текущее время, а строки меняются каждую секунду. {{ui:field.now}} записывает текущий момент в поле\nи останавливает его там. Текст, который инструмент не может прочитать, называется под полем с причиной, часто вместе с\nтем, как его записать.\n\n## Пошагово {#steps}\n\n### Прочтите метку времени в другом часовом поясе {#tour.main}\n\n1. Вставьте метку: инструмент скажет, как её прочёл, и покажет все виды. {#step.main.paste}\n2. Выберите часовой пояс: строка покажет момент там. {#step.main.pick}\n3. У каждой строки своя кнопка копирования. {#step.main.copy}\n\n### Выберите единицу {#tour.unit}\n\n1. Десять цифр читаются как секунды. {#step.unit.guess}\n2. Выберите {{ui:options.units.ms}}: то же число — уже момент в 1970 году. {#step.unit.milliseconds}\n\n### Дата с косыми чертами {#tour.slashes}\n\n{{media.shot.slashes-refused}}\n\n1. Дата с косыми чертами отклоняется, с той же датой через дефисы. {#step.slashes.refused}\n\n## Настройки {#settings}\n\n{{facts.settings}}\n\n- Как читается число. {{ui:options.units.auto}} угадывает по числу цифр: до 11 — секунды, до 14 — миллисекунды, до 17 —\n  микросекунды, до 20 — наносекунды. {#setting.unit}\n- Пояс, в котором показывается момент и в котором читается дата без смещения. По умолчанию — пояс вашего компьютера.\n  {#setting.timeZone}\n\n## Лимиты {#limits}\n\n{{facts.limits}}\n\n## Что остаётся на вашем компьютере {#privacy}\n\n{{facts.history}}\n\n## С новой вкладки {#new-tab}\n\n{{facts.newTab}}\n\n## Вопросы и ответы {#faq}\n\n### Моя метка времени в секундах или миллисекундах? {#faq.unit}\n\nЕсли в {{ui:options.unit}} выбрано {{ui:options.units.auto}}, инструмент угадывает по числу цифр: до 11 — секунды, до 14 —\nмиллисекунды, до 17 — микросекунды и до 20 — наносекунды. Так `1700000000`, десять цифр, — это секунды, а\n`1700000000000`, тринадцать цифр, — миллисекунды: тот же момент. Строка под полем говорит, как число прочитано. Если\nдогадка неверна, выберите единицу сами, и то же число станет другим моментом. Больше 20 цифр отклоняется.\n{{ui:options.unit}} относится только к числам и отключается, пока в поле дата.\n\n### Что такое метка времени Unix? {#faq.what}\n\nЧисло секунд с эпохи, 1970-01-01T00:00:00Z, как его определяет POSIX ([POSIX, 4.19 Seconds Since the\nEpoch](https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap04.html#tag_04_19)). Оно может быть\nотрицательным: `-1` — это 1969-12-31T23:59:59Z, а более ранние даты — большие по модулю отрицательные числа. У него может\nбыть дробная часть: `1700000000.5` — на полсекунды позже `1700000000`.\n\n### Учитывает ли Unix-время високосные секунды? {#faq.leap}\n\nНет. POSIX считает каждые сутки ровно 86 400 секундами ([POSIX,\n4.19](https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap04.html#tag_04_19)), поэтому у високосной секунды\nсобственного номера нет. Дата с секундой 60, например `2016-12-31T23:59:60Z`, получает {{ui:notes.leapSecond}}\n\n### Есть ли у метки времени Unix часовой пояс? {#faq.zone}\n\nНет. Она считается от момента в UTC, поэтому одно и то же число — один и тот же момент везде. Часовой пояс меняет только\nзапись этого момента: {{ui:options.timeZone}} добавляет строку с ISO 8601 в этом поясе, а дата RFC 2822, читаемая дата,\nдень недели, день года и неделя ISO следуют за ним. Четыре числа, ISO 8601 в UTC и дата HTTP остаются прежними. Пока вы не\nвыбрали пояс, инструмент использует пояс вашего компьютера.\n\nДата, записанная без смещения, читается в выбранном поясе, и заметка под полем об этом говорит. Пояс в скобках, как в\n`2023-11-14T23:13:20[Europe/Berlin]` ([RFC 9557](https://www.rfc-editor.org/rfc/rfc9557.html)), используется вместо него.\nВремя, которое часы пропускают или повторяют при переводе, отмечается: для времени, которое бывает дважды, инструмент\nпоказывает первое и называет второе.\n\n### Какие форматы дат он читает? {#faq.formats}\n\n- ISO 8601 и RFC 3339, например `2023-11-14T22:13:20Z` или `2023-11-14 23:13:20+01:00`, либо одну дату ([RFC 3339,\n  раздел 5.6](https://www.rfc-editor.org/rfc/rfc3339.html#section-5.6)).\n- RFC 2822, например `Tue, 14 Nov 2023 22:13:20 GMT` ([RFC 5322, раздел\n  3.3](https://www.rfc-editor.org/rfc/rfc5322.html#section-3.3)).\n- Дату HTTP в трёх видах, в том числе двух устаревших ([RFC 9110, раздел\n  5.6.7](https://www.rfc-editor.org/rfc/rfc9110.html#section-5.6.7)).\n- Текст, который печатает `Date` в JavaScript, например `Tue Nov 14 2023 23:13:20 GMT+0100 (Central European Standard Time)`.\n\nКавычки вокруг всего текста, как у значения, скопированного из JSON или кода, снимаются.\n\n### Почему дата с косыми чертами отклоняется? {#faq.slashes}\n\nПорядок дня и месяца в разных странах различается: `03/04/2023` — это 4 марта в одной и 3 апреля в другой. Поэтому\nинструмент не читает даты с `/` или `.` и говорит, как записать их через дефисы, ГГГГ-ММ-ДД. Если возможны оба прочтения,\nон называет оба. Если числа не подходят ни к одному, он говорит {{ui:errors.notReadSlashed}}\n\n### Что значат остальные сообщения? {#faq.messages}\n\n- {{ui:errors.exponent}} Число вроде `1.7e9`.\n- {{ui:errors.decimalComma}} Число вроде `1700000000,5`.\n- Число с разделителями разрядов, например `1,700,000,000`: инструмент возвращает его без них.\n- {{ui:notes.finerDropped}} Дробь с большим числом цифр, чем достаёт до одной наносекунды, например `1.0000000001`\n  секунды.\n- Восьмизначное число, которое одновременно является датой между 1900 и 2099 годами, например `20231114`, читается как\n  метка времени, а заметка просит записать дату через дефисы.\n- День недели, не совпадающий с датой, отмечается, а дата используется.\n- {{ui:errors.hours}} {{ui:errors.minutes}} Несуществующий месяц или день тоже называется.\n\n### Умеет ли он переводить наносекунды без округления? {#faq.precision}\n\nДа. Инструмент считает целые наносекунды большими целыми числами, а не в `Date` JavaScript, у которого значение времени\nхранит миллисекунды ([ECMAScript, Time Values and Time Range](https://tc39.es/ecma262/#sec-time-values-and-time-range)).\nТак `1700000000123456789` сохраняет каждую цифру в {{ui:results.rows.nanoseconds}} и даёт `2023-11-14T22:13:20.123456789Z`\nв {{ui:results.rows.isoUtc}}.\n\n### Как получить текущую метку времени Unix? {#faq.now}\n\nОставьте поле пустым: {{ui:field.showingNow}} Строки меняются каждую секунду. {{ui:field.now}} записывает текущий момент\nв поле и останавливает его там: в миллисекундах при {{ui:options.units.auto}} или {{ui:options.units.ms}}, в целых\nсекундах при {{ui:options.units.s}}. При {{ui:options.units.us}} или {{ui:options.units.ns}} он пишет миллисекунды,\nза которыми идут нули.\n\n### Какую наибольшую метку он читает и работает ли после 2038 года? {#faq.limits}\n\nПосле 2038 года он работает: `2147483647` — это 2038-01-19T03:14:07Z, а секунды после неё читаются как любые другие.\nДиапазон — тот же, что у значений времени JavaScript ([ECMAScript, Time Values and Time\nRange](https://tc39.es/ecma262/#sec-time-values-and-time-range)); за его пределами инструмент говорит\n{{ui:errors.outOfRange}} У двух строк диапазон уже: за ним дата RFC 2822 и дата HTTP говорят {{ui:results.years}}\nЧитаемая дата говорит {{ui:results.beforeAd}} Поле принимает до {{facts.limits.MAX_INPUT}} знаков.\n\n### Отправляется ли набранное куда-нибудь? {#faq.sent}\n\nНет. Инструмент читает и преобразует во вкладке браузера, а его код не делает сетевых запросов, поэтому он работает и без\nсети. С Pro история хранит набранные метки и даты вместе с единицей, часовым поясом и прочитанным моментом открытым\nтекстом: мастер-пароль их не шифрует. Единица и часовой пояс запоминаются до следующего раза.\n\n## Похожие инструменты {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
    }
   },
   "links": {
@@ -1097,31 +1333,56 @@
     {
      "tool": "date-calc",
      "reason": {
-      "en": "The difference between two moments, or a moment plus a duration."
+      "en": "The difference between two moments, or a moment plus a duration.",
+      "de": "Die Differenz zwischen zwei Zeitpunkten oder ein Zeitpunkt plus eine Dauer.",
+      "es": "La diferencia entre dos momentos, o un momento más una duración.",
+      "fr": "La différence entre deux moments, ou un moment plus une durée.",
+      "pt_BR": "A diferença entre dois momentos, ou um momento mais uma duração.",
+      "ru": "Разница между двумя моментами или момент плюс промежуток."
      }
     },
     {
      "tool": "cron",
      "reason": {
-      "en": "List the next runs of a cron expression."
+      "en": "List the next runs of a cron expression.",
+      "de": "Listen Sie die nächsten Ausführungen eines Cron-Ausdrucks auf.",
+      "es": "Lista las próximas ejecuciones de una expresión cron.",
+      "fr": "Listez les prochaines exécutions d’une expression cron.",
+      "pt_BR": "Liste as próximas execuções de uma expressão cron.",
+      "ru": "Покажите ближайшие запуски выражения cron."
      }
     },
     {
      "tool": "jwt",
      "reason": {
-      "en": "A token's exp, nbf and iat are Unix times: read them with their token."
+      "en": "A token's exp, nbf and iat are Unix times: read them with their token.",
+      "de": "exp, nbf und iat eines Tokens sind Unix-Zeiten: Lesen Sie sie zusammen mit ihrem Token.",
+      "es": "Los exp, nbf e iat de un token son tiempos Unix: léelos junto con su token.",
+      "fr": "exp, nbf et iat d’un jeton sont des heures Unix : lisez-les avec leur jeton.",
+      "pt_BR": "O exp, o nbf e o iat de um token são horários Unix: leia-os junto com o token.",
+      "ru": "exp, nbf и iat токена — это время Unix: прочитайте их вместе с токеном."
      }
     },
     {
      "tool": "uuid",
      "reason": {
-      "en": "A UUID v7 or a ULID carries a time: inspect it."
+      "en": "A UUID v7 or a ULID carries a time: inspect it.",
+      "de": "Eine UUID v7 oder eine ULID trägt eine Zeit: Untersuchen Sie sie.",
+      "es": "Un UUID v7 o un ULID lleva una hora: inspecciónalo.",
+      "fr": "Un UUID v7 ou un ULID porte une heure : inspectez-le.",
+      "pt_BR": "Um UUID v7 ou um ULID carrega um horário: inspecione-o.",
+      "ru": "UUID v7 или ULID несёт время: разберите его."
      }
     },
     {
      "tool": "number-base",
      "reason": {
-      "en": "Convert the timestamp to hex or binary."
+      "en": "Convert the timestamp to hex or binary.",
+      "de": "Wandeln Sie den Zeitstempel in Hex oder Binär um.",
+      "es": "Convierte la marca de tiempo a hexadecimal o binario.",
+      "fr": "Convertissez le timestamp en hex ou en binaire.",
+      "pt_BR": "Converta o timestamp em hex ou binário.",
+      "ru": "Переведите метку времени в hex или двоичную запись."
      }
     }
    ]
@@ -1130,7 +1391,7 @@
    "version": 1,
    "tool": "unix-time",
    "facts": "9e5c310ea9cbe0ce",
-   "links": "787fd5abb35577cf",
+   "links": "91299bb9e44e349a",
    "tours": {
     "main": {
      "source": "4d63db17ea254585",
@@ -1153,6 +1414,47 @@
     }
    },
    "pages": {
+    "de": {
+     "front": "523ab4a49d581445",
+     "sections": {
+      "_top": {
+       "text": "05543969ca727e8d",
+       "refs": "cd8c65213afa9d61"
+      },
+      "how": {
+       "text": "37b58d319937e020",
+       "refs": "e2557dc3a223c5a6"
+      },
+      "steps": {
+       "text": "07f80e19653099e3",
+       "refs": "64adf08b5da02b80"
+      },
+      "settings": {
+       "text": "e20ec7595a2ca21d",
+       "refs": "61321250a752f099"
+      },
+      "limits": {
+       "text": "6133be9b05cbf074",
+       "refs": "93b6571506e69d04"
+      },
+      "privacy": {
+       "text": "ea371938f89a9553",
+       "refs": "4650a78357f15afb"
+      },
+      "new-tab": {
+       "text": "f20da4affd9d2891",
+       "refs": "241a95032ba48577"
+      },
+      "faq": {
+       "text": "a4c45a71b09bfdb3",
+       "refs": "8d4345afdb785f74"
+      },
+      "related": {
+       "text": "6e092719422dda30",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    },
     "en": {
      "front": "49630f76b2c13bb1",
      "sections": {
@@ -1190,6 +1492,170 @@
       },
       "related": {
        "text": "a80875a5ef6ed01d",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    },
+    "es": {
+     "front": "dc2aff7a3ff80e16",
+     "sections": {
+      "_top": {
+       "text": "b89d921a598bae31",
+       "refs": "ced69052328b19eb"
+      },
+      "how": {
+       "text": "327bd10cb54506e6",
+       "refs": "d9a885e87e61c79e"
+      },
+      "steps": {
+       "text": "32ff14e313c10281",
+       "refs": "45a65eaad3f5deb9"
+      },
+      "settings": {
+       "text": "e91c290432b84740",
+       "refs": "1732dc139f893f07"
+      },
+      "limits": {
+       "text": "7ac69069aedce3ff",
+       "refs": "93b6571506e69d04"
+      },
+      "privacy": {
+       "text": "c580002b1b9ab248",
+       "refs": "4650a78357f15afb"
+      },
+      "new-tab": {
+       "text": "9489cafc579369af",
+       "refs": "241a95032ba48577"
+      },
+      "faq": {
+       "text": "d2edb2beb940f582",
+       "refs": "54bb564c9833f4dd"
+      },
+      "related": {
+       "text": "80f00eee19b568be",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    },
+    "fr": {
+     "front": "fdbdf4ab42a0e4ae",
+     "sections": {
+      "_top": {
+       "text": "3e7bc9b8b927fdb8",
+       "refs": "3914a86d58a8d74c"
+      },
+      "how": {
+       "text": "574c74888c67bd1c",
+       "refs": "05b532b406620adc"
+      },
+      "steps": {
+       "text": "ebf03762566ae585",
+       "refs": "5cbd03395880742c"
+      },
+      "settings": {
+       "text": "cdcc43e75742cf84",
+       "refs": "93f52a7ae0a8cdfc"
+      },
+      "limits": {
+       "text": "cfdb15f7e5934b75",
+       "refs": "93b6571506e69d04"
+      },
+      "privacy": {
+       "text": "a66182140200e9ee",
+       "refs": "4650a78357f15afb"
+      },
+      "new-tab": {
+       "text": "175cf136d2f33dd1",
+       "refs": "241a95032ba48577"
+      },
+      "faq": {
+       "text": "4c29f3871c8a2bca",
+       "refs": "854a67263ff51d78"
+      },
+      "related": {
+       "text": "9cf45614661c6c72",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    },
+    "pt_BR": {
+     "front": "ac766ff68da8b5bd",
+     "sections": {
+      "_top": {
+       "text": "ce9149760cb63e02",
+       "refs": "94265703d467824f"
+      },
+      "how": {
+       "text": "a625ae11038c10af",
+       "refs": "b8bdcb5ca7d77705"
+      },
+      "steps": {
+       "text": "6a4a2cdf76c1274e",
+       "refs": "82ba6985cb7f9e35"
+      },
+      "settings": {
+       "text": "c3ec6059c617168f",
+       "refs": "1732dc139f893f07"
+      },
+      "limits": {
+       "text": "cfdb15f7e5934b75",
+       "refs": "93b6571506e69d04"
+      },
+      "privacy": {
+       "text": "1c447220bacbfe78",
+       "refs": "4650a78357f15afb"
+      },
+      "new-tab": {
+       "text": "bd53cd8df0cb6652",
+       "refs": "241a95032ba48577"
+      },
+      "faq": {
+       "text": "3fec877644a3644b",
+       "refs": "5ab7dd1294f274c1"
+      },
+      "related": {
+       "text": "3aa666a26cdf799b",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    },
+    "ru": {
+     "front": "93b08954cade3fb2",
+     "sections": {
+      "_top": {
+       "text": "2a48d462e766dac6",
+       "refs": "7ebaca8ee56b4d60"
+      },
+      "how": {
+       "text": "64b3206de7b7c9fb",
+       "refs": "5cea9f2e831df2f1"
+      },
+      "steps": {
+       "text": "35177ffe0a59b5bf",
+       "refs": "4a9e9ed8486f87c1"
+      },
+      "settings": {
+       "text": "889f619e926c14d5",
+       "refs": "e07741c0593fca9d"
+      },
+      "limits": {
+       "text": "6e05d57a1298088d",
+       "refs": "93b6571506e69d04"
+      },
+      "privacy": {
+       "text": "a10e21117ad2feb2",
+       "refs": "4650a78357f15afb"
+      },
+      "new-tab": {
+       "text": "7695d015f1190e87",
+       "refs": "241a95032ba48577"
+      },
+      "faq": {
+       "text": "fdcce1810da5ec5b",
+       "refs": "e2534b9fab68919f"
+      },
+      "related": {
+       "text": "228070ec3b187994",
        "refs": "7f8b85dbb5bbf36c"
       }
      }

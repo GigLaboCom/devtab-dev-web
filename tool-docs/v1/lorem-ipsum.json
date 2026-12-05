@@ -3,7 +3,7 @@
  "version": 1,
  "from": {
   "version": "0.0.1",
-  "commit": "e7acf3f",
+  "commit": "e9a2756a",
   "dirty": false
  },
  "tool": "lorem-ipsum",
@@ -632,6 +632,64 @@
    ]
   },
   "pages": {
+   "de": {
+    "front": {
+     "slug": "lorem-ipsum",
+     "params": {
+      "demo": {
+       "tour": "main",
+       "poster": "twelve-words"
+      },
+      "settings": {
+       "unit": {
+        "label": "ui:options.unit",
+        "values": {
+         "words": "ui:units.words",
+         "sentences": "ui:units.sentences",
+         "paragraphs": "ui:units.paragraphs"
+        },
+        "shot": "words"
+       },
+       "count": {
+        "label": "ui:options.count",
+        "shot": "twelve-words"
+       },
+       "startWithLorem": {
+        "label": "ui:options.startWithLorem",
+        "shot": "random-opening"
+       },
+       "format": {
+        "label": "ui:options.format",
+        "values": {
+         "plain": "ui:formats.plain",
+         "html": "HTML"
+        }
+       }
+      },
+      "limits": [
+       "MAX_WORDS",
+       "MAX_SENTENCES",
+       "MAX_PARAGRAPHS"
+      ],
+      "keyphrases": [
+       "lorem ipsum generator",
+       "blindtext"
+      ]
+     },
+     "title": "Lorem-ipsum-Generator",
+     "description": "Lorem-ipsum-Platzhaltertext erzeugen: Wörter, Sätze oder Absätze, als reiner Text oder HTML. Er entsteht im Tab, offline, und wird nirgendwohin gesendet.",
+     "draft": true,
+     "keywords": [
+      "lorem ipsum",
+      "lorem ipsum generator",
+      "blindtext",
+      "blindtext generator",
+      "platzhaltertext",
+      "dummy text"
+     ]
+    },
+    "body": "\n# Lorem-ipsum-Generator\n\n{{facts.summary}}\n\n{{media.demo}}\n\nDas Lorem-Ipsum-Werkzeug erzeugt Platzhaltertext in der Länge, die Sie brauchen: für ein Layout, eine E-Mail-Vorlage,\neinen Seitentest oder eine Datenbankzeile. Niemand hält ihn für echten Text.\n\nDie Wörter stammen aus dem klassischen Lorem-ipsum-Absatz und werden zufällig zusammengesetzt. Der Text entsteht im\nBrowser-Tab und funktioniert offline.\n\n## So funktioniert es {#how}\n\nDas Werkzeug öffnet sich mit drei fertigen Absätzen. Wählen Sie {{ui:units.words}}, {{ui:units.sentences}} oder\n{{ui:units.paragraphs}} und tippen Sie in {{ui:options.count}} die Anzahl: Der Text folgt sofort. Die Zeile unter dem\nErgebnis zählt seine Wörter und Zeichen.\n\nEine Änderung an einer Einstellung behält die bisherigen Zufallsentscheidungen. Verlangen Sie vier statt drei Absätze,\nbleiben die ersten drei, wie sie waren. {{ui:options.generate}} erzeugt einen neuen Text mit denselben Einstellungen.\n{{kit:copy.copy}} legt das ganze Ergebnis in die Zwischenablage.\n\n## Schritt für Schritt {#steps}\n\n### Wörter, der klassische Anfang und ein zufälliger {#tour.main}\n\n1. {{ui:units.words}}: drei Wörter, vom klassischen Anfang. {#step.main.words}\n2. Mehr Wörter: Nach dem Anfang sind sie zufällig. {#step.main.count}\n3. {{ui:options.startWithLorem}} ausschalten: alles zufällig. {#step.main.opening}\n4. {{kit:copy.copy}} übernimmt den ganzen Text. {#step.main.copy}\n\n### Eine Anzahl außerhalb des Bereichs {#tour.count}\n\n1. Mehr als {{facts.limits.MAX_PARAGRAPHS}} Absätze werden abgelehnt: Der Text bleibt, wie er war. {#step.count.tooMany}\n2. Wieder im Bereich: Der erste Absatz ist derselbe. {#step.count.inRange}\n3. {{ui:options.generate}} erzeugt einen neuen Text mit denselben Einstellungen. {#step.count.generate}\n\n## Einstellungen {#settings}\n\n{{facts.settings}}\n\n- Was die Anzahl zählt: Wörter, Sätze oder Absätze. Eine Anzahl über dem Limit der neuen Einheit wird auf dieses Limit\n  gesetzt. {#setting.unit}\n- Wie viele Wörter, Sätze oder Absätze erzeugt werden. {#setting.count}\n- Beginnt den Text mit `Lorem ipsum dolor sit amet, consectetur adipiscing elit.` Ausgeschaltet ist jedes Wort\n  zufällig. {#setting.startWithLorem}\n- {{ui:formats.plain}} setzt eine Leerzeile zwischen die Absätze. HTML setzt jeden Absatz in ein `<p>`-Tag.\n  {#setting.format}\n\n## Grenzen {#limits}\n\n{{facts.limits}}\n\n## Was auf Ihrem Computer bleibt {#privacy}\n\n{{facts.history}}\n\n## Fragen und Antworten {#faq}\n\n### Was bedeutet Lorem ipsum? {#faq.meaning}\n\nAls Ganzes nichts. Der klassische Absatz ist eine verstümmelte Passage aus Ciceros „De finibus bonorum et malorum“\n(Abschnitte 1.32–33, 45 v. Chr.): lateinische Wörter, zerschnitten und verändert, die keine Sätze mehr ergeben. Er füllt\nein Layout wie echter Text, und niemand bleibt stehen, um ihn zu lesen.\n\n### Welche Wörter verwendet es? {#faq.words}\n\nNur die Wörter des klassischen Absatzes, der mit `Lorem ipsum dolor sit amet` beginnt, jedes einmal gezählt, in\nKleinschreibung. Das Werkzeug wählt sie zufällig, alle gleich wahrscheinlich, und nie dasselbe Wort zweimal hintereinander.\nJeder Text beginnt mit den Wörtern des klassischen ersten Satzes, `Lorem ipsum dolor sit amet, consectetur adipiscing elit.`,\nes sei denn, {{ui:options.startWithLorem}} ist ausgeschaltet.\n\n### Wie lang sind seine Sätze und Absätze? {#faq.length}\n\nEin Satz hat 5 bis 14 Wörter, mit einem Komma irgendwo in der Mitte, wenn er 9 oder mehr hat. Ein Absatz hat 3 bis 6\nSätze. Für eine exakte Länge wählen Sie {{ui:units.words}}: Die Zeile unter dem Ergebnis zählt Wörter und Zeichen.\n\n### Wie viel Text kann es erzeugen? {#faq.limits}\n\nBis zu {{facts.limits.MAX_WORDS}} Wörter, {{facts.limits.MAX_SENTENCES}} Sätze oder {{facts.limits.MAX_PARAGRAPHS}}\nAbsätze. Eine Anzahl über dem Limit wird mit einer Meldung unter {{ui:options.count}} abgelehnt; der Wechsel zu einer\nEinheit mit kleinerem Limit senkt die Anzahl auf dieses Limit.\n\n### Kann es HTML erzeugen? {#faq.html}\n\nJa. Ist {{ui:options.format}} auf HTML gesetzt, steht jeder Absatz in einem `<p>`-Tag, ein Absatz pro Zeile.\n{{ui:formats.plain}} setzt stattdessen eine Leerzeile zwischen die Absätze. Die Wörter sind in beiden gleich.\n\n### Warum ändert sich der Text, wenn ich eine Einstellung ändere, und wann nicht? {#faq.random}\n\nEine Änderung an einer Einstellung behält die bisherigen Zufallsentscheidungen: Verlangen Sie vier statt drei Absätze,\nbleiben die ersten drei, wie sie waren. {{ui:options.generate}} erzeugt einen neuen Text mit denselben Einstellungen. Die\nEntscheidungen stammen vom kryptografischen Zufallsgenerator des Browsers. Mit Pro speichert der Verlauf die\nEinstellungen, nicht den Text: Ein Eintrag öffnet sich mit einem neuen Text.\n\n## Ähnliche Werkzeuge {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   },
    "en": {
     "front": {
      "slug": "lorem-ipsum",
@@ -688,6 +746,237 @@
      ]
     },
     "body": "\n# Lorem ipsum generator\n\n{{facts.summary}}\n\n{{media.demo}}\n\nThe Lorem Ipsum tool makes placeholder text of the length you need: for a layout, an email template, a test of a page or\na row of a database. Nobody will take it for real text.\n\nThe words come from the classic Lorem ipsum paragraph, put together at random. The text is made in the browser tab and\nworks offline.\n\n## How it works {#how}\n\nThe tool opens with three paragraphs already made. Choose {{ui:units.words}}, {{ui:units.sentences}} or\n{{ui:units.paragraphs}} and type how many into {{ui:options.count}}: the text follows at once. The line under the result\ncounts its words and characters.\n\nA change of a setting keeps the random choices made so far. Ask for four paragraphs instead of three, and the first\nthree stay as they were. {{ui:options.generate}} makes a new text with the same settings. {{kit:copy.copy}} puts the\nwhole result on the clipboard.\n\n## Step by step {#steps}\n\n### Words, the classic opening and a random one {#tour.main}\n\n1. {{ui:units.words}}: three words, from the classic opening. {#step.main.words}\n2. More words: after the opening, they are random. {#step.main.count}\n3. Turn off {{ui:options.startWithLorem}}: all random. {#step.main.opening}\n4. {{kit:copy.copy}} takes the whole text. {#step.main.copy}\n\n### A count out of range {#tour.count}\n\n1. More than {{facts.limits.MAX_PARAGRAPHS}} paragraphs is refused: the text stays as it was. {#step.count.tooMany}\n2. In range again: the first paragraph is the same. {#step.count.inRange}\n3. {{ui:options.generate}} makes a new text with the same settings. {#step.count.generate}\n\n## Settings {#settings}\n\n{{facts.settings}}\n\n- What the count counts: words, sentences or paragraphs. A count above the new unit's limit becomes that limit.\n  {#setting.unit}\n- How many words, sentences or paragraphs to make. {#setting.count}\n- Starts the text with `Lorem ipsum dolor sit amet, consectetur adipiscing elit.` Turned off, every word is random.\n  {#setting.startWithLorem}\n- {{ui:formats.plain}} puts an empty line between paragraphs. HTML puts each paragraph in a `<p>` tag. {#setting.format}\n\n## Limits {#limits}\n\n{{facts.limits}}\n\n## What stays on your computer {#privacy}\n\n{{facts.history}}\n\n## Questions and answers {#faq}\n\n### What does Lorem ipsum mean? {#faq.meaning}\n\nNothing as a whole. The classic paragraph is a garbled passage of Cicero's \"De finibus bonorum et malorum\" (sections\n1.32–33, 45 BC): Latin words, cut and changed, that no longer make sentences. It fills a layout like real text, and\nnobody stops to read it.\n\n### Which words does it use? {#faq.words}\n\nOnly the words of the classic paragraph that starts `Lorem ipsum dolor sit amet`, each counted once, in lower case. The\ntool picks them at random, all equally likely, and never the same word twice in a row. Every text starts with the words\nof the classic first sentence, `Lorem ipsum dolor sit amet, consectetur adipiscing elit.`, unless\n{{ui:options.startWithLorem}} is off.\n\n### How long are its sentences and paragraphs? {#faq.length}\n\nA sentence has 5 to 14 words, with a comma somewhere in the middle when it has 9 or more. A paragraph has 3 to 6\nsentences. For an exact length, choose {{ui:units.words}}: the line under the result counts the words and the\ncharacters.\n\n### How much text can it make? {#faq.limits}\n\nUp to {{facts.limits.MAX_WORDS}} words, {{facts.limits.MAX_SENTENCES}} sentences or {{facts.limits.MAX_PARAGRAPHS}}\nparagraphs. A count above the limit is refused with a message under {{ui:options.count}}; a switch to a unit with a\nsmaller limit lowers the count to it.\n\n### Can it make HTML? {#faq.html}\n\nYes. With {{ui:options.format}} set to HTML, each paragraph is in a `<p>` tag, one paragraph a line.\n{{ui:formats.plain}} puts an empty line between paragraphs instead. The words are the same in both.\n\n### Why does the text change when I change a setting, and when does it not? {#faq.random}\n\nA change of a setting keeps the random choices made so far: ask for four paragraphs instead of three, and the first\nthree stay as they were. {{ui:options.generate}} makes a new text with the same settings. The choices come from the\nbrowser's cryptographic random generator. With Pro, the history keeps the settings, not the text: an entry opens with a\nnew text.\n\n## Related tools {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   },
+   "es": {
+    "front": {
+     "slug": "lorem-ipsum",
+     "params": {
+      "demo": {
+       "tour": "main",
+       "poster": "twelve-words"
+      },
+      "settings": {
+       "unit": {
+        "label": "ui:options.unit",
+        "values": {
+         "words": "ui:units.words",
+         "sentences": "ui:units.sentences",
+         "paragraphs": "ui:units.paragraphs"
+        },
+        "shot": "words"
+       },
+       "count": {
+        "label": "ui:options.count",
+        "shot": "twelve-words"
+       },
+       "startWithLorem": {
+        "label": "ui:options.startWithLorem",
+        "shot": "random-opening"
+       },
+       "format": {
+        "label": "ui:options.format",
+        "values": {
+         "plain": "ui:formats.plain",
+         "html": "HTML"
+        }
+       }
+      },
+      "limits": [
+       "MAX_WORDS",
+       "MAX_SENTENCES",
+       "MAX_PARAGRAPHS"
+      ],
+      "keyphrases": [
+       "generador de lorem ipsum",
+       "texto de relleno"
+      ]
+     },
+     "title": "Generador de Lorem ipsum",
+     "description": "Genera texto de relleno Lorem ipsum: un número de palabras, frases o párrafos, en texto plano o HTML. Se hace en la pestaña, sin conexión, y no se envía nada.",
+     "draft": true,
+     "keywords": [
+      "lorem ipsum",
+      "generador de lorem ipsum",
+      "texto de relleno",
+      "texto de ejemplo",
+      "texto de prueba"
+     ]
+    },
+    "body": "\n# Generador de Lorem ipsum\n\n{{facts.summary}}\n\n{{media.demo}}\n\nLa herramienta Lorem Ipsum genera texto de relleno de la longitud que necesitas: para una maqueta, una plantilla de\ncorreo, una prueba de página o una fila de una base de datos. Nadie lo tomará por texto de verdad.\n\nLas palabras salen del clásico párrafo de Lorem ipsum, combinadas al azar. El texto se genera en la pestaña del\nnavegador y funciona sin conexión.\n\n## Cómo funciona {#how}\n\nLa herramienta se abre con tres párrafos ya generados. Elige {{ui:units.words}}, {{ui:units.sentences}} o\n{{ui:units.paragraphs}} y escribe cuántos en {{ui:options.count}}: el texto sigue al instante. La línea bajo el resultado\ncuenta sus palabras y caracteres.\n\nUn cambio de ajuste conserva las elecciones aleatorias hechas hasta ahora. Pide cuatro párrafos en lugar de tres, y los\ntres primeros se quedan como estaban. {{ui:options.generate}} genera un texto nuevo con los mismos ajustes.\n{{kit:copy.copy}} pone todo el resultado en el portapapeles.\n\n## Paso a paso {#steps}\n\n### Palabras, el comienzo clásico y uno aleatorio {#tour.main}\n\n1. {{ui:units.words}}: tres palabras, del comienzo clásico. {#step.main.words}\n2. Más palabras: tras el comienzo, son aleatorias. {#step.main.count}\n3. Desactiva {{ui:options.startWithLorem}}: todo aleatorio. {#step.main.opening}\n4. {{kit:copy.copy}} toma todo el texto. {#step.main.copy}\n\n### Una cantidad fuera de rango {#tour.count}\n\n1. Más de {{facts.limits.MAX_PARAGRAPHS}} párrafos se rechaza: el texto se queda como estaba. {#step.count.tooMany}\n2. De nuevo en rango: el primer párrafo es el mismo. {#step.count.inRange}\n3. {{ui:options.generate}} genera un texto nuevo con los mismos ajustes. {#step.count.generate}\n\n## Ajustes {#settings}\n\n{{facts.settings}}\n\n- Qué cuenta la cantidad: palabras, frases o párrafos. Una cantidad por encima del límite de la nueva unidad pasa a ser\n  ese límite. {#setting.unit}\n- Cuántas palabras, frases o párrafos generar. {#setting.count}\n- Empieza el texto con `Lorem ipsum dolor sit amet, consectetur adipiscing elit.` Desactivado, todas las palabras son\n  aleatorias. {#setting.startWithLorem}\n- {{ui:formats.plain}} pone una línea vacía entre párrafos. HTML pone cada párrafo en una etiqueta `<p>`. {#setting.format}\n\n## Límites {#limits}\n\n{{facts.limits}}\n\n## Qué se queda en tu ordenador {#privacy}\n\n{{facts.history}}\n\n## Preguntas y respuestas {#faq}\n\n### ¿Qué significa Lorem ipsum? {#faq.meaning}\n\nNada en conjunto. El párrafo clásico es un pasaje alterado del «De finibus bonorum et malorum» de Cicerón (secciones\n1.32–33, 45 a. C.): palabras latinas, cortadas y cambiadas, que ya no forman frases. Llena una maqueta como un texto\nreal, y nadie se detiene a leerlo.\n\n### ¿Qué palabras usa? {#faq.words}\n\nSolo las palabras del párrafo clásico que empieza por `Lorem ipsum dolor sit amet`, cada una contada una vez, en\nminúsculas. La herramienta las elige al azar, todas con la misma probabilidad, y nunca la misma palabra dos veces\nseguidas. Todo texto empieza por las palabras de la primera frase clásica,\n`Lorem ipsum dolor sit amet, consectetur adipiscing elit.`, salvo que {{ui:options.startWithLorem}} esté desactivado.\n\n### ¿Cuánto miden sus frases y párrafos? {#faq.length}\n\nUna frase tiene de 5 a 14 palabras, con una coma en algún punto del medio cuando tiene 9 o más. Un párrafo tiene de 3 a 6\nfrases. Para una longitud exacta, elige {{ui:units.words}}: la línea bajo el resultado cuenta las palabras y los\ncaracteres.\n\n### ¿Cuánto texto puede generar? {#faq.limits}\n\nHasta {{facts.limits.MAX_WORDS}} palabras, {{facts.limits.MAX_SENTENCES}} frases o {{facts.limits.MAX_PARAGRAPHS}}\npárrafos. Una cantidad por encima del límite se rechaza con un mensaje bajo {{ui:options.count}}; un cambio a una unidad\ncon un límite menor baja la cantidad a ese límite.\n\n### ¿Puede generar HTML? {#faq.html}\n\nSí. Con {{ui:options.format}} en HTML, cada párrafo va en una etiqueta `<p>`, un párrafo por línea. {{ui:formats.plain}}\npone en su lugar una línea vacía entre párrafos. Las palabras son las mismas en ambos.\n\n### ¿Por qué cambia el texto cuando cambio un ajuste, y cuándo no? {#faq.random}\n\nUn cambio de ajuste conserva las elecciones aleatorias hechas hasta ahora: pide cuatro párrafos en lugar de tres, y los\ntres primeros se quedan como estaban. {{ui:options.generate}} genera un texto nuevo con los mismos ajustes. Las\nelecciones vienen del generador aleatorio criptográfico del navegador. Con Pro, el historial guarda los ajustes, no el\ntexto: una entrada se abre con un texto nuevo.\n\n## Herramientas relacionadas {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   },
+   "fr": {
+    "front": {
+     "slug": "lorem-ipsum",
+     "params": {
+      "demo": {
+       "tour": "main",
+       "poster": "twelve-words"
+      },
+      "settings": {
+       "unit": {
+        "label": "ui:options.unit",
+        "values": {
+         "words": "ui:units.words",
+         "sentences": "ui:units.sentences",
+         "paragraphs": "ui:units.paragraphs"
+        },
+        "shot": "words"
+       },
+       "count": {
+        "label": "ui:options.count",
+        "shot": "twelve-words"
+       },
+       "startWithLorem": {
+        "label": "ui:options.startWithLorem",
+        "shot": "random-opening"
+       },
+       "format": {
+        "label": "ui:options.format",
+        "values": {
+         "plain": "ui:formats.plain",
+         "html": "HTML"
+        }
+       }
+      },
+      "limits": [
+       "MAX_WORDS",
+       "MAX_SENTENCES",
+       "MAX_PARAGRAPHS"
+      ],
+      "keyphrases": [
+       "générateur lorem ipsum",
+       "faux texte"
+      ]
+     },
+     "title": "Générateur de Lorem ipsum",
+     "description": "Créez du faux texte Lorem ipsum : un nombre de mots, de phrases ou de paragraphes, en texte brut ou en HTML. Créé dans l’onglet, hors ligne, rien n’est envoyé.",
+     "draft": true,
+     "keywords": [
+      "lorem ipsum",
+      "générateur lorem ipsum",
+      "faux texte",
+      "texte de remplissage",
+      "texte factice",
+      "lorem ipsum generator",
+      "placeholder text"
+     ]
+    },
+    "body": "\n# Générateur de Lorem ipsum\n\n{{facts.summary}}\n\n{{media.demo}}\n\nL’outil Lorem Ipsum crée un faux texte de la longueur dont vous avez besoin : pour une maquette, un modèle d’e-mail, un\ntest de page ou une ligne de base de données. Personne ne le prendra pour un vrai texte.\n\nLes mots viennent du paragraphe classique du Lorem ipsum, assemblés au hasard. Le texte est créé dans l’onglet du\nnavigateur et fonctionne hors ligne.\n\n## Comment ça marche {#how}\n\nL’outil s’ouvre avec trois paragraphes déjà créés. Choisissez {{ui:units.words}}, {{ui:units.sentences}} ou\n{{ui:units.paragraphs}} et saisissez la quantité dans {{ui:options.count}} : le texte suit aussitôt. La ligne sous le\nrésultat compte ses mots et ses caractères.\n\nUn changement de réglage conserve les choix aléatoires faits jusque-là. Demandez quatre paragraphes au lieu de trois, et\nles trois premiers restent tels quels. {{ui:options.generate}} crée un nouveau texte avec les mêmes réglages.\n{{kit:copy.copy}} place tout le résultat dans le presse-papiers.\n\n## Pas à pas {#steps}\n\n### Des mots, l’ouverture classique et un texte aléatoire {#tour.main}\n\n1. {{ui:units.words}} : trois mots, de l’ouverture classique. {#step.main.words}\n2. Plus de mots : après l’ouverture, ils sont aléatoires. {#step.main.count}\n3. Désactivez {{ui:options.startWithLorem}} : tout est aléatoire. {#step.main.opening}\n4. {{kit:copy.copy}} récupère tout le texte. {#step.main.copy}\n\n### Une quantité hors limites {#tour.count}\n\n1. Plus de {{facts.limits.MAX_PARAGRAPHS}} paragraphes est refusé : le texte reste tel quel. {#step.count.tooMany}\n2. De nouveau dans les limites : le premier paragraphe est le même. {#step.count.inRange}\n3. {{ui:options.generate}} crée un nouveau texte avec les mêmes réglages. {#step.count.generate}\n\n## Réglages {#settings}\n\n{{facts.settings}}\n\n- Ce que compte la quantité : des mots, des phrases ou des paragraphes. Une quantité supérieure à la limite de la nouvelle\n  unité devient cette limite. {#setting.unit}\n- Combien de mots, de phrases ou de paragraphes créer. {#setting.count}\n- Commence le texte par `Lorem ipsum dolor sit amet, consectetur adipiscing elit.` Désactivé, chaque mot est aléatoire.\n  {#setting.startWithLorem}\n- {{ui:formats.plain}} place une ligne vide entre les paragraphes. HTML place chaque paragraphe dans une balise `<p>`.\n  {#setting.format}\n\n## Limites {#limits}\n\n{{facts.limits}}\n\n## Ce qui reste sur votre ordinateur {#privacy}\n\n{{facts.history}}\n\n## Questions et réponses {#faq}\n\n### Que signifie Lorem ipsum ? {#faq.meaning}\n\nRien dans son ensemble. Le paragraphe classique est un passage déformé du « De finibus bonorum et malorum » de Cicéron\n(sections 1.32–33, 45 av. J.-C.) : des mots latins, coupés et modifiés, qui ne forment plus de phrases. Il remplit une\nmaquette comme un vrai texte, et personne ne s’arrête pour le lire.\n\n### Quels mots utilise-t-il ? {#faq.words}\n\nUniquement les mots du paragraphe classique qui commence par `Lorem ipsum dolor sit amet`, chacun compté une fois, en\nminuscules. L’outil les choisit au hasard, tous également probables, et jamais deux fois le même mot de suite. Chaque\ntexte commence par les mots de la première phrase classique, `Lorem ipsum dolor sit amet, consectetur adipiscing elit.`,\nsauf si {{ui:options.startWithLorem}} est désactivé.\n\n### Quelle est la longueur de ses phrases et de ses paragraphes ? {#faq.length}\n\nUne phrase compte de 5 à 14 mots, avec une virgule quelque part au milieu à partir de 9 mots. Un paragraphe compte de 3 à\n6 phrases. Pour une longueur exacte, choisissez {{ui:units.words}} : la ligne sous le résultat compte les mots et les\ncaractères.\n\n### Quelle quantité de texte peut-il créer ? {#faq.limits}\n\nJusqu’à {{facts.limits.MAX_WORDS}} mots, {{facts.limits.MAX_SENTENCES}} phrases ou {{facts.limits.MAX_PARAGRAPHS}}\nparagraphes. Une quantité supérieure à la limite est refusée avec un message sous {{ui:options.count}} ; le passage à\nune unité dont la limite est plus basse ramène la quantité à cette limite.\n\n### Peut-il créer du HTML ? {#faq.html}\n\nOui. Avec {{ui:options.format}} sur HTML, chaque paragraphe est dans une balise `<p>`, un paragraphe par ligne.\n{{ui:formats.plain}} place à la place une ligne vide entre les paragraphes. Les mots sont les mêmes dans les deux cas.\n\n### Pourquoi le texte change-t-il quand je change un réglage, et quand ne change-t-il pas ? {#faq.random}\n\nUn changement de réglage conserve les choix aléatoires faits jusque-là : demandez quatre paragraphes au lieu de trois, et\nles trois premiers restent tels quels. {{ui:options.generate}} crée un nouveau texte avec les mêmes réglages. Les choix\nviennent du générateur aléatoire cryptographique du navigateur. Avec Pro, l’historique conserve les réglages, pas le\ntexte : une entrée s’ouvre avec un nouveau texte.\n\n## Outils associés {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   },
+   "pt_BR": {
+    "front": {
+     "slug": "lorem-ipsum",
+     "params": {
+      "demo": {
+       "tour": "main",
+       "poster": "twelve-words"
+      },
+      "settings": {
+       "unit": {
+        "label": "ui:options.unit",
+        "values": {
+         "words": "ui:units.words",
+         "sentences": "ui:units.sentences",
+         "paragraphs": "ui:units.paragraphs"
+        },
+        "shot": "words"
+       },
+       "count": {
+        "label": "ui:options.count",
+        "shot": "twelve-words"
+       },
+       "startWithLorem": {
+        "label": "ui:options.startWithLorem",
+        "shot": "random-opening"
+       },
+       "format": {
+        "label": "ui:options.format",
+        "values": {
+         "plain": "ui:formats.plain",
+         "html": "HTML"
+        }
+       }
+      },
+      "limits": [
+       "MAX_WORDS",
+       "MAX_SENTENCES",
+       "MAX_PARAGRAPHS"
+      ],
+      "keyphrases": [
+       "gerador de lorem ipsum",
+       "texto de preenchimento"
+      ]
+     },
+     "title": "Gerador de Lorem ipsum",
+     "description": "Crie texto de preenchimento Lorem ipsum: um número de palavras, frases ou parágrafos, em texto simples ou HTML. Roda na guia, offline, sem enviar nada.",
+     "draft": true,
+     "keywords": [
+      "lorem ipsum",
+      "gerador de lorem ipsum",
+      "texto de preenchimento",
+      "texto de exemplo",
+      "texto fictício"
+     ]
+    },
+    "body": "\n# Gerador de Lorem ipsum\n\n{{facts.summary}}\n\n{{media.demo}}\n\nA ferramenta Lorem Ipsum cria texto de preenchimento do tamanho de que você precisa: para um layout, um modelo de e-mail,\no teste de uma página ou uma linha de banco de dados. Ninguém vai confundi-lo com um texto de verdade.\n\nAs palavras vêm do parágrafo clássico do Lorem ipsum, combinadas ao acaso. O texto é criado na guia do navegador e\nfunciona offline.\n\n## Como funciona {#how}\n\nA ferramenta abre com três parágrafos já prontos. Escolha {{ui:units.words}}, {{ui:units.sentences}} ou\n{{ui:units.paragraphs}} e digite quantos em {{ui:options.count}}: o texto acompanha na hora. A linha abaixo do resultado\nconta suas palavras e caracteres.\n\nMudar uma configuração mantém as escolhas aleatórias feitas até então. Peça quatro parágrafos em vez de três, e os três\nprimeiros ficam como estavam. {{ui:options.generate}} cria um novo texto com as mesmas configurações. {{kit:copy.copy}}\ncoloca o resultado inteiro na área de transferência.\n\n## Passo a passo {#steps}\n\n### Palavras, a abertura clássica e uma aleatória {#tour.main}\n\n1. {{ui:units.words}}: três palavras, da abertura clássica. {#step.main.words}\n2. Mais palavras: depois da abertura, são aleatórias. {#step.main.count}\n3. Desative {{ui:options.startWithLorem}}: tudo aleatório. {#step.main.opening}\n4. {{kit:copy.copy}} leva o texto todo. {#step.main.copy}\n\n### Uma quantidade fora do intervalo {#tour.count}\n\n1. Mais de {{facts.limits.MAX_PARAGRAPHS}} parágrafos é recusado: o texto fica como estava. {#step.count.tooMany}\n2. De volta ao intervalo: o primeiro parágrafo é o mesmo. {#step.count.inRange}\n3. {{ui:options.generate}} cria um novo texto com as mesmas configurações. {#step.count.generate}\n\n## Configurações {#settings}\n\n{{facts.settings}}\n\n- O que a quantidade conta: palavras, frases ou parágrafos. Uma quantidade acima do limite da nova unidade passa a ser\n  esse limite. {#setting.unit}\n- Quantas palavras, frases ou parágrafos criar. {#setting.count}\n- Começa o texto com `Lorem ipsum dolor sit amet, consectetur adipiscing elit.` Desativada, toda palavra é aleatória.\n  {#setting.startWithLorem}\n- {{ui:formats.plain}} coloca uma linha vazia entre os parágrafos. HTML coloca cada parágrafo em uma tag `<p>`.\n  {#setting.format}\n\n## Limites {#limits}\n\n{{facts.limits}}\n\n## O que fica no seu computador {#privacy}\n\n{{facts.history}}\n\n## Perguntas e respostas {#faq}\n\n### O que significa Lorem ipsum? {#faq.meaning}\n\nNada, no conjunto. O parágrafo clássico é uma passagem embaralhada de “De finibus bonorum et malorum”, de Cícero (seções\n1.32–33, 45 a.C.): palavras latinas, cortadas e alteradas, que já não formam frases. Ele preenche um layout como um texto\nreal, e ninguém para para lê-lo.\n\n### Quais palavras ele usa? {#faq.words}\n\nApenas as palavras do parágrafo clássico que começa com `Lorem ipsum dolor sit amet`, cada uma contada uma vez, em\nminúsculas. A ferramenta as sorteia, todas com a mesma chance, e nunca a mesma palavra duas vezes seguidas. Todo texto\ncomeça com as palavras da primeira frase clássica, `Lorem ipsum dolor sit amet, consectetur adipiscing elit.`, a menos\nque {{ui:options.startWithLorem}} esteja desativada.\n\n### Qual é o tamanho das frases e dos parágrafos? {#faq.length}\n\nUma frase tem de 5 a 14 palavras, com uma vírgula em algum ponto do meio quando tem 9 ou mais. Um parágrafo tem de 3 a 6\nfrases. Para um tamanho exato, escolha {{ui:units.words}}: a linha abaixo do resultado conta as palavras e os\ncaracteres.\n\n### Quanto texto ele consegue criar? {#faq.limits}\n\nAté {{facts.limits.MAX_WORDS}} palavras, {{facts.limits.MAX_SENTENCES}} frases ou {{facts.limits.MAX_PARAGRAPHS}}\nparágrafos. Uma quantidade acima do limite é recusada com uma mensagem abaixo de {{ui:options.count}}; a troca para uma\nunidade de limite menor reduz a quantidade até esse limite.\n\n### Ele consegue criar HTML? {#faq.html}\n\nSim. Com {{ui:options.format}} em HTML, cada parágrafo fica em uma tag `<p>`, um parágrafo por linha.\n{{ui:formats.plain}} coloca uma linha vazia entre os parágrafos. As palavras são as mesmas nos dois.\n\n### Por que o texto muda quando mudo uma configuração, e quando não muda? {#faq.random}\n\nMudar uma configuração mantém as escolhas aleatórias feitas até então: peça quatro parágrafos em vez de três, e os três\nprimeiros ficam como estavam. {{ui:options.generate}} cria um novo texto com as mesmas configurações. As escolhas vêm do\ngerador aleatório criptográfico do navegador. Com o Pro, o histórico guarda as configurações, não o texto: uma entrada\nabre com um texto novo.\n\n## Ferramentas relacionadas {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   },
+   "ru": {
+    "front": {
+     "slug": "lorem-ipsum",
+     "params": {
+      "demo": {
+       "tour": "main",
+       "poster": "twelve-words"
+      },
+      "settings": {
+       "unit": {
+        "label": "ui:options.unit",
+        "values": {
+         "words": "ui:units.words",
+         "sentences": "ui:units.sentences",
+         "paragraphs": "ui:units.paragraphs"
+        },
+        "shot": "words"
+       },
+       "count": {
+        "label": "ui:options.count",
+        "shot": "twelve-words"
+       },
+       "startWithLorem": {
+        "label": "ui:options.startWithLorem",
+        "shot": "random-opening"
+       },
+       "format": {
+        "label": "ui:options.format",
+        "values": {
+         "plain": "ui:formats.plain",
+         "html": "HTML"
+        }
+       }
+      },
+      "limits": [
+       "MAX_WORDS",
+       "MAX_SENTENCES",
+       "MAX_PARAGRAPHS"
+      ],
+      "keyphrases": [
+       "генератор lorem ipsum",
+       "текст-заполнитель"
+      ]
+     },
+     "title": "Генератор Lorem ipsum",
+     "description": "Делайте текст-заполнитель Lorem ipsum: нужное число слов, предложений или абзацев, простым текстом или HTML. Создаётся во вкладке, без сети, и не отправляется.",
+     "draft": true,
+     "keywords": [
+      "lorem ipsum",
+      "генератор lorem ipsum",
+      "текст-заполнитель",
+      "рыба-текст",
+      "тестовый текст",
+      "генератор рыбы"
+     ]
+    },
+    "body": "\n# Генератор Lorem ipsum\n\n{{facts.summary}}\n\n{{media.demo}}\n\nИнструмент «Lorem Ipsum» делает текст-заполнитель нужной длины: для макета, шаблона письма, проверки страницы или\nстроки базы данных. Никто не примет его за настоящий текст.\n\nСлова берутся из классического абзаца Lorem ipsum и складываются случайно. Текст создаётся во вкладке браузера и\nработает без сети.\n\n## Как это работает {#how}\n\nИнструмент открывается с уже готовыми тремя абзацами. Выберите {{ui:units.words}}, {{ui:units.sentences}} или\n{{ui:units.paragraphs}} и введите число в {{ui:options.count}}: текст сразу следует за ним. Строка под результатом\nсчитает его слова и знаки.\n\nСмена настройки сохраняет сделанные до этого случайные выборы. Попросите четыре абзаца вместо трёх, и первые три\nостанутся прежними. {{ui:options.generate}} делает новый текст с теми же настройками. {{kit:copy.copy}} копирует весь\nрезультат в буфер обмена.\n\n## Пошагово {#steps}\n\n### Слова, классическое начало и случайное {#tour.main}\n\n1. {{ui:units.words}}: три слова из классического начала. {#step.main.words}\n2. Больше слов: после начала они случайные. {#step.main.count}\n3. Выключите {{ui:options.startWithLorem}}: всё случайно. {#step.main.opening}\n4. {{kit:copy.copy}} копирует весь текст. {#step.main.copy}\n\n### Число вне допустимого {#tour.count}\n\n1. Больше {{facts.limits.MAX_PARAGRAPHS}} абзацев отклоняется: текст остаётся прежним. {#step.count.tooMany}\n2. Снова в пределах: первый абзац тот же. {#step.count.inRange}\n3. {{ui:options.generate}} делает новый текст с теми же настройками. {#step.count.generate}\n\n## Настройки {#settings}\n\n{{facts.settings}}\n\n- Что считает число: слова, предложения или абзацы. Число больше предела новой единицы становится этим пределом.\n  {#setting.unit}\n- Сколько слов, предложений или абзацев сделать. {#setting.count}\n- Начинает текст с `Lorem ipsum dolor sit amet, consectetur adipiscing elit.` Выключено — каждое слово случайно.\n  {#setting.startWithLorem}\n- {{ui:formats.plain}} ставит пустую строку между абзацами. HTML берёт каждый абзац в тег `<p>`. {#setting.format}\n\n## Лимиты {#limits}\n\n{{facts.limits}}\n\n## Что остаётся на вашем компьютере {#privacy}\n\n{{facts.history}}\n\n## Вопросы и ответы {#faq}\n\n### Что означает Lorem ipsum? {#faq.meaning}\n\nВ целом — ничего. Классический абзац — искажённый отрывок из «О пределах блага и зла» Цицерона (разделы 1.32–33, 45 год\nдо н. э.): латинские слова, обрезанные и изменённые, которые уже не складываются в предложения. Он заполняет макет, как\nнастоящий текст, и никто не останавливается, чтобы его прочесть.\n\n### Какие слова он использует? {#faq.words}\n\nТолько слова классического абзаца, который начинается с `Lorem ipsum dolor sit amet`, каждое учтено один раз, строчными.\nИнструмент выбирает их случайно, все с равной вероятностью, и никогда не повторяет одно слово дважды подряд. Любой текст\nначинается со слов классического первого предложения, `Lorem ipsum dolor sit amet, consectetur adipiscing elit.`, если не\nвыключено {{ui:options.startWithLorem}}.\n\n### Какой длины его предложения и абзацы? {#faq.length}\n\nВ предложении от 5 до 14 слов, и если их 9 или больше, где-то посередине стоит запятая. В абзаце от 3 до 6 предложений.\nДля точной длины выберите {{ui:units.words}}: строка под результатом считает слова и знаки.\n\n### Сколько текста он может сделать? {#faq.limits}\n\nДо {{facts.limits.MAX_WORDS}} слов, {{facts.limits.MAX_SENTENCES}} предложений или {{facts.limits.MAX_PARAGRAPHS}}\nабзацев. Число сверх предела отклоняется с сообщением под {{ui:options.count}}; переход на единицу с меньшим пределом\nснижает число до него.\n\n### Может ли он делать HTML? {#faq.html}\n\nДа. Если в {{ui:options.format}} выбран HTML, каждый абзац стоит в теге `<p>`, один абзац в строке. {{ui:formats.plain}}\nвместо этого ставит пустую строку между абзацами. Слова в обоих случаях одни и те же.\n\n### Почему текст меняется при смене настройки и когда не меняется? {#faq.random}\n\nСмена настройки сохраняет сделанные до этого случайные выборы: попросите четыре абзаца вместо трёх, и первые три\nостанутся прежними. {{ui:options.generate}} делает новый текст с теми же настройками. Выборы берутся из\nкриптографического генератора случайных чисел браузера. С Pro история хранит настройки, а не текст: запись открывается с\nновым текстом.\n\n## Похожие инструменты {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
    }
   },
   "links": {
@@ -706,19 +995,34 @@
     {
      "tool": "random-string",
      "reason": {
-      "en": "Random strings for test data."
+      "en": "Random strings for test data.",
+      "de": "Zufällige Strings für Testdaten.",
+      "es": "Cadenas aleatorias para datos de prueba.",
+      "fr": "Chaînes aléatoires pour des données de test.",
+      "pt_BR": "Strings aleatórios para dados de teste.",
+      "ru": "Случайные строки для тестовых данных."
      }
     },
     {
      "tool": "uuid",
      "reason": {
-      "en": "Ids for test records."
+      "en": "Ids for test records.",
+      "de": "IDs für Testdatensätze.",
+      "es": "Identificadores para registros de prueba.",
+      "fr": "Des identifiants pour des enregistrements de test.",
+      "pt_BR": "Identificadores para registros de teste.",
+      "ru": "Идентификаторы для тестовых записей."
      }
     },
     {
      "tool": "string-inspector",
      "reason": {
-      "en": "Count the words and characters of the text."
+      "en": "Count the words and characters of the text.",
+      "de": "Zählen Sie die Wörter und Zeichen des Texts.",
+      "es": "Cuenta las palabras y los caracteres del texto.",
+      "fr": "Comptez les mots et les caractères du texte.",
+      "pt_BR": "Conte as palavras e os caracteres do texto.",
+      "ru": "Сосчитайте слова и знаки текста."
      }
     }
    ]
@@ -727,7 +1031,7 @@
    "version": 1,
    "tool": "lorem-ipsum",
    "facts": "da0d37dd55d00cf6",
-   "links": "7cd14c33289f1c56",
+   "links": "ad31802ea4eff171",
    "tours": {
     "main": {
      "source": "e433878f15a2a9be",
@@ -747,6 +1051,43 @@
     }
    },
    "pages": {
+    "de": {
+     "front": "18a8db85cbe51d39",
+     "sections": {
+      "_top": {
+       "text": "d507392d2f0c0a5a",
+       "refs": "63f71b8a8886036a"
+      },
+      "how": {
+       "text": "eaa4ff5dfb442793",
+       "refs": "7b869036baeaa55e"
+      },
+      "steps": {
+       "text": "fb908ca999ae256e",
+       "refs": "a7984f5df23462ec"
+      },
+      "settings": {
+       "text": "303cb912b15c8a00",
+       "refs": "d604b3550fec3669"
+      },
+      "limits": {
+       "text": "6133be9b05cbf074",
+       "refs": "93b6571506e69d04"
+      },
+      "privacy": {
+       "text": "ea371938f89a9553",
+       "refs": "4650a78357f15afb"
+      },
+      "faq": {
+       "text": "541507430b8304c7",
+       "refs": "0afa703d137827ce"
+      },
+      "related": {
+       "text": "1d8f9d74ab155426",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    },
     "en": {
      "front": "d1a25fb763d3c9f8",
      "sections": {
@@ -780,6 +1121,154 @@
       },
       "related": {
        "text": "a80875a5ef6ed01d",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    },
+    "es": {
+     "front": "255377d1a52fa709",
+     "sections": {
+      "_top": {
+       "text": "872da7040e7c81a0",
+       "refs": "59ca20820f94ef13"
+      },
+      "how": {
+       "text": "2765df18915150be",
+       "refs": "017067c43f5f9740"
+      },
+      "steps": {
+       "text": "92fc3927a2f7f164",
+       "refs": "4577ee1395f96c83"
+      },
+      "settings": {
+       "text": "864f856a69173e16",
+       "refs": "69af7a6180bdb7fc"
+      },
+      "limits": {
+       "text": "7ac69069aedce3ff",
+       "refs": "93b6571506e69d04"
+      },
+      "privacy": {
+       "text": "c580002b1b9ab248",
+       "refs": "4650a78357f15afb"
+      },
+      "faq": {
+       "text": "c29234978e472250",
+       "refs": "5324160e16fc3415"
+      },
+      "related": {
+       "text": "80f00eee19b568be",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    },
+    "fr": {
+     "front": "c52f4fb8aa9c7b77",
+     "sections": {
+      "_top": {
+       "text": "d90b1338a61b9653",
+       "refs": "7e159ee973eac846"
+      },
+      "how": {
+       "text": "c77bb6f7b267c429",
+       "refs": "bfa325431eb9b942"
+      },
+      "steps": {
+       "text": "c6c0ecab325dc3b3",
+       "refs": "28c6a48bb2a30b4c"
+      },
+      "settings": {
+       "text": "2740490136176512",
+       "refs": "b605642391b7b5cd"
+      },
+      "limits": {
+       "text": "cfdb15f7e5934b75",
+       "refs": "93b6571506e69d04"
+      },
+      "privacy": {
+       "text": "a66182140200e9ee",
+       "refs": "4650a78357f15afb"
+      },
+      "faq": {
+       "text": "c19ad45fad668b18",
+       "refs": "53eb8cdca9d42399"
+      },
+      "related": {
+       "text": "47b92b4620623415",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    },
+    "pt_BR": {
+     "front": "533c85cf3eeec298",
+     "sections": {
+      "_top": {
+       "text": "64869d427ba783de",
+       "refs": "65a7f24d61a71c36"
+      },
+      "how": {
+       "text": "4da5eb2b46a0a148",
+       "refs": "7c461352baba2445"
+      },
+      "steps": {
+       "text": "400e5cbd16a37897",
+       "refs": "b5fb5eb6cdabee88"
+      },
+      "settings": {
+       "text": "842176aff8b9908b",
+       "refs": "421252707839bb77"
+      },
+      "limits": {
+       "text": "cfdb15f7e5934b75",
+       "refs": "93b6571506e69d04"
+      },
+      "privacy": {
+       "text": "1c447220bacbfe78",
+       "refs": "4650a78357f15afb"
+      },
+      "faq": {
+       "text": "fb7159684e55c8aa",
+       "refs": "c7ea78ded78c8a96"
+      },
+      "related": {
+       "text": "3aa666a26cdf799b",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    },
+    "ru": {
+     "front": "8d6c85fc89810311",
+     "sections": {
+      "_top": {
+       "text": "af76fc59b2f630e9",
+       "refs": "8cc05fecad439711"
+      },
+      "how": {
+       "text": "c60675e57b6fc7f7",
+       "refs": "3a672291e3511ad5"
+      },
+      "steps": {
+       "text": "6e9fdb6bf4053609",
+       "refs": "4ce102ddc988449d"
+      },
+      "settings": {
+       "text": "2823f24e10901b11",
+       "refs": "57058a306cd1d727"
+      },
+      "limits": {
+       "text": "6e05d57a1298088d",
+       "refs": "93b6571506e69d04"
+      },
+      "privacy": {
+       "text": "a10e21117ad2feb2",
+       "refs": "4650a78357f15afb"
+      },
+      "faq": {
+       "text": "5894ca76ecc0b4b1",
+       "refs": "dcc57aa19c8ffc33"
+      },
+      "related": {
+       "text": "228070ec3b187994",
        "refs": "7f8b85dbb5bbf36c"
       }
      }

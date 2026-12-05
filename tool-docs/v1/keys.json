@@ -3,7 +3,7 @@
  "version": 1,
  "from": {
   "version": "0.0.1",
-  "commit": "e7acf3f",
+  "commit": "e9a2756a",
   "dirty": false
  },
  "tool": "keys",
@@ -1764,6 +1764,100 @@
    ]
   },
   "pages": {
+   "de": {
+    "front": {
+     "slug": "keys",
+     "params": {
+      "demo": {
+       "tour": "main",
+       "poster": "inspected"
+      },
+      "settings": {
+       "mode": {
+        "label": "ui:options.mode",
+        "values": {
+         "generate": "ui:options.generate",
+         "inspect": "ui:options.inspect"
+        },
+        "shot": "inspected"
+       },
+       "algorithm": {
+        "label": "ui:options.algorithm",
+        "values": {
+         "Ed25519": "Ed25519",
+         "P-256": "ECDSA P-256",
+         "P-384": "ECDSA P-384",
+         "P-521": "ECDSA P-521",
+         "RSA": "RSA",
+         "X25519": "X25519"
+        }
+       },
+       "size": {
+        "label": "ui:options.size",
+        "values": {
+         "2048": "2048",
+         "3072": "3072",
+         "4096": "4096"
+        }
+       },
+       "rsaAlg": {
+        "label": "ui:options.jwkAlgorithm",
+        "values": {
+         "RS256": "RS256",
+         "PS256": "PS256",
+         "RSA-OAEP-256": "RSA-OAEP-256"
+        }
+       },
+       "addKid": {
+        "label": "ui:options.addKid"
+       },
+       "publicForm": {
+        "label": "ui:key.publicForm",
+        "values": {
+         "pem": "PEM",
+         "pkcs1": "PKCS#1",
+         "openssh": "OpenSSH",
+         "jwk": "JWK"
+        },
+        "shot": "inspected"
+       },
+       "privateForm": {
+        "label": "ui:key.privateForm",
+        "values": {
+         "pkcs8": "PKCS#8",
+         "traditional": "PKCS#1 / SEC1",
+         "openssh": "OpenSSH",
+         "jwk": "JWK"
+        }
+       }
+      },
+      "limits": [
+       "MAX_INPUT",
+       "MAX_KEYS",
+       "MAX_RSA_BITS"
+      ],
+      "keyphrases": [
+       "ssh key generator",
+       "pem to jwk"
+      ]
+     },
+     "title": "SSH- und JWK-Schlüsselpaare erzeugen und prüfen",
+     "description": "Ed25519-, ECDSA- und RSA-Schlüsselpaare erzeugen, zwischen PEM, JWK und OpenSSH umwandeln, Fingerprints vergleichen. Private Schlüssel werden nie gespeichert.",
+     "draft": true,
+     "keywords": [
+      "ssh key generator",
+      "ssh schlüssel erzeugen",
+      "ed25519 key generator",
+      "rsa schlüsselpaar erzeugen",
+      "pem to jwk",
+      "jwk to pem",
+      "pem to openssh",
+      "ssh key fingerprint",
+      "jwk thumbprint"
+     ]
+    },
+    "body": "\n# SSH- und JWK-Schlüsselpaare erzeugen und Schlüssel prüfen\n\n{{facts.summary}}\n\n{{media.demo}}\n\nKey Pairs erzeugt neue Schlüsselpaare und liest Schlüssel, die Sie schon haben. Es schreibt einen Schlüssel in den Formen,\ndie man braucht, PEM, OpenSSH und JWK, und zeigt die Fingerprints, die man vergleicht. Es läuft im Browser-Tab und\nfunktioniert offline: Kein Schlüssel wird irgendwohin gesendet.\n\nEin neues Paar erzeugt die Web Crypto des Browsers selbst, nur auf Ihre Anforderung. Der private Schlüssel liegt im\nSpeicher der Seite: Er verschwindet, wenn Sie die Seite verlassen oder {{ui:options.clear}} drücken, und er wird nie\ngespeichert, weder im Verlauf noch in den Einstellungen.\n\n## So funktioniert es {#how}\n\nWählen Sie im Modus {{ui:options.generate}} den {{ui:options.algorithm}}: Ed25519, ECDSA P-256, P-384 oder P-521, RSA\noder X25519 (wo der Browser es hat). Bei RSA wählen Sie die {{ui:options.size}} und den {{ui:options.jwkAlgorithm}}, den\ndie JWK-Formen nennen. Ein {{ui:options.comment}} steht am Ende der OpenSSH-Zeile. Drücken Sie {{ui:options.generate}}:\nDas Werkzeug zeigt den öffentlichen Schlüssel, die Fingerprints und den privaten Schlüssel, der bis\n{{ui:key.showPrivate}} verborgen bleibt. {{kit:copy.copy}} und {{ui:key.save}} funktionieren, ohne ihn anzuzeigen, und\n{{ui:key.save}} verwendet die üblichen Dateinamen, etwa `id_ed25519` und `id_ed25519.pub`.\n\nFügen Sie im Modus {{ui:options.inspect}} einen Schlüssel ein: einen PEM-Block (öffentlicher Schlüssel, PKCS#1, PKCS#8,\nSEC1 oder eine private OpenSSH-Schlüsseldatei), ein JWK oder ein JWK Set, OpenSSH-Zeilen mit öffentlichen Schlüsseln\noder reines Base64-DER. Das Werkzeug sagt, was für ein Schlüssel es ist, zeigt den öffentlichen Schlüssel in jeder Form\nsamt Fingerprints und bei einem privaten Schlüssel auch diesen in jeder Form. Bis zu {{facts.limits.MAX_KEYS}} Schlüssel\nwerden auf einmal gelesen, mit einem Umschalter zwischen ihnen. Ein mit Passwort verschlüsselter Schlüssel wird erkannt\nund benannt, aber nicht entschlüsselt.\n\nDie Fingerprints sind die, die andere Programme ausgeben: das OpenSSH-`SHA256:` von `ssh-keygen -l`, das veraltete\n`MD5:`, das SHA-256 der SubjectPublicKeyInfo in Hex und Base64 sowie der JWK-Thumbprint nach RFC 7638.\n\n## Schritt für Schritt {#steps}\n\n### Einen vorhandenen Schlüssel lesen {#tour.main}\n\n1. {{ui:options.inspect}} liest einen vorhandenen Schlüssel. {#step.main.inspect}\n2. PEM-Schlüssel einfügen: Er erscheint als OpenSSH-Zeile. {#step.main.paste}\n3. {{ui:key.fingerprints}} zum Vergleich mit ssh-keygen -l und einem JWKS. {#step.main.fingerprints}\n4. {{kit:copy.copy}} übernimmt die OpenSSH-Zeile. {#step.main.copy}\n\n### Ein Paar erzeugen {#tour.generate}\n\n1. Ein {{ui:options.comment}} steht am Ende der OpenSSH-Zeile. {#step.generate.comment}\n2. {{ui:options.generate}}: Der Browser erzeugt das Paar; der private Schlüssel bleibt verborgen. {#step.generate.generate}\n\n## Einstellungen {#settings}\n\n{{facts.settings}}\n\n- {{ui:options.generate}} erzeugt ein neues Paar; {{ui:options.inspect}} liest einen eingefügten Schlüssel. Ein Schlüssel,\n  der vom neuen Tab aus geöffnet wird, öffnet sich in {{ui:options.inspect}}. {#setting.mode}\n- Die Art des Paars, das {{ui:options.generate}} erzeugt. Ed25519 ist die Vorgabe; X25519 dient der\n  Schlüsselvereinbarung, nicht dem Signieren. {#setting.algorithm}\n- Die Länge eines neuen RSA-Schlüssels in Bit. {#setting.size}\n- Das `alg`, das die JWK-Formen eines neuen RSA-Schlüssels nennen, und der Verwendungszweck: Signaturen (RS256, PS256)\n  oder Verschlüsselung (RSA-OAEP-256). {#setting.rsaAlg}\n- Fügt den JWK-Formen ein `kid` hinzu: den Thumbprint des Schlüssels nach RFC 7638. {#setting.addKid}\n- Die Form des öffentlichen Schlüssels, die angezeigt, kopiert und gespeichert wird. Hat ein Schlüssel diese Form nicht,\n  zeigt er seine erste. {#setting.publicForm}\n- Die Form des privaten Schlüssels, die angezeigt, kopiert und gespeichert wird: PKCS#8, das traditionelle PEM des\n  Schlüsseltyps, eine private OpenSSH-Schlüsseldatei oder ein JWK. {#setting.privateForm}\n\n## Grenzen {#limits}\n\n{{facts.limits}}\n\n## Was auf Ihrem Computer bleibt {#privacy}\n\n{{facts.history}}\n\n## Vom neuen Tab aus {#new-tab}\n\n{{facts.newTab}}\n\n## Fragen und Antworten {#faq}\n\n### Ist es sicher, einen privaten Schlüssel in einem Browser-Tab zu erzeugen? {#faq.safe}\n\nDas Paar erzeugt die Web Crypto des Browsers selbst\n([`generateKey`](https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/generateKey)); das Werkzeug fügt weder\neigene Zufallszahlen noch eigene Arithmetik hinzu. Sein Code stellt keine Netzwerkanfrage, und es funktioniert offline.\nDer private Schlüssel liegt nur im Speicher der Seite: Er verschwindet, wenn Sie die Seite verlassen oder\n{{ui:options.clear}} drücken, und der Verlauf speichert einen privaten Schlüssel nie, in keiner Form, auch nicht mit\nMaster-Passwort. Er bleibt bis {{ui:key.showPrivate}} verborgen, und {{kit:copy.copy}} und {{ui:key.save}} funktionieren,\nohne ihn anzuzeigen.\n\n### Was ist der Unterschied zwischen Ed25519, ECDSA, RSA und X25519? {#faq.algorithms}\n\nEd25519 ([RFC 8032](https://www.rfc-editor.org/rfc/rfc8032.html)) ist die Vorgabe: ein kurzer Schlüssel für Signaturen,\nverwendet von SSH ([RFC 8709](https://www.rfc-editor.org/rfc/rfc8709.html)) und von JWT als EdDSA\n([RFC 8037](https://www.rfc-editor.org/rfc/rfc8037.html)). ECDSA P-256, P-384 und P-521 signieren ebenfalls; in JWT\nheißen sie ES256, ES384 und ES512 ([RFC 7518, Abschnitt 3.4](https://www.rfc-editor.org/rfc/rfc7518.html#section-3.4)).\nRSA-Schlüssel sind viel länger, und {{ui:options.jwkAlgorithm}} sagt, ob das JWK für Signaturen oder für Verschlüsselung\ngedacht ist. X25519 ([RFC 7748](https://www.rfc-editor.org/rfc/rfc7748.html)) dient der Schlüsselvereinbarung, nicht dem\nSignieren, und hat keine OpenSSH-Form.\n\n### Was ist der Unterschied zwischen PEM, PKCS#1, PKCS#8, SEC1, OpenSSH und JWK? {#faq.forms}\n\nEs sind Schreibweisen für denselben Schlüssel, und das Werkzeug liest und schreibt sie alle:\n\n- `BEGIN PUBLIC KEY`: ein öffentlicher Schlüssel beliebigen Typs, SubjectPublicKeyInfo, in PEM\n  ([RFC 7468](https://www.rfc-editor.org/rfc/rfc7468.html)).\n- `BEGIN RSA PUBLIC KEY` und `BEGIN RSA PRIVATE KEY`: PKCS#1, nur RSA\n  ([RFC 8017, Anhang A.1](https://www.rfc-editor.org/rfc/rfc8017.html#appendix-A.1)).\n- `BEGIN PRIVATE KEY`: PKCS#8, ein privater Schlüssel beliebigen Typs ([RFC 5958](https://www.rfc-editor.org/rfc/rfc5958.html)).\n- `BEGIN EC PRIVATE KEY`: SEC1, ein privater EC-Schlüssel ([RFC 5915](https://www.rfc-editor.org/rfc/rfc5915.html)).\n- `ssh-ed25519 AAAA… comment`: eine OpenSSH-Zeile mit öffentlichem Schlüssel\n  ([RFC 4253, Abschnitt 6.6](https://www.rfc-editor.org/rfc/rfc4253.html#section-6.6)); `BEGIN OPENSSH PRIVATE KEY` ist\n  die private Schlüsseldatei von OpenSSH.\n- Ein JSON-Objekt mit `kty`: ein JWK, und eine Liste davon unter `keys` ein JWK Set\n  ([RFC 7517](https://www.rfc-editor.org/rfc/rfc7517.html)).\n\nUm einen Schlüssel umzuwandeln, fügen Sie ihn im Modus {{ui:options.inspect}} ein und wählen {{ui:key.publicForm}} oder\n{{ui:key.privateForm}}.\n\n### Kann es den öffentlichen Schlüssel aus einem privaten ableiten? {#faq.public}\n\nJa. Fügen Sie den privaten Schlüssel im Modus {{ui:options.inspect}} ein: Das Werkzeug zeigt neben dem privaten\nSchlüssel seinen öffentlichen Schlüssel in jeder Form samt Fingerprints. Enthält eine private Schlüsseldatei auch ihren\nöffentlichen Schlüssel, prüft das Werkzeug, ob beide zusammengehören. In einem Browser, dessen Web Crypto den Algorithmus\nnicht hat, sagt es, dass der öffentliche Schlüssel hier nicht abgeleitet werden kann.\n\n### Warum hat derselbe Schlüssel mehrere verschiedene Fingerprints? {#faq.fingerprints}\n\nJeder bildet den Hash einer anderen Kodierung des Schlüssels und passt daher nur zu seiner eigenen Art. Das\nOpenSSH-`SHA256:` hasht die OpenSSH-Schlüsseldaten und ist das, was `ssh-keygen -l` ausgibt; `MD5:` ist die ältere\nOpenSSH-Form. Das SPKI-SHA-256 hasht das DER des öffentlichen Schlüssels, in Hex, wie `openssl dgst -sha256` es\nschreibt, und in Base64 als Key Pin ([RFC 7469](https://www.rfc-editor.org/rfc/rfc7469.html)). Der JWK-Thumbprint hasht\ndie erforderlichen JWK-Member des Schlüssels ([RFC 7638](https://www.rfc-editor.org/rfc/rfc7638.html)). Ein X25519-Schlüssel\nhat keine OpenSSH-Fingerprints.\n\n### Kann es einen passwortgeschützten Schlüssel lesen? {#faq.encrypted}\n\nEs erkennt einen und benennt ihn: einen verschlüsselten PKCS#8-Schlüssel mit seinem Verfahren, einen traditionellen\nPEM-Schlüssel mit seinem `DEK-Info`, einen OpenSSH-Schlüssel mit Cipher und Schlüsselableitung. Es entschlüsselt keine\nSchlüssel und sagt das:\n{{logic:This tool does not decrypt keys: nothing of it was read.}}\n\n### Welche Schlüssel kann es nicht lesen? {#faq.unsupported}\n\nEs liest RSA-, EC-P-256-, P-384- und P-521-, Ed25519- und X25519-Schlüssel. Andere werden benannt und abgelehnt:\n\n- {{ui:reasons.certificate}}\n- {{ui:reasons.pgp}}\n- DSA-Schlüssel.\n- Ed448- und X448-Schlüssel sowie EC-Schlüssel auf anderen Kurven, etwa secp256k1 oder den Brainpool-Kurven: Die Web\n  Crypto des Browsers hat keine davon.\n- {{ui:reasons.sshFido}}\n- {{ui:reasons.multiPrime}}\n- {{ui:reasons.rsaPss}}\n- {{ui:reasons.spellsOutCurve}}\n\n### Was bedeuten die anderen Meldungen? {#faq.messages}\n\n- {{ui:reasons.noKey}}\n- {{ui:reasons.sshOptions}} Eine `authorized_keys`-Zeile kann mit Optionen wie `from=…` beginnen.\n- {{ui:reasons.rsaWeak}}\n- {{ui:reasons.storedPublicMismatch}} Die Datei ist beschädigt, oder ihre zwei Teile stammen von verschiedenen\n  Schlüsseln.\n- {{ui:reasons.jwkOct}}\n- {{ui:reasons.compressedPoint}}\n\n### Warum meldet es, Ed25519 oder X25519 gebe es in diesem Browser nicht? {#faq.browser}\n\nDas Werkzeug erzeugt und prüft Schlüssel mit der Web Crypto des Browsers, und ältere Chrome-Versionen haben darin weder\nEd25519 noch X25519. Die Liste kennzeichnet einen solchen Algorithmus als nicht in diesem Browser vorhanden, und das\nWerkzeug nennt die Chrome-Version, die ihn hat.\n\n### Wie groß darf ein Schlüssel sein? {#faq.limits}\n\nEin Text bis zu {{facts.limits.MAX_INPUT}} Zeichen; ein größerer: {{ui:reasons.tooLarge max=MAX_INPUT}} Bis zu\n{{facts.limits.MAX_KEYS}} Schlüssel werden auf einmal gelesen, mit einem Umschalter zwischen ihnen, und RSA-Schlüssel\nbis zu {{facts.limits.MAX_RSA_BITS}} Bit.\n\n## Ähnliche Werkzeuge {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   },
    "en": {
     "front": {
      "slug": "keys",
@@ -1856,6 +1950,380 @@
      ]
     },
     "body": "\n# SSH and JWK key pair generator and key inspector\n\n{{facts.summary}}\n\n{{media.demo}}\n\nKey Pairs makes new key pairs and reads the keys you already have. It writes a key in the forms people need, PEM,\nOpenSSH and JWK, and shows the fingerprints people compare. It runs in the browser tab and works offline: no key is sent\nanywhere.\n\nA new pair is made by the browser's own Web Crypto, only when you ask. The private key lives in the page's memory: it\ngoes when you leave the page or press {{ui:options.clear}}, and it is never saved, not in the history and not in the\nsettings.\n\n## How it works {#how}\n\nIn {{ui:options.generate}} mode, choose the {{ui:options.algorithm}}: Ed25519, ECDSA P-256, P-384 or P-521, RSA or\nX25519 (where the browser has it). For RSA, choose the {{ui:options.size}} and the {{ui:options.jwkAlgorithm}} the JWK\nforms name. A {{ui:options.comment}} goes at the end of the OpenSSH line. Press {{ui:options.generate}}: the tool shows\nthe public key, the fingerprints and the private key, hidden until {{ui:key.showPrivate}}. {{kit:copy.copy}} and\n{{ui:key.save}} work without showing it, and {{ui:key.save}} uses the usual file names, such as `id_ed25519` and\n`id_ed25519.pub`.\n\nIn {{ui:options.inspect}} mode, paste a key: a PEM block (public key, PKCS#1, PKCS#8, SEC1 or an OpenSSH private key\nfile), a JWK or a JWK Set, OpenSSH public key lines, or bare Base64 DER. The tool says what the key is, shows the public\nkey in every form and the fingerprints, and for a private key the private key in every form. Up to\n{{facts.limits.MAX_KEYS}} keys are read at once, with a switch between them. A key encrypted with a password is\nrecognised and named, but not decrypted.\n\nThe fingerprints are the ones other programs print: the OpenSSH `SHA256:` of `ssh-keygen -l`, the legacy `MD5:`, the\nSHA-256 of the SubjectPublicKeyInfo in hex and Base64, and the JWK thumbprint of RFC 7638.\n\n## Step by step {#steps}\n\n### Read a key you have {#tour.main}\n\n1. {{ui:options.inspect}} reads a key you already have. {#step.main.inspect}\n2. Paste a PEM key: it shows as an OpenSSH line. {#step.main.paste}\n3. {{ui:key.fingerprints}} to compare with ssh-keygen -l and a JWKS. {#step.main.fingerprints}\n4. {{kit:copy.copy}} takes the OpenSSH line. {#step.main.copy}\n\n### Generate a pair {#tour.generate}\n\n1. A {{ui:options.comment}} goes at the end of the OpenSSH line. {#step.generate.comment}\n2. {{ui:options.generate}}: the browser makes the pair; the private key stays hidden. {#step.generate.generate}\n\n## Settings {#settings}\n\n{{facts.settings}}\n\n- {{ui:options.generate}} makes a new pair; {{ui:options.inspect}} reads a key you paste. A key opened from the new tab\n  opens in {{ui:options.inspect}}. {#setting.mode}\n- The kind of pair {{ui:options.generate}} makes. Ed25519 is the default; X25519 is for key agreement, not\n  for signatures. {#setting.algorithm}\n- The length of a new RSA key, in bits. {#setting.size}\n- The `alg` the JWK forms of a new RSA key name, and the use it is made for: signatures (RS256, PS256) or encryption\n  (RSA-OAEP-256). {#setting.rsaAlg}\n- Adds a `kid` to the JWK forms: the key's RFC 7638 thumbprint. {#setting.addKid}\n- The form of the public key shown, copied and saved. A key that has no such form shows its first one.\n  {#setting.publicForm}\n- The form of the private key shown, copied and saved: PKCS#8, the traditional PEM of the key's type, an OpenSSH private\n  key file or a JWK. {#setting.privateForm}\n\n## Limits {#limits}\n\n{{facts.limits}}\n\n## What stays on your computer {#privacy}\n\n{{facts.history}}\n\n## From the new tab {#new-tab}\n\n{{facts.newTab}}\n\n## Questions and answers {#faq}\n\n### Is it safe to generate a private key in a browser tab? {#faq.safe}\n\nThe pair is made by the browser's own Web Crypto\n([`generateKey`](https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/generateKey)); the tool adds no\nrandomness or arithmetic of its own. Its code makes no network request, and it works offline. The private key lives in\nthe page's memory only: it goes when you leave the page or press {{ui:options.clear}}, and the history never keeps a\nprivate key, in any form, even with a master password. It is hidden until {{ui:key.showPrivate}}, and {{kit:copy.copy}}\nand {{ui:key.save}} work without showing it.\n\n### What is the difference between Ed25519, ECDSA, RSA and X25519? {#faq.algorithms}\n\nEd25519 ([RFC 8032](https://www.rfc-editor.org/rfc/rfc8032.html)) is the default: a short key for signatures, used by SSH\n([RFC 8709](https://www.rfc-editor.org/rfc/rfc8709.html)) and by JWT as EdDSA\n([RFC 8037](https://www.rfc-editor.org/rfc/rfc8037.html)). ECDSA P-256, P-384 and P-521 sign too; in JWT they are ES256,\nES384 and ES512 ([RFC 7518, section 3.4](https://www.rfc-editor.org/rfc/rfc7518.html#section-3.4)). RSA keys are much longer,\nand {{ui:options.jwkAlgorithm}} says whether the JWK is for signatures or for encryption. X25519\n([RFC 7748](https://www.rfc-editor.org/rfc/rfc7748.html)) is for key agreement, not for signatures, and has no OpenSSH form.\n\n### What is the difference between PEM, PKCS#1, PKCS#8, SEC1, OpenSSH and JWK? {#faq.forms}\n\nThey are ways to write the same key, and the tool reads and writes all of them:\n\n- `BEGIN PUBLIC KEY`: a public key of any type, SubjectPublicKeyInfo, in PEM\n  ([RFC 7468](https://www.rfc-editor.org/rfc/rfc7468.html)).\n- `BEGIN RSA PUBLIC KEY` and `BEGIN RSA PRIVATE KEY`: PKCS#1, RSA only\n  ([RFC 8017, appendix A.1](https://www.rfc-editor.org/rfc/rfc8017.html#appendix-A.1)).\n- `BEGIN PRIVATE KEY`: PKCS#8, a private key of any type ([RFC 5958](https://www.rfc-editor.org/rfc/rfc5958.html)).\n- `BEGIN EC PRIVATE KEY`: SEC1, an EC private key ([RFC 5915](https://www.rfc-editor.org/rfc/rfc5915.html)).\n- `ssh-ed25519 AAAA… comment`: an OpenSSH public key line\n  ([RFC 4253, section 6.6](https://www.rfc-editor.org/rfc/rfc4253.html#section-6.6)); `BEGIN OPENSSH PRIVATE KEY` is\n  OpenSSH's private key file.\n- A JSON object with `kty`: a JWK, and a list of them under `keys` a JWK Set\n  ([RFC 7517](https://www.rfc-editor.org/rfc/rfc7517.html)).\n\nTo convert a key, paste it in {{ui:options.inspect}} mode and choose the {{ui:key.publicForm}} or the\n{{ui:key.privateForm}}.\n\n### Can it get the public key from a private key? {#faq.public}\n\nYes. Paste the private key in {{ui:options.inspect}} mode: the tool shows its public key in every form, with the\nfingerprints, next to the private key. When a private key file also holds its public key, the tool checks that the two\nbelong together. In a browser whose Web Crypto lacks the algorithm, it says that the public key cannot be derived here.\n\n### Why does the same key have several different fingerprints? {#faq.fingerprints}\n\nEach one hashes another encoding of the key, so each matches only its own kind. The OpenSSH `SHA256:` hashes the OpenSSH\nkey data and is what `ssh-keygen -l` prints; `MD5:` is the older OpenSSH form. The SPKI SHA-256 hashes the public key's\nDER, in hex as `openssl dgst -sha256` writes it and in Base64 as a key pin\n([RFC 7469](https://www.rfc-editor.org/rfc/rfc7469.html)). The JWK thumbprint hashes the key's required JWK members\n([RFC 7638](https://www.rfc-editor.org/rfc/rfc7638.html)). An X25519 key has no OpenSSH fingerprints.\n\n### Can it read a key protected with a password? {#faq.encrypted}\n\nIt recognises one, and names it: an encrypted PKCS#8 key with its scheme, a traditional PEM key with its `DEK-Info`, an\nOpenSSH key with its cipher and key derivation. It does not decrypt keys, and says so:\n{{logic:This tool does not decrypt keys: nothing of it was read.}}\n\n### Which keys can it not read? {#faq.unsupported}\n\nIt reads RSA, EC P-256, P-384 and P-521, Ed25519 and X25519 keys. Others are named and refused:\n\n- {{ui:reasons.certificate}}\n- {{ui:reasons.pgp}}\n- DSA keys.\n- Ed448 and X448 keys, and EC keys on other curves, such as secp256k1 or the Brainpool curves: the browser's Web Crypto\n  has none of them.\n- {{ui:reasons.sshFido}}\n- {{ui:reasons.multiPrime}}\n- {{ui:reasons.rsaPss}}\n- {{ui:reasons.spellsOutCurve}}\n\n### What do the other messages mean? {#faq.messages}\n\n- {{ui:reasons.noKey}}\n- {{ui:reasons.sshOptions}} An `authorized_keys` line can start with options such as `from=…`.\n- {{ui:reasons.rsaWeak}}\n- {{ui:reasons.storedPublicMismatch}} The file is damaged, or its two parts come from different keys.\n- {{ui:reasons.jwkOct}}\n- {{ui:reasons.compressedPoint}}\n\n### Why does it say Ed25519 or X25519 is not in this browser? {#faq.browser}\n\nThe tool makes and checks keys with the browser's Web Crypto, and older versions of Chrome do not have Ed25519 or X25519\nin it. The list marks such an algorithm as not in this browser, and the tool names the version of Chrome that has it.\n\n### How large a key can it read? {#faq.limits}\n\nA text of up to {{facts.limits.MAX_INPUT}} characters; a larger one: {{ui:reasons.tooLarge max=MAX_INPUT}} Up to\n{{facts.limits.MAX_KEYS}} keys are read at once, with a switch between them, and RSA keys of up to\n{{facts.limits.MAX_RSA_BITS}} bits.\n\n## Related tools {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   },
+   "es": {
+    "front": {
+     "slug": "keys",
+     "params": {
+      "demo": {
+       "tour": "main",
+       "poster": "inspected"
+      },
+      "settings": {
+       "mode": {
+        "label": "ui:options.mode",
+        "values": {
+         "generate": "ui:options.generate",
+         "inspect": "ui:options.inspect"
+        },
+        "shot": "inspected"
+       },
+       "algorithm": {
+        "label": "ui:options.algorithm",
+        "values": {
+         "Ed25519": "Ed25519",
+         "P-256": "ECDSA P-256",
+         "P-384": "ECDSA P-384",
+         "P-521": "ECDSA P-521",
+         "RSA": "RSA",
+         "X25519": "X25519"
+        }
+       },
+       "size": {
+        "label": "ui:options.size",
+        "values": {
+         "2048": "2048",
+         "3072": "3072",
+         "4096": "4096"
+        }
+       },
+       "rsaAlg": {
+        "label": "ui:options.jwkAlgorithm",
+        "values": {
+         "RS256": "RS256",
+         "PS256": "PS256",
+         "RSA-OAEP-256": "RSA-OAEP-256"
+        }
+       },
+       "addKid": {
+        "label": "ui:options.addKid"
+       },
+       "publicForm": {
+        "label": "ui:key.publicForm",
+        "values": {
+         "pem": "PEM",
+         "pkcs1": "PKCS#1",
+         "openssh": "OpenSSH",
+         "jwk": "JWK"
+        },
+        "shot": "inspected"
+       },
+       "privateForm": {
+        "label": "ui:key.privateForm",
+        "values": {
+         "pkcs8": "PKCS#8",
+         "traditional": "PKCS#1 / SEC1",
+         "openssh": "OpenSSH",
+         "jwk": "JWK"
+        }
+       }
+      },
+      "limits": [
+       "MAX_INPUT",
+       "MAX_KEYS",
+       "MAX_RSA_BITS"
+      ],
+      "keyphrases": [
+       "generador de claves ssh",
+       "pem a jwk"
+      ]
+     },
+     "title": "Generador e inspector de claves SSH y JWK",
+     "description": "Genera pares de claves Ed25519, ECDSA y RSA, convierte claves entre PEM, JWK y OpenSSH y compara huellas en una pestaña. Las claves privadas nunca se guardan.",
+     "draft": true,
+     "keywords": [
+      "generador de claves ssh",
+      "generador de claves ed25519",
+      "generar par de claves rsa",
+      "pem a jwk",
+      "jwk a pem",
+      "pem a openssh",
+      "huella de clave ssh",
+      "huella jwk"
+     ]
+    },
+    "body": "\n# Generador de pares de claves SSH y JWK e inspector de claves\n\n{{facts.summary}}\n\n{{media.demo}}\n\nKey Pairs crea pares de claves nuevos y lee las claves que ya tienes. Escribe una clave en las formas que se necesitan,\nPEM, OpenSSH y JWK, y muestra las huellas que se comparan. Funciona en la pestaña del navegador, sin conexión: ninguna\nclave se envía a ningún sitio.\n\nUn par nuevo lo crea la propia Web Crypto del navegador, solo cuando lo pides. La clave privada vive en la memoria de la\npágina: desaparece cuando sales de la página o pulsas {{ui:options.clear}}, y nunca se guarda, ni en el historial ni en\nlos ajustes.\n\n## Cómo funciona {#how}\n\nEn el modo {{ui:options.generate}}, elige el {{ui:options.algorithm}}: Ed25519, ECDSA P-256, P-384 o P-521, RSA o\nX25519 (donde el navegador lo tenga). Para RSA, elige el {{ui:options.size}} y el {{ui:options.jwkAlgorithm}} que\nnombran las formas JWK. Un {{ui:options.comment}} va al final de la línea OpenSSH. Pulsa {{ui:options.generate}}: la\nherramienta muestra la clave pública, las huellas y la clave privada, oculta hasta {{ui:key.showPrivate}}.\n{{kit:copy.copy}} y {{ui:key.save}} funcionan sin mostrarla, y {{ui:key.save}} usa los nombres de archivo habituales,\ncomo `id_ed25519` y `id_ed25519.pub`.\n\nEn el modo {{ui:options.inspect}}, pega una clave: un bloque PEM (clave pública, PKCS#1, PKCS#8, SEC1 o un archivo de\nclave privada de OpenSSH), un JWK o un JWK Set, líneas de clave pública de OpenSSH o DER en Base64 sin más. La\nherramienta dice qué es la clave, muestra la clave pública en todas las formas y las huellas, y de una clave privada, la\nclave privada en todas las formas. Se leen hasta {{facts.limits.MAX_KEYS}} claves a la vez, con un selector entre ellas.\nUna clave cifrada con contraseña se reconoce y se nombra, pero no se descifra.\n\nLas huellas son las que imprimen otros programas: el `SHA256:` de OpenSSH de `ssh-keygen -l`, el `MD5:` heredado, el\nSHA-256 del SubjectPublicKeyInfo en hex y Base64, y la huella JWK de la RFC 7638.\n\n## Paso a paso {#steps}\n\n### Lee una clave que tienes {#tour.main}\n\n1. {{ui:options.inspect}} lee una clave que ya tienes. {#step.main.inspect}\n2. Pega una clave PEM: se muestra como línea OpenSSH. {#step.main.paste}\n3. {{ui:key.fingerprints}} para comparar con ssh-keygen -l y un JWKS. {#step.main.fingerprints}\n4. {{kit:copy.copy}} se lleva la línea OpenSSH. {#step.main.copy}\n\n### Genera un par {#tour.generate}\n\n1. Un {{ui:options.comment}} va al final de la línea OpenSSH. {#step.generate.comment}\n2. {{ui:options.generate}}: el navegador crea el par; la clave privada queda oculta. {#step.generate.generate}\n\n## Ajustes {#settings}\n\n{{facts.settings}}\n\n- {{ui:options.generate}} crea un par nuevo; {{ui:options.inspect}} lee una clave que pegas. Una clave abierta desde la\n  pestaña nueva se abre en {{ui:options.inspect}}. {#setting.mode}\n- El tipo de par que crea {{ui:options.generate}}. Ed25519 es el predeterminado; X25519 sirve para acordar claves, no\n  para firmar. {#setting.algorithm}\n- La longitud de una clave RSA nueva, en bits. {#setting.size}\n- El `alg` que nombran las formas JWK de una clave RSA nueva, y el uso para el que se crea: firmas (RS256, PS256) o\n  cifrado (RSA-OAEP-256). {#setting.rsaAlg}\n- Añade un `kid` a las formas JWK: la huella RFC 7638 de la clave. {#setting.addKid}\n- La forma de la clave pública que se muestra, se copia y se guarda. Una clave que no tiene esa forma muestra la primera.\n  {#setting.publicForm}\n- La forma de la clave privada que se muestra, se copia y se guarda: PKCS#8, el PEM tradicional del tipo de la clave, un\n  archivo de clave privada de OpenSSH o un JWK. {#setting.privateForm}\n\n## Límites {#limits}\n\n{{facts.limits}}\n\n## Qué se queda en tu ordenador {#privacy}\n\n{{facts.history}}\n\n## Desde la pestaña nueva {#new-tab}\n\n{{facts.newTab}}\n\n## Preguntas y respuestas {#faq}\n\n### ¿Es seguro generar una clave privada en una pestaña del navegador? {#faq.safe}\n\nEl par lo crea la propia Web Crypto del navegador\n([`generateKey`](https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/generateKey)); la herramienta no añade\naleatoriedad ni aritmética propias. Su código no hace ninguna petición de red y funciona sin conexión. La clave privada\nvive solo en la memoria de la página: desaparece cuando sales de la página o pulsas {{ui:options.clear}}, y el historial\nnunca guarda una clave privada, en ninguna forma, ni siquiera con una contraseña maestra. Está oculta hasta\n{{ui:key.showPrivate}}, y {{kit:copy.copy}} y {{ui:key.save}} funcionan sin mostrarla.\n\n### ¿Qué diferencia hay entre Ed25519, ECDSA, RSA y X25519? {#faq.algorithms}\n\nEd25519 ([RFC 8032](https://www.rfc-editor.org/rfc/rfc8032.html)) es el predeterminado: una clave corta para firmas,\nusada por SSH ([RFC 8709](https://www.rfc-editor.org/rfc/rfc8709.html)) y por JWT como EdDSA\n([RFC 8037](https://www.rfc-editor.org/rfc/rfc8037.html)). ECDSA P-256, P-384 y P-521 también firman; en JWT son ES256,\nES384 y ES512 ([RFC 7518, sección 3.4](https://www.rfc-editor.org/rfc/rfc7518.html#section-3.4)). Las claves RSA son\nmucho más largas, y {{ui:options.jwkAlgorithm}} dice si el JWK es para firmas o para cifrado. X25519\n([RFC 7748](https://www.rfc-editor.org/rfc/rfc7748.html)) sirve para acordar claves, no para firmar, y no tiene forma\nOpenSSH.\n\n### ¿Qué diferencia hay entre PEM, PKCS#1, PKCS#8, SEC1, OpenSSH y JWK? {#faq.forms}\n\nSon maneras de escribir la misma clave, y la herramienta lee y escribe todas:\n\n- `BEGIN PUBLIC KEY`: una clave pública de cualquier tipo, SubjectPublicKeyInfo, en PEM\n  ([RFC 7468](https://www.rfc-editor.org/rfc/rfc7468.html)).\n- `BEGIN RSA PUBLIC KEY` y `BEGIN RSA PRIVATE KEY`: PKCS#1, solo RSA\n  ([RFC 8017, apéndice A.1](https://www.rfc-editor.org/rfc/rfc8017.html#appendix-A.1)).\n- `BEGIN PRIVATE KEY`: PKCS#8, una clave privada de cualquier tipo ([RFC 5958](https://www.rfc-editor.org/rfc/rfc5958.html)).\n- `BEGIN EC PRIVATE KEY`: SEC1, una clave privada EC ([RFC 5915](https://www.rfc-editor.org/rfc/rfc5915.html)).\n- `ssh-ed25519 AAAA… comment`: una línea de clave pública de OpenSSH\n  ([RFC 4253, sección 6.6](https://www.rfc-editor.org/rfc/rfc4253.html#section-6.6)); `BEGIN OPENSSH PRIVATE KEY` es el\n  archivo de clave privada de OpenSSH.\n- Un objeto JSON con `kty`: un JWK, y una lista de ellos bajo `keys`, un JWK Set\n  ([RFC 7517](https://www.rfc-editor.org/rfc/rfc7517.html)).\n\nPara convertir una clave, pégala en el modo {{ui:options.inspect}} y elige la {{ui:key.publicForm}} o la\n{{ui:key.privateForm}}.\n\n### ¿Puede obtener la clave pública a partir de una clave privada? {#faq.public}\n\nSí. Pega la clave privada en el modo {{ui:options.inspect}}: la herramienta muestra su clave pública en todas las\nformas, con las huellas, junto a la clave privada. Cuando un archivo de clave privada contiene también su clave pública,\nla herramienta comprueba que las dos van juntas. En un navegador cuya Web Crypto no tiene el algoritmo, dice que la clave\npública no se puede derivar aquí.\n\n### ¿Por qué la misma clave tiene varias huellas distintas? {#faq.fingerprints}\n\nCada una calcula el hash de otra codificación de la clave, así que cada una coincide solo con las de su tipo. El\n`SHA256:` de OpenSSH calcula el hash de los datos de clave de OpenSSH y es lo que imprime `ssh-keygen -l`; `MD5:` es la\nforma antigua de OpenSSH. El SHA-256 de SPKI calcula el hash del DER de la clave pública, en hex como lo escribe\n`openssl dgst -sha256` y en Base64 como pin de clave ([RFC 7469](https://www.rfc-editor.org/rfc/rfc7469.html)). La huella\nJWK calcula el hash de los miembros obligatorios del JWK de la clave\n([RFC 7638](https://www.rfc-editor.org/rfc/rfc7638.html)). Una clave X25519 no tiene huellas OpenSSH.\n\n### ¿Puede leer una clave protegida con contraseña? {#faq.encrypted}\n\nLa reconoce y la nombra: una clave PKCS#8 cifrada con su esquema, una clave PEM tradicional con su `DEK-Info`, una clave\nOpenSSH con su cifrado y su derivación de clave. No descifra claves, y lo dice:\n{{logic:This tool does not decrypt keys: nothing of it was read.}}\n\n### ¿Qué claves no puede leer? {#faq.unsupported}\n\nLee claves RSA, EC P-256, P-384 y P-521, Ed25519 y X25519. Las demás se nombran y se rechazan:\n\n- {{ui:reasons.certificate}}\n- {{ui:reasons.pgp}}\n- Claves DSA.\n- Claves Ed448 y X448, y claves EC en otras curvas, como secp256k1 o las curvas Brainpool: la Web Crypto del navegador no\n  tiene ninguna.\n- {{ui:reasons.sshFido}}\n- {{ui:reasons.multiPrime}}\n- {{ui:reasons.rsaPss}}\n- {{ui:reasons.spellsOutCurve}}\n\n### ¿Qué significan los demás mensajes? {#faq.messages}\n\n- {{ui:reasons.noKey}}\n- {{ui:reasons.sshOptions}} Una línea de `authorized_keys` puede empezar con opciones como `from=…`.\n- {{ui:reasons.rsaWeak}}\n- {{ui:reasons.storedPublicMismatch}} El archivo está dañado, o sus dos partes vienen de claves distintas.\n- {{ui:reasons.jwkOct}}\n- {{ui:reasons.compressedPoint}}\n\n### ¿Por qué dice que Ed25519 o X25519 no está en este navegador? {#faq.browser}\n\nLa herramienta crea y comprueba claves con la Web Crypto del navegador, y las versiones antiguas de Chrome no tienen\nEd25519 ni X25519 en ella. La lista marca ese algoritmo como no disponible en este navegador, y la herramienta nombra la\nversión de Chrome que lo tiene.\n\n### ¿Qué tamaño puede tener una clave que lea? {#faq.limits}\n\nUn texto de hasta {{facts.limits.MAX_INPUT}} caracteres; uno mayor: {{ui:reasons.tooLarge max=MAX_INPUT}} Se leen hasta\n{{facts.limits.MAX_KEYS}} claves a la vez, con un selector entre ellas, y claves RSA de hasta\n{{facts.limits.MAX_RSA_BITS}} bits.\n\n## Herramientas relacionadas {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   },
+   "fr": {
+    "front": {
+     "slug": "keys",
+     "params": {
+      "demo": {
+       "tour": "main",
+       "poster": "inspected"
+      },
+      "settings": {
+       "mode": {
+        "label": "ui:options.mode",
+        "values": {
+         "generate": "ui:options.generate",
+         "inspect": "ui:options.inspect"
+        },
+        "shot": "inspected"
+       },
+       "algorithm": {
+        "label": "ui:options.algorithm",
+        "values": {
+         "Ed25519": "Ed25519",
+         "P-256": "ECDSA P-256",
+         "P-384": "ECDSA P-384",
+         "P-521": "ECDSA P-521",
+         "RSA": "RSA",
+         "X25519": "X25519"
+        }
+       },
+       "size": {
+        "label": "ui:options.size",
+        "values": {
+         "2048": "2048",
+         "3072": "3072",
+         "4096": "4096"
+        }
+       },
+       "rsaAlg": {
+        "label": "ui:options.jwkAlgorithm",
+        "values": {
+         "RS256": "RS256",
+         "PS256": "PS256",
+         "RSA-OAEP-256": "RSA-OAEP-256"
+        }
+       },
+       "addKid": {
+        "label": "ui:options.addKid"
+       },
+       "publicForm": {
+        "label": "ui:key.publicForm",
+        "values": {
+         "pem": "PEM",
+         "pkcs1": "PKCS#1",
+         "openssh": "OpenSSH",
+         "jwk": "JWK"
+        },
+        "shot": "inspected"
+       },
+       "privateForm": {
+        "label": "ui:key.privateForm",
+        "values": {
+         "pkcs8": "PKCS#8",
+         "traditional": "PKCS#1 / SEC1",
+         "openssh": "OpenSSH",
+         "jwk": "JWK"
+        }
+       }
+      },
+      "limits": [
+       "MAX_INPUT",
+       "MAX_KEYS",
+       "MAX_RSA_BITS"
+      ],
+      "keyphrases": [
+       "générateur de clé ssh",
+       "pem vers jwk"
+      ]
+     },
+     "title": "Paires de clés SSH et JWK : générer, inspecter",
+     "description": "Générez des clés Ed25519, ECDSA et RSA, convertissez-les entre PEM, JWK et OpenSSH, et comparez les empreintes dans un onglet. Clés privées jamais conservées.",
+     "draft": true,
+     "keywords": [
+      "générateur de clé ssh",
+      "générateur de clé ed25519",
+      "générateur de paire de clés rsa",
+      "pem vers jwk",
+      "jwk vers pem",
+      "pem vers openssh",
+      "empreinte de clé ssh",
+      "ssh key generator",
+      "pem to jwk",
+      "jwk thumbprint"
+     ]
+    },
+    "body": "\n# Générateur de paires de clés SSH et JWK et inspecteur de clés\n\n{{facts.summary}}\n\n{{media.demo}}\n\nKey Pairs crée de nouvelles paires de clés et lit les clés que vous avez déjà. Il écrit une clé sous les formes dont on\na besoin, PEM, OpenSSH et JWK, et affiche les empreintes que l’on compare. Il s’exécute dans l’onglet du navigateur et\nfonctionne hors ligne : aucune clé n’est envoyée nulle part.\n\nUne nouvelle paire est créée par la Web Crypto du navigateur lui-même, uniquement sur votre demande. La clé privée vit\ndans la mémoire de la page : elle disparaît quand vous quittez la page ou appuyez sur {{ui:options.clear}}, et elle\nn’est jamais enregistrée, ni dans l’historique ni dans les réglages.\n\n## Comment ça marche {#how}\n\nEn mode {{ui:options.generate}}, choisissez l’{{ui:options.algorithm}} : Ed25519, ECDSA P-256, P-384 ou P-521, RSA ou\nX25519 (quand le navigateur le propose). Pour RSA, choisissez la {{ui:options.size}} et l’{{ui:options.jwkAlgorithm}}\nque nomment les formes JWK. Un {{ui:options.comment}} se place à la fin de la ligne OpenSSH. Appuyez sur\n{{ui:options.generate}} : l’outil affiche la clé publique, les empreintes et la clé privée, masquée jusqu’à\n{{ui:key.showPrivate}}. {{kit:copy.copy}} et {{ui:key.save}} fonctionnent sans l’afficher, et {{ui:key.save}} utilise\nles noms de fichiers habituels, comme `id_ed25519` et `id_ed25519.pub`.\n\nEn mode {{ui:options.inspect}}, collez une clé : un bloc PEM (clé publique, PKCS#1, PKCS#8, SEC1 ou fichier de clé\nprivée OpenSSH), une JWK ou un JWK Set, des lignes de clé publique OpenSSH, ou du DER en Base64 brut. L’outil indique\nde quelle clé il s’agit, affiche la clé publique sous toutes ses formes et les empreintes, et pour une clé privée, la\nclé privée sous toutes ses formes. Jusqu’à {{facts.limits.MAX_KEYS}} clés sont lues à la fois, avec un sélecteur pour\npasser de l’une à l’autre. Une clé chiffrée par un mot de passe est reconnue et nommée, mais pas déchiffrée.\n\nLes empreintes sont celles qu’affichent les autres programmes : le `SHA256:` OpenSSH de `ssh-keygen -l`, l’ancien\n`MD5:`, le SHA-256 du SubjectPublicKeyInfo en hexadécimal et en Base64, et l’empreinte JWK de la RFC 7638.\n\n## Pas à pas {#steps}\n\n### Lire une clé que vous avez {#tour.main}\n\n1. {{ui:options.inspect}} lit une clé que vous avez déjà. {#step.main.inspect}\n2. Collez une clé PEM : elle s’affiche en ligne OpenSSH. {#step.main.paste}\n3. {{ui:key.fingerprints}} à comparer avec ssh-keygen -l et un JWKS. {#step.main.fingerprints}\n4. {{kit:copy.copy}} récupère la ligne OpenSSH. {#step.main.copy}\n\n### Générer une paire {#tour.generate}\n\n1. Un {{ui:options.comment}} se place à la fin de la ligne OpenSSH. {#step.generate.comment}\n2. {{ui:options.generate}} : le navigateur crée la paire ; la clé privée reste masquée. {#step.generate.generate}\n\n## Réglages {#settings}\n\n{{facts.settings}}\n\n- {{ui:options.generate}} crée une nouvelle paire ; {{ui:options.inspect}} lit une clé que vous collez. Une clé ouverte\n  depuis le nouvel onglet s’ouvre dans {{ui:options.inspect}}. {#setting.mode}\n- Le type de paire que crée {{ui:options.generate}}. Ed25519 est le choix par défaut ; X25519 sert à l’échange de clés,\n  pas aux signatures. {#setting.algorithm}\n- La longueur d’une nouvelle clé RSA, en bits. {#setting.size}\n- L’`alg` que nomment les formes JWK d’une nouvelle clé RSA, et l’usage pour lequel elle est faite : signatures (RS256,\n  PS256) ou chiffrement (RSA-OAEP-256). {#setting.rsaAlg}\n- Ajoute un `kid` aux formes JWK : l’empreinte RFC 7638 de la clé. {#setting.addKid}\n- La forme de la clé publique affichée, copiée et enregistrée. Une clé qui n’a pas cette forme affiche sa première.\n  {#setting.publicForm}\n- La forme de la clé privée affichée, copiée et enregistrée : PKCS#8, le PEM traditionnel du type de la clé, un fichier\n  de clé privée OpenSSH ou une JWK. {#setting.privateForm}\n\n## Limites {#limits}\n\n{{facts.limits}}\n\n## Ce qui reste sur votre ordinateur {#privacy}\n\n{{facts.history}}\n\n## Depuis le nouvel onglet {#new-tab}\n\n{{facts.newTab}}\n\n## Questions et réponses {#faq}\n\n### Est-il sûr de générer une clé privée dans un onglet de navigateur ? {#faq.safe}\n\nLa paire est créée par la Web Crypto du navigateur lui-même\n([`generateKey`](https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/generateKey)) ; l’outil n’ajoute ni\naléa ni calcul de son cru. Son code ne fait aucune requête réseau, et il fonctionne hors ligne. La clé privée vit\nuniquement dans la mémoire de la page : elle disparaît quand vous quittez la page ou appuyez sur {{ui:options.clear}},\net l’historique ne conserve jamais de clé privée, sous aucune forme, même avec un mot de passe principal. Elle est\nmasquée jusqu’à {{ui:key.showPrivate}}, et {{kit:copy.copy}} et {{ui:key.save}} fonctionnent sans l’afficher.\n\n### Quelle est la différence entre Ed25519, ECDSA, RSA et X25519 ? {#faq.algorithms}\n\nEd25519 ([RFC 8032](https://www.rfc-editor.org/rfc/rfc8032.html)) est le choix par défaut : une clé courte pour les\nsignatures, utilisée par SSH ([RFC 8709](https://www.rfc-editor.org/rfc/rfc8709.html)) et par JWT sous le nom EdDSA\n([RFC 8037](https://www.rfc-editor.org/rfc/rfc8037.html)). ECDSA P-256, P-384 et P-521 signent aussi ; dans JWT, ce sont\nES256, ES384 et ES512 ([RFC 7518, section 3.4](https://www.rfc-editor.org/rfc/rfc7518.html#section-3.4)). Les clés RSA\nsont bien plus longues, et {{ui:options.jwkAlgorithm}} dit si la JWK sert aux signatures ou au chiffrement. X25519\n([RFC 7748](https://www.rfc-editor.org/rfc/rfc7748.html)) sert à l’échange de clés, pas aux signatures, et n’a pas de\nforme OpenSSH.\n\n### Quelle est la différence entre PEM, PKCS#1, PKCS#8, SEC1, OpenSSH et JWK ? {#faq.forms}\n\nCe sont des façons d’écrire la même clé, et l’outil les lit et les écrit toutes :\n\n- `BEGIN PUBLIC KEY` : une clé publique de n’importe quel type, SubjectPublicKeyInfo, en PEM\n  ([RFC 7468](https://www.rfc-editor.org/rfc/rfc7468.html)).\n- `BEGIN RSA PUBLIC KEY` et `BEGIN RSA PRIVATE KEY` : PKCS#1, RSA uniquement\n  ([RFC 8017, annexe A.1](https://www.rfc-editor.org/rfc/rfc8017.html#appendix-A.1)).\n- `BEGIN PRIVATE KEY` : PKCS#8, une clé privée de n’importe quel type ([RFC 5958](https://www.rfc-editor.org/rfc/rfc5958.html)).\n- `BEGIN EC PRIVATE KEY` : SEC1, une clé privée EC ([RFC 5915](https://www.rfc-editor.org/rfc/rfc5915.html)).\n- `ssh-ed25519 AAAA… comment` : une ligne de clé publique OpenSSH\n  ([RFC 4253, section 6.6](https://www.rfc-editor.org/rfc/rfc4253.html#section-6.6)) ; `BEGIN OPENSSH PRIVATE KEY` est\n  le fichier de clé privée d’OpenSSH.\n- Un objet JSON avec `kty` : une JWK, et une liste de JWK sous `keys` est un JWK Set\n  ([RFC 7517](https://www.rfc-editor.org/rfc/rfc7517.html)).\n\nPour convertir une clé, collez-la en mode {{ui:options.inspect}} et choisissez la {{ui:key.publicForm}} ou la\n{{ui:key.privateForm}}.\n\n### Peut-il retrouver la clé publique à partir d’une clé privée ? {#faq.public}\n\nOui. Collez la clé privée en mode {{ui:options.inspect}} : l’outil affiche sa clé publique sous toutes ses formes, avec\nles empreintes, à côté de la clé privée. Quand un fichier de clé privée contient aussi sa clé publique, l’outil vérifie\nque les deux vont ensemble. Dans un navigateur dont la Web Crypto n’a pas l’algorithme, il indique que la clé publique\nne peut pas être dérivée ici.\n\n### Pourquoi une même clé a-t-elle plusieurs empreintes différentes ? {#faq.fingerprints}\n\nChacune calcule le hash d’un autre encodage de la clé, et ne correspond donc qu’à son propre type. Le `SHA256:` OpenSSH\nest le hash des données de clé OpenSSH et c’est ce qu’affiche `ssh-keygen -l` ; `MD5:` est l’ancienne forme d’OpenSSH. Le\nSHA-256 SPKI est le hash du DER de la clé publique, en hexadécimal comme l’écrit `openssl dgst -sha256` et en Base64\ncomme épingle de clé ([RFC 7469](https://www.rfc-editor.org/rfc/rfc7469.html)). L’empreinte JWK est le hash des membres\nobligatoires de la JWK ([RFC 7638](https://www.rfc-editor.org/rfc/rfc7638.html)). Une clé X25519 n’a pas d’empreintes\nOpenSSH.\n\n### Peut-il lire une clé protégée par un mot de passe ? {#faq.encrypted}\n\nIl en reconnaît une et la nomme : une clé PKCS#8 chiffrée avec son schéma, une clé PEM traditionnelle avec son\n`DEK-Info`, une clé OpenSSH avec son chiffrement et sa dérivation de clé. Il ne déchiffre pas les clés, et le dit :\n{{logic:This tool does not decrypt keys: nothing of it was read.}}\n\n### Quelles clés ne peut-il pas lire ? {#faq.unsupported}\n\nIl lit les clés RSA, EC P-256, P-384 et P-521, Ed25519 et X25519. Les autres sont nommées et refusées :\n\n- {{ui:reasons.certificate}}\n- {{ui:reasons.pgp}}\n- Les clés DSA.\n- Les clés Ed448 et X448, et les clés EC sur d’autres courbes, comme secp256k1 ou les courbes Brainpool : la Web Crypto\n  du navigateur n’en a aucune.\n- {{ui:reasons.sshFido}}\n- {{ui:reasons.multiPrime}}\n- {{ui:reasons.rsaPss}}\n- {{ui:reasons.spellsOutCurve}}\n\n### Que signifient les autres messages ? {#faq.messages}\n\n- {{ui:reasons.noKey}}\n- {{ui:reasons.sshOptions}} Une ligne `authorized_keys` peut commencer par des options comme `from=…`.\n- {{ui:reasons.rsaWeak}}\n- {{ui:reasons.storedPublicMismatch}} Le fichier est endommagé, ou ses deux parties viennent de clés différentes.\n- {{ui:reasons.jwkOct}}\n- {{ui:reasons.compressedPoint}}\n\n### Pourquoi indique-t-il qu’Ed25519 ou X25519 n’est pas dans ce navigateur ? {#faq.browser}\n\nL’outil crée et vérifie les clés avec la Web Crypto du navigateur, et les anciennes versions de Chrome n’ont ni Ed25519\nni X25519. La liste signale un tel algorithme comme absent de ce navigateur, et l’outil nomme la version de Chrome qui\nl’a.\n\n### Quelle taille de clé peut-il lire ? {#faq.limits}\n\nUn texte de jusqu’à {{facts.limits.MAX_INPUT}} caractères ; pour un texte plus grand : {{ui:reasons.tooLarge max=MAX_INPUT}}\nJusqu’à {{facts.limits.MAX_KEYS}} clés sont lues à la fois, avec un sélecteur pour passer de l’une à l’autre, et des clés\nRSA de jusqu’à {{facts.limits.MAX_RSA_BITS}} bits.\n\n## Outils associés {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   },
+   "pt_BR": {
+    "front": {
+     "slug": "keys",
+     "params": {
+      "demo": {
+       "tour": "main",
+       "poster": "inspected"
+      },
+      "settings": {
+       "mode": {
+        "label": "ui:options.mode",
+        "values": {
+         "generate": "ui:options.generate",
+         "inspect": "ui:options.inspect"
+        },
+        "shot": "inspected"
+       },
+       "algorithm": {
+        "label": "ui:options.algorithm",
+        "values": {
+         "Ed25519": "Ed25519",
+         "P-256": "ECDSA P-256",
+         "P-384": "ECDSA P-384",
+         "P-521": "ECDSA P-521",
+         "RSA": "RSA",
+         "X25519": "X25519"
+        }
+       },
+       "size": {
+        "label": "ui:options.size",
+        "values": {
+         "2048": "2048",
+         "3072": "3072",
+         "4096": "4096"
+        }
+       },
+       "rsaAlg": {
+        "label": "ui:options.jwkAlgorithm",
+        "values": {
+         "RS256": "RS256",
+         "PS256": "PS256",
+         "RSA-OAEP-256": "RSA-OAEP-256"
+        }
+       },
+       "addKid": {
+        "label": "ui:options.addKid"
+       },
+       "publicForm": {
+        "label": "ui:key.publicForm",
+        "values": {
+         "pem": "PEM",
+         "pkcs1": "PKCS#1",
+         "openssh": "OpenSSH",
+         "jwk": "JWK"
+        },
+        "shot": "inspected"
+       },
+       "privateForm": {
+        "label": "ui:key.privateForm",
+        "values": {
+         "pkcs8": "PKCS#8",
+         "traditional": "PKCS#1 / SEC1",
+         "openssh": "OpenSSH",
+         "jwk": "JWK"
+        }
+       }
+      },
+      "limits": [
+       "MAX_INPUT",
+       "MAX_KEYS",
+       "MAX_RSA_BITS"
+      ],
+      "keyphrases": [
+       "gerador de chave ssh",
+       "pem para jwk"
+      ]
+     },
+     "title": "Gerador e leitor de chaves SSH e JWK",
+     "description": "Gere pares de chaves Ed25519, ECDSA e RSA, converta chaves entre PEM, JWK e OpenSSH e compare fingerprints. Chaves privadas nunca são guardadas.",
+     "draft": true,
+     "keywords": [
+      "gerador de chave ssh",
+      "gerador de chave ed25519",
+      "gerador de par de chaves rsa",
+      "pem para jwk",
+      "jwk para pem",
+      "pem para openssh",
+      "fingerprint de chave ssh",
+      "thumbprint jwk"
+     ]
+    },
+    "body": "\n# Gerador de pares de chaves SSH e JWK e leitor de chaves\n\n{{facts.summary}}\n\n{{media.demo}}\n\nO Key Pairs cria novos pares de chaves e lê as chaves que você já tem. Ele escreve uma chave nas formas de que as pessoas\nprecisam, PEM, OpenSSH e JWK, e mostra os fingerprints que se costuma comparar. Roda na guia do navegador e funciona\noffline: nenhuma chave é enviada a lugar nenhum.\n\nUm novo par é criado pela Web Crypto do próprio navegador, só quando você pede. A chave privada fica na memória da\npágina: ela some quando você sai da página ou aperta {{ui:options.clear}}, e nunca é salva, nem no histórico nem nas\nconfigurações.\n\n## Como funciona {#how}\n\nNo modo {{ui:options.generate}}, escolha o {{ui:options.algorithm}}: Ed25519, ECDSA P-256, P-384 ou P-521, RSA ou X25519\n(onde o navegador a tem). Para RSA, escolha o {{ui:options.size}} e o {{ui:options.jwkAlgorithm}} que as formas JWK\ncitam. Um {{ui:options.comment}} vai no fim da linha OpenSSH. Clique em {{ui:options.generate}}: a ferramenta mostra a\nchave pública, os fingerprints e a chave privada, oculta até {{ui:key.showPrivate}}. {{kit:copy.copy}} e {{ui:key.save}}\nfuncionam sem mostrá-la, e {{ui:key.save}} usa os nomes de arquivo habituais, como `id_ed25519` e `id_ed25519.pub`.\n\nNo modo {{ui:options.inspect}}, cole uma chave: um bloco PEM (chave pública, PKCS#1, PKCS#8, SEC1 ou um arquivo de chave\nprivada OpenSSH), um JWK ou um JWK Set, linhas de chave pública OpenSSH ou DER em Base64 puro. A ferramenta diz o que é a\nchave, mostra a chave pública em todas as formas e os fingerprints, e, para uma chave privada, a chave privada em todas\nas formas. Até {{facts.limits.MAX_KEYS}} chaves são lidas de uma vez, com um seletor entre elas. Uma chave protegida por\nsenha é reconhecida e nomeada, mas não é descriptografada.\n\nOs fingerprints são os que outros programas mostram: o `SHA256:` do OpenSSH, de `ssh-keygen -l`, o `MD5:` antigo, o\nSHA-256 do SubjectPublicKeyInfo em hex e em Base64, e o thumbprint JWK da RFC 7638.\n\n## Passo a passo {#steps}\n\n### Ler uma chave que você tem {#tour.main}\n\n1. {{ui:options.inspect}} lê uma chave que você já tem. {#step.main.inspect}\n2. Cole uma chave PEM: ela aparece como linha OpenSSH. {#step.main.paste}\n3. {{ui:key.fingerprints}} para comparar com ssh-keygen -l e um JWKS. {#step.main.fingerprints}\n4. {{kit:copy.copy}} leva a linha OpenSSH. {#step.main.copy}\n\n### Gerar um par {#tour.generate}\n\n1. Um {{ui:options.comment}} vai no fim da linha OpenSSH. {#step.generate.comment}\n2. {{ui:options.generate}}: o navegador cria o par; a chave privada fica oculta. {#step.generate.generate}\n\n## Configurações {#settings}\n\n{{facts.settings}}\n\n- {{ui:options.generate}} cria um novo par; {{ui:options.inspect}} lê uma chave que você cola. Uma chave aberta pela nova\n  guia abre em {{ui:options.inspect}}. {#setting.mode}\n- O tipo de par que {{ui:options.generate}} cria. Ed25519 é o padrão; X25519 serve para acordo de chaves, não para\n  assinaturas. {#setting.algorithm}\n- O tamanho de uma nova chave RSA, em bits. {#setting.size}\n- O `alg` que as formas JWK de uma nova chave RSA citam, e o uso para o qual ela é feita: assinaturas (RS256, PS256) ou\n  criptografia (RSA-OAEP-256). {#setting.rsaAlg}\n- Acrescenta um `kid` às formas JWK: o thumbprint da chave segundo a RFC 7638. {#setting.addKid}\n- A forma da chave pública mostrada, copiada e salva. Uma chave que não tem essa forma mostra a primeira que tiver.\n  {#setting.publicForm}\n- A forma da chave privada mostrada, copiada e salva: PKCS#8, o PEM tradicional do tipo da chave, um arquivo de chave\n  privada OpenSSH ou um JWK. {#setting.privateForm}\n\n## Limites {#limits}\n\n{{facts.limits}}\n\n## O que fica no seu computador {#privacy}\n\n{{facts.history}}\n\n## A partir da nova guia {#new-tab}\n\n{{facts.newTab}}\n\n## Perguntas e respostas {#faq}\n\n### É seguro gerar uma chave privada numa guia do navegador? {#faq.safe}\n\nO par é criado pela Web Crypto do próprio navegador\n([`generateKey`](https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/generateKey)); a ferramenta não acrescenta\naleatoriedade nem aritmética própria. O código dela não faz nenhuma requisição de rede e ela funciona offline. A chave\nprivada fica só na memória da página: some quando você sai da página ou aperta {{ui:options.clear}}, e o histórico nunca\nguarda uma chave privada, em forma alguma, nem com senha mestra. Ela fica oculta até {{ui:key.showPrivate}}, e\n{{kit:copy.copy}} e {{ui:key.save}} funcionam sem mostrá-la.\n\n### Qual é a diferença entre Ed25519, ECDSA, RSA e X25519? {#faq.algorithms}\n\nO Ed25519 ([RFC 8032](https://www.rfc-editor.org/rfc/rfc8032.html)) é o padrão: uma chave curta para assinaturas, usada\npelo SSH ([RFC 8709](https://www.rfc-editor.org/rfc/rfc8709.html)) e pelo JWT como EdDSA\n([RFC 8037](https://www.rfc-editor.org/rfc/rfc8037.html)). O ECDSA P-256, P-384 e P-521 também assinam; no JWT são ES256,\nES384 e ES512 ([RFC 7518, seção 3.4](https://www.rfc-editor.org/rfc/rfc7518.html#section-3.4)). Chaves RSA são muito mais\nlongas, e {{ui:options.jwkAlgorithm}} diz se o JWK é para assinaturas ou para criptografia. O X25519\n([RFC 7748](https://www.rfc-editor.org/rfc/rfc7748.html)) serve para acordo de chaves, não para assinaturas, e não tem\nforma OpenSSH.\n\n### Qual é a diferença entre PEM, PKCS#1, PKCS#8, SEC1, OpenSSH e JWK? {#faq.forms}\n\nSão maneiras de escrever a mesma chave, e a ferramenta lê e escreve todas elas:\n\n- `BEGIN PUBLIC KEY`: uma chave pública de qualquer tipo, SubjectPublicKeyInfo, em PEM\n  ([RFC 7468](https://www.rfc-editor.org/rfc/rfc7468.html)).\n- `BEGIN RSA PUBLIC KEY` e `BEGIN RSA PRIVATE KEY`: PKCS#1, só RSA\n  ([RFC 8017, apêndice A.1](https://www.rfc-editor.org/rfc/rfc8017.html#appendix-A.1)).\n- `BEGIN PRIVATE KEY`: PKCS#8, uma chave privada de qualquer tipo ([RFC 5958](https://www.rfc-editor.org/rfc/rfc5958.html)).\n- `BEGIN EC PRIVATE KEY`: SEC1, uma chave privada EC ([RFC 5915](https://www.rfc-editor.org/rfc/rfc5915.html)).\n- `ssh-ed25519 AAAA… comment`: uma linha de chave pública OpenSSH\n  ([RFC 4253, seção 6.6](https://www.rfc-editor.org/rfc/rfc4253.html#section-6.6)); `BEGIN OPENSSH PRIVATE KEY` é o\n  arquivo de chave privada do OpenSSH.\n- Um objeto JSON com `kty`: um JWK, e uma lista deles em `keys` é um JWK Set\n  ([RFC 7517](https://www.rfc-editor.org/rfc/rfc7517.html)).\n\nPara converter uma chave, cole-a no modo {{ui:options.inspect}} e escolha {{ui:key.publicForm}} ou\n{{ui:key.privateForm}}.\n\n### Ele consegue obter a chave pública a partir de uma chave privada? {#faq.public}\n\nSim. Cole a chave privada no modo {{ui:options.inspect}}: a ferramenta mostra a chave pública em todas as formas, com os\nfingerprints, ao lado da chave privada. Quando um arquivo de chave privada também contém a chave pública, a ferramenta\nconfere se as duas pertencem uma à outra. Num navegador cuja Web Crypto não tem o algoritmo, ela diz que a chave pública\nnão pode ser derivada ali.\n\n### Por que a mesma chave tem vários fingerprints diferentes? {#faq.fingerprints}\n\nCada um calcula o hash de outra codificação da chave, então cada um só confere com o seu tipo. O `SHA256:` do OpenSSH faz\no hash dos dados da chave OpenSSH e é o que `ssh-keygen -l` mostra; `MD5:` é a forma mais antiga do OpenSSH. O SHA-256\ndo SPKI faz o hash do DER da chave pública, em hex como o `openssl dgst -sha256` escreve e em Base64 como um pin de\nchave ([RFC 7469](https://www.rfc-editor.org/rfc/rfc7469.html)). O thumbprint JWK faz o hash dos membros obrigatórios do\nJWK ([RFC 7638](https://www.rfc-editor.org/rfc/rfc7638.html)). Uma chave X25519 não tem fingerprints OpenSSH.\n\n### Ele consegue ler uma chave protegida por senha? {#faq.encrypted}\n\nEle a reconhece e a nomeia: uma chave PKCS#8 criptografada com seu esquema, uma chave PEM tradicional com seu\n`DEK-Info`, uma chave OpenSSH com sua cifra e sua derivação de chave. Ele não descriptografa chaves, e diz isso:\n{{logic:This tool does not decrypt keys: nothing of it was read.}}\n\n### Quais chaves ele não consegue ler? {#faq.unsupported}\n\nEle lê chaves RSA, EC P-256, P-384 e P-521, Ed25519 e X25519. As demais são nomeadas e recusadas:\n\n- {{ui:reasons.certificate}}\n- {{ui:reasons.pgp}}\n- Chaves DSA.\n- Chaves Ed448 e X448, e chaves EC em outras curvas, como secp256k1 ou as curvas Brainpool: a Web Crypto do navegador não\n  tem nenhuma delas.\n- {{ui:reasons.sshFido}}\n- {{ui:reasons.multiPrime}}\n- {{ui:reasons.rsaPss}}\n- {{ui:reasons.spellsOutCurve}}\n\n### O que significam as outras mensagens? {#faq.messages}\n\n- {{ui:reasons.noKey}}\n- {{ui:reasons.sshOptions}} Uma linha de `authorized_keys` pode começar com opções como `from=…`.\n- {{ui:reasons.rsaWeak}}\n- {{ui:reasons.storedPublicMismatch}} O arquivo está danificado, ou suas duas partes vêm de chaves diferentes.\n- {{ui:reasons.jwkOct}}\n- {{ui:reasons.compressedPoint}}\n\n### Por que aparece que Ed25519 ou X25519 não está neste navegador? {#faq.browser}\n\nA ferramenta cria e verifica chaves com a Web Crypto do navegador, e versões mais antigas do Chrome não têm Ed25519 nem\nX25519 nela. A lista marca esse algoritmo como ausente neste navegador, e a ferramenta nomeia a versão do Chrome que o\ntem.\n\n### Que tamanho de chave ele consegue ler? {#faq.limits}\n\nUm texto de até {{facts.limits.MAX_INPUT}} caracteres; um maior: {{ui:reasons.tooLarge max=MAX_INPUT}} Até\n{{facts.limits.MAX_KEYS}} chaves são lidas de uma vez, com um seletor entre elas, e chaves RSA de até\n{{facts.limits.MAX_RSA_BITS}} bits.\n\n## Ferramentas relacionadas {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   },
+   "ru": {
+    "front": {
+     "slug": "keys",
+     "params": {
+      "demo": {
+       "tour": "main",
+       "poster": "inspected"
+      },
+      "settings": {
+       "mode": {
+        "label": "ui:options.mode",
+        "values": {
+         "generate": "ui:options.generate",
+         "inspect": "ui:options.inspect"
+        },
+        "shot": "inspected"
+       },
+       "algorithm": {
+        "label": "ui:options.algorithm",
+        "values": {
+         "Ed25519": "Ed25519",
+         "P-256": "ECDSA P-256",
+         "P-384": "ECDSA P-384",
+         "P-521": "ECDSA P-521",
+         "RSA": "RSA",
+         "X25519": "X25519"
+        }
+       },
+       "size": {
+        "label": "ui:options.size",
+        "values": {
+         "2048": "2048",
+         "3072": "3072",
+         "4096": "4096"
+        }
+       },
+       "rsaAlg": {
+        "label": "ui:options.jwkAlgorithm",
+        "values": {
+         "RS256": "RS256",
+         "PS256": "PS256",
+         "RSA-OAEP-256": "RSA-OAEP-256"
+        }
+       },
+       "addKid": {
+        "label": "ui:options.addKid"
+       },
+       "publicForm": {
+        "label": "ui:key.publicForm",
+        "values": {
+         "pem": "PEM",
+         "pkcs1": "PKCS#1",
+         "openssh": "OpenSSH",
+         "jwk": "JWK"
+        },
+        "shot": "inspected"
+       },
+       "privateForm": {
+        "label": "ui:key.privateForm",
+        "values": {
+         "pkcs8": "PKCS#8",
+         "traditional": "PKCS#1 / SEC1",
+         "openssh": "OpenSSH",
+         "jwk": "JWK"
+        }
+       }
+      },
+      "limits": [
+       "MAX_INPUT",
+       "MAX_KEYS",
+       "MAX_RSA_BITS"
+      ],
+      "keyphrases": [
+       "генератор ssh ключей",
+       "pem в jwk"
+      ]
+     },
+     "title": "Генератор и просмотр пар ключей SSH и JWK",
+     "description": "Создавайте пары ключей Ed25519, ECDSA и RSA, преобразуйте ключи между PEM, JWK и OpenSSH и сравнивайте отпечатки в браузере. Закрытые ключи не хранятся.",
+     "draft": true,
+     "keywords": [
+      "генератор ssh ключей",
+      "генератор ed25519",
+      "генератор пары ключей rsa",
+      "pem в jwk",
+      "jwk в pem",
+      "pem в openssh",
+      "отпечаток ssh ключа",
+      "jwk thumbprint"
+     ]
+    },
+    "body": "\n# Генератор пар ключей SSH и JWK и просмотр ключей\n\n{{facts.summary}}\n\n{{media.demo}}\n\nKey Pairs создаёт новые пары ключей и читает те, что у вас уже есть. Он записывает ключ в нужных людям видах — PEM,\nOpenSSH и JWK — и показывает отпечатки, которые сравнивают. Он работает во вкладке браузера, без сети: ни один ключ\nникуда не отправляется.\n\nНовую пару создаёт собственный Web Crypto браузера, и только по вашей просьбе. Закрытый ключ живёт в памяти страницы:\nон исчезает, когда вы уходите со страницы или нажимаете «{{ui:options.clear}}», и никогда не сохраняется — ни в\nистории, ни в настройках.\n\n## Как это работает {#how}\n\nВ режиме «{{ui:options.generate}}» выберите «{{ui:options.algorithm}}»: Ed25519, ECDSA P-256, P-384 или P-521, RSA или\nX25519 (если он есть в браузере). Для RSA выберите «{{ui:options.size}}» и «{{ui:options.jwkAlgorithm}}», которые\nназывают виды JWK. «{{ui:options.comment}}» попадает в конец строки OpenSSH. Нажмите «{{ui:options.generate}}»:\nинструмент покажет открытый ключ, отпечатки и закрытый ключ, скрытый до нажатия «{{ui:key.showPrivate}}».\n«{{kit:copy.copy}}» и «{{ui:key.save}}» работают, не показывая его, а «{{ui:key.save}}» берёт привычные имена файлов,\nнапример `id_ed25519` и `id_ed25519.pub`.\n\nВ режиме «{{ui:options.inspect}}» вставьте ключ: блок PEM (открытый ключ, PKCS#1, PKCS#8, SEC1 или файл закрытого ключа\nOpenSSH), JWK или набор JWK, строки открытых ключей OpenSSH либо «голый» DER в Base64. Инструмент скажет, что это за\nключ, покажет открытый ключ во всех видах и отпечатки, а для закрытого ключа — закрытый ключ во всех видах. За раз\nчитается до {{facts.limits.MAX_KEYS}} ключей, между ними есть переключатель. Ключ, зашифрованный паролем, распознаётся\nи называется, но не расшифровывается.\n\nОтпечатки — те же, что печатают другие программы: `SHA256:` OpenSSH, как у `ssh-keygen -l`, старый `MD5:`, SHA-256 от\nSubjectPublicKeyInfo в hex и Base64 и отпечаток JWK по RFC 7638.\n\n## Пошагово {#steps}\n\n### Прочитайте имеющийся ключ {#tour.main}\n\n1. «{{ui:options.inspect}}» читает ключ, который у вас уже есть. {#step.main.inspect}\n2. Вставьте ключ PEM: он покажется строкой OpenSSH. {#step.main.paste}\n3. «{{ui:key.fingerprints}}» — сравнить с ssh-keygen -l и JWKS. {#step.main.fingerprints}\n4. «{{kit:copy.copy}}» забирает строку OpenSSH. {#step.main.copy}\n\n### Создайте пару {#tour.generate}\n\n1. «{{ui:options.comment}}» попадает в конец строки OpenSSH. {#step.generate.comment}\n2. «{{ui:options.generate}}»: браузер создаёт пару, закрытый ключ скрыт. {#step.generate.generate}\n\n## Настройки {#settings}\n\n{{facts.settings}}\n\n- «{{ui:options.generate}}» создаёт новую пару; «{{ui:options.inspect}}» читает вставленный ключ. Ключ, открытый с новой\n  вкладки, открывается в «{{ui:options.inspect}}». {#setting.mode}\n- Вид пары, которую создаёт «{{ui:options.generate}}». По умолчанию Ed25519; X25519 нужен для согласования ключей, а не\n  для подписи. {#setting.algorithm}\n- Длина нового ключа RSA в битах. {#setting.size}\n- `alg`, который называют виды JWK нового ключа RSA, и назначение, для которого он создан: подпись (RS256, PS256) или\n  шифрование (RSA-OAEP-256). {#setting.rsaAlg}\n- Добавляет к видам JWK `kid` — отпечаток ключа по RFC 7638. {#setting.addKid}\n- Вид открытого ключа, который показывается, копируется и сохраняется. Если у ключа такого вида нет, показывается его\n  первый вид. {#setting.publicForm}\n- Вид закрытого ключа, который показывается, копируется и сохраняется: PKCS#8, традиционный PEM для типа ключа, файл\n  закрытого ключа OpenSSH или JWK. {#setting.privateForm}\n\n## Ограничения {#limits}\n\n{{facts.limits}}\n\n## Что остаётся на вашем компьютере {#privacy}\n\n{{facts.history}}\n\n## С новой вкладки {#new-tab}\n\n{{facts.newTab}}\n\n## Вопросы и ответы {#faq}\n\n### Безопасно ли создавать закрытый ключ во вкладке браузера? {#faq.safe}\n\nПару создаёт собственный Web Crypto браузера\n([`generateKey`](https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/generateKey)); инструмент не добавляет ни\nсвоей случайности, ни своей арифметики. Его код не делает сетевых запросов, и он работает без сети. Закрытый ключ живёт\nтолько в памяти страницы: он исчезает, когда вы уходите со страницы или нажимаете «{{ui:options.clear}}», а история\nникогда не хранит закрытый ключ ни в каком виде, даже с мастер-паролем. Он скрыт до нажатия «{{ui:key.showPrivate}}», а\n«{{kit:copy.copy}}» и «{{ui:key.save}}» работают, не показывая его.\n\n### Чем отличаются Ed25519, ECDSA, RSA и X25519? {#faq.algorithms}\n\nEd25519 ([RFC 8032](https://www.rfc-editor.org/rfc/rfc8032.html)) — вариант по умолчанию: короткий ключ для подписи,\nего используют SSH ([RFC 8709](https://www.rfc-editor.org/rfc/rfc8709.html)) и JWT под именем EdDSA\n([RFC 8037](https://www.rfc-editor.org/rfc/rfc8037.html)). ECDSA P-256, P-384 и P-521 тоже подписывают; в JWT это ES256,\nES384 и ES512 ([RFC 7518, раздел 3.4](https://www.rfc-editor.org/rfc/rfc7518.html#section-3.4)). Ключи RSA гораздо\nдлиннее, а «{{ui:options.jwkAlgorithm}}» говорит, предназначен ли JWK для подписи или для шифрования. X25519\n([RFC 7748](https://www.rfc-editor.org/rfc/rfc7748.html)) нужен для согласования ключей, а не для подписи, и вида OpenSSH\nу него нет.\n\n### Чем отличаются PEM, PKCS#1, PKCS#8, SEC1, OpenSSH и JWK? {#faq.forms}\n\nЭто способы записать один и тот же ключ, и инструмент читает и пишет все они:\n\n- `BEGIN PUBLIC KEY`: открытый ключ любого типа, SubjectPublicKeyInfo, в PEM\n  ([RFC 7468](https://www.rfc-editor.org/rfc/rfc7468.html)).\n- `BEGIN RSA PUBLIC KEY` и `BEGIN RSA PRIVATE KEY`: PKCS#1, только RSA\n  ([RFC 8017, приложение A.1](https://www.rfc-editor.org/rfc/rfc8017.html#appendix-A.1)).\n- `BEGIN PRIVATE KEY`: PKCS#8, закрытый ключ любого типа ([RFC 5958](https://www.rfc-editor.org/rfc/rfc5958.html)).\n- `BEGIN EC PRIVATE KEY`: SEC1, закрытый ключ EC ([RFC 5915](https://www.rfc-editor.org/rfc/rfc5915.html)).\n- `ssh-ed25519 AAAA… comment`: строка открытого ключа OpenSSH\n  ([RFC 4253, раздел 6.6](https://www.rfc-editor.org/rfc/rfc4253.html#section-6.6)); `BEGIN OPENSSH PRIVATE KEY` — файл\n  закрытого ключа OpenSSH.\n- Объект JSON с `kty`: JWK, а список таких объектов в `keys` — набор JWK\n  ([RFC 7517](https://www.rfc-editor.org/rfc/rfc7517.html)).\n\nЧтобы преобразовать ключ, вставьте его в режиме «{{ui:options.inspect}}» и выберите «{{ui:key.publicForm}}» или\n«{{ui:key.privateForm}}».\n\n### Можно ли получить открытый ключ из закрытого? {#faq.public}\n\nДа. Вставьте закрытый ключ в режиме «{{ui:options.inspect}}»: инструмент покажет его открытый ключ во всех видах с\nотпечатками рядом с закрытым ключом. Если в файле закрытого ключа есть и открытый, инструмент проверяет, что они\nпринадлежат друг другу. Если в Web Crypto браузера нет алгоритма, он сообщает, что открытый ключ здесь получить нельзя.\n\n### Почему у одного ключа несколько разных отпечатков? {#faq.fingerprints}\n\nКаждый получен хешированием другой записи ключа, поэтому совпадает только с себе подобным. `SHA256:` OpenSSH хеширует\nданные ключа OpenSSH и совпадает с выводом `ssh-keygen -l`; `MD5:` — старая форма OpenSSH. SHA-256 от SPKI хеширует DER\nоткрытого ключа: в hex — как пишет `openssl dgst -sha256`, а в Base64 — как закрепление ключа\n([RFC 7469](https://www.rfc-editor.org/rfc/rfc7469.html)). Отпечаток JWK хеширует обязательные поля JWK ключа\n([RFC 7638](https://www.rfc-editor.org/rfc/rfc7638.html)). У ключа X25519 отпечатков OpenSSH нет.\n\n### Может ли он прочитать ключ, защищённый паролем? {#faq.encrypted}\n\nОн распознаёт такой ключ и называет его: зашифрованный ключ PKCS#8 — со схемой, традиционный ключ PEM — с `DEK-Info`,\nключ OpenSSH — с шифром и функцией выработки ключа. Он не расшифровывает ключи и говорит об этом:\n«{{logic:This tool does not decrypt keys: nothing of it was read.}}»\n\n### Какие ключи он прочитать не может? {#faq.unsupported}\n\nОн читает ключи RSA, EC P-256, P-384 и P-521, Ed25519 и X25519. Остальные он называет и отклоняет:\n\n- «{{ui:reasons.certificate}}»\n- «{{ui:reasons.pgp}}»\n- Ключи DSA.\n- Ключи Ed448 и X448 и ключи EC на других кривых, например secp256k1 или кривых Brainpool: в Web Crypto браузера их нет.\n- «{{ui:reasons.sshFido}}»\n- «{{ui:reasons.multiPrime}}»\n- «{{ui:reasons.rsaPss}}»\n- «{{ui:reasons.spellsOutCurve}}»\n\n### Что значат остальные сообщения? {#faq.messages}\n\n- «{{ui:reasons.noKey}}»\n- «{{ui:reasons.sshOptions}}» Строка `authorized_keys` может начинаться с параметров вроде `from=…`.\n- «{{ui:reasons.rsaWeak}}»\n- «{{ui:reasons.storedPublicMismatch}}» Файл повреждён, либо две его части принадлежат разным ключам.\n- «{{ui:reasons.jwkOct}}»\n- «{{ui:reasons.compressedPoint}}»\n\n### Почему пишет, что Ed25519 или X25519 нет в этом браузере? {#faq.browser}\n\nИнструмент создаёт и проверяет ключи через Web Crypto браузера, а в старых версиях Chrome в нём нет Ed25519 и X25519.\nТакой алгоритм в списке помечен как отсутствующий в этом браузере, а инструмент называет версию Chrome, где он есть.\n\n### Какого размера ключ он может прочитать? {#faq.limits}\n\nТекст до {{facts.limits.MAX_INPUT}} знаков; больший: «{{ui:reasons.tooLarge max=MAX_INPUT}}» За раз читается до\n{{facts.limits.MAX_KEYS}} ключей с переключателем между ними, а ключи RSA — до {{facts.limits.MAX_RSA_BITS}} бит.\n\n## Похожие инструменты {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
    }
   },
   "links": {
@@ -1874,19 +2342,34 @@
     {
      "tool": "x509",
      "reason": {
-      "en": "Read a certificate's names, dates, key and fingerprints."
+      "en": "Read a certificate's names, dates, key and fingerprints.",
+      "de": "Lesen Sie Namen, Daten, Schlüssel und Fingerabdrücke eines Zertifikats.",
+      "es": "Lee los nombres, las fechas, la clave y las huellas de un certificado.",
+      "fr": "Lisez les noms, les dates, la clé et les empreintes d’un certificat.",
+      "pt_BR": "Leia os nomes, as datas, a chave e as impressões digitais de um certificado.",
+      "ru": "Прочитайте имена, даты, ключ и отпечатки сертификата."
      }
     },
     {
      "tool": "jwt",
      "reason": {
-      "en": "Check a token's signature with the public key."
+      "en": "Check a token's signature with the public key.",
+      "de": "Prüfen Sie die Signatur eines Tokens mit dem öffentlichen Schlüssel.",
+      "es": "Comprueba la firma de un token con la clave pública.",
+      "fr": "Vérifiez la signature d’un jeton avec la clé publique.",
+      "pt_BR": "Verifique a assinatura de um token com a chave pública.",
+      "ru": "Проверьте подпись токена открытым ключом."
      }
     },
     {
      "tool": "base64",
      "reason": {
-      "en": "A PEM key is Base64 between two lines: decode it."
+      "en": "A PEM key is Base64 between two lines: decode it.",
+      "de": "Ein PEM-Schlüssel ist Base64 zwischen zwei Zeilen: Dekodieren Sie ihn.",
+      "es": "Una clave PEM es Base64 entre dos líneas: decodifícala.",
+      "fr": "Une clé PEM est du Base64 entre deux lignes : décodez-la.",
+      "pt_BR": "Uma chave PEM é Base64 entre duas linhas: decodifique-a.",
+      "ru": "Ключ PEM — это Base64 между двумя строками: декодируйте его."
      }
     }
    ]
@@ -1895,7 +2378,7 @@
    "version": 1,
    "tool": "keys",
    "facts": "05873f7f9ac875c5",
-   "links": "a2a0129863719edd",
+   "links": "720eb0a8f47c17dd",
    "tours": {
     "main": {
      "source": "8bb0cb656dcbc591",
@@ -1910,6 +2393,47 @@
     }
    },
    "pages": {
+    "de": {
+     "front": "6e1d590307be4a76",
+     "sections": {
+      "_top": {
+       "text": "24dd109fe0040cfe",
+       "refs": "0c9bdcb7dd5ea1c3"
+      },
+      "how": {
+       "text": "a90120911430e906",
+       "refs": "597e26d50545d565"
+      },
+      "steps": {
+       "text": "367c73e773454c21",
+       "refs": "1df0b10c36115fb7"
+      },
+      "settings": {
+       "text": "b2e6f82e6a0e846a",
+       "refs": "c7ee7161db829280"
+      },
+      "limits": {
+       "text": "6133be9b05cbf074",
+       "refs": "93b6571506e69d04"
+      },
+      "privacy": {
+       "text": "ea371938f89a9553",
+       "refs": "4650a78357f15afb"
+      },
+      "new-tab": {
+       "text": "f20da4affd9d2891",
+       "refs": "241a95032ba48577"
+      },
+      "faq": {
+       "text": "071ab1e56294beff",
+       "refs": "459ff2f03d79079e"
+      },
+      "related": {
+       "text": "1d8f9d74ab155426",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    },
     "en": {
      "front": "d684b73515fe58a8",
      "sections": {
@@ -1947,6 +2471,170 @@
       },
       "related": {
        "text": "a80875a5ef6ed01d",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    },
+    "es": {
+     "front": "3e5be751de674247",
+     "sections": {
+      "_top": {
+       "text": "4e848270b9a3e8fa",
+       "refs": "293c2c4de4b15b13"
+      },
+      "how": {
+       "text": "d30b079ca56c5978",
+       "refs": "8fa2e3f8e29dd820"
+      },
+      "steps": {
+       "text": "999d1cbf0a721428",
+       "refs": "da2b409b91b07ae6"
+      },
+      "settings": {
+       "text": "77eb07323c564ab4",
+       "refs": "16450529ff06eb82"
+      },
+      "limits": {
+       "text": "7ac69069aedce3ff",
+       "refs": "93b6571506e69d04"
+      },
+      "privacy": {
+       "text": "c580002b1b9ab248",
+       "refs": "4650a78357f15afb"
+      },
+      "new-tab": {
+       "text": "9489cafc579369af",
+       "refs": "241a95032ba48577"
+      },
+      "faq": {
+       "text": "c4762465e500ae56",
+       "refs": "8273d98b8fc14876"
+      },
+      "related": {
+       "text": "80f00eee19b568be",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    },
+    "fr": {
+     "front": "7e43cf1bc41924bf",
+     "sections": {
+      "_top": {
+       "text": "dbb3665b0c1ab321",
+       "refs": "fe003e471f16b478"
+      },
+      "how": {
+       "text": "7b757af558005bf2",
+       "refs": "bad91046582adc01"
+      },
+      "steps": {
+       "text": "fce9d56c58b22972",
+       "refs": "b947e9402d09b25e"
+      },
+      "settings": {
+       "text": "6e6781957a735e6d",
+       "refs": "ee67dd4c4c492c07"
+      },
+      "limits": {
+       "text": "cfdb15f7e5934b75",
+       "refs": "93b6571506e69d04"
+      },
+      "privacy": {
+       "text": "a66182140200e9ee",
+       "refs": "4650a78357f15afb"
+      },
+      "new-tab": {
+       "text": "175cf136d2f33dd1",
+       "refs": "241a95032ba48577"
+      },
+      "faq": {
+       "text": "13a2ce5e3c982b0c",
+       "refs": "2eb4410941683f69"
+      },
+      "related": {
+       "text": "47b92b4620623415",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    },
+    "pt_BR": {
+     "front": "4a5aaff1ceb39f54",
+     "sections": {
+      "_top": {
+       "text": "20e7adb4300fd2aa",
+       "refs": "ae5f765a74a48e94"
+      },
+      "how": {
+       "text": "4c05a4e19f670bb4",
+       "refs": "a09d540b90dc8e46"
+      },
+      "steps": {
+       "text": "75c36207d4414c4f",
+       "refs": "0f2218e976e34a35"
+      },
+      "settings": {
+       "text": "b1ac6047b0b6f088",
+       "refs": "9b712c5532dc3719"
+      },
+      "limits": {
+       "text": "cfdb15f7e5934b75",
+       "refs": "93b6571506e69d04"
+      },
+      "privacy": {
+       "text": "1c447220bacbfe78",
+       "refs": "4650a78357f15afb"
+      },
+      "new-tab": {
+       "text": "a4035b379c95b4b1",
+       "refs": "241a95032ba48577"
+      },
+      "faq": {
+       "text": "e80db59e2f7f11ef",
+       "refs": "ccb241709973cb53"
+      },
+      "related": {
+       "text": "3aa666a26cdf799b",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    },
+    "ru": {
+     "front": "fdd1efe7e041a8ca",
+     "sections": {
+      "_top": {
+       "text": "f077dc6c6fcafecc",
+       "refs": "cfe8244da690db87"
+      },
+      "how": {
+       "text": "90772e0b36172c0f",
+       "refs": "c66fabfdc6333806"
+      },
+      "steps": {
+       "text": "5632627104eedbb2",
+       "refs": "d999d768d7a3aac4"
+      },
+      "settings": {
+       "text": "8698c74bfee789cd",
+       "refs": "6afd2d18a1686da9"
+      },
+      "limits": {
+       "text": "2186b3c4179f2386",
+       "refs": "93b6571506e69d04"
+      },
+      "privacy": {
+       "text": "a10e21117ad2feb2",
+       "refs": "4650a78357f15afb"
+      },
+      "new-tab": {
+       "text": "7695d015f1190e87",
+       "refs": "241a95032ba48577"
+      },
+      "faq": {
+       "text": "a9f97dbc8a8c8896",
+       "refs": "b799367b91f888d2"
+      },
+      "related": {
+       "text": "228070ec3b187994",
        "refs": "7f8b85dbb5bbf36c"
       }
      }

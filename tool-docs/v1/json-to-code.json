@@ -3,7 +3,7 @@
  "version": 1,
  "from": {
   "version": "0.0.1",
-  "commit": "e7acf3f",
+  "commit": "e9a2756a",
   "dirty": false
  },
  "tool": "json-to-code",
@@ -596,6 +596,63 @@
    ]
   },
   "pages": {
+   "de": {
+    "front": {
+     "slug": "json-to-code",
+     "params": {
+      "demo": {
+       "tour": "main",
+       "poster": "go"
+      },
+      "settings": {
+       "language": {
+        "label": "ui:options.language",
+        "values": {
+         "typescript": "TypeScript",
+         "go": "Go",
+         "rust": "Rust",
+         "python": "Python"
+        },
+        "shot": "go"
+       },
+       "declaration": {
+        "label": "ui:options.declaration",
+        "values": {
+         "interface": "interface",
+         "type": "type"
+        }
+       },
+       "exportTypes": {
+        "label": "ui:options.export",
+        "shot": "no-export"
+       }
+      },
+      "limits": [
+       "LIVE_INPUT",
+       "MAX_INPUT"
+      ],
+      "keyphrases": [
+       "json to typescript",
+       "json to go struct"
+      ]
+     },
+     "title": "JSON zu Typen: TypeScript, Go, Rust, Python",
+     "description": "TypeScript-Interfaces, Go-Structs, Rust-serde-Structs oder Python-TypedDicts aus einem JSON-Beispiel im Browser-Tab erzeugen. Es verlässt Ihren Computer nie.",
+     "draft": true,
+     "keywords": [
+      "json to typescript",
+      "json zu typescript",
+      "json to go",
+      "json to rust",
+      "json to python",
+      "json zu interface",
+      "json to struct",
+      "typeddict",
+      "typen aus json erzeugen"
+     ]
+    },
+    "body": "\n# JSON zu Typen: TypeScript, Go, Rust, Python\n\n{{facts.summary}}\n\n{{media.demo}}\n\nJSON to Code liest ein JSON-Beispiel, etwa eine API-Antwort oder einen Logeintrag, und schreibt die Typdeklarationen, die\nes beschreiben: TypeScript-Interfaces, Go-Structs mit `json`-Tags, Rust-Structs für `serde` oder ein Python-`TypedDict`.\nEs läuft im Browser-Tab und funktioniert offline: Das Beispiel wird nirgendwohin gesendet.\n\nDie Typen ergeben sich allein aus dem Beispiel. Eine ganze Zahl bleibt eine ganze Zahl, ein Bruch wird zum Float, eine\n20-stellige ID ist in Go und Rust also eine vorzeichenlose 64-Bit-Ganzzahl und keine gerundete Zahl. Strings bleiben\nStrings, auch wenn sie wie Datumsangaben aussehen.\n\n## So funktioniert es {#how}\n\nFügen Sie JSON in {{ui:panes.sample}} ein oder tippen Sie es. Die Deklarationen erscheinen sofort in\n{{ui:panes.result}}. Jedes verschachtelte Objekt wird zu einem eigenen Typ, benannt nach seinem Schlüssel; den obersten\nTyp benennt {{ui:options.rootType}}. Die Sprache wählen Sie unter {{ui:options.language}}; {{ui:options.declaration}}\nund {{ui:options.export}} gelten nur für TypeScript und behalten ihre Werte, während eine andere Sprache gewählt ist.\n\nMehrere JSON-Werte hintereinander, etwa JSON Lines, sind Beispiele für einen Typ. Ein Schlüssel, der in einigen fehlt,\nwird optional, und ein Wert, der in einigen `null` ist, lässt für seinen Typ `null` zu; ein Hinweis unter dem Ergebnis\nsagt, wie viele Beispiele zusammengeführt wurden. Kommentare und nachgestellte Kommas werden akzeptiert, wie in einer\nKonfigurationsdatei. Ist das Beispiel kein gültiges JSON, nennt die Zeile darunter Zeile und Spalte des Fehlers; ein\nKlick darauf setzt den Cursor dorthin.\n\nEin Beispiel bis zu {{facts.limits.LIVE_INPUT}} Zeichen wird bei jeder Änderung gelesen. Ein größeres wartet auf\n{{ui:options.generate}} (Strg+Enter) und wird in einem Hintergrund-Worker gelesen, die Seite bleibt also bedienbar. Das\nWerkzeug nimmt bis zu {{facts.limits.MAX_INPUT}} Zeichen.\n\n## Schritt für Schritt {#steps}\n\n### Vom Beispiel zu Go-Structs {#tour.main}\n\n1. JSON einfügen: Die TypeScript-Typen erscheinen sofort. {#step.main.paste}\n2. {{ui:options.rootType}} benennt den obersten Typ. {#step.main.root}\n3. Go wählen, für Structs mit json-Tags. {#step.main.go}\n4. {{kit:copy.copy}} übernimmt das Ergebnis. {#step.main.copy}\n\n### Mehrere Beispiele {#tour.merge}\n\n{{media.shot.merged}}\n\n1. Zwei Beispiele einfügen: Ein Schlüssel, der in einem fehlt, wird optional. {#step.merge.samples}\n2. {{ui:options.export}} ausschalten, um das Wort export zu entfernen. {#step.merge.export}\n\n## Einstellungen {#settings}\n\n{{facts.settings}}\n\n- Die Sprache des Ergebnisses: TypeScript-Interfaces, Go-Structs mit `json`-Tags, Rust-Structs mit `serde`-Attributen\n  oder Python-`TypedDict`-Klassen. {#setting.language}\n- Nur TypeScript: jedes Objekt als `interface` oder als `type`-Alias schreiben. {#setting.declaration}\n- Nur TypeScript: `export` vor jede Deklaration setzen. {#setting.exportTypes}\n\n## Grenzen {#limits}\n\n{{facts.limits}}\n\n## Was auf Ihrem Computer bleibt {#privacy}\n\n{{facts.history}}\n\n## Fragen und Antworten {#faq}\n\n### Wie wählt es den Typ einer Zahl? {#faq.numbers}\n\nNach der Zahl, wie sie geschrieben steht, nicht nach ihrem Wert in JavaScript. Eine ganze Zahl ist eine 64-Bit-Ganzzahl:\n`int64` in Go, `i64` in Rust, `int` in Python. Eine ganze Zahl oberhalb des vorzeichenbehafteten 64-Bit-Bereichs, die in\neinen vorzeichenlosen passt, etwa `12345678901234567890`, ist `uint64` in Go und `u64` in Rust. Eine Zahl mit Bruch oder\nExponent, darunter `1.0` und `2e3`, ist ein Float: `float64`, `f64`, `float`; ebenso eine ganze Zahl, die für beide zu\ngroß ist. Enthält ein Schlüssel über die Beispiele hinweg mehrere Arten, gewinnt die breiteste. TypeScript hat für alle\neinen einzigen Typ, `number`.\n\n### Warum ist ein Feld optional, oder warum erlaubt es null? {#faq.optional}\n\nMehrere Beispiele, etwa JSON-Werte hintereinander oder die Objekte eines Arrays, werden zu einem Typ zusammengeführt.\nEin Schlüssel, der in einigen fehlt, wird optional: `?` in TypeScript, `omitempty` im Go-Tag, `Option` mit\n`skip_serializing_if` in Rust, `NotRequired` in Python. Ein Wert, der in einigen `null` ist, lässt für den Typ `null` zu:\n`| null` in TypeScript, ein Zeiger in Go, `Option` in Rust, `| None` in Python. Beides wird getrennt gehalten, denn ein\nfehlender Schlüssel und ein Schlüssel mit dem Wert `null` sind unterschiedliches JSON. Ein Hinweis unter dem Ergebnis\nsagt, wie viele Beispiele zusammengeführt wurden.\n\n### Welchen Typ erhält ein leeres Array, ein leeres Objekt oder ein gemischtes Array? {#faq.empty}\n\nEin leeres Array sagt nichts über seine Elemente: Es ist `unknown[]` in TypeScript, `[]any` in Go,\n`Vec<serde_json::Value>` in Rust und `list[Any]` in Python. Ein leeres Objekt ist eine Map: `Record<string, unknown>`,\n`map[string]any`, `serde_json::Map<String, serde_json::Value>`, `dict[str, Any]`. Werte mehrerer Arten an einer Stelle\nsind in TypeScript und Python eine Union, etwa `(string | number | boolean | null)[]`, und in Go und Rust ein beliebiger\nWert (`any`, `serde_json::Value`). Hat ein anderes Beispiel an derselben Stelle Elemente oder Schlüssel, entscheidet das\nleere nichts, ein volleres Beispiel hinzuzufügen liefert also einen echten Typ.\n\n### Warum ist ein Datum ein String? {#faq.dates}\n\nJSON hat keinen Datumstyp: Seine Werte sind Objekte, Arrays, Zahlen, Strings, `true`, `false` und `null`\n([RFC 8259, Abschnitt 3](https://www.rfc-editor.org/rfc/rfc8259.html#section-3)). Ein Datum ist ein String, und das\nWerkzeug lässt es einen String, auch wenn es wie `2026-11-19T10:00:00Z` aussieht. Es rät nicht anhand dessen, wie ein\nString aussieht, daher sind auch IDs, UUIDs und Enum-Werte Strings.\n\n### Was ist der Unterschied zwischen interface und type? {#faq.declaration}\n\nIn TypeScript schreibt {{ui:options.declaration}} jedes Objekt entweder als `interface Root { … }` oder als Alias\n`type Root = { … };`. Die Felder sind in beiden gleich. Ein Wurzelwert, der kein Objekt mit Schlüsseln ist, etwa ein\nArray, ist immer ein `type`-Alias. {{ui:options.export}} setzt `export` vor jede Deklaration.\n\n### Wie werden die Typen benannt? {#faq.names}\n\nDen obersten Typ benennt {{ui:options.rootType}}, in PascalCase, und er heißt `Root`, wenn das Feld leer ist. Jedes\nverschachtelte Objekt ist ein Typ, benannt nach seinem Schlüssel: `owner` ergibt `Owner`. Das Element eines Arrays\nübernimmt den Singular des Array-Schlüssels, `categories` ergibt also `Category` und `addresses` ergibt `Address`, oder\nes wird `Item` angehängt, wo es keinen einfachen Singular gibt: `data` ergibt `DataItem`. Zwei Objekte mit demselben Namen\nund derselben Struktur teilen sich einen Typ; zwei verschiedene werden nummeriert, `User` und `User2`. Go schreibt seine\nInitialismen in Großbuchstaben, etwa `ID` und `URL`.\n\n### Was passiert mit Schlüsseln, die in der Sprache keine gültigen Namen sind? {#faq.keys}\n\nDer JSON-Schlüssel bleibt immer genau erhalten. TypeScript setzt einen solchen Schlüssel in Anführungszeichen:\n`\"first-name\": string`. Go bildet aus seinen Wörtern einen Feldnamen, `FirstName`, und behält den Schlüssel im\n`json`-Tag. Rust bildet ein Feld in snake_case, `first_name`, mit `#[serde(rename = \"first-name\")]` und schreibt ein\nSchlüsselwort als Raw Identifier, etwa `r#type`. Python wechselt zur funktionalen Form von `TypedDict`, die jeden String\nals Schlüssel zulässt.\n\n### Was bedeuten die Meldungen unter dem Beispiel? {#faq.messages}\n\n- Eine Zeile und eine Spalte mit einer Meldung: Das Beispiel ist an dieser Stelle kein gültiges JSON; ein Klick darauf\n  setzt den Cursor dorthin. Die Meldungen stammen von {{tool:json}}, zum Beispiel {{logic:unexpected end of input}},\n  wenn ein Objekt oder Array nicht geschlossen ist. Kommentare und nachgestellte Kommas sind hier keine Fehler.\n- Ein doppelter Schlüssel: Ein Schlüssel kommt in einem Objekt mehrfach vor. Der Typ folgt seinem letzten Wert, wie bei\n  `JSON.parse`.\n- {{ui:messages.large}} Das Beispiel ist länger als {{facts.limits.LIVE_INPUT}} Zeichen und wird deshalb erst auf\n  Anforderung gelesen.\n- {{ui:messages.tooLarge max=MAX_INPUT}}\n\n### Wie groß darf ein Beispiel sein? {#faq.limits}\n\nBis zu {{facts.limits.MAX_INPUT}} Zeichen. Bis zu {{facts.limits.LIVE_INPUT}} Zeichen werden bei jeder Änderung gelesen;\nein größeres Beispiel wartet auf {{ui:options.generate}} und wird in einem Hintergrund-Worker gelesen, die Seite bleibt\nalso bedienbar.\n\n### Wird mein JSON irgendwohin gesendet? {#faq.sent}\n\nNein. Die Typen werden im Browser-Tab geschrieben, der Code des Werkzeugs stellt keine Netzwerkanfrage, und es\nfunktioniert offline. Mit Pro speichert der Verlauf die Beispiele in diesem Browser unverschlüsselt: Ein Master-Passwort\nverschlüsselt sie nicht.\n\n## Ähnliche Werkzeuge {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   },
    "en": {
     "front": {
      "slug": "json-to-code",
@@ -651,6 +708,235 @@
      ]
     },
     "body": "\n# JSON to TypeScript, Go, Rust and Python types\n\n{{facts.summary}}\n\n{{media.demo}}\n\nJSON to Code reads a sample of JSON, such as an API response or a log record, and writes the type declarations that\ndescribe it: TypeScript interfaces, Go structs with `json` tags, Rust structs for `serde`, or a Python `TypedDict`. It\nruns in the browser tab and works offline: the sample is never sent anywhere.\n\nThe types come from the sample alone. An integer stays an integer and a fraction becomes a float, so a 20-digit id is\nan unsigned 64-bit integer in Go and Rust, not a rounded number. Strings stay strings, even when they look like dates.\n\n## How it works {#how}\n\nPaste or type JSON into {{ui:panes.sample}}. The declarations appear in {{ui:panes.result}} at once. Each nested object\nbecomes a type of its own, named after its key; the top one is named by {{ui:options.rootType}}. Choose the language in\n{{ui:options.language}}; {{ui:options.declaration}} and {{ui:options.export}} apply to TypeScript only and keep their\nvalues while another language is chosen.\n\nSeveral JSON values one after another, such as JSON Lines, are samples of one type. A key that some of them lack becomes\noptional, and a value that is `null` in some of them makes its type allow `null`; a note under the result says how many\nsamples were merged. Comments and trailing commas are accepted, as in a config file. When the sample is not valid JSON,\nthe line under it names the line and the column of the error; press it to put the caret there.\n\nA sample of up to {{facts.limits.LIVE_INPUT}} characters is read on every change. A larger one waits for\n{{ui:options.generate}} (Ctrl+Enter) and is read in a background worker, so the page keeps answering. The tool takes up\nto {{facts.limits.MAX_INPUT}} characters.\n\n## Step by step {#steps}\n\n### From a sample to Go structs {#tour.main}\n\n1. Paste JSON: its TypeScript types appear at once. {#step.main.paste}\n2. {{ui:options.rootType}} names the top type. {#step.main.root}\n3. Choose Go for structs with json tags. {#step.main.go}\n4. {{kit:copy.copy}} takes the result. {#step.main.copy}\n\n### Several samples {#tour.merge}\n\n{{media.shot.merged}}\n\n1. Paste two samples: a key one of them lacks becomes optional. {#step.merge.samples}\n2. Turn off {{ui:options.export}} to drop the word export. {#step.merge.export}\n\n## Settings {#settings}\n\n{{facts.settings}}\n\n- The language of the result: TypeScript interfaces, Go structs with `json` tags, Rust structs with `serde` attributes,\n  or Python `TypedDict` classes. {#setting.language}\n- TypeScript only: write each object as an `interface` or as a `type` alias. {#setting.declaration}\n- TypeScript only: put `export` before every declaration. {#setting.exportTypes}\n\n## Limits {#limits}\n\n{{facts.limits}}\n\n## What stays on your computer {#privacy}\n\n{{facts.history}}\n\n## Questions and answers {#faq}\n\n### How does it choose the type of a number? {#faq.numbers}\n\nFrom the number as it is written, not from its value in JavaScript. A whole number is a 64-bit integer: `int64` in Go,\n`i64` in Rust, `int` in Python. A whole number above the signed 64-bit range that fits an unsigned one, such as\n`12345678901234567890`, is `uint64` in Go and `u64` in Rust. A number with a fraction or an exponent, `1.0` and `2e3`\namong them, is a float: `float64`, `f64`, `float`; so is a whole number too large for both. When one key holds several\nkinds across the samples, the widest wins. TypeScript has one type for all of them, `number`.\n\n### Why is a field optional, or why does it allow null? {#faq.optional}\n\nSeveral samples, such as JSON values one after another or the objects of one array, are merged into one type. A key that\nsome of them lack becomes optional: `?` in TypeScript, `omitempty` in the Go tag, `Option` with `skip_serializing_if` in\nRust, `NotRequired` in Python. A value that is `null` in some of them makes the type allow `null`: `| null` in\nTypeScript, a pointer in Go, `Option` in Rust, `| None` in Python. The two are kept apart, because a missing key and a\nkey set to `null` are different JSON. A note under the result says how many samples were merged.\n\n### What type does an empty array, an empty object or a mixed array get? {#faq.empty}\n\nAn empty array says nothing about its items: it is `unknown[]` in TypeScript, `[]any` in Go, `Vec<serde_json::Value>` in\nRust and `list[Any]` in Python. An empty object is a map: `Record<string, unknown>`, `map[string]any`,\n`serde_json::Map<String, serde_json::Value>`, `dict[str, Any]`. Values of several kinds in one place are a union in\nTypeScript and Python, such as `(string | number | boolean | null)[]`, and any value in Go and Rust (`any`,\n`serde_json::Value`). When another sample has items or keys in the same place, the empty one decides nothing, so adding\na fuller sample gives a real type.\n\n### Why is a date a string? {#faq.dates}\n\nJSON has no date type: its values are objects, arrays, numbers, strings, `true`, `false` and `null`\n([RFC 8259, section 3](https://www.rfc-editor.org/rfc/rfc8259.html#section-3)). A date is a string, and the tool keeps it a\nstring, even when it looks like `2026-11-19T10:00:00Z`. It does not guess from what a string looks like, so ids, UUIDs\nand enum values are strings too.\n\n### What is the difference between interface and type? {#faq.declaration}\n\nIn TypeScript, {{ui:options.declaration}} writes every object either as `interface Root { … }` or as the alias\n`type Root = { … };`. The fields are the same in both. A root that is not an object with keys, such as an array, is\nalways a `type` alias. {{ui:options.export}} puts `export` before every declaration.\n\n### How are the types named? {#faq.names}\n\nThe top type is named by {{ui:options.rootType}}, in PascalCase, and is `Root` when the field is empty. Every nested\nobject is a type named after its key: `owner` gives `Owner`. The item of an array takes the singular of the array's key,\nso `categories` gives `Category` and `addresses` gives `Address`, or `Item` added where there is no plain singular:\n`data` gives `DataItem`. Two objects with the same name and the same structure share one type; two different ones are\nnumbered, `User` and `User2`. Go writes its initialisms in capitals, such as `ID` and `URL`.\n\n### What happens to keys that are not valid names in the language? {#faq.keys}\n\nThe JSON key is always kept exactly. TypeScript puts such a key in quotes: `\"first-name\": string`. Go makes a field name\nof its words, `FirstName`, and keeps the key in the `json` tag. Rust makes a snake case field, `first_name`, with\n`#[serde(rename = \"first-name\")]`, and writes a keyword as a raw identifier, such as `r#type`. Python switches to the\nfunctional form of `TypedDict`, which takes any string as a key.\n\n### What do the messages under the sample mean? {#faq.messages}\n\n- A line and a column with a message: the sample is not valid JSON there; press it to put the caret on the place. The\n  messages are those of {{tool:json}}, for example {{logic:unexpected end of input}} when an object or an array is not\n  closed. Comments and trailing commas are not errors here.\n- A duplicate key: a key repeats in one object. The type follows its last value, as `JSON.parse` does.\n- {{ui:messages.large}} The sample is longer than {{facts.limits.LIVE_INPUT}} characters, so it is read when you ask.\n- {{ui:messages.tooLarge max=MAX_INPUT}}\n\n### How large a sample can it take? {#faq.limits}\n\nUp to {{facts.limits.MAX_INPUT}} characters. Up to {{facts.limits.LIVE_INPUT}} characters are read on every change; a\nlarger sample waits for {{ui:options.generate}} and is read in a background worker, so the page keeps answering.\n\n### Is my JSON sent anywhere? {#faq.sent}\n\nNo. The types are written in the browser tab, the tool's code makes no network request, and it works offline. With Pro,\nthe history keeps the samples in this browser, in clear: a master password does not encrypt them.\n\n## Related tools {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   },
+   "es": {
+    "front": {
+     "slug": "json-to-code",
+     "params": {
+      "demo": {
+       "tour": "main",
+       "poster": "go"
+      },
+      "settings": {
+       "language": {
+        "label": "ui:options.language",
+        "values": {
+         "typescript": "TypeScript",
+         "go": "Go",
+         "rust": "Rust",
+         "python": "Python"
+        },
+        "shot": "go"
+       },
+       "declaration": {
+        "label": "ui:options.declaration",
+        "values": {
+         "interface": "interface",
+         "type": "type"
+        }
+       },
+       "exportTypes": {
+        "label": "ui:options.export",
+        "shot": "no-export"
+       }
+      },
+      "limits": [
+       "LIVE_INPUT",
+       "MAX_INPUT"
+      ],
+      "keyphrases": [
+       "json a typescript",
+       "json a struct de go"
+      ]
+     },
+     "title": "JSON a tipos de TypeScript, Go, Rust y Python",
+     "description": "Genera interfaces de TypeScript, structs de Go, structs serde de Rust o TypedDict de Python a partir de un JSON de ejemplo. El ejemplo no sale de tu ordenador.",
+     "draft": true,
+     "keywords": [
+      "json a typescript",
+      "json a go",
+      "json a rust",
+      "json a python",
+      "json a interface",
+      "json a struct",
+      "typeddict",
+      "generar tipos desde json"
+     ]
+    },
+    "body": "\n# JSON a tipos de TypeScript, Go, Rust y Python\n\n{{facts.summary}}\n\n{{media.demo}}\n\nJSON to Code lee un ejemplo de JSON, como la respuesta de una API o un registro de log, y escribe las declaraciones de\ntipos que lo describen: interfaces de TypeScript, structs de Go con etiquetas `json`, structs de Rust para `serde` o un\n`TypedDict` de Python. Funciona en la pestaña del navegador, sin conexión: el ejemplo no se envía a ningún sitio.\n\nLos tipos salen solo del ejemplo. Un entero sigue siendo entero y una fracción se vuelve float, así que un id de 20\ncifras es un entero de 64 bits sin signo en Go y Rust, no un número redondeado. Las cadenas siguen siendo cadenas,\naunque parezcan fechas.\n\n## Cómo funciona {#how}\n\nPega o escribe JSON en {{ui:panes.sample}}. Las declaraciones aparecen en {{ui:panes.result}} al instante. Cada objeto\nanidado se convierte en un tipo propio, con el nombre de su clave; el de arriba lo nombra {{ui:options.rootType}}. Elige\nel lenguaje en {{ui:options.language}}; {{ui:options.declaration}} y {{ui:options.export}} se aplican solo a TypeScript\ny conservan su valor mientras eliges otro lenguaje.\n\nVarios valores JSON seguidos, como JSON Lines, son ejemplos de un mismo tipo. Una clave que le falta a alguno se vuelve\nopcional, y un valor que es `null` en alguno hace que su tipo admita `null`; una nota bajo el resultado dice cuántos\nejemplos se fusionaron. Los comentarios y las comas finales se aceptan, como en un archivo de configuración. Cuando el\nejemplo no es JSON válido, la línea bajo él indica la línea y la columna del error; púlsala para llevar el cursor allí.\n\nUn ejemplo de hasta {{facts.limits.LIVE_INPUT}} caracteres se lee en cada cambio. Uno mayor espera a\n{{ui:options.generate}} (Ctrl+Enter) y se lee en un worker en segundo plano, así que la página sigue respondiendo. La\nherramienta admite hasta {{facts.limits.MAX_INPUT}} caracteres.\n\n## Paso a paso {#steps}\n\n### De un ejemplo a structs de Go {#tour.main}\n\n1. Pega JSON: sus tipos de TypeScript aparecen al instante. {#step.main.paste}\n2. {{ui:options.rootType}} da nombre al tipo de arriba. {#step.main.root}\n3. Elige Go para structs con etiquetas json. {#step.main.go}\n4. {{kit:copy.copy}} se lleva el resultado. {#step.main.copy}\n\n### Varios ejemplos {#tour.merge}\n\n{{media.shot.merged}}\n\n1. Pega dos ejemplos: una clave que le falta a uno se vuelve opcional. {#step.merge.samples}\n2. Desactiva {{ui:options.export}} para quitar la palabra export. {#step.merge.export}\n\n## Ajustes {#settings}\n\n{{facts.settings}}\n\n- El lenguaje del resultado: interfaces de TypeScript, structs de Go con etiquetas `json`, structs de Rust con\n  atributos `serde` o clases `TypedDict` de Python. {#setting.language}\n- Solo TypeScript: escribe cada objeto como `interface` o como alias `type`. {#setting.declaration}\n- Solo TypeScript: pone `export` antes de cada declaración. {#setting.exportTypes}\n\n## Límites {#limits}\n\n{{facts.limits}}\n\n## Qué se queda en tu ordenador {#privacy}\n\n{{facts.history}}\n\n## Preguntas y respuestas {#faq}\n\n### ¿Cómo elige el tipo de un número? {#faq.numbers}\n\nPor el número tal como está escrito, no por su valor en JavaScript. Un número entero es un entero de 64 bits: `int64` en\nGo, `i64` en Rust, `int` en Python. Un número entero por encima del rango de 64 bits con signo que cabe en uno sin signo,\ncomo `12345678901234567890`, es `uint64` en Go y `u64` en Rust. Un número con fracción o exponente, entre ellos `1.0` y\n`2e3`, es un float: `float64`, `f64`, `float`; también lo es un entero demasiado grande para ambos. Cuando una clave\ntiene varios tipos de número en los ejemplos, gana el más ancho. TypeScript tiene un único tipo para todos, `number`.\n\n### ¿Por qué un campo es opcional o admite null? {#faq.optional}\n\nVarios ejemplos, como valores JSON seguidos o los objetos de un array, se fusionan en un solo tipo. Una clave que le\nfalta a alguno se vuelve opcional: `?` en TypeScript, `omitempty` en la etiqueta de Go, `Option` con\n`skip_serializing_if` en Rust, `NotRequired` en Python. Un valor que es `null` en alguno hace que el tipo admita `null`:\n`| null` en TypeScript, un puntero en Go, `Option` en Rust, `| None` en Python. Los dos casos se mantienen separados,\nporque una clave ausente y una clave con valor `null` son JSON distintos. Una nota bajo el resultado dice cuántos\nejemplos se fusionaron.\n\n### ¿Qué tipo recibe un array vacío, un objeto vacío o un array mixto? {#faq.empty}\n\nUn array vacío no dice nada de sus elementos: es `unknown[]` en TypeScript, `[]any` en Go, `Vec<serde_json::Value>` en\nRust y `list[Any]` en Python. Un objeto vacío es un mapa: `Record<string, unknown>`, `map[string]any`,\n`serde_json::Map<String, serde_json::Value>`, `dict[str, Any]`. Valores de varios tipos en un mismo lugar son una unión\nen TypeScript y Python, como `(string | number | boolean | null)[]`, y cualquier valor en Go y Rust (`any`,\n`serde_json::Value`). Cuando otro ejemplo tiene elementos o claves en el mismo lugar, el vacío no decide nada, así que\nañadir un ejemplo más completo da un tipo real.\n\n### ¿Por qué una fecha es una cadena? {#faq.dates}\n\nJSON no tiene tipo fecha: sus valores son objetos, arrays, números, cadenas, `true`, `false` y `null`\n([RFC 8259, sección 3](https://www.rfc-editor.org/rfc/rfc8259.html#section-3)). Una fecha es una cadena, y la\nherramienta la mantiene como cadena, aunque parezca `2026-11-19T10:00:00Z`. No adivina por el aspecto de una cadena, así\nque los ids, los UUID y los valores de enumeraciones también son cadenas.\n\n### ¿Cuál es la diferencia entre interface y type? {#faq.declaration}\n\nEn TypeScript, {{ui:options.declaration}} escribe cada objeto como `interface Root { … }` o como el alias\n`type Root = { … };`. Los campos son los mismos en ambos. Una raíz que no es un objeto con claves, como un array, es\nsiempre un alias `type`. {{ui:options.export}} pone `export` antes de cada declaración.\n\n### ¿Cómo se nombran los tipos? {#faq.names}\n\nEl tipo de arriba lo nombra {{ui:options.rootType}}, en PascalCase, y es `Root` cuando el campo está vacío. Cada objeto\nanidado es un tipo con el nombre de su clave: `owner` da `Owner`. El elemento de un array toma el singular de la clave\ndel array, así que `categories` da `Category` y `addresses` da `Address`, o se añade `Item` donde no hay un singular\nsencillo: `data` da `DataItem`. Dos objetos con el mismo nombre y la misma estructura comparten un tipo; dos distintos se\nnumeran, `User` y `User2`. Go escribe sus siglas en mayúsculas, como `ID` y `URL`.\n\n### ¿Qué pasa con las claves que no son nombres válidos en el lenguaje? {#faq.keys}\n\nLa clave JSON se conserva siempre exactamente. TypeScript pone esa clave entre comillas: `\"first-name\": string`. Go forma\nel nombre del campo con sus palabras, `FirstName`, y conserva la clave en la etiqueta `json`. Rust crea un campo en\nsnake case, `first_name`, con `#[serde(rename = \"first-name\")]`, y escribe una palabra reservada como identificador sin\nprocesar, por ejemplo `r#type`. Python cambia a la forma funcional de `TypedDict`, que admite cualquier cadena como\nclave.\n\n### ¿Qué significan los mensajes bajo el ejemplo? {#faq.messages}\n\n- Una línea y una columna con un mensaje: el ejemplo no es JSON válido ahí; púlsalo para llevar el cursor al lugar. Los\n  mensajes son los de {{tool:json}}, por ejemplo {{logic:unexpected end of input}} cuando un objeto o un array no se\n  cierra. Los comentarios y las comas finales no son errores aquí.\n- Una clave duplicada: una clave se repite en un objeto. El tipo sigue su último valor, como hace `JSON.parse`.\n- {{ui:messages.large}} El ejemplo tiene más de {{facts.limits.LIVE_INPUT}} caracteres, así que se lee cuando lo pides.\n- {{ui:messages.tooLarge max=MAX_INPUT}}\n\n### ¿Qué tamaño puede tener un ejemplo? {#faq.limits}\n\nHasta {{facts.limits.MAX_INPUT}} caracteres. Hasta {{facts.limits.LIVE_INPUT}} caracteres se leen en cada cambio; un\nejemplo mayor espera a {{ui:options.generate}} y se lee en un worker en segundo plano, así que la página sigue\nrespondiendo.\n\n### ¿Se envía mi JSON a algún sitio? {#faq.sent}\n\nNo. Los tipos se escriben en la pestaña del navegador, el código de la herramienta no hace ninguna petición de red y\nfunciona sin conexión. Con Pro, el historial guarda los ejemplos en este navegador, en claro: una contraseña maestra no\nlos cifra.\n\n## Herramientas relacionadas {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   },
+   "fr": {
+    "front": {
+     "slug": "json-to-code",
+     "params": {
+      "demo": {
+       "tour": "main",
+       "poster": "go"
+      },
+      "settings": {
+       "language": {
+        "label": "ui:options.language",
+        "values": {
+         "typescript": "TypeScript",
+         "go": "Go",
+         "rust": "Rust",
+         "python": "Python"
+        },
+        "shot": "go"
+       },
+       "declaration": {
+        "label": "ui:options.declaration",
+        "values": {
+         "interface": "interface",
+         "type": "type"
+        }
+       },
+       "exportTypes": {
+        "label": "ui:options.export",
+        "shot": "no-export"
+       }
+      },
+      "limits": [
+       "LIVE_INPUT",
+       "MAX_INPUT"
+      ],
+      "keyphrases": [
+       "json vers typescript",
+       "json to go struct"
+      ]
+     },
+     "title": "JSON vers types TypeScript, Go, Rust et Python",
+     "description": "Générez des interfaces TypeScript, structs Go, structs Rust serde ou TypedDict Python depuis un exemple JSON. L’exemple ne quitte jamais votre ordinateur.",
+     "draft": true,
+     "keywords": [
+      "json vers typescript",
+      "json vers go",
+      "json vers rust",
+      "json vers python",
+      "json to typescript",
+      "json to go",
+      "json to rust",
+      "json to python",
+      "json to interface",
+      "json to struct",
+      "typeddict",
+      "générer des types à partir de json"
+     ]
+    },
+    "body": "\n# JSON vers types TypeScript, Go, Rust et Python\n\n{{facts.summary}}\n\n{{media.demo}}\n\nJSON to Code lit un exemple de JSON, comme une réponse d’API ou une entrée de journal, et écrit les déclarations de types\nqui le décrivent : des interfaces TypeScript, des structs Go avec des balises `json`, des structs Rust pour `serde`, ou\nun `TypedDict` Python. Il s’exécute dans l’onglet du navigateur et fonctionne hors ligne : l’exemple n’est envoyé nulle\npart.\n\nLes types viennent de l’exemple seul. Un entier reste un entier et une fraction devient un flottant : un identifiant de\n20 chiffres est donc un entier non signé de 64 bits en Go et en Rust, et non un nombre arrondi. Les chaînes restent des\nchaînes, même quand elles ressemblent à des dates.\n\n## Comment ça marche {#how}\n\nCollez ou tapez du JSON dans {{ui:panes.sample}}. Les déclarations apparaissent aussitôt dans {{ui:panes.result}}. Chaque\nobjet imbriqué devient un type à part, nommé d’après sa clé ; le type du haut est nommé par {{ui:options.rootType}}.\nChoisissez le langage dans {{ui:options.language}} ; {{ui:options.declaration}} et {{ui:options.export}} ne valent que\npour TypeScript et gardent leurs valeurs quand un autre langage est choisi.\n\nPlusieurs valeurs JSON à la suite, comme JSON Lines, sont des exemples d’un même type. Une clé qui manque à certaines\ndevient facultative, et une valeur `null` dans certaines permet à son type d’accepter `null` ; une note sous le résultat\nindique combien d’exemples ont été fusionnés. Les commentaires et les virgules finales sont acceptés, comme dans un\nfichier de configuration. Quand l’exemple n’est pas du JSON valide, la ligne en dessous donne la ligne et la colonne de\nl’erreur ; appuyez dessus pour y placer le curseur.\n\nUn exemple de jusqu’à {{facts.limits.LIVE_INPUT}} caractères est lu à chaque modification. Un exemple plus grand attend\n{{ui:options.generate}} (Ctrl+Entrée) et est lu dans un worker en arrière-plan, la page reste donc réactive. L’outil\naccepte jusqu’à {{facts.limits.MAX_INPUT}} caractères.\n\n## Pas à pas {#steps}\n\n### D’un exemple à des structs Go {#tour.main}\n\n1. Collez du JSON : ses types TypeScript apparaissent aussitôt. {#step.main.paste}\n2. {{ui:options.rootType}} nomme le type du haut. {#step.main.root}\n3. Choisissez Go pour des structs avec balises json. {#step.main.go}\n4. {{kit:copy.copy}} récupère le résultat. {#step.main.copy}\n\n### Plusieurs exemples {#tour.merge}\n\n{{media.shot.merged}}\n\n1. Collez deux exemples : une clé qui manque à l’un devient facultative. {#step.merge.samples}\n2. Désactivez {{ui:options.export}} pour retirer le mot export. {#step.merge.export}\n\n## Réglages {#settings}\n\n{{facts.settings}}\n\n- Le langage du résultat : interfaces TypeScript, structs Go avec balises `json`, structs Rust avec attributs `serde`,\n  ou classes Python `TypedDict`. {#setting.language}\n- TypeScript uniquement : écrire chaque objet comme une `interface` ou comme un alias `type`. {#setting.declaration}\n- TypeScript uniquement : placer `export` devant chaque déclaration. {#setting.exportTypes}\n\n## Limites {#limits}\n\n{{facts.limits}}\n\n## Ce qui reste sur votre ordinateur {#privacy}\n\n{{facts.history}}\n\n## Questions et réponses {#faq}\n\n### Comment choisit-il le type d’un nombre ? {#faq.numbers}\n\nD’après le nombre tel qu’il est écrit, et non d’après sa valeur en JavaScript. Un nombre entier est un entier de 64\nbits : `int64` en Go, `i64` en Rust, `int` en Python. Un nombre entier au-delà de la plage signée de 64 bits qui tient\ndans un entier non signé, comme `12345678901234567890`, est `uint64` en Go et `u64` en Rust. Un nombre avec une\nfraction ou un exposant, dont `1.0` et `2e3`, est un flottant : `float64`, `f64`, `float` ; il en va de même d’un nombre\nentier trop grand pour les deux. Quand une clé contient plusieurs sortes de nombres selon les exemples, le plus large\nl’emporte. TypeScript n’a qu’un seul type pour tous, `number`.\n\n### Pourquoi un champ est-il facultatif, ou pourquoi accepte-t-il null ? {#faq.optional}\n\nPlusieurs exemples, comme des valeurs JSON à la suite ou les objets d’un même tableau, sont fusionnés en un seul type.\nUne clé qui manque à certains devient facultative : `?` en TypeScript, `omitempty` dans la balise Go, `Option` avec\n`skip_serializing_if` en Rust, `NotRequired` en Python. Une valeur `null` dans certains permet au type d’accepter\n`null` : `| null` en TypeScript, un pointeur en Go, `Option` en Rust, `| None` en Python. Les deux cas restent\ndistincts, car une clé absente et une clé à `null` sont des JSON différents. Une note sous le résultat indique combien\nd’exemples ont été fusionnés.\n\n### Quel type reçoit un tableau vide, un objet vide ou un tableau mixte ? {#faq.empty}\n\nUn tableau vide ne dit rien de ses éléments : c’est `unknown[]` en TypeScript, `[]any` en Go,\n`Vec<serde_json::Value>` en Rust et `list[Any]` en Python. Un objet vide est une table : `Record<string, unknown>`,\n`map[string]any`, `serde_json::Map<String, serde_json::Value>`, `dict[str, Any]`. Des valeurs de plusieurs sortes au même\nendroit forment une union en TypeScript et en Python, comme `(string | number | boolean | null)[]`, et une valeur\nquelconque en Go et en Rust (`any`, `serde_json::Value`). Quand un autre exemple a des éléments ou des clés au même\nendroit, le vide ne décide de rien : ajouter un exemple plus complet donne donc un vrai type.\n\n### Pourquoi une date est-elle une chaîne ? {#faq.dates}\n\nJSON n’a pas de type date : ses valeurs sont des objets, des tableaux, des nombres, des chaînes, `true`, `false` et\n`null` ([RFC 8259, section 3](https://www.rfc-editor.org/rfc/rfc8259.html#section-3)). Une date est une chaîne, et\nl’outil la garde en chaîne, même quand elle ressemble à `2026-11-19T10:00:00Z`. Il ne devine pas d’après l’apparence\nd’une chaîne : les identifiants, les UUID et les valeurs d’énumération sont donc des chaînes aussi.\n\n### Quelle est la différence entre interface et type ? {#faq.declaration}\n\nEn TypeScript, {{ui:options.declaration}} écrit chaque objet soit comme `interface Root { … }`, soit comme l’alias\n`type Root = { … };`. Les champs sont les mêmes dans les deux cas. Une racine qui n’est pas un objet avec des clés, comme\nun tableau, est toujours un alias `type`. {{ui:options.export}} place `export` devant chaque déclaration.\n\n### Comment les types sont-ils nommés ? {#faq.names}\n\nLe type du haut est nommé par {{ui:options.rootType}}, en PascalCase, et vaut `Root` quand le champ est vide. Chaque\nobjet imbriqué est un type nommé d’après sa clé : `owner` donne `Owner`. L’élément d’un tableau prend le singulier de la\nclé du tableau : `categories` donne `Category` et `addresses` donne `Address`, ou `Item` ajouté quand il n’y a pas de\nsingulier simple : `data` donne `DataItem`. Deux objets de même nom et de même structure partagent un seul type ; deux\nobjets différents sont numérotés, `User` et `User2`. Go écrit ses sigles en majuscules, comme `ID` et `URL`.\n\n### Que deviennent les clés qui ne sont pas des noms valides dans le langage ? {#faq.keys}\n\nLa clé JSON est toujours conservée telle quelle. TypeScript met une telle clé entre guillemets : `\"first-name\": string`.\nGo fabrique un nom de champ à partir de ses mots, `FirstName`, et garde la clé dans la balise `json`. Rust fabrique un\nchamp en snake case, `first_name`, avec `#[serde(rename = \"first-name\")]`, et écrit un mot-clé comme identifiant brut,\ntel que `r#type`. Python passe à la forme fonctionnelle de `TypedDict`, qui accepte n’importe quelle chaîne comme clé.\n\n### Que signifient les messages sous l’exemple ? {#faq.messages}\n\n- Une ligne et une colonne avec un message : l’exemple n’est pas du JSON valide à cet endroit ; appuyez dessus pour y\n  placer le curseur. Les messages sont ceux de {{tool:json}}, par exemple {{logic:unexpected end of input}} quand un\n  objet ou un tableau n’est pas fermé. Les commentaires et les virgules finales ne sont pas des erreurs ici.\n- Une clé en double : une clé se répète dans un même objet. Le type suit sa dernière valeur, comme le fait `JSON.parse`.\n- {{ui:messages.large}} L’exemple dépasse {{facts.limits.LIVE_INPUT}} caractères : il est donc lu à votre demande.\n- {{ui:messages.tooLarge max=MAX_INPUT}}\n\n### Quelle taille d’exemple peut-il traiter ? {#faq.limits}\n\nJusqu’à {{facts.limits.MAX_INPUT}} caractères. Jusqu’à {{facts.limits.LIVE_INPUT}} caractères sont lus à chaque\nmodification ; un exemple plus grand attend {{ui:options.generate}} et est lu dans un worker en arrière-plan, la page\nreste donc réactive.\n\n### Mon JSON est-il envoyé quelque part ? {#faq.sent}\n\nNon. Les types sont écrits dans l’onglet du navigateur, le code de l’outil ne fait aucune requête réseau et il\nfonctionne hors ligne. Avec Pro, l’historique conserve les exemples dans ce navigateur, en clair : un mot de passe\nprincipal ne les chiffre pas.\n\n## Outils associés {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   },
+   "pt_BR": {
+    "front": {
+     "slug": "json-to-code",
+     "params": {
+      "demo": {
+       "tour": "main",
+       "poster": "go"
+      },
+      "settings": {
+       "language": {
+        "label": "ui:options.language",
+        "values": {
+         "typescript": "TypeScript",
+         "go": "Go",
+         "rust": "Rust",
+         "python": "Python"
+        },
+        "shot": "go"
+       },
+       "declaration": {
+        "label": "ui:options.declaration",
+        "values": {
+         "interface": "interface",
+         "type": "type"
+        }
+       },
+       "exportTypes": {
+        "label": "ui:options.export",
+        "shot": "no-export"
+       }
+      },
+      "limits": [
+       "LIVE_INPUT",
+       "MAX_INPUT"
+      ],
+      "keyphrases": [
+       "json para typescript",
+       "json para struct go"
+      ]
+     },
+     "title": "JSON para tipos TypeScript, Go, Rust e Python",
+     "description": "Gere interfaces TypeScript, structs Go, structs Rust (serde) ou TypedDicts Python a partir de um exemplo de JSON. O exemplo nunca sai do seu computador.",
+     "draft": true,
+     "keywords": [
+      "json para typescript",
+      "json para go",
+      "json para rust",
+      "json para python",
+      "json para interface",
+      "json para struct",
+      "typeddict",
+      "gerar tipos a partir de json"
+     ]
+    },
+    "body": "\n# JSON para tipos TypeScript, Go, Rust e Python\n\n{{facts.summary}}\n\n{{media.demo}}\n\nO JSON to Code lê um exemplo de JSON, como a resposta de uma API ou um registro de log, e escreve as declarações de tipo\nque o descrevem: interfaces TypeScript, structs Go com tags `json`, structs Rust para `serde` ou um `TypedDict` Python.\nEle roda na guia do navegador e funciona offline: o exemplo nunca é enviado a lugar nenhum.\n\nOs tipos vêm só do exemplo. Um inteiro continua inteiro e uma fração vira float, então um id de 20 dígitos é um inteiro\nde 64 bits sem sinal em Go e Rust, não um número arredondado. Strings continuam strings, mesmo quando parecem datas.\n\n## Como funciona {#how}\n\nCole ou digite o JSON em {{ui:panes.sample}}. As declarações aparecem em {{ui:panes.result}} na hora. Cada objeto\naninhado vira um tipo próprio, com o nome da sua chave; o de cima recebe o nome de {{ui:options.rootType}}. Escolha a\nlinguagem em {{ui:options.language}}; {{ui:options.declaration}} e {{ui:options.export}} valem só para TypeScript e\nmantêm seus valores enquanto outra linguagem está escolhida.\n\nVários valores JSON em sequência, como em JSON Lines, são exemplos de um mesmo tipo. Uma chave que falta em alguns deles\nvira opcional, e um valor que é `null` em alguns faz o tipo aceitar `null`; uma nota abaixo do resultado diz quantos\nexemplos foram combinados. Comentários e vírgulas finais são aceitos, como num arquivo de configuração. Quando o exemplo\nnão é um JSON válido, a linha abaixo dele informa a linha e a coluna do erro; clique nela para levar o cursor até lá.\n\nUm exemplo de até {{facts.limits.LIVE_INPUT}} caracteres é lido a cada alteração. Um maior espera por\n{{ui:options.generate}} (Ctrl+Enter) e é lido em um worker em segundo plano, então a página continua respondendo. A\nferramenta aceita até {{facts.limits.MAX_INPUT}} caracteres.\n\n## Passo a passo {#steps}\n\n### De um exemplo a structs Go {#tour.main}\n\n1. Cole o JSON: os tipos TypeScript aparecem na hora. {#step.main.paste}\n2. {{ui:options.rootType}} dá nome ao tipo de cima. {#step.main.root}\n3. Escolha Go para structs com tags json. {#step.main.go}\n4. {{kit:copy.copy}} leva o resultado. {#step.main.copy}\n\n### Vários exemplos {#tour.merge}\n\n{{media.shot.merged}}\n\n1. Cole dois exemplos: a chave que falta em um deles vira opcional. {#step.merge.samples}\n2. Desative {{ui:options.export}} para tirar a palavra export. {#step.merge.export}\n\n## Configurações {#settings}\n\n{{facts.settings}}\n\n- A linguagem do resultado: interfaces TypeScript, structs Go com tags `json`, structs Rust com atributos `serde` ou\n  classes Python `TypedDict`. {#setting.language}\n- Só TypeScript: escrever cada objeto como uma `interface` ou como um alias `type`. {#setting.declaration}\n- Só TypeScript: colocar `export` antes de cada declaração. {#setting.exportTypes}\n\n## Limites {#limits}\n\n{{facts.limits}}\n\n## O que fica no seu computador {#privacy}\n\n{{facts.history}}\n\n## Perguntas e respostas {#faq}\n\n### Como ele escolhe o tipo de um número? {#faq.numbers}\n\nPelo número como está escrito, não pelo seu valor em JavaScript. Um número inteiro é um inteiro de 64 bits: `int64` em\nGo, `i64` em Rust, `int` em Python. Um inteiro acima do intervalo de 64 bits com sinal que cabe em um sem sinal, como\n`12345678901234567890`, é `uint64` em Go e `u64` em Rust. Um número com fração ou expoente, `1.0` e `2e3` entre eles, é\num float: `float64`, `f64`, `float`; o mesmo vale para um inteiro grande demais para os dois. Quando uma chave tem vários\ntipos nos exemplos, vence o mais amplo. O TypeScript tem um só tipo para todos eles, `number`.\n\n### Por que um campo é opcional, ou por que aceita null? {#faq.optional}\n\nVários exemplos, como valores JSON em sequência ou os objetos de um mesmo array, são combinados em um só tipo. Uma chave\nque falta em alguns deles vira opcional: `?` em TypeScript, `omitempty` na tag Go, `Option` com `skip_serializing_if` em\nRust, `NotRequired` em Python. Um valor que é `null` em alguns faz o tipo aceitar `null`: `| null` em TypeScript, um\nponteiro em Go, `Option` em Rust, `| None` em Python. Os dois casos ficam separados, porque uma chave ausente e uma chave\ncom valor `null` são JSONs diferentes. Uma nota abaixo do resultado diz quantos exemplos foram combinados.\n\n### Que tipo recebe um array vazio, um objeto vazio ou um array misto? {#faq.empty}\n\nUm array vazio não diz nada sobre seus itens: é `unknown[]` em TypeScript, `[]any` em Go, `Vec<serde_json::Value>` em\nRust e `list[Any]` em Python. Um objeto vazio é um mapa: `Record<string, unknown>`, `map[string]any`,\n`serde_json::Map<String, serde_json::Value>`, `dict[str, Any]`. Valores de vários tipos no mesmo lugar formam uma união\nem TypeScript e Python, como `(string | number | boolean | null)[]`, e um valor qualquer em Go e Rust (`any`,\n`serde_json::Value`). Quando outro exemplo tem itens ou chaves no mesmo lugar, o vazio não decide nada, então\nacrescentar um exemplo mais completo dá um tipo de verdade.\n\n### Por que uma data é uma string? {#faq.dates}\n\nO JSON não tem tipo de data: seus valores são objetos, arrays, números, strings, `true`, `false` e `null`\n([RFC 8259, seção 3](https://www.rfc-editor.org/rfc/rfc8259.html#section-3)). Uma data é uma string, e a ferramenta a\nmantém como string, mesmo quando parece `2026-11-19T10:00:00Z`. Ela não adivinha pelo aspecto de uma string, então ids,\nUUIDs e valores de enum também são strings.\n\n### Qual é a diferença entre interface e type? {#faq.declaration}\n\nEm TypeScript, {{ui:options.declaration}} escreve cada objeto como `interface Root { … }` ou como o alias\n`type Root = { … };`. Os campos são os mesmos nos dois. Uma raiz que não é um objeto com chaves, como um array, é sempre\num alias `type`. {{ui:options.export}} coloca `export` antes de cada declaração.\n\n### Como os tipos são nomeados? {#faq.names}\n\nO tipo de cima recebe o nome de {{ui:options.rootType}}, em PascalCase, e é `Root` quando o campo está vazio. Cada\nobjeto aninhado é um tipo com o nome da sua chave: `owner` dá `Owner`. O item de um array usa o singular da chave do\narray, então `categories` dá `Category` e `addresses` dá `Address`, ou `Item` acrescentado onde não há um singular\nsimples: `data` dá `DataItem`. Dois objetos com o mesmo nome e a mesma estrutura compartilham um tipo; dois diferentes\nsão numerados, `User` e `User2`. O Go escreve suas siglas em maiúsculas, como `ID` e `URL`.\n\n### O que acontece com chaves que não são nomes válidos na linguagem? {#faq.keys}\n\nA chave do JSON é sempre mantida exatamente. O TypeScript coloca essa chave entre aspas: `\"first-name\": string`. O Go\nfaz o nome do campo com as palavras, `FirstName`, e mantém a chave na tag `json`. O Rust faz um campo em snake case,\n`first_name`, com `#[serde(rename = \"first-name\")]`, e escreve uma palavra-chave como identificador bruto, como\n`r#type`. O Python passa para a forma funcional do `TypedDict`, que aceita qualquer string como chave.\n\n### O que significam as mensagens abaixo do exemplo? {#faq.messages}\n\n- Uma linha e uma coluna com uma mensagem: o exemplo não é um JSON válido ali; clique nela para levar o cursor até o\n  lugar. As mensagens são as de {{tool:json}}, por exemplo {{logic:unexpected end of input}} quando um objeto ou um array\n  não é fechado. Comentários e vírgulas finais não são erros aqui.\n- Uma chave duplicada: uma chave se repete em um objeto. O tipo segue o último valor, como faz o `JSON.parse`.\n- {{ui:messages.large}} O exemplo tem mais de {{facts.limits.LIVE_INPUT}} caracteres, então é lido quando você pede.\n- {{ui:messages.tooLarge max=MAX_INPUT}}\n\n### Que tamanho de exemplo ele aceita? {#faq.limits}\n\nAté {{facts.limits.MAX_INPUT}} caracteres. Até {{facts.limits.LIVE_INPUT}} caracteres são lidos a cada alteração; um\nexemplo maior espera por {{ui:options.generate}} e é lido em um worker em segundo plano, então a página continua\nrespondendo.\n\n### Meu JSON é enviado a algum lugar? {#faq.sent}\n\nNão. Os tipos são escritos na guia do navegador, o código da ferramenta não faz nenhuma requisição de rede e ela\nfunciona offline. Com o Pro, o histórico guarda os exemplos neste navegador, em texto claro: a senha mestra não os\ncriptografa.\n\n## Ferramentas relacionadas {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   },
+   "ru": {
+    "front": {
+     "slug": "json-to-code",
+     "params": {
+      "demo": {
+       "tour": "main",
+       "poster": "go"
+      },
+      "settings": {
+       "language": {
+        "label": "ui:options.language",
+        "values": {
+         "typescript": "TypeScript",
+         "go": "Go",
+         "rust": "Rust",
+         "python": "Python"
+        },
+        "shot": "go"
+       },
+       "declaration": {
+        "label": "ui:options.declaration",
+        "values": {
+         "interface": "interface",
+         "type": "type"
+        }
+       },
+       "exportTypes": {
+        "label": "ui:options.export",
+        "shot": "no-export"
+       }
+      },
+      "limits": [
+       "LIVE_INPUT",
+       "MAX_INPUT"
+      ],
+      "keyphrases": [
+       "json в typescript",
+       "json в структуру go"
+      ]
+     },
+     "title": "JSON в типы TypeScript, Go, Rust и Python",
+     "description": "Создайте интерфейсы TypeScript, структуры Go и Rust (serde) или TypedDict Python по образцу JSON во вкладке браузера. Образец не покидает компьютер.",
+     "draft": true,
+     "keywords": [
+      "json в typescript",
+      "json в go",
+      "json в rust",
+      "json в python",
+      "json в interface",
+      "json в struct",
+      "typeddict",
+      "сгенерировать типы из json",
+      "json to typescript"
+     ]
+    },
+    "body": "\n# JSON в типы TypeScript, Go, Rust и Python\n\n{{facts.summary}}\n\n{{media.demo}}\n\nJSON to Code читает образец JSON, например ответ API или запись журнала, и пишет объявления типов, которые его\nописывают: интерфейсы TypeScript, структуры Go с тегами `json`, структуры Rust для `serde` или `TypedDict` Python. Он\nработает во вкладке браузера, без сети: образец никуда не отправляется.\n\nТипы берутся только из образца. Целое остаётся целым, а дробное становится числом с плавающей точкой, поэтому 20-значный\nидентификатор в Go и Rust — беззнаковое 64-битное целое, а не округлённое число. Строки остаются строками, даже если\nпохожи на даты.\n\n## Как это работает {#how}\n\nВставьте или наберите JSON в «{{ui:panes.sample}}». Объявления сразу появятся в «{{ui:panes.result}}». Каждый вложенный\nобъект становится отдельным типом с именем по своему ключу; верхний называется так, как задано в\n«{{ui:options.rootType}}». Язык выбирается в «{{ui:options.language}}»; «{{ui:options.declaration}}» и\n«{{ui:options.export}}» действуют только для TypeScript и сохраняют значения, пока выбран другой язык.\n\nНесколько значений JSON подряд, например JSON Lines, — это образцы одного типа. Ключ, которого нет в некоторых из них,\nстановится необязательным, а значение, равное `null` в некоторых, делает так, что тип допускает `null`; примечание под\nрезультатом говорит, сколько образцов объединено. Комментарии и лишние запятые в конце принимаются, как в файле\nнастроек. Если образец — не корректный JSON, строка под ним называет строку и столбец ошибки; щёлкните по ней, чтобы\nпоставить туда курсор.\n\nОбразец до {{facts.limits.LIVE_INPUT}} знаков читается при каждом изменении. Больший ждёт «{{ui:options.generate}}»\n(Ctrl+Enter) и читается в фоновом воркере, поэтому страница продолжает отвечать. Инструмент принимает до\n{{facts.limits.MAX_INPUT}} знаков.\n\n## Пошагово {#steps}\n\n### От образца до структур Go {#tour.main}\n\n1. Вставьте JSON: сразу появятся его типы TypeScript. {#step.main.paste}\n2. «{{ui:options.rootType}}» называет верхний тип. {#step.main.root}\n3. Выберите Go, чтобы получить структуры с тегами json. {#step.main.go}\n4. «{{kit:copy.copy}}» забирает результат. {#step.main.copy}\n\n### Несколько образцов {#tour.merge}\n\n{{media.shot.merged}}\n\n1. Вставьте два образца: ключ, которого нет в одном из них, станет необязательным. {#step.merge.samples}\n2. Выключите «{{ui:options.export}}», чтобы убрать слово export. {#step.merge.export}\n\n## Настройки {#settings}\n\n{{facts.settings}}\n\n- Язык результата: интерфейсы TypeScript, структуры Go с тегами `json`, структуры Rust с атрибутами `serde` или классы\n  Python `TypedDict`. {#setting.language}\n- Только для TypeScript: писать каждый объект как `interface` или как псевдоним `type`. {#setting.declaration}\n- Только для TypeScript: ставить `export` перед каждым объявлением. {#setting.exportTypes}\n\n## Ограничения {#limits}\n\n{{facts.limits}}\n\n## Что остаётся на вашем компьютере {#privacy}\n\n{{facts.history}}\n\n## Вопросы и ответы {#faq}\n\n### Как он выбирает тип числа? {#faq.numbers}\n\nПо числу так, как оно записано, а не по его значению в JavaScript. Целое число — это 64-битное целое: `int64` в Go,\n`i64` в Rust, `int` в Python. Целое выше диапазона знакового 64-битного, но помещающееся в беззнаковое, например\n`12345678901234567890`, — `uint64` в Go и `u64` в Rust. Число с дробной частью или порядком, в том числе `1.0` и `2e3`, —\nчисло с плавающей точкой: `float64`, `f64`, `float`; так же и целое, слишком большое для обоих. Если один ключ в разных\nобразцах принимает значения разного вида, побеждает самый широкий тип. В TypeScript для всех один тип — `number`.\n\n### Почему поле необязательное или допускает null? {#faq.optional}\n\nНесколько образцов, например значения JSON подряд или объекты одного массива, объединяются в один тип. Ключ, которого\nнет в некоторых из них, становится необязательным: `?` в TypeScript, `omitempty` в теге Go, `Option` с\n`skip_serializing_if` в Rust, `NotRequired` в Python. Значение, равное `null` в некоторых, делает так, что тип допускает\n`null`: `| null` в TypeScript, указатель в Go, `Option` в Rust, `| None` в Python. Эти два случая различаются, потому что\nотсутствующий ключ и ключ со значением `null` — разный JSON. Примечание под результатом говорит, сколько образцов\nобъединено.\n\n### Какой тип получают пустой массив, пустой объект и смешанный массив? {#faq.empty}\n\nПустой массив ничего не говорит о своих элементах: это `unknown[]` в TypeScript, `[]any` в Go,\n`Vec<serde_json::Value>` в Rust и `list[Any]` в Python. Пустой объект — словарь: `Record<string, unknown>`,\n`map[string]any`, `serde_json::Map<String, serde_json::Value>`, `dict[str, Any]`. Значения разного вида в одном месте —\nэто объединение в TypeScript и Python, например `(string | number | boolean | null)[]`, и произвольное значение в Go и\nRust (`any`, `serde_json::Value`). Если в другом образце на этом месте есть элементы или ключи, пустой ничего не решает,\nтак что добавление более полного образца даёт настоящий тип.\n\n### Почему дата — строка? {#faq.dates}\n\nВ JSON нет типа даты: его значения — объекты, массивы, числа, строки, `true`, `false` и `null`\n([RFC 8259, раздел 3](https://www.rfc-editor.org/rfc/rfc8259.html#section-3)). Дата — это строка, и инструмент оставляет\nеё строкой, даже если она похожа на `2026-11-19T10:00:00Z`. Он не угадывает по виду строки, поэтому идентификаторы,\nUUID и значения перечислений — тоже строки.\n\n### Чем отличаются interface и type? {#faq.declaration}\n\nВ TypeScript «{{ui:options.declaration}}» пишет каждый объект либо как `interface Root { … }`, либо как псевдоним\n`type Root = { … };`. Поля в обоих случаях одни и те же. Корень, который не объект с ключами, например массив, всегда\nпишется псевдонимом `type`. «{{ui:options.export}}» ставит `export` перед каждым объявлением.\n\n### Как называются типы? {#faq.names}\n\nВерхний тип называется так, как задано в «{{ui:options.rootType}}», в PascalCase, а если поле пустое — `Root`. Каждый\nвложенный объект — это тип с именем по ключу: `owner` даёт `Owner`. Элемент массива берёт единственное число от ключа\nмассива: `categories` даёт `Category`, `addresses` — `Address`, а где простого единственного числа нет, добавляется\n`Item`: `data` даёт `DataItem`. Два объекта с одним именем и одной структурой используют один тип; два разных получают\nномера: `User` и `User2`. Go пишет свои сокращения заглавными, например `ID` и `URL`.\n\n### Что происходит с ключами, которые не годятся как имена в языке? {#faq.keys}\n\nКлюч JSON всегда сохраняется точно. TypeScript берёт такой ключ в кавычки: `\"first-name\": string`. Go делает имя поля из\nего слов, `FirstName`, а ключ оставляет в теге `json`. Rust делает поле в snake case, `first_name`, с\n`#[serde(rename = \"first-name\")]` и пишет ключевое слово как «сырой» идентификатор, например `r#type`. Python переходит\nна функциональную форму `TypedDict`, которая принимает любую строку в роли ключа.\n\n### Что значат сообщения под образцом? {#faq.messages}\n\n- Строка и столбец с сообщением: здесь образец — не корректный JSON; щёлкните по нему, чтобы поставить курсор на это\n  место. Сообщения те же, что у {{tool:json}}, например {{logic:unexpected end of input}}, когда объект или массив не\n  закрыт. Комментарии и лишние запятые в конце здесь не ошибки.\n- Повторяющийся ключ: ключ повторяется в одном объекте. Тип следует его последнему значению, как делает `JSON.parse`.\n- «{{ui:messages.large}}» Образец длиннее {{facts.limits.LIVE_INPUT}} знаков, поэтому он читается по вашей просьбе.\n- «{{ui:messages.tooLarge max=MAX_INPUT}}»\n\n### Какого размера образец он принимает? {#faq.limits}\n\nДо {{facts.limits.MAX_INPUT}} знаков. До {{facts.limits.LIVE_INPUT}} знаков читаются при каждом изменении; больший\nобразец ждёт «{{ui:options.generate}}» и читается в фоновом воркере, поэтому страница продолжает отвечать.\n\n### Отправляется ли мой JSON куда-нибудь? {#faq.sent}\n\nНет. Типы пишутся во вкладке браузера, код инструмента не делает сетевых запросов, и он работает без сети. В Pro история\nхранит образцы в этом браузере, открытым текстом: мастер-пароль их не шифрует.\n\n## Похожие инструменты {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
    }
   },
   "links": {
@@ -669,25 +955,45 @@
     {
      "tool": "json",
      "reason": {
-      "en": "Format and validate the sample first."
+      "en": "Format and validate the sample first.",
+      "de": "Formatieren und validieren Sie zuerst das Beispiel.",
+      "es": "Primero da formato y valida la muestra.",
+      "fr": "Formatez et validez d’abord l’exemple.",
+      "pt_BR": "Formate e valide o exemplo primeiro.",
+      "ru": "Сначала отформатируйте и проверьте образец."
      }
     },
     {
      "tool": "json-schema",
      "reason": {
-      "en": "Generate a JSON Schema from samples instead of types."
+      "en": "Generate a JSON Schema from samples instead of types.",
+      "de": "Erzeugen Sie aus Beispielen ein JSON Schema statt Typen.",
+      "es": "Genera un JSON Schema a partir de muestras en lugar de tipos.",
+      "fr": "Générez plutôt un JSON Schema à partir d’exemples que des types.",
+      "pt_BR": "Gere um JSON Schema a partir de exemplos, em vez de tipos.",
+      "ru": "Сгенерируйте JSON Schema по образцам вместо типов."
      }
     },
     {
      "tool": "curl-to-code",
      "reason": {
-      "en": "Turn the request that returns the JSON into code."
+      "en": "Turn the request that returns the JSON into code.",
+      "de": "Machen Sie aus der Anfrage, die das JSON liefert, Code.",
+      "es": "Convierte en código la petición que devuelve el JSON.",
+      "fr": "Transformez la requête qui renvoie le JSON en code.",
+      "pt_BR": "Transforme em código a requisição que retorna o JSON.",
+      "ru": "Превратите запрос, который возвращает этот JSON, в код."
      }
     },
     {
      "tool": "yaml-json",
      "reason": {
-      "en": "A sample in YAML? Convert it to JSON."
+      "en": "A sample in YAML? Convert it to JSON.",
+      "de": "Ein Beispiel in YAML? Wandeln Sie es in JSON um.",
+      "es": "¿Una muestra en YAML? Conviértela a JSON.",
+      "fr": "Un exemple en YAML ? Convertissez-le en JSON.",
+      "pt_BR": "Um exemplo em YAML? Converta-o em JSON.",
+      "ru": "Образец в YAML? Преобразуйте его в JSON."
      }
     }
    ]
@@ -696,7 +1002,7 @@
    "version": 1,
    "tool": "json-to-code",
    "facts": "cba85198aba26cd0",
-   "links": "2864e4ea31c01c92",
+   "links": "0c3332e0d0b074c0",
    "tours": {
     "main": {
      "source": "c7d1d28e598eb6f1",
@@ -714,6 +1020,43 @@
     }
    },
    "pages": {
+    "de": {
+     "front": "aca19746c4c60910",
+     "sections": {
+      "_top": {
+       "text": "35cd6620f42777be",
+       "refs": "b55d1e2adf3c1643"
+      },
+      "how": {
+       "text": "c2a01eac464db25f",
+       "refs": "6af00d25a6c8bec3"
+      },
+      "steps": {
+       "text": "1dd924fdc93b26c2",
+       "refs": "15c4a97f76d63630"
+      },
+      "settings": {
+       "text": "e999e226bb3aa266",
+       "refs": "27ff19e6459e13e8"
+      },
+      "limits": {
+       "text": "6133be9b05cbf074",
+       "refs": "93b6571506e69d04"
+      },
+      "privacy": {
+       "text": "ea371938f89a9553",
+       "refs": "4650a78357f15afb"
+      },
+      "faq": {
+       "text": "15e9543f9744712a",
+       "refs": "f0a495db86663191"
+      },
+      "related": {
+       "text": "1d8f9d74ab155426",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    },
     "en": {
      "front": "78b97781fb986abb",
      "sections": {
@@ -747,6 +1090,154 @@
       },
       "related": {
        "text": "a80875a5ef6ed01d",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    },
+    "es": {
+     "front": "a733b7434b65e43e",
+     "sections": {
+      "_top": {
+       "text": "7b21bc3887c48cd3",
+       "refs": "b9a7ae8c9ac08c28"
+      },
+      "how": {
+       "text": "54442b57d2096aae",
+       "refs": "99c0e18099ae90e2"
+      },
+      "steps": {
+       "text": "da1c27a00fc488f0",
+       "refs": "51fd5e86168bfe41"
+      },
+      "settings": {
+       "text": "e73dedbd7917766a",
+       "refs": "27ff19e6459e13e8"
+      },
+      "limits": {
+       "text": "7ac69069aedce3ff",
+       "refs": "93b6571506e69d04"
+      },
+      "privacy": {
+       "text": "c580002b1b9ab248",
+       "refs": "4650a78357f15afb"
+      },
+      "faq": {
+       "text": "4d79eb679723fd32",
+       "refs": "2a6cae1e6d4fbb6d"
+      },
+      "related": {
+       "text": "80f00eee19b568be",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    },
+    "fr": {
+     "front": "055572a2fbd9ce7b",
+     "sections": {
+      "_top": {
+       "text": "0916b79f4fde1bc7",
+       "refs": "40b88e7fcd9921d1"
+      },
+      "how": {
+       "text": "56761f51f4734bcd",
+       "refs": "abe5167ce7049e71"
+      },
+      "steps": {
+       "text": "3d2ff0a49636302f",
+       "refs": "598cef5e7b40a8b3"
+      },
+      "settings": {
+       "text": "ad5632a1c713dfaa",
+       "refs": "27ff19e6459e13e8"
+      },
+      "limits": {
+       "text": "cfdb15f7e5934b75",
+       "refs": "93b6571506e69d04"
+      },
+      "privacy": {
+       "text": "a66182140200e9ee",
+       "refs": "4650a78357f15afb"
+      },
+      "faq": {
+       "text": "e1d135fe28748b87",
+       "refs": "3451003fcadfdc17"
+      },
+      "related": {
+       "text": "47b92b4620623415",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    },
+    "pt_BR": {
+     "front": "83e3cecf3c2052e1",
+     "sections": {
+      "_top": {
+       "text": "8631ceee9da6d7c2",
+       "refs": "aa60b2f171635b20"
+      },
+      "how": {
+       "text": "70044ca232606370",
+       "refs": "d9e7e25014651c0f"
+      },
+      "steps": {
+       "text": "c09ca7d977d7281e",
+       "refs": "9bf656576fdbcf37"
+      },
+      "settings": {
+       "text": "daf02cbbd65fb8be",
+       "refs": "27ff19e6459e13e8"
+      },
+      "limits": {
+       "text": "cfdb15f7e5934b75",
+       "refs": "93b6571506e69d04"
+      },
+      "privacy": {
+       "text": "1c447220bacbfe78",
+       "refs": "4650a78357f15afb"
+      },
+      "faq": {
+       "text": "19abe4f888c4ff43",
+       "refs": "4d69dbb9a5eae9fd"
+      },
+      "related": {
+       "text": "3aa666a26cdf799b",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    },
+    "ru": {
+     "front": "82b9a1ab01315bae",
+     "sections": {
+      "_top": {
+       "text": "549f5a64895cdd03",
+       "refs": "fc424ca93d83a10f"
+      },
+      "how": {
+       "text": "3ba555fbfeabea62",
+       "refs": "d7db329412a12351"
+      },
+      "steps": {
+       "text": "22e5e520a5ec9caf",
+       "refs": "b23b7a8b9cd648d5"
+      },
+      "settings": {
+       "text": "ce304d6aac132faa",
+       "refs": "27ff19e6459e13e8"
+      },
+      "limits": {
+       "text": "2186b3c4179f2386",
+       "refs": "93b6571506e69d04"
+      },
+      "privacy": {
+       "text": "a10e21117ad2feb2",
+       "refs": "4650a78357f15afb"
+      },
+      "faq": {
+       "text": "5c09229001e4c173",
+       "refs": "389dbc74dfbdcd12"
+      },
+      "related": {
+       "text": "228070ec3b187994",
        "refs": "7f8b85dbb5bbf36c"
       }
      }

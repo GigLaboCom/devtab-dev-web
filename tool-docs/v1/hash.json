@@ -3,7 +3,7 @@
  "version": 1,
  "from": {
   "version": "0.0.1",
-  "commit": "e7acf3f",
+  "commit": "e9a2756a",
   "dirty": false
  },
  "tool": "hash",
@@ -116,7 +116,7 @@
    "panes.compare": "Vergleichen mit",
    "placeholders.text": "Zu hashender Text",
    "placeholders.compare": "Erwarteten Hash einfügen",
-   "messages.tooLarge": "Der Text ist größer als 16 MB. Verwenden Sie „Datei“ für große Eingaben.",
+   "messages.tooLarge": "Der Text ist größer als 16 MiB. Verwenden Sie „Datei“ für große Eingaben.",
    "messages.hashing": "Hashe …",
    "messages.cancelled": "Abgebrochen.",
    "messages.empty": "Hash der leeren Eingabe.",
@@ -150,9 +150,9 @@
     "one": "{count} Byte",
     "other": "{count} Bytes"
    },
-   "size.kb": "{value} KB",
-   "size.mb": "{value} MB",
-   "size.rate": "{value} MB/s",
+   "size.kb": "{value} KiB",
+   "size.mb": "{value} MiB",
+   "size.rate": "{value} MiB/s",
    "size.leftSeconds": "noch etwa {value} s",
    "size.leftMinutes": "noch etwa {value} Min.",
    "restore.locked": "Dieser Eintrag ist verschlüsselt: Entsperren Sie den Verlauf, um ihn zu öffnen.",
@@ -187,7 +187,7 @@
    "panes.compare": "Compare with",
    "placeholders.text": "Text to hash",
    "placeholders.compare": "Paste an expected hash",
-   "messages.tooLarge": "Text is larger than 16 MB. Use File for large inputs.",
+   "messages.tooLarge": "Text is larger than 16 MiB. Use File for large inputs.",
    "messages.hashing": "Hashing…",
    "messages.cancelled": "Cancelled.",
    "messages.empty": "Hash of empty input.",
@@ -221,9 +221,9 @@
     "one": "{count} byte",
     "other": "{count} bytes"
    },
-   "size.kb": "{value} KB",
-   "size.mb": "{value} MB",
-   "size.rate": "{value} MB/s",
+   "size.kb": "{value} KiB",
+   "size.mb": "{value} MiB",
+   "size.rate": "{value} MiB/s",
    "size.leftSeconds": "about {value} s left",
    "size.leftMinutes": "about {value} min left",
    "restore.locked": "This entry is encrypted: unlock the history to open it.",
@@ -258,7 +258,7 @@
    "panes.compare": "Comparar con",
    "placeholders.text": "Texto para calcular el hash",
    "placeholders.compare": "Pega un hash esperado",
-   "messages.tooLarge": "El texto supera los 16 MB. Usa «Archivo» para entradas grandes.",
+   "messages.tooLarge": "El texto supera los 16 MiB. Usa «Archivo» para entradas grandes.",
    "messages.hashing": "Calculando hash…",
    "messages.cancelled": "Cancelado.",
    "messages.empty": "Hash de una entrada vacía.",
@@ -293,9 +293,9 @@
     "many": "{count} bytes",
     "other": "{count} bytes"
    },
-   "size.kb": "{value} KB",
-   "size.mb": "{value} MB",
-   "size.rate": "{value} MB/s",
+   "size.kb": "{value} KiB",
+   "size.mb": "{value} MiB",
+   "size.rate": "{value} MiB/s",
    "size.leftSeconds": "quedan unos {value} s",
    "size.leftMinutes": "quedan unos {value} min",
    "restore.locked": "Esta entrada está cifrada: desbloquea el historial para abrirla.",
@@ -331,7 +331,7 @@
    "panes.compare": "Comparer avec",
    "placeholders.text": "Texte à hacher",
    "placeholders.compare": "Collez un hash attendu",
-   "messages.tooLarge": "Le texte dépasse 16 Mo. Utilisez « Fichier » pour les grandes entrées.",
+   "messages.tooLarge": "Le texte dépasse 16 Mio. Utilisez « Fichier » pour les grandes entrées.",
    "messages.hashing": "Calcul du hash…",
    "messages.cancelled": "Annulé.",
    "messages.empty": "Hash d’une entrée vide.",
@@ -366,9 +366,9 @@
     "many": "{count} octets",
     "other": "{count} octets"
    },
-   "size.kb": "{value} Ko",
-   "size.mb": "{value} Mo",
-   "size.rate": "{value} Mo/s",
+   "size.kb": "{value} Kio",
+   "size.mb": "{value} Mio",
+   "size.rate": "{value} Mio/s",
    "size.leftSeconds": "environ {value} s restantes",
    "size.leftMinutes": "environ {value} min restantes",
    "restore.locked": "Cette entrée est chiffrée : déverrouillez l’historique pour l’ouvrir.",
@@ -404,7 +404,7 @@
    "panes.compare": "Comparar com",
    "placeholders.text": "Texto para calcular o hash",
    "placeholders.compare": "Cole um hash esperado",
-   "messages.tooLarge": "O texto tem mais de 16 MB. Use “Arquivo” para entradas grandes.",
+   "messages.tooLarge": "O texto tem mais de 16 MiB. Use “Arquivo” para entradas grandes.",
    "messages.hashing": "Calculando o hash…",
    "messages.cancelled": "Cancelado.",
    "messages.empty": "Hash de uma entrada vazia.",
@@ -439,9 +439,9 @@
     "many": "{count} bytes",
     "other": "{count} bytes"
    },
-   "size.kb": "{value} KB",
-   "size.mb": "{value} MB",
-   "size.rate": "{value} MB/s",
+   "size.kb": "{value} KiB",
+   "size.mb": "{value} MiB",
+   "size.rate": "{value} MiB/s",
    "size.leftSeconds": "faltam cerca de {value} s",
    "size.leftMinutes": "faltam cerca de {value} min",
    "restore.locked": "Esta entrada está criptografada: desbloqueie o histórico para abri-la.",
@@ -477,7 +477,7 @@
    "panes.compare": "Сравнить с",
    "placeholders.text": "Текст для хеширования",
    "placeholders.compare": "Вставьте ожидаемый хеш",
-   "messages.tooLarge": "Текст больше 16 МБ. Для больших данных используйте «Файл».",
+   "messages.tooLarge": "Текст больше 16 МиБ. Для больших данных используйте «Файл».",
    "messages.hashing": "Хеширование…",
    "messages.cancelled": "Отменено.",
    "messages.empty": "Хеш пустого ввода.",
@@ -513,9 +513,9 @@
     "many": "{count} байт",
     "other": "{count} байта"
    },
-   "size.kb": "{value} КБ",
-   "size.mb": "{value} МБ",
-   "size.rate": "{value} МБ/с",
+   "size.kb": "{value} КиБ",
+   "size.mb": "{value} МиБ",
+   "size.rate": "{value} МиБ/с",
    "size.leftSeconds": "осталось около {value} с",
    "size.leftMinutes": "осталось около {value} мин",
    "restore.locked": "Эта запись зашифрована: разблокируйте историю, чтобы её открыть.",
@@ -802,6 +802,70 @@
    ]
   },
   "pages": {
+   "de": {
+    "front": {
+     "slug": "hash",
+     "params": {
+      "demo": {
+       "tour": "main",
+       "poster": "compared"
+      },
+      "settings": {
+       "inputFormat": {
+        "label": "ui:options.input",
+        "values": {
+         "text": "ui:options.modeText",
+         "hex": "Hex",
+         "base64": "Base64",
+         "file": "ui:options.modeFile"
+        }
+       },
+       "output": {
+        "label": "ui:options.output",
+        "values": {
+         "hex": "hex",
+         "HEX": "HEX",
+         "base64": "Base64"
+        }
+       },
+       "hmac": {
+        "label": "ui:options.hmac",
+        "shot": "hmac"
+       },
+       "keyFormat": {
+        "label": "ui:options.keyFormat",
+        "values": {
+         "text": "ui:options.keyText",
+         "hex": "Hex",
+         "base64": "Base64"
+        }
+       }
+      },
+      "limits": [
+       "LIVE_BYTES",
+       "MAX_INPUT_BYTES"
+      ],
+      "keyphrases": [
+       "hash generator",
+       "sha256 hash"
+      ]
+     },
+     "title": "Hash-Generator für MD5, SHA-256 und HMAC",
+     "description": "MD5, SHA-1, SHA-256, SHA-384, SHA-512 von Text, Hex, Base64 oder Datei, auch als HMAC mit Schlüssel. Mit erwartetem Hash vergleichen. Nichts wird gesendet.",
+     "draft": true,
+     "keywords": [
+      "hash generator",
+      "sha256 hash",
+      "md5 hash",
+      "sha1 hash",
+      "sha512",
+      "hmac generator",
+      "prüfsumme",
+      "datei hash"
+     ]
+    },
+    "body": "\n# Hash-Generator für MD5, SHA-1, SHA-256 und HMAC\n\n{{facts.summary}}\n\n{{media.demo}}\n\nDas Hash-Tool berechnet fünf Hashes auf einmal: MD5, SHA-1, SHA-256, SHA-384 und SHA-512. Es hasht Text, als Hex oder Base64 geschriebene Bytes oder eine Datei beliebiger Größe. Ist {{ui:options.hmac}} eingeschaltet, berechnet es von jedem den HMAC mit Ihrem Schlüssel.\n\nEs arbeitet im Browser-Tab, offline. Weder die Eingabe noch der Schlüssel wird irgendwohin gesendet.\n\n## So funktioniert es {#how}\n\nWählen Sie, was {{ui:options.input}} ist: {{ui:options.modeText}}, Hex, Base64 oder {{ui:options.modeFile}}. Text wird als UTF-8 gehasht, genau so, wie er im Feld steht: Leerzeichen und Zeilenumbrüche sind ebenfalls Bytes. Das Tool sagt es, wenn der Text mit einem Zeilenumbruch endet oder mit einem Leerzeichen beginnt oder endet. Text bis {{facts.limits.LIVE_BYTES}} Byte wird bei jeder Änderung gehasht; größere Eingaben warten auf eine Tipppause. Text, Hex und Base64 nehmen bis {{facts.limits.MAX_INPUT_BYTES}} Byte.\n\nEine Datei wird im Hintergrund stückweise gelesen, mit Prozentangabe, Geschwindigkeit und verbleibender Zeit. Ihre Größe ist nicht begrenzt, und ihr Inhalt gelangt nie in den Verlauf.\n\nFügen Sie einen erwarteten Hash in {{ui:panes.compare}} ein: Hex in beliebiger Schreibweise oder Base64, auch mit einem Dateinamen dahinter, wie Prüfsummendateien ihn schreiben. Die passende Zeile wird mit {{ui:compare.match}} markiert.\n\nMD5 und SHA-1 sind nicht kollisionsresistent: Verwenden Sie sie nur zum Vergleich mit vorhandenen Prüfsummen.\n\n## Schritt für Schritt {#steps}\n\n### Einen Text hashen und prüfen {#tour.main}\n\n1. Text eintippen: Seine fünf Hashes erscheinen sofort. {#step.main.text}\n2. Ein Zeilenumbruch am Ende gehört zu den gehashten Bytes, und das Tool sagt es. {#step.main.newline}\n3. Erwarteten Hash in {{ui:panes.compare}} einfügen: Treffer markiert. {#step.main.compare}\n4. Den gewünschten Hash kopieren. {#step.main.copy}\n\n### HMAC mit einem Schlüssel {#tour.hmac}\n\n{{media.shot.hmac}}\n\n1. Die Nachricht eintippen. {#step.hmac.text}\n2. {{ui:options.hmac}} an: Die Hashes warten auf einen Schlüssel. {#step.hmac.on}\n3. Den Schlüssel eintippen: Jede Zeile zeigt ihren HMAC. {#step.hmac.key}\n\n## Einstellungen {#settings}\n\n{{facts.settings}}\n\n- Wie die Eingabe gelesen wird: als UTF-8-Text, als in Hex oder Base64 geschriebene Bytes oder als Datei. {#setting.inputFormat}\n- Wie die Hashes geschrieben werden: Hex in Klein- oder Großbuchstaben oder Base64. Eine Änderung hasht nicht erneut. {#setting.output}\n- Berechnet statt des einfachen Hashes den HMAC jedes Algorithmus mit dem Schlüssel. Die gespeicherten Einstellungen enthalten nie den Schlüssel; nur der Verlauf behält ihn, verschlüsselt, wenn ein Master-Passwort gesetzt ist. {#setting.hmac}\n- Wie der HMAC-Schlüssel gelesen wird: als UTF-8-Text, Hex oder Base64. {#setting.keyFormat}\n\n## Grenzen {#limits}\n\n{{facts.limits}}\n\n## Was auf Ihrem Computer bleibt {#privacy}\n\n{{facts.history}}\n\n## Fragen und Antworten {#faq}\n\n### Lässt sich ein Hash entschlüsseln oder umkehren? {#faq.reverse}\n\nNein. Ein Hash ist keine Verschlüsselung: Es gibt keinen Schlüssel und nichts zu entschlüsseln, und dieses Tool berechnet nur Hashes. Die SHA-2-Algorithmen gelten als sicher, weil es rechnerisch nicht machbar ist, eine Nachricht zu finden, die einen bekannten Digest ergibt ([RFC 6234, Abschnitt 1](https://www.rfc-editor.org/rfc/rfc6234.html#section-1)). Der Hash eines kurzen oder verbreiteten Passworts lässt sich dennoch finden, indem man Vermutungen hasht, bis eine passt; ein Passwort braucht daher einen langsamen Passwort-Hash: {{tool:password-hash}} erzeugt bcrypt-, Argon2-, scrypt- und PBKDF2-Hashes.\n\n### Sind {{logic:MD5}} und {{logic:SHA-1}} noch sicher? {#faq.weak}\n\nFür Prüfsummen ja, für Sicherheit nein. Das Tool sagt {{ui:notes.weak}} Die veröffentlichten Angriffe auf beide zeigen, dass man sie dort nicht einsetzen sollte, wo Kollisionsresistenz nötig ist, also wo zwei Eingaben mit einem Hash Schaden anrichten würden, etwa bei Signaturen ([RFC 6151, Abschnitt 2](https://www.rfc-editor.org/rfc/rfc6151.html#section-2), [RFC 6194, Abschnitt 1](https://www.rfc-editor.org/rfc/rfc6194.html#section-1)). Eine Prüfsumme, die nur vor Fehlern schützt, ist weiterhin eine akzeptable Verwendung von {{logic:MD5}} ([RFC 6151, Abschnitt 1](https://www.rfc-editor.org/rfc/rfc6151.html#section-1)). Für alles Neue nehmen Sie {{logic:SHA-256}} oder länger.\n\n### Warum weicht mein Hash von sha256sum oder einem anderen Tool ab? {#faq.different}\n\nWeil die Bytes sich unterscheiden. Das Tool hasht den Text genau so, wie er im Feld steht, als UTF-8, ohne etwas hinzuzufügen, zu kürzen oder zu normalisieren. `echo` in einer Shell fügt einen Zeilenumbruch hinzu, der ebenfalls ein Byte ist; das Tool sagt {{ui:messages.trailingNewline}} oder {{ui:messages.edgeSpace}}, wenn der Text am Rand ein solches Byte hat. Text, der wie Hex oder Base64 aussieht, wird als Zeichen gehasht: Um die Bytes zu hashen, für die er steht, stellen Sie {{ui:options.input}} auf Hex oder Base64. Ein Hash in Base64 und derselbe Hash in Hex sind dieselben Bytes, auf zwei Arten geschrieben.\n\n### Wie prüfe ich die Prüfsumme einer heruntergeladenen Datei? {#faq.checksum}\n\nStellen Sie {{ui:options.input}} auf {{ui:options.modeFile}} und wählen Sie die Datei, dann fügen Sie den veröffentlichten Hash in {{ui:panes.compare}} ein. Es nimmt Hex in beliebiger Schreibweise, auch mit Doppelpunkten zwischen den Bytes, Base64 und eine Zeile einer Prüfsummendatei, wie `sha256sum` (der Hash, dann der Dateiname) oder BSD (`SHA256 (file) = …`) sie schreiben. Die Zeile, deren Hash passt, wird mit {{ui:compare.match}} markiert; sonst sagt das Tool {{ui:compare.noMatch}} Die Datei wird im Hintergrund stückweise gelesen, mit Prozentangabe, Geschwindigkeit und verbleibender Zeit, und ihre Größe ist nicht begrenzt.\n\n### Was ist {{ui:options.hmac}}, und wie unterscheidet es sich von einem Hash? {#faq.hmac}\n\nHMAC ist ein Hash, der mit einem geheimen Schlüssel berechnet wird ([RFC 2104](https://www.rfc-editor.org/rfc/rfc2104.html)): Nur wer den Schlüssel hat, kann ihn berechnen, er zeigt also, dass eine Nachricht von einem Schlüsselinhaber stammt und nicht verändert wurde. Einen einfachen Hash kann jeder berechnen. Ist {{ui:options.hmac}} eingeschaltet, zeigt jede Zeile den HMAC ihres Algorithmus; bis Sie einen {{ui:options.key}} eintippen, sagen die Zeilen {{ui:messages.enterKey}} {{ui:options.keyFormat}} sagt, wie der Schlüssel gelesen wird: als UTF-8-Text, Hex oder Base64. Ein mit HS256 signiertes JWT trägt den HMAC von {{logic:SHA-256}}: {{tool:jwt}} prüft einen mit seinem Secret.\n\n### Warum ist ein {{logic:SHA-256}}-Hash 64 Zeichen lang? {#faq.length}\n\nEin {{logic:SHA-256}}-Digest hat 32 Byte, und Hex schreibt jedes Byte als zwei Ziffern. Die Digests haben 16 Byte bei {{logic:MD5}}, 20 bei {{logic:SHA-1}}, 32 bei {{logic:SHA-256}}, 48 bei {{logic:SHA-384}} und 64 bei {{logic:SHA-512}}: 32, 40, 64, 96 und 128 Hex-Ziffern. {{ui:options.output}} schreibt sie als Hex in Klein- oder Großbuchstaben oder als Base64 mit Padding ([RFC 4648, Abschnitt 4](https://www.rfc-editor.org/rfc/rfc4648.html#section-4)), kürzer: 44 Zeichen bei {{logic:SHA-256}}. Eine Änderung hasht nicht erneut.\n\n### Wie lautet der Hash eines leeren Strings? {#faq.empty}\n\nIst das Feld leer, sagt das Tool {{ui:messages.empty}} und zeigt die Hashes von null Byte: für {{logic:SHA-256}} `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855`, für {{logic:MD5}} `d41d8cd98f00b204e9800998ecf8427e` ([RFC 1321, Anhang A.5](https://www.rfc-editor.org/rfc/rfc1321.html#appendix-A.5)). Sehen Sie einen davon, wo Sie den Hash von etwas erwartet haben, war die Eingabe leer. Eine leere Datei ergibt dasselbe.\n\n### Wie groß darf eine Eingabe sein? {#faq.limits}\n\nText, Hex und Base64 bis {{facts.limits.MAX_INPUT_BYTES}} Byte; darüber sagt das Tool {{ui:messages.tooLarge}} Bis {{facts.limits.LIVE_BYTES}} Byte wird bei jeder Änderung gehasht, eine größere Eingabe nach einer Tipppause. Eine Datei hat keine Grenze: Sie wird stückweise gelesen, eine Datei von mehreren Gigabyte braucht also nicht mehr Speicher als eine kleine, und {{ui:messages.cancel}} stoppt sie.\n\n### Wird das, was ich hashe, irgendwohin gesendet? {#faq.sent}\n\nNein. Das Tool berechnet die Hashes im Browser-Tab: {{logic:SHA-1}} und SHA-2 eines Textes mit der Web Crypto des Browsers, {{logic:MD5}} und jeden Hash einer Datei mit WebAssembly, das im Tool steckt. Sein Code stellt keine Netzwerkanfrage, es funktioniert also auch offline. Mit Pro speichert der Verlauf, was Sie hashen, nur mit einem Master-Passwort, verschlüsselt, und nie den Inhalt einer Datei; ohne Master-Passwort speichert er nichts. Die gespeicherten Optionen enthalten nie den Schlüssel.\n\n### Welche Algorithmen und Standards verwendet es? {#faq.standards}\n\n{{logic:MD5}} ([RFC 1321](https://www.rfc-editor.org/rfc/rfc1321.html)), {{logic:SHA-1}} ([RFC 3174](https://www.rfc-editor.org/rfc/rfc3174.html)), {{logic:SHA-256}}, {{logic:SHA-384}} und {{logic:SHA-512}} ([RFC 6234](https://www.rfc-editor.org/rfc/rfc6234.html)), alle fünf auf einmal, und ihren HMAC ([RFC 2104](https://www.rfc-editor.org/rfc/rfc2104.html)). Sie sind an den Beispielen dieser RFCs und an den HMAC-Testfällen von [RFC 2202](https://www.rfc-editor.org/rfc/rfc2202.html) und [RFC 4231](https://www.rfc-editor.org/rfc/rfc4231.html) getestet. SHA-224, SHA-3 und CRC32 gehören nicht dazu.\n\n## Verwandte Tools {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   },
    "en": {
     "front": {
      "slug": "hash",
@@ -865,6 +929,264 @@
      ]
     },
     "body": "\n# Hash generator for MD5, SHA-1, SHA-256 and HMAC\n\n{{facts.summary}}\n\n{{media.demo}}\n\nThe Hash tool computes five hashes at once: MD5, SHA-1, SHA-256, SHA-384 and SHA-512. It hashes text, bytes written as\nhex or Base64, or a file of any size. With {{ui:options.hmac}} on, it computes the HMAC of each with your key.\n\nIt works in the browser tab, offline. Neither the input nor the key is sent anywhere.\n\n## How it works {#how}\n\nChoose what {{ui:options.input}} is: {{ui:options.modeText}}, Hex, Base64 or {{ui:options.modeFile}}. Text is hashed\nas UTF-8, exactly as it is in the field: spaces and line breaks are bytes too. The tool says so when the text ends\nwith a line break or starts or ends with a space. Text up to {{facts.limits.LIVE_BYTES}} bytes is hashed on every change; larger input waits for\na pause in typing. Text, hex and Base64 take up to {{facts.limits.MAX_INPUT_BYTES}} bytes.\n\nA file is read in pieces in the background, with the percentage, the speed and the time left. Its size is not limited,\nand its contents never go into the history.\n\nPaste a hash you expect into {{ui:panes.compare}}: hex in any case or Base64, also with a file name after it as\nchecksum files write it. The row that matches is marked {{ui:compare.match}}.\n\nMD5 and SHA-1 are not collision-resistant: use them only to compare with existing checksums.\n\n## Step by step {#steps}\n\n### Hash a text and check it {#tour.main}\n\n1. Type or paste text: its five hashes appear at once. {#step.main.text}\n2. A line break at the end is part of the hashed bytes, and the tool says so. {#step.main.newline}\n3. Paste the expected hash into {{ui:panes.compare}}: the row that matches is marked. {#step.main.compare}\n4. Copy the hash you need. {#step.main.copy}\n\n### HMAC with a key {#tour.hmac}\n\n{{media.shot.hmac}}\n\n1. Type the message. {#step.hmac.text}\n2. Turn on {{ui:options.hmac}}: the hashes wait for a key. {#step.hmac.on}\n3. Type the key: each row shows its HMAC. {#step.hmac.key}\n\n## Settings {#settings}\n\n{{facts.settings}}\n\n- How the input is read: as UTF-8 text, as bytes written in hex or Base64, or as a file. {#setting.inputFormat}\n- How the hashes are written: hex in lower or upper case, or Base64. Changing it does not hash again.\n  {#setting.output}\n- Computes the HMAC of each algorithm with the key instead of the plain hash. The saved settings never include the\n  key; only the history keeps it, encrypted, when a master password is set. {#setting.hmac}\n- How the HMAC key is read: as UTF-8 text, hex or Base64. {#setting.keyFormat}\n\n## Limits {#limits}\n\n{{facts.limits}}\n\n## What stays on your computer {#privacy}\n\n{{facts.history}}\n\n## Questions and answers {#faq}\n\n### Can a hash be decrypted or reversed? {#faq.reverse}\n\nNo. A hash is not encryption: there is no key and nothing to decrypt, and this tool only computes hashes. The SHA-2\nalgorithms are called secure because it is computationally infeasible to find a message that gives a known digest\n([RFC 6234, section 1](https://www.rfc-editor.org/rfc/rfc6234.html#section-1)). A hash of a short or common password can\nstill be found by hashing guesses until one matches, so a password needs a slow password hash: {{tool:password-hash}}\nmakes bcrypt, Argon2, scrypt and PBKDF2 hashes.\n\n### Are {{logic:MD5}} and {{logic:SHA-1}} still safe to use? {#faq.weak}\n\nFor checksums, yes; for security, no. The tool says {{ui:notes.weak}} The published attacks on both show that they\nshould not be used where collision resistance is needed, that is where two inputs with one hash would do harm, such as\nsignatures ([RFC 6151, section 2](https://www.rfc-editor.org/rfc/rfc6151.html#section-2),\n[RFC 6194, section 1](https://www.rfc-editor.org/rfc/rfc6194.html#section-1)). A checksum that guards only against errors\nis still an acceptable use of {{logic:MD5}} ([RFC 6151, section 1](https://www.rfc-editor.org/rfc/rfc6151.html#section-1)).\nFor anything new, use {{logic:SHA-256}} or longer.\n\n### Why is my hash different from sha256sum or another tool? {#faq.different}\n\nBecause the bytes differ. The tool hashes the text exactly as it is in the field, as UTF-8, with nothing added,\ntrimmed or normalized. `echo` in a shell adds a line break, which is a byte too; the tool says\n{{ui:messages.trailingNewline}} or {{ui:messages.edgeSpace}} when the text has such a byte at its edge. Text that looks\nlike hex or Base64 is hashed as characters: to hash the bytes it stands for, set {{ui:options.input}} to Hex or Base64.\nA hash in Base64 and the same hash in hex are the same bytes written two ways.\n\n### How do I verify a downloaded file's checksum? {#faq.checksum}\n\nSet {{ui:options.input}} to {{ui:options.modeFile}} and choose the file, then paste the published hash into\n{{ui:panes.compare}}. It takes hex in any case, also with colons between the bytes, Base64, and a line of a checksum\nfile as `sha256sum` (the hash, then the file name) or BSD (`SHA256 (file) = …`) write it. The row whose hash matches is\nmarked {{ui:compare.match}}; otherwise the tool says {{ui:compare.noMatch}} The file is read in pieces in the\nbackground, with the percentage, the speed and the time left, and its size is not limited.\n\n### What is {{ui:options.hmac}}, and how is it different from a hash? {#faq.hmac}\n\nHMAC is a hash computed with a secret key ([RFC 2104](https://www.rfc-editor.org/rfc/rfc2104.html)): only someone who has\nthe key can compute it, so it shows that a message comes from a holder of the key and was not changed. A plain hash\nanyone can compute. With {{ui:options.hmac}} on, every row shows the HMAC of its algorithm; until you type a\n{{ui:options.key}}, the rows say {{ui:messages.enterKey}} {{ui:options.keyFormat}} says how the key is read: as UTF-8\ntext, hex or Base64. A JWT signed with HS256 carries the HMAC of {{logic:SHA-256}}: {{tool:jwt}} checks one with its\nsecret.\n\n### Why is a {{logic:SHA-256}} hash 64 characters long? {#faq.length}\n\nA {{logic:SHA-256}} digest is 32 bytes, and hex writes each byte as two digits. The digests are 16 bytes for\n{{logic:MD5}}, 20 for {{logic:SHA-1}}, 32 for {{logic:SHA-256}}, 48 for {{logic:SHA-384}} and 64 for\n{{logic:SHA-512}}: 32, 40, 64, 96 and 128 hex digits. {{ui:options.output}} writes them as hex in lower or upper case,\nor as Base64 with padding ([RFC 4648, section 4](https://www.rfc-editor.org/rfc/rfc4648.html#section-4)), shorter: 44\ncharacters for {{logic:SHA-256}}. Changing it does not hash again.\n\n### What is the hash of an empty string? {#faq.empty}\n\nWith nothing in the field, the tool says {{ui:messages.empty}} and shows the hashes of zero bytes: for\n{{logic:SHA-256}} `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855`, for {{logic:MD5}}\n`d41d8cd98f00b204e9800998ecf8427e` ([RFC 1321, appendix A.5](https://www.rfc-editor.org/rfc/rfc1321.html#appendix-A.5)). If\nyou see one of these where you expected the hash of something, the input was empty. An empty file gives the same.\n\n### How large an input can it hash? {#faq.limits}\n\nText, hex and Base64 up to {{facts.limits.MAX_INPUT_BYTES}} bytes; above that the tool says {{ui:messages.tooLarge}}\nUp to {{facts.limits.LIVE_BYTES}} bytes are hashed on every change, a larger input after a pause in typing. A file has\nno limit: it is read a piece at a time, so a file of several gigabytes takes no more memory than a small one, and\n{{ui:messages.cancel}} stops it.\n\n### Is what I hash sent anywhere? {#faq.sent}\n\nNo. The tool computes the hashes in the browser tab: {{logic:SHA-1}} and SHA-2 of a text with the browser's Web Crypto,\n{{logic:MD5}} and every hash of a file with WebAssembly built into the tool. Its code makes no network request, so it\nworks offline too. With Pro, the history keeps what you hash only with a master password, encrypted, and never a\nfile's contents; without a master password it keeps nothing. The saved options never include the key.\n\n### Which algorithms and standards does it use? {#faq.standards}\n\n{{logic:MD5}} ([RFC 1321](https://www.rfc-editor.org/rfc/rfc1321.html)), {{logic:SHA-1}}\n([RFC 3174](https://www.rfc-editor.org/rfc/rfc3174.html)), {{logic:SHA-256}}, {{logic:SHA-384}} and {{logic:SHA-512}}\n([RFC 6234](https://www.rfc-editor.org/rfc/rfc6234.html)), all five at once, and their HMAC\n([RFC 2104](https://www.rfc-editor.org/rfc/rfc2104.html)). They are tested on the examples of these RFCs and on the HMAC\ntest cases of [RFC 2202](https://www.rfc-editor.org/rfc/rfc2202.html) and [RFC 4231](https://www.rfc-editor.org/rfc/rfc4231.html).\nSHA-224, SHA-3 and CRC32 are not among them.\n\n## Related tools {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   },
+   "es": {
+    "front": {
+     "slug": "hash",
+     "params": {
+      "demo": {
+       "tour": "main",
+       "poster": "compared"
+      },
+      "settings": {
+       "inputFormat": {
+        "label": "ui:options.input",
+        "values": {
+         "text": "ui:options.modeText",
+         "hex": "Hex",
+         "base64": "Base64",
+         "file": "ui:options.modeFile"
+        }
+       },
+       "output": {
+        "label": "ui:options.output",
+        "values": {
+         "hex": "hex",
+         "HEX": "HEX",
+         "base64": "Base64"
+        }
+       },
+       "hmac": {
+        "label": "ui:options.hmac",
+        "shot": "hmac"
+       },
+       "keyFormat": {
+        "label": "ui:options.keyFormat",
+        "values": {
+         "text": "ui:options.keyText",
+         "hex": "Hex",
+         "base64": "Base64"
+        }
+       }
+      },
+      "limits": [
+       "LIVE_BYTES",
+       "MAX_INPUT_BYTES"
+      ],
+      "keyphrases": [
+       "generador de hash",
+       "hash sha256"
+      ]
+     },
+     "title": "Generador de hash MD5, SHA-256 y HMAC",
+     "description": "MD5, SHA-1, SHA-256, SHA-384 y SHA-512 de un texto, hex, Base64 o un archivo, y su HMAC con tu clave. Compáralos con un hash esperado. No se envía nada.",
+     "draft": true,
+     "keywords": [
+      "generador de hash",
+      "hash sha256",
+      "hash md5",
+      "hash sha1",
+      "sha512",
+      "generador hmac",
+      "suma de verificación",
+      "hash de archivo"
+     ]
+    },
+    "body": "\n# Generador de hash MD5, SHA-1, SHA-256 y HMAC\n\n{{facts.summary}}\n\n{{media.demo}}\n\nLa herramienta Hash calcula cinco hashes a la vez: MD5, SHA-1, SHA-256, SHA-384 y SHA-512. Calcula el hash de un texto,\nde bytes escritos en hex o Base64, o de un archivo de cualquier tamaño. Con {{ui:options.hmac}} activado, calcula el\nHMAC de cada uno con tu clave.\n\nFunciona en la pestaña del navegador, sin conexión. Ni la entrada ni la clave se envían a ningún sitio.\n\n## Cómo funciona {#how}\n\nElige qué es {{ui:options.input}}: {{ui:options.modeText}}, Hex, Base64 o {{ui:options.modeFile}}. El texto se\nprocesa como UTF-8, exactamente como está en el campo: los espacios y los saltos de línea también son bytes. La\nherramienta avisa cuando el texto termina con un salto de línea o empieza o termina con un espacio. Un texto de hasta\n{{facts.limits.LIVE_BYTES}} bytes se procesa en cada cambio; una entrada mayor espera a una pausa al escribir. El\ntexto, el hex y el Base64 admiten hasta {{facts.limits.MAX_INPUT_BYTES}} bytes.\n\nUn archivo se lee por partes en segundo plano, con el porcentaje, la velocidad y el tiempo restante. Su tamaño no\ntiene límite y su contenido nunca pasa al historial.\n\nPega un hash esperado en {{ui:panes.compare}}: hex en mayúsculas o minúsculas, o Base64, también con un nombre de\narchivo detrás, como lo escriben los archivos de sumas de verificación. La fila que coincide se marca con\n{{ui:compare.match}}.\n\nMD5 y SHA-1 no resisten colisiones: úsalos solo para comparar con sumas de verificación existentes.\n\n## Paso a paso {#steps}\n\n### Calcular el hash de un texto y comprobarlo {#tour.main}\n\n1. Escribe o pega un texto: salen sus cinco hashes a la vez. {#step.main.text}\n2. Un salto de línea final cuenta como bytes, y la herramienta lo avisa. {#step.main.newline}\n3. Pega el hash esperado en {{ui:panes.compare}}: la fila que coincide se marca. {#step.main.compare}\n4. Copia el hash que necesites. {#step.main.copy}\n\n### HMAC con una clave {#tour.hmac}\n\n{{media.shot.hmac}}\n\n1. Escribe el mensaje. {#step.hmac.text}\n2. Activa {{ui:options.hmac}}: los hashes esperan una clave. {#step.hmac.on}\n3. Escribe la clave: cada fila muestra su HMAC. {#step.hmac.key}\n\n## Ajustes {#settings}\n\n{{facts.settings}}\n\n- Cómo se lee la entrada: como texto UTF-8, como bytes escritos en hex o Base64, o como un archivo. {#setting.inputFormat}\n- Cómo se escriben los hashes: hex en minúsculas o mayúsculas, o Base64. Cambiarlo no vuelve a calcular el hash.\n  {#setting.output}\n- Calcula el HMAC de cada algoritmo con la clave en lugar del hash simple. Los ajustes guardados nunca incluyen la\n  clave; solo el historial la guarda, cifrada, cuando hay una contraseña maestra. {#setting.hmac}\n- Cómo se lee la clave del HMAC: como texto UTF-8, hex o Base64. {#setting.keyFormat}\n\n## Límites {#limits}\n\n{{facts.limits}}\n\n## Qué se queda en tu ordenador {#privacy}\n\n{{facts.history}}\n\n## Preguntas y respuestas {#faq}\n\n### ¿Se puede descifrar o invertir un hash? {#faq.reverse}\n\nNo. Un hash no es un cifrado: no hay clave ni nada que descifrar, y esta herramienta solo calcula hashes. Los\nalgoritmos SHA-2 se consideran seguros porque es computacionalmente inviable encontrar un mensaje que dé un resumen\nconocido ([RFC 6234, sección 1](https://www.rfc-editor.org/rfc/rfc6234.html#section-1)). Aun así, el hash de una\ncontraseña corta o común se puede encontrar calculando hashes de intentos hasta que uno coincida, por lo que una\ncontraseña necesita un hash de contraseñas lento: {{tool:password-hash}} genera hashes bcrypt, Argon2, scrypt y\nPBKDF2.\n\n### ¿Siguen siendo seguros {{logic:MD5}} y {{logic:SHA-1}}? {#faq.weak}\n\nPara sumas de verificación, sí; para seguridad, no. La herramienta dice {{ui:notes.weak}} Los ataques publicados\ncontra ambos muestran que no deben usarse donde se necesita resistencia a colisiones, es decir, donde dos entradas con\nun mismo hash causarían daño, como en las firmas\n([RFC 6151, sección 2](https://www.rfc-editor.org/rfc/rfc6151.html#section-2),\n[RFC 6194, sección 1](https://www.rfc-editor.org/rfc/rfc6194.html#section-1)). Una suma de verificación que solo\nprotege contra errores sigue siendo un uso aceptable de {{logic:MD5}}\n([RFC 6151, sección 1](https://www.rfc-editor.org/rfc/rfc6151.html#section-1)). Para algo nuevo, usa\n{{logic:SHA-256}} o más largo.\n\n### ¿Por qué mi hash es distinto del de sha256sum u otra herramienta? {#faq.different}\n\nPorque los bytes son distintos. La herramienta calcula el hash del texto exactamente como está en el campo, como UTF-8,\nsin añadir, recortar ni normalizar nada. `echo` en una shell añade un salto de línea, que también es un byte; la\nherramienta dice {{ui:messages.trailingNewline}} o {{ui:messages.edgeSpace}} cuando el texto tiene un byte así en un\nextremo. Un texto que parece hex o Base64 se procesa como caracteres: para calcular el hash de los bytes que\nrepresenta, pon {{ui:options.input}} en Hex o Base64. Un hash en Base64 y el mismo hash en hex son los mismos bytes\nescritos de dos maneras.\n\n### ¿Cómo verifico la suma de verificación de un archivo descargado? {#faq.checksum}\n\nPon {{ui:options.input}} en {{ui:options.modeFile}} y elige el archivo, luego pega el hash publicado en\n{{ui:panes.compare}}. Admite hex en mayúsculas o minúsculas, también con dos puntos entre los bytes, Base64, y una\nlínea de un archivo de sumas de verificación como la escriben `sha256sum` (el hash y luego el nombre del archivo) o BSD\n(`SHA256 (file) = …`). La fila cuyo hash coincide se marca con {{ui:compare.match}}; si no, la herramienta dice\n{{ui:compare.noMatch}} El archivo se lee por partes en segundo plano, con el porcentaje, la velocidad y el tiempo\nrestante, y su tamaño no tiene límite.\n\n### ¿Qué es {{ui:options.hmac}} y en qué se diferencia de un hash? {#faq.hmac}\n\nHMAC es un hash calculado con una clave secreta ([RFC 2104](https://www.rfc-editor.org/rfc/rfc2104.html)): solo quien\ntiene la clave puede calcularlo, así que demuestra que un mensaje viene de quien posee la clave y no se ha modificado.\nUn hash simple lo puede calcular cualquiera. Con {{ui:options.hmac}} activado, cada fila muestra el HMAC de su\nalgoritmo; mientras no escribas una {{ui:options.key}}, las filas dicen {{ui:messages.enterKey}}\n{{ui:options.keyFormat}} indica cómo se lee la clave: como texto UTF-8, hex o Base64. Un JWT firmado con HS256 lleva el\nHMAC de {{logic:SHA-256}}: {{tool:jwt}} comprueba uno con su secreto.\n\n### ¿Por qué un hash {{logic:SHA-256}} tiene 64 caracteres? {#faq.length}\n\nUn resumen {{logic:SHA-256}} son 32 bytes, y el hex escribe cada byte con dos dígitos. Los resúmenes son de 16 bytes\npara {{logic:MD5}}, 20 para {{logic:SHA-1}}, 32 para {{logic:SHA-256}}, 48 para {{logic:SHA-384}} y 64 para\n{{logic:SHA-512}}: 32, 40, 64, 96 y 128 dígitos hex. {{ui:options.output}} los escribe como hex en minúsculas o\nmayúsculas, o como Base64 con relleno ([RFC 4648, sección 4](https://www.rfc-editor.org/rfc/rfc4648.html#section-4)),\nmás corto: 44 caracteres para {{logic:SHA-256}}. Cambiarlo no vuelve a calcular el hash.\n\n### ¿Cuál es el hash de una cadena vacía? {#faq.empty}\n\nSin nada en el campo, la herramienta dice {{ui:messages.empty}} y muestra los hashes de cero bytes: para\n{{logic:SHA-256}} `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855`, para {{logic:MD5}}\n`d41d8cd98f00b204e9800998ecf8427e` ([RFC 1321, apéndice A.5](https://www.rfc-editor.org/rfc/rfc1321.html#appendix-A.5)).\nSi ves uno de estos donde esperabas el hash de otra cosa, la entrada estaba vacía. Un archivo vacío da lo mismo.\n\n### ¿Qué tamaño de entrada puede procesar? {#faq.limits}\n\nTexto, hex y Base64 hasta {{facts.limits.MAX_INPUT_BYTES}} bytes; por encima, la herramienta dice\n{{ui:messages.tooLarge}} Hasta {{facts.limits.LIVE_BYTES}} bytes se procesan en cada cambio, y una entrada mayor tras\nuna pausa al escribir. Un archivo no tiene límite: se lee una parte cada vez, así que un archivo de varios gigabytes no\nusa más memoria que uno pequeño, y {{ui:messages.cancel}} lo detiene.\n\n### ¿Lo que proceso se envía a algún sitio? {#faq.sent}\n\nNo. La herramienta calcula los hashes en la pestaña del navegador: {{logic:SHA-1}} y SHA-2 de un texto con la Web\nCrypto del navegador, {{logic:MD5}} y todos los hashes de un archivo con WebAssembly incluido en la herramienta. Su\ncódigo no hace ninguna petición de red, así que funciona también sin conexión. Con Pro, el historial guarda lo que\nprocesas solo con una contraseña maestra, cifrado, y nunca el contenido de un archivo; sin contraseña maestra no guarda\nnada. Las opciones guardadas nunca incluyen la clave.\n\n### ¿Qué algoritmos y estándares usa? {#faq.standards}\n\n{{logic:MD5}} ([RFC 1321](https://www.rfc-editor.org/rfc/rfc1321.html)), {{logic:SHA-1}}\n([RFC 3174](https://www.rfc-editor.org/rfc/rfc3174.html)), {{logic:SHA-256}}, {{logic:SHA-384}} y {{logic:SHA-512}}\n([RFC 6234](https://www.rfc-editor.org/rfc/rfc6234.html)), los cinco a la vez, y su HMAC\n([RFC 2104](https://www.rfc-editor.org/rfc/rfc2104.html)). Se prueban con los ejemplos de estas RFC y con los casos de\nprueba de HMAC de [RFC 2202](https://www.rfc-editor.org/rfc/rfc2202.html) y [RFC 4231](https://www.rfc-editor.org/rfc/rfc4231.html).\nSHA-224, SHA-3 y CRC32 no están entre ellos.\n\n## Herramientas relacionadas {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   },
+   "fr": {
+    "front": {
+     "slug": "hash",
+     "params": {
+      "demo": {
+       "tour": "main",
+       "poster": "compared"
+      },
+      "settings": {
+       "inputFormat": {
+        "label": "ui:options.input",
+        "values": {
+         "text": "ui:options.modeText",
+         "hex": "Hex",
+         "base64": "Base64",
+         "file": "ui:options.modeFile"
+        }
+       },
+       "output": {
+        "label": "ui:options.output",
+        "values": {
+         "hex": "hex",
+         "HEX": "HEX",
+         "base64": "Base64"
+        }
+       },
+       "hmac": {
+        "label": "ui:options.hmac",
+        "shot": "hmac"
+       },
+       "keyFormat": {
+        "label": "ui:options.keyFormat",
+        "values": {
+         "text": "ui:options.keyText",
+         "hex": "Hex",
+         "base64": "Base64"
+        }
+       }
+      },
+      "limits": [
+       "LIVE_BYTES",
+       "MAX_INPUT_BYTES"
+      ],
+      "keyphrases": [
+       "générateur de hash",
+       "hash sha256"
+      ]
+     },
+     "title": "Générateur de hash MD5, SHA-256 et HMAC",
+     "description": "MD5, SHA-1, SHA-256, SHA-384 et SHA-512 d’un texte, d’un hex, d’un Base64 ou d’un fichier, et leur HMAC avec votre clé. Rien n’est envoyé.",
+     "draft": true,
+     "keywords": [
+      "générateur de hash",
+      "hash sha256",
+      "hash md5",
+      "hash sha1",
+      "sha512",
+      "générateur hmac",
+      "somme de contrôle",
+      "checksum",
+      "hash de fichier",
+      "hash generator"
+     ]
+    },
+    "body": "\n# Générateur de hash MD5, SHA-1, SHA-256 et HMAC\n\n{{facts.summary}}\n\n{{media.demo}}\n\nL’outil Hash calcule cinq hashes à la fois : MD5, SHA-1, SHA-256, SHA-384 et SHA-512. Il hache du texte, des octets écrits\nen hex ou en Base64, ou un fichier de n’importe quelle taille. Avec {{ui:options.hmac}} activé, il calcule le HMAC de\nchacun avec votre clé.\n\nIl fonctionne dans l’onglet du navigateur, hors ligne. Ni l’entrée ni la clé ne sont envoyées nulle part.\n\n## Comment ça marche {#how}\n\nChoisissez ce qu’est {{ui:options.input}} : {{ui:options.modeText}}, Hex, Base64 ou {{ui:options.modeFile}}. Le texte est\nhaché en UTF-8, exactement tel qu’il est dans le champ : les espaces et les sauts de ligne sont aussi des octets. L’outil\nle signale quand le texte se termine par un saut de ligne ou commence ou se termine par une espace. Un texte allant\njusqu’à {{facts.limits.LIVE_BYTES}} octets est haché à chaque modification ; une entrée plus grande attend une pause dans la\nfrappe. Le texte, l’hex et le Base64 acceptent jusqu’à {{facts.limits.MAX_INPUT_BYTES}} octets.\n\nUn fichier est lu par morceaux en arrière-plan, avec le pourcentage, la vitesse et le temps restant. Sa taille n’est pas\nlimitée, et son contenu n’entre jamais dans l’historique.\n\nCollez un hash attendu dans {{ui:panes.compare}} : de l’hex en minuscules ou en majuscules, ou du Base64, éventuellement\nsuivi d’un nom de fichier comme l’écrivent les fichiers de sommes de contrôle. La ligne qui correspond est marquée\n{{ui:compare.match}}.\n\nMD5 et SHA-1 ne résistent pas aux collisions : ne les utilisez que pour comparer avec des sommes de contrôle existantes.\n\n## Pas à pas {#steps}\n\n### Hacher un texte et le vérifier {#tour.main}\n\n1. Saisissez un texte : ses cinq hashes apparaissent. {#step.main.text}\n2. Un saut de ligne final fait partie des octets hachés, et l’outil le signale. {#step.main.newline}\n3. Collez le hash attendu dans {{ui:panes.compare}} : la bonne ligne est marquée. {#step.main.compare}\n4. Copiez le hash voulu. {#step.main.copy}\n\n### HMAC avec une clé {#tour.hmac}\n\n{{media.shot.hmac}}\n\n1. Saisissez le message. {#step.hmac.text}\n2. Activez {{ui:options.hmac}} : les hashes attendent une clé. {#step.hmac.on}\n3. Saisissez la clé : chaque ligne montre son HMAC. {#step.hmac.key}\n\n## Réglages {#settings}\n\n{{facts.settings}}\n\n- Comment l’entrée est lue : comme du texte UTF-8, comme des octets écrits en hex ou en Base64, ou comme un fichier. {#setting.inputFormat}\n- Comment les hashes sont écrits : en hex minuscules ou majuscules, ou en Base64. Le changer ne recalcule pas les hashes.\n  {#setting.output}\n- Calcule le HMAC de chaque algorithme avec la clé au lieu du hash simple. Les réglages enregistrés ne contiennent jamais\n  la clé ; seul l’historique la conserve, chiffrée, quand un mot de passe maître est défini. {#setting.hmac}\n- Comment la clé HMAC est lue : comme du texte UTF-8, de l’hex ou du Base64. {#setting.keyFormat}\n\n## Limites {#limits}\n\n{{facts.limits}}\n\n## Ce qui reste sur votre ordinateur {#privacy}\n\n{{facts.history}}\n\n## Questions et réponses {#faq}\n\n### Peut-on déchiffrer ou inverser un hash ? {#faq.reverse}\n\nNon. Un hash n’est pas un chiffrement : il n’y a ni clé ni rien à déchiffrer, et cet outil ne fait que calculer des\nhashes. Les algorithmes SHA-2 sont dits sûrs parce qu’il est impossible en pratique de trouver un message qui donne un\ncondensat connu ([RFC 6234, section 1](https://www.rfc-editor.org/rfc/rfc6234.html#section-1)). Le hash d’un mot de passe\ncourt ou courant peut tout de même être retrouvé en hachant des essais jusqu’à obtenir une correspondance : un mot de\npasse demande donc un hash lent, et {{tool:password-hash}} produit des hashes bcrypt, Argon2, scrypt et PBKDF2.\n\n### {{logic:MD5}} et {{logic:SHA-1}} sont-ils encore sûrs ? {#faq.weak}\n\nPour des sommes de contrôle, oui ; pour la sécurité, non. L’outil affiche {{ui:notes.weak}} Les attaques publiées contre\nles deux montrent qu’il ne faut pas les employer là où la résistance aux collisions est nécessaire, c’est-à-dire là où\ndeux entrées de même hash feraient du tort, comme les signatures\n([RFC 6151, section 2](https://www.rfc-editor.org/rfc/rfc6151.html#section-2),\n[RFC 6194, section 1](https://www.rfc-editor.org/rfc/rfc6194.html#section-1)). Une somme de contrôle qui ne protège que\ndes erreurs reste un usage acceptable de {{logic:MD5}}\n([RFC 6151, section 1](https://www.rfc-editor.org/rfc/rfc6151.html#section-1)). Pour tout ce qui est nouveau, utilisez\n{{logic:SHA-256}} ou plus long.\n\n### Pourquoi mon hash diffère-t-il de sha256sum ou d’un autre outil ? {#faq.different}\n\nParce que les octets diffèrent. L’outil hache le texte exactement tel qu’il est dans le champ, en UTF-8, sans rien\najouter, rogner ni normaliser. `echo` dans un shell ajoute un saut de ligne, qui est aussi un octet ; l’outil affiche\n{{ui:messages.trailingNewline}} ou {{ui:messages.edgeSpace}} quand le texte a un tel octet à une extrémité. Un texte qui\nressemble à de l’hex ou à du Base64 est haché comme des caractères : pour hacher les octets qu’il représente, réglez\n{{ui:options.input}} sur Hex ou Base64. Un hash en Base64 et le même hash en hex sont les mêmes octets écrits de deux\nfaçons.\n\n### Comment vérifier la somme de contrôle d’un fichier téléchargé ? {#faq.checksum}\n\nRéglez {{ui:options.input}} sur {{ui:options.modeFile}} et choisissez le fichier, puis collez le hash publié dans\n{{ui:panes.compare}}. Il accepte l’hex en minuscules ou en majuscules, aussi avec des deux-points entre les octets, le\nBase64, et une ligne d’un fichier de sommes de contrôle comme l’écrivent `sha256sum` (le hash, puis le nom du fichier)\nou BSD (`SHA256 (file) = …`). La ligne dont le hash correspond est marquée {{ui:compare.match}} ; sinon l’outil affiche\n{{ui:compare.noMatch}} Le fichier est lu par morceaux en arrière-plan, avec le pourcentage, la vitesse et le temps\nrestant, et sa taille n’est pas limitée.\n\n### Qu’est-ce que {{ui:options.hmac}}, et en quoi diffère-t-il d’un hash ? {#faq.hmac}\n\nLe HMAC est un hash calculé avec une clé secrète ([RFC 2104](https://www.rfc-editor.org/rfc/rfc2104.html)) : seul qui\npossède la clé peut le calculer, il prouve donc qu’un message vient d’un détenteur de la clé et n’a pas été modifié. Un\nhash simple, n’importe qui peut le calculer. Avec {{ui:options.hmac}} activé, chaque ligne montre le HMAC de son\nalgorithme ; tant que vous n’avez pas saisi de {{ui:options.key}}, les lignes affichent {{ui:messages.enterKey}}\n{{ui:options.keyFormat}} indique comment la clé est lue : comme du texte UTF-8, de l’hex ou du Base64. Un JWT signé en\nHS256 porte le HMAC de {{logic:SHA-256}} : {{tool:jwt}} en vérifie un avec son secret.\n\n### Pourquoi un hash {{logic:SHA-256}} fait-il 64 caractères ? {#faq.length}\n\nUn condensat {{logic:SHA-256}} fait 32 octets, et l’hex écrit chaque octet avec deux chiffres. Les condensats font 16\noctets pour {{logic:MD5}}, 20 pour {{logic:SHA-1}}, 32 pour {{logic:SHA-256}}, 48 pour {{logic:SHA-384}} et 64 pour\n{{logic:SHA-512}} : 32, 40, 64, 96 et 128 chiffres hex. {{ui:options.output}} les écrit en hex minuscules ou majuscules,\nou en Base64 avec bourrage ([RFC 4648, section 4](https://www.rfc-editor.org/rfc/rfc4648.html#section-4)), plus court :\n44 caractères pour {{logic:SHA-256}}. Le changer ne recalcule pas les hashes.\n\n### Quel est le hash d’une chaîne vide ? {#faq.empty}\n\nQuand le champ est vide, l’outil affiche {{ui:messages.empty}} et montre les hashes de zéro octet : pour\n{{logic:SHA-256}} `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855`, pour {{logic:MD5}}\n`d41d8cd98f00b204e9800998ecf8427e` ([RFC 1321, annexe A.5](https://www.rfc-editor.org/rfc/rfc1321.html#appendix-A.5)).\nSi vous voyez l’un d’eux là où vous attendiez le hash de quelque chose, l’entrée était vide. Un fichier vide donne le\nmême résultat.\n\n### Quelle taille d’entrée peut-il hacher ? {#faq.limits}\n\nLe texte, l’hex et le Base64 jusqu’à {{facts.limits.MAX_INPUT_BYTES}} octets ; au-delà, l’outil affiche\n{{ui:messages.tooLarge}} Jusqu’à {{facts.limits.LIVE_BYTES}} octets sont hachés à chaque modification, une entrée plus\ngrande après une pause dans la frappe. Un fichier n’a pas de limite : il est lu un morceau à la fois, donc un fichier de\nplusieurs gigaoctets ne prend pas plus de mémoire qu’un petit, et {{ui:messages.cancel}} l’arrête.\n\n### Ce que je hache est-il envoyé quelque part ? {#faq.sent}\n\nNon. L’outil calcule les hashes dans l’onglet du navigateur : {{logic:SHA-1}} et SHA-2 d’un texte avec la Web Crypto du\nnavigateur, {{logic:MD5}} et tous les hashes d’un fichier avec un WebAssembly intégré à l’outil. Son code ne fait aucune\nrequête réseau, donc il fonctionne aussi hors ligne. Avec Pro, l’historique ne conserve ce que vous hachez que si un mot\nde passe maître est défini, chiffré, et jamais le contenu d’un fichier ; sans mot de passe maître, il ne conserve rien.\nLes options enregistrées ne contiennent jamais la clé.\n\n### Quels algorithmes et quelles normes utilise-t-il ? {#faq.standards}\n\n{{logic:MD5}} ([RFC 1321](https://www.rfc-editor.org/rfc/rfc1321.html)), {{logic:SHA-1}}\n([RFC 3174](https://www.rfc-editor.org/rfc/rfc3174.html)), {{logic:SHA-256}}, {{logic:SHA-384}} et {{logic:SHA-512}}\n([RFC 6234](https://www.rfc-editor.org/rfc/rfc6234.html)), les cinq à la fois, et leur HMAC\n([RFC 2104](https://www.rfc-editor.org/rfc/rfc2104.html)). Ils sont testés sur les exemples de ces RFC et sur les cas de\ntest HMAC de la [RFC 2202](https://www.rfc-editor.org/rfc/rfc2202.html) et de la\n[RFC 4231](https://www.rfc-editor.org/rfc/rfc4231.html). SHA-224, SHA-3 et CRC32 n’en font pas partie.\n\n## Outils associés {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   },
+   "pt_BR": {
+    "front": {
+     "slug": "hash",
+     "params": {
+      "demo": {
+       "tour": "main",
+       "poster": "compared"
+      },
+      "settings": {
+       "inputFormat": {
+        "label": "ui:options.input",
+        "values": {
+         "text": "ui:options.modeText",
+         "hex": "Hex",
+         "base64": "Base64",
+         "file": "ui:options.modeFile"
+        }
+       },
+       "output": {
+        "label": "ui:options.output",
+        "values": {
+         "hex": "hex",
+         "HEX": "HEX",
+         "base64": "Base64"
+        }
+       },
+       "hmac": {
+        "label": "ui:options.hmac",
+        "shot": "hmac"
+       },
+       "keyFormat": {
+        "label": "ui:options.keyFormat",
+        "values": {
+         "text": "ui:options.keyText",
+         "hex": "Hex",
+         "base64": "Base64"
+        }
+       }
+      },
+      "limits": [
+       "LIVE_BYTES",
+       "MAX_INPUT_BYTES"
+      ],
+      "keyphrases": [
+       "gerador de hash",
+       "hash sha256"
+      ]
+     },
+     "title": "Gerador de hash MD5, SHA-256 e HMAC",
+     "description": "MD5, SHA-1, SHA-256, SHA-384 e SHA-512 de texto, hex, Base64 ou arquivo, e o HMAC de cada um com a sua chave. Compare com um hash esperado. Nada é enviado.",
+     "draft": true,
+     "keywords": [
+      "gerador de hash",
+      "hash sha256",
+      "hash md5",
+      "hash sha1",
+      "sha512",
+      "gerador de hmac",
+      "checksum",
+      "hash de arquivo"
+     ]
+    },
+    "body": "\n# Gerador de hash MD5, SHA-1, SHA-256 e HMAC\n\n{{facts.summary}}\n\n{{media.demo}}\n\nA ferramenta Hash calcula cinco hashes de uma vez: MD5, SHA-1, SHA-256, SHA-384 e SHA-512. Ela aplica o hash a texto, a\nbytes escritos em hex ou Base64 ou a um arquivo de qualquer tamanho. Com {{ui:options.hmac}} ligado, ela calcula o HMAC\nde cada um com a sua chave.\n\nFunciona na aba do navegador, offline. Nem a entrada nem a chave são enviadas a lugar nenhum.\n\n## Como funciona {#how}\n\nEscolha o que {{ui:options.input}} é: {{ui:options.modeText}}, Hex, Base64 ou {{ui:options.modeFile}}. O texto recebe o\nhash em UTF-8, exatamente como está no campo: espaços e quebras de linha também são bytes. A ferramenta avisa quando o\ntexto termina com uma quebra de linha ou começa ou termina com um espaço. Um texto de até {{facts.limits.LIVE_BYTES}}\nbytes recebe o hash a cada alteração; uma entrada maior espera uma pausa na digitação. Texto, hex e Base64 aceitam até\n{{facts.limits.MAX_INPUT_BYTES}} bytes.\n\nUm arquivo é lido em partes, em segundo plano, com a porcentagem, a velocidade e o tempo restante. Seu tamanho não tem\nlimite, e seu conteúdo nunca vai para o histórico.\n\nCole um hash esperado em {{ui:panes.compare}}: hex em maiúsculas ou minúsculas ou Base64, também com o nome do arquivo\ndepois, como os arquivos de checksum o escrevem. A linha que coincide recebe a marca {{ui:compare.match}}.\n\nMD5 e SHA-1 não resistem a colisões: use-os apenas para comparar com checksums já existentes.\n\n## Passo a passo {#steps}\n\n### Calcular o hash de um texto e conferir {#tour.main}\n\n1. Digite um texto: os cinco hashes aparecem na hora. {#step.main.text}\n2. Uma quebra de linha no fim faz parte dos bytes, e a ferramenta avisa. {#step.main.newline}\n3. Cole o hash esperado em {{ui:panes.compare}}: a linha que coincide é marcada. {#step.main.compare}\n4. Copie o hash de que você precisa. {#step.main.copy}\n\n### HMAC com chave {#tour.hmac}\n\n{{media.shot.hmac}}\n\n1. Digite a mensagem. {#step.hmac.text}\n2. Ligue {{ui:options.hmac}}: os hashes esperam uma chave. {#step.hmac.on}\n3. Digite a chave: cada linha mostra seu HMAC. {#step.hmac.key}\n\n## Configurações {#settings}\n\n{{facts.settings}}\n\n- Como a entrada é lida: como texto UTF-8, como bytes escritos em hex ou Base64, ou como arquivo. {#setting.inputFormat}\n- Como os hashes são escritos: hex em minúsculas ou maiúsculas, ou Base64. Mudar isso não calcula o hash de novo.\n  {#setting.output}\n- Calcula o HMAC de cada algoritmo com a chave em vez do hash simples. As configurações salvas nunca incluem a chave;\n  só o histórico a guarda, criptografada, quando há uma senha mestra. {#setting.hmac}\n- Como a chave do HMAC é lida: como texto UTF-8, hex ou Base64. {#setting.keyFormat}\n\n## Limites {#limits}\n\n{{facts.limits}}\n\n## O que fica no seu computador {#privacy}\n\n{{facts.history}}\n\n## Perguntas e respostas {#faq}\n\n### Dá para descriptografar ou reverter um hash? {#faq.reverse}\n\nNão. Um hash não é criptografia: não há chave nem o que descriptografar, e esta ferramenta apenas calcula hashes. Os\nalgoritmos SHA-2 são chamados de seguros porque é inviável computacionalmente achar uma mensagem que dê um digest\nconhecido ([RFC 6234, seção 1](https://www.rfc-editor.org/rfc/rfc6234.html#section-1)). Já o hash de uma senha curta ou\ncomum pode ser descoberto aplicando o hash a palpites até um coincidir; por isso uma senha precisa de um hash de senha\nlento: {{tool:password-hash}} gera hashes bcrypt, Argon2, scrypt e PBKDF2.\n\n### {{logic:MD5}} e {{logic:SHA-1}} ainda são seguros? {#faq.weak}\n\nPara checksums, sim; para segurança, não. A ferramenta diz {{ui:notes.weak}} Os ataques publicados contra os dois\nmostram que não devem ser usados onde se exige resistência a colisões, isto é, onde duas entradas com o mesmo hash\ncausariam dano, como em assinaturas ([RFC 6151, seção 2](https://www.rfc-editor.org/rfc/rfc6151.html#section-2),\n[RFC 6194, seção 1](https://www.rfc-editor.org/rfc/rfc6194.html#section-1)). Um checksum que protege apenas contra erros\nainda é um uso aceitável do {{logic:MD5}} ([RFC 6151, seção 1](https://www.rfc-editor.org/rfc/rfc6151.html#section-1)).\nPara qualquer coisa nova, use {{logic:SHA-256}} ou mais longo.\n\n### Por que meu hash é diferente do de sha256sum ou de outra ferramenta? {#faq.different}\n\nPorque os bytes são diferentes. A ferramenta aplica o hash ao texto exatamente como está no campo, em UTF-8, sem nada\nacrescentado, cortado ou normalizado. O `echo` de um shell acrescenta uma quebra de linha, que também é um byte; a\nferramenta diz {{ui:messages.trailingNewline}} ou {{ui:messages.edgeSpace}} quando o texto tem um byte desses na borda.\nUm texto que parece hex ou Base64 recebe o hash como caracteres: para calcular o hash dos bytes que ele representa,\najuste {{ui:options.input}} para Hex ou Base64. Um hash em Base64 e o mesmo hash em hex são os mesmos bytes escritos de\nduas formas.\n\n### Como verifico o checksum de um arquivo baixado? {#faq.checksum}\n\nAjuste {{ui:options.input}} para {{ui:options.modeFile}} e escolha o arquivo; depois cole o hash publicado em\n{{ui:panes.compare}}. Ele aceita hex em maiúsculas ou minúsculas, também com dois-pontos entre os bytes, Base64 e uma\nlinha de arquivo de checksum como o `sha256sum` (o hash e depois o nome do arquivo) ou o BSD (`SHA256 (file) = …`) a\nescrevem. A linha cujo hash coincide recebe a marca {{ui:compare.match}}; caso contrário, a ferramenta diz\n{{ui:compare.noMatch}} O arquivo é lido em partes, em segundo plano, com a porcentagem, a velocidade e o tempo\nrestante, e seu tamanho não tem limite.\n\n### O que é {{ui:options.hmac}} e como ele difere de um hash? {#faq.hmac}\n\nHMAC é um hash calculado com uma chave secreta ([RFC 2104](https://www.rfc-editor.org/rfc/rfc2104.html)): só quem tem a\nchave consegue calculá-lo, então ele mostra que a mensagem vem de quem possui a chave e não foi alterada. Um hash simples\nqualquer pessoa calcula. Com {{ui:options.hmac}} ligado, cada linha mostra o HMAC do seu algoritmo; enquanto você não\ndigitar uma {{ui:options.key}}, as linhas dizem {{ui:messages.enterKey}} {{ui:options.keyFormat}} diz como a chave é\nlida: como texto UTF-8, hex ou Base64. Um JWT assinado com HS256 leva o HMAC do {{logic:SHA-256}}: {{tool:jwt}} confere\num com o seu segredo.\n\n### Por que um hash {{logic:SHA-256}} tem 64 caracteres? {#faq.length}\n\nUm digest {{logic:SHA-256}} tem 32 bytes, e o hex escreve cada byte com dois dígitos. Os digests têm 16 bytes no\n{{logic:MD5}}, 20 no {{logic:SHA-1}}, 32 no {{logic:SHA-256}}, 48 no {{logic:SHA-384}} e 64 no {{logic:SHA-512}}: 32,\n40, 64, 96 e 128 dígitos hex. {{ui:options.output}} os escreve como hex em minúsculas ou maiúsculas, ou como Base64 com\npreenchimento ([RFC 4648, seção 4](https://www.rfc-editor.org/rfc/rfc4648.html#section-4)), que é mais curto: 44\ncaracteres para o {{logic:SHA-256}}. Mudar isso não calcula o hash de novo.\n\n### Qual é o hash de uma string vazia? {#faq.empty}\n\nSem nada no campo, a ferramenta diz {{ui:messages.empty}} e mostra os hashes de zero bytes: para o\n{{logic:SHA-256}}, `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855`, para o {{logic:MD5}},\n`d41d8cd98f00b204e9800998ecf8427e` ([RFC 1321, apêndice A.5](https://www.rfc-editor.org/rfc/rfc1321.html#appendix-A.5)).\nSe você vir um desses onde esperava o hash de outra coisa, a entrada estava vazia. Um arquivo vazio dá o mesmo.\n\n### Qual o tamanho máximo de entrada para o hash? {#faq.limits}\n\nTexto, hex e Base64 até {{facts.limits.MAX_INPUT_BYTES}} bytes; acima disso, a ferramenta diz\n{{ui:messages.tooLarge}} Até {{facts.limits.LIVE_BYTES}} bytes recebem o hash a cada alteração, e uma entrada maior,\napós uma pausa na digitação. Um arquivo não tem limite: é lido uma parte por vez, então um arquivo de vários gigabytes\nnão usa mais memória do que um pequeno, e {{ui:messages.cancel}} o interrompe.\n\n### O que eu calculo é enviado para algum lugar? {#faq.sent}\n\nNão. A ferramenta calcula os hashes na aba do navegador: {{logic:SHA-1}} e SHA-2 de um texto com o Web Crypto do\nnavegador, {{logic:MD5}} e todos os hashes de um arquivo com WebAssembly incluído na ferramenta. Seu código não faz\nnenhuma requisição de rede, então ela funciona offline também. Com o Pro, o histórico guarda o que você calcula apenas\ncom uma senha mestra, criptografado, e nunca o conteúdo de um arquivo; sem senha mestra, ele não guarda nada. As opções\nsalvas nunca incluem a chave.\n\n### Quais algoritmos e padrões ela usa? {#faq.standards}\n\n{{logic:MD5}} ([RFC 1321](https://www.rfc-editor.org/rfc/rfc1321.html)), {{logic:SHA-1}}\n([RFC 3174](https://www.rfc-editor.org/rfc/rfc3174.html)), {{logic:SHA-256}}, {{logic:SHA-384}} e {{logic:SHA-512}}\n([RFC 6234](https://www.rfc-editor.org/rfc/rfc6234.html)), os cinco ao mesmo tempo, e seus HMAC\n([RFC 2104](https://www.rfc-editor.org/rfc/rfc2104.html)). Eles são testados com os exemplos dessas RFCs e com os casos\nde teste de HMAC da [RFC 2202](https://www.rfc-editor.org/rfc/rfc2202.html) e da\n[RFC 4231](https://www.rfc-editor.org/rfc/rfc4231.html). SHA-224, SHA-3 e CRC32 não estão entre eles.\n\n## Ferramentas relacionadas {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   },
+   "ru": {
+    "front": {
+     "slug": "hash",
+     "params": {
+      "demo": {
+       "tour": "main",
+       "poster": "compared"
+      },
+      "settings": {
+       "inputFormat": {
+        "label": "ui:options.input",
+        "values": {
+         "text": "ui:options.modeText",
+         "hex": "Hex",
+         "base64": "Base64",
+         "file": "ui:options.modeFile"
+        }
+       },
+       "output": {
+        "label": "ui:options.output",
+        "values": {
+         "hex": "hex",
+         "HEX": "HEX",
+         "base64": "Base64"
+        }
+       },
+       "hmac": {
+        "label": "ui:options.hmac",
+        "shot": "hmac"
+       },
+       "keyFormat": {
+        "label": "ui:options.keyFormat",
+        "values": {
+         "text": "ui:options.keyText",
+         "hex": "Hex",
+         "base64": "Base64"
+        }
+       }
+      },
+      "limits": [
+       "LIVE_BYTES",
+       "MAX_INPUT_BYTES"
+      ],
+      "keyphrases": [
+       "генератор хеша",
+       "sha256 хеш"
+      ]
+     },
+     "title": "Генератор хеша MD5, SHA-256 и HMAC",
+     "description": "MD5, SHA-1, SHA-256, SHA-384 и SHA-512 текста, hex, Base64 или файла и их HMAC с вашим ключом. Сравнение с ожидаемым хешем. Ничего не отправляется.",
+     "draft": true,
+     "keywords": [
+      "генератор хеша",
+      "sha256 хеш",
+      "md5 хеш",
+      "sha1 хеш",
+      "sha512",
+      "hmac онлайн",
+      "контрольная сумма",
+      "хеш файла"
+     ]
+    },
+    "body": "\n# Генератор хеша MD5, SHA-1, SHA-256 и HMAC\n\n{{facts.summary}}\n\n{{media.demo}}\n\nИнструмент Hash считает сразу пять хешей: MD5, SHA-1, SHA-256, SHA-384 и SHA-512. Он хеширует текст, байты в записи hex\nили Base64 либо файл любого размера. Если включено «{{ui:options.hmac}}», он считает HMAC каждого из них с вашим ключом.\n\nОн работает во вкладке браузера, без сети. Ни ввод, ни ключ никуда не отправляются.\n\n## Как это работает {#how}\n\nВыберите, чем является «{{ui:options.input}}»: «{{ui:options.modeText}}», Hex, Base64 или «{{ui:options.modeFile}}».\nТекст хешируется как UTF-8 в точности так, как он лежит в поле: пробелы и переносы строк — тоже байты. Инструмент\nсообщает об этом, если текст кончается переносом строки или начинается либо кончается пробелом. Текст до\n{{facts.limits.LIVE_BYTES}} байт хешируется при каждом изменении; более длинный ждёт паузы в наборе. Текст, hex и Base64\nпринимаются до {{facts.limits.MAX_INPUT_BYTES}} байт.\n\nФайл читается частями в фоне, с процентами, скоростью и оставшимся временем. Его размер не ограничен, а содержимое\nникогда не попадает в историю.\n\nВставьте ожидаемый хеш в «{{ui:panes.compare}}»: hex в любом регистре или Base64, можно с именем файла после него, как\nпишут файлы контрольных сумм. Совпавшая строка помечается «{{ui:compare.match}}».\n\nMD5 и SHA-1 не устойчивы к коллизиям: используйте их только для сравнения с готовыми контрольными суммами.\n\n## Пошагово {#steps}\n\n### Хеш текста и проверка {#tour.main}\n\n1. Введите или вставьте текст: сразу видны все пять хешей. {#step.main.text}\n2. Перенос строки в конце — тоже хешируемый байт, и инструмент об этом говорит. {#step.main.newline}\n3. Вставьте ожидаемый хеш в «{{ui:panes.compare}}»: совпавшая строка помечена. {#step.main.compare}\n4. Скопируйте нужный хеш. {#step.main.copy}\n\n### HMAC с ключом {#tour.hmac}\n\n{{media.shot.hmac}}\n\n1. Введите сообщение. {#step.hmac.text}\n2. Включите «{{ui:options.hmac}}»: хеши ждут ключ. {#step.hmac.on}\n3. Введите ключ: в каждой строке появится её HMAC. {#step.hmac.key}\n\n## Настройки {#settings}\n\n{{facts.settings}}\n\n- Как читается ввод: как текст UTF-8, как байты в записи hex или Base64 либо как файл. {#setting.inputFormat}\n- Как записываются хеши: hex в нижнем или верхнем регистре либо Base64. Смена не пересчитывает хеши заново.\n  {#setting.output}\n- Считает HMAC каждого алгоритма с ключом вместо простого хеша. Сохранённые настройки никогда не содержат ключ; его\n  хранит только история, в зашифрованном виде, если задан мастер-пароль. {#setting.hmac}\n- Как читается ключ HMAC: как текст UTF-8, hex или Base64. {#setting.keyFormat}\n\n## Ограничения {#limits}\n\n{{facts.limits}}\n\n## Что остаётся на вашем компьютере {#privacy}\n\n{{facts.history}}\n\n## Вопросы и ответы {#faq}\n\n### Можно ли расшифровать хеш или получить исходное значение? {#faq.reverse}\n\nНет. Хеш — не шифрование: у него нет ключа и расшифровывать нечего, а этот инструмент только считает хеши. Алгоритмы\nSHA-2 называют надёжными, потому что вычислительно невозможно найти сообщение с заданным дайджестом\n([RFC 6234, раздел 1](https://www.rfc-editor.org/rfc/rfc6234.html#section-1)). Но хеш короткого или распространённого\nпароля всё же находят перебором: хешируют догадки, пока одна не совпадёт. Поэтому для пароля нужен медленный хеш пароля:\n{{tool:password-hash}} делает хеши bcrypt, Argon2, scrypt и PBKDF2.\n\n### Можно ли ещё пользоваться {{logic:MD5}} и {{logic:SHA-1}}? {#faq.weak}\n\nДля контрольных сумм — да, для безопасности — нет. Инструмент пишет: {{ui:notes.weak}} Опубликованные атаки на оба\nалгоритма показывают, что их нельзя применять там, где нужна устойчивость к коллизиям, то есть где вред принесли бы два\nвхода с одним хешем, например в подписях\n([RFC 6151, раздел 2](https://www.rfc-editor.org/rfc/rfc6151.html#section-2),\n[RFC 6194, раздел 1](https://www.rfc-editor.org/rfc/rfc6194.html#section-1)). Контрольная сумма, которая защищает только\nот ошибок, остаётся приемлемым применением {{logic:MD5}}\n([RFC 6151, раздел 1](https://www.rfc-editor.org/rfc/rfc6151.html#section-1)). Для всего нового берите\n{{logic:SHA-256}} или длиннее.\n\n### Почему мой хеш отличается от sha256sum или другого инструмента? {#faq.different}\n\nПотому что отличаются байты. Инструмент хеширует текст в точности так, как он лежит в поле, как UTF-8, ничего не\nдобавляя, не обрезая и не нормализуя. `echo` в оболочке добавляет перенос строки, а это тоже байт; инструмент\nсообщает: {{ui:messages.trailingNewline}} или {{ui:messages.edgeSpace}}, если такой байт стоит на краю текста. Текст,\nпохожий на hex или Base64, хешируется как символы: чтобы хешировать байты, которые он обозначает, переключите\n«{{ui:options.input}}» на Hex или Base64. Хеш в Base64 и тот же хеш в hex — одни и те же байты, записанные двумя\nспособами.\n\n### Как проверить контрольную сумму скачанного файла? {#faq.checksum}\n\nПереключите «{{ui:options.input}}» на «{{ui:options.modeFile}}», выберите файл и вставьте опубликованный хеш в\n«{{ui:panes.compare}}». Принимается hex в любом регистре, в том числе с двоеточиями между байтами, Base64 и строка файла\nконтрольных сумм в том виде, как пишет `sha256sum` (хеш, затем имя файла) или BSD (`SHA256 (file) = …`). Строка с\nсовпавшим хешем помечается «{{ui:compare.match}}»; иначе инструмент пишет «{{ui:compare.noMatch}}» Файл читается частями\nв фоне, с процентами, скоростью и оставшимся временем, а его размер не ограничен.\n\n### Что такое «{{ui:options.hmac}}» и чем он отличается от хеша? {#faq.hmac}\n\nHMAC — это хеш с секретным ключом ([RFC 2104](https://www.rfc-editor.org/rfc/rfc2104.html)): посчитать его может только\nтот, у кого есть ключ, поэтому он показывает, что сообщение пришло от владельца ключа и не изменено. Простой хеш может\nпосчитать кто угодно. Когда «{{ui:options.hmac}}» включено, каждая строка показывает HMAC своего алгоритма; пока вы не\nввели «{{ui:options.key}}», строки пишут «{{ui:messages.enterKey}}» «{{ui:options.keyFormat}}» задаёт, как читается\nключ: как текст UTF-8, hex или Base64. JWT, подписанный HS256, несёт HMAC от {{logic:SHA-256}}: проверит такой токен по\nего секрету {{tool:jwt}}.\n\n### Почему хеш {{logic:SHA-256}} длиной 64 символа? {#faq.length}\n\nДайджест {{logic:SHA-256}} — 32 байта, а hex записывает каждый байт двумя цифрами. Дайджесты имеют длину 16 байт у\n{{logic:MD5}}, 20 у {{logic:SHA-1}}, 32 у {{logic:SHA-256}}, 48 у {{logic:SHA-384}} и 64 у {{logic:SHA-512}}: 32, 40, 64,\n96 и 128 hex-цифр. «{{ui:options.output}}» записывает их как hex в нижнем или верхнем регистре либо как Base64 с\nзаполнением ([RFC 4648, раздел 4](https://www.rfc-editor.org/rfc/rfc4648.html#section-4)), и тогда короче: 44 символа\nу {{logic:SHA-256}}. Смена записи не пересчитывает хеши.\n\n### Какой хеш у пустой строки? {#faq.empty}\n\nЕсли поле пусто, инструмент пишет «{{ui:messages.empty}}» и показывает хеши нуля байт: для {{logic:SHA-256}} это\n`e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855`, для {{logic:MD5}}\n`d41d8cd98f00b204e9800998ecf8427e` ([RFC 1321, приложение A.5](https://www.rfc-editor.org/rfc/rfc1321.html#appendix-A.5)).\nЕсли вы видите один из них там, где ждали хеш чего-то другого, ввод был пуст. Пустой файл даёт то же самое.\n\n### Какой размер ввода он может захешировать? {#faq.limits}\n\nТекст, hex и Base64 — до {{facts.limits.MAX_INPUT_BYTES}} байт; больше этого инструмент пишет «{{ui:messages.tooLarge}}»\nДо {{facts.limits.LIVE_BYTES}} байт хешируются при каждом изменении, более крупный ввод — после паузы в наборе. У файла\nпредела нет: он читается по частям, поэтому файл в несколько гигабайт занимает не больше памяти, чем маленький, а\n«{{ui:messages.cancel}}» его останавливает.\n\n### Отправляется ли куда-нибудь то, что я хеширую? {#faq.sent}\n\nНет. Инструмент считает хеши во вкладке браузера: {{logic:SHA-1}} и SHA-2 текста — через Web Crypto браузера,\n{{logic:MD5}} и все хеши файла — через WebAssembly, встроенный в инструмент. Его код не делает сетевых запросов, поэтому\nон работает и без сети. В Pro история хранит то, что вы хешируете, только при мастер-пароле, в зашифрованном виде и\nникогда не хранит содержимое файла; без мастер-пароля она не хранит ничего. Сохранённые настройки никогда не содержат\nключ.\n\n### Какие алгоритмы и стандарты он использует? {#faq.standards}\n\n{{logic:MD5}} ([RFC 1321](https://www.rfc-editor.org/rfc/rfc1321.html)), {{logic:SHA-1}}\n([RFC 3174](https://www.rfc-editor.org/rfc/rfc3174.html)), {{logic:SHA-256}}, {{logic:SHA-384}} и {{logic:SHA-512}}\n([RFC 6234](https://www.rfc-editor.org/rfc/rfc6234.html)), все пять сразу, и их HMAC\n([RFC 2104](https://www.rfc-editor.org/rfc/rfc2104.html)). Они проверены на примерах из этих RFC и на тестовых случаях\nHMAC из [RFC 2202](https://www.rfc-editor.org/rfc/rfc2202.html) и [RFC 4231](https://www.rfc-editor.org/rfc/rfc4231.html).\nSHA-224, SHA-3 и CRC32 среди них нет.\n\n## Похожие инструменты {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
    }
   },
   "links": {
@@ -883,25 +1205,45 @@
     {
      "tool": "password-hash",
      "reason": {
-      "en": "For passwords, use bcrypt, Argon2, scrypt or PBKDF2 instead."
+      "en": "For passwords, use bcrypt, Argon2, scrypt or PBKDF2 instead.",
+      "de": "Verwenden Sie für Passwörter stattdessen bcrypt, Argon2, scrypt oder PBKDF2.",
+      "es": "Para contraseñas, usa bcrypt, Argon2, scrypt o PBKDF2.",
+      "fr": "Pour des mots de passe, utilisez plutôt bcrypt, Argon2, scrypt ou PBKDF2.",
+      "pt_BR": "Para senhas, use bcrypt, Argon2, scrypt ou PBKDF2.",
+      "ru": "Для паролей используйте bcrypt, Argon2, scrypt или PBKDF2."
      }
     },
     {
      "tool": "jwt",
      "reason": {
-      "en": "An HS256 token is signed with HMAC-SHA-256: check one with its secret."
+      "en": "An HS256 token is signed with HMAC-SHA-256: check one with its secret.",
+      "de": "Ein HS256-Token wird mit HMAC-SHA-256 signiert: Prüfen Sie eines mit seinem Geheimnis.",
+      "es": "Un token HS256 se firma con HMAC-SHA-256: compruébalo con su secreto.",
+      "fr": "Un jeton HS256 est signé avec HMAC-SHA-256 : vérifiez-en un avec son secret.",
+      "pt_BR": "Um token HS256 é assinado com HMAC-SHA-256: verifique um com o seu segredo.",
+      "ru": "Токен HS256 подписан HMAC-SHA-256: проверьте его по секрету."
      }
     },
     {
      "tool": "x509",
      "reason": {
-      "en": "A certificate's fingerprints are hashes of it."
+      "en": "A certificate's fingerprints are hashes of it.",
+      "de": "Die Fingerabdrücke eines Zertifikats sind Hashes davon.",
+      "es": "Las huellas de un certificado son hashes de él.",
+      "fr": "Les empreintes d’un certificat sont des hashs de celui-ci.",
+      "pt_BR": "As impressões digitais de um certificado são hashes dele.",
+      "ru": "Отпечатки сертификата — это его хеши."
      }
     },
     {
      "tool": "random-string",
      "reason": {
-      "en": "Random bytes for an HMAC key."
+      "en": "Random bytes for an HMAC key.",
+      "de": "Zufällige Bytes für einen HMAC-Schlüssel.",
+      "es": "Bytes aleatorios para una clave HMAC.",
+      "fr": "Des octets aléatoires pour une clé HMAC.",
+      "pt_BR": "Bytes aleatórios para uma chave HMAC.",
+      "ru": "Случайные байты для ключа HMAC."
      }
     }
    ]
@@ -909,8 +1251,8 @@
   "lock": {
    "version": 1,
    "tool": "hash",
-   "facts": "08bd5f3f090a67fa",
-   "links": "52e5239396299d7b",
+   "facts": "296a9c7045b7c842",
+   "links": "7987c2056708151e",
    "tours": {
     "main": {
      "source": "b3819ba291413179",
@@ -928,6 +1270,43 @@
     }
    },
    "pages": {
+    "de": {
+     "front": "d09ccd0b3d938749",
+     "sections": {
+      "_top": {
+       "text": "acfc44a85dafb42b",
+       "refs": "d422de76486410a7"
+      },
+      "how": {
+       "text": "71203b507beb936f",
+       "refs": "11ca37c1d6dbe897"
+      },
+      "steps": {
+       "text": "d26994203b8af137",
+       "refs": "f67c2c54fdeeddd2"
+      },
+      "settings": {
+       "text": "99f35ce851adea2b",
+       "refs": "27ff19e6459e13e8"
+      },
+      "limits": {
+       "text": "6133be9b05cbf074",
+       "refs": "93b6571506e69d04"
+      },
+      "privacy": {
+       "text": "ea371938f89a9553",
+       "refs": "4650a78357f15afb"
+      },
+      "faq": {
+       "text": "f5e0aee076d660ee",
+       "refs": "a5aa0e2c2ff9a550"
+      },
+      "related": {
+       "text": "6e092719422dda30",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    },
     "en": {
      "front": "542b4a7b9ee83a00",
      "sections": {
@@ -957,10 +1336,158 @@
       },
       "faq": {
        "text": "c275f6a328e39589",
-       "refs": "683d5fc77b6852f4"
+       "refs": "a06f089b45949869"
       },
       "related": {
        "text": "a80875a5ef6ed01d",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    },
+    "es": {
+     "front": "210210784a367f1b",
+     "sections": {
+      "_top": {
+       "text": "23d389f4d6b70dae",
+       "refs": "db782e259e65061f"
+      },
+      "how": {
+       "text": "60944dd8e983798b",
+       "refs": "51e171e3839d832e"
+      },
+      "steps": {
+       "text": "715bec0d7712171f",
+       "refs": "e269352b4d9a1831"
+      },
+      "settings": {
+       "text": "20b2fac34c8ffaa2",
+       "refs": "27ff19e6459e13e8"
+      },
+      "limits": {
+       "text": "7ac69069aedce3ff",
+       "refs": "93b6571506e69d04"
+      },
+      "privacy": {
+       "text": "c580002b1b9ab248",
+       "refs": "4650a78357f15afb"
+      },
+      "faq": {
+       "text": "4d9bd730a0a3fc3a",
+       "refs": "14cfd6207d8e3898"
+      },
+      "related": {
+       "text": "80f00eee19b568be",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    },
+    "fr": {
+     "front": "2886da6390e8140f",
+     "sections": {
+      "_top": {
+       "text": "edcf81220aa2f2a1",
+       "refs": "8fdf7e7b4ecac344"
+      },
+      "how": {
+       "text": "220849d39982d15a",
+       "refs": "9024b7d0e60292c0"
+      },
+      "steps": {
+       "text": "a7ac77725557d5b0",
+       "refs": "1086aa84c6870ccd"
+      },
+      "settings": {
+       "text": "46fb237da2f2ad94",
+       "refs": "27ff19e6459e13e8"
+      },
+      "limits": {
+       "text": "cfdb15f7e5934b75",
+       "refs": "93b6571506e69d04"
+      },
+      "privacy": {
+       "text": "a66182140200e9ee",
+       "refs": "4650a78357f15afb"
+      },
+      "faq": {
+       "text": "d04f08cf2b85435b",
+       "refs": "aebdfb75b03dd19a"
+      },
+      "related": {
+       "text": "47b92b4620623415",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    },
+    "pt_BR": {
+     "front": "511322ea22b23d5e",
+     "sections": {
+      "_top": {
+       "text": "ca7b64fa3c6e4493",
+       "refs": "ac3cc67a501e6492"
+      },
+      "how": {
+       "text": "664f51634aea7877",
+       "refs": "d0b2630c8f159fac"
+      },
+      "steps": {
+       "text": "d7d3c5a5fbc6d3d0",
+       "refs": "1c04d7087248cee8"
+      },
+      "settings": {
+       "text": "aa0338d31b88828c",
+       "refs": "27ff19e6459e13e8"
+      },
+      "limits": {
+       "text": "cfdb15f7e5934b75",
+       "refs": "93b6571506e69d04"
+      },
+      "privacy": {
+       "text": "1c447220bacbfe78",
+       "refs": "4650a78357f15afb"
+      },
+      "faq": {
+       "text": "b88cf977990da4bd",
+       "refs": "1f2f9afdafad09aa"
+      },
+      "related": {
+       "text": "3aa666a26cdf799b",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    },
+    "ru": {
+     "front": "bcbaeed83325831c",
+     "sections": {
+      "_top": {
+       "text": "6f5298fc4521e9a1",
+       "refs": "6d63acbba088c511"
+      },
+      "how": {
+       "text": "bd4b262f7f6b41ad",
+       "refs": "dbe37a1ee9a59a2c"
+      },
+      "steps": {
+       "text": "0985e77676d3e71e",
+       "refs": "90c699d6f1abb679"
+      },
+      "settings": {
+       "text": "074c1d833841f336",
+       "refs": "27ff19e6459e13e8"
+      },
+      "limits": {
+       "text": "2186b3c4179f2386",
+       "refs": "93b6571506e69d04"
+      },
+      "privacy": {
+       "text": "a10e21117ad2feb2",
+       "refs": "4650a78357f15afb"
+      },
+      "faq": {
+       "text": "b9b81da86068b73d",
+       "refs": "945e7c4b011ae6c9"
+      },
+      "related": {
+       "text": "228070ec3b187994",
        "refs": "7f8b85dbb5bbf36c"
       }
      }

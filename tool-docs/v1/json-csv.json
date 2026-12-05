@@ -3,7 +3,7 @@
  "version": 1,
  "from": {
   "version": "0.0.1",
-  "commit": "e7acf3f",
+  "commit": "e9a2756a",
   "dirty": false
  },
  "tool": "json-csv",
@@ -204,7 +204,7 @@
    "status.validCsv": "Gültiges CSV: {table}",
    "status.errorAt": "Zeile {line}, Spalte {column}: {message}",
    "status.stopped": "Die Umwandlung wurde abgebrochen: {detail}",
-   "units.megabytes": "{value} MB",
+   "units.megabytes": "{value} MiB",
    "summary.result": {
     "one": "Ergebnis: {size}, {count} Zeile. Zu groß, um es hier anzuzeigen.",
     "other": "Ergebnis: {size}, {count} Zeilen. Zu groß, um es hier anzuzeigen."
@@ -337,7 +337,7 @@
    "status.validCsv": "Valid CSV: {table}",
    "status.errorAt": "Line {line}, column {column}: {message}",
    "status.stopped": "The conversion stopped: {detail}",
-   "units.megabytes": "{value} MB",
+   "units.megabytes": "{value} MiB",
    "summary.result": {
     "one": "Result: {size}, {count} line. Too large to show here.",
     "other": "Result: {size}, {count} lines. Too large to show here."
@@ -470,7 +470,7 @@
    "status.validCsv": "CSV válido: {table}",
    "status.errorAt": "Línea {line}, columna {column}: {message}",
    "status.stopped": "La conversión se detuvo: {detail}",
-   "units.megabytes": "{value} MB",
+   "units.megabytes": "{value} MiB",
    "summary.result": {
     "one": "Resultado: {size}, {count} línea. Demasiado grande para mostrarlo aquí.",
     "many": "Resultado: {size}, {count} de líneas. Demasiado grande para mostrarlo aquí.",
@@ -615,7 +615,7 @@
    "status.validCsv": "CSV valide : {table}",
    "status.errorAt": "Ligne {line}, colonne {column} : {message}",
    "status.stopped": "La conversion s’est arrêtée : {detail}",
-   "units.megabytes": "{value} Mo",
+   "units.megabytes": "{value} Mio",
    "summary.result": {
     "one": "Résultat : {size}, {count} ligne. Trop grand pour être affiché ici.",
     "many": "Résultat : {size}, {count} de lignes. Trop grand pour être affiché ici.",
@@ -760,7 +760,7 @@
    "status.validCsv": "CSV válido: {table}",
    "status.errorAt": "Linha {line}, coluna {column}: {message}",
    "status.stopped": "A conversão parou: {detail}",
-   "units.megabytes": "{value} MB",
+   "units.megabytes": "{value} MiB",
    "summary.result": {
     "one": "Resultado: {size}, {count} linha. Grande demais para mostrar aqui.",
     "many": "Resultado: {size}, {count} de linhas. Grande demais para mostrar aqui.",
@@ -905,7 +905,7 @@
    "status.validCsv": "Верный CSV: {table}",
    "status.errorAt": "Строка {line}, столбец {column}: {message}",
    "status.stopped": "Преобразование остановлено: {detail}",
-   "units.megabytes": "{value} МБ",
+   "units.megabytes": "{value} МиБ",
    "summary.result": {
     "one": "Результат: {size}, {count} строка. Слишком велик, чтобы показать здесь.",
     "few": "Результат: {size}, {count} строки. Слишком велик, чтобы показать здесь.",
@@ -1266,6 +1266,116 @@
    ]
   },
   "pages": {
+   "de": {
+    "front": {
+     "slug": "json-csv",
+     "params": {
+      "demo": {
+       "tour": "main",
+       "poster": "csv"
+      },
+      "settings": {
+       "direction": {
+        "label": "ui:options.direction",
+        "values": {
+         "to-csv": "ui:history.kinds.to-csv",
+         "to-json": "ui:history.kinds.to-json"
+        }
+       },
+       "header": {
+        "label": "ui:options.header"
+       },
+       "csvDelimiter": {
+        "label": "ui:options.delimiter",
+        "values": {
+         "comma": "ui:delimiters.comma",
+         "semicolon": "ui:delimiters.semicolon",
+         "tab": "ui:delimiters.tab",
+         "pipe": "ui:delimiters.pipe"
+        },
+        "shot": "semicolon"
+       },
+       "csvFlatten": {
+        "label": "ui:options.flatten",
+        "shot": "csv"
+       },
+       "csvNewline": {
+        "label": "ui:options.lineBreaks",
+        "values": {
+         "crlf": "CRLF",
+         "lf": "LF"
+        }
+       },
+       "csvQuoteAll": {
+        "label": "ui:options.quoteAll"
+       },
+       "csvProtectFormulas": {
+        "label": "ui:options.protect"
+       },
+       "csvBom": {
+        "label": "ui:options.bom"
+       },
+       "jsonDelimiter": {
+        "label": "ui:options.delimiter",
+        "values": {
+         "auto": "ui:delimiters.auto",
+         "comma": "ui:delimiters.comma",
+         "semicolon": "ui:delimiters.semicolon",
+         "tab": "ui:delimiters.tab",
+         "pipe": "ui:delimiters.pipe"
+        },
+        "shot": "opened"
+       },
+       "jsonDetectTypes": {
+        "label": "ui:options.detectTypes",
+        "shot": "strings"
+       },
+       "jsonEmpty": {
+        "label": "ui:options.emptyCells",
+        "values": {
+         "null": "ui:empties.null",
+         "string": "ui:empties.string",
+         "omit": "ui:empties.omit"
+        }
+       },
+       "jsonNest": {
+        "label": "ui:options.nest",
+        "shot": "nested"
+       },
+       "jsonIndent": {
+        "label": "ui:options.indent",
+        "values": {
+         "2": "ui:layouts.two",
+         "4": "ui:layouts.four",
+         "tab": "ui:layouts.tab",
+         "minify": "ui:layouts.minify"
+        }
+       }
+      },
+      "limits": [
+       "LIVE_INPUT",
+       "MAX_INPUT",
+       "MAX_DEPTH"
+      ],
+      "keyphrases": [
+       "json in csv",
+       "csv in json"
+      ]
+     },
+     "title": "JSON in CSV und CSV in JSON umwandeln",
+     "description": "Ein JSON-Array in CSV für Excel oder Google Sheets umwandeln und CSV zurück in JSON. Zahlen bleiben wie geschrieben, die Tabelle verlässt nie Ihren Computer.",
+     "draft": true,
+     "keywords": [
+      "json in csv",
+      "csv in json",
+      "json zu csv umwandeln",
+      "json in excel",
+      "csv in json konverter",
+      "tsv in json"
+     ]
+    },
+    "body": "\n# JSON in CSV und CSV in JSON\n\n{{facts.summary}}\n\n{{media.demo}}\n\nDas Tool JSON und CSV macht aus einem JSON-Array eine Tabelle, die eine Tabellenkalkulation öffnet, und aus einer CSV-Datei wieder JSON. Es läuft im Browser-Tab und funktioniert offline: Die Daten werden nie irgendwohin gesendet.\n\nZahlen behalten die Ziffern, mit denen sie geschrieben wurden, eine 20-stellige ID wird also nicht gerundet. Spalten folgen der Reihenfolge, in der die Schlüssel zum ersten Mal auftreten, und ein verschachteltes Objekt wird zu Spalten mit Punkten im Namen, etwa `address.city`.\n\n## So funktioniert es {#how}\n\nWählen Sie {{ui:history.kinds.to-csv}} oder {{ui:history.kinds.to-json}} und fügen Sie dann den Text ein oder öffnen Sie eine Datei mit {{ui:options.openFile}}. Eine `.json`-Datei schaltet auf {{ui:history.kinds.to-csv}}, eine `.csv`- oder `.tsv`-Datei auf {{ui:history.kinds.to-json}}. Das Ergebnis erscheint sofort. Unter der Eingabe sagt das Tool, ob die Eingabe gültig ist, oder nennt Zeile und Spalte des ersten Fehlers. Hinweise unter dem Ergebnis nennen die Größe der Tabelle und sagen, was CSV nicht behalten kann.\n\n{{ui:options.swap}} setzt das Ergebnis in die Eingabe und kehrt die Richtung um, mit demselben Trennzeichen. Eingaben bis {{facts.limits.LIVE_INPUT}} Zeichen werden bei jeder Änderung umgewandelt; eine größere wartet auf {{ui:options.run}} und wird in einem Hintergrund-Worker umgewandelt. Das Tool nimmt bis {{facts.limits.MAX_INPUT}} Zeichen.\n\n## Schritt für Schritt {#steps}\n\n### Von JSON zu CSV und zurück {#tour.main}\n\n1. JSON-Array einfügen: Jeder Schlüssel wird eine Spalte. {#step.main.paste}\n2. {{ui:delimiters.semicolon}} wählen für Tabellen, die Dezimalkommas lesen. {#step.main.delimiter}\n3. {{ui:options.swap}} macht aus dem CSV wieder JSON. {#step.main.swap}\n4. {{ui:options.nest}} baut das Objekt wieder auf. {#step.main.nest}\n\n### Eine CSV-Datei aus einer Tabelle öffnen {#tour.file}\n\n1. CSV-Datei öffnen: Trennzeichen gefunden, die PLZ behält ihre Null. {#step.file.open}\n2. Ohne {{ui:options.detectTypes}} bleibt jeder Wert ein String. {#step.file.types}\n\n## Einstellungen {#settings}\n\n{{facts.settings}}\n\n- In welche Richtung das Tool umwandelt. Das Öffnen einer Datei wählt sie nur für diesen Besuch. {#setting.direction}\n- In {{ui:history.kinds.to-csv}} werden die Spaltennamen als erste Zeile geschrieben. In {{ui:history.kinds.to-json}} wird die erste Zeile als Namen gelesen; ohne sie wird jede Zeile ein Array. {#setting.header}\n- Das Zeichen zwischen den Feldern des CSV, das das Tool schreibt. {#setting.csvDelimiter}\n- Macht aus einem verschachtelten Objekt Spalten mit Punkten im Namen. Aus, wird das Objekt als JSON-Text in eine Zelle geschrieben. {#setting.csvFlatten}\n- Was jede Zeile des CSV beendet. CRLF verlangt der CSV-Standard (RFC 4180). {#setting.csvNewline}\n- Setzt jedes Feld in Anführungszeichen, nicht nur die, die es brauchen. {#setting.csvQuoteAll}\n- Eine Zelle, die mit = + - @ oder einem Tabulator beginnt, erhält ein ' davor, damit eine Tabellenkalkulation sie als Text zeigt und nicht als Formel ausführt. {#setting.csvProtectFormulas}\n- Fügt am Anfang der gespeicherten Datei eine Byte-Order-Mark hinzu, damit Excel sie als UTF-8 liest. {{kit:copy.copy}} bleibt unverändert. {#setting.csvBom}\n- Das Trennzeichen des CSV, das das Tool liest. {{ui:delimiters.auto}} findet es am Text und sagt, welches es gewählt hat. {#setting.jsonDelimiter}\n- Schreibt Zahlen und true oder false als JSON-Werte. Eine Zahl mit führender Null, etwa 01234, bleibt ein String. {#setting.jsonDetectTypes}\n- Was eine leere Zelle wird: null, ein leerer String oder gar kein Schlüssel. {#setting.jsonEmpty}\n- Macht aus einer Spalte wie `address.city` ein verschachteltes Objekt. {#setting.jsonNest}\n- Wie das JSON-Ergebnis eingerückt wird, oder eine Zeile ohne Leerzeichen. {#setting.jsonIndent}\n\n## Grenzen {#limits}\n\n{{facts.limits}}\n\n## Was auf Ihrem Computer bleibt {#privacy}\n\n{{facts.history}}\n\n## Vom neuen Tab aus {#new-tab}\n\n{{facts.newTab}}\n\n## Fragen und Antworten {#faq}\n\n### Welches JSON lässt sich in CSV umwandeln? {#faq.shapes}\n\n- Ein Array von Objekten: Jedes Objekt ist eine Zeile, und die Spalten sind alle ihre Schlüssel, in der Reihenfolge, in der jeder Schlüssel zum ersten Mal auftritt. Ein Schlüssel, den eine Zeile nicht hat, ist eine leere Zelle.\n- Ein Objekt: eine Zeile.\n- Ein Array von Arrays: Jedes Array ist eine Zeile, wie es ist, und Zeilen dürfen verschieden lang sein.\n- Ein Array einfacher Werte: eine Spalte namens `value`.\n\nAnderes JSON, etwa eine Zahl auf oberster Ebene, sagt {{ui:reasons.rootShape}}. Die Einträge des Arrays müssen alle von einer Art sein; weicht einer ab, nennt das Tool die Art des ersten Eintrags und dieses, mit Zeile und Spalte. Ein leeres Array sagt {{ui:notes.emptyArray}}\n\n### Wie werden verschachtelte Objekte und Arrays umgewandelt? {#faq.nested}\n\nBei eingeschaltetem {{ui:options.flatten}} wird ein verschachteltes Objekt zu Spalten mit Punkten im Namen, auf jeder Ebene: `address.city`, `address.geo.lat`. Ein Array kommt als kompakter JSON-Text in eine Zelle, etwa `[\"a\",\"b\"]`, ebenso ein leeres Objekt `{}`. Bei ausgeschaltetem {{ui:options.flatten}} ist auch ein verschachteltes Objekt JSON-Text in einer Zelle. Eine Zeile, die sowohl einen Schlüssel mit Punkt wie `\"a.b\"` als auch ein verschachteltes Objekt hat, das dieselbe Spalte ergibt, ist ein Fehler, weil eine Zeile nicht zwei Werte für eine Spalte haben kann.\n\nAuf dem Rückweg macht {{ui:options.nest}} aus den Spalten mit Punkten wieder verschachtelte Objekte. Der JSON-Text eines Arrays wird als String zurückgelesen.\n\n### Was bedeuten die Fehlermeldungen? {#faq.messages}\n\nJeder Fehler nennt Zeile und Spalte; klicken Sie darauf, um den Cursor dorthin zu setzen.\n\n- {{ui:reasons.unclosedQuote}}: Ein Feld, das mit `\"` beginnt, hat kein schließendes Anführungszeichen, der Rest der Datei wäre also ein Feld. Die genannte Stelle ist das öffnende Anführungszeichen.\n- {{ui:reasons.textAfterQuote}}: In CSV wird ein Anführungszeichen in einem Feld in Anführungszeichen doppelt geschrieben ([RFC 4180, Abschnitt 2](https://www.rfc-editor.org/rfc/rfc4180.html#section-2), Regel 7).\n- Eine Zeile mit mehr Feldern als die Kopfzeile ist ein Fehler am Anfang dieser Zeile. Eine Zeile mit weniger Feldern nicht: Ihre fehlenden Zellen sind leer, und ein Hinweis zählt solche Zeilen.\n- Ein Schlüssel, der sich in einem Objekt des JSON wiederholt: Eine Zeile kann nicht zwei Werte für eine Spalte haben ([RFC 8259, Abschnitt 4](https://www.rfc-editor.org/rfc/rfc8259.html#section-4)).\n- Bei eingeschaltetem {{ui:options.nest}} eine Spalte wie `a` neben `a.b`: `a` wäre Wert und Objekt zugleich.\n- Ungültiges JSON erhält dieselben Meldungen wie {{tool:json}}.\n\n### Wie wählt es das Trennzeichen? {#faq.delimiter}\n\nDas CSV, das es schreibt, nutzt {{ui:options.delimiter}}: standardmäßig {{facts.defaults.csvDelimiter}} oder {{ui:delimiters.semicolon}}, {{ui:delimiters.tab}} oder {{ui:delimiters.pipe}}. Ein Feld kommt in Anführungszeichen, wenn es dieses Trennzeichen, ein Anführungszeichen oder einen Zeilenumbruch enthält; mit {{ui:delimiters.semicolon}} braucht ein Dezimalkomma wie `1,5` also keine Anführungszeichen.\n\nBeim Lesen von CSV mit {{ui:delimiters.auto}} liest das Tool die ersten Datensätze mit jedem der vier. Ein Trennzeichen passt, wenn jeder dieser Datensätze gleich viele Felder hat, mindestens zwei; das mit den meisten Feldern gewinnt. Ein Hinweis nennt das gewählte Trennzeichen. Passt keines, sagt es {{ui:notes.fallback}} Eine `.tsv`-Datei wird mit {{ui:delimiters.tab}} gelesen.\n\n### Warum bleibt eine Zahl im JSON ein String? {#faq.types}\n\nBei eingeschaltetem {{ui:options.detectTypes}} wird eine Zelle nur dann eine JSON-Zahl, wenn sie wie eine JSON-Zahl geschrieben ist ([RFC 8259, Abschnitt 6](https://www.rfc-editor.org/rfc/rfc8259.html#section-6)). `007` und eine PLZ wie `01234` behalten also ihre führende Null als Strings, ebenso `+1`, `1,5`, `.5`, `1 000` und Datumsangaben. `true` und `false`, auch als `True`, `TRUE`, `False` und `FALSE`, werden zu JSON-true und -false; der Text `null` bleibt ein String. Eine Zahl wird mit ihren Ziffern wie geschrieben übernommen, eine 20-stellige ID wird also nicht gerundet. Bei ausgeschaltetem {{ui:options.detectTypes}} ist jede Zelle ein String.\n\n### Ergibt CSV und zurück dasselbe JSON? {#faq.roundtrip}\n\nNicht immer, und das Tool sagt, was sich unterscheidet: Ein Hinweis unter dem CSV listet, was CSV nicht behält.\n\n- `null`, ein leerer String und ein fehlender Schlüssel werden alle zu einer leeren Zelle. Auf dem Rückweg entscheidet {{ui:options.emptyCells}}, was eine leere Zelle wird: {{ui:empties.null}}, {{ui:empties.string}} oder {{ui:empties.omit}}.\n- Ein String, der wie eine Zahl oder true oder false aussieht, etwa `\"42\"`, wird als solche zurückgelesen.\n- Ein Array oder ein Objekt bei ausgeschaltetem {{ui:options.flatten}} wird als String mit JSON-Text zurückgelesen.\n- Die Verschachtelung kommt nur mit {{ui:options.nest}} zurück.\n- Ein leerer Schlüssel wird zu einer Spalte ohne Namen, zurückgelesen als `column_N`.\n\n### Was macht {{ui:options.bom}}? {#faq.bom}\n\nEs setzt eine Byte-Order-Mark, U+FEFF, an den Anfang der Datei, die {{ui:options.save}} schreibt und die den Text als UTF-8 kennzeichnet ([RFC 3629, Abschnitt 6](https://www.rfc-editor.org/rfc/rfc3629.html#section-6)). {{kit:copy.copy}} kopiert den Text ohne sie. Beim Öffnen einer Datei liest das Tool nur UTF-8; eine Datei in einer anderen Kodierung sagt {{ui:status.notUtf8}} Eine Byte-Order-Mark am Anfang eines CSV oder JSON wird übersprungen.\n\n### Wie groß darf eine Datei sein? {#faq.limits}\n\nBis {{facts.limits.MAX_INPUT}} Zeichen; darüber {{ui:status.tooLarge max=MAX_INPUT}} Eine Datei mit mehr Byte wird nicht gelesen: {{ui:status.fileTooLarge max=MAX_INPUT}} Eingaben bis {{facts.limits.LIVE_INPUT}} Zeichen werden bei jeder Änderung umgewandelt. Eine größere sagt {{ui:status.large}} und wird in einem Hintergrund-Worker umgewandelt. JSON, das tiefer als {{facts.limits.MAX_DEPTH}} Ebenen verschachtelt ist, wird abgelehnt, ebenso ein Spaltenname mit Punkten über so viele Ebenen bei eingeschaltetem {{ui:options.nest}}.\n\n### Werden meine Daten irgendwohin gesendet? {#faq.sent}\n\nNein. Das Tool wandelt im Browser-Tab um, und sein Code stellt keine Netzwerkanfrage, es funktioniert also auch offline. Mit Pro speichert der Verlauf Tabellen bis {{facts.limits.LIVE_INPUT}} Zeichen in diesem Browser im Klartext: Ein Master-Passwort verschlüsselt sie nicht. Eine größere Tabelle wird gar nicht gespeichert, nicht einmal ihre Optionen.\n\n### Welchen Standards folgt es? {#faq.standards}\n\n[RFC 4180](https://www.rfc-editor.org/rfc/rfc4180.html) für CSV: Ein Feld mit dem Trennzeichen, einem Anführungszeichen oder einem Zeilenumbruch kommt in Anführungszeichen, ein Anführungszeichen darin wird verdoppelt, und Zeilen enden mit {{facts.defaults.csvNewline}}, sofern Sie in {{ui:options.lineBreaks}} nicht LF wählen. Beim Lesen nimmt es auch Zeilen, die mit LF oder CR allein enden, überspringt leere Zeilen und behält Leerzeichen um einen Wert als dessen Teil. [RFC 8259](https://www.rfc-editor.org/rfc/rfc8259.html) für JSON.\n\n## Verwandte Tools {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   },
    "en": {
     "front": {
      "slug": "json-csv",
@@ -1375,6 +1485,447 @@
      ]
     },
     "body": "\n# JSON to CSV and CSV to JSON\n\n{{facts.summary}}\n\n{{media.demo}}\n\nThe JSON and CSV tool turns a JSON array into a table that a spreadsheet opens, and a CSV file back into JSON. It runs\nin the browser tab and works offline: the data is never sent anywhere.\n\nNumbers keep the digits they were written with, so a 20-digit id is not rounded. Columns follow the order in which the\nkeys first appear, and a nested object becomes columns named with dots, such as `address.city`.\n\n## How it works {#how}\n\nChoose {{ui:history.kinds.to-csv}} or {{ui:history.kinds.to-json}}, then paste the text, or open a file with\n{{ui:options.openFile}}. A `.json` file switches to {{ui:history.kinds.to-csv}}, a `.csv` or `.tsv` file to\n{{ui:history.kinds.to-json}}. The result appears at once. Under the input the tool says whether the input is valid, or\nnames the line and the column of the first error. Notes under the result give the size of the table and say what CSV\ncannot keep.\n\n{{ui:options.swap}} puts the result into the input and turns the direction around, with the same delimiter. Input of up\nto {{facts.limits.LIVE_INPUT}} characters is converted on every change; a larger one waits for {{ui:options.run}} and is\nconverted in a background worker. The tool takes up to {{facts.limits.MAX_INPUT}} characters.\n\n## Step by step {#steps}\n\n### From JSON to CSV and back {#tour.main}\n\n1. Paste a JSON array: each key becomes a column, nested ones with dots. {#step.main.paste}\n2. Choose {{ui:delimiters.semicolon}} for a spreadsheet that reads decimal commas. {#step.main.delimiter}\n3. {{ui:options.swap}} turns the CSV back into JSON. {#step.main.swap}\n4. {{ui:options.nest}} rebuilds the nested object from the dotted column. {#step.main.nest}\n\n### Open a CSV file from a spreadsheet {#tour.file}\n\n1. Open a CSV file: the delimiter is found, and a zip code keeps its leading zero. {#step.file.open}\n2. Without {{ui:options.detectTypes}}, every value stays a string. {#step.file.types}\n\n## Settings {#settings}\n\n{{facts.settings}}\n\n- Which way the tool converts. Opening a file chooses it for that visit only. {#setting.direction}\n- In {{ui:history.kinds.to-csv}}, writes the column names as the first line. In {{ui:history.kinds.to-json}}, reads the\n  first line as the names; without it every row becomes an array. {#setting.header}\n- The character between the fields of the CSV the tool writes. {#setting.csvDelimiter}\n- Turns a nested object into columns named with dots. Off, the object is written into one cell as JSON text.\n  {#setting.csvFlatten}\n- What ends each line of the CSV. CRLF is what the CSV standard (RFC 4180) asks for. {#setting.csvNewline}\n- Puts every field in quotes, not only the ones that need them. {#setting.csvQuoteAll}\n- A cell that starts with = + - @ or a tab gets a ' in front, so a spreadsheet shows it as text and does not run it as a\n  formula. {#setting.csvProtectFormulas}\n- Adds a byte order mark at the start of the saved file, so Excel reads it as UTF-8. {{kit:copy.copy}} is not changed.\n  {#setting.csvBom}\n- The delimiter of the CSV the tool reads. {{ui:delimiters.auto}} finds it from the text and says which one it chose.\n  {#setting.jsonDelimiter}\n- Writes numbers and true or false as JSON values. A number with a leading zero, such as 01234, stays a string.\n  {#setting.jsonDetectTypes}\n- What an empty cell becomes: null, an empty string, or no key at all. {#setting.jsonEmpty}\n- Turns a column such as `address.city` into a nested object. {#setting.jsonNest}\n- How the JSON result is indented, or one line without spaces. {#setting.jsonIndent}\n\n## Limits {#limits}\n\n{{facts.limits}}\n\n## What stays on your computer {#privacy}\n\n{{facts.history}}\n\n## From the new tab {#new-tab}\n\n{{facts.newTab}}\n\n## Questions and answers {#faq}\n\n### Which JSON can it turn into CSV? {#faq.shapes}\n\n- An array of objects: each object is a row, and the columns are all their keys, in the order in which each key first\n  appears. A key that a row does not have is an empty cell.\n- One object: one row.\n- An array of arrays: each array is a row as it is, and rows may differ in length.\n- An array of plain values: one column named `value`.\n\nAny other JSON, such as a number at the top, says {{ui:reasons.rootShape}}. The items of the array must all be of one\nkind; when one differs, the tool names the kind of the first item and of that one, with its line and column. An empty\narray says {{ui:notes.emptyArray}}\n\n### How are nested objects and arrays converted? {#faq.nested}\n\nWith {{ui:options.flatten}} on, a nested object becomes columns named with dots, on every level: `address.city`,\n`address.geo.lat`. An array goes into one cell as compact JSON text, such as `[\"a\",\"b\"]`, and so does an empty object\n`{}`. With {{ui:options.flatten}} off, a nested object is JSON text in one cell too. A row that has both a key with a dot,\nsuch as `\"a.b\"`, and a nested object that gives the same column is an error, because a row can't have two values for\none column.\n\nGoing back, {{ui:options.nest}} turns the dotted columns into nested objects again. The JSON text of an array is read\nback as a string.\n\n### What do the error messages mean? {#faq.messages}\n\nEach error names the line and the column; press it to put the caret there.\n\n- {{ui:reasons.unclosedQuote}}: a field that starts with `\"` has no closing quote, so the rest of the file would be\n  one field. The place named is the opening quote.\n- {{ui:reasons.textAfterQuote}}: in CSV a quote inside a quoted field is written twice\n  ([RFC 4180, section 2](https://www.rfc-editor.org/rfc/rfc4180.html#section-2), rule 7).\n- A row with more fields than the header row is an error at the start of that row. A row with fewer fields is not:\n  its missing cells are empty, and a note counts such rows.\n- A key that repeats in one object of the JSON: a row can't have two values for one column\n  ([RFC 8259, section 4](https://www.rfc-editor.org/rfc/rfc8259.html#section-4)).\n- With {{ui:options.nest}} on, a column such as `a` next to `a.b`: `a` would be both a value and an object.\n- JSON that is not valid gets the same messages as {{tool:json}}.\n\n### How does it choose the delimiter? {#faq.delimiter}\n\nThe CSV it writes uses {{ui:options.delimiter}}: {{facts.defaults.csvDelimiter}} by default, or\n{{ui:delimiters.semicolon}}, {{ui:delimiters.tab}} or {{ui:delimiters.pipe}}. A field is quoted when it holds that\ndelimiter, a quote or a line break, so with {{ui:delimiters.semicolon}} a decimal comma such as `1,5` needs no quotes.\n\nReading CSV with {{ui:delimiters.auto}}, the tool reads the first records with each of the four. A delimiter fits when\nevery one of those records has the same number of fields, at least two; the one that gives the most fields wins. A note\nnames the delimiter it chose. When none fits, it says {{ui:notes.fallback}} A `.tsv` file is read with\n{{ui:delimiters.tab}}.\n\n### Why does a number stay a string in the JSON? {#faq.types}\n\nWith {{ui:options.detectTypes}} on, a cell becomes a JSON number only when it is written as a JSON number\n([RFC 8259, section 6](https://www.rfc-editor.org/rfc/rfc8259.html#section-6)). So `007` and a zip code such as `01234` keep\ntheir leading zero as strings, and so do `+1`, `1,5`, `.5`, `1 000` and dates. `true` and `false`, also as `True`,\n`TRUE`, `False` and `FALSE`, become JSON true and false; the text `null` stays a string. A number is copied with its\ndigits as written, so a 20-digit id is not rounded. With {{ui:options.detectTypes}} off, every cell is a string.\n\n### Will CSV and back give me the same JSON? {#faq.roundtrip}\n\nNot always, and the tool says what will differ: a note under the CSV lists what CSV does not keep.\n\n- `null`, an empty string and a missing key all become an empty cell. Going back, {{ui:options.emptyCells}} decides what\n  an empty cell becomes: {{ui:empties.null}}, {{ui:empties.string}} or {{ui:empties.omit}}.\n- A string that looks like a number or true or false, such as `\"42\"`, is read back as one.\n- An array, or an object with {{ui:options.flatten}} off, is read back as a string of JSON text.\n- Nesting comes back only with {{ui:options.nest}}.\n- An empty key becomes a column without a name, read back as `column_N`.\n\n### What does {{ui:options.bom}} do? {#faq.bom}\n\nIt puts a byte order mark, U+FEFF, at the start of the file that {{ui:options.save}} writes, which marks the text as\nUTF-8 ([RFC 3629, section 6](https://www.rfc-editor.org/rfc/rfc3629.html#section-6)). {{kit:copy.copy}} copies the text\nwithout it. Opening a file, the tool reads only UTF-8; a file in another encoding says {{ui:status.notUtf8}} A byte\norder mark at the start of a CSV or a JSON is skipped.\n\n### How large a file can it take? {#faq.limits}\n\nUp to {{facts.limits.MAX_INPUT}} characters; above that, {{ui:status.tooLarge max=MAX_INPUT}} A file of more bytes\nthan that is not read: {{ui:status.fileTooLarge max=MAX_INPUT}} Input of up to {{facts.limits.LIVE_INPUT}} characters\nis converted on every change. A larger one says {{ui:status.large}} and is\nconverted in a background worker. JSON nested deeper than {{facts.limits.MAX_DEPTH}} levels is refused, and so is a\ndotted column name of that many levels with {{ui:options.nest}} on.\n\n### Is my data sent anywhere? {#faq.sent}\n\nNo. The tool converts in the browser tab, and its code makes no network request, so it works offline too. With Pro, the\nhistory keeps tables of up to {{facts.limits.LIVE_INPUT}} characters in this browser, in clear: a master password does\nnot encrypt them. A larger table is not kept at all, not even its options.\n\n### Which standards does it follow? {#faq.standards}\n\n[RFC 4180](https://www.rfc-editor.org/rfc/rfc4180.html) for CSV: a field with the delimiter, a quote or a line break is\nquoted, a quote inside is doubled, and lines end with {{facts.defaults.csvNewline}} unless you choose LF in\n{{ui:options.lineBreaks}}. Reading, it also takes lines that end with LF or CR alone, skips blank lines, and keeps the\nspaces around a value as part of it. [RFC 8259](https://www.rfc-editor.org/rfc/rfc8259.html) for JSON.\n\n## Related tools {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   },
+   "es": {
+    "front": {
+     "slug": "json-csv",
+     "params": {
+      "demo": {
+       "tour": "main",
+       "poster": "csv"
+      },
+      "settings": {
+       "direction": {
+        "label": "ui:options.direction",
+        "values": {
+         "to-csv": "ui:history.kinds.to-csv",
+         "to-json": "ui:history.kinds.to-json"
+        }
+       },
+       "header": {
+        "label": "ui:options.header"
+       },
+       "csvDelimiter": {
+        "label": "ui:options.delimiter",
+        "values": {
+         "comma": "ui:delimiters.comma",
+         "semicolon": "ui:delimiters.semicolon",
+         "tab": "ui:delimiters.tab",
+         "pipe": "ui:delimiters.pipe"
+        },
+        "shot": "semicolon"
+       },
+       "csvFlatten": {
+        "label": "ui:options.flatten",
+        "shot": "csv"
+       },
+       "csvNewline": {
+        "label": "ui:options.lineBreaks",
+        "values": {
+         "crlf": "CRLF",
+         "lf": "LF"
+        }
+       },
+       "csvQuoteAll": {
+        "label": "ui:options.quoteAll"
+       },
+       "csvProtectFormulas": {
+        "label": "ui:options.protect"
+       },
+       "csvBom": {
+        "label": "ui:options.bom"
+       },
+       "jsonDelimiter": {
+        "label": "ui:options.delimiter",
+        "values": {
+         "auto": "ui:delimiters.auto",
+         "comma": "ui:delimiters.comma",
+         "semicolon": "ui:delimiters.semicolon",
+         "tab": "ui:delimiters.tab",
+         "pipe": "ui:delimiters.pipe"
+        },
+        "shot": "opened"
+       },
+       "jsonDetectTypes": {
+        "label": "ui:options.detectTypes",
+        "shot": "strings"
+       },
+       "jsonEmpty": {
+        "label": "ui:options.emptyCells",
+        "values": {
+         "null": "ui:empties.null",
+         "string": "ui:empties.string",
+         "omit": "ui:empties.omit"
+        }
+       },
+       "jsonNest": {
+        "label": "ui:options.nest",
+        "shot": "nested"
+       },
+       "jsonIndent": {
+        "label": "ui:options.indent",
+        "values": {
+         "2": "ui:layouts.two",
+         "4": "ui:layouts.four",
+         "tab": "ui:layouts.tab",
+         "minify": "ui:layouts.minify"
+        }
+       }
+      },
+      "limits": [
+       "LIVE_INPUT",
+       "MAX_INPUT",
+       "MAX_DEPTH"
+      ],
+      "keyphrases": [
+       "json a csv",
+       "csv a json"
+      ]
+     },
+     "title": "Conversor de JSON a CSV y de CSV a JSON",
+     "description": "Convierte un array JSON en CSV para Excel o Google Sheets, y CSV de vuelta en JSON. Los números se respetan y la tabla no sale de tu ordenador.",
+     "draft": true,
+     "keywords": [
+      "json a csv",
+      "csv a json",
+      "convertir json a csv",
+      "json a excel",
+      "conversor csv a json",
+      "tsv a json"
+     ]
+    },
+    "body": "\n# De JSON a CSV y de CSV a JSON\n\n{{facts.summary}}\n\n{{media.demo}}\n\nLa herramienta JSON y CSV convierte un array JSON en una tabla que abre una hoja de cálculo, y un archivo CSV de vuelta\nen JSON. Funciona en la pestaña del navegador y sin conexión: los datos no se envían a ningún sitio.\n\nLos números conservan los dígitos con que se escribieron, así que un id de 20 dígitos no se redondea. Las columnas siguen\nel orden en que aparecen las claves por primera vez, y un objeto anidado se convierte en columnas con nombres con puntos,\ncomo `address.city`.\n\n## Cómo funciona {#how}\n\nElige {{ui:history.kinds.to-csv}} o {{ui:history.kinds.to-json}}, luego pega el texto o abre un archivo con\n{{ui:options.openFile}}. Un archivo `.json` cambia a {{ui:history.kinds.to-csv}}, uno `.csv` o `.tsv` a\n{{ui:history.kinds.to-json}}. El resultado aparece al instante. Bajo la entrada, la herramienta dice si es válida o\nnombra la línea y la columna del primer error. Las notas bajo el resultado dan el tamaño de la tabla y dicen qué no puede\nconservar CSV.\n\n{{ui:options.swap}} pone el resultado en la entrada y da la vuelta a la dirección, con el mismo delimitador. Una entrada\nde hasta {{facts.limits.LIVE_INPUT}} caracteres se convierte con cada cambio; una mayor espera a {{ui:options.run}} y se\nconvierte en un worker en segundo plano. La herramienta admite hasta {{facts.limits.MAX_INPUT}} caracteres.\n\n## Paso a paso {#steps}\n\n### De JSON a CSV y de vuelta {#tour.main}\n\n1. Pega un array JSON: cada clave es una columna, las anidadas con puntos. {#step.main.paste}\n2. Elige {{ui:delimiters.semicolon}} para una hoja que lee comas decimales. {#step.main.delimiter}\n3. {{ui:options.swap}} devuelve el CSV a JSON. {#step.main.swap}\n4. {{ui:options.nest}} reconstruye el objeto anidado. {#step.main.nest}\n\n### Abrir un archivo CSV de una hoja de cálculo {#tour.file}\n\n1. Abre un CSV: se halla el delimitador y un código postal conserva su cero inicial. {#step.file.open}\n2. Sin {{ui:options.detectTypes}}, todo valor sigue siendo una cadena. {#step.file.types}\n\n## Ajustes {#settings}\n\n{{facts.settings}}\n\n- En qué dirección convierte la herramienta. Abrir un archivo la elige solo para esa visita. {#setting.direction}\n- En {{ui:history.kinds.to-csv}}, escribe los nombres de columna como primera línea. En {{ui:history.kinds.to-json}}, lee\n  la primera línea como los nombres; sin esto, cada fila se convierte en un array. {#setting.header}\n- El carácter entre los campos del CSV que escribe la herramienta. {#setting.csvDelimiter}\n- Convierte un objeto anidado en columnas con nombres con puntos. Desactivado, el objeto se escribe en una celda como\n  texto JSON. {#setting.csvFlatten}\n- Qué termina cada línea del CSV. CRLF es lo que pide el estándar CSV (RFC 4180). {#setting.csvNewline}\n- Pone todos los campos entre comillas, no solo los que lo necesitan. {#setting.csvQuoteAll}\n- Una celda que empieza por = + - @ o un tabulador lleva un ' delante, para que una hoja de cálculo la muestre como texto\n  y no la ejecute como fórmula. {#setting.csvProtectFormulas}\n- Añade una marca de orden de bytes al principio del archivo guardado, para que Excel lo lea como UTF-8.\n  {{kit:copy.copy}} no cambia. {#setting.csvBom}\n- El delimitador del CSV que lee la herramienta. {{ui:delimiters.auto}} lo halla a partir del texto y dice cuál eligió.\n  {#setting.jsonDelimiter}\n- Escribe números y true o false como valores JSON. Un número con cero inicial, como 01234, sigue siendo una cadena.\n  {#setting.jsonDetectTypes}\n- En qué se convierte una celda vacía: null, una cadena vacía o ninguna clave. {#setting.jsonEmpty}\n- Convierte una columna como `address.city` en un objeto anidado. {#setting.jsonNest}\n- Cómo se sangra el resultado JSON, o una línea sin espacios. {#setting.jsonIndent}\n\n## Límites {#limits}\n\n{{facts.limits}}\n\n## Qué se queda en tu ordenador {#privacy}\n\n{{facts.history}}\n\n## Desde la pestaña nueva {#new-tab}\n\n{{facts.newTab}}\n\n## Preguntas y respuestas {#faq}\n\n### ¿Qué JSON puede convertir en CSV? {#faq.shapes}\n\n- Un array de objetos: cada objeto es una fila, y las columnas son todas sus claves, en el orden en que cada clave\n  aparece por primera vez. Una clave que una fila no tiene es una celda vacía.\n- Un objeto: una fila.\n- Un array de arrays: cada array es una fila tal cual, y las filas pueden tener longitudes distintas.\n- Un array de valores simples: una columna llamada `value`.\n\nCualquier otro JSON, como un número en la raíz, dice {{ui:reasons.rootShape}}. Los elementos del array deben ser todos del\nmismo tipo; cuando uno difiere, la herramienta nombra el tipo del primer elemento y del que difiere, con su línea y\ncolumna. Un array vacío dice {{ui:notes.emptyArray}}\n\n### ¿Cómo se convierten los objetos y arrays anidados? {#faq.nested}\n\nCon {{ui:options.flatten}} activado, un objeto anidado se convierte en columnas con nombres con puntos, en todos los\nniveles: `address.city`, `address.geo.lat`. Un array va en una celda como texto JSON compacto, como `[\"a\",\"b\"]`, y lo\nmismo un objeto vacío `{}`. Con {{ui:options.flatten}} desactivado, un objeto anidado también es texto JSON en una\ncelda. Una fila que tiene a la vez una clave con punto, como `\"a.b\"`, y un objeto anidado que da la misma columna es un\nerror, porque una fila no puede tener dos valores para una columna.\n\nAl volver, {{ui:options.nest}} convierte las columnas con puntos de nuevo en objetos anidados. El texto JSON de un array\nse lee de vuelta como cadena.\n\n### ¿Qué significan los mensajes de error? {#faq.messages}\n\nCada error nombra la línea y la columna; púlsalo para poner el cursor ahí.\n\n- {{ui:reasons.unclosedQuote}}: un campo que empieza por `\"` no tiene comilla de cierre, así que el resto del archivo\n  sería un solo campo. El lugar nombrado es la comilla de apertura.\n- {{ui:reasons.textAfterQuote}}: en CSV una comilla dentro de un campo entrecomillado se escribe dos veces\n  ([RFC 4180, sección 2](https://www.rfc-editor.org/rfc/rfc4180.html#section-2), regla 7).\n- Una fila con más campos que la fila de encabezado es un error al comienzo de esa fila. Una fila con menos campos no lo\n  es: sus celdas que faltan quedan vacías, y una nota cuenta esas filas.\n- Una clave repetida en un objeto del JSON: una fila no puede tener dos valores para una columna\n  ([RFC 8259, sección 4](https://www.rfc-editor.org/rfc/rfc8259.html#section-4)).\n- Con {{ui:options.nest}} activado, una columna como `a` junto a `a.b`: `a` sería a la vez un valor y un objeto.\n- El JSON que no es válido recibe los mismos mensajes que {{tool:json}}.\n\n### ¿Cómo elige el delimitador? {#faq.delimiter}\n\nEl CSV que escribe usa {{ui:options.delimiter}}: {{facts.defaults.csvDelimiter}} por defecto, o\n{{ui:delimiters.semicolon}}, {{ui:delimiters.tab}} o {{ui:delimiters.pipe}}. Un campo se entrecomilla cuando contiene ese\ndelimitador, una comilla o un salto de línea, así que con {{ui:delimiters.semicolon}} una coma decimal como `1,5` no\nnecesita comillas.\n\nAl leer CSV con {{ui:delimiters.auto}}, la herramienta lee los primeros registros con cada uno de los cuatro. Un\ndelimitador sirve cuando todos esos registros tienen el mismo número de campos, al menos dos; gana el que da más campos.\nUna nota nombra el delimitador que eligió. Cuando ninguno sirve, dice {{ui:notes.fallback}} Un archivo `.tsv` se lee con\n{{ui:delimiters.tab}}.\n\n### ¿Por qué un número sigue siendo una cadena en el JSON? {#faq.types}\n\nCon {{ui:options.detectTypes}} activado, una celda se convierte en número JSON solo cuando está escrita como número JSON\n([RFC 8259, sección 6](https://www.rfc-editor.org/rfc/rfc8259.html#section-6)). Así, `007` y un código postal como\n`01234` conservan su cero inicial como cadenas, y lo mismo `+1`, `1,5`, `.5`, `1 000` y las fechas. `true` y `false`,\ntambién como `True`, `TRUE`, `False` y `FALSE`, se convierten en true y false de JSON; el texto `null` sigue siendo una\ncadena. Un número se copia con sus dígitos tal como están escritos, así que un id de 20 dígitos no se redondea. Con\n{{ui:options.detectTypes}} desactivado, toda celda es una cadena.\n\n### ¿De CSV y de vuelta obtengo el mismo JSON? {#faq.roundtrip}\n\nNo siempre, y la herramienta dice qué será distinto: una nota bajo el CSV lista lo que CSV no conserva.\n\n- `null`, una cadena vacía y una clave que falta se convierten en una celda vacía. Al volver, {{ui:options.emptyCells}}\n  decide en qué se convierte una celda vacía: {{ui:empties.null}}, {{ui:empties.string}} o {{ui:empties.omit}}.\n- Una cadena que parece un número o true o false, como `\"42\"`, se lee de vuelta como tal.\n- Un array, o un objeto con {{ui:options.flatten}} desactivado, se lee de vuelta como una cadena de texto JSON.\n- El anidamiento vuelve solo con {{ui:options.nest}}.\n- Una clave vacía se convierte en una columna sin nombre, que se lee de vuelta como `column_N`.\n\n### ¿Qué hace {{ui:options.bom}}? {#faq.bom}\n\nPone una marca de orden de bytes, U+FEFF, al principio del archivo que escribe {{ui:options.save}}, que marca el texto\ncomo UTF-8 ([RFC 3629, sección 6](https://www.rfc-editor.org/rfc/rfc3629.html#section-6)). {{kit:copy.copy}} copia el\ntexto sin ella. Al abrir un archivo, la herramienta lee solo UTF-8; un archivo en otra codificación dice\n{{ui:status.notUtf8}} Una marca de orden de bytes al principio de un CSV o un JSON se omite.\n\n### ¿Qué tamaño de archivo admite? {#faq.limits}\n\nHasta {{facts.limits.MAX_INPUT}} caracteres; por encima, {{ui:status.tooLarge max=MAX_INPUT}} Un archivo de más bytes que\neso no se lee: {{ui:status.fileTooLarge max=MAX_INPUT}} Una entrada de hasta {{facts.limits.LIVE_INPUT}} caracteres se\nconvierte con cada cambio. Una mayor dice {{ui:status.large}} y se convierte en un worker en segundo plano. Un JSON\nanidado a más de {{facts.limits.MAX_DEPTH}} niveles se rechaza, y también un nombre de columna con puntos de tantos\nniveles con {{ui:options.nest}} activado.\n\n### ¿Se envían mis datos a algún sitio? {#faq.sent}\n\nNo. La herramienta convierte en la pestaña del navegador, y su código no hace ninguna petición de red, así que funciona\ntambién sin conexión. Con Pro, el historial guarda en este navegador tablas de hasta {{facts.limits.LIVE_INPUT}}\ncaracteres, en claro: una contraseña maestra no las cifra. Una tabla mayor no se guarda en absoluto, ni siquiera sus\nopciones.\n\n### ¿Qué estándares sigue? {#faq.standards}\n\nLa [RFC 4180](https://www.rfc-editor.org/rfc/rfc4180.html) para CSV: un campo con el delimitador, una comilla o un salto\nde línea se entrecomilla, una comilla dentro se duplica, y las líneas terminan con {{facts.defaults.csvNewline}} salvo\nque elijas LF en {{ui:options.lineBreaks}}. Al leer, también acepta líneas que terminan en LF o CR solos, omite las\nlíneas en blanco y conserva los espacios alrededor de un valor como parte de él.\nLa [RFC 8259](https://www.rfc-editor.org/rfc/rfc8259.html) para JSON.\n\n## Herramientas relacionadas {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   },
+   "fr": {
+    "front": {
+     "slug": "json-csv",
+     "params": {
+      "demo": {
+       "tour": "main",
+       "poster": "csv"
+      },
+      "settings": {
+       "direction": {
+        "label": "ui:options.direction",
+        "values": {
+         "to-csv": "ui:history.kinds.to-csv",
+         "to-json": "ui:history.kinds.to-json"
+        }
+       },
+       "header": {
+        "label": "ui:options.header"
+       },
+       "csvDelimiter": {
+        "label": "ui:options.delimiter",
+        "values": {
+         "comma": "ui:delimiters.comma",
+         "semicolon": "ui:delimiters.semicolon",
+         "tab": "ui:delimiters.tab",
+         "pipe": "ui:delimiters.pipe"
+        },
+        "shot": "semicolon"
+       },
+       "csvFlatten": {
+        "label": "ui:options.flatten",
+        "shot": "csv"
+       },
+       "csvNewline": {
+        "label": "ui:options.lineBreaks",
+        "values": {
+         "crlf": "CRLF",
+         "lf": "LF"
+        }
+       },
+       "csvQuoteAll": {
+        "label": "ui:options.quoteAll"
+       },
+       "csvProtectFormulas": {
+        "label": "ui:options.protect"
+       },
+       "csvBom": {
+        "label": "ui:options.bom"
+       },
+       "jsonDelimiter": {
+        "label": "ui:options.delimiter",
+        "values": {
+         "auto": "ui:delimiters.auto",
+         "comma": "ui:delimiters.comma",
+         "semicolon": "ui:delimiters.semicolon",
+         "tab": "ui:delimiters.tab",
+         "pipe": "ui:delimiters.pipe"
+        },
+        "shot": "opened"
+       },
+       "jsonDetectTypes": {
+        "label": "ui:options.detectTypes",
+        "shot": "strings"
+       },
+       "jsonEmpty": {
+        "label": "ui:options.emptyCells",
+        "values": {
+         "null": "ui:empties.null",
+         "string": "ui:empties.string",
+         "omit": "ui:empties.omit"
+        }
+       },
+       "jsonNest": {
+        "label": "ui:options.nest",
+        "shot": "nested"
+       },
+       "jsonIndent": {
+        "label": "ui:options.indent",
+        "values": {
+         "2": "ui:layouts.two",
+         "4": "ui:layouts.four",
+         "tab": "ui:layouts.tab",
+         "minify": "ui:layouts.minify"
+        }
+       }
+      },
+      "limits": [
+       "LIVE_INPUT",
+       "MAX_INPUT",
+       "MAX_DEPTH"
+      ],
+      "keyphrases": [
+       "json en csv",
+       "csv en json"
+      ]
+     },
+     "title": "Convertisseur JSON en CSV et CSV en JSON",
+     "description": "Transformez un tableau JSON en CSV pour Excel ou Google Sheets, et du CSV en JSON. Les nombres restent tels qu’écrits, rien ne quitte votre ordinateur.",
+     "draft": true,
+     "keywords": [
+      "json en csv",
+      "csv en json",
+      "convertir json en csv",
+      "json en excel",
+      "convertisseur csv en json",
+      "tsv en json",
+      "json to csv"
+     ]
+    },
+    "body": "\n# JSON en CSV et CSV en JSON\n\n{{facts.summary}}\n\n{{media.demo}}\n\nL’outil JSON et CSV transforme un tableau JSON en un tableau que s’ouvre un tableur, et un fichier CSV en JSON. Il\ntourne dans l’onglet du navigateur et fonctionne hors ligne : les données ne sont jamais envoyées ailleurs.\n\nLes nombres gardent les chiffres avec lesquels ils ont été écrits, un identifiant de 20 chiffres n’est donc pas\narrondi. Les colonnes suivent l’ordre dans lequel les clés apparaissent d’abord, et un objet imbriqué devient des\ncolonnes nommées avec des points, comme `address.city`.\n\n## Comment ça marche {#how}\n\nChoisissez {{ui:history.kinds.to-csv}} ou {{ui:history.kinds.to-json}}, puis collez le texte, ou ouvrez un fichier avec\n{{ui:options.openFile}}. Un fichier `.json` passe à {{ui:history.kinds.to-csv}}, un fichier `.csv` ou `.tsv` à\n{{ui:history.kinds.to-json}}. Le résultat apparaît aussitôt. Sous l’entrée, l’outil dit si l’entrée est valide, ou\ndonne la ligne et la colonne de la première erreur. Des notes sous le résultat donnent la taille du tableau et disent ce\nque le CSV ne peut pas garder.\n\n{{ui:options.swap}} met le résultat dans l’entrée et retourne le sens, avec le même séparateur. Une entrée jusqu’à\n{{facts.limits.LIVE_INPUT}} caractères est convertie à chaque modification ; une plus grande attend {{ui:options.run}}\net est convertie dans un worker en arrière-plan. L’outil accepte jusqu’à {{facts.limits.MAX_INPUT}} caractères.\n\n## Pas à pas {#steps}\n\n### Du JSON au CSV et retour {#tour.main}\n\n1. Collez un tableau JSON : chaque clé devient une colonne. {#step.main.paste}\n2. {{ui:delimiters.semicolon}} pour un tableur qui lit les virgules décimales. {#step.main.delimiter}\n3. {{ui:options.swap}} retransforme le CSV en JSON. {#step.main.swap}\n4. {{ui:options.nest}} reconstruit l’objet imbriqué. {#step.main.nest}\n\n### Ouvrir un fichier CSV d’un tableur {#tour.file}\n\n1. Ouvrez un CSV : le séparateur est trouvé, un code postal garde son zéro initial. {#step.file.open}\n2. Sans {{ui:options.detectTypes}}, chaque valeur reste une chaîne. {#step.file.types}\n\n## Réglages {#settings}\n\n{{facts.settings}}\n\n- Le sens dans lequel l’outil convertit. Ouvrir un fichier le choisit pour cette visite seulement. {#setting.direction}\n- En {{ui:history.kinds.to-csv}}, écrit les noms de colonnes comme première ligne. En {{ui:history.kinds.to-json}}, lit\n  la première ligne comme les noms ; sans cela, chaque ligne devient un tableau. {#setting.header}\n- Le caractère entre les champs du CSV que l’outil écrit. {#setting.csvDelimiter}\n- Transforme un objet imbriqué en colonnes nommées avec des points. Désactivé, l’objet est écrit dans une seule cellule\n  comme texte JSON. {#setting.csvFlatten}\n- Ce qui termine chaque ligne du CSV. CRLF est ce que demande la norme CSV (RFC 4180). {#setting.csvNewline}\n- Met chaque champ entre guillemets, pas seulement ceux qui en ont besoin. {#setting.csvQuoteAll}\n- Une cellule qui commence par = + - @ ou une tabulation reçoit un ' devant, pour qu’un tableur la montre comme du\n  texte et ne l’exécute pas comme une formule. {#setting.csvProtectFormulas}\n- Ajoute une marque d’ordre des octets au début du fichier enregistré, pour qu’Excel le lise en UTF-8.\n  {{kit:copy.copy}} n’est pas changé. {#setting.csvBom}\n- Le séparateur du CSV que l’outil lit. {{ui:delimiters.auto}} le trouve d’après le texte et dit lequel il a choisi.\n  {#setting.jsonDelimiter}\n- Écrit les nombres et true ou false comme valeurs JSON. Un nombre avec un zéro initial, comme 01234, reste une chaîne.\n  {#setting.jsonDetectTypes}\n- Ce que devient une cellule vide : null, une chaîne vide, ou aucune clé du tout. {#setting.jsonEmpty}\n- Transforme une colonne comme `address.city` en objet imbriqué. {#setting.jsonNest}\n- Comment le résultat JSON est indenté, ou une seule ligne sans espaces. {#setting.jsonIndent}\n\n## Limites {#limits}\n\n{{facts.limits}}\n\n## Ce qui reste sur votre ordinateur {#privacy}\n\n{{facts.history}}\n\n## Depuis le nouvel onglet {#new-tab}\n\n{{facts.newTab}}\n\n## Questions et réponses {#faq}\n\n### Quel JSON peut-il transformer en CSV ? {#faq.shapes}\n\n- Un tableau d’objets : chaque objet est une ligne, et les colonnes sont toutes leurs clés, dans l’ordre où chaque clé\n  apparaît d’abord. Une clé qu’une ligne n’a pas est une cellule vide.\n- Un objet : une ligne.\n- Un tableau de tableaux : chaque tableau est une ligne telle quelle, et les lignes peuvent différer en longueur.\n- Un tableau de valeurs simples : une colonne nommée `value`.\n\nTout autre JSON, comme un nombre au sommet, dit {{ui:reasons.rootShape}}. Les éléments du tableau doivent tous être du\nmême genre ; quand l’un diffère, l’outil nomme le genre du premier élément et de celui-ci, avec sa ligne et sa colonne.\nUn tableau vide dit {{ui:notes.emptyArray}}\n\n### Comment les objets et tableaux imbriqués sont-ils convertis ? {#faq.nested}\n\nAvec {{ui:options.flatten}} activé, un objet imbriqué devient des colonnes nommées avec des points, à chaque niveau :\n`address.city`, `address.geo.lat`. Un tableau va dans une seule cellule comme texte JSON compact, tel que `[\"a\",\"b\"]`, et\nun objet vide `{}` aussi. Avec {{ui:options.flatten}} désactivé, un objet imbriqué est aussi du texte JSON dans une\nseule cellule. Une ligne qui a à la fois une clé avec un point, comme `\"a.b\"`, et un objet imbriqué qui donne la même\ncolonne est une erreur, car une ligne ne peut pas avoir deux valeurs pour une colonne.\n\nAu retour, {{ui:options.nest}} retransforme les colonnes à points en objets imbriqués. Le texte JSON d’un tableau est\nrelu comme une chaîne.\n\n### Que signifient les messages d’erreur ? {#faq.messages}\n\nChaque erreur donne la ligne et la colonne ; appuyez dessus pour y placer le curseur.\n\n- {{ui:reasons.unclosedQuote}} : un champ qui commence par `\"` n’a pas de guillemet fermant, le reste du fichier ne\n  serait donc qu’un champ. L’endroit nommé est le guillemet ouvrant.\n- {{ui:reasons.textAfterQuote}} : en CSV, un guillemet dans un champ entre guillemets s’écrit deux fois\n  ([RFC 4180, section 2](https://www.rfc-editor.org/rfc/rfc4180.html#section-2), règle 7).\n- Une ligne avec plus de champs que la ligne d’en-tête est une erreur au début de cette ligne. Une ligne avec moins de\n  champs n’en est pas une : ses cellules manquantes sont vides, et une note compte ces lignes.\n- Une clé qui se répète dans un objet du JSON : une ligne ne peut pas avoir deux valeurs pour une colonne\n  ([RFC 8259, section 4](https://www.rfc-editor.org/rfc/rfc8259.html#section-4)).\n- Avec {{ui:options.nest}} activé, une colonne comme `a` à côté de `a.b` : `a` serait à la fois une valeur et un objet.\n- Un JSON non valide reçoit les mêmes messages que {{tool:json}}.\n\n### Comment choisit-il le séparateur ? {#faq.delimiter}\n\nLe CSV qu’il écrit utilise {{ui:options.delimiter}} : {{facts.defaults.csvDelimiter}} par défaut, ou\n{{ui:delimiters.semicolon}}, {{ui:delimiters.tab}} ou {{ui:delimiters.pipe}}. Un champ est mis entre guillemets quand il\ncontient ce séparateur, un guillemet ou un saut de ligne ; avec {{ui:delimiters.semicolon}}, une virgule décimale comme\n`1,5` n’a donc pas besoin de guillemets.\n\nEn lisant du CSV avec {{ui:delimiters.auto}}, l’outil lit les premiers enregistrements avec chacun des quatre. Un\nséparateur convient quand chacun de ces enregistrements a le même nombre de champs, au moins deux ; celui qui donne le\nplus de champs l’emporte. Une note nomme le séparateur choisi. Quand aucun ne convient, elle dit {{ui:notes.fallback}}\nUn fichier `.tsv` est lu avec {{ui:delimiters.tab}}.\n\n### Pourquoi un nombre reste-t-il une chaîne dans le JSON ? {#faq.types}\n\nAvec {{ui:options.detectTypes}} activé, une cellule ne devient un nombre JSON que si elle est écrite comme un nombre JSON\n([RFC 8259, section 6](https://www.rfc-editor.org/rfc/rfc8259.html#section-6)). Ainsi `007` et un code postal comme\n`01234` gardent leur zéro initial comme chaînes, de même que `+1`, `1,5`, `.5`, `1 000` et les dates. `true` et\n`false`, aussi sous la forme `True`, `TRUE`, `False` et `FALSE`, deviennent les true et false JSON ; le texte `null`\nreste une chaîne. Un nombre est copié avec ses chiffres tels qu’écrits, un identifiant de 20 chiffres n’est donc pas\narrondi. Avec {{ui:options.detectTypes}} désactivé, chaque cellule est une chaîne.\n\n### Le CSV puis le retour me redonneront-ils le même JSON ? {#faq.roundtrip}\n\nPas toujours, et l’outil dit ce qui différera : une note sous le CSV liste ce que le CSV ne garde pas.\n\n- `null`, une chaîne vide et une clé absente deviennent tous une cellule vide. Au retour, {{ui:options.emptyCells}}\n  décide de ce que devient une cellule vide : {{ui:empties.null}}, {{ui:empties.string}} ou {{ui:empties.omit}}.\n- Une chaîne qui ressemble à un nombre ou à true ou false, comme `\"42\"`, est relue comme tel.\n- Un tableau, ou un objet avec {{ui:options.flatten}} désactivé, est relu comme une chaîne de texte JSON.\n- L’imbrication ne revient qu’avec {{ui:options.nest}}.\n- Une clé vide devient une colonne sans nom, relue comme `column_N`.\n\n### Que fait {{ui:options.bom}} ? {#faq.bom}\n\nIl met une marque d’ordre des octets, U+FEFF, au début du fichier que {{ui:options.save}} écrit, ce qui marque le texte\ncomme de l’UTF-8 ([RFC 3629, section 6](https://www.rfc-editor.org/rfc/rfc3629.html#section-6)). {{kit:copy.copy}} copie\nle texte sans elle. À l’ouverture d’un fichier, l’outil ne lit que de l’UTF-8 ; un fichier dans un autre encodage dit\n{{ui:status.notUtf8}} Une marque d’ordre des octets au début d’un CSV ou d’un JSON est ignorée.\n\n### Quelle taille de fichier peut-il prendre ? {#faq.limits}\n\nJusqu’à {{facts.limits.MAX_INPUT}} caractères ; au-delà, {{ui:status.tooLarge max=MAX_INPUT}} Un fichier de plus\nd’octets que cela n’est pas lu : {{ui:status.fileTooLarge max=MAX_INPUT}} Une entrée jusqu’à\n{{facts.limits.LIVE_INPUT}} caractères est convertie à chaque modification. Une plus grande dit {{ui:status.large}} et\nest convertie dans un worker en arrière-plan. Un JSON imbriqué plus profondément que {{facts.limits.MAX_DEPTH}} niveaux\nest refusé, de même qu’un nom de colonne à points d’autant de niveaux avec {{ui:options.nest}} activé.\n\n### Mes données sont-elles envoyées quelque part ? {#faq.sent}\n\nNon. L’outil convertit dans l’onglet du navigateur, et son code ne fait aucune requête réseau : il fonctionne donc hors\nligne. Avec Pro, l’historique garde dans ce navigateur les tableaux jusqu’à {{facts.limits.LIVE_INPUT}} caractères, en\nclair : un mot de passe principal ne les chiffre pas. Un tableau plus grand n’est pas gardé du tout, pas même ses\noptions.\n\n### Quelles normes suit-il ? {#faq.standards}\n\n[RFC 4180](https://www.rfc-editor.org/rfc/rfc4180.html) pour le CSV : un champ avec le séparateur, un guillemet ou un\nsaut de ligne est mis entre guillemets, un guillemet à l’intérieur est doublé, et les lignes se terminent par\n{{facts.defaults.csvNewline}} sauf si vous choisissez LF dans {{ui:options.lineBreaks}}. À la lecture, il accepte aussi\nles lignes terminées par LF ou CR seuls, saute les lignes vides, et garde les espaces autour d’une valeur comme partie de\ncelle-ci. [RFC 8259](https://www.rfc-editor.org/rfc/rfc8259.html) pour le JSON.\n\n## Outils liés {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   },
+   "pt_BR": {
+    "front": {
+     "slug": "json-csv",
+     "params": {
+      "demo": {
+       "tour": "main",
+       "poster": "csv"
+      },
+      "settings": {
+       "direction": {
+        "label": "ui:options.direction",
+        "values": {
+         "to-csv": "ui:history.kinds.to-csv",
+         "to-json": "ui:history.kinds.to-json"
+        }
+       },
+       "header": {
+        "label": "ui:options.header"
+       },
+       "csvDelimiter": {
+        "label": "ui:options.delimiter",
+        "values": {
+         "comma": "ui:delimiters.comma",
+         "semicolon": "ui:delimiters.semicolon",
+         "tab": "ui:delimiters.tab",
+         "pipe": "ui:delimiters.pipe"
+        },
+        "shot": "semicolon"
+       },
+       "csvFlatten": {
+        "label": "ui:options.flatten",
+        "shot": "csv"
+       },
+       "csvNewline": {
+        "label": "ui:options.lineBreaks",
+        "values": {
+         "crlf": "CRLF",
+         "lf": "LF"
+        }
+       },
+       "csvQuoteAll": {
+        "label": "ui:options.quoteAll"
+       },
+       "csvProtectFormulas": {
+        "label": "ui:options.protect"
+       },
+       "csvBom": {
+        "label": "ui:options.bom"
+       },
+       "jsonDelimiter": {
+        "label": "ui:options.delimiter",
+        "values": {
+         "auto": "ui:delimiters.auto",
+         "comma": "ui:delimiters.comma",
+         "semicolon": "ui:delimiters.semicolon",
+         "tab": "ui:delimiters.tab",
+         "pipe": "ui:delimiters.pipe"
+        },
+        "shot": "opened"
+       },
+       "jsonDetectTypes": {
+        "label": "ui:options.detectTypes",
+        "shot": "strings"
+       },
+       "jsonEmpty": {
+        "label": "ui:options.emptyCells",
+        "values": {
+         "null": "ui:empties.null",
+         "string": "ui:empties.string",
+         "omit": "ui:empties.omit"
+        }
+       },
+       "jsonNest": {
+        "label": "ui:options.nest",
+        "shot": "nested"
+       },
+       "jsonIndent": {
+        "label": "ui:options.indent",
+        "values": {
+         "2": "ui:layouts.two",
+         "4": "ui:layouts.four",
+         "tab": "ui:layouts.tab",
+         "minify": "ui:layouts.minify"
+        }
+       }
+      },
+      "limits": [
+       "LIVE_INPUT",
+       "MAX_INPUT",
+       "MAX_DEPTH"
+      ],
+      "keyphrases": [
+       "json para csv",
+       "csv para json"
+      ]
+     },
+     "title": "Conversor de JSON para CSV e de CSV para JSON",
+     "description": "Transforme um array JSON em CSV para Excel ou Google Sheets, e o CSV de volta em JSON. Os números ficam como escritos, e a tabela não sai do seu computador.",
+     "draft": true,
+     "keywords": [
+      "json para csv",
+      "csv para json",
+      "converter json em csv",
+      "json para excel",
+      "conversor de csv para json",
+      "tsv para json"
+     ]
+    },
+    "body": "\n# JSON para CSV e CSV para JSON\n\n{{facts.summary}}\n\n{{media.demo}}\n\nA ferramenta JSON and CSV transforma um array JSON em uma tabela que uma planilha abre, e um arquivo CSV de volta em JSON.\nRoda na guia do navegador e funciona offline: os dados nunca são enviados a lugar nenhum.\n\nOs números mantêm os dígitos com que foram escritos, então um id de 20 dígitos não é arredondado. As colunas seguem a\nordem em que as chaves aparecem pela primeira vez, e um objeto aninhado vira colunas nomeadas com pontos, como\n`address.city`.\n\n## Como funciona {#how}\n\nEscolha {{ui:history.kinds.to-csv}} ou {{ui:history.kinds.to-json}}, depois cole o texto, ou abra um arquivo com\n{{ui:options.openFile}}. Um arquivo `.json` muda para {{ui:history.kinds.to-csv}}, um arquivo `.csv` ou `.tsv` para\n{{ui:history.kinds.to-json}}. O resultado aparece na hora. Abaixo da entrada, a ferramenta diz se ela é válida, ou nomeia a\nlinha e a coluna do primeiro erro. Notas abaixo do resultado dão o tamanho da tabela e dizem o que o CSV não consegue\nguardar.\n\n{{ui:options.swap}} põe o resultado na entrada e inverte o sentido, com o mesmo delimitador. Uma entrada de até\n{{facts.limits.LIVE_INPUT}} caracteres é convertida a cada alteração; uma maior espera por {{ui:options.run}} e é convertida\nem um worker em segundo plano. A ferramenta aceita até {{facts.limits.MAX_INPUT}} caracteres.\n\n## Passo a passo {#steps}\n\n### De JSON para CSV e de volta {#tour.main}\n\n1. Cole um array JSON: cada chave vira uma coluna, as aninhadas com pontos. {#step.main.paste}\n2. Use {{ui:delimiters.semicolon}} para planilhas com vírgula decimal. {#step.main.delimiter}\n3. {{ui:options.swap}} transforma o CSV de volta em JSON. {#step.main.swap}\n4. {{ui:options.nest}} refaz o objeto a partir dos pontos. {#step.main.nest}\n\n### Abrir um arquivo CSV de uma planilha {#tour.file}\n\n1. Abra um CSV: o delimitador é achado, e um CEP mantém o zero à esquerda. {#step.file.open}\n2. Sem {{ui:options.detectTypes}}, todo valor continua string. {#step.file.types}\n\n## Configurações {#settings}\n\n{{facts.settings}}\n\n- Em que sentido a ferramenta converte. Abrir um arquivo o escolhe só para aquela visita. {#setting.direction}\n- Em {{ui:history.kinds.to-csv}}, escreve os nomes das colunas como primeira linha. Em {{ui:history.kinds.to-json}}, lê a\n  primeira linha como os nomes; sem isso, cada linha vira um array. {#setting.header}\n- O caractere entre os campos do CSV que a ferramenta escreve. {#setting.csvDelimiter}\n- Transforma um objeto aninhado em colunas nomeadas com pontos. Desligado, o objeto é escrito em uma célula como texto\n  JSON. {#setting.csvFlatten}\n- O que termina cada linha do CSV. CRLF é o que o padrão CSV (RFC 4180) pede. {#setting.csvNewline}\n- Põe todos os campos entre aspas, e não só os que precisam. {#setting.csvQuoteAll}\n- Uma célula que começa com = + - @ ou uma tabulação recebe um ' na frente, para que a planilha a mostre como texto e não\n  a execute como fórmula. {#setting.csvProtectFormulas}\n- Acrescenta uma marca de ordem de bytes no início do arquivo salvo, para que o Excel o leia como UTF-8.\n  {{kit:copy.copy}} não muda. {#setting.csvBom}\n- O delimitador do CSV que a ferramenta lê. {{ui:delimiters.auto}} o descobre pelo texto e diz qual escolheu.\n  {#setting.jsonDelimiter}\n- Escreve números e true ou false como valores JSON. Um número com zero à esquerda, como 01234, continua string.\n  {#setting.jsonDetectTypes}\n- Em que uma célula vazia se transforma: null, uma string vazia, ou nenhuma chave. {#setting.jsonEmpty}\n- Transforma uma coluna como `address.city` em um objeto aninhado. {#setting.jsonNest}\n- Como o resultado JSON é recuado, ou uma linha sem espaços. {#setting.jsonIndent}\n\n## Limites {#limits}\n\n{{facts.limits}}\n\n## O que fica no seu computador {#privacy}\n\n{{facts.history}}\n\n## Da nova guia {#new-tab}\n\n{{facts.newTab}}\n\n## Perguntas e respostas {#faq}\n\n### Que JSON ele consegue transformar em CSV? {#faq.shapes}\n\n- Um array de objetos: cada objeto é uma linha, e as colunas são todas as suas chaves, na ordem em que cada chave aparece\n  pela primeira vez. Uma chave que uma linha não tem é uma célula vazia.\n- Um objeto: uma linha.\n- Um array de arrays: cada array é uma linha como está, e as linhas podem ter tamanhos diferentes.\n- Um array de valores simples: uma coluna chamada `value`.\n\nQualquer outro JSON, como um número na raiz, diz {{ui:reasons.rootShape}}. Os itens do array devem ser todos de um tipo;\nquando um difere, a ferramenta nomeia o tipo do primeiro item e o desse, com a linha e a coluna. Um array vazio diz\n{{ui:notes.emptyArray}}\n\n### Como objetos e arrays aninhados são convertidos? {#faq.nested}\n\nCom {{ui:options.flatten}} ligado, um objeto aninhado vira colunas nomeadas com pontos, em todos os níveis:\n`address.city`, `address.geo.lat`. Um array vai para uma célula como texto JSON compacto, como `[\"a\",\"b\"]`, e um objeto\nvazio `{}` também. Com {{ui:options.flatten}} desligado, um objeto aninhado também é texto JSON em uma célula. Uma linha\nque tem ao mesmo tempo uma chave com ponto, como `\"a.b\"`, e um objeto aninhado que dá a mesma coluna é um erro, porque uma\nlinha não pode ter dois valores para uma coluna.\n\nNa volta, {{ui:options.nest}} transforma as colunas com pontos em objetos aninhados de novo. O texto JSON de um array é lido\nde volta como string.\n\n### O que significam as mensagens de erro? {#faq.messages}\n\nCada erro nomeia a linha e a coluna; clique nele para levar o cursor até lá.\n\n- {{ui:reasons.unclosedQuote}}: um campo que começa com `\"` não tem a aspa de fechamento, então o resto do arquivo seria um\n  campo só. O lugar nomeado é a aspa de abertura.\n- {{ui:reasons.textAfterQuote}}: no CSV uma aspa dentro de um campo entre aspas é escrita duas vezes\n  ([RFC 4180, seção 2](https://www.rfc-editor.org/rfc/rfc4180.html#section-2), regra 7).\n- Uma linha com mais campos do que a linha de cabeçalho é um erro no início dessa linha. Uma linha com menos campos não é:\n  as células que faltam ficam vazias, e uma nota conta essas linhas.\n- Uma chave que se repete em um objeto do JSON: uma linha não pode ter dois valores para uma coluna\n  ([RFC 8259, seção 4](https://www.rfc-editor.org/rfc/rfc8259.html#section-4)).\n- Com {{ui:options.nest}} ligado, uma coluna como `a` ao lado de `a.b`: `a` seria ao mesmo tempo um valor e um objeto.\n- Um JSON que não é válido recebe as mesmas mensagens de {{tool:json}}.\n\n### Como ele escolhe o delimitador? {#faq.delimiter}\n\nO CSV que ele escreve usa {{ui:options.delimiter}}: {{facts.defaults.csvDelimiter}} por padrão, ou\n{{ui:delimiters.semicolon}}, {{ui:delimiters.tab}} ou {{ui:delimiters.pipe}}. Um campo vai entre aspas quando contém esse\ndelimitador, uma aspa ou uma quebra de linha, então com {{ui:delimiters.semicolon}} uma vírgula decimal como `1,5` não\nprecisa de aspas.\n\nAo ler CSV com {{ui:delimiters.auto}}, a ferramenta lê os primeiros registros com cada um dos quatro. Um delimitador serve\nquando todos esses registros têm o mesmo número de campos, pelo menos dois; vence o que dá mais campos. Uma nota nomeia o\ndelimitador que ela escolheu. Quando nenhum serve, ela diz {{ui:notes.fallback}} Um arquivo `.tsv` é lido com\n{{ui:delimiters.tab}}.\n\n### Por que um número continua string no JSON? {#faq.types}\n\nCom {{ui:options.detectTypes}} ligado, uma célula vira número JSON só quando está escrita como número JSON\n([RFC 8259, seção 6](https://www.rfc-editor.org/rfc/rfc8259.html#section-6)). Assim `007` e um CEP como `01234` mantêm o\nzero à esquerda como strings, e também `+1`, `1,5`, `.5`, `1 000` e datas. `true` e `false`, também como `True`, `TRUE`,\n`False` e `FALSE`, viram os valores JSON true e false; o texto `null` continua string. Um número é copiado com os dígitos\ncomo foram escritos, então um id de 20 dígitos não é arredondado. Com {{ui:options.detectTypes}} desligado, toda célula é\numa string.\n\n### Ir para CSV e voltar dá o mesmo JSON? {#faq.roundtrip}\n\nNem sempre, e a ferramenta diz o que vai diferir: uma nota abaixo do CSV lista o que o CSV não guarda.\n\n- `null`, uma string vazia e uma chave ausente viram todos uma célula vazia. Na volta, {{ui:options.emptyCells}} decide em\n  que uma célula vazia se transforma: {{ui:empties.null}}, {{ui:empties.string}} ou {{ui:empties.omit}}.\n- Uma string que parece número ou true ou false, como `\"42\"`, é lida de volta como tal.\n- Um array, ou um objeto com {{ui:options.flatten}} desligado, é lido de volta como uma string de texto JSON.\n- O aninhamento só volta com {{ui:options.nest}}.\n- Uma chave vazia vira uma coluna sem nome, lida de volta como `column_N`.\n\n### O que faz {{ui:options.bom}}? {#faq.bom}\n\nPõe uma marca de ordem de bytes, U+FEFF, no início do arquivo que {{ui:options.save}} escreve, o que marca o texto como UTF-8\n([RFC 3629, seção 6](https://www.rfc-editor.org/rfc/rfc3629.html#section-6)). {{kit:copy.copy}} copia o texto sem ela. Ao\nabrir um arquivo, a ferramenta lê só UTF-8; um arquivo em outra codificação diz {{ui:status.notUtf8}} Uma marca de ordem\nde bytes no início de um CSV ou de um JSON é ignorada.\n\n### Que tamanho de arquivo ele aceita? {#faq.limits}\n\nAté {{facts.limits.MAX_INPUT}} caracteres; acima disso, {{ui:status.tooLarge max=MAX_INPUT}} Um arquivo com mais bytes que\nisso não é lido: {{ui:status.fileTooLarge max=MAX_INPUT}} Uma entrada de até {{facts.limits.LIVE_INPUT}} caracteres é\nconvertida a cada alteração. Uma maior diz {{ui:status.large}} e é convertida em um worker em segundo plano. Um JSON\naninhado mais fundo que {{facts.limits.MAX_DEPTH}} níveis é recusado, e também um nome de coluna com pontos de tantos\nníveis com {{ui:options.nest}} ligado.\n\n### Meus dados são enviados a algum lugar? {#faq.sent}\n\nNão. A ferramenta converte na guia do navegador, e o código dela não faz nenhuma requisição de rede, então funciona\noffline também. Com o Pro, o histórico guarda neste navegador tabelas de até {{facts.limits.LIVE_INPUT}} caracteres, em\ntexto aberto: uma senha mestra não as criptografa. Uma tabela maior não é guardada de jeito nenhum, nem as suas opções.\n\n### Que padrões ele segue? {#faq.standards}\n\n[RFC 4180](https://www.rfc-editor.org/rfc/rfc4180.html) para o CSV: um campo com o delimitador, uma aspa ou uma quebra de\nlinha vai entre aspas, uma aspa dentro dele é dobrada, e as linhas terminam com {{facts.defaults.csvNewline}}, a não ser\nque você escolha LF em {{ui:options.lineBreaks}}. Na leitura, ele também aceita linhas que terminam só com LF ou CR, ignora\nlinhas em branco e mantém os espaços em volta de um valor como parte dele.\n[RFC 8259](https://www.rfc-editor.org/rfc/rfc8259.html) para o JSON.\n\n## Ferramentas relacionadas {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   },
+   "ru": {
+    "front": {
+     "slug": "json-csv",
+     "params": {
+      "demo": {
+       "tour": "main",
+       "poster": "csv"
+      },
+      "settings": {
+       "direction": {
+        "label": "ui:options.direction",
+        "values": {
+         "to-csv": "ui:history.kinds.to-csv",
+         "to-json": "ui:history.kinds.to-json"
+        }
+       },
+       "header": {
+        "label": "ui:options.header"
+       },
+       "csvDelimiter": {
+        "label": "ui:options.delimiter",
+        "values": {
+         "comma": "ui:delimiters.comma",
+         "semicolon": "ui:delimiters.semicolon",
+         "tab": "ui:delimiters.tab",
+         "pipe": "ui:delimiters.pipe"
+        },
+        "shot": "semicolon"
+       },
+       "csvFlatten": {
+        "label": "ui:options.flatten",
+        "shot": "csv"
+       },
+       "csvNewline": {
+        "label": "ui:options.lineBreaks",
+        "values": {
+         "crlf": "CRLF",
+         "lf": "LF"
+        }
+       },
+       "csvQuoteAll": {
+        "label": "ui:options.quoteAll"
+       },
+       "csvProtectFormulas": {
+        "label": "ui:options.protect"
+       },
+       "csvBom": {
+        "label": "ui:options.bom"
+       },
+       "jsonDelimiter": {
+        "label": "ui:options.delimiter",
+        "values": {
+         "auto": "ui:delimiters.auto",
+         "comma": "ui:delimiters.comma",
+         "semicolon": "ui:delimiters.semicolon",
+         "tab": "ui:delimiters.tab",
+         "pipe": "ui:delimiters.pipe"
+        },
+        "shot": "opened"
+       },
+       "jsonDetectTypes": {
+        "label": "ui:options.detectTypes",
+        "shot": "strings"
+       },
+       "jsonEmpty": {
+        "label": "ui:options.emptyCells",
+        "values": {
+         "null": "ui:empties.null",
+         "string": "ui:empties.string",
+         "omit": "ui:empties.omit"
+        }
+       },
+       "jsonNest": {
+        "label": "ui:options.nest",
+        "shot": "nested"
+       },
+       "jsonIndent": {
+        "label": "ui:options.indent",
+        "values": {
+         "2": "ui:layouts.two",
+         "4": "ui:layouts.four",
+         "tab": "ui:layouts.tab",
+         "minify": "ui:layouts.minify"
+        }
+       }
+      },
+      "limits": [
+       "LIVE_INPUT",
+       "MAX_INPUT",
+       "MAX_DEPTH"
+      ],
+      "keyphrases": [
+       "json в csv",
+       "csv в json"
+      ]
+     },
+     "title": "Конвертер JSON в CSV и CSV в JSON",
+     "description": "Превращайте массив JSON в CSV для Excel или Google Таблиц, а CSV — обратно в JSON. Числа остаются как написаны, а таблица не покидает компьютер.",
+     "draft": true,
+     "keywords": [
+      "json в csv",
+      "csv в json",
+      "конвертировать json в csv",
+      "json в excel",
+      "конвертер csv в json",
+      "tsv в json"
+     ]
+    },
+    "body": "\n# JSON в CSV и CSV в JSON\n\n{{facts.summary}}\n\n{{media.demo}}\n\nИнструмент «JSON и CSV» превращает массив JSON в таблицу, которую открывает электронная таблица, а файл CSV — обратно\nв JSON. Он работает во вкладке браузера и без сети: данные никуда не отправляются.\n\nЧисла сохраняют цифры, с которыми были записаны, поэтому 20-значный id не округляется. Столбцы идут в том порядке, в\nкаком ключи появляются впервые, а вложенный объект становится столбцами с именами через точку, например\n`address.city`.\n\n## Как это работает {#how}\n\nВыберите {{ui:history.kinds.to-csv}} или {{ui:history.kinds.to-json}}, затем вставьте текст или откройте файл через\n{{ui:options.openFile}}. Файл `.json` переключает на {{ui:history.kinds.to-csv}}, файл `.csv` или `.tsv` — на\n{{ui:history.kinds.to-json}}. Результат появляется сразу. Под вводом инструмент говорит, корректен ли ввод, или называет\nстроку и столбец первой ошибки. Заметки под результатом дают размер таблицы и говорят, чего CSV сохранить не может.\n\n{{ui:options.swap}} переносит результат во вход и разворачивает направление с тем же разделителем. Ввод до\n{{facts.limits.LIVE_INPUT}} знаков преобразуется при каждом изменении; больший ждёт {{ui:options.run}} и преобразуется в\nфоновом worker. Инструмент принимает до {{facts.limits.MAX_INPUT}} знаков.\n\n## Пошагово {#steps}\n\n### Из JSON в CSV и обратно {#tour.main}\n\n1. Вставьте массив JSON: ключи станут столбцами, вложенные — через точку. {#step.main.paste}\n2. {{ui:delimiters.semicolon}} — для таблицы с десятичными запятыми. {#step.main.delimiter}\n3. {{ui:options.swap}} превращает CSV обратно в JSON. {#step.main.swap}\n4. {{ui:options.nest}} собирает объект из столбца с точкой. {#step.main.nest}\n\n### Откройте файл CSV из электронной таблицы {#tour.file}\n\n1. Откройте CSV: разделитель найден, а индекс сохранил ведущий ноль. {#step.file.open}\n2. Без {{ui:options.detectTypes}} каждое значение остаётся строкой. {#step.file.types}\n\n## Настройки {#settings}\n\n{{facts.settings}}\n\n- В какую сторону конвертирует инструмент. Открытие файла выбирает её только на этот раз. {#setting.direction}\n- В {{ui:history.kinds.to-csv}} записывает имена столбцов первой строкой. В {{ui:history.kinds.to-json}} читает первую\n  строку как имена; без неё каждая строка становится массивом. {#setting.header}\n- Знак между полями CSV, который пишет инструмент. {#setting.csvDelimiter}\n- Превращает вложенный объект в столбцы с именами через точку. Выключено — объект записывается в одну ячейку как текст\n  JSON. {#setting.csvFlatten}\n- Чем заканчивается каждая строка CSV. CRLF — то, чего просит стандарт CSV (RFC 4180). {#setting.csvNewline}\n- Берёт в кавычки каждое поле, а не только те, которым это нужно. {#setting.csvQuoteAll}\n- Ячейка, начинающаяся с = + - @ или табуляции, получает впереди ', чтобы электронная таблица показала её как текст, а\n  не выполнила как формулу. {#setting.csvProtectFormulas}\n- Добавляет метку порядка байтов в начало сохраняемого файла, чтобы Excel прочёл его как UTF-8. {{kit:copy.copy}} не\n  меняется. {#setting.csvBom}\n- Разделитель CSV, который читает инструмент. {{ui:delimiters.auto}} находит его по тексту и говорит, какой выбрал.\n  {#setting.jsonDelimiter}\n- Записывает числа и true или false как значения JSON. Число с ведущим нулём, например 01234, остаётся строкой.\n  {#setting.jsonDetectTypes}\n- Чем становится пустая ячейка: null, пустой строкой или отсутствием ключа. {#setting.jsonEmpty}\n- Превращает столбец вроде `address.city` во вложенный объект. {#setting.jsonNest}\n- Как расставлены отступы в результате JSON или одна строка без пробелов. {#setting.jsonIndent}\n\n## Лимиты {#limits}\n\n{{facts.limits}}\n\n## Что остаётся на вашем компьютере {#privacy}\n\n{{facts.history}}\n\n## С новой вкладки {#new-tab}\n\n{{facts.newTab}}\n\n## Вопросы и ответы {#faq}\n\n### Какой JSON можно превратить в CSV? {#faq.shapes}\n\n- Массив объектов: каждый объект — строка, а столбцы — все их ключи в том порядке, в каком каждый ключ появляется\n  впервые. Ключ, которого в строке нет, — пустая ячейка.\n- Один объект: одна строка.\n- Массив массивов: каждый массив — строка как есть, строки могут быть разной длины.\n- Массив простых значений: один столбец с именем `value`.\n\nЛюбой другой JSON, например число наверху, получает {{ui:reasons.rootShape}}. Все элементы массива должны быть одного\nвида; если один отличается, инструмент называет вид первого элемента и этого, с его строкой и столбцом. Пустой массив\nполучает {{ui:notes.emptyArray}}\n\n### Как преобразуются вложенные объекты и массивы? {#faq.nested}\n\nПри включённом {{ui:options.flatten}} вложенный объект становится столбцами с именами через точку на каждом уровне:\n`address.city`, `address.geo.lat`. Массив попадает в одну ячейку как компактный текст JSON, например `[\"a\",\"b\"]`, и пустой\nобъект `{}` тоже. При выключенном {{ui:options.flatten}} вложенный объект тоже становится текстом JSON в одной ячейке.\nСтрока, в которой есть и ключ с точкой, например `\"a.b\"`, и вложенный объект, дающий тот же столбец, — ошибка, потому\nчто у столбца в строке не может быть двух значений.\n\nОбратно {{ui:options.nest}} снова превращает столбцы через точку во вложенные объекты. Текст JSON массива читается\nобратно как строка.\n\n### Что значат сообщения об ошибках? {#faq.messages}\n\nКаждая ошибка называет строку и столбец; нажмите на неё, и курсор встанет туда.\n\n- {{ui:reasons.unclosedQuote}}: у поля, начинающегося с `\"`, нет закрывающей кавычки, так что остаток файла оказался бы\n  одним полем. Названное место — открывающая кавычка.\n- {{ui:reasons.textAfterQuote}}: в CSV кавычка внутри поля в кавычках пишется дважды\n  ([RFC 4180, раздел 2](https://www.rfc-editor.org/rfc/rfc4180.html#section-2), правило 7).\n- Строка с большим числом полей, чем в строке заголовков, — ошибка в начале этой строки. Строка с меньшим числом полей\n  ошибкой не является: недостающие ячейки пусты, а заметка считает такие строки.\n- Повторяющийся ключ в одном объекте JSON: у столбца в строке не может быть двух значений\n  ([RFC 8259, раздел 4](https://www.rfc-editor.org/rfc/rfc8259.html#section-4)).\n- При включённом {{ui:options.nest}} столбец `a` рядом с `a.b`: `a` был бы и значением, и объектом.\n- Некорректный JSON получает те же сообщения, что и {{tool:json}}.\n\n### Как он выбирает разделитель? {#faq.delimiter}\n\nCSV, который он пишет, использует {{ui:options.delimiter}}: по умолчанию {{facts.defaults.csvDelimiter}}, либо\n{{ui:delimiters.semicolon}}, {{ui:delimiters.tab}} или {{ui:delimiters.pipe}}. Поле берётся в кавычки, если в нём есть\nэтот разделитель, кавычка или перевод строки, поэтому при {{ui:delimiters.semicolon}} десятичная запятая вроде `1,5` в\nкавычках не нуждается.\n\nПри чтении CSV с {{ui:delimiters.auto}} инструмент читает первые записи с каждым из четырёх. Разделитель подходит,\nесли у каждой из этих записей одинаковое число полей, не меньше двух; побеждает тот, что даёт больше полей. Заметка\nназывает выбранный разделитель. Если не подходит ни один, инструмент говорит {{ui:notes.fallback}} Файл `.tsv`\nчитается с {{ui:delimiters.tab}}.\n\n### Почему число в JSON остаётся строкой? {#faq.types}\n\nПри включённом {{ui:options.detectTypes}} ячейка становится числом JSON, только если записана как число JSON\n([RFC 8259, раздел 6](https://www.rfc-editor.org/rfc/rfc8259.html#section-6)). Поэтому `007` и почтовый индекс вроде\n`01234` сохраняют ведущий ноль как строки, как и `+1`, `1,5`, `.5`, `1 000` и даты. `true` и `false`, в том числе как\n`True`, `TRUE`, `False` и `FALSE`, становятся true и false JSON; текст `null` остаётся строкой. Число копируется с\nцифрами как написано, поэтому 20-значный id не округляется. При выключенном {{ui:options.detectTypes}} каждая ячейка —\nстрока.\n\n### Даст ли CSV и обратно тот же JSON? {#faq.roundtrip}\n\nНе всегда, и инструмент говорит, что будет иначе: заметка под CSV перечисляет то, чего CSV не сохраняет.\n\n- `null`, пустая строка и отсутствующий ключ — все становятся пустой ячейкой. Обратно {{ui:options.emptyCells}} решает,\n  чем станет пустая ячейка: {{ui:empties.null}}, {{ui:empties.string}} или {{ui:empties.omit}}.\n- Строка, похожая на число или true и false, например `\"42\"`, читается обратно как число или булево значение.\n- Массив или объект при выключенном {{ui:options.flatten}} читается обратно как строка с текстом JSON.\n- Вложенность возвращается только с {{ui:options.nest}}.\n- Пустой ключ становится столбцом без имени, читается обратно как `column_N`.\n\n### Что делает {{ui:options.bom}}? {#faq.bom}\n\nОн ставит метку порядка байтов, U+FEFF, в начало файла, который пишет {{ui:options.save}}; она помечает текст как UTF-8\n([RFC 3629, раздел 6](https://www.rfc-editor.org/rfc/rfc3629.html#section-6)). {{kit:copy.copy}} копирует текст без неё.\nПри открытии файла инструмент читает только UTF-8; файл в другой кодировке получает {{ui:status.notUtf8}} Метка порядка\nбайтов в начале CSV или JSON пропускается.\n\n### Файл какого размера он принимает? {#faq.limits}\n\nДо {{facts.limits.MAX_INPUT}} знаков; больше — {{ui:status.tooLarge max=MAX_INPUT}} Файл с большим числом байтов не\nчитается: {{ui:status.fileTooLarge max=MAX_INPUT}} Ввод до {{facts.limits.LIVE_INPUT}} знаков преобразуется при каждом\nизменении. Больший получает {{ui:status.large}} и преобразуется в фоновом worker. JSON с вложенностью глубже\n{{facts.limits.MAX_DEPTH}} уровней отклоняется, как и имя столбца через точку из стольких уровней при включённом\n{{ui:options.nest}}.\n\n### Отправляются ли мои данные куда-нибудь? {#faq.sent}\n\nНет. Инструмент преобразует во вкладке браузера, а его код не делает сетевых запросов, поэтому он работает и без сети. С\nPro история хранит в этом браузере таблицы до {{facts.limits.LIVE_INPUT}} знаков открытым текстом: мастер-пароль их не\nшифрует. Большая таблица не хранится вовсе, даже её параметры.\n\n### Каким стандартам он следует? {#faq.standards}\n\n[RFC 4180](https://www.rfc-editor.org/rfc/rfc4180.html) для CSV: поле с разделителем, кавычкой или переводом строки\nберётся в кавычки, кавычка внутри удваивается, а строки заканчиваются {{facts.defaults.csvNewline}}, если вы не выберете\nLF в {{ui:options.lineBreaks}}. При чтении он принимает и строки, оканчивающиеся одним LF или CR, пропускает пустые\nстроки и считает пробелы вокруг значения его частью. [RFC 8259](https://www.rfc-editor.org/rfc/rfc8259.html) для JSON.\n\n## Похожие инструменты {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
    }
   },
   "links": {
@@ -1393,25 +1944,45 @@
     {
      "tool": "json",
      "reason": {
-      "en": "Format and validate the JSON."
+      "en": "Format and validate the JSON.",
+      "de": "Formatieren und validieren Sie das JSON.",
+      "es": "Da formato y valida el JSON.",
+      "fr": "Formatez et validez le JSON.",
+      "pt_BR": "Formate e valide o JSON.",
+      "ru": "Отформатируйте и проверьте JSON."
      }
     },
     {
      "tool": "yaml-json",
      "reason": {
-      "en": "Convert the JSON to YAML."
+      "en": "Convert the JSON to YAML.",
+      "de": "Wandeln Sie das JSON in YAML um.",
+      "es": "Convierte el JSON a YAML.",
+      "fr": "Convertissez le JSON en YAML.",
+      "pt_BR": "Converta o JSON em YAML.",
+      "ru": "Преобразуйте JSON в YAML."
      }
     },
     {
      "tool": "json-query",
      "reason": {
-      "en": "Pick the array out of a larger JSON with JSONPath."
+      "en": "Pick the array out of a larger JSON with JSONPath.",
+      "de": "Holen Sie mit JSONPath das Array aus einem größeren JSON heraus.",
+      "es": "Extrae el array de un JSON más grande con JSONPath.",
+      "fr": "Extrayez le tableau d’un JSON plus grand avec JSONPath.",
+      "pt_BR": "Extraia o array de um JSON maior com JSONPath.",
+      "ru": "Выберите массив из большого JSON через JSONPath."
      }
     },
     {
      "tool": "lines",
      "reason": {
-      "en": "Sort, deduplicate and filter lines of text."
+      "en": "Sort, deduplicate and filter lines of text.",
+      "de": "Sortieren, entdoppeln und filtern Sie Textzeilen.",
+      "es": "Ordena, deduplica y filtra líneas de texto.",
+      "fr": "Triez, dédoublonnez et filtrez des lignes de texte.",
+      "pt_BR": "Ordene, remova duplicatas e filtre linhas de texto.",
+      "ru": "Сортируйте, убирайте дубликаты и фильтруйте строки текста."
      }
     }
    ]
@@ -1420,7 +1991,7 @@
    "version": 1,
    "tool": "json-csv",
    "facts": "be1adf61bf018450",
-   "links": "45aad812b373a66d",
+   "links": "02a2ebe66f234466",
    "tours": {
     "main": {
      "source": "eab01cb869a7e501",
@@ -1440,6 +2011,47 @@
     }
    },
    "pages": {
+    "de": {
+     "front": "670e2aa219af182c",
+     "sections": {
+      "_top": {
+       "text": "6baa76c4d87126a4",
+       "refs": "c138efc8446a5170"
+      },
+      "how": {
+       "text": "91c8fcc2f4ad8113",
+       "refs": "2fce9cb83d7181f7"
+      },
+      "steps": {
+       "text": "22977521c8f0fc63",
+       "refs": "5f51134a3c9f6d04"
+      },
+      "settings": {
+       "text": "4cb65796af406ff2",
+       "refs": "7ca683fa9fa5fe46"
+      },
+      "limits": {
+       "text": "6133be9b05cbf074",
+       "refs": "93b6571506e69d04"
+      },
+      "privacy": {
+       "text": "ea371938f89a9553",
+       "refs": "4650a78357f15afb"
+      },
+      "new-tab": {
+       "text": "f20da4affd9d2891",
+       "refs": "241a95032ba48577"
+      },
+      "faq": {
+       "text": "ae297519ad33ef2e",
+       "refs": "cc8529e93de9004b"
+      },
+      "related": {
+       "text": "6e092719422dda30",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    },
     "en": {
      "front": "7f02870c5a332c6f",
      "sections": {
@@ -1477,6 +2089,170 @@
       },
       "related": {
        "text": "a80875a5ef6ed01d",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    },
+    "es": {
+     "front": "202f7c7ef66efe04",
+     "sections": {
+      "_top": {
+       "text": "30d19f62dbc59888",
+       "refs": "02616c251171ecd9"
+      },
+      "how": {
+       "text": "76ef15197478d460",
+       "refs": "4478995a21a387ec"
+      },
+      "steps": {
+       "text": "8be58eeead51d2d7",
+       "refs": "8afac74f1b8013d6"
+      },
+      "settings": {
+       "text": "a868075958a2f07a",
+       "refs": "7a3fe86995f86bdd"
+      },
+      "limits": {
+       "text": "7ac69069aedce3ff",
+       "refs": "93b6571506e69d04"
+      },
+      "privacy": {
+       "text": "c580002b1b9ab248",
+       "refs": "4650a78357f15afb"
+      },
+      "new-tab": {
+       "text": "9489cafc579369af",
+       "refs": "241a95032ba48577"
+      },
+      "faq": {
+       "text": "f516305f4eefbef4",
+       "refs": "77b470c7732243a1"
+      },
+      "related": {
+       "text": "80f00eee19b568be",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    },
+    "fr": {
+     "front": "9269d96ac66221bb",
+     "sections": {
+      "_top": {
+       "text": "d3d1573bb689b17d",
+       "refs": "729f826fcf9919b6"
+      },
+      "how": {
+       "text": "03f224d18b42bec3",
+       "refs": "9d24d673f3ab8833"
+      },
+      "steps": {
+       "text": "c07c2a0391016b5c",
+       "refs": "ff7f2e39847a10f7"
+      },
+      "settings": {
+       "text": "9a6124f2955f3249",
+       "refs": "2befc4aad3701a38"
+      },
+      "limits": {
+       "text": "cfdb15f7e5934b75",
+       "refs": "93b6571506e69d04"
+      },
+      "privacy": {
+       "text": "a66182140200e9ee",
+       "refs": "4650a78357f15afb"
+      },
+      "new-tab": {
+       "text": "175cf136d2f33dd1",
+       "refs": "241a95032ba48577"
+      },
+      "faq": {
+       "text": "f4926a76330c6bb0",
+       "refs": "95b8154d655893e4"
+      },
+      "related": {
+       "text": "9cf45614661c6c72",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    },
+    "pt_BR": {
+     "front": "753fae93d464a021",
+     "sections": {
+      "_top": {
+       "text": "5f0c40d815c99a9a",
+       "refs": "a8067cb1a233d91c"
+      },
+      "how": {
+       "text": "d7cf014f5e6daa18",
+       "refs": "e8bdcc54cb13341d"
+      },
+      "steps": {
+       "text": "f9482d398524c5b2",
+       "refs": "32326e45389689d4"
+      },
+      "settings": {
+       "text": "30d0ced8e7e04863",
+       "refs": "7a3fe86995f86bdd"
+      },
+      "limits": {
+       "text": "cfdb15f7e5934b75",
+       "refs": "93b6571506e69d04"
+      },
+      "privacy": {
+       "text": "1c447220bacbfe78",
+       "refs": "4650a78357f15afb"
+      },
+      "new-tab": {
+       "text": "bd53cd8df0cb6652",
+       "refs": "241a95032ba48577"
+      },
+      "faq": {
+       "text": "c1634d01530bf827",
+       "refs": "c0781e1736d2c16e"
+      },
+      "related": {
+       "text": "3aa666a26cdf799b",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    },
+    "ru": {
+     "front": "4f6436f150f22b22",
+     "sections": {
+      "_top": {
+       "text": "b5b28a31ede3a9c8",
+       "refs": "a6eda2aa0b00104e"
+      },
+      "how": {
+       "text": "2d73625c2fd241b0",
+       "refs": "69e309a2dfa44524"
+      },
+      "steps": {
+       "text": "d91a95ad4c19a8a7",
+       "refs": "e77988869cb0c796"
+      },
+      "settings": {
+       "text": "f1ed408481880216",
+       "refs": "68835252216cb32e"
+      },
+      "limits": {
+       "text": "6e05d57a1298088d",
+       "refs": "93b6571506e69d04"
+      },
+      "privacy": {
+       "text": "a10e21117ad2feb2",
+       "refs": "4650a78357f15afb"
+      },
+      "new-tab": {
+       "text": "7695d015f1190e87",
+       "refs": "241a95032ba48577"
+      },
+      "faq": {
+       "text": "a0140a762e67c62a",
+       "refs": "c31decd5d27a6379"
+      },
+      "related": {
+       "text": "228070ec3b187994",
        "refs": "7f8b85dbb5bbf36c"
       }
      }

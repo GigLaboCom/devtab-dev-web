@@ -3,7 +3,7 @@
  "version": 1,
  "from": {
   "version": "0.0.1",
-  "commit": "e7acf3f",
+  "commit": "e9a2756a",
   "dirty": false
  },
  "tool": "backslash-escape",
@@ -765,6 +765,73 @@
    ]
   },
   "pages": {
+   "de": {
+    "front": {
+     "slug": "backslash-escape",
+     "params": {
+      "demo": {
+       "tour": "main",
+       "poster": "ascii"
+      },
+      "settings": {
+       "mode": {
+        "label": "ui:options.mode",
+        "values": {
+         "escape": "ui:options.escape",
+         "unescape": "ui:options.unescape"
+        },
+        "shot": "swapped"
+       },
+       "dialect": {
+        "label": "ui:options.dialect",
+        "values": {
+         "json": "JSON",
+         "js": "JavaScript",
+         "python": "Python",
+         "c": "C / C++"
+        }
+       },
+       "quote": {
+        "label": "ui:options.quote",
+        "values": {
+         "\"": "ui:quotes.double",
+         "'": "ui:quotes.single",
+         "`": "ui:quotes.backtick"
+        }
+       },
+       "nonAscii": {
+        "label": "ui:options.nonAscii",
+        "shot": "ascii"
+       },
+       "withQuotes": {
+        "label": "ui:options.withQuotes"
+       }
+      },
+      "limits": [
+       "MAX_INPUT",
+       "LIVE_INPUT"
+      ],
+      "keyphrases": [
+       "string escapen",
+       "json escape"
+      ]
+     },
+     "title": "String maskieren: JSON, JS, Python, C",
+     "description": "Text für ein String-Literal maskieren oder \\n, \\\" und \\u wieder in Text umwandeln, nach den Regeln von JSON, JavaScript, Python oder C. Nichts verlässt den Tab.",
+     "draft": true,
+     "keywords": [
+      "string escapen",
+      "string unescape",
+      "json escape",
+      "json unescape",
+      "backslash escape",
+      "string literal",
+      "anführungszeichen escapen",
+      "escape sequenzen"
+     ]
+    },
+    "body": "\n# String maskieren und Maskierung aufheben\n\n{{facts.summary}}\n\n{{media.demo}}\n\n{{facts.title}} schreibt Text als Inhalt eines String-Literals oder liest ein Literal wieder als Text. Zeilenumbrüche,\nTabulatoren, Anführungszeichen und Backslashes erhalten die Escape-Sequenzen der gewählten Sprache, und ein Fehler nennt\nZeile und Spalte der falschen Sequenz.\n\nDas Tool arbeitet im Browser-Tab, auch offline: Der Text wird nirgendwohin gesendet.\n\n## So funktioniert es {#how}\n\nWählen Sie {{ui:options.escape}} oder {{ui:options.unescape}} und den {{ui:options.dialect}}: JSON, JavaScript, Python\noder C / C++. Jeder hat seine eigenen Escape-Sequenzen, und das Ergebnis ist das, was die Sprache selbst schreiben oder\nlesen würde. Tippen oder fügen Sie den Text in {{ui:panes.input}} ein; das Ergebnis erscheint während der Eingabe in\n{{ui:panes.result}}.\n\nIm Modus {{ui:options.unescape}} ist eine Sequenz, die der Dialekt nicht kennt, ein Fehler; er steht unter der Eingabe\nmit Zeile und Spalte, und das Ergebnis bleibt leer. Gibt es die Sequenz in einem anderen Dialekt, nennt die Meldung\ndiesen. Python behält eine unbekannte Sequenz samt Backslash, wie Python selbst, und ein Hinweis unter dem Ergebnis sagt\ndas.\n\n{{ui:options.swap}} verschiebt das Ergebnis in die Eingabe und wechselt in den anderen Modus, damit Sie prüfen können,\nob derselbe Text zurückkommt. Eingaben bis {{facts.limits.LIVE_INPUT}} Zeichen werden während der Eingabe verarbeitet;\ngrößere einen Moment nach der letzten Eingabe, in einem Hintergrund-Worker. Das Tool nimmt bis zu\n{{facts.limits.MAX_INPUT}} Zeichen.\n\n## Schritt für Schritt {#steps}\n\n### Text maskieren und zurückholen {#tour.main}\n\n1. Text einfügen: Zeilenumbruch und Anführungszeichen sind für einen JSON-String maskiert. {#step.main.paste}\n2. {{ui:options.nonAscii}} schreibt € als `€`. {#step.main.ascii}\n3. {{ui:options.swap}} hebt die Maskierung auf: derselbe Text wie am Anfang. {#step.main.swap}\n\n### Eine unvollständige Sequenz {#tour.unescape}\n\n{{media.shot.error}}\n\n1. `\\u` braucht vier Hex-Ziffern: Der Fehler nennt Zeile und Spalte. {#step.unescape.broken}\n2. Fehlende Ziffer ergänzen: das Ergebnis erscheint. {#step.unescape.fix}\n\n## Einstellungen {#settings}\n\n{{facts.settings}}\n\n- {{ui:options.escape}} macht aus Text den Inhalt eines Literals. {{ui:options.unescape}} liest ein Literal wieder als\n  Text. {#setting.mode}\n- Wessen Regeln gelten: welche Sequenzen geschrieben und welche gelesen werden. {#setting.dialect}\n- Im Modus {{ui:options.escape}} das Anführungszeichen, das einen Backslash erhält und mit {{ui:options.withQuotes}} um\n  das Ergebnis gesetzt wird. Nur JavaScript und Python haben eine Wahl; ein neuer Dialekt beginnt mit dem doppelten\n  Anführungszeichen. {#setting.quote}\n- Im Modus {{ui:options.escape}} wird jedes Zeichen über U+007F als Escape-Sequenz geschrieben, das Ergebnis ist also\n  reines ASCII. {#setting.nonAscii}\n- {{ui:options.escape}} setzt Anführungszeichen um das Ergebnis. {{ui:options.unescape}} erwartet die Eingabe in\n  Anführungszeichen und entfernt sie. {#setting.withQuotes}\n\n## Grenzen {#limits}\n\n{{facts.limits}}\n\n## Was auf Ihrem Computer bleibt {#privacy}\n\n{{facts.history}}\n\n## Vom neuen Tab aus {#new-tab}\n\n{{facts.newTab}}\n\n## Fragen und Antworten {#faq}\n\n### Welche Zeichen maskiert JSON? {#faq.json}\n\nEin JSON-String muss das Anführungszeichen, den Backslash und die Steuerzeichen U+0000 bis U+001F maskieren\n([RFC 8259, Abschnitt 7](https://www.rfc-editor.org/rfc/rfc8259.html#section-7)). Mit JSON im Modus\n{{ui:options.escape}} schreibt das Tool `\\\"`, `\\\\`, die Kurzformen `\\b`, `\\f`, `\\n`, `\\r` und `\\t` sowie `\\u` mit vier\nHex-Ziffern für die übrigen Steuerzeichen, etwa `\\u0007`. Alles andere bleibt, wie es ist: Das Ergebnis ist das, was\n[JSON.stringify](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/stringify) in\nJavaScript zwischen seinen Anführungszeichen schreibt. {{ui:options.withQuotes}} setzt die Anführungszeichen darum.\n\n### Warum wird der Schrägstrich manchmal maskiert? {#faq.slash}\n\nJSON erlaubt `\\/`, verlangt es aber nicht: `/` gehört nicht zu den Zeichen, die maskiert werden müssen\n([RFC 8259, Abschnitt 7](https://www.rfc-editor.org/rfc/rfc8259.html#section-7)). Das Tool schreibt nie `\\/`, und im\nModus {{ui:options.unescape}} liest es `\\/` als `/`, in JSON und in JavaScript. Python behält `\\/` samt Backslash, und\nC / C++ kennt es nicht.\n\n### Wie schreibe ich € oder ein Emoji als Escape-Sequenz? {#faq.unicode}\n\nSchalten Sie {{ui:options.nonAscii}} ein: Jedes Zeichen über U+007F wird zur Escape-Sequenz, und das Ergebnis ist\nreines ASCII: Mit JSON wird € zu `€`. Jeder Dialekt schreibt `café 😀` auf seine Weise:\n\n- JSON und JavaScript: `café 😀`. Ein Zeichen über U+FFFF sind zwei `\\u`-Sequenzen, ein Surrogatpaar.\n- Python: `caf\\xe9 \\U0001f600`.\n- C / C++: `caf\\303\\251 \\360\\237\\230\\200`, die UTF-8-Bytes des Zeichens oktal.\n\nIm Modus {{ui:options.unescape}} liest das Tool diese Sequenzen wieder als Zeichen.\n\n### Was bedeutet „unknown escape“? {#faq.unknown}\n\nDie Eingabe hat einen Backslash vor einem Zeichen, für das der gewählte Dialekt keine Escape-Sequenz kennt. Der Fehler\nnennt Zeile, Spalte und die Sequenz und sagt, in welchem anderen Dialekt sie gültig ist: `\\x41` mit JSON ergibt\n`unknown escape \"\\x\" in JSON. It is an escape in JavaScript, Python, C / C++.` JSON kennt nur `\\\"`, `\\\\`, `\\/`, `\\b`,\n`\\f`, `\\n`, `\\r`, `\\t` und `\\u` mit vier Hex-Ziffern ([RFC 8259, Abschnitt 7](https://www.rfc-editor.org/rfc/rfc8259.html#section-7)),\nalso ist `\\'` in JSON ein Fehler. Auch C / C++ lehnt eine unbekannte Sequenz ab. JavaScript liest jedes andere Zeichen\nnach einem Backslash als das Zeichen selbst, also ist `\\q` ein `q`\n([ECMA-262, String Literals](https://tc39.es/ecma262/#sec-literals-string-literals)).\n\n### Warum behält Python eine unbekannte Sequenz samt Backslash? {#faq.python}\n\nPython selbst behält eine Sequenz, die es nicht kennt, unverändert: `\\d` bleibt ein Backslash und ein `d`. Das Tool\nmacht es ebenso, und ein Hinweis unter dem Ergebnis listet die behaltenen Sequenzen auf, damit Sie sie sehen.\n\n### Was bedeuten die anderen Fehlermeldungen? {#faq.messages}\n\nJeder Fehler nennt Zeile und Spalte des Backslashes, und das Ergebnis bleibt leer, bis er behoben ist.\n\n- {{ui:errors.u4}}: Auf `\\u` folgen weniger als vier Hex-Ziffern, etwa `\\u00e`.\n- {{ui:errors.loneBackslash}}: Das letzte Zeichen ist ein Backslash, hinter dem nichts zu maskieren ist.\n- {{ui:errors.jsonLineBreak}}: JavaScript, Python und C / C++ lesen einen Backslash vor einem Zeilenumbruch als\n  Zeilenfortsetzung; JSON nicht.\n- {{ui:errors.octalJs}}: `\\101` oder `\\8` in JavaScript, wo oktale Sequenzen nicht erlaubt sind.\n- {{ui:errors.u8}}: In Python und C / C++ nimmt `\\U` genau acht Hex-Ziffern, etwa `\\U0001F600`.\n- {{ui:errors.named}}: Pythons `\\N{BULLET}` benennt ein Zeichen, und das Tool kann Namen nicht lesen.\n- {{ui:errors.xByte}} und {{ui:errors.octalByte}}: In C / C++ ist eine solche Sequenz ein Byte.\n- Ist {{ui:options.withQuotes}} im Modus {{ui:options.unescape}} eingeschaltet, ist eine Eingabe ein Fehler, die nicht\n  mit demselben Anführungszeichen des Dialekts beginnt und endet.\n\n### Wie unterscheiden sich die Sequenzen von JSON, JavaScript, Python und C? {#faq.dialects}\n\nJeder Dialekt schreibt, was die Sprache selbst schreibt:\n\n- JSON: nur die Sequenzen, die JSON hat, und das doppelte Anführungszeichen.\n- JavaScript: zusätzlich `\\v`, `\\0` und `\\x` mit zwei Hex-Ziffern für andere Steuerzeichen; das Anführungszeichen kann\n  {{ui:quotes.double}}, {{ui:quotes.single}} oder {{ui:quotes.backtick}} sein, und in einem Template wird auch `${`\n  maskiert.\n- Python: von den Kurzformen nur `\\t`, `\\n` und `\\r` sowie `\\x` für die übrigen Steuerzeichen; das Anführungszeichen\n  kann {{ui:quotes.double}} oder {{ui:quotes.single}} sein.\n- C / C++: die Kurzformen samt `\\a`, andere Steuerzeichen als drei Oktalziffern und das doppelte Anführungszeichen.\n\nIm Modus {{ui:options.unescape}} lesen die Dialekte auch unterschiedlich: siehe die unbekannten Sequenzen oben.\n\n### Was ist der Unterschied zwischen {{ui:options.escape}} und {{ui:options.unescape}}? {#faq.modes}\n\n{{ui:options.escape}} macht aus Text den Inhalt eines String-Literals; es nimmt jeden Text und kennt keine Fehler.\n{{ui:options.unescape}} liest ein Literal wieder als Text und nennt die erste Sequenz, die es nicht lesen kann.\n{{ui:options.swap}} setzt das Ergebnis in die Eingabe und wechselt in den anderen Modus: Der Text kommt unverändert\nzurück.\n\n### Wird der eingefügte Text irgendwohin gesendet? {#faq.sent}\n\nNein. Das Tool maskiert und hebt die Maskierung im Browser-Tab auf, sein Code stellt keine Netzwerkanfrage, es\nfunktioniert also auch offline. Im Modus {{ui:options.unescape}} liest das Tool die Sequenzen selbst: Ihr Text wird nie\nals Code ausgeführt. Mit Pro speichert der Verlauf Text, Optionen und Ergebnis in diesem Browser, unverschlüsselt: Ein\nMaster-Passwort verschlüsselt sie nicht.\n\n### Wie viel Text verarbeitet es? {#faq.limits}\n\nBis zu {{facts.limits.MAX_INPUT}} Zeichen; darüber sagt das Tool {{ui:messages.tooLarge max=MAX_INPUT}} Bis zu\n{{facts.limits.LIVE_INPUT}} Zeichen werden während der Eingabe verarbeitet. Eine größere Eingabe wird einen Moment nach\nder letzten Eingabe in einem Hintergrund-Worker verarbeitet, die Seite reagiert also weiter.\n\n## Ähnliche Tools {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   },
    "en": {
     "front": {
      "slug": "backslash-escape",
@@ -830,6 +897,275 @@
      ]
     },
     "body": "\n# String escape and unescape\n\n{{facts.summary}}\n\n{{media.demo}}\n\n{{facts.title}} writes text as the inside of a string literal, or reads a literal back into text. Line breaks, tabs,\nquotes and backslashes get the escapes the chosen language uses, and an error names the line and the column of the\nescape that is wrong.\n\nIt works in the browser tab, offline: the text is never sent anywhere.\n\n## How it works {#how}\n\nChoose {{ui:options.escape}} or {{ui:options.unescape}} and the {{ui:options.dialect}}: JSON, JavaScript, Python or\nC / C++. Each has its own set of escapes, and the result is what that language itself would write or read. Type or\npaste into {{ui:panes.input}}; the result appears in {{ui:panes.result}} as you type.\n\nIn {{ui:options.unescape}} mode an escape the dialect does not know is an error, shown under the input with its line and\ncolumn, and the result stays empty. When the escape exists in another dialect, the message says in which. Python keeps an\nunknown escape with its backslash, as Python does, and a note under the result says so.\n\n{{ui:options.swap}} moves the result into the input and turns to the other mode, to check that the text comes back the\nsame. Input of up to {{facts.limits.LIVE_INPUT}} characters is worked on as you type; a larger one a moment after you\nstop, in a background worker. The tool takes up to {{facts.limits.MAX_INPUT}} characters.\n\n## Step by step {#steps}\n\n### Escape text and get it back {#tour.main}\n\n1. Paste text: the line break and the quotes are escaped for a JSON string. {#step.main.paste}\n2. {{ui:options.nonAscii}} writes € as `\\u20ac`. {#step.main.ascii}\n3. {{ui:options.swap}} unescapes the result back: it is the same text as at the start. {#step.main.swap}\n\n### An unfinished escape {#tour.unescape}\n\n{{media.shot.error}}\n\n1. `\\u` needs four hex digits: the error names the line and the column. {#step.unescape.broken}\n2. Add the missing digit, and the result appears. {#step.unescape.fix}\n\n## Settings {#settings}\n\n{{facts.settings}}\n\n- {{ui:options.escape}} turns text into the inside of a literal. {{ui:options.unescape}} reads a literal back into text.\n  {#setting.mode}\n- Whose rules to follow: which escapes are written and which are read. {#setting.dialect}\n- In {{ui:options.escape}} mode, the quote that gets a backslash and, with {{ui:options.withQuotes}}, goes around the\n  result. Only JavaScript and Python have a choice; a new dialect starts from the double quote. {#setting.quote}\n- In {{ui:options.escape}} mode, writes every character above U+007F as an escape, so the result is plain ASCII.\n  {#setting.nonAscii}\n- {{ui:options.escape}} puts the quotes around the result. {{ui:options.unescape}} expects the input in quotes and takes\n  them off. {#setting.withQuotes}\n\n## Limits {#limits}\n\n{{facts.limits}}\n\n## What stays on your computer {#privacy}\n\n{{facts.history}}\n\n## From the new tab {#new-tab}\n\n{{facts.newTab}}\n\n## Questions and answers {#faq}\n\n### Which characters does JSON escape? {#faq.json}\n\nA JSON string must escape the quotation mark, the backslash and the control characters U+0000 to U+001F\n([RFC 8259, section 7](https://www.rfc-editor.org/rfc/rfc8259.html#section-7)). With JSON in {{ui:options.escape}} mode, the\ntool writes `\\\"`, `\\\\`, the short forms `\\b`, `\\f`, `\\n`, `\\r` and `\\t`, and `\\u` with four hex digits for the other\ncontrol characters, such as `\\u0007`. Everything else stays as it is: the result is what JavaScript's\n[JSON.stringify](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/stringify) writes\nbetween its quotes. {{ui:options.withQuotes}} puts the quotes around it.\n\n### Why is the forward slash sometimes escaped? {#faq.slash}\n\nJSON allows `\\/` but does not require it: `/` is not one of the characters that must be escaped\n([RFC 8259, section 7](https://www.rfc-editor.org/rfc/rfc8259.html#section-7)). The tool never writes `\\/`, and in\n{{ui:options.unescape}} mode it reads `\\/` back as `/`, in JSON and in JavaScript. Python keeps `\\/` with its backslash,\nand C / C++ does not know it.\n\n### How do I write € or an emoji as an escape? {#faq.unicode}\n\nTurn on {{ui:options.nonAscii}}: every character above U+007F becomes an escape, and the result is plain ASCII: with\nJSON, € becomes `\\u20ac`. Each dialect writes `café 😀` its own way:\n\n- JSON and JavaScript: `caf\\u00e9 \\ud83d\\ude00`. A character above U+FFFF is two `\\u` escapes, a surrogate pair.\n- Python: `caf\\xe9 \\U0001f600`.\n- C / C++: `caf\\303\\251 \\360\\237\\230\\200`, the character's UTF-8 bytes in octal.\n\nIn {{ui:options.unescape}} mode the tool reads these escapes back into the characters.\n\n### What does \"unknown escape\" mean? {#faq.unknown}\n\nThe input has a backslash before a character the chosen dialect has no escape for. The error names the line, the column\nand the escape, and says in which other dialect it is an escape: `\\x41` with JSON gives\n`unknown escape \"\\x\" in JSON. It is an escape in JavaScript, Python, C / C++.` JSON knows only `\\\"`, `\\\\`, `\\/`, `\\b`,\n`\\f`, `\\n`, `\\r`, `\\t` and `\\u` with four hex digits ([RFC 8259, section 7](https://www.rfc-editor.org/rfc/rfc8259.html#section-7)),\nso `\\'` is an error in JSON. C / C++ refuses an unknown escape too. JavaScript reads any other character after a\nbackslash as the character itself, so `\\q` is `q`\n([ECMA-262, String Literals](https://tc39.es/ecma262/#sec-literals-string-literals)).\n\n### Why does Python keep an unknown escape with its backslash? {#faq.python}\n\nPython itself keeps an escape it does not know as it is: `\\d` stays a backslash and a `d`. The tool does the same, and a\nnote under the result lists the escapes it kept, so that you can see them.\n\n### What do the other error messages mean? {#faq.messages}\n\nEach error names the line and the column of the backslash, and the result stays empty until it is fixed.\n\n- {{ui:errors.u4}}: `\\u` is followed by fewer than four hex digits, such as `\\u00e`.\n- {{ui:errors.loneBackslash}}: the last character is a backslash with nothing to escape.\n- {{ui:errors.jsonLineBreak}}: JavaScript, Python and C / C++ read a backslash before a line break as a line\n  continuation; JSON does not.\n- {{ui:errors.octalJs}}: `\\101` or `\\8` in JavaScript, where octal escapes are not allowed.\n- {{ui:errors.u8}}: in Python and C / C++, `\\U` takes exactly eight hex digits, such as `\\U0001F600`.\n- {{ui:errors.named}}: Python's `\\N{BULLET}` names a character, and the tool cannot read names.\n- {{ui:errors.xByte}} and {{ui:errors.octalByte}}: in C / C++ such an escape is one byte.\n- With {{ui:options.withQuotes}} on in {{ui:options.unescape}} mode, input that does not start and end with the same\n  quote of the dialect is an error.\n\n### How do JSON, JavaScript, Python and C escapes differ? {#faq.dialects}\n\nEach dialect writes what that language itself writes:\n\n- JSON: only the escapes JSON has, and the double quote.\n- JavaScript: also `\\v`, `\\0`, and `\\x` with two hex digits for other control characters; the quote can be\n  {{ui:quotes.double}}, {{ui:quotes.single}} or {{ui:quotes.backtick}}, and in a template `${` is escaped too.\n- Python: of the short forms only `\\t`, `\\n` and `\\r`, and `\\x` for the other control characters; the quote can be\n  {{ui:quotes.double}} or {{ui:quotes.single}}.\n- C / C++: the short forms with `\\a`, other control characters as three octal digits, and the double quote.\n\nIn {{ui:options.unescape}} mode the dialects also read differently: see the unknown escapes above.\n\n### What is the difference between {{ui:options.escape}} and {{ui:options.unescape}}? {#faq.modes}\n\n{{ui:options.escape}} turns text into the inside of a string literal; it takes any text and has no errors.\n{{ui:options.unescape}} reads a literal back into text and names the first escape it cannot read. {{ui:options.swap}}\nputs the result into the input and turns to the other mode: the text comes back the same.\n\n### Is the text I paste sent anywhere? {#faq.sent}\n\nNo. The tool escapes and unescapes in the browser tab, and its code makes no network request, so it works offline too.\nIn {{ui:options.unescape}} mode the tool reads the escapes itself: your text is never run as code. With Pro, the history\nkeeps the text, the options and the result in this browser, in clear: a master password does not encrypt them.\n\n### How much text can it take? {#faq.limits}\n\nUp to {{facts.limits.MAX_INPUT}} characters; above that the tool says {{ui:messages.tooLarge max=MAX_INPUT}} Up to\n{{facts.limits.LIVE_INPUT}} characters are worked on as you type. A larger input is worked on a moment after you stop,\nin a background worker, so the page keeps answering.\n\n## Related tools {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   },
+   "es": {
+    "front": {
+     "slug": "backslash-escape",
+     "params": {
+      "demo": {
+       "tour": "main",
+       "poster": "ascii"
+      },
+      "settings": {
+       "mode": {
+        "label": "ui:options.mode",
+        "values": {
+         "escape": "ui:options.escape",
+         "unescape": "ui:options.unescape"
+        },
+        "shot": "swapped"
+       },
+       "dialect": {
+        "label": "ui:options.dialect",
+        "values": {
+         "json": "JSON",
+         "js": "JavaScript",
+         "python": "Python",
+         "c": "C / C++"
+        }
+       },
+       "quote": {
+        "label": "ui:options.quote",
+        "values": {
+         "\"": "ui:quotes.double",
+         "'": "ui:quotes.single",
+         "`": "ui:quotes.backtick"
+        }
+       },
+       "nonAscii": {
+        "label": "ui:options.nonAscii",
+        "shot": "ascii"
+       },
+       "withQuotes": {
+        "label": "ui:options.withQuotes"
+       }
+      },
+      "limits": [
+       "MAX_INPUT",
+       "LIVE_INPUT"
+      ],
+      "keyphrases": [
+       "escapar cadena",
+       "desescapar cadena"
+      ]
+     },
+     "title": "Escapar cadenas: JSON, JS, Python y C",
+     "description": "Escapa texto para un literal de cadena o revierte \\n, \\\" y \\u a texto, con las reglas de JSON, JavaScript, Python o C. Nada sale de la pestaña.",
+     "draft": true,
+     "keywords": [
+      "escapar cadena",
+      "revertir escape de cadena",
+      "escapar json",
+      "desescapar json",
+      "escape con barra invertida",
+      "literal de cadena",
+      "escapar comillas"
+     ]
+    },
+    "body": "\n# Escapar y revertir el escape de cadenas\n\n{{facts.summary}}\n\n{{media.demo}}\n\n{{facts.title}} escribe texto como el interior de un literal de cadena, o lee un literal de vuelta como texto. Los\nsaltos de línea, las tabulaciones, las comillas y las barras invertidas reciben los escapes que usa el lenguaje\nelegido, y un error indica la línea y la columna del escape incorrecto.\n\nFunciona en la pestaña del navegador, sin conexión: el texto no se envía a ningún sitio.\n\n## Cómo funciona {#how}\n\nElige {{ui:options.escape}} o {{ui:options.unescape}} y el {{ui:options.dialect}}: JSON, JavaScript, Python o\nC / C++. Cada uno tiene su propio conjunto de escapes, y el resultado es lo que ese lenguaje escribiría o leería.\nEscribe o pega en {{ui:panes.input}}; el resultado aparece en {{ui:panes.result}} mientras escribes.\n\nEn el modo {{ui:options.unescape}}, un escape que el dialecto no conoce es un error, que se muestra bajo la entrada con\nsu línea y su columna, y el resultado queda vacío. Cuando el escape existe en otro dialecto, el mensaje dice en cuál.\nPython conserva un escape desconocido con su barra invertida, como hace Python, y una nota bajo el resultado lo avisa.\n\n{{ui:options.swap}} pasa el resultado a la entrada y cambia al otro modo, para comprobar que el texto vuelve igual.\nUna entrada de hasta {{facts.limits.LIVE_INPUT}} caracteres se procesa mientras escribes; una mayor, un momento después\nde que pares, en un worker en segundo plano. La herramienta acepta hasta {{facts.limits.MAX_INPUT}} caracteres.\n\n## Paso a paso {#steps}\n\n### Escapar texto y recuperarlo {#tour.main}\n\n1. Pega texto: el salto de línea y las comillas se escapan para una cadena JSON. {#step.main.paste}\n2. {{ui:options.nonAscii}} escribe € como `€`. {#step.main.ascii}\n3. {{ui:options.swap}} revierte el escape del resultado: es el mismo texto del principio. {#step.main.swap}\n\n### Un escape sin terminar {#tour.unescape}\n\n{{media.shot.error}}\n\n1. `\\u` necesita cuatro dígitos hex: el error indica la línea y la columna. {#step.unescape.broken}\n2. Añade el dígito que falta y aparece el resultado. {#step.unescape.fix}\n\n## Ajustes {#settings}\n\n{{facts.settings}}\n\n- {{ui:options.escape}} convierte texto en el interior de un literal. {{ui:options.unescape}} lee un literal de vuelta\n  como texto. {#setting.mode}\n- Qué reglas seguir: qué escapes se escriben y cuáles se leen. {#setting.dialect}\n- En el modo {{ui:options.escape}}, la comilla que recibe una barra invertida y que, con {{ui:options.withQuotes}}, rodea\n  el resultado. Solo JavaScript y Python permiten elegir; un dialecto nuevo empieza con las comillas dobles.\n  {#setting.quote}\n- En el modo {{ui:options.escape}}, escribe como escape todo carácter por encima de U+007F, de modo que el resultado es\n  ASCII puro. {#setting.nonAscii}\n- {{ui:options.escape}} pone comillas alrededor del resultado. {{ui:options.unescape}} espera la entrada entre comillas\n  y las quita. {#setting.withQuotes}\n\n## Límites {#limits}\n\n{{facts.limits}}\n\n## Qué se queda en tu ordenador {#privacy}\n\n{{facts.history}}\n\n## Desde la nueva pestaña {#new-tab}\n\n{{facts.newTab}}\n\n## Preguntas y respuestas {#faq}\n\n### ¿Qué caracteres escapa JSON? {#faq.json}\n\nUna cadena JSON debe escapar las comillas, la barra invertida y los caracteres de control de U+0000 a U+001F\n([RFC 8259, sección 7](https://www.rfc-editor.org/rfc/rfc8259.html#section-7)). Con JSON en el modo {{ui:options.escape}}, la\nherramienta escribe `\\\"`, `\\\\`, las formas cortas `\\b`, `\\f`, `\\n`, `\\r` y `\\t`, y `\\u` con cuatro dígitos hex para los\ndemás caracteres de control, como `\\u0007`. Todo lo demás se queda como está: el resultado es lo que\n[JSON.stringify](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/stringify) de\nJavaScript escribe entre sus comillas. {{ui:options.withQuotes}} pone las comillas alrededor.\n\n### ¿Por qué a veces se escapa la barra normal? {#faq.slash}\n\nJSON permite `\\/` pero no lo exige: `/` no es uno de los caracteres que deben escaparse\n([RFC 8259, sección 7](https://www.rfc-editor.org/rfc/rfc8259.html#section-7)). La herramienta nunca escribe `\\/`, y en\nel modo {{ui:options.unescape}} lo lee de vuelta como `/`, en JSON y en JavaScript. Python conserva `\\/` con su barra\ninvertida, y C / C++ no lo conoce.\n\n### ¿Cómo escribo € o un emoji como escape? {#faq.unicode}\n\nActiva {{ui:options.nonAscii}}: todo carácter por encima de U+007F se convierte en un escape, y el resultado es ASCII\npuro: con JSON, € pasa a ser `€`. Cada dialecto escribe `café 😀` a su manera:\n\n- JSON y JavaScript: `café 😀`. Un carácter por encima de U+FFFF son dos escapes `\\u`, un par\n  sustituto.\n- Python: `caf\\xe9 \\U0001f600`.\n- C / C++: `caf\\303\\251 \\360\\237\\230\\200`, los bytes UTF-8 del carácter en octal.\n\nEn el modo {{ui:options.unescape}} la herramienta lee estos escapes de vuelta como los caracteres.\n\n### ¿Qué significa «escape desconocido»? {#faq.unknown}\n\nLa entrada tiene una barra invertida delante de un carácter para el que el dialecto elegido no tiene escape. El error\nindica la línea, la columna y el escape, y dice en qué otro dialecto es un escape: `\\x41` con JSON da\n`unknown escape \"\\x\" in JSON. It is an escape in JavaScript, Python, C / C++.` JSON solo conoce `\\\"`, `\\\\`, `\\/`, `\\b`,\n`\\f`, `\\n`, `\\r`, `\\t` y `\\u` con cuatro dígitos hex ([RFC 8259, sección 7](https://www.rfc-editor.org/rfc/rfc8259.html#section-7)),\nasí que `\\'` es un error en JSON. C / C++ también rechaza un escape desconocido. JavaScript lee cualquier otro carácter\ntras una barra invertida como el propio carácter, así que `\\q` es `q`\n([ECMA-262, String Literals](https://tc39.es/ecma262/#sec-literals-string-literals)).\n\n### ¿Por qué Python conserva un escape desconocido con su barra invertida? {#faq.python}\n\nPython mismo conserva tal cual un escape que no conoce: `\\d` se queda como una barra invertida y una `d`. La\nherramienta hace lo mismo, y una nota bajo el resultado enumera los escapes que conservó, para que los veas.\n\n### ¿Qué significan los demás mensajes de error? {#faq.messages}\n\nCada error indica la línea y la columna de la barra invertida, y el resultado queda vacío hasta que se corrige.\n\n- {{ui:errors.u4}}: `\\u` va seguido de menos de cuatro dígitos hex, como `\\u00e`.\n- {{ui:errors.loneBackslash}}: el último carácter es una barra invertida sin nada que escapar.\n- {{ui:errors.jsonLineBreak}}: JavaScript, Python y C / C++ leen una barra invertida antes de un salto de línea como una\n  continuación de línea; JSON no.\n- {{ui:errors.octalJs}}: `\\101` o `\\8` en JavaScript, donde no se permiten los escapes octales.\n- {{ui:errors.u8}}: en Python y C / C++, `\\U` toma exactamente ocho dígitos hex, como `\\U0001F600`.\n- {{ui:errors.named}}: el `\\N{BULLET}` de Python nombra un carácter, y la herramienta no sabe leer nombres.\n- {{ui:errors.xByte}} y {{ui:errors.octalByte}}: en C / C++ un escape así es un byte.\n- Con {{ui:options.withQuotes}} activado en el modo {{ui:options.unescape}}, una entrada que no empieza y termina con la\n  misma comilla del dialecto es un error.\n\n### ¿En qué se diferencian los escapes de JSON, JavaScript, Python y C? {#faq.dialects}\n\nCada dialecto escribe lo que escribe ese lenguaje:\n\n- JSON: solo los escapes que tiene JSON, y las comillas dobles.\n- JavaScript: también `\\v`, `\\0` y `\\x` con dos dígitos hex para otros caracteres de control; la comilla puede ser\n  {{ui:quotes.double}}, {{ui:quotes.single}} o {{ui:quotes.backtick}}, y en una plantilla también se escapa `${`.\n- Python: de las formas cortas solo `\\t`, `\\n` y `\\r`, y `\\x` para los demás caracteres de control; la comilla puede ser\n  {{ui:quotes.double}} o {{ui:quotes.single}}.\n- C / C++: las formas cortas con `\\a`, los demás caracteres de control como tres dígitos octales, y las comillas dobles.\n\nEn el modo {{ui:options.unescape}} los dialectos también leen de forma distinta: mira los escapes desconocidos más arriba.\n\n### ¿Qué diferencia hay entre {{ui:options.escape}} y {{ui:options.unescape}}? {#faq.modes}\n\n{{ui:options.escape}} convierte texto en el interior de un literal de cadena; acepta cualquier texto y no tiene errores.\n{{ui:options.unescape}} lee un literal de vuelta como texto y nombra el primer escape que no puede leer. {{ui:options.swap}}\npasa el resultado a la entrada y cambia al otro modo: el texto vuelve igual.\n\n### ¿Se envía a algún sitio el texto que pego? {#faq.sent}\n\nNo. La herramienta escapa y revierte el escape en la pestaña del navegador, y su código no hace ninguna petición de red,\nasí que funciona también sin conexión. En el modo {{ui:options.unescape}} la herramienta lee los escapes por sí misma:\ntu texto nunca se ejecuta como código. Con Pro, el historial guarda en este navegador el texto, las opciones y el\nresultado, en claro: una contraseña maestra no los cifra.\n\n### ¿Cuánto texto acepta? {#faq.limits}\n\nHasta {{facts.limits.MAX_INPUT}} caracteres; por encima, la herramienta dice {{ui:messages.tooLarge max=MAX_INPUT}} Hasta\n{{facts.limits.LIVE_INPUT}} caracteres se procesan mientras escribes. Una entrada mayor se procesa un momento después\nde que pares, en un worker en segundo plano, así que la página sigue respondiendo.\n\n## Herramientas relacionadas {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   },
+   "fr": {
+    "front": {
+     "slug": "backslash-escape",
+     "params": {
+      "demo": {
+       "tour": "main",
+       "poster": "ascii"
+      },
+      "settings": {
+       "mode": {
+        "label": "ui:options.mode",
+        "values": {
+         "escape": "ui:options.escape",
+         "unescape": "ui:options.unescape"
+        },
+        "shot": "swapped"
+       },
+       "dialect": {
+        "label": "ui:options.dialect",
+        "values": {
+         "json": "JSON",
+         "js": "JavaScript",
+         "python": "Python",
+         "c": "C / C++"
+        }
+       },
+       "quote": {
+        "label": "ui:options.quote",
+        "values": {
+         "\"": "ui:quotes.double",
+         "'": "ui:quotes.single",
+         "`": "ui:quotes.backtick"
+        }
+       },
+       "nonAscii": {
+        "label": "ui:options.nonAscii",
+        "shot": "ascii"
+       },
+       "withQuotes": {
+        "label": "ui:options.withQuotes"
+       }
+      },
+      "limits": [
+       "MAX_INPUT",
+       "LIVE_INPUT"
+      ],
+      "keyphrases": [
+       "échapper une chaîne",
+       "déséchapper une chaîne"
+      ]
+     },
+     "title": "Échappement de chaînes : JSON, JS, Python, C",
+     "description": "Échappez du texte pour un littéral de chaîne, ou retransformez \\n, \\\" et \\u en texte, selon JSON, JavaScript, Python ou C. Rien ne quitte l’onglet.",
+     "draft": true,
+     "keywords": [
+      "échapper une chaîne",
+      "déséchapper une chaîne",
+      "échappement json",
+      "escape string",
+      "unescape string",
+      "json escape",
+      "json unescape",
+      "antislash",
+      "littéral de chaîne",
+      "échapper les guillemets"
+     ]
+    },
+    "body": "\n# Échappement et déséchappement de chaînes\n\n{{facts.summary}}\n\n{{media.demo}}\n\n{{facts.title}} écrit un texte tel qu’il apparaît à l’intérieur d’un littéral de chaîne, ou relit un littéral pour en\nrefaire du texte. Les sauts de ligne, les tabulations, les guillemets et les antislashs reçoivent les séquences\nd’échappement du langage choisi, et une erreur indique la ligne et la colonne de la séquence incorrecte.\n\nL’outil fonctionne dans l’onglet du navigateur, hors ligne : le texte n’est envoyé nulle part.\n\n## Comment ça marche {#how}\n\nChoisissez {{ui:options.escape}} ou {{ui:options.unescape}}, puis le {{ui:options.dialect}} : JSON, JavaScript, Python\nou C / C++. Chacun a son propre jeu de séquences, et le résultat est ce que ce langage écrirait ou lirait lui-même. Tapez\nou collez dans {{ui:panes.input}} ; le résultat apparaît dans {{ui:panes.result}} au fil de la frappe.\n\nEn mode {{ui:options.unescape}}, une séquence que le dialecte ne connaît pas est une erreur, affichée sous la saisie avec\nsa ligne et sa colonne, et le résultat reste vide. Quand la séquence existe dans un autre dialecte, le message dit\nlequel. Python garde une séquence inconnue avec son antislash, comme le fait Python, et une note sous le résultat le\nsignale.\n\n{{ui:options.swap}} place le résultat dans la saisie et passe à l’autre mode, pour vérifier que le texte revient\nidentique. Une saisie de {{facts.limits.LIVE_INPUT}} caractères au plus est traitée au fil de la frappe ; une saisie plus\nlongue l’est un instant après l’arrêt de la frappe, dans un worker en arrière-plan. L’outil accepte jusqu’à\n{{facts.limits.MAX_INPUT}} caractères.\n\n## Pas à pas {#steps}\n\n### Échapper un texte et le retrouver {#tour.main}\n\n1. Collez un texte : le saut de ligne et les guillemets sont échappés pour JSON. {#step.main.paste}\n2. {{ui:options.nonAscii}} écrit € sous la forme `€`. {#step.main.ascii}\n3. {{ui:options.swap}} déséchappe le résultat : c’est le texte du départ. {#step.main.swap}\n\n### Une séquence inachevée {#tour.unescape}\n\n{{media.shot.error}}\n\n1. `\\u` veut quatre chiffres hex : l’erreur donne la ligne et la colonne. {#step.unescape.broken}\n2. Ajoutez le chiffre manquant, et le résultat apparaît. {#step.unescape.fix}\n\n## Réglages {#settings}\n\n{{facts.settings}}\n\n- {{ui:options.escape}} transforme un texte en l’intérieur d’un littéral. {{ui:options.unescape}} relit un littéral\n  pour en refaire du texte. {#setting.mode}\n- Les règles de quel langage suivre : quelles séquences sont écrites et lesquelles sont lues. {#setting.dialect}\n- En mode {{ui:options.escape}}, le guillemet qui reçoit un antislash et qui, avec {{ui:options.withQuotes}}, entoure le\n  résultat. Seuls JavaScript et Python ont un choix ; un nouveau dialecte part du guillemet double. {#setting.quote}\n- En mode {{ui:options.escape}}, écrit chaque caractère au-delà de U+007F sous forme de séquence, de sorte que le\n  résultat est de l’ASCII pur. {#setting.nonAscii}\n- {{ui:options.escape}} met des guillemets autour du résultat. {{ui:options.unescape}} attend la saisie entre guillemets\n  et les retire. {#setting.withQuotes}\n\n## Limites {#limits}\n\n{{facts.limits}}\n\n## Ce qui reste sur votre ordinateur {#privacy}\n\n{{facts.history}}\n\n## Depuis le nouvel onglet {#new-tab}\n\n{{facts.newTab}}\n\n## Questions et réponses {#faq}\n\n### Quels caractères JSON échappe-t-il ? {#faq.json}\n\nUne chaîne JSON doit échapper le guillemet, l’antislash et les caractères de contrôle de U+0000 à U+001F\n([RFC 8259, section 7](https://www.rfc-editor.org/rfc/rfc8259.html#section-7)). Avec JSON en mode\n{{ui:options.escape}}, l’outil écrit `\\\"`, `\\\\`, les formes courtes `\\b`, `\\f`, `\\n`, `\\r` et `\\t`, et `\\u` suivi de\nquatre chiffres hexadécimaux pour les autres caractères de contrôle, comme `\\u0007`. Tout le reste est laissé tel quel :\nle résultat est ce que\n[JSON.stringify](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/stringify) de\nJavaScript écrit entre ses guillemets. {{ui:options.withQuotes}} met les guillemets autour.\n\n### Pourquoi la barre oblique est-elle parfois échappée ? {#faq.slash}\n\nJSON autorise `\\/` sans l’exiger : `/` ne fait pas partie des caractères qui doivent être échappés\n([RFC 8259, section 7](https://www.rfc-editor.org/rfc/rfc8259.html#section-7)). L’outil n’écrit jamais `\\/`, et en mode\n{{ui:options.unescape}} il relit `\\/` comme `/`, en JSON et en JavaScript. Python garde `\\/` avec son antislash, et\nC / C++ ne le connaît pas.\n\n### Comment écrire € ou un emoji sous forme de séquence ? {#faq.unicode}\n\nActivez {{ui:options.nonAscii}} : chaque caractère au-delà de U+007F devient une séquence, et le résultat est de l’ASCII\npur : avec JSON, € devient `€`. Chaque dialecte écrit `café 😀` à sa façon :\n\n- JSON et JavaScript : `café 😀`. Un caractère au-delà de U+FFFF donne deux séquences `\\u`, une paire\n  de demi-codets.\n- Python : `caf\\xe9 \\U0001f600`.\n- C / C++ : `caf\\303\\251 \\360\\237\\230\\200`, les octets UTF-8 du caractère en octal.\n\nEn mode {{ui:options.unescape}}, l’outil relit ces séquences pour retrouver les caractères.\n\n### Que signifie « unknown escape » ? {#faq.unknown}\n\nLa saisie contient un antislash devant un caractère pour lequel le dialecte choisi n’a pas de séquence. L’erreur donne la\nligne, la colonne et la séquence, et indique dans quels autres dialectes c’en est une : `\\x41` avec JSON donne\n`unknown escape \"\\x\" in JSON. It is an escape in JavaScript, Python, C / C++.` JSON ne connaît que `\\\"`, `\\\\`, `\\/`,\n`\\b`, `\\f`, `\\n`, `\\r`, `\\t` et `\\u` suivi de quatre chiffres hexadécimaux\n([RFC 8259, section 7](https://www.rfc-editor.org/rfc/rfc8259.html#section-7)), donc `\\'` est une erreur en JSON.\nC / C++ refuse aussi une séquence inconnue. JavaScript lit tout autre caractère après un antislash comme ce caractère\nlui-même, donc `\\q` vaut `q`\n([ECMA-262, String Literals](https://tc39.es/ecma262/#sec-literals-string-literals)).\n\n### Pourquoi Python garde-t-il une séquence inconnue avec son antislash ? {#faq.python}\n\nPython garde lui-même telle quelle une séquence qu’il ne connaît pas : `\\d` reste un antislash suivi d’un `d`. L’outil\nfait de même, et une note sous le résultat liste les séquences conservées, pour que vous les voyiez.\n\n### Que signifient les autres messages d’erreur ? {#faq.messages}\n\nChaque erreur donne la ligne et la colonne de l’antislash, et le résultat reste vide tant qu’elle n’est pas corrigée.\n\n- {{ui:errors.u4}} : `\\u` est suivi de moins de quatre chiffres hexadécimaux, comme `\\u00e`.\n- {{ui:errors.loneBackslash}} : le dernier caractère est un antislash sans rien à échapper.\n- {{ui:errors.jsonLineBreak}} : JavaScript, Python et C / C++ lisent un antislash devant un saut de ligne comme une\n  continuation de ligne ; JSON, non.\n- {{ui:errors.octalJs}} : `\\101` ou `\\8` en JavaScript, où les séquences octales ne sont pas permises.\n- {{ui:errors.u8}} : en Python et en C / C++, `\\U` prend exactement huit chiffres hexadécimaux, comme `\\U0001F600`.\n- {{ui:errors.named}} : le `\\N{BULLET}` de Python désigne un caractère par son nom, et l’outil ne sait pas lire les\n  noms.\n- {{ui:errors.xByte}} et {{ui:errors.octalByte}} : en C / C++, une telle séquence vaut un octet.\n- Avec {{ui:options.withQuotes}} activé en mode {{ui:options.unescape}}, une saisie qui ne commence pas et ne finit pas\n  par le même guillemet du dialecte est une erreur.\n\n### En quoi les échappements JSON, JavaScript, Python et C diffèrent-ils ? {#faq.dialects}\n\nChaque dialecte écrit ce que ce langage écrit lui-même :\n\n- JSON : seulement les séquences que JSON possède, et le guillemet double.\n- JavaScript : aussi `\\v`, `\\0`, et `\\x` suivi de deux chiffres hexadécimaux pour les autres caractères de contrôle ; le\n  guillemet peut être {{ui:quotes.double}}, {{ui:quotes.single}} ou {{ui:quotes.backtick}}, et dans un gabarit `${` est\n  échappé aussi.\n- Python : parmi les formes courtes, seulement `\\t`, `\\n` et `\\r`, et `\\x` pour les autres caractères de contrôle ; le\n  guillemet peut être {{ui:quotes.double}} ou {{ui:quotes.single}}.\n- C / C++ : les formes courtes avec `\\a`, les autres caractères de contrôle en trois chiffres octaux, et le guillemet\n  double.\n\nEn mode {{ui:options.unescape}}, les dialectes lisent aussi différemment : voir les séquences inconnues plus haut.\n\n### Quelle différence entre {{ui:options.escape}} et {{ui:options.unescape}} ? {#faq.modes}\n\n{{ui:options.escape}} transforme un texte en l’intérieur d’un littéral de chaîne ; il accepte n’importe quel texte et ne\nproduit aucune erreur. {{ui:options.unescape}} relit un littéral pour en refaire du texte et nomme la première séquence\nqu’il ne sait pas lire. {{ui:options.swap}} place le résultat dans la saisie et passe à l’autre mode : le texte revient\nidentique.\n\n### Le texte que je colle est-il envoyé quelque part ? {#faq.sent}\n\nNon. L’outil échappe et déséchappe dans l’onglet du navigateur, son code ne fait aucune requête réseau, et il fonctionne\ndonc aussi hors ligne. En mode {{ui:options.unescape}}, l’outil lit lui-même les séquences : votre texte n’est jamais\nexécuté comme du code. Avec Pro, l’historique garde dans ce navigateur le texte, les options et le résultat, en clair :\nun mot de passe maître ne les chiffre pas.\n\n### Quelle quantité de texte accepte-t-il ? {#faq.limits}\n\nJusqu’à {{facts.limits.MAX_INPUT}} caractères ; au-delà, l’outil affiche {{ui:messages.tooLarge max=MAX_INPUT}} Jusqu’à\n{{facts.limits.LIVE_INPUT}} caractères sont traités au fil de la frappe. Une saisie plus longue est traitée un instant\naprès l’arrêt de la frappe, dans un worker en arrière-plan, si bien que la page continue de répondre.\n\n## Outils liés {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   },
+   "pt_BR": {
+    "front": {
+     "slug": "backslash-escape",
+     "params": {
+      "demo": {
+       "tour": "main",
+       "poster": "ascii"
+      },
+      "settings": {
+       "mode": {
+        "label": "ui:options.mode",
+        "values": {
+         "escape": "ui:options.escape",
+         "unescape": "ui:options.unescape"
+        },
+        "shot": "swapped"
+       },
+       "dialect": {
+        "label": "ui:options.dialect",
+        "values": {
+         "json": "JSON",
+         "js": "JavaScript",
+         "python": "Python",
+         "c": "C / C++"
+        }
+       },
+       "quote": {
+        "label": "ui:options.quote",
+        "values": {
+         "\"": "ui:quotes.double",
+         "'": "ui:quotes.single",
+         "`": "ui:quotes.backtick"
+        }
+       },
+       "nonAscii": {
+        "label": "ui:options.nonAscii",
+        "shot": "ascii"
+       },
+       "withQuotes": {
+        "label": "ui:options.withQuotes"
+       }
+      },
+      "limits": [
+       "MAX_INPUT",
+       "LIVE_INPUT"
+      ],
+      "keyphrases": [
+       "escape de string",
+       "unescape de string"
+      ]
+     },
+     "title": "Escape de strings: JSON, JS, Python, C",
+     "description": "Faça o escape de texto para um literal de string ou desfaça escapes como \\n, \\\" e \\u, com as regras de JSON, JavaScript, Python ou C. Nada sai da guia.",
+     "draft": true,
+     "keywords": [
+      "escape de string",
+      "unescape de string",
+      "escapar string",
+      "json escape",
+      "json unescape",
+      "escape com barra invertida",
+      "literal de string",
+      "escapar aspas"
+     ]
+    },
+    "body": "\n# Escape e unescape de strings\n\n{{facts.summary}}\n\n{{media.demo}}\n\n{{facts.title}} escreve um texto como o interior de um literal de string, ou lê um literal de volta como texto. Quebras de\nlinha, tabulações, aspas e barras invertidas recebem os escapes que a linguagem escolhida usa, e um erro informa a linha\ne a coluna do escape incorreto.\n\nEle funciona na guia do navegador, offline: o texto nunca é enviado a lugar nenhum.\n\n## Como funciona {#how}\n\nEscolha {{ui:options.escape}} ou {{ui:options.unescape}} e o {{ui:options.dialect}}: JSON, JavaScript, Python ou\nC / C++. Cada um tem o seu próprio conjunto de escapes, e o resultado é o que a própria linguagem escreveria ou leria.\nDigite ou cole em {{ui:panes.input}}; o resultado aparece em {{ui:panes.result}} enquanto você digita.\n\nNo modo {{ui:options.unescape}}, um escape que o dialeto não conhece é um erro, mostrado abaixo da entrada com a linha e\na coluna, e o resultado fica vazio. Quando o escape existe em outro dialeto, a mensagem diz em qual. O Python mantém um\nescape desconhecido com a barra invertida, como o próprio Python faz, e uma observação abaixo do resultado avisa isso.\n\n{{ui:options.swap}} move o resultado para a entrada e passa para o outro modo, para você conferir que o texto volta\nigual. Entradas de até {{facts.limits.LIVE_INPUT}} caracteres são processadas enquanto você digita; uma maior, logo\ndepois que você para, em um worker em segundo plano. A ferramenta aceita até {{facts.limits.MAX_INPUT}} caracteres.\n\n## Passo a passo {#steps}\n\n### Escapar um texto e recuperá-lo {#tour.main}\n\n1. Cole um texto: a quebra de linha e as aspas recebem escape para uma string JSON. {#step.main.paste}\n2. {{ui:options.nonAscii}} escreve € como `€`. {#step.main.ascii}\n3. {{ui:options.swap}} desfaz o escape do resultado: é o mesmo texto do início. {#step.main.swap}\n\n### Um escape incompleto {#tour.unescape}\n\n{{media.shot.error}}\n\n1. `\\u` precisa de quatro dígitos hexadecimais: o erro informa a linha e a coluna. {#step.unescape.broken}\n2. Acrescente o dígito que falta, e o resultado aparece. {#step.unescape.fix}\n\n## Configurações {#settings}\n\n{{facts.settings}}\n\n- {{ui:options.escape}} transforma o texto no interior de um literal. {{ui:options.unescape}} lê um literal de volta como\n  texto. {#setting.mode}\n- De quem seguir as regras: quais escapes são escritos e quais são lidos. {#setting.dialect}\n- No modo {{ui:options.escape}}, a aspa que recebe a barra invertida e, com {{ui:options.withQuotes}}, envolve o\n  resultado. Só JavaScript e Python têm escolha; um novo dialeto começa pela aspa dupla. {#setting.quote}\n- No modo {{ui:options.escape}}, escreve todo caractere acima de U+007F como um escape, de modo que o resultado seja\n  ASCII puro. {#setting.nonAscii}\n- {{ui:options.escape}} coloca aspas ao redor do resultado. {{ui:options.unescape}} espera a entrada entre aspas e as\n  retira. {#setting.withQuotes}\n\n## Limites {#limits}\n\n{{facts.limits}}\n\n## O que fica no seu computador {#privacy}\n\n{{facts.history}}\n\n## Da nova guia {#new-tab}\n\n{{facts.newTab}}\n\n## Perguntas e respostas {#faq}\n\n### Quais caracteres o JSON escapa? {#faq.json}\n\nUma string JSON precisa escapar as aspas, a barra invertida e os caracteres de controle de U+0000 a U+001F\n([RFC 8259, section 7](https://www.rfc-editor.org/rfc/rfc8259.html#section-7)). Com JSON no modo {{ui:options.escape}}, a\nferramenta escreve `\\\"`, `\\\\`, as formas curtas `\\b`, `\\f`, `\\n`, `\\r` e `\\t`, e `\\u` com quatro dígitos hexadecimais\npara os outros caracteres de controle, como `\\u0007`. Todo o resto fica como está: o resultado é o que o\n[JSON.stringify](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/stringify) do\nJavaScript escreve entre as aspas. {{ui:options.withQuotes}} coloca as aspas ao redor.\n\n### Por que a barra normal às vezes recebe escape? {#faq.slash}\n\nO JSON permite `\\/`, mas não o exige: `/` não é um dos caracteres que precisam de escape\n([RFC 8259, section 7](https://www.rfc-editor.org/rfc/rfc8259.html#section-7)). A ferramenta nunca escreve `\\/` e, no\nmodo {{ui:options.unescape}}, lê `\\/` de volta como `/`, em JSON e em JavaScript. O Python mantém `\\/` com a barra\ninvertida, e C / C++ não o conhece.\n\n### Como escrevo € ou um emoji como escape? {#faq.unicode}\n\nAtive {{ui:options.nonAscii}}: todo caractere acima de U+007F vira um escape, e o resultado é ASCII puro: em JSON, €\nvira `€`. Cada dialeto escreve `café 😀` do seu jeito:\n\n- JSON e JavaScript: `café 😀`. Um caractere acima de U+FFFF são dois escapes `\\u`, um par substituto.\n- Python: `caf\\xe9 \\U0001f600`.\n- C / C++: `caf\\303\\251 \\360\\237\\230\\200`, os bytes UTF-8 do caractere em octal.\n\nNo modo {{ui:options.unescape}}, a ferramenta lê esses escapes de volta como os caracteres.\n\n### O que significa \"escape desconhecido\"? {#faq.unknown}\n\nA entrada tem uma barra invertida antes de um caractere para o qual o dialeto escolhido não tem escape. O erro informa a\nlinha, a coluna e o escape, e diz em qual outro dialeto ele é um escape: `\\x41` com JSON resulta em\n`unknown escape \"\\x\" in JSON. It is an escape in JavaScript, Python, C / C++.` O JSON conhece apenas `\\\"`, `\\\\`, `\\/`,\n`\\b`, `\\f`, `\\n`, `\\r`, `\\t` e `\\u` com quatro dígitos hexadecimais\n([RFC 8259, section 7](https://www.rfc-editor.org/rfc/rfc8259.html#section-7)), então `\\'` é um erro em JSON. C / C++\ntambém recusa um escape desconhecido. O JavaScript lê qualquer outro caractere depois de uma barra invertida como o\npróprio caractere, então `\\q` é `q`\n([ECMA-262, String Literals](https://tc39.es/ecma262/#sec-literals-string-literals)).\n\n### Por que o Python mantém um escape desconhecido com a barra invertida? {#faq.python}\n\nO próprio Python mantém como está um escape que não conhece: `\\d` continua sendo uma barra invertida e um `d`. A\nferramenta faz o mesmo, e uma observação abaixo do resultado lista os escapes mantidos, para você vê-los.\n\n### O que significam as outras mensagens de erro? {#faq.messages}\n\nCada erro informa a linha e a coluna da barra invertida, e o resultado fica vazio até que seja corrigido.\n\n- {{ui:errors.u4}}: `\\u` é seguido de menos de quatro dígitos hexadecimais, como `\\u00e`.\n- {{ui:errors.loneBackslash}}: o último caractere é uma barra invertida sem nada para escapar.\n- {{ui:errors.jsonLineBreak}}: JavaScript, Python e C / C++ leem uma barra invertida antes de uma quebra de linha como\n  continuação de linha; o JSON não.\n- {{ui:errors.octalJs}}: `\\101` ou `\\8` em JavaScript, onde escapes octais não são permitidos.\n- {{ui:errors.u8}}: em Python e C / C++, `\\U` exige exatamente oito dígitos hexadecimais, como `\\U0001F600`.\n- {{ui:errors.named}}: o `\\N{BULLET}` do Python nomeia um caractere, e a ferramenta não sabe ler nomes.\n- {{ui:errors.xByte}} e {{ui:errors.octalByte}}: em C / C++ um escape assim é um byte.\n- Com {{ui:options.withQuotes}} ativado no modo {{ui:options.unescape}}, uma entrada que não começa e termina com a\n  mesma aspa do dialeto é um erro.\n\n### Como diferem os escapes de JSON, JavaScript, Python e C? {#faq.dialects}\n\nCada dialeto escreve o que a própria linguagem escreve:\n\n- JSON: apenas os escapes que o JSON tem e a aspa dupla.\n- JavaScript: também `\\v`, `\\0` e `\\x` com dois dígitos hexadecimais para outros caracteres de controle; a aspa pode ser\n  {{ui:quotes.double}}, {{ui:quotes.single}} ou {{ui:quotes.backtick}}, e em um template `${` também recebe escape.\n- Python: das formas curtas, apenas `\\t`, `\\n` e `\\r`, e `\\x` para os outros caracteres de controle; a aspa pode ser\n  {{ui:quotes.double}} ou {{ui:quotes.single}}.\n- C / C++: as formas curtas com `\\a`, os outros caracteres de controle como três dígitos octais, e a aspa dupla.\n\nNo modo {{ui:options.unescape}}, os dialetos também leem de modo diferente: veja os escapes desconhecidos acima.\n\n### Qual é a diferença entre {{ui:options.escape}} e {{ui:options.unescape}}? {#faq.modes}\n\n{{ui:options.escape}} transforma o texto no interior de um literal de string; aceita qualquer texto e não tem erros.\n{{ui:options.unescape}} lê um literal de volta como texto e aponta o primeiro escape que não consegue ler.\n{{ui:options.swap}} coloca o resultado na entrada e passa para o outro modo: o texto volta igual.\n\n### O texto que eu colo é enviado a algum lugar? {#faq.sent}\n\nNão. A ferramenta faz o escape e o unescape na guia do navegador, e o código dela não faz nenhuma requisição de rede,\nentão funciona offline também. No modo {{ui:options.unescape}}, a ferramenta lê os escapes por conta própria: o seu texto\nnunca é executado como código. Com o Pro, o histórico guarda o texto, as opções e o resultado neste navegador, em claro:\numa senha mestra não os criptografa.\n\n### Quanto texto ela aceita? {#faq.limits}\n\nAté {{facts.limits.MAX_INPUT}} caracteres; acima disso a ferramenta diz {{ui:messages.tooLarge max=MAX_INPUT}} Até\n{{facts.limits.LIVE_INPUT}} caracteres são processados enquanto você digita. Uma entrada maior é processada logo depois\nque você para, em um worker em segundo plano, então a página continua respondendo.\n\n## Ferramentas relacionadas {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   },
+   "ru": {
+    "front": {
+     "slug": "backslash-escape",
+     "params": {
+      "demo": {
+       "tour": "main",
+       "poster": "ascii"
+      },
+      "settings": {
+       "mode": {
+        "label": "ui:options.mode",
+        "values": {
+         "escape": "ui:options.escape",
+         "unescape": "ui:options.unescape"
+        },
+        "shot": "swapped"
+       },
+       "dialect": {
+        "label": "ui:options.dialect",
+        "values": {
+         "json": "JSON",
+         "js": "JavaScript",
+         "python": "Python",
+         "c": "C / C++"
+        }
+       },
+       "quote": {
+        "label": "ui:options.quote",
+        "values": {
+         "\"": "ui:quotes.double",
+         "'": "ui:quotes.single",
+         "`": "ui:quotes.backtick"
+        }
+       },
+       "nonAscii": {
+        "label": "ui:options.nonAscii",
+        "shot": "ascii"
+       },
+       "withQuotes": {
+        "label": "ui:options.withQuotes"
+       }
+      },
+      "limits": [
+       "MAX_INPUT",
+       "LIVE_INPUT"
+      ],
+      "keyphrases": [
+       "экранирование строк",
+       "экранировать строку"
+      ]
+     },
+     "title": "Экранирование строк: JSON, JS, Python, C",
+     "description": "Экранируйте текст для строкового литерала или читайте \\n, \\\" и \\u обратно в текст по правилам JSON, JavaScript, Python или C. Текст не покидает вкладку.",
+     "draft": true,
+     "keywords": [
+      "экранирование строк",
+      "экранировать строку",
+      "снять экранирование",
+      "json escape",
+      "json unescape",
+      "обратный слэш",
+      "строковый литерал",
+      "экранирование кавычек"
+     ]
+    },
+    "body": "\n# Экранирование строк\n\n{{facts.summary}}\n\n{{media.demo}}\n\nИнструмент «{{facts.title}}» записывает текст как содержимое строкового литерала или читает литерал обратно в текст.\nПереводы строк, табуляции, кавычки и обратные слэши получают те escape-последовательности, которые принимает выбранный\nязык, а ошибка называет строку и столбец неверной последовательности.\n\nОн работает во вкладке браузера, в том числе без сети: текст никуда не отправляется.\n\n## Как это работает {#how}\n\nВыберите «{{ui:options.escape}}» или «{{ui:options.unescape}}» и «{{ui:options.dialect}}»: JSON, JavaScript, Python или\nC / C++. У каждого свой набор escape-последовательностей, и результат такой, какой записал или прочитал бы сам язык.\nНаберите или вставьте текст в поле «{{ui:panes.input}}»: результат появляется в поле «{{ui:panes.result}}» по мере ввода.\n\nВ режиме «{{ui:options.unescape}}» незнакомая диалекту последовательность — ошибка: она показана под вводом со строкой\nи столбцом, а результат остаётся пустым. Если такая последовательность есть в другом диалекте, сообщение называет его.\nPython оставляет незнакомую последовательность вместе с обратным слэшем, как и сам Python, и заметка под результатом\nоб этом сообщает.\n\n«{{ui:options.swap}}» переносит результат в ввод и переключает на другой режим, чтобы проверить, что текст вернулся\nпрежним. Ввод до {{facts.limits.LIVE_INPUT}} символов обрабатывается по мере набора; больший — через мгновение после\nтого, как вы перестали печатать, в фоновом потоке. Инструмент принимает до {{facts.limits.MAX_INPUT}} символов.\n\n## Пошагово {#steps}\n\n### Экранируйте текст и верните его обратно {#tour.main}\n\n1. Вставьте текст: перевод строки и кавычки экранированы для строки JSON. {#step.main.paste}\n2. «{{ui:options.nonAscii}}» записывает € как `€`. {#step.main.ascii}\n3. «{{ui:options.swap}}» снимает экранирование: текст такой же, как в начале. {#step.main.swap}\n\n### Незаконченная последовательность {#tour.unescape}\n\n{{media.shot.error}}\n\n1. После `\\u` нужны четыре цифры hex: ошибка называет строку и столбец. {#step.unescape.broken}\n2. Допишите недостающую цифру, и появится результат. {#step.unescape.fix}\n\n## Настройки {#settings}\n\n{{facts.settings}}\n\n- «{{ui:options.escape}}» превращает текст в содержимое литерала. «{{ui:options.unescape}}» читает литерал обратно в\n  текст. {#setting.mode}\n- По чьим правилам работать: какие последовательности записываются и какие читаются. {#setting.dialect}\n- В режиме «{{ui:options.escape}}»: кавычка, которая получает обратный слэш и, если включено «{{ui:options.withQuotes}}»,\n  обрамляет результат. Выбор есть только у JavaScript и Python; новый диалект начинает с двойной кавычки.\n  {#setting.quote}\n- В режиме «{{ui:options.escape}}» записывает каждый символ выше U+007F как escape-последовательность, и результат —\n  чистый ASCII. {#setting.nonAscii}\n- «{{ui:options.escape}}» берёт результат в кавычки. «{{ui:options.unescape}}» ждёт ввод в кавычках и снимает их.\n  {#setting.withQuotes}\n\n## Лимиты {#limits}\n\n{{facts.limits}}\n\n## Что остаётся на вашем компьютере {#privacy}\n\n{{facts.history}}\n\n## Из новой вкладки {#new-tab}\n\n{{facts.newTab}}\n\n## Вопросы и ответы {#faq}\n\n### Какие символы экранирует JSON? {#faq.json}\n\nСтрока JSON обязана экранировать кавычку, обратный слэш и управляющие символы от U+0000 до U+001F\n([RFC 8259, раздел 7](https://www.rfc-editor.org/rfc/rfc8259.html#section-7)). С JSON в режиме «{{ui:options.escape}}»\nинструмент пишет `\\\"`, `\\\\`, короткие формы `\\b`, `\\f`, `\\n`, `\\r` и `\\t`, а для остальных управляющих символов — `\\u`\nс четырьмя цифрами hex, например `\\u0007`. Всё прочее остаётся как есть: результат такой же, какой пишет\n[JSON.stringify](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/stringify) из\nJavaScript между своими кавычками. «{{ui:options.withQuotes}}» берёт его в кавычки.\n\n### Почему косую черту иногда экранируют? {#faq.slash}\n\nJSON разрешает `\\/`, но не требует его: `/` не входит в символы, которые обязаны быть экранированы\n([RFC 8259, раздел 7](https://www.rfc-editor.org/rfc/rfc8259.html#section-7)). Инструмент никогда не пишет `\\/`, а в\nрежиме «{{ui:options.unescape}}» читает `\\/` как `/` в JSON и в JavaScript. Python оставляет `\\/` с обратным слэшем,\nа C / C++ такой последовательности не знает.\n\n### Как записать € или эмодзи как escape-последовательность? {#faq.unicode}\n\nВключите «{{ui:options.nonAscii}}»: каждый символ выше U+007F станет escape-последовательностью, а результат — чистым\nASCII; в JSON € превращается в `€`. Каждый диалект записывает `café 😀` по-своему:\n\n- JSON и JavaScript: `café 😀`. Символ выше U+FFFF — это две последовательности `\\u`, суррогатная пара.\n- Python: `caf\\xe9 \\U0001f600`.\n- C / C++: `caf\\303\\251 \\360\\237\\230\\200`, байты символа в UTF-8 в восьмеричной записи.\n\nВ режиме «{{ui:options.unescape}}» инструмент читает эти последовательности обратно в символы.\n\n### Что значит «unknown escape»? {#faq.unknown}\n\nВо вводе перед символом стоит обратный слэш, для которого в выбранном диалекте нет escape-последовательности. Ошибка\nназывает строку, столбец и последовательность и говорит, в каком другом диалекте она есть: `\\x41` в JSON даёт\n`unknown escape \"\\x\" in JSON. It is an escape in JavaScript, Python, C / C++.` JSON знает только `\\\"`, `\\\\`, `\\/`,\n`\\b`, `\\f`, `\\n`, `\\r`, `\\t` и `\\u` с четырьмя цифрами hex\n([RFC 8259, раздел 7](https://www.rfc-editor.org/rfc/rfc8259.html#section-7)), поэтому `\\'` в JSON — ошибка. C / C++\nтоже отвергает незнакомую последовательность. JavaScript читает любой другой символ после обратного слэша как сам\nэтот символ, так что `\\q` — это `q`\n([ECMA-262, String Literals](https://tc39.es/ecma262/#sec-literals-string-literals)).\n\n### Почему Python оставляет незнакомую последовательность с обратным слэшем? {#faq.python}\n\nСам Python оставляет незнакомую последовательность как есть: `\\d` остаётся обратным слэшем и буквой `d`. Инструмент\nделает то же, а заметка под результатом перечисляет оставленные последовательности, чтобы вы их видели.\n\n### Что означают остальные сообщения об ошибках? {#faq.messages}\n\nКаждая ошибка называет строку и столбец обратного слэша, а результат остаётся пустым, пока ошибка не исправлена.\n\n- {{ui:errors.u4}}: после `\\u` меньше четырёх цифр hex, например `\\u00e`.\n- {{ui:errors.loneBackslash}}: последний символ — обратный слэш, экранировать нечего.\n- {{ui:errors.jsonLineBreak}}: JavaScript, Python и C / C++ читают обратный слэш перед переводом строки как перенос\n  строки, а JSON — нет.\n- {{ui:errors.octalJs}}: `\\101` или `\\8` в JavaScript, где восьмеричные последовательности не разрешены.\n- {{ui:errors.u8}}: в Python и C / C++ `\\U` принимает ровно восемь цифр hex, например `\\U0001F600`.\n- {{ui:errors.named}}: `\\N{BULLET}` в Python называет символ по имени, а инструмент имён не читает.\n- {{ui:errors.xByte}} и {{ui:errors.octalByte}}: в C / C++ такая последовательность — один байт.\n- Если в режиме «{{ui:options.unescape}}» включено «{{ui:options.withQuotes}}», ввод, который не начинается и не\n  заканчивается одной и той же кавычкой диалекта, — ошибка.\n\n### Чем различаются escape-последовательности JSON, JavaScript, Python и C? {#faq.dialects}\n\nКаждый диалект пишет то, что пишет сам язык:\n\n- JSON: только свои escape-последовательности и двойная кавычка.\n- JavaScript: ещё `\\v`, `\\0` и `\\x` с двумя цифрами hex для прочих управляющих символов; кавычка может быть\n  {{ui:quotes.double}}, {{ui:quotes.single}} или {{ui:quotes.backtick}}, а в шаблоне экранируется и `${`.\n- Python: из коротких форм только `\\t`, `\\n` и `\\r`, а для остальных управляющих символов `\\x`; кавычка может быть\n  {{ui:quotes.double}} или {{ui:quotes.single}}.\n- C / C++: короткие формы вместе с `\\a`, прочие управляющие символы тремя восьмеричными цифрами и двойная кавычка.\n\nВ режиме «{{ui:options.unescape}}» диалекты и читают по-разному: см. незнакомые последовательности выше.\n\n### Чем различаются «{{ui:options.escape}}» и «{{ui:options.unescape}}»? {#faq.modes}\n\n«{{ui:options.escape}}» превращает текст в содержимое строкового литерала; он принимает любой текст и ошибок не даёт.\n«{{ui:options.unescape}}» читает литерал обратно в текст и называет первую последовательность, которую не смог\nпрочитать. «{{ui:options.swap}}» переносит результат в ввод и переключает на другой режим: текст возвращается прежним.\n\n### Отправляется ли вставленный текст куда-нибудь? {#faq.sent}\n\nНет. Инструмент экранирует и снимает экранирование во вкладке браузера, его код не делает сетевых запросов, поэтому он\nработает и без сети. В режиме «{{ui:options.unescape}}» инструмент сам читает последовательности: ваш текст никогда не\nвыполняется как код. С Pro история хранит текст, параметры и результат в этом браузере открытыми: мастер-пароль их не\nшифрует.\n\n### Сколько текста он принимает? {#faq.limits}\n\nДо {{facts.limits.MAX_INPUT}} символов; больше — и инструмент ответит: {{ui:messages.tooLarge max=MAX_INPUT}} До\n{{facts.limits.LIVE_INPUT}} символов обрабатываются по мере набора. Больший ввод обрабатывается через мгновение после\nтого, как вы перестали печатать, в фоновом потоке, так что страница продолжает отвечать.\n\n## Связанные инструменты {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
    }
   },
   "links": {
@@ -848,31 +1184,56 @@
     {
      "tool": "json",
      "reason": {
-      "en": "Format and validate the JSON the string goes into."
+      "en": "Format and validate the JSON the string goes into.",
+      "de": "Formatieren und validieren Sie das JSON, in das der String eingesetzt wird.",
+      "es": "Da formato y valida el JSON en el que va la cadena.",
+      "fr": "Formatez et validez le JSON dans lequel la chaîne va.",
+      "pt_BR": "Formate e valide o JSON em que a string vai entrar.",
+      "ru": "Отформатируйте и проверьте JSON, в который попадёт строка."
      }
     },
     {
      "tool": "html-entities",
      "reason": {
-      "en": "Escape text for HTML instead."
+      "en": "Escape text for HTML instead.",
+      "de": "Maskieren Sie Text stattdessen für HTML.",
+      "es": "Escapa el texto para HTML, en su lugar.",
+      "fr": "Échappez plutôt du texte pour HTML.",
+      "pt_BR": "Escape o texto para HTML.",
+      "ru": "Экранируйте текст для HTML."
      }
     },
     {
      "tool": "url",
      "reason": {
-      "en": "Percent-encode text for a URL instead."
+      "en": "Percent-encode text for a URL instead.",
+      "de": "Kodieren Sie Text stattdessen prozentweise für eine URL.",
+      "es": "Codifica el texto con porcentaje para una URL, en su lugar.",
+      "fr": "Encodez plutôt du texte en pourcentage pour une URL.",
+      "pt_BR": "Codifique o texto com porcentagem para uma URL.",
+      "ru": "Закодируйте текст процентной записью для URL."
      }
     },
     {
      "tool": "string-inspector",
      "reason": {
-      "en": "Find invisible and look-alike characters in the text."
+      "en": "Find invisible and look-alike characters in the text.",
+      "de": "Finden Sie unsichtbare und täuschend ähnliche Zeichen im Text.",
+      "es": "Encuentra en el texto los caracteres invisibles y los que se parecen a otros.",
+      "fr": "Trouvez les caractères invisibles et les sosies dans le texte.",
+      "pt_BR": "Encontre no texto caracteres invisíveis e parecidos com outros.",
+      "ru": "Найдите в тексте невидимые и похожие друг на друга символы."
      }
     },
     {
      "tool": "regexp",
      "reason": {
-      "en": "Test a regular expression before writing it into a string."
+      "en": "Test a regular expression before writing it into a string.",
+      "de": "Testen Sie einen regulären Ausdruck, bevor Sie ihn in einen String schreiben.",
+      "es": "Prueba una expresión regular antes de escribirla en una cadena.",
+      "fr": "Testez une expression régulière avant de l’écrire dans une chaîne.",
+      "pt_BR": "Teste uma expressão regular antes de escrevê-la em uma string.",
+      "ru": "Проверьте регулярное выражение, прежде чем записывать его в строку."
      }
     }
    ]
@@ -881,7 +1242,7 @@
    "version": 1,
    "tool": "backslash-escape",
    "facts": "f4b52786564af425",
-   "links": "b7761a306ba59515",
+   "links": "3d69b7de5cd39d0f",
    "tours": {
     "main": {
      "source": "334ebd384ea979f7",
@@ -900,6 +1261,47 @@
     }
    },
    "pages": {
+    "de": {
+     "front": "92498e67db11849c",
+     "sections": {
+      "_top": {
+       "text": "37b9381360e39d49",
+       "refs": "a8e4e83926b3982c"
+      },
+      "how": {
+       "text": "680b1f37761d2a45",
+       "refs": "d3390d1dc45aa552"
+      },
+      "steps": {
+       "text": "0edb52d50be9e2e1",
+       "refs": "6f2343ae65fafdd3"
+      },
+      "settings": {
+       "text": "2f54bb684fe72106",
+       "refs": "767b1a8cbd45d15c"
+      },
+      "limits": {
+       "text": "6133be9b05cbf074",
+       "refs": "93b6571506e69d04"
+      },
+      "privacy": {
+       "text": "ea371938f89a9553",
+       "refs": "4650a78357f15afb"
+      },
+      "new-tab": {
+       "text": "f20da4affd9d2891",
+       "refs": "241a95032ba48577"
+      },
+      "faq": {
+       "text": "ac3729d7cc012714",
+       "refs": "ac0bad6e7bc11f82"
+      },
+      "related": {
+       "text": "9314d2b51e484dd6",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    },
     "en": {
      "front": "e50117cc17b8ea60",
      "sections": {
@@ -937,6 +1339,170 @@
       },
       "related": {
        "text": "a80875a5ef6ed01d",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    },
+    "es": {
+     "front": "3613f771833c8532",
+     "sections": {
+      "_top": {
+       "text": "537bb4fcf569122e",
+       "refs": "807a817904db1ab6"
+      },
+      "how": {
+       "text": "31c91c3dde954d09",
+       "refs": "dc47a96d5fdf36b2"
+      },
+      "steps": {
+       "text": "d0335bf88b9baf99",
+       "refs": "686f57e0b7d56711"
+      },
+      "settings": {
+       "text": "5086cd6ad9e0e854",
+       "refs": "34582ead6144ec5b"
+      },
+      "limits": {
+       "text": "7ac69069aedce3ff",
+       "refs": "93b6571506e69d04"
+      },
+      "privacy": {
+       "text": "c580002b1b9ab248",
+       "refs": "4650a78357f15afb"
+      },
+      "new-tab": {
+       "text": "47b24d4b51ec89e8",
+       "refs": "241a95032ba48577"
+      },
+      "faq": {
+       "text": "f38e06c6f68398ff",
+       "refs": "f011a2beece35e77"
+      },
+      "related": {
+       "text": "80f00eee19b568be",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    },
+    "fr": {
+     "front": "37a29a431d612072",
+     "sections": {
+      "_top": {
+       "text": "706ad71b768b26e0",
+       "refs": "effb2049c8eefdae"
+      },
+      "how": {
+       "text": "a7bd097ac71b5b46",
+       "refs": "3ac5acadaa5be47a"
+      },
+      "steps": {
+       "text": "d86904e8f94372dd",
+       "refs": "55b5ba747cb75006"
+      },
+      "settings": {
+       "text": "0d1572b2b6f92fb2",
+       "refs": "4bbccf63de982182"
+      },
+      "limits": {
+       "text": "cfdb15f7e5934b75",
+       "refs": "93b6571506e69d04"
+      },
+      "privacy": {
+       "text": "a66182140200e9ee",
+       "refs": "4650a78357f15afb"
+      },
+      "new-tab": {
+       "text": "175cf136d2f33dd1",
+       "refs": "241a95032ba48577"
+      },
+      "faq": {
+       "text": "773108f783d8a4e7",
+       "refs": "6d1082c2e521a0bb"
+      },
+      "related": {
+       "text": "9cf45614661c6c72",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    },
+    "pt_BR": {
+     "front": "22899d3cdc482a39",
+     "sections": {
+      "_top": {
+       "text": "9b4513e7a6b3b14a",
+       "refs": "2278fc7a4b22632a"
+      },
+      "how": {
+       "text": "4f5edeee658aa78f",
+       "refs": "eebc31b547d7d0fa"
+      },
+      "steps": {
+       "text": "180ec89f00431e32",
+       "refs": "56467bd35ecbef5b"
+      },
+      "settings": {
+       "text": "ce23c9ff3ddd224d",
+       "refs": "2c059717a071f1ce"
+      },
+      "limits": {
+       "text": "cfdb15f7e5934b75",
+       "refs": "93b6571506e69d04"
+      },
+      "privacy": {
+       "text": "1c447220bacbfe78",
+       "refs": "4650a78357f15afb"
+      },
+      "new-tab": {
+       "text": "bd53cd8df0cb6652",
+       "refs": "241a95032ba48577"
+      },
+      "faq": {
+       "text": "2b1aa805b5ed6b46",
+       "refs": "1e82daf5c2381fb1"
+      },
+      "related": {
+       "text": "3aa666a26cdf799b",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    },
+    "ru": {
+     "front": "1eea88e36477bc26",
+     "sections": {
+      "_top": {
+       "text": "e9c9be82e2199e5c",
+       "refs": "11cde7ec8beda4a1"
+      },
+      "how": {
+       "text": "5c5975100db5f6a6",
+       "refs": "f97bc9c88081da29"
+      },
+      "steps": {
+       "text": "574bc375b411e3d9",
+       "refs": "7114f4bcf745a9a1"
+      },
+      "settings": {
+       "text": "3410bdefbe1b49ee",
+       "refs": "29cbc593b2314b83"
+      },
+      "limits": {
+       "text": "6e05d57a1298088d",
+       "refs": "93b6571506e69d04"
+      },
+      "privacy": {
+       "text": "a10e21117ad2feb2",
+       "refs": "4650a78357f15afb"
+      },
+      "new-tab": {
+       "text": "3dd754afc36a6d0c",
+       "refs": "241a95032ba48577"
+      },
+      "faq": {
+       "text": "cfeaf0beb32a7c95",
+       "refs": "25ae228db4f6968d"
+      },
+      "related": {
+       "text": "bcc10031cbbca41b",
        "refs": "7f8b85dbb5bbf36c"
       }
      }

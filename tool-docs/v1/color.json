@@ -3,7 +3,7 @@
  "version": 1,
  "from": {
   "version": "0.0.1",
-  "commit": "e7acf3f",
+  "commit": "e9a2756a",
   "dirty": false
  },
  "tool": "color",
@@ -671,6 +671,39 @@
    ]
   },
   "pages": {
+   "de": {
+    "front": {
+     "slug": "color",
+     "params": {
+      "demo": {
+       "tour": "main",
+       "poster": "converted"
+      },
+      "settings": {},
+      "limits": [
+       "MAX_INPUT"
+      ],
+      "keyphrases": [
+       "farbkonverter",
+       "kontrastprüfer"
+      ]
+     },
+     "title": "CSS-Farben umrechnen und Kontrast prüfen",
+     "description": "CSS-Farben zwischen Hex, RGB, HSL, OKLCH, LAB und Display P3 umrechnen, den nächsten Namen sehen und den WCAG-Kontrast prüfen. Nichts verlässt Ihren Computer.",
+     "draft": true,
+     "keywords": [
+      "farbkonverter",
+      "hex in rgb",
+      "rgb in hex",
+      "hex zu oklch",
+      "hsl umrechnen",
+      "kontrastprüfer",
+      "wcag kontrast",
+      "color converter"
+     ]
+    },
+    "body": "\n# CSS-Farben umrechnen und Kontrast prüfen\n\n{{facts.summary}}\n\n{{media.demo}}\n\nDas Farb-Tool liest eine Farbe in jeder Schreibweise von CSS Color 4 und schreibt sie in allen anderen: HEX, RGB, HSL, HWB, LAB, LCH, OKLAB, OKLCH und Display P3, dazu den CSS-Namen der Farbe oder den nächstliegenden. Darunter prüft es die Farbe als Text auf einem Hintergrund gegen die Kontraststufen der WCAG.\n\nEs arbeitet im Browser-Tab, offline. Nichts, was Sie eingeben, wird irgendwohin gesendet.\n\n## So funktioniert es {#how}\n\nTippen oder fügen Sie eine Farbe in {{ui:panes.color}} ein oder wählen Sie eine mit {{ui:options.pickColor}}. Wo Chrome es erlaubt, übernimmt {{ui:options.pickFromScreen}} die Farbe eines beliebigen Pixels auf dem Bildschirm. Ein Hex ohne `#`, etwa `ff8800`, wird als Hex gelesen, und das Tool sagt es unter dem Feld.\n\nDie Tabelle zeigt die Farbe in jeder Schreibweise, jeweils mit eigener Schaltfläche {{kit:copy.copy}}. LAB, LCH, OKLAB und OKLCH beschreiben die Farbe wie geschrieben. HEX, RGB, HSL und HWB sind sRGB: Eine Farbe außerhalb von sRGB wird per Gamut-Mapping von CSS Color 4 hineingebracht, und eine Zeile unter der Farbfläche sagt das und nennt die Farbe, die ein Browser stattdessen malen würde.\n\n{{ui:panes.contrast}} nimmt die Farbe als Text und {{ui:options.background}} als das, was dahinter liegt, zunächst Weiß. Es zeigt ein Beispiel, das Kontrastverhältnis und fünf WCAG-Prüfungen. Eine halbtransparente Farbe wird zuerst gemischt, und ein Hinweis nennt, womit. {{ui:options.swap}} tauscht die beiden Felder.\n\n## Schritt für Schritt {#steps}\n\n### Eine Farbe umrechnen und ihren Kontrast prüfen {#tour.main}\n\n1. Farbe einfügen: Alle Schreibweisen werden sofort berechnet, samt nächstem CSS-Namen. {#step.main.color}\n2. Jede Zeile hat {{kit:copy.copy}}. {#step.main.copy}\n3. Auf Schwarz beträgt der Kontrast 8,77:1, und alle WCAG-Prüfungen bestehen. {#step.main.background}\n\n### Gerade genug Kontrast {#tour.contrast}\n\n1. Grau `#777777` auf Weiß ergibt 4,47:1: zu wenig für normalen Text auf Stufe AA. {#step.contrast.grey}\n2. Eine Stufe dunkler ergibt `#767676` 4,54:1 und besteht. {#step.contrast.darker}\n\n### Eine Farbe außerhalb von sRGB {#tour.gamut}\n\n{{media.shot.gamut}}\n\n1. Eine Farbe, die kein sRGB-Bildschirm zeigen kann: Die Fläche zeigt sie wie geschrieben neben der nächsten sRGB-Farbe. {#step.gamut.wide}\n\n## Grenzen {#limits}\n\n{{facts.limits}}\n\n## Was auf Ihrem Computer bleibt {#privacy}\n\n{{facts.history}}\n\n## Vom neuen Tab aus {#new-tab}\n\n{{facts.newTab}}\n\n## Fragen und Antworten {#faq}\n\n### Welche Schreibweisen kann ich eingeben? {#faq.notations}\n\nJede Schreibweise von [CSS Color 4](https://www.w3.org/TR/css-color-4/): Hex mit 3, 4, 6 oder 8 Ziffern, die CSS-Namen und `transparent`, `rgb()`, `rgba()`, `hsl()`, `hsla()`, `hwb()`, `lab()`, `lch()`, `oklab()`, `oklch()` und `color()` mit den Farbräumen {{logic:srgb}}, {{logic:srgb-linear}}, {{logic:display-p3}}, {{logic:a98-rgb}}, {{logic:prophoto-rgb}}, {{logic:rec2020}}, {{logic:xyz}}, {{logic:xyz-d50}} und {{logic:xyz-d65}} ([Abschnitt 10.1](https://www.w3.org/TR/css-color-4/#color-function)). Die moderne Syntax mit Leerzeichen und die alte mit Kommas werden beide gelesen, in beliebiger Groß- und Kleinschreibung. Ein Wert außerhalb des Bereichs wird so begrenzt, wie CSS ihn begrenzt: `rgb(300 -5 0)` ist Rot; in `color()` wird nichts begrenzt. Ein Hex ohne `#`, etwa `ff8800` oder `f80`, wird als Hex gelesen, und die Zeile unter dem Feld sagt es.\n\n### Warum heißt es, der Text sei keine CSS-Farbe? {#faq.invalid}\n\n{{ui:errors.notAColour}} Das Tool lehnt ab, was CSS ablehnt: ein Hex mit 5 Ziffern oder mit einem Buchstaben nach `f` (`#12345`, `#ggg`), eine nicht geschlossene Funktion, `rgb(255, 136, 0 / 0.5)` mit Kommas und Schrägstrich gemischt, `calc()` in einer Funktion, ein Wort, das kein Farbname ist, oder zwei Farben auf einmal. Die übrigen Meldungen:\n\n- {{ui:errors.unsupported}}\n- `currentcolor`, `inherit`, `initial`, `unset`, `revert` und `revert-layer` beziehen ihre Farbe von der Seite, das Tool verlangt daher stattdessen eine konkrete Farbe.\n- Eine Farbe mit mehr als {{facts.limits.MAX_INPUT}} Zeichen wird abgelehnt; Leerzeichen an den Rändern zählen nicht.\n\n### Wie wird Transparenz in Hex geschrieben? {#faq.alpha}\n\nMit 8 Ziffern, `#RRGGBBAA`, oder 4, `#RGBA`: Das letzte Paar ist der Alphakanal, `00` ganz durchsichtig und `ff` deckend ([CSS Color 4, Abschnitt 5.2](https://www.w3.org/TR/css-color-4/#hex-notation)). Das Tool schreibt HEX nur dann mit Alphakanal, wenn die Farbe nicht deckend ist, und die anderen Schreibweisen mit ` / ` und dem Alphawert auf drei Stellen: `#ff880080` ist `rgb(255 136 0 / 0.502)`. Auch ein Alphawert in Prozent wird gelesen: `rgb(255 136 0 / 50%)` ist `#ff880080`.\n\n### Was bedeutet es, wenn eine Farbe außerhalb von sRGB liegt? {#faq.gamut}\n\nOKLCH, OKLAB, LAB, LCH und `color()` können Farben beschreiben, die ein sRGB-Bildschirm nicht zeigen kann. HEX, RGB, HSL und HWB sind sRGB, daher bringt das Tool eine solche Farbe per Gamut-Mapping von CSS Color 4 in sRGB: Helligkeit und Farbton bleiben, die Buntheit wird gesenkt ([Abschnitt 14.2](https://www.w3.org/TR/css-color-4/#css-gamut-mapping)). Die Zeile unter der Farbfläche sagt, ob die Farbe noch innerhalb von Display P3 liegt, nennt das abgebildete Hex und das Hex, das Browser stattdessen malen, weil sie jeden Kanal beschneiden: `oklch(70% 0.4 150)` wird auf `#00c248` abgebildet und auf `#00d600` beschnitten. Die Fläche zeigt die Farbe wie geschrieben neben ihrer sRGB-Farbe. LAB, LCH, OKLAB und OKLCH behalten die Farbe wie geschrieben; Display P3 wird auf dieselbe Weise in seinen eigenen Gamut abgebildet. Eine Farbe, die weniger als einen halben 8-Bit-Schritt außerhalb von sRGB liegt, gilt als innerhalb.\n\n### Wie wird das Kontrastverhältnis berechnet? {#faq.ratio}\n\nNach WCAG 2.2: die [relative Luminanz](https://www.w3.org/TR/WCAG22/#dfn-relative-luminance) beider Farben als 8-Bit-sRGB, dann `(L1 + 0.05) / (L2 + 0.05)` mit der helleren oben ([Kontrastverhältnis](https://www.w3.org/TR/WCAG22/#dfn-contrast-ratio)), von 1:1 bis 21:1. Vertauschen Sie die Farben, ergibt sich dasselbe Verhältnis. Das Verhältnis wird auf zwei Stellen abgeschnitten, nie aufgerundet, und die Prüfungen verwenden das exakte Verhältnis: `#777777` auf Weiß ist 4,478, wird als 4,47:1 gezeigt und besteht 4,5:1 nicht; `#767676` ergibt 4,54:1 und besteht. Eine Farbe außerhalb von sRGB wird anhand ihrer abgebildeten sRGB-Farbe gemessen.\n\n### Was bedeuten die fünf WCAG-Prüfungen? {#faq.checks}\n\n- {{ui:checks.aaNormal}}: mindestens 4,5:1, und {{ui:checks.aaLarge}}: mindestens 3:1 ([Erfolgskriterium 1.4.3](https://www.w3.org/TR/WCAG22/#contrast-minimum)).\n- {{ui:checks.aaaNormal}}: mindestens 7:1, und {{ui:checks.aaaLarge}}: mindestens 4,5:1 ([Erfolgskriterium 1.4.6](https://www.w3.org/TR/WCAG22/#contrast-enhanced)).\n- {{ui:checks.nonText}}: mindestens 3:1 für das, was Menschen sehen müssen, um ein Bedienelement zu benutzen oder eine Grafik zu verstehen ([Erfolgskriterium 1.4.11](https://www.w3.org/TR/WCAG22/#non-text-contrast)).\n\nGroßer Text ist mindestens 18 Punkt oder 14 Punkt fett ([WCAG 2.2](https://www.w3.org/TR/WCAG22/#dfn-large-scale)).\n\n### Wie prüft es eine halbtransparente Farbe? {#faq.translucent}\n\nKontrast wird zwischen deckenden Farben gemessen, daher mischt das Tool zuerst: einen halbtransparenten Hintergrund über Weiß, dann eine halbtransparente Textfarbe über diesen Hintergrund. Ein Hinweis unter dem Verhältnis sagt das und nennt die gemischte Farbe. Schwarz bei halber Deckkraft, `#00000080`, wird als Text auf Weiß als `#7f7f7f` gemessen: 4,00:1.\n\n### Wie findet es den Namen der Farbe? {#faq.name}\n\nDie letzte Zeile der Tabelle nennt den CSS-Namen der Farbe ([CSS Color 4, Abschnitt 6.1](https://www.w3.org/TR/css-color-4/#named-colors)), und jeden Namen, wenn es zwei gibt: `#00ffff` ist `aqua / cyan`. Sonst nennt sie den nächsten Namen, mit `≈` markiert, und seinem Abstand ΔE in OKLab: `#123456` ist `≈ midnightblue (ΔE 0.087)`. Eine halbtransparente oder abgebildete Farbe wird nach ihrem 8-Bit-sRGB-Wert benannt; nur `#00000000` ist `transparent`.\n\n### Kann ich eine Farbe vom Bildschirm aufnehmen? {#faq.pick}\n\nJa, wo der Browser es erlaubt. {{ui:options.pickFromScreen}} nutzt die [EyeDropper API](https://developer.mozilla.org/en-US/docs/Web/API/EyeDropper_API) und übernimmt die Farbe eines beliebigen Pixels auf dem Bildschirm; die Schaltfläche gibt es nur, wenn der Browser sie hat, und Esc schließt ohne Änderung. {{ui:options.pickColor}} öffnet die eigene Farbauswahl des Browsers; sie zeigt das Hex der Farbe ohne Alphakanal.\n\n### Wird die eingegebene Farbe irgendwohin gesendet? {#faq.sent}\n\nNein. Das Tool rechnet um und prüft im Browser-Tab, die Farbauswahl gehört dem Browser, und sein Code stellt keine Netzwerkanfrage, es funktioniert also auch offline. Mit Pro speichert der Verlauf in diesem Browser die Farbe und den Hintergrund, wie Sie sie eingegeben haben, im Klartext: Ein Master-Passwort verschlüsselt sie nicht.\n\n## Verwandte Tools {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   },
    "en": {
     "front": {
      "slug": "color",
@@ -702,6 +735,136 @@
      ]
     },
     "body": "\n# CSS colour converter and contrast checker\n\n{{facts.summary}}\n\n{{media.demo}}\n\nThe Color tool reads a colour in any CSS Color 4 notation and writes it in all the others: HEX, RGB, HSL, HWB, LAB,\nLCH, OKLAB, OKLCH and Display P3, with the CSS name of the colour or the nearest one. Below, it checks the colour as\ntext on a background against the WCAG contrast levels.\n\nIt works in the browser tab, offline. Nothing you type is sent anywhere.\n\n## How it works {#how}\n\nType or paste a colour into {{ui:panes.color}}, or choose one with {{ui:options.pickColor}}. Where Chrome allows it,\n{{ui:options.pickFromScreen}} takes the colour of any pixel on the screen. A hex without `#`, such as `ff8800`, is read\nas hex, and the tool says so under the field.\n\nThe table shows the colour in every notation, each with its own {{kit:copy.copy}} button. LAB, LCH, OKLAB and OKLCH\ndescribe the colour as written. HEX, RGB, HSL and HWB are sRGB: a colour outside sRGB is brought into it by the gamut\nmapping of CSS Color 4, and a line under the swatch says so and names the colour a browser would paint instead.\n\n{{ui:panes.contrast}} takes the colour as the text and {{ui:options.background}} as what is behind it, white at first.\nIt shows a sample, the contrast ratio and five WCAG checks. A semi-transparent colour is blended first, and a note\nsays with what. {{ui:options.swap}} exchanges the two fields.\n\n## Step by step {#steps}\n\n### Convert a colour and check its contrast {#tour.main}\n\n1. Paste a colour: every notation is worked out at once, with the nearest CSS name. {#step.main.color}\n2. Each row has its own {{kit:copy.copy}} button. {#step.main.copy}\n3. On black the contrast is 8.77:1, and every WCAG check passes. {#step.main.background}\n\n### Just enough contrast {#tour.contrast}\n\n1. Grey `#777777` on white gives 4.47:1: not enough for normal text at level AA. {#step.contrast.grey}\n2. One step darker, `#767676` gives 4.54:1 and passes. {#step.contrast.darker}\n\n### A colour outside sRGB {#tour.gamut}\n\n{{media.shot.gamut}}\n\n1. A colour no sRGB screen can show: the swatch shows it as written beside its closest sRGB colour. {#step.gamut.wide}\n\n## Limits {#limits}\n\n{{facts.limits}}\n\n## What stays on your computer {#privacy}\n\n{{facts.history}}\n\n## From the new tab {#new-tab}\n\n{{facts.newTab}}\n\n## Questions and answers {#faq}\n\n### Which notations can I type? {#faq.notations}\n\nEvery notation of [CSS Color 4](https://www.w3.org/TR/css-color-4/): hex with 3, 4, 6 or 8 digits, the CSS names and\n`transparent`, `rgb()`, `rgba()`, `hsl()`, `hsla()`, `hwb()`, `lab()`, `lch()`, `oklab()`, `oklch()` and `color()`\nwith the spaces {{logic:srgb}}, {{logic:srgb-linear}}, {{logic:display-p3}}, {{logic:a98-rgb}},\n{{logic:prophoto-rgb}}, {{logic:rec2020}}, {{logic:xyz}}, {{logic:xyz-d50}} and {{logic:xyz-d65}}\n([section 10.1](https://www.w3.org/TR/css-color-4/#color-function)). The modern syntax with spaces and the old one\nwith commas both read, in any case. A value out of range is clamped as CSS clamps it: `rgb(300 -5 0)` is red; inside\n`color()` nothing is clamped. A hex without `#`, such as `ff8800` or `f80`, is read as hex, and the line under the\nfield says so.\n\n### Why does it say the text is not a CSS colour? {#faq.invalid}\n\n{{ui:errors.notAColour}} The tool refuses what CSS refuses: a hex with 5 digits or a letter after `f` (`#12345`,\n`#ggg`), a function that is not closed, `rgb(255, 136, 0 / 0.5)` with commas and a slash mixed, `calc()` inside a\nfunction, a word that is not a colour name, or two colours at once. The other messages:\n\n- {{ui:errors.unsupported}}\n- `currentcolor`, `inherit`, `initial`, `unset`, `revert` and `revert-layer` take their colour from the page, so the\n  tool asks for a concrete colour instead.\n- A colour longer than {{facts.limits.MAX_INPUT}} characters is refused; spaces at the edges do not count.\n\n### How is transparency written in hex? {#faq.alpha}\n\nWith 8 digits, `#RRGGBBAA`, or 4, `#RGBA`: the last pair is the alpha, `00` fully transparent and `ff` opaque\n([CSS Color 4, section 5.2](https://www.w3.org/TR/css-color-4/#hex-notation)). The tool writes HEX with the alpha only\nwhen the colour is not opaque, and the other notations with ` / ` and the alpha to three digits: `#ff880080` is\n`rgb(255 136 0 / 0.502)`. An alpha in percent reads too: `rgb(255 136 0 / 50%)` is `#ff880080`.\n\n### What does it mean when a colour is outside sRGB? {#faq.gamut}\n\nOKLCH, OKLAB, LAB, LCH and `color()` can describe colours an sRGB screen cannot show. HEX, RGB, HSL and HWB are sRGB,\nso the tool brings such a colour into sRGB by the gamut mapping of CSS Color 4: lightness and hue stay, chroma is\nlowered ([section 14.2](https://www.w3.org/TR/css-color-4/#css-gamut-mapping)). The line under the swatch says whether\nthe colour is still inside Display P3, gives the mapped hex, and gives the hex browsers paint instead, because they\nclip each channel: `oklch(70% 0.4 150)` maps to `#00c248` and is clipped to `#00d600`. The swatch shows the colour as\nwritten beside its sRGB colour. LAB, LCH, OKLAB and OKLCH keep the colour as written; Display P3 is mapped into its own\ngamut the same way. A colour less than half an 8-bit step outside sRGB counts as inside.\n\n### How is the contrast ratio worked out? {#faq.ratio}\n\nBy WCAG 2.2: the [relative luminance](https://www.w3.org/TR/WCAG22/#dfn-relative-luminance) of both colours as 8-bit\nsRGB, then `(L1 + 0.05) / (L2 + 0.05)` with the lighter one on top\n([contrast ratio](https://www.w3.org/TR/WCAG22/#dfn-contrast-ratio)), from 1:1 to 21:1. Swapping the colours gives the\nsame ratio. The ratio is shown cut to two decimals, never rounded up, and the checks use the exact ratio: `#777777` on\nwhite is 4.478, shown as 4.47:1, and fails 4.5:1; `#767676` gives 4.54:1 and passes. A colour outside sRGB is measured\nby its mapped sRGB colour.\n\n### What do the five WCAG checks mean? {#faq.checks}\n\n- {{ui:checks.aaNormal}}: at least 4.5:1, and {{ui:checks.aaLarge}}: at least 3:1\n  ([success criterion 1.4.3](https://www.w3.org/TR/WCAG22/#contrast-minimum)).\n- {{ui:checks.aaaNormal}}: at least 7:1, and {{ui:checks.aaaLarge}}: at least 4.5:1\n  ([success criterion 1.4.6](https://www.w3.org/TR/WCAG22/#contrast-enhanced)).\n- {{ui:checks.nonText}}: at least 3:1 for what people need to see to use a control or understand a graphic\n  ([success criterion 1.4.11](https://www.w3.org/TR/WCAG22/#non-text-contrast)).\n\nLarge text is at least 18 point, or 14 point bold ([WCAG 2.2](https://www.w3.org/TR/WCAG22/#dfn-large-scale)).\n\n### How does it check a semi-transparent colour? {#faq.translucent}\n\nContrast is measured between opaque colours, so the tool blends first: a semi-transparent background over white, then\na semi-transparent text colour over that background. A note under the ratio says so and names the blended colour.\nBlack at half opacity, `#00000080`, as text on white is measured as `#7f7f7f`: 4.00:1.\n\n### How does it find the colour's name? {#faq.name}\n\nThe last row of the table gives the CSS name of the colour\n([CSS Color 4, section 6.1](https://www.w3.org/TR/css-color-4/#named-colors)), and every name when it has two:\n`#00ffff` is `aqua / cyan`. Otherwise it gives the nearest name, marked `≈`, with its distance ΔE in OKLab:\n`#123456` is `≈ midnightblue (ΔE 0.087)`. A semi-transparent or mapped colour is named by its 8-bit sRGB value; only\n`#00000000` is `transparent`.\n\n### Can I pick a colour from the screen? {#faq.pick}\n\nYes, where the browser allows it. {{ui:options.pickFromScreen}} uses the\n[EyeDropper API](https://developer.mozilla.org/en-US/docs/Web/API/EyeDropper_API) and takes the colour of any pixel on\nthe screen; the button is there only when the browser has it, and Esc closes it without a change.\n{{ui:options.pickColor}} opens the browser's own colour picker; it shows the colour's hex without the alpha.\n\n### Is the colour I type sent anywhere? {#faq.sent}\n\nNo. The tool converts and checks in the browser tab, the pickers are the browser's own, and its code makes no network\nrequest, so it works offline too. With Pro, the history keeps the colour and the background as you typed them, in\nthis browser, and keeps them in clear: a master password does not encrypt them.\n\n## Related tools {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   },
+   "es": {
+    "front": {
+     "slug": "color",
+     "params": {
+      "demo": {
+       "tour": "main",
+       "poster": "converted"
+      },
+      "settings": {},
+      "limits": [
+       "MAX_INPUT"
+      ],
+      "keyphrases": [
+       "conversor de color",
+       "comprobador de contraste"
+      ]
+     },
+     "title": "Conversor de color CSS y contraste",
+     "description": "Convierte un color CSS entre hex, rgb, hsl, oklch, lab y Display P3, mira su nombre más cercano y comprueba su contraste WCAG. Nada sale de tu ordenador.",
+     "draft": true,
+     "keywords": [
+      "conversor de color",
+      "hex a rgb",
+      "rgb a hex",
+      "hex a oklch",
+      "conversor hsl",
+      "comprobador de contraste",
+      "contraste wcag"
+     ]
+    },
+    "body": "\n# Conversor de color CSS y comprobador de contraste\n\n{{facts.summary}}\n\n{{media.demo}}\n\nLa herramienta Color lee un color en cualquier notación de CSS Color 4 y lo escribe en todas las demás: HEX, RGB, HSL,\nHWB, LAB, LCH, OKLAB, OKLCH y Display P3, con el nombre CSS del color o el más cercano. Debajo, comprueba el color como\ntexto sobre un fondo según los niveles de contraste de WCAG.\n\nFunciona en la pestaña del navegador, sin conexión. Nada de lo que escribes se envía a ningún sitio.\n\n## Cómo funciona {#how}\n\nEscribe o pega un color en {{ui:panes.color}}, o elige uno con {{ui:options.pickColor}}. Donde Chrome lo permite,\n{{ui:options.pickFromScreen}} toma el color de cualquier píxel de la pantalla. Un hex sin `#`, como `ff8800`, se lee\ncomo hex, y la herramienta lo dice bajo el campo.\n\nLa tabla muestra el color en cada notación, cada una con su propio botón {{kit:copy.copy}}. LAB, LCH, OKLAB y OKLCH\ndescriben el color tal como está escrito. HEX, RGB, HSL y HWB son sRGB: un color fuera de sRGB se lleva a él con el\nmapeo de gama de CSS Color 4, y una línea bajo la muestra lo avisa y nombra el color que un navegador pintaría en su\nlugar.\n\n{{ui:panes.contrast}} toma el color como texto y {{ui:options.background}} como lo que hay detrás, blanco al principio.\nMuestra un ejemplo, la relación de contraste y cinco comprobaciones WCAG. Un color semitransparente se mezcla primero,\ny una nota dice con qué. {{ui:options.swap}} intercambia los dos campos.\n\n## Paso a paso {#steps}\n\n### Convertir un color y comprobar su contraste {#tour.main}\n\n1. Pega un color: todas las notaciones se calculan al instante, con el nombre CSS más cercano. {#step.main.color}\n2. Cada fila tiene su propio botón {{kit:copy.copy}}. {#step.main.copy}\n3. Sobre negro el contraste es 8.77:1 y pasa todas las pruebas WCAG. {#step.main.background}\n\n### Justo el contraste necesario {#tour.contrast}\n\n1. El gris `#777777` sobre blanco da 4.47:1: no basta para texto normal en el nivel AA. {#step.contrast.grey}\n2. Un paso más oscuro, `#767676` da 4.54:1 y lo supera. {#step.contrast.darker}\n\n### Un color fuera de sRGB {#tour.gamut}\n\n{{media.shot.gamut}}\n\n1. Un color que ninguna pantalla sRGB muestra: la muestra lo enseña tal cual, junto a su sRGB más cercano. {#step.gamut.wide}\n\n## Límites {#limits}\n\n{{facts.limits}}\n\n## Qué se queda en tu ordenador {#privacy}\n\n{{facts.history}}\n\n## Desde la nueva pestaña {#new-tab}\n\n{{facts.newTab}}\n\n## Preguntas y respuestas {#faq}\n\n### ¿Qué notaciones puedo escribir? {#faq.notations}\n\nTodas las notaciones de [CSS Color 4](https://www.w3.org/TR/css-color-4/): hex con 3, 4, 6 u 8 dígitos, los nombres CSS\ny `transparent`, `rgb()`, `rgba()`, `hsl()`, `hsla()`, `hwb()`, `lab()`, `lch()`, `oklab()`, `oklch()` y `color()`\ncon los espacios {{logic:srgb}}, {{logic:srgb-linear}}, {{logic:display-p3}}, {{logic:a98-rgb}},\n{{logic:prophoto-rgb}}, {{logic:rec2020}}, {{logic:xyz}}, {{logic:xyz-d50}} y {{logic:xyz-d65}}\n([sección 10.1](https://www.w3.org/TR/css-color-4/#color-function)). Tanto la sintaxis moderna con espacios como la\nantigua con comas se leen, con cualquier combinación de mayúsculas y minúsculas. Un valor fuera de rango se recorta\ncomo lo recorta CSS: `rgb(300 -5 0)` es rojo; dentro de `color()` no se recorta nada. Un hex sin `#`, como `ff8800` o\n`f80`, se lee como hex, y la línea bajo el campo lo dice.\n\n### ¿Por qué dice que el texto no es un color CSS? {#faq.invalid}\n\n{{ui:errors.notAColour}} La herramienta rechaza lo que rechaza CSS: un hex con 5 dígitos o con una letra después de la\n`f` (`#12345`, `#ggg`), una función sin cerrar, `rgb(255, 136, 0 / 0.5)` con comas y barra mezcladas, `calc()` dentro\nde una función, una palabra que no es un nombre de color, o dos colores a la vez. Los demás mensajes:\n\n- {{ui:errors.unsupported}}\n- `currentcolor`, `inherit`, `initial`, `unset`, `revert` y `revert-layer` toman su color de la página, así que la\n  herramienta pide un color concreto en su lugar.\n- Un color de más de {{facts.limits.MAX_INPUT}} caracteres se rechaza; los espacios de los bordes no cuentan.\n\n### ¿Cómo se escribe la transparencia en hex? {#faq.alpha}\n\nCon 8 dígitos, `#RRGGBBAA`, o 4, `#RGBA`: el último par es el alfa, `00` totalmente transparente y `ff` opaco\n([CSS Color 4, sección 5.2](https://www.w3.org/TR/css-color-4/#hex-notation)). La herramienta escribe HEX con el alfa\nsolo cuando el color no es opaco, y las demás notaciones con ` / ` y el alfa con tres decimales: `#ff880080` es\n`rgb(255 136 0 / 0.502)`. También se lee un alfa en porcentaje: `rgb(255 136 0 / 50%)` es `#ff880080`.\n\n### ¿Qué significa que un color esté fuera de sRGB? {#faq.gamut}\n\nOKLCH, OKLAB, LAB, LCH y `color()` pueden describir colores que una pantalla sRGB no puede mostrar. HEX, RGB, HSL y HWB\nson sRGB, así que la herramienta lleva un color así a sRGB con el mapeo de gama de CSS Color 4: la luminosidad y el\ntono se mantienen, y se reduce la saturación ([sección 14.2](https://www.w3.org/TR/css-color-4/#css-gamut-mapping)). La\nlínea bajo la muestra dice si el color aún está dentro de Display P3, da el hex mapeado y da el hex que los navegadores\npintan en su lugar, porque recortan cada canal: `oklch(70% 0.4 150)` se mapea a `#00c248` y se recorta a `#00d600`. La\nmuestra enseña el color tal como está escrito junto a su color sRGB. LAB, LCH, OKLAB y OKLCH conservan el color tal como\nestá escrito; Display P3 se mapea de la misma manera a su propia gama. Un color a menos de medio paso de 8 bits fuera\nde sRGB cuenta como dentro.\n\n### ¿Cómo se calcula la relación de contraste? {#faq.ratio}\n\nSegún WCAG 2.2: la [luminancia relativa](https://www.w3.org/TR/WCAG22/#dfn-relative-luminance) de ambos colores como\nsRGB de 8 bits, y luego `(L1 + 0.05) / (L2 + 0.05)` con el más claro arriba\n([relación de contraste](https://www.w3.org/TR/WCAG22/#dfn-contrast-ratio)), de 1:1 a 21:1. Intercambiar los colores da\nla misma relación. La relación se muestra cortada a dos decimales, nunca redondeada hacia arriba, y las comprobaciones\nusan la relación exacta: `#777777` sobre blanco es 4.478, se muestra como 4.47:1 y no supera 4.5:1; `#767676` da 4.54:1\ny lo supera. Un color fuera de sRGB se mide por su color sRGB mapeado.\n\n### ¿Qué significan las cinco comprobaciones WCAG? {#faq.checks}\n\n- {{ui:checks.aaNormal}}: al menos 4.5:1, y {{ui:checks.aaLarge}}: al menos 3:1\n  ([criterio de éxito 1.4.3](https://www.w3.org/TR/WCAG22/#contrast-minimum)).\n- {{ui:checks.aaaNormal}}: al menos 7:1, y {{ui:checks.aaaLarge}}: al menos 4.5:1\n  ([criterio de éxito 1.4.6](https://www.w3.org/TR/WCAG22/#contrast-enhanced)).\n- {{ui:checks.nonText}}: al menos 3:1 para lo que la gente necesita ver para usar un control o entender un gráfico\n  ([criterio de éxito 1.4.11](https://www.w3.org/TR/WCAG22/#non-text-contrast)).\n\nEl texto grande es de al menos 18 puntos, o 14 puntos en negrita ([WCAG 2.2](https://www.w3.org/TR/WCAG22/#dfn-large-scale)).\n\n### ¿Cómo comprueba un color semitransparente? {#faq.translucent}\n\nEl contraste se mide entre colores opacos, así que la herramienta mezcla primero: un fondo semitransparente sobre\nblanco, y luego un color de texto semitransparente sobre ese fondo. Una nota bajo la relación lo dice y nombra el color\nmezclado. El negro a media opacidad, `#00000080`, como texto sobre blanco se mide como `#7f7f7f`: 4.00:1.\n\n### ¿Cómo encuentra el nombre del color? {#faq.name}\n\nLa última fila de la tabla da el nombre CSS del color\n([CSS Color 4, sección 6.1](https://www.w3.org/TR/css-color-4/#named-colors)), y todos los nombres cuando tiene dos:\n`#00ffff` es `aqua / cyan`. Si no, da el nombre más cercano, marcado con `≈`, con su distancia ΔE en OKLab:\n`#123456` es `≈ midnightblue (ΔE 0.087)`. Un color semitransparente o mapeado se nombra por su valor sRGB de 8 bits; solo\n`#00000000` es `transparent`.\n\n### ¿Puedo elegir un color de la pantalla? {#faq.pick}\n\nSí, donde el navegador lo permite. {{ui:options.pickFromScreen}} usa la\n[API EyeDropper](https://developer.mozilla.org/en-US/docs/Web/API/EyeDropper_API) y toma el color de cualquier píxel de\nla pantalla; el botón solo está cuando el navegador la tiene, y Esc la cierra sin cambios.\n{{ui:options.pickColor}} abre el selector de color propio del navegador; muestra el hex del color sin el alfa.\n\n### ¿Se envía a algún sitio el color que escribo? {#faq.sent}\n\nNo. La herramienta convierte y comprueba en la pestaña del navegador, los selectores son los del propio navegador, y su\ncódigo no hace ninguna petición de red, así que funciona también sin conexión. Con Pro, el historial guarda en este\nnavegador el color y el fondo tal como los escribiste, y los guarda en claro: una contraseña maestra no los cifra.\n\n## Herramientas relacionadas {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   },
+   "fr": {
+    "front": {
+     "slug": "color",
+     "params": {
+      "demo": {
+       "tour": "main",
+       "poster": "converted"
+      },
+      "settings": {},
+      "limits": [
+       "MAX_INPUT"
+      ],
+      "keyphrases": [
+       "convertisseur de couleurs",
+       "vérificateur de contraste"
+      ]
+     },
+     "title": "Convertisseur de couleurs CSS et contraste",
+     "description": "Convertissez une couleur CSS entre hex, rgb, hsl, oklch, lab et Display P3, voyez son nom le plus proche et son contraste WCAG. Rien ne quitte votre ordinateur.",
+     "draft": true,
+     "keywords": [
+      "convertisseur de couleurs",
+      "hex en rgb",
+      "rgb en hex",
+      "hex en oklch",
+      "convertisseur hsl",
+      "vérificateur de contraste",
+      "contraste wcag",
+      "color converter",
+      "contrast checker"
+     ]
+    },
+    "body": "\n# Convertisseur de couleurs CSS et vérificateur de contraste\n\n{{facts.summary}}\n\n{{media.demo}}\n\nL’outil Couleur lit une couleur dans n’importe quelle notation de CSS Color 4 et l’écrit dans toutes les autres : HEX,\nRGB, HSL, HWB, LAB, LCH, OKLAB, OKLCH et Display P3, avec le nom CSS de la couleur ou le plus proche. Plus bas, il\nvérifie la couleur comme texte sur un fond selon les niveaux de contraste WCAG.\n\nIl fonctionne dans l’onglet du navigateur, hors ligne. Rien de ce que vous saisissez n’est envoyé.\n\n## Comment ça marche {#how}\n\nSaisissez ou collez une couleur dans {{ui:panes.color}}, ou choisissez-en une avec {{ui:options.pickColor}}. Là où Chrome\nle permet, {{ui:options.pickFromScreen}} prend la couleur de n’importe quel pixel de l’écran. Un hex sans `#`, comme\n`ff8800`, est lu comme un hex, et l’outil le dit sous le champ.\n\nLe tableau montre la couleur dans chaque notation, chacune avec son propre bouton {{kit:copy.copy}}. LAB, LCH, OKLAB et\nOKLCH décrivent la couleur telle qu’écrite. HEX, RGB, HSL et HWB sont du sRGB : une couleur hors du sRGB y est ramenée\npar la correspondance de gamut de CSS Color 4, et une ligne sous l’échantillon le dit et nomme la couleur qu’un\nnavigateur peindrait à la place.\n\n{{ui:panes.contrast}} prend la couleur comme texte et {{ui:options.background}} comme ce qu’il y a derrière, blanc au\ndépart. Il montre un exemple, le rapport de contraste et cinq contrôles WCAG. Une couleur semi-transparente est\nd’abord mélangée, et une note dit avec quoi. {{ui:options.swap}} échange les deux champs.\n\n## Pas à pas {#steps}\n\n### Convertir une couleur et vérifier son contraste {#tour.main}\n\n1. Collez une couleur : chaque notation est calculée aussitôt, avec le nom CSS le plus proche. {#step.main.color}\n2. Chaque ligne a son propre bouton {{kit:copy.copy}}. {#step.main.copy}\n3. Sur noir, le contraste est de 8,77:1 et tous les contrôles WCAG passent. {#step.main.background}\n\n### Juste assez de contraste {#tour.contrast}\n\n1. Le gris `#777777` sur blanc donne 4,47:1 : pas assez pour du texte normal au niveau AA. {#step.contrast.grey}\n2. Un cran plus sombre, `#767676` donne 4,54:1 et passe. {#step.contrast.darker}\n\n### Une couleur hors du sRGB {#tour.gamut}\n\n{{media.shot.gamut}}\n\n1. Une couleur hors sRGB : l’échantillon la montre telle qu’écrite, près de sa couleur sRGB. {#step.gamut.wide}\n\n## Limites {#limits}\n\n{{facts.limits}}\n\n## Ce qui reste sur votre ordinateur {#privacy}\n\n{{facts.history}}\n\n## Depuis le nouvel onglet {#new-tab}\n\n{{facts.newTab}}\n\n## Questions et réponses {#faq}\n\n### Quelles notations puis-je saisir ? {#faq.notations}\n\nToutes les notations de [CSS Color 4](https://www.w3.org/TR/css-color-4/) : hex à 3, 4, 6 ou 8 chiffres, les noms CSS et\n`transparent`, `rgb()`, `rgba()`, `hsl()`, `hsla()`, `hwb()`, `lab()`, `lch()`, `oklab()`, `oklch()` et `color()`\navec les espaces {{logic:srgb}}, {{logic:srgb-linear}}, {{logic:display-p3}}, {{logic:a98-rgb}},\n{{logic:prophoto-rgb}}, {{logic:rec2020}}, {{logic:xyz}}, {{logic:xyz-d50}} et {{logic:xyz-d65}}\n([section 10.1](https://www.w3.org/TR/css-color-4/#color-function)). La syntaxe moderne avec espaces et l’ancienne avec\nvirgules sont toutes deux lues, quelle que soit la casse. Une valeur hors plage est bornée comme CSS la borne :\n`rgb(300 -5 0)` est rouge ; dans `color()` rien n’est borné. Un hex sans `#`, comme `ff8800` ou `f80`, est lu comme un\nhex, et la ligne sous le champ le dit.\n\n### Pourquoi dit-il que le texte n’est pas une couleur CSS ? {#faq.invalid}\n\n{{ui:errors.notAColour}} L’outil refuse ce que CSS refuse : un hex à 5 chiffres ou avec une lettre après `f` (`#12345`,\n`#ggg`), une fonction qui n’est pas fermée, `rgb(255, 136, 0 / 0.5)` qui mêle virgules et barre oblique, `calc()` dans\nune fonction, un mot qui n’est pas un nom de couleur, ou deux couleurs à la fois. Les autres messages :\n\n- {{ui:errors.unsupported}}\n- `currentcolor`, `inherit`, `initial`, `unset`, `revert` et `revert-layer` tirent leur couleur de la page, l’outil\n  demande donc une couleur concrète.\n- Une couleur de plus de {{facts.limits.MAX_INPUT}} caractères est refusée ; les espaces aux bords ne comptent pas.\n\n### Comment la transparence s’écrit-elle en hex ? {#faq.alpha}\n\nAvec 8 chiffres, `#RRGGBBAA`, ou 4, `#RGBA` : la dernière paire est l’alpha, `00` totalement transparent et `ff` opaque\n([CSS Color 4, section 5.2](https://www.w3.org/TR/css-color-4/#hex-notation)). L’outil écrit le HEX avec l’alpha\nseulement quand la couleur n’est pas opaque, et les autres notations avec ` / ` et l’alpha à trois chiffres :\n`#ff880080` est `rgb(255 136 0 / 0.502)`. Un alpha en pourcentage est lu aussi : `rgb(255 136 0 / 50%)` est `#ff880080`.\n\n### Que signifie qu’une couleur soit hors du sRGB ? {#faq.gamut}\n\nOKLCH, OKLAB, LAB, LCH et `color()` peuvent décrire des couleurs qu’un écran sRGB ne peut pas afficher. HEX, RGB, HSL et\nHWB sont du sRGB : l’outil ramène donc une telle couleur dans le sRGB par la correspondance de gamut de CSS Color 4 :\nla luminosité et la teinte restent, la chroma est abaissée ([section 14.2](https://www.w3.org/TR/css-color-4/#css-gamut-mapping)).\nLa ligne sous l’échantillon dit si la couleur est encore dans Display P3, donne le hex ramené, et le hex que les\nnavigateurs peignent à la place, parce qu’ils écrêtent chaque canal : `oklch(70% 0.4 150)` devient `#00c248` et est\nécrêté en `#00d600`. L’échantillon montre la couleur telle qu’écrite près de sa couleur sRGB. LAB, LCH, OKLAB et OKLCH\ngardent la couleur telle qu’écrite ; Display P3 est ramené dans son propre gamut de la même façon. Une couleur à moins\nd’un demi-pas de 8 bits hors du sRGB compte comme dedans.\n\n### Comment le rapport de contraste est-il calculé ? {#faq.ratio}\n\nSelon WCAG 2.2 : la [luminance relative](https://www.w3.org/TR/WCAG22/#dfn-relative-luminance) des deux couleurs en sRGB\n8 bits, puis `(L1 + 0.05) / (L2 + 0.05)` avec la plus claire au-dessus\n([rapport de contraste](https://www.w3.org/TR/WCAG22/#dfn-contrast-ratio)), de 1:1 à 21:1. Échanger les couleurs donne\nle même rapport. Le rapport est affiché tronqué à deux décimales, jamais arrondi vers le haut, et les contrôles\nutilisent le rapport exact : `#777777` sur blanc fait 4,478, affiché 4,47:1, et échoue à 4,5:1 ; `#767676` donne 4,54:1\net passe. Une couleur hors du sRGB est mesurée par sa couleur sRGB ramenée.\n\n### Que signifient les cinq contrôles WCAG ? {#faq.checks}\n\n- {{ui:checks.aaNormal}} : au moins 4,5:1, et {{ui:checks.aaLarge}} : au moins 3:1\n  ([critère de succès 1.4.3](https://www.w3.org/TR/WCAG22/#contrast-minimum)).\n- {{ui:checks.aaaNormal}} : au moins 7:1, et {{ui:checks.aaaLarge}} : au moins 4,5:1\n  ([critère de succès 1.4.6](https://www.w3.org/TR/WCAG22/#contrast-enhanced)).\n- {{ui:checks.nonText}} : au moins 3:1 pour ce que l’on doit voir pour utiliser un contrôle ou comprendre un graphique\n  ([critère de succès 1.4.11](https://www.w3.org/TR/WCAG22/#non-text-contrast)).\n\nLe grand texte fait au moins 18 points, ou 14 points en gras ([WCAG 2.2](https://www.w3.org/TR/WCAG22/#dfn-large-scale)).\n\n### Comment vérifie-t-il une couleur semi-transparente ? {#faq.translucent}\n\nLe contraste se mesure entre des couleurs opaques : l’outil mélange donc d’abord, un fond semi-transparent sur blanc,\npuis une couleur de texte semi-transparente sur ce fond. Une note sous le rapport le dit et nomme la couleur mélangée.\nDu noir à moitié opaque, `#00000080`, comme texte sur blanc est mesuré comme `#7f7f7f` : 4,00:1.\n\n### Comment trouve-t-il le nom de la couleur ? {#faq.name}\n\nLa dernière ligne du tableau donne le nom CSS de la couleur\n([CSS Color 4, section 6.1](https://www.w3.org/TR/css-color-4/#named-colors)), et tous les noms quand il y en a deux :\n`#00ffff` est `aqua / cyan`. Sinon elle donne le nom le plus proche, marqué `≈`, avec sa distance ΔE dans OKLab :\n`#123456` est `≈ midnightblue (ΔE 0.087)`. Une couleur semi-transparente ou ramenée est nommée par sa valeur sRGB 8 bits ;\nseul `#00000000` est `transparent`.\n\n### Puis-je prélever une couleur à l’écran ? {#faq.pick}\n\nOui, là où le navigateur le permet. {{ui:options.pickFromScreen}} utilise l’\n[API EyeDropper](https://developer.mozilla.org/en-US/docs/Web/API/EyeDropper_API) et prend la couleur de n’importe quel\npixel de l’écran ; le bouton n’existe que si le navigateur l’a, et Échap le ferme sans rien changer.\n{{ui:options.pickColor}} ouvre le sélecteur de couleur du navigateur lui-même ; il montre le hex de la couleur sans\nl’alpha.\n\n### La couleur que je saisis est-elle envoyée quelque part ? {#faq.sent}\n\nNon. L’outil convertit et vérifie dans l’onglet du navigateur, les sélecteurs sont ceux du navigateur, et son code ne\nfait aucune requête réseau : il fonctionne donc hors ligne. Avec Pro, l’historique garde la couleur et le fond tels que\nvous les avez saisis, dans ce navigateur, et les garde en clair : un mot de passe principal ne les chiffre pas.\n\n## Outils liés {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   },
+   "pt_BR": {
+    "front": {
+     "slug": "color",
+     "params": {
+      "demo": {
+       "tour": "main",
+       "poster": "converted"
+      },
+      "settings": {},
+      "limits": [
+       "MAX_INPUT"
+      ],
+      "keyphrases": [
+       "conversor de cores",
+       "verificador de contraste"
+      ]
+     },
+     "title": "Conversor de cores CSS e checador de contraste",
+     "description": "Converta uma cor CSS entre hex, rgb, hsl, oklch, lab e Display P3, veja o nome mais próximo e confira o contraste WCAG. Nada sai do seu computador.",
+     "draft": true,
+     "keywords": [
+      "conversor de cores",
+      "hex para rgb",
+      "rgb para hex",
+      "hex para oklch",
+      "conversor hsl",
+      "verificador de contraste",
+      "contraste wcag"
+     ]
+    },
+    "body": "\n# Conversor de cores CSS e checador de contraste\n\n{{facts.summary}}\n\n{{media.demo}}\n\nA ferramenta Color lê uma cor em qualquer notação do CSS Color 4 e a escreve em todas as outras: HEX, RGB, HSL, HWB, LAB,\nLCH, OKLAB, OKLCH e Display P3, com o nome CSS da cor ou o mais próximo. Abaixo, ela confere a cor como texto sobre um\nfundo, de acordo com os níveis de contraste da WCAG.\n\nFunciona na guia do navegador, offline. Nada do que você digita é enviado a lugar nenhum.\n\n## Como funciona {#how}\n\nDigite ou cole uma cor em {{ui:panes.color}}, ou escolha uma com {{ui:options.pickColor}}. Onde o Chrome permite,\n{{ui:options.pickFromScreen}} pega a cor de qualquer pixel da tela. Um hex sem `#`, como `ff8800`, é lido como hex, e a\nferramenta avisa isso abaixo do campo.\n\nA tabela mostra a cor em cada notação, cada uma com o seu botão {{kit:copy.copy}}. LAB, LCH, OKLAB e OKLCH descrevem a\ncor como foi escrita. HEX, RGB, HSL e HWB são sRGB: uma cor fora do sRGB é trazida para dentro dele pelo mapeamento de\ngamut do CSS Color 4, e uma linha abaixo da amostra avisa isso e diz qual cor um navegador pintaria no lugar.\n\n{{ui:panes.contrast}} toma a cor como texto e {{ui:options.background}} como o que está atrás dele, branco no início.\nMostra uma amostra, a razão de contraste e cinco verificações da WCAG. Uma cor semitransparente é misturada antes, e uma\nnota diz com o quê. {{ui:options.swap}} troca os dois campos.\n\n## Passo a passo {#steps}\n\n### Converter uma cor e conferir o contraste {#tour.main}\n\n1. Cole uma cor: todas as notações são calculadas na hora, com o nome CSS mais próximo. {#step.main.color}\n2. Cada linha tem o seu botão {{kit:copy.copy}}. {#step.main.copy}\n3. Sobre preto, o contraste é 8,77:1, e todas as verificações da WCAG passam. {#step.main.background}\n\n### Contraste na medida certa {#tour.contrast}\n\n1. Cinza `#777777` sobre branco dá 4,47:1: não basta para texto normal no nível AA. {#step.contrast.grey}\n2. Um tom mais escuro, `#767676`, dá 4,54:1 e passa. {#step.contrast.darker}\n\n### Uma cor fora do sRGB {#tour.gamut}\n\n{{media.shot.gamut}}\n\n1. Uma cor que nenhuma tela sRGB mostra: a amostra a exibe como foi escrita ao lado da cor sRGB mais próxima. {#step.gamut.wide}\n\n## Limites {#limits}\n\n{{facts.limits}}\n\n## O que fica no seu computador {#privacy}\n\n{{facts.history}}\n\n## Da nova guia {#new-tab}\n\n{{facts.newTab}}\n\n## Perguntas e respostas {#faq}\n\n### Quais notações posso digitar? {#faq.notations}\n\nTodas as notações do [CSS Color 4](https://www.w3.org/TR/css-color-4/): hex com 3, 4, 6 ou 8 dígitos, os nomes CSS e\n`transparent`, `rgb()`, `rgba()`, `hsl()`, `hsla()`, `hwb()`, `lab()`, `lch()`, `oklab()`, `oklch()` e `color()`\ncom os espaços {{logic:srgb}}, {{logic:srgb-linear}}, {{logic:display-p3}}, {{logic:a98-rgb}},\n{{logic:prophoto-rgb}}, {{logic:rec2020}}, {{logic:xyz}}, {{logic:xyz-d50}} e {{logic:xyz-d65}}\n([seção 10.1](https://www.w3.org/TR/css-color-4/#color-function)). A sintaxe moderna com espaços e a antiga com vírgulas\nsão lidas, em maiúsculas ou minúsculas. Um valor fora do intervalo é limitado como o CSS o limita: `rgb(300 -5 0)` é\nvermelho; dentro de `color()` nada é limitado. Um hex sem `#`, como `ff8800` ou `f80`, é lido como hex, e a linha abaixo\ndo campo avisa isso.\n\n### Por que ele diz que o texto não é uma cor CSS? {#faq.invalid}\n\n{{ui:errors.notAColour}} A ferramenta recusa o que o CSS recusa: um hex com 5 dígitos ou uma letra depois de `f`\n(`#12345`, `#ggg`), uma função que não foi fechada, `rgb(255, 136, 0 / 0.5)` com vírgulas e barra misturadas, `calc()`\ndentro de uma função, uma palavra que não é nome de cor, ou duas cores de uma vez. As outras mensagens:\n\n- {{ui:errors.unsupported}}\n- `currentcolor`, `inherit`, `initial`, `unset`, `revert` e `revert-layer` tomam a cor da página, por isso a ferramenta\n  pede uma cor concreta.\n- Uma cor com mais de {{facts.limits.MAX_INPUT}} caracteres é recusada; espaços nas pontas não contam.\n\n### Como a transparência é escrita em hex? {#faq.alpha}\n\nCom 8 dígitos, `#RRGGBBAA`, ou 4, `#RGBA`: o último par é o alfa, `00` totalmente transparente e `ff` opaco\n([CSS Color 4, seção 5.2](https://www.w3.org/TR/css-color-4/#hex-notation)). A ferramenta escreve o HEX com o alfa só\nquando a cor não é opaca, e as outras notações com ` / ` e o alfa com três dígitos: `#ff880080` é\n`rgb(255 136 0 / 0.502)`. Um alfa em porcentagem também é lido: `rgb(255 136 0 / 50%)` é `#ff880080`.\n\n### O que significa uma cor estar fora do sRGB? {#faq.gamut}\n\nOKLCH, OKLAB, LAB, LCH e `color()` podem descrever cores que uma tela sRGB não mostra. HEX, RGB, HSL e HWB são sRGB,\nentão a ferramenta traz essa cor para o sRGB pelo mapeamento de gamut do CSS Color 4: a luminosidade e o matiz ficam, a\ncroma diminui ([seção 14.2](https://www.w3.org/TR/css-color-4/#css-gamut-mapping)). A linha abaixo da amostra diz se a cor\nainda está dentro do Display P3, dá o hex mapeado e o hex que os navegadores pintam no lugar, porque eles cortam cada\ncanal: `oklch(70% 0.4 150)` é mapeada para `#00c248` e cortada para `#00d600`. A amostra mostra a cor como foi escrita ao\nlado da sua cor sRGB. LAB, LCH, OKLAB e OKLCH mantêm a cor como foi escrita; o Display P3 é mapeado para o próprio gamut\ndo mesmo jeito. Uma cor a menos de meio passo de 8 bits fora do sRGB conta como dentro.\n\n### Como a razão de contraste é calculada? {#faq.ratio}\n\nPela WCAG 2.2: a [luminância relativa](https://www.w3.org/TR/WCAG22/#dfn-relative-luminance) das duas cores em sRGB de\n8 bits, depois `(L1 + 0.05) / (L2 + 0.05)` com a mais clara em cima\n([razão de contraste](https://www.w3.org/TR/WCAG22/#dfn-contrast-ratio)), de 1:1 a 21:1. Trocar as cores dá a mesma\nrazão. A razão é mostrada cortada em duas casas, nunca arredondada para cima, e as verificações usam a razão exata:\n`#777777` sobre branco dá 4,478, aparece como 4,47:1 e não passa em 4,5:1; `#767676` dá 4,54:1 e passa. Uma cor fora do\nsRGB é medida pela sua cor sRGB mapeada.\n\n### O que significam as cinco verificações da WCAG? {#faq.checks}\n\n- {{ui:checks.aaNormal}}: pelo menos 4,5:1, e {{ui:checks.aaLarge}}: pelo menos 3:1\n  ([critério de sucesso 1.4.3](https://www.w3.org/TR/WCAG22/#contrast-minimum)).\n- {{ui:checks.aaaNormal}}: pelo menos 7:1, e {{ui:checks.aaaLarge}}: pelo menos 4,5:1\n  ([critério de sucesso 1.4.6](https://www.w3.org/TR/WCAG22/#contrast-enhanced)).\n- {{ui:checks.nonText}}: pelo menos 3:1 para o que as pessoas precisam ver para usar um controle ou entender um gráfico\n  ([critério de sucesso 1.4.11](https://www.w3.org/TR/WCAG22/#non-text-contrast)).\n\nTexto grande tem pelo menos 18 pontos, ou 14 pontos em negrito ([WCAG 2.2](https://www.w3.org/TR/WCAG22/#dfn-large-scale)).\n\n### Como ele confere uma cor semitransparente? {#faq.translucent}\n\nO contraste é medido entre cores opacas, então a ferramenta mistura antes: um fundo semitransparente sobre branco, depois\numa cor de texto semitransparente sobre esse fundo. Uma nota abaixo da razão diz isso e nomeia a cor misturada. Preto com\nmetade da opacidade, `#00000080`, como texto sobre branco é medido como `#7f7f7f`: 4,00:1.\n\n### Como ele encontra o nome da cor? {#faq.name}\n\nA última linha da tabela dá o nome CSS da cor\n([CSS Color 4, seção 6.1](https://www.w3.org/TR/css-color-4/#named-colors)), e todos os nomes quando há dois:\n`#00ffff` é `aqua / cyan`. Caso contrário, dá o nome mais próximo, marcado com `≈`, e a distância ΔE no OKLab:\n`#123456` é `≈ midnightblue (ΔE 0.087)`. Uma cor semitransparente ou mapeada é nomeada pelo seu valor sRGB de 8 bits; só\n`#00000000` é `transparent`.\n\n### Posso pegar uma cor da tela? {#faq.pick}\n\nSim, onde o navegador permite. {{ui:options.pickFromScreen}} usa a\n[EyeDropper API](https://developer.mozilla.org/en-US/docs/Web/API/EyeDropper_API) e pega a cor de qualquer pixel da\ntela; o botão só aparece quando o navegador a tem, e Esc fecha sem mudar nada.\n{{ui:options.pickColor}} abre o seletor de cores do próprio navegador; ele mostra o hex da cor sem o alfa.\n\n### A cor que eu digito é enviada a algum lugar? {#faq.sent}\n\nNão. A ferramenta converte e confere na guia do navegador, os seletores são do próprio navegador, e o código dela não faz\nnenhuma requisição de rede, então funciona offline também. Com o Pro, o histórico guarda a cor e o fundo como você os\ndigitou, neste navegador, e os guarda em texto aberto: uma senha mestra não os criptografa.\n\n## Ferramentas relacionadas {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   },
+   "ru": {
+    "front": {
+     "slug": "color",
+     "params": {
+      "demo": {
+       "tour": "main",
+       "poster": "converted"
+      },
+      "settings": {},
+      "limits": [
+       "MAX_INPUT"
+      ],
+      "keyphrases": [
+       "конвертер цвета",
+       "проверка контрастности"
+      ]
+     },
+     "title": "Конвертер цвета CSS и проверка контрастности",
+     "description": "Переводите цвет CSS между hex, rgb, hsl, oklch, lab и Display P3, смотрите ближайшее имя и проверяйте контрастность по WCAG. Ничто не покидает компьютер.",
+     "draft": true,
+     "keywords": [
+      "конвертер цвета",
+      "hex в rgb",
+      "rgb в hex",
+      "hex в oklch",
+      "конвертер hsl",
+      "проверка контрастности",
+      "контрастность wcag"
+     ]
+    },
+    "body": "\n# Конвертер цвета CSS и проверка контрастности\n\n{{facts.summary}}\n\n{{media.demo}}\n\nИнструмент «Цвет» читает цвет в любой записи CSS Color 4 и пишет его во всех остальных: HEX, RGB, HSL, HWB, LAB, LCH,\nOKLAB, OKLCH и Display P3 — с именем цвета в CSS или ближайшим именем. Ниже он проверяет цвет как текст на фоне по\nуровням контрастности WCAG.\n\nОн работает во вкладке браузера, без сети. Ничто из набранного никуда не отправляется.\n\n## Как это работает {#how}\n\nВведите или вставьте цвет в {{ui:panes.color}} либо выберите его через {{ui:options.pickColor}}. Там, где Chrome\nпозволяет, {{ui:options.pickFromScreen}} берёт цвет любого пикселя на экране. Hex без `#`, например `ff8800`,\nчитается как hex, и инструмент говорит об этом под полем.\n\nТаблица показывает цвет во всех записях, у каждой своя кнопка {{kit:copy.copy}}. LAB, LCH, OKLAB и OKLCH описывают цвет\nкак написано. HEX, RGB, HSL и HWB — это sRGB: цвет вне sRGB приводится в него отображением гаммы из CSS Color 4, а\nстрока под образцом сообщает об этом и называет цвет, который вместо него нарисовал бы браузер.\n\n{{ui:panes.contrast}} принимает цвет как текст, а {{ui:options.background}} — как то, что за ним, сначала белый. Он\nпоказывает образец, коэффициент контрастности и пять проверок WCAG. Полупрозрачный цвет сначала смешивается, и заметка\nговорит, с чем. {{ui:options.swap}} меняет два поля местами.\n\n## Пошагово {#steps}\n\n### Преобразуйте цвет и проверьте контрастность {#tour.main}\n\n1. Вставьте цвет: сразу вычисляются все записи и ближайшее имя в CSS. {#step.main.color}\n2. У каждой строки своя кнопка {{kit:copy.copy}}. {#step.main.copy}\n3. На чёрном контрастность 8,77:1, и все проверки WCAG пройдены. {#step.main.background}\n\n### Ровно столько контрастности, сколько нужно {#tour.contrast}\n\n1. Серый `#777777` на белом даёт 4,47:1: для обычного текста уровня AA мало. {#step.contrast.grey}\n2. На шаг темнее, `#767676`, даёт 4,54:1 и проходит. {#step.contrast.darker}\n\n### Цвет вне sRGB {#tour.gamut}\n\n{{media.shot.gamut}}\n\n1. Цвет, которого не показать ни одному экрану sRGB: образец рядом с ближайшим цветом sRGB показывает его как написано. {#step.gamut.wide}\n\n## Лимиты {#limits}\n\n{{facts.limits}}\n\n## Что остаётся на вашем компьютере {#privacy}\n\n{{facts.history}}\n\n## С новой вкладки {#new-tab}\n\n{{facts.newTab}}\n\n## Вопросы и ответы {#faq}\n\n### Какие записи можно вводить? {#faq.notations}\n\nЛюбые записи [CSS Color 4](https://www.w3.org/TR/css-color-4/): hex из 3, 4, 6 или 8 цифр, имена CSS и `transparent`,\n`rgb()`, `rgba()`, `hsl()`, `hsla()`, `hwb()`, `lab()`, `lch()`, `oklab()`, `oklch()` и `color()` с пространствами\n{{logic:srgb}}, {{logic:srgb-linear}}, {{logic:display-p3}}, {{logic:a98-rgb}}, {{logic:prophoto-rgb}},\n{{logic:rec2020}}, {{logic:xyz}}, {{logic:xyz-d50}} и {{logic:xyz-d65}}\n([раздел 10.1](https://www.w3.org/TR/css-color-4/#color-function)). Читаются и современный синтаксис через пробелы, и\nстарый через запятые, в любом регистре. Значение вне диапазона обрезается так, как это делает CSS: `rgb(300 -5 0)` —\nкрасный; внутри `color()` ничего не обрезается. Hex без `#`, например `ff8800` или `f80`, читается как hex, и строка\nпод полем сообщает об этом.\n\n### Почему он пишет, что текст — не цвет CSS? {#faq.invalid}\n\n{{ui:errors.notAColour}} Инструмент отклоняет то, что отклоняет CSS: hex из 5 цифр или с буквой после `f` (`#12345`,\n`#ggg`), незакрытую функцию, `rgb(255, 136, 0 / 0.5)` со смешанными запятыми и косой чертой, `calc()` внутри функции,\nслово, не являющееся именем цвета, или два цвета сразу. Остальные сообщения:\n\n- {{ui:errors.unsupported}}\n- `currentcolor`, `inherit`, `initial`, `unset`, `revert` и `revert-layer` берут цвет со страницы, поэтому инструмент\n  просит конкретный цвет.\n- Цвет длиннее {{facts.limits.MAX_INPUT}} знаков отклоняется; пробелы по краям не считаются.\n\n### Как в hex записывается прозрачность? {#faq.alpha}\n\nВосемью цифрами, `#RRGGBBAA`, или четырьмя, `#RGBA`: последняя пара — альфа, `00` — полностью прозрачный, `ff` —\nнепрозрачный ([CSS Color 4, раздел 5.2](https://www.w3.org/TR/css-color-4/#hex-notation)). Инструмент пишет HEX с альфой\nтолько если цвет не непрозрачен, а остальные записи — с ` / ` и альфой до трёх знаков: `#ff880080` — это\n`rgb(255 136 0 / 0.502)`. Читается и альфа в процентах: `rgb(255 136 0 / 50%)` — это `#ff880080`.\n\n### Что значит, что цвет вне sRGB? {#faq.gamut}\n\nOKLCH, OKLAB, LAB, LCH и `color()` могут описывать цвета, которые экран sRGB показать не может. HEX, RGB, HSL и HWB — это\nsRGB, поэтому такой цвет приводится в sRGB отображением гаммы из CSS Color 4: светлота и тон сохраняются, насыщенность\nснижается ([раздел 14.2](https://www.w3.org/TR/css-color-4/#css-gamut-mapping)). Строка под образцом говорит, лежит ли\nцвет всё же внутри Display P3, называет hex после отображения и hex, которым нарисуют браузеры, потому что они обрезают\nкаждый канал: `oklch(70% 0.4 150)` отображается в `#00c248`, а обрезается до `#00d600`. Образец показывает цвет как\nнаписано рядом с его цветом sRGB. LAB, LCH, OKLAB и OKLCH сохраняют цвет как написан; Display P3 отображается в свою\nгамму так же. Цвет, выходящий за sRGB меньше чем на полшага 8 бит, считается внутри.\n\n### Как вычисляется контрастность? {#faq.ratio}\n\nПо WCAG 2.2: [относительная яркость](https://www.w3.org/TR/WCAG22/#dfn-relative-luminance) обоих цветов как 8-битных\nsRGB, затем `(L1 + 0.05) / (L2 + 0.05)`, где сверху более светлый\n([коэффициент контрастности](https://www.w3.org/TR/WCAG22/#dfn-contrast-ratio)), от 1:1 до 21:1. Если поменять цвета\nместами, коэффициент тот же. Коэффициент показывается с отбрасыванием до двух знаков, а не с округлением вверх, а\nпроверки используют точный: `#777777` на белом — 4,478, показано 4,47:1, и 4,5:1 не проходит; `#767676` даёт 4,54:1 и\nпроходит. Цвет вне sRGB измеряется по его цвету sRGB после отображения.\n\n### Что значат пять проверок WCAG? {#faq.checks}\n\n- {{ui:checks.aaNormal}}: не меньше 4,5:1, и {{ui:checks.aaLarge}}: не меньше 3:1\n  ([критерий успеха 1.4.3](https://www.w3.org/TR/WCAG22/#contrast-minimum)).\n- {{ui:checks.aaaNormal}}: не меньше 7:1, и {{ui:checks.aaaLarge}}: не меньше 4,5:1\n  ([критерий успеха 1.4.6](https://www.w3.org/TR/WCAG22/#contrast-enhanced)).\n- {{ui:checks.nonText}}: не меньше 3:1 для того, что людям нужно видеть, чтобы пользоваться элементом управления или\n  понимать графику ([критерий успеха 1.4.11](https://www.w3.org/TR/WCAG22/#non-text-contrast)).\n\nКрупный текст — не меньше 18 пунктов или 14 пунктов полужирным ([WCAG 2.2](https://www.w3.org/TR/WCAG22/#dfn-large-scale)).\n\n### Как проверяется полупрозрачный цвет? {#faq.translucent}\n\nКонтрастность измеряется между непрозрачными цветами, поэтому инструмент сначала смешивает: полупрозрачный фон — с\nбелым, затем полупрозрачный цвет текста — с этим фоном. Заметка под коэффициентом говорит об этом и называет смешанный\nцвет. Чёрный с половинной непрозрачностью, `#00000080`, как текст на белом измеряется как `#7f7f7f`: 4,00:1.\n\n### Как он находит имя цвета? {#faq.name}\n\nПоследняя строка таблицы даёт имя цвета в CSS ([CSS Color 4, раздел 6.1](https://www.w3.org/TR/css-color-4/#named-colors))\nи все имена, если их два: `#00ffff` — это `aqua / cyan`. Иначе она даёт ближайшее имя с пометкой `≈` и расстоянием ΔE в\nOKLab: `#123456` — это `≈ midnightblue (ΔE 0.087)`. Полупрозрачный цвет и цвет после отображения называются по значению\n8-битного sRGB; `transparent` — только `#00000000`.\n\n### Можно ли взять цвет с экрана? {#faq.pick}\n\nДа, там, где позволяет браузер. {{ui:options.pickFromScreen}} использует\n[EyeDropper API](https://developer.mozilla.org/en-US/docs/Web/API/EyeDropper_API) и берёт цвет любого пикселя на экране;\nкнопка есть, только если браузер это умеет, а Esc закрывает пипетку без изменений. {{ui:options.pickColor}} открывает\nсобственный выбор цвета браузера; он показывает hex цвета без альфы.\n\n### Отправляется ли введённый цвет куда-нибудь? {#faq.sent}\n\nНет. Инструмент преобразует и проверяет во вкладке браузера, выбор цвета — это собственные средства браузера, а код\nинструмента не делает сетевых запросов, поэтому он работает и без сети. С Pro история хранит в этом браузере цвет и фон\nв том виде, как вы их набрали, открытым текстом: мастер-пароль их не шифрует.\n\n## Похожие инструменты {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
    }
   },
   "links": {
@@ -720,19 +883,34 @@
     {
      "tool": "svg-to-css",
      "reason": {
-      "en": "Turn an SVG into a data URI for CSS."
+      "en": "Turn an SVG into a data URI for CSS.",
+      "de": "Machen Sie aus einem SVG eine Data-URI für CSS.",
+      "es": "Convierte un SVG en un data URI para CSS.",
+      "fr": "Transformez un SVG en URI de données pour CSS.",
+      "pt_BR": "Transforme um SVG em data URI para o CSS.",
+      "ru": "Превратите SVG в data URI для CSS."
      }
     },
     {
      "tool": "image-convert",
      "reason": {
-      "en": "Convert images between PNG, JPEG and WebP."
+      "en": "Convert images between PNG, JPEG and WebP.",
+      "de": "Konvertieren Sie Bilder zwischen PNG, JPEG und WebP.",
+      "es": "Convierte imágenes entre PNG, JPEG y WebP.",
+      "fr": "Convertissez des images entre PNG, JPEG et WebP.",
+      "pt_BR": "Converta imagens entre PNG, JPEG e WebP.",
+      "ru": "Преобразуйте изображения между PNG, JPEG и WebP."
      }
     },
     {
      "tool": "number-base",
      "reason": {
-      "en": "Convert a hex number to decimal and back."
+      "en": "Convert a hex number to decimal and back.",
+      "de": "Wandeln Sie eine Hex-Zahl in Dezimal um und zurück.",
+      "es": "Convierte un número hexadecimal a decimal y viceversa.",
+      "fr": "Convertissez un nombre hex en décimal et inversement.",
+      "pt_BR": "Converta um número hex em decimal e vice-versa.",
+      "ru": "Переведите число из hex в десятичное и обратно."
      }
     }
    ]
@@ -741,7 +919,7 @@
    "version": 1,
    "tool": "color",
    "facts": "aba5228ce4c6e82c",
-   "links": "bf77e10da1138c60",
+   "links": "e49c488eab578875",
    "tours": {
     "main": {
      "source": "3be3291960abb78a",
@@ -765,6 +943,43 @@
     }
    },
    "pages": {
+    "de": {
+     "front": "c0610eb32e6f8b99",
+     "sections": {
+      "_top": {
+       "text": "9cd6c300c1748027",
+       "refs": "6bdc05e62ca52caf"
+      },
+      "how": {
+       "text": "bcc67750e488375d",
+       "refs": "214a0eb1b8eb2208"
+      },
+      "steps": {
+       "text": "2548a2a241db0d9e",
+       "refs": "8e5a0f8cc02a3d33"
+      },
+      "limits": {
+       "text": "6133be9b05cbf074",
+       "refs": "93b6571506e69d04"
+      },
+      "privacy": {
+       "text": "ea371938f89a9553",
+       "refs": "4650a78357f15afb"
+      },
+      "new-tab": {
+       "text": "f20da4affd9d2891",
+       "refs": "241a95032ba48577"
+      },
+      "faq": {
+       "text": "252b1776a1767411",
+       "refs": "35cc74ca199e609c"
+      },
+      "related": {
+       "text": "6e092719422dda30",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    },
     "en": {
      "front": "28a11417b7e4d4ae",
      "sections": {
@@ -798,6 +1013,154 @@
       },
       "related": {
        "text": "a80875a5ef6ed01d",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    },
+    "es": {
+     "front": "ab510fbe30ba0dcb",
+     "sections": {
+      "_top": {
+       "text": "ebe75fdf3b1bcb6a",
+       "refs": "97f173bf31cbf937"
+      },
+      "how": {
+       "text": "cfa0575e7806059e",
+       "refs": "7f2259429fbfe7a2"
+      },
+      "steps": {
+       "text": "4b6fba9c98a02a0e",
+       "refs": "6c3aaf5f0b538763"
+      },
+      "limits": {
+       "text": "7ac69069aedce3ff",
+       "refs": "93b6571506e69d04"
+      },
+      "privacy": {
+       "text": "c580002b1b9ab248",
+       "refs": "4650a78357f15afb"
+      },
+      "new-tab": {
+       "text": "47b24d4b51ec89e8",
+       "refs": "241a95032ba48577"
+      },
+      "faq": {
+       "text": "1a168cd1c96244cf",
+       "refs": "f013bbd86c3bb474"
+      },
+      "related": {
+       "text": "80f00eee19b568be",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    },
+    "fr": {
+     "front": "d782376f66b71e68",
+     "sections": {
+      "_top": {
+       "text": "c53cdf642f2fcb22",
+       "refs": "4fc56e059587a07d"
+      },
+      "how": {
+       "text": "255e551e066b079a",
+       "refs": "7ccde734746a400d"
+      },
+      "steps": {
+       "text": "9da79db08a703601",
+       "refs": "b5c3d7be33cc49cd"
+      },
+      "limits": {
+       "text": "cfdb15f7e5934b75",
+       "refs": "93b6571506e69d04"
+      },
+      "privacy": {
+       "text": "a66182140200e9ee",
+       "refs": "4650a78357f15afb"
+      },
+      "new-tab": {
+       "text": "175cf136d2f33dd1",
+       "refs": "241a95032ba48577"
+      },
+      "faq": {
+       "text": "ad33c4e09b737043",
+       "refs": "94cddca01a096d25"
+      },
+      "related": {
+       "text": "9cf45614661c6c72",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    },
+    "pt_BR": {
+     "front": "2020a056b3e4e495",
+     "sections": {
+      "_top": {
+       "text": "0c73e54d22eb46fb",
+       "refs": "adf6a175bf3574b6"
+      },
+      "how": {
+       "text": "c0878290a53e876d",
+       "refs": "49378dbc29223601"
+      },
+      "steps": {
+       "text": "49604b5029caf5e5",
+       "refs": "6c3aaf5f0b538763"
+      },
+      "limits": {
+       "text": "cfdb15f7e5934b75",
+       "refs": "93b6571506e69d04"
+      },
+      "privacy": {
+       "text": "1c447220bacbfe78",
+       "refs": "4650a78357f15afb"
+      },
+      "new-tab": {
+       "text": "bd53cd8df0cb6652",
+       "refs": "241a95032ba48577"
+      },
+      "faq": {
+       "text": "30b9ec245b1e2233",
+       "refs": "01741d9293dae28f"
+      },
+      "related": {
+       "text": "3aa666a26cdf799b",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    },
+    "ru": {
+     "front": "5ca736e5dada1e07",
+     "sections": {
+      "_top": {
+       "text": "f8ae8290da68f0c1",
+       "refs": "42bcdde0bfe992cd"
+      },
+      "how": {
+       "text": "0bcaaa8b92366396",
+       "refs": "93d9688bce11e46e"
+      },
+      "steps": {
+       "text": "113356f2d9a10ec3",
+       "refs": "ae30807d48e95c8f"
+      },
+      "limits": {
+       "text": "6e05d57a1298088d",
+       "refs": "93b6571506e69d04"
+      },
+      "privacy": {
+       "text": "a10e21117ad2feb2",
+       "refs": "4650a78357f15afb"
+      },
+      "new-tab": {
+       "text": "7695d015f1190e87",
+       "refs": "241a95032ba48577"
+      },
+      "faq": {
+       "text": "9f2521fb3af7ff82",
+       "refs": "758245e70083eadf"
+      },
+      "related": {
+       "text": "228070ec3b187994",
        "refs": "7f8b85dbb5bbf36c"
       }
      }

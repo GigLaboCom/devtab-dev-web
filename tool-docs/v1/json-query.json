@@ -3,7 +3,7 @@
  "version": 1,
  "from": {
   "version": "0.0.1",
-  "commit": "e7acf3f",
+  "commit": "e9a2756a",
   "dirty": false
  },
  "tool": "json-query",
@@ -1184,6 +1184,44 @@
    ]
   },
   "pages": {
+   "de": {
+    "front": {
+     "slug": "json-query",
+     "params": {
+      "demo": {
+       "tour": "main",
+       "poster": "authors"
+      },
+      "settings": {},
+      "limits": [
+       "MAX_DOCUMENT",
+       "MAX_QUERY",
+       "MAX_ROWS",
+       "MAX_COPY",
+       "MAX_NODES",
+       "TIMEOUT_MS",
+       "LONG_TIMEOUT_MS"
+      ],
+      "keyphrases": [
+       "jsonpath tester",
+       "jsonpath evaluator"
+      ]
+     },
+     "title": "JSONPath-Tester (RFC 9535)",
+     "description": "JSONPath-Abfrage (RFC 9535) auf ein JSON-Dokument im Browser-Tab anwenden: jeder Treffer mit Pfad und Wert wie geschrieben. Nichts verlässt Ihren Computer.",
+     "draft": true,
+     "keywords": [
+      "jsonpath",
+      "jsonpath tester",
+      "jsonpath evaluator",
+      "json abfrage",
+      "rfc 9535",
+      "jsonpath filter",
+      "aus json extrahieren"
+     ]
+    },
+    "body": "\n# JSONPath-Tester (RFC 9535)\n\n{{facts.summary}}\n\n{{media.demo}}\n\nJSON Query wendet eine JSONPath-Abfrage auf ein JSON-Dokument an und listet jeden Knoten auf, den sie auswählt: seinen normalisierten Pfad und seinen Wert. Die Abfragesprache ist die, die RFC 9535 definiert, mit ihren fünf Funktionen: length(), count(), match(), search() und value(). Das Tool läuft im Browser-Tab und funktioniert offline: Das Dokument wird nie irgendwohin gesendet.\n\nWerte werden so gezeigt, wie das Dokument sie schreibt. Zahlen werden exakt verglichen, eine 20-stellige ID wird also weder gerundet noch mit ihrem Nachbarn verwechselt, und ein Schlüssel, der sich wiederholt, bleibt erhalten.\n\n## So funktioniert es {#how}\n\nFügen Sie ein Dokument in {{ui:fields.document}} ein und tippen Sie eine Abfrage in {{ui:fields.query}}. Es gibt keine Schaltfläche: Die Abfrage läuft einen Moment, nachdem Sie aufgehört haben zu tippen, und {{ui:fields.results}} listet die Knoten in der Reihenfolge nach RFC 9535 auf, jeden mit seinem {{ui:table.path}} und seinem {{ui:table.value}} in einer Zeile.\n\nDie Abfrage wird bei jedem Tastendruck geprüft. Ein Fehler nennt seine Position, die Stelle wird unter dem Feld markiert, und ein Klick auf die Meldung wählt sie aus. Bis die Abfrage wieder gültig ist, bleiben die Ergebnisse der letzten gültigen Abfrage stehen, und die Zeile darüber sagt es.\n\n{{ui:options.copyValues}} kopiert jeden Wert als JSON-Array, mit zwei Leerzeichen eingerückt; {{ui:options.copyPaths}} kopiert die Pfade, einen pro Zeile. Beide nehmen alle Ergebnisse, nicht nur die gezeigten Zeilen. Die Symbole in jeder Zeile kopieren einen Pfad oder einen Wert.\n\nDie Abfrage läuft in einem Hintergrund-Worker, die Seite bleibt also bedienbar. Eine Abfrage, die länger als {{facts.limits.TIMEOUT_MS}} ms dauert, wird gestoppt; eine Schaltfläche neben der Meldung führt sie noch einmal mit einem längeren Limit aus.\n\n## Schritt für Schritt {#steps}\n\n### Werte aus einem Dokument auswählen {#tour.main}\n\n1. Ein JSON-Dokument in {{ui:fields.document}} einfügen. {#step.main.document}\n2. Abfrage tippen: Jeder Treffer erscheint mit Pfad und Wert. {#step.main.query}\n3. Ein Filter behält, was den Test besteht: Bücher unter 10. {#step.main.filter}\n4. {{ui:options.copyValues}} kopiert alle Werte als JSON-Array. {#step.main.copy}\n\n### Große Zahlen, exakt verglichen {#tour.exact}\n\n{{media.shot.exact}}\n\n1. Zwei IDs, letzte Ziffer verschieden. {#step.exact.document}\n2. Der Filter wählt eine, ein Hinweis: Zahlen bleiben wie geschrieben. {#step.exact.query}\n3. Kopiert wird die Zahl wie geschrieben, ungerundet. {#step.exact.copy}\n\n## Grenzen {#limits}\n\n{{facts.limits}}\n\n## Was auf Ihrem Computer bleibt {#privacy}\n\n{{facts.history}}\n\n## Vom neuen Tab aus {#new-tab}\n\n{{facts.newTab}}\n\n## Fragen und Antworten {#faq}\n\n### Welche Abfragesprache nutzt es? {#faq.language}\n\nJSONPath, wie [RFC 9535](https://www.rfc-editor.org/rfc/rfc9535.html) es definiert, den ganzen Standard: seine Grammatik, die Regeln für Funktionsargumente ([Abschnitt 2.4.3](https://www.rfc-editor.org/rfc/rfc9535.html#section-2.4.3)) und seine fünf Funktionen length(), count(), match(), search() und value(). Das Tool besteht jeden Fall der Compliance-Testsuite von RFC 9535, die gültigen Abfragen und die ungültigen. Es liest keine andere Abfragesprache: Ein jq-Filter oder ein JMESPath-Ausdruck ist ein Fehler. Das Dokument ist striktes JSON ([RFC 8259](https://www.rfc-editor.org/rfc/rfc8259.html)).\n\n### Wie filtere ich nach einem Wert? {#faq.filter}\n\nMit einem Filterselektor, `[?…]` ([RFC 9535, Abschnitt 2.3.5](https://www.rfc-editor.org/rfc/rfc9535.html#section-2.3.5)): `$.store.book[?@.price < 10]` behält die Bücher unter 10, und `@` ist das gerade geprüfte Element. Ein String steht in einfachen oder doppelten Anführungszeichen: `[?@.author == 'Tolkien']`. Bedingungen verbinden sich mit `&&` und `||`, `!` negiert, und Klammern gruppieren, die ältere Form `[?(@.price < 10)]` funktioniert also auch. `[?@.isbn]` behält die Elemente, die den Schlüssel haben, `[?!@.isbn]` die, die ihn nicht haben. Es gibt keinen Operator `contains` oder `in`: `[?search(@.title, 'Ring')]` findet einen Teil eines Strings, und `[?@.tags[?@ == 'red']]` behält die Elemente, deren Array den Wert enthält. Werte verschiedener Typen sind nie gleich: `13 == '13'` ist falsch.\n\n### Warum kann ich @.* oder @..price in einem Filter nicht vergleichen? {#faq.singular}\n\nEin Vergleich nimmt auf jeder Seite einen Wert, daher erlaubt RFC 9535 nur eine Abfrage, die höchstens einen Knoten auswählt: Namen und Indizes wie `@.price` oder `@[0]` ([Abschnitt 2.3.5.1](https://www.rfc-editor.org/rfc/rfc9535.html#section-2.3.5.1)). Ein Wildcard, `..`, ein Slice oder eine Liste von Selektoren kann mehrere auswählen, und das Tool sagt {{ui:errors.notComparable}}. Um zu prüfen, ob irgendeiner passt, verschachteln Sie einen Filter: `[?@.tags[?@ == 'red']]`. Um zu prüfen, wie viele es sind, nutzen Sie count(): `[?count(@.tags[*]) > 2]`.\n\n### Was bedeuten die Fehlermeldungen? {#faq.messages}\n\nDas Tool nennt die Position des ersten Fehlers und markiert sie unter dem Feld. Die häufigsten:\n\n- {{ui:errors.useEq}}: `=` allein ist kein Operator, ebenso wenig `=~` anderer JSONPath-Bibliotheken; ein Muster gehört in match() oder search().\n- {{ui:errors.useAnd}} und {{ui:errors.useOr}}: `&` und `|` allein sind keine Operatoren.\n- {{ui:errors.dollarStart}}: Jede Abfrage beginnt mit `$`.\n- {{ui:errors.atOutsideFilter}}\n- {{ui:errors.literalsLowercase}}\n- {{ui:errors.literalAlone}}\n- {{ui:errors.notComparison}}\n- {{ui:errors.spacesBefore}} und {{ui:errors.spacesAfter}}: RFC 9535 erlaubt keine Leerzeichen um eine Abfrage.\n\nBis die Abfrage wieder gültig ist, bleiben die Ergebnisse der letzten gültigen Abfrage stehen.\n\n### Wie erhalte ich die Länge eines Arrays oder zähle die Treffer? {#faq.count}\n\nEine JSONPath-Abfrage wählt Knoten des Dokuments aus; sie berechnet keine Zahl. Das Tool sagt, wie viele Ergebnisse eine Abfrage liefert, `$.store.book[*]` zeigt also die Zahl der Bücher. length() und count() funktionieren in einem Filter: `[?length(@.tags) > 2]` behält die Elemente mit mehr als zwei Tags ([RFC 9535, Abschnitte 2.4.4 und 2.4.5](https://www.rfc-editor.org/rfc/rfc9535.html#section-2.4.4)). `$.store.book.length` ist nicht die Länge: Es wählt ein Mitglied namens `length` und liefert keine Ergebnisse, wenn es keines gibt.\n\n### Wie erhalte ich das letzte Element eines Arrays? {#faq.last}\n\nMit einem negativen Index: `$.store.book[-1]` ist das letzte Buch, `[-2]` das davor. Ein Slice nimmt mehrere: `[-2:]` sind die letzten zwei, `[0:3]` die ersten drei ([RFC 9535, Abschnitte 2.3.3 und 2.3.4](https://www.rfc-editor.org/rfc/rfc9535.html#section-2.3.3)). Der Skriptausdruck `[(@.length-1)]` früherer JSONPath-Artikel ist nicht Teil von RFC 9535: Das Tool sagt, dass es dort einen Selektor erwartet hat.\n\n### Wie wähle ich einen Schlüssel mit Punkt oder Leerzeichen aus oder sehe die Schlüsselnamen? {#faq.names}\n\nSchreiben Sie den Namen in Klammern und Anführungszeichen: `$['a.b']`, `$['first name']`; in den Anführungszeichen gelten die Escapes eines JSON-Strings ([RFC 9535, Abschnitt 2.3.1](https://www.rfc-editor.org/rfc/rfc9535.html#section-2.3.1)). RFC 9535 wählt Werte aus, nicht Namen, es gibt also keinen Selektor für Schlüsselnamen wie `~`. Stattdessen endet der {{ui:table.path}} jedes Ergebnisses mit seinem Namen: `$.config.*` listet die Mitglieder von `config` auf, und {{ui:options.copyPaths}} kopiert ihre Pfade, einen pro Zeile. Die Pfade sind die normalisierten Pfade aus [Abschnitt 2.7](https://www.rfc-editor.org/rfc/rfc9535.html#section-2.7), etwa `$['store']['book'][0]`.\n\n### Warum findet match() mit \\d nichts? {#faq.regex}\n\nmatch() und search() nehmen ein I-Regexp ([RFC 9485](https://www.rfc-editor.org/rfc/rfc9485.html)), eine kleine Mustersprache, die jede JSONPath-Implementierung gleich ausführen kann. Sie kennt kein `\\d`, `\\w` oder `\\s`, keine `(?:…)`-Gruppen und keine faulen Quantoren. Ein Muster außerhalb davon ist kein Fehler: Die Funktion ist für jeden Knoten falsch, und ein Hinweis unter der Abfrage nennt den Grund, etwa {{logic:\\d is not part of it (write [0-9])}}. match() prüft den ganzen String und search() einen beliebigen Teil ([RFC 9535, Abschnitte 2.4.6 und 2.4.7](https://www.rfc-editor.org/rfc/rfc9535.html#section-2.4.6)); `.` passt auf jedes Zeichen außer einem Zeilenumbruch.\n\n### Wie groß darf ein Dokument sein? {#faq.limits}\n\nBis {{facts.limits.MAX_DOCUMENT}} Zeichen; darüber sagt das Tool {{ui:status.documentTooLong max=MAX_DOCUMENT}} Eine Abfrage hat bis zu {{facts.limits.MAX_QUERY}} Zeichen und bis zu {{facts.limits.MAX_NESTING}} Ebenen Tiefe. Die ersten {{facts.limits.MAX_ROWS}} Ergebnisse werden gezeigt; die Kopierschaltflächen nehmen alle, bis zu {{facts.limits.MAX_COPY}} Zeichen. Eine Abfrage, die mehr als {{facts.limits.MAX_NODES}} Knoten auswählt, hält mit einer Meldung an, und eine, die länger als {{facts.limits.TIMEOUT_MS}} ms läuft, wird gestoppt: Eine Schaltfläche neben der Meldung führt sie noch einmal mit einem Limit von {{facts.limits.LONG_TIMEOUT_MS}} ms aus.\n\n### Wird das eingefügte JSON irgendwohin gesendet? {#faq.sent}\n\nNein. Die Abfrage läuft in einem Hintergrund-Worker des Browser-Tabs, und der Code des Tools stellt keine Netzwerkanfrage, es funktioniert also auch offline. Mit Pro speichert der Verlauf das Dokument und die Abfrage in diesem Browser im Klartext: Ein Master-Passwort verschlüsselt sie nicht.\n\n## Verwandte Tools {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   },
    "en": {
     "front": {
      "slug": "json-query",
@@ -1221,6 +1259,159 @@
      ]
     },
     "body": "\n# JSONPath tester (RFC 9535)\n\n{{facts.summary}}\n\n{{media.demo}}\n\nJSON Query runs a JSONPath query on a JSON document and lists every node it selects: its normalized path and its value.\nThe query language is the one RFC 9535 defines, with its five functions: length(), count(), match(), search() and\nvalue(). The tool runs in the browser tab and works offline: the document is never sent anywhere.\n\nValues are shown as the document writes them. Numbers are compared exactly, so a 20-digit id is neither rounded nor\nconfused with its neighbour, and a key that repeats is kept.\n\n## How it works {#how}\n\nPaste a document into {{ui:fields.document}} and type a query into {{ui:fields.query}}. There is no button to press:\nthe query runs a moment after you stop typing, and {{ui:fields.results}} lists the nodes in the order RFC 9535 gives,\neach with its {{ui:table.path}} and its {{ui:table.value}} on one line.\n\nThe query is checked on every key. An error names its position, the place is marked under the field, and a click on the\nmessage selects it. Until the query is valid again, the results of the last valid query stay, and the line above them\nsays so.\n\n{{ui:options.copyValues}} copies every value as a JSON array indented by two spaces; {{ui:options.copyPaths}} copies the\npaths, one per line. Both take all the results, not only the rows shown. The icons in each row copy one path or one\nvalue.\n\nThe query runs in a background worker, so the page keeps answering. A query that takes longer than\n{{facts.limits.TIMEOUT_MS}} ms is stopped; a button next to the message runs it once more with a longer limit.\n\n## Step by step {#steps}\n\n### Select values from a document {#tour.main}\n\n1. Paste a JSON document into {{ui:fields.document}}. {#step.main.document}\n2. Type a query: each match appears with its path and its value. {#step.main.query}\n3. A filter keeps what passes a test: the titles of books under 10. {#step.main.filter}\n4. {{ui:options.copyValues}} copies every value as a JSON array. {#step.main.copy}\n\n### Large numbers, compared exactly {#tour.exact}\n\n{{media.shot.exact}}\n\n1. The two ids differ only in the last digit. {#step.exact.document}\n2. The filter selects one of them, and a note says the numbers are kept as written. {#step.exact.query}\n3. The copied value is the number as written, not rounded. {#step.exact.copy}\n\n## Limits {#limits}\n\n{{facts.limits}}\n\n## What stays on your computer {#privacy}\n\n{{facts.history}}\n\n## From the new tab {#new-tab}\n\n{{facts.newTab}}\n\n## Questions and answers {#faq}\n\n### Which query language does it use? {#faq.language}\n\nJSONPath as [RFC 9535](https://www.rfc-editor.org/rfc/rfc9535.html) defines it, the whole standard: its grammar, the rules\nfor function arguments ([section 2.4.3](https://www.rfc-editor.org/rfc/rfc9535.html#section-2.4.3)) and its five functions,\nlength(), count(), match(), search() and value(). The tool passes every case of the RFC 9535 compliance test suite,\nthe valid queries and the invalid ones. It reads no other query language: a jq filter or a JMESPath expression is an\nerror. The document is strict JSON ([RFC 8259](https://www.rfc-editor.org/rfc/rfc8259.html)).\n\n### How do I filter by a value? {#faq.filter}\n\nWith a filter selector, `[?…]` ([RFC 9535, section 2.3.5](https://www.rfc-editor.org/rfc/rfc9535.html#section-2.3.5)):\n`$.store.book[?@.price < 10]` keeps the books under 10, and `@` is the item being tested. A string goes in single or\ndouble quotes: `[?@.author == 'Tolkien']`. Conditions join with `&&` and `||`, `!` negates, and parentheses group, so\nthe older form `[?(@.price < 10)]` works too. `[?@.isbn]` keeps the items that have the key, `[?!@.isbn]` those that do\nnot. There is no `contains` or `in` operator: `[?search(@.title, 'Ring')]` finds a part of a string, and\n`[?@.tags[?@ == 'red']]` keeps the items whose array holds the value. Values of different types are never equal:\n`13 == '13'` is false.\n\n### Why can't I compare @.* or @..price in a filter? {#faq.singular}\n\nA comparison takes one value on each side, so RFC 9535 allows only a query that selects at most one node: names and\nindexes, such as `@.price` or `@[0]`\n([section 2.3.5.1](https://www.rfc-editor.org/rfc/rfc9535.html#section-2.3.5.1)). A wildcard, `..`, a slice or a list of\nselectors can select several, and the tool says {{ui:errors.notComparable}}. To test whether any of them matches, nest a\nfilter: `[?@.tags[?@ == 'red']]`. To test how many there are, use count(): `[?count(@.tags[*]) > 2]`.\n\n### What do the error messages mean? {#faq.messages}\n\nThe tool names the position of the first error and marks it under the field. The most frequent ones:\n\n- {{ui:errors.useEq}}: `=` alone is not an operator, nor is `=~` of other JSONPath libraries; a pattern goes into\n  match() or search().\n- {{ui:errors.useAnd}} and {{ui:errors.useOr}}: `&` and `|` alone are not operators.\n- {{ui:errors.dollarStart}}: every query starts with `$`.\n- {{ui:errors.atOutsideFilter}}\n- {{ui:errors.literalsLowercase}}\n- {{ui:errors.literalAlone}}\n- {{ui:errors.notComparison}}\n- {{ui:errors.spacesBefore}} and {{ui:errors.spacesAfter}}: RFC 9535 allows no spaces around a query.\n\nUntil the query is valid again, the results of the last valid query stay.\n\n### How do I get the length of an array or count the matches? {#faq.count}\n\nA JSONPath query selects nodes of the document; it does not compute a number. The tool says how many results a query\ngives, so `$.store.book[*]` shows the number of books. length() and count() work inside a filter: `[?length(@.tags) > 2]`\nkeeps the items with more than two tags ([RFC 9535, sections 2.4.4 and 2.4.5](https://www.rfc-editor.org/rfc/rfc9535.html#section-2.4.4)).\n`$.store.book.length` is not the length: it selects a member named `length`, and gives no results when there is none.\n\n### How do I get the last element of an array? {#faq.last}\n\nWith a negative index: `$.store.book[-1]` is the last book, `[-2]` the one before it. A slice takes several:\n`[-2:]` is the last two, `[0:3]` the first three\n([RFC 9535, sections 2.3.3 and 2.3.4](https://www.rfc-editor.org/rfc/rfc9535.html#section-2.3.3)). The script expression\n`[(@.length-1)]` of earlier JSONPath articles is not part of RFC 9535: the tool says that it expected a selector there.\n\n### How do I select a key with a dot or a space, or see the key names? {#faq.names}\n\nWrite the name in brackets and quotes: `$['a.b']`, `$['first name']`; inside the quotes the escapes are those of a JSON\nstring ([RFC 9535, section 2.3.1](https://www.rfc-editor.org/rfc/rfc9535.html#section-2.3.1)). RFC 9535 selects values, not\nnames, so there is no selector of key names such as `~`. Each result's {{ui:table.path}} ends with its name instead:\n`$.config.*` lists the members of `config`, and {{ui:options.copyPaths}} copies their paths, one per line. The paths are\nthe normalized paths of [section 2.7](https://www.rfc-editor.org/rfc/rfc9535.html#section-2.7), such as\n`$['store']['book'][0]`.\n\n### Why does match() with \\d find nothing? {#faq.regex}\n\nmatch() and search() take an I-Regexp ([RFC 9485](https://www.rfc-editor.org/rfc/rfc9485.html)), a small pattern language\nthat every JSONPath implementation can run alike. It has no `\\d`, `\\w` or `\\s`, no `(?:…)` groups and no lazy\nquantifiers. A pattern outside it is not an error: the function is false for every node, and a note under the query\nnames the reason, such as {{logic:\\d is not part of it (write [0-9])}}. match() tests the whole string and search() any\npart of it ([RFC 9535, sections 2.4.6 and 2.4.7](https://www.rfc-editor.org/rfc/rfc9535.html#section-2.4.6)); `.` matches\nany character but a line break.\n\n### How large a document can it take? {#faq.limits}\n\nUp to {{facts.limits.MAX_DOCUMENT}} characters; above that the tool says {{ui:status.documentTooLong max=MAX_DOCUMENT}} A query is up\nto {{facts.limits.MAX_QUERY}} characters and up to {{facts.limits.MAX_NESTING}} levels deep. The first\n{{facts.limits.MAX_ROWS}} results are shown; the copy buttons take all of them, up to {{facts.limits.MAX_COPY}}\ncharacters. A query that selects more than {{facts.limits.MAX_NODES}} nodes stops with a message, and one that runs\nlonger than {{facts.limits.TIMEOUT_MS}} ms is stopped: a button next to the message runs it once more with a limit of\n{{facts.limits.LONG_TIMEOUT_MS}} ms.\n\n### Is the JSON I paste sent anywhere? {#faq.sent}\n\nNo. The query runs in a background worker of the browser tab, and the tool's code makes no network request, so it\nworks offline too. With Pro, the history keeps the document and the query in this browser, in clear: a master password\ndoes not encrypt them.\n\n## Related tools {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   },
+   "es": {
+    "front": {
+     "slug": "json-query",
+     "params": {
+      "demo": {
+       "tour": "main",
+       "poster": "authors"
+      },
+      "settings": {},
+      "limits": [
+       "MAX_DOCUMENT",
+       "MAX_QUERY",
+       "MAX_ROWS",
+       "MAX_COPY",
+       "MAX_NODES",
+       "TIMEOUT_MS",
+       "LONG_TIMEOUT_MS"
+      ],
+      "keyphrases": [
+       "probador de jsonpath",
+       "evaluador de jsonpath"
+      ]
+     },
+     "title": "Probador de JSONPath (RFC 9535)",
+     "description": "Ejecuta una consulta JSONPath (RFC 9535) sobre un documento JSON en una pestaña: cada coincidencia con su ruta y su valor tal cual. Nada sale de tu equipo.",
+     "draft": true,
+     "keywords": [
+      "jsonpath",
+      "probador de jsonpath",
+      "evaluador de jsonpath",
+      "consulta json",
+      "rfc 9535",
+      "filtro jsonpath",
+      "extraer de json"
+     ]
+    },
+    "body": "\n# Probador de JSONPath (RFC 9535)\n\n{{facts.summary}}\n\n{{media.demo}}\n\nJSON Query ejecuta una consulta JSONPath sobre un documento JSON y lista cada nodo que selecciona: su ruta normalizada y\nsu valor. El lenguaje de consulta es el que define la RFC 9535, con sus cinco funciones: length(), count(), match(),\nsearch() y value(). La herramienta funciona en la pestaña del navegador y sin conexión: el documento no se envía a\nningún sitio.\n\nLos valores se muestran como los escribe el documento. Los números se comparan con exactitud, así que un id de 20 dígitos\nni se redondea ni se confunde con su vecino, y una clave repetida se conserva.\n\n## Cómo funciona {#how}\n\nPega un documento en {{ui:fields.document}} y escribe una consulta en {{ui:fields.query}}. No hay botón que pulsar: la\nconsulta se ejecuta un momento después de que dejas de escribir, y {{ui:fields.results}} lista los nodos en el orden que\nda la RFC 9535, cada uno con su {{ui:table.path}} y su {{ui:table.value}} en una línea.\n\nLa consulta se comprueba con cada tecla. Un error nombra su posición, el lugar se marca bajo el campo, y un clic en el\nmensaje lo selecciona. Hasta que la consulta vuelva a ser válida, se quedan los resultados de la última consulta válida,\ny la línea sobre ellos lo dice.\n\n{{ui:options.copyValues}} copia cada valor como un array JSON con sangría de dos espacios; {{ui:options.copyPaths}} copia\nlas rutas, una por línea. Ambos toman todos los resultados, no solo las filas mostradas. Los iconos de cada fila copian\nuna ruta o un valor.\n\nLa consulta se ejecuta en un worker en segundo plano, así que la página sigue respondiendo. Una consulta que tarda más de\n{{facts.limits.TIMEOUT_MS}} ms se detiene; un botón junto al mensaje la ejecuta una vez más con un límite mayor.\n\n## Paso a paso {#steps}\n\n### Seleccionar valores de un documento {#tour.main}\n\n1. Pega un documento JSON en {{ui:fields.document}}. {#step.main.document}\n2. Escribe una consulta: cada coincidencia sale con ruta y valor. {#step.main.query}\n3. Un filtro conserva lo que pasa una prueba: libros de menos de 10. {#step.main.filter}\n4. {{ui:options.copyValues}} copia cada valor como un array JSON. {#step.main.copy}\n\n### Números grandes, comparados con exactitud {#tour.exact}\n\n{{media.shot.exact}}\n\n1. Los ids difieren solo en la última cifra. {#step.exact.document}\n2. El filtro elige uno, y una nota dice que los números se conservan tal cual. {#step.exact.query}\n3. El valor copiado es el número tal cual, sin redondear. {#step.exact.copy}\n\n## Límites {#limits}\n\n{{facts.limits}}\n\n## Qué se queda en tu ordenador {#privacy}\n\n{{facts.history}}\n\n## Desde la pestaña nueva {#new-tab}\n\n{{facts.newTab}}\n\n## Preguntas y respuestas {#faq}\n\n### ¿Qué lenguaje de consulta usa? {#faq.language}\n\nJSONPath tal como lo define la [RFC 9535](https://www.rfc-editor.org/rfc/rfc9535.html), el estándar completo: su\ngramática, las reglas de los argumentos de las funciones\n([sección 2.4.3](https://www.rfc-editor.org/rfc/rfc9535.html#section-2.4.3)) y sus cinco funciones, length(), count(),\nmatch(), search() y value(). La herramienta pasa todos los casos de la suite de pruebas de conformidad de la RFC 9535,\nlas consultas válidas y las no válidas. No lee ningún otro lenguaje de consulta: un filtro de jq o una expresión de\nJMESPath es un error. El documento es JSON estricto ([RFC 8259](https://www.rfc-editor.org/rfc/rfc8259.html)).\n\n### ¿Cómo filtro por un valor? {#faq.filter}\n\nCon un selector de filtro, `[?…]` ([RFC 9535, sección 2.3.5](https://www.rfc-editor.org/rfc/rfc9535.html#section-2.3.5)):\n`$.store.book[?@.price < 10]` conserva los libros de menos de 10, y `@` es el elemento que se prueba. Una cadena va entre\ncomillas simples o dobles: `[?@.author == 'Tolkien']`. Las condiciones se unen con `&&` y `||`, `!` niega y los\nparéntesis agrupan, así que la forma antigua `[?(@.price < 10)]` también funciona. `[?@.isbn]` conserva los elementos que\ntienen la clave, `[?!@.isbn]` los que no. No hay operador `contains` ni `in`: `[?search(@.title, 'Ring')]` halla una parte\nde una cadena, y `[?@.tags[?@ == 'red']]` conserva los elementos cuyo array contiene el valor. Los valores de tipos\ndistintos nunca son iguales: `13 == '13'` es falso.\n\n### ¿Por qué no puedo comparar @.* o @..price en un filtro? {#faq.singular}\n\nUna comparación toma un valor a cada lado, así que la RFC 9535 permite solo una consulta que seleccione como mucho un\nnodo: nombres e índices, como `@.price` o `@[0]`\n([sección 2.3.5.1](https://www.rfc-editor.org/rfc/rfc9535.html#section-2.3.5.1)). Un comodín, `..`, un fragmento o una\nlista de selectores puede seleccionar varios, y la herramienta dice {{ui:errors.notComparable}}. Para probar si alguno\ncoincide, anida un filtro: `[?@.tags[?@ == 'red']]`. Para probar cuántos hay, usa count(): `[?count(@.tags[*]) > 2]`.\n\n### ¿Qué significan los mensajes de error? {#faq.messages}\n\nLa herramienta nombra la posición del primer error y la marca bajo el campo. Los más frecuentes:\n\n- {{ui:errors.useEq}}: `=` solo no es un operador, ni tampoco el `=~` de otras bibliotecas JSONPath; un patrón va en\n  match() o search().\n- {{ui:errors.useAnd}} y {{ui:errors.useOr}}: `&` y `|` solos no son operadores.\n- {{ui:errors.dollarStart}}: toda consulta empieza por `$`.\n- {{ui:errors.atOutsideFilter}}\n- {{ui:errors.literalsLowercase}}\n- {{ui:errors.literalAlone}}\n- {{ui:errors.notComparison}}\n- {{ui:errors.spacesBefore}} y {{ui:errors.spacesAfter}}: la RFC 9535 no permite espacios alrededor de una consulta.\n\nHasta que la consulta vuelva a ser válida, se quedan los resultados de la última consulta válida.\n\n### ¿Cómo obtengo la longitud de un array o cuento las coincidencias? {#faq.count}\n\nUna consulta JSONPath selecciona nodos del documento; no calcula un número. La herramienta dice cuántos resultados da una\nconsulta, así que `$.store.book[*]` muestra el número de libros. length() y count() funcionan dentro de un filtro:\n`[?length(@.tags) > 2]` conserva los elementos con más de dos etiquetas\n([RFC 9535, secciones 2.4.4 y 2.4.5](https://www.rfc-editor.org/rfc/rfc9535.html#section-2.4.4)). `$.store.book.length`\nno es la longitud: selecciona un miembro llamado `length`, y no da resultados si no lo hay.\n\n### ¿Cómo obtengo el último elemento de un array? {#faq.last}\n\nCon un índice negativo: `$.store.book[-1]` es el último libro, `[-2]` el anterior. Un fragmento toma varios: `[-2:]` son\nlos dos últimos, `[0:3]` los tres primeros\n([RFC 9535, secciones 2.3.3 y 2.3.4](https://www.rfc-editor.org/rfc/rfc9535.html#section-2.3.3)). La expresión de script\n`[(@.length-1)]` de artículos antiguos sobre JSONPath no forma parte de la RFC 9535: la herramienta dice que esperaba un\nselector ahí.\n\n### ¿Cómo selecciono una clave con un punto o un espacio, o veo los nombres de las claves? {#faq.names}\n\nEscribe el nombre entre corchetes y comillas: `$['a.b']`, `$['first name']`; dentro de las comillas los escapes son los\nde una cadena JSON ([RFC 9535, sección 2.3.1](https://www.rfc-editor.org/rfc/rfc9535.html#section-2.3.1)). La RFC 9535\nselecciona valores, no nombres, así que no hay un selector de nombres de clave como `~`. En su lugar, la {{ui:table.path}}\nde cada resultado termina con su nombre: `$.config.*` lista los miembros de `config`, y {{ui:options.copyPaths}} copia sus\nrutas, una por línea. Las rutas son las rutas normalizadas de la\n[sección 2.7](https://www.rfc-editor.org/rfc/rfc9535.html#section-2.7), como `$['store']['book'][0]`.\n\n### ¿Por qué match() con \\d no halla nada? {#faq.regex}\n\nmatch() y search() toman una I-Regexp ([RFC 9485](https://www.rfc-editor.org/rfc/rfc9485.html)), un pequeño lenguaje de\npatrones que toda implementación de JSONPath puede ejecutar igual. No tiene `\\d`, `\\w` ni `\\s`, ni grupos `(?:…)`, ni\ncuantificadores perezosos. Un patrón fuera de él no es un error: la función es falsa para todos los nodos, y una nota bajo\nla consulta nombra el motivo, como {{logic:\\d is not part of it (write [0-9])}}. match() prueba la cadena entera y\nsearch() cualquier parte de ella\n([RFC 9535, secciones 2.4.6 y 2.4.7](https://www.rfc-editor.org/rfc/rfc9535.html#section-2.4.6)); `.` coincide con\ncualquier carácter salvo un salto de línea.\n\n### ¿Qué tamaño de documento admite? {#faq.limits}\n\nHasta {{facts.limits.MAX_DOCUMENT}} caracteres; por encima, la herramienta dice\n{{ui:status.documentTooLong max=MAX_DOCUMENT}} Una consulta tiene hasta {{facts.limits.MAX_QUERY}} caracteres y hasta\n{{facts.limits.MAX_NESTING}} niveles de profundidad. Se muestran los primeros {{facts.limits.MAX_ROWS}} resultados; los\nbotones de copiar toman todos, hasta {{facts.limits.MAX_COPY}} caracteres. Una consulta que selecciona más de\n{{facts.limits.MAX_NODES}} nodos se detiene con un mensaje, y una que se ejecuta más de {{facts.limits.TIMEOUT_MS}} ms se\ndetiene: un botón junto al mensaje la ejecuta una vez más con un límite de {{facts.limits.LONG_TIMEOUT_MS}} ms.\n\n### ¿Se envía a algún sitio el JSON que pego? {#faq.sent}\n\nNo. La consulta se ejecuta en un worker en segundo plano de la pestaña del navegador, y el código de la herramienta no\nhace ninguna petición de red, así que funciona también sin conexión. Con Pro, el historial guarda el documento y la\nconsulta en este navegador, en claro: una contraseña maestra no los cifra.\n\n## Herramientas relacionadas {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   },
+   "fr": {
+    "front": {
+     "slug": "json-query",
+     "params": {
+      "demo": {
+       "tour": "main",
+       "poster": "authors"
+      },
+      "settings": {},
+      "limits": [
+       "MAX_DOCUMENT",
+       "MAX_QUERY",
+       "MAX_ROWS",
+       "MAX_COPY",
+       "MAX_NODES",
+       "TIMEOUT_MS",
+       "LONG_TIMEOUT_MS"
+      ],
+      "keyphrases": [
+       "testeur jsonpath",
+       "évaluateur jsonpath"
+      ]
+     },
+     "title": "Testeur de JSONPath (RFC 9535)",
+     "description": "Exécutez une requête JSONPath (RFC 9535) sur un document JSON : chaque résultat avec son chemin et sa valeur telle qu’écrite. Rien ne quitte votre ordinateur.",
+     "draft": true,
+     "keywords": [
+      "jsonpath",
+      "testeur jsonpath",
+      "évaluateur jsonpath",
+      "requête json",
+      "rfc 9535",
+      "filtre jsonpath",
+      "extraire d’un json",
+      "jsonpath tester"
+     ]
+    },
+    "body": "\n# Testeur de JSONPath (RFC 9535)\n\n{{facts.summary}}\n\n{{media.demo}}\n\nJSON Query exécute une requête JSONPath sur un document JSON et liste chaque nœud qu’elle sélectionne : son chemin\nnormalisé et sa valeur. Le langage de requête est celui que définit la RFC 9535, avec ses cinq fonctions : length(),\ncount(), match(), search() et value(). L’outil tourne dans l’onglet du navigateur et fonctionne hors ligne : le\ndocument n’est jamais envoyé ailleurs.\n\nLes valeurs sont montrées comme le document les écrit. Les nombres sont comparés exactement : un identifiant de 20\nchiffres n’est ni arrondi ni confondu avec son voisin, et une clé qui se répète est gardée.\n\n## Comment ça marche {#how}\n\nCollez un document dans {{ui:fields.document}} et saisissez une requête dans {{ui:fields.query}}. Il n’y a pas de bouton\nà presser : la requête s’exécute un instant après la fin de la saisie, et {{ui:fields.results}} liste les nœuds dans\nl’ordre que donne la RFC 9535, chacun avec son {{ui:table.path}} et sa {{ui:table.value}} sur une ligne.\n\nLa requête est contrôlée à chaque touche. Une erreur nomme sa position, l’endroit est marqué sous le champ, et un clic\nsur le message le sélectionne. Tant que la requête n’est pas de nouveau valide, les résultats de la dernière requête\nvalide restent, et la ligne au-dessus le dit.\n\n{{ui:options.copyValues}} copie chaque valeur comme un tableau JSON indenté de deux espaces ; {{ui:options.copyPaths}}\ncopie les chemins, un par ligne. Les deux prennent tous les résultats, pas seulement les lignes montrées. Les icônes de\nchaque ligne copient un chemin ou une valeur.\n\nLa requête s’exécute dans un worker en arrière-plan, la page reste donc réactive. Une requête qui dure plus de\n{{facts.limits.TIMEOUT_MS}} ms est arrêtée ; un bouton à côté du message l’exécute une fois de plus avec une limite\nplus longue.\n\n## Pas à pas {#steps}\n\n### Sélectionner des valeurs dans un document {#tour.main}\n\n1. Collez un document JSON dans {{ui:fields.document}}. {#step.main.document}\n2. Saisissez une requête : chaque résultat, avec chemin et valeur. {#step.main.query}\n3. Un filtre garde ce qui passe un test : les livres à moins de 10. {#step.main.filter}\n4. {{ui:options.copyValues}} copie les valeurs en JSON. {#step.main.copy}\n\n### Grands nombres, comparés exactement {#tour.exact}\n\n{{media.shot.exact}}\n\n1. Deux identifiants, un chiffre d’écart. {#step.exact.document}\n2. Le filtre en retient un ; une note dit que les nombres restent tels qu’écrits. {#step.exact.query}\n3. La valeur copiée est le nombre tel qu’écrit, non arrondi. {#step.exact.copy}\n\n## Limites {#limits}\n\n{{facts.limits}}\n\n## Ce qui reste sur votre ordinateur {#privacy}\n\n{{facts.history}}\n\n## Depuis le nouvel onglet {#new-tab}\n\n{{facts.newTab}}\n\n## Questions et réponses {#faq}\n\n### Quel langage de requête utilise-t-il ? {#faq.language}\n\nJSONPath tel que le définit la [RFC 9535](https://www.rfc-editor.org/rfc/rfc9535.html), le standard entier : sa\ngrammaire, les règles pour les arguments de fonction ([section 2.4.3](https://www.rfc-editor.org/rfc/rfc9535.html#section-2.4.3))\net ses cinq fonctions, length(), count(), match(), search() et value(). L’outil passe chaque cas de la suite de tests de\nconformité de la RFC 9535, les requêtes valides comme les invalides. Il ne lit aucun autre langage de requête : un\nfiltre jq ou une expression JMESPath est une erreur. Le document est du JSON strict\n([RFC 8259](https://www.rfc-editor.org/rfc/rfc8259.html)).\n\n### Comment filtrer par une valeur ? {#faq.filter}\n\nAvec un sélecteur de filtre, `[?…]` ([RFC 9535, section 2.3.5](https://www.rfc-editor.org/rfc/rfc9535.html#section-2.3.5)) :\n`$.store.book[?@.price < 10]` garde les livres à moins de 10, et `@` est l’élément testé. Une chaîne se met entre\nguillemets simples ou doubles : `[?@.author == 'Tolkien']`. Les conditions se joignent avec `&&` et `||`, `!` nie, et les\nparenthèses groupent, si bien que l’ancienne forme `[?(@.price < 10)]` fonctionne aussi. `[?@.isbn]` garde les éléments\nqui ont la clé, `[?!@.isbn]` ceux qui ne l’ont pas. Il n’y a pas d’opérateur `contains` ou `in` :\n`[?search(@.title, 'Ring')]` trouve une partie d’une chaîne, et `[?@.tags[?@ == 'red']]` garde les éléments dont le\ntableau contient la valeur. Des valeurs de types différents ne sont jamais égales : `13 == '13'` est faux.\n\n### Pourquoi ne puis-je pas comparer @.* ou @..price dans un filtre ? {#faq.singular}\n\nUne comparaison prend une valeur de chaque côté : la RFC 9535 n’autorise donc qu’une requête qui sélectionne au plus un\nnœud : des noms et des index, comme `@.price` ou `@[0]`\n([section 2.3.5.1](https://www.rfc-editor.org/rfc/rfc9535.html#section-2.3.5.1)). Un joker, `..`, une tranche ou une liste\nde sélecteurs peuvent en sélectionner plusieurs, et l’outil dit {{ui:errors.notComparable}}. Pour tester si l’un d’eux\ncorrespond, imbriquez un filtre : `[?@.tags[?@ == 'red']]`. Pour tester combien il y en a, utilisez count() :\n`[?count(@.tags[*]) > 2]`.\n\n### Que signifient les messages d’erreur ? {#faq.messages}\n\nL’outil nomme la position de la première erreur et la marque sous le champ. Les plus fréquentes :\n\n- {{ui:errors.useEq}} : `=` seul n’est pas un opérateur, pas plus que `=~` d’autres bibliothèques JSONPath ; un motif va\n  dans match() ou search().\n- {{ui:errors.useAnd}} et {{ui:errors.useOr}} : `&` et `|` seuls ne sont pas des opérateurs.\n- {{ui:errors.dollarStart}} : chaque requête commence par `$`.\n- {{ui:errors.atOutsideFilter}}\n- {{ui:errors.literalsLowercase}}\n- {{ui:errors.literalAlone}}\n- {{ui:errors.notComparison}}\n- {{ui:errors.spacesBefore}} et {{ui:errors.spacesAfter}} : la RFC 9535 n’autorise aucune espace autour d’une requête.\n\nTant que la requête n’est pas de nouveau valide, les résultats de la dernière requête valide restent.\n\n### Comment obtenir la longueur d’un tableau ou compter les résultats ? {#faq.count}\n\nUne requête JSONPath sélectionne des nœuds du document ; elle ne calcule pas un nombre. L’outil dit combien de résultats\ndonne une requête, donc `$.store.book[*]` montre le nombre de livres. length() et count() fonctionnent dans un filtre :\n`[?length(@.tags) > 2]` garde les éléments de plus de deux étiquettes\n([RFC 9535, sections 2.4.4 et 2.4.5](https://www.rfc-editor.org/rfc/rfc9535.html#section-2.4.4)). `$.store.book.length`\nn’est pas la longueur : il sélectionne un membre nommé `length`, et ne donne aucun résultat s’il n’y en a pas.\n\n### Comment obtenir le dernier élément d’un tableau ? {#faq.last}\n\nAvec un index négatif : `$.store.book[-1]` est le dernier livre, `[-2]` celui d’avant. Une tranche en prend plusieurs :\n`[-2:]` les deux derniers, `[0:3]` les trois premiers\n([RFC 9535, sections 2.3.3 et 2.3.4](https://www.rfc-editor.org/rfc/rfc9535.html#section-2.3.3)). L’expression de script\n`[(@.length-1)]` des anciens articles sur JSONPath ne fait pas partie de la RFC 9535 : l’outil dit qu’il attendait un\nsélecteur à cet endroit.\n\n### Comment sélectionner une clé avec un point ou une espace, ou voir les noms des clés ? {#faq.names}\n\nÉcrivez le nom entre crochets et guillemets : `$['a.b']`, `$['first name']` ; dans les guillemets, les échappements\nsont ceux d’une chaîne JSON ([RFC 9535, section 2.3.1](https://www.rfc-editor.org/rfc/rfc9535.html#section-2.3.1)). La\nRFC 9535 sélectionne des valeurs, pas des noms : il n’y a donc pas de sélecteur de noms de clés comme `~`. Le\n{{ui:table.path}} de chaque résultat se termine plutôt par son nom : `$.config.*` liste les membres de `config`, et\n{{ui:options.copyPaths}} copie leurs chemins, un par ligne. Les chemins sont les chemins normalisés de la\n[section 2.7](https://www.rfc-editor.org/rfc/rfc9535.html#section-2.7), comme `$['store']['book'][0]`.\n\n### Pourquoi match() avec \\d ne trouve-t-il rien ? {#faq.regex}\n\nmatch() et search() prennent une I-Regexp ([RFC 9485](https://www.rfc-editor.org/rfc/rfc9485.html)), un petit langage de\nmotifs que toute implémentation de JSONPath peut exécuter de la même façon. Il n’a ni `\\d`, ni `\\w`, ni `\\s`, ni groupes\n`(?:…)`, ni quantificateurs paresseux. Un motif hors de lui n’est pas une erreur : la fonction est fausse pour chaque\nnœud, et une note sous la requête nomme la raison, comme {{logic:\\d is not part of it (write [0-9])}}. match() teste la\nchaîne entière et search() une partie quelconque\n([RFC 9535, sections 2.4.6 et 2.4.7](https://www.rfc-editor.org/rfc/rfc9535.html#section-2.4.6)) ; `.` correspond à tout\ncaractère sauf un saut de ligne.\n\n### Quelle taille de document peut-il prendre ? {#faq.limits}\n\nJusqu’à {{facts.limits.MAX_DOCUMENT}} caractères ; au-delà l’outil dit {{ui:status.documentTooLong max=MAX_DOCUMENT}} Une\nrequête fait jusqu’à {{facts.limits.MAX_QUERY}} caractères et {{facts.limits.MAX_NESTING}} niveaux de profondeur. Les\n{{facts.limits.MAX_ROWS}} premiers résultats sont montrés ; les boutons de copie les prennent tous, jusqu’à\n{{facts.limits.MAX_COPY}} caractères. Une requête qui sélectionne plus de {{facts.limits.MAX_NODES}} nœuds s’arrête avec\nun message, et une qui dure plus de {{facts.limits.TIMEOUT_MS}} ms est arrêtée : un bouton à côté du message l’exécute\nune fois de plus avec une limite de {{facts.limits.LONG_TIMEOUT_MS}} ms.\n\n### Le JSON que je colle est-il envoyé quelque part ? {#faq.sent}\n\nNon. La requête s’exécute dans un worker en arrière-plan de l’onglet du navigateur, et le code de l’outil ne fait aucune\nrequête réseau : il fonctionne donc hors ligne. Avec Pro, l’historique garde le document et la requête dans ce\nnavigateur, en clair : un mot de passe principal ne les chiffre pas.\n\n## Outils liés {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   },
+   "pt_BR": {
+    "front": {
+     "slug": "json-query",
+     "params": {
+      "demo": {
+       "tour": "main",
+       "poster": "authors"
+      },
+      "settings": {},
+      "limits": [
+       "MAX_DOCUMENT",
+       "MAX_QUERY",
+       "MAX_ROWS",
+       "MAX_COPY",
+       "MAX_NODES",
+       "TIMEOUT_MS",
+       "LONG_TIMEOUT_MS"
+      ],
+      "keyphrases": [
+       "testador de jsonpath",
+       "avaliador de jsonpath"
+      ]
+     },
+     "title": "Testador de JSONPath (RFC 9535)",
+     "description": "Execute uma consulta JSONPath (RFC 9535) em um documento JSON na guia do navegador: cada resultado com caminho e valor como escritos. Nada sai do computador.",
+     "draft": true,
+     "keywords": [
+      "jsonpath",
+      "testador de jsonpath",
+      "avaliador de jsonpath",
+      "consulta json",
+      "rfc 9535",
+      "filtro jsonpath",
+      "extrair de json"
+     ]
+    },
+    "body": "\n# Testador de JSONPath (RFC 9535)\n\n{{facts.summary}}\n\n{{media.demo}}\n\nO JSON Query executa uma consulta JSONPath em um documento JSON e lista cada nó que ela seleciona: o seu caminho normalizado\ne o seu valor. A linguagem de consulta é a que a RFC 9535 define, com as suas cinco funções: length(), count(), match(),\nsearch() e value(). A ferramenta roda na guia do navegador e funciona offline: o documento nunca é enviado a lugar nenhum.\n\nOs valores aparecem como o documento os escreve. Os números são comparados com exatidão, então um id de 20 dígitos não é\narredondado nem confundido com o vizinho, e uma chave que se repete é mantida.\n\n## Como funciona {#how}\n\nCole um documento em {{ui:fields.document}} e digite uma consulta em {{ui:fields.query}}. Não há botão para apertar: a\nconsulta roda um instante depois que você para de digitar, e {{ui:fields.results}} lista os nós na ordem que a RFC 9535\ndá, cada um com o seu {{ui:table.path}} e o seu {{ui:table.value}} em uma linha.\n\nA consulta é conferida a cada tecla. Um erro nomeia a sua posição, o lugar é marcado abaixo do campo, e um clique na\nmensagem o seleciona. Enquanto a consulta não voltar a ser válida, os resultados da última consulta válida permanecem, e a\nlinha acima deles avisa.\n\n{{ui:options.copyValues}} copia todos os valores como um array JSON recuado em dois espaços; {{ui:options.copyPaths}}\ncopia os caminhos, um por linha. Os dois levam todos os resultados, e não só as linhas mostradas. Os ícones de cada linha\ncopiam um caminho ou um valor.\n\nA consulta roda em um worker em segundo plano, então a página continua respondendo. Uma consulta que leva mais de\n{{facts.limits.TIMEOUT_MS}} ms é interrompida; um botão ao lado da mensagem a executa mais uma vez com um limite maior.\n\n## Passo a passo {#steps}\n\n### Selecionar valores de um documento {#tour.main}\n\n1. Cole um documento JSON em {{ui:fields.document}}. {#step.main.document}\n2. Digite uma consulta: cada resultado vem com caminho e valor. {#step.main.query}\n3. Um filtro mantém o que passa no teste: livros abaixo de 10. {#step.main.filter}\n4. {{ui:options.copyValues}} copia os valores num array JSON. {#step.main.copy}\n\n### Números grandes, comparados com exatidão {#tour.exact}\n\n{{media.shot.exact}}\n\n1. Os dois ids diferem só no último dígito. {#step.exact.document}\n2. O filtro seleciona um deles; uma nota diz que os números ficam como escritos. {#step.exact.query}\n3. O valor copiado é o número como escrito, sem arredondar. {#step.exact.copy}\n\n## Limites {#limits}\n\n{{facts.limits}}\n\n## O que fica no seu computador {#privacy}\n\n{{facts.history}}\n\n## Da nova guia {#new-tab}\n\n{{facts.newTab}}\n\n## Perguntas e respostas {#faq}\n\n### Que linguagem de consulta ele usa? {#faq.language}\n\nJSONPath como a [RFC 9535](https://www.rfc-editor.org/rfc/rfc9535.html) a define, o padrão inteiro: a gramática, as regras\npara os argumentos das funções ([seção 2.4.3](https://www.rfc-editor.org/rfc/rfc9535.html#section-2.4.3)) e as cinco\nfunções, length(), count(), match(), search() e value(). A ferramenta passa em todos os casos da suíte de testes de\nconformidade da RFC 9535, as consultas válidas e as inválidas. Ela não lê nenhuma outra linguagem de consulta: um filtro do\njq ou uma expressão do JMESPath é um erro. O documento é JSON estrito ([RFC 8259](https://www.rfc-editor.org/rfc/rfc8259.html)).\n\n### Como filtro por um valor? {#faq.filter}\n\nCom um seletor de filtro, `[?…]` ([RFC 9535, seção 2.3.5](https://www.rfc-editor.org/rfc/rfc9535.html#section-2.3.5)):\n`$.store.book[?@.price < 10]` mantém os livros abaixo de 10, e `@` é o item que está sendo testado. Uma string vai entre\naspas simples ou duplas: `[?@.author == 'Tolkien']`. As condições se juntam com `&&` e `||`, `!` nega e parênteses\nagrupam, então a forma mais antiga `[?(@.price < 10)]` também funciona. `[?@.isbn]` mantém os itens que têm a chave,\n`[?!@.isbn]` os que não têm. Não há operador `contains` nem `in`: `[?search(@.title, 'Ring')]` acha uma parte de uma\nstring, e `[?@.tags[?@ == 'red']]` mantém os itens cujo array contém o valor. Valores de tipos diferentes nunca são iguais:\n`13 == '13'` é falso.\n\n### Por que não posso comparar @.* ou @..price em um filtro? {#faq.singular}\n\nUma comparação leva um valor de cada lado, então a RFC 9535 só permite uma consulta que selecione no máximo um nó: nomes e\níndices, como `@.price` ou `@[0]`\n([seção 2.3.5.1](https://www.rfc-editor.org/rfc/rfc9535.html#section-2.3.5.1)). Um curinga, `..`, uma fatia ou uma lista de\nseletores podem selecionar vários, e a ferramenta diz {{ui:errors.notComparable}}. Para testar se algum deles corresponde,\naninhe um filtro: `[?@.tags[?@ == 'red']]`. Para testar quantos há, use count(): `[?count(@.tags[*]) > 2]`.\n\n### O que significam as mensagens de erro? {#faq.messages}\n\nA ferramenta nomeia a posição do primeiro erro e a marca abaixo do campo. Os mais frequentes:\n\n- {{ui:errors.useEq}}: `=` sozinho não é um operador, nem o `=~` de outras bibliotecas JSONPath; um padrão vai em match()\n  ou search().\n- {{ui:errors.useAnd}} e {{ui:errors.useOr}}: `&` e `|` sozinhos não são operadores.\n- {{ui:errors.dollarStart}}: toda consulta começa com `$`.\n- {{ui:errors.atOutsideFilter}}\n- {{ui:errors.literalsLowercase}}\n- {{ui:errors.literalAlone}}\n- {{ui:errors.notComparison}}\n- {{ui:errors.spacesBefore}} e {{ui:errors.spacesAfter}}: a RFC 9535 não permite espaços em volta de uma consulta.\n\nEnquanto a consulta não voltar a ser válida, os resultados da última consulta válida permanecem.\n\n### Como obtenho o tamanho de um array ou conto os resultados? {#faq.count}\n\nUma consulta JSONPath seleciona nós do documento; ela não calcula um número. A ferramenta diz quantos resultados uma consulta\ndá, então `$.store.book[*]` mostra o número de livros. length() e count() funcionam dentro de um filtro:\n`[?length(@.tags) > 2]` mantém os itens com mais de duas tags\n([RFC 9535, seções 2.4.4 e 2.4.5](https://www.rfc-editor.org/rfc/rfc9535.html#section-2.4.4)). `$.store.book.length` não é\no tamanho: seleciona um membro chamado `length`, e não dá resultado quando não há nenhum.\n\n### Como obtenho o último elemento de um array? {#faq.last}\n\nCom um índice negativo: `$.store.book[-1]` é o último livro, `[-2]` o anterior. Uma fatia pega vários: `[-2:]` são os dois\núltimos, `[0:3]` os três primeiros\n([RFC 9535, seções 2.3.3 e 2.3.4](https://www.rfc-editor.org/rfc/rfc9535.html#section-2.3.3)). A expressão de script\n`[(@.length-1)]` de artigos mais antigos sobre JSONPath não faz parte da RFC 9535: a ferramenta diz que esperava um\nseletor ali.\n\n### Como seleciono uma chave com ponto ou espaço, ou vejo os nomes das chaves? {#faq.names}\n\nEscreva o nome entre colchetes e aspas: `$['a.b']`, `$['first name']`; dentro das aspas os escapes são os de uma string JSON\n([RFC 9535, seção 2.3.1](https://www.rfc-editor.org/rfc/rfc9535.html#section-2.3.1)). A RFC 9535 seleciona valores, e não\nnomes, então não há seletor de nomes de chave como `~`. O {{ui:table.path}} de cada resultado termina com o nome: `$.config.*`\nlista os membros de `config`, e {{ui:options.copyPaths}} copia os caminhos deles, um por linha. Os caminhos são os caminhos\nnormalizados da [seção 2.7](https://www.rfc-editor.org/rfc/rfc9535.html#section-2.7), como `$['store']['book'][0]`.\n\n### Por que match() com \\d não acha nada? {#faq.regex}\n\nmatch() e search() recebem uma I-Regexp ([RFC 9485](https://www.rfc-editor.org/rfc/rfc9485.html)), uma pequena linguagem de\npadrões que toda implementação de JSONPath executa do mesmo jeito. Ela não tem `\\d`, `\\w` nem `\\s`, nem grupos `(?:…)`,\nnem quantificadores preguiçosos. Um padrão fora dela não é um erro: a função é falsa para todo nó, e uma nota abaixo da\nconsulta nomeia o motivo, como {{logic:\\d is not part of it (write [0-9])}}. match() testa a string inteira e search()\nqualquer parte dela ([RFC 9535, seções 2.4.6 e 2.4.7](https://www.rfc-editor.org/rfc/rfc9535.html#section-2.4.6)); `.`\ncorresponde a qualquer caractere menos uma quebra de linha.\n\n### Que tamanho de documento ele aceita? {#faq.limits}\n\nAté {{facts.limits.MAX_DOCUMENT}} caracteres; acima disso a ferramenta diz {{ui:status.documentTooLong max=MAX_DOCUMENT}}\nUma consulta tem até {{facts.limits.MAX_QUERY}} caracteres e até {{facts.limits.MAX_NESTING}} níveis de profundidade. Os\nprimeiros {{facts.limits.MAX_ROWS}} resultados são mostrados; os botões de copiar levam todos, até\n{{facts.limits.MAX_COPY}} caracteres. Uma consulta que seleciona mais de {{facts.limits.MAX_NODES}} nós para com uma\nmensagem, e uma que roda mais de {{facts.limits.TIMEOUT_MS}} ms é interrompida: um botão ao lado da mensagem a executa mais\numa vez com um limite de {{facts.limits.LONG_TIMEOUT_MS}} ms.\n\n### O JSON que eu colo é enviado a algum lugar? {#faq.sent}\n\nNão. A consulta roda em um worker em segundo plano da guia do navegador, e o código da ferramenta não faz nenhuma\nrequisição de rede, então funciona offline também. Com o Pro, o histórico guarda neste navegador o documento e a consulta,\nem texto aberto: uma senha mestra não os criptografa.\n\n## Ferramentas relacionadas {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   },
+   "ru": {
+    "front": {
+     "slug": "json-query",
+     "params": {
+      "demo": {
+       "tour": "main",
+       "poster": "authors"
+      },
+      "settings": {},
+      "limits": [
+       "MAX_DOCUMENT",
+       "MAX_QUERY",
+       "MAX_ROWS",
+       "MAX_COPY",
+       "MAX_NODES",
+       "TIMEOUT_MS",
+       "LONG_TIMEOUT_MS"
+      ],
+      "keyphrases": [
+       "проверка jsonpath",
+       "jsonpath онлайн"
+      ]
+     },
+     "title": "Проверка JSONPath (RFC 9535)",
+     "description": "Выполните запрос JSONPath (RFC 9535) над документом JSON во вкладке браузера: каждое совпадение с путём и значением как написано. Ничто не покидает компьютер.",
+     "draft": true,
+     "keywords": [
+      "jsonpath",
+      "проверка jsonpath",
+      "jsonpath онлайн",
+      "запрос к json",
+      "rfc 9535",
+      "фильтр jsonpath",
+      "извлечь из json"
+     ]
+    },
+    "body": "\n# Проверка JSONPath (RFC 9535)\n\n{{facts.summary}}\n\n{{media.demo}}\n\n«Запрос JSON» выполняет запрос JSONPath над документом JSON и перечисляет все выбранные узлы: нормализованный путь и\nзначение. Язык запросов — тот, что определяет RFC 9535, с пятью его функциями: length(), count(), match(), search() и\nvalue(). Инструмент работает во вкладке браузера и без сети: документ никуда не отправляется.\n\nЗначения показываются так, как их пишет документ. Числа сравниваются точно, поэтому 20-значный id не округляется и не\nпутается с соседним, а повторяющийся ключ сохраняется.\n\n## Как это работает {#how}\n\nВставьте документ в {{ui:fields.document}} и введите запрос в {{ui:fields.query}}. Нажимать кнопку не нужно: запрос\nвыполняется через мгновение после того, как вы перестали печатать, а {{ui:fields.results}} перечисляет узлы в порядке\nRFC 9535, у каждого {{ui:table.path}} и {{ui:table.value}} в одной строке.\n\nЗапрос проверяется при каждом нажатии клавиши. Ошибка называет свою позицию, место отмечено под полем, а щелчок по\nсообщению его выделяет. Пока запрос снова не станет корректным, остаются результаты последнего корректного запроса, и\nстрока над ними об этом говорит.\n\n{{ui:options.copyValues}} копирует все значения как массив JSON с отступом в два пробела; {{ui:options.copyPaths}}\nкопирует пути, по одному в строке. Обе берут все результаты, а не только показанные строки. Значки в каждой строке\nкопируют один путь или одно значение.\n\nЗапрос выполняется в фоновом worker, поэтому страница продолжает отвечать. Запрос, который длится дольше\n{{facts.limits.TIMEOUT_MS}} мс, останавливается; кнопка рядом с сообщением запускает его ещё раз с большим пределом.\n\n## Пошагово {#steps}\n\n### Выберите значения из документа {#tour.main}\n\n1. Вставьте документ JSON в {{ui:fields.document}}. {#step.main.document}\n2. Введите запрос: каждое совпадение с путём и значением. {#step.main.query}\n3. Фильтр оставляет то, что прошло проверку: названия книг дешевле 10. {#step.main.filter}\n4. {{ui:options.copyValues}} копирует значения как массив. {#step.main.copy}\n\n### Большие числа, сравниваемые точно {#tour.exact}\n\n{{media.shot.exact}}\n\n1. Два id различаются последней цифрой. {#step.exact.document}\n2. Фильтр выбирает один из них, а заметка говорит, что числа сохранены как написаны. {#step.exact.query}\n3. Скопированное значение — число как написано. {#step.exact.copy}\n\n## Лимиты {#limits}\n\n{{facts.limits}}\n\n## Что остаётся на вашем компьютере {#privacy}\n\n{{facts.history}}\n\n## С новой вкладки {#new-tab}\n\n{{facts.newTab}}\n\n## Вопросы и ответы {#faq}\n\n### Какой язык запросов он использует? {#faq.language}\n\nJSONPath в том виде, как его определяет [RFC 9535](https://www.rfc-editor.org/rfc/rfc9535.html), весь стандарт: его\nграмматику, правила аргументов функций ([раздел 2.4.3](https://www.rfc-editor.org/rfc/rfc9535.html#section-2.4.3)) и пять\nфункций — length(), count(), match(), search() и value(). Инструмент проходит каждый случай набора тестов соответствия\nRFC 9535, как корректные запросы, так и некорректные. Других языков запросов он не читает: фильтр jq или выражение\nJMESPath — ошибка. Документ — строгий JSON ([RFC 8259](https://www.rfc-editor.org/rfc/rfc8259.html)).\n\n### Как отфильтровать по значению? {#faq.filter}\n\nСелектором фильтра `[?…]` ([RFC 9535, раздел 2.3.5](https://www.rfc-editor.org/rfc/rfc9535.html#section-2.3.5)):\n`$.store.book[?@.price < 10]` оставляет книги дешевле 10, а `@` — проверяемый элемент. Строка берётся в одинарные или\nдвойные кавычки: `[?@.author == 'Tolkien']`. Условия соединяются через `&&` и `||`, `!` отрицает, а скобки группируют,\nтак что работает и старая запись `[?(@.price < 10)]`. `[?@.isbn]` оставляет элементы, у которых есть ключ, `[?!@.isbn]` —\nу которых его нет. Операторов `contains` и `in` нет: `[?search(@.title, 'Ring')]` находит часть строки, а\n`[?@.tags[?@ == 'red']]` оставляет элементы, чей массив содержит значение. Значения разных типов никогда не равны:\n`13 == '13'` — ложь.\n\n### Почему в фильтре нельзя сравнивать @.* или @..price? {#faq.singular}\n\nСравнение берёт по одному значению с каждой стороны, поэтому RFC 9535 допускает только запрос, который выбирает не\nбольше одного узла: имена и индексы, такие как `@.price` или `@[0]`\n([раздел 2.3.5.1](https://www.rfc-editor.org/rfc/rfc9535.html#section-2.3.5.1)). Подстановка, `..`, срез или список\nселекторов могут выбрать несколько, и инструмент говорит {{ui:errors.notComparable}}. Чтобы проверить, подходит ли\nхоть один, вложите фильтр: `[?@.tags[?@ == 'red']]`. Чтобы проверить, сколько их, используйте count():\n`[?count(@.tags[*]) > 2]`.\n\n### Что значат сообщения об ошибках? {#faq.messages}\n\nИнструмент называет позицию первой ошибки и отмечает её под полем. Самые частые:\n\n- {{ui:errors.useEq}}: одиночное `=` не оператор, как и `=~` других библиотек JSONPath; шаблон идёт в match() или\n  search().\n- {{ui:errors.useAnd}} и {{ui:errors.useOr}}: одиночные `&` и `|` не операторы.\n- {{ui:errors.dollarStart}}: любой запрос начинается с `$`.\n- {{ui:errors.atOutsideFilter}}\n- {{ui:errors.literalsLowercase}}\n- {{ui:errors.literalAlone}}\n- {{ui:errors.notComparison}}\n- {{ui:errors.spacesBefore}} и {{ui:errors.spacesAfter}}: RFC 9535 не допускает пробелов вокруг запроса.\n\nПока запрос снова не станет корректным, остаются результаты последнего корректного запроса.\n\n### Как получить длину массива или сосчитать совпадения? {#faq.count}\n\nЗапрос JSONPath выбирает узлы документа; число он не вычисляет. Инструмент говорит, сколько результатов даёт запрос, так\nчто `$.store.book[*]` показывает число книг. length() и count() работают внутри фильтра: `[?length(@.tags) > 2]` оставляет\nэлементы больше чем с двумя тегами ([RFC 9535, разделы 2.4.4 и 2.4.5](https://www.rfc-editor.org/rfc/rfc9535.html#section-2.4.4)).\n`$.store.book.length` длиной не является: это выбор члена с именем `length`, и результатов нет, если такого члена нет.\n\n### Как получить последний элемент массива? {#faq.last}\n\nОтрицательным индексом: `$.store.book[-1]` — последняя книга, `[-2]` — предыдущая. Срез берёт несколько: `[-2:]` —\nпоследние две, `[0:3]` — первые три ([RFC 9535, разделы 2.3.3 и 2.3.4](https://www.rfc-editor.org/rfc/rfc9535.html#section-2.3.3)).\nСкриптовое выражение `[(@.length-1)]` из прежних статей о JSONPath в RFC 9535 не входит: инструмент говорит, что ожидал\nтам селектор.\n\n### Как выбрать ключ с точкой или пробелом или увидеть имена ключей? {#faq.names}\n\nНапишите имя в скобках и кавычках: `$['a.b']`, `$['first name']`; внутри кавычек escape-последовательности — как в строке\nJSON ([RFC 9535, раздел 2.3.1](https://www.rfc-editor.org/rfc/rfc9535.html#section-2.3.1)). RFC 9535 выбирает значения, а\nне имена, поэтому селектора имён вроде `~` нет. Зато {{ui:table.path}} каждого результата заканчивается его именем:\n`$.config.*` перечисляет члены `config`, а {{ui:options.copyPaths}} копирует их пути, по одному в строке. Пути — это\nнормализованные пути из [раздела 2.7](https://www.rfc-editor.org/rfc/rfc9535.html#section-2.7), например\n`$['store']['book'][0]`.\n\n### Почему match() с \\d ничего не находит? {#faq.regex}\n\nmatch() и search() принимают I-Regexp ([RFC 9485](https://www.rfc-editor.org/rfc/rfc9485.html)) — небольшой язык шаблонов,\nкоторый одинаково выполняет любая реализация JSONPath. В нём нет `\\d`, `\\w` и `\\s`, групп `(?:…)` и ленивых кванторов.\nШаблон вне него не ошибка: функция для каждого узла ложна, а заметка под запросом называет причину, например\n{{logic:\\d is not part of it (write [0-9])}}. match() проверяет всю строку, а search() — любую её часть\n([RFC 9535, разделы 2.4.6 и 2.4.7](https://www.rfc-editor.org/rfc/rfc9535.html#section-2.4.6)); `.` соответствует любому\nсимволу, кроме перевода строки.\n\n### Документ какого размера он принимает? {#faq.limits}\n\nДо {{facts.limits.MAX_DOCUMENT}} знаков; больше — и инструмент скажет {{ui:status.documentTooLong max=MAX_DOCUMENT}}\nЗапрос — до {{facts.limits.MAX_QUERY}} знаков и до {{facts.limits.MAX_NESTING}} уровней вложенности. Показываются первые\n{{facts.limits.MAX_ROWS}} результатов; кнопки копирования берут все, до {{facts.limits.MAX_COPY}} знаков. Запрос, выбирающий\nбольше {{facts.limits.MAX_NODES}} узлов, останавливается с сообщением, а запрос, идущий дольше\n{{facts.limits.TIMEOUT_MS}} мс, прерывается: кнопка рядом с сообщением запускает его ещё раз с пределом\n{{facts.limits.LONG_TIMEOUT_MS}} мс.\n\n### Отправляется ли вставленный JSON куда-нибудь? {#faq.sent}\n\nНет. Запрос выполняется в фоновом worker вкладки браузера, а код инструмента не делает сетевых запросов, поэтому он\nработает и без сети. С Pro история хранит в этом браузере документ и запрос открытым текстом: мастер-пароль их не\nшифрует.\n\n## Похожие инструменты {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
    }
   },
   "links": {
@@ -1239,25 +1430,45 @@
     {
      "tool": "json",
      "reason": {
-      "en": "Format and validate the JSON first."
+      "en": "Format and validate the JSON first.",
+      "de": "Formatieren und validieren Sie zuerst das JSON.",
+      "es": "Primero da formato y valida el JSON.",
+      "fr": "Formatez et validez d’abord le JSON.",
+      "pt_BR": "Formate e valide o JSON primeiro.",
+      "ru": "Сначала отформатируйте и проверьте JSON."
      }
     },
     {
      "tool": "json-schema",
      "reason": {
-      "en": "Validate the JSON against a JSON Schema."
+      "en": "Validate the JSON against a JSON Schema.",
+      "de": "Validieren Sie das JSON gegen ein JSON Schema.",
+      "es": "Valida el JSON con un JSON Schema.",
+      "fr": "Validez le JSON avec un JSON Schema.",
+      "pt_BR": "Valide o JSON com um JSON Schema.",
+      "ru": "Проверьте JSON по JSON Schema."
      }
     },
     {
      "tool": "json-csv",
      "reason": {
-      "en": "Turn a JSON array of matches into CSV."
+      "en": "Turn a JSON array of matches into CSV.",
+      "de": "Machen Sie aus einem JSON-Array von Treffern eine CSV.",
+      "es": "Convierte un array JSON de resultados en CSV.",
+      "fr": "Transformez un tableau JSON de résultats en CSV.",
+      "pt_BR": "Transforme um array JSON de resultados em CSV.",
+      "ru": "Превратите массив найденного в JSON в CSV."
      }
     },
     {
      "tool": "json-to-code",
      "reason": {
-      "en": "Generate types from the JSON."
+      "en": "Generate types from the JSON.",
+      "de": "Erzeugen Sie Typen aus dem JSON.",
+      "es": "Genera tipos a partir del JSON.",
+      "fr": "Générez des types à partir du JSON.",
+      "pt_BR": "Gere tipos a partir do JSON.",
+      "ru": "Сгенерируйте типы по JSON."
      }
     }
    ]
@@ -1266,7 +1477,7 @@
    "version": 1,
    "tool": "json-query",
    "facts": "3a8259ccc2c73802",
-   "links": "348864b13ee4bbd9",
+   "links": "c539749b96a111e6",
    "tours": {
     "main": {
      "source": "be3948f74f396d6c",
@@ -1283,6 +1494,43 @@
     }
    },
    "pages": {
+    "de": {
+     "front": "4e2a969f73e21718",
+     "sections": {
+      "_top": {
+       "text": "19cb92a2df875499",
+       "refs": "4651d96cc60f8e33"
+      },
+      "how": {
+       "text": "fdc08645c4c57f8f",
+       "refs": "332f18b0a24a09be"
+      },
+      "steps": {
+       "text": "3b73a4596e9ea5a3",
+       "refs": "4e8e12c6717c4d3f"
+      },
+      "limits": {
+       "text": "6133be9b05cbf074",
+       "refs": "93b6571506e69d04"
+      },
+      "privacy": {
+       "text": "ea371938f89a9553",
+       "refs": "4650a78357f15afb"
+      },
+      "new-tab": {
+       "text": "f20da4affd9d2891",
+       "refs": "241a95032ba48577"
+      },
+      "faq": {
+       "text": "3be0f0ae44a0935a",
+       "refs": "cb828d09e078e9f6"
+      },
+      "related": {
+       "text": "6e092719422dda30",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    },
     "en": {
      "front": "cda4b0d2325bfd37",
      "sections": {
@@ -1316,6 +1564,154 @@
       },
       "related": {
        "text": "a80875a5ef6ed01d",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    },
+    "es": {
+     "front": "49be5dab069f8a19",
+     "sections": {
+      "_top": {
+       "text": "5baf1c77dcfc4b29",
+       "refs": "ffd99ab3ed8c57f0"
+      },
+      "how": {
+       "text": "c664691fa1804d2b",
+       "refs": "268d7eb660538335"
+      },
+      "steps": {
+       "text": "bbee0ce2338777e5",
+       "refs": "5984aac678ab0061"
+      },
+      "limits": {
+       "text": "7ac69069aedce3ff",
+       "refs": "93b6571506e69d04"
+      },
+      "privacy": {
+       "text": "c580002b1b9ab248",
+       "refs": "4650a78357f15afb"
+      },
+      "new-tab": {
+       "text": "9489cafc579369af",
+       "refs": "241a95032ba48577"
+      },
+      "faq": {
+       "text": "f7ccdad59ddf202d",
+       "refs": "a9fbae399ec82617"
+      },
+      "related": {
+       "text": "80f00eee19b568be",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    },
+    "fr": {
+     "front": "b5349dd230bc7ce1",
+     "sections": {
+      "_top": {
+       "text": "df953332b8994859",
+       "refs": "a83d5b767dd20e9c"
+      },
+      "how": {
+       "text": "8b9478dbd19db3f9",
+       "refs": "afe49c68b53227ee"
+      },
+      "steps": {
+       "text": "573fde674029ea1d",
+       "refs": "c773a64b0e7e27bb"
+      },
+      "limits": {
+       "text": "cfdb15f7e5934b75",
+       "refs": "93b6571506e69d04"
+      },
+      "privacy": {
+       "text": "a66182140200e9ee",
+       "refs": "4650a78357f15afb"
+      },
+      "new-tab": {
+       "text": "175cf136d2f33dd1",
+       "refs": "241a95032ba48577"
+      },
+      "faq": {
+       "text": "e899830d18a0dbf0",
+       "refs": "64fab209629a11f9"
+      },
+      "related": {
+       "text": "9cf45614661c6c72",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    },
+    "pt_BR": {
+     "front": "4016645546b906cb",
+     "sections": {
+      "_top": {
+       "text": "85575dd4cd6f1a04",
+       "refs": "2c277da42e614878"
+      },
+      "how": {
+       "text": "72e93943c6650f9a",
+       "refs": "625314750f2ea16f"
+      },
+      "steps": {
+       "text": "06bc39a271db0931",
+       "refs": "5984aac678ab0061"
+      },
+      "limits": {
+       "text": "cfdb15f7e5934b75",
+       "refs": "93b6571506e69d04"
+      },
+      "privacy": {
+       "text": "1c447220bacbfe78",
+       "refs": "4650a78357f15afb"
+      },
+      "new-tab": {
+       "text": "bd53cd8df0cb6652",
+       "refs": "241a95032ba48577"
+      },
+      "faq": {
+       "text": "43ae4c0caeefb9ba",
+       "refs": "b542e9df1ac107f8"
+      },
+      "related": {
+       "text": "3aa666a26cdf799b",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    },
+    "ru": {
+     "front": "4847222b9df135fc",
+     "sections": {
+      "_top": {
+       "text": "c0c61bed170c2070",
+       "refs": "377bae91b29abe52"
+      },
+      "how": {
+       "text": "8b0c126cd33e4987",
+       "refs": "4f241fe1d704658f"
+      },
+      "steps": {
+       "text": "9d07dc9dfc5c5dd2",
+       "refs": "018c478f1d759d07"
+      },
+      "limits": {
+       "text": "6e05d57a1298088d",
+       "refs": "93b6571506e69d04"
+      },
+      "privacy": {
+       "text": "a10e21117ad2feb2",
+       "refs": "4650a78357f15afb"
+      },
+      "new-tab": {
+       "text": "7695d015f1190e87",
+       "refs": "241a95032ba48577"
+      },
+      "faq": {
+       "text": "45aaae65f87ffa4f",
+       "refs": "bf21253274f16a66"
+      },
+      "related": {
+       "text": "228070ec3b187994",
        "refs": "7f8b85dbb5bbf36c"
       }
      }

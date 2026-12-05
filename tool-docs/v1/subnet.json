@@ -3,7 +3,7 @@
  "version": 1,
  "from": {
   "version": "0.0.1",
-  "commit": "e7acf3f",
+  "commit": "e9a2756a",
   "dirty": false
  },
  "tool": "subnet",
@@ -1722,6 +1722,60 @@
    ]
   },
   "pages": {
+   "de": {
+    "front": {
+     "slug": "subnet",
+     "params": {
+      "demo": {
+       "tour": "main",
+       "poster": "explained"
+      },
+      "settings": {
+       "task": {
+        "label": "ui:tasks.label",
+        "values": {
+         "explain": "ui:tasks.explain",
+         "match": "ui:tasks.match",
+         "split": "ui:tasks.split",
+         "summarize": "ui:tasks.summarize"
+        }
+       },
+       "by": {
+        "label": "ui:fields.splitBy",
+        "values": {
+         "prefix": "ui:fields.byPrefix",
+         "count": "ui:fields.byCount"
+        },
+        "shot": "split-count"
+       }
+      },
+      "limits": [
+       "MAX_FIELD",
+       "MAX_LIST_CHARS",
+       "MAX_ENTRIES",
+       "LIVE_ENTRIES",
+       "MAX_COPY_ROWS"
+      ],
+      "keyphrases": [
+       "subnetz rechner",
+       "cidr rechner"
+      ]
+     },
+     "title": "Subnetz-Rechner für IPv4 und IPv6",
+     "description": "Netz, Maske, Bereich und Hostanzahl eines IPv4- oder IPv6-CIDR-Blocks berechnen, ihn aufteilen, Adressen zuordnen und Listen zusammenfassen, offline im Tab.",
+     "draft": true,
+     "keywords": [
+      "subnetz rechner",
+      "cidr rechner",
+      "ip subnetz",
+      "netzmaske rechner",
+      "ipv6 subnetz",
+      "subnetz aufteilen",
+      "cidr zusammenfassen"
+     ]
+    },
+    "body": "\n# Subnetz-Rechner für IPv4 und IPv6\n\n{{facts.summary}}\n\n{{media.demo}}\n\nDer Subnetz-Rechner liest einen IPv4- oder IPv6-Block und zeigt, was er enthält: das Netz, die Netzmaske und die Wildcard-Maske, die erste und die letzte Adresse, die Broadcast-Adresse, die nutzbaren Hosts und die Bits binär. Er teilt einen Block in kleinere auf, sagt, in welchen Block jede Adresse einer Liste fällt, und macht aus einer Liste von Blöcken und Bereichen die wenigsten Blöcke, die sie abdecken.\n\nEine Adresse ist hier nur eine Zahl: Das Tool arbeitet offline im Browser-Tab, nichts wird gesendet und nichts nachgeschlagen.\n\n## So funktioniert es {#how}\n\nWählen Sie eine Aufgabe in {{ui:tasks.label}}. Tippen Sie in {{ui:tasks.explain}} einen Block in {{ui:fields.block}} ein: einen CIDR-Block, eine Adresse mit Netzmaske oder Wildcard-Maske oder eine einzelne Adresse. Die Zeilen folgen jeder Änderung, jede mit eigener Kopierschaltfläche. Eine Adresse mit gesetzten Host-Bits wird als ihr Block gelesen, und ein Hinweis unter dem Feld sagt es.\n\n{{ui:tasks.split}} behält denselben Block und teilt ihn nach einer neuen Präfixlänge oder nach einer Anzahl Subnetze. Die Tabelle ist seitenweise, und eine Aufteilung bis {{facts.limits.MAX_COPY_ROWS}} Subnetze lässt sich ganz kopieren. {{ui:tasks.match}} nimmt eine Liste von Adressen und eine Liste von Blöcken und gibt jeder Adresse den engsten Block, der sie enthält. {{ui:tasks.summarize}} fasst Blöcke, Adressen und Bereiche zu möglichst wenigen Blöcken zusammen.\n\nEine Liste bis {{facts.limits.LIVE_ENTRIES}} Einträge wird bei jeder Änderung berechnet. Eine längere wird einen Moment, nachdem Sie aufgehört haben zu tippen, in einem Hintergrund-Worker verarbeitet, die Seite bleibt also bedienbar.\n\n## Schritt für Schritt {#steps}\n\n### Einen Block erklären und aufteilen {#tour.main}\n\n1. Adresse mit Präfix einfügen: Ihr Block wird erklärt. {#step.main.paste}\n2. {{ui:tasks.split}} behält den Block. {#step.main.split}\n3. Ein neues Präfix 24 teilt ihn in vier Subnetze. {#step.main.prefix}\n4. {{ui:split.copySubnets}} legt sie in die Zwischenablage. {#step.main.copy}\n\n### In eine Anzahl Subnetze aufteilen {#tour.count}\n\n1. {{ui:fields.byCount}} fragt, wie viele Subnetze Sie brauchen. {#step.count.by}\n2. Bei drei wird der Block in vier gleiche geteilt: die nächste Zweierpotenz. {#step.count.number}\n\n### Adressen Blöcken zuordnen {#tour.match}\n\n1. Die Adressen einfügen, eine pro Zeile. {#step.match.addresses}\n2. Die Blöcke einfügen: Jede Adresse erhält den engsten Block, der sie enthält. {#step.match.blocks}\n3. {{ui:match.copyOutside}} kopiert die Adressen, die in keinem Block liegen. {#step.match.outside}\n\n### Eine Liste zusammenfassen {#tour.summarize}\n\n1. Blöcke einfügen, einen pro Zeile: Nachbarn werden zu einem Block verschmolzen. {#step.summarize.list}\n2. {{ui:summarize.copyAll}} legt das Ergebnis in die Zwischenablage. {#step.summarize.copy}\n\n## Einstellungen {#settings}\n\n{{facts.settings}}\n\n- Die Aufgabe, mit der das Tool sich öffnet: die, die Sie zuletzt genutzt haben. {#setting.task}\n- Wie {{ui:tasks.split}} einen Block teilt: in Subnetze einer neuen Präfixlänge oder in mindestens eine Anzahl Subnetze. {#setting.by}\n\n## Grenzen {#limits}\n\n{{facts.limits}}\n\n## Was auf Ihrem Computer bleibt {#privacy}\n\n{{facts.history}}\n\n## Vom neuen Tab aus {#new-tab}\n\n{{facts.newTab}}\n\n## Fragen und Antworten {#faq}\n\n### Wie viele nutzbare Hosts hat ein Subnetz? {#faq.hosts}\n\nEin Block der Präfixlänge n hat 2^(32 − n) IPv4-Adressen oder 2^(128 − n) IPv6-Adressen. In {{ui:tasks.explain}} gibt {{ui:rows.addresses}} die Zahl exakt an, und {{ui:rows.hostCount}} gibt die nutzbaren Hosts mit der Regel darunter an:\n\n- IPv4: {{ui:explain.hostsAllBut4}} Ein /24 hat 256 Adressen und 254 nutzbare Hosts, ein /30 hat 4 und 2.\n- Ein /31: {{ui:explain.hostsPointToPoint4}} ([RFC 3021, Abschnitt 2](https://www.rfc-editor.org/rfc/rfc3021.html#section-2))\n- Ein /32 oder ein /128: {{ui:explain.hostsOne}}\n- IPv6: {{ui:explain.hostsAllBut6}} ([RFC 4291, Abschnitt 2.6.1](https://www.rfc-editor.org/rfc/rfc4291.html#section-2.6.1))\n- Ein /127: {{ui:explain.hostsPointToPoint6}} ([RFC 6164, Abschnitt 5](https://www.rfc-editor.org/rfc/rfc6164.html#section-5))\n\nEin IPv6-/64 hat 2^64 Adressen. Ein Block, der kürzer als /64 ist, zeigt auch {{ui:rows.networks64}}: wie viele /64-Netze er enthält.\n\n### Was sind die Netz- und die Broadcast-Adresse? {#faq.broadcast}\n\nDie Netzadresse ist die erste Adresse des Blocks, bei der jedes Host-Bit 0 ist; das Tool zeigt sie in {{ui:rows.network}} mit der Präfixlänge und in {{ui:rows.first}}. Die Broadcast-Adresse eines IPv4-Blocks ist die letzte Adresse, bei der jedes Host-Bit 1 ist, auch in {{ui:rows.last}} gezeigt. Ein /31 und ein /32 haben keine. Bei einem /31 sagt die Zeile {{ui:explain.noBroadcast31}} Bei einem /32: {{ui:explain.noBroadcast32}} IPv6 hat keine Broadcast-Adresse, ein IPv6-Block hat also keine solche Zeile.\n\n### Wie mache ich aus einem CIDR-Block einen Adressbereich und aus einem Bereich Blöcke? {#faq.range}\n\nDer Bereich eines Blocks sind sein {{ui:rows.first}} und sein {{ui:rows.last}} in {{ui:tasks.explain}}; {{ui:rows.hosts}} gibt den Bereich an, den ein Host haben darf. Umgekehrt schreiben Sie den Bereich als `a - b` in {{ui:tasks.summarize}}: Es liefert die wenigsten CIDR-Blöcke, die genau diese Adressen abdecken. Ein in {{ui:fields.block}} getippter Bereich wird mit {{ui:messages.rangeNotBlock}} beantwortet; {{ui:fields.summarizeRange}} führt Sie dorthin. {{ui:tasks.summarize}} fasst auch eine ganze Liste zusammen: Blöcke, Adressen und Bereiche, einer pro Zeile oder durch Kommas getrennt; überlappende und angrenzende werden zu einem, und IPv4 und IPv6 werden getrennt zusammengefasst.\n\n### Was ist eine Wildcard-Maske? {#faq.wildcard}\n\nEine umgedrehte Netzmaske: Nullen für die Netz-Bits, Einsen für die Host-Bits, wie Cisco sie schreibt. Die Wildcard-Maske eines /24 (255.255.255.0) ist 0.0.0.255. {{ui:tasks.explain}} zeigt {{ui:rows.wildcard}} für jeden IPv4-Block. In {{ui:fields.block}} dürfen Sie hinter der Adresse eine der beiden Masken angeben: Einsen, dann Nullen wird als Netzmaske gelesen, Nullen, dann Einsen als Wildcard-Maske, und ein Hinweis sagt, welche. Eine Maske, die keines von beiden ist, etwa 255.0.255.0, wird als nicht zusammenhängend abgelehnt. Zwei Masken, die sich auf beide Arten lesen lassen, werden mit einem Hinweis als Netzmasken genommen, etwa {{logic:0.0.0.0 is read as a netmask (/0). As a wildcard mask (Cisco) it would mean one address: write /32 for that.}}\n\n### Ist eine Adresse privat oder öffentlich? {#faq.private}\n\n{{ui:rows.kind}} nennt den engsten Eintrag der Adressregister der IANA, der den Block enthält, etwa die Special-Purpose-Register ([IPv4](https://www.iana.org/assignments/iana-ipv4-special-registry), [IPv6](https://www.iana.org/assignments/iana-ipv6-special-registry)), mit seinem RFC und ob das Register ihn als global erreichbar markiert. 10.0.0.0/8, 172.16.0.0/12 und 192.168.0.0/16 sind {{logic:Private-Use}} ([RFC 1918, Abschnitt 3](https://www.rfc-editor.org/rfc/rfc1918.html#section-3)); 100.64.0.0/10 ist {{logic:Shared Address Space (carrier-grade NAT)}}; fc00::/7 ist {{logic:Unique-Local}}. Ein IPv4-Block in keinem besonderen Bereich ist {{logic:Global unicast}}, und ein Block, der besondere Bereiche enthält, ohne in einem zu liegen, ist {{logic:Mixed}}. Die Register sind in das Tool kopiert, Stand {{logic:2026-11-22}}: Nichts wird nachgeschlagen.\n\n### Warum heißt es, Host-Bits seien gesetzt? {#faq.host-bits}\n\n`10.0.12.5/22` ist eine Adresse in einem Block, nicht der Block: Ihre Host-Bits sind nicht alle 0. Das Tool löscht sie, erklärt den Block `10.0.12.0/22`, und ein Hinweis unter {{ui:fields.block}} sagt, wie es ihn gelesen hat. Die getippte Adresse behält ihre eigene Zeile {{ui:rows.address}}, und {{ui:rows.binary}} zeigt ihre Bits. In einer Liste werden solche Zeilen genauso gelesen, mit einem Hinweis für alle.\n\n### Welche Formate kann ich tippen, und warum wird 010.0.0.1 abgelehnt? {#faq.formats}\n\n{{ui:fields.blockHint}} Ein IPv6-Block nimmt nur eine Präfixlänge: {{logic:An IPv6 block takes a prefix length (/48), not a mask.}} Eine IPv6-Adresse darf in jeder Form von [RFC 4291, Abschnitt 2.2](https://www.rfc-editor.org/rfc/rfc4291.html#section-2.2) geschrieben sein und einen Zonenindex nach `%` tragen ([RFC 4007, Abschnitt 11](https://www.rfc-editor.org/rfc/rfc4007.html#section-11)); in Klammern wird die Zone `%25` geschrieben ([RFC 6874, Abschnitt 2](https://www.rfc-editor.org/rfc/rfc6874.html#section-2)). Ein Port nach einer Adresse (`192.0.2.1:443`, `[2001:db8::1]:443`) wird geprüft und mit einem Hinweis beiseitegelegt.\n\nIPv4 wird als vier Dezimalteile von 0 bis 255 gelesen, nichts anderes. Ältere Formen, die Programme verschieden lesen, werden abgelehnt, und die Meldung sagt, was ein solches Programm daraus machen würde: ein Teil mit führender Null, den [`inet_addr`](https://pubs.opengroup.org/onlinepubs/9799919799/functions/inet_addr.html) oktal liest (`010.0.0.1` kann 10.0.0.1 oder 8.0.0.1 sein); ein hexadezimaler Teil (`0x0a`); eine Adresse aus zwei oder drei Teilen, in der Nullen aufgefüllt werden (`10.1` wird als 10.0.0.1 gelesen); eine einzelne Zahl. Die Meldung nennt die Spalte des Fehlers (in einer Liste die Zeile).\n\n### Was ist der Unterschied zwischen {{ui:tasks.split}} und {{ui:tasks.match}}? {#faq.modes}\n\n{{ui:tasks.split}} teilt den Block aus {{ui:fields.block}} in gleiche Subnetze. Nach {{ui:fields.byPrefix}} ergibt ein /22, bei /24 geteilt, vier /24-Subnetze. Nach {{ui:fields.byCount}} nimmt das Tool die nächste Zweierpotenz: Drei Subnetze ergeben vier, und die Zusammenfassungszeile sagt, wie viele übrig sind. {{ui:tasks.match}} nimmt eine Liste von Adressen und eine Liste von Blöcken und gibt jeder Adresse den engsten Block, der sie enthält, wie ein Router das längste Präfix wählt; {{ui:tables.inBlocks}} sagt, wie viele Blöcke sie enthalten. Eine IPv4-Adresse passt nur zu IPv4-Blöcken: `::ffff:10.0.0.1` ist eine IPv6-Adresse und liegt nicht in 10.0.0.0/8.\n\n### Wie groß darf eine Liste sein? {#faq.limits}\n\n{{ui:fields.block}} nimmt bis {{facts.limits.MAX_FIELD}} Zeichen. Eine Liste von {{ui:tasks.match}} oder {{ui:tasks.summarize}} nimmt bis {{facts.limits.MAX_ENTRIES}} Einträge und {{facts.limits.MAX_LIST_CHARS}} Zeichen; darüber sagt das Tool {{ui:lists.tooMany max=MAX_ENTRIES}} oder {{ui:lists.tooLong max=MAX_LIST_CHARS}} Bis {{facts.limits.LIVE_ENTRIES}} Einträge werden bei jeder Änderung berechnet; eine längere Liste geht an einen Hintergrund-Worker, die Seite bleibt also bedienbar. Eine Aufteilung beliebiger Größe wird seitenweise gezeigt, und bis {{facts.limits.MAX_COPY_ROWS}} Subnetze lassen sich auf einmal kopieren.\n\n### Funktioniert es offline? Wird etwas gesendet? {#faq.sent}\n\nJa, es funktioniert offline, und nichts wird gesendet: Jede Berechnung läuft im Browser-Tab, und der Code des Tools stellt keine Netzwerkanfrage. {{ui:rows.reverse}} wird nur ausgeschrieben: {{ui:explain.reverseNote}} Mit Pro speichert der Verlauf die Blöcke und Listen, an denen Sie arbeiten, in diesem Browser im Klartext: Ein Master-Passwort verschlüsselt ihn nicht.\n\n## Verwandte Tools {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   },
    "en": {
     "front": {
      "slug": "subnet",
@@ -1775,6 +1829,223 @@
      ]
     },
     "body": "\n# Subnet calculator for IPv4 and IPv6\n\n{{facts.summary}}\n\n{{media.demo}}\n\nThe Subnet Calculator reads an IPv4 or IPv6 block and shows what it holds: the network, the netmask and the wildcard\nmask, the first and the last address, the broadcast address, the usable hosts and the bits in binary. It splits a block\ninto smaller ones, tells which block each address of a list falls into, and turns a list of blocks and ranges into the\nfewest blocks that cover them.\n\nAn address is only a number here: the tool works offline in the browser tab, nothing is sent and nothing is looked up.\n\n## How it works {#how}\n\nChoose a task in {{ui:tasks.label}}. In {{ui:tasks.explain}}, type a block into {{ui:fields.block}}: a CIDR block, an\naddress with a netmask or a wildcard mask, or one address. The rows follow every edit, each with its own copy button.\nAn address with host bits set is read as its block, and a note under the field says so.\n\n{{ui:tasks.split}} keeps the same block and divides it by a new prefix length or by a number of subnets. The table is\npaged, and a split of up to {{facts.limits.MAX_COPY_ROWS}} subnets can be copied whole. {{ui:tasks.match}} takes a list\nof addresses and a list of blocks and gives each address the narrowest block that holds it. {{ui:tasks.summarize}}\nmerges blocks, addresses and ranges into as few blocks as possible.\n\nA list of up to {{facts.limits.LIVE_ENTRIES}} entries is worked out on every edit. A longer one is handled in a\nbackground worker a moment after you stop typing, so the page keeps answering.\n\n## Step by step {#steps}\n\n### Explain a block and split it {#tour.main}\n\n1. Paste an address with its prefix: its block is explained. {#step.main.paste}\n2. {{ui:tasks.split}} keeps the block. {#step.main.split}\n3. A new prefix of 24 cuts it into four subnets. {#step.main.prefix}\n4. {{ui:split.copySubnets}} puts them on the clipboard. {#step.main.copy}\n\n### Split into a number of subnets {#tour.count}\n\n1. {{ui:fields.byCount}} asks how many subnets you need. {#step.count.by}\n2. For three, the block is cut into four equal ones: the nearest power of two. {#step.count.number}\n\n### Match addresses to blocks {#tour.match}\n\n1. Paste the addresses, one per line. {#step.match.addresses}\n2. Paste the blocks: each address gets the narrowest block that holds it. {#step.match.blocks}\n3. {{ui:match.copyOutside}} copies the addresses that are in no block. {#step.match.outside}\n\n### Summarize a list {#tour.summarize}\n\n1. Paste blocks one per line: neighbours are merged into one block. {#step.summarize.list}\n2. {{ui:summarize.copyAll}} puts the result on the clipboard. {#step.summarize.copy}\n\n## Settings {#settings}\n\n{{facts.settings}}\n\n- The task the tool opens with: the one you used last. {#setting.task}\n- How {{ui:tasks.split}} divides a block: into subnets of a new prefix length, or into at least a number of subnets.\n  {#setting.by}\n\n## Limits {#limits}\n\n{{facts.limits}}\n\n## What stays on your computer {#privacy}\n\n{{facts.history}}\n\n## From the new tab {#new-tab}\n\n{{facts.newTab}}\n\n## Questions and answers {#faq}\n\n### How many usable hosts are in a subnet? {#faq.hosts}\n\nA block of prefix length n has 2^(32 − n) IPv4 addresses, or 2^(128 − n) IPv6 addresses. In {{ui:tasks.explain}},\n{{ui:rows.addresses}} gives the number exactly, and {{ui:rows.hostCount}} gives the usable hosts with the rule under it:\n\n- IPv4: {{ui:explain.hostsAllBut4}} A /24 has 256 addresses and 254 usable hosts, a /30 has 4 and 2.\n- A /31: {{ui:explain.hostsPointToPoint4}} ([RFC 3021, section 2](https://www.rfc-editor.org/rfc/rfc3021.html#section-2))\n- A /32 or a /128: {{ui:explain.hostsOne}}\n- IPv6: {{ui:explain.hostsAllBut6}} ([RFC 4291, section 2.6.1](https://www.rfc-editor.org/rfc/rfc4291.html#section-2.6.1))\n- A /127: {{ui:explain.hostsPointToPoint6}} ([RFC 6164, section 5](https://www.rfc-editor.org/rfc/rfc6164.html#section-5))\n\nAn IPv6 /64 has 2^64 addresses. A block shorter than /64 also shows {{ui:rows.networks64}}: how many /64 networks it\nholds.\n\n### What are the network and broadcast addresses? {#faq.broadcast}\n\nThe network address is the first address of the block, with every host bit 0; the tool shows it in {{ui:rows.network}}\nwith the prefix length, and in {{ui:rows.first}}. The broadcast address of an IPv4 block is the last address, with\nevery host bit 1, also shown in {{ui:rows.last}}. A /31 and a /32 have none. For a /31 the row says\n{{ui:explain.noBroadcast31}} For a /32: {{ui:explain.noBroadcast32}} IPv6 has no broadcast address, so an IPv6 block\nhas no such row.\n\n### How do I turn a CIDR block into a range of addresses, and a range into blocks? {#faq.range}\n\nA block's range is its {{ui:rows.first}} and {{ui:rows.last}} in {{ui:tasks.explain}}; {{ui:rows.hosts}} gives the range\na host may take. The other way, write the range as `a - b` in {{ui:tasks.summarize}}: it gives the fewest CIDR blocks\nthat cover exactly those addresses. A range typed into {{ui:fields.block}} is answered with\n{{ui:messages.rangeNotBlock}} {{ui:fields.summarizeRange}} takes it there. {{ui:tasks.summarize}} also merges a whole\nlist: blocks, addresses and ranges, one per line or separated by commas; overlapping and adjacent ones become one, and\nIPv4 and IPv6 are summarized apart.\n\n### What is a wildcard mask? {#faq.wildcard}\n\nA netmask turned over: zeros for the network bits, ones for the host bits, as Cisco writes it. The wildcard mask of a\n/24 (255.255.255.0) is 0.0.0.255. {{ui:tasks.explain}} shows {{ui:rows.wildcard}} for every IPv4 block. In\n{{ui:fields.block}} you may give either mask after the address: ones then zeros is read as a netmask, zeros then ones\nas a wildcard mask, and a note says which. A mask that is neither, such as 255.0.255.0, is refused as not contiguous.\nTwo masks read both ways are taken as netmasks, with a note, such as\n{{logic:0.0.0.0 is read as a netmask (/0). As a wildcard mask (Cisco) it would mean one address: write /32 for that.}}\n\n### Is an address private or public? {#faq.private}\n\n{{ui:rows.kind}} names the narrowest entry of IANA's address registries that holds the block, such as the\nspecial-purpose ones ([IPv4](https://www.iana.org/assignments/iana-ipv4-special-registry),\n[IPv6](https://www.iana.org/assignments/iana-ipv6-special-registry)), with its RFC and whether the registry marks it\nglobally reachable. 10.0.0.0/8, 172.16.0.0/12 and 192.168.0.0/16 are {{logic:Private-Use}}\n([RFC 1918, section 3](https://www.rfc-editor.org/rfc/rfc1918.html#section-3)); 100.64.0.0/10 is\n{{logic:Shared Address Space (carrier-grade NAT)}}; fc00::/7 is {{logic:Unique-Local}}. An IPv4 block in no special\nrange is {{logic:Global unicast}}, and a block that holds special ranges without lying inside one is {{logic:Mixed}}.\nThe registries are copied into the tool, as read on {{logic:2026-11-22}}: nothing is looked up.\n\n### Why does it say host bits are set? {#faq.host-bits}\n\n`10.0.12.5/22` is an address inside a block, not the block: its host bits are not all 0. The tool clears them, explains\nthe block `10.0.12.0/22`, and a note under {{ui:fields.block}} says how it read it. The address you typed keeps its own\n{{ui:rows.address}} row, and {{ui:rows.binary}} shows its bits. In a list, such lines are read the same way, with one\nnote for all of them.\n\n### Which formats can I type, and why is 010.0.0.1 refused? {#faq.formats}\n\n{{ui:fields.blockHint}} An IPv6 block takes a prefix length only:\n{{logic:An IPv6 block takes a prefix length (/48), not a mask.}} An IPv6 address may be written in any form of\n[RFC 4291, section 2.2](https://www.rfc-editor.org/rfc/rfc4291.html#section-2.2), and may carry a zone index after `%`\n([RFC 4007, section 11](https://www.rfc-editor.org/rfc/rfc4007.html#section-11)); in brackets the zone is written `%25`\n([RFC 6874, section 2](https://www.rfc-editor.org/rfc/rfc6874.html#section-2)). A port after an address\n(`192.0.2.1:443`, `[2001:db8::1]:443`) is checked and set aside, with a note.\n\nIPv4 is read as four decimal parts of 0 to 255, nothing else. Older forms that programs read differently are refused,\nand the message says what such a program would make of them: a part with a leading zero, which\n[`inet_addr`](https://pubs.opengroup.org/onlinepubs/9799919799/functions/inet_addr.html) reads as octal (`010.0.0.1`\ncan be 10.0.0.1 or 8.0.0.1); a hexadecimal part (`0x0a`); an address of two or three parts, where zeros are filled in\n(`10.1` reads as 10.0.0.1); a single number. The message names the column of the mistake (in a list, the line).\n\n### What is the difference between {{ui:tasks.split}} and {{ui:tasks.match}}? {#faq.modes}\n\n{{ui:tasks.split}} cuts the block of {{ui:fields.block}} into equal subnets. By {{ui:fields.byPrefix}}, a /22 split at\n/24 gives four /24 subnets. By {{ui:fields.byCount}}, the tool takes the next power of two: three subnets give four, and\nthe summary line says how many are spare. {{ui:tasks.match}} takes a list of addresses and a list of blocks,\nand gives each address the narrowest block that holds it, as a router chooses the longest prefix; {{ui:tables.inBlocks}}\nsays how many blocks hold it. An IPv4 address matches only IPv4 blocks: `::ffff:10.0.0.1` is an IPv6 address and is\nnot in 10.0.0.0/8.\n\n### How large a list can it take? {#faq.limits}\n\n{{ui:fields.block}} takes up to {{facts.limits.MAX_FIELD}} characters. A list of {{ui:tasks.match}} or\n{{ui:tasks.summarize}} takes up to {{facts.limits.MAX_ENTRIES}} entries and {{facts.limits.MAX_LIST_CHARS}} characters;\nabove that the tool says {{ui:lists.tooMany max=MAX_ENTRIES}} or {{ui:lists.tooLong max=MAX_LIST_CHARS}} Up to {{facts.limits.LIVE_ENTRIES}} entries are\nworked out on every edit; a longer list goes to a background worker, so the page keeps answering. A split of any size\nis shown page by page, and up to {{facts.limits.MAX_COPY_ROWS}} subnets can be copied at once.\n\n### Does it work offline? Is anything sent? {#faq.sent}\n\nYes, it works offline, and nothing is sent: every calculation runs in the browser tab, and the tool's code makes no\nnetwork request. {{ui:rows.reverse}} is only written out: {{ui:explain.reverseNote}} With Pro, the history keeps the\nblocks and lists you work on in this browser, in clear: a master password does not encrypt it.\n\n## Related tools {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   },
+   "es": {
+    "front": {
+     "slug": "subnet",
+     "params": {
+      "demo": {
+       "tour": "main",
+       "poster": "explained"
+      },
+      "settings": {
+       "task": {
+        "label": "ui:tasks.label",
+        "values": {
+         "explain": "ui:tasks.explain",
+         "match": "ui:tasks.match",
+         "split": "ui:tasks.split",
+         "summarize": "ui:tasks.summarize"
+        }
+       },
+       "by": {
+        "label": "ui:fields.splitBy",
+        "values": {
+         "prefix": "ui:fields.byPrefix",
+         "count": "ui:fields.byCount"
+        },
+        "shot": "split-count"
+       }
+      },
+      "limits": [
+       "MAX_FIELD",
+       "MAX_LIST_CHARS",
+       "MAX_ENTRIES",
+       "LIVE_ENTRIES",
+       "MAX_COPY_ROWS"
+      ],
+      "keyphrases": [
+       "calculadora de subredes",
+       "calculadora cidr"
+      ]
+     },
+     "title": "Calculadora de subredes IPv4 e IPv6",
+     "description": "Calcula red, máscara, rango y número de hosts de un bloque CIDR IPv4 o IPv6, divídelo, asocia direcciones y resume listas, sin conexión en una pestaña.",
+     "draft": true,
+     "keywords": [
+      "calculadora de subredes",
+      "calculadora cidr",
+      "subred ip",
+      "calculadora de máscara de red",
+      "subred ipv6",
+      "dividir subred",
+      "resumir cidr"
+     ]
+    },
+    "body": "\n# Calculadora de subredes IPv4 e IPv6\n\n{{facts.summary}}\n\n{{media.demo}}\n\nLa calculadora de subredes lee un bloque IPv4 o IPv6 y muestra lo que contiene: la red, la máscara de red y la máscara\nwildcard, la primera y la última dirección, la dirección de broadcast, los hosts utilizables y los bits en binario.\nDivide un bloque en otros más pequeños, dice en qué bloque cae cada dirección de una lista y convierte una lista de\nbloques y rangos en el menor número de bloques que los cubren.\n\nAquí una dirección es solo un número: la herramienta funciona sin conexión en la pestaña del navegador, no se envía nada\ny no se consulta nada.\n\n## Cómo funciona {#how}\n\nElige una tarea en {{ui:tasks.label}}. En {{ui:tasks.explain}}, escribe un bloque en {{ui:fields.block}}: un bloque CIDR,\nuna dirección con una máscara de red o una máscara wildcard, o una sola dirección. Las filas siguen cada edición, cada una\ncon su propio botón de copiar. Una dirección con bits de host activados se lee como su bloque, y una nota bajo el campo lo\ndice.\n\n{{ui:tasks.split}} conserva el mismo bloque y lo divide por una nueva longitud de prefijo o por un número de subredes.\nLa tabla está paginada, y una división de hasta {{facts.limits.MAX_COPY_ROWS}} subredes se puede copiar entera.\n{{ui:tasks.match}} toma una lista de direcciones y una lista de bloques y da a cada dirección el bloque más estrecho que\nla contiene. {{ui:tasks.summarize}} fusiona bloques, direcciones y rangos en el menor número posible de bloques.\n\nUna lista de hasta {{facts.limits.LIVE_ENTRIES}} entradas se calcula con cada edición. Una más larga se procesa en un\nworker en segundo plano un momento después de que dejas de escribir, así que la página sigue respondiendo.\n\n## Paso a paso {#steps}\n\n### Explicar un bloque y dividirlo {#tour.main}\n\n1. Pega una dirección con su prefijo: se explica su bloque. {#step.main.paste}\n2. {{ui:tasks.split}} conserva el bloque. {#step.main.split}\n3. Un prefijo nuevo de 24 lo corta en cuatro subredes. {#step.main.prefix}\n4. {{ui:split.copySubnets}} las pone en el portapapeles. {#step.main.copy}\n\n### Dividir en un número de subredes {#tour.count}\n\n1. {{ui:fields.byCount}} pregunta cuántas subredes necesitas. {#step.count.by}\n2. Para tres, el bloque se corta en cuatro iguales: la potencia de dos más cercana. {#step.count.number}\n\n### Asociar direcciones a bloques {#tour.match}\n\n1. Pega las direcciones, una por línea. {#step.match.addresses}\n2. Pega los bloques: cada dirección recibe el bloque más estrecho que la contiene. {#step.match.blocks}\n3. {{ui:match.copyOutside}} copia las direcciones que no están en ningún bloque. {#step.match.outside}\n\n### Resumir una lista {#tour.summarize}\n\n1. Pega bloques, uno por línea: los vecinos se fusionan en uno. {#step.summarize.list}\n2. {{ui:summarize.copyAll}} pone el resultado en el portapapeles. {#step.summarize.copy}\n\n## Ajustes {#settings}\n\n{{facts.settings}}\n\n- La tarea con la que se abre la herramienta: la que usaste la última vez. {#setting.task}\n- Cómo divide {{ui:tasks.split}} un bloque: en subredes de una nueva longitud de prefijo, o en al menos un número de\n  subredes. {#setting.by}\n\n## Límites {#limits}\n\n{{facts.limits}}\n\n## Qué se queda en tu ordenador {#privacy}\n\n{{facts.history}}\n\n## Desde la pestaña nueva {#new-tab}\n\n{{facts.newTab}}\n\n## Preguntas y respuestas {#faq}\n\n### ¿Cuántos hosts utilizables hay en una subred? {#faq.hosts}\n\nUn bloque de longitud de prefijo n tiene 2^(32 − n) direcciones IPv4, o 2^(128 − n) direcciones IPv6. En\n{{ui:tasks.explain}}, {{ui:rows.addresses}} da el número exacto, y {{ui:rows.hostCount}} da los hosts utilizables con la\nregla debajo:\n\n- IPv4: {{ui:explain.hostsAllBut4}} Un /24 tiene 256 direcciones y 254 hosts utilizables, un /30 tiene 4 y 2.\n- Un /31: {{ui:explain.hostsPointToPoint4}} ([RFC 3021, sección 2](https://www.rfc-editor.org/rfc/rfc3021.html#section-2))\n- Un /32 o un /128: {{ui:explain.hostsOne}}\n- IPv6: {{ui:explain.hostsAllBut6}} ([RFC 4291, sección 2.6.1](https://www.rfc-editor.org/rfc/rfc4291.html#section-2.6.1))\n- Un /127: {{ui:explain.hostsPointToPoint6}} ([RFC 6164, sección 5](https://www.rfc-editor.org/rfc/rfc6164.html#section-5))\n\nUn /64 de IPv6 tiene 2^64 direcciones. Un bloque más corto que /64 muestra además {{ui:rows.networks64}}: cuántas redes /64\ncontiene.\n\n### ¿Qué son las direcciones de red y de broadcast? {#faq.broadcast}\n\nLa dirección de red es la primera dirección del bloque, con todos los bits de host a 0; la herramienta la muestra en\n{{ui:rows.network}} con la longitud de prefijo, y en {{ui:rows.first}}. La dirección de broadcast de un bloque IPv4 es la\núltima dirección, con todos los bits de host a 1, que también se muestra en {{ui:rows.last}}. Un /31 y un /32 no la\ntienen. Para un /31 la fila dice {{ui:explain.noBroadcast31}} Para un /32: {{ui:explain.noBroadcast32}} IPv6 no tiene\ndirección de broadcast, así que un bloque IPv6 no tiene esa fila.\n\n### ¿Cómo convierto un bloque CIDR en un rango de direcciones, y un rango en bloques? {#faq.range}\n\nEl rango de un bloque es su {{ui:rows.first}} y su {{ui:rows.last}} en {{ui:tasks.explain}}; {{ui:rows.hosts}} da el rango\nque puede tomar un host. En el otro sentido, escribe el rango como `a - b` en {{ui:tasks.summarize}}: da el menor número\nde bloques CIDR que cubren exactamente esas direcciones. Un rango escrito en {{ui:fields.block}} recibe como respuesta\n{{ui:messages.rangeNotBlock}} {{ui:fields.summarizeRange}} lo lleva allí. {{ui:tasks.summarize}} también fusiona una lista\nentera: bloques, direcciones y rangos, uno por línea o separados por comas; los que se solapan o son contiguos se\nconvierten en uno, y IPv4 e IPv6 se resumen por separado.\n\n### ¿Qué es una máscara wildcard? {#faq.wildcard}\n\nUna máscara de red al revés: ceros para los bits de red, unos para los bits de host, como la escribe Cisco. La máscara\nwildcard de un /24 (255.255.255.0) es 0.0.0.255. {{ui:tasks.explain}} muestra {{ui:rows.wildcard}} para cada bloque IPv4.\nEn {{ui:fields.block}} puedes dar cualquiera de las dos máscaras tras la dirección: unos y luego ceros se lee como máscara\nde red, ceros y luego unos como máscara wildcard, y una nota dice cuál. Una máscara que no es ninguna de las dos, como\n255.0.255.0, se rechaza por no ser contigua. Dos máscaras que se pueden leer de ambas maneras se toman como máscaras de\nred, con una nota, como\n{{logic:0.0.0.0 is read as a netmask (/0). As a wildcard mask (Cisco) it would mean one address: write /32 for that.}}\n\n### ¿Una dirección es privada o pública? {#faq.private}\n\n{{ui:rows.kind}} nombra la entrada más estrecha de los registros de direcciones de IANA que contiene el bloque, como los\nde propósito especial ([IPv4](https://www.iana.org/assignments/iana-ipv4-special-registry),\n[IPv6](https://www.iana.org/assignments/iana-ipv6-special-registry)), con su RFC y si el registro lo marca como alcanzable\nglobalmente. 10.0.0.0/8, 172.16.0.0/12 y 192.168.0.0/16 son {{logic:Private-Use}}\n([RFC 1918, sección 3](https://www.rfc-editor.org/rfc/rfc1918.html#section-3)); 100.64.0.0/10 es\n{{logic:Shared Address Space (carrier-grade NAT)}}; fc00::/7 es {{logic:Unique-Local}}. Un bloque IPv4 que no está en\nningún rango especial es {{logic:Global unicast}}, y un bloque que contiene rangos especiales sin estar dentro de uno es\n{{logic:Mixed}}. Los registros están copiados en la herramienta, tal como se leyeron el {{logic:2026-11-22}}: no se\nconsulta nada.\n\n### ¿Por qué dice que hay bits de host activados? {#faq.host-bits}\n\n`10.0.12.5/22` es una dirección dentro de un bloque, no el bloque: sus bits de host no son todos 0. La herramienta los\nborra, explica el bloque `10.0.12.0/22`, y una nota bajo {{ui:fields.block}} dice cómo lo leyó. La dirección que\nescribiste conserva su propia fila {{ui:rows.address}}, y {{ui:rows.binary}} muestra sus bits. En una lista, esas líneas se\nleen igual, con una sola nota para todas.\n\n### ¿Qué formatos puedo escribir, y por qué se rechaza 010.0.0.1? {#faq.formats}\n\n{{ui:fields.blockHint}} Un bloque IPv6 admite solo una longitud de prefijo:\n{{logic:An IPv6 block takes a prefix length (/48), not a mask.}} Una dirección IPv6 puede escribirse en cualquier forma de\nla [RFC 4291, sección 2.2](https://www.rfc-editor.org/rfc/rfc4291.html#section-2.2), y puede llevar un índice de zona\ntras `%` ([RFC 4007, sección 11](https://www.rfc-editor.org/rfc/rfc4007.html#section-11)); entre corchetes la zona se\nescribe `%25` ([RFC 6874, sección 2](https://www.rfc-editor.org/rfc/rfc6874.html#section-2)). Un puerto tras una dirección\n(`192.0.2.1:443`, `[2001:db8::1]:443`) se comprueba y se aparta, con una nota.\n\nIPv4 se lee como cuatro partes decimales de 0 a 255, nada más. Las formas antiguas que los programas leen de otra manera\nse rechazan, y el mensaje dice qué haría con ellas un programa así: una parte con un cero inicial, que\n[`inet_addr`](https://pubs.opengroup.org/onlinepubs/9799919799/functions/inet_addr.html) lee como octal (`010.0.0.1`\npuede ser 10.0.0.1 u 8.0.0.1); una parte hexadecimal (`0x0a`); una dirección de dos o tres partes, donde se rellenan\nceros (`10.1` se lee como 10.0.0.1); un solo número. El mensaje nombra la columna del error (en una lista, la línea).\n\n### ¿Qué diferencia hay entre {{ui:tasks.split}} y {{ui:tasks.match}}? {#faq.modes}\n\n{{ui:tasks.split}} corta el bloque de {{ui:fields.block}} en subredes iguales. Por {{ui:fields.byPrefix}}, un /22 dividido\nen /24 da cuatro subredes /24. Por {{ui:fields.byCount}}, la herramienta toma la siguiente potencia de dos: tres subredes\ndan cuatro, y la línea de resumen dice cuántas sobran. {{ui:tasks.match}} toma una lista de direcciones y una lista de\nbloques, y da a cada dirección el bloque más estrecho que la contiene, como elige un router el prefijo más largo;\n{{ui:tables.inBlocks}} dice cuántos bloques la contienen. Una dirección IPv4 solo coincide con bloques IPv4:\n`::ffff:10.0.0.1` es una dirección IPv6 y no está en 10.0.0.0/8.\n\n### ¿Qué tamaño de lista admite? {#faq.limits}\n\n{{ui:fields.block}} admite hasta {{facts.limits.MAX_FIELD}} caracteres. Una lista de {{ui:tasks.match}} o\n{{ui:tasks.summarize}} admite hasta {{facts.limits.MAX_ENTRIES}} entradas y {{facts.limits.MAX_LIST_CHARS}} caracteres;\npor encima, la herramienta dice {{ui:lists.tooMany max=MAX_ENTRIES}} o {{ui:lists.tooLong max=MAX_LIST_CHARS}} Hasta\n{{facts.limits.LIVE_ENTRIES}} entradas se calculan con cada edición; una lista más larga va a un worker en segundo plano,\nasí que la página sigue respondiendo. Una división de cualquier tamaño se muestra página a página, y se pueden copiar de\nuna vez hasta {{facts.limits.MAX_COPY_ROWS}} subredes.\n\n### ¿Funciona sin conexión? ¿Se envía algo? {#faq.sent}\n\nSí, funciona sin conexión, y no se envía nada: cada cálculo se hace en la pestaña del navegador, y el código de la\nherramienta no hace ninguna petición de red. {{ui:rows.reverse}} solo se escribe: {{ui:explain.reverseNote}} Con Pro, el\nhistorial guarda en este navegador los bloques y listas con los que trabajas, en claro: una contraseña maestra no lo\ncifra.\n\n## Herramientas relacionadas {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   },
+   "fr": {
+    "front": {
+     "slug": "subnet",
+     "params": {
+      "demo": {
+       "tour": "main",
+       "poster": "explained"
+      },
+      "settings": {
+       "task": {
+        "label": "ui:tasks.label",
+        "values": {
+         "explain": "ui:tasks.explain",
+         "match": "ui:tasks.match",
+         "split": "ui:tasks.split",
+         "summarize": "ui:tasks.summarize"
+        }
+       },
+       "by": {
+        "label": "ui:fields.splitBy",
+        "values": {
+         "prefix": "ui:fields.byPrefix",
+         "count": "ui:fields.byCount"
+        },
+        "shot": "split-count"
+       }
+      },
+      "limits": [
+       "MAX_FIELD",
+       "MAX_LIST_CHARS",
+       "MAX_ENTRIES",
+       "LIVE_ENTRIES",
+       "MAX_COPY_ROWS"
+      ],
+      "keyphrases": [
+       "calculateur de sous-réseau",
+       "calculateur cidr"
+      ]
+     },
+     "title": "Calculateur de sous-réseau IPv4 et IPv6",
+     "description": "Calculez réseau, masque, plage et nombre d’hôtes d’un bloc CIDR IPv4 ou IPv6, divisez-le, associez des adresses et résumez des listes, hors ligne.",
+     "draft": true,
+     "keywords": [
+      "calculateur de sous-réseau",
+      "calculateur cidr",
+      "sous-réseau ip",
+      "calculateur de masque de réseau",
+      "sous-réseau ipv6",
+      "diviser un sous-réseau",
+      "résumer des cidr",
+      "subnet calculator"
+     ]
+    },
+    "body": "\n# Calculateur de sous-réseau pour IPv4 et IPv6\n\n{{facts.summary}}\n\n{{media.demo}}\n\nLe calculateur de sous-réseau lit un bloc IPv4 ou IPv6 et montre ce qu’il contient : le réseau, le masque de réseau et le\nmasque générique, la première et la dernière adresse, l’adresse de diffusion, les hôtes utilisables et les bits en\nbinaire. Il divise un bloc en blocs plus petits, dit dans quel bloc tombe chaque adresse d’une liste, et transforme une\nliste de blocs et de plages en le moins de blocs possible qui les couvrent.\n\nUne adresse n’est ici qu’un nombre : l’outil fonctionne hors ligne dans l’onglet du navigateur, rien n’est envoyé et\nrien n’est recherché.\n\n## Comment ça marche {#how}\n\nChoisissez une tâche dans {{ui:tasks.label}}. Dans {{ui:tasks.explain}}, saisissez un bloc dans {{ui:fields.block}} : un\nbloc CIDR, une adresse avec un masque de réseau ou un masque générique, ou une adresse seule. Les lignes suivent chaque\nmodification, chacune avec son propre bouton de copie. Une adresse dont des bits d’hôte sont à 1 est lue comme son\nbloc, et une note sous le champ le dit.\n\n{{ui:tasks.split}} garde le même bloc et le divise par une nouvelle longueur de préfixe ou par un nombre de\nsous-réseaux. Le tableau est paginé, et une division jusqu’à {{facts.limits.MAX_COPY_ROWS}} sous-réseaux peut être\ncopiée en entier. {{ui:tasks.match}} prend une liste d’adresses et une liste de blocs et donne à chaque adresse le bloc\nle plus étroit qui la contient. {{ui:tasks.summarize}} fusionne des blocs, des adresses et des plages en le moins de\nblocs possible.\n\nUne liste jusqu’à {{facts.limits.LIVE_ENTRIES}} entrées est calculée à chaque modification. Une plus longue est traitée\ndans un worker en arrière-plan un instant après la fin de la saisie, la page reste donc réactive.\n\n## Pas à pas {#steps}\n\n### Expliquer un bloc et le diviser {#tour.main}\n\n1. Collez une adresse avec son préfixe : son bloc est expliqué. {#step.main.paste}\n2. {{ui:tasks.split}} garde le bloc. {#step.main.split}\n3. Un nouveau préfixe de 24 le coupe en quatre sous-réseaux. {#step.main.prefix}\n4. {{ui:split.copySubnets}} les copie. {#step.main.copy}\n\n### Diviser en un nombre de sous-réseaux {#tour.count}\n\n1. {{ui:fields.byCount}} demande combien de sous-réseaux il vous faut. {#step.count.by}\n2. Pour trois, le bloc est coupé en quatre égaux : la puissance de deux la plus proche. {#step.count.number}\n\n### Associer des adresses à des blocs {#tour.match}\n\n1. Collez les adresses, une par ligne. {#step.match.addresses}\n2. Collez les blocs : chaque adresse reçoit le bloc le plus étroit qui la contient. {#step.match.blocks}\n3. {{ui:match.copyOutside}} copie les adresses qui ne sont dans aucun bloc. {#step.match.outside}\n\n### Résumer une liste {#tour.summarize}\n\n1. Collez des blocs, un par ligne : les voisins sont fusionnés en un seul. {#step.summarize.list}\n2. {{ui:summarize.copyAll}} copie le résultat. {#step.summarize.copy}\n\n## Réglages {#settings}\n\n{{facts.settings}}\n\n- La tâche avec laquelle l’outil s’ouvre : celle que vous avez utilisée en dernier. {#setting.task}\n- Comment {{ui:tasks.split}} divise un bloc : en sous-réseaux d’une nouvelle longueur de préfixe, ou en au moins un\n  nombre de sous-réseaux. {#setting.by}\n\n## Limites {#limits}\n\n{{facts.limits}}\n\n## Ce qui reste sur votre ordinateur {#privacy}\n\n{{facts.history}}\n\n## Depuis le nouvel onglet {#new-tab}\n\n{{facts.newTab}}\n\n## Questions et réponses {#faq}\n\n### Combien d’hôtes utilisables y a-t-il dans un sous-réseau ? {#faq.hosts}\n\nUn bloc de longueur de préfixe n a 2^(32 − n) adresses IPv4, ou 2^(128 − n) adresses IPv6. Dans {{ui:tasks.explain}},\n{{ui:rows.addresses}} donne le nombre exactement, et {{ui:rows.hostCount}} donne les hôtes utilisables avec la règle\ndessous :\n\n- IPv4 : {{ui:explain.hostsAllBut4}} Un /24 a 256 adresses et 254 hôtes utilisables, un /30 en a 4 et 2.\n- Un /31 : {{ui:explain.hostsPointToPoint4}} ([RFC 3021, section 2](https://www.rfc-editor.org/rfc/rfc3021.html#section-2))\n- Un /32 ou un /128 : {{ui:explain.hostsOne}}\n- IPv6 : {{ui:explain.hostsAllBut6}} ([RFC 4291, section 2.6.1](https://www.rfc-editor.org/rfc/rfc4291.html#section-2.6.1))\n- Un /127 : {{ui:explain.hostsPointToPoint6}} ([RFC 6164, section 5](https://www.rfc-editor.org/rfc/rfc6164.html#section-5))\n\nUn /64 IPv6 a 2^64 adresses. Un bloc plus court que /64 montre aussi {{ui:rows.networks64}} : combien de réseaux /64 il\ncontient.\n\n### Que sont les adresses de réseau et de diffusion ? {#faq.broadcast}\n\nL’adresse de réseau est la première adresse du bloc, avec chaque bit d’hôte à 0 ; l’outil la montre dans\n{{ui:rows.network}} avec la longueur du préfixe, et dans {{ui:rows.first}}. L’adresse de diffusion d’un bloc IPv4 est la\ndernière adresse, avec chaque bit d’hôte à 1, montrée aussi dans {{ui:rows.last}}. Un /31 et un /32 n’en ont pas. Pour\nun /31, la ligne dit {{ui:explain.noBroadcast31}} Pour un /32 : {{ui:explain.noBroadcast32}} IPv6 n’a pas d’adresse de\ndiffusion : un bloc IPv6 n’a donc pas une telle ligne.\n\n### Comment transformer un bloc CIDR en plage d’adresses, et une plage en blocs ? {#faq.range}\n\nLa plage d’un bloc est sa {{ui:rows.first}} et sa {{ui:rows.last}} dans {{ui:tasks.explain}} ; {{ui:rows.hosts}} donne\nla plage qu’un hôte peut prendre. Dans l’autre sens, écrivez la plage sous la forme `a - b` dans\n{{ui:tasks.summarize}} : il donne le moins de blocs CIDR qui couvrent exactement ces adresses. Une plage saisie dans\n{{ui:fields.block}} reçoit {{ui:messages.rangeNotBlock}} {{ui:fields.summarizeRange}} vous y emmène.\n{{ui:tasks.summarize}} fusionne aussi toute une liste : blocs, adresses et plages, un par ligne ou séparés par des\nvirgules ; ceux qui se chevauchent ou se touchent deviennent un seul, et IPv4 et IPv6 sont résumés à part.\n\n### Qu’est-ce qu’un masque générique ? {#faq.wildcard}\n\nUn masque de réseau retourné : des zéros pour les bits de réseau, des uns pour les bits d’hôte, comme l’écrit Cisco. Le\nmasque générique d’un /24 (255.255.255.0) est 0.0.0.255. {{ui:tasks.explain}} montre {{ui:rows.wildcard}} pour chaque\nbloc IPv4. Dans {{ui:fields.block}}, vous pouvez donner l’un ou l’autre masque après l’adresse : des uns puis des\nzéros est lu comme un masque de réseau, des zéros puis des uns comme un masque générique, et une note dit lequel. Un\nmasque qui n’est ni l’un ni l’autre, comme 255.0.255.0, est refusé comme non contigu. Deux masques lisibles dans les deux\nsens sont pris comme des masques de réseau, avec une note, comme\n{{logic:0.0.0.0 is read as a netmask (/0). As a wildcard mask (Cisco) it would mean one address: write /32 for that.}}\n\n### Une adresse est-elle privée ou publique ? {#faq.private}\n\n{{ui:rows.kind}} nomme l’entrée la plus étroite des registres d’adresses de l’IANA qui contient le bloc, comme ceux à\nusage spécial ([IPv4](https://www.iana.org/assignments/iana-ipv4-special-registry),\n[IPv6](https://www.iana.org/assignments/iana-ipv6-special-registry)), avec sa RFC et si le registre la marque comme\njoignable globalement. 10.0.0.0/8, 172.16.0.0/12 et 192.168.0.0/16 sont {{logic:Private-Use}}\n([RFC 1918, section 3](https://www.rfc-editor.org/rfc/rfc1918.html#section-3)) ; 100.64.0.0/10 est\n{{logic:Shared Address Space (carrier-grade NAT)}} ; fc00::/7 est {{logic:Unique-Local}}. Un bloc IPv4 dans aucune plage\nspéciale est {{logic:Global unicast}}, et un bloc qui contient des plages spéciales sans être entièrement dans l’une est\n{{logic:Mixed}}. Les registres sont copiés dans l’outil, tels que lus le {{logic:2026-11-22}} : rien n’est recherché.\n\n### Pourquoi dit-il que des bits d’hôte sont à 1 ? {#faq.host-bits}\n\n`10.0.12.5/22` est une adresse à l’intérieur d’un bloc, pas le bloc : ses bits d’hôte ne sont pas tous à 0. L’outil les\nefface, explique le bloc `10.0.12.0/22`, et une note sous {{ui:fields.block}} dit comment il l’a lu. L’adresse que vous\navez saisie garde sa propre ligne {{ui:rows.address}}, et {{ui:rows.binary}} montre ses bits. Dans une liste, de telles\nlignes sont lues de la même façon, avec une seule note pour toutes.\n\n### Quels formats puis-je saisir, et pourquoi 010.0.0.1 est-il refusé ? {#faq.formats}\n\n{{ui:fields.blockHint}} Un bloc IPv6 ne prend qu’une longueur de préfixe :\n{{logic:An IPv6 block takes a prefix length (/48), not a mask.}} Une adresse IPv6 peut être écrite sous toute forme de la\n[RFC 4291, section 2.2](https://www.rfc-editor.org/rfc/rfc4291.html#section-2.2), et peut porter un indice de zone après\n`%` ([RFC 4007, section 11](https://www.rfc-editor.org/rfc/rfc4007.html#section-11)) ; entre crochets, la zone s’écrit\n`%25` ([RFC 6874, section 2](https://www.rfc-editor.org/rfc/rfc6874.html#section-2)). Un port après une adresse\n(`192.0.2.1:443`, `[2001:db8::1]:443`) est vérifié et mis de côté, avec une note.\n\nIPv4 est lu comme quatre parties décimales de 0 à 255, rien d’autre. Les anciennes formes que des programmes lisent\ndifféremment sont refusées, et le message dit ce qu’un tel programme en ferait : une partie avec un zéro initial, que\n[`inet_addr`](https://pubs.opengroup.org/onlinepubs/9799919799/functions/inet_addr.html) lit en octal (`010.0.0.1` peut\nêtre 10.0.0.1 ou 8.0.0.1) ; une partie hexadécimale (`0x0a`) ; une adresse de deux ou trois parties, où des zéros sont\najoutés (`10.1` se lit 10.0.0.1) ; un nombre seul. Le message nomme la colonne de l’erreur (dans une liste, la ligne).\n\n### Quelle différence entre {{ui:tasks.split}} et {{ui:tasks.match}} ? {#faq.modes}\n\n{{ui:tasks.split}} coupe le bloc de {{ui:fields.block}} en sous-réseaux égaux. Par {{ui:fields.byPrefix}}, un /22\ndivisé en /24 donne quatre sous-réseaux /24. Par {{ui:fields.byCount}}, l’outil prend la puissance de deux suivante :\ntrois sous-réseaux en donnent quatre, et la ligne de résumé dit combien sont en trop. {{ui:tasks.match}} prend une liste\nd’adresses et une liste de blocs, et donne à chaque adresse le bloc le plus étroit qui la contient, comme un routeur\nchoisit le préfixe le plus long ; {{ui:tables.inBlocks}} dit combien de blocs la contiennent. Une adresse IPv4 ne\ncorrespond qu’à des blocs IPv4 : `::ffff:10.0.0.1` est une adresse IPv6 et n’est pas dans 10.0.0.0/8.\n\n### Quelle taille de liste peut-il prendre ? {#faq.limits}\n\n{{ui:fields.block}} prend jusqu’à {{facts.limits.MAX_FIELD}} caractères. Une liste de {{ui:tasks.match}} ou de\n{{ui:tasks.summarize}} prend jusqu’à {{facts.limits.MAX_ENTRIES}} entrées et {{facts.limits.MAX_LIST_CHARS}} caractères ;\nau-delà l’outil dit {{ui:lists.tooMany max=MAX_ENTRIES}} ou {{ui:lists.tooLong max=MAX_LIST_CHARS}} Jusqu’à\n{{facts.limits.LIVE_ENTRIES}} entrées sont calculées à chaque modification ; une liste plus longue va à un worker en\narrière-plan, la page reste donc réactive. Une division de toute taille est montrée page par page, et jusqu’à\n{{facts.limits.MAX_COPY_ROWS}} sous-réseaux peuvent être copiés d’un coup.\n\n### Fonctionne-t-il hors ligne ? Quelque chose est-il envoyé ? {#faq.sent}\n\nOui, il fonctionne hors ligne, et rien n’est envoyé : chaque calcul se fait dans l’onglet du navigateur, et le code de\nl’outil ne fait aucune requête réseau. {{ui:rows.reverse}} est seulement écrit : {{ui:explain.reverseNote}} Avec Pro,\nl’historique garde dans ce navigateur les blocs et les listes sur lesquels vous travaillez, en clair : un mot de passe\nprincipal ne les chiffre pas.\n\n## Outils liés {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   },
+   "pt_BR": {
+    "front": {
+     "slug": "subnet",
+     "params": {
+      "demo": {
+       "tour": "main",
+       "poster": "explained"
+      },
+      "settings": {
+       "task": {
+        "label": "ui:tasks.label",
+        "values": {
+         "explain": "ui:tasks.explain",
+         "match": "ui:tasks.match",
+         "split": "ui:tasks.split",
+         "summarize": "ui:tasks.summarize"
+        }
+       },
+       "by": {
+        "label": "ui:fields.splitBy",
+        "values": {
+         "prefix": "ui:fields.byPrefix",
+         "count": "ui:fields.byCount"
+        },
+        "shot": "split-count"
+       }
+      },
+      "limits": [
+       "MAX_FIELD",
+       "MAX_LIST_CHARS",
+       "MAX_ENTRIES",
+       "LIVE_ENTRIES",
+       "MAX_COPY_ROWS"
+      ],
+      "keyphrases": [
+       "calculadora de sub-rede",
+       "calculadora cidr"
+      ]
+     },
+     "title": "Calculadora de sub-redes IPv4 e IPv6",
+     "description": "Calcule rede, máscara, faixa e número de hosts de um bloco CIDR IPv4 ou IPv6, divida-o, associe endereços e resuma listas, offline em uma aba.",
+     "draft": true,
+     "keywords": [
+      "calculadora de sub-rede",
+      "calculadora cidr",
+      "calculadora de ip",
+      "calculadora de máscara de rede",
+      "sub-rede ipv6",
+      "dividir sub-rede",
+      "resumir cidr"
+     ]
+    },
+    "body": "\n# Calculadora de sub-redes IPv4 e IPv6\n\n{{facts.summary}}\n\n{{media.demo}}\n\nA Calculadora de Sub-redes lê um bloco IPv4 ou IPv6 e mostra o que ele contém: a rede, a máscara de rede e a máscara\ncuringa, o primeiro e o último endereço, o endereço de broadcast, os hosts utilizáveis e os bits em binário. Ela divide\num bloco em blocos menores, diz em qual bloco cai cada endereço de uma lista e transforma uma lista de blocos e faixas\nno menor número de blocos que os cobrem.\n\nAqui um endereço é apenas um número: a ferramenta funciona offline na aba do navegador, nada é enviado e nada é\nconsultado.\n\n## Como funciona {#how}\n\nEscolha uma tarefa em {{ui:tasks.label}}. Em {{ui:tasks.explain}}, digite um bloco em {{ui:fields.block}}: um bloco\nCIDR, um endereço com máscara de rede ou máscara curinga, ou um só endereço. As linhas acompanham cada edição, cada uma\ncom seu próprio botão de copiar. Um endereço com bits de host definidos é lido como o seu bloco, e uma nota abaixo do\ncampo avisa.\n\n{{ui:tasks.split}} mantém o mesmo bloco e o divide por um novo comprimento de prefixo ou por um número de sub-redes. A\ntabela é paginada, e uma divisão de até {{facts.limits.MAX_COPY_ROWS}} sub-redes pode ser copiada inteira.\n{{ui:tasks.match}} recebe uma lista de endereços e uma lista de blocos e dá a cada endereço o menor bloco que o contém.\n{{ui:tasks.summarize}} une blocos, endereços e faixas no menor número possível de blocos.\n\nUma lista de até {{facts.limits.LIVE_ENTRIES}} entradas é calculada a cada edição. Uma mais longa é tratada em um\nworker em segundo plano um instante depois de você parar de digitar, então a página continua respondendo.\n\n## Passo a passo {#steps}\n\n### Explicar um bloco e dividi-lo {#tour.main}\n\n1. Cole um endereço com seu prefixo: o bloco é explicado. {#step.main.paste}\n2. {{ui:tasks.split}} mantém o bloco. {#step.main.split}\n3. Um novo prefixo 24 o corta em quatro sub-redes. {#step.main.prefix}\n4. {{ui:split.copySubnets}} as coloca na área de transferência. {#step.main.copy}\n\n### Dividir em um número de sub-redes {#tour.count}\n\n1. {{ui:fields.byCount}} pergunta quantas sub-redes você precisa. {#step.count.by}\n2. Para três, o bloco é cortado em quatro iguais: a potência de dois mais próxima. {#step.count.number}\n\n### Associar endereços a blocos {#tour.match}\n\n1. Cole os endereços, um por linha. {#step.match.addresses}\n2. Cole os blocos: cada endereço recebe o menor bloco que o contém. {#step.match.blocks}\n3. {{ui:match.copyOutside}} copia os endereços que não estão em nenhum bloco. {#step.match.outside}\n\n### Resumir uma lista {#tour.summarize}\n\n1. Cole blocos, um por linha: os vizinhos são unidos em um só bloco. {#step.summarize.list}\n2. {{ui:summarize.copyAll}} coloca o resultado na área de transferência. {#step.summarize.copy}\n\n## Configurações {#settings}\n\n{{facts.settings}}\n\n- A tarefa com que a ferramenta abre: a que você usou por último. {#setting.task}\n- Como {{ui:tasks.split}} divide um bloco: em sub-redes de um novo comprimento de prefixo, ou em pelo menos um número de\n  sub-redes. {#setting.by}\n\n## Limites {#limits}\n\n{{facts.limits}}\n\n## O que fica no seu computador {#privacy}\n\n{{facts.history}}\n\n## A partir da nova guia {#new-tab}\n\n{{facts.newTab}}\n\n## Perguntas e respostas {#faq}\n\n### Quantos hosts utilizáveis há em uma sub-rede? {#faq.hosts}\n\nUm bloco com comprimento de prefixo n tem 2^(32 − n) endereços IPv4, ou 2^(128 − n) endereços IPv6. Em\n{{ui:tasks.explain}}, {{ui:rows.addresses}} dá o número exato, e {{ui:rows.hostCount}} dá os hosts utilizáveis com a\nregra embaixo:\n\n- IPv4: {{ui:explain.hostsAllBut4}} Um /24 tem 256 endereços e 254 hosts utilizáveis, um /30 tem 4 e 2.\n- Um /31: {{ui:explain.hostsPointToPoint4}} ([RFC 3021, seção 2](https://www.rfc-editor.org/rfc/rfc3021.html#section-2))\n- Um /32 ou um /128: {{ui:explain.hostsOne}}\n- IPv6: {{ui:explain.hostsAllBut6}} ([RFC 4291, seção 2.6.1](https://www.rfc-editor.org/rfc/rfc4291.html#section-2.6.1))\n- Um /127: {{ui:explain.hostsPointToPoint6}} ([RFC 6164, seção 5](https://www.rfc-editor.org/rfc/rfc6164.html#section-5))\n\nUm /64 IPv6 tem 2^64 endereços. Um bloco mais curto que /64 também mostra {{ui:rows.networks64}}: quantas redes /64 ele\ncontém.\n\n### O que são os endereços de rede e de broadcast? {#faq.broadcast}\n\nO endereço de rede é o primeiro endereço do bloco, com todos os bits de host em 0; a ferramenta o mostra em\n{{ui:rows.network}} com o comprimento do prefixo, e em {{ui:rows.first}}. O endereço de broadcast de um bloco IPv4 é o\núltimo endereço, com todos os bits de host em 1, também mostrado em {{ui:rows.last}}. Um /31 e um /32 não têm. Para um\n/31, a linha diz {{ui:explain.noBroadcast31}} Para um /32: {{ui:explain.noBroadcast32}} O IPv6 não tem endereço de\nbroadcast, então um bloco IPv6 não tem essa linha.\n\n### Como transformo um bloco CIDR em uma faixa de endereços, e uma faixa em blocos? {#faq.range}\n\nA faixa de um bloco são seu {{ui:rows.first}} e seu {{ui:rows.last}} em {{ui:tasks.explain}}; {{ui:rows.hosts}} dá a\nfaixa que um host pode ocupar. No sentido contrário, escreva a faixa como `a - b` em {{ui:tasks.summarize}}: ela dá o\nmenor número de blocos CIDR que cobrem exatamente esses endereços. Uma faixa digitada em {{ui:fields.block}} recebe\ncomo resposta {{ui:messages.rangeNotBlock}} {{ui:fields.summarizeRange}} leva você até lá. {{ui:tasks.summarize}}\ntambém une uma lista inteira: blocos, endereços e faixas, um por linha ou separados por vírgulas; os que se\nsobrepõem ou são adjacentes viram um só, e IPv4 e IPv6 são resumidos separadamente.\n\n### O que é uma máscara curinga? {#faq.wildcard}\n\nUma máscara de rede invertida: zeros para os bits de rede, uns para os bits de host, como a Cisco a escreve. A máscara\ncuringa de um /24 (255.255.255.0) é 0.0.0.255. {{ui:tasks.explain}} mostra {{ui:rows.wildcard}} para cada bloco IPv4.\nEm {{ui:fields.block}} você pode dar qualquer uma das máscaras depois do endereço: uns e depois zeros é lido como máscara\nde rede, zeros e depois uns como máscara curinga, e uma nota diz qual. Uma máscara que não é nenhuma das duas, como\n255.0.255.0, é recusada por não ser contígua. Duas máscaras que podem ser lidas dos dois jeitos são tomadas como\nmáscaras de rede, com uma nota, como\n{{logic:0.0.0.0 is read as a netmask (/0). As a wildcard mask (Cisco) it would mean one address: write /32 for that.}}\n\n### Um endereço é privado ou público? {#faq.private}\n\n{{ui:rows.kind}} nomeia a menor entrada dos registros de endereços da IANA que contém o bloco, como os de uso especial\n([IPv4](https://www.iana.org/assignments/iana-ipv4-special-registry),\n[IPv6](https://www.iana.org/assignments/iana-ipv6-special-registry)), com sua RFC e se o registro o marca como\nglobalmente alcançável. 10.0.0.0/8, 172.16.0.0/12 e 192.168.0.0/16 são {{logic:Private-Use}}\n([RFC 1918, seção 3](https://www.rfc-editor.org/rfc/rfc1918.html#section-3)); 100.64.0.0/10 é\n{{logic:Shared Address Space (carrier-grade NAT)}}; fc00::/7 é {{logic:Unique-Local}}. Um bloco IPv4 fora de qualquer\nfaixa especial é {{logic:Global unicast}}, e um bloco que contém faixas especiais sem estar dentro de uma é\n{{logic:Mixed}}. Os registros estão copiados na ferramenta, como lidos em {{logic:2026-11-22}}: nada é consultado.\n\n### Por que ele diz que há bits de host definidos? {#faq.host-bits}\n\n`10.0.12.5/22` é um endereço dentro de um bloco, não o bloco: seus bits de host não são todos 0. A ferramenta os zera,\nexplica o bloco `10.0.12.0/22`, e uma nota abaixo de {{ui:fields.block}} diz como o leu. O endereço que você digitou\nmantém sua própria linha {{ui:rows.address}}, e {{ui:rows.binary}} mostra seus bits. Em uma lista, essas linhas são\nlidas do mesmo modo, com uma só nota para todas.\n\n### Que formatos posso digitar, e por que 010.0.0.1 é recusado? {#faq.formats}\n\n{{ui:fields.blockHint}} Um bloco IPv6 aceita só comprimento de prefixo:\n{{logic:An IPv6 block takes a prefix length (/48), not a mask.}} Um endereço IPv6 pode ser escrito em qualquer forma da\n[RFC 4291, seção 2.2](https://www.rfc-editor.org/rfc/rfc4291.html#section-2.2), e pode levar um índice de zona depois\nde `%` ([RFC 4007, seção 11](https://www.rfc-editor.org/rfc/rfc4007.html#section-11)); entre colchetes, a zona se\nescreve `%25` ([RFC 6874, seção 2](https://www.rfc-editor.org/rfc/rfc6874.html#section-2)). Uma porta depois de um\nendereço (`192.0.2.1:443`, `[2001:db8::1]:443`) é verificada e posta de lado, com uma nota.\n\nO IPv4 é lido como quatro partes decimais de 0 a 255, nada além disso. Formas mais antigas, que os programas leem de\nmodos diferentes, são recusadas, e a mensagem diz o que um programa assim faria com elas: uma parte com zero à esquerda,\nque o [`inet_addr`](https://pubs.opengroup.org/onlinepubs/9799919799/functions/inet_addr.html) lê como octal\n(`010.0.0.1` pode ser 10.0.0.1 ou 8.0.0.1); uma parte hexadecimal (`0x0a`); um endereço de duas ou três partes, em que\nos zeros são preenchidos (`10.1` é lido como 10.0.0.1); um número único. A mensagem indica a coluna do erro (em uma\nlista, a linha).\n\n### Qual é a diferença entre {{ui:tasks.split}} e {{ui:tasks.match}}? {#faq.modes}\n\n{{ui:tasks.split}} corta o bloco de {{ui:fields.block}} em sub-redes iguais. Por {{ui:fields.byPrefix}}, um /22 dividido\nem /24 dá quatro sub-redes /24. Por {{ui:fields.byCount}}, a ferramenta toma a próxima potência de dois: três sub-redes\ndão quatro, e a linha de resumo diz quantas sobram. {{ui:tasks.match}} recebe uma lista de endereços e uma lista de\nblocos e dá a cada endereço o menor bloco que o contém, como um roteador escolhe o prefixo mais longo;\n{{ui:tables.inBlocks}} diz quantos blocos o contêm. Um endereço IPv4 só casa com blocos IPv4: `::ffff:10.0.0.1` é um\nendereço IPv6 e não está em 10.0.0.0/8.\n\n### Que tamanho de lista ele aguenta? {#faq.limits}\n\n{{ui:fields.block}} aceita até {{facts.limits.MAX_FIELD}} caracteres. Uma lista de {{ui:tasks.match}} ou\n{{ui:tasks.summarize}} aceita até {{facts.limits.MAX_ENTRIES}} entradas e {{facts.limits.MAX_LIST_CHARS}} caracteres;\nacima disso a ferramenta diz {{ui:lists.tooMany max=MAX_ENTRIES}} ou {{ui:lists.tooLong max=MAX_LIST_CHARS}} Até\n{{facts.limits.LIVE_ENTRIES}} entradas são calculadas a cada edição; uma lista mais longa vai para um worker em segundo\nplano, então a página continua respondendo. Uma divisão de qualquer tamanho é mostrada página por página, e até\n{{facts.limits.MAX_COPY_ROWS}} sub-redes podem ser copiadas de uma vez.\n\n### Funciona offline? Algo é enviado? {#faq.sent}\n\nSim, funciona offline, e nada é enviado: todo cálculo roda na aba do navegador, e o código da ferramenta não faz\nnenhuma requisição de rede. {{ui:rows.reverse}} é apenas escrito: {{ui:explain.reverseNote}} Com o Pro, o histórico\nguarda os blocos e listas em que você trabalha neste navegador, em claro: uma senha mestra não o criptografa.\n\n## Ferramentas relacionadas {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   },
+   "ru": {
+    "front": {
+     "slug": "subnet",
+     "params": {
+      "demo": {
+       "tour": "main",
+       "poster": "explained"
+      },
+      "settings": {
+       "task": {
+        "label": "ui:tasks.label",
+        "values": {
+         "explain": "ui:tasks.explain",
+         "match": "ui:tasks.match",
+         "split": "ui:tasks.split",
+         "summarize": "ui:tasks.summarize"
+        }
+       },
+       "by": {
+        "label": "ui:fields.splitBy",
+        "values": {
+         "prefix": "ui:fields.byPrefix",
+         "count": "ui:fields.byCount"
+        },
+        "shot": "split-count"
+       }
+      },
+      "limits": [
+       "MAX_FIELD",
+       "MAX_LIST_CHARS",
+       "MAX_ENTRIES",
+       "LIVE_ENTRIES",
+       "MAX_COPY_ROWS"
+      ],
+      "keyphrases": [
+       "калькулятор подсетей",
+       "калькулятор cidr"
+      ]
+     },
+     "title": "Калькулятор подсетей IPv4 и IPv6",
+     "description": "Вычислите сеть, маску, диапазон и число хостов блока CIDR IPv4 или IPv6, разделите его, сопоставьте адреса и обобщите списки — без сети, во вкладке.",
+     "draft": true,
+     "keywords": [
+      "калькулятор подсетей",
+      "калькулятор cidr",
+      "ip подсеть",
+      "калькулятор маски сети",
+      "подсеть ipv6",
+      "разделить подсеть",
+      "объединить cidr"
+     ]
+    },
+    "body": "\n# Калькулятор подсетей IPv4 и IPv6\n\n{{facts.summary}}\n\n{{media.demo}}\n\nКалькулятор подсетей читает блок IPv4 или IPv6 и показывает, что в нём: сеть, маску сети и обратную маску, первый и\nпоследний адрес, широковещательный адрес, доступные хосты и биты в двоичной записи. Он делит блок на меньшие, говорит, в\nкакой блок попадает каждый адрес списка, и превращает список блоков и диапазонов в наименьшее число блоков, которые их\nпокрывают.\n\nАдрес здесь — просто число: инструмент работает без сети во вкладке браузера, ничего не отправляется и ничего не\nзапрашивается.\n\n## Как это работает {#how}\n\nВыберите задачу в {{ui:tasks.label}}. В {{ui:tasks.explain}} введите блок в {{ui:fields.block}}: блок CIDR, адрес с\nмаской сети или обратной маской либо один адрес. Строки следуют за каждой правкой, у каждой своя кнопка копирования.\nАдрес с установленными битами хоста читается как его блок, и заметка под полем об этом говорит.\n\n{{ui:tasks.split}} оставляет тот же блок и делит его по новой длине префикса или по числу подсетей. Таблица разбита на\nстраницы, а деление на до {{facts.limits.MAX_COPY_ROWS}} подсетей можно скопировать целиком. {{ui:tasks.match}} берёт\nсписок адресов и список блоков и даёт каждому адресу самый узкий блок, который его содержит. {{ui:tasks.summarize}}\nсливает блоки, адреса и диапазоны в как можно меньшее число блоков.\n\nСписок до {{facts.limits.LIVE_ENTRIES}} записей вычисляется при каждой правке. Более длинный обрабатывается в фоновом\nworker через мгновение после остановки ввода, поэтому страница продолжает отвечать.\n\n## Пошагово {#steps}\n\n### Разберите блок и разделите его {#tour.main}\n\n1. Вставьте адрес с префиксом: его блок разобран. {#step.main.paste}\n2. {{ui:tasks.split}} оставляет блок. {#step.main.split}\n3. Новый префикс 24 режет его на четыре подсети. {#step.main.prefix}\n4. {{ui:split.copySubnets}} копирует их в буфер. {#step.main.copy}\n\n### Деление на число подсетей {#tour.count}\n\n1. {{ui:fields.byCount}} спрашивает, сколько подсетей нужно. {#step.count.by}\n2. Для трёх блок делится на четыре равные: ближайшая степень двойки. {#step.count.number}\n\n### Сопоставьте адреса с блоками {#tour.match}\n\n1. Вставьте адреса, по одному в строке. {#step.match.addresses}\n2. Вставьте блоки: каждый адрес получает самый узкий блок, который его содержит. {#step.match.blocks}\n3. {{ui:match.copyOutside}} копирует адреса, которых нет ни в одном блоке. {#step.match.outside}\n\n### Обобщите список {#tour.summarize}\n\n1. Вставьте блоки по одному в строке: соседние сливаются в один блок. {#step.summarize.list}\n2. {{ui:summarize.copyAll}} копирует результат в буфер. {#step.summarize.copy}\n\n## Настройки {#settings}\n\n{{facts.settings}}\n\n- Задача, с которой открывается инструмент: та, что вы использовали последней. {#setting.task}\n- Как {{ui:tasks.split}} делит блок: на подсети новой длины префикса или не меньше чем на заданное число подсетей.\n  {#setting.by}\n\n## Лимиты {#limits}\n\n{{facts.limits}}\n\n## Что остаётся на вашем компьютере {#privacy}\n\n{{facts.history}}\n\n## С новой вкладки {#new-tab}\n\n{{facts.newTab}}\n\n## Вопросы и ответы {#faq}\n\n### Сколько доступных хостов в подсети? {#faq.hosts}\n\nУ блока с длиной префикса n 2^(32 − n) адресов IPv4 или 2^(128 − n) адресов IPv6. В {{ui:tasks.explain}}\n{{ui:rows.addresses}} даёт число точно, а {{ui:rows.hostCount}} — доступные хосты с правилом под ним:\n\n- IPv4: {{ui:explain.hostsAllBut4}} У /24 256 адресов и 254 доступных хоста, у /30 — 4 и 2.\n- /31: {{ui:explain.hostsPointToPoint4}} ([RFC 3021, раздел 2](https://www.rfc-editor.org/rfc/rfc3021.html#section-2))\n- /32 или /128: {{ui:explain.hostsOne}}\n- IPv6: {{ui:explain.hostsAllBut6}} ([RFC 4291, раздел 2.6.1](https://www.rfc-editor.org/rfc/rfc4291.html#section-2.6.1))\n- /127: {{ui:explain.hostsPointToPoint6}} ([RFC 6164, раздел 5](https://www.rfc-editor.org/rfc/rfc6164.html#section-5))\n\nУ IPv6 /64 2^64 адресов. Блок короче /64 показывает ещё и {{ui:rows.networks64}}: сколько сетей /64 он содержит.\n\n### Что такое адрес сети и широковещательный адрес? {#faq.broadcast}\n\nАдрес сети — первый адрес блока, у которого все биты хоста равны 0; инструмент показывает его в {{ui:rows.network}} с\nдлиной префикса и в {{ui:rows.first}}. Широковещательный адрес блока IPv4 — последний адрес, у которого все биты хоста\nравны 1, он показан и в {{ui:rows.last}}. У /31 и /32 его нет. Для /31 строка говорит {{ui:explain.noBroadcast31}} Для\n/32: {{ui:explain.noBroadcast32}} В IPv6 широковещательного адреса нет, поэтому у блока IPv6 такой строки нет.\n\n### Как превратить блок CIDR в диапазон адресов, а диапазон — в блоки? {#faq.range}\n\nДиапазон блока — это его {{ui:rows.first}} и {{ui:rows.last}} в {{ui:tasks.explain}}; {{ui:rows.hosts}} даёт диапазон,\nкоторый может занять хост. В обратную сторону запишите диапазон как `a - b` в {{ui:tasks.summarize}}: он даст наименьшее\nчисло блоков CIDR, покрывающих ровно эти адреса. Диапазон, введённый в {{ui:fields.block}}, получает ответ\n{{ui:messages.rangeNotBlock}} {{ui:fields.summarizeRange}} переносит его туда. {{ui:tasks.summarize}} сливает и целый\nсписок: блоки, адреса и диапазоны, по одному в строке или через запятую; перекрывающиеся и соседние становятся одним, а\nIPv4 и IPv6 обобщаются отдельно.\n\n### Что такое обратная маска? {#faq.wildcard}\n\nПеревёрнутая маска сети: нули для битов сети, единицы для битов хоста, как её пишет Cisco. Обратная маска для /24\n(255.255.255.0) — 0.0.0.255. {{ui:tasks.explain}} показывает {{ui:rows.wildcard}} для каждого блока IPv4. В\n{{ui:fields.block}} после адреса можно дать любую из масок: единицы, затем нули читаются как маска сети, нули, затем\nединицы — как обратная маска, и заметка говорит какая. Маска, которая ни та ни другая, например 255.0.255.0,\nотклоняется как несмежная. Две маски, читаемые обоими способами, принимаются как маски сети, с заметкой, например\n{{logic:0.0.0.0 is read as a netmask (/0). As a wildcard mask (Cisco) it would mean one address: write /32 for that.}}\n\n### Адрес частный или публичный? {#faq.private}\n\n{{ui:rows.kind}} называет самую узкую запись реестров адресов IANA, которая содержит блок, например записи специального\nназначения ([IPv4](https://www.iana.org/assignments/iana-ipv4-special-registry),\n[IPv6](https://www.iana.org/assignments/iana-ipv6-special-registry)), с её RFC и тем, помечает ли реестр её как глобально\nдостижимую. 10.0.0.0/8, 172.16.0.0/12 и 192.168.0.0/16 — это {{logic:Private-Use}}\n([RFC 1918, раздел 3](https://www.rfc-editor.org/rfc/rfc1918.html#section-3)); 100.64.0.0/10 — это\n{{logic:Shared Address Space (carrier-grade NAT)}}; fc00::/7 — это {{logic:Unique-Local}}. Блок IPv4 вне специальных\nдиапазонов — {{logic:Global unicast}}, а блок, содержащий специальные диапазоны, но не лежащий внутри одного из них, —\n{{logic:Mixed}}. Реестры скопированы в инструмент в состоянии на {{logic:2026-11-22}}: ничего не запрашивается.\n\n### Почему он говорит, что биты хоста установлены? {#faq.host-bits}\n\n`10.0.12.5/22` — это адрес внутри блока, а не блок: его биты хоста не все равны 0. Инструмент сбрасывает их, разбирает\nблок `10.0.12.0/22`, а заметка под {{ui:fields.block}} говорит, как он его прочёл. Введённый вами адрес сохраняет свою\nстроку {{ui:rows.address}}, а {{ui:rows.binary}} показывает его биты. В списке такие строки читаются так же, с одной\nзаметкой на все.\n\n### Какие форматы можно вводить и почему 010.0.0.1 отклоняется? {#faq.formats}\n\n{{ui:fields.blockHint}} Блок IPv6 принимает только длину префикса:\n{{logic:An IPv6 block takes a prefix length (/48), not a mask.}} Адрес IPv6 можно писать в любой форме из\n[RFC 4291, раздел 2.2](https://www.rfc-editor.org/rfc/rfc4291.html#section-2.2), и он может нести индекс зоны после `%`\n([RFC 4007, раздел 11](https://www.rfc-editor.org/rfc/rfc4007.html#section-11)); в скобках зона пишется `%25`\n([RFC 6874, раздел 2](https://www.rfc-editor.org/rfc/rfc6874.html#section-2)). Порт после адреса (`192.0.2.1:443`,\n`[2001:db8::1]:443`) проверяется и откладывается в сторону, с заметкой.\n\nIPv4 читается как четыре десятичные части от 0 до 255, и никак иначе. Старые формы, которые программы читают по-разному,\nотклоняются, а сообщение говорит, что из них сделала бы такая программа: часть с ведущим нулём, которую\n[`inet_addr`](https://pubs.opengroup.org/onlinepubs/9799919799/functions/inet_addr.html) читает как восьмеричную\n(`010.0.0.1` может быть 10.0.0.1 или 8.0.0.1); шестнадцатеричная часть (`0x0a`); адрес из двух или трёх частей, где нули\nдополняются (`10.1` читается как 10.0.0.1); одно число. Сообщение называет столбец ошибки (в списке — строку).\n\n### Чем отличаются {{ui:tasks.split}} и {{ui:tasks.match}}? {#faq.modes}\n\n{{ui:tasks.split}} режет блок из {{ui:fields.block}} на равные подсети. По {{ui:fields.byPrefix}} /22, разделённый на\n/24, даёт четыре подсети /24. По {{ui:fields.byCount}} инструмент берёт следующую степень двойки: три подсети дают\nчетыре, а итоговая строка говорит, сколько из них лишние. {{ui:tasks.match}} берёт список адресов и список блоков и\nдаёт каждому адресу самый узкий блок, который его содержит, как маршрутизатор выбирает самый длинный префикс;\n{{ui:tables.inBlocks}} говорит, сколько блоков его содержат. Адрес IPv4 совпадает только с блоками IPv4:\n`::ffff:10.0.0.1` — это адрес IPv6, и в 10.0.0.0/8 его нет.\n\n### Какой длины список он принимает? {#faq.limits}\n\n{{ui:fields.block}} принимает до {{facts.limits.MAX_FIELD}} знаков. Список {{ui:tasks.match}} или {{ui:tasks.summarize}}\nпринимает до {{facts.limits.MAX_ENTRIES}} записей и {{facts.limits.MAX_LIST_CHARS}} знаков; больше — и инструмент скажет\n{{ui:lists.tooMany max=MAX_ENTRIES}} или {{ui:lists.tooLong max=MAX_LIST_CHARS}} До {{facts.limits.LIVE_ENTRIES}} записей\nвычисляется при каждой правке; более длинный список уходит в фоновый worker, поэтому страница продолжает отвечать.\nДеление любого размера показывается по страницам, а до {{facts.limits.MAX_COPY_ROWS}} подсетей можно скопировать\nсразу.\n\n### Работает ли он без сети? Отправляется ли что-нибудь? {#faq.sent}\n\nДа, он работает без сети, и ничего не отправляется: каждое вычисление идёт во вкладке браузера, а код инструмента не\nделает сетевых запросов. {{ui:rows.reverse}} только записывается: {{ui:explain.reverseNote}} С Pro история хранит в\nэтом браузере блоки и списки, с которыми вы работаете, открытым текстом: мастер-пароль их не шифрует.\n\n## Похожие инструменты {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
    }
   },
   "links": {
@@ -1793,19 +2064,34 @@
     {
      "tool": "number-base",
      "reason": {
-      "en": "Convert an address or a mask between binary, hex and decimal."
+      "en": "Convert an address or a mask between binary, hex and decimal.",
+      "de": "Wandeln Sie eine Adresse oder eine Maske zwischen Binär, Hex und Dezimal um.",
+      "es": "Convierte una dirección o una máscara entre binario, hexadecimal y decimal.",
+      "fr": "Convertissez une adresse ou un masque entre binaire, hex et décimal.",
+      "pt_BR": "Converta um endereço ou uma máscara entre binário, hex e decimal.",
+      "ru": "Переведите адрес или маску между двоичной, hex и десятичной записью."
      }
     },
     {
      "tool": "lines",
      "reason": {
-      "en": "Sort and deduplicate a list of addresses."
+      "en": "Sort and deduplicate a list of addresses.",
+      "de": "Sortieren und entdoppeln Sie eine Adressliste.",
+      "es": "Ordena y deduplica una lista de direcciones.",
+      "fr": "Triez et dédoublonnez une liste d’adresses.",
+      "pt_BR": "Ordene e remova duplicatas de uma lista de endereços.",
+      "ru": "Отсортируйте список адресов и уберите дубликаты."
      }
     },
     {
      "tool": "text-diff",
      "reason": {
-      "en": "Compare two lists of addresses side by side."
+      "en": "Compare two lists of addresses side by side.",
+      "de": "Vergleichen Sie zwei Adresslisten nebeneinander.",
+      "es": "Compara dos listas de direcciones lado a lado.",
+      "fr": "Comparez deux listes d’adresses côte à côte.",
+      "pt_BR": "Compare duas listas de endereços lado a lado.",
+      "ru": "Сравните два списка адресов рядом."
      }
     }
    ]
@@ -1814,7 +2100,7 @@
    "version": 1,
    "tool": "subnet",
    "facts": "41c61c03f1b3742f",
-   "links": "3e79cfb2b610cc41",
+   "links": "a0c6d6e7ca23d371",
    "tours": {
     "main": {
      "source": "e8fe62803406cd35",
@@ -1843,6 +2129,47 @@
     }
    },
    "pages": {
+    "de": {
+     "front": "f25d1825ef203845",
+     "sections": {
+      "_top": {
+       "text": "dfb2279c4b78597d",
+       "refs": "51f06b59def65ca8"
+      },
+      "how": {
+       "text": "bb6876ba153e7696",
+       "refs": "32fd9bcf749339f3"
+      },
+      "steps": {
+       "text": "63c8b014c5523e83",
+       "refs": "5571690b7794f0e3"
+      },
+      "settings": {
+       "text": "074ff7127c0b50b7",
+       "refs": "78f40a2c9e3f143a"
+      },
+      "limits": {
+       "text": "6133be9b05cbf074",
+       "refs": "93b6571506e69d04"
+      },
+      "privacy": {
+       "text": "ea371938f89a9553",
+       "refs": "4650a78357f15afb"
+      },
+      "new-tab": {
+       "text": "f20da4affd9d2891",
+       "refs": "241a95032ba48577"
+      },
+      "faq": {
+       "text": "e5843505e7145ba9",
+       "refs": "eb8c120641013c13"
+      },
+      "related": {
+       "text": "6e092719422dda30",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    },
     "en": {
      "front": "7ab0c0f9830089c4",
      "sections": {
@@ -1880,6 +2207,170 @@
       },
       "related": {
        "text": "a80875a5ef6ed01d",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    },
+    "es": {
+     "front": "cd4a355ba7933951",
+     "sections": {
+      "_top": {
+       "text": "9ac6369acc013ef4",
+       "refs": "eab9b6358964ab5a"
+      },
+      "how": {
+       "text": "4e306be36050b330",
+       "refs": "e833aae541288ca3"
+      },
+      "steps": {
+       "text": "7dd2b7bcb5a0e460",
+       "refs": "3f18e658c53548b0"
+      },
+      "settings": {
+       "text": "0b088a9dbc9bc91c",
+       "refs": "06e63cdabcc144c3"
+      },
+      "limits": {
+       "text": "7ac69069aedce3ff",
+       "refs": "93b6571506e69d04"
+      },
+      "privacy": {
+       "text": "c580002b1b9ab248",
+       "refs": "4650a78357f15afb"
+      },
+      "new-tab": {
+       "text": "9489cafc579369af",
+       "refs": "241a95032ba48577"
+      },
+      "faq": {
+       "text": "fcf0887282f2d2f8",
+       "refs": "545df84d08566e87"
+      },
+      "related": {
+       "text": "80f00eee19b568be",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    },
+    "fr": {
+     "front": "4251c8dad2dccc24",
+     "sections": {
+      "_top": {
+       "text": "43db6d2d4f587521",
+       "refs": "b9b85f34e4d96108"
+      },
+      "how": {
+       "text": "139e212e5fab030a",
+       "refs": "9ec4ae58b364234d"
+      },
+      "steps": {
+       "text": "bb42730afe3fc2b3",
+       "refs": "ff8d8176033432e2"
+      },
+      "settings": {
+       "text": "518f111e5364047f",
+       "refs": "298532b143e3f172"
+      },
+      "limits": {
+       "text": "cfdb15f7e5934b75",
+       "refs": "93b6571506e69d04"
+      },
+      "privacy": {
+       "text": "a66182140200e9ee",
+       "refs": "4650a78357f15afb"
+      },
+      "new-tab": {
+       "text": "175cf136d2f33dd1",
+       "refs": "241a95032ba48577"
+      },
+      "faq": {
+       "text": "ec4257ee60c51dfb",
+       "refs": "f55e04cbeb7ffaaf"
+      },
+      "related": {
+       "text": "9cf45614661c6c72",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    },
+    "pt_BR": {
+     "front": "8efcf5aaa70eb666",
+     "sections": {
+      "_top": {
+       "text": "c08808fd74477fab",
+       "refs": "aeb737cb19df71c2"
+      },
+      "how": {
+       "text": "2e70a365100e888e",
+       "refs": "0c652b21d8c5e581"
+      },
+      "steps": {
+       "text": "3356553088239925",
+       "refs": "afee950bbe6aaf0c"
+      },
+      "settings": {
+       "text": "5fcb7ee4953408fd",
+       "refs": "06e63cdabcc144c3"
+      },
+      "limits": {
+       "text": "cfdb15f7e5934b75",
+       "refs": "93b6571506e69d04"
+      },
+      "privacy": {
+       "text": "1c447220bacbfe78",
+       "refs": "4650a78357f15afb"
+      },
+      "new-tab": {
+       "text": "a4035b379c95b4b1",
+       "refs": "241a95032ba48577"
+      },
+      "faq": {
+       "text": "3a546ba88653d5bd",
+       "refs": "f2886a2c91ac04ad"
+      },
+      "related": {
+       "text": "3aa666a26cdf799b",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    },
+    "ru": {
+     "front": "8191f3ae7475d899",
+     "sections": {
+      "_top": {
+       "text": "765b1a15b485170b",
+       "refs": "83ae9bb87fe98cb5"
+      },
+      "how": {
+       "text": "08c4821d6ced2418",
+       "refs": "e1b9f66d2bac161c"
+      },
+      "steps": {
+       "text": "0530989dd7e1c8c2",
+       "refs": "daa9eddcd181b132"
+      },
+      "settings": {
+       "text": "a2f12e5a07c8b47c",
+       "refs": "9a8815ab5b009ede"
+      },
+      "limits": {
+       "text": "6e05d57a1298088d",
+       "refs": "93b6571506e69d04"
+      },
+      "privacy": {
+       "text": "a10e21117ad2feb2",
+       "refs": "4650a78357f15afb"
+      },
+      "new-tab": {
+       "text": "7695d015f1190e87",
+       "refs": "241a95032ba48577"
+      },
+      "faq": {
+       "text": "f6ba850b40be4392",
+       "refs": "a80c83678c8fecb4"
+      },
+      "related": {
+       "text": "228070ec3b187994",
        "refs": "7f8b85dbb5bbf36c"
       }
      }

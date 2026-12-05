@@ -3,7 +3,7 @@
  "version": 1,
  "from": {
   "version": "0.0.1",
-  "commit": "e7acf3f",
+  "commit": "e9a2756a",
   "dirty": false
  },
  "tool": "jwt",
@@ -1635,6 +1635,60 @@
    ]
   },
   "pages": {
+   "de": {
+    "front": {
+     "slug": "jwt",
+     "params": {
+      "demo": {
+       "tour": "main",
+       "poster": "verified"
+      },
+      "settings": {
+       "secretFormat": {
+        "label": "ui:options.secretFormat",
+        "values": {
+         "text": "ui:options.textUtf8",
+         "base64": "Base64",
+         "hex": "Hex",
+         "jwk": "JWK"
+        }
+       },
+       "compact": {
+        "label": "ui:options.compact",
+        "shot": "signed"
+       },
+       "signSecretFormat": {
+        "label": "ui:options.signingSecretFormat",
+        "values": {
+         "text": "ui:options.textUtf8",
+         "base64": "Base64",
+         "hex": "Hex",
+         "jwk": "JWK"
+        }
+       }
+      },
+      "limits": [
+       "MAX_TOKEN"
+      ],
+      "keyphrases": [
+       "jwt decoder",
+       "jwt signatur prüfen"
+      ]
+     },
+     "title": "JWT-Decoder und Signaturprüfung",
+     "description": "JSON Web Token dekodieren, Claims und Zeiten lesen und die Signatur mit Ihrem Secret oder öffentlichen Schlüssel prüfen. Alles im Tab, nichts wird gesendet.",
+     "draft": true,
+     "keywords": [
+      "jwt decoder",
+      "jwt dekodieren",
+      "jwt prüfen",
+      "jwt verify",
+      "jwt signatur prüfen",
+      "json web token"
+     ]
+    },
+    "body": "\n# JWT-Decoder und Signaturprüfung\n\n{{facts.summary}}\n\n{{media.demo}}\n\nDas JWT-Werkzeug zerlegt ein JSON Web Token in Header, Payload und Signatur, benennt die registrierten Claims, wandelt\ndie darin enthaltenen Zeiten in Datumsangaben um und prüft die Signatur mit dem Schlüssel, den Sie angeben.\n\nEs läuft im Browser-Tab, offline. Weder das Token noch der Schlüssel werden irgendwohin gesendet.\n\n## So funktioniert es {#how}\n\nFügen Sie ein Token in {{ui:options.token}} ein. Header und Payload werden sofort angezeigt, und eine Zeile sagt, wie\nlange das Token noch gültig ist. Solange Sie keinen Schlüssel angeben, meldet das Werkzeug {{ui:status.noKey}}: Das\nDekodieren allein beweist nicht, wer das Token ausgestellt hat.\n\nBei einem Token, das mit einem gemeinsamen Secret signiert ist, tippen Sie das Secret in {{ui:options.secret}} und\nwählen unter {{ui:options.secretFormat}}, wie es geschrieben ist. Bei einem Token, das mit einem privaten Schlüssel\nsigniert ist, fügen Sie den passenden öffentlichen Schlüssel in {{ui:options.publicKey}} ein. Stimmt die Signatur, meldet\ndas Werkzeug {{ui:status.valid}}.\n\nDer Modus {{ui:options.sign}} geht den umgekehrten Weg: Sie bearbeiten Header und Payload, geben einen Schlüssel an, und\ndas signierte Token entsteht beim Tippen.\n\n## Schritt für Schritt {#steps}\n\n### Ein Token dekodieren und seine Signatur prüfen {#tour.main}\n\n1. Token einfügen: sofort dekodiert. Ohne Schlüssel: {{ui:status.noKey}}. {#step.main.token}\n2. Registrierte Claims benannt, Zeiten als Datum. {#step.main.claims}\n3. Secret angeben: {{ui:status.valid}}. {#step.main.secret}\n\n### Ein Token signieren {#tour.sign}\n\n1. {{ui:options.sign}} öffnet Header und Payload zum Bearbeiten. {#step.sign.mode}\n2. Mit Schlüssel in {{ui:options.signingSecret}} erscheint das signierte Token. {#step.sign.key}\n\n## Einstellungen {#settings}\n\n{{facts.settings}}\n\n- Wie das Secret geschrieben ist: als Text, Base64, Hex oder JWK. {#setting.secretFormat}\n- Im Modus {{ui:options.sign}} wird das JSON ohne Leerzeichen und Zeilenumbrüche signiert. {#setting.compact}\n- Dasselbe für das Signier-Secret im Modus {{ui:options.sign}}, getrennt von dem im Modus {{ui:options.decode}}\n  gewählt. {#setting.signSecretFormat}\n\n## Grenzen {#limits}\n\n{{facts.limits}}\n\n## Was auf Ihrem Computer bleibt {#privacy}\n\n{{facts.history}}\n\n## Vom neuen Tab aus {#new-tab}\n\n{{facts.newTab}}\n\n## Fragen und Antworten {#faq}\n\n### Ist es sicher, hier ein Token einzufügen? {#faq.safe}\n\nToken und Schlüssel bleiben im Tab: Das Werkzeug dekodiert sie und prüft die Signatur mit der Web Crypto des Browsers,\nsein Code stellt keine Netzwerkanfrage, und es funktioniert offline. Ein Schlüssel oder eine Schlüsseladresse im Header\ndes Tokens wird nie abgerufen: {{ui:reasons.headerKey}} Mit Pro speichert der Verlauf Token nur mit einem Master-Passwort\nverschlüsselt und nie den Schlüssel, mit dem ein Token signiert wurde. Fügen Sie zum Prüfen einen privaten Schlüssel\nein, meldet das Werkzeug {{ui:reasons.privateKey}}\n\n### Kann ich ein JWT ohne das Secret dekodieren? {#faq.decode}\n\nJa. Ein signiertes Token ist nicht verschlüsselt: Header und Payload sind JSON in Base64url\n([RFC 4648, Abschnitt 5](https://www.rfc-editor.org/rfc/rfc4648.html#section-5)), und jeder, der das Token hat, kann sie\nlesen. Das Werkzeug zeigt sie, sobald Sie einfügen, und meldet {{ui:status.noKey}}, bis Sie einen Schlüssel angeben:\n{{ui:status.noKeyDetail}} Anders ist es bei einem verschlüsselten Token: {{ui:reasons.jwe}}\n\n### Welchen Schlüssel brauche ich: ein Secret oder einen öffentlichen Schlüssel? {#faq.key}\n\nDas `alg` des Tokens entscheidet ([RFC 7518, Abschnitt 3.1](https://www.rfc-editor.org/rfc/rfc7518.html#section-3.1)).\n{{logic:HS256}}, {{logic:HS384}} und {{logic:HS512}} sind HMAC mit einem gemeinsamen Secret: Tippen Sie es in\n{{ui:options.secret}} und wählen Sie sein {{ui:options.secretFormat}}. Die Algorithmen RS, PS und ES sowie EdDSA signieren\nmit einem privaten Schlüssel und werden mit dem passenden öffentlichen Schlüssel in {{ui:options.publicKey}} geprüft:\nPEM, ein Zertifikat, ein JWK oder ein JWKS. Bei einer falschen Schlüsselart nennt das Werkzeug, welche Art der\nAlgorithmus braucht.\n\n### Warum meldet es {{ui:status.invalid}}? {#faq.mismatch}\n\n{{ui:status.invalid}} heißt: Dieser Schlüssel hat diese Signatur nicht erzeugt. Es ist ein anderer Schlüssel, das Token\nwurde nach dem Signieren geändert, oder das Secret wird im falschen {{ui:options.secretFormat}} gelesen: Ein Secret, das\nin Base64 geschrieben ist und als {{ui:options.textUtf8}} gelesen wird, sind andere Bytes. Wird ein HMAC-Token mit etwas\ngeprüft, das wie ein öffentlicher Schlüssel aussieht, warnt das Werkzeug vor Algorithm Confusion, einem bekannten\nAngriff.\n\n### Was bedeuten die anderen Meldungen? {#faq.messages}\n\n- {{ui:status.unsecured}} Der Header enthält `\"alg\": \"none\"`\n  ([RFC 7519, Abschnitt 6](https://www.rfc-editor.org/rfc/rfc7519.html#section-6)).\n- Ein Zeichen, das in Base64url nicht vorkommt, mit Segment und Position: Ein Token in Standard-Base64 hat `+` und `/`,\n  wo Base64url `-` und `_` hat ([RFC 4648, Abschnitt 5](https://www.rfc-editor.org/rfc/rfc4648.html#section-5)).\n- Ein Segment mit `=`-Padding: JWT verwendet keines ([RFC 7515, Abschnitt 2](https://www.rfc-editor.org/rfc/rfc7515.html#section-2)).\n- {{ui:reasons.signatureDer}}\n- {{ui:reasons.shortRsa}}\n- {{ui:reasons.removedBearer}} Sie können den ganzen Wert des `Authorization`-Headers einfügen: Das Werkzeug entfernt\n  `Bearer`, Leerzeichen und Zeilenumbrüche und sagt es.\n\n### Was bedeuten exp, nbf und iat? {#faq.times}\n\nEs sind registrierte Claims ([RFC 7519, Abschnitt 4.1](https://www.rfc-editor.org/rfc/rfc7519.html#section-4.1)): `exp`\nist {{ui:claims.exp}}, `nbf` {{ui:claims.nbf}} und `iat` {{ui:claims.iat}}, jeweils in Sekunden seit 1970-01-01 UTC\n([RFC 7519, Abschnitt 2](https://www.rfc-editor.org/rfc/rfc7519.html#section-2)). Das Werkzeug zeigt jede als Datum und\nnennt exakt, wie lange das Token gültig bleibt, ohne Toleranz für Zeitabweichungen der Uhr. Ohne `exp` meldet es\n{{ui:times.noExpiry}}; eine Zeit, die keine Zahl ist, meldet {{ui:times.notNumericDate}}; eine Zeit, die wie\nMillisekunden aussieht, wird angemerkt.\n\n### Welche Algorithmen unterstützt es? {#faq.algorithms}\n\nEs prüft und signiert {{logic:HS256}}, {{logic:HS384}}, {{logic:HS512}}, {{logic:RS256}}, {{logic:RS384}},\n{{logic:RS512}}, {{logic:PS256}}, {{logic:PS384}}, {{logic:PS512}}, {{logic:ES256}}, {{logic:ES384}}, {{logic:ES512}},\n{{logic:EdDSA}} und {{logic:Ed25519}} ([RFC 7518](https://www.rfc-editor.org/rfc/rfc7518.html),\n[RFC 8037](https://www.rfc-editor.org/rfc/rfc8037.html)). {{ui:reasons.unavailableEs256k}}\n{{ui:reasons.unavailableEd448}}\n\n### Was ist der Unterschied zwischen {{ui:options.decode}} und {{ui:options.sign}}? {#faq.modes}\n\n{{ui:options.decode}} liest ein Token und prüft seine Signatur. {{ui:options.sign}} geht den umgekehrten Weg: Sie\nbearbeiten Header und Payload, geben ein Secret oder einen privaten Schlüssel an, und das signierte Token entsteht beim\nTippen; mit {{ui:options.compact}} wird das JSON ohne Leerzeichen und Zeilenumbrüche signiert. Das Signieren braucht\nimmer einen Schlüssel: {{ui:reasons.noneRefused}} Der Schlüssel, mit dem Sie signieren, wird nie gespeichert.\n\n### Wie groß darf ein Token sein? {#faq.limits}\n\nBis zu {{facts.limits.MAX_TOKEN}} Zeichen. Ein größeres: {{ui:messages.tooLarge max=MAX_TOKEN}}\n\n### Welchen Standards folgt es? {#faq.standards}\n\n[RFC 7519](https://www.rfc-editor.org/rfc/rfc7519.html) (JSON Web Token), [RFC 7515](https://www.rfc-editor.org/rfc/rfc7515.html)\n(die Signatur, JWS), [RFC 7518](https://www.rfc-editor.org/rfc/rfc7518.html) (die Algorithmen),\n[RFC 7517](https://www.rfc-editor.org/rfc/rfc7517.html) (Schlüssel als JWK und JWKS), [RFC 8037](https://www.rfc-editor.org/rfc/rfc8037.html)\n(EdDSA) und [RFC 4648](https://www.rfc-editor.org/rfc/rfc4648.html#section-5) (Base64url). Seine Meldungen nennen die\nAbschnitte, auf denen sie beruhen.\n\n## Ähnliche Werkzeuge {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   },
    "en": {
     "front": {
      "slug": "jwt",
@@ -1687,6 +1741,168 @@
      ]
     },
     "body": "\n# JWT decoder and signature check\n\n{{facts.summary}}\n\n{{media.demo}}\n\nThe JWT tool splits a JSON Web Token into its header, payload and signature, names the registered claims, turns the\ntimes in them into dates, and checks the signature with the key you give it.\n\nIt works in the browser tab, offline. Neither the token nor the key is sent anywhere.\n\n## How it works {#how}\n\nPaste a token into {{ui:options.token}}. The header and the payload are shown at once, and a line says how long the\ntoken is still valid. Until you give a key the tool says {{ui:status.noKey}}: decoding alone does not prove who made the\ntoken.\n\nFor a token signed with a shared secret, type the secret into {{ui:options.secret}} and choose how it is written in\n{{ui:options.secretFormat}}. For a token signed with a private key, paste the matching public key into\n{{ui:options.publicKey}}. When the signature matches, the tool says {{ui:status.valid}}.\n\n{{ui:options.sign}} mode goes the other way: edit the header and the payload, give a key, and the signed token is built\nas you type.\n\n## Step by step {#steps}\n\n### Decode a token and check its signature {#tour.main}\n\n1. Paste a token: it is decoded at once. Without a key the tool says {{ui:status.noKey}}. {#step.main.token}\n2. Each registered claim is named, and each time is shown as a date. {#step.main.claims}\n3. Give the secret: the tool says {{ui:status.valid}}. {#step.main.secret}\n\n### Sign a token {#tour.sign}\n\n1. {{ui:options.sign}} opens the header and the payload for editing. {#step.sign.mode}\n2. With a key in {{ui:options.signingSecret}}, the signed token appears below. {#step.sign.key}\n\n## Settings {#settings}\n\n{{facts.settings}}\n\n- How the secret is written: as text, Base64, hex or a JWK. {#setting.secretFormat}\n- In {{ui:options.sign}} mode, signs the JSON without spaces and line breaks. {#setting.compact}\n- The same for the signing secret in {{ui:options.sign}} mode, chosen apart from the one of {{ui:options.decode}} mode.\n  {#setting.signSecretFormat}\n\n## Limits {#limits}\n\n{{facts.limits}}\n\n## What stays on your computer {#privacy}\n\n{{facts.history}}\n\n## From the new tab {#new-tab}\n\n{{facts.newTab}}\n\n## Questions and answers {#faq}\n\n### Is it safe to paste a token here? {#faq.safe}\n\nThe token and the key stay in the tab: the tool decodes them and checks the signature with the browser's Web Crypto, its\ncode makes no network request, and it works offline. A key or a key address carried in the token's header is never\nfetched: {{ui:reasons.headerKey}} With Pro, the history keeps tokens only encrypted with a master password, and never\nthe key a token was signed with. If you paste a private key to verify, the tool says {{ui:reasons.privateKey}}\n\n### Can I decode a JWT without the secret? {#faq.decode}\n\nYes. A signed token is not encrypted: its header and payload are JSON in Base64url\n([RFC 4648, section 5](https://www.rfc-editor.org/rfc/rfc4648.html#section-5)), and anyone who has the token can read them.\nThe tool shows them as soon as you paste, and says {{ui:status.noKey}} until you give a key:\n{{ui:status.noKeyDetail}} An encrypted token is different: {{ui:reasons.jwe}}\n\n### Which key do I need: a secret or a public key? {#faq.key}\n\nThe token's `alg` decides ([RFC 7518, section 3.1](https://www.rfc-editor.org/rfc/rfc7518.html#section-3.1)).\n{{logic:HS256}}, {{logic:HS384}} and {{logic:HS512}} are HMAC with a shared secret: type it into {{ui:options.secret}}\nand choose its {{ui:options.secretFormat}}. RS, PS and ES algorithms and EdDSA sign with a private key and are checked\nwith the matching public key in {{ui:options.publicKey}}: PEM, a certificate, a JWK or a JWKS. Given the wrong kind of\nkey, the tool says which kind the algorithm needs.\n\n### Why does it say {{ui:status.invalid}}? {#faq.mismatch}\n\n{{ui:status.invalid}} means this key did not make this signature: it is another key, the token changed after signing,\nor the secret is read in the wrong {{ui:options.secretFormat}} — a secret written in Base64 and read as\n{{ui:options.textUtf8}} is other bytes. For an HMAC token checked with something that looks like a public key, the tool\nwarns of algorithm confusion, a known attack.\n\n### What do the other messages mean? {#faq.messages}\n\n- {{ui:status.unsecured}} The header says `\"alg\": \"none\"`\n  ([RFC 7519, section 6](https://www.rfc-editor.org/rfc/rfc7519.html#section-6)).\n- A character that is not used in Base64url, with the segment and the position: a token in standard Base64 has `+` and\n  `/` where Base64url has `-` and `_` ([RFC 4648, section 5](https://www.rfc-editor.org/rfc/rfc4648.html#section-5)).\n- A segment with `=` padding: JWT does not use it ([RFC 7515, section 2](https://www.rfc-editor.org/rfc/rfc7515.html#section-2)).\n- {{ui:reasons.signatureDer}}\n- {{ui:reasons.shortRsa}}\n- {{ui:reasons.removedBearer}} You can paste the whole `Authorization` header value: the tool takes away `Bearer`,\n  spaces and line breaks, and says so.\n\n### What do exp, nbf and iat mean? {#faq.times}\n\nThey are registered claims ([RFC 7519, section 4.1](https://www.rfc-editor.org/rfc/rfc7519.html#section-4.1)): `exp` is\n{{ui:claims.exp}}, `nbf` {{ui:claims.nbf}} and `iat` {{ui:claims.iat}}, each in seconds since 1970-01-01 UTC\n([RFC 7519, section 2](https://www.rfc-editor.org/rfc/rfc7519.html#section-2)). The tool shows each one as a date and says\nhow long the token stays valid, exactly, with no allowance for clock skew. Without `exp` it says\n{{ui:times.noExpiry}}; a time that is not a number says {{ui:times.notNumericDate}}; a time that looks like\nmilliseconds is pointed out.\n\n### Which algorithms does it support? {#faq.algorithms}\n\nIt checks and signs {{logic:HS256}}, {{logic:HS384}}, {{logic:HS512}}, {{logic:RS256}}, {{logic:RS384}},\n{{logic:RS512}}, {{logic:PS256}}, {{logic:PS384}}, {{logic:PS512}}, {{logic:ES256}}, {{logic:ES384}}, {{logic:ES512}},\n{{logic:EdDSA}} and {{logic:Ed25519}} ([RFC 7518](https://www.rfc-editor.org/rfc/rfc7518.html),\n[RFC 8037](https://www.rfc-editor.org/rfc/rfc8037.html)). {{ui:reasons.unavailableEs256k}}\n{{ui:reasons.unavailableEd448}}\n\n### What is the difference between {{ui:options.decode}} and {{ui:options.sign}}? {#faq.modes}\n\n{{ui:options.decode}} reads a token and checks its signature. {{ui:options.sign}} goes the other way: you edit the\nheader and the payload, give a secret or a private key, and the signed token is built as you type; with\n{{ui:options.compact}} the JSON is signed without spaces and line breaks. Signing always takes a key:\n{{ui:reasons.noneRefused}} The key you sign with is never kept.\n\n### How large a token can it take? {#faq.limits}\n\nUp to {{facts.limits.MAX_TOKEN}} characters. A larger one: {{ui:messages.tooLarge max=MAX_TOKEN}}\n\n### Which standards does it follow? {#faq.standards}\n\n[RFC 7519](https://www.rfc-editor.org/rfc/rfc7519.html) (JSON Web Token), [RFC 7515](https://www.rfc-editor.org/rfc/rfc7515.html)\n(the signature, JWS), [RFC 7518](https://www.rfc-editor.org/rfc/rfc7518.html) (the algorithms),\n[RFC 7517](https://www.rfc-editor.org/rfc/rfc7517.html) (keys as JWK and JWKS), [RFC 8037](https://www.rfc-editor.org/rfc/rfc8037.html)\n(EdDSA) and [RFC 4648](https://www.rfc-editor.org/rfc/rfc4648.html#section-5) (Base64url). Its messages name the sections\nthey rest on.\n\n## Related tools {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   },
+   "es": {
+    "front": {
+     "slug": "jwt",
+     "params": {
+      "demo": {
+       "tour": "main",
+       "poster": "verified"
+      },
+      "settings": {
+       "secretFormat": {
+        "label": "ui:options.secretFormat",
+        "values": {
+         "text": "ui:options.textUtf8",
+         "base64": "Base64",
+         "hex": "Hex",
+         "jwk": "JWK"
+        }
+       },
+       "compact": {
+        "label": "ui:options.compact",
+        "shot": "signed"
+       },
+       "signSecretFormat": {
+        "label": "ui:options.signingSecretFormat",
+        "values": {
+         "text": "ui:options.textUtf8",
+         "base64": "Base64",
+         "hex": "Hex",
+         "jwk": "JWK"
+        }
+       }
+      },
+      "limits": [
+       "MAX_TOKEN"
+      ],
+      "keyphrases": [
+       "decodificador jwt",
+       "comprobar firma jwt"
+      ]
+     },
+     "title": "Decodificador de JWT y comprobación de firma",
+     "description": "Decodifica un JSON Web Token, lee sus claims y fechas y comprueba su firma con tu secreto o clave pública. Todo ocurre en la pestaña: no se envía nada.",
+     "draft": true,
+     "keywords": [
+      "decodificador jwt",
+      "verificar jwt",
+      "decodificar jwt",
+      "firma jwt",
+      "json web token"
+     ]
+    },
+    "body": "\n# Decodificador de JWT y comprobación de firma\n\n{{facts.summary}}\n\n{{media.demo}}\n\nLa herramienta JWT divide un JSON Web Token en su encabezado, su carga y su firma, nombra los claims registrados,\nconvierte en fechas las horas que contienen y comprueba la firma con la clave que le des.\n\nFunciona en la pestaña del navegador, sin conexión. Ni el token ni la clave se envían a ningún sitio.\n\n## Cómo funciona {#how}\n\nPega un token en {{ui:options.token}}. El encabezado y la carga se muestran al instante, y una línea dice cuánto tiempo\nmás es válido el token. Hasta que des una clave, la herramienta dice {{ui:status.noKey}}: decodificar por sí solo no\nprueba quién creó el token.\n\nPara un token firmado con un secreto compartido, escribe el secreto en {{ui:options.secret}} y elige cómo está escrito en\n{{ui:options.secretFormat}}. Para un token firmado con una clave privada, pega la clave pública correspondiente en\n{{ui:options.publicKey}}. Cuando la firma coincide, la herramienta dice {{ui:status.valid}}.\n\nEl modo {{ui:options.sign}} va en el otro sentido: edita el encabezado y la carga, da una clave, y el token firmado se\nconstruye mientras escribes.\n\n## Paso a paso {#steps}\n\n### Decodifica un token y comprueba su firma {#tour.main}\n\n1. Pega un token: se decodifica al instante. Sin clave, dice {{ui:status.noKey}}. {#step.main.token}\n2. Cada claim lleva su nombre y cada hora sale como fecha. {#step.main.claims}\n3. Da el secreto: dice {{ui:status.valid}}. {#step.main.secret}\n\n### Firma un token {#tour.sign}\n\n1. {{ui:options.sign}} abre el encabezado y la carga para editarlos. {#step.sign.mode}\n2. Con una clave en {{ui:options.signingSecret}}, abajo aparece el token firmado. {#step.sign.key}\n\n## Ajustes {#settings}\n\n{{facts.settings}}\n\n- Cómo está escrito el secreto: como texto, Base64, hex o un JWK. {#setting.secretFormat}\n- En el modo {{ui:options.sign}}, firma el JSON sin espacios ni saltos de línea. {#setting.compact}\n- Lo mismo para el secreto de firma en el modo {{ui:options.sign}}, que se elige aparte del del modo\n  {{ui:options.decode}}. {#setting.signSecretFormat}\n\n## Límites {#limits}\n\n{{facts.limits}}\n\n## Qué se queda en tu ordenador {#privacy}\n\n{{facts.history}}\n\n## Desde la pestaña nueva {#new-tab}\n\n{{facts.newTab}}\n\n## Preguntas y respuestas {#faq}\n\n### ¿Es seguro pegar aquí un token? {#faq.safe}\n\nEl token y la clave se quedan en la pestaña: la herramienta los decodifica y comprueba la firma con la Web Crypto del\nnavegador, su código no hace ninguna petición de red y funciona sin conexión. Una clave o una dirección de clave que\nvenga en el encabezado del token nunca se descarga: {{ui:reasons.headerKey}} Con Pro, el historial guarda los tokens solo\ncifrados con una contraseña maestra, y nunca la clave con la que se firmó un token. Si pegas una clave privada para\nverificar, la herramienta dice {{ui:reasons.privateKey}}\n\n### ¿Puedo decodificar un JWT sin el secreto? {#faq.decode}\n\nSí. Un token firmado no está cifrado: su encabezado y su carga son JSON en Base64url\n([RFC 4648, sección 5](https://www.rfc-editor.org/rfc/rfc4648.html#section-5)), y cualquiera que tenga el token puede\nleerlos. La herramienta los muestra en cuanto pegas, y dice {{ui:status.noKey}} hasta que des una clave:\n{{ui:status.noKeyDetail}} Un token cifrado es distinto: {{ui:reasons.jwe}}\n\n### ¿Qué clave necesito: un secreto o una clave pública? {#faq.key}\n\nLo decide el `alg` del token ([RFC 7518, sección 3.1](https://www.rfc-editor.org/rfc/rfc7518.html#section-3.1)).\n{{logic:HS256}}, {{logic:HS384}} y {{logic:HS512}} son HMAC con un secreto compartido: escríbelo en\n{{ui:options.secret}} y elige su {{ui:options.secretFormat}}. Los algoritmos RS, PS y ES y EdDSA firman con una clave\nprivada y se comprueban con la clave pública correspondiente en {{ui:options.publicKey}}: PEM, un certificado, un JWK o\nun JWKS. Si le das una clave del tipo equivocado, la herramienta dice qué tipo necesita el algoritmo.\n\n### ¿Por qué dice {{ui:status.invalid}}? {#faq.mismatch}\n\n{{ui:status.invalid}} significa que esta clave no creó esta firma: es otra clave, el token cambió después de firmarse, o\nel secreto se lee en un {{ui:options.secretFormat}} equivocado: un secreto escrito en Base64 y leído como\n{{ui:options.textUtf8}} son otros bytes. Si un token HMAC se comprueba con algo que parece una clave pública, la\nherramienta avisa de la confusión de algoritmos, un ataque conocido.\n\n### ¿Qué significan los demás mensajes? {#faq.messages}\n\n- {{ui:status.unsecured}} El encabezado dice `\"alg\": \"none\"`\n  ([RFC 7519, sección 6](https://www.rfc-editor.org/rfc/rfc7519.html#section-6)).\n- Un carácter que no se usa en Base64url, con el segmento y la posición: un token en Base64 estándar tiene `+` y `/`\n  donde Base64url tiene `-` y `_` ([RFC 4648, sección 5](https://www.rfc-editor.org/rfc/rfc4648.html#section-5)).\n- Un segmento con relleno `=`: JWT no lo usa ([RFC 7515, sección 2](https://www.rfc-editor.org/rfc/rfc7515.html#section-2)).\n- {{ui:reasons.signatureDer}}\n- {{ui:reasons.shortRsa}}\n- {{ui:reasons.removedBearer}} Puedes pegar el valor completo de la cabecera `Authorization`: la herramienta quita\n  `Bearer`, los espacios y los saltos de línea, y lo dice.\n\n### ¿Qué significan exp, nbf e iat? {#faq.times}\n\nSon claims registrados ([RFC 7519, sección 4.1](https://www.rfc-editor.org/rfc/rfc7519.html#section-4.1)): `exp` es\n{{ui:claims.exp}}, `nbf` {{ui:claims.nbf}} e `iat` {{ui:claims.iat}}, cada uno en segundos desde 1970-01-01 UTC\n([RFC 7519, sección 2](https://www.rfc-editor.org/rfc/rfc7519.html#section-2)). La herramienta muestra cada uno como\nfecha y dice cuánto tiempo sigue siendo válido el token, con exactitud y sin margen por desfase de reloj. Sin `exp` dice\n{{ui:times.noExpiry}}; una hora que no es un número dice {{ui:times.notNumericDate}}; una hora que parece estar en\nmilisegundos se señala.\n\n### ¿Qué algoritmos admite? {#faq.algorithms}\n\nComprueba y firma {{logic:HS256}}, {{logic:HS384}}, {{logic:HS512}}, {{logic:RS256}}, {{logic:RS384}}, {{logic:RS512}},\n{{logic:PS256}}, {{logic:PS384}}, {{logic:PS512}}, {{logic:ES256}}, {{logic:ES384}}, {{logic:ES512}}, {{logic:EdDSA}} y\n{{logic:Ed25519}} ([RFC 7518](https://www.rfc-editor.org/rfc/rfc7518.html),\n[RFC 8037](https://www.rfc-editor.org/rfc/rfc8037.html)). {{ui:reasons.unavailableEs256k}}\n{{ui:reasons.unavailableEd448}}\n\n### ¿Qué diferencia hay entre {{ui:options.decode}} y {{ui:options.sign}}? {#faq.modes}\n\n{{ui:options.decode}} lee un token y comprueba su firma. {{ui:options.sign}} va en el otro sentido: editas el\nencabezado y la carga, das un secreto o una clave privada, y el token firmado se construye mientras escribes; con\n{{ui:options.compact}} el JSON se firma sin espacios ni saltos de línea. Firmar siempre requiere una clave:\n{{ui:reasons.noneRefused}} La clave con la que firmas nunca se guarda.\n\n### ¿Qué tamaño puede tener un token? {#faq.limits}\n\nHasta {{facts.limits.MAX_TOKEN}} caracteres. Uno mayor: {{ui:messages.tooLarge max=MAX_TOKEN}}\n\n### ¿Qué estándares sigue? {#faq.standards}\n\n[RFC 7519](https://www.rfc-editor.org/rfc/rfc7519.html) (JSON Web Token), [RFC 7515](https://www.rfc-editor.org/rfc/rfc7515.html)\n(la firma, JWS), [RFC 7518](https://www.rfc-editor.org/rfc/rfc7518.html) (los algoritmos),\n[RFC 7517](https://www.rfc-editor.org/rfc/rfc7517.html) (claves como JWK y JWKS), [RFC 8037](https://www.rfc-editor.org/rfc/rfc8037.html)\n(EdDSA) y [RFC 4648](https://www.rfc-editor.org/rfc/rfc4648.html#section-5) (Base64url). Sus mensajes nombran las\nsecciones en las que se apoyan.\n\n## Herramientas relacionadas {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   },
+   "fr": {
+    "front": {
+     "slug": "jwt",
+     "params": {
+      "demo": {
+       "tour": "main",
+       "poster": "verified"
+      },
+      "settings": {
+       "secretFormat": {
+        "label": "ui:options.secretFormat",
+        "values": {
+         "text": "ui:options.textUtf8",
+         "base64": "Base64",
+         "hex": "Hex",
+         "jwk": "JWK"
+        }
+       },
+       "compact": {
+        "label": "ui:options.compact",
+        "shot": "signed"
+       },
+       "signSecretFormat": {
+        "label": "ui:options.signingSecretFormat",
+        "values": {
+         "text": "ui:options.textUtf8",
+         "base64": "Base64",
+         "hex": "Hex",
+         "jwk": "JWK"
+        }
+       }
+      },
+      "limits": [
+       "MAX_TOKEN"
+      ],
+      "keyphrases": [
+       "décodeur jwt",
+       "vérification de signature jwt"
+      ]
+     },
+     "title": "Décodeur JWT et vérification de signature",
+     "description": "Décodez un JSON Web Token, lisez ses claims et ses dates, et vérifiez sa signature avec votre secret ou clé publique. Tout reste dans l’onglet.",
+     "draft": true,
+     "keywords": [
+      "décodeur jwt",
+      "décoder jwt",
+      "vérifier signature jwt",
+      "signature jwt",
+      "json web token",
+      "jwt decoder",
+      "jwt verify"
+     ]
+    },
+    "body": "\n# Décodeur JWT et vérification de signature\n\n{{facts.summary}}\n\n{{media.demo}}\n\nL’outil JWT découpe un JSON Web Token en en-tête, charge utile et signature, nomme les claims enregistrés, transforme les\ndates qu’ils contiennent en dates lisibles et vérifie la signature avec la clé que vous lui donnez.\n\nIl fonctionne dans l’onglet du navigateur, hors ligne. Ni le jeton ni la clé ne sont envoyés nulle part.\n\n## Comment ça marche {#how}\n\nCollez un jeton dans {{ui:options.token}}. L’en-tête et la charge utile s’affichent aussitôt, et une ligne indique\ncombien de temps le jeton reste valide. Tant que vous ne donnez pas de clé, l’outil affiche {{ui:status.noKey}} : le\ndécodage seul ne prouve pas qui a créé le jeton.\n\nPour un jeton signé avec un secret partagé, saisissez le secret dans {{ui:options.secret}} et choisissez sa notation\ndans {{ui:options.secretFormat}}. Pour un jeton signé avec une clé privée, collez la clé publique correspondante dans\n{{ui:options.publicKey}}. Quand la signature correspond, l’outil affiche {{ui:status.valid}}.\n\nLe mode {{ui:options.sign}} fonctionne dans l’autre sens : modifiez l’en-tête et la charge utile, donnez une clé, et le\njeton signé se construit au fil de la frappe.\n\n## Pas à pas {#steps}\n\n### Décoder un jeton et vérifier sa signature {#tour.main}\n\n1. Collez un jeton : il est décodé aussitôt. Sans clé : {{ui:status.noKey}}. {#step.main.token}\n2. Chaque claim enregistré est nommé, chaque date est lisible. {#step.main.claims}\n3. Donnez le secret : {{ui:status.valid}}. {#step.main.secret}\n\n### Signer un jeton {#tour.sign}\n\n1. {{ui:options.sign}} rend l’en-tête et la charge modifiables. {#step.sign.mode}\n2. Avec une clé dans {{ui:options.signingSecret}}, le jeton signé apparaît. {#step.sign.key}\n\n## Réglages {#settings}\n\n{{facts.settings}}\n\n- La notation du secret : texte, Base64, hexadécimal ou JWK. {#setting.secretFormat}\n- En mode {{ui:options.sign}}, signe le JSON sans espaces ni sauts de ligne. {#setting.compact}\n- La même chose pour le secret de signature en mode {{ui:options.sign}}, choisie à part de celle du mode\n  {{ui:options.decode}}. {#setting.signSecretFormat}\n\n## Limites {#limits}\n\n{{facts.limits}}\n\n## Ce qui reste sur votre ordinateur {#privacy}\n\n{{facts.history}}\n\n## Depuis le nouvel onglet {#new-tab}\n\n{{facts.newTab}}\n\n## Questions et réponses {#faq}\n\n### Est-il sûr de coller un jeton ici ? {#faq.safe}\n\nLe jeton et la clé restent dans l’onglet : l’outil les décode et vérifie la signature avec la Web Crypto du navigateur,\nson code ne fait aucune requête réseau, et il fonctionne hors ligne. Une clé ou une adresse de clé portée par l’en-tête\ndu jeton n’est jamais téléchargée : {{ui:reasons.headerKey}} Avec Pro, l’historique ne conserve les jetons que chiffrés\npar un mot de passe principal, et jamais la clé avec laquelle un jeton a été signé. Si vous collez une clé privée pour\nvérifier, l’outil indique {{ui:reasons.privateKey}}\n\n### Puis-je décoder un JWT sans le secret ? {#faq.decode}\n\nOui. Un jeton signé n’est pas chiffré : son en-tête et sa charge utile sont du JSON en Base64url\n([RFC 4648, section 5](https://www.rfc-editor.org/rfc/rfc4648.html#section-5)), et quiconque a le jeton peut les lire.\nL’outil les affiche dès que vous collez, et indique {{ui:status.noKey}} tant que vous ne donnez pas de clé :\n{{ui:status.noKeyDetail}} Un jeton chiffré est différent : {{ui:reasons.jwe}}\n\n### De quelle clé ai-je besoin : un secret ou une clé publique ? {#faq.key}\n\nC’est l’`alg` du jeton qui décide ([RFC 7518, section 3.1](https://www.rfc-editor.org/rfc/rfc7518.html#section-3.1)).\n{{logic:HS256}}, {{logic:HS384}} et {{logic:HS512}} sont des HMAC avec un secret partagé : saisissez-le dans\n{{ui:options.secret}} et choisissez sa {{ui:options.secretFormat}}. Les algorithmes RS, PS et ES et EdDSA signent avec\nune clé privée et se vérifient avec la clé publique correspondante dans {{ui:options.publicKey}} : PEM, certificat, JWK\nou JWKS. Si la clé n’est pas du bon type, l’outil indique de quel type l’algorithme a besoin.\n\n### Pourquoi indique-t-il {{ui:status.invalid}} ? {#faq.mismatch}\n\n{{ui:status.invalid}} signifie que cette clé n’a pas produit cette signature : c’est une autre clé, le jeton a changé\naprès la signature, ou le secret est lu dans la mauvaise {{ui:options.secretFormat}} — un secret écrit en Base64 et lu\ncomme {{ui:options.textUtf8}} donne d’autres octets. Pour un jeton HMAC vérifié avec quelque chose qui ressemble à une\nclé publique, l’outil avertit d’une confusion d’algorithmes, une attaque connue.\n\n### Que signifient les autres messages ? {#faq.messages}\n\n- {{ui:status.unsecured}} L’en-tête indique `\"alg\": \"none\"`\n  ([RFC 7519, section 6](https://www.rfc-editor.org/rfc/rfc7519.html#section-6)).\n- Un caractère qui n’est pas utilisé en Base64url, avec le segment et la position : un jeton en Base64 standard a `+` et\n  `/` là où Base64url a `-` et `_` ([RFC 4648, section 5](https://www.rfc-editor.org/rfc/rfc4648.html#section-5)).\n- Un segment avec un remplissage `=` : JWT ne l’utilise pas ([RFC 7515, section 2](https://www.rfc-editor.org/rfc/rfc7515.html#section-2)).\n- {{ui:reasons.signatureDer}}\n- {{ui:reasons.shortRsa}}\n- {{ui:reasons.removedBearer}} Vous pouvez coller toute la valeur de l’en-tête `Authorization` : l’outil retire `Bearer`,\n  les espaces et les sauts de ligne, et le signale.\n\n### Que signifient exp, nbf et iat ? {#faq.times}\n\nCe sont des claims enregistrés ([RFC 7519, section 4.1](https://www.rfc-editor.org/rfc/rfc7519.html#section-4.1)) :\n`exp` est {{ui:claims.exp}}, `nbf` {{ui:claims.nbf}} et `iat` {{ui:claims.iat}}, chacun en secondes depuis le\n1970-01-01 UTC ([RFC 7519, section 2](https://www.rfc-editor.org/rfc/rfc7519.html#section-2)). L’outil affiche chacun\nsous forme de date et indique précisément combien de temps le jeton reste valide, sans aucune tolérance pour le\ndécalage d’horloge. Sans `exp`, il affiche {{ui:times.noExpiry}} ; une date qui n’est pas un nombre affiche\n{{ui:times.notNumericDate}} ; une date qui ressemble à des millisecondes est signalée.\n\n### Quels algorithmes sont pris en charge ? {#faq.algorithms}\n\nIl vérifie et signe {{logic:HS256}}, {{logic:HS384}}, {{logic:HS512}}, {{logic:RS256}}, {{logic:RS384}},\n{{logic:RS512}}, {{logic:PS256}}, {{logic:PS384}}, {{logic:PS512}}, {{logic:ES256}}, {{logic:ES384}}, {{logic:ES512}},\n{{logic:EdDSA}} et {{logic:Ed25519}} ([RFC 7518](https://www.rfc-editor.org/rfc/rfc7518.html),\n[RFC 8037](https://www.rfc-editor.org/rfc/rfc8037.html)). {{ui:reasons.unavailableEs256k}}\n{{ui:reasons.unavailableEd448}}\n\n### Quelle est la différence entre {{ui:options.decode}} et {{ui:options.sign}} ? {#faq.modes}\n\n{{ui:options.decode}} lit un jeton et vérifie sa signature. {{ui:options.sign}} fonctionne dans l’autre sens : vous\nmodifiez l’en-tête et la charge utile, donnez un secret ou une clé privée, et le jeton signé se construit au fil de la\nfrappe ; avec {{ui:options.compact}}, le JSON est signé sans espaces ni sauts de ligne. Signer demande toujours une clé :\n{{ui:reasons.noneRefused}} La clé avec laquelle vous signez n’est jamais conservée.\n\n### Quelle taille de jeton peut-il traiter ? {#faq.limits}\n\nJusqu’à {{facts.limits.MAX_TOKEN}} caractères. Pour un jeton plus grand : {{ui:messages.tooLarge max=MAX_TOKEN}}\n\n### Quelles normes suit-il ? {#faq.standards}\n\n[RFC 7519](https://www.rfc-editor.org/rfc/rfc7519.html) (JSON Web Token), [RFC 7515](https://www.rfc-editor.org/rfc/rfc7515.html)\n(la signature, JWS), [RFC 7518](https://www.rfc-editor.org/rfc/rfc7518.html) (les algorithmes),\n[RFC 7517](https://www.rfc-editor.org/rfc/rfc7517.html) (les clés au format JWK et JWKS), [RFC 8037](https://www.rfc-editor.org/rfc/rfc8037.html)\n(EdDSA) et [RFC 4648](https://www.rfc-editor.org/rfc/rfc4648.html#section-5) (Base64url). Ses messages nomment les\nsections sur lesquelles ils reposent.\n\n## Outils associés {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   },
+   "pt_BR": {
+    "front": {
+     "slug": "jwt",
+     "params": {
+      "demo": {
+       "tour": "main",
+       "poster": "verified"
+      },
+      "settings": {
+       "secretFormat": {
+        "label": "ui:options.secretFormat",
+        "values": {
+         "text": "ui:options.textUtf8",
+         "base64": "Base64",
+         "hex": "Hex",
+         "jwk": "JWK"
+        }
+       },
+       "compact": {
+        "label": "ui:options.compact",
+        "shot": "signed"
+       },
+       "signSecretFormat": {
+        "label": "ui:options.signingSecretFormat",
+        "values": {
+         "text": "ui:options.textUtf8",
+         "base64": "Base64",
+         "hex": "Hex",
+         "jwk": "JWK"
+        }
+       }
+      },
+      "limits": [
+       "MAX_TOKEN"
+      ],
+      "keyphrases": [
+       "decodificador jwt",
+       "verificação de assinatura jwt"
+      ]
+     },
+     "title": "Decodificador JWT e verificação de assinatura",
+     "description": "Decodifique um JSON Web Token, leia seus claims e horários e verifique a assinatura com seu segredo ou chave pública. Tudo acontece na guia: nada é enviado.",
+     "draft": true,
+     "keywords": [
+      "decodificador jwt",
+      "decodificar jwt",
+      "verificar assinatura jwt",
+      "assinatura jwt",
+      "json web token",
+      "jwt decoder"
+     ]
+    },
+    "body": "\n# Decodificador JWT e verificação de assinatura\n\n{{facts.summary}}\n\n{{media.demo}}\n\nA ferramenta JWT divide um JSON Web Token em cabeçalho, payload e assinatura, dá nome aos claims registrados, converte\nos horários que eles trazem em datas e verifica a assinatura com a chave que você fornecer.\n\nEla funciona na guia do navegador, offline. Nem o token nem a chave são enviados a lugar nenhum.\n\n## Como funciona {#how}\n\nCole um token em {{ui:options.token}}. O cabeçalho e o payload aparecem na hora, e uma linha diz por quanto tempo o token\nainda é válido. Enquanto você não fornece uma chave, a ferramenta diz {{ui:status.noKey}}: só decodificar não prova quem\ncriou o token.\n\nPara um token assinado com um segredo compartilhado, digite o segredo em {{ui:options.secret}} e escolha como ele está\nescrito em {{ui:options.secretFormat}}. Para um token assinado com uma chave privada, cole a chave pública\ncorrespondente em {{ui:options.publicKey}}. Quando a assinatura confere, a ferramenta diz {{ui:status.valid}}.\n\nO modo {{ui:options.sign}} faz o caminho inverso: edite o cabeçalho e o payload, forneça uma chave, e o token assinado é\nmontado enquanto você digita.\n\n## Passo a passo {#steps}\n\n### Decodificar um token e verificar a assinatura {#tour.main}\n\n1. Cole um token: ele é decodificado na hora. Sem chave, aparece {{ui:status.noKey}}. {#step.main.token}\n2. Cada claim tem nome, e cada horário vira data. {#step.main.claims}\n3. Com o segredo: {{ui:status.valid}}. {#step.main.secret}\n\n### Assinar um token {#tour.sign}\n\n1. {{ui:options.sign}} abre o cabeçalho e o payload para edição. {#step.sign.mode}\n2. Com uma chave em {{ui:options.signingSecret}}, o token assinado aparece abaixo. {#step.sign.key}\n\n## Configurações {#settings}\n\n{{facts.settings}}\n\n- Como o segredo está escrito: como texto, Base64, hex ou JWK. {#setting.secretFormat}\n- No modo {{ui:options.sign}}, assina o JSON sem espaços e quebras de linha. {#setting.compact}\n- O mesmo para o segredo de assinatura no modo {{ui:options.sign}}, escolhido à parte do segredo do modo\n  {{ui:options.decode}}. {#setting.signSecretFormat}\n\n## Limites {#limits}\n\n{{facts.limits}}\n\n## O que fica no seu computador {#privacy}\n\n{{facts.history}}\n\n## A partir da nova guia {#new-tab}\n\n{{facts.newTab}}\n\n## Perguntas e respostas {#faq}\n\n### É seguro colar um token aqui? {#faq.safe}\n\nO token e a chave ficam na guia: a ferramenta os decodifica e verifica a assinatura com a Web Crypto do navegador, o\ncódigo dela não faz nenhuma requisição de rede e ela funciona offline. Uma chave ou um endereço de chave presente no\ncabeçalho do token nunca é buscado: {{ui:reasons.headerKey}} Com o Pro, o histórico guarda tokens apenas criptografados\ncom uma senha mestra, e nunca a chave com que o token foi assinado. Se você colar uma chave privada para verificar, a\nferramenta diz {{ui:reasons.privateKey}}\n\n### Posso decodificar um JWT sem o segredo? {#faq.decode}\n\nSim. Um token assinado não é criptografado: seu cabeçalho e seu payload são JSON em Base64url\n([RFC 4648, seção 5](https://www.rfc-editor.org/rfc/rfc4648.html#section-5)), e qualquer pessoa com o token pode lê-los.\nA ferramenta os mostra assim que você cola, e diz {{ui:status.noKey}} até você fornecer uma chave:\n{{ui:status.noKeyDetail}} Um token criptografado é outra coisa: {{ui:reasons.jwe}}\n\n### De qual chave preciso: um segredo ou uma chave pública? {#faq.key}\n\nO `alg` do token decide ([RFC 7518, seção 3.1](https://www.rfc-editor.org/rfc/rfc7518.html#section-3.1)).\n{{logic:HS256}}, {{logic:HS384}} e {{logic:HS512}} são HMAC com um segredo compartilhado: digite-o em\n{{ui:options.secret}} e escolha o {{ui:options.secretFormat}} dele. Os algoritmos RS, PS e ES e o EdDSA assinam com uma\nchave privada e são verificados com a chave pública correspondente em {{ui:options.publicKey}}: PEM, um certificado, um\nJWK ou um JWKS. Se o tipo de chave estiver errado, a ferramenta diz qual tipo o algoritmo exige.\n\n### Por que aparece {{ui:status.invalid}}? {#faq.mismatch}\n\n{{ui:status.invalid}} significa que esta chave não gerou esta assinatura: é outra chave, o token mudou depois de\nassinado, ou o segredo está sendo lido no {{ui:options.secretFormat}} errado — um segredo escrito em Base64 e lido como\n{{ui:options.textUtf8}} são outros bytes. Para um token HMAC verificado com algo que parece uma chave pública, a\nferramenta avisa sobre confusão de algoritmos, um ataque conhecido.\n\n### O que significam as outras mensagens? {#faq.messages}\n\n- {{ui:status.unsecured}} O cabeçalho diz `\"alg\": \"none\"`\n  ([RFC 7519, seção 6](https://www.rfc-editor.org/rfc/rfc7519.html#section-6)).\n- Um caractere que não é usado em Base64url, com o segmento e a posição: um token em Base64 padrão tem `+` e `/` onde o\n  Base64url tem `-` e `_` ([RFC 4648, seção 5](https://www.rfc-editor.org/rfc/rfc4648.html#section-5)).\n- Um segmento com preenchimento `=`: o JWT não o usa ([RFC 7515, seção 2](https://www.rfc-editor.org/rfc/rfc7515.html#section-2)).\n- {{ui:reasons.signatureDer}}\n- {{ui:reasons.shortRsa}}\n- {{ui:reasons.removedBearer}} Você pode colar o valor inteiro do cabeçalho `Authorization`: a ferramenta tira o\n  `Bearer`, os espaços e as quebras de linha, e avisa.\n\n### O que significam exp, nbf e iat? {#faq.times}\n\nSão claims registrados ([RFC 7519, seção 4.1](https://www.rfc-editor.org/rfc/rfc7519.html#section-4.1)): `exp` é\n{{ui:claims.exp}}, `nbf` {{ui:claims.nbf}} e `iat` {{ui:claims.iat}}, cada um em segundos desde 1970-01-01 UTC\n([RFC 7519, seção 2](https://www.rfc-editor.org/rfc/rfc7519.html#section-2)). A ferramenta mostra cada um como data e\ndiz por quanto tempo o token continua válido, com exatidão, sem tolerância para diferença de relógio. Sem `exp`, ela diz\n{{ui:times.noExpiry}}; um horário que não é número diz {{ui:times.notNumericDate}}; um horário que parece estar em\nmilissegundos é apontado.\n\n### Quais algoritmos ele aceita? {#faq.algorithms}\n\nEle verifica e assina {{logic:HS256}}, {{logic:HS384}}, {{logic:HS512}}, {{logic:RS256}}, {{logic:RS384}},\n{{logic:RS512}}, {{logic:PS256}}, {{logic:PS384}}, {{logic:PS512}}, {{logic:ES256}}, {{logic:ES384}}, {{logic:ES512}},\n{{logic:EdDSA}} e {{logic:Ed25519}} ([RFC 7518](https://www.rfc-editor.org/rfc/rfc7518.html),\n[RFC 8037](https://www.rfc-editor.org/rfc/rfc8037.html)). {{ui:reasons.unavailableEs256k}}\n{{ui:reasons.unavailableEd448}}\n\n### Qual é a diferença entre {{ui:options.decode}} e {{ui:options.sign}}? {#faq.modes}\n\n{{ui:options.decode}} lê um token e verifica a assinatura. {{ui:options.sign}} faz o caminho inverso: você edita o\ncabeçalho e o payload, fornece um segredo ou uma chave privada, e o token assinado é montado enquanto você digita; com\n{{ui:options.compact}}, o JSON é assinado sem espaços e quebras de linha. Assinar sempre exige uma chave:\n{{ui:reasons.noneRefused}} A chave com que você assina nunca é guardada.\n\n### Que tamanho de token ele aceita? {#faq.limits}\n\nAté {{facts.limits.MAX_TOKEN}} caracteres. Um token maior: {{ui:messages.tooLarge max=MAX_TOKEN}}\n\n### Quais padrões ele segue? {#faq.standards}\n\n[RFC 7519](https://www.rfc-editor.org/rfc/rfc7519.html) (JSON Web Token), [RFC 7515](https://www.rfc-editor.org/rfc/rfc7515.html)\n(a assinatura, JWS), [RFC 7518](https://www.rfc-editor.org/rfc/rfc7518.html) (os algoritmos),\n[RFC 7517](https://www.rfc-editor.org/rfc/rfc7517.html) (chaves como JWK e JWKS), [RFC 8037](https://www.rfc-editor.org/rfc/rfc8037.html)\n(EdDSA) e [RFC 4648](https://www.rfc-editor.org/rfc/rfc4648.html#section-5) (Base64url). Suas mensagens citam as seções\nem que se baseiam.\n\n## Ferramentas relacionadas {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
    },
    "ru": {
     "front": {
@@ -1760,6 +1976,10 @@
      "tool": "base64",
      "reason": {
       "en": "A token's parts are Base64url: decode one of them by hand.",
+      "de": "Die Teile eines Tokens sind Base64url: Dekodieren Sie einen davon von Hand.",
+      "es": "Las partes de un token están en Base64url: decodifica una a mano.",
+      "fr": "Les parties d’un jeton sont en Base64url : décodez-en une à la main.",
+      "pt_BR": "As partes de um token estão em Base64url: decodifique uma delas manualmente.",
       "ru": "Части токена записаны в Base64url: расшифруйте любую вручную."
      }
     },
@@ -1767,6 +1987,10 @@
      "tool": "json",
      "reason": {
       "en": "Format the header or the payload as JSON.",
+      "de": "Formatieren Sie den Header oder den Payload als JSON.",
+      "es": "Da formato a la cabecera o al payload como JSON.",
+      "fr": "Formatez l’en-tête ou la charge utile en JSON.",
+      "pt_BR": "Formate o cabeçalho ou o payload como JSON.",
       "ru": "Отформатируйте заголовок или полезную нагрузку как JSON."
      }
     },
@@ -1774,6 +1998,10 @@
      "tool": "keys",
      "reason": {
       "en": "Generate the key pair a token is signed with, or convert it between PEM and JWK.",
+      "de": "Erzeugen Sie das Schlüsselpaar eines Tokens oder wandeln Sie es zwischen PEM und JWK um.",
+      "es": "Genera el par de claves con el que se firma un token, o conviértelo entre PEM y JWK.",
+      "fr": "Générez la paire de clés d’un jeton, ou convertissez-la entre PEM et JWK.",
+      "pt_BR": "Gere o par de chaves com que um token é assinado, ou converta-o entre PEM e JWK.",
       "ru": "Создайте пару ключей для подписи токена или преобразуйте её между PEM и JWK."
      }
     },
@@ -1781,6 +2009,10 @@
      "tool": "x509",
      "reason": {
       "en": "Read the certificate a public key comes from.",
+      "de": "Lesen Sie das Zertifikat, aus dem ein öffentlicher Schlüssel stammt.",
+      "es": "Lee el certificado del que procede una clave pública.",
+      "fr": "Lisez le certificat dont vient une clé publique.",
+      "pt_BR": "Leia o certificado de onde vem uma chave pública.",
       "ru": "Прочитайте сертификат, из которого взят открытый ключ."
      }
     },
@@ -1788,6 +2020,10 @@
      "tool": "unix-time",
      "reason": {
       "en": "exp, nbf and iat are Unix times: turn one into a date.",
+      "de": "exp, nbf und iat sind Unix-Zeiten: Wandeln Sie eine in ein Datum um.",
+      "es": "exp, nbf e iat son tiempos Unix: convierte uno en una fecha.",
+      "fr": "exp, nbf et iat sont des heures Unix : transformez-en une en date.",
+      "pt_BR": "exp, nbf e iat são horários Unix: transforme um deles em data.",
       "ru": "exp, nbf и iat — это время Unix: превратите его в дату."
      }
     }
@@ -1797,7 +2033,7 @@
    "version": 1,
    "tool": "jwt",
    "facts": "9f0d5af8107013dc",
-   "links": "09531885528bdde2",
+   "links": "897edb297113f978",
    "tours": {
     "main": {
      "source": "110e2147d674bbbc",
@@ -1815,6 +2051,47 @@
     }
    },
    "pages": {
+    "de": {
+     "front": "f00c68e4e0e7fb71",
+     "sections": {
+      "_top": {
+       "text": "c8e8ce73d471d437",
+       "refs": "061797ea0ea53637"
+      },
+      "how": {
+       "text": "edf852437958641f",
+       "refs": "e03d8f3405e01df8"
+      },
+      "steps": {
+       "text": "7bc744752c71f8e1",
+       "refs": "65113a21c0162f27"
+      },
+      "settings": {
+       "text": "49e943bf1873faf3",
+       "refs": "ea186dc3490a83d3"
+      },
+      "limits": {
+       "text": "6133be9b05cbf074",
+       "refs": "93b6571506e69d04"
+      },
+      "privacy": {
+       "text": "ea371938f89a9553",
+       "refs": "4650a78357f15afb"
+      },
+      "new-tab": {
+       "text": "f20da4affd9d2891",
+       "refs": "241a95032ba48577"
+      },
+      "faq": {
+       "text": "24a7dd7f3c91de67",
+       "refs": "cdebc40b7dd5e2a3"
+      },
+      "related": {
+       "text": "1d8f9d74ab155426",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    },
     "en": {
      "front": "a31d62059507b604",
      "sections": {
@@ -1852,6 +2129,129 @@
       },
       "related": {
        "text": "a80875a5ef6ed01d",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    },
+    "es": {
+     "front": "88d740caa093faf8",
+     "sections": {
+      "_top": {
+       "text": "dbc8c8ff3163be58",
+       "refs": "787ca40fd2a1faeb"
+      },
+      "how": {
+       "text": "79176acdd6184e2c",
+       "refs": "67ec2d01af14dcfc"
+      },
+      "steps": {
+       "text": "58e89898c5da6e5e",
+       "refs": "9350886ebce65c49"
+      },
+      "settings": {
+       "text": "f47579ea38de987e",
+       "refs": "b0e9f04ecf0a80e4"
+      },
+      "limits": {
+       "text": "7ac69069aedce3ff",
+       "refs": "93b6571506e69d04"
+      },
+      "privacy": {
+       "text": "c580002b1b9ab248",
+       "refs": "4650a78357f15afb"
+      },
+      "new-tab": {
+       "text": "9489cafc579369af",
+       "refs": "241a95032ba48577"
+      },
+      "faq": {
+       "text": "fe0bfe3f43794585",
+       "refs": "536c0db6dfda2972"
+      },
+      "related": {
+       "text": "80f00eee19b568be",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    },
+    "fr": {
+     "front": "74b8b8598b606430",
+     "sections": {
+      "_top": {
+       "text": "fe64fc4ae37811d3",
+       "refs": "f367de2696ddc01f"
+      },
+      "how": {
+       "text": "c18f96f6215a88f5",
+       "refs": "f3d62b4acb9ee321"
+      },
+      "steps": {
+       "text": "457b2ece19393b09",
+       "refs": "aabbf39d9a3cfd26"
+      },
+      "settings": {
+       "text": "9d3176e9bee1f235",
+       "refs": "be89aceffcf34464"
+      },
+      "limits": {
+       "text": "cfdb15f7e5934b75",
+       "refs": "93b6571506e69d04"
+      },
+      "privacy": {
+       "text": "a66182140200e9ee",
+       "refs": "4650a78357f15afb"
+      },
+      "new-tab": {
+       "text": "175cf136d2f33dd1",
+       "refs": "241a95032ba48577"
+      },
+      "faq": {
+       "text": "e43c41d9307bb900",
+       "refs": "96d22c27d8c58457"
+      },
+      "related": {
+       "text": "47b92b4620623415",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    },
+    "pt_BR": {
+     "front": "3eeaf95d02d38c19",
+     "sections": {
+      "_top": {
+       "text": "2cc68f840901db67",
+       "refs": "8909e464e2a96a8f"
+      },
+      "how": {
+       "text": "79808a5f4aa6500a",
+       "refs": "660682aea02e1d14"
+      },
+      "steps": {
+       "text": "69956161e9ec59e1",
+       "refs": "2cf23f29f340d01e"
+      },
+      "settings": {
+       "text": "a9379b3d5a18e433",
+       "refs": "9166e5cf76198ce6"
+      },
+      "limits": {
+       "text": "cfdb15f7e5934b75",
+       "refs": "93b6571506e69d04"
+      },
+      "privacy": {
+       "text": "1c447220bacbfe78",
+       "refs": "4650a78357f15afb"
+      },
+      "new-tab": {
+       "text": "a4035b379c95b4b1",
+       "refs": "241a95032ba48577"
+      },
+      "faq": {
+       "text": "1f2e1ff4bc47291c",
+       "refs": "20ce812fc71178f7"
+      },
+      "related": {
+       "text": "3aa666a26cdf799b",
        "refs": "7f8b85dbb5bbf36c"
       }
      }

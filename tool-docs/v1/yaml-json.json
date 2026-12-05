@@ -3,7 +3,7 @@
  "version": 1,
  "from": {
   "version": "0.0.1",
-  "commit": "e7acf3f",
+  "commit": "e9a2756a",
   "dirty": false
  },
  "tool": "yaml-json",
@@ -140,8 +140,8 @@
     "one": "{count} Byte",
     "other": "{count} Bytes"
    },
-   "messages.kilobytes": "{size} KB",
-   "messages.megabytes": "{size} MB",
+   "messages.kilobytes": "{size} KiB",
+   "messages.megabytes": "{size} MiB",
    "notes.lostInJson": "JSON kennt keine Kommentare, Anker, Tags oder YAML-Stile: Sie werden nicht übernommen.",
    "notes.aliasesExpanded": "Aliase wurden aufgelöst und Merge-Schlüssel (<<) angewendet: JSON kennt keine Verweise.",
    "notes.documents": {
@@ -232,8 +232,8 @@
     "one": "{count} byte",
     "other": "{count} bytes"
    },
-   "messages.kilobytes": "{size} KB",
-   "messages.megabytes": "{size} MB",
+   "messages.kilobytes": "{size} KiB",
+   "messages.megabytes": "{size} MiB",
    "notes.lostInJson": "JSON has no comments, anchors, tags or YAML styles: they are not carried over.",
    "notes.aliasesExpanded": "Aliases were expanded and merge keys (<<) applied: JSON has no references.",
    "notes.documents": {
@@ -327,8 +327,8 @@
     "many": "{count} bytes",
     "other": "{count} bytes"
    },
-   "messages.kilobytes": "{size} KB",
-   "messages.megabytes": "{size} MB",
+   "messages.kilobytes": "{size} KiB",
+   "messages.megabytes": "{size} MiB",
    "notes.lostInJson": "JSON no tiene comentarios, anclas, etiquetas ni estilos de YAML: no se conservan.",
    "notes.aliasesExpanded": "Los alias se expandieron y las claves de combinación (<<) se aplicaron: JSON no tiene referencias.",
    "notes.documents": {
@@ -427,8 +427,8 @@
     "many": "{count} octets",
     "other": "{count} octets"
    },
-   "messages.kilobytes": "{size} Ko",
-   "messages.megabytes": "{size} Mo",
+   "messages.kilobytes": "{size} Kio",
+   "messages.megabytes": "{size} Mio",
    "notes.lostInJson": "JSON n’a ni commentaires, ni ancres, ni étiquettes, ni styles YAML : ils ne sont pas repris.",
    "notes.aliasesExpanded": "Les alias ont été développés et les clés de fusion (<<) appliquées : JSON n’a pas de références.",
    "notes.documents": {
@@ -527,8 +527,8 @@
     "many": "{count} bytes",
     "other": "{count} bytes"
    },
-   "messages.kilobytes": "{size} KB",
-   "messages.megabytes": "{size} MB",
+   "messages.kilobytes": "{size} KiB",
+   "messages.megabytes": "{size} MiB",
    "notes.lostInJson": "JSON não tem comentários, âncoras, tags nem estilos do YAML: eles não são levados adiante.",
    "notes.aliasesExpanded": "Os aliases foram expandidos e as chaves de mesclagem (<<) aplicadas: JSON não tem referências.",
    "notes.documents": {
@@ -630,8 +630,8 @@
     "many": "{count} байт",
     "other": "{count} байта"
    },
-   "messages.kilobytes": "{size} КБ",
-   "messages.megabytes": "{size} МБ",
+   "messages.kilobytes": "{size} КиБ",
+   "messages.megabytes": "{size} МиБ",
    "notes.lostInJson": "В JSON нет комментариев, якорей, тегов и стилей YAML: они не переносятся.",
    "notes.aliasesExpanded": "Алиасы развёрнуты, ключи слияния (<<) применены: в JSON нет ссылок.",
    "notes.documents": {
@@ -940,6 +940,72 @@
    ]
   },
   "pages": {
+   "de": {
+    "front": {
+     "slug": "yaml-json",
+     "params": {
+      "demo": {
+       "tour": "main",
+       "poster": "converted"
+      },
+      "settings": {
+       "direction": {
+        "label": "ui:options.direction",
+        "values": {
+         "yaml-to-json": "YAML → JSON",
+         "json-to-yaml": "JSON → YAML"
+        },
+        "shot": "swapped"
+       },
+       "version": {
+        "label": "ui:options.version",
+        "values": {
+         "1.2": "YAML 1.2",
+         "1.1": "YAML 1.1"
+        }
+       },
+       "jsonIndent": {
+        "label": "ui:options.indent",
+        "values": {
+         "2": "2",
+         "4": "4",
+         "tab": "ui:options.tab",
+         "minify": "ui:options.minified"
+        },
+        "shot": "minified"
+       },
+       "yamlIndent": {
+        "label": "ui:options.indent",
+        "values": {
+         "2": "2",
+         "4": "4"
+        }
+       }
+      },
+      "limits": [
+       "MAX_INPUT",
+       "LIVE_INPUT",
+       "MAX_DEPTH"
+      ],
+      "keyphrases": [
+       "yaml in json",
+       "json in yaml"
+      ]
+     },
+     "title": "YAML in JSON und JSON in YAML umwandeln",
+     "description": "YAML in JSON und JSON in YAML im Browser-Tab umwandeln. Fehler nennen Zeile und Spalte, Anker werden aufgelöst, nichts verlässt Ihren Computer.",
+     "draft": true,
+     "keywords": [
+      "yaml in json",
+      "json in yaml",
+      "yaml konverter",
+      "yaml validator",
+      "yaml parser",
+      "yaml umwandeln"
+     ]
+    },
+    "body": "\n# YAML in JSON und JSON in YAML umwandeln\n\n{{facts.summary}}\n\n{{media.demo}}\n\nDas Tool YAML und JSON wandelt YAML in JSON und JSON in YAML um, während Sie tippen. Es liest YAML 1.2 oder 1.1, löst Anker und Merge-Keys auf, macht aus mehreren YAML-Dokumenten ein JSON-Array und nennt Zeile und Spalte eines Fehlers.\n\nEs läuft im Browser-Tab, in einem Hintergrund-Worker, und funktioniert offline: Der Text wird nie irgendwohin gesendet. Zahlen bleiben wie geschrieben, eine 20-stellige ID wird also nicht gerundet, und Schlüssel behalten ihre Reihenfolge.\n\n## So funktioniert es {#how}\n\nWählen Sie oben die Richtung, fügen Sie dann etwas in das linke Feld ein oder tippen Sie, oder öffnen Sie eine .yaml-, .yml- oder .json-Datei mit {{ui:options.openFile}}. Das Ergebnis erscheint rechts, und die Zeile unter der Eingabe sagt, ob der Text gültig ist. Ein Fehler nennt Zeile und Spalte; klicken Sie darauf, um den Cursor dorthin zu setzen.\n\nEingaben bis {{facts.limits.LIVE_INPUT}} Zeichen werden beim Tippen umgewandelt. Eine größere wartet auf {{ui:options.run}} (Strg+Eingabe), und {{ui:options.cancel}} bricht ab. Das Tool nimmt bis {{facts.limits.MAX_INPUT}} Zeichen.\n\nJSON kennt keine Kommentare, Anker, Tags oder YAML-Stile. Hinweise unter dem Ergebnis sagen, was nicht übernommen wurde, dass Aliase aufgelöst wurden, wie viele Dokumente zu einem Array wurden und welche Zahlen ein JavaScript-double nicht exakt halten kann.\n\nVon JSON zu YAML wird ein String, den ein YAML-1.1-Parser als etwas anderes läse, etwa „yes“ oder „on“, in Anführungszeichen geschrieben, damit ältere Parser ihn als denselben String zurücklesen.\n\n{{ui:options.swap}} setzt das Ergebnis in die Eingabe und kehrt die Richtung um. {{kit:copy.copy}} und {{ui:options.save}} nehmen das Ergebnis.\n\n## Schritt für Schritt {#steps}\n\n### Umwandeln, minimieren, tauschen {#tour.main}\n\n1. YAML einfügen: Es wird beim Tippen zu JSON. {#step.main.paste}\n2. In {{ui:options.indent}} {{ui:options.minified}} wählen: JSON in einer Zeile. {#step.main.minify}\n3. {{ui:options.swap}} macht das Ergebnis wieder zu YAML. {#step.main.swap}\n\n### Anker und Merge-Keys {#tour.anchors}\n\n1. Jeder Alias wird aufgelöst und jeder Merge-Key angewendet; die eigenen Schlüssel des Dienstes gewinnen. {#step.anchors.merge}\n\n### Ein Fehler {#tour.error}\n\n{{media.shot.error}}\n\n1. Ein Schlüssel außer der Reihe: Das Tool nennt Zeile und Spalte. {#step.error.indent}\n\n## Einstellungen {#settings}\n\n{{facts.settings}}\n\n- In welche Richtung der Text umgewandelt wird. {{ui:options.swap}} kehrt sie um und nimmt das Ergebnis mit. {#setting.direction}\n- Wie YAML gelesen wird. YAML 1.1 liest yes, no, on und off als Booleans und 010 als Oktalzahl, wie ältere Parser es tun. Eine %YAML-Direktive im Dokument gewinnt über diese Einstellung. {#setting.version}\n- Die Einrückung des JSON in Leerzeichen, ein Tabulator oder {{ui:options.minified}}: eine Zeile ohne Leerzeichen. {#setting.jsonIndent}\n- Die Einrückung des YAML in Leerzeichen, von JSON zu YAML. {#setting.yamlIndent}\n\n## Grenzen {#limits}\n\n{{facts.limits}}\n\n## Was auf Ihrem Computer bleibt {#privacy}\n\n{{facts.history}}\n\n## Vom neuen Tab aus {#new-tab}\n\n{{facts.newTab}}\n\n## Fragen und Antworten {#faq}\n\n### Warum ist mein YAML ungültig? {#faq.invalid}\n\nDas Tool nennt Zeile und Spalte des ersten Fehlers und wie viele weitere es gibt; klicken Sie auf den Fehler, um den Cursor dorthin zu setzen. Die Meldung ist die des YAML-Parsers selbst, auf Englisch. Die üblichen Ursachen:\n\n- Ein Tabulator als Einrückung: YAML rückt nur mit Leerzeichen ein ([YAML 1.2.2, Abschnitt 6.1](https://yaml.org/spec/1.2.2/#61-indentation-spaces)).\n- Schlüssel einer Map, die nicht in derselben Spalte beginnen.\n- Ein Wert mit `: ` darin, wie in `a: b: c`: Setzen Sie einen solchen Wert in Anführungszeichen.\n- Ein Anführungszeichen oder ein `[`, das nie geschlossen wird.\n- Derselbe Schlüssel zweimal in einer Map: Schlüssel müssen eindeutig sein ([YAML 1.2.2, Abschnitt 3.2.1.3](https://yaml.org/spec/1.2.2/#3213-node-comparison)).\n\n### Was bedeuten die eigenen Fehler des Tools? {#faq.errors}\n\nManches gültige YAML hat keine JSON-Form, und das Tool hält an, statt die Daten zu verändern:\n\n- `.inf` und `.nan`: JSON-Zahlen sind endlich ([RFC 8259, Abschnitt 6](https://www.rfc-editor.org/rfc/rfc8259.html#section-6)).\n- {{ui:errors.complexKey}}\n- Zwei Schlüssel, die sich in YAML unterscheiden, in JSON aber derselbe Text sind, etwa `1` und `\"1\"`.\n- Ein Alias ohne Anker davor oder einer, der in den Knoten zeigt, der ihn enthält: JSON kennt keine Zyklen.\n- {{ui:errors.mergeNeedsMaps}}\n- Ein Wert, der nicht zu seinem Tag passt, etwa `!!int \"abc\"`.\n- Aliase, die zu zu vielen Knoten aufgelöst werden: Das Tool hält es für eine Alias-Bombe und hält an.\n\nVon JSON zu YAML wird das JSON strikt gelesen: {{logic:trailing comma}} oder {{logic:comments are not allowed in JSON}} halten es an, und ein Schlüssel, der sich wiederholt, wird abgelehnt, weil YAML eindeutige Schlüssel verlangt.\n\n### Warum wird yes zu true oder 010 zu 8? {#faq.booleans}\n\nDas hängt von {{ui:options.version}} ab. YAML 1.2, der Standard, liest nur `true` und `false` als Booleans ([YAML 1.2.2, Abschnitt 10.3.2](https://yaml.org/spec/1.2.2/#1032-tag-resolution)): `yes`, `no`, `on`, `off` und `y` bleiben Strings, `010` ist die Zahl 10 und `0o10` ist 8. YAML 1.1, dem viele ältere Parser folgen, liest `yes`, `no`, `on`, `off` und `y` als Booleans ([YAML 1.1 booleans](https://yaml.org/type/bool.html)), sodass der Ländercode `NO` zu `false` wird; dort ist `010` die Oktalzahl 8, `0b101` ist 5 und `1:20` ist 80. Eine `%YAML`-Direktive im Dokument gewinnt über die Einstellung. Schlüssel bleiben in beiden Versionen wie geschrieben, und ein Wert in Anführungszeichen ist immer ein String. Von JSON zu YAML wird ein String wie `\"yes\"`, `\"on\"`, `\"010\"` oder `\"2024-01-15\"` in Anführungszeichen geschrieben, damit YAML-1.1- und -1.2-Parser ihn als denselben String zurücklesen.\n\n### Ändert es meine Zahlen, Daten oder die Reihenfolge der Schlüssel? {#faq.numbers}\n\nNein. Zahlen werden wie geschrieben übernommen: `12345678901234567890` wird nicht gerundet, `1.50` bleibt `1.50` und `1e400` bleibt, wie es ist. Lässt sich eine Zahl nicht exakt als double halten, sagt ein Hinweis, dass `JSON.parse` in JavaScript sie verändern würde. Eine Zahl in einer Form, die JSON nicht kennt, wird Ziffer für Ziffer umgeschrieben: `0x1F` wird zu `31` und `.5` zu `0.5`. Schlüssel behalten ihre Reihenfolge, auch solche, die wie Zahlen aussehen. Daten wie `2024-01-15` bleiben in beiden YAML-Versionen Strings.\n\n### Wie werden mehrzeilige Strings umgewandelt? {#faq.multiline}\n\nSo, wie die YAML-Blockstile es sagen ([YAML 1.2.2, Abschnitt 8.1](https://yaml.org/spec/1.2.2/#81-block-scalar-styles)): `|` behält jeden Zeilenumbruch, der JSON-String hat also `\\n` zwischen den Zeilen; `>` faltet die Zeilen zu einer, durch Leerzeichen verbunden; `|-` entfernt den Zeilenumbruch am Ende. Von JSON zu YAML wird ein mehrzeiliger String als `|`-Block geschrieben, und eine lange Zeile wird nie umgebrochen.\n\n### Wie werden Anker, Aliase und Merge-Keys umgewandelt? {#faq.anchors}\n\nJSON kennt keine Referenzen, daher wird jeder Alias `*name` zu einer Kopie des Knotens, den sein Anker `&name` markiert ([YAML 1.2.2, Abschnitt 3.2.2.2](https://yaml.org/spec/1.2.2/#3222-anchors-and-aliases)), und jeder Merge-Key `<<` ([merge key](https://yaml.org/type/merge.html)) wird in beiden YAML-Versionen angewendet: Die eigenen Schlüssel der Map gewinnen über die zusammengeführten, und in `<<: [*a, *b]` gewinnt die frühere Map. Ein Hinweis sagt {{ui:notes.aliasesExpanded}}\n\n### Was geht verloren, wenn YAML zu JSON wird? {#faq.lost}\n\n{{ui:notes.lostInJson}} Ein Tag von YAML selbst, etwa `!!str` oder `!!int`, wird angewendet. Ein eigenes Tag, etwa `!Ref` oder `!Sub` in einer CloudFormation-Vorlage, entfällt, und sein Wert bleibt als einfaches YAML; ein Hinweis nennt das erste mit Zeile und Spalte. `!!binary` bleibt sein Base64-Text. Mehrere durch `---` getrennte Dokumente werden zu einem JSON-Array mit einem Eintrag pro Dokument, und ein leeres Dokument ist `null`. Ein Text nur mit Kommentaren ergibt {{ui:messages.noDocument}}\n\n### Ist JSON gültiges YAML? {#faq.json}\n\nJa für YAML 1.2, das zu einer strikten Obermenge von JSON gemacht wurde ([YAML 1.2.2, Abschnitt 1.2](https://yaml.org/spec/1.2.2/#12-yaml-history)): In YAML → JSON eingefügtes JSON wird unverändert umgewandelt. In der anderen Richtung wird aus JSON geschriebenes YAML von YAML-1.2- und YAML-1.1-Parsern als dieselben Daten zurückgelesen.\n\n### Wie groß darf eine Datei sein? {#faq.limits}\n\nBis {{facts.limits.MAX_INPUT}} Zeichen oder eine Datei mit so vielen Byte; darüber sagt das Tool {{ui:messages.tooLarge max=MAX_INPUT}} Eine größere Datei: {{ui:messages.fileTooLarge max=MAX_INPUT}} Bis {{facts.limits.LIVE_INPUT}} Zeichen werden beim Tippen umgewandelt. Eine größere Eingabe sagt {{ui:messages.large}}, und {{ui:options.cancel}} bricht eine laufende Umwandlung ab. Eine Verschachtelung tiefer als {{facts.limits.MAX_DEPTH}} Ebenen hält sie an. Ein zu großes Ergebnis wird durch seine Größe und seine Zeilen zusammengefasst; {{kit:copy.copy}} und {{ui:options.save}} nehmen trotzdem alles.\n\n### Wird das eingefügte YAML irgendwohin gesendet? {#faq.sent}\n\nNein. Die Umwandlung läuft in einem Hintergrund-Worker im Browser-Tab, ihr Code stellt keine Netzwerkanfrage, und sie funktioniert offline. Eine geöffnete Datei wird im Tab gelesen und muss UTF-8 sein: {{ui:messages.notUtf8}} Mit Pro speichert der Verlauf in diesem Browser, was Sie umwandeln, im Klartext: Ein Master-Passwort verschlüsselt ihn nicht, Geheimnisse in einer Konfigurationsdatei werden also wie geschrieben gespeichert.\n\n## Verwandte Tools {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   },
    "en": {
     "front": {
      "slug": "yaml-json",
@@ -1005,6 +1071,271 @@
      ]
     },
     "body": "\n# YAML to JSON converter, and JSON to YAML\n\n{{facts.summary}}\n\n{{media.demo}}\n\nThe YAML and JSON tool converts YAML to JSON and JSON to YAML as you type. It reads YAML 1.2 or 1.1, expands anchors\nand merge keys, turns several YAML documents into a JSON array, and names the line and the column of an error.\n\nIt runs in the browser tab, in a background worker, and works offline: the text is never sent anywhere. Numbers stay\nas written, so a 20-digit id is not rounded, and keys keep their order.\n\n## How it works {#how}\n\nChoose the direction at the top, then paste or type into the left pane, or open a .yaml, .yml or .json file with\n{{ui:options.openFile}}. The result appears on the right, and the line under the input says whether the text is valid.\nAn error names its line and column; press it to put the caret there.\n\nInput of up to {{facts.limits.LIVE_INPUT}} characters is converted as you type. A larger one waits for\n{{ui:options.run}} (Ctrl+Enter), and {{ui:options.cancel}} stops it. The tool takes up to\n{{facts.limits.MAX_INPUT}} characters.\n\nJSON has no comments, anchors, tags or YAML styles. Notes under the result say what was not carried over, that aliases\nwere expanded, how many documents became an array, and which numbers a JavaScript double cannot hold exactly.\n\nFrom JSON to YAML, a string that a YAML 1.1 parser would read as something else, such as \"yes\" or \"on\", is written in\nquotes, so older parsers read it back as the same string.\n\n{{ui:options.swap}} puts the result into the input and turns the direction around. {{kit:copy.copy}} and\n{{ui:options.save}} take the result.\n\n## Step by step {#steps}\n\n### Convert, minify, swap {#tour.main}\n\n1. Paste YAML: it becomes JSON as you type. {#step.main.paste}\n2. Choose {{ui:options.minified}} in {{ui:options.indent}} for JSON on one line. {#step.main.minify}\n3. {{ui:options.swap}} turns the result back into YAML. {#step.main.swap}\n\n### Anchors and merge keys {#tour.anchors}\n\n1. Each alias is expanded and each merge key applied; the service's own keys win. {#step.anchors.merge}\n\n### An error {#tour.error}\n\n{{media.shot.error}}\n\n1. A key out of line: the tool names the line and the column. {#step.error.indent}\n\n## Settings {#settings}\n\n{{facts.settings}}\n\n- Which way the text is converted. {{ui:options.swap}} turns it around and takes the result along. {#setting.direction}\n- How YAML is read. YAML 1.1 reads yes, no, on and off as booleans and 010 as an octal number, as older parsers do. A\n  %YAML directive in the document wins over this setting. {#setting.version}\n- The JSON's indent in spaces, a tab, or {{ui:options.minified}}: one line without spaces. {#setting.jsonIndent}\n- The YAML's indent in spaces, from JSON to YAML. {#setting.yamlIndent}\n\n## Limits {#limits}\n\n{{facts.limits}}\n\n## What stays on your computer {#privacy}\n\n{{facts.history}}\n\n## From the new tab {#new-tab}\n\n{{facts.newTab}}\n\n## Questions and answers {#faq}\n\n### Why is my YAML invalid? {#faq.invalid}\n\nThe tool names the line and the column of the first error, and how many more there are; press the error to put the\ncaret there. The message is the YAML parser's own, in English. The usual causes:\n\n- A tab used for indentation: YAML indents with spaces only\n  ([YAML 1.2.2, section 6.1](https://yaml.org/spec/1.2.2/#61-indentation-spaces)).\n- Keys of one mapping that do not start at the same column.\n- A value with `: ` in it, as in `a: b: c`: put such a value in quotes.\n- A quote or a `[` that is never closed.\n- The same key twice in one mapping: keys must be unique\n  ([YAML 1.2.2, section 3.2.1.3](https://yaml.org/spec/1.2.2/#3213-node-comparison)).\n\n### What do the tool's own errors mean? {#faq.errors}\n\nSome valid YAML has no JSON form, and the tool stops rather than change the data:\n\n- `.inf` and `.nan`: JSON numbers are finite ([RFC 8259, section 6](https://www.rfc-editor.org/rfc/rfc8259.html#section-6)).\n- {{ui:errors.complexKey}}\n- Two keys that differ in YAML but are the same text in JSON, such as `1` and `\"1\"`.\n- An alias without an anchor before it, or one that points into the node that holds it: JSON has no cycles.\n- {{ui:errors.mergeNeedsMaps}}\n- A value that does not fit its tag, such as `!!int \"abc\"`.\n- Aliases that expand to too many nodes: the tool takes it for an alias bomb and stops.\n\nFrom JSON to YAML, the JSON is read strictly: {{logic:trailing comma}} or {{logic:comments are not allowed in JSON}}\nstop it, and a key that repeats is refused, because YAML requires unique keys.\n\n### Why does yes become true, or 010 become 8? {#faq.booleans}\n\nIt depends on {{ui:options.version}}. YAML 1.2, the default, reads only `true` and `false` as booleans ([YAML 1.2.2,\nsection 10.3.2](https://yaml.org/spec/1.2.2/#1032-tag-resolution)): `yes`, `no`, `on`, `off` and `y` stay strings, `010`\nis the number 10 and `0o10` is 8. YAML 1.1, which many older parsers follow, reads `yes`, `no`, `on`, `off` and `y` as\nbooleans ([YAML 1.1 booleans](https://yaml.org/type/bool.html)), so the country code `NO` becomes `false`; there `010`\nis the octal number 8, `0b101` is 5 and `1:20` is 80. A `%YAML` directive in the document wins over the setting. Keys\nstay as written in both versions, and a value in quotes is always a string. From JSON to YAML, a string such as `\"yes\"`,\n`\"on\"`, `\"010\"` or `\"2024-01-15\"` is written in quotes, so YAML 1.1 and 1.2 parsers both read it back as the same\nstring.\n\n### Will it change my numbers, dates or the order of keys? {#faq.numbers}\n\nNo. Numbers are copied as written: `12345678901234567890` is not rounded, `1.50` stays `1.50` and `1e400` stays as it\nis. When a number cannot be held exactly by a double, a note says that `JSON.parse` in JavaScript would change it. A\nnumber written in a form JSON lacks is rewritten digit for digit: `0x1F` becomes `31` and `.5` becomes `0.5`. Keys keep\ntheir order, keys that look like numbers too. Dates such as `2024-01-15` stay strings in both YAML versions.\n\n### How are multi-line strings converted? {#faq.multiline}\n\nAs the YAML block styles say ([YAML 1.2.2, section 8.1](https://yaml.org/spec/1.2.2/#81-block-scalar-styles)): `|`\nkeeps each line break, so the JSON string has `\\n` between the lines; `>` folds the lines into one, joined by spaces;\n`|-` drops the line break at the end. From JSON to YAML, a string of several lines is written as a `|` block, and a long\nline is never wrapped.\n\n### How are anchors, aliases and merge keys converted? {#faq.anchors}\n\nJSON has no references, so each alias `*name` becomes a copy of the node its anchor `&name` marks\n([YAML 1.2.2, section 3.2.2.2](https://yaml.org/spec/1.2.2/#3222-anchors-and-aliases)), and each merge key `<<`\n([merge key](https://yaml.org/type/merge.html)) is applied in both YAML versions: the mapping's own keys win over the\nmerged ones, and in `<<: [*a, *b]` the earlier mapping wins. A note says {{ui:notes.aliasesExpanded}}\n\n### What is lost when YAML becomes JSON? {#faq.lost}\n\n{{ui:notes.lostInJson}} A tag of YAML itself, such as `!!str` or `!!int`, is applied. A custom tag, such as `!Ref` or\n`!Sub` in a CloudFormation template, is dropped and its value kept as plain YAML; a note names the first one with its\nline and column. `!!binary` stays its Base64 text. Several documents separated by `---` become a JSON array with one\nitem per document, and an empty document is `null`. A text with only comments gives {{ui:messages.noDocument}}\n\n### Is JSON valid YAML? {#faq.json}\n\nYes for YAML 1.2, which was made a strict superset of JSON\n([YAML 1.2.2, section 1.2](https://yaml.org/spec/1.2.2/#12-yaml-history)): JSON pasted into YAML → JSON converts as it\nis. The other way, YAML written from JSON is read back as the same data by YAML 1.2 and YAML 1.1 parsers.\n\n### How large a file can it convert? {#faq.limits}\n\nUp to {{facts.limits.MAX_INPUT}} characters, or a file of as many bytes; above that the tool says\n{{ui:messages.tooLarge max=MAX_INPUT}} A larger file: {{ui:messages.fileTooLarge max=MAX_INPUT}} Up to\n{{facts.limits.LIVE_INPUT}} characters are converted as you type. A larger input says\n{{ui:messages.large}} and {{ui:options.cancel}} stops a conversion under way. Nesting deeper than\n{{facts.limits.MAX_DEPTH}} levels stops it. A result too large to show is summed up by its size and its lines;\n{{kit:copy.copy}} and {{ui:options.save}} still take all of it.\n\n### Is the YAML I paste sent anywhere? {#faq.sent}\n\nNo. The conversion runs in a background worker in the browser tab, its code makes no network request, and it works\noffline. A file you open is read in the tab and must be UTF-8: {{ui:messages.notUtf8}} With Pro, the\nhistory keeps what you convert in this browser, in clear: a master password does not encrypt it, so secrets in a\nconfiguration file are kept as written.\n\n## Related tools {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   },
+   "es": {
+    "front": {
+     "slug": "yaml-json",
+     "params": {
+      "demo": {
+       "tour": "main",
+       "poster": "converted"
+      },
+      "settings": {
+       "direction": {
+        "label": "ui:options.direction",
+        "values": {
+         "yaml-to-json": "YAML → JSON",
+         "json-to-yaml": "JSON → YAML"
+        },
+        "shot": "swapped"
+       },
+       "version": {
+        "label": "ui:options.version",
+        "values": {
+         "1.2": "YAML 1.2",
+         "1.1": "YAML 1.1"
+        }
+       },
+       "jsonIndent": {
+        "label": "ui:options.indent",
+        "values": {
+         "2": "2",
+         "4": "4",
+         "tab": "ui:options.tab",
+         "minify": "ui:options.minified"
+        },
+        "shot": "minified"
+       },
+       "yamlIndent": {
+        "label": "ui:options.indent",
+        "values": {
+         "2": "2",
+         "4": "4"
+        }
+       }
+      },
+      "limits": [
+       "MAX_INPUT",
+       "LIVE_INPUT",
+       "MAX_DEPTH"
+      ],
+      "keyphrases": [
+       "yaml a json",
+       "json a yaml"
+      ]
+     },
+     "title": "Conversor de YAML a JSON y de JSON a YAML",
+     "description": "Convierte YAML a JSON y JSON a YAML en una pestaña. Los errores nombran línea y columna, los anclajes se expanden y nada de lo que pegas sale de tu ordenador.",
+     "draft": true,
+     "keywords": [
+      "yaml a json",
+      "json a yaml",
+      "conversor de yaml",
+      "validador de yaml",
+      "analizador de yaml",
+      "convertir yaml"
+     ]
+    },
+    "body": "\n# Conversor de YAML a JSON y de JSON a YAML\n\n{{facts.summary}}\n\n{{media.demo}}\n\nLa herramienta YAML y JSON convierte YAML a JSON y JSON a YAML mientras escribes. Lee YAML 1.2 o 1.1, expande anclajes y\nclaves de combinación, convierte varios documentos YAML en un array JSON, y nombra la línea y la columna de un error.\n\nFunciona en la pestaña del navegador, en un worker en segundo plano, y sin conexión: el texto no se envía a ningún sitio.\nLos números se quedan como están escritos, así que un id de 20 dígitos no se redondea, y las claves conservan su orden.\n\n## Cómo funciona {#how}\n\nElige la dirección arriba, luego pega o escribe en el panel izquierdo, o abre un archivo .yaml, .yml o .json con\n{{ui:options.openFile}}. El resultado aparece a la derecha, y la línea bajo la entrada dice si el texto es válido. Un\nerror nombra su línea y columna; púlsalo para poner el cursor ahí.\n\nUna entrada de hasta {{facts.limits.LIVE_INPUT}} caracteres se convierte mientras escribes. Una mayor espera a\n{{ui:options.run}} (Ctrl+Enter), y {{ui:options.cancel}} la detiene. La herramienta admite hasta\n{{facts.limits.MAX_INPUT}} caracteres.\n\nJSON no tiene comentarios, anclajes, etiquetas ni estilos de YAML. Las notas bajo el resultado dicen qué no se trasladó,\nque los alias se expandieron, cuántos documentos se convirtieron en un array y qué números no puede guardar con exactitud\nun double de JavaScript.\n\nDe JSON a YAML, una cadena que un analizador YAML 1.1 leería como otra cosa, como «yes» u «on», se escribe entre comillas,\npara que los analizadores antiguos la lean de vuelta como la misma cadena.\n\n{{ui:options.swap}} pone el resultado en la entrada y da la vuelta a la dirección. {{kit:copy.copy}} y {{ui:options.save}}\ntoman el resultado.\n\n## Paso a paso {#steps}\n\n### Convertir, minificar, intercambiar {#tour.main}\n\n1. Pega YAML: se convierte en JSON mientras escribes. {#step.main.paste}\n2. Elige {{ui:options.minified}} en {{ui:options.indent}} para JSON en una línea. {#step.main.minify}\n3. {{ui:options.swap}} devuelve el resultado a YAML. {#step.main.swap}\n\n### Anclajes y claves de combinación {#tour.anchors}\n\n1. Cada alias se expande y cada clave de combinación se aplica; las claves propias del servicio ganan. {#step.anchors.merge}\n\n### Un error {#tour.error}\n\n{{media.shot.error}}\n\n1. Una clave fuera de línea: la herramienta nombra la línea y la columna. {#step.error.indent}\n\n## Ajustes {#settings}\n\n{{facts.settings}}\n\n- En qué dirección se convierte el texto. {{ui:options.swap}} le da la vuelta y se lleva el resultado. {#setting.direction}\n- Cómo se lee YAML. YAML 1.1 lee yes, no, on y off como booleanos y 010 como número octal, como hacen los analizadores\n  antiguos. Una directiva %YAML del documento gana a este ajuste. {#setting.version}\n- La sangría del JSON en espacios, un tabulador, o {{ui:options.minified}}: una línea sin espacios. {#setting.jsonIndent}\n- La sangría del YAML en espacios, de JSON a YAML. {#setting.yamlIndent}\n\n## Límites {#limits}\n\n{{facts.limits}}\n\n## Qué se queda en tu ordenador {#privacy}\n\n{{facts.history}}\n\n## Desde la pestaña nueva {#new-tab}\n\n{{facts.newTab}}\n\n## Preguntas y respuestas {#faq}\n\n### ¿Por qué mi YAML no es válido? {#faq.invalid}\n\nLa herramienta nombra la línea y la columna del primer error, y cuántos más hay; púlsalo para poner el cursor ahí. El\nmensaje es el del propio analizador YAML, en inglés. Las causas habituales:\n\n- Un tabulador usado para sangrar: YAML sangra solo con espacios\n  ([YAML 1.2.2, sección 6.1](https://yaml.org/spec/1.2.2/#61-indentation-spaces)).\n- Claves de un mismo mapa que no empiezan en la misma columna.\n- Un valor con `: ` dentro, como en `a: b: c`: pon ese valor entre comillas.\n- Una comilla o un `[` que nunca se cierra.\n- La misma clave dos veces en un mapa: las claves deben ser únicas\n  ([YAML 1.2.2, sección 3.2.1.3](https://yaml.org/spec/1.2.2/#3213-node-comparison)).\n\n### ¿Qué significan los errores propios de la herramienta? {#faq.errors}\n\nAlgunos YAML válidos no tienen forma JSON, y la herramienta se detiene en lugar de cambiar los datos:\n\n- `.inf` y `.nan`: los números JSON son finitos ([RFC 8259, sección 6](https://www.rfc-editor.org/rfc/rfc8259.html#section-6)).\n- {{ui:errors.complexKey}}\n- Dos claves que difieren en YAML pero son el mismo texto en JSON, como `1` y `\"1\"`.\n- Un alias sin un anclaje antes, o uno que apunta al nodo que lo contiene: JSON no tiene ciclos.\n- {{ui:errors.mergeNeedsMaps}}\n- Un valor que no encaja en su etiqueta, como `!!int \"abc\"`.\n- Alias que se expanden a demasiados nodos: la herramienta lo toma por una bomba de alias y se detiene.\n\nDe JSON a YAML, el JSON se lee estrictamente: {{logic:trailing comma}} o {{logic:comments are not allowed in JSON}} lo\ndetienen, y una clave repetida se rechaza, porque YAML exige claves únicas.\n\n### ¿Por qué yes se convierte en true, o 010 en 8? {#faq.booleans}\n\nDepende de {{ui:options.version}}. YAML 1.2, el predeterminado, lee como booleanos solo `true` y `false` ([YAML 1.2.2,\nsección 10.3.2](https://yaml.org/spec/1.2.2/#1032-tag-resolution)): `yes`, `no`, `on`, `off` y `y` se quedan como cadenas,\n`010` es el número 10 y `0o10` es 8. YAML 1.1, que siguen muchos analizadores antiguos, lee `yes`, `no`, `on`, `off` e `y`\ncomo booleanos ([booleanos de YAML 1.1](https://yaml.org/type/bool.html)), así que el código de país `NO` se convierte en\n`false`; allí `010` es el número octal 8, `0b101` es 5 y `1:20` es 80. Una directiva `%YAML` del documento gana al ajuste.\nLas claves se quedan como están escritas en ambas versiones, y un valor entre comillas es siempre una cadena. De JSON a\nYAML, una cadena como `\"yes\"`, `\"on\"`, `\"010\"` o `\"2024-01-15\"` se escribe entre comillas, para que los analizadores YAML\n1.1 y 1.2 la lean de vuelta como la misma cadena.\n\n### ¿Cambiará mis números, fechas o el orden de las claves? {#faq.numbers}\n\nNo. Los números se copian como están escritos: `12345678901234567890` no se redondea, `1.50` sigue siendo `1.50` y `1e400`\nse queda como está. Cuando un número no se puede guardar exactamente en un double, una nota dice que `JSON.parse` en\nJavaScript lo cambiaría. Un número escrito en una forma que JSON no tiene se reescribe dígito a dígito: `0x1F` se\nconvierte en `31` y `.5` en `0.5`. Las claves conservan su orden, también las que parecen números. Las fechas como\n`2024-01-15` siguen siendo cadenas en ambas versiones de YAML.\n\n### ¿Cómo se convierten las cadenas de varias líneas? {#faq.multiline}\n\nComo dicen los estilos de bloque de YAML ([YAML 1.2.2, sección 8.1](https://yaml.org/spec/1.2.2/#81-block-scalar-styles)):\n`|` conserva cada salto de línea, así que la cadena JSON lleva `\\n` entre las líneas; `>` pliega las líneas en una, unidas\npor espacios; `|-` quita el salto de línea del final. De JSON a YAML, una cadena de varias líneas se escribe como un\nbloque `|`, y una línea larga nunca se parte.\n\n### ¿Cómo se convierten los anclajes, alias y claves de combinación? {#faq.anchors}\n\nJSON no tiene referencias, así que cada alias `*name` se convierte en una copia del nodo que marca su anclaje `&name`\n([YAML 1.2.2, sección 3.2.2.2](https://yaml.org/spec/1.2.2/#3222-anchors-and-aliases)), y cada clave de combinación `<<`\n([clave de combinación](https://yaml.org/type/merge.html)) se aplica en ambas versiones de YAML: las claves propias del\nmapa ganan a las combinadas, y en `<<: [*a, *b]` gana el mapa anterior. Una nota dice {{ui:notes.aliasesExpanded}}\n\n### ¿Qué se pierde cuando YAML se convierte en JSON? {#faq.lost}\n\n{{ui:notes.lostInJson}} Una etiqueta del propio YAML, como `!!str` o `!!int`, se aplica. Una etiqueta personalizada, como\n`!Ref` o `!Sub` en una plantilla de CloudFormation, se descarta y su valor se conserva como YAML simple; una nota nombra la\nprimera con su línea y columna. `!!binary` se queda como su texto Base64. Varios documentos separados por `---` se\nconvierten en un array JSON con un elemento por documento, y un documento vacío es `null`. Un texto con solo comentarios\nda {{ui:messages.noDocument}}\n\n### ¿Es JSON un YAML válido? {#faq.json}\n\nSí en YAML 1.2, que se hizo un superconjunto estricto de JSON\n([YAML 1.2.2, sección 1.2](https://yaml.org/spec/1.2.2/#12-yaml-history)): JSON pegado en YAML → JSON se convierte tal\ncual. En el otro sentido, el YAML escrito desde JSON lo leen como los mismos datos los analizadores YAML 1.2 y YAML 1.1.\n\n### ¿Qué tamaño de archivo puede convertir? {#faq.limits}\n\nHasta {{facts.limits.MAX_INPUT}} caracteres, o un archivo de tantos bytes; por encima, la herramienta dice\n{{ui:messages.tooLarge max=MAX_INPUT}} Un archivo mayor: {{ui:messages.fileTooLarge max=MAX_INPUT}} Hasta\n{{facts.limits.LIVE_INPUT}} caracteres se convierten mientras escribes. Una entrada mayor dice {{ui:messages.large}} y\n{{ui:options.cancel}} detiene una conversión en curso. Un anidamiento de más de {{facts.limits.MAX_DEPTH}} niveles la\ndetiene. Un resultado demasiado grande para mostrarse se resume por su tamaño y sus líneas; {{kit:copy.copy}} y\n{{ui:options.save}} siguen tomándolo entero.\n\n### ¿Se envía a algún sitio el YAML que pego? {#faq.sent}\n\nNo. La conversión se ejecuta en un worker en segundo plano en la pestaña del navegador, su código no hace ninguna petición\nde red, y funciona sin conexión. Un archivo que abres se lee en la pestaña y debe ser UTF-8: {{ui:messages.notUtf8}} Con\nPro, el historial guarda en este navegador lo que conviertes, en claro: una contraseña maestra no lo cifra, así que los\nsecretos de un archivo de configuración se guardan tal como están escritos.\n\n## Herramientas relacionadas {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   },
+   "fr": {
+    "front": {
+     "slug": "yaml-json",
+     "params": {
+      "demo": {
+       "tour": "main",
+       "poster": "converted"
+      },
+      "settings": {
+       "direction": {
+        "label": "ui:options.direction",
+        "values": {
+         "yaml-to-json": "YAML → JSON",
+         "json-to-yaml": "JSON → YAML"
+        },
+        "shot": "swapped"
+       },
+       "version": {
+        "label": "ui:options.version",
+        "values": {
+         "1.2": "YAML 1.2",
+         "1.1": "YAML 1.1"
+        }
+       },
+       "jsonIndent": {
+        "label": "ui:options.indent",
+        "values": {
+         "2": "2",
+         "4": "4",
+         "tab": "ui:options.tab",
+         "minify": "ui:options.minified"
+        },
+        "shot": "minified"
+       },
+       "yamlIndent": {
+        "label": "ui:options.indent",
+        "values": {
+         "2": "2",
+         "4": "4"
+        }
+       }
+      },
+      "limits": [
+       "MAX_INPUT",
+       "LIVE_INPUT",
+       "MAX_DEPTH"
+      ],
+      "keyphrases": [
+       "yaml en json",
+       "json en yaml"
+      ]
+     },
+     "title": "Convertisseur YAML en JSON et JSON en YAML",
+     "description": "Convertissez du YAML en JSON et du JSON en YAML dans un onglet. Les erreurs nomment ligne et colonne, les ancres sont développées, rien n’est envoyé.",
+     "draft": true,
+     "keywords": [
+      "yaml en json",
+      "json en yaml",
+      "convertisseur yaml",
+      "validateur yaml",
+      "analyseur yaml",
+      "convertir du yaml",
+      "yaml to json"
+     ]
+    },
+    "body": "\n# Convertisseur YAML en JSON et JSON en YAML\n\n{{facts.summary}}\n\n{{media.demo}}\n\nL’outil YAML et JSON convertit du YAML en JSON et du JSON en YAML au fil de la frappe. Il lit le YAML 1.2 ou 1.1,\ndéveloppe les ancres et les clés de fusion, transforme plusieurs documents YAML en un tableau JSON, et nomme la ligne et\nla colonne d’une erreur.\n\nIl tourne dans l’onglet du navigateur, dans un worker en arrière-plan, et fonctionne hors ligne : le texte n’est jamais\nenvoyé ailleurs. Les nombres restent tels qu’écrits, un identifiant de 20 chiffres n’est donc pas arrondi, et les clés\ngardent leur ordre.\n\n## Comment ça marche {#how}\n\nChoisissez le sens en haut, puis collez ou saisissez dans le volet de gauche, ou ouvrez un fichier .yaml, .yml ou .json\navec {{ui:options.openFile}}. Le résultat apparaît à droite, et la ligne sous l’entrée dit si le texte est valide. Une\nerreur nomme sa ligne et sa colonne ; appuyez dessus pour y placer le curseur.\n\nUne entrée jusqu’à {{facts.limits.LIVE_INPUT}} caractères est convertie au fil de la frappe. Une plus grande attend\n{{ui:options.run}} (Ctrl+Entrée), et {{ui:options.cancel}} l’arrête. L’outil accepte jusqu’à\n{{facts.limits.MAX_INPUT}} caractères.\n\nJSON n’a ni commentaires, ni ancres, ni étiquettes, ni styles YAML. Des notes sous le résultat disent ce qui n’a pas été\nrepris, que des alias ont été développés, combien de documents sont devenus un tableau, et quels nombres un double\nJavaScript ne peut pas tenir exactement.\n\nDu JSON au YAML, une chaîne qu’un analyseur YAML 1.1 lirait comme autre chose, comme « yes » ou « on », est écrite entre\nguillemets, pour que les analyseurs plus anciens la relisent comme la même chaîne.\n\n{{ui:options.swap}} met le résultat dans l’entrée et retourne le sens. {{kit:copy.copy}} et {{ui:options.save}} prennent\nle résultat.\n\n## Pas à pas {#steps}\n\n### Convertir, minifier, inverser {#tour.main}\n\n1. Collez du YAML : il devient du JSON au fil de la frappe. {#step.main.paste}\n2. {{ui:options.minified}} dans {{ui:options.indent}} : JSON sur une seule ligne. {#step.main.minify}\n3. {{ui:options.swap}} retransforme le résultat en YAML. {#step.main.swap}\n\n### Ancres et clés de fusion {#tour.anchors}\n\n1. Chaque alias est développé et chaque clé de fusion appliquée ; les clés propres du service l’emportent.\n   {#step.anchors.merge}\n\n### Une erreur {#tour.error}\n\n{{media.shot.error}}\n\n1. Une clé mal alignée : l’outil nomme la ligne et la colonne. {#step.error.indent}\n\n## Réglages {#settings}\n\n{{facts.settings}}\n\n- Dans quel sens le texte est converti. {{ui:options.swap}} le retourne et emporte le résultat. {#setting.direction}\n- Comment le YAML est lu. YAML 1.1 lit yes, no, on et off comme des booléens et 010 comme un nombre octal, comme le font\n  les analyseurs plus anciens. Une directive %YAML dans le document l’emporte sur ce réglage. {#setting.version}\n- L’indentation du JSON en espaces, une tabulation, ou {{ui:options.minified}} : une ligne sans espaces.\n  {#setting.jsonIndent}\n- L’indentation du YAML en espaces, du JSON au YAML. {#setting.yamlIndent}\n\n## Limites {#limits}\n\n{{facts.limits}}\n\n## Ce qui reste sur votre ordinateur {#privacy}\n\n{{facts.history}}\n\n## Depuis le nouvel onglet {#new-tab}\n\n{{facts.newTab}}\n\n## Questions et réponses {#faq}\n\n### Pourquoi mon YAML est-il invalide ? {#faq.invalid}\n\nL’outil nomme la ligne et la colonne de la première erreur, et combien il y en a d’autres ; appuyez sur l’erreur pour y\nplacer le curseur. Le message est celui de l’analyseur YAML lui-même, en anglais. Les causes habituelles :\n\n- Une tabulation utilisée pour l’indentation : YAML n’indente qu’avec des espaces\n  ([YAML 1.2.2, section 6.1](https://yaml.org/spec/1.2.2/#61-indentation-spaces)).\n- Des clés d’un même mapping qui ne commencent pas à la même colonne.\n- Une valeur avec `: ` dedans, comme dans `a: b: c` : mettez une telle valeur entre guillemets.\n- Un guillemet ou un `[` qui n’est jamais fermé.\n- La même clé deux fois dans un mapping : les clés doivent être uniques\n  ([YAML 1.2.2, section 3.2.1.3](https://yaml.org/spec/1.2.2/#3213-node-comparison)).\n\n### Que signifient les erreurs propres à l’outil ? {#faq.errors}\n\nCertains YAML valides n’ont pas de forme JSON, et l’outil s’arrête plutôt que de changer les données :\n\n- `.inf` et `.nan` : les nombres JSON sont finis ([RFC 8259, section 6](https://www.rfc-editor.org/rfc/rfc8259.html#section-6)).\n- {{ui:errors.complexKey}}\n- Deux clés qui diffèrent en YAML mais sont le même texte en JSON, comme `1` et `\"1\"`.\n- Un alias sans ancre avant lui, ou qui pointe dans le nœud qui le contient : JSON n’a pas de cycles.\n- {{ui:errors.mergeNeedsMaps}}\n- Une valeur qui ne convient pas à son étiquette, comme `!!int \"abc\"`.\n- Des alias qui se développent en trop de nœuds : l’outil y voit une bombe d’alias et s’arrête.\n\nDu JSON au YAML, le JSON est lu strictement : {{logic:trailing comma}} ou {{logic:comments are not allowed in JSON}}\nl’arrêtent, et une clé qui se répète est refusée, car YAML exige des clés uniques.\n\n### Pourquoi yes devient-il true, ou 010 devient-il 8 ? {#faq.booleans}\n\nCela dépend de {{ui:options.version}}. YAML 1.2, par défaut, ne lit que `true` et `false` comme booléens ([YAML 1.2.2,\nsection 10.3.2](https://yaml.org/spec/1.2.2/#1032-tag-resolution)) : `yes`, `no`, `on`, `off` et `y` restent des\nchaînes, `010` est le nombre 10 et `0o10` est 8. YAML 1.1, que suivent beaucoup d’analyseurs plus anciens, lit `yes`,\n`no`, `on`, `off` et `y` comme des booléens ([booléens YAML 1.1](https://yaml.org/type/bool.html)) : le code de pays\n`NO` devient donc `false` ; là, `010` est le nombre octal 8, `0b101` est 5 et `1:20` est 80. Une directive `%YAML` dans\nle document l’emporte sur le réglage. Les clés restent telles qu’écrites dans les deux versions, et une valeur entre\nguillemets est toujours une chaîne. Du JSON au YAML, une chaîne comme `\"yes\"`, `\"on\"`, `\"010\"` ou `\"2024-01-15\"` est\nécrite entre guillemets, pour que les analyseurs YAML 1.1 et 1.2 la relisent comme la même chaîne.\n\n### Changera-t-il mes nombres, mes dates ou l’ordre des clés ? {#faq.numbers}\n\nNon. Les nombres sont copiés tels qu’écrits : `12345678901234567890` n’est pas arrondi, `1.50` reste `1.50` et `1e400`\nreste tel quel. Quand un nombre ne peut pas être tenu exactement par un double, une note dit que `JSON.parse` en\nJavaScript le changerait. Un nombre écrit sous une forme que JSON n’a pas est réécrit chiffre pour chiffre : `0x1F`\ndevient `31` et `.5` devient `0.5`. Les clés gardent leur ordre, même celles qui ressemblent à des nombres. Des dates\ncomme `2024-01-15` restent des chaînes dans les deux versions de YAML.\n\n### Comment les chaînes sur plusieurs lignes sont-elles converties ? {#faq.multiline}\n\nComme le disent les styles de bloc YAML ([YAML 1.2.2, section 8.1](https://yaml.org/spec/1.2.2/#81-block-scalar-styles)) :\n`|` garde chaque saut de ligne, la chaîne JSON a donc `\\n` entre les lignes ; `>` replie les lignes en une seule, jointes\npar des espaces ; `|-` retire le saut de ligne final. Du JSON au YAML, une chaîne de plusieurs lignes est écrite comme un\nbloc `|`, et une longue ligne n’est jamais coupée.\n\n### Comment les ancres, alias et clés de fusion sont-ils convertis ? {#faq.anchors}\n\nJSON n’a pas de références : chaque alias `*name` devient donc une copie du nœud que marque son ancre `&name`\n([YAML 1.2.2, section 3.2.2.2](https://yaml.org/spec/1.2.2/#3222-anchors-and-aliases)), et chaque clé de fusion `<<`\n([clé de fusion](https://yaml.org/type/merge.html)) est appliquée dans les deux versions de YAML : les clés propres du\nmapping l’emportent sur les clés fusionnées, et dans `<<: [*a, *b]` le mapping le plus tôt l’emporte. Une note dit\n{{ui:notes.aliasesExpanded}}\n\n### Que perd-on quand le YAML devient du JSON ? {#faq.lost}\n\n{{ui:notes.lostInJson}} Une étiquette de YAML lui-même, comme `!!str` ou `!!int`, est appliquée. Une étiquette\npersonnalisée, comme `!Ref` ou `!Sub` dans un modèle CloudFormation, est abandonnée et sa valeur gardée comme du YAML\nsimple ; une note nomme la première avec sa ligne et sa colonne. `!!binary` reste son texte Base64. Plusieurs documents\nséparés par `---` deviennent un tableau JSON avec un élément par document, et un document vide est `null`. Un texte avec\nseulement des commentaires donne {{ui:messages.noDocument}}\n\n### Le JSON est-il du YAML valide ? {#faq.json}\n\nOui pour YAML 1.2, qui a été fait sur-ensemble strict de JSON ([YAML 1.2.2, section 1.2](https://yaml.org/spec/1.2.2/#12-yaml-history)) :\ndu JSON collé dans YAML → JSON se convertit tel quel. Dans l’autre sens, le YAML écrit à partir de JSON est relu comme\nles mêmes données par les analyseurs YAML 1.2 et YAML 1.1.\n\n### Quelle taille de fichier peut-il convertir ? {#faq.limits}\n\nJusqu’à {{facts.limits.MAX_INPUT}} caractères, ou un fichier d’autant d’octets ; au-delà l’outil dit\n{{ui:messages.tooLarge max=MAX_INPUT}} Un fichier plus grand : {{ui:messages.fileTooLarge max=MAX_INPUT}} Jusqu’à\n{{facts.limits.LIVE_INPUT}} caractères sont convertis au fil de la frappe. Une entrée plus grande dit\n{{ui:messages.large}} et {{ui:options.cancel}} arrête une conversion en cours. Une imbrication plus profonde que\n{{facts.limits.MAX_DEPTH}} niveaux l’arrête. Un résultat trop grand pour être montré est résumé par sa taille et ses\nlignes ; {{kit:copy.copy}} et {{ui:options.save}} le prennent quand même en entier.\n\n### Le YAML que je colle est-il envoyé quelque part ? {#faq.sent}\n\nNon. La conversion s’exécute dans un worker en arrière-plan de l’onglet du navigateur, son code ne fait aucune requête\nréseau, et elle fonctionne hors ligne. Un fichier que vous ouvrez est lu dans l’onglet et doit être en UTF-8 :\n{{ui:messages.notUtf8}} Avec Pro, l’historique garde ce que vous convertissez dans ce navigateur, en clair : un mot de\npasse principal ne le chiffre pas, les secrets d’un fichier de configuration sont donc gardés tels qu’écrits.\n\n## Outils liés {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   },
+   "pt_BR": {
+    "front": {
+     "slug": "yaml-json",
+     "params": {
+      "demo": {
+       "tour": "main",
+       "poster": "converted"
+      },
+      "settings": {
+       "direction": {
+        "label": "ui:options.direction",
+        "values": {
+         "yaml-to-json": "YAML → JSON",
+         "json-to-yaml": "JSON → YAML"
+        },
+        "shot": "swapped"
+       },
+       "version": {
+        "label": "ui:options.version",
+        "values": {
+         "1.2": "YAML 1.2",
+         "1.1": "YAML 1.1"
+        }
+       },
+       "jsonIndent": {
+        "label": "ui:options.indent",
+        "values": {
+         "2": "2",
+         "4": "4",
+         "tab": "ui:options.tab",
+         "minify": "ui:options.minified"
+        },
+        "shot": "minified"
+       },
+       "yamlIndent": {
+        "label": "ui:options.indent",
+        "values": {
+         "2": "2",
+         "4": "4"
+        }
+       }
+      },
+      "limits": [
+       "MAX_INPUT",
+       "LIVE_INPUT",
+       "MAX_DEPTH"
+      ],
+      "keyphrases": [
+       "yaml para json",
+       "json para yaml"
+      ]
+     },
+     "title": "Conversor de YAML para JSON e de JSON para YAML",
+     "description": "Converta YAML em JSON e JSON em YAML na guia do navegador. Os erros nomeiam linha e coluna, as âncoras são expandidas, e nada que você cola sai do computador.",
+     "draft": true,
+     "keywords": [
+      "yaml para json",
+      "json para yaml",
+      "conversor de yaml",
+      "validador de yaml",
+      "parser de yaml",
+      "converter yaml"
+     ]
+    },
+    "body": "\n# Conversor de YAML para JSON e de JSON para YAML\n\n{{facts.summary}}\n\n{{media.demo}}\n\nA ferramenta YAML and JSON converte YAML em JSON e JSON em YAML enquanto você digita. Ela lê YAML 1.2 ou 1.1, expande\nâncoras e chaves de mesclagem, transforma vários documentos YAML em um array JSON e nomeia a linha e a coluna de um erro.\n\nRoda na guia do navegador, em um worker em segundo plano, e funciona offline: o texto nunca é enviado a lugar nenhum. Os\nnúmeros ficam como escritos, então um id de 20 dígitos não é arredondado, e as chaves mantêm a ordem.\n\n## Como funciona {#how}\n\nEscolha o sentido no topo, depois cole ou digite no painel da esquerda, ou abra um arquivo .yaml, .yml ou .json com\n{{ui:options.openFile}}. O resultado aparece à direita, e a linha abaixo da entrada diz se o texto é válido. Um erro nomeia a\nlinha e a coluna; clique nele para levar o cursor até lá.\n\nUma entrada de até {{facts.limits.LIVE_INPUT}} caracteres é convertida enquanto você digita. Uma maior espera por\n{{ui:options.run}} (Ctrl+Enter), e {{ui:options.cancel}} a interrompe. A ferramenta aceita até {{facts.limits.MAX_INPUT}}\ncaracteres.\n\nO JSON não tem comentários, âncoras, tags nem estilos do YAML. Notas abaixo do resultado dizem o que não foi levado, que os\naliases foram expandidos, quantos documentos viraram um array e quais números um double do JavaScript não consegue guardar\ncom exatidão.\n\nDe JSON para YAML, uma string que um parser YAML 1.1 leria como outra coisa, como “yes” ou “on”, é escrita entre aspas, para\nque parsers mais antigos a leiam de volta como a mesma string.\n\n{{ui:options.swap}} põe o resultado na entrada e inverte o sentido. {{kit:copy.copy}} e {{ui:options.save}} levam o\nresultado.\n\n## Passo a passo {#steps}\n\n### Converter, minificar, trocar {#tour.main}\n\n1. Cole YAML: ele vira JSON enquanto você digita. {#step.main.paste}\n2. Escolha {{ui:options.minified}} em {{ui:options.indent}} para JSON em uma linha. {#step.main.minify}\n3. {{ui:options.swap}} transforma o resultado de volta em YAML. {#step.main.swap}\n\n### Âncoras e chaves de mesclagem {#tour.anchors}\n\n1. Cada alias é expandido e cada chave de mesclagem aplicada; as chaves do próprio serviço vencem. {#step.anchors.merge}\n\n### Um erro {#tour.error}\n\n{{media.shot.error}}\n\n1. Uma chave fora de linha: a ferramenta nomeia a linha e a coluna. {#step.error.indent}\n\n## Configurações {#settings}\n\n{{facts.settings}}\n\n- Em que sentido o texto é convertido. {{ui:options.swap}} o inverte e leva o resultado junto. {#setting.direction}\n- Como o YAML é lido. O YAML 1.1 lê yes, no, on e off como booleanos e 010 como um número octal, como os parsers mais\n  antigos. Uma diretiva %YAML no documento vence esta configuração. {#setting.version}\n- O recuo do JSON em espaços, uma tabulação, ou {{ui:options.minified}}: uma linha sem espaços. {#setting.jsonIndent}\n- O recuo do YAML em espaços, de JSON para YAML. {#setting.yamlIndent}\n\n## Limites {#limits}\n\n{{facts.limits}}\n\n## O que fica no seu computador {#privacy}\n\n{{facts.history}}\n\n## Da nova guia {#new-tab}\n\n{{facts.newTab}}\n\n## Perguntas e respostas {#faq}\n\n### Por que o meu YAML é inválido? {#faq.invalid}\n\nA ferramenta nomeia a linha e a coluna do primeiro erro, e quantos mais há; clique no erro para levar o cursor até lá. A\nmensagem é a do próprio parser YAML, em inglês. As causas comuns:\n\n- Uma tabulação usada no recuo: o YAML recua só com espaços\n  ([YAML 1.2.2, seção 6.1](https://yaml.org/spec/1.2.2/#61-indentation-spaces)).\n- Chaves de um mesmo mapeamento que não começam na mesma coluna.\n- Um valor com `: ` dentro, como em `a: b: c`: ponha esse valor entre aspas.\n- Uma aspa ou um `[` que nunca é fechado.\n- A mesma chave duas vezes em um mapeamento: as chaves devem ser únicas\n  ([YAML 1.2.2, seção 3.2.1.3](https://yaml.org/spec/1.2.2/#3213-node-comparison)).\n\n### O que significam os erros da própria ferramenta? {#faq.errors}\n\nAlguns YAMLs válidos não têm forma em JSON, e a ferramenta para em vez de mudar os dados:\n\n- `.inf` e `.nan`: os números JSON são finitos ([RFC 8259, seção 6](https://www.rfc-editor.org/rfc/rfc8259.html#section-6)).\n- {{ui:errors.complexKey}}\n- Duas chaves que diferem no YAML mas são o mesmo texto no JSON, como `1` e `\"1\"`.\n- Um alias sem uma âncora antes dele, ou um que aponta para dentro do nó que o contém: o JSON não tem ciclos.\n- {{ui:errors.mergeNeedsMaps}}\n- Um valor que não cabe na sua tag, como `!!int \"abc\"`.\n- Aliases que se expandem em nós demais: a ferramenta os toma por uma bomba de aliases e para.\n\nDe JSON para YAML, o JSON é lido de forma estrita: {{logic:trailing comma}} ou {{logic:comments are not allowed in JSON}}\no interrompem, e uma chave que se repete é recusada, porque o YAML exige chaves únicas.\n\n### Por que yes vira true, ou 010 vira 8? {#faq.booleans}\n\nDepende de {{ui:options.version}}. O YAML 1.2, o padrão, lê como booleanos só `true` e `false` ([YAML 1.2.2, seção 10.3.2](https://yaml.org/spec/1.2.2/#1032-tag-resolution)):\n`yes`, `no`, `on`, `off` e `y` continuam strings, `010` é o número 10 e `0o10` é 8. O YAML 1.1, que muitos parsers mais\nantigos seguem, lê `yes`, `no`, `on`, `off` e `y` como booleanos ([booleanos do YAML 1.1](https://yaml.org/type/bool.html)),\nentão o código de país `NO` vira `false`; nele `010` é o número octal 8, `0b101` é 5 e `1:20` é 80. Uma diretiva `%YAML` no\ndocumento vence a configuração. As chaves ficam como escritas nas duas versões, e um valor entre aspas é sempre uma string.\nDe JSON para YAML, uma string como `\"yes\"`, `\"on\"`, `\"010\"` ou `\"2024-01-15\"` é escrita entre aspas, para que parsers YAML\n1.1 e 1.2 a leiam de volta como a mesma string.\n\n### Ele muda os meus números, datas ou a ordem das chaves? {#faq.numbers}\n\nNão. Os números são copiados como escritos: `12345678901234567890` não é arredondado, `1.50` continua `1.50` e `1e400`\ncontinua como está. Quando um número não pode ser guardado com exatidão por um double, uma nota diz que o `JSON.parse` do\nJavaScript o mudaria. Um número escrito em uma forma que o JSON não tem é reescrito dígito por dígito: `0x1F` vira `31` e\n`.5` vira `0.5`. As chaves mantêm a ordem, também as que parecem números. Datas como `2024-01-15` continuam strings nas duas\nversões do YAML.\n\n### Como strings de várias linhas são convertidas? {#faq.multiline}\n\nComo dizem os estilos de bloco do YAML ([YAML 1.2.2, seção 8.1](https://yaml.org/spec/1.2.2/#81-block-scalar-styles)): `|`\nmantém cada quebra de linha, então a string JSON tem `\\n` entre as linhas; `>` dobra as linhas em uma só, unidas por\nespaços; `|-` descarta a quebra de linha no fim. De JSON para YAML, uma string de várias linhas é escrita como um bloco\n`|`, e uma linha longa nunca é quebrada.\n\n### Como âncoras, aliases e chaves de mesclagem são convertidos? {#faq.anchors}\n\nO JSON não tem referências, então cada alias `*name` vira uma cópia do nó que a sua âncora `&name` marca\n([YAML 1.2.2, seção 3.2.2.2](https://yaml.org/spec/1.2.2/#3222-anchors-and-aliases)), e cada chave de mesclagem `<<`\n([chave de mesclagem](https://yaml.org/type/merge.html)) é aplicada nas duas versões do YAML: as chaves do próprio\nmapeamento vencem as mescladas, e em `<<: [*a, *b]` o mapeamento anterior vence. Uma nota diz\n{{ui:notes.aliasesExpanded}}\n\n### O que se perde quando o YAML vira JSON? {#faq.lost}\n\n{{ui:notes.lostInJson}} Uma tag do próprio YAML, como `!!str` ou `!!int`, é aplicada. Uma tag personalizada, como `!Ref` ou\n`!Sub` em um template do CloudFormation, é descartada e o seu valor mantido como YAML simples; uma nota nomeia a primeira,\ncom a linha e a coluna. `!!binary` continua sendo o seu texto em Base64. Vários documentos separados por `---` viram um\narray JSON com um item por documento, e um documento vazio é `null`. Um texto só com comentários dá\n{{ui:messages.noDocument}}\n\n### O JSON é um YAML válido? {#faq.json}\n\nSim para o YAML 1.2, que foi feito um superconjunto estrito do JSON\n([YAML 1.2.2, seção 1.2](https://yaml.org/spec/1.2.2/#12-yaml-history)): um JSON colado como YAML e convertido em JSON sai\ncomo está. No outro sentido, o YAML escrito a partir de um JSON é lido de volta como os mesmos dados por parsers YAML 1.2 e\nYAML 1.1.\n\n### Que tamanho de arquivo ele converte? {#faq.limits}\n\nAté {{facts.limits.MAX_INPUT}} caracteres, ou um arquivo com tantos bytes; acima disso a ferramenta diz\n{{ui:messages.tooLarge max=MAX_INPUT}} Um arquivo maior: {{ui:messages.fileTooLarge max=MAX_INPUT}} Até\n{{facts.limits.LIVE_INPUT}} caracteres são convertidos enquanto você digita. Uma entrada maior diz {{ui:messages.large}} e\n{{ui:options.cancel}} interrompe uma conversão em andamento. Um aninhamento mais fundo que {{facts.limits.MAX_DEPTH}} níveis\na interrompe. Um resultado grande demais para mostrar é resumido pelo tamanho e pelas linhas; {{kit:copy.copy}} e\n{{ui:options.save}} ainda levam tudo.\n\n### O YAML que eu colo é enviado a algum lugar? {#faq.sent}\n\nNão. A conversão roda em um worker em segundo plano na guia do navegador, o código dela não faz nenhuma requisição de rede, e\nela funciona offline. Um arquivo que você abre é lido na guia e deve ser UTF-8: {{ui:messages.notUtf8}} Com o Pro, o\nhistórico guarda neste navegador o que você converte, em texto aberto: uma senha mestra não o criptografa, então segredos em\num arquivo de configuração são guardados como escritos.\n\n## Ferramentas relacionadas {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   },
+   "ru": {
+    "front": {
+     "slug": "yaml-json",
+     "params": {
+      "demo": {
+       "tour": "main",
+       "poster": "converted"
+      },
+      "settings": {
+       "direction": {
+        "label": "ui:options.direction",
+        "values": {
+         "yaml-to-json": "YAML → JSON",
+         "json-to-yaml": "JSON → YAML"
+        },
+        "shot": "swapped"
+       },
+       "version": {
+        "label": "ui:options.version",
+        "values": {
+         "1.2": "YAML 1.2",
+         "1.1": "YAML 1.1"
+        }
+       },
+       "jsonIndent": {
+        "label": "ui:options.indent",
+        "values": {
+         "2": "2",
+         "4": "4",
+         "tab": "ui:options.tab",
+         "minify": "ui:options.minified"
+        },
+        "shot": "minified"
+       },
+       "yamlIndent": {
+        "label": "ui:options.indent",
+        "values": {
+         "2": "2",
+         "4": "4"
+        }
+       }
+      },
+      "limits": [
+       "MAX_INPUT",
+       "LIVE_INPUT",
+       "MAX_DEPTH"
+      ],
+      "keyphrases": [
+       "yaml в json",
+       "json в yaml"
+      ]
+     },
+     "title": "Конвертер YAML в JSON и JSON в YAML",
+     "description": "Преобразуйте YAML в JSON и JSON в YAML во вкладке браузера. Ошибки называют строку и столбец, якоря разворачиваются, а вставленное не покидает компьютер.",
+     "draft": true,
+     "keywords": [
+      "yaml в json",
+      "json в yaml",
+      "конвертер yaml",
+      "валидатор yaml",
+      "разбор yaml",
+      "преобразовать yaml"
+     ]
+    },
+    "body": "\n# Конвертер YAML в JSON и JSON в YAML\n\n{{facts.summary}}\n\n{{media.demo}}\n\nИнструмент «YAML и JSON» преобразует YAML в JSON и JSON в YAML по мере ввода. Он читает YAML 1.2 или 1.1, разворачивает\nякоря и ключи слияния, превращает несколько документов YAML в массив JSON и называет строку и столбец ошибки.\n\nОн работает во вкладке браузера, в фоновом worker, и без сети: текст никуда не отправляется. Числа остаются как\nнаписаны, поэтому 20-значный id не округляется, а ключи сохраняют порядок.\n\n## Как это работает {#how}\n\nВыберите направление сверху, затем вставьте или введите текст в левую панель либо откройте файл .yaml, .yml или .json через\n{{ui:options.openFile}}. Результат появляется справа, а строка под вводом говорит, корректен ли текст. Ошибка называет\nстроку и столбец; нажмите на неё, и курсор встанет туда.\n\nВвод до {{facts.limits.LIVE_INPUT}} знаков преобразуется по мере набора. Больший ждёт {{ui:options.run}} (Ctrl+Enter), а\n{{ui:options.cancel}} его останавливает. Инструмент принимает до {{facts.limits.MAX_INPUT}} знаков.\n\nВ JSON нет комментариев, якорей, тегов и стилей YAML. Заметки под результатом говорят, что не перенесено, что алиасы\nразвёрнуты, сколько документов стало массивом и какие числа double JavaScript не может хранить точно.\n\nПри переходе из JSON в YAML строка, которую парсер YAML 1.1 прочёл бы иначе, например «yes» или «on», пишется в кавычках,\nчтобы более старые парсеры читали её обратно как ту же строку.\n\n{{ui:options.swap}} переносит результат во вход и разворачивает направление. {{kit:copy.copy}} и {{ui:options.save}}\nзабирают результат.\n\n## Пошагово {#steps}\n\n### Преобразуйте, минифицируйте, поменяйте местами {#tour.main}\n\n1. Вставьте YAML: он становится JSON по мере ввода. {#step.main.paste}\n2. Выберите {{ui:options.minified}} в {{ui:options.indent}} — JSON в одну строку. {#step.main.minify}\n3. {{ui:options.swap}} превращает результат обратно в YAML. {#step.main.swap}\n\n### Якоря и ключи слияния {#tour.anchors}\n\n1. Каждый алиас развёрнут, каждый ключ слияния применён; собственные ключи побеждают. {#step.anchors.merge}\n\n### Ошибка {#tour.error}\n\n{{media.shot.error}}\n\n1. Ключ не на своём месте: инструмент называет строку и столбец. {#step.error.indent}\n\n## Настройки {#settings}\n\n{{facts.settings}}\n\n- В какую сторону преобразуется текст. {{ui:options.swap}} разворачивает его и забирает результат с собой.\n  {#setting.direction}\n- Как читается YAML. YAML 1.1 читает yes, no, on и off как булевы значения, а 010 как восьмеричное число, как делают более\n  старые парсеры. Директива %YAML в документе побеждает эту настройку. {#setting.version}\n- Отступ JSON в пробелах, табуляция или {{ui:options.minified}}: одна строка без пробелов. {#setting.jsonIndent}\n- Отступ YAML в пробелах при переходе из JSON в YAML. {#setting.yamlIndent}\n\n## Лимиты {#limits}\n\n{{facts.limits}}\n\n## Что остаётся на вашем компьютере {#privacy}\n\n{{facts.history}}\n\n## С новой вкладки {#new-tab}\n\n{{facts.newTab}}\n\n## Вопросы и ответы {#faq}\n\n### Почему мой YAML недопустим? {#faq.invalid}\n\nИнструмент называет строку и столбец первой ошибки и сколько их ещё; нажмите на ошибку, и курсор встанет туда. Сообщение —\nсобственное сообщение парсера YAML, по-английски. Обычные причины:\n\n- Табуляция в отступе: YAML делает отступы только пробелами\n  ([YAML 1.2.2, раздел 6.1](https://yaml.org/spec/1.2.2/#61-indentation-spaces)).\n- Ключи одного отображения, начинающиеся не в одном столбце.\n- Значение с `: `, как в `a: b: c`: такое значение берите в кавычки.\n- Кавычка или `[`, которые так и не закрыты.\n- Один и тот же ключ дважды в одном отображении: ключи должны быть уникальными\n  ([YAML 1.2.2, раздел 3.2.1.3](https://yaml.org/spec/1.2.2/#3213-node-comparison)).\n\n### Что значат собственные ошибки инструмента? {#faq.errors}\n\nУ некоторого корректного YAML нет формы в JSON, и инструмент останавливается, а не меняет данные:\n\n- `.inf` и `.nan`: числа JSON конечны ([RFC 8259, раздел 6](https://www.rfc-editor.org/rfc/rfc8259.html#section-6)).\n- {{ui:errors.complexKey}}\n- Два ключа, различающиеся в YAML, но совпадающие как текст в JSON, например `1` и `\"1\"`.\n- Алиас без якоря перед ним или указывающий внутрь узла, который его содержит: в JSON нет циклов.\n- {{ui:errors.mergeNeedsMaps}}\n- Значение, не подходящее своему тегу, например `!!int \"abc\"`.\n- Алиасы, разворачивающиеся в слишком много узлов: инструмент принимает это за бомбу алиасов и останавливается.\n\nПри переходе из JSON в YAML JSON читается строго: {{logic:trailing comma}} или {{logic:comments are not allowed in JSON}}\nостанавливают его, а повторяющийся ключ отклоняется, потому что YAML требует уникальных ключей.\n\n### Почему yes становится true, а 010 становится 8? {#faq.booleans}\n\nЭто зависит от {{ui:options.version}}. YAML 1.2, по умолчанию, читает булевыми только `true` и `false` ([YAML 1.2.2,\nраздел 10.3.2](https://yaml.org/spec/1.2.2/#1032-tag-resolution)): `yes`, `no`, `on`, `off` и `y` остаются строками,\n`010` — число 10, а `0o10` — 8. YAML 1.1, которому следуют многие старые парсеры, читает `yes`, `no`, `on`, `off` и `y`\nкак булевы ([булевы YAML 1.1](https://yaml.org/type/bool.html)), так что код страны `NO` становится `false`; там же\n`010` — восьмеричное число 8, `0b101` — 5, а `1:20` — 80. Директива `%YAML` в документе побеждает настройку. Ключи остаются\nкак написаны в обеих версиях, а значение в кавычках всегда строка. При переходе из JSON в YAML строка вроде `\"yes\"`,\n`\"on\"`, `\"010\"` или `\"2024-01-15\"` пишется в кавычках, чтобы парсеры YAML 1.1 и 1.2 читали её обратно как ту же строку.\n\n### Изменит ли он мои числа, даты или порядок ключей? {#faq.numbers}\n\nНет. Числа копируются как написаны: `12345678901234567890` не округляется, `1.50` остаётся `1.50`, а `1e400` остаётся\nкак есть. Если число нельзя хранить точно в double, заметка говорит, что `JSON.parse` в JavaScript его изменил бы. Число,\nзаписанное в форме, которой нет в JSON, переписывается цифра в цифру: `0x1F` становится `31`, а `.5` — `0.5`. Ключи сохраняют\nпорядок, в том числе похожие на числа. Даты вроде `2024-01-15` остаются строками в обеих версиях YAML.\n\n### Как преобразуются многострочные строки? {#faq.multiline}\n\nТак, как говорят блочные стили YAML ([YAML 1.2.2, раздел 8.1](https://yaml.org/spec/1.2.2/#81-block-scalar-styles)): `|`\nсохраняет каждый перевод строки, так что в строке JSON между строками стоит `\\n`; `>` складывает строки в одну,\nсоединяя их пробелами; `|-` убирает перевод строки в конце. При переходе из JSON в YAML строка из нескольких строк\nпишется блоком `|`, а длинная строка никогда не переносится.\n\n### Как преобразуются якоря, алиасы и ключи слияния? {#faq.anchors}\n\nВ JSON нет ссылок, поэтому каждый алиас `*name` становится копией узла, который отмечает его якорь `&name`\n([YAML 1.2.2, раздел 3.2.2.2](https://yaml.org/spec/1.2.2/#3222-anchors-and-aliases)), а каждый ключ слияния `<<`\n([ключ слияния](https://yaml.org/type/merge.html)) применяется в обеих версиях YAML: собственные ключи отображения\nпобеждают слитые, а в `<<: [*a, *b]` побеждает более раннее отображение. Заметка говорит {{ui:notes.aliasesExpanded}}\n\n### Что теряется, когда YAML становится JSON? {#faq.lost}\n\n{{ui:notes.lostInJson}} Тег самого YAML, например `!!str` или `!!int`, применяется. Пользовательский тег, например `!Ref`\nили `!Sub` в шаблоне CloudFormation, отбрасывается, а его значение остаётся как обычный YAML; заметка называет первый из\nних со строкой и столбцом. `!!binary` остаётся своим текстом Base64. Несколько документов, разделённых `---`, становятся\nмассивом JSON по элементу на документ, а пустой документ — `null`. Текст из одних комментариев даёт\n{{ui:messages.noDocument}}\n\n### Является ли JSON корректным YAML? {#faq.json}\n\nДа для YAML 1.2, который сделали строгим надмножеством JSON\n([YAML 1.2.2, раздел 1.2](https://yaml.org/spec/1.2.2/#12-yaml-history)): JSON, вставленный в «YAML → JSON», преобразуется\nкак есть. В обратную сторону YAML, записанный из JSON, парсеры YAML 1.2 и YAML 1.1 читают обратно как те же данные.\n\n### Какого размера файл он может преобразовать? {#faq.limits}\n\nДо {{facts.limits.MAX_INPUT}} знаков или файл в столько же байт; больше — и инструмент скажет\n{{ui:messages.tooLarge max=MAX_INPUT}} Больший файл: {{ui:messages.fileTooLarge max=MAX_INPUT}} До\n{{facts.limits.LIVE_INPUT}} знаков преобразуется по мере ввода. Больший ввод получает {{ui:messages.large}}, а\n{{ui:options.cancel}} останавливает идущее преобразование. Вложенность глубже {{facts.limits.MAX_DEPTH}} уровней его\nостанавливает. Слишком большой для показа результат описывается размером и строками; {{kit:copy.copy}} и\n{{ui:options.save}} всё равно берут его целиком.\n\n### Отправляется ли вставленный YAML куда-нибудь? {#faq.sent}\n\nНет. Преобразование идёт в фоновом worker вкладки браузера, его код не делает сетевых запросов, и он работает без сети.\nФайл, который вы открываете, читается во вкладке и должен быть в UTF-8: {{ui:messages.notUtf8}} С Pro история хранит в этом\nбраузере то, что вы преобразуете, открытым текстом: мастер-пароль его не шифрует, так что секреты в файле конфигурации\nхранятся как написаны.\n\n## Похожие инструменты {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
    }
   },
   "links": {
@@ -1023,25 +1354,45 @@
     {
      "tool": "json",
      "reason": {
-      "en": "Format, validate and minify the JSON."
+      "en": "Format, validate and minify the JSON.",
+      "de": "Formatieren, validieren und minimieren Sie das JSON.",
+      "es": "Da formato, valida y minifica el JSON.",
+      "fr": "Formatez, validez et minifiez le JSON.",
+      "pt_BR": "Formate, valide e minifique o JSON.",
+      "ru": "Отформатируйте, проверьте и минифицируйте JSON."
      }
     },
     {
      "tool": "json-schema",
      "reason": {
-      "en": "Validate the JSON against a JSON Schema."
+      "en": "Validate the JSON against a JSON Schema.",
+      "de": "Validieren Sie das JSON gegen ein JSON Schema.",
+      "es": "Valida el JSON con un JSON Schema.",
+      "fr": "Validez le JSON avec un JSON Schema.",
+      "pt_BR": "Valide o JSON com um JSON Schema.",
+      "ru": "Проверьте JSON по JSON Schema."
      }
     },
     {
      "tool": "json-query",
      "reason": {
-      "en": "Query the JSON with JSONPath."
+      "en": "Query the JSON with JSONPath.",
+      "de": "Fragen Sie das JSON mit JSONPath ab.",
+      "es": "Consulta el JSON con JSONPath.",
+      "fr": "Interrogez le JSON avec JSONPath.",
+      "pt_BR": "Consulte o JSON com JSONPath.",
+      "ru": "Запросите JSON через JSONPath."
      }
     },
     {
      "tool": "json-csv",
      "reason": {
-      "en": "Turn a JSON array into CSV."
+      "en": "Turn a JSON array into CSV.",
+      "de": "Machen Sie aus einem JSON-Array eine CSV.",
+      "es": "Convierte un array JSON en CSV.",
+      "fr": "Transformez un tableau JSON en CSV.",
+      "pt_BR": "Transforme um array JSON em CSV.",
+      "ru": "Превратите массив JSON в CSV."
      }
     }
    ]
@@ -1050,7 +1401,7 @@
    "version": 1,
    "tool": "yaml-json",
    "facts": "9c5d7b2d42cb24c5",
-   "links": "7ded5aa07b523e67",
+   "links": "8a692c6a56538b55",
    "tours": {
     "main": {
      "source": "7c59ef7cb4094794",
@@ -1074,6 +1425,47 @@
     }
    },
    "pages": {
+    "de": {
+     "front": "7fa908722e6022c6",
+     "sections": {
+      "_top": {
+       "text": "379ef38147c18957",
+       "refs": "c3d44aa87b272c8e"
+      },
+      "how": {
+       "text": "73f843c29cf16429",
+       "refs": "354347b4565a3fa7"
+      },
+      "steps": {
+       "text": "da608823b8408d7a",
+       "refs": "ee5c5431ac7c21ae"
+      },
+      "settings": {
+       "text": "e8fe582f53aa9cad",
+       "refs": "4edca2a5a332c453"
+      },
+      "limits": {
+       "text": "6133be9b05cbf074",
+       "refs": "93b6571506e69d04"
+      },
+      "privacy": {
+       "text": "ea371938f89a9553",
+       "refs": "4650a78357f15afb"
+      },
+      "new-tab": {
+       "text": "f20da4affd9d2891",
+       "refs": "241a95032ba48577"
+      },
+      "faq": {
+       "text": "722e4cd86ae982be",
+       "refs": "7e9e5fd7b2ccc8b6"
+      },
+      "related": {
+       "text": "6e092719422dda30",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    },
     "en": {
      "front": "c2a2addd373bad11",
      "sections": {
@@ -1111,6 +1503,170 @@
       },
       "related": {
        "text": "a80875a5ef6ed01d",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    },
+    "es": {
+     "front": "4faf81174cd679ae",
+     "sections": {
+      "_top": {
+       "text": "554225e4e1a46a6f",
+       "refs": "1f8d6f3d0dccf864"
+      },
+      "how": {
+       "text": "09d2adf7238c987b",
+       "refs": "c64eaf3de14ebc2f"
+      },
+      "steps": {
+       "text": "886dbab75fbd8140",
+       "refs": "bbba91c3826f8e6a"
+      },
+      "settings": {
+       "text": "482eb87df1b91536",
+       "refs": "b5066d0439e95093"
+      },
+      "limits": {
+       "text": "7ac69069aedce3ff",
+       "refs": "93b6571506e69d04"
+      },
+      "privacy": {
+       "text": "c580002b1b9ab248",
+       "refs": "4650a78357f15afb"
+      },
+      "new-tab": {
+       "text": "9489cafc579369af",
+       "refs": "241a95032ba48577"
+      },
+      "faq": {
+       "text": "7a1116240fccbc69",
+       "refs": "0202d20f2673f761"
+      },
+      "related": {
+       "text": "80f00eee19b568be",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    },
+    "fr": {
+     "front": "d92adaeadcd887b0",
+     "sections": {
+      "_top": {
+       "text": "a7ab201f9a8d1514",
+       "refs": "bec43ece9d24214d"
+      },
+      "how": {
+       "text": "6914a693b2f0058e",
+       "refs": "af76b25f13f04598"
+      },
+      "steps": {
+       "text": "67119133a1b2eba7",
+       "refs": "34e947e20e7609f5"
+      },
+      "settings": {
+       "text": "fbe9fda4bc4a9f16",
+       "refs": "f140b5775951cbf5"
+      },
+      "limits": {
+       "text": "cfdb15f7e5934b75",
+       "refs": "93b6571506e69d04"
+      },
+      "privacy": {
+       "text": "a66182140200e9ee",
+       "refs": "4650a78357f15afb"
+      },
+      "new-tab": {
+       "text": "175cf136d2f33dd1",
+       "refs": "241a95032ba48577"
+      },
+      "faq": {
+       "text": "3edc0dbee3a19304",
+       "refs": "a82df6c690afc0e1"
+      },
+      "related": {
+       "text": "9cf45614661c6c72",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    },
+    "pt_BR": {
+     "front": "6fe3f461102768e7",
+     "sections": {
+      "_top": {
+       "text": "29936d3d433ff02b",
+       "refs": "84da5b73aeb19457"
+      },
+      "how": {
+       "text": "bcd016009bce0372",
+       "refs": "1d553a98c6d9645c"
+      },
+      "steps": {
+       "text": "14c3608e38552fde",
+       "refs": "8df9d0977f78a529"
+      },
+      "settings": {
+       "text": "03e9cf978cdf590b",
+       "refs": "3eb895e4392a9566"
+      },
+      "limits": {
+       "text": "cfdb15f7e5934b75",
+       "refs": "93b6571506e69d04"
+      },
+      "privacy": {
+       "text": "1c447220bacbfe78",
+       "refs": "4650a78357f15afb"
+      },
+      "new-tab": {
+       "text": "bd53cd8df0cb6652",
+       "refs": "241a95032ba48577"
+      },
+      "faq": {
+       "text": "af6bad97b6b4ee00",
+       "refs": "98ef0da0e185b207"
+      },
+      "related": {
+       "text": "3aa666a26cdf799b",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    },
+    "ru": {
+     "front": "3861f86e2545ed30",
+     "sections": {
+      "_top": {
+       "text": "1e95fd743b57c887",
+       "refs": "ff6f3077e82c55de"
+      },
+      "how": {
+       "text": "b0c6814565069ebc",
+       "refs": "915a4d36ccb98af8"
+      },
+      "steps": {
+       "text": "cdc1de80f6ae4f76",
+       "refs": "0feac92081d0805a"
+      },
+      "settings": {
+       "text": "2eb946cde599fad0",
+       "refs": "c0dcbc6114efb19b"
+      },
+      "limits": {
+       "text": "6e05d57a1298088d",
+       "refs": "93b6571506e69d04"
+      },
+      "privacy": {
+       "text": "a10e21117ad2feb2",
+       "refs": "4650a78357f15afb"
+      },
+      "new-tab": {
+       "text": "7695d015f1190e87",
+       "refs": "241a95032ba48577"
+      },
+      "faq": {
+       "text": "6067ae6fbe09d950",
+       "refs": "042d944eb0920d18"
+      },
+      "related": {
+       "text": "228070ec3b187994",
        "refs": "7f8b85dbb5bbf36c"
       }
      }

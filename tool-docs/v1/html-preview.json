@@ -3,7 +3,7 @@
  "version": 1,
  "from": {
   "version": "0.0.1",
-  "commit": "e7acf3f",
+  "commit": "e9a2756a",
   "dirty": false
  },
  "tool": "html-preview",
@@ -650,6 +650,51 @@
    ]
   },
   "pages": {
+   "de": {
+    "front": {
+     "slug": "html-preview",
+     "params": {
+      "demo": {
+       "tour": "main",
+       "poster": "preview"
+      },
+      "settings": {
+       "width": {
+        "label": "ui:options.width",
+        "values": {
+         "375": "375 px",
+         "768": "768 px",
+         "1024": "1024 px",
+         "fit": "ui:options.fit"
+        },
+        "shot": "narrow"
+       }
+      },
+      "limits": [
+       "MAX_INPUT",
+       "LIVE_INPUT",
+       "MAX_DEPTH"
+      ],
+      "keyphrases": [
+       "html vorschau",
+       "html viewer"
+      ]
+     },
+     "title": "HTML-Vorschau ohne Skripte",
+     "description": "Sehen Sie, wie eingefügtes HTML mit seinen Stilen aussieht: E-Mail, Vorlage, Serverantwort. Skripte laufen nie, und aus dem Netz wird nichts geladen.",
+     "draft": true,
+     "keywords": [
+      "html vorschau",
+      "html viewer",
+      "html anzeigen",
+      "html rendern",
+      "html mail vorschau",
+      "html preview",
+      "html-e-mail ansehen"
+     ]
+    },
+    "body": "\n# HTML-Vorschau ohne Skripte\n\n{{facts.summary}}\n\n{{media.demo}}\n\nDas Werkzeug HTML-Vorschau zeigt, wie ein Stück HTML mit seinen Stilen aussieht: ein Ausschnitt einer E-Mail, eine\nVorlage, ein Teil einer Seite, die Antwort eines Servers. Es läuft im Browser-Tab: Das HTML wird nie irgendwohin\ngesendet, und nichts, was es nennt, wird geladen.\n\n## So funktioniert es {#how}\n\nFügen Sie links HTML ein oder tippen Sie es. Die Vorschau rechts folgt jeder Änderung. Sie behält die eigenen Stile des\nHTML — ein `<style>`-Element und `style`-Attribute — und lässt alles weg, was laufen oder laden würde:\n\n- Skripte und Event-Handler werden entfernt;\n- ein Bild erscheint als Rahmen mit seinem `alt`-Text und der Größe aus `width` und `height`;\n- externe Stylesheets, `@import` und `url(…)` in CSS werden nicht geladen;\n- eingebettete Frames und Objekte werden entfernt, und Medienquellen werden nicht geladen;\n- ein Link öffnet sich nur per Klick, in einem neuen Tab, und nur für `http`-, `https`- und `mailto`-Adressen.\n\nDie Zeile über der Vorschau sagt, was nicht angezeigt wurde. Die Vorschau ist ein Sandbox-Frame ohne Skripte mit einer\nRichtlinie, die nichts laden lässt; selbst wenn etwas durch die Prüfung schlüpfte, könnte es nicht laufen.\n\n„{{ui:options.copy}}“ kopiert das geprüfte HTML als ein Dokument: was die Vorschau zeigt, ohne Skripte und Handler, mit\nden Bildrahmen anstelle der Bilder.\n\nEingaben bis zu {{facts.limits.LIVE_INPUT}} Zeichen werden bei jeder Änderung gezeichnet, größere einen Moment, nachdem\nSie aufgehört haben zu tippen. Das Werkzeug nimmt bis zu {{facts.limits.MAX_INPUT}} Zeichen.\n\n## Schritt für Schritt {#steps}\n\n### Eine E-Mail ansehen {#tour.main}\n\n1. HTML einfügen. Die Vorschau behält die Stile, die Zeile darüber nennt das Weggelassene. {#step.main.paste}\n2. Eine schmalere {{ui:options.width}} zeigt das Layout auf dem Handy. {#step.main.width}\n3. „{{ui:options.copy}}“ kopiert das geprüfte HTML, ohne Skript und mit Bildrahmen.\n   {#step.main.copy}\n\n## Einstellungen {#settings}\n\n{{facts.settings}}\n\n- Wie breit die Vorschau ist. „{{ui:options.fit}}“ nimmt die Breite der Spalte; eine feste Breite, die größer ist als die\n  Spalte, scrollt seitwärts. {#setting.width}\n\n## Grenzen {#limits}\n\n{{facts.limits}}\n\n## Was auf Ihrem Computer bleibt {#privacy}\n\n{{facts.history}}\n\n## Vom neuen Tab aus {#new-tab}\n\n{{facts.newTab}}\n\n## Fragen und Antworten {#faq}\n\n### Ist es sicher, hier HTML einzufügen? {#faq.safe}\n\nJa: Das Werkzeug ist dafür gebaut, HTML anzuzeigen, dem Sie nicht trauen. Drei Schichten stehen zwischen ihm und Ihrem\nBrowser. Zuerst prüft das Werkzeug das HTML und entfernt Skripte, Event-Handler, Frames und Objekte sowie jedes\nAttribut, das etwas laden oder senden würde. Dann ist die Vorschau ein [iframe mit Sandbox](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/iframe#sandbox),\ndas nur `allow-same-origin` erlaubt, damit die Seite das geprüfte HTML hineinlegen kann, sowie `allow-popups` mit\n`allow-popups-to-escape-sandbox`, damit sich ein Link in einem normalen Tab öffnet. Ohne `allow-scripts` läuft nichts im\nFrame; ohne `allow-forms` wird kein Formular gesendet. Zuletzt hat der Frame seine eigene\n[Content Security Policy](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy),\n`default-src 'none'`: Kein Skript, Stylesheet, Bild, keine Schrift, kein Medium, kein Frame und keine Verbindung darf\nladen. Selbst wenn etwas durch die Prüfung schlüpfte, könnte es weder laufen noch laden. Das HTML wird nie irgendwohin\ngesendet, und das Werkzeug funktioniert ohne Netz. Mit Pro speichert der Verlauf das getippte oder eingefügte HTML im\nKlartext: Ein Master-Passwort verschlüsselt es nicht.\n\n### Lädt die Vorschau Bilder, Schriften oder sonst etwas aus dem Netz? {#faq.load}\n\nNein. Ein Bild, auch eines mit einer `data:`-Adresse, erscheint als gestrichelter Rahmen mit seinem `alt`-Text und der\nGröße aus `width` und `height`; fahren Sie mit der Maus über den Rahmen, um die nicht geladene Adresse zu sehen. Externe\nStylesheets, `@import`, `url(…)` in CSS, die Quellen von `@font-face`, die Quellen von Video und Audio, Frames und\nObjekte werden weggelassen; eine auf Ihrem Computer installierte Schrift wird weiterhin unter ihrem Namen verwendet.\nEin Link lädt nichts, bis Sie ihn anklicken. Die Zeile über der Vorschau zählt, was nicht angezeigt wurde, und die Zeile\ndarunter sagt: {{ui:hint}}\n\n### Warum läuft mein JavaScript nicht? {#faq.scripts}\n\nDas Werkzeug zeigt HTML an, ohne es auszuführen: `<script>`-Elemente und `on…`-Event-Handler werden entfernt und in der\nZeile über der Vorschau gezählt, und ein `javascript:`-Link öffnet sich nicht. Schaltflächen und Felder bleiben, und Sie\nkönnen in ein Feld tippen, aber ein Formular wird nie gesendet: Sein `action` wird entfernt, und ein Klick, der es senden\nwürde, wird zurückgehalten.\n\n### Warum werden meine Stile nicht angewendet? {#faq.css}\n\n`<style>`-Elemente und `style`-Attribute bleiben erhalten und werden angewendet. Ein Stylesheet, das mit\n`<link rel=\"stylesheet\">` oder `@import` verlinkt ist, wird nicht geladen, seine Regeln fehlen also; CSS, das in ein\n`<style>`-Element eingefügt wurde, funktioniert. Eine Deklaration oder Regel mit `url(…)`, `image-set()` oder einer\nanderen Ladeweise wird ganz herausgeschnitten, der Rest bleibt, wie er geschrieben ist. Das CSS wird so gelesen, wie ein\nBrowser es liest, nach [CSS Syntax Level 3](https://www.w3.org/TR/css-syntax-3/), sodass auch eine hinter einer\nEscape-Sequenz versteckte Adresse gefunden wird. Die Vorschau ist eine helle Seite, unabhängig vom Design von DevTab.Dev,\nso wie ein Browser HTML ohne Stile zeigt.\n\n### Welche Links öffnen sich? {#faq.links}\n\nLinks zu `http`-, `https`- und `mailto`-Adressen öffnen sich per Klick in einem neuen Tab, ohne Opener und ohne Referrer.\nJeder andere Link — eine relative Adresse, ein Anker wie `#top`, eine `javascript:`-Adresse — wird als Text angezeigt, der\nsich nicht öffnet; fahren Sie mit der Maus darüber, um seine Adresse zu sehen. Solche Links werden in der Zeile über der\nVorschau gezählt.\n\n### Sieht eine E-Mail so aus wie in einem Mailprogramm? {#faq.clients}\n\nDie Vorschau ist Ihr Browser, der das HTML mit seinen eigenen Stilen zeichnet; sie ahmt kein Mailprogramm nach. Eine\nschmalere {{ui:options.width}} zeigt das Layout in der Breite eines Handys: Die Media Queries des HTML folgen der Breite\nder Vorschau.\n\n### Was kopiert „{{ui:options.copy}}“? {#faq.copy}\n\nDas geprüfte HTML als ein Dokument: `<!doctype html>`, ein `<style>`-Element mit den Stylesheets und den Body mit seinen\n`style`-Attributen — was die Vorschau zeigt, ohne Skripte und Handler, mit den Bildrahmen anstelle der Bilder. Ein\nKommentar, der Markup enthält, etwa ein bedingter Kommentar für Outlook, wird weggelassen.\n\n### Wie großes HTML kann es verarbeiten? {#faq.limits}\n\nBis zu {{facts.limits.MAX_INPUT}} Zeichen; darüber sagt das Werkzeug {{ui:errors.tooLarge max=MAX_INPUT}} Bis zu\n{{facts.limits.LIVE_INPUT}} Zeichen folgt die Vorschau jeder Änderung; eine größere Eingabe wird {{facts.limits.SETTLE_MS}}\nms nach dem Aufhören des Tippens gezeichnet. Elemente, die tiefer als {{facts.limits.MAX_DEPTH}} Ebenen verschachtelt\nsind: {{ui:errors.tooDeep max=MAX_DEPTH}}\n\n## Ähnliche Tools {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   },
    "en": {
     "front": {
      "slug": "html-preview",
@@ -693,6 +738,183 @@
      ]
     },
     "body": "\n# HTML preview without scripts\n\n{{facts.summary}}\n\n{{media.demo}}\n\nThe HTML Preview tool shows how a piece of HTML looks with its styles: a fragment of an email, a template, a part of a\npage, a server's answer. It runs in the browser tab: the HTML is never sent anywhere, and nothing it names is loaded.\n\n## How it works {#how}\n\nPaste or type HTML on the left. The preview on the right follows every change. It keeps the HTML's own styles — a\n`<style>` element and `style` attributes — and leaves out everything that would run or load:\n\n- scripts and event handlers are removed;\n- an image is shown as a frame with its `alt` text and the size from its `width` and `height`;\n- external stylesheets, `@import` and `url(…)` in CSS are not loaded;\n- embedded frames and objects are removed, and media sources are not loaded;\n- a link opens only by a click, in a new tab, and only for `http`, `https` and `mailto` addresses.\n\nThe line above the preview says what was not shown. The preview is a sandboxed frame without scripts, with a policy\nthat lets nothing load; even if something slipped through the check, it could not run.\n\n{{ui:options.copy}} copies the checked HTML as one document: what the preview shows, without scripts and handlers, with\nthe image frames in place of the images.\n\nInput of up to {{facts.limits.LIVE_INPUT}} characters is drawn on every change; a larger one a moment after you stop\ntyping. The tool takes up to {{facts.limits.MAX_INPUT}} characters.\n\n## Step by step {#steps}\n\n### Look at an email {#tour.main}\n\n1. Paste HTML. The preview keeps its styles, and the line above it says what was not shown. {#step.main.paste}\n2. A narrower {{ui:options.width}} shows how the layout looks on a phone. {#step.main.width}\n3. {{ui:options.copy}} copies the checked HTML, without the script and with a frame for the image.\n   {#step.main.copy}\n\n## Settings {#settings}\n\n{{facts.settings}}\n\n- How wide the preview is. {{ui:options.fit}} takes the width of the column; a fixed width wider than the column\n  scrolls sideways. {#setting.width}\n\n## Limits {#limits}\n\n{{facts.limits}}\n\n## What stays on your computer {#privacy}\n\n{{facts.history}}\n\n## From the new tab {#new-tab}\n\n{{facts.newTab}}\n\n## Questions and answers {#faq}\n\n### Is it safe to paste HTML here? {#faq.safe}\n\nYes: the tool is built to show HTML you do not trust. Three layers stand between it and your browser. First the tool\nchecks the HTML and removes scripts, event handlers, frames and objects, and every attribute that would load or send\nsomething. Then the preview is an [iframe with a sandbox](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/iframe#sandbox)\nthat allows only `allow-same-origin`, so that the page can put the checked HTML into it, and `allow-popups` with\n`allow-popups-to-escape-sandbox`, so that a link opens in a normal tab. Without `allow-scripts` nothing in the frame\nruns; without `allow-forms` no form is sent. Last, the frame has its own\n[Content Security Policy](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy),\n`default-src 'none'`: no script, style sheet, image, font, media, frame or connection may load. Even if something slipped\nthrough the check, it could neither run nor load. The HTML is never sent anywhere, and the tool works offline. With Pro,\nthe history keeps the HTML you typed or pasted in clear: a master password does not encrypt it.\n\n### Does the preview load images, fonts or anything else from the network? {#faq.load}\n\nNo. An image, also one written as a `data:` address, is shown as a dashed frame with its `alt` text and the size from\nits `width` and `height`; hover the frame to see the address that was not loaded. External style sheets, `@import`,\n`url(…)` in CSS, the sources of `@font-face`, the sources of video and audio, frames and objects are left out; a font\ninstalled on your computer is still used by its name. A link loads nothing until you click it. The line above the\npreview counts what was not shown, and the line under it says: {{ui:hint}}\n\n### Why does my JavaScript not run? {#faq.scripts}\n\nThe tool shows HTML without running it: `<script>` elements and `on…` event handlers are removed and counted in the\nline above the preview, and a `javascript:` link does not open. Buttons and fields stay, and you can type into a field,\nbut a form is never sent: its `action` is removed, and a press that would send it is held back.\n\n### Why are my styles not applied? {#faq.css}\n\n`<style>` elements and `style` attributes are kept and applied. A style sheet linked with `<link rel=\"stylesheet\">` or\n`@import` is not loaded, so its rules are missing; CSS pasted into a `<style>` element works. A declaration or a rule\nthat holds `url(…)`, `image-set()` or another way to load is cut out whole, and the rest is kept as written. The CSS is\nread as a browser reads it, by [CSS Syntax Level 3](https://www.w3.org/TR/css-syntax-3/), so an address hidden behind an\nescape is found too. The preview is a light page whatever the theme of DevTab.Dev, as a browser shows HTML without\nstyles.\n\n### Which links open? {#faq.links}\n\nLinks to `http`, `https` and `mailto` addresses open by a click, in a new tab, without an opener and without a referrer.\nAny other link — a relative address, an anchor such as `#top`, a `javascript:` address — is shown as text that does not\nopen; hover it to see its address. Such links are counted in the line above the preview.\n\n### Will an email look the same as in a mail client? {#faq.clients}\n\nThe preview is your browser drawing the HTML with its own styles; it does not imitate any mail client. A narrower\n{{ui:options.width}} shows the layout on a phone's width: the media queries of the HTML follow the width of the\npreview.\n\n### What does {{ui:options.copy}} copy? {#faq.copy}\n\nThe checked HTML as one document: `<!doctype html>`, one `<style>` element with the style sheets, and the body with its\n`style` attributes — what the preview shows, without scripts and handlers, with the image frames in place of the\nimages. A comment that holds markup, such as a conditional comment for Outlook, is left out.\n\n### How large an HTML can it take? {#faq.limits}\n\nUp to {{facts.limits.MAX_INPUT}} characters; above that the tool says {{ui:errors.tooLarge max=MAX_INPUT}} Up to\n{{facts.limits.LIVE_INPUT}} characters, the preview follows every change; a larger input is drawn\n{{facts.limits.SETTLE_MS}} ms after you stop typing. Elements nested deeper than {{facts.limits.MAX_DEPTH}} levels:\n{{ui:errors.tooDeep max=MAX_DEPTH}}\n\n## Related tools {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   },
+   "es": {
+    "front": {
+     "slug": "html-preview",
+     "params": {
+      "demo": {
+       "tour": "main",
+       "poster": "preview"
+      },
+      "settings": {
+       "width": {
+        "label": "ui:options.width",
+        "values": {
+         "375": "375 px",
+         "768": "768 px",
+         "1024": "1024 px",
+         "fit": "ui:options.fit"
+        },
+        "shot": "narrow"
+       }
+      },
+      "limits": [
+       "MAX_INPUT",
+       "LIVE_INPUT",
+       "MAX_DEPTH"
+      ],
+      "keyphrases": [
+       "vista previa html",
+       "visor html"
+      ]
+     },
+     "title": "Vista previa de HTML sin scripts",
+     "description": "Mira cómo se ve el HTML pegado con sus estilos: un correo, una plantilla, una respuesta del servidor. Los scripts no se ejecutan y no se carga nada de la red.",
+     "draft": true,
+     "keywords": [
+      "vista previa html",
+      "visor html",
+      "renderizar html",
+      "vista previa de correo html",
+      "previsualizar html",
+      "ver html"
+     ]
+    },
+    "body": "\n# Vista previa de HTML sin scripts\n\n{{facts.summary}}\n\n{{media.demo}}\n\nLa herramienta Vista previa de HTML muestra cómo se ve un trozo de HTML con sus estilos: un fragmento de correo, una\nplantilla, una parte de una página, la respuesta de un servidor. Funciona en la pestaña del navegador: el HTML nunca se\nenvía a ningún sitio y no se carga nada de lo que nombra.\n\n## Cómo funciona {#how}\n\nPega o escribe HTML a la izquierda. La vista previa de la derecha sigue cada cambio. Conserva los estilos propios del\nHTML — un elemento `<style>` y los atributos `style` — y deja fuera todo lo que se ejecutaría o cargaría:\n\n- los scripts y los manejadores de eventos se eliminan;\n- una imagen se muestra como un marco con su texto `alt` y el tamaño de su `width` y `height`;\n- las hojas de estilo externas, `@import` y `url(…)` en CSS no se cargan;\n- los marcos incrustados y los objetos se eliminan, y las fuentes de medios no se cargan;\n- un enlace solo se abre con un clic, en una pestaña nueva, y solo para direcciones `http`, `https` y `mailto`.\n\nLa línea sobre la vista previa dice qué no se mostró. La vista previa es un marco aislado en un entorno protegido, sin\nscripts y con una política que no deja cargar nada; aunque algo se colara en la comprobación, no podría ejecutarse.\n\n{{ui:options.copy}} copia el HTML comprobado como un solo documento: lo que muestra la vista previa, sin scripts ni\nmanejadores, con los marcos de imagen en lugar de las imágenes.\n\nUna entrada de hasta {{facts.limits.LIVE_INPUT}} caracteres se dibuja en cada cambio; una mayor, un momento después de\nque dejes de escribir. La herramienta admite hasta {{facts.limits.MAX_INPUT}} caracteres.\n\n## Paso a paso {#steps}\n\n### Mirar un correo {#tour.main}\n\n1. Pega HTML. La vista previa conserva sus estilos y la línea de arriba dice qué falta. {#step.main.paste}\n2. Un {{ui:options.width}} más estrecho muestra cómo se ve el diseño en un móvil. {#step.main.width}\n3. {{ui:options.copy}} copia el HTML comprobado, sin el script y con un marco para la imagen.\n   {#step.main.copy}\n\n## Ajustes {#settings}\n\n{{facts.settings}}\n\n- Qué ancho tiene la vista previa. {{ui:options.fit}} toma el ancho de la columna; un ancho fijo mayor que la columna\n  se desplaza hacia los lados. {#setting.width}\n\n## Límites {#limits}\n\n{{facts.limits}}\n\n## Qué se queda en tu ordenador {#privacy}\n\n{{facts.history}}\n\n## Desde la pestaña nueva {#new-tab}\n\n{{facts.newTab}}\n\n## Preguntas y respuestas {#faq}\n\n### ¿Es seguro pegar HTML aquí? {#faq.safe}\n\nSí: la herramienta está hecha para mostrar HTML en el que no confías. Entre él y tu navegador hay tres capas. Primero,\nla herramienta comprueba el HTML y elimina los scripts, los manejadores de eventos, los marcos y los objetos, y todo\natributo que cargaría o enviaría algo. Después, la vista previa es un [iframe con sandbox](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/iframe#sandbox)\nque solo permite `allow-same-origin`, para que la página pueda poner dentro el HTML comprobado, y `allow-popups` con\n`allow-popups-to-escape-sandbox`, para que un enlace se abra en una pestaña normal. Sin `allow-scripts` nada en el marco\nse ejecuta; sin `allow-forms` no se envía ningún formulario. Por último, el marco tiene su propia\n[Content Security Policy](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy),\n`default-src 'none'`: no puede cargarse ningún script, hoja de estilo, imagen, fuente, medio, marco ni conexión. Aunque\nalgo se colara en la comprobación, no podría ni ejecutarse ni cargar. El HTML nunca se envía a ningún sitio y la\nherramienta funciona sin conexión. Con Pro, el historial guarda en claro el HTML que escribiste o pegaste: una\ncontraseña maestra no lo cifra.\n\n### ¿La vista previa carga imágenes, fuentes o cualquier otra cosa de la red? {#faq.load}\n\nNo. Una imagen, también una escrita como dirección `data:`, se muestra como un marco de línea discontinua con su texto\n`alt` y el tamaño de su `width` y `height`; pasa el cursor sobre el marco para ver la dirección que no se cargó. Las\nhojas de estilo externas, `@import`, `url(…)` en CSS, las fuentes de `@font-face`, las fuentes de vídeo y audio, los\nmarcos y los objetos se dejan fuera; una fuente instalada en tu ordenador se sigue usando por su nombre. Un enlace no\ncarga nada hasta que haces clic. La línea sobre la vista previa cuenta lo que no se mostró, y la línea bajo ella dice:\n{{ui:hint}}\n\n### ¿Por qué no se ejecuta mi JavaScript? {#faq.scripts}\n\nLa herramienta muestra el HTML sin ejecutarlo: los elementos `<script>` y los manejadores de eventos `on…` se\neliminan y se cuentan en la línea sobre la vista previa, y un enlace `javascript:` no se abre. Los botones y los campos\nse quedan, y puedes escribir en un campo, pero un formulario nunca se envía: su `action` se elimina, y una pulsación\nque lo enviaría se retiene.\n\n### ¿Por qué no se aplican mis estilos? {#faq.css}\n\nLos elementos `<style>` y los atributos `style` se conservan y se aplican. Una hoja de estilo enlazada con\n`<link rel=\"stylesheet\">` o `@import` no se carga, así que faltan sus reglas; el CSS pegado en un elemento `<style>`\nfunciona. Una declaración o una regla que contiene `url(…)`, `image-set()` u otra forma de cargar se corta entera, y el\nresto se conserva como está escrito. El CSS se lee como lo lee un navegador, según\n[CSS Syntax Level 3](https://www.w3.org/TR/css-syntax-3/), así que también se encuentra una dirección escondida tras un\nescape. La vista previa es una página clara sea cual sea el tema de DevTab.Dev, como un navegador muestra el HTML sin\nestilos.\n\n### ¿Qué enlaces se abren? {#faq.links}\n\nLos enlaces a direcciones `http`, `https` y `mailto` se abren con un clic, en una pestaña nueva, sin opener y sin\nreferrer. Cualquier otro enlace — una dirección relativa, un ancla como `#top`, una dirección `javascript:` — se\nmuestra como texto que no se abre; pasa el cursor sobre él para ver su dirección. Estos enlaces se cuentan en la línea\nsobre la vista previa.\n\n### ¿Un correo se verá igual que en un cliente de correo? {#faq.clients}\n\nLa vista previa es tu navegador dibujando el HTML con sus propios estilos; no imita a ningún cliente de correo. Un\n{{ui:options.width}} más estrecho muestra el diseño con el ancho de un móvil: las media queries del HTML siguen el\nancho de la vista previa.\n\n### ¿Qué copia {{ui:options.copy}}? {#faq.copy}\n\nEl HTML comprobado como un solo documento: `<!doctype html>`, un elemento `<style>` con las hojas de estilo y el\ncuerpo con sus atributos `style` — lo que muestra la vista previa, sin scripts ni manejadores, con los marcos de imagen\nen lugar de las imágenes. Un comentario que contiene marcado, como un comentario condicional para Outlook, se deja\nfuera.\n\n### ¿Qué tamaño de HTML admite? {#faq.limits}\n\nHasta {{facts.limits.MAX_INPUT}} caracteres; por encima, la herramienta dice {{ui:errors.tooLarge max=MAX_INPUT}}\nHasta {{facts.limits.LIVE_INPUT}} caracteres la vista previa sigue cada cambio; una entrada mayor se dibuja\n{{facts.limits.SETTLE_MS}} ms después de que dejes de escribir. Elementos anidados a más de {{facts.limits.MAX_DEPTH}}\nniveles: {{ui:errors.tooDeep max=MAX_DEPTH}}\n\n## Herramientas relacionadas {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   },
+   "fr": {
+    "front": {
+     "slug": "html-preview",
+     "params": {
+      "demo": {
+       "tour": "main",
+       "poster": "preview"
+      },
+      "settings": {
+       "width": {
+        "label": "ui:options.width",
+        "values": {
+         "375": "375 px",
+         "768": "768 px",
+         "1024": "1024 px",
+         "fit": "ui:options.fit"
+        },
+        "shot": "narrow"
+       }
+      },
+      "limits": [
+       "MAX_INPUT",
+       "LIVE_INPUT",
+       "MAX_DEPTH"
+      ],
+      "keyphrases": [
+       "aperçu html",
+       "visionneuse html"
+      ]
+     },
+     "title": "Aperçu HTML sans scripts",
+     "description": "Voyez l’aspect d’un HTML collé avec ses styles : un e-mail, un modèle, une réponse de serveur. Aucun script ne s’exécute et rien ne se charge depuis le réseau.",
+     "draft": true,
+     "keywords": [
+      "aperçu html",
+      "visionneuse html",
+      "afficher du html",
+      "aperçu d’e-mail html",
+      "prévisualiser un e-mail html",
+      "voir du html",
+      "html preview"
+     ]
+    },
+    "body": "\n# Aperçu HTML sans scripts\n\n{{facts.summary}}\n\n{{media.demo}}\n\nL’outil Aperçu HTML montre l’aspect d’un morceau de HTML avec ses styles : un fragment d’e-mail, un modèle, une partie\nde page, la réponse d’un serveur. Il tourne dans l’onglet du navigateur : le HTML n’est jamais envoyé ailleurs, et rien\nde ce qu’il nomme n’est chargé.\n\n## Comment ça marche {#how}\n\nCollez ou saisissez du HTML à gauche. L’aperçu à droite suit chaque modification. Il garde les styles propres au HTML —\nun élément `<style>` et les attributs `style` — et laisse de côté tout ce qui s’exécuterait ou se chargerait :\n\n- les scripts et les gestionnaires d’événements sont retirés ;\n- une image est montrée comme un cadre avec son texte `alt` et la taille de ses `width` et `height` ;\n- les feuilles de style externes, `@import` et `url(…)` en CSS ne sont pas chargés ;\n- les cadres incorporés et les objets sont retirés, et les sources de médias ne sont pas chargées ;\n- un lien ne s’ouvre que sur un clic, dans un nouvel onglet, et seulement pour les adresses `http`, `https` et\n  `mailto`.\n\nLa ligne au-dessus de l’aperçu dit ce qui n’a pas été montré. L’aperçu est un cadre isolé (sandbox) sans scripts, avec une\npolitique qui ne laisse rien se charger ; même si quelque chose passait entre les mailles du contrôle, cela ne pourrait\npas s’exécuter.\n\n{{ui:options.copy}} copie le HTML contrôlé comme un seul document : ce que l’aperçu montre, sans scripts ni\ngestionnaires, avec les cadres d’image à la place des images.\n\nUne entrée jusqu’à {{facts.limits.LIVE_INPUT}} caractères est dessinée à chaque modification ; une plus grande, un\ninstant après la fin de la saisie. L’outil accepte jusqu’à {{facts.limits.MAX_INPUT}} caractères.\n\n## Pas à pas {#steps}\n\n### Regarder un e-mail {#tour.main}\n\n1. Collez du HTML : l’aperçu garde ses styles, la ligne au-dessus dit ce qui manque. {#step.main.paste}\n2. Une {{ui:options.width}} plus étroite montre la mise en page sur un téléphone. {#step.main.width}\n3. {{ui:options.copy}} copie le HTML contrôlé, sans le script et avec un cadre pour l’image.\n   {#step.main.copy}\n\n## Réglages {#settings}\n\n{{facts.settings}}\n\n- La largeur de l’aperçu. {{ui:options.fit}} prend la largeur de la colonne ; une largeur fixe plus grande que la colonne\n  défile sur le côté. {#setting.width}\n\n## Limites {#limits}\n\n{{facts.limits}}\n\n## Ce qui reste sur votre ordinateur {#privacy}\n\n{{facts.history}}\n\n## Depuis le nouvel onglet {#new-tab}\n\n{{facts.newTab}}\n\n## Questions et réponses {#faq}\n\n### Peut-on coller du HTML ici sans risque ? {#faq.safe}\n\nOui : l’outil est fait pour montrer du HTML auquel vous ne faites pas confiance. Trois couches le séparent de votre\nnavigateur. D’abord l’outil contrôle le HTML et retire les scripts, les gestionnaires d’événements, les cadres et les\nobjets, et tout attribut qui chargerait ou enverrait quelque chose. Ensuite l’aperçu est une\n[iframe avec sandbox](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/iframe#sandbox) qui n’autorise\nque `allow-same-origin`, pour que la page puisse y mettre le HTML contrôlé, et `allow-popups` avec\n`allow-popups-to-escape-sandbox`, pour qu’un lien s’ouvre dans un onglet normal. Sans `allow-scripts`, rien dans le\ncadre ne s’exécute ; sans `allow-forms`, aucun formulaire n’est envoyé. Enfin, le cadre a sa propre\n[politique de sécurité du contenu](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy),\n`default-src 'none'` : aucun script, feuille de style, image, police, média, cadre ni connexion ne peut se charger. Même\nsi quelque chose passait entre les mailles du contrôle, cela ne pourrait ni s’exécuter ni se charger. Le HTML n’est\njamais envoyé ailleurs, et l’outil fonctionne hors ligne. Avec Pro, l’historique garde en clair le HTML que vous avez\nsaisi ou collé : un mot de passe principal ne le chiffre pas.\n\n### L’aperçu charge-t-il des images, des polices ou autre chose depuis le réseau ? {#faq.load}\n\nNon. Une image, même écrite comme une adresse `data:`, est montrée comme un cadre en pointillés avec son texte `alt` et\nla taille de ses `width` et `height` ; survolez le cadre pour voir l’adresse qui n’a pas été chargée. Les feuilles de\nstyle externes, `@import`, `url(…)` en CSS, les sources de `@font-face`, les sources des vidéos et des sons, les cadres\net les objets sont laissés de côté ; une police installée sur votre ordinateur est quand même utilisée par son nom. Un\nlien ne charge rien avant votre clic. La ligne au-dessus de l’aperçu compte ce qui n’a pas été montré, et la ligne\ndessous dit : {{ui:hint}}\n\n### Pourquoi mon JavaScript ne s’exécute-t-il pas ? {#faq.scripts}\n\nL’outil montre le HTML sans l’exécuter : les éléments `<script>` et les gestionnaires d’événements `on…` sont retirés et\ncomptés dans la ligne au-dessus de l’aperçu, et un lien `javascript:` ne s’ouvre pas. Les boutons et les champs restent,\net vous pouvez saisir dans un champ, mais un formulaire n’est jamais envoyé : son `action` est retirée, et un appui qui\nl’enverrait est retenu.\n\n### Pourquoi mes styles ne sont-ils pas appliqués ? {#faq.css}\n\nLes éléments `<style>` et les attributs `style` sont gardés et appliqués. Une feuille de style liée avec\n`<link rel=\"stylesheet\">` ou `@import` n’est pas chargée, ses règles manquent donc ; du CSS collé dans un élément\n`<style>` fonctionne. Une déclaration ou une règle qui contient `url(…)`, `image-set()` ou une autre façon de charger\nest coupée en entier, et le reste est gardé tel qu’écrit. Le CSS est lu comme un navigateur le lit, selon\n[CSS Syntax Level 3](https://www.w3.org/TR/css-syntax-3/), de sorte qu’une adresse cachée derrière un échappement est\ntrouvée aussi. L’aperçu est une page claire quel que soit le thème de DevTab.Dev, comme un navigateur montre du HTML\nsans styles.\n\n### Quels liens s’ouvrent-ils ? {#faq.links}\n\nLes liens vers des adresses `http`, `https` et `mailto` s’ouvrent sur un clic, dans un nouvel onglet, sans opener et sans\nreferrer. Tout autre lien — une adresse relative, une ancre comme `#top`, une adresse `javascript:` — est montré comme\ndu texte qui ne s’ouvre pas ; survolez-le pour voir son adresse. Ces liens sont comptés dans la ligne au-dessus de\nl’aperçu.\n\n### Un e-mail aura-t-il le même aspect que dans un client de messagerie ? {#faq.clients}\n\nL’aperçu, c’est votre navigateur qui dessine le HTML avec ses propres styles ; il n’imite aucun client de messagerie.\nUne {{ui:options.width}} plus étroite montre la mise en page à la largeur d’un téléphone : les media queries du HTML\nsuivent la largeur de l’aperçu.\n\n### Que copie {{ui:options.copy}} ? {#faq.copy}\n\nLe HTML contrôlé comme un seul document : `<!doctype html>`, un élément `<style>` avec les feuilles de style, et le\ncorps avec ses attributs `style` — ce que l’aperçu montre, sans scripts ni gestionnaires, avec les cadres d’image à la\nplace des images. Un commentaire qui contient du balisage, comme un commentaire conditionnel pour Outlook, est laissé\nde côté.\n\n### Quelle taille de HTML peut-il prendre ? {#faq.limits}\n\nJusqu’à {{facts.limits.MAX_INPUT}} caractères ; au-delà l’outil dit {{ui:errors.tooLarge max=MAX_INPUT}} Jusqu’à\n{{facts.limits.LIVE_INPUT}} caractères, l’aperçu suit chaque modification ; une entrée plus grande est dessinée\n{{facts.limits.SETTLE_MS}} ms après la fin de la saisie. Éléments imbriqués plus profondément que\n{{facts.limits.MAX_DEPTH}} niveaux : {{ui:errors.tooDeep max=MAX_DEPTH}}\n\n## Outils liés {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   },
+   "pt_BR": {
+    "front": {
+     "slug": "html-preview",
+     "params": {
+      "demo": {
+       "tour": "main",
+       "poster": "preview"
+      },
+      "settings": {
+       "width": {
+        "label": "ui:options.width",
+        "values": {
+         "375": "375 px",
+         "768": "768 px",
+         "1024": "1024 px",
+         "fit": "ui:options.fit"
+        },
+        "shot": "narrow"
+       }
+      },
+      "limits": [
+       "MAX_INPUT",
+       "LIVE_INPUT",
+       "MAX_DEPTH"
+      ],
+      "keyphrases": [
+       "prévia de html",
+       "visualizador de html"
+      ]
+     },
+     "title": "Prévia de HTML sem scripts",
+     "description": "Veja como um HTML colado fica com seus estilos: um e-mail, um template, uma resposta de servidor. Scripts nunca rodam e nada é carregado da rede.",
+     "draft": true,
+     "keywords": [
+      "prévia de html",
+      "visualizador de html",
+      "renderizar html",
+      "prévia de e-mail html",
+      "visualizar e-mail html",
+      "ver html"
+     ]
+    },
+    "body": "\n# Prévia de HTML sem scripts\n\n{{facts.summary}}\n\n{{media.demo}}\n\nA ferramenta Prévia de HTML mostra como um trecho de HTML fica com seus estilos: parte de um e-mail, um template, um\npedaço de página, a resposta de um servidor. Funciona na aba do navegador: o HTML nunca é enviado a lugar nenhum, e nada\ndo que ele cita é carregado.\n\n## Como funciona {#how}\n\nCole ou digite HTML à esquerda. A prévia à direita acompanha cada alteração. Ela mantém os estilos do próprio HTML — um\nelemento `<style>` e atributos `style` — e deixa de fora tudo o que rodaria ou carregaria algo:\n\n- scripts e manipuladores de eventos são removidos;\n- uma imagem aparece como uma moldura com o texto do `alt` e o tamanho de `width` e `height`;\n- folhas de estilo externas, `@import` e `url(…)` em CSS não são carregados;\n- frames e objetos incorporados são removidos, e as fontes de mídia não são carregadas;\n- um link só abre com um clique, em uma nova guia, e apenas para endereços `http`, `https` e `mailto`.\n\nA linha acima da prévia diz o que não foi mostrado. A prévia é um frame isolado em sandbox, sem scripts, com uma\npolítica que não deixa nada carregar; mesmo que algo escapasse da verificação, não conseguiria rodar.\n\n{{ui:options.copy}} copia o HTML verificado como um único documento: o que a prévia mostra, sem scripts e manipuladores,\ncom as molduras de imagem no lugar das imagens.\n\nUma entrada de até {{facts.limits.LIVE_INPUT}} caracteres é desenhada a cada alteração; uma maior, um instante depois\nque você para de digitar. A ferramenta aceita até {{facts.limits.MAX_INPUT}} caracteres.\n\n## Passo a passo {#steps}\n\n### Ver um e-mail {#tour.main}\n\n1. Cole o HTML. A prévia mantém os estilos; a linha acima diz o que ficou de fora. {#step.main.paste}\n2. Uma {{ui:options.width}} menor mostra como o layout fica no celular. {#step.main.width}\n3. {{ui:options.copy}} copia o HTML verificado, sem script e com moldura no lugar da imagem.\n   {#step.main.copy}\n\n## Configurações {#settings}\n\n{{facts.settings}}\n\n- A largura da prévia. {{ui:options.fit}} usa a largura da coluna; uma largura fixa maior que a coluna rola para o\n  lado. {#setting.width}\n\n## Limites {#limits}\n\n{{facts.limits}}\n\n## O que fica no seu computador {#privacy}\n\n{{facts.history}}\n\n## Pela nova guia {#new-tab}\n\n{{facts.newTab}}\n\n## Perguntas e respostas {#faq}\n\n### É seguro colar HTML aqui? {#faq.safe}\n\nSim: a ferramenta foi feita para mostrar HTML em que você não confia. Três camadas ficam entre ele e o seu navegador.\nPrimeiro, a ferramenta verifica o HTML e remove scripts, manipuladores de eventos, frames e objetos, e todo atributo que\ncarregaria ou enviaria algo. Depois, a prévia é um [iframe com sandbox](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/iframe#sandbox)\nque permite apenas `allow-same-origin`, para que a página possa colocar nele o HTML verificado, e `allow-popups` com\n`allow-popups-to-escape-sandbox`, para que um link abra em uma guia normal. Sem `allow-scripts`, nada no frame roda;\nsem `allow-forms`, nenhum formulário é enviado. Por fim, o frame tem a sua própria\n[Content Security Policy](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy),\n`default-src 'none'`: nenhum script, folha de estilo, imagem, fonte, mídia, frame ou conexão pode ser carregado. Mesmo\nque algo escapasse da verificação, não poderia rodar nem carregar. O HTML nunca é enviado a lugar nenhum, e a\nferramenta funciona offline. Com o Pro, o histórico guarda em texto claro o HTML que você digitou ou colou: uma senha\nmestra não o criptografa.\n\n### A prévia carrega imagens, fontes ou qualquer outra coisa da rede? {#faq.load}\n\nNão. Uma imagem, inclusive uma escrita como endereço `data:`, aparece como uma moldura tracejada com o texto do `alt` e\no tamanho de `width` e `height`; passe o mouse sobre a moldura para ver o endereço que não foi carregado. Folhas de\nestilo externas, `@import`, `url(…)` em CSS, as fontes de `@font-face`, as fontes de vídeo e áudio, frames e objetos\nficam de fora; uma fonte instalada no seu computador continua sendo usada pelo nome. Um link não carrega nada até você\nclicar. A linha acima da prévia conta o que não foi mostrado, e a linha abaixo diz: {{ui:hint}}\n\n### Por que o meu JavaScript não roda? {#faq.scripts}\n\nA ferramenta mostra o HTML sem executá-lo: elementos `<script>` e manipuladores `on…` são removidos e contados na linha\nacima da prévia, e um link `javascript:` não abre. Botões e campos permanecem, e você pode digitar em um campo, mas um\nformulário nunca é enviado: seu `action` é removido, e um clique que o enviaria é retido.\n\n### Por que meus estilos não são aplicados? {#faq.css}\n\nElementos `<style>` e atributos `style` são mantidos e aplicados. Uma folha de estilo ligada com\n`<link rel=\"stylesheet\">` ou `@import` não é carregada, então suas regras não aparecem; um CSS colado em um elemento\n`<style>` funciona. Uma declaração ou regra que contenha `url(…)`, `image-set()` ou outra forma de carregar algo é\nremovida inteira, e o resto é mantido como foi escrito. O CSS é lido como um navegador o lê, pela\n[CSS Syntax Level 3](https://www.w3.org/TR/css-syntax-3/), então um endereço escondido atrás de um escape também é\nencontrado. A prévia é uma página clara, qualquer que seja o tema do DevTab.Dev, como um navegador mostra HTML sem\nestilos.\n\n### Quais links abrem? {#faq.links}\n\nLinks para endereços `http`, `https` e `mailto` abrem com um clique, em uma nova guia, sem opener e sem referrer.\nQualquer outro link — um endereço relativo, uma âncora como `#top`, um endereço `javascript:` — aparece como texto que\nnão abre; passe o mouse para ver o endereço. Esses links são contados na linha acima da prévia.\n\n### Um e-mail ficará igual ao de um cliente de e-mail? {#faq.clients}\n\nA prévia é o seu navegador desenhando o HTML com os próprios estilos; ela não imita nenhum cliente de e-mail. Uma\n{{ui:options.width}} menor mostra o layout na largura de um celular: as media queries do HTML acompanham a largura da\nprévia.\n\n### O que {{ui:options.copy}} copia? {#faq.copy}\n\nO HTML verificado como um único documento: `<!doctype html>`, um elemento `<style>` com as folhas de estilo e o corpo\ncom seus atributos `style` — o que a prévia mostra, sem scripts e manipuladores, com as molduras de imagem no lugar das\nimagens. Um comentário que contenha marcação, como um comentário condicional para o Outlook, fica de fora.\n\n### Qual o tamanho máximo de HTML? {#faq.limits}\n\nAté {{facts.limits.MAX_INPUT}} caracteres; acima disso, a ferramenta diz {{ui:errors.tooLarge max=MAX_INPUT}} Até\n{{facts.limits.LIVE_INPUT}} caracteres, a prévia acompanha cada alteração; uma entrada maior é desenhada\n{{facts.limits.SETTLE_MS}} ms depois que você para de digitar. Elementos aninhados além de {{facts.limits.MAX_DEPTH}}\nníveis: {{ui:errors.tooDeep max=MAX_DEPTH}}\n\n## Ferramentas relacionadas {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   },
+   "ru": {
+    "front": {
+     "slug": "html-preview",
+     "params": {
+      "demo": {
+       "tour": "main",
+       "poster": "preview"
+      },
+      "settings": {
+       "width": {
+        "label": "ui:options.width",
+        "values": {
+         "375": "375 px",
+         "768": "768 px",
+         "1024": "1024 px",
+         "fit": "ui:options.fit"
+        },
+        "shot": "narrow"
+       }
+      },
+      "limits": [
+       "MAX_INPUT",
+       "LIVE_INPUT",
+       "MAX_DEPTH"
+      ],
+      "keyphrases": [
+       "предпросмотр html",
+       "просмотр html"
+      ]
+     },
+     "title": "Предпросмотр HTML без скриптов",
+     "description": "Посмотрите, как выглядит вставленный HTML со своими стилями: письмо, шаблон, ответ сервера. Скрипты не запускаются, из сети ничего не загружается.",
+     "draft": true,
+     "keywords": [
+      "предпросмотр html",
+      "просмотр html",
+      "отрисовать html",
+      "предпросмотр html письма",
+      "посмотреть html",
+      "html viewer"
+     ]
+    },
+    "body": "\n# Предпросмотр HTML без скриптов\n\n{{facts.summary}}\n\n{{media.demo}}\n\nИнструмент HTML Preview показывает, как выглядит кусок HTML со своими стилями: фрагмент письма, шаблон, часть страницы,\nответ сервера. Он работает во вкладке браузера: HTML никуда не отправляется, и ничего из названного в нём не\nзагружается.\n\n## Как это работает {#how}\n\nВставьте или наберите HTML слева. Предпросмотр справа следует за каждым изменением. Он сохраняет собственные стили HTML —\nэлемент `<style>` и атрибуты `style` — и убирает всё, что запускалось бы или загружалось:\n\n- скрипты и обработчики событий удаляются;\n- картинка показывается рамкой с текстом `alt` и размером из `width` и `height`;\n- внешние таблицы стилей, `@import` и `url(…)` в CSS не загружаются;\n- встроенные фреймы и объекты удаляются, источники медиа не загружаются;\n- ссылка открывается только по щелчку, в новой вкладке и только для адресов `http`, `https` и `mailto`.\n\nСтрока над предпросмотром сообщает, что не было показано. Предпросмотр — изолированный фрейм без скриптов с политикой,\nкоторая не даёт ничего загрузить; даже если что-то проскочило бы мимо проверки, оно не смогло бы выполниться.\n\n«{{ui:options.copy}}» копирует проверенный HTML одним документом: то, что показывает предпросмотр, без скриптов и\nобработчиков, с рамками вместо картинок.\n\nВвод до {{facts.limits.LIVE_INPUT}} знаков отрисовывается при каждом изменении; более длинный — спустя мгновение после\nтого, как вы перестали печатать. Инструмент принимает до {{facts.limits.MAX_INPUT}} знаков.\n\n## Пошагово {#steps}\n\n### Посмотреть письмо {#tour.main}\n\n1. Вставьте HTML. Предпросмотр сохраняет стили, а строка над ним называет скрытое. {#step.main.paste}\n2. Меньшая «{{ui:options.width}}» показывает, как вёрстка выглядит на телефоне. {#step.main.width}\n3. «{{ui:options.copy}}» копирует проверенный HTML: без скрипта и с рамкой вместо картинки.\n   {#step.main.copy}\n\n## Настройки {#settings}\n\n{{facts.settings}}\n\n- Какой ширины предпросмотр. «{{ui:options.fit}}» берёт ширину колонки; фиксированная ширина больше колонки прокручивается\n  вбок. {#setting.width}\n\n## Ограничения {#limits}\n\n{{facts.limits}}\n\n## Что остаётся на вашем компьютере {#privacy}\n\n{{facts.history}}\n\n## С новой вкладки {#new-tab}\n\n{{facts.newTab}}\n\n## Вопросы и ответы {#faq}\n\n### Безопасно ли вставлять сюда HTML? {#faq.safe}\n\nДа: инструмент создан, чтобы показывать HTML, которому вы не доверяете. Между ним и вашим браузером три слоя. Сначала\nинструмент проверяет HTML и удаляет скрипты, обработчики событий, фреймы и объекты и каждый атрибут, который что-то\nзагружал бы или отправлял. Затем предпросмотр — это [iframe с sandbox](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/iframe#sandbox),\nкоторый разрешает только `allow-same-origin`, чтобы страница могла положить в него проверенный HTML, и `allow-popups`\nс `allow-popups-to-escape-sandbox`, чтобы ссылка открывалась в обычной вкладке. Без `allow-scripts` ничто во фрейме не\nвыполняется; без `allow-forms` ни одна форма не отправляется. Наконец, у фрейма своя\n[политика Content Security Policy](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy),\n`default-src 'none'`: ни скрипт, ни таблица стилей, ни картинка, шрифт, медиа, фрейм или соединение загрузиться не могут.\nДаже если что-то проскочило бы мимо проверки, оно не смогло бы ни выполниться, ни загрузиться. HTML никуда не\nотправляется, и инструмент работает без сети. В Pro история хранит набранный или вставленный вами HTML открытым:\nмастер-пароль его не шифрует.\n\n### Загружает ли предпросмотр картинки, шрифты или что-нибудь ещё из сети? {#faq.load}\n\nНет. Картинка, в том числе записанная адресом `data:`, показывается штриховой рамкой с текстом `alt` и размером из\n`width` и `height`; наведите курсор на рамку, чтобы увидеть адрес, который не загружался. Внешние таблицы стилей,\n`@import`, `url(…)` в CSS, источники `@font-face`, источники видео и аудио, фреймы и объекты отбрасываются; шрифт,\nустановленный на вашем компьютере, по-прежнему используется по имени. Ссылка ничего не загружает, пока вы не щёлкнете\nпо ней. Строка над предпросмотром считает, что не было показано, а строка под ним говорит: {{ui:hint}}\n\n### Почему мой JavaScript не выполняется? {#faq.scripts}\n\nИнструмент показывает HTML, не выполняя его: элементы `<script>` и обработчики `on…` удаляются и считаются в строке над\nпредпросмотром, а ссылка `javascript:` не открывается. Кнопки и поля остаются, и в поле можно печатать, но форма никогда\nне отправляется: её `action` удалён, а нажатие, которое отправило бы её, удерживается.\n\n### Почему мои стили не применяются? {#faq.css}\n\nЭлементы `<style>` и атрибуты `style` сохраняются и применяются. Таблица стилей, подключённая через\n`<link rel=\"stylesheet\">` или `@import`, не загружается, поэтому её правил нет; CSS, вставленный в элемент `<style>`,\nработает. Объявление или правило, содержащее `url(…)`, `image-set()` или другой способ загрузки, вырезается целиком, а\nостальное сохраняется как написано. CSS читается так, как его читает браузер, по\n[CSS Syntax Level 3](https://www.w3.org/TR/css-syntax-3/), поэтому адрес, спрятанный за экранированием, тоже находится.\nПредпросмотр — светлая страница, какая бы тема ни стояла в DevTab.Dev: так браузер показывает HTML без стилей.\n\n### Какие ссылки открываются? {#faq.links}\n\nСсылки на адреса `http`, `https` и `mailto` открываются по щелчку, в новой вкладке, без opener и без referrer. Любая\nдругая ссылка — относительный адрес, якорь вроде `#top`, адрес `javascript:` — показывается текстом, который не\nоткрывается; наведите на него курсор, чтобы увидеть адрес. Такие ссылки считаются в строке над предпросмотром.\n\n### Будет ли письмо выглядеть так же, как в почтовой программе? {#faq.clients}\n\nПредпросмотр — это ваш браузер, рисующий HTML со своими стилями; он не имитирует ни одну почтовую программу. Меньшая\n«{{ui:options.width}}» показывает вёрстку при ширине телефона: медиазапросы HTML следуют за шириной предпросмотра.\n\n### Что копирует «{{ui:options.copy}}»? {#faq.copy}\n\nПроверенный HTML одним документом: `<!doctype html>`, один элемент `<style>` с таблицами стилей и тело с атрибутами\n`style` — то, что показывает предпросмотр, без скриптов и обработчиков, с рамками вместо картинок. Комментарий с\nразметкой, например условный комментарий для Outlook, отбрасывается.\n\n### Какого размера HTML он принимает? {#faq.limits}\n\nДо {{facts.limits.MAX_INPUT}} знаков; больше этого инструмент пишет «{{ui:errors.tooLarge max=MAX_INPUT}}» До\n{{facts.limits.LIVE_INPUT}} знаков предпросмотр следует за каждым изменением; более крупный ввод отрисовывается через\n{{facts.limits.SETTLE_MS}} мс после того, как вы перестали печатать. Элементы, вложенные глубже\n{{facts.limits.MAX_DEPTH}} уровней: «{{ui:errors.tooDeep max=MAX_DEPTH}}»\n\n## Похожие инструменты {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
    }
   },
   "links": {
@@ -711,25 +933,45 @@
     {
      "tool": "markdown-preview",
      "reason": {
-      "en": "See how Markdown renders."
+      "en": "See how Markdown renders.",
+      "de": "Sehen Sie, wie Markdown dargestellt wird.",
+      "es": "Mira cómo se renderiza Markdown.",
+      "fr": "Voyez comment le Markdown s’affiche.",
+      "pt_BR": "Veja como o Markdown é renderizado.",
+      "ru": "Посмотрите, как отображается Markdown."
      }
     },
     {
      "tool": "html-entities",
      "reason": {
-      "en": "Escape text for HTML, or decode character references."
+      "en": "Escape text for HTML, or decode character references.",
+      "de": "Maskieren Sie Text für HTML oder dekodieren Sie Zeichenreferenzen.",
+      "es": "Escapa texto para HTML, o decodifica referencias de caracteres.",
+      "fr": "Échappez du texte pour HTML, ou décodez des références de caractères.",
+      "pt_BR": "Escape o texto para HTML, ou decodifique referências de caractere.",
+      "ru": "Экранируйте текст для HTML или декодируйте символьные ссылки."
      }
     },
     {
      "tool": "html-to-jsx",
      "reason": {
-      "en": "Convert the HTML to JSX for React."
+      "en": "Convert the HTML to JSX for React.",
+      "de": "Wandeln Sie das HTML in JSX für React um.",
+      "es": "Convierte el HTML a JSX para React.",
+      "fr": "Convertissez le HTML en JSX pour React.",
+      "pt_BR": "Converta o HTML em JSX para o React.",
+      "ru": "Преобразуйте HTML в JSX для React."
      }
     },
     {
      "tool": "code-format",
      "reason": {
-      "en": "Format the HTML."
+      "en": "Format the HTML.",
+      "de": "Formatieren Sie das HTML.",
+      "es": "Da formato al HTML.",
+      "fr": "Formatez le HTML.",
+      "pt_BR": "Formate o HTML.",
+      "ru": "Отформатируйте HTML."
      }
     }
    ]
@@ -738,7 +980,7 @@
    "version": 1,
    "tool": "html-preview",
    "facts": "03ba476232f035fb",
-   "links": "876ea60e830845a9",
+   "links": "6642d4eeb3cb0ca3",
    "tours": {
     "main": {
      "source": "63f96feb08cb5f86",
@@ -749,6 +991,47 @@
     }
    },
    "pages": {
+    "de": {
+     "front": "1d526be0ab81d9ba",
+     "sections": {
+      "_top": {
+       "text": "bd66a06047db5087",
+       "refs": "3271dbd1059311b8"
+      },
+      "how": {
+       "text": "b20e79ec59e0f602",
+       "refs": "8f4b9972a29864ae"
+      },
+      "steps": {
+       "text": "75d877a9cb5cd2a4",
+       "refs": "faf7b3ce320989ea"
+      },
+      "settings": {
+       "text": "6de46b7445077870",
+       "refs": "9950e511306cf263"
+      },
+      "limits": {
+       "text": "6133be9b05cbf074",
+       "refs": "93b6571506e69d04"
+      },
+      "privacy": {
+       "text": "ea371938f89a9553",
+       "refs": "4650a78357f15afb"
+      },
+      "new-tab": {
+       "text": "f20da4affd9d2891",
+       "refs": "241a95032ba48577"
+      },
+      "faq": {
+       "text": "4ad812e8552a1792",
+       "refs": "d96cda3b4f0485c5"
+      },
+      "related": {
+       "text": "9314d2b51e484dd6",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    },
     "en": {
      "front": "94047697fa0ffc91",
      "sections": {
@@ -786,6 +1069,170 @@
       },
       "related": {
        "text": "a80875a5ef6ed01d",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    },
+    "es": {
+     "front": "dea6425623e14bb5",
+     "sections": {
+      "_top": {
+       "text": "877b515b6a041c8b",
+       "refs": "2a6755baf1d11b5b"
+      },
+      "how": {
+       "text": "ea1e727ff275b1c3",
+       "refs": "9a9d43a70b4567e3"
+      },
+      "steps": {
+       "text": "ee78b9b06b9b707b",
+       "refs": "e04391955ddd0ea5"
+      },
+      "settings": {
+       "text": "d00d2c9acf8c46fb",
+       "refs": "357a7ac38fca3380"
+      },
+      "limits": {
+       "text": "7ac69069aedce3ff",
+       "refs": "93b6571506e69d04"
+      },
+      "privacy": {
+       "text": "c580002b1b9ab248",
+       "refs": "4650a78357f15afb"
+      },
+      "new-tab": {
+       "text": "9489cafc579369af",
+       "refs": "241a95032ba48577"
+      },
+      "faq": {
+       "text": "60968a4ad0d10627",
+       "refs": "b71509d1c03c6240"
+      },
+      "related": {
+       "text": "80f00eee19b568be",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    },
+    "fr": {
+     "front": "1ef569b6bd264efe",
+     "sections": {
+      "_top": {
+       "text": "684d6224106dd854",
+       "refs": "440f48ca22e3e935"
+      },
+      "how": {
+       "text": "68f00d9b17a95c85",
+       "refs": "c0e29fcc82d718ff"
+      },
+      "steps": {
+       "text": "e6fe6d3d187c3566",
+       "refs": "07c84d1b38f3068f"
+      },
+      "settings": {
+       "text": "a5ca1344d23f69ed",
+       "refs": "1de1fd45ea14ca28"
+      },
+      "limits": {
+       "text": "cfdb15f7e5934b75",
+       "refs": "93b6571506e69d04"
+      },
+      "privacy": {
+       "text": "a66182140200e9ee",
+       "refs": "4650a78357f15afb"
+      },
+      "new-tab": {
+       "text": "175cf136d2f33dd1",
+       "refs": "241a95032ba48577"
+      },
+      "faq": {
+       "text": "1015c8a6dc4dc51b",
+       "refs": "444ed3eb3e44f64b"
+      },
+      "related": {
+       "text": "9cf45614661c6c72",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    },
+    "pt_BR": {
+     "front": "283e6c830b917b65",
+     "sections": {
+      "_top": {
+       "text": "e3783289137d82cf",
+       "refs": "3168faf6b33503a1"
+      },
+      "how": {
+       "text": "a566face8ec38f52",
+       "refs": "9a9d43a70b4567e3"
+      },
+      "steps": {
+       "text": "ca9308db95671b25",
+       "refs": "60859005b7244685"
+      },
+      "settings": {
+       "text": "f3921ddfc67f81de",
+       "refs": "357a7ac38fca3380"
+      },
+      "limits": {
+       "text": "cfdb15f7e5934b75",
+       "refs": "93b6571506e69d04"
+      },
+      "privacy": {
+       "text": "1c447220bacbfe78",
+       "refs": "4650a78357f15afb"
+      },
+      "new-tab": {
+       "text": "3f7f1e183e8107ff",
+       "refs": "241a95032ba48577"
+      },
+      "faq": {
+       "text": "decd12a7b002ee58",
+       "refs": "5f1b2f8004e9ecff"
+      },
+      "related": {
+       "text": "3aa666a26cdf799b",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    },
+    "ru": {
+     "front": "ad8b2f6e65850119",
+     "sections": {
+      "_top": {
+       "text": "d186d16d2af87e8a",
+       "refs": "246ddc17dd6952ba"
+      },
+      "how": {
+       "text": "5c6444157c98e519",
+       "refs": "05536bf75fea921c"
+      },
+      "steps": {
+       "text": "193e35577b2d9271",
+       "refs": "d7e69cf7fa68534e"
+      },
+      "settings": {
+       "text": "c9b071518d334744",
+       "refs": "1df98f5ebebd85bd"
+      },
+      "limits": {
+       "text": "2186b3c4179f2386",
+       "refs": "93b6571506e69d04"
+      },
+      "privacy": {
+       "text": "a10e21117ad2feb2",
+       "refs": "4650a78357f15afb"
+      },
+      "new-tab": {
+       "text": "7695d015f1190e87",
+       "refs": "241a95032ba48577"
+      },
+      "faq": {
+       "text": "3c3c5e11be102dd8",
+       "refs": "3251ac0fc6d2d421"
+      },
+      "related": {
+       "text": "228070ec3b187994",
        "refs": "7f8b85dbb5bbf36c"
       }
      }

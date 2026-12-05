@@ -3,7 +3,7 @@
  "version": 1,
  "from": {
   "version": "0.0.1",
-  "commit": "e7acf3f",
+  "commit": "e9a2756a",
   "dirty": false
  },
  "tool": "curl-to-code",
@@ -690,6 +690,62 @@
    ]
   },
   "pages": {
+   "de": {
+    "front": {
+     "slug": "curl-to-code",
+     "params": {
+      "demo": {
+       "tour": "main",
+       "poster": "fetch"
+      },
+      "settings": {
+       "target": {
+        "label": "ui:options.target",
+        "values": {
+         "javascript": "JavaScript (fetch)",
+         "node": "Node.js (fetch)",
+         "axios": "Node.js (axios)",
+         "python": "Python (requests)",
+         "http-client": "Python (http.client)",
+         "httpie": "HTTPie",
+         "wget": "wget",
+         "java": "Java (HttpClient)",
+         "csharp": "C# (HttpClient)",
+         "php": "PHP (cURL)",
+         "powershell": "PowerShell (Invoke-WebRequest)",
+         "go": "Go (net/http)",
+         "rust": "Rust (reqwest)",
+         "kotlin": "Kotlin (OkHttp)",
+         "dart": "Dart (http)",
+         "ruby": "Ruby (Net::HTTP)",
+         "swift": "Swift (URLSession)"
+        },
+        "shot": "python"
+       }
+      },
+      "limits": [
+       "MAX_INPUT",
+       "LIVE_INPUT"
+      ],
+      "keyphrases": [
+       "curl in code umwandeln",
+       "curl konverter"
+      ]
+     },
+     "title": "curl in Code für fetch, Python und Go",
+     "description": "curl-Befehl in Code für fetch, axios, Python, Java, C#, PHP, Go, Rust u. a. umwandeln. Der Befehl wird nur gelesen; nichts wird gesendet oder ausgeführt.",
+     "draft": true,
+     "keywords": [
+      "curl in code",
+      "curl konverter",
+      "curl zu python",
+      "curl zu fetch",
+      "curl zu go",
+      "als curl kopieren"
+     ]
+    },
+    "body": "\n# curl in Code für fetch, Python, Go und mehr umwandeln\n\n{{facts.summary}}\n\n{{media.demo}}\n\ncURL to Code nimmt einen curl-Befehl, aus „Copy as cURL“ in den Entwicklertools des Browsers, aus der Dokumentation einer API oder aus einem Terminal, und schreibt Code, der dieselbe Anfrage sendet: die Methode, die Adresse, die Header, den Body, die Zugangsdaten und das Zeitlimit. Was der gewählte Client nicht ausdrücken kann, wird nicht stillschweigend weggelassen: Eine Liste unter dem Code sagt, was ausgelassen wurde.\n\nDer Befehl wird nur gelesen. Nichts wird gesendet, keine Adresse wird geöffnet, und der Code wird nie ausgeführt.\n\n## So funktioniert es {#how}\n\nFügen Sie einen Befehl in {{ui:panes.command}} ein. Der Code erscheint beim Tippen in {{ui:panes.code}}, für den in {{ui:options.target}} gewählten Client. Das Tool liest den Befehl so, wie eine Shell es täte: einfache und doppelte Anführungszeichen, `$'…'`-Strings, mit einem Backslash fortgesetzte Zeilen und die Zirkumflexe eines für Windows-`cmd` kopierten Befehls.\n\nLässt sich der Befehl nicht lesen, nennt die Zeile darunter Zeile und Spalte des Problems; klicken Sie darauf, um den Cursor dorthin zu setzen. Enthält der Code ein Passwort oder ein Token aus dem Befehl, sagt ein Hinweis unter dem Code es.\n\nEin Befehl bis {{facts.limits.LIVE_INPUT}} Zeichen wird bei jeder Änderung umgewandelt. Ein größerer wartet auf {{ui:buttons.convert}} (Strg+Eingabe) und wird in einem Hintergrund-Worker umgewandelt.\n\n## Schritt für Schritt {#steps}\n\n### Eine Anfrage in Code umwandeln {#tour.main}\n\n1. curl-Befehl einfügen: Dieselbe Anfrage erscheint als JavaScript-fetch-Code. {#step.main.paste}\n2. In {{ui:options.target}} Python (requests) wählen: die Anfrage in Python. {#step.main.python}\n3. {{kit:copy.copy}} legt den Code in die Zwischenablage. {#step.main.copy}\n\n### Shell-Variablen und Zugangsdaten {#tour.variables}\n\n{{media.shot.variables}}\n\n1. Eine Shell-Variable bleibt im Code wie geschrieben, und ein Hinweis sagt, dass der Code Zugangsdaten enthält. {#step.variables.paste}\n\n### Kein curl-Befehl {#tour.error}\n\n1. Ein Befehl, der kein curl ist, wird abgelehnt, und der Code bleibt leer. {#step.error.paste}\n\n## Einstellungen {#settings}\n\n{{facts.settings}}\n\n- Die Sprache und der HTTP-Client, für die der Code geschrieben wird. {#setting.target}\n\n## Grenzen {#limits}\n\n{{facts.limits}}\n\n## Was auf Ihrem Computer bleibt {#privacy}\n\n{{facts.history}}\n\n## Vom neuen Tab aus {#new-tab}\n\n{{facts.newTab}}\n\n## Fragen und Antworten {#faq}\n\n### Ist es sicher, einen Befehl mit Token oder Cookies einzufügen? {#faq.safe}\n\nDer Befehl bleibt im Tab: Das Tool liest ihn nur, sendet die Anfrage nie, öffnet die Adresse nie und führt den Code nie aus, und sein eigener Code stellt keine Netzwerkanfrage, es funktioniert also auch offline. Enthält der Code Zugangsdaten aus dem Befehl, aus einem `Authorization`-, `Cookie`- oder `Proxy-Authorization`-Header oder aus `-u`, sagt ein Hinweis darunter {{ui:credentials.note}} Die Warnungen unter dem Code wiederholen nie ein Passwort oder den Wert eines solchen Headers. Mit Pro speichert der Verlauf Befehle und ihren Code nur mit einem Master-Passwort verschlüsselt; ohne ein entsperrtes Master-Passwort werden Befehle nicht gespeichert.\n\n### Welche Sprachen und Clients kann es schreiben? {#faq.targets}\n\nSiebzehn, gewählt in {{ui:options.target}}: {{logic:JavaScript (fetch)}}, {{logic:Node.js (fetch)}}, {{logic:Node.js (axios)}}, {{logic:Python (requests)}}, {{logic:Python (http.client)}}, {{logic:HTTPie}}, {{logic:wget}}, {{logic:Java (HttpClient)}}, {{logic:C# (HttpClient)}}, {{logic:PHP (cURL)}}, {{logic:PowerShell (Invoke-WebRequest)}}, {{logic:Go (net/http)}}, {{logic:Rust (reqwest)}}, {{logic:Kotlin (OkHttp)}}, {{logic:Dart (http)}}, {{logic:Ruby (Net::HTTP)}} und {{logic:Swift (URLSession)}}. Das Tool öffnet mit {{facts.defaults.target}} und merkt sich den zuletzt gewählten.\n\n### Welche curl-Optionen übersetzt es? {#faq.options}\n\nDie, die die Anfrage ausmachen ([Handbuch von curl](https://curl.se/docs/manpage.html)): die Methode (`-X`, `-G`, `-I`), Header (`-H`, `-A`, `-e`, `-b`, `--oauth2-bearer`), den Body (`-d`, `--data-raw`, `--data-binary`, `--data-urlencode`, `--json`, `-F`, `--form-string`, `-T`), Zugangsdaten (`-u`), `-k`, `-m`, `--compressed` und `-L`. `-u user:password` wird als Basic-Zugangsdaten in einem `Authorization`-Header gesendet ([RFC 7617, Abschnitt 2](https://www.rfc-editor.org/rfc/rfc7617.html#section-2)), jeder Client auf seine Weise. Optionen, die nur ändern, was curl selbst ausgibt, wie `-s`, `-v`, `-i` oder `-o`, werden ohne ein Wort weggelassen. Jede andere Option, die curl kennt, etwa ein Proxy oder ein Clientzertifikat, wird unter dem Code als nicht übersetzt genannt, und eine Option, die curl nicht kennt, als unbekannt.\n\n### Warum sendet der Code POST, obwohl der Befehl kein -X hat? {#faq.method}\n\nWeil curl es tut. `-d` und seine Verwandten senden die Daten mit POST und dem Typ `application/x-www-form-urlencoded` ([Handbuch von curl, -d](https://curl.se/docs/manpage.html#-d)); mehrere `-d` werden mit `&` verbunden. `--json` fügt die Header `Content-Type` und `Accept` für `application/json` hinzu ([--json](https://curl.se/docs/manpage.html#--json)). `-F` sendet `multipart/form-data` ([-F](https://curl.se/docs/manpage.html#-F)); der Client schreibt diesen Typ samt Boundary selbst, ein `Content-Type` aus dem Befehl wird daher weggelassen: {{ui:warnings.contentTypeLeftOut}} `-G` setzt die Daten in die Adresse und sendet GET ([-G](https://curl.se/docs/manpage.html#-G)), `-I` sendet HEAD und `-T` PUT. Ein Header oder eine Methode, die Sie im Befehl angeben, gewinnt, wie in curl. Eine Adresse ohne Schema erhält `http://`.\n\n### Kann ich „Copy as cURL“ aus den Entwicklertools des Browsers einfügen? {#faq.copy}\n\nJa, in beiden Formen. Die Bash-Form mit einfachen Anführungszeichen, `$'…'`-Strings und mit einem Backslash fortgesetzten Zeilen und die Form für Windows-`cmd` mit `^\"` um jeden Wert und `^` am Zeilenende ergeben dieselbe Anfrage. Ein vorangestelltes `$ `-Prompt und `curl.exe` werden ebenfalls akzeptiert. Ein solcher Befehl trägt oft die Cookies des Browsers: Mit {{logic:JavaScript (fetch)}} behält der Code den `Cookie`-Header, und die Liste unter dem Code sagt, dass ein Browser fetch ihn nicht setzen lässt ([verbotene Request-Header](https://developer.mozilla.org/en-US/docs/Glossary/Forbidden_request_header)); Node.js tut es.\n\n### Was geschieht mit Shell-Variablen wie $TOKEN? {#faq.variables}\n\nSie werden nicht aufgelöst, weil nichts ausgeführt wird: {{ui:warnings.shellVariables}} Dasselbe gilt für `$(…)` und für `%NAME%` in einem Befehl für Windows-`cmd`.\n\n### Liest es Dateien, die mit @ genannt werden? {#faq.files}\n\nNein, das Tool liest nie Ihre Dateien. Ist der ganze Body eine Datei (`-d @data.json`, `--json @body.json`), ist ein Formularfeld eine Datei (`-F photo=@photo.png`) oder lädt `-T` eine hoch, liest der Code diese Datei, wenn Sie ihn ausführen. Mit {{logic:JavaScript (fetch)}} sagt er {{logic:The code reads files with node:fs: run it in Node.}} Eine Datei, die der Code nicht lesen kann, etwa die Standardeingabe (`@-`), eine Datei unter anderen `-d`-Teilen oder eine `-b`-Cookie-Datei, wird weggelassen und unter dem Code genannt.\n\n### Warum fehlt etwas aus meinem Befehl im Code? {#faq.missing}\n\nNicht jeder Client kann alles, was curl kann, und das Tool sagt es, statt es wegzulassen: Jede Option, jeder Header und jeder Teil des Bodys, den es nicht schreiben konnte, wird in einer Liste unter dem Code genannt. Zum Beispiel schaltet `-k` in Python, Go und Rust die Zertifikatsprüfung ab, aber bei fetch des Browsers sagt die Liste {{logic:-k: fetch cannot skip certificate checks; left out.}} Mit {{logic:wget}} und einem Formular: {{logic:wget cannot send a multipart form (-F); the form is left out.}}\n\n### Was bedeuten die Fehlermeldungen? {#faq.errors}\n\nDie Zeile unter dem Befehl nennt Zeile und Spalte des Problems; klicken Sie darauf, um den Cursor dorthin zu setzen.\n\n- {{ui:errors.notCurl}}: Das erste Wort, nach einem `$ `-Prompt, falls vorhanden, ist nicht `curl` oder `curl.exe`.\n- {{ui:errors.noUrl}}: Es gibt keine Adresse, an die die Anfrage gesendet werden könnte.\n- {{ui:errors.unterminatedSingle}}, {{ui:errors.unterminatedDouble}} oder {{ui:errors.unterminatedAnsi}}: Ein Anführungszeichen wird geöffnet und nie geschlossen, oft weil der Befehl beim Kopieren abgeschnitten wurde.\n- Eine Option ganz am Ende des Befehls, die einen Wert braucht, etwa `-H` ohne etwas danach.\n\n### Wie groß darf ein Befehl sein? {#faq.limits}\n\nBis {{facts.limits.MAX_INPUT}} Zeichen; darüber sagt das Tool {{ui:status.tooLarge max=MAX_INPUT}} Bis {{facts.limits.LIVE_INPUT}} Zeichen folgt der Code jeder Änderung. Ein größerer Befehl sagt {{ui:status.large}} und wird in einem Hintergrund-Worker umgewandelt, die Seite bleibt also bedienbar.\n\n## Verwandte Tools {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   },
    "en": {
     "front": {
      "slug": "curl-to-code",
@@ -745,6 +801,231 @@
      ]
     },
     "body": "\n# Convert curl to code for fetch, Python, Go and more\n\n{{facts.summary}}\n\n{{media.demo}}\n\ncURL to Code takes a curl command, from \"Copy as cURL\" in the browser's developer tools, from an API's documentation\nor from a terminal, and writes code that sends the same request: the method, the address, the headers, the body, the\ncredentials and the timeout. What the chosen client cannot express is not dropped silently: a list under the code says\nwhat was left out.\n\nThe command is only read. Nothing is sent, no address is opened, and the code is never run.\n\n## How it works {#how}\n\nPaste a command into {{ui:panes.command}}. The code appears in {{ui:panes.code}} as you type, for the client chosen in\n{{ui:options.target}}. The tool reads the command the way a shell would: single and double quotes, `$'…'` strings, lines\ncontinued with a backslash, and the carets of a command copied for Windows `cmd`.\n\nWhen the command cannot be read, the line under it names the line and the column of the problem; press it to put the\ncaret there. When the code holds a password or a token from the command, a note under the code says so.\n\nA command of up to {{facts.limits.LIVE_INPUT}} characters is converted on every change. A larger one waits for\n{{ui:buttons.convert}} (Ctrl+Enter) and is converted in a background worker.\n\n## Step by step {#steps}\n\n### Turn a request into code {#tour.main}\n\n1. Paste a curl command: the same request appears as JavaScript fetch code. {#step.main.paste}\n2. Choose Python (requests) in {{ui:options.target}}: the request in Python. {#step.main.python}\n3. {{kit:copy.copy}} puts the code on the clipboard. {#step.main.copy}\n\n### Shell variables and credentials {#tour.variables}\n\n{{media.shot.variables}}\n\n1. A shell variable stays in the code as written, and a note says the code holds credentials. {#step.variables.paste}\n\n### Not a curl command {#tour.error}\n\n1. A command that is not curl is refused, and the code stays empty. {#step.error.paste}\n\n## Settings {#settings}\n\n{{facts.settings}}\n\n- The language and the HTTP client the code is written for. {#setting.target}\n\n## Limits {#limits}\n\n{{facts.limits}}\n\n## What stays on your computer {#privacy}\n\n{{facts.history}}\n\n## From the new tab {#new-tab}\n\n{{facts.newTab}}\n\n## Questions and answers {#faq}\n\n### Is it safe to paste a command with a token or cookies? {#faq.safe}\n\nThe command stays in the tab: the tool only reads it, never sends the request, never opens the address and never runs\nthe code, and its own code makes no network request, so it works offline. When the code holds credentials from the\ncommand, from an `Authorization`, `Cookie` or `Proxy-Authorization` header or from `-u`, a note under it says\n{{ui:credentials.note}} The warnings under the code never repeat a password or the value of such a header. With Pro, the\nhistory keeps commands and their code only encrypted with a master password; without an unlocked master password,\ncommands are not kept.\n\n### Which languages and clients can it write? {#faq.targets}\n\nSeventeen, chosen in {{ui:options.target}}: {{logic:JavaScript (fetch)}}, {{logic:Node.js (fetch)}},\n{{logic:Node.js (axios)}}, {{logic:Python (requests)}}, {{logic:Python (http.client)}}, {{logic:HTTPie}}, {{logic:wget}},\n{{logic:Java (HttpClient)}}, {{logic:C# (HttpClient)}}, {{logic:PHP (cURL)}},\n{{logic:PowerShell (Invoke-WebRequest)}}, {{logic:Go (net/http)}}, {{logic:Rust (reqwest)}}, {{logic:Kotlin (OkHttp)}},\n{{logic:Dart (http)}}, {{logic:Ruby (Net::HTTP)}} and {{logic:Swift (URLSession)}}. The tool opens on\n{{facts.defaults.target}} and remembers the last one you chose.\n\n### Which curl options does it translate? {#faq.options}\n\nThe ones that make the request ([curl's manual](https://curl.se/docs/manpage.html)): the method (`-X`, `-G`, `-I`),\nheaders (`-H`, `-A`, `-e`, `-b`, `--oauth2-bearer`), the body (`-d`, `--data-raw`, `--data-binary`,\n`--data-urlencode`, `--json`, `-F`, `--form-string`, `-T`), credentials (`-u`), `-k`, `-m`, `--compressed` and `-L`.\n`-u user:password` is sent as Basic credentials in an `Authorization` header\n([RFC 7617, section 2](https://www.rfc-editor.org/rfc/rfc7617.html#section-2)), each client in its own way. Options that\nchange only what curl itself prints, such as `-s`, `-v`, `-i` or `-o`, are dropped without a word. Any other option curl knows, such as a proxy or a\nclient certificate, is named under the code as not translated, and an option curl does not know is named as unknown.\n\n### Why does the code send POST when the command has no -X? {#faq.method}\n\nBecause curl does. `-d` and its kin send the data with POST and the type `application/x-www-form-urlencoded`\n([curl's manual, -d](https://curl.se/docs/manpage.html#-d)); several `-d` are joined with `&`. `--json` adds\n`Content-Type` and `Accept` headers for `application/json` ([--json](https://curl.se/docs/manpage.html#--json)). `-F`\nsends `multipart/form-data` ([-F](https://curl.se/docs/manpage.html#-F)); the client writes that type itself, with its\nboundary, so a `Content-Type` from the command is left out: {{ui:warnings.contentTypeLeftOut}} `-G` puts the data in\nthe address and sends GET ([-G](https://curl.se/docs/manpage.html#-G)), `-I` sends HEAD and `-T` PUT. A header or a\nmethod you give in the command wins, as in curl. An address without a scheme gets `http://`.\n\n### Can I paste \"Copy as cURL\" from the browser's developer tools? {#faq.copy}\n\nYes, in either form. The bash form, with single quotes, `$'…'` strings and lines continued with a backslash, and the\nform for Windows `cmd`, with `^\"` around every value and `^` at the end of a line, give the same request. A `$ `\nprompt in front and `curl.exe` are accepted too. Such a command often carries the browser's cookies: with\n{{logic:JavaScript (fetch)}} the code keeps the `Cookie` header, and the list under the code says that a browser does\nnot let fetch set it ([forbidden request headers](https://developer.mozilla.org/en-US/docs/Glossary/Forbidden_request_header));\nNode.js does.\n\n### What happens to shell variables such as $TOKEN? {#faq.variables}\n\nThey are not expanded, because nothing is run: {{ui:warnings.shellVariables}} The same goes for `$(…)` and for\n`%NAME%` in a command for Windows `cmd`.\n\n### Does it read the files named with @? {#faq.files}\n\nNo, the tool never reads your files. When the whole body is one file (`-d @data.json`, `--json @body.json`), a form\nfield is a file (`-F photo=@photo.png`) or `-T` uploads one, the code reads that file when you run it. With\n{{logic:JavaScript (fetch)}} it says {{logic:The code reads files with node:fs: run it in Node.}} A file the code\ncannot read, such as standard input (`@-`), a file among other `-d` parts or a `-b` cookie file, is left out and named\nunder the code.\n\n### Why is something of my command missing from the code? {#faq.missing}\n\nNot every client can do everything curl does, and the tool says so instead of dropping it: every option, header or\npart of the body it could not write is named in a list under the code. For example, `-k` turns off certificate checks\nin Python, Go and Rust, but in the browser's fetch the list says\n{{logic:-k: fetch cannot skip certificate checks; left out.}} With {{logic:wget}} and a form:\n{{logic:wget cannot send a multipart form (-F); the form is left out.}}\n\n### What do the error messages mean? {#faq.errors}\n\nThe line under the command names the line and the column of the problem; press it to put the caret there.\n\n- {{ui:errors.notCurl}}: the first word, after a `$ ` prompt if there is one, is not `curl` or `curl.exe`.\n- {{ui:errors.noUrl}}: there is no address to send the request to.\n- {{ui:errors.unterminatedSingle}}, {{ui:errors.unterminatedDouble}} or {{ui:errors.unterminatedAnsi}}: a quote is\n  opened and never closed, often because the command was cut off when it was copied.\n- An option at the very end of the command that needs a value, such as `-H` with nothing after it.\n\n### How large a command can it take? {#faq.limits}\n\nUp to {{facts.limits.MAX_INPUT}} characters; above that the tool says {{ui:status.tooLarge max=MAX_INPUT}} Up to\n{{facts.limits.LIVE_INPUT}} characters the code follows every change. A larger command says {{ui:status.large}} and is\nconverted in a background worker, so the page keeps answering.\n\n## Related tools {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   },
+   "es": {
+    "front": {
+     "slug": "curl-to-code",
+     "params": {
+      "demo": {
+       "tour": "main",
+       "poster": "fetch"
+      },
+      "settings": {
+       "target": {
+        "label": "ui:options.target",
+        "values": {
+         "javascript": "JavaScript (fetch)",
+         "node": "Node.js (fetch)",
+         "axios": "Node.js (axios)",
+         "python": "Python (requests)",
+         "http-client": "Python (http.client)",
+         "httpie": "HTTPie",
+         "wget": "wget",
+         "java": "Java (HttpClient)",
+         "csharp": "C# (HttpClient)",
+         "php": "PHP (cURL)",
+         "powershell": "PowerShell (Invoke-WebRequest)",
+         "go": "Go (net/http)",
+         "rust": "Rust (reqwest)",
+         "kotlin": "Kotlin (OkHttp)",
+         "dart": "Dart (http)",
+         "ruby": "Ruby (Net::HTTP)",
+         "swift": "Swift (URLSession)"
+        },
+        "shot": "python"
+       }
+      },
+      "limits": [
+       "MAX_INPUT",
+       "LIVE_INPUT"
+      ],
+      "keyphrases": [
+       "curl a código",
+       "conversor de curl"
+      ]
+     },
+     "title": "De curl a código: fetch, Python, Go y más",
+     "description": "Convierte un comando curl en código para fetch, axios, Python, Java, C#, PHP, Go, Rust y otros clientes. El comando se lee en la pestaña; nada se envía.",
+     "draft": true,
+     "keywords": [
+      "curl a código",
+      "conversor de curl",
+      "curl a python",
+      "curl a fetch",
+      "curl a go",
+      "copiar como curl"
+     ]
+    },
+    "body": "\n# Convertir curl en código para fetch, Python, Go y más\n\n{{facts.summary}}\n\n{{media.demo}}\n\ncURL to Code toma un comando curl, de «Copy as cURL» en las herramientas de desarrollo del navegador, de la\ndocumentación de una API o de una terminal, y escribe código que envía la misma petición: el método, la dirección, las\ncabeceras, el cuerpo, las credenciales y el tiempo de espera. Lo que el cliente elegido no puede expresar no se descarta\nen silencio: una lista bajo el código dice qué se dejó fuera.\n\nEl comando solo se lee. No se envía nada, no se abre ninguna dirección y el código nunca se ejecuta.\n\n## Cómo funciona {#how}\n\nPega un comando en {{ui:panes.command}}. El código aparece en {{ui:panes.code}} mientras escribes, para el cliente\nelegido en {{ui:options.target}}. La herramienta lee el comando como lo haría un shell: comillas simples y dobles,\ncadenas `$'…'`, líneas continuadas con una barra invertida y los acentos circunflejos de un comando copiado para `cmd`\nde Windows.\n\nCuando el comando no se puede leer, la línea bajo él nombra la línea y la columna del problema; púlsala para poner el\ncursor ahí. Cuando el código contiene una contraseña o un token del comando, una nota bajo el código lo dice.\n\nUn comando de hasta {{facts.limits.LIVE_INPUT}} caracteres se convierte con cada cambio. Uno mayor espera a\n{{ui:buttons.convert}} (Ctrl+Enter) y se convierte en un worker en segundo plano.\n\n## Paso a paso {#steps}\n\n### Convertir una petición en código {#tour.main}\n\n1. Pega un comando curl: la misma petición aparece como código fetch de JavaScript. {#step.main.paste}\n2. Elige Python (requests) en {{ui:options.target}}: la petición en Python. {#step.main.python}\n3. {{kit:copy.copy}} pone el código en el portapapeles. {#step.main.copy}\n\n### Variables de shell y credenciales {#tour.variables}\n\n{{media.shot.variables}}\n\n1. Una variable de shell queda en el código tal cual, y una nota avisa de que lleva credenciales. {#step.variables.paste}\n\n### Algo que no es un comando curl {#tour.error}\n\n1. Un comando que no es curl se rechaza y el código queda vacío. {#step.error.paste}\n\n## Ajustes {#settings}\n\n{{facts.settings}}\n\n- El lenguaje y el cliente HTTP para el que se escribe el código. {#setting.target}\n\n## Límites {#limits}\n\n{{facts.limits}}\n\n## Qué se queda en tu ordenador {#privacy}\n\n{{facts.history}}\n\n## Desde la pestaña nueva {#new-tab}\n\n{{facts.newTab}}\n\n## Preguntas y respuestas {#faq}\n\n### ¿Es seguro pegar un comando con un token o cookies? {#faq.safe}\n\nEl comando se queda en la pestaña: la herramienta solo lo lee, nunca envía la petición, nunca abre la dirección y nunca\nejecuta el código, y su propio código no hace ninguna petición de red, así que funciona sin conexión. Cuando el código\ncontiene credenciales del comando, de una cabecera `Authorization`, `Cookie` o `Proxy-Authorization` o de `-u`, una nota\nbajo él dice {{ui:credentials.note}} Los avisos bajo el código nunca repiten una contraseña ni el valor de una cabecera\nasí. Con Pro, el historial guarda los comandos y su código solo cifrados con una contraseña maestra; sin una contraseña\nmaestra desbloqueada, los comandos no se guardan.\n\n### ¿Qué lenguajes y clientes puede escribir? {#faq.targets}\n\nDiecisiete, elegidos en {{ui:options.target}}: {{logic:JavaScript (fetch)}}, {{logic:Node.js (fetch)}},\n{{logic:Node.js (axios)}}, {{logic:Python (requests)}}, {{logic:Python (http.client)}}, {{logic:HTTPie}}, {{logic:wget}},\n{{logic:Java (HttpClient)}}, {{logic:C# (HttpClient)}}, {{logic:PHP (cURL)}},\n{{logic:PowerShell (Invoke-WebRequest)}}, {{logic:Go (net/http)}}, {{logic:Rust (reqwest)}}, {{logic:Kotlin (OkHttp)}},\n{{logic:Dart (http)}}, {{logic:Ruby (Net::HTTP)}} y {{logic:Swift (URLSession)}}. La herramienta se abre en\n{{facts.defaults.target}} y recuerda el último que elegiste.\n\n### ¿Qué opciones de curl traduce? {#faq.options}\n\nLas que forman la petición ([manual de curl](https://curl.se/docs/manpage.html)): el método (`-X`, `-G`, `-I`), las\ncabeceras (`-H`, `-A`, `-e`, `-b`, `--oauth2-bearer`), el cuerpo (`-d`, `--data-raw`, `--data-binary`,\n`--data-urlencode`, `--json`, `-F`, `--form-string`, `-T`), las credenciales (`-u`), `-k`, `-m`, `--compressed` y `-L`.\n`-u usuario:contraseña` se envía como credenciales Basic en una cabecera `Authorization`\n([RFC 7617, sección 2](https://www.rfc-editor.org/rfc/rfc7617.html#section-2)), cada cliente a su manera. Las opciones\nque solo cambian lo que imprime el propio curl, como `-s`, `-v`, `-i` o `-o`, se descartan sin decir nada. Cualquier otra\nopción que curl conoce, como un proxy o un certificado de cliente, se nombra bajo el código como no traducida, y una\nopción que curl no conoce se nombra como desconocida.\n\n### ¿Por qué el código envía POST si el comando no tiene -X? {#faq.method}\n\nPorque curl lo hace. `-d` y sus parientes envían los datos con POST y el tipo `application/x-www-form-urlencoded`\n([manual de curl, -d](https://curl.se/docs/manpage.html#-d)); varios `-d` se unen con `&`. `--json` añade cabeceras\n`Content-Type` y `Accept` para `application/json` ([--json](https://curl.se/docs/manpage.html#--json)). `-F` envía\n`multipart/form-data` ([-F](https://curl.se/docs/manpage.html#-F)); el cliente escribe ese tipo él mismo, con su\nfrontera, así que un `Content-Type` del comando se deja fuera: {{ui:warnings.contentTypeLeftOut}} `-G` pone los datos en\nla dirección y envía GET ([-G](https://curl.se/docs/manpage.html#-G)), `-I` envía HEAD y `-T` PUT. Una cabecera o un\nmétodo que das en el comando gana, como en curl. A una dirección sin esquema se le añade `http://`.\n\n### ¿Puedo pegar «Copy as cURL» de las herramientas de desarrollo del navegador? {#faq.copy}\n\nSí, en cualquiera de las dos formas. La forma bash, con comillas simples, cadenas `$'…'` y líneas continuadas con una\nbarra invertida, y la forma para `cmd` de Windows, con `^\"` alrededor de cada valor y `^` al final de la línea, dan la\nmisma petición. También se aceptan un prompt `$ ` delante y `curl.exe`. Un comando así suele llevar las cookies del\nnavegador: con {{logic:JavaScript (fetch)}} el código conserva la cabecera `Cookie`, y la lista bajo el código dice que\nun navegador no deja que fetch la establezca\n([cabeceras de petición prohibidas](https://developer.mozilla.org/en-US/docs/Glossary/Forbidden_request_header));\nNode.js sí.\n\n### ¿Qué pasa con variables de shell como $TOKEN? {#faq.variables}\n\nNo se expanden, porque no se ejecuta nada: {{ui:warnings.shellVariables}} Lo mismo vale para `$(…)` y para `%NOMBRE%`\nen un comando para `cmd` de Windows.\n\n### ¿Lee los archivos nombrados con @? {#faq.files}\n\nNo, la herramienta nunca lee tus archivos. Cuando todo el cuerpo es un archivo (`-d @data.json`, `--json @body.json`),\nun campo de formulario es un archivo (`-F photo=@photo.png`) o `-T` sube uno, el código lee ese archivo cuando lo\nejecutas. Con {{logic:JavaScript (fetch)}} dice {{logic:The code reads files with node:fs: run it in Node.}} Un archivo\nque el código no puede leer, como la entrada estándar (`@-`), un archivo entre otras partes de `-d` o un archivo de\ncookies de `-b`, se deja fuera y se nombra bajo el código.\n\n### ¿Por qué falta algo de mi comando en el código? {#faq.missing}\n\nNo todos los clientes pueden hacer todo lo que hace curl, y la herramienta lo dice en lugar de descartarlo: cada opción,\ncabecera o parte del cuerpo que no pudo escribir se nombra en una lista bajo el código. Por ejemplo, `-k` desactiva la\ncomprobación de certificados en Python, Go y Rust, pero en el fetch del navegador la lista dice\n{{logic:-k: fetch cannot skip certificate checks; left out.}} Con {{logic:wget}} y un formulario:\n{{logic:wget cannot send a multipart form (-F); the form is left out.}}\n\n### ¿Qué significan los mensajes de error? {#faq.errors}\n\nLa línea bajo el comando nombra la línea y la columna del problema; púlsala para poner el cursor ahí.\n\n- {{ui:errors.notCurl}}: la primera palabra, tras un prompt `$ ` si lo hay, no es `curl` ni `curl.exe`.\n- {{ui:errors.noUrl}}: no hay dirección a la que enviar la petición.\n- {{ui:errors.unterminatedSingle}}, {{ui:errors.unterminatedDouble}} o {{ui:errors.unterminatedAnsi}}: una comilla se\n  abre y nunca se cierra, a menudo porque el comando se cortó al copiarlo.\n- Una opción al final del comando que necesita un valor, como `-H` sin nada detrás.\n\n### ¿Qué tamaño de comando admite? {#faq.limits}\n\nHasta {{facts.limits.MAX_INPUT}} caracteres; por encima, la herramienta dice {{ui:status.tooLarge max=MAX_INPUT}} Hasta\n{{facts.limits.LIVE_INPUT}} caracteres el código sigue cada cambio. Un comando mayor dice {{ui:status.large}} y se\nconvierte en un worker en segundo plano, así que la página sigue respondiendo.\n\n## Herramientas relacionadas {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   },
+   "fr": {
+    "front": {
+     "slug": "curl-to-code",
+     "params": {
+      "demo": {
+       "tour": "main",
+       "poster": "fetch"
+      },
+      "settings": {
+       "target": {
+        "label": "ui:options.target",
+        "values": {
+         "javascript": "JavaScript (fetch)",
+         "node": "Node.js (fetch)",
+         "axios": "Node.js (axios)",
+         "python": "Python (requests)",
+         "http-client": "Python (http.client)",
+         "httpie": "HTTPie",
+         "wget": "wget",
+         "java": "Java (HttpClient)",
+         "csharp": "C# (HttpClient)",
+         "php": "PHP (cURL)",
+         "powershell": "PowerShell (Invoke-WebRequest)",
+         "go": "Go (net/http)",
+         "rust": "Rust (reqwest)",
+         "kotlin": "Kotlin (OkHttp)",
+         "dart": "Dart (http)",
+         "ruby": "Ruby (Net::HTTP)",
+         "swift": "Swift (URLSession)"
+        },
+        "shot": "python"
+       }
+      },
+      "limits": [
+       "MAX_INPUT",
+       "LIVE_INPUT"
+      ],
+      "keyphrases": [
+       "curl vers code",
+       "convertisseur curl"
+      ]
+     },
+     "title": "De curl au code : fetch, Python, Go et plus",
+     "description": "Transformez une commande curl en code pour fetch, axios, Python, Java, C#, PHP, Go, Rust et d’autres clients. Elle est lue dans l’onglet, jamais exécutée.",
+     "draft": true,
+     "keywords": [
+      "curl vers code",
+      "convertisseur curl",
+      "curl en python",
+      "curl en fetch",
+      "curl en go",
+      "copier en curl",
+      "curl to code"
+     ]
+    },
+    "body": "\n# Convertir curl en code pour fetch, Python, Go et plus\n\n{{facts.summary}}\n\n{{media.demo}}\n\ncURL to Code prend une commande curl, issue de « Copier au format cURL » dans les outils de développement du\nnavigateur, de la documentation d’une API ou d’un terminal, et écrit du code qui envoie la même requête : la méthode,\nl’adresse, les en-têtes, le corps, les identifiants et le délai. Ce que le client choisi ne peut pas exprimer n’est pas\nperdu en silence : une liste sous le code dit ce qui a été laissé de côté.\n\nLa commande est seulement lue. Rien n’est envoyé, aucune adresse n’est ouverte, et le code n’est jamais exécuté.\n\n## Comment ça marche {#how}\n\nCollez une commande dans {{ui:panes.command}}. Le code apparaît dans {{ui:panes.code}} au fil de la frappe, pour le\nclient choisi dans {{ui:options.target}}. L’outil lit la commande comme le ferait un shell : guillemets simples et\ndoubles, chaînes `$'…'`, lignes continuées par une barre oblique inverse, et les accents circonflexes d’une commande\ncopiée pour `cmd` de Windows.\n\nQuand la commande ne peut pas être lue, la ligne dessous donne la ligne et la colonne du problème ; appuyez dessus pour\ny placer le curseur. Quand le code contient un mot de passe ou un jeton venant de la commande, une note sous le code\nle dit.\n\nUne commande jusqu’à {{facts.limits.LIVE_INPUT}} caractères est convertie à chaque modification. Une plus grande attend\n{{ui:buttons.convert}} (Ctrl+Entrée) et est convertie dans un worker en arrière-plan.\n\n## Pas à pas {#steps}\n\n### Transformer une requête en code {#tour.main}\n\n1. Collez une commande curl : la même requête apparaît en code JavaScript fetch. {#step.main.paste}\n2. Choisissez Python (requests) dans {{ui:options.target}} : la requête en Python. {#step.main.python}\n3. {{kit:copy.copy}} copie le code. {#step.main.copy}\n\n### Variables du shell et identifiants {#tour.variables}\n\n{{media.shot.variables}}\n\n1. Une variable du shell reste telle qu’écrite, et une note signale des identifiants. {#step.variables.paste}\n\n### Pas une commande curl {#tour.error}\n\n1. Une commande qui n’est pas curl est refusée, et le code reste vide. {#step.error.paste}\n\n## Réglages {#settings}\n\n{{facts.settings}}\n\n- Le langage et le client HTTP pour lesquels le code est écrit. {#setting.target}\n\n## Limites {#limits}\n\n{{facts.limits}}\n\n## Ce qui reste sur votre ordinateur {#privacy}\n\n{{facts.history}}\n\n## Depuis le nouvel onglet {#new-tab}\n\n{{facts.newTab}}\n\n## Questions et réponses {#faq}\n\n### Peut-on coller sans risque une commande avec un jeton ou des cookies ? {#faq.safe}\n\nLa commande reste dans l’onglet : l’outil la lit seulement, n’envoie jamais la requête, n’ouvre jamais l’adresse et\nn’exécute jamais le code, et son propre code ne fait aucune requête réseau : il fonctionne donc hors ligne. Quand le\ncode contient des identifiants de la commande, d’un en-tête `Authorization`, `Cookie` ou `Proxy-Authorization` ou de\n`-u`, une note dessous dit {{ui:credentials.note}} Les avertissements sous le code ne répètent jamais un mot de passe\nni la valeur d’un tel en-tête. Avec Pro, l’historique ne garde les commandes et leur code que chiffrés par un mot de\npasse principal ; sans mot de passe principal déverrouillé, les commandes ne sont pas conservées.\n\n### Quels langages et clients peut-il écrire ? {#faq.targets}\n\nDix-sept, choisis dans {{ui:options.target}} : {{logic:JavaScript (fetch)}}, {{logic:Node.js (fetch)}},\n{{logic:Node.js (axios)}}, {{logic:Python (requests)}}, {{logic:Python (http.client)}}, {{logic:HTTPie}}, {{logic:wget}},\n{{logic:Java (HttpClient)}}, {{logic:C# (HttpClient)}}, {{logic:PHP (cURL)}},\n{{logic:PowerShell (Invoke-WebRequest)}}, {{logic:Go (net/http)}}, {{logic:Rust (reqwest)}}, {{logic:Kotlin (OkHttp)}},\n{{logic:Dart (http)}}, {{logic:Ruby (Net::HTTP)}} et {{logic:Swift (URLSession)}}. L’outil s’ouvre sur\n{{facts.defaults.target}} et retient le dernier que vous avez choisi.\n\n### Quelles options de curl traduit-il ? {#faq.options}\n\nCelles qui font la requête ([manuel de curl](https://curl.se/docs/manpage.html)) : la méthode (`-X`, `-G`, `-I`), les\nen-têtes (`-H`, `-A`, `-e`, `-b`, `--oauth2-bearer`), le corps (`-d`, `--data-raw`, `--data-binary`,\n`--data-urlencode`, `--json`, `-F`, `--form-string`, `-T`), les identifiants (`-u`), `-k`, `-m`, `--compressed` et `-L`.\n`-u user:password` est envoyé comme identifiants Basic dans un en-tête `Authorization`\n([RFC 7617, section 2](https://www.rfc-editor.org/rfc/rfc7617.html#section-2)), chaque client à sa façon. Les options\nqui ne changent que ce que curl affiche lui-même, comme `-s`, `-v`, `-i` ou `-o`, sont abandonnées sans un mot. Toute\nautre option que curl connaît, comme un proxy ou un certificat client, est nommée sous le code comme non traduite, et\nune option que curl ne connaît pas est nommée comme inconnue.\n\n### Pourquoi le code envoie-t-il POST alors que la commande n’a pas de -X ? {#faq.method}\n\nParce que curl le fait. `-d` et ses semblables envoient les données avec POST et le type\n`application/x-www-form-urlencoded` ([manuel de curl, -d](https://curl.se/docs/manpage.html#-d)) ; plusieurs `-d` sont\njoints par `&`. `--json` ajoute les en-têtes `Content-Type` et `Accept` pour `application/json`\n([--json](https://curl.se/docs/manpage.html#--json)). `-F` envoie du `multipart/form-data`\n([-F](https://curl.se/docs/manpage.html#-F)) ; le client écrit ce type lui-même, avec sa frontière, donc un\n`Content-Type` de la commande est laissé de côté : {{ui:warnings.contentTypeLeftOut}} `-G` met les données dans\nl’adresse et envoie GET ([-G](https://curl.se/docs/manpage.html#-G)), `-I` envoie HEAD et `-T` PUT. Un en-tête ou une\nméthode que vous donnez dans la commande l’emporte, comme dans curl. Une adresse sans schéma reçoit `http://`.\n\n### Puis-je coller « Copier au format cURL » des outils de développement du navigateur ? {#faq.copy}\n\nOui, dans les deux formes. La forme bash, avec guillemets simples, chaînes `$'…'` et lignes continuées par une barre\noblique inverse, et la forme pour `cmd` de Windows, avec `^\"` autour de chaque valeur et `^` en fin de ligne, donnent la\nmême requête. Une invite `$ ` devant et `curl.exe` sont acceptés aussi. Une telle commande porte souvent les cookies du\nnavigateur : avec {{logic:JavaScript (fetch)}} le code garde l’en-tête `Cookie`, et la liste sous le code dit qu’un\nnavigateur ne laisse pas fetch le définir\n([en-têtes de requête interdits](https://developer.mozilla.org/en-US/docs/Glossary/Forbidden_request_header)) ; Node.js\nle permet.\n\n### Que deviennent les variables du shell comme $TOKEN ? {#faq.variables}\n\nElles ne sont pas développées, car rien n’est exécuté : {{ui:warnings.shellVariables}} Il en va de même pour `$(…)` et\npour `%NAME%` dans une commande pour `cmd` de Windows.\n\n### Lit-il les fichiers désignés avec @ ? {#faq.files}\n\nNon, l’outil ne lit jamais vos fichiers. Quand tout le corps est un fichier (`-d @data.json`, `--json @body.json`), qu’un\nchamp de formulaire est un fichier (`-F photo=@photo.png`) ou que `-T` en envoie un, le code lit ce fichier quand vous\nl’exécutez. Avec {{logic:JavaScript (fetch)}} il dit {{logic:The code reads files with node:fs: run it in Node.}} Un\nfichier que le code ne peut pas lire, comme l’entrée standard (`@-`), un fichier parmi d’autres parties `-d` ou un\nfichier de cookies `-b`, est laissé de côté et nommé sous le code.\n\n### Pourquoi manque-t-il quelque chose de ma commande dans le code ? {#faq.missing}\n\nTous les clients ne savent pas tout ce que curl fait, et l’outil le dit au lieu de l’abandonner : chaque option, en-tête\nou partie du corps qu’il n’a pas pu écrire est nommé dans une liste sous le code. Par exemple, `-k` désactive la\nvérification des certificats en Python, Go et Rust, mais pour le fetch du navigateur la liste dit\n{{logic:-k: fetch cannot skip certificate checks; left out.}} Avec {{logic:wget}} et un formulaire :\n{{logic:wget cannot send a multipart form (-F); the form is left out.}}\n\n### Que signifient les messages d’erreur ? {#faq.errors}\n\nLa ligne sous la commande donne la ligne et la colonne du problème ; appuyez dessus pour y placer le curseur.\n\n- {{ui:errors.notCurl}} : le premier mot, après une invite `$ ` s’il y en a une, n’est pas `curl` ou `curl.exe`.\n- {{ui:errors.noUrl}} : il n’y a pas d’adresse où envoyer la requête.\n- {{ui:errors.unterminatedSingle}}, {{ui:errors.unterminatedDouble}} ou {{ui:errors.unterminatedAnsi}} : un guillemet\n  est ouvert et jamais fermé, souvent parce que la commande a été coupée à la copie.\n- Une option tout à la fin de la commande qui demande une valeur, comme `-H` sans rien derrière.\n\n### Quelle taille de commande peut-il prendre ? {#faq.limits}\n\nJusqu’à {{facts.limits.MAX_INPUT}} caractères ; au-delà l’outil dit {{ui:status.tooLarge max=MAX_INPUT}} Jusqu’à\n{{facts.limits.LIVE_INPUT}} caractères, le code suit chaque modification. Une commande plus grande dit\n{{ui:status.large}} et est convertie dans un worker en arrière-plan, la page reste donc réactive.\n\n## Outils liés {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   },
+   "pt_BR": {
+    "front": {
+     "slug": "curl-to-code",
+     "params": {
+      "demo": {
+       "tour": "main",
+       "poster": "fetch"
+      },
+      "settings": {
+       "target": {
+        "label": "ui:options.target",
+        "values": {
+         "javascript": "JavaScript (fetch)",
+         "node": "Node.js (fetch)",
+         "axios": "Node.js (axios)",
+         "python": "Python (requests)",
+         "http-client": "Python (http.client)",
+         "httpie": "HTTPie",
+         "wget": "wget",
+         "java": "Java (HttpClient)",
+         "csharp": "C# (HttpClient)",
+         "php": "PHP (cURL)",
+         "powershell": "PowerShell (Invoke-WebRequest)",
+         "go": "Go (net/http)",
+         "rust": "Rust (reqwest)",
+         "kotlin": "Kotlin (OkHttp)",
+         "dart": "Dart (http)",
+         "ruby": "Ruby (Net::HTTP)",
+         "swift": "Swift (URLSession)"
+        },
+        "shot": "python"
+       }
+      },
+      "limits": [
+       "MAX_INPUT",
+       "LIVE_INPUT"
+      ],
+      "keyphrases": [
+       "curl para código",
+       "conversor de curl"
+      ]
+     },
+     "title": "Curl para código: fetch, Python, Go e mais",
+     "description": "Transforme um comando curl em código para fetch, axios, Python, Java, C#, PHP, Go, Rust e outros. O comando é lido na guia; nada é enviado ou executado.",
+     "draft": true,
+     "keywords": [
+      "curl para código",
+      "conversor de curl",
+      "curl para python",
+      "curl para fetch",
+      "curl para go",
+      "copiar como curl"
+     ]
+    },
+    "body": "\n# Converter curl em código para fetch, Python, Go e mais\n\n{{facts.summary}}\n\n{{media.demo}}\n\nO cURL to Code pega um comando curl, vindo de “Copy as cURL” nas ferramentas do desenvolvedor do navegador, da documentação\nde uma API ou de um terminal, e escreve o código que envia a mesma requisição: o método, o endereço, os cabeçalhos, o corpo,\nas credenciais e o timeout. O que o cliente escolhido não consegue expressar não é descartado em silêncio: uma lista abaixo\ndo código diz o que ficou de fora.\n\nO comando é apenas lido. Nada é enviado, nenhum endereço é aberto e o código nunca é executado.\n\n## Como funciona {#how}\n\nCole um comando em {{ui:panes.command}}. O código aparece em {{ui:panes.code}} enquanto você digita, para o cliente escolhido\nem {{ui:options.target}}. A ferramenta lê o comando como um shell leria: aspas simples e duplas, strings `$'…'`, linhas\ncontinuadas com uma barra invertida e os acentos circunflexos de um comando copiado para o `cmd` do Windows.\n\nQuando o comando não pode ser lido, a linha abaixo dele nomeia a linha e a coluna do problema; clique nela para levar o\ncursor até lá. Quando o código contém uma senha ou um token do comando, uma nota abaixo do código avisa.\n\nUm comando de até {{facts.limits.LIVE_INPUT}} caracteres é convertido a cada alteração. Um maior espera por\n{{ui:buttons.convert}} (Ctrl+Enter) e é convertido em um worker em segundo plano.\n\n## Passo a passo {#steps}\n\n### Transformar uma requisição em código {#tour.main}\n\n1. Cole um comando curl: a mesma requisição aparece como código JavaScript fetch. {#step.main.paste}\n2. Escolha Python (requests) em {{ui:options.target}}: a requisição em Python. {#step.main.python}\n3. {{kit:copy.copy}} copia o código. {#step.main.copy}\n\n### Variáveis do shell e credenciais {#tour.variables}\n\n{{media.shot.variables}}\n\n1. Uma variável do shell fica no código como foi escrita, e uma nota avisa que o código contém credenciais. {#step.variables.paste}\n\n### Não é um comando curl {#tour.error}\n\n1. Um comando que não é curl é recusado, e o código fica vazio. {#step.error.paste}\n\n## Configurações {#settings}\n\n{{facts.settings}}\n\n- A linguagem e o cliente HTTP para os quais o código é escrito. {#setting.target}\n\n## Limites {#limits}\n\n{{facts.limits}}\n\n## O que fica no seu computador {#privacy}\n\n{{facts.history}}\n\n## Da nova guia {#new-tab}\n\n{{facts.newTab}}\n\n## Perguntas e respostas {#faq}\n\n### É seguro colar um comando com token ou cookies? {#faq.safe}\n\nO comando fica na guia: a ferramenta apenas o lê, nunca envia a requisição, nunca abre o endereço e nunca executa o\ncódigo, e o código dela não faz nenhuma requisição de rede, então funciona offline. Quando o código contém credenciais do\ncomando, de um cabeçalho `Authorization`, `Cookie` ou `Proxy-Authorization` ou de `-u`, uma nota abaixo dele diz\n{{ui:credentials.note}} Os avisos abaixo do código nunca repetem uma senha nem o valor de um cabeçalho assim. Com o Pro, o\nhistórico guarda comandos e o código deles só criptografados com uma senha mestra; sem uma senha mestra desbloqueada, os\ncomandos não são guardados.\n\n### Que linguagens e clientes ele escreve? {#faq.targets}\n\nDezessete, escolhidos em {{ui:options.target}}: {{logic:JavaScript (fetch)}}, {{logic:Node.js (fetch)}},\n{{logic:Node.js (axios)}}, {{logic:Python (requests)}}, {{logic:Python (http.client)}}, {{logic:HTTPie}}, {{logic:wget}},\n{{logic:Java (HttpClient)}}, {{logic:C# (HttpClient)}}, {{logic:PHP (cURL)}},\n{{logic:PowerShell (Invoke-WebRequest)}}, {{logic:Go (net/http)}}, {{logic:Rust (reqwest)}}, {{logic:Kotlin (OkHttp)}},\n{{logic:Dart (http)}}, {{logic:Ruby (Net::HTTP)}} e {{logic:Swift (URLSession)}}. A ferramenta abre em\n{{facts.defaults.target}} e lembra o último que você escolheu.\n\n### Que opções do curl ele traduz? {#faq.options}\n\nAs que formam a requisição ([manual do curl](https://curl.se/docs/manpage.html)): o método (`-X`, `-G`, `-I`),\ncabeçalhos (`-H`, `-A`, `-e`, `-b`, `--oauth2-bearer`), o corpo (`-d`, `--data-raw`, `--data-binary`,\n`--data-urlencode`, `--json`, `-F`, `--form-string`, `-T`), credenciais (`-u`), `-k`, `-m`, `--compressed` e `-L`.\n`-u usuário:senha` é enviado como credenciais Basic em um cabeçalho `Authorization`\n([RFC 7617, seção 2](https://www.rfc-editor.org/rfc/rfc7617.html#section-2)), cada cliente do seu jeito. Opções que mudam\nsó o que o próprio curl imprime, como `-s`, `-v`, `-i` ou `-o`, são descartadas sem aviso. Qualquer outra opção que o curl\nconhece, como um proxy ou um certificado de cliente, é nomeada abaixo do código como não traduzida, e uma opção que o curl\nnão conhece é nomeada como desconhecida.\n\n### Por que o código envia POST quando o comando não tem -X? {#faq.method}\n\nPorque o curl faz isso. `-d` e seus parentes enviam os dados com POST e o tipo `application/x-www-form-urlencoded`\n([manual do curl, -d](https://curl.se/docs/manpage.html#-d)); vários `-d` são unidos com `&`. `--json` acrescenta os\ncabeçalhos `Content-Type` e `Accept` para `application/json` ([--json](https://curl.se/docs/manpage.html#--json)). `-F`\nenvia `multipart/form-data` ([-F](https://curl.se/docs/manpage.html#-F)); o cliente escreve esse tipo por conta própria,\ncom o seu boundary, então um `Content-Type` do comando fica de fora: {{ui:warnings.contentTypeLeftOut}} `-G` põe os dados\nno endereço e envia GET ([-G](https://curl.se/docs/manpage.html#-G)), `-I` envia HEAD e `-T` envia PUT. Um cabeçalho ou um\nmétodo que você dá no comando vence, como no curl. Um endereço sem esquema recebe `http://`.\n\n### Posso colar “Copy as cURL” das ferramentas do desenvolvedor do navegador? {#faq.copy}\n\nSim, nas duas formas. A forma bash, com aspas simples, strings `$'…'` e linhas continuadas com barra invertida, e a forma\npara o `cmd` do Windows, com `^\"` em volta de cada valor e `^` no fim da linha, dão a mesma requisição. Um prompt `$ ` na\nfrente e `curl.exe` também são aceitos. Um comando assim costuma levar os cookies do navegador: com\n{{logic:JavaScript (fetch)}} o código mantém o cabeçalho `Cookie`, e a lista abaixo do código diz que um navegador não\ndeixa o fetch defini-lo\n([cabeçalhos de requisição proibidos](https://developer.mozilla.org/en-US/docs/Glossary/Forbidden_request_header));\no Node.js deixa.\n\n### O que acontece com variáveis do shell como $TOKEN? {#faq.variables}\n\nElas não são expandidas, porque nada é executado: {{ui:warnings.shellVariables}} O mesmo vale para `$(…)` e para `%NAME%`\nem um comando para o `cmd` do Windows.\n\n### Ele lê os arquivos citados com @? {#faq.files}\n\nNão, a ferramenta nunca lê os seus arquivos. Quando o corpo inteiro é um arquivo (`-d @data.json`, `--json @body.json`),\num campo de formulário é um arquivo (`-F photo=@photo.png`) ou `-T` envia um, o código lê esse arquivo quando você o\nexecuta. Com {{logic:JavaScript (fetch)}} ele diz {{logic:The code reads files with node:fs: run it in Node.}} Um arquivo\nque o código não consegue ler, como a entrada padrão (`@-`), um arquivo entre outras partes de `-d` ou um arquivo de\ncookies de `-b`, fica de fora e é nomeado abaixo do código.\n\n### Por que falta algo do meu comando no código? {#faq.missing}\n\nNem todo cliente faz tudo o que o curl faz, e a ferramenta avisa em vez de descartar: toda opção, cabeçalho ou parte do\ncorpo que ela não conseguiu escrever é nomeada em uma lista abaixo do código. Por exemplo, `-k` desliga a verificação de\ncertificados em Python, Go e Rust, mas no fetch do navegador a lista diz\n{{logic:-k: fetch cannot skip certificate checks; left out.}} Com {{logic:wget}} e um formulário:\n{{logic:wget cannot send a multipart form (-F); the form is left out.}}\n\n### O que significam as mensagens de erro? {#faq.errors}\n\nA linha abaixo do comando nomeia a linha e a coluna do problema; clique nela para levar o cursor até lá.\n\n- {{ui:errors.notCurl}}: a primeira palavra, depois de um prompt `$ ` se houver, não é `curl` nem `curl.exe`.\n- {{ui:errors.noUrl}}: não há endereço para onde enviar a requisição.\n- {{ui:errors.unterminatedSingle}}, {{ui:errors.unterminatedDouble}} ou {{ui:errors.unterminatedAnsi}}: uma aspa é aberta e\n  nunca fechada, muitas vezes porque o comando foi cortado ao ser copiado.\n- Uma opção no fim do comando que precisa de um valor, como `-H` sem nada depois.\n\n### Que tamanho de comando ele aceita? {#faq.limits}\n\nAté {{facts.limits.MAX_INPUT}} caracteres; acima disso a ferramenta diz {{ui:status.tooLarge max=MAX_INPUT}} Até\n{{facts.limits.LIVE_INPUT}} caracteres o código acompanha cada alteração. Um comando maior diz {{ui:status.large}} e é\nconvertido em um worker em segundo plano, então a página continua respondendo.\n\n## Ferramentas relacionadas {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   },
+   "ru": {
+    "front": {
+     "slug": "curl-to-code",
+     "params": {
+      "demo": {
+       "tour": "main",
+       "poster": "fetch"
+      },
+      "settings": {
+       "target": {
+        "label": "ui:options.target",
+        "values": {
+         "javascript": "JavaScript (fetch)",
+         "node": "Node.js (fetch)",
+         "axios": "Node.js (axios)",
+         "python": "Python (requests)",
+         "http-client": "Python (http.client)",
+         "httpie": "HTTPie",
+         "wget": "wget",
+         "java": "Java (HttpClient)",
+         "csharp": "C# (HttpClient)",
+         "php": "PHP (cURL)",
+         "powershell": "PowerShell (Invoke-WebRequest)",
+         "go": "Go (net/http)",
+         "rust": "Rust (reqwest)",
+         "kotlin": "Kotlin (OkHttp)",
+         "dart": "Dart (http)",
+         "ruby": "Ruby (Net::HTTP)",
+         "swift": "Swift (URLSession)"
+        },
+        "shot": "python"
+       }
+      },
+      "limits": [
+       "MAX_INPUT",
+       "LIVE_INPUT"
+      ],
+      "keyphrases": [
+       "curl в код",
+       "конвертер curl"
+      ]
+     },
+     "title": "Curl в код для fetch, Python, Go и других",
+     "description": "Превращайте команду curl в код для fetch, axios, Python, Java, C#, PHP, Go, Rust и др. Команда только читается: ничего не отправляется и не запускается.",
+     "draft": true,
+     "keywords": [
+      "curl в код",
+      "конвертер curl",
+      "curl в python",
+      "curl в fetch",
+      "curl в go",
+      "copy as curl"
+     ]
+    },
+    "body": "\n# Преобразование curl в код для fetch, Python, Go и других\n\n{{facts.summary}}\n\n{{media.demo}}\n\n«cURL в код» берёт команду curl — из «Copy as cURL» в инструментах разработчика браузера, из документации API или из\nтерминала — и пишет код, отправляющий тот же запрос: метод, адрес, заголовки, тело, учётные данные и таймаут. То, что\nвыбранный клиент выразить не может, молча не теряется: список под кодом говорит, что пропущено.\n\nКоманда только читается. Ничего не отправляется, никакой адрес не открывается, а код никогда не запускается.\n\n## Как это работает {#how}\n\nВставьте команду в {{ui:panes.command}}. Код появляется в {{ui:panes.code}} по мере ввода — для клиента, выбранного в\n{{ui:options.target}}. Инструмент читает команду так, как это делает оболочка: одинарные и двойные кавычки, строки\n`$'…'`, строки, продолженные обратной косой чертой, и крышки (`^`) команды, скопированной для Windows `cmd`.\n\nЕсли команду прочитать нельзя, строка под ней называет строку и столбец проблемы; нажмите на неё, и курсор встанет\nтуда. Если в коде оказался пароль или токен из команды, заметка под кодом говорит об этом.\n\nКоманда до {{facts.limits.LIVE_INPUT}} знаков преобразуется при каждом изменении. Большая ждёт {{ui:buttons.convert}}\n(Ctrl+Enter) и преобразуется в фоновом worker.\n\n## Пошагово {#steps}\n\n### Превратите запрос в код {#tour.main}\n\n1. Вставьте команду curl: тот же запрос появится кодом JavaScript fetch. {#step.main.paste}\n2. Выберите Python (requests) в {{ui:options.target}}: тот же запрос на Python. {#step.main.python}\n3. {{kit:copy.copy}} копирует код в буфер обмена. {#step.main.copy}\n\n### Переменные оболочки и учётные данные {#tour.variables}\n\n{{media.shot.variables}}\n\n1. Переменная оболочки остаётся в коде как написана, а заметка говорит, что в коде есть учётные данные. {#step.variables.paste}\n\n### Не команда curl {#tour.error}\n\n1. Команда, которая не curl, отклоняется, а код остаётся пустым. {#step.error.paste}\n\n## Настройки {#settings}\n\n{{facts.settings}}\n\n- Язык и HTTP-клиент, для которых пишется код. {#setting.target}\n\n## Лимиты {#limits}\n\n{{facts.limits}}\n\n## Что остаётся на вашем компьютере {#privacy}\n\n{{facts.history}}\n\n## С новой вкладки {#new-tab}\n\n{{facts.newTab}}\n\n## Вопросы и ответы {#faq}\n\n### Безопасно ли вставлять команду с токеном или cookie? {#faq.safe}\n\nКоманда остаётся во вкладке: инструмент её только читает, никогда не отправляет запрос, не открывает адрес и не\nзапускает код, а его собственный код не делает сетевых запросов, поэтому он работает и без сети. Если в коде есть\nучётные данные из команды — из заголовка `Authorization`, `Cookie` или `Proxy-Authorization` либо из `-u`, — заметка под\nним говорит {{ui:credentials.note}} Предупреждения под кодом никогда не повторяют пароль или значение такого заголовка.\nС Pro история хранит команды и их код только зашифрованными мастер-паролем; без разблокированного мастер-пароля команды\nне хранятся.\n\n### Какие языки и клиенты он умеет писать? {#faq.targets}\n\nСемнадцать, выбираются в {{ui:options.target}}: {{logic:JavaScript (fetch)}}, {{logic:Node.js (fetch)}},\n{{logic:Node.js (axios)}}, {{logic:Python (requests)}}, {{logic:Python (http.client)}}, {{logic:HTTPie}}, {{logic:wget}},\n{{logic:Java (HttpClient)}}, {{logic:C# (HttpClient)}}, {{logic:PHP (cURL)}}, {{logic:PowerShell (Invoke-WebRequest)}},\n{{logic:Go (net/http)}}, {{logic:Rust (reqwest)}}, {{logic:Kotlin (OkHttp)}}, {{logic:Dart (http)}},\n{{logic:Ruby (Net::HTTP)}} и {{logic:Swift (URLSession)}}. Инструмент открывается на {{facts.defaults.target}} и помнит\nпоследний ваш выбор.\n\n### Какие параметры curl он переводит? {#faq.options}\n\nТе, что составляют запрос ([руководство curl](https://curl.se/docs/manpage.html)): метод (`-X`, `-G`, `-I`), заголовки\n(`-H`, `-A`, `-e`, `-b`, `--oauth2-bearer`), тело (`-d`, `--data-raw`, `--data-binary`, `--data-urlencode`, `--json`,\n`-F`, `--form-string`, `-T`), учётные данные (`-u`), `-k`, `-m`, `--compressed` и `-L`. `-u user:password` отправляется\nкак учётные данные Basic в заголовке `Authorization` ([RFC 7617, раздел 2](https://www.rfc-editor.org/rfc/rfc7617.html#section-2)),\nу каждого клиента по-своему. Параметры, меняющие только то, что печатает сам curl, такие как `-s`, `-v`, `-i` или `-o`,\nпропускаются без слов. Любой другой известный curl параметр, например прокси или клиентский сертификат, называется под\nкодом как не переведённый, а неизвестный curl параметр — как неизвестный.\n\n### Почему код отправляет POST, если в команде нет -X? {#faq.method}\n\nПотому что так делает curl. `-d` и родственные ему отправляют данные методом POST с типом\n`application/x-www-form-urlencoded` ([руководство curl, -d](https://curl.se/docs/manpage.html#-d)); несколько `-d`\nсклеиваются через `&`. `--json` добавляет заголовки `Content-Type` и `Accept` со значением `application/json`\n([--json](https://curl.se/docs/manpage.html#--json)). `-F` отправляет `multipart/form-data`\n([-F](https://curl.se/docs/manpage.html#-F)); этот тип клиент пишет сам вместе с границей, поэтому `Content-Type` из\nкоманды опускается: {{ui:warnings.contentTypeLeftOut}} `-G` кладёт данные в адрес и отправляет GET\n([-G](https://curl.se/docs/manpage.html#-G)), `-I` отправляет HEAD, а `-T` — PUT. Заголовок или метод, указанные в\nкоманде, побеждают, как в curl. Адрес без схемы получает `http://`.\n\n### Можно ли вставить «Copy as cURL» из инструментов разработчика браузера? {#faq.copy}\n\nДа, в любой из двух форм. Форма для bash с одинарными кавычками, строками `$'…'` и строками, продолженными обратной\nкосой чертой, и форма для Windows `cmd` с `^\"` вокруг каждого значения и `^` в конце строки дают один и тот же запрос.\nПриглашение `$ ` впереди и `curl.exe` тоже принимаются. Такая команда часто несёт cookie браузера: с\n{{logic:JavaScript (fetch)}} код сохраняет заголовок `Cookie`, а список под кодом говорит, что браузер не позволяет\nfetch его задавать ([запрещённые заголовки запроса](https://developer.mozilla.org/en-US/docs/Glossary/Forbidden_request_header));\nNode.js позволяет.\n\n### Что происходит с переменными оболочки вроде $TOKEN? {#faq.variables}\n\nОни не раскрываются, потому что ничего не запускается: {{ui:warnings.shellVariables}} То же относится к `$(…)` и к\n`%NAME%` в команде для Windows `cmd`.\n\n### Читает ли он файлы, названные через @? {#faq.files}\n\nНет, инструмент никогда не читает ваши файлы. Если всё тело — один файл (`-d @data.json`, `--json @body.json`), поле\nформы — файл (`-F photo=@photo.png`) или `-T` загружает файл, код читает этот файл, когда вы его запускаете. С\n{{logic:JavaScript (fetch)}} он говорит {{logic:The code reads files with node:fs: run it in Node.}} Файл, который код\nпрочитать не может, например стандартный ввод (`@-`), файл среди других частей `-d` или файл cookie для `-b`,\nпропускается и называется под кодом.\n\n### Почему чего-то из моей команды нет в коде? {#faq.missing}\n\nНе каждый клиент умеет всё, что умеет curl, и инструмент говорит об этом, а не теряет молча: каждый параметр, заголовок\nили часть тела, которые он не смог записать, названы в списке под кодом. Например, `-k` отключает проверку сертификата\nв Python, Go и Rust, а в браузерном fetch список говорит {{logic:-k: fetch cannot skip certificate checks; left out.}}\nС {{logic:wget}} и формой: {{logic:wget cannot send a multipart form (-F); the form is left out.}}\n\n### Что значат сообщения об ошибках? {#faq.errors}\n\nСтрока под командой называет строку и столбец проблемы; нажмите на неё, и курсор встанет туда.\n\n- {{ui:errors.notCurl}}: первое слово, после приглашения `$ `, если оно есть, — не `curl` и не `curl.exe`.\n- {{ui:errors.noUrl}}: нет адреса, на который отправлять запрос.\n- {{ui:errors.unterminatedSingle}}, {{ui:errors.unterminatedDouble}} или {{ui:errors.unterminatedAnsi}}: кавычка\n  открыта и не закрыта, часто потому, что команду обрезали при копировании.\n- Параметр в самом конце команды, которому нужно значение, например `-H` без ничего после него.\n\n### Какого размера команду он принимает? {#faq.limits}\n\nДо {{facts.limits.MAX_INPUT}} знаков; больше — и инструмент скажет {{ui:status.tooLarge max=MAX_INPUT}} До\n{{facts.limits.LIVE_INPUT}} знаков код следует за каждым изменением. Большая команда говорит {{ui:status.large}} и\nпреобразуется в фоновом worker, поэтому страница продолжает отвечать.\n\n## Похожие инструменты {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
    }
   },
   "links": {
@@ -763,31 +1044,56 @@
     {
      "tool": "json-to-code",
      "reason": {
-      "en": "Generate types for the JSON the request returns."
+      "en": "Generate types for the JSON the request returns.",
+      "de": "Erzeugen Sie Typen für das JSON, das die Anfrage zurückgibt.",
+      "es": "Genera tipos para el JSON que devuelve la petición.",
+      "fr": "Générez des types pour le JSON que la requête renvoie.",
+      "pt_BR": "Gere tipos para o JSON que a requisição retorna.",
+      "ru": "Сгенерируйте типы для JSON, который возвращает запрос."
      }
     },
     {
      "tool": "url",
      "reason": {
-      "en": "Split the request's URL into parts and list its query."
+      "en": "Split the request's URL into parts and list its query.",
+      "de": "Zerlegen Sie die URL der Anfrage in ihre Teile und listen Sie ihre Abfrage auf.",
+      "es": "Divide la URL de la petición en partes y lista su query.",
+      "fr": "Découpez l’URL de la requête en parties et listez sa requête.",
+      "pt_BR": "Divida a URL da requisição em partes e liste sua consulta.",
+      "ru": "Разберите URL запроса на части и выведите его query."
      }
     },
     {
      "tool": "json",
      "reason": {
-      "en": "Format the JSON body of the request."
+      "en": "Format the JSON body of the request.",
+      "de": "Formatieren Sie den JSON-Body der Anfrage.",
+      "es": "Da formato al cuerpo JSON de la petición.",
+      "fr": "Formatez le corps JSON de la requête.",
+      "pt_BR": "Formate o corpo JSON da requisição.",
+      "ru": "Отформатируйте JSON в теле запроса."
      }
     },
     {
      "tool": "jwt",
      "reason": {
-      "en": "Decode the bearer token of its Authorization header."
+      "en": "Decode the bearer token of its Authorization header.",
+      "de": "Dekodieren Sie das Bearer-Token ihres Authorization-Headers.",
+      "es": "Decodifica el bearer token de su cabecera Authorization.",
+      "fr": "Décodez le jeton porteur de son en-tête Authorization.",
+      "pt_BR": "Decodifique o token bearer do cabeçalho Authorization.",
+      "ru": "Декодируйте токен из заголовка Authorization."
      }
     },
     {
      "tool": "base64",
      "reason": {
-      "en": "Decode a Basic Authorization header: it is Base64."
+      "en": "Decode a Basic Authorization header: it is Base64.",
+      "de": "Dekodieren Sie einen Basic-Authorization-Header: Er ist Base64.",
+      "es": "Decodifica una cabecera Basic Authorization: está en Base64.",
+      "fr": "Décodez un en-tête Authorization Basic : c’est du Base64.",
+      "pt_BR": "Decodifique um cabeçalho Authorization Basic: ele é Base64.",
+      "ru": "Декодируйте заголовок Basic Authorization: это Base64."
      }
     }
    ]
@@ -796,7 +1102,7 @@
    "version": 1,
    "tool": "curl-to-code",
    "facts": "de3dcb6fde3ac472",
-   "links": "0eb4139daf22d3ae",
+   "links": "adf4005cf6fa6f98",
    "tours": {
     "main": {
      "source": "820102e6f58fe41b",
@@ -819,6 +1125,47 @@
     }
    },
    "pages": {
+    "de": {
+     "front": "06053152ea81ad65",
+     "sections": {
+      "_top": {
+       "text": "91be921fd0ad80aa",
+       "refs": "693cc5b67a9be99f"
+      },
+      "how": {
+       "text": "c20b044bc4f2a0d3",
+       "refs": "e8865a43fcc67ee9"
+      },
+      "steps": {
+       "text": "f5d50dba97a659ca",
+       "refs": "238abfcdc602d056"
+      },
+      "settings": {
+       "text": "70a81438ea236a73",
+       "refs": "27ff19e6459e13e8"
+      },
+      "limits": {
+       "text": "6133be9b05cbf074",
+       "refs": "93b6571506e69d04"
+      },
+      "privacy": {
+       "text": "ea371938f89a9553",
+       "refs": "4650a78357f15afb"
+      },
+      "new-tab": {
+       "text": "f20da4affd9d2891",
+       "refs": "241a95032ba48577"
+      },
+      "faq": {
+       "text": "3495d95646539942",
+       "refs": "76da3db63b4637b5"
+      },
+      "related": {
+       "text": "6e092719422dda30",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    },
     "en": {
      "front": "8a24e382d24852e8",
      "sections": {
@@ -856,6 +1203,170 @@
       },
       "related": {
        "text": "a80875a5ef6ed01d",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    },
+    "es": {
+     "front": "459959e856e3ebd6",
+     "sections": {
+      "_top": {
+       "text": "119aaf4c804c8952",
+       "refs": "4c633b37ef81a2cb"
+      },
+      "how": {
+       "text": "30b350bd7450dd08",
+       "refs": "6476cf51549885a3"
+      },
+      "steps": {
+       "text": "9e2ba78e54782964",
+       "refs": "4c68cd16b92d0706"
+      },
+      "settings": {
+       "text": "0135035f992cdde5",
+       "refs": "27ff19e6459e13e8"
+      },
+      "limits": {
+       "text": "7ac69069aedce3ff",
+       "refs": "93b6571506e69d04"
+      },
+      "privacy": {
+       "text": "c580002b1b9ab248",
+       "refs": "4650a78357f15afb"
+      },
+      "new-tab": {
+       "text": "9489cafc579369af",
+       "refs": "241a95032ba48577"
+      },
+      "faq": {
+       "text": "985a18dd8cf114c9",
+       "refs": "ac5628af700c1be2"
+      },
+      "related": {
+       "text": "80f00eee19b568be",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    },
+    "fr": {
+     "front": "e64b00f34eeb867a",
+     "sections": {
+      "_top": {
+       "text": "825eaa7dd3e2cd4f",
+       "refs": "373c56b92ff77ada"
+      },
+      "how": {
+       "text": "b7acb03954eb69af",
+       "refs": "c61b7e4b2a5624e8"
+      },
+      "steps": {
+       "text": "553b34cda00d3574",
+       "refs": "ae5c0636cb4a3ffb"
+      },
+      "settings": {
+       "text": "6edca3bf9af37fe4",
+       "refs": "27ff19e6459e13e8"
+      },
+      "limits": {
+       "text": "cfdb15f7e5934b75",
+       "refs": "93b6571506e69d04"
+      },
+      "privacy": {
+       "text": "a66182140200e9ee",
+       "refs": "4650a78357f15afb"
+      },
+      "new-tab": {
+       "text": "175cf136d2f33dd1",
+       "refs": "241a95032ba48577"
+      },
+      "faq": {
+       "text": "a5bc7eb3d214ba0e",
+       "refs": "d8b406265516e1b5"
+      },
+      "related": {
+       "text": "9cf45614661c6c72",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    },
+    "pt_BR": {
+     "front": "938efcfbbdec5a02",
+     "sections": {
+      "_top": {
+       "text": "bb4154082b5ab1ed",
+       "refs": "05c76af640e434d2"
+      },
+      "how": {
+       "text": "bb8087648ad5c32f",
+       "refs": "ddb0302c5c2bc1ab"
+      },
+      "steps": {
+       "text": "f86e271487cdf5f8",
+       "refs": "4c68cd16b92d0706"
+      },
+      "settings": {
+       "text": "85ffec50e83ab8d2",
+       "refs": "27ff19e6459e13e8"
+      },
+      "limits": {
+       "text": "cfdb15f7e5934b75",
+       "refs": "93b6571506e69d04"
+      },
+      "privacy": {
+       "text": "1c447220bacbfe78",
+       "refs": "4650a78357f15afb"
+      },
+      "new-tab": {
+       "text": "bd53cd8df0cb6652",
+       "refs": "241a95032ba48577"
+      },
+      "faq": {
+       "text": "25bd8fa1fa190754",
+       "refs": "af97c2937faa61ce"
+      },
+      "related": {
+       "text": "3aa666a26cdf799b",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    },
+    "ru": {
+     "front": "9f76419b1a5c0d86",
+     "sections": {
+      "_top": {
+       "text": "08893190aa4eb17e",
+       "refs": "780d5ad4704f45dc"
+      },
+      "how": {
+       "text": "7bb4dfbc3d6d7299",
+       "refs": "7bffb81a1534ba84"
+      },
+      "steps": {
+       "text": "4449038ca6035fe6",
+       "refs": "c8e107fffc0fc336"
+      },
+      "settings": {
+       "text": "b5ba2878f3dfd9a4",
+       "refs": "27ff19e6459e13e8"
+      },
+      "limits": {
+       "text": "6e05d57a1298088d",
+       "refs": "93b6571506e69d04"
+      },
+      "privacy": {
+       "text": "a10e21117ad2feb2",
+       "refs": "4650a78357f15afb"
+      },
+      "new-tab": {
+       "text": "7695d015f1190e87",
+       "refs": "241a95032ba48577"
+      },
+      "faq": {
+       "text": "343001e1ec3bdca3",
+       "refs": "b30e64188c178985"
+      },
+      "related": {
+       "text": "228070ec3b187994",
        "refs": "7f8b85dbb5bbf36c"
       }
      }

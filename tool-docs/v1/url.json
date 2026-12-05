@@ -3,7 +3,7 @@
  "version": 1,
  "from": {
   "version": "0.0.1",
-  "commit": "e7acf3f",
+  "commit": "e9a2756a",
   "dirty": false
  },
  "tool": "url",
@@ -843,6 +843,63 @@
    ]
   },
   "pages": {
+   "de": {
+    "front": {
+     "slug": "url",
+     "params": {
+      "demo": {
+       "tour": "main",
+       "poster": "parsed"
+      },
+      "settings": {
+       "mode": {
+        "label": "ui:options.mode",
+        "values": {
+         "encode": "ui:options.encode",
+         "decode": "ui:options.decode",
+         "parse": "ui:options.parse"
+        }
+       },
+       "style": {
+        "label": "ui:options.encodeAs",
+        "values": {
+         "component": "ui:options.styleComponent",
+         "form": "ui:options.styleForm",
+         "whole": "ui:options.styleWhole"
+        },
+        "shot": "whole-url"
+       },
+       "plusAsSpace": {
+        "label": "ui:options.plusAsSpace",
+        "shot": "plus-as-space"
+       }
+      },
+      "limits": [
+       "MAX_INPUT",
+       "LIVE_INPUT",
+       "MAX_PARSE_INPUT",
+       "MAX_PARAM_ROWS"
+      ],
+      "keyphrases": [
+       "url encoder",
+       "url decoder",
+       "url parser"
+      ]
+     },
+     "title": "URL-Encoder, -Decoder und -Parser",
+     "description": "Text prozentkodieren und dekodieren, eine URL in ihre Teile zerlegen und ihre Query-Parameter als Tabelle oder JSON lesen. Läuft im Tab: nichts wird gesendet.",
+     "draft": true,
+     "keywords": [
+      "url encoder",
+      "url decoder",
+      "prozent kodierung",
+      "urlencode",
+      "url parser",
+      "query string parser"
+     ]
+    },
+    "body": "\n# URL-Encoder, -Decoder und -Parser\n\n{{facts.summary}}\n\n{{media.demo}}\n\nDas URL-Tool hat drei Modi. {{ui:options.encode}} kodiert Text als UTF-8 in Prozentschreibweise, {{ui:options.decode}} macht aus `%XX` wieder Zeichen, und {{ui:options.parse}} zerlegt eine URL in ihre Teile und listet die Parameter ihrer Query auf.\n\nEs arbeitet im Browser-Tab, offline. Nichts, was Sie tippen, wird zu einem Link, und keine Adresse wird geöffnet oder abgerufen.\n\n## So funktioniert es {#how}\n\nTippen oder fügen Sie in {{ui:options.encode}} und {{ui:options.decode}} etwas in {{ui:panes.input}} ein; {{ui:panes.result}} ändert sich beim Tippen. {{ui:options.swap}} verschiebt das Ergebnis in die Eingabe und wechselt zwischen den beiden Modi. Beim Dekodieren bleibt ein `%` ohne zwei Hex-Ziffern dahinter, wie es ist, und Bytes, die kein UTF-8 sind, werden zu U+FFFD; eine Zeile unter dem Ergebnis sagt es.\n\nFügen Sie in {{ui:options.parse}} eine URL in {{ui:panes.url}} ein. Das Tool liest sie wie der Browser und zeigt {{ui:parse.normalized}}, dann jeden Teil mit eigener Kopierschaltfläche: Ein Standardport wird markiert, ein kodierter Pfad wird auch dekodiert gezeigt. Die Query wird in eine Tabelle aus Namen und Werten dekodiert, in ihrer Reihenfolge; ein Name, der sich wiederholt, behält jeden Wert. {{ui:parse.copyJson}} kopiert die Parameter als JSON, mit den Werten eines wiederholten Namens in einer Liste. Ein Text, der keine absolute URL ist, wird mit dem Grund abgelehnt.\n\n## Schritt für Schritt {#steps}\n\n### Eine URL parsen {#tour.main}\n\n1. {{ui:options.parse}} wählen. {#step.main.parse}\n2. URL einfügen: Jeder Teil erhält eine eigene Zeile. {#step.main.paste}\n3. Die Query ist dekodiert: eine Zeile pro Parameter. {#step.main.query}\n4. {{ui:parse.copyJson}}: Ein wiederholter Name wird zur Liste. {#step.main.json}\n\n### Eine URL kodieren {#tour.encode}\n\n1. {{ui:options.styleComponent}} kodiert auch Schrägstriche und Doppelpunkt: Das Ergebnis passt in einen Query-Parameter. {#step.encode.component}\n2. {{ui:options.styleWhole}} behält sie und kodiert den Rest. {#step.encode.whole}\n\n### Einen Formularwert dekodieren {#tour.decode}\n\n{{media.shot.plus-as-space}}\n\n1. {{ui:options.decode}} macht aus `%XX` wieder Zeichen. {#step.decode.mode}\n2. Ein Pluszeichen bleibt ein Pluszeichen. {#step.decode.text}\n3. Mit {{ui:options.plusAsSpace}} werden Pluszeichen zu Leerzeichen, wie in einem Formular. {#step.decode.plus}\n\n## Einstellungen {#settings}\n\n{{facts.settings}}\n\n- {{ui:options.encode}}, {{ui:options.decode}} oder {{ui:options.parse}}. {#setting.mode}\n- Was {{ui:options.encode}} unverändert lässt. {{ui:options.styleComponent}} behält nur Buchstaben, Ziffern und `-._~`, für einen Wert innerhalb einer URL. {{ui:options.styleForm}} schreibt ein Leerzeichen als `+`, wie ein Formular. {{ui:options.styleWhole}} behält auch die Zeichen, die eine URL aufbauen, etwa `:/?&=#`, und die schon vorhandenen `%XX`. {#setting.style}\n- Liest im Modus {{ui:options.decode}} `+` als Leerzeichen, wie in den Daten eines Formulars. {#setting.plusAsSpace}\n\n## Grenzen {#limits}\n\n{{facts.limits}}\n\n## Was auf Ihrem Computer bleibt {#privacy}\n\n{{facts.history}}\n\n## Vom neuen Tab aus {#new-tab}\n\n{{facts.newTab}}\n\n## Fragen und Antworten {#faq}\n\n### Soll ein Leerzeichen %20 oder + sein? {#faq.space}\n\n`+` bedeutet nur in Formulardaten ein Leerzeichen ([application/x-www-form-urlencoded](https://url.spec.whatwg.org/#application/x-www-form-urlencoded)), so wie ein Query-String meist gelesen wird. Im Pfad und im Fragment ist `+` ein Pluszeichen und ein Leerzeichen ist `%20`. {{ui:options.styleComponent}} und {{ui:options.styleWhole}} schreiben ein Leerzeichen als `%20`, {{ui:options.styleForm}} als `+`. {{ui:options.decode}} lässt `+` unverändert, sofern {{ui:options.plusAsSpace}} nicht eingeschaltet ist; ein kodiertes Plus, `%2B`, bleibt in beiden Fällen ein Plus. In {{ui:options.parse}} werden die Query-Parameter als Formulardaten gelesen, `+` ist darin also ein Leerzeichen; im Pfad und im Fragment bleibt es ein Plus.\n\n### Ist es encodeURIComponent oder encodeURI? {#faq.builtins}\n\nDas hängt von {{ui:options.encodeAs}} ab. {{ui:options.styleComponent}} ist für einen einzelnen Wert, etwa einen Query-Parameter oder ein Pfadsegment. Es ist etwas strenger als [encodeURIComponent](https://tc39.es/ecma262/#sec-encodeuricomponent-uricomponent): Es kodiert auch `!'()*`, die [RFC 3986](https://www.rfc-editor.org/rfc/rfc3986.html#section-2.2) reserviert, und behält nur Buchstaben, Ziffern und `-._~` ([Abschnitt 2.3](https://www.rfc-editor.org/rfc/rfc3986.html#section-2.3)). {{ui:options.styleWhole}} ist für eine ganze Adresse und liefert, was [encodeURI](https://tc39.es/ecma262/#sec-encodeuri-uri) liefert, außer dass es `[` und `]` behält, die ein IPv6-Host wie `[::1]` braucht, und ein schon vorhandenes Escape behält, statt sein `%` erneut zu kodieren. {{ui:options.styleForm}} liefert, was `URLSearchParams` schreibt. Wo die eingebauten Funktionen bei einem kaputten Zeichen (einem einzelnen Surrogat) einen Fehler werfen, schreibt das Tool das Ersatzzeichen `%EF%BF%BD`.\n\n### Wie setze ich ein Passwort mit @ oder : in eine URL? {#faq.password}\n\nKodieren Sie Benutzername und Passwort einzeln mit {{ui:options.styleComponent}}: `@`, `:`, `/`, `?` und `#` werden zu `%40`, `%3A`, `%2F`, `%3F` und `%23`, sodass ein Parser sie als Teil des Passworts liest und nicht als die Zeichen, die die URL zerlegen ([RFC 3986, Abschnitt 3.2.1](https://www.rfc-editor.org/rfc/rfc3986.html#section-3.2.1)). {{ui:options.parse}} zeigt ein solches Passwort sowohl wie geschrieben als auch dekodiert: `p%40ss` ist `p@ss`. Eine URL mit Benutzername oder Passwort wird im Verlauf nur mit einem Master-Passwort verschlüsselt gespeichert.\n\n### Wie dekodiere ich eine doppelt kodierte URL? {#faq.double}\n\n{{ui:options.decode}} dekodiert einmal: `%2541` ergibt `%41`, nicht `A`, und `%2520` ergibt `%20`. Mehrfaches Dekodieren kann ein `%`, das Daten ist, in ein Escape verwandeln, wovor [RFC 3986, Abschnitt 2.4](https://www.rfc-editor.org/rfc/rfc3986.html#section-2.4) warnt. Wurde der Text zweimal kodiert, kopieren Sie das Ergebnis in die Eingabe und dekodieren Sie erneut. ({{ui:options.swap}} wechselt zu {{ui:options.encode}}.)\n\n### Warum enthält dekodierter Text noch %-Zeichen oder U+FFFD? {#faq.notes}\n\nEin `%` ohne zwei Hex-Ziffern dahinter, wie in `100%` oder `%zz`, ist kein Escape: Es bleibt wie geschrieben, und ein Hinweis unter dem Ergebnis zählt solche Folgen. {{ui:messages.invalidUtf8}} bedeutet, dass die Escapes zu Bytes dekodieren, die kein UTF-8 sind, etwa `%E9` von einer Latin-1-Seite: Das Tool liest die Bytes als UTF-8 ([RFC 3986, Abschnitt 2.5](https://www.rfc-editor.org/rfc/rfc3986.html#section-2.5)) und setzt U+FFFD, das Ersatzzeichen, dorthin, wo sie standen.\n\n### Warum lehnt {{ui:options.parse}} meine URL ab? {#faq.refused}\n\n- {{ui:errors.notAbsolute}} Ein Text wie `example.com/path` oder `/relative/path` hat kein Schema, und das Tool hat keine Basisadresse, gegen die es ihn auflösen könnte.\n- {{ui:errors.notValid}} Der Text hat ein Schema, aber der URL-Parser lehnt ihn ab: ein Leerzeichen im Host, nichts nach `https://`, ein zu großer Port wie `99999`, eine IPv6-Adresse ohne schließendes `]` ([URL Standard, URL parsing](https://url.spec.whatwg.org/#url-parsing)).\n- {{ui:messages.removedWhitespace}} Das ist kein Fehler: Eine über mehrere Zeilen kopierte URL funktioniert weiter, da auch der Browser Tabulatoren und Zeilenumbrüche entfernt.\n\n### Was sind die Teile einer URL, und warum weicht {{ui:parse.normalized}} ab? {#faq.parts}\n\n{{ui:options.parse}} zeigt {{ui:parse.partNames.protocol}}, {{ui:parse.partNames.username}}, {{ui:parse.partNames.password}}, {{ui:parse.partNames.hostname}}, {{ui:parse.partNames.port}}, {{ui:parse.partNames.origin}}, {{ui:parse.partNames.pathname}}, {{ui:parse.partNames.search}} und {{ui:parse.partNames.hash}}, jeden mit eigener Kopierschaltfläche. Es liest die URL wie der Browser ([URL Standard](https://url.spec.whatwg.org/#url-parsing)), die normalisierte URL ist also die, die der Browser verwenden würde: Schema und Host in Kleinbuchstaben, ein Standardport wie `:443` entfernt (die Portzeile sagt {{ui:parse.default}}), `.`- und `..`-Segmente aufgelöst, Backslashes in Schrägstriche verwandelt, Zeichen wie ein Leerzeichen kodiert und eine internationale Domain in Punycode geschrieben: `münchen.de` wird zu `xn--mnchen-3ya.de` ([IDNA](https://url.spec.whatwg.org/#idna)). Die Schreibweise der Escapes bleibt wie geschrieben.\n\n### Wie liest es Query-Parameter? {#faq.query}\n\nJedes Paar `name=value` wird eine Zeile, in seiner Reihenfolge, als Formulardaten dekodiert ([URL Standard](https://url.spec.whatwg.org/#urlencoded-parsing)): `+` ist ein Leerzeichen, und `%XX` wird dekodiert. Ein Name, der sich wiederholt, behält jeden Wert. {{ui:parse.copyJson}} kopiert ein Objekt, in dem ein solcher Name eine Liste enthält und ein Name ohne Wert einen leeren String. Ein `?` nach `#` gehört zum Fragment, `#/route?x=1` ergibt also keine Parameter. Bis zu {{facts.limits.MAX_PARAM_ROWS}} Zeilen werden gezeigt; {{ui:parse.copyJson}} kopiert alle.\n\n### Wie lang darf ein Text sein? {#faq.limits}\n\n{{ui:options.encode}} und {{ui:options.decode}} nehmen bis {{facts.limits.MAX_INPUT}} Zeichen; darüber sagt das Tool {{ui:messages.tooLarge max=MAX_INPUT}} Bis {{facts.limits.LIVE_INPUT}} Zeichen ändert sich das Ergebnis beim Tippen; ein längerer Text wird einen Moment, nachdem Sie aufgehört haben zu tippen, verarbeitet. {{ui:options.parse}} nimmt bis {{facts.limits.MAX_PARSE_INPUT}} Zeichen: {{ui:messages.tooLong max=MAX_PARSE_INPUT}}\n\n### Wird die eingefügte URL gesendet oder geöffnet? {#faq.sent}\n\nNein. Das Tool kodiert, dekodiert und parst im Browser-Tab, sein Code stellt keine Netzwerkanfrage, und es funktioniert offline. Eine URL wird nur geparst: Sie wird nie geöffnet, abgerufen oder zu einem Link gemacht, und `javascript:`-Code darin läuft nicht. Mit Pro speichert der Verlauf in diesem Browser, woran Sie arbeiten. Eine URL mit Benutzername oder Passwort wird nur mit einem Master-Passwort verschlüsselt gespeichert und ohne eines gar nicht; ein Token in einem Query-Parameter wird nicht erkannt und so gespeichert, wie es getippt wurde.\n\n## Verwandte Tools {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   },
    "en": {
     "front": {
      "slug": "url",
@@ -899,6 +956,235 @@
      ]
     },
     "body": "\n# URL encoder, decoder and parser\n\n{{facts.summary}}\n\n{{media.demo}}\n\nThe URL tool has three modes. {{ui:options.encode}} percent-encodes text as UTF-8, {{ui:options.decode}} turns `%XX`\nback into characters, and {{ui:options.parse}} splits a URL into its parts and lists the parameters of its query.\n\nIt works in the browser tab, offline. Nothing you type becomes a link, and no address is opened or fetched.\n\n## How it works {#how}\n\nIn {{ui:options.encode}} and {{ui:options.decode}}, type or paste into {{ui:panes.input}}; {{ui:panes.result}} changes as\nyou type. {{ui:options.swap}} moves the result into the input and switches between the two modes. When decoding, a `%`\nwithout two hex digits after it is left as it is, and bytes that are not UTF-8 become U+FFFD; a line under the result\nsays so.\n\nIn {{ui:options.parse}}, paste a URL into {{ui:panes.url}}. The tool reads it as the browser does and shows\n{{ui:parse.normalized}}, then each part with its own copy button: a default port is marked, an encoded path is also shown\ndecoded. The query is decoded into a table of names and values, in their order; a name that repeats keeps every value.\n{{ui:parse.copyJson}} copies the parameters as JSON, with the values of a repeated name in a list. A text that is not an\nabsolute URL is refused with the reason.\n\n## Step by step {#steps}\n\n### Parse a URL {#tour.main}\n\n1. Choose {{ui:options.parse}}. {#step.main.parse}\n2. Paste a URL: each part gets a row of its own. {#step.main.paste}\n3. The query is decoded: one row per parameter. {#step.main.query}\n4. {{ui:parse.copyJson}}: a repeated name becomes a list. {#step.main.json}\n\n### Encode a URL {#tour.encode}\n\n1. {{ui:options.styleComponent}} encodes the slashes and the colon too: the result fits into a query parameter.\n   {#step.encode.component}\n2. {{ui:options.styleWhole}} keeps them and encodes the rest. {#step.encode.whole}\n\n### Decode a form value {#tour.decode}\n\n{{media.shot.plus-as-space}}\n\n1. {{ui:options.decode}} turns `%XX` back into characters. {#step.decode.mode}\n2. A plus sign stays a plus sign. {#step.decode.text}\n3. With {{ui:options.plusAsSpace}} on, plus signs become spaces, as in a form. {#step.decode.plus}\n\n## Settings {#settings}\n\n{{facts.settings}}\n\n- {{ui:options.encode}}, {{ui:options.decode}} or {{ui:options.parse}}. {#setting.mode}\n- What {{ui:options.encode}} leaves as it is. {{ui:options.styleComponent}} keeps only letters, digits and `-._~`, for a\n  value inside a URL. {{ui:options.styleForm}} writes a space as `+`, as a form does. {{ui:options.styleWhole}} also\n  keeps the characters that build a URL, such as `:/?&=#`, and the `%XX` already there. {#setting.style}\n- In {{ui:options.decode}} mode, reads `+` as a space, as in a form's data. {#setting.plusAsSpace}\n\n## Limits {#limits}\n\n{{facts.limits}}\n\n## What stays on your computer {#privacy}\n\n{{facts.history}}\n\n## From the new tab {#new-tab}\n\n{{facts.newTab}}\n\n## Questions and answers {#faq}\n\n### Should a space be %20 or +? {#faq.space}\n\n`+` means a space only in form data\n([application/x-www-form-urlencoded](https://url.spec.whatwg.org/#application/x-www-form-urlencoded)), the way a query\nstring is usually read. In the path and the fragment, `+` is a plus sign and a space is `%20`.\n{{ui:options.styleComponent}} and {{ui:options.styleWhole}} write a space as `%20`, {{ui:options.styleForm}} as `+`.\n{{ui:options.decode}} leaves `+` as it is unless {{ui:options.plusAsSpace}} is on; an encoded plus, `%2B`, stays a plus\neither way. In {{ui:options.parse}}, the query parameters are read as form data, so `+` in them is a space; in the path\nand the fragment it stays a plus.\n\n### Is it encodeURIComponent or encodeURI? {#faq.builtins}\n\nIt depends on {{ui:options.encodeAs}}. {{ui:options.styleComponent}} is for one value, such as a query parameter or a\npath segment. It is a little stricter than\n[encodeURIComponent](https://tc39.es/ecma262/#sec-encodeuricomponent-uricomponent): it also encodes `!'()*`, which [RFC\n3986](https://www.rfc-editor.org/rfc/rfc3986.html#section-2.2) reserves, and keeps only letters, digits and `-._~` ([section\n2.3](https://www.rfc-editor.org/rfc/rfc3986.html#section-2.3)). {{ui:options.styleWhole}} is for a whole address and gives\nwhat [encodeURI](https://tc39.es/ecma262/#sec-encodeuri-uri) gives, except that it keeps `[` and `]`, which an IPv6 host\nsuch as `[::1]` needs, and keeps an escape already there instead of encoding its `%` again. {{ui:options.styleForm}}\ngives what `URLSearchParams` writes. Where the built-in functions throw on a broken character (a lone surrogate), the\ntool writes the replacement character, `%EF%BF%BD`.\n\n### How do I put a password with @ or : into a URL? {#faq.password}\n\nEncode the user name and the password on their own with {{ui:options.styleComponent}}: `@`, `:`, `/`, `?` and `#` become\n`%40`, `%3A`, `%2F`, `%3F` and `%23`, so a parser reads them as part of the password, not as the characters that split\nthe URL ([RFC 3986, section 3.2.1](https://www.rfc-editor.org/rfc/rfc3986.html#section-3.2.1)). {{ui:options.parse}} shows\nsuch a password both as written and decoded: `p%40ss` is `p@ss`. A URL with a user name or a password in it is kept in\nthe history only encrypted, with a master password.\n\n### How do I decode a double-encoded URL? {#faq.double}\n\n{{ui:options.decode}} decodes once: `%2541` gives `%41`, not `A`, and `%2520` gives `%20`. Decoding more than once can\nturn a `%` that is data into an escape, which\n[RFC 3986, section 2.4](https://www.rfc-editor.org/rfc/rfc3986.html#section-2.4) warns against. When the text was encoded\ntwice, copy the result into the input and decode it again. ({{ui:options.swap}} switches to {{ui:options.encode}}.)\n\n### Why does decoded text still have % signs or U+FFFD in it? {#faq.notes}\n\nA `%` not followed by two hex digits, as in `100%` or `%zz`, is not an escape: it is kept as written, and a note under\nthe result counts such sequences. {{ui:messages.invalidUtf8}} means the escapes decode to bytes that are not UTF-8, such\nas `%E9` from a Latin-1 page: the tool reads the bytes as UTF-8\n([RFC 3986, section 2.5](https://www.rfc-editor.org/rfc/rfc3986.html#section-2.5)) and puts U+FFFD, the replacement\ncharacter, where they stood.\n\n### Why does {{ui:options.parse}} refuse my URL? {#faq.refused}\n\n- {{ui:errors.notAbsolute}} A text such as `example.com/path` or `/relative/path` has no scheme, and the tool has no\n  base address to resolve it against.\n- {{ui:errors.notValid}} The text has a scheme, but the URL parser refuses it: a space in the host, nothing after\n  `https://`, a port that is too large such as `99999`, an IPv6 address without its closing `]` ([URL Standard, URL\n  parsing](https://url.spec.whatwg.org/#url-parsing)).\n- {{ui:messages.removedWhitespace}} This one is not an error: a URL copied across lines keeps working, as the browser\n  drops tabs and line breaks too.\n\n### What are the parts of a URL, and why is the {{ui:parse.normalized}} different? {#faq.parts}\n\n{{ui:options.parse}} shows {{ui:parse.partNames.protocol}}, {{ui:parse.partNames.username}},\n{{ui:parse.partNames.password}}, {{ui:parse.partNames.hostname}}, {{ui:parse.partNames.port}},\n{{ui:parse.partNames.origin}}, {{ui:parse.partNames.pathname}}, {{ui:parse.partNames.search}} and\n{{ui:parse.partNames.hash}}, each with its own copy button. It reads the URL as the browser does\n([URL Standard](https://url.spec.whatwg.org/#url-parsing)), so the normalized URL is the one the browser would use: the\nscheme and the host in lower case, a default port such as `:443` dropped (the port row says {{ui:parse.default}}), `.`\nand `..` segments resolved, backslashes turned into slashes, characters such as a space encoded, and an international\ndomain written in Punycode: `münchen.de` becomes `xn--mnchen-3ya.de` ([IDNA](https://url.spec.whatwg.org/#idna)). The\ncase of escapes is kept as written.\n\n### How does it read query parameters? {#faq.query}\n\nEach `name=value` pair becomes a row, in its order, decoded as form data ([URL\nStandard](https://url.spec.whatwg.org/#urlencoded-parsing)): `+` is a space and `%XX` is decoded. A name that repeats\nkeeps every value. {{ui:parse.copyJson}} copies an object in which such a name holds a list, and a name without a value\nholds an empty string. A `?` after `#` belongs to the fragment, so `#/route?x=1` gives no parameters. Up to\n{{facts.limits.MAX_PARAM_ROWS}} rows are shown; {{ui:parse.copyJson}} copies all of them.\n\n### How long a text can it take? {#faq.limits}\n\n{{ui:options.encode}} and {{ui:options.decode}} take up to {{facts.limits.MAX_INPUT}} characters; above that the tool\nsays {{ui:messages.tooLarge max=MAX_INPUT}} Up to {{facts.limits.LIVE_INPUT}} characters the result changes as you type; a longer\ntext is processed a moment after you stop typing. {{ui:options.parse}} takes up to {{facts.limits.MAX_PARSE_INPUT}}\ncharacters: {{ui:messages.tooLong max=MAX_PARSE_INPUT}}\n\n### Is the URL I paste sent or opened? {#faq.sent}\n\nNo. The tool encodes, decodes and parses in the browser tab, its code makes no network request, and it works offline. A\nURL is only parsed: it is never opened, fetched or turned into a link, and `javascript:` code in it does not run. With\nPro, the history keeps what you work on in this browser. A URL with a user name or a password in it is kept only\nencrypted with a master password, and not at all without one; a token in a query parameter is not recognized and is\nkept as typed.\n\n## Related tools {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   },
+   "es": {
+    "front": {
+     "slug": "url",
+     "params": {
+      "demo": {
+       "tour": "main",
+       "poster": "parsed"
+      },
+      "settings": {
+       "mode": {
+        "label": "ui:options.mode",
+        "values": {
+         "encode": "ui:options.encode",
+         "decode": "ui:options.decode",
+         "parse": "ui:options.parse"
+        }
+       },
+       "style": {
+        "label": "ui:options.encodeAs",
+        "values": {
+         "component": "ui:options.styleComponent",
+         "form": "ui:options.styleForm",
+         "whole": "ui:options.styleWhole"
+        },
+        "shot": "whole-url"
+       },
+       "plusAsSpace": {
+        "label": "ui:options.plusAsSpace",
+        "shot": "plus-as-space"
+       }
+      },
+      "limits": [
+       "MAX_INPUT",
+       "LIVE_INPUT",
+       "MAX_PARSE_INPUT",
+       "MAX_PARAM_ROWS"
+      ],
+      "keyphrases": [
+       "codificador de url",
+       "decodificador de url",
+       "analizador de url"
+      ]
+     },
+     "title": "Codificador, decodificador y analizador de URL",
+     "description": "Codifica y decodifica texto con porcentajes, divide una URL en partes y lee sus parámetros como tabla o JSON. Funciona en la pestaña: no se envía nada.",
+     "draft": true,
+     "keywords": [
+      "codificador de url",
+      "decodificador de url",
+      "codificación con porcentajes",
+      "urlencode",
+      "analizador de url",
+      "analizador de query string"
+     ]
+    },
+    "body": "\n# Codificador, decodificador y analizador de URL\n\n{{facts.summary}}\n\n{{media.demo}}\n\nLa herramienta URL tiene tres modos. {{ui:options.encode}} codifica texto con porcentajes en UTF-8, {{ui:options.decode}}\nconvierte `%XX` de nuevo en caracteres, y {{ui:options.parse}} divide una URL en sus partes y lista los parámetros de su\nconsulta.\n\nFunciona en la pestaña del navegador, sin conexión. Nada de lo que escribes se convierte en enlace, y no se abre ni se\ndescarga ninguna dirección.\n\n## Cómo funciona {#how}\n\nEn {{ui:options.encode}} y {{ui:options.decode}}, escribe o pega en {{ui:panes.input}}; {{ui:panes.result}} cambia mientras\nescribes. {{ui:options.swap}} mueve el resultado a la entrada y cambia entre los dos modos. Al decodificar, un `%` sin dos\ndígitos hex detrás se deja como está, y los bytes que no son UTF-8 se convierten en U+FFFD; una línea bajo el resultado lo\ndice.\n\nEn {{ui:options.parse}}, pega una URL en {{ui:panes.url}}. La herramienta la lee como lo hace el navegador y muestra\n{{ui:parse.normalized}}, luego cada parte con su propio botón de copiar: un puerto por defecto se marca, y una ruta\ncodificada se muestra también decodificada. La consulta se decodifica en una tabla de nombres y valores, en su orden; un\nnombre que se repite conserva todos sus valores. {{ui:parse.copyJson}} copia los parámetros como JSON, con los valores de\nun nombre repetido en una lista. Un texto que no es una URL absoluta se rechaza con el motivo.\n\n## Paso a paso {#steps}\n\n### Analizar una URL {#tour.main}\n\n1. Elige {{ui:options.parse}}. {#step.main.parse}\n2. Pega una URL: cada parte tiene su propia fila. {#step.main.paste}\n3. La consulta se decodifica: una fila por parámetro. {#step.main.query}\n4. {{ui:parse.copyJson}}: un nombre repetido se convierte en lista. {#step.main.json}\n\n### Codificar una URL {#tour.encode}\n\n1. {{ui:options.styleComponent}} codifica también las barras y los dos puntos: el resultado cabe en un parámetro de\n   consulta. {#step.encode.component}\n2. {{ui:options.styleWhole}} los conserva y codifica el resto. {#step.encode.whole}\n\n### Decodificar un valor de formulario {#tour.decode}\n\n{{media.shot.plus-as-space}}\n\n1. {{ui:options.decode}} convierte `%XX` de nuevo en caracteres. {#step.decode.mode}\n2. Un signo más sigue siendo un signo más. {#step.decode.text}\n3. Con {{ui:options.plusAsSpace}}, los signos más pasan a espacios, como en un formulario. {#step.decode.plus}\n\n## Ajustes {#settings}\n\n{{facts.settings}}\n\n- {{ui:options.encode}}, {{ui:options.decode}} o {{ui:options.parse}}. {#setting.mode}\n- Lo que {{ui:options.encode}} deja como está. {{ui:options.styleComponent}} conserva solo letras, dígitos y `-._~`, para\n  un valor dentro de una URL. {{ui:options.styleForm}} escribe un espacio como `+`, como hace un formulario.\n  {{ui:options.styleWhole}} conserva también los caracteres que construyen una URL, como `:/?&=#`, y los `%XX` que ya\n  hay. {#setting.style}\n- En el modo {{ui:options.decode}}, lee `+` como un espacio, como en los datos de un formulario. {#setting.plusAsSpace}\n\n## Límites {#limits}\n\n{{facts.limits}}\n\n## Qué se queda en tu ordenador {#privacy}\n\n{{facts.history}}\n\n## Desde la pestaña nueva {#new-tab}\n\n{{facts.newTab}}\n\n## Preguntas y respuestas {#faq}\n\n### ¿Un espacio debe ser %20 o +? {#faq.space}\n\n`+` significa un espacio solo en los datos de formulario\n([application/x-www-form-urlencoded](https://url.spec.whatwg.org/#application/x-www-form-urlencoded)), que es como suele\nleerse una cadena de consulta. En la ruta y el fragmento, `+` es un signo más y un espacio es `%20`.\n{{ui:options.styleComponent}} y {{ui:options.styleWhole}} escriben un espacio como `%20`, {{ui:options.styleForm}} como\n`+`. {{ui:options.decode}} deja `+` como está salvo que {{ui:options.plusAsSpace}} esté activado; un más codificado,\n`%2B`, sigue siendo un más en ambos casos. En {{ui:options.parse}}, los parámetros de consulta se leen como datos de\nformulario, así que `+` en ellos es un espacio; en la ruta y el fragmento sigue siendo un más.\n\n### ¿Es encodeURIComponent o encodeURI? {#faq.builtins}\n\nDepende de {{ui:options.encodeAs}}. {{ui:options.styleComponent}} es para un solo valor, como un parámetro de consulta o un\nsegmento de ruta. Es algo más estricto que\n[encodeURIComponent](https://tc39.es/ecma262/#sec-encodeuricomponent-uricomponent): codifica también `!'()*`, que la [RFC\n3986](https://www.rfc-editor.org/rfc/rfc3986.html#section-2.2) reserva, y conserva solo letras, dígitos y `-._~`\n([sección 2.3](https://www.rfc-editor.org/rfc/rfc3986.html#section-2.3)). {{ui:options.styleWhole}} es para una dirección\nentera y da lo que da [encodeURI](https://tc39.es/ecma262/#sec-encodeuri-uri), salvo que conserva `[` y `]`, que necesita\nun host IPv6 como `[::1]`, y conserva un escape que ya hay en lugar de codificar de nuevo su `%`. {{ui:options.styleForm}}\nda lo que escribe `URLSearchParams`. Donde las funciones incorporadas lanzan un error ante un carácter roto (un sustituto\nsuelto), la herramienta escribe el carácter de reemplazo, `%EF%BF%BD`.\n\n### ¿Cómo pongo en una URL una contraseña con @ o :? {#faq.password}\n\nCodifica por separado el nombre de usuario y la contraseña con {{ui:options.styleComponent}}: `@`, `:`, `/`, `?` y `#` se\nconvierten en `%40`, `%3A`, `%2F`, `%3F` y `%23`, de modo que un analizador los lee como parte de la contraseña, no como\nlos caracteres que dividen la URL ([RFC 3986, sección 3.2.1](https://www.rfc-editor.org/rfc/rfc3986.html#section-3.2.1)).\n{{ui:options.parse}} muestra una contraseña así tanto como está escrita como decodificada: `p%40ss` es `p@ss`. Una URL con\nun nombre de usuario o una contraseña se guarda en el historial solo cifrada, con una contraseña maestra.\n\n### ¿Cómo decodifico una URL codificada dos veces? {#faq.double}\n\n{{ui:options.decode}} decodifica una vez: `%2541` da `%41`, no `A`, y `%2520` da `%20`. Decodificar más de una vez puede\nconvertir en escape un `%` que son datos, algo de lo que advierte la\n[RFC 3986, sección 2.4](https://www.rfc-editor.org/rfc/rfc3986.html#section-2.4). Cuando el texto se codificó dos veces,\ncopia el resultado a la entrada y decodifícalo otra vez. ({{ui:options.swap}} cambia a {{ui:options.encode}}.)\n\n### ¿Por qué el texto decodificado sigue teniendo signos % o U+FFFD? {#faq.notes}\n\nUn `%` que no va seguido de dos dígitos hex, como en `100%` o `%zz`, no es un escape: se conserva como está escrito, y una\nnota bajo el resultado cuenta esas secuencias. {{ui:messages.invalidUtf8}} significa que los escapes se decodifican en\nbytes que no son UTF-8, como `%E9` de una página Latin-1: la herramienta lee los bytes como UTF-8\n([RFC 3986, sección 2.5](https://www.rfc-editor.org/rfc/rfc3986.html#section-2.5)) y pone U+FFFD, el carácter de\nreemplazo, donde estaban.\n\n### ¿Por qué {{ui:options.parse}} rechaza mi URL? {#faq.refused}\n\n- {{ui:errors.notAbsolute}} Un texto como `example.com/path` o `/relative/path` no tiene esquema, y la herramienta no\n  tiene una dirección base con la que resolverlo.\n- {{ui:errors.notValid}} El texto tiene un esquema, pero el analizador de URL lo rechaza: un espacio en el host, nada tras\n  `https://`, un puerto demasiado grande como `99999`, una dirección IPv6 sin su `]` de cierre ([URL Standard, URL\n  parsing](https://url.spec.whatwg.org/#url-parsing)).\n- {{ui:messages.removedWhitespace}} Esto no es un error: una URL copiada a lo largo de varias líneas sigue funcionando,\n  porque el navegador también quita tabuladores y saltos de línea.\n\n### ¿Cuáles son las partes de una URL, y por qué es distinta la {{ui:parse.normalized}}? {#faq.parts}\n\n{{ui:options.parse}} muestra {{ui:parse.partNames.protocol}}, {{ui:parse.partNames.username}},\n{{ui:parse.partNames.password}}, {{ui:parse.partNames.hostname}}, {{ui:parse.partNames.port}},\n{{ui:parse.partNames.origin}}, {{ui:parse.partNames.pathname}}, {{ui:parse.partNames.search}} y\n{{ui:parse.partNames.hash}}, cada una con su propio botón de copiar. Lee la URL como lo hace el navegador\n([URL Standard](https://url.spec.whatwg.org/#url-parsing)), así que la URL normalizada es la que usaría el navegador: el\nesquema y el host en minúsculas, un puerto por defecto como `:443` omitido (la fila del puerto dice {{ui:parse.default}}),\nlos segmentos `.` y `..` resueltos, las barras invertidas convertidas en barras, caracteres como un espacio codificados, y\nun dominio internacional escrito en Punycode: `münchen.de` se convierte en `xn--mnchen-3ya.de`\n([IDNA](https://url.spec.whatwg.org/#idna)). Las mayúsculas o minúsculas de los escapes se conservan como están escritas.\n\n### ¿Cómo lee los parámetros de consulta? {#faq.query}\n\nCada par `name=value` se convierte en una fila, en su orden, decodificado como datos de formulario ([URL\nStandard](https://url.spec.whatwg.org/#urlencoded-parsing)): `+` es un espacio y `%XX` se decodifica. Un nombre que se\nrepite conserva todos sus valores. {{ui:parse.copyJson}} copia un objeto en el que un nombre así contiene una lista, y un\nnombre sin valor contiene una cadena vacía. Un `?` tras `#` pertenece al fragmento, así que `#/route?x=1` no da\nparámetros. Se muestran hasta {{facts.limits.MAX_PARAM_ROWS}} filas; {{ui:parse.copyJson}} copia todas.\n\n### ¿Qué longitud de texto admite? {#faq.limits}\n\n{{ui:options.encode}} y {{ui:options.decode}} admiten hasta {{facts.limits.MAX_INPUT}} caracteres; por encima, la\nherramienta dice {{ui:messages.tooLarge max=MAX_INPUT}} Hasta {{facts.limits.LIVE_INPUT}} caracteres el resultado cambia\nmientras escribes; un texto más largo se procesa un momento después de que dejas de escribir. {{ui:options.parse}} admite\nhasta {{facts.limits.MAX_PARSE_INPUT}} caracteres: {{ui:messages.tooLong max=MAX_PARSE_INPUT}}\n\n### ¿Se envía o se abre la URL que pego? {#faq.sent}\n\nNo. La herramienta codifica, decodifica y analiza en la pestaña del navegador, su código no hace ninguna petición de red,\ny funciona sin conexión. Una URL solo se analiza: nunca se abre, se descarga ni se convierte en enlace, y el código\n`javascript:` que lleve no se ejecuta. Con Pro, el historial guarda en este navegador aquello en lo que trabajas. Una URL\ncon un nombre de usuario o una contraseña se guarda solo cifrada con una contraseña maestra, y no se guarda en absoluto\nsin una; un token en un parámetro de consulta no se reconoce y se guarda tal como se escribió.\n\n## Herramientas relacionadas {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   },
+   "fr": {
+    "front": {
+     "slug": "url",
+     "params": {
+      "demo": {
+       "tour": "main",
+       "poster": "parsed"
+      },
+      "settings": {
+       "mode": {
+        "label": "ui:options.mode",
+        "values": {
+         "encode": "ui:options.encode",
+         "decode": "ui:options.decode",
+         "parse": "ui:options.parse"
+        }
+       },
+       "style": {
+        "label": "ui:options.encodeAs",
+        "values": {
+         "component": "ui:options.styleComponent",
+         "form": "ui:options.styleForm",
+         "whole": "ui:options.styleWhole"
+        },
+        "shot": "whole-url"
+       },
+       "plusAsSpace": {
+        "label": "ui:options.plusAsSpace",
+        "shot": "plus-as-space"
+       }
+      },
+      "limits": [
+       "MAX_INPUT",
+       "LIVE_INPUT",
+       "MAX_PARSE_INPUT",
+       "MAX_PARAM_ROWS"
+      ],
+      "keyphrases": [
+       "encodeur d’url",
+       "décodeur d’url",
+       "analyseur d’url"
+      ]
+     },
+     "title": "Encodeur, décodeur et analyseur d’URL",
+     "description": "Encodez et décodez du texte en pourcentage, découpez une URL en parties et lisez ses paramètres de requête en tableau ou en JSON. Dans l’onglet, sans envoi.",
+     "draft": true,
+     "keywords": [
+      "encodeur d’url",
+      "décodeur d’url",
+      "encodage en pourcentage",
+      "urlencode",
+      "analyseur d’url",
+      "analyseur de chaîne de requête",
+      "url encoder"
+     ]
+    },
+    "body": "\n# Encodeur, décodeur et analyseur d’URL\n\n{{facts.summary}}\n\n{{media.demo}}\n\nL’outil URL a trois modes. {{ui:options.encode}} encode du texte en pourcentage en UTF-8, {{ui:options.decode}}\nretransforme `%XX` en caractères, et {{ui:options.parse}} découpe une URL en ses parties et liste les paramètres de sa\nrequête.\n\nIl fonctionne dans l’onglet du navigateur, hors ligne. Rien de ce que vous saisissez ne devient un lien, et aucune\nadresse n’est ouverte ni récupérée.\n\n## Comment ça marche {#how}\n\nEn {{ui:options.encode}} et {{ui:options.decode}}, saisissez ou collez dans {{ui:panes.input}} ; {{ui:panes.result}}\nchange au fil de la frappe. {{ui:options.swap}} déplace le résultat dans l’entrée et bascule entre les deux modes. Au\ndécodage, un `%` qui n’est pas suivi de deux chiffres hex est laissé tel quel, et les octets qui ne sont pas de l’UTF-8\ndeviennent U+FFFD ; une ligne sous le résultat le dit.\n\nEn {{ui:options.parse}}, collez une URL dans {{ui:panes.url}}. L’outil la lit comme le fait le navigateur et montre\n{{ui:parse.normalized}}, puis chaque partie avec son propre bouton de copie : un port par défaut est marqué, un chemin\nencodé est aussi montré décodé. La requête est décodée en un tableau de noms et de valeurs, dans leur ordre ; un nom qui\nse répète garde chaque valeur. {{ui:parse.copyJson}} copie les paramètres en JSON, avec les valeurs d’un nom répété dans\nune liste. Un texte qui n’est pas une URL absolue est refusé avec la raison.\n\n## Pas à pas {#steps}\n\n### Analyser une URL {#tour.main}\n\n1. Choisissez {{ui:options.parse}}. {#step.main.parse}\n2. Collez une URL : chaque partie a sa propre ligne. {#step.main.paste}\n3. La requête est décodée : une ligne par paramètre. {#step.main.query}\n4. {{ui:parse.copyJson}} : un nom répété devient une liste. {#step.main.json}\n\n### Encoder une URL {#tour.encode}\n\n1. {{ui:options.styleComponent}} encode aussi les barres obliques et les deux-points : le résultat tient dans un\n   paramètre de requête. {#step.encode.component}\n2. {{ui:options.styleWhole}} les garde et encode le reste. {#step.encode.whole}\n\n### Décoder une valeur de formulaire {#tour.decode}\n\n{{media.shot.plus-as-space}}\n\n1. {{ui:options.decode}} retransforme `%XX` en caractères. {#step.decode.mode}\n2. Un signe plus reste un signe plus. {#step.decode.text}\n3. Avec {{ui:options.plusAsSpace}}, les plus deviennent des espaces, comme dans un formulaire. {#step.decode.plus}\n\n## Réglages {#settings}\n\n{{facts.settings}}\n\n- {{ui:options.encode}}, {{ui:options.decode}} ou {{ui:options.parse}}. {#setting.mode}\n- Ce que {{ui:options.encode}} laisse tel quel. {{ui:options.styleComponent}} ne garde que les lettres, les chiffres et\n  `-._~`, pour une valeur dans une URL. {{ui:options.styleForm}} écrit une espace `+`, comme le fait un formulaire.\n  {{ui:options.styleWhole}} garde aussi les caractères qui construisent une URL, comme `:/?&=#`, et les `%XX` déjà\n  présents. {#setting.style}\n- En mode {{ui:options.decode}}, lit `+` comme une espace, comme dans les données d’un formulaire. {#setting.plusAsSpace}\n\n## Limites {#limits}\n\n{{facts.limits}}\n\n## Ce qui reste sur votre ordinateur {#privacy}\n\n{{facts.history}}\n\n## Depuis le nouvel onglet {#new-tab}\n\n{{facts.newTab}}\n\n## Questions et réponses {#faq}\n\n### Une espace doit-elle être %20 ou + ? {#faq.space}\n\n`+` ne signifie une espace que dans les données de formulaire\n([application/x-www-form-urlencoded](https://url.spec.whatwg.org/#application/x-www-form-urlencoded)), la façon dont\nune chaîne de requête est d’ordinaire lue. Dans le chemin et le fragment, `+` est un signe plus et une espace est `%20`.\n{{ui:options.styleComponent}} et {{ui:options.styleWhole}} écrivent une espace `%20`, {{ui:options.styleForm}} `+`.\n{{ui:options.decode}} laisse `+` tel quel sauf si {{ui:options.plusAsSpace}} est activé ; un plus encodé, `%2B`, reste un\nplus dans les deux cas. En {{ui:options.parse}}, les paramètres de la requête sont lus comme des données de formulaire,\n`+` y est donc une espace ; dans le chemin et le fragment, il reste un plus.\n\n### Est-ce encodeURIComponent ou encodeURI ? {#faq.builtins}\n\nCela dépend de {{ui:options.encodeAs}}. {{ui:options.styleComponent}} sert à une seule valeur, comme un paramètre de\nrequête ou un segment de chemin. Il est un peu plus strict que\n[encodeURIComponent](https://tc39.es/ecma262/#sec-encodeuricomponent-uricomponent) : il encode aussi `!'()*`, que la\n[RFC 3986](https://www.rfc-editor.org/rfc/rfc3986.html#section-2.2) réserve, et ne garde que les lettres, les chiffres\net `-._~` ([section 2.3](https://www.rfc-editor.org/rfc/rfc3986.html#section-2.3)). {{ui:options.styleWhole}} sert à une\nadresse entière et donne ce que donne [encodeURI](https://tc39.es/ecma262/#sec-encodeuri-uri), sauf qu’il garde `[` et\n`]`, dont un hôte IPv6 comme `[::1]` a besoin, et garde une séquence d’échappement déjà présente au lieu d’encoder de\nnouveau son `%`. {{ui:options.styleForm}} donne ce qu’écrit `URLSearchParams`. Là où les fonctions intégrées lèvent une\nerreur sur un caractère brisé (un substitut isolé), l’outil écrit le caractère de remplacement, `%EF%BF%BD`.\n\n### Comment mettre un mot de passe avec @ ou : dans une URL ? {#faq.password}\n\nEncodez le nom d’utilisateur et le mot de passe séparément avec {{ui:options.styleComponent}} : `@`, `:`, `/`, `?` et\n`#` deviennent `%40`, `%3A`, `%2F`, `%3F` et `%23`, de sorte qu’un analyseur les lit comme une partie du mot de passe,\net non comme les caractères qui découpent l’URL ([RFC 3986, section 3.2.1](https://www.rfc-editor.org/rfc/rfc3986.html#section-3.2.1)).\n{{ui:options.parse}} montre un tel mot de passe tel qu’écrit et décodé : `p%40ss` est `p@ss`. Une URL qui contient un nom\nd’utilisateur ou un mot de passe n’est gardée dans l’historique que chiffrée, avec un mot de passe principal.\n\n### Comment décoder une URL encodée deux fois ? {#faq.double}\n\n{{ui:options.decode}} décode une fois : `%2541` donne `%41`, pas `A`, et `%2520` donne `%20`. Décoder plus d’une fois\npeut transformer un `%` qui est une donnée en séquence d’échappement, ce contre quoi met en garde la\n[RFC 3986, section 2.4](https://www.rfc-editor.org/rfc/rfc3986.html#section-2.4). Quand le texte a été encodé deux fois,\ncopiez le résultat dans l’entrée et décodez-le de nouveau. ({{ui:options.swap}} passe à {{ui:options.encode}}.)\n\n### Pourquoi le texte décodé contient-il encore des signes % ou U+FFFD ? {#faq.notes}\n\nUn `%` qui n’est pas suivi de deux chiffres hex, comme dans `100%` ou `%zz`, n’est pas une séquence d’échappement : il\nest gardé tel qu’écrit, et une note sous le résultat compte de telles séquences. {{ui:messages.invalidUtf8}} signifie\nque les séquences d’échappement se décodent en octets qui ne sont pas de l’UTF-8, comme `%E9` d’une page Latin-1 :\nl’outil lit les octets comme de l’UTF-8 ([RFC 3986, section 2.5](https://www.rfc-editor.org/rfc/rfc3986.html#section-2.5))\net met U+FFFD, le caractère de remplacement, là où ils étaient.\n\n### Pourquoi {{ui:options.parse}} refuse-t-il mon URL ? {#faq.refused}\n\n- {{ui:errors.notAbsolute}} Un texte comme `example.com/path` ou `/relative/path` n’a pas de schéma, et l’outil n’a pas\n  d’adresse de base pour le résoudre.\n- {{ui:errors.notValid}} Le texte a un schéma, mais l’analyseur d’URL le refuse : une espace dans l’hôte, rien après\n  `https://`, un port trop grand comme `99999`, une adresse IPv6 sans son `]` fermant ([URL Standard, URL\n  parsing](https://url.spec.whatwg.org/#url-parsing)).\n- {{ui:messages.removedWhitespace}} Ce n’est pas une erreur : une URL copiée sur plusieurs lignes continue de\n  fonctionner, car le navigateur retire aussi les tabulations et les sauts de ligne.\n\n### Quelles sont les parties d’une URL, et pourquoi l’{{ui:parse.normalized}} diffère-t-elle ? {#faq.parts}\n\n{{ui:options.parse}} montre {{ui:parse.partNames.protocol}}, {{ui:parse.partNames.username}},\n{{ui:parse.partNames.password}}, {{ui:parse.partNames.hostname}}, {{ui:parse.partNames.port}},\n{{ui:parse.partNames.origin}}, {{ui:parse.partNames.pathname}}, {{ui:parse.partNames.search}} et\n{{ui:parse.partNames.hash}}, chacune avec son propre bouton de copie. Il lit l’URL comme le fait le navigateur\n([URL Standard](https://url.spec.whatwg.org/#url-parsing)) : l’URL normalisée est donc celle que le navigateur\nutiliserait : le schéma et l’hôte en minuscules, un port par défaut comme `:443` retiré (la ligne du port dit\n{{ui:parse.default}}), les segments `.` et `..` résolus, les barres obliques inverses changées en barres obliques, des\ncaractères comme une espace encodés, et un nom de domaine international écrit en Punycode : `münchen.de` devient\n`xn--mnchen-3ya.de` ([IDNA](https://url.spec.whatwg.org/#idna)). La casse des séquences d’échappement est gardée telle\nqu’écrite.\n\n### Comment lit-il les paramètres de requête ? {#faq.query}\n\nChaque paire `name=value` devient une ligne, dans son ordre, décodée comme des données de formulaire ([URL\nStandard](https://url.spec.whatwg.org/#urlencoded-parsing)) : `+` est une espace et `%XX` est décodé. Un nom qui se\nrépète garde chaque valeur. {{ui:parse.copyJson}} copie un objet dans lequel un tel nom contient une liste, et un nom sans\nvaleur contient une chaîne vide. Un `?` après `#` appartient au fragment : `#/route?x=1` ne donne donc aucun paramètre.\nJusqu’à {{facts.limits.MAX_PARAM_ROWS}} lignes sont montrées ; {{ui:parse.copyJson}} les copie toutes.\n\n### Quelle longueur de texte peut-il prendre ? {#faq.limits}\n\n{{ui:options.encode}} et {{ui:options.decode}} prennent jusqu’à {{facts.limits.MAX_INPUT}} caractères ; au-delà l’outil\ndit {{ui:messages.tooLarge max=MAX_INPUT}} Jusqu’à {{facts.limits.LIVE_INPUT}} caractères, le résultat change au fil de\nla frappe ; un texte plus long est traité un instant après la fin de la saisie. {{ui:options.parse}} prend jusqu’à\n{{facts.limits.MAX_PARSE_INPUT}} caractères : {{ui:messages.tooLong max=MAX_PARSE_INPUT}}\n\n### L’URL que je colle est-elle envoyée ou ouverte ? {#faq.sent}\n\nNon. L’outil encode, décode et analyse dans l’onglet du navigateur, son code ne fait aucune requête réseau, et il\nfonctionne hors ligne. Une URL est seulement analysée : elle n’est jamais ouverte, récupérée ni transformée en lien, et\nle code `javascript:` qu’elle contient ne s’exécute pas. Avec Pro, l’historique garde ce sur quoi vous travaillez dans ce\nnavigateur. Une URL qui contient un nom d’utilisateur ou un mot de passe n’est gardée que chiffrée avec un mot de passe\nprincipal, et pas du tout sans lui ; un jeton dans un paramètre de requête n’est pas reconnu et est gardé tel que saisi.\n\n## Outils liés {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   },
+   "pt_BR": {
+    "front": {
+     "slug": "url",
+     "params": {
+      "demo": {
+       "tour": "main",
+       "poster": "parsed"
+      },
+      "settings": {
+       "mode": {
+        "label": "ui:options.mode",
+        "values": {
+         "encode": "ui:options.encode",
+         "decode": "ui:options.decode",
+         "parse": "ui:options.parse"
+        }
+       },
+       "style": {
+        "label": "ui:options.encodeAs",
+        "values": {
+         "component": "ui:options.styleComponent",
+         "form": "ui:options.styleForm",
+         "whole": "ui:options.styleWhole"
+        },
+        "shot": "whole-url"
+       },
+       "plusAsSpace": {
+        "label": "ui:options.plusAsSpace",
+        "shot": "plus-as-space"
+       }
+      },
+      "limits": [
+       "MAX_INPUT",
+       "LIVE_INPUT",
+       "MAX_PARSE_INPUT",
+       "MAX_PARAM_ROWS"
+      ],
+      "keyphrases": [
+       "codificador de url",
+       "decodificador de url",
+       "analisador de url"
+      ]
+     },
+     "title": "Codificador, decodificador e analisador de URL",
+     "description": "Codifique e decodifique texto com porcentagem, divida uma URL em partes e leia os parâmetros da consulta como tabela ou JSON. Roda na guia: nada é enviado.",
+     "draft": true,
+     "keywords": [
+      "codificador de url",
+      "decodificador de url",
+      "codificação com porcentagem",
+      "urlencode",
+      "analisador de url",
+      "parser de query string"
+     ]
+    },
+    "body": "\n# Codificador, decodificador e analisador de URL\n\n{{facts.summary}}\n\n{{media.demo}}\n\nA ferramenta URL tem três modos. {{ui:options.encode}} codifica o texto com porcentagem em UTF-8, {{ui:options.decode}}\ntransforma `%XX` de volta em caracteres, e {{ui:options.parse}} divide uma URL em partes e lista os parâmetros da sua\nconsulta.\n\nFunciona na guia do navegador, offline. Nada do que você digita vira link, e nenhum endereço é aberto nem buscado.\n\n## Como funciona {#how}\n\nEm {{ui:options.encode}} e {{ui:options.decode}}, digite ou cole em {{ui:panes.input}}; {{ui:panes.result}} muda enquanto\nvocê digita. {{ui:options.swap}} move o resultado para a entrada e alterna entre os dois modos. Ao decodificar, um `%` sem\ndois dígitos hex depois dele fica como está, e bytes que não são UTF-8 viram U+FFFD; uma linha abaixo do resultado avisa.\n\nEm {{ui:options.parse}}, cole uma URL em {{ui:panes.url}}. A ferramenta a lê como o navegador faz e mostra\n{{ui:parse.normalized}}, depois cada parte com o seu botão de copiar: uma porta padrão é marcada, um caminho codificado\ntambém aparece decodificado. A consulta é decodificada em uma tabela de nomes e valores, na ordem deles; um nome que se\nrepete mantém todos os valores. {{ui:parse.copyJson}} copia os parâmetros como JSON, com os valores de um nome repetido em\numa lista. Um texto que não é uma URL absoluta é recusado com o motivo.\n\n## Passo a passo {#steps}\n\n### Analisar uma URL {#tour.main}\n\n1. Escolha {{ui:options.parse}}. {#step.main.parse}\n2. Cole uma URL: cada parte ganha uma linha própria. {#step.main.paste}\n3. A consulta é decodificada: uma linha por parâmetro. {#step.main.query}\n4. {{ui:parse.copyJson}}: um nome repetido vira uma lista. {#step.main.json}\n\n### Codificar uma URL {#tour.encode}\n\n1. {{ui:options.styleComponent}} codifica também as barras e os dois-pontos: o resultado cabe em um parâmetro de consulta.\n   {#step.encode.component}\n2. {{ui:options.styleWhole}} os mantém e codifica o resto. {#step.encode.whole}\n\n### Decodificar um valor de formulário {#tour.decode}\n\n{{media.shot.plus-as-space}}\n\n1. {{ui:options.decode}} transforma `%XX` de volta em caracteres. {#step.decode.mode}\n2. O sinal de mais continua sendo mais. {#step.decode.text}\n3. Com {{ui:options.plusAsSpace}} ligado, os sinais de mais viram espaços, como em um formulário. {#step.decode.plus}\n\n## Configurações {#settings}\n\n{{facts.settings}}\n\n- {{ui:options.encode}}, {{ui:options.decode}} ou {{ui:options.parse}}. {#setting.mode}\n- O que {{ui:options.encode}} deixa como está. {{ui:options.styleComponent}} mantém só letras, dígitos e `-._~`, para um\n  valor dentro de uma URL. {{ui:options.styleForm}} escreve um espaço como `+`, como um formulário faz.\n  {{ui:options.styleWhole}} mantém também os caracteres que formam uma URL, como `:/?&=#`, e os `%XX` que já estão lá.\n  {#setting.style}\n- No modo {{ui:options.decode}}, lê `+` como um espaço, como nos dados de um formulário. {#setting.plusAsSpace}\n\n## Limites {#limits}\n\n{{facts.limits}}\n\n## O que fica no seu computador {#privacy}\n\n{{facts.history}}\n\n## Da nova guia {#new-tab}\n\n{{facts.newTab}}\n\n## Perguntas e respostas {#faq}\n\n### Um espaço deve ser %20 ou +? {#faq.space}\n\n`+` significa um espaço só em dados de formulário\n([application/x-www-form-urlencoded](https://url.spec.whatwg.org/#application/x-www-form-urlencoded)), do jeito como uma\nquery string costuma ser lida. No caminho e no fragmento, `+` é um sinal de mais e um espaço é `%20`.\n{{ui:options.styleComponent}} e {{ui:options.styleWhole}} escrevem um espaço como `%20`, {{ui:options.styleForm}} como `+`.\n{{ui:options.decode}} deixa `+` como está, a menos que {{ui:options.plusAsSpace}} esteja ligado; um mais codificado, `%2B`,\ncontinua um mais de qualquer jeito. Em {{ui:options.parse}}, os parâmetros da consulta são lidos como dados de formulário,\nentão `+` neles é um espaço; no caminho e no fragmento continua um mais.\n\n### É encodeURIComponent ou encodeURI? {#faq.builtins}\n\nDepende de {{ui:options.encodeAs}}. {{ui:options.styleComponent}} serve para um valor só, como um parâmetro de consulta ou\num segmento de caminho. É um pouco mais rigoroso que o\n[encodeURIComponent](https://tc39.es/ecma262/#sec-encodeuricomponent-uricomponent): codifica também `!'()*`, que a\n[RFC 3986](https://www.rfc-editor.org/rfc/rfc3986.html#section-2.2) reserva, e mantém só letras, dígitos e `-._~`\n([seção 2.3](https://www.rfc-editor.org/rfc/rfc3986.html#section-2.3)). {{ui:options.styleWhole}} serve para um endereço\ninteiro e dá o que o [encodeURI](https://tc39.es/ecma262/#sec-encodeuri-uri) dá, exceto que mantém `[` e `]`, de que um\nhost IPv6 como `[::1]` precisa, e mantém um escape que já está lá em vez de codificar o `%` dele de novo.\n{{ui:options.styleForm}} dá o que o `URLSearchParams` escreve. Onde as funções embutidas lançam um erro por um caractere\nquebrado (um substituto solitário), a ferramenta escreve o caractere de substituição, `%EF%BF%BD`.\n\n### Como ponho uma senha com @ ou : em uma URL? {#faq.password}\n\nCodifique o nome de usuário e a senha separadamente com {{ui:options.styleComponent}}: `@`, `:`, `/`, `?` e `#` viram\n`%40`, `%3A`, `%2F`, `%3F` e `%23`, para que um analisador os leia como parte da senha, e não como os caracteres que\ndividem a URL ([RFC 3986, seção 3.2.1](https://www.rfc-editor.org/rfc/rfc3986.html#section-3.2.1)). {{ui:options.parse}}\nmostra uma senha assim das duas formas, como escrita e decodificada: `p%40ss` é `p@ss`. Uma URL com um nome de usuário ou\numa senha dentro é guardada no histórico somente criptografada, com uma senha mestra.\n\n### Como decodifico uma URL codificada duas vezes? {#faq.double}\n\n{{ui:options.decode}} decodifica uma vez: `%2541` dá `%41`, e não `A`, e `%2520` dá `%20`. Decodificar mais de uma vez pode\ntransformar em escape um `%` que é dado, o que a [RFC 3986, seção 2.4](https://www.rfc-editor.org/rfc/rfc3986.html#section-2.4)\ndesaconselha. Quando o texto foi codificado duas vezes, copie o resultado para a entrada e decodifique de novo.\n({{ui:options.swap}} muda para {{ui:options.encode}}.)\n\n### Por que o texto decodificado ainda tem sinais % ou U+FFFD? {#faq.notes}\n\nUm `%` que não é seguido por dois dígitos hex, como em `100%` ou `%zz`, não é um escape: é mantido como escrito, e uma nota\nabaixo do resultado conta essas sequências. {{ui:messages.invalidUtf8}} significa que os escapes decodificam para bytes que\nnão são UTF-8, como `%E9` de uma página Latin-1: a ferramenta lê os bytes como UTF-8\n([RFC 3986, seção 2.5](https://www.rfc-editor.org/rfc/rfc3986.html#section-2.5)) e põe U+FFFD, o caractere de substituição,\nonde eles estavam.\n\n### Por que {{ui:options.parse}} recusa a minha URL? {#faq.refused}\n\n- {{ui:errors.notAbsolute}} Um texto como `example.com/path` ou `/relative/path` não tem esquema, e a ferramenta não tem\n  endereço base com que resolvê-lo.\n- {{ui:errors.notValid}} O texto tem um esquema, mas o analisador de URL o recusa: um espaço no host, nada depois de\n  `https://`, uma porta grande demais como `99999`, um endereço IPv6 sem o `]` de fechamento\n  ([URL Standard, URL parsing](https://url.spec.whatwg.org/#url-parsing)).\n- {{ui:messages.removedWhitespace}} Esta não é um erro: uma URL copiada em várias linhas continua funcionando, pois o\n  navegador também descarta tabulações e quebras de linha.\n\n### Quais são as partes de uma URL, e por que a {{ui:parse.normalized}} é diferente? {#faq.parts}\n\n{{ui:options.parse}} mostra {{ui:parse.partNames.protocol}}, {{ui:parse.partNames.username}},\n{{ui:parse.partNames.password}}, {{ui:parse.partNames.hostname}}, {{ui:parse.partNames.port}},\n{{ui:parse.partNames.origin}}, {{ui:parse.partNames.pathname}}, {{ui:parse.partNames.search}} e\n{{ui:parse.partNames.hash}}, cada uma com o seu botão de copiar. Ele lê a URL como o navegador\n([URL Standard](https://url.spec.whatwg.org/#url-parsing)), então a URL normalizada é a que o navegador usaria: o esquema e\no host em minúsculas, uma porta padrão como `:443` omitida (a linha da porta diz {{ui:parse.default}}), segmentos `.` e `..`\nresolvidos, barras invertidas transformadas em barras, caracteres como um espaço codificados, e um domínio internacional\nescrito em Punycode: `münchen.de` vira `xn--mnchen-3ya.de` ([IDNA](https://url.spec.whatwg.org/#idna)). A caixa dos\nescapes é mantida como escrita.\n\n### Como ele lê os parâmetros da consulta? {#faq.query}\n\nCada par `nome=valor` vira uma linha, na ordem dele, decodificado como dados de formulário\n([URL Standard](https://url.spec.whatwg.org/#urlencoded-parsing)): `+` é um espaço e `%XX` é decodificado. Um nome que se\nrepete mantém todos os valores. {{ui:parse.copyJson}} copia um objeto em que esse nome guarda uma lista, e um nome sem valor\nguarda uma string vazia. Um `?` depois de `#` pertence ao fragmento, então `#/route?x=1` não dá parâmetros. Até\n{{facts.limits.MAX_PARAM_ROWS}} linhas são mostradas; {{ui:parse.copyJson}} copia todas.\n\n### Que tamanho de texto ele aceita? {#faq.limits}\n\n{{ui:options.encode}} e {{ui:options.decode}} aceitam até {{facts.limits.MAX_INPUT}} caracteres; acima disso a ferramenta\ndiz {{ui:messages.tooLarge max=MAX_INPUT}} Até {{facts.limits.LIVE_INPUT}} caracteres o resultado muda enquanto você\ndigita; um texto mais longo é processado um instante depois que você para de digitar. {{ui:options.parse}} aceita até\n{{facts.limits.MAX_PARSE_INPUT}} caracteres: {{ui:messages.tooLong max=MAX_PARSE_INPUT}}\n\n### A URL que eu colo é enviada ou aberta? {#faq.sent}\n\nNão. A ferramenta codifica, decodifica e analisa na guia do navegador, o código dela não faz nenhuma requisição de rede, e\nela funciona offline. Uma URL é só analisada: nunca é aberta, buscada nem transformada em link, e o código `javascript:`\ndentro dela não roda. Com o Pro, o histórico guarda neste navegador o que você faz. Uma URL com um nome de usuário ou uma\nsenha dentro é guardada somente criptografada com uma senha mestra, e de jeito nenhum sem uma; um token em um parâmetro de\nconsulta não é reconhecido e é guardado como digitado.\n\n## Ferramentas relacionadas {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   },
+   "ru": {
+    "front": {
+     "slug": "url",
+     "params": {
+      "demo": {
+       "tour": "main",
+       "poster": "parsed"
+      },
+      "settings": {
+       "mode": {
+        "label": "ui:options.mode",
+        "values": {
+         "encode": "ui:options.encode",
+         "decode": "ui:options.decode",
+         "parse": "ui:options.parse"
+        }
+       },
+       "style": {
+        "label": "ui:options.encodeAs",
+        "values": {
+         "component": "ui:options.styleComponent",
+         "form": "ui:options.styleForm",
+         "whole": "ui:options.styleWhole"
+        },
+        "shot": "whole-url"
+       },
+       "plusAsSpace": {
+        "label": "ui:options.plusAsSpace",
+        "shot": "plus-as-space"
+       }
+      },
+      "limits": [
+       "MAX_INPUT",
+       "LIVE_INPUT",
+       "MAX_PARSE_INPUT",
+       "MAX_PARAM_ROWS"
+      ],
+      "keyphrases": [
+       "кодирование url",
+       "декодирование url",
+       "разбор url"
+      ]
+     },
+     "title": "Кодирование, декодирование и разбор URL",
+     "description": "Кодируйте и декодируйте текст процентной записью, разбирайте URL на части и читайте параметры запроса таблицей или JSON. Всё во вкладке: ничего не отправляется.",
+     "draft": true,
+     "keywords": [
+      "кодирование url",
+      "декодирование url",
+      "процентная запись",
+      "urlencode",
+      "разбор url",
+      "разбор строки запроса"
+     ]
+    },
+    "body": "\n# Кодирование, декодирование и разбор URL\n\n{{facts.summary}}\n\n{{media.demo}}\n\nУ инструмента «URL» три режима. {{ui:options.encode}} кодирует текст процентной записью в UTF-8, {{ui:options.decode}}\nпревращает `%XX` обратно в символы, а {{ui:options.parse}} разбирает URL на части и перечисляет параметры его запроса.\n\nОн работает во вкладке браузера, без сети. Ничто из набранного не становится ссылкой, и никакой адрес не открывается и не\nзапрашивается.\n\n## Как это работает {#how}\n\nВ {{ui:options.encode}} и {{ui:options.decode}} введите или вставьте текст в {{ui:panes.input}}; {{ui:panes.result}}\nменяется по мере ввода. {{ui:options.swap}} переносит результат во вход и переключает между двумя режимами. При\nдекодировании `%` без двух шестнадцатеричных цифр после него остаётся как есть, а байты не в UTF-8 становятся U+FFFD; строка\nпод результатом об этом говорит.\n\nВ {{ui:options.parse}} вставьте URL в {{ui:panes.url}}. Инструмент читает его так, как браузер, и показывает\n{{ui:parse.normalized}}, затем каждую часть со своей кнопкой копирования: порт по умолчанию помечен, закодированный путь\nпоказан ещё и декодированным. Запрос декодируется в таблицу имён и значений в их порядке; повторяющееся имя сохраняет все\nзначения. {{ui:parse.copyJson}} копирует параметры как JSON, со значениями повторяющегося имени в списке. Текст, который не\nявляется абсолютным URL, отклоняется с причиной.\n\n## Пошагово {#steps}\n\n### Разберите URL {#tour.main}\n\n1. Выберите {{ui:options.parse}}. {#step.main.parse}\n2. Вставьте URL: у каждой части своя строка. {#step.main.paste}\n3. Запрос декодирован: по строке на параметр. {#step.main.query}\n4. {{ui:parse.copyJson}}: повторяющееся имя становится списком. {#step.main.json}\n\n### Закодируйте URL {#tour.encode}\n\n1. {{ui:options.styleComponent}} кодирует и косые черты, и двоеточие: результат годится для параметра запроса.\n   {#step.encode.component}\n2. {{ui:options.styleWhole}} оставляет их и кодирует остальное. {#step.encode.whole}\n\n### Декодируйте значение формы {#tour.decode}\n\n{{media.shot.plus-as-space}}\n\n1. {{ui:options.decode}} превращает `%XX` обратно в символы. {#step.decode.mode}\n2. Знак плюс остаётся плюсом. {#step.decode.text}\n3. При включённом {{ui:options.plusAsSpace}} плюсы становятся пробелами, как в форме. {#step.decode.plus}\n\n## Настройки {#settings}\n\n{{facts.settings}}\n\n- {{ui:options.encode}}, {{ui:options.decode}} или {{ui:options.parse}}. {#setting.mode}\n- Что {{ui:options.encode}} оставляет как есть. {{ui:options.styleComponent}} оставляет только буквы, цифры и `-._~` — для\n  значения внутри URL. {{ui:options.styleForm}} пишет пробел как `+`, как форма. {{ui:options.styleWhole}} оставляет ещё и\n  знаки, из которых строится URL, такие как `:/?&=#`, и уже имеющиеся `%XX`. {#setting.style}\n- В режиме {{ui:options.decode}} читает `+` как пробел, как в данных формы. {#setting.plusAsSpace}\n\n## Лимиты {#limits}\n\n{{facts.limits}}\n\n## Что остаётся на вашем компьютере {#privacy}\n\n{{facts.history}}\n\n## С новой вкладки {#new-tab}\n\n{{facts.newTab}}\n\n## Вопросы и ответы {#faq}\n\n### Пробел — это %20 или +? {#faq.space}\n\n`+` означает пробел только в данных формы\n([application/x-www-form-urlencoded](https://url.spec.whatwg.org/#application/x-www-form-urlencoded)), так, как обычно\nчитается строка запроса. В пути и во фрагменте `+` — это знак плюс, а пробел — `%20`. {{ui:options.styleComponent}} и\n{{ui:options.styleWhole}} пишут пробел как `%20`, {{ui:options.styleForm}} — как `+`. {{ui:options.decode}} оставляет `+`\nкак есть, пока не включено {{ui:options.plusAsSpace}}; закодированный плюс `%2B` остаётся плюсом в любом случае. В\n{{ui:options.parse}} параметры запроса читаются как данные формы, так что `+` в них — пробел; в пути и во фрагменте он\nостаётся плюсом.\n\n### Это encodeURIComponent или encodeURI? {#faq.builtins}\n\nЭто зависит от {{ui:options.encodeAs}}. {{ui:options.styleComponent}} — для одного значения, например параметра запроса\nили сегмента пути. Он чуть строже, чем\n[encodeURIComponent](https://tc39.es/ecma262/#sec-encodeuricomponent-uricomponent): кодирует ещё и `!'()*`, которые [RFC\n3986](https://www.rfc-editor.org/rfc/rfc3986.html#section-2.2) резервирует, и оставляет только буквы, цифры и `-._~`\n([раздел 2.3](https://www.rfc-editor.org/rfc/rfc3986.html#section-2.3)). {{ui:options.styleWhole}} — для всего адреса и\nдаёт то, что даёт [encodeURI](https://tc39.es/ecma262/#sec-encodeuri-uri), кроме того, что сохраняет `[` и `]`, нужные\nхосту IPv6 вроде `[::1]`, и сохраняет уже имеющееся экранирование, а не кодирует его `%` снова. {{ui:options.styleForm}}\nдаёт то, что пишет `URLSearchParams`. Там, где встроенные функции бросают исключение на неисправном знаке (одиночном\nсуррогате), инструмент пишет символ замены, `%EF%BF%BD`.\n\n### Как вставить в URL пароль с @ или :? {#faq.password}\n\nЗакодируйте имя пользователя и пароль по отдельности через {{ui:options.styleComponent}}: `@`, `:`, `/`, `?` и `#`\nстановятся `%40`, `%3A`, `%2F`, `%3F` и `%23`, так что разборщик читает их как часть пароля, а не как знаки, которые делят\nURL ([RFC 3986, раздел 3.2.1](https://www.rfc-editor.org/rfc/rfc3986.html#section-3.2.1)). {{ui:options.parse}} показывает\nтакой пароль и как написан, и декодированным: `p%40ss` — это `p@ss`. URL с именем пользователя или паролем хранится в\nистории только зашифрованным мастер-паролем.\n\n### Как декодировать дважды закодированный URL? {#faq.double}\n\n{{ui:options.decode}} декодирует один раз: `%2541` даёт `%41`, а не `A`, а `%2520` даёт `%20`. Декодирование больше одного\nраза может превратить `%`, который является данными, в экранирование, о чём предостерегает\n[RFC 3986, раздел 2.4](https://www.rfc-editor.org/rfc/rfc3986.html#section-2.4). Если текст закодирован дважды, скопируйте\nрезультат во вход и декодируйте ещё раз. ({{ui:options.swap}} переключает на {{ui:options.encode}}.)\n\n### Почему в декодированном тексте остались знаки % или U+FFFD? {#faq.notes}\n\n`%` без двух шестнадцатеричных цифр после него, как в `100%` или `%zz`, не экранирование: он сохраняется как написан, а\nзаметка под результатом считает такие последовательности. {{ui:messages.invalidUtf8}} значит, что экранирования\nдекодируются в байты не в UTF-8, например `%E9` со страницы в Latin-1: инструмент читает байты как UTF-8\n([RFC 3986, раздел 2.5](https://www.rfc-editor.org/rfc/rfc3986.html#section-2.5)) и ставит U+FFFD, символ замены, там, где\nони стояли.\n\n### Почему {{ui:options.parse}} отклоняет мой URL? {#faq.refused}\n\n- {{ui:errors.notAbsolute}} У текста вроде `example.com/path` или `/relative/path` нет схемы, а базового адреса, от которого\n  его можно разрешить, у инструмента нет.\n- {{ui:errors.notValid}} У текста есть схема, но разборщик URL его отклоняет: пробел в хосте, ничего после `https://`,\n  слишком большой порт вроде `99999`, адрес IPv6 без закрывающей `]` ([URL Standard, URL\n  parsing](https://url.spec.whatwg.org/#url-parsing)).\n- {{ui:messages.removedWhitespace}} Это не ошибка: URL, скопированный на несколько строк, продолжает работать, поскольку\n  браузер тоже отбрасывает табуляции и переводы строк.\n\n### Из каких частей состоит URL и почему {{ui:parse.normalized}} отличается? {#faq.parts}\n\n{{ui:options.parse}} показывает {{ui:parse.partNames.protocol}}, {{ui:parse.partNames.username}},\n{{ui:parse.partNames.password}}, {{ui:parse.partNames.hostname}}, {{ui:parse.partNames.port}},\n{{ui:parse.partNames.origin}}, {{ui:parse.partNames.pathname}}, {{ui:parse.partNames.search}} и\n{{ui:parse.partNames.hash}}, у каждой своя кнопка копирования. Он читает URL так, как браузер\n([URL Standard](https://url.spec.whatwg.org/#url-parsing)), поэтому нормализованный URL — тот, который использовал бы\nбраузер: схема и хост строчными, порт по умолчанию вроде `:443` отброшен (строка порта говорит {{ui:parse.default}}),\nсегменты `.` и `..` разрешены, обратные косые черты превращены в прямые, такие знаки, как пробел, закодированы, а\nмеждународный домен записан в Punycode: `münchen.de` становится `xn--mnchen-3ya.de` ([IDNA](https://url.spec.whatwg.org/#idna)).\nРегистр экранирований сохраняется как написан.\n\n### Как он читает параметры запроса? {#faq.query}\n\nКаждая пара `name=value` становится строкой в своём порядке, декодированной как данные формы ([URL\nStandard](https://url.spec.whatwg.org/#urlencoded-parsing)): `+` — это пробел, а `%XX` декодируется. Повторяющееся имя\nсохраняет все значения. {{ui:parse.copyJson}} копирует объект, в котором такое имя хранит список, а имя без значения\nхранит пустую строку. `?` после `#` относится к фрагменту, поэтому `#/route?x=1` параметров не даёт. Показывается до\n{{facts.limits.MAX_PARAM_ROWS}} строк; {{ui:parse.copyJson}} копирует все.\n\n### Какой длины текст он принимает? {#faq.limits}\n\n{{ui:options.encode}} и {{ui:options.decode}} принимают до {{facts.limits.MAX_INPUT}} знаков; больше — и инструмент скажет\n{{ui:messages.tooLarge max=MAX_INPUT}} До {{facts.limits.LIVE_INPUT}} знаков результат меняется по мере ввода; более\nдлинный текст обрабатывается через мгновение после остановки ввода. {{ui:options.parse}} принимает до\n{{facts.limits.MAX_PARSE_INPUT}} знаков: {{ui:messages.tooLong max=MAX_PARSE_INPUT}}\n\n### Отправляется или открывается ли вставленный URL? {#faq.sent}\n\nНет. Инструмент кодирует, декодирует и разбирает во вкладке браузера, его код не делает сетевых запросов, и он работает без\nсети. URL только разбирается: он никогда не открывается, не запрашивается и не превращается в ссылку, а код `javascript:` в\nнём не выполняется. С Pro история хранит в этом браузере то, с чем вы работаете. URL с именем пользователя или паролем\nхранится только зашифрованным мастер-паролем, а без него не хранится вовсе; токен в параметре запроса не распознаётся и\nхранится как набран.\n\n## Похожие инструменты {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
    }
   },
   "links": {
@@ -917,25 +1203,45 @@
     {
      "tool": "base64",
      "reason": {
-      "en": "Base64, standard or URL-safe, rather than percent-encoding."
+      "en": "Base64, standard or URL-safe, rather than percent-encoding.",
+      "de": "Base64, Standard oder URL-sicher, statt Prozentkodierung.",
+      "es": "Base64, estándar o seguro para URL, en lugar de la codificación con porcentaje.",
+      "fr": "Du Base64, standard ou URL-safe, plutôt que de l’encodage en pourcentage.",
+      "pt_BR": "Base64, padrão ou seguro para URL, em vez da codificação com porcentagem.",
+      "ru": "Base64, обычный или для URL, вместо процентной записи."
      }
     },
     {
      "tool": "html-entities",
      "reason": {
-      "en": "Escape text for HTML instead of a URL."
+      "en": "Escape text for HTML instead of a URL.",
+      "de": "Maskieren Sie Text für HTML statt für eine URL.",
+      "es": "Escapa el texto para HTML en lugar de para una URL.",
+      "fr": "Échappez plutôt du texte pour HTML que pour une URL.",
+      "pt_BR": "Escape o texto para HTML, e não para uma URL.",
+      "ru": "Экранируйте текст для HTML вместо URL."
      }
     },
     {
      "tool": "backslash-escape",
      "reason": {
-      "en": "Escape text for a string literal instead."
+      "en": "Escape text for a string literal instead.",
+      "de": "Maskieren Sie Text stattdessen für ein String-Literal.",
+      "es": "Escapa el texto para un literal de cadena, en su lugar.",
+      "fr": "Échappez plutôt du texte pour un littéral de chaîne.",
+      "pt_BR": "Escape o texto para um literal de string.",
+      "ru": "Экранируйте текст для строкового литерала."
      }
     },
     {
      "tool": "curl-to-code",
      "reason": {
-      "en": "Turn a curl command into fetch, Python, Go and other code."
+      "en": "Turn a curl command into fetch, Python, Go and other code.",
+      "de": "Machen Sie aus einem curl-Befehl fetch-, Python-, Go- und anderen Code.",
+      "es": "Convierte un comando curl en código fetch, Python, Go y más.",
+      "fr": "Transformez une commande curl en code fetch, Python, Go et autres.",
+      "pt_BR": "Transforme um comando curl em código fetch, Python, Go e outros.",
+      "ru": "Превратите команду curl в код для fetch, Python, Go и других."
      }
     }
    ]
@@ -944,7 +1250,7 @@
    "version": 1,
    "tool": "url",
    "facts": "f4c4336774260b36",
-   "links": "6055dcc2a08ff1f7",
+   "links": "0f4b4e10855982fe",
    "tours": {
     "main": {
      "source": "b87feff1f40b282f",
@@ -968,6 +1274,47 @@
     }
    },
    "pages": {
+    "de": {
+     "front": "05005e6ec02fde98",
+     "sections": {
+      "_top": {
+       "text": "5d98d1ba5881b15a",
+       "refs": "23e7faa3b4ef4175"
+      },
+      "how": {
+       "text": "6e95f2fbedebb09a",
+       "refs": "ab91e058659c383b"
+      },
+      "steps": {
+       "text": "d291836ab979bc74",
+       "refs": "090ce46d40cc624b"
+      },
+      "settings": {
+       "text": "e5e5345a306949c8",
+       "refs": "5ff15f881a8bf78f"
+      },
+      "limits": {
+       "text": "6133be9b05cbf074",
+       "refs": "93b6571506e69d04"
+      },
+      "privacy": {
+       "text": "ea371938f89a9553",
+       "refs": "4650a78357f15afb"
+      },
+      "new-tab": {
+       "text": "f20da4affd9d2891",
+       "refs": "241a95032ba48577"
+      },
+      "faq": {
+       "text": "25d4b96f836987c3",
+       "refs": "9bbb337db349bfc4"
+      },
+      "related": {
+       "text": "6e092719422dda30",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    },
     "en": {
      "front": "fe31a447374b9e9d",
      "sections": {
@@ -1005,6 +1352,170 @@
       },
       "related": {
        "text": "a80875a5ef6ed01d",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    },
+    "es": {
+     "front": "03b1e580f442fdfd",
+     "sections": {
+      "_top": {
+       "text": "935a1a4936788461",
+       "refs": "cd328d6454973f51"
+      },
+      "how": {
+       "text": "7592ec8b30bd0d88",
+       "refs": "4653d4dd5ea8cc62"
+      },
+      "steps": {
+       "text": "4bd521fdefd83a30",
+       "refs": "8cb942b70c299a41"
+      },
+      "settings": {
+       "text": "389afb0cdf739116",
+       "refs": "e602e58900267d1b"
+      },
+      "limits": {
+       "text": "7ac69069aedce3ff",
+       "refs": "93b6571506e69d04"
+      },
+      "privacy": {
+       "text": "c580002b1b9ab248",
+       "refs": "4650a78357f15afb"
+      },
+      "new-tab": {
+       "text": "9489cafc579369af",
+       "refs": "241a95032ba48577"
+      },
+      "faq": {
+       "text": "a08d125c64ac410c",
+       "refs": "8a6c59493d11820d"
+      },
+      "related": {
+       "text": "80f00eee19b568be",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    },
+    "fr": {
+     "front": "30edef087908ecdf",
+     "sections": {
+      "_top": {
+       "text": "6125597bbc343ccb",
+       "refs": "7dc6929f26efd72d"
+      },
+      "how": {
+       "text": "f4855500d3884a7f",
+       "refs": "261342eb2f077cae"
+      },
+      "steps": {
+       "text": "d589e5006cd47951",
+       "refs": "dabf59ebb25f5db6"
+      },
+      "settings": {
+       "text": "4e7b551c66ea1545",
+       "refs": "b57250455f30a0ba"
+      },
+      "limits": {
+       "text": "cfdb15f7e5934b75",
+       "refs": "93b6571506e69d04"
+      },
+      "privacy": {
+       "text": "a66182140200e9ee",
+       "refs": "4650a78357f15afb"
+      },
+      "new-tab": {
+       "text": "175cf136d2f33dd1",
+       "refs": "241a95032ba48577"
+      },
+      "faq": {
+       "text": "cbfd225616dd4bbd",
+       "refs": "3de1e9a56ba18bd7"
+      },
+      "related": {
+       "text": "9cf45614661c6c72",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    },
+    "pt_BR": {
+     "front": "29bc0b65a9523935",
+     "sections": {
+      "_top": {
+       "text": "2b1565eb87edbcde",
+       "refs": "3250e0d19f07d881"
+      },
+      "how": {
+       "text": "571f153312b944dd",
+       "refs": "e3f85c8829b44d82"
+      },
+      "steps": {
+       "text": "69d823b977924f79",
+       "refs": "af221714e4b7e8fc"
+      },
+      "settings": {
+       "text": "4982e52681c4abe4",
+       "refs": "3c238583cdd75e17"
+      },
+      "limits": {
+       "text": "cfdb15f7e5934b75",
+       "refs": "93b6571506e69d04"
+      },
+      "privacy": {
+       "text": "1c447220bacbfe78",
+       "refs": "4650a78357f15afb"
+      },
+      "new-tab": {
+       "text": "bd53cd8df0cb6652",
+       "refs": "241a95032ba48577"
+      },
+      "faq": {
+       "text": "3f6536b80fe83316",
+       "refs": "92ea3d7e0948f4c6"
+      },
+      "related": {
+       "text": "3aa666a26cdf799b",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    },
+    "ru": {
+     "front": "2fd0ea76b69a2513",
+     "sections": {
+      "_top": {
+       "text": "b21a8a1f6b86bc2f",
+       "refs": "f4c352d0aa7480d7"
+      },
+      "how": {
+       "text": "8a852e80d5c1287a",
+       "refs": "259384dc97bc117c"
+      },
+      "steps": {
+       "text": "ca6a9176792dd17a",
+       "refs": "05c6c1395fcea2f4"
+      },
+      "settings": {
+       "text": "d857070c742674fb",
+       "refs": "a518e1be9d42673e"
+      },
+      "limits": {
+       "text": "6e05d57a1298088d",
+       "refs": "93b6571506e69d04"
+      },
+      "privacy": {
+       "text": "a10e21117ad2feb2",
+       "refs": "4650a78357f15afb"
+      },
+      "new-tab": {
+       "text": "7695d015f1190e87",
+       "refs": "241a95032ba48577"
+      },
+      "faq": {
+       "text": "6ab188efde238405",
+       "refs": "d7c00fa2d87bd43c"
+      },
+      "related": {
+       "text": "228070ec3b187994",
        "refs": "7f8b85dbb5bbf36c"
       }
      }

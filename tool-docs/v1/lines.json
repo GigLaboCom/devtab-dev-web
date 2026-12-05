@@ -3,7 +3,7 @@
  "version": 1,
  "from": {
   "version": "0.0.1",
-  "commit": "e7acf3f",
+  "commit": "e9a2756a",
   "dirty": false
  },
  "tool": "lines",
@@ -1423,6 +1423,205 @@
    ]
   },
   "pages": {
+   "de": {
+    "front": {
+     "slug": "lines",
+     "params": {
+      "demo": {
+       "tour": "main",
+       "poster": "sorted"
+      },
+      "settings": {
+       "splitEnabled": {
+        "label": "ui:steps.split"
+       },
+       "splitOn": {
+        "label": "ui:options.splitOn",
+        "values": {
+         "comma": "ui:choices.splitOn.comma",
+         "semicolon": "ui:choices.splitOn.semicolon",
+         "tab": "ui:choices.splitOn.tab",
+         "pipe": "ui:choices.splitOn.pipe",
+         "whitespace": "ui:choices.splitOn.whitespace",
+         "custom": "ui:choices.splitOn.custom"
+        }
+       },
+       "splitCustom": {
+        "label": "ui:options.customSeparator"
+       },
+       "trimEnabled": {
+        "label": "ui:steps.trim"
+       },
+       "trimEnds": {
+        "label": "ui:options.trimWhere",
+        "values": {
+         "both": "ui:choices.trimWhere.both",
+         "start": "ui:choices.trimWhere.start",
+         "end": "ui:choices.trimWhere.end"
+        }
+       },
+       "trimCollapse": {
+        "label": "ui:options.collapse"
+       },
+       "filterEnabled": {
+        "label": "ui:steps.filter"
+       },
+       "filterMode": {
+        "label": "ui:options.filterMode",
+        "values": {
+         "keep": "ui:choices.filterMode.keep",
+         "remove": "ui:choices.filterMode.remove"
+        }
+       },
+       "filterMatchCase": {
+        "label": "ui:options.matchCase"
+       },
+       "blankEnabled": {
+        "label": "ui:steps.blank"
+       },
+       "blankMode": {
+        "label": "ui:options.whichBlank",
+        "values": {
+         "all": "ui:choices.blankMode.all",
+         "repeated": "ui:choices.blankMode.repeated"
+        }
+       },
+       "duplicatesEnabled": {
+        "label": "ui:steps.duplicates",
+        "shot": "deduplicated"
+       },
+       "duplicatesMode": {
+        "label": "ui:options.duplicatesMode",
+        "values": {
+         "remove": "ui:choices.duplicatesMode.remove",
+         "duplicated": "ui:choices.duplicatesMode.duplicated",
+         "unique": "ui:choices.duplicatesMode.unique",
+         "count": "ui:choices.duplicatesMode.count"
+        }
+       },
+       "duplicatesIgnoreCase": {
+        "label": "ui:options.ignoreCase"
+       },
+       "duplicatesIgnoreWhitespace": {
+        "label": "ui:options.ignoreWhitespace"
+       },
+       "orderEnabled": {
+        "label": "ui:steps.order",
+        "shot": "sorted"
+       },
+       "orderKind": {
+        "label": "ui:options.order",
+        "values": {
+         "sort": "ui:choices.orderKind.sort",
+         "reverse": "ui:choices.orderKind.reverse",
+         "shuffle": "ui:choices.orderKind.shuffle"
+        }
+       },
+       "orderSort": {
+        "label": "ui:options.sortBy",
+        "values": {
+         "alphabetical": "ui:choices.sortBy.alphabetical",
+         "natural": "ui:choices.sortBy.natural",
+         "numeric": "ui:choices.sortBy.numeric",
+         "length": "ui:choices.sortBy.length",
+         "codepoint": "ui:choices.sortBy.codepoint"
+        },
+        "shot": "natural"
+       },
+       "orderDescending": {
+        "label": "ui:options.direction"
+       },
+       "orderUppercaseFirst": {
+        "label": "ui:options.uppercaseFirst"
+       },
+       "affixEnabled": {
+        "label": "ui:steps.affix"
+       },
+       "affixPrefix": {
+        "label": "ui:options.prefix"
+       },
+       "affixSuffix": {
+        "label": "ui:options.suffix"
+       },
+       "numberEnabled": {
+        "label": "ui:steps.number"
+       },
+       "numberFormat": {
+        "label": "ui:options.numberFormat",
+        "values": {
+         "dot": "ui:choices.numberFormat.dot",
+         "paren": "ui:choices.numberFormat.paren",
+         "colon": "ui:choices.numberFormat.colon",
+         "space": "ui:choices.numberFormat.space",
+         "tab": "ui:choices.numberFormat.tab"
+        }
+       },
+       "numberStart": {
+        "label": "ui:options.startAt",
+        "values": {
+         "0": "ui:choices.startAt.0",
+         "1": "ui:choices.startAt.1"
+        }
+       },
+       "numberPad": {
+        "label": "ui:options.padding",
+        "values": {
+         "none": "ui:choices.padding.none",
+         "spaces": "ui:choices.padding.spaces",
+         "zeros": "ui:choices.padding.zeros"
+        }
+       },
+       "joinEnabled": {
+        "label": "ui:steps.join",
+        "shot": "joined"
+       },
+       "joinWith": {
+        "label": "ui:options.joinWith",
+        "values": {
+         "comma-space": "ui:choices.joinWith.comma-space",
+         "comma": "ui:choices.joinWith.comma",
+         "semicolon-space": "ui:choices.joinWith.semicolon-space",
+         "space": "ui:choices.joinWith.space",
+         "tab": "ui:choices.joinWith.tab",
+         "pipe": "ui:choices.joinWith.pipe",
+         "nothing": "ui:choices.joinWith.nothing",
+         "custom": "ui:choices.joinWith.custom"
+        }
+       },
+       "joinCustom": {
+        "label": "ui:options.customJoinSeparator"
+       }
+      },
+      "limits": [
+       "LIMITS.maxLines",
+       "LIMITS.maxChars",
+       "LIMITS.liveLines",
+       "LIMITS.liveChars",
+       "SETTLE_MS"
+      ],
+      "keyphrases": [
+       "zeilen sortieren",
+       "doppelte zeilen entfernen"
+      ]
+     },
+     "title": "Zeilen sortieren und Duplikate entfernen",
+     "description": "Zeilen sortieren, Duplikate und Leerzeilen entfernen, trimmen, filtern, nummerieren und zusammenfügen, im Browser-Tab. Der Text bleibt bei Ihnen.",
+     "draft": true,
+     "keywords": [
+      "zeilen sortieren",
+      "doppelte zeilen entfernen",
+      "duplikate entfernen",
+      "natürliche sortierung",
+      "leerzeilen entfernen",
+      "zeilen trimmen",
+      "zeilen nummerieren",
+      "zeilen zusammenfügen",
+      "sort lines",
+      "remove duplicate lines"
+     ]
+    },
+    "body": "\n# Textzeilen sortieren, Duplikate entfernen, bereinigen\n\n{{facts.summary}}\n\n{{media.demo}}\n\nLines nimmt eine Liste, etwa Adressen, IDs, Dateinamen oder Logzeilen, und führt sie durch Schritte, die Sie einschalten:\naufteilen, trimmen, filtern, Leerzeilen entfernen, Duplikate behandeln, sortieren, Präfix und Suffix hinzufügen,\nnummerieren, zusammenfügen. Es läuft im Browser-Tab und funktioniert offline: Der Text wird nirgendwohin gesendet.\n\n## So funktioniert es {#how}\n\nFügen Sie den Text in {{ui:panes.input}} ein oder tippen Sie ihn. Das Ergebnis erscheint sofort in {{ui:panes.result}}\nund folgt jeder Änderung. Jeder Schritt unter {{ui:steps.title}} ist ein Kontrollkästchen mit seinen Optionen; die\nSchritte werden von oben nach unten angewandt, in der Reihenfolge, die die Seite zeigt. Sind alle Schritte aus, ist das\nErgebnis die Eingabe.\n\nDie Schritte, die die Zeilenzahl ändern, {{ui:steps.split}}, {{ui:steps.filter}}, {{ui:steps.blank}} und\n{{ui:steps.duplicates}}, sagen, wie viele Zeilen sie hinzugefügt oder entfernt haben. Unter dem Ergebnis steht, wie\nviele Zeilen hineingingen und wie viele herauskamen. {{ui:panes.useAsInput}} setzt das Ergebnis als Eingabe ein und\nschaltet jeden Schritt aus, für einen zweiten Durchgang in anderer Reihenfolge.\n\nEin Text bis zu {{facts.limits.LIMITS.liveLines}} Zeilen und {{facts.limits.LIMITS.liveChars}} Zeichen wird bei jeder\nÄnderung verarbeitet. Ein größerer wird {{facts.limits.SETTLE_MS}} ms nach der letzten Änderung in einem\nHintergrund-Worker verarbeitet, die Seite bleibt also bedienbar. Das Werkzeug nimmt bis zu\n{{facts.limits.LIMITS.maxLines}} Zeilen und {{facts.limits.LIMITS.maxChars}} Zeichen.\n\n## Schritt für Schritt {#steps}\n\n### Eine Adressliste bereinigen {#tour.main}\n\n1. Liste einfügen, ein Eintrag pro Zeile. {#step.main.paste}\n2. {{ui:steps.trim}} entfernt die Leerzeichen an beiden Enden. {#step.main.trim}\n3. {{ui:steps.duplicates}} entfernt die Wiederholungen und zählt sie. {#step.main.duplicates}\n4. {{ui:steps.order}} sortiert den Rest von A bis Z. {#step.main.order}\n\n### Natürliche Reihenfolge {#tour.natural}\n\n{{media.shot.natural}}\n\n1. Dateinamen einfügen. {#step.natural.paste}\n2. {{ui:steps.order}} sortiert Zeichen für Zeichen: file10 vor file2. {#step.natural.order}\n3. {{ui:choices.sortBy.natural}} liest Zahlen als Zahlen. {#step.natural.natural}\n\n### Eine Liste für SQL {#tour.sql}\n\n{{media.shot.joined}}\n\n1. IDs einfügen, eine pro Zeile. {#step.sql.paste}\n2. {{ui:steps.affix}} einschalten. {#step.sql.affix}\n3. Ein Anführungszeichen in {{ui:options.prefix}}. {#step.sql.prefix}\n4. Und eines in {{ui:options.suffix}}. {#step.sql.suffix}\n5. {{ui:steps.join}}: die Liste für ein SQL-IN (…). {#step.sql.join}\n\n## Einstellungen {#settings}\n\n{{facts.settings}}\n\n- Teilt jede Zeile an einem Trennzeichen auf, sodass aus einer kommagetrennten Liste ein Eintrag pro Zeile wird.\n  {#setting.splitEnabled}\n- Das Trennzeichen, an dem {{ui:steps.split}} schneidet. {#setting.splitOn}\n- Das Trennzeichen für {{ui:choices.splitOn.custom}}, wörtlich genommen. {#setting.splitCustom}\n- Entfernt Leerzeichen, Tabulatoren und andere Leerzeichen-ähnliche Zeichen an den Enden jeder Zeile.\n  {#setting.trimEnabled}\n- Welche Enden {{ui:steps.trim}} bereinigt. {#setting.trimEnds}\n- Macht außerdem aus jeder Folge von Leerzeichen innerhalb einer Zeile ein einziges Leerzeichen. {#setting.trimCollapse}\n- Behält oder entfernt die Zeilen, die einen Text enthalten. Der Text selbst wird nicht gespeichert.\n  {#setting.filterEnabled}\n- Ob {{ui:steps.filter}} die passenden Zeilen behält oder entfernt. {#setting.filterMode}\n- Unterscheidet Groß- und Kleinbuchstaben, wenn {{ui:steps.filter}} nach seinem Text sucht. {#setting.filterMatchCase}\n- Entfernt leere Zeilen und Zeilen, die nur aus Leerzeichen bestehen. {#setting.blankEnabled}\n- Jede Leerzeile oder nur die zweite und alle weiteren jeder Folge. {#setting.blankMode}\n- Findet Zeilen, die irgendwo in der Liste wiederkehren, nicht nur direkt nebeneinander. {#setting.duplicatesEnabled}\n- Was behalten wird: die erste jeder Zeile, nur die Zeilen, die sich wiederholen, nur die, die das nicht tun, oder jede\n  Zeile einmal mit der Anzahl ihres Vorkommens und einem Tabulator davor. {#setting.duplicatesMode}\n- Behandelt Apple und apple als dieselbe Zeile. {#setting.duplicatesIgnoreCase}\n- Behandelt Zeilen, die sich nur in Leerzeichen und Tabulatoren unterscheiden, als dieselbe Zeile.\n  {#setting.duplicatesIgnoreWhitespace}\n- Sortiert, kehrt um oder mischt die Zeilen. {#setting.orderEnabled}\n- {{ui:choices.orderKind.sort}}, {{ui:choices.orderKind.reverse}} oder {{ui:choices.orderKind.shuffle}}. Eine Mischung\n  bleibt gleich, während Sie andere Schritte bearbeiten; {{ui:options.shuffleAgain}} zieht eine neue. {#setting.orderKind}\n- Wie {{ui:choices.orderKind.sort}} Zeilen vergleicht: als Text, mit darin enthaltenen Zahlen als Zahlen, nach der Zahl\n  am Anfang, nach Länge oder nach Unicode-Codepoint (die Reihenfolge von `LC_ALL=C sort`). Zeilen, die gleich\n  vergleichen, behalten ihre Reihenfolge. {#setting.orderSort}\n- Sortiert vom Ende her: Z bis A, die größte Zahl zuerst. {#setting.orderDescending}\n- Für {{ui:choices.sortBy.alphabetical}} und {{ui:choices.sortBy.natural}}: Unterscheiden sich zwei Zeilen nur in der\n  Groß- und Kleinschreibung, steht die mit dem Großbuchstaben zuerst. {#setting.orderUppercaseFirst}\n- Fügt vor und nach jeder Zeile einen Text hinzu. {#setting.affixEnabled}\n- Der Text vor jeder Zeile, wörtlich genommen. {#setting.affixPrefix}\n- Der Text nach jeder Zeile, wörtlich genommen. {#setting.affixSuffix}\n- Setzt eine Nummer an den Anfang jeder Zeile. {#setting.numberEnabled}\n- Was auf die Nummer folgt. {#setting.numberFormat}\n- Die erste Nummer. {#setting.numberStart}\n- Richtet die Nummern aus, wenn sie unterschiedlich breit sind. {#setting.numberPad}\n- Fügt alle Zeilen zu einer zusammen, mit einem Trennzeichen dazwischen. {#setting.joinEnabled}\n- Das Trennzeichen, das {{ui:steps.join}} zwischen die Zeilen setzt. {#setting.joinWith}\n- Das Trennzeichen für {{ui:choices.joinWith.custom}}, wörtlich genommen. {#setting.joinCustom}\n\n## Grenzen {#limits}\n\n{{facts.limits}}\n\n## Was auf Ihrem Computer bleibt {#privacy}\n\n{{facts.history}}\n\n## Fragen und Antworten {#faq}\n\n### Entfernt es Duplikate ohne Sortieren und nicht nur direkt nebeneinander? {#faq.duplicates}\n\n{{ui:steps.duplicates}} findet eine Zeile, die irgendwo in der Liste wiederkehrt, nicht nur neben ihrem Zwilling, und\nbehält die erste jeder Zeile an ihrem Platz: Die Reihenfolge bleibt, wie sie war, es sei denn, {{ui:steps.order}} ist\nebenfalls eingeschaltet. {{ui:options.ignoreCase}} und {{ui:options.ignoreWhitespace}} erweitern, was als dieselbe Zeile\ngilt; die erste Schreibweise bleibt erhalten. Zeilen, die gleich aussehen, aber mit verschiedenen Codepoints geschrieben\nsind, etwa `é` als ein Zeichen oder als `e` mit Akzent, gelten als gleich. {{ui:choices.duplicatesMode.count}} schreibt\njede Zeile einmal mit der Anzahl ihres Vorkommens und einem Tabulator davor.\n\n### Warum steht file10 vor file2? {#faq.natural}\n\n{{ui:choices.sortBy.alphabetical}} vergleicht Zeilen als Text, Zeichen für Zeichen, und `1` kommt vor `2`.\n{{ui:choices.sortBy.natural}} liest die Zahlen innerhalb einer Zeile als Zahlen.\n\n### Was ist der Unterschied zwischen den Sortierreihenfolgen? {#faq.sort}\n\n- {{ui:choices.sortBy.alphabetical}}: die Reihenfolge eines Wörterbuchs, mit dem\n  [`Intl.Collator`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/Collator) des\n  Browsers auf Englisch eingestellt, also in jeder Browsersprache gleich. Groß- und Kleinbuchstaben gelten als derselbe\n  Buchstabe, es sei denn, {{ui:options.uppercaseFirst}} ist eingeschaltet.\n- {{ui:choices.sortBy.natural}}: dasselbe, mit Zahlen innerhalb der Zeile als Zahlen gelesen.\n- {{ui:choices.sortBy.numeric}}: nach der Zahl am Anfang der Zeile. Zeilen, die nicht mit einer Zahl beginnen, stehen\n  nach den anderen, in ihrer Reihenfolge, in jeder Richtung.\n- {{ui:choices.sortBy.length}}: nach der Zahl der Zeichen.\n- {{ui:choices.sortBy.codepoint}}: nach Unicode-Codepoint, der Reihenfolge von `LC_ALL=C sort`: Großbuchstaben vor\n  Kleinbuchstaben.\n\nZeilen, die gleich vergleichen, behalten ihre Reihenfolge. {{ui:choices.direction.descending}} kehrt den Vergleich um.\n\n### Bleiben Windows-Zeilenenden erhalten? {#faq.endings}\n\nEine Zeile endet bei `\\r\\n`, `\\n` oder einem einzelnen `\\r`, daher wird ein Text von Windows, Linux oder einem alten Mac\ngleich gelesen. Das Ergebnis hat `\\n` zwischen seinen Zeilen; ein Zeilenumbruch am Ende der Eingabe bleibt am Ende des\nErgebnisses. U+2028, U+2029, ein Seitenvorschub und ein vertikaler Tabulator beenden keine Zeile.\n\n### Ist das Mischen zufällig? {#faq.shuffle}\n\nJa. {{ui:choices.orderKind.shuffle}} ist das Fisher-Yates-Mischen mit dem kryptografischen Zufallsgenerator des Browsers\n([`crypto.getRandomValues`](https://developer.mozilla.org/en-US/docs/Web/API/Crypto/getRandomValues)): Jede Reihenfolge\nist gleich wahrscheinlich, und gleiche Zeilen bleiben nicht beisammen. Eine Mischung bleibt gleich, während Sie andere\nSchritte bearbeiten; {{ui:options.shuffleAgain}} zieht eine neue.\n\n### In welcher Reihenfolge werden die Schritte angewandt? {#faq.order}\n\nImmer von oben nach unten, in der Reihenfolge, die die Seite zeigt: {{ui:steps.split}}, {{ui:steps.trim}},\n{{ui:steps.filter}}, {{ui:steps.blank}}, {{ui:steps.duplicates}}, {{ui:steps.order}}, {{ui:steps.affix}},\n{{ui:steps.number}}, {{ui:steps.join}}. Zeilen werden also getrimmt, bevor nach Duplikaten gesucht wird, und sortiert,\nbevor sie nummeriert werden. Für eine andere Reihenfolge drücken Sie {{ui:panes.useAsInput}}: Das Ergebnis wird zur\nEingabe, jeder Schritt wird ausgeschaltet, und Sie können einen zweiten Durchgang starten.\n\n### Kann {{ui:steps.filter}} einen regulären Ausdruck nehmen? {#faq.filter}\n\nNein. {{ui:steps.filter}} behält oder entfernt die Zeilen, die seinen Text wie geschrieben enthalten, wobei Groß- und\nKleinbuchstaben gleich gelten, es sei denn, {{ui:options.matchCase}} ist eingeschaltet. {{tool:regexp}} testet einen\nregulären Ausdruck.\n\n### Wie viel Text kann es verarbeiten? {#faq.limits}\n\nBis zu {{facts.limits.LIMITS.maxLines}} Zeilen und {{facts.limits.LIMITS.maxChars}} Zeichen; auch ein Aufteilen, das mehr\nZeilen ergäbe, wird abgelehnt. Bis zu {{facts.limits.LIMITS.liveLines}} Zeilen und {{facts.limits.LIMITS.liveChars}}\nZeichen werden bei jeder Änderung verarbeitet. Ein größerer Text wird {{facts.limits.SETTLE_MS}} ms nach der letzten\nÄnderung in einem Hintergrund-Worker verarbeitet, die Seite bleibt also bedienbar.\n\n### Wird mein Text irgendwohin gesendet? {#faq.sent}\n\nNein. Die Schritte laufen im Browser-Tab, der Code des Werkzeugs stellt keine Netzwerkanfrage, und es funktioniert\noffline. Mit Pro speichert der Verlauf die Zeilen in diesem Browser unverschlüsselt: Ein Master-Passwort verschlüsselt\nsie nicht.\n\n## Ähnliche Werkzeuge {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   },
    "en": {
     "front": {
      "slug": "lines",
@@ -1619,6 +1818,796 @@
      ]
     },
     "body": "\n# Sort, deduplicate and clean up lines of text\n\n{{facts.summary}}\n\n{{media.demo}}\n\nLines takes a list, such as addresses, ids, file names or log lines, and runs it through steps you turn on: split,\ntrim, filter, remove blank lines, handle duplicates, sort, add a prefix and a suffix, number, join. It runs in the\nbrowser tab and works offline: the text is never sent anywhere.\n\n## How it works {#how}\n\nPaste or type the text into {{ui:panes.input}}. The result appears in {{ui:panes.result}} at once and follows every\nchange. Each step under {{ui:steps.title}} is a checkbox with its options; the steps are applied from top to bottom, in\nthe order the page shows. With every step off, the result is the input.\n\nThe steps that change the number of lines, {{ui:steps.split}}, {{ui:steps.filter}}, {{ui:steps.blank}} and\n{{ui:steps.duplicates}}, say how many lines they added or removed. Under the result the tool says how many lines came in\nand how many went out. {{ui:panes.useAsInput}} puts the result into the input and turns every step off, for a second\npass in another order.\n\nA text of up to {{facts.limits.LIMITS.liveLines}} lines and {{facts.limits.LIMITS.liveChars}} characters is processed\non every change. A larger one is processed in a background worker {{facts.limits.SETTLE_MS}} ms after the last change,\nso the page keeps answering. The tool takes up to {{facts.limits.LIMITS.maxLines}} lines and\n{{facts.limits.LIMITS.maxChars}} characters.\n\n## Step by step {#steps}\n\n### Clean up a list of addresses {#tour.main}\n\n1. Paste a list, one item per line. {#step.main.paste}\n2. {{ui:steps.trim}} takes the spaces off both ends. {#step.main.trim}\n3. {{ui:steps.duplicates}} drops the repeats and counts them. {#step.main.duplicates}\n4. {{ui:steps.order}} sorts what is left from A to Z. {#step.main.order}\n\n### Natural order {#tour.natural}\n\n{{media.shot.natural}}\n\n1. Paste file names. {#step.natural.paste}\n2. {{ui:steps.order}} sorts them character by character: file10 before file2. {#step.natural.order}\n3. {{ui:choices.sortBy.natural}} reads the numbers as numbers. {#step.natural.natural}\n\n### A list for SQL {#tour.sql}\n\n{{media.shot.joined}}\n\n1. Paste ids, one per line. {#step.sql.paste}\n2. Turn on {{ui:steps.affix}}. {#step.sql.affix}\n3. Put a quote in {{ui:options.prefix}}. {#step.sql.prefix}\n4. And one in {{ui:options.suffix}}. {#step.sql.suffix}\n5. {{ui:steps.join}}: the list for an SQL IN (…). {#step.sql.join}\n\n## Settings {#settings}\n\n{{facts.settings}}\n\n- Splits every line at a separator, so a comma-separated list becomes one item per line. {#setting.splitEnabled}\n- The separator {{ui:steps.split}} cuts at. {#setting.splitOn}\n- The separator for {{ui:choices.splitOn.custom}}, taken literally. {#setting.splitCustom}\n- Removes spaces, tabs and other blank characters at the ends of every line. {#setting.trimEnabled}\n- Which ends {{ui:steps.trim}} cleans. {#setting.trimEnds}\n- Also turns every run of spaces inside a line into one space. {#setting.trimCollapse}\n- Keeps or removes the lines that contain a text. The text itself is not saved. {#setting.filterEnabled}\n- Whether {{ui:steps.filter}} keeps or removes the lines that match. {#setting.filterMode}\n- Tells capital letters from small ones when {{ui:steps.filter}} looks for its text. {#setting.filterMatchCase}\n- Removes empty lines and lines of spaces only. {#setting.blankEnabled}\n- Every blank line, or only the second and later ones of each run. {#setting.blankMode}\n- Finds lines that repeat anywhere in the list, not only next to each other. {#setting.duplicatesEnabled}\n- What to keep: the first of each line, only the lines that repeat, only the lines that do not, or each line once with\n  the number of times it occurs and a tab before it. {#setting.duplicatesMode}\n- Treats Apple and apple as the same line. {#setting.duplicatesIgnoreCase}\n- Treats lines that differ only in spaces and tabs as the same line. {#setting.duplicatesIgnoreWhitespace}\n- Sorts, reverses or shuffles the lines. {#setting.orderEnabled}\n- {{ui:choices.orderKind.sort}}, {{ui:choices.orderKind.reverse}} or {{ui:choices.orderKind.shuffle}}. A shuffle stays\n  the same while you edit other steps; {{ui:options.shuffleAgain}} draws a new one. {#setting.orderKind}\n- How {{ui:choices.orderKind.sort}} compares lines: as text, with numbers inside read as numbers, by the number at the\n  start, by length, or by Unicode code point (the order of `LC_ALL=C sort`). Lines that compare equal keep their order.\n  {#setting.orderSort}\n- Sorts from the end: Z to A, the largest number first. {#setting.orderDescending}\n- For {{ui:choices.sortBy.alphabetical}} and {{ui:choices.sortBy.natural}}: when two lines differ only in case, the one\n  with the capital comes first. {#setting.orderUppercaseFirst}\n- Adds a text before and after every line. {#setting.affixEnabled}\n- The text before every line, taken literally. {#setting.affixPrefix}\n- The text after every line, taken literally. {#setting.affixSuffix}\n- Puts a number at the start of every line. {#setting.numberEnabled}\n- What follows the number. {#setting.numberFormat}\n- The first number. {#setting.numberStart}\n- Lines the numbers up when they have different widths. {#setting.numberPad}\n- Joins all the lines into one, with a separator between them. {#setting.joinEnabled}\n- The separator {{ui:steps.join}} puts between the lines. {#setting.joinWith}\n- The separator for {{ui:choices.joinWith.custom}}, taken literally. {#setting.joinCustom}\n\n## Limits {#limits}\n\n{{facts.limits}}\n\n## What stays on your computer {#privacy}\n\n{{facts.history}}\n\n## Questions and answers {#faq}\n\n### Does it remove duplicates without sorting, and only next to each other? {#faq.duplicates}\n\n{{ui:steps.duplicates}} finds a line that repeats anywhere in the list, not only next to its twin, and keeps the first\nof each in its place: the order stays as it was unless {{ui:steps.order}} is on too. {{ui:options.ignoreCase}} and\n{{ui:options.ignoreWhitespace}} widen what counts as the same line; the first spelling is kept. Lines that look the same\nbut are written with different code points, such as `é` as one character or as `e` with an accent, count as the same.\n{{ui:choices.duplicatesMode.count}} writes each line once with the number of times it occurs and a tab before it.\n\n### Why does file10 come before file2? {#faq.natural}\n\n{{ui:choices.sortBy.alphabetical}} compares lines as text, character by character, and `1` comes before `2`.\n{{ui:choices.sortBy.natural}} reads the numbers inside a line as numbers.\n\n### What is the difference between the sort orders? {#faq.sort}\n\n- {{ui:choices.sortBy.alphabetical}}: the order of a dictionary, with the browser's\n  [`Intl.Collator`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/Collator) set\n  to English, so it is the same in every browser language. Capital and small letters count as the same letter unless\n  {{ui:options.uppercaseFirst}} is on.\n- {{ui:choices.sortBy.natural}}: the same, with numbers inside the line read as numbers.\n- {{ui:choices.sortBy.numeric}}: by the number at the start of the line. Lines that do not start with a number go after\n  the others, in their order, in either direction.\n- {{ui:choices.sortBy.length}}: by the number of characters.\n- {{ui:choices.sortBy.codepoint}}: by Unicode code point, the order of `LC_ALL=C sort`: capitals before small letters.\n\nLines that compare equal keep their order. {{ui:choices.direction.descending}} reverses the comparison.\n\n### Does it keep Windows line endings? {#faq.endings}\n\nA line ends at `\\r\\n`, `\\n` or a lone `\\r`, so a text from Windows, Linux or an old Mac is read the same way. The result\nhas `\\n` between its lines; a line break at the end of the input stays at the end of the result. U+2028, U+2029, a form\nfeed and a vertical tab do not end a line.\n\n### Is the shuffle random? {#faq.shuffle}\n\nYes. {{ui:choices.orderKind.shuffle}} is the Fisher–Yates shuffle with the browser's cryptographic random generator\n([`crypto.getRandomValues`](https://developer.mozilla.org/en-US/docs/Web/API/Crypto/getRandomValues)): every order is\nequally likely, and lines that are the same are not kept together. A shuffle stays the same while you edit other steps;\n{{ui:options.shuffleAgain}} draws a new one.\n\n### In which order are the steps applied? {#faq.order}\n\nAlways from top to bottom, in the order the page shows: {{ui:steps.split}}, {{ui:steps.trim}}, {{ui:steps.filter}},\n{{ui:steps.blank}}, {{ui:steps.duplicates}}, {{ui:steps.order}}, {{ui:steps.affix}}, {{ui:steps.number}},\n{{ui:steps.join}}. So lines are trimmed before duplicates are looked for, and sorted before they are numbered. For\nanother order, press {{ui:panes.useAsInput}}: the result becomes the input, every step is turned off, and you can run a\nsecond pass.\n\n### Can {{ui:steps.filter}} take a regular expression? {#faq.filter}\n\nNo. {{ui:steps.filter}} keeps or removes the lines that contain its text as written, with capital and small letters the\nsame unless {{ui:options.matchCase}} is on. {{tool:regexp}} tests a regular expression.\n\n### How much text can it take? {#faq.limits}\n\nUp to {{facts.limits.LIMITS.maxLines}} lines and {{facts.limits.LIMITS.maxChars}} characters; a split that would give\nmore lines is refused too. Up to {{facts.limits.LIMITS.liveLines}} lines and {{facts.limits.LIMITS.liveChars}}\ncharacters are processed on every change. A larger text is processed in a background worker {{facts.limits.SETTLE_MS}}\nms after the last change, so the page keeps answering.\n\n### Is my text sent anywhere? {#faq.sent}\n\nNo. The steps run in the browser tab, the tool's code makes no network request, and it works offline. With Pro, the\nhistory keeps the lines in this browser, in clear: a master password does not encrypt them.\n\n## Related tools {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   },
+   "es": {
+    "front": {
+     "slug": "lines",
+     "params": {
+      "demo": {
+       "tour": "main",
+       "poster": "sorted"
+      },
+      "settings": {
+       "splitEnabled": {
+        "label": "ui:steps.split"
+       },
+       "splitOn": {
+        "label": "ui:options.splitOn",
+        "values": {
+         "comma": "ui:choices.splitOn.comma",
+         "semicolon": "ui:choices.splitOn.semicolon",
+         "tab": "ui:choices.splitOn.tab",
+         "pipe": "ui:choices.splitOn.pipe",
+         "whitespace": "ui:choices.splitOn.whitespace",
+         "custom": "ui:choices.splitOn.custom"
+        }
+       },
+       "splitCustom": {
+        "label": "ui:options.customSeparator"
+       },
+       "trimEnabled": {
+        "label": "ui:steps.trim"
+       },
+       "trimEnds": {
+        "label": "ui:options.trimWhere",
+        "values": {
+         "both": "ui:choices.trimWhere.both",
+         "start": "ui:choices.trimWhere.start",
+         "end": "ui:choices.trimWhere.end"
+        }
+       },
+       "trimCollapse": {
+        "label": "ui:options.collapse"
+       },
+       "filterEnabled": {
+        "label": "ui:steps.filter"
+       },
+       "filterMode": {
+        "label": "ui:options.filterMode",
+        "values": {
+         "keep": "ui:choices.filterMode.keep",
+         "remove": "ui:choices.filterMode.remove"
+        }
+       },
+       "filterMatchCase": {
+        "label": "ui:options.matchCase"
+       },
+       "blankEnabled": {
+        "label": "ui:steps.blank"
+       },
+       "blankMode": {
+        "label": "ui:options.whichBlank",
+        "values": {
+         "all": "ui:choices.blankMode.all",
+         "repeated": "ui:choices.blankMode.repeated"
+        }
+       },
+       "duplicatesEnabled": {
+        "label": "ui:steps.duplicates",
+        "shot": "deduplicated"
+       },
+       "duplicatesMode": {
+        "label": "ui:options.duplicatesMode",
+        "values": {
+         "remove": "ui:choices.duplicatesMode.remove",
+         "duplicated": "ui:choices.duplicatesMode.duplicated",
+         "unique": "ui:choices.duplicatesMode.unique",
+         "count": "ui:choices.duplicatesMode.count"
+        }
+       },
+       "duplicatesIgnoreCase": {
+        "label": "ui:options.ignoreCase"
+       },
+       "duplicatesIgnoreWhitespace": {
+        "label": "ui:options.ignoreWhitespace"
+       },
+       "orderEnabled": {
+        "label": "ui:steps.order",
+        "shot": "sorted"
+       },
+       "orderKind": {
+        "label": "ui:options.order",
+        "values": {
+         "sort": "ui:choices.orderKind.sort",
+         "reverse": "ui:choices.orderKind.reverse",
+         "shuffle": "ui:choices.orderKind.shuffle"
+        }
+       },
+       "orderSort": {
+        "label": "ui:options.sortBy",
+        "values": {
+         "alphabetical": "ui:choices.sortBy.alphabetical",
+         "natural": "ui:choices.sortBy.natural",
+         "numeric": "ui:choices.sortBy.numeric",
+         "length": "ui:choices.sortBy.length",
+         "codepoint": "ui:choices.sortBy.codepoint"
+        },
+        "shot": "natural"
+       },
+       "orderDescending": {
+        "label": "ui:options.direction"
+       },
+       "orderUppercaseFirst": {
+        "label": "ui:options.uppercaseFirst"
+       },
+       "affixEnabled": {
+        "label": "ui:steps.affix"
+       },
+       "affixPrefix": {
+        "label": "ui:options.prefix"
+       },
+       "affixSuffix": {
+        "label": "ui:options.suffix"
+       },
+       "numberEnabled": {
+        "label": "ui:steps.number"
+       },
+       "numberFormat": {
+        "label": "ui:options.numberFormat",
+        "values": {
+         "dot": "ui:choices.numberFormat.dot",
+         "paren": "ui:choices.numberFormat.paren",
+         "colon": "ui:choices.numberFormat.colon",
+         "space": "ui:choices.numberFormat.space",
+         "tab": "ui:choices.numberFormat.tab"
+        }
+       },
+       "numberStart": {
+        "label": "ui:options.startAt",
+        "values": {
+         "0": "ui:choices.startAt.0",
+         "1": "ui:choices.startAt.1"
+        }
+       },
+       "numberPad": {
+        "label": "ui:options.padding",
+        "values": {
+         "none": "ui:choices.padding.none",
+         "spaces": "ui:choices.padding.spaces",
+         "zeros": "ui:choices.padding.zeros"
+        }
+       },
+       "joinEnabled": {
+        "label": "ui:steps.join",
+        "shot": "joined"
+       },
+       "joinWith": {
+        "label": "ui:options.joinWith",
+        "values": {
+         "comma-space": "ui:choices.joinWith.comma-space",
+         "comma": "ui:choices.joinWith.comma",
+         "semicolon-space": "ui:choices.joinWith.semicolon-space",
+         "space": "ui:choices.joinWith.space",
+         "tab": "ui:choices.joinWith.tab",
+         "pipe": "ui:choices.joinWith.pipe",
+         "nothing": "ui:choices.joinWith.nothing",
+         "custom": "ui:choices.joinWith.custom"
+        }
+       },
+       "joinCustom": {
+        "label": "ui:options.customJoinSeparator"
+       }
+      },
+      "limits": [
+       "LIMITS.maxLines",
+       "LIMITS.maxChars",
+       "LIMITS.liveLines",
+       "LIMITS.liveChars",
+       "SETTLE_MS"
+      ],
+      "keyphrases": [
+       "ordenar líneas",
+       "quitar líneas duplicadas"
+      ]
+     },
+     "title": "Ordenar, deduplicar y limpiar líneas de texto",
+     "description": "Ordena líneas, quita duplicados y líneas en blanco, recorta, filtra, numera y une una lista en la pestaña. Nueve pasos, un resultado; el texto no sale de tu PC.",
+     "draft": true,
+     "keywords": [
+      "ordenar líneas",
+      "quitar líneas duplicadas",
+      "orden natural",
+      "quitar líneas en blanco",
+      "recortar líneas",
+      "numerar líneas",
+      "unir líneas",
+      "contar repeticiones"
+     ]
+    },
+    "body": "\n# Ordenar, deduplicar y limpiar líneas de texto\n\n{{facts.summary}}\n\n{{media.demo}}\n\nLines toma una lista, como direcciones, ids, nombres de archivo o líneas de log, y la pasa por los pasos que actives:\ndividir, recortar, filtrar, quitar líneas en blanco, tratar duplicados, ordenar, añadir prefijo y sufijo, numerar y unir.\nFunciona en la pestaña del navegador, sin conexión: el texto no se envía a ningún sitio.\n\n## Cómo funciona {#how}\n\nPega o escribe el texto en {{ui:panes.input}}. El resultado aparece en {{ui:panes.result}} al instante y sigue cada\ncambio. Cada paso bajo {{ui:steps.title}} es una casilla con sus opciones; los pasos se aplican de arriba abajo, en el\norden que muestra la página. Con todos los pasos desactivados, el resultado es la entrada.\n\nLos pasos que cambian el número de líneas, {{ui:steps.split}}, {{ui:steps.filter}}, {{ui:steps.blank}} y\n{{ui:steps.duplicates}}, dicen cuántas líneas añadieron o quitaron. Bajo el resultado, la herramienta dice cuántas\nlíneas entraron y cuántas salieron. {{ui:panes.useAsInput}} pone el resultado en la entrada y desactiva todos los pasos,\npara una segunda pasada en otro orden.\n\nUn texto de hasta {{facts.limits.LIMITS.liveLines}} líneas y {{facts.limits.LIMITS.liveChars}} caracteres se procesa en\ncada cambio. Uno mayor se procesa en un worker en segundo plano {{facts.limits.SETTLE_MS}} ms después del último\ncambio, así que la página sigue respondiendo. La herramienta admite hasta {{facts.limits.LIMITS.maxLines}} líneas y\n{{facts.limits.LIMITS.maxChars}} caracteres.\n\n## Paso a paso {#steps}\n\n### Limpia una lista de direcciones {#tour.main}\n\n1. Pega una lista, un elemento por línea. {#step.main.paste}\n2. {{ui:steps.trim}} quita los espacios de ambos extremos. {#step.main.trim}\n3. {{ui:steps.duplicates}} quita las repeticiones y las cuenta. {#step.main.duplicates}\n4. {{ui:steps.order}} ordena lo que queda de la A a la Z. {#step.main.order}\n\n### Orden natural {#tour.natural}\n\n{{media.shot.natural}}\n\n1. Pega nombres de archivo. {#step.natural.paste}\n2. {{ui:steps.order}} los ordena carácter a carácter: file10 antes que file2. {#step.natural.order}\n3. {{ui:choices.sortBy.natural}} lee los números como números. {#step.natural.natural}\n\n### Una lista para SQL {#tour.sql}\n\n{{media.shot.joined}}\n\n1. Pega ids, uno por línea. {#step.sql.paste}\n2. Activa {{ui:steps.affix}}. {#step.sql.affix}\n3. Pon una comilla en {{ui:options.prefix}}. {#step.sql.prefix}\n4. Y otra en {{ui:options.suffix}}. {#step.sql.suffix}\n5. {{ui:steps.join}}: la lista para un IN (…) de SQL. {#step.sql.join}\n\n## Ajustes {#settings}\n\n{{facts.settings}}\n\n- Divide cada línea en un separador, así que una lista separada por comas pasa a tener un elemento por línea.\n  {#setting.splitEnabled}\n- El separador por el que corta {{ui:steps.split}}. {#setting.splitOn}\n- El separador de {{ui:choices.splitOn.custom}}, tomado literalmente. {#setting.splitCustom}\n- Quita espacios, tabuladores y otros caracteres en blanco en los extremos de cada línea. {#setting.trimEnabled}\n- Qué extremos limpia {{ui:steps.trim}}. {#setting.trimEnds}\n- También convierte cada serie de espacios dentro de una línea en un solo espacio. {#setting.trimCollapse}\n- Conserva o quita las líneas que contienen un texto. El texto en sí no se guarda. {#setting.filterEnabled}\n- Si {{ui:steps.filter}} conserva o quita las líneas que coinciden. {#setting.filterMode}\n- Distingue mayúsculas de minúsculas cuando {{ui:steps.filter}} busca su texto. {#setting.filterMatchCase}\n- Quita las líneas vacías y las que solo tienen espacios. {#setting.blankEnabled}\n- Todas las líneas en blanco, o solo la segunda y las siguientes de cada serie. {#setting.blankMode}\n- Encuentra líneas que se repiten en cualquier parte de la lista, no solo una junto a otra. {#setting.duplicatesEnabled}\n- Qué conservar: la primera de cada línea, solo las líneas que se repiten, solo las que no, o cada línea una vez con el\n  número de veces que aparece y un tabulador delante. {#setting.duplicatesMode}\n- Trata Apple y apple como la misma línea. {#setting.duplicatesIgnoreCase}\n- Trata como la misma línea las que solo se diferencian en espacios y tabuladores. {#setting.duplicatesIgnoreWhitespace}\n- Ordena, invierte o mezcla las líneas. {#setting.orderEnabled}\n- {{ui:choices.orderKind.sort}}, {{ui:choices.orderKind.reverse}} o {{ui:choices.orderKind.shuffle}}. Una mezcla se\n  mantiene mientras editas otros pasos; {{ui:options.shuffleAgain}} saca una nueva. {#setting.orderKind}\n- Cómo compara líneas {{ui:choices.orderKind.sort}}: como texto, con los números de dentro leídos como números, por el\n  número del principio, por longitud o por punto de código Unicode (el orden de `LC_ALL=C sort`). Las líneas que\n  comparan igual conservan su orden. {#setting.orderSort}\n- Ordena desde el final: de la Z a la A, el número mayor primero. {#setting.orderDescending}\n- Para {{ui:choices.sortBy.alphabetical}} y {{ui:choices.sortBy.natural}}: cuando dos líneas solo se diferencian en las\n  mayúsculas, va primero la que tiene la mayúscula. {#setting.orderUppercaseFirst}\n- Añade un texto antes y después de cada línea. {#setting.affixEnabled}\n- El texto antes de cada línea, tomado literalmente. {#setting.affixPrefix}\n- El texto después de cada línea, tomado literalmente. {#setting.affixSuffix}\n- Pone un número al principio de cada línea. {#setting.numberEnabled}\n- Lo que sigue al número. {#setting.numberFormat}\n- El primer número. {#setting.numberStart}\n- Alinea los números cuando tienen anchos distintos. {#setting.numberPad}\n- Une todas las líneas en una, con un separador entre ellas. {#setting.joinEnabled}\n- El separador que {{ui:steps.join}} pone entre las líneas. {#setting.joinWith}\n- El separador de {{ui:choices.joinWith.custom}}, tomado literalmente. {#setting.joinCustom}\n\n## Límites {#limits}\n\n{{facts.limits}}\n\n## Qué se queda en tu ordenador {#privacy}\n\n{{facts.history}}\n\n## Preguntas y respuestas {#faq}\n\n### ¿Quita duplicados sin ordenar, y no solo los contiguos? {#faq.duplicates}\n\n{{ui:steps.duplicates}} encuentra una línea que se repite en cualquier parte de la lista, no solo junto a su gemela, y\nconserva la primera de cada una en su sitio: el orden queda como estaba salvo que {{ui:steps.order}} también esté\nactivado. {{ui:options.ignoreCase}} y {{ui:options.ignoreWhitespace}} amplían lo que cuenta como la misma línea; se\nconserva la primera grafía. Las líneas que se ven iguales pero se escriben con puntos de código distintos, como `é` en\nun solo carácter o como `e` con un acento, cuentan como la misma. {{ui:choices.duplicatesMode.count}} escribe cada línea\nuna vez con el número de veces que aparece y un tabulador delante.\n\n### ¿Por qué file10 va antes que file2? {#faq.natural}\n\n{{ui:choices.sortBy.alphabetical}} compara las líneas como texto, carácter a carácter, y `1` va antes que `2`.\n{{ui:choices.sortBy.natural}} lee como números los números de dentro de una línea.\n\n### ¿Qué diferencia hay entre los órdenes? {#faq.sort}\n\n- {{ui:choices.sortBy.alphabetical}}: el orden de un diccionario, con el\n  [`Intl.Collator`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/Collator) del\n  navegador configurado en inglés, así que es igual en cualquier idioma del navegador. Las mayúsculas y las minúsculas\n  cuentan como la misma letra salvo que {{ui:options.uppercaseFirst}} esté activado.\n- {{ui:choices.sortBy.natural}}: lo mismo, con los números de dentro de la línea leídos como números.\n- {{ui:choices.sortBy.numeric}}: por el número del principio de la línea. Las líneas que no empiezan con un número van\n  después de las demás, en su orden, en cualquier sentido.\n- {{ui:choices.sortBy.length}}: por el número de caracteres.\n- {{ui:choices.sortBy.codepoint}}: por punto de código Unicode, el orden de `LC_ALL=C sort`: las mayúsculas antes que\n  las minúsculas.\n\nLas líneas que comparan igual conservan su orden. {{ui:choices.direction.descending}} invierte la comparación.\n\n### ¿Conserva los finales de línea de Windows? {#faq.endings}\n\nUna línea termina en `\\r\\n`, `\\n` o un `\\r` suelto, así que un texto de Windows, Linux o un Mac antiguo se lee igual. El\nresultado tiene `\\n` entre sus líneas; un salto de línea al final de la entrada se queda al final del resultado. U+2028,\nU+2029, un salto de página y un tabulador vertical no terminan una línea.\n\n### ¿La mezcla es aleatoria? {#faq.shuffle}\n\nSí. {{ui:choices.orderKind.shuffle}} es la mezcla de Fisher–Yates con el generador aleatorio criptográfico del\nnavegador ([`crypto.getRandomValues`](https://developer.mozilla.org/en-US/docs/Web/API/Crypto/getRandomValues)): todos\nlos órdenes son igual de probables, y las líneas iguales no se mantienen juntas. Una mezcla se mantiene mientras editas\notros pasos; {{ui:options.shuffleAgain}} saca una nueva.\n\n### ¿En qué orden se aplican los pasos? {#faq.order}\n\nSiempre de arriba abajo, en el orden que muestra la página: {{ui:steps.split}}, {{ui:steps.trim}}, {{ui:steps.filter}},\n{{ui:steps.blank}}, {{ui:steps.duplicates}}, {{ui:steps.order}}, {{ui:steps.affix}}, {{ui:steps.number}},\n{{ui:steps.join}}. Así, las líneas se recortan antes de buscar duplicados y se ordenan antes de numerarse. Para otro\norden, pulsa {{ui:panes.useAsInput}}: el resultado pasa a ser la entrada, todos los pasos se desactivan y puedes hacer\nuna segunda pasada.\n\n### ¿Puede {{ui:steps.filter}} aceptar una expresión regular? {#faq.filter}\n\nNo. {{ui:steps.filter}} conserva o quita las líneas que contienen su texto tal como está escrito, con mayúsculas y\nminúsculas iguales salvo que {{ui:options.matchCase}} esté activado. {{tool:regexp}} prueba una expresión regular.\n\n### ¿Cuánto texto admite? {#faq.limits}\n\nHasta {{facts.limits.LIMITS.maxLines}} líneas y {{facts.limits.LIMITS.maxChars}} caracteres; también se rechaza una\ndivisión que daría más líneas. Hasta {{facts.limits.LIMITS.liveLines}} líneas y {{facts.limits.LIMITS.liveChars}}\ncaracteres se procesan en cada cambio. Un texto mayor se procesa en un worker en segundo plano\n{{facts.limits.SETTLE_MS}} ms después del último cambio, así que la página sigue respondiendo.\n\n### ¿Se envía mi texto a algún sitio? {#faq.sent}\n\nNo. Los pasos se ejecutan en la pestaña del navegador, el código de la herramienta no hace ninguna petición de red y\nfunciona sin conexión. Con Pro, el historial guarda las líneas en este navegador, en claro: una contraseña maestra no\nlas cifra.\n\n## Herramientas relacionadas {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   },
+   "fr": {
+    "front": {
+     "slug": "lines",
+     "params": {
+      "demo": {
+       "tour": "main",
+       "poster": "sorted"
+      },
+      "settings": {
+       "splitEnabled": {
+        "label": "ui:steps.split"
+       },
+       "splitOn": {
+        "label": "ui:options.splitOn",
+        "values": {
+         "comma": "ui:choices.splitOn.comma",
+         "semicolon": "ui:choices.splitOn.semicolon",
+         "tab": "ui:choices.splitOn.tab",
+         "pipe": "ui:choices.splitOn.pipe",
+         "whitespace": "ui:choices.splitOn.whitespace",
+         "custom": "ui:choices.splitOn.custom"
+        }
+       },
+       "splitCustom": {
+        "label": "ui:options.customSeparator"
+       },
+       "trimEnabled": {
+        "label": "ui:steps.trim"
+       },
+       "trimEnds": {
+        "label": "ui:options.trimWhere",
+        "values": {
+         "both": "ui:choices.trimWhere.both",
+         "start": "ui:choices.trimWhere.start",
+         "end": "ui:choices.trimWhere.end"
+        }
+       },
+       "trimCollapse": {
+        "label": "ui:options.collapse"
+       },
+       "filterEnabled": {
+        "label": "ui:steps.filter"
+       },
+       "filterMode": {
+        "label": "ui:options.filterMode",
+        "values": {
+         "keep": "ui:choices.filterMode.keep",
+         "remove": "ui:choices.filterMode.remove"
+        }
+       },
+       "filterMatchCase": {
+        "label": "ui:options.matchCase"
+       },
+       "blankEnabled": {
+        "label": "ui:steps.blank"
+       },
+       "blankMode": {
+        "label": "ui:options.whichBlank",
+        "values": {
+         "all": "ui:choices.blankMode.all",
+         "repeated": "ui:choices.blankMode.repeated"
+        }
+       },
+       "duplicatesEnabled": {
+        "label": "ui:steps.duplicates",
+        "shot": "deduplicated"
+       },
+       "duplicatesMode": {
+        "label": "ui:options.duplicatesMode",
+        "values": {
+         "remove": "ui:choices.duplicatesMode.remove",
+         "duplicated": "ui:choices.duplicatesMode.duplicated",
+         "unique": "ui:choices.duplicatesMode.unique",
+         "count": "ui:choices.duplicatesMode.count"
+        }
+       },
+       "duplicatesIgnoreCase": {
+        "label": "ui:options.ignoreCase"
+       },
+       "duplicatesIgnoreWhitespace": {
+        "label": "ui:options.ignoreWhitespace"
+       },
+       "orderEnabled": {
+        "label": "ui:steps.order",
+        "shot": "sorted"
+       },
+       "orderKind": {
+        "label": "ui:options.order",
+        "values": {
+         "sort": "ui:choices.orderKind.sort",
+         "reverse": "ui:choices.orderKind.reverse",
+         "shuffle": "ui:choices.orderKind.shuffle"
+        }
+       },
+       "orderSort": {
+        "label": "ui:options.sortBy",
+        "values": {
+         "alphabetical": "ui:choices.sortBy.alphabetical",
+         "natural": "ui:choices.sortBy.natural",
+         "numeric": "ui:choices.sortBy.numeric",
+         "length": "ui:choices.sortBy.length",
+         "codepoint": "ui:choices.sortBy.codepoint"
+        },
+        "shot": "natural"
+       },
+       "orderDescending": {
+        "label": "ui:options.direction"
+       },
+       "orderUppercaseFirst": {
+        "label": "ui:options.uppercaseFirst"
+       },
+       "affixEnabled": {
+        "label": "ui:steps.affix"
+       },
+       "affixPrefix": {
+        "label": "ui:options.prefix"
+       },
+       "affixSuffix": {
+        "label": "ui:options.suffix"
+       },
+       "numberEnabled": {
+        "label": "ui:steps.number"
+       },
+       "numberFormat": {
+        "label": "ui:options.numberFormat",
+        "values": {
+         "dot": "ui:choices.numberFormat.dot",
+         "paren": "ui:choices.numberFormat.paren",
+         "colon": "ui:choices.numberFormat.colon",
+         "space": "ui:choices.numberFormat.space",
+         "tab": "ui:choices.numberFormat.tab"
+        }
+       },
+       "numberStart": {
+        "label": "ui:options.startAt",
+        "values": {
+         "0": "ui:choices.startAt.0",
+         "1": "ui:choices.startAt.1"
+        }
+       },
+       "numberPad": {
+        "label": "ui:options.padding",
+        "values": {
+         "none": "ui:choices.padding.none",
+         "spaces": "ui:choices.padding.spaces",
+         "zeros": "ui:choices.padding.zeros"
+        }
+       },
+       "joinEnabled": {
+        "label": "ui:steps.join",
+        "shot": "joined"
+       },
+       "joinWith": {
+        "label": "ui:options.joinWith",
+        "values": {
+         "comma-space": "ui:choices.joinWith.comma-space",
+         "comma": "ui:choices.joinWith.comma",
+         "semicolon-space": "ui:choices.joinWith.semicolon-space",
+         "space": "ui:choices.joinWith.space",
+         "tab": "ui:choices.joinWith.tab",
+         "pipe": "ui:choices.joinWith.pipe",
+         "nothing": "ui:choices.joinWith.nothing",
+         "custom": "ui:choices.joinWith.custom"
+        }
+       },
+       "joinCustom": {
+        "label": "ui:options.customJoinSeparator"
+       }
+      },
+      "limits": [
+       "LIMITS.maxLines",
+       "LIMITS.maxChars",
+       "LIMITS.liveLines",
+       "LIMITS.liveChars",
+       "SETTLE_MS"
+      ],
+      "keyphrases": [
+       "trier des lignes",
+       "supprimer les doublons"
+      ]
+     },
+     "title": "Trier, dédoublonner et nettoyer des lignes",
+     "description": "Triez des lignes, supprimez doublons et vides, rognez, filtrez, numérotez et joignez une liste dans un onglet. Neuf étapes, un résultat ; rien n’est envoyé.",
+     "draft": true,
+     "keywords": [
+      "trier des lignes",
+      "supprimer les doublons",
+      "supprimer les lignes en double",
+      "tri naturel",
+      "supprimer les lignes vides",
+      "numéroter des lignes",
+      "joindre des lignes",
+      "compter les occurrences",
+      "sort lines",
+      "remove duplicate lines"
+     ]
+    },
+    "body": "\n# Trier, dédoublonner et nettoyer des lignes de texte\n\n{{facts.summary}}\n\n{{media.demo}}\n\nLines prend une liste, comme des adresses, des identifiants, des noms de fichiers ou des lignes de journal, et la fait\npasser par les étapes que vous activez : découper, rogner, filtrer, supprimer les lignes vides, gérer les doublons,\ntrier, ajouter un préfixe et un suffixe, numéroter, joindre. Il s’exécute dans l’onglet du navigateur et fonctionne hors\nligne : le texte n’est jamais envoyé nulle part.\n\n## Comment ça marche {#how}\n\nCollez ou tapez le texte dans {{ui:panes.input}}. Le résultat apparaît aussitôt dans {{ui:panes.result}} et suit chaque\nmodification. Chaque étape sous {{ui:steps.title}} est une case à cocher avec ses options ; les étapes sont appliquées\nde haut en bas, dans l’ordre où la page les montre. Avec toutes les étapes désactivées, le résultat est l’entrée.\n\nLes étapes qui changent le nombre de lignes, {{ui:steps.split}}, {{ui:steps.filter}}, {{ui:steps.blank}} et\n{{ui:steps.duplicates}}, indiquent combien de lignes elles ont ajoutées ou retirées. Sous le résultat, l’outil indique\ncombien de lignes sont entrées et combien sont sorties. {{ui:panes.useAsInput}} place le résultat dans l’entrée et\ndésactive toutes les étapes, pour une seconde passe dans un autre ordre.\n\nUn texte de jusqu’à {{facts.limits.LIMITS.liveLines}} lignes et {{facts.limits.LIMITS.liveChars}} caractères est traité\nà chaque modification. Un texte plus grand est traité dans un worker en arrière-plan {{facts.limits.SETTLE_MS}} ms après\nla dernière modification, la page reste donc réactive. L’outil accepte jusqu’à {{facts.limits.LIMITS.maxLines}} lignes\net {{facts.limits.LIMITS.maxChars}} caractères.\n\n## Pas à pas {#steps}\n\n### Nettoyer une liste d’adresses {#tour.main}\n\n1. Collez une liste, un élément par ligne. {#step.main.paste}\n2. {{ui:steps.trim}} retire les espaces aux deux bouts. {#step.main.trim}\n3. {{ui:steps.duplicates}} supprime les répétitions et les compte. {#step.main.duplicates}\n4. {{ui:steps.order}} trie le reste de A à Z. {#step.main.order}\n\n### Ordre naturel {#tour.natural}\n\n{{media.shot.natural}}\n\n1. Collez des noms de fichiers. {#step.natural.paste}\n2. {{ui:steps.order}} les trie caractère par caractère : file10 avant file2. {#step.natural.order}\n3. {{ui:choices.sortBy.natural}} lit les nombres comme des nombres. {#step.natural.natural}\n\n### Une liste pour SQL {#tour.sql}\n\n{{media.shot.joined}}\n\n1. Collez des ID, un par ligne. {#step.sql.paste}\n2. Activez {{ui:steps.affix}}. {#step.sql.affix}\n3. Mettez une apostrophe dans {{ui:options.prefix}}. {#step.sql.prefix}\n4. Et une dans {{ui:options.suffix}}. {#step.sql.suffix}\n5. {{ui:steps.join}} : la liste pour un IN (…) SQL. {#step.sql.join}\n\n## Réglages {#settings}\n\n{{facts.settings}}\n\n- Découpe chaque ligne à un séparateur : une liste séparée par des virgules devient un élément par ligne.\n  {#setting.splitEnabled}\n- Le séparateur auquel {{ui:steps.split}} découpe. {#setting.splitOn}\n- Le séparateur pour {{ui:choices.splitOn.custom}}, pris tel quel. {#setting.splitCustom}\n- Retire les espaces, les tabulations et autres caractères blancs aux extrémités de chaque ligne. {#setting.trimEnabled}\n- Quelles extrémités {{ui:steps.trim}} nettoie. {#setting.trimEnds}\n- Réduit aussi chaque suite d’espaces à l’intérieur d’une ligne à un seul espace. {#setting.trimCollapse}\n- Garde ou retire les lignes qui contiennent un texte. Le texte lui-même n’est pas enregistré. {#setting.filterEnabled}\n- Si {{ui:steps.filter}} garde ou retire les lignes qui correspondent. {#setting.filterMode}\n- Distingue les majuscules des minuscules quand {{ui:steps.filter}} cherche son texte. {#setting.filterMatchCase}\n- Retire les lignes vides et les lignes composées uniquement d’espaces. {#setting.blankEnabled}\n- Toutes les lignes vides, ou seulement la deuxième et les suivantes de chaque série. {#setting.blankMode}\n- Trouve les lignes qui se répètent n’importe où dans la liste, pas seulement côte à côte. {#setting.duplicatesEnabled}\n- Ce qu’il faut garder : la première de chaque ligne, seulement les lignes qui se répètent, seulement celles qui ne se\n  répètent pas, ou chaque ligne une fois avec le nombre de fois où elle apparaît et une tabulation devant.\n  {#setting.duplicatesMode}\n- Traite Apple et apple comme la même ligne. {#setting.duplicatesIgnoreCase}\n- Traite comme la même ligne celles qui ne diffèrent que par des espaces et des tabulations.\n  {#setting.duplicatesIgnoreWhitespace}\n- Trie, inverse ou mélange les lignes. {#setting.orderEnabled}\n- {{ui:choices.orderKind.sort}}, {{ui:choices.orderKind.reverse}} ou {{ui:choices.orderKind.shuffle}}. Un mélange reste\n  identique pendant que vous modifiez d’autres étapes ; {{ui:options.shuffleAgain}} en tire un nouveau.\n  {#setting.orderKind}\n- Comment {{ui:choices.orderKind.sort}} compare les lignes : comme du texte, avec les nombres à l’intérieur lus comme des\n  nombres, par le nombre du début, par longueur, ou par point de code Unicode (l’ordre de `LC_ALL=C sort`). Les lignes\n  jugées égales gardent leur ordre. {#setting.orderSort}\n- Trie à partir de la fin : de Z à A, le plus grand nombre d’abord. {#setting.orderDescending}\n- Pour {{ui:choices.sortBy.alphabetical}} et {{ui:choices.sortBy.natural}} : quand deux lignes ne diffèrent que par la\n  casse, celle avec la majuscule passe en premier. {#setting.orderUppercaseFirst}\n- Ajoute un texte avant et après chaque ligne. {#setting.affixEnabled}\n- Le texte avant chaque ligne, pris tel quel. {#setting.affixPrefix}\n- Le texte après chaque ligne, pris tel quel. {#setting.affixSuffix}\n- Met un numéro au début de chaque ligne. {#setting.numberEnabled}\n- Ce qui suit le numéro. {#setting.numberFormat}\n- Le premier numéro. {#setting.numberStart}\n- Aligne les numéros quand ils n’ont pas la même largeur. {#setting.numberPad}\n- Joint toutes les lignes en une seule, avec un séparateur entre elles. {#setting.joinEnabled}\n- Le séparateur que {{ui:steps.join}} place entre les lignes. {#setting.joinWith}\n- Le séparateur pour {{ui:choices.joinWith.custom}}, pris tel quel. {#setting.joinCustom}\n\n## Limites {#limits}\n\n{{facts.limits}}\n\n## Ce qui reste sur votre ordinateur {#privacy}\n\n{{facts.history}}\n\n## Questions et réponses {#faq}\n\n### Supprime-t-il les doublons sans trier, et pas seulement les voisins ? {#faq.duplicates}\n\n{{ui:steps.duplicates}} trouve une ligne qui se répète n’importe où dans la liste, pas seulement à côté de sa jumelle, et\ngarde la première de chacune à sa place : l’ordre reste ce qu’il était, sauf si {{ui:steps.order}} est aussi activé.\n{{ui:options.ignoreCase}} et {{ui:options.ignoreWhitespace}} élargissent ce qui compte comme la même ligne ; la première\ngraphie est conservée. Des lignes qui se ressemblent mais s’écrivent avec des points de code différents, comme `é` en un\nseul caractère ou en `e` suivi d’un accent, comptent comme identiques. {{ui:choices.duplicatesMode.count}} écrit chaque\nligne une fois avec le nombre de fois où elle apparaît et une tabulation devant.\n\n### Pourquoi file10 vient-il avant file2 ? {#faq.natural}\n\n{{ui:choices.sortBy.alphabetical}} compare les lignes comme du texte, caractère par caractère, et `1` vient avant `2`.\n{{ui:choices.sortBy.natural}} lit les nombres à l’intérieur d’une ligne comme des nombres.\n\n### Quelle est la différence entre les ordres de tri ? {#faq.sort}\n\n- {{ui:choices.sortBy.alphabetical}} : l’ordre d’un dictionnaire, avec\n  [`Intl.Collator`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/Collator) du\n  navigateur réglé sur l’anglais, il est donc le même dans toutes les langues du navigateur. Les majuscules et les\n  minuscules comptent comme la même lettre, sauf si {{ui:options.uppercaseFirst}} est activé.\n- {{ui:choices.sortBy.natural}} : pareil, avec les nombres à l’intérieur de la ligne lus comme des nombres.\n- {{ui:choices.sortBy.numeric}} : par le nombre au début de la ligne. Les lignes qui ne commencent pas par un nombre\n  passent après les autres, dans leur ordre, dans les deux sens.\n- {{ui:choices.sortBy.length}} : par nombre de caractères.\n- {{ui:choices.sortBy.codepoint}} : par point de code Unicode, l’ordre de `LC_ALL=C sort` : les majuscules avant les\n  minuscules.\n\nLes lignes jugées égales gardent leur ordre. {{ui:choices.direction.descending}} inverse la comparaison.\n\n### Conserve-t-il les fins de ligne Windows ? {#faq.endings}\n\nUne ligne se termine à `\\r\\n`, `\\n` ou à un `\\r` isolé : un texte venu de Windows, de Linux ou d’un vieux Mac est donc lu\nde la même façon. Le résultat a `\\n` entre ses lignes ; un saut de ligne à la fin de l’entrée reste à la fin du\nrésultat. U+2028, U+2029, un saut de page et une tabulation verticale ne terminent pas une ligne.\n\n### Le mélange est-il aléatoire ? {#faq.shuffle}\n\nOui. {{ui:choices.orderKind.shuffle}} est le mélange de Fisher-Yates avec le générateur aléatoire cryptographique du\nnavigateur ([`crypto.getRandomValues`](https://developer.mozilla.org/en-US/docs/Web/API/Crypto/getRandomValues)) :\nchaque ordre est également probable, et les lignes identiques ne sont pas gardées ensemble. Un mélange reste identique\npendant que vous modifiez d’autres étapes ; {{ui:options.shuffleAgain}} en tire un nouveau.\n\n### Dans quel ordre les étapes sont-elles appliquées ? {#faq.order}\n\nToujours de haut en bas, dans l’ordre où la page les montre : {{ui:steps.split}}, {{ui:steps.trim}},\n{{ui:steps.filter}}, {{ui:steps.blank}}, {{ui:steps.duplicates}}, {{ui:steps.order}}, {{ui:steps.affix}},\n{{ui:steps.number}}, {{ui:steps.join}}. Les lignes sont donc rognées avant la recherche des doublons, et triées avant\nd’être numérotées. Pour un autre ordre, appuyez sur {{ui:panes.useAsInput}} : le résultat devient l’entrée, toutes les\nétapes sont désactivées, et vous pouvez faire une seconde passe.\n\n### {{ui:steps.filter}} accepte-t-il une expression régulière ? {#faq.filter}\n\nNon. {{ui:steps.filter}} garde ou retire les lignes qui contiennent son texte tel qu’il est écrit, majuscules et\nminuscules confondues sauf si {{ui:options.matchCase}} est activé. {{tool:regexp}} teste une expression régulière.\n\n### Quelle quantité de texte peut-il traiter ? {#faq.limits}\n\nJusqu’à {{facts.limits.LIMITS.maxLines}} lignes et {{facts.limits.LIMITS.maxChars}} caractères ; un découpage qui\ndonnerait plus de lignes est aussi refusé. Jusqu’à {{facts.limits.LIMITS.liveLines}} lignes et\n{{facts.limits.LIMITS.liveChars}} caractères sont traités à chaque modification. Un texte plus grand est traité dans un\nworker en arrière-plan {{facts.limits.SETTLE_MS}} ms après la dernière modification, la page reste donc réactive.\n\n### Mon texte est-il envoyé quelque part ? {#faq.sent}\n\nNon. Les étapes s’exécutent dans l’onglet du navigateur, le code de l’outil ne fait aucune requête réseau et il\nfonctionne hors ligne. Avec Pro, l’historique conserve les lignes dans ce navigateur, en clair : un mot de passe\nprincipal ne les chiffre pas.\n\n## Outils associés {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   },
+   "pt_BR": {
+    "front": {
+     "slug": "lines",
+     "params": {
+      "demo": {
+       "tour": "main",
+       "poster": "sorted"
+      },
+      "settings": {
+       "splitEnabled": {
+        "label": "ui:steps.split"
+       },
+       "splitOn": {
+        "label": "ui:options.splitOn",
+        "values": {
+         "comma": "ui:choices.splitOn.comma",
+         "semicolon": "ui:choices.splitOn.semicolon",
+         "tab": "ui:choices.splitOn.tab",
+         "pipe": "ui:choices.splitOn.pipe",
+         "whitespace": "ui:choices.splitOn.whitespace",
+         "custom": "ui:choices.splitOn.custom"
+        }
+       },
+       "splitCustom": {
+        "label": "ui:options.customSeparator"
+       },
+       "trimEnabled": {
+        "label": "ui:steps.trim"
+       },
+       "trimEnds": {
+        "label": "ui:options.trimWhere",
+        "values": {
+         "both": "ui:choices.trimWhere.both",
+         "start": "ui:choices.trimWhere.start",
+         "end": "ui:choices.trimWhere.end"
+        }
+       },
+       "trimCollapse": {
+        "label": "ui:options.collapse"
+       },
+       "filterEnabled": {
+        "label": "ui:steps.filter"
+       },
+       "filterMode": {
+        "label": "ui:options.filterMode",
+        "values": {
+         "keep": "ui:choices.filterMode.keep",
+         "remove": "ui:choices.filterMode.remove"
+        }
+       },
+       "filterMatchCase": {
+        "label": "ui:options.matchCase"
+       },
+       "blankEnabled": {
+        "label": "ui:steps.blank"
+       },
+       "blankMode": {
+        "label": "ui:options.whichBlank",
+        "values": {
+         "all": "ui:choices.blankMode.all",
+         "repeated": "ui:choices.blankMode.repeated"
+        }
+       },
+       "duplicatesEnabled": {
+        "label": "ui:steps.duplicates",
+        "shot": "deduplicated"
+       },
+       "duplicatesMode": {
+        "label": "ui:options.duplicatesMode",
+        "values": {
+         "remove": "ui:choices.duplicatesMode.remove",
+         "duplicated": "ui:choices.duplicatesMode.duplicated",
+         "unique": "ui:choices.duplicatesMode.unique",
+         "count": "ui:choices.duplicatesMode.count"
+        }
+       },
+       "duplicatesIgnoreCase": {
+        "label": "ui:options.ignoreCase"
+       },
+       "duplicatesIgnoreWhitespace": {
+        "label": "ui:options.ignoreWhitespace"
+       },
+       "orderEnabled": {
+        "label": "ui:steps.order",
+        "shot": "sorted"
+       },
+       "orderKind": {
+        "label": "ui:options.order",
+        "values": {
+         "sort": "ui:choices.orderKind.sort",
+         "reverse": "ui:choices.orderKind.reverse",
+         "shuffle": "ui:choices.orderKind.shuffle"
+        }
+       },
+       "orderSort": {
+        "label": "ui:options.sortBy",
+        "values": {
+         "alphabetical": "ui:choices.sortBy.alphabetical",
+         "natural": "ui:choices.sortBy.natural",
+         "numeric": "ui:choices.sortBy.numeric",
+         "length": "ui:choices.sortBy.length",
+         "codepoint": "ui:choices.sortBy.codepoint"
+        },
+        "shot": "natural"
+       },
+       "orderDescending": {
+        "label": "ui:options.direction"
+       },
+       "orderUppercaseFirst": {
+        "label": "ui:options.uppercaseFirst"
+       },
+       "affixEnabled": {
+        "label": "ui:steps.affix"
+       },
+       "affixPrefix": {
+        "label": "ui:options.prefix"
+       },
+       "affixSuffix": {
+        "label": "ui:options.suffix"
+       },
+       "numberEnabled": {
+        "label": "ui:steps.number"
+       },
+       "numberFormat": {
+        "label": "ui:options.numberFormat",
+        "values": {
+         "dot": "ui:choices.numberFormat.dot",
+         "paren": "ui:choices.numberFormat.paren",
+         "colon": "ui:choices.numberFormat.colon",
+         "space": "ui:choices.numberFormat.space",
+         "tab": "ui:choices.numberFormat.tab"
+        }
+       },
+       "numberStart": {
+        "label": "ui:options.startAt",
+        "values": {
+         "0": "ui:choices.startAt.0",
+         "1": "ui:choices.startAt.1"
+        }
+       },
+       "numberPad": {
+        "label": "ui:options.padding",
+        "values": {
+         "none": "ui:choices.padding.none",
+         "spaces": "ui:choices.padding.spaces",
+         "zeros": "ui:choices.padding.zeros"
+        }
+       },
+       "joinEnabled": {
+        "label": "ui:steps.join",
+        "shot": "joined"
+       },
+       "joinWith": {
+        "label": "ui:options.joinWith",
+        "values": {
+         "comma-space": "ui:choices.joinWith.comma-space",
+         "comma": "ui:choices.joinWith.comma",
+         "semicolon-space": "ui:choices.joinWith.semicolon-space",
+         "space": "ui:choices.joinWith.space",
+         "tab": "ui:choices.joinWith.tab",
+         "pipe": "ui:choices.joinWith.pipe",
+         "nothing": "ui:choices.joinWith.nothing",
+         "custom": "ui:choices.joinWith.custom"
+        }
+       },
+       "joinCustom": {
+        "label": "ui:options.customJoinSeparator"
+       }
+      },
+      "limits": [
+       "LIMITS.maxLines",
+       "LIMITS.maxChars",
+       "LIMITS.liveLines",
+       "LIMITS.liveChars",
+       "SETTLE_MS"
+      ],
+      "keyphrases": [
+       "ordenar linhas",
+       "remover linhas duplicadas"
+      ]
+     },
+     "title": "Ordenar e limpar linhas, remover duplicatas",
+     "description": "Ordene linhas, remova duplicatas e linhas em branco, apare, filtre, numere e una uma lista. Nove etapas, um resultado; o texto fica no seu computador.",
+     "draft": true,
+     "keywords": [
+      "ordenar linhas",
+      "remover linhas duplicadas",
+      "ordenação natural",
+      "remover linhas em branco",
+      "aparar linhas",
+      "numerar linhas",
+      "unir linhas",
+      "contar ocorrências"
+     ]
+    },
+    "body": "\n# Ordenar, remover duplicatas e limpar linhas de texto\n\n{{facts.summary}}\n\n{{media.demo}}\n\nO Lines recebe uma lista, como endereços, ids, nomes de arquivo ou linhas de log, e a passa pelas etapas que você ativar:\ndividir, aparar, filtrar, remover linhas em branco, tratar duplicatas, ordenar, adicionar prefixo e sufixo, numerar,\nunir. Ele roda na guia do navegador e funciona offline: o texto nunca é enviado a lugar nenhum.\n\n## Como funciona {#how}\n\nCole ou digite o texto em {{ui:panes.input}}. O resultado aparece em {{ui:panes.result}} na hora e acompanha cada\nalteração. Cada etapa em {{ui:steps.title}} é uma caixa de seleção com suas opções; as etapas são aplicadas de cima para\nbaixo, na ordem em que a página as mostra. Com todas as etapas desativadas, o resultado é a entrada.\n\nAs etapas que mudam o número de linhas, {{ui:steps.split}}, {{ui:steps.filter}}, {{ui:steps.blank}} e\n{{ui:steps.duplicates}}, dizem quantas linhas acrescentaram ou removeram. Abaixo do resultado, a ferramenta diz quantas\nlinhas entraram e quantas saíram. {{ui:panes.useAsInput}} coloca o resultado na entrada e desativa todas as etapas, para\numa segunda passada em outra ordem.\n\nUm texto de até {{facts.limits.LIMITS.liveLines}} linhas e {{facts.limits.LIMITS.liveChars}} caracteres é processado a\ncada alteração. Um maior é processado em um worker em segundo plano {{facts.limits.SETTLE_MS}} ms depois da última\nalteração, então a página continua respondendo. A ferramenta aceita até {{facts.limits.LIMITS.maxLines}} linhas e\n{{facts.limits.LIMITS.maxChars}} caracteres.\n\n## Passo a passo {#steps}\n\n### Limpar uma lista de endereços {#tour.main}\n\n1. Cole uma lista, um item por linha. {#step.main.paste}\n2. {{ui:steps.trim}} tira os espaços das duas pontas. {#step.main.trim}\n3. {{ui:steps.duplicates}} remove as repetições e as conta. {#step.main.duplicates}\n4. {{ui:steps.order}} ordena o que sobrou de A a Z. {#step.main.order}\n\n### Ordem natural {#tour.natural}\n\n{{media.shot.natural}}\n\n1. Cole nomes de arquivo. {#step.natural.paste}\n2. {{ui:steps.order}} os ordena caractere a caractere: file10 antes de file2. {#step.natural.order}\n3. {{ui:choices.sortBy.natural}} lê os números como números. {#step.natural.natural}\n\n### Uma lista para SQL {#tour.sql}\n\n{{media.shot.joined}}\n\n1. Cole ids, um por linha. {#step.sql.paste}\n2. Ative {{ui:steps.affix}}. {#step.sql.affix}\n3. Coloque uma aspa em {{ui:options.prefix}}. {#step.sql.prefix}\n4. E outra em {{ui:options.suffix}}. {#step.sql.suffix}\n5. {{ui:steps.join}}: a lista para um IN (…) do SQL. {#step.sql.join}\n\n## Configurações {#settings}\n\n{{facts.settings}}\n\n- Divide cada linha em um separador, de modo que uma lista separada por vírgulas vira um item por linha.\n  {#setting.splitEnabled}\n- O separador em que {{ui:steps.split}} corta. {#setting.splitOn}\n- O separador para {{ui:choices.splitOn.custom}}, usado literalmente. {#setting.splitCustom}\n- Remove espaços, tabulações e outros caracteres em branco nas pontas de cada linha. {#setting.trimEnabled}\n- Quais pontas {{ui:steps.trim}} limpa. {#setting.trimEnds}\n- Também transforma cada sequência de espaços dentro de uma linha em um único espaço. {#setting.trimCollapse}\n- Mantém ou remove as linhas que contêm um texto. O próprio texto não é salvo. {#setting.filterEnabled}\n- Se {{ui:steps.filter}} mantém ou remove as linhas que conferem. {#setting.filterMode}\n- Diferencia maiúsculas de minúsculas quando {{ui:steps.filter}} procura o seu texto. {#setting.filterMatchCase}\n- Remove linhas vazias e linhas só com espaços. {#setting.blankEnabled}\n- Todas as linhas em branco, ou só a segunda e as seguintes de cada sequência. {#setting.blankMode}\n- Encontra linhas que se repetem em qualquer lugar da lista, não só lado a lado. {#setting.duplicatesEnabled}\n- O que manter: a primeira de cada linha, só as linhas que se repetem, só as que não se repetem, ou cada linha uma vez\n  com o número de vezes que ocorre e uma tabulação antes dele. {#setting.duplicatesMode}\n- Trata Apple e apple como a mesma linha. {#setting.duplicatesIgnoreCase}\n- Trata linhas que diferem só em espaços e tabulações como a mesma linha. {#setting.duplicatesIgnoreWhitespace}\n- Ordena, inverte ou embaralha as linhas. {#setting.orderEnabled}\n- {{ui:choices.orderKind.sort}}, {{ui:choices.orderKind.reverse}} ou {{ui:choices.orderKind.shuffle}}. Um embaralhamento\n  permanece o mesmo enquanto você edita outras etapas; {{ui:options.shuffleAgain}} sorteia um novo. {#setting.orderKind}\n- Como {{ui:choices.orderKind.sort}} compara as linhas: como texto, com os números internos lidos como números, pelo\n  número do início, pelo tamanho, ou pelo ponto de código Unicode (a ordem de `LC_ALL=C sort`). Linhas que comparam como\n  iguais mantêm sua ordem. {#setting.orderSort}\n- Ordena do fim: de Z a A, o maior número primeiro. {#setting.orderDescending}\n- Para {{ui:choices.sortBy.alphabetical}} e {{ui:choices.sortBy.natural}}: quando duas linhas diferem só na caixa, a que\n  tem a maiúscula vem primeiro. {#setting.orderUppercaseFirst}\n- Acrescenta um texto antes e depois de cada linha. {#setting.affixEnabled}\n- O texto antes de cada linha, usado literalmente. {#setting.affixPrefix}\n- O texto depois de cada linha, usado literalmente. {#setting.affixSuffix}\n- Coloca um número no início de cada linha. {#setting.numberEnabled}\n- O que vem depois do número. {#setting.numberFormat}\n- O primeiro número. {#setting.numberStart}\n- Alinha os números quando têm larguras diferentes. {#setting.numberPad}\n- Une todas as linhas em uma só, com um separador entre elas. {#setting.joinEnabled}\n- O separador que {{ui:steps.join}} coloca entre as linhas. {#setting.joinWith}\n- O separador para {{ui:choices.joinWith.custom}}, usado literalmente. {#setting.joinCustom}\n\n## Limites {#limits}\n\n{{facts.limits}}\n\n## O que fica no seu computador {#privacy}\n\n{{facts.history}}\n\n## Perguntas e respostas {#faq}\n\n### Ele remove duplicatas sem ordenar, e não só as que estão lado a lado? {#faq.duplicates}\n\n{{ui:steps.duplicates}} encontra uma linha que se repete em qualquer lugar da lista, não só ao lado da sua gêmea, e\nmantém a primeira de cada uma no seu lugar: a ordem continua como era, a menos que {{ui:steps.order}} também esteja\nativada. {{ui:options.ignoreCase}} e {{ui:options.ignoreWhitespace}} ampliam o que conta como a mesma linha; a primeira\ngrafia é mantida. Linhas que parecem iguais mas são escritas com pontos de código diferentes, como `é` em um só\ncaractere ou como `e` com acento, contam como diferentes. {{ui:choices.duplicatesMode.count}} escreve cada linha uma vez\ncom o número de vezes que ocorre e uma tabulação antes dele.\n\n### Por que file10 vem antes de file2? {#faq.natural}\n\n{{ui:choices.sortBy.alphabetical}} compara as linhas como texto, caractere a caractere, e `1` vem antes de `2`.\n{{ui:choices.sortBy.natural}} lê os números dentro de uma linha como números.\n\n### Qual é a diferença entre as ordens de classificação? {#faq.sort}\n\n- {{ui:choices.sortBy.alphabetical}}: a ordem de um dicionário, com o\n  [`Intl.Collator`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/Collator) do\n  navegador configurado para inglês, então é a mesma em qualquer idioma do navegador. Maiúsculas e minúsculas contam como\n  a mesma letra, a menos que {{ui:options.uppercaseFirst}} esteja ativada.\n- {{ui:choices.sortBy.natural}}: o mesmo, com os números dentro da linha lidos como números.\n- {{ui:choices.sortBy.numeric}}: pelo número no início da linha. Linhas que não começam com um número vão depois das\n  outras, na sua ordem, em qualquer direção.\n- {{ui:choices.sortBy.length}}: pelo número de caracteres.\n- {{ui:choices.sortBy.codepoint}}: por ponto de código Unicode, a ordem de `LC_ALL=C sort`: maiúsculas antes de\n  minúsculas.\n\nLinhas que comparam como iguais mantêm sua ordem. {{ui:choices.direction.descending}} inverte a comparação.\n\n### Ele mantém as quebras de linha do Windows? {#faq.endings}\n\nUma linha termina em `\\r\\n`, `\\n` ou um `\\r` solto, então um texto do Windows, do Linux ou de um Mac antigo é lido do\nmesmo jeito. O resultado tem `\\n` entre as linhas; uma quebra de linha no fim da entrada continua no fim do resultado.\nU+2028, U+2029, um avanço de página e uma tabulação vertical não terminam uma linha.\n\n### O embaralhamento é aleatório? {#faq.shuffle}\n\nSim. {{ui:choices.orderKind.shuffle}} é o embaralhamento de Fisher–Yates com o gerador aleatório criptográfico do\nnavegador ([`crypto.getRandomValues`](https://developer.mozilla.org/en-US/docs/Web/API/Crypto/getRandomValues)): toda\nordem é igualmente provável, e linhas iguais não são mantidas juntas. Um embaralhamento permanece o mesmo enquanto você\nedita outras etapas; {{ui:options.shuffleAgain}} sorteia um novo.\n\n### Em que ordem as etapas são aplicadas? {#faq.order}\n\nSempre de cima para baixo, na ordem em que a página as mostra: {{ui:steps.split}}, {{ui:steps.trim}},\n{{ui:steps.filter}}, {{ui:steps.blank}}, {{ui:steps.duplicates}}, {{ui:steps.order}}, {{ui:steps.affix}},\n{{ui:steps.number}}, {{ui:steps.join}}. Assim, as linhas são aparadas antes de se procurar duplicatas e ordenadas antes\nde serem numeradas. Para outra ordem, clique em {{ui:panes.useAsInput}}: o resultado vira a entrada, todas as etapas são\ndesativadas e você pode fazer uma segunda passada.\n\n### {{ui:steps.filter}} aceita uma expressão regular? {#faq.filter}\n\nNão. {{ui:steps.filter}} mantém ou remove as linhas que contêm o seu texto como está escrito, com maiúsculas e minúsculas\niguais, a menos que {{ui:options.matchCase}} esteja ativada. {{tool:regexp}} testa uma expressão regular.\n\n### Quanto texto ele aceita? {#faq.limits}\n\nAté {{facts.limits.LIMITS.maxLines}} linhas e {{facts.limits.LIMITS.maxChars}} caracteres; uma divisão que desse mais\nlinhas também é recusada. Até {{facts.limits.LIMITS.liveLines}} linhas e {{facts.limits.LIMITS.liveChars}} caracteres\nsão processados a cada alteração. Um texto maior é processado em um worker em segundo plano\n{{facts.limits.SETTLE_MS}} ms depois da última alteração, então a página continua respondendo.\n\n### Meu texto é enviado a algum lugar? {#faq.sent}\n\nNão. As etapas rodam na guia do navegador, o código da ferramenta não faz nenhuma requisição de rede e ela funciona\noffline. Com o Pro, o histórico guarda as linhas neste navegador, em texto claro: a senha mestra não as criptografa.\n\n## Ferramentas relacionadas {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   },
+   "ru": {
+    "front": {
+     "slug": "lines",
+     "params": {
+      "demo": {
+       "tour": "main",
+       "poster": "sorted"
+      },
+      "settings": {
+       "splitEnabled": {
+        "label": "ui:steps.split"
+       },
+       "splitOn": {
+        "label": "ui:options.splitOn",
+        "values": {
+         "comma": "ui:choices.splitOn.comma",
+         "semicolon": "ui:choices.splitOn.semicolon",
+         "tab": "ui:choices.splitOn.tab",
+         "pipe": "ui:choices.splitOn.pipe",
+         "whitespace": "ui:choices.splitOn.whitespace",
+         "custom": "ui:choices.splitOn.custom"
+        }
+       },
+       "splitCustom": {
+        "label": "ui:options.customSeparator"
+       },
+       "trimEnabled": {
+        "label": "ui:steps.trim"
+       },
+       "trimEnds": {
+        "label": "ui:options.trimWhere",
+        "values": {
+         "both": "ui:choices.trimWhere.both",
+         "start": "ui:choices.trimWhere.start",
+         "end": "ui:choices.trimWhere.end"
+        }
+       },
+       "trimCollapse": {
+        "label": "ui:options.collapse"
+       },
+       "filterEnabled": {
+        "label": "ui:steps.filter"
+       },
+       "filterMode": {
+        "label": "ui:options.filterMode",
+        "values": {
+         "keep": "ui:choices.filterMode.keep",
+         "remove": "ui:choices.filterMode.remove"
+        }
+       },
+       "filterMatchCase": {
+        "label": "ui:options.matchCase"
+       },
+       "blankEnabled": {
+        "label": "ui:steps.blank"
+       },
+       "blankMode": {
+        "label": "ui:options.whichBlank",
+        "values": {
+         "all": "ui:choices.blankMode.all",
+         "repeated": "ui:choices.blankMode.repeated"
+        }
+       },
+       "duplicatesEnabled": {
+        "label": "ui:steps.duplicates",
+        "shot": "deduplicated"
+       },
+       "duplicatesMode": {
+        "label": "ui:options.duplicatesMode",
+        "values": {
+         "remove": "ui:choices.duplicatesMode.remove",
+         "duplicated": "ui:choices.duplicatesMode.duplicated",
+         "unique": "ui:choices.duplicatesMode.unique",
+         "count": "ui:choices.duplicatesMode.count"
+        }
+       },
+       "duplicatesIgnoreCase": {
+        "label": "ui:options.ignoreCase"
+       },
+       "duplicatesIgnoreWhitespace": {
+        "label": "ui:options.ignoreWhitespace"
+       },
+       "orderEnabled": {
+        "label": "ui:steps.order",
+        "shot": "sorted"
+       },
+       "orderKind": {
+        "label": "ui:options.order",
+        "values": {
+         "sort": "ui:choices.orderKind.sort",
+         "reverse": "ui:choices.orderKind.reverse",
+         "shuffle": "ui:choices.orderKind.shuffle"
+        }
+       },
+       "orderSort": {
+        "label": "ui:options.sortBy",
+        "values": {
+         "alphabetical": "ui:choices.sortBy.alphabetical",
+         "natural": "ui:choices.sortBy.natural",
+         "numeric": "ui:choices.sortBy.numeric",
+         "length": "ui:choices.sortBy.length",
+         "codepoint": "ui:choices.sortBy.codepoint"
+        },
+        "shot": "natural"
+       },
+       "orderDescending": {
+        "label": "ui:options.direction"
+       },
+       "orderUppercaseFirst": {
+        "label": "ui:options.uppercaseFirst"
+       },
+       "affixEnabled": {
+        "label": "ui:steps.affix"
+       },
+       "affixPrefix": {
+        "label": "ui:options.prefix"
+       },
+       "affixSuffix": {
+        "label": "ui:options.suffix"
+       },
+       "numberEnabled": {
+        "label": "ui:steps.number"
+       },
+       "numberFormat": {
+        "label": "ui:options.numberFormat",
+        "values": {
+         "dot": "ui:choices.numberFormat.dot",
+         "paren": "ui:choices.numberFormat.paren",
+         "colon": "ui:choices.numberFormat.colon",
+         "space": "ui:choices.numberFormat.space",
+         "tab": "ui:choices.numberFormat.tab"
+        }
+       },
+       "numberStart": {
+        "label": "ui:options.startAt",
+        "values": {
+         "0": "ui:choices.startAt.0",
+         "1": "ui:choices.startAt.1"
+        }
+       },
+       "numberPad": {
+        "label": "ui:options.padding",
+        "values": {
+         "none": "ui:choices.padding.none",
+         "spaces": "ui:choices.padding.spaces",
+         "zeros": "ui:choices.padding.zeros"
+        }
+       },
+       "joinEnabled": {
+        "label": "ui:steps.join",
+        "shot": "joined"
+       },
+       "joinWith": {
+        "label": "ui:options.joinWith",
+        "values": {
+         "comma-space": "ui:choices.joinWith.comma-space",
+         "comma": "ui:choices.joinWith.comma",
+         "semicolon-space": "ui:choices.joinWith.semicolon-space",
+         "space": "ui:choices.joinWith.space",
+         "tab": "ui:choices.joinWith.tab",
+         "pipe": "ui:choices.joinWith.pipe",
+         "nothing": "ui:choices.joinWith.nothing",
+         "custom": "ui:choices.joinWith.custom"
+        }
+       },
+       "joinCustom": {
+        "label": "ui:options.customJoinSeparator"
+       }
+      },
+      "limits": [
+       "LIMITS.maxLines",
+       "LIMITS.maxChars",
+       "LIMITS.liveLines",
+       "LIMITS.liveChars",
+       "SETTLE_MS"
+      ],
+      "keyphrases": [
+       "сортировка строк",
+       "удалить дубликаты строк"
+      ]
+     },
+     "title": "Сортировка, дубликаты и очистка строк текста",
+     "description": "Сортируйте строки, убирайте дубликаты и пустые строки, обрезайте, фильтруйте, нумеруйте и склеивайте список во вкладке браузера. Девять шагов, один результат.",
+     "draft": true,
+     "keywords": [
+      "сортировка строк",
+      "удалить дубликаты строк",
+      "естественная сортировка",
+      "удалить пустые строки",
+      "обрезать строки",
+      "пронумеровать строки",
+      "склеить строки",
+      "подсчёт повторов"
+     ]
+    },
+    "body": "\n# Сортировка, дубликаты и очистка строк текста\n\n{{facts.summary}}\n\n{{media.demo}}\n\nLines берёт список, например адреса, идентификаторы, имена файлов или строки журнала, и пропускает его через\nвключённые вами шаги: разбить, обрезать, отфильтровать, убрать пустые строки, обработать дубликаты, отсортировать,\nдобавить приставку и окончание, пронумеровать, склеить. Он работает во вкладке браузера, без сети: текст никуда не\nотправляется.\n\n## Как это работает {#how}\n\nВставьте или наберите текст в «{{ui:panes.input}}». Результат сразу появляется в «{{ui:panes.result}}» и следует за\nкаждым изменением. Каждый шаг в «{{ui:steps.title}}» — флажок со своими параметрами; шаги применяются сверху вниз, в\nтом порядке, в каком их показывает страница. Если все шаги выключены, результат равен вводу.\n\nШаги, которые меняют число строк, — «{{ui:steps.split}}», «{{ui:steps.filter}}», «{{ui:steps.blank}}» и\n«{{ui:steps.duplicates}}» — сообщают, сколько строк добавили или убрали. Под результатом инструмент пишет, сколько строк\nпришло и сколько ушло. «{{ui:panes.useAsInput}}» кладёт результат в ввод и выключает все шаги — для второго прохода в\nдругом порядке.\n\nТекст до {{facts.limits.LIMITS.liveLines}} строк и {{facts.limits.LIMITS.liveChars}} знаков обрабатывается при каждом\nизменении. Больший обрабатывается в фоновом воркере через {{facts.limits.SETTLE_MS}} мс после последнего изменения,\nпоэтому страница продолжает отвечать. Инструмент принимает до {{facts.limits.LIMITS.maxLines}} строк и\n{{facts.limits.LIMITS.maxChars}} знаков.\n\n## Пошагово {#steps}\n\n### Очистите список адресов {#tour.main}\n\n1. Вставьте список, по одному элементу в строке. {#step.main.paste}\n2. «{{ui:steps.trim}}» снимает пробелы с обоих концов. {#step.main.trim}\n3. «{{ui:steps.duplicates}}» убирает повторы и считает их. {#step.main.duplicates}\n4. «{{ui:steps.order}}» сортирует остаток от А до Я. {#step.main.order}\n\n### Естественный порядок {#tour.natural}\n\n{{media.shot.natural}}\n\n1. Вставьте имена файлов. {#step.natural.paste}\n2. «{{ui:steps.order}}» сортирует их посимвольно: file10 раньше file2. {#step.natural.order}\n3. «{{ui:choices.sortBy.natural}}» читает числа как числа. {#step.natural.natural}\n\n### Список для SQL {#tour.sql}\n\n{{media.shot.joined}}\n\n1. Вставьте идентификаторы построчно. {#step.sql.paste}\n2. Включите «{{ui:steps.affix}}». {#step.sql.affix}\n3. Поставьте кавычку в «{{ui:options.prefix}}». {#step.sql.prefix}\n4. И ещё одну в «{{ui:options.suffix}}». {#step.sql.suffix}\n5. «{{ui:steps.join}}»: список для SQL IN (…). {#step.sql.join}\n\n## Настройки {#settings}\n\n{{facts.settings}}\n\n- Разбивает каждую строку по разделителю, так что список через запятую превращается в по одному элементу в строке.\n  {#setting.splitEnabled}\n- Разделитель, по которому режет «{{ui:steps.split}}». {#setting.splitOn}\n- Разделитель для «{{ui:choices.splitOn.custom}}», берётся буквально. {#setting.splitCustom}\n- Убирает пробелы, табуляции и другие пустые символы на концах каждой строки. {#setting.trimEnabled}\n- Какие концы чистит «{{ui:steps.trim}}». {#setting.trimEnds}\n- Заодно превращает каждую череду пробелов внутри строки в один пробел. {#setting.trimCollapse}\n- Оставляет или убирает строки, содержащие текст. Сам текст не сохраняется. {#setting.filterEnabled}\n- Оставляет «{{ui:steps.filter}}» подходящие строки или убирает их. {#setting.filterMode}\n- Различает заглавные и строчные буквы, когда «{{ui:steps.filter}}» ищет свой текст. {#setting.filterMatchCase}\n- Убирает пустые строки и строки только из пробелов. {#setting.blankEnabled}\n- Все пустые строки или только вторые и последующие в каждой череде. {#setting.blankMode}\n- Находит строки, которые повторяются где угодно в списке, а не только рядом. {#setting.duplicatesEnabled}\n- Что оставить: первую из каждых одинаковых строк, только повторяющиеся строки, только неповторяющиеся или каждую строку\n  один раз с числом её появлений и табуляцией перед ней. {#setting.duplicatesMode}\n- Считает Apple и apple одной строкой. {#setting.duplicatesIgnoreCase}\n- Считает одной строкой строки, которые различаются только пробелами и табуляциями. {#setting.duplicatesIgnoreWhitespace}\n- Сортирует, разворачивает или перемешивает строки. {#setting.orderEnabled}\n- «{{ui:choices.orderKind.sort}}», «{{ui:choices.orderKind.reverse}}» или «{{ui:choices.orderKind.shuffle}}».\n  Перемешивание остаётся прежним, пока вы правите другие шаги; «{{ui:options.shuffleAgain}}» делает новое.\n  {#setting.orderKind}\n- Как «{{ui:choices.orderKind.sort}}» сравнивает строки: как текст, с числами внутри как числами, по числу в начале, по\n  длине или по кодовой точке Unicode (порядок `LC_ALL=C sort`). Строки, которые сравниваются как равные, сохраняют свой\n  порядок. {#setting.orderSort}\n- Сортирует с конца: от Я до А, сначала самое большое число. {#setting.orderDescending}\n- Для «{{ui:choices.sortBy.alphabetical}}» и «{{ui:choices.sortBy.natural}}»: если две строки различаются только\n  регистром, первой идёт та, что с заглавной. {#setting.orderUppercaseFirst}\n- Добавляет текст перед каждой строкой и после неё. {#setting.affixEnabled}\n- Текст перед каждой строкой, берётся буквально. {#setting.affixPrefix}\n- Текст после каждой строки, берётся буквально. {#setting.affixSuffix}\n- Ставит номер в начало каждой строки. {#setting.numberEnabled}\n- Что идёт после номера. {#setting.numberFormat}\n- Первый номер. {#setting.numberStart}\n- Выравнивает номера, когда у них разная ширина. {#setting.numberPad}\n- Склеивает все строки в одну с разделителем между ними. {#setting.joinEnabled}\n- Разделитель, который «{{ui:steps.join}}» ставит между строками. {#setting.joinWith}\n- Разделитель для «{{ui:choices.joinWith.custom}}», берётся буквально. {#setting.joinCustom}\n\n## Ограничения {#limits}\n\n{{facts.limits}}\n\n## Что остаётся на вашем компьютере {#privacy}\n\n{{facts.history}}\n\n## Вопросы и ответы {#faq}\n\n### Убирает ли он дубликаты без сортировки, и только соседние? {#faq.duplicates}\n\n«{{ui:steps.duplicates}}» находит строку, которая повторяется где угодно в списке, а не только рядом с двойником, и\nоставляет первую из каждых на своём месте: порядок остаётся прежним, если не включён и «{{ui:steps.order}}».\n«{{ui:options.ignoreCase}}» и «{{ui:options.ignoreWhitespace}}» расширяют то, что считается одной строкой; сохраняется\nпервое написание. Строки, которые выглядят одинаково, но записаны разными кодовыми точками, например `é` одним\nсимволом или как `e` с акцентом, считаются одинаковыми. «{{ui:choices.duplicatesMode.count}}» пишет каждую строку один\nраз с числом её появлений и табуляцией перед ней.\n\n### Почему file10 идёт раньше file2? {#faq.natural}\n\n«{{ui:choices.sortBy.alphabetical}}» сравнивает строки как текст, посимвольно, а `1` раньше `2`.\n«{{ui:choices.sortBy.natural}}» читает числа внутри строки как числа.\n\n### Чем отличаются порядки сортировки? {#faq.sort}\n\n- «{{ui:choices.sortBy.alphabetical}}»: словарный порядок через браузерный\n  [`Intl.Collator`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/Collator) с\n  английским языком, поэтому он одинаков при любом языке браузера. Заглавные и строчные буквы считаются одной буквой,\n  если не включено «{{ui:options.uppercaseFirst}}».\n- «{{ui:choices.sortBy.natural}}»: то же, но числа внутри строки читаются как числа.\n- «{{ui:choices.sortBy.numeric}}»: по числу в начале строки. Строки, которые не начинаются с числа, идут после\n  остальных, в своём порядке, в любом направлении.\n- «{{ui:choices.sortBy.length}}»: по числу символов.\n- «{{ui:choices.sortBy.codepoint}}»: по кодовой точке Unicode, порядок `LC_ALL=C sort`: заглавные раньше строчных.\n\nСтроки, которые сравниваются как равные, сохраняют свой порядок. «{{ui:choices.direction.descending}}» обращает\nсравнение.\n\n### Сохраняет ли он концы строк Windows? {#faq.endings}\n\nСтрока заканчивается на `\\r\\n`, `\\n` или одиночном `\\r`, поэтому текст из Windows, Linux или старого Mac читается\nодинаково. В результате между строками стоит `\\n`; перевод строки в конце ввода остаётся в конце результата. U+2028,\nU+2029, перевод страницы и вертикальная табуляция строку не заканчивают.\n\n### Случайно ли перемешивание? {#faq.shuffle}\n\nДа. «{{ui:choices.orderKind.shuffle}}» — это тасование Фишера — Йейтса с криптографическим генератором случайных чисел\nбраузера ([`crypto.getRandomValues`](https://developer.mozilla.org/en-US/docs/Web/API/Crypto/getRandomValues)): любой\nпорядок равновероятен, а одинаковые строки не держатся вместе. Перемешивание остаётся прежним, пока вы правите другие\nшаги; «{{ui:options.shuffleAgain}}» делает новое.\n\n### В каком порядке применяются шаги? {#faq.order}\n\nВсегда сверху вниз, в том порядке, в каком их показывает страница: «{{ui:steps.split}}», «{{ui:steps.trim}}»,\n«{{ui:steps.filter}}», «{{ui:steps.blank}}», «{{ui:steps.duplicates}}», «{{ui:steps.order}}», «{{ui:steps.affix}}»,\n«{{ui:steps.number}}», «{{ui:steps.join}}». Значит, строки обрезаются раньше, чем ищутся дубликаты, и сортируются\nраньше, чем нумеруются. Для другого порядка нажмите «{{ui:panes.useAsInput}}»: результат станет вводом, все шаги\nвыключатся, и можно сделать второй проход.\n\n### Понимает ли «{{ui:steps.filter}}» регулярные выражения? {#faq.filter}\n\nНет. «{{ui:steps.filter}}» оставляет или убирает строки, содержащие его текст как есть, не различая заглавные и\nстрочные буквы, если не включено «{{ui:options.matchCase}}». Регулярное выражение проверяет {{tool:regexp}}.\n\n### Сколько текста он принимает? {#faq.limits}\n\nДо {{facts.limits.LIMITS.maxLines}} строк и {{facts.limits.LIMITS.maxChars}} знаков; разбиение, которое дало бы больше\nстрок, тоже отклоняется. До {{facts.limits.LIMITS.liveLines}} строк и {{facts.limits.LIMITS.liveChars}} знаков\nобрабатываются при каждом изменении. Больший текст обрабатывается в фоновом воркере через {{facts.limits.SETTLE_MS}} мс\nпосле последнего изменения, поэтому страница продолжает отвечать.\n\n### Отправляется ли мой текст куда-нибудь? {#faq.sent}\n\nНет. Шаги выполняются во вкладке браузера, код инструмента не делает сетевых запросов, и он работает без сети. В Pro\nистория хранит строки в этом браузере, открытым текстом: мастер-пароль их не шифрует.\n\n## Похожие инструменты {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
    }
   },
   "links": {
@@ -1637,25 +2626,45 @@
     {
      "tool": "case",
      "reason": {
-      "en": "Change the case of identifiers."
+      "en": "Change the case of identifiers.",
+      "de": "Ändern Sie die Schreibweise von Bezeichnern.",
+      "es": "Cambia las mayúsculas y minúsculas de los identificadores.",
+      "fr": "Changez la casse des identifiants.",
+      "pt_BR": "Altere a caixa dos identificadores.",
+      "ru": "Смените регистр идентификаторов."
      }
     },
     {
      "tool": "text-diff",
      "reason": {
-      "en": "Compare two lists side by side."
+      "en": "Compare two lists side by side.",
+      "de": "Vergleichen Sie zwei Listen nebeneinander.",
+      "es": "Compara dos listas lado a lado.",
+      "fr": "Comparez deux listes côte à côte.",
+      "pt_BR": "Compare duas listas lado a lado.",
+      "ru": "Сравните два списка рядом."
      }
     },
     {
      "tool": "string-inspector",
      "reason": {
-      "en": "Reveal invisible characters that make two lines differ."
+      "en": "Reveal invisible characters that make two lines differ.",
+      "de": "Machen Sie unsichtbare Zeichen sichtbar, durch die sich zwei Zeilen unterscheiden.",
+      "es": "Descubre los caracteres invisibles que hacen que dos líneas difieran.",
+      "fr": "Révélez les caractères invisibles qui font différer deux lignes.",
+      "pt_BR": "Revele caracteres invisíveis que fazem duas linhas diferirem.",
+      "ru": "Покажите невидимые символы, из-за которых две строки различаются."
      }
     },
     {
      "tool": "json-csv",
      "reason": {
-      "en": "Turn CSV into a JSON array, or JSON into CSV."
+      "en": "Turn CSV into a JSON array, or JSON into CSV.",
+      "de": "Machen Sie aus CSV ein JSON-Array oder aus JSON eine CSV.",
+      "es": "Convierte CSV en un array JSON, o JSON en CSV.",
+      "fr": "Transformez du CSV en tableau JSON, ou du JSON en CSV.",
+      "pt_BR": "Transforme CSV em array JSON, ou JSON em CSV.",
+      "ru": "Превратите CSV в массив JSON или JSON в CSV."
      }
     }
    ]
@@ -1664,7 +2673,7 @@
    "version": 1,
    "tool": "lines",
    "facts": "2635e9fc7a4076cf",
-   "links": "8dcb0ac6c4052534",
+   "links": "fd9de1813c41c7e7",
    "tours": {
     "main": {
      "source": "5e18b8c91cf5ca2b",
@@ -1687,6 +2696,43 @@
     }
    },
    "pages": {
+    "de": {
+     "front": "e462dafe755c3ced",
+     "sections": {
+      "_top": {
+       "text": "d95570cc6a6cd186",
+       "refs": "a20fec6269663c86"
+      },
+      "how": {
+       "text": "ecb8e7cce45b3c53",
+       "refs": "532d39206d8ca1ae"
+      },
+      "steps": {
+       "text": "fffb7a22ec00060b",
+       "refs": "7b552689b669b9bf"
+      },
+      "settings": {
+       "text": "213a485769e2ad34",
+       "refs": "a0f3a8bea9a91587"
+      },
+      "limits": {
+       "text": "6133be9b05cbf074",
+       "refs": "93b6571506e69d04"
+      },
+      "privacy": {
+       "text": "ea371938f89a9553",
+       "refs": "4650a78357f15afb"
+      },
+      "faq": {
+       "text": "711e4c3569e71618",
+       "refs": "f3e8c1321242c50f"
+      },
+      "related": {
+       "text": "1d8f9d74ab155426",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    },
     "en": {
      "front": "aef6f9adb14718d9",
      "sections": {
@@ -1720,6 +2766,154 @@
       },
       "related": {
        "text": "a80875a5ef6ed01d",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    },
+    "es": {
+     "front": "65575a0b9886eb7b",
+     "sections": {
+      "_top": {
+       "text": "2822602a8819d601",
+       "refs": "d5e2abbe6a2bca0f"
+      },
+      "how": {
+       "text": "bdc6acee6289a391",
+       "refs": "a40864e250e00e9c"
+      },
+      "steps": {
+       "text": "d8d9ebef18845535",
+       "refs": "c99d0bbbbf0b1baf"
+      },
+      "settings": {
+       "text": "1d70d983c65f0dfa",
+       "refs": "98617f5d92be331f"
+      },
+      "limits": {
+       "text": "7ac69069aedce3ff",
+       "refs": "93b6571506e69d04"
+      },
+      "privacy": {
+       "text": "c580002b1b9ab248",
+       "refs": "4650a78357f15afb"
+      },
+      "faq": {
+       "text": "22aa1255083f13a0",
+       "refs": "3ab8a44e2648766f"
+      },
+      "related": {
+       "text": "80f00eee19b568be",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    },
+    "fr": {
+     "front": "753021095fb90281",
+     "sections": {
+      "_top": {
+       "text": "2ba8791ef6722bfc",
+       "refs": "480f86cd2469abe2"
+      },
+      "how": {
+       "text": "f167beba220ac32e",
+       "refs": "61490e628b8f68df"
+      },
+      "steps": {
+       "text": "d823abbaba8424e9",
+       "refs": "6d34a8a97832f97c"
+      },
+      "settings": {
+       "text": "0a51a4296b00a6e0",
+       "refs": "28b49e6d7b1f084e"
+      },
+      "limits": {
+       "text": "cfdb15f7e5934b75",
+       "refs": "93b6571506e69d04"
+      },
+      "privacy": {
+       "text": "a66182140200e9ee",
+       "refs": "4650a78357f15afb"
+      },
+      "faq": {
+       "text": "603e4bf8b8570bf6",
+       "refs": "a2dff35b74476563"
+      },
+      "related": {
+       "text": "47b92b4620623415",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    },
+    "pt_BR": {
+     "front": "893b0eceebedfc37",
+     "sections": {
+      "_top": {
+       "text": "891878aedf936df7",
+       "refs": "c20744258a2d72fd"
+      },
+      "how": {
+       "text": "6159ab37c07d2c97",
+       "refs": "d4d26ac6cea936dd"
+      },
+      "steps": {
+       "text": "893fdbc37ba226f7",
+       "refs": "34e6b5c8481b8356"
+      },
+      "settings": {
+       "text": "b054748a8b40d73c",
+       "refs": "e11fdc576f711094"
+      },
+      "limits": {
+       "text": "cfdb15f7e5934b75",
+       "refs": "93b6571506e69d04"
+      },
+      "privacy": {
+       "text": "1c447220bacbfe78",
+       "refs": "4650a78357f15afb"
+      },
+      "faq": {
+       "text": "9f68bd599c82111e",
+       "refs": "c426f12926ed6132"
+      },
+      "related": {
+       "text": "3aa666a26cdf799b",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    },
+    "ru": {
+     "front": "7e2a73512cc351fe",
+     "sections": {
+      "_top": {
+       "text": "6a1ef3ecc7407b69",
+       "refs": "b0472c6eaf2d15e4"
+      },
+      "how": {
+       "text": "2ee04cbe984bd795",
+       "refs": "049ebdf3478a06c1"
+      },
+      "steps": {
+       "text": "28cef9e2566e361a",
+       "refs": "877284a11fe06407"
+      },
+      "settings": {
+       "text": "0f356246aa94c964",
+       "refs": "8c1cdbde696383c3"
+      },
+      "limits": {
+       "text": "2186b3c4179f2386",
+       "refs": "93b6571506e69d04"
+      },
+      "privacy": {
+       "text": "a10e21117ad2feb2",
+       "refs": "4650a78357f15afb"
+      },
+      "faq": {
+       "text": "0c5e20fe7b402027",
+       "refs": "f0cf8688243c322e"
+      },
+      "related": {
+       "text": "228070ec3b187994",
        "refs": "7f8b85dbb5bbf36c"
       }
      }

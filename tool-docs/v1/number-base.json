@@ -3,7 +3,7 @@
  "version": 1,
  "from": {
   "version": "0.0.1",
-  "commit": "e7acf3f",
+  "commit": "e9a2756a",
   "dirty": false
  },
  "tool": "number-base",
@@ -855,6 +855,71 @@
    ]
   },
   "pages": {
+   "de": {
+    "front": {
+     "slug": "number-base",
+     "params": {
+      "demo": {
+       "tour": "main",
+       "poster": "twos-complement"
+      },
+      "settings": {
+       "negative": {
+        "label": "ui:options.negative",
+        "values": {
+         "sign": "ui:options.sign",
+         "twos": "ui:options.twos"
+        },
+        "shot": "twos-complement"
+       },
+       "width": {
+        "label": "ui:options.width",
+        "values": {
+         "8": "8",
+         "16": "16",
+         "32": "32",
+         "64": "64"
+        }
+       },
+       "uppercase": {
+        "label": "ui:options.uppercase"
+       },
+       "grouped": {
+        "label": "ui:options.grouped",
+        "shot": "grouped"
+       },
+       "prefixes": {
+        "label": "ui:options.prefixes"
+       },
+       "radix": {
+        "label": "ui:fields.base"
+       }
+      },
+      "limits": [
+       "MAX_DIGITS",
+       "MIN_RADIX",
+       "MAX_RADIX",
+       "MAX_SHOWN_BYTES"
+      ],
+      "keyphrases": [
+       "zahlensystem umrechner",
+       "hex in dezimal"
+      ]
+     },
+     "title": "Zahlensystem-Umrechner: binär, oktal, hex",
+     "description": "Eine ganze Zahl zwischen Binär, Oktal, Dezimal, Hex und jeder Basis bis 36 umrechnen, mit Zweierkomplement und Bytes. Exakt bei jeder Länge, offline.",
+     "draft": true,
+     "keywords": [
+      "zahlensystem umrechner",
+      "binär umrechner",
+      "hex in dezimal",
+      "dezimal in binär",
+      "zweierkomplement rechner",
+      "basis umrechner"
+     ]
+    },
+    "body": "\n# Zahlensystem-Umrechner\n\n{{facts.summary}}\n\n{{media.demo}}\n\nDas Tool Zahlensysteme zeigt eine ganze Zahl binär, oktal, dezimal, hexadezimal und in einer weiteren Basis Ihrer Wahl, bis 36. Es liest negative Zahlen mit Minuszeichen oder als Zweierkomplement und zeigt die Bytes der Zahl.\n\nDie Zahlen sind bei jeder Länge exakt: Eine 30-stellige Zahl wird nicht gerundet. Alles geschieht im Browser-Tab, offline.\n\n## So funktioniert es {#how}\n\nTippen oder fügen Sie eine Zahl in ein beliebiges Feld ein: {{ui:fields.binary}}, {{ui:fields.octal}}, {{ui:fields.decimal}}, {{ui:fields.hexadecimal}} oder {{ui:fields.base}}. Dieses Feld behält Ihren Text wie getippt; die anderen vier zeigen die Zahl in ihrer Basis. Die Basis des letzten Feldes ist die Zahl neben seinem Namen, von {{facts.limits.MIN_RADIX}} bis {{facts.limits.MAX_RADIX}}.\n\nEin Präfix wie `0x`, `0o` oder `0b` wird im eigenen Feld verstanden. Leerzeichen, `_` und `'` zwischen Ziffern werden übersprungen, ebenso Kommas zwischen Tausendern in {{ui:fields.decimal}}. Gehört ein Zeichen nicht dazu, nennt die Meldung unter dem Feld seine Spalte und sagt, warum.\n\nUnter den Feldern zeigt {{ui:details.label}} die Länge in Bit und Byte und die Bytes in beiden Reihenfolgen. Mit {{ui:options.twos}} zeigt es die Zahl außerdem als {{ui:details.signed}} und als {{ui:details.unsigned}} gelesen. Jedes Feld und jede Zeile hat eine eigene Kopierschaltfläche.\n\n## Schritt für Schritt {#steps}\n\n### Eine Zahl umrechnen, auch eine negative im Zweierkomplement {#tour.main}\n\n1. Hex-Zahl einfügen: Sie erscheint in jeder Basis. {#step.main.hex}\n2. Für negative Zahlen {{ui:options.twos}} wählen. {#step.main.twos}\n3. Eine negative Zahl wird zu ihrem 32-Bit-Muster. {#step.main.decimal}\n4. Jedes Feld hat eine eigene Kopierschaltfläche. {#step.main.copy}\n\n### Kommas und Ziffergruppen {#tour.grouping}\n\n1. Kommas zwischen Dreiergruppen von Ziffern werden akzeptiert. {#step.grouping.commas}\n2. {{ui:options.grouped}} teilt das Binärsystem in Vierergruppen. {#step.grouping.group}\n\n### Was keine ganze Zahl ist {#tour.errors}\n\n{{media.shot.fraction}}\n\n1. Ein Bruch wird abgelehnt, und die Meldung nennt die Spalte. {#step.errors.fraction}\n2. Ebenso die Exponentialschreibweise: Nur ganze Zahlen werden gelesen. {#step.errors.exponent}\n\n## Einstellungen {#settings}\n\n{{facts.settings}}\n\n- {{ui:options.sign}} liest und schreibt `-255`. {{ui:options.twos}} schreibt eine negative Zahl als das Bitmuster, das ein Computer speichert, und liest ein Muster mit gesetztem höchsten Bit als negativ. {#setting.negative}\n- Die Zahl der Bits im Modus {{ui:options.twos}}: 8, 16, 32 oder 64. Eine Zahl, die nicht passt, wird abgelehnt, und die Meldung nennt den Bereich. {#setting.width}\n- Schreibt die Ziffern über 9 als Großbuchstaben: `FF` statt `ff`. {#setting.uppercase}\n- Teilt die Ziffern in Gruppen: vier bei Binär und Hex, drei bei Oktal, Tausender mit Kommas bei Dezimal. Kopieren nimmt die Zahl ohne sie. {#setting.grouped}\n- Schreibt `0b`, `0o` und `0x` vor die binären, oktalen und Hex-Zahlen. {#setting.prefixes}\n- Die Basis des letzten Feldes, von {{facts.limits.MIN_RADIX}} bis {{facts.limits.MAX_RADIX}}. {#setting.radix}\n\n## Grenzen {#limits}\n\n{{facts.limits}}\n\n## Was auf Ihrem Computer bleibt {#privacy}\n\n{{facts.history}}\n\n## Vom neuen Tab aus {#new-tab}\n\n{{facts.newTab}}\n\n## Fragen und Antworten {#faq}\n\n### Wie schreibt es eine negative Zahl binär oder hex? {#faq.negative}\n\nAuf zwei Arten, gewählt in {{ui:options.negative}}. {{ui:options.sign}} schreibt das Minus in jeder Basis: `-255` ist `-ff` in Hex. {{ui:options.twos}} schreibt das Bitmuster, das ein Computer in der gewählten {{ui:options.width}} speichert: `-1` ist `ff` in 8 Bit und `ffffffff` in 32 Bit, und {{ui:fields.binary}} und {{ui:fields.hexadecimal}} werden auf die volle Breite aufgefüllt. {{ui:fields.decimal}} zeigt weiterhin die Zahl mit Vorzeichen.\n\n### Wie lese ich FFFF als negative Zahl? {#faq.signed}\n\nSchalten Sie {{ui:options.twos}} ein, wählen Sie die {{ui:options.width}}, in der der Wert gespeichert wurde, und tippen Sie ihn in {{ui:fields.hexadecimal}}. Ein Muster mit gesetztem höchsten Bit wird als negativ gelesen: `ffff` in 16 Bit ist `-1`. Unter {{ui:details.label}} zeigt das Tool dieselben Bits in beiden Lesarten, {{ui:details.signed}} und {{ui:details.unsigned}}. Eine Zahl, die nicht in die Breite passt, wird abgelehnt, und die Meldung nennt den Bereich.\n\n### Kann es Brüche oder Zahlen wie 1e3 umrechnen? {#faq.fractions}\n\nNein. Das Tool rechnet nur ganze Zahlen um und sagt {{ui:errors.fraction}} bei `1.5` und {{ui:errors.exponent}} bei `1e3`.\n\n### Welche Präfixe und Trennzeichen versteht es? {#faq.prefixes}\n\n`0x`, `0o` und `0b`, in beliebiger Schreibweise, jeweils im eigenen Feld: {{ui:fields.hexadecimal}}, {{ui:fields.octal}} und {{ui:fields.binary}}. Das Präfix eines anderen Feldes, etwa `0x` in {{ui:fields.decimal}}, erhält eine Meldung, die das richtige Feld nennt. {{ui:fields.decimal}} nimmt kein Präfix, eine führende Null ist dort also nur eine Null: `010` ist zehn. Leerzeichen, `_` und `'` zwischen Ziffern werden übersprungen, ebenso Kommas zwischen Tausendern in {{ui:fields.decimal}}; {{ui:options.prefixes}} und {{ui:options.grouped}} schreiben sie in die Ergebnisse.\n\n### Was bedeuten die Fehlermeldungen? {#faq.messages}\n\nJede nennt die Spalte des ersten Zeichens, das nicht dazugehört.\n\n- Ein Zeichen, das keine Ziffer der Basis des Feldes ist, etwa `g` in Hex oder `2` in Binär.\n- {{ui:errors.noDigits}}\n- {{ui:errors.commas}}\n- {{ui:errors.comma}}\n- {{ui:errors.radix}}\n\n### Wie groß darf eine Zahl sein? {#faq.limits}\n\nBis {{facts.limits.MAX_DIGITS}} Ziffern, und jede Ziffer ist exakt: Das Tool rechnet mit großen Ganzzahlen, eine 30-stellige Zahl wird also nicht gerundet. Unter {{ui:details.label}} werden bis zu {{facts.limits.MAX_SHOWN_BYTES}} Byte ausgeschrieben, bei einer längeren Zahl steht die Anzahl.\n\n### Was sind die Big-Endian- und Little-Endian-Bytes? {#faq.bytes}\n\nDieselben Bytes der Zahl in zwei Reihenfolgen. {{ui:details.bytesBigEndian}} setzt das höchstwertige Byte zuerst, wie die Zahl geschrieben wird; {{ui:details.bytesLittleEndian}} setzt das niedrigstwertige Byte zuerst. Eine negative Zahl hat nur im Modus {{ui:options.twos}} Bytes: {{ui:details.noBytes}}\n\n### Welche Ziffern nutzt eine Basis über 16? {#faq.digits}\n\nNach `0`–`9` kommen die Buchstaben `a` bis `z`, die Basis 36 nutzt also alle. Groß- und Kleinbuchstaben werden gleich gelesen; {{ui:options.uppercase}} schreibt die Ergebnisse in Großbuchstaben.\n\n## Verwandte Tools {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   },
    "en": {
     "front": {
      "slug": "number-base",
@@ -919,6 +984,267 @@
      ]
     },
     "body": "\n# Number base converter\n\n{{facts.summary}}\n\n{{media.demo}}\n\nThe Number Bases tool shows one whole number in binary, octal, decimal, hexadecimal and one more base of your choice, up\nto 36. It reads negative numbers with a minus sign or as two's complement, and shows the number's bytes.\n\nThe numbers are exact at any length: a 30-digit number is not rounded. Everything happens in the browser tab, offline.\n\n## How it works {#how}\n\nType or paste a number into any field: {{ui:fields.binary}}, {{ui:fields.octal}}, {{ui:fields.decimal}},\n{{ui:fields.hexadecimal}} or {{ui:fields.base}}. That field keeps your text as typed; the other four show the number in\ntheir base. The base of the last field is the number beside its name, from {{facts.limits.MIN_RADIX}} to\n{{facts.limits.MAX_RADIX}}.\n\nA prefix such as `0x`, `0o` or `0b` is understood in its own field. Spaces, `_` and `'` between digits are skipped, and\nso are commas between thousands in {{ui:fields.decimal}}. When a character does not belong, the message under the field\nnames its column and says why.\n\nUnder the fields, {{ui:details.label}} shows the length in bits and bytes and the bytes both ways. With\n{{ui:options.twos}} it also shows the number read as {{ui:details.signed}} and as {{ui:details.unsigned}}. Each field\nand each row has its own copy button.\n\n## Step by step {#steps}\n\n### Convert a number, and a negative one in two's complement {#tour.main}\n\n1. Paste a hex number: it shows in every base. {#step.main.hex}\n2. Choose {{ui:options.twos}} for negative numbers. {#step.main.twos}\n3. A negative number becomes its 32-bit pattern. {#step.main.decimal}\n4. Each field has its own copy button. {#step.main.copy}\n\n### Commas and groups of digits {#tour.grouping}\n\n1. Commas between groups of three digits are accepted. {#step.grouping.commas}\n2. {{ui:options.grouped}} splits the binary into groups of four. {#step.grouping.group}\n\n### What is not a whole number {#tour.errors}\n\n{{media.shot.fraction}}\n\n1. A fraction is refused, and the message names the column. {#step.errors.fraction}\n2. So is exponent notation: only whole numbers are read. {#step.errors.exponent}\n\n## Settings {#settings}\n\n{{facts.settings}}\n\n- {{ui:options.sign}} reads and writes `-255`. {{ui:options.twos}} writes a negative number as the bit pattern a\n  computer stores, and reads a pattern with its top bit set as negative. {#setting.negative}\n- The number of bits in {{ui:options.twos}} mode: 8, 16, 32 or 64. A number that does not fit is refused, and the\n  message gives the range. {#setting.width}\n- Writes the digits above 9 as capital letters: `FF` instead of `ff`. {#setting.uppercase}\n- Splits the digits into groups: four in binary and hex, three in octal, thousands with commas in decimal. Copy takes\n  the number without them. {#setting.grouped}\n- Writes `0b`, `0o` and `0x` in front of the binary, octal and hex numbers. {#setting.prefixes}\n- The base of the last field, from {{facts.limits.MIN_RADIX}} to {{facts.limits.MAX_RADIX}}. {#setting.radix}\n\n## Limits {#limits}\n\n{{facts.limits}}\n\n## What stays on your computer {#privacy}\n\n{{facts.history}}\n\n## From the new tab {#new-tab}\n\n{{facts.newTab}}\n\n## Questions and answers {#faq}\n\n### How does it write a negative number in binary or hex? {#faq.negative}\n\nTwo ways, chosen in {{ui:options.negative}}. {{ui:options.sign}} writes the minus in every base: `-255` is `-ff` in hex.\n{{ui:options.twos}} writes the bit pattern a computer stores in the chosen {{ui:options.width}}: `-1` is `ff` in 8 bits\nand `ffffffff` in 32 bits, and {{ui:fields.binary}} and {{ui:fields.hexadecimal}} are padded to the full width.\n{{ui:fields.decimal}} still shows the signed number.\n\n### How do I read FFFF as a negative number? {#faq.signed}\n\nTurn on {{ui:options.twos}}, choose the {{ui:options.width}} the value was stored in, and type it into\n{{ui:fields.hexadecimal}}. A pattern with its top bit set is read as negative: `ffff` in 16 bits is `-1`. Under\n{{ui:details.label}} the tool shows the same bits read both ways, {{ui:details.signed}} and {{ui:details.unsigned}}. A\nnumber that does not fit the width is refused, and the message gives the range.\n\n### Can it convert fractions or numbers like 1e3? {#faq.fractions}\n\nNo. The tool converts whole numbers only, and says {{ui:errors.fraction}} for `1.5` and {{ui:errors.exponent}} for\n`1e3`.\n\n### Which prefixes and separators does it understand? {#faq.prefixes}\n\n`0x`, `0o` and `0b`, in any case, each in its own field: {{ui:fields.hexadecimal}}, {{ui:fields.octal}} and\n{{ui:fields.binary}}. Another field's prefix, such as `0x` in {{ui:fields.decimal}}, gets a message that names the right\nfield. {{ui:fields.decimal}} takes no prefix, so a leading zero there is only a zero: `010` is ten. Spaces, `_` and `'`\nbetween digits are skipped, and so are commas between thousands in {{ui:fields.decimal}}; {{ui:options.prefixes}} and\n{{ui:options.grouped}} write them in the results.\n\n### What do the error messages mean? {#faq.messages}\n\nEach one names the column of the first character that does not belong.\n\n- A character that is not a digit of the field's base, such as `g` in hex or `2` in binary.\n- {{ui:errors.noDigits}}\n- {{ui:errors.commas}}\n- {{ui:errors.comma}}\n- {{ui:errors.radix}}\n\n### How large a number can it take? {#faq.limits}\n\nUp to {{facts.limits.MAX_DIGITS}} digits, and every digit is exact: the tool counts with big integers, so a 30-digit\nnumber is not rounded. Under {{ui:details.label}}, up to {{facts.limits.MAX_SHOWN_BYTES}} bytes are written out, and a\nlonger number gives the count.\n\n### What are the big-endian and little-endian bytes? {#faq.bytes}\n\nThe same bytes of the number in two orders. {{ui:details.bytesBigEndian}} puts the most significant byte first, as the\nnumber is written; {{ui:details.bytesLittleEndian}} puts the least significant byte first. A negative number has bytes\nonly in {{ui:options.twos}} mode: {{ui:details.noBytes}}\n\n### Which digits does a base above 16 use? {#faq.digits}\n\nAfter `0`–`9` come the letters `a` to `z`, so base 36 uses all of them. Capital and small letters are read the same;\n{{ui:options.uppercase}} writes the results in capitals.\n\n## Related tools {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   },
+   "es": {
+    "front": {
+     "slug": "number-base",
+     "params": {
+      "demo": {
+       "tour": "main",
+       "poster": "twos-complement"
+      },
+      "settings": {
+       "negative": {
+        "label": "ui:options.negative",
+        "values": {
+         "sign": "ui:options.sign",
+         "twos": "ui:options.twos"
+        },
+        "shot": "twos-complement"
+       },
+       "width": {
+        "label": "ui:options.width",
+        "values": {
+         "8": "8",
+         "16": "16",
+         "32": "32",
+         "64": "64"
+        }
+       },
+       "uppercase": {
+        "label": "ui:options.uppercase"
+       },
+       "grouped": {
+        "label": "ui:options.grouped",
+        "shot": "grouped"
+       },
+       "prefixes": {
+        "label": "ui:options.prefixes"
+       },
+       "radix": {
+        "label": "ui:fields.base"
+       }
+      },
+      "limits": [
+       "MAX_DIGITS",
+       "MIN_RADIX",
+       "MAX_RADIX",
+       "MAX_SHOWN_BYTES"
+      ],
+      "keyphrases": [
+       "conversor de bases numéricas",
+       "hex a decimal"
+      ]
+     },
+     "title": "Conversor de bases: binario, octal y hex",
+     "description": "Convierte un entero entre binario, octal, decimal, hex y cualquier base hasta 36, con complemento a dos y bytes. Exacto de cualquier longitud, sin conexión.",
+     "draft": true,
+     "keywords": [
+      "conversor de bases numéricas",
+      "conversor binario",
+      "hex a decimal",
+      "decimal a binario",
+      "calculadora de complemento a dos",
+      "conversor de base"
+     ]
+    },
+    "body": "\n# Conversor de bases numéricas\n\n{{facts.summary}}\n\n{{media.demo}}\n\nLa herramienta Number Bases muestra un número entero en binario, octal, decimal, hexadecimal y una base más a tu\nelección, hasta 36. Lee los números negativos con signo menos o en complemento a dos, y muestra los bytes del número.\n\nLos números son exactos de cualquier longitud: un número de 30 dígitos no se redondea. Todo ocurre en la pestaña del\nnavegador, sin conexión.\n\n## Cómo funciona {#how}\n\nEscribe o pega un número en cualquier campo: {{ui:fields.binary}}, {{ui:fields.octal}}, {{ui:fields.decimal}},\n{{ui:fields.hexadecimal}} o {{ui:fields.base}}. Ese campo conserva tu texto tal como lo escribiste; los otros cuatro\nmuestran el número en su base. La base del último campo es el número junto a su nombre, de {{facts.limits.MIN_RADIX}} a\n{{facts.limits.MAX_RADIX}}.\n\nUn prefijo como `0x`, `0o` o `0b` se entiende en su propio campo. Los espacios, `_` y `'` entre dígitos se omiten, y\ntambién las comas entre millares en {{ui:fields.decimal}}. Cuando un carácter no corresponde, el mensaje bajo el campo\nnombra su columna y dice por qué.\n\nBajo los campos, {{ui:details.label}} muestra la longitud en bits y bytes y los bytes en ambos órdenes. Con\n{{ui:options.twos}} muestra además el número leído como {{ui:details.signed}} y como {{ui:details.unsigned}}. Cada campo\ny cada fila tiene su propio botón de copiar.\n\n## Paso a paso {#steps}\n\n### Convertir un número, y uno negativo en complemento a dos {#tour.main}\n\n1. Pega un número hex: se muestra en todas las bases. {#step.main.hex}\n2. Elige {{ui:options.twos}} para números negativos. {#step.main.twos}\n3. Un número negativo pasa a su patrón de 32 bits. {#step.main.decimal}\n4. Cada campo tiene su propio botón de copiar. {#step.main.copy}\n\n### Comas y grupos de dígitos {#tour.grouping}\n\n1. Se aceptan comas entre grupos de tres dígitos. {#step.grouping.commas}\n2. {{ui:options.grouped}} divide el binario en grupos de cuatro. {#step.grouping.group}\n\n### Lo que no es un número entero {#tour.errors}\n\n{{media.shot.fraction}}\n\n1. Una fracción se rechaza, y el mensaje nombra la columna. {#step.errors.fraction}\n2. También la notación exponencial: solo se leen enteros. {#step.errors.exponent}\n\n## Ajustes {#settings}\n\n{{facts.settings}}\n\n- {{ui:options.sign}} lee y escribe `-255`. {{ui:options.twos}} escribe un número negativo como el patrón de bits que\n  guarda un ordenador, y lee como negativo un patrón con el bit superior activado. {#setting.negative}\n- El número de bits en el modo {{ui:options.twos}}: 8, 16, 32 o 64. Un número que no cabe se rechaza, y el mensaje da el\n  rango. {#setting.width}\n- Escribe los dígitos por encima de 9 como letras mayúsculas: `FF` en lugar de `ff`. {#setting.uppercase}\n- Divide los dígitos en grupos: cuatro en binario y hex, tres en octal, millares con comas en decimal. Copiar toma el\n  número sin ellos. {#setting.grouped}\n- Escribe `0b`, `0o` y `0x` delante de los números binarios, octales y hex. {#setting.prefixes}\n- La base del último campo, de {{facts.limits.MIN_RADIX}} a {{facts.limits.MAX_RADIX}}. {#setting.radix}\n\n## Límites {#limits}\n\n{{facts.limits}}\n\n## Qué se queda en tu ordenador {#privacy}\n\n{{facts.history}}\n\n## Desde la pestaña nueva {#new-tab}\n\n{{facts.newTab}}\n\n## Preguntas y respuestas {#faq}\n\n### ¿Cómo escribe un número negativo en binario o hex? {#faq.negative}\n\nDe dos maneras, que se eligen en {{ui:options.negative}}. {{ui:options.sign}} escribe el menos en todas las bases: `-255`\nes `-ff` en hex. {{ui:options.twos}} escribe el patrón de bits que guarda un ordenador en el {{ui:options.width}}\nelegido: `-1` es `ff` en 8 bits y `ffffffff` en 32 bits, y {{ui:fields.binary}} y {{ui:fields.hexadecimal}} se rellenan\nhasta el ancho completo. {{ui:fields.decimal}} sigue mostrando el número con signo.\n\n### ¿Cómo leo FFFF como un número negativo? {#faq.signed}\n\nActiva {{ui:options.twos}}, elige el {{ui:options.width}} en que se guardó el valor y escríbelo en\n{{ui:fields.hexadecimal}}. Un patrón con el bit superior activado se lee como negativo: `ffff` en 16 bits es `-1`. Bajo\n{{ui:details.label}} la herramienta muestra los mismos bits leídos de ambas maneras, {{ui:details.signed}} y\n{{ui:details.unsigned}}. Un número que no cabe en el ancho se rechaza, y el mensaje da el rango.\n\n### ¿Puede convertir fracciones o números como 1e3? {#faq.fractions}\n\nNo. La herramienta convierte solo números enteros, y dice {{ui:errors.fraction}} para `1.5` y {{ui:errors.exponent}} para\n`1e3`.\n\n### ¿Qué prefijos y separadores entiende? {#faq.prefixes}\n\n`0x`, `0o` y `0b`, en mayúsculas o minúsculas, cada uno en su propio campo: {{ui:fields.hexadecimal}},\n{{ui:fields.octal}} y {{ui:fields.binary}}. El prefijo de otro campo, como `0x` en {{ui:fields.decimal}}, recibe un\nmensaje que nombra el campo correcto. {{ui:fields.decimal}} no admite prefijo, así que un cero inicial ahí es solo un\ncero: `010` es diez. Los espacios, `_` y `'` entre dígitos se omiten, y también las comas entre millares en\n{{ui:fields.decimal}}; {{ui:options.prefixes}} y {{ui:options.grouped}} los escriben en los resultados.\n\n### ¿Qué significan los mensajes de error? {#faq.messages}\n\nCada uno nombra la columna del primer carácter que no corresponde.\n\n- Un carácter que no es un dígito de la base del campo, como `g` en hex o `2` en binario.\n- {{ui:errors.noDigits}}\n- {{ui:errors.commas}}\n- {{ui:errors.comma}}\n- {{ui:errors.radix}}\n\n### ¿Qué tamaño de número admite? {#faq.limits}\n\nHasta {{facts.limits.MAX_DIGITS}} dígitos, y cada dígito es exacto: la herramienta cuenta con enteros grandes, así que un\nnúmero de 30 dígitos no se redondea. Bajo {{ui:details.label}} se escriben hasta {{facts.limits.MAX_SHOWN_BYTES}} bytes, y\nun número más largo da la cuenta.\n\n### ¿Qué son los bytes big-endian y little-endian? {#faq.bytes}\n\nLos mismos bytes del número en dos órdenes. {{ui:details.bytesBigEndian}} pone primero el byte más significativo, como se\nescribe el número; {{ui:details.bytesLittleEndian}} pone primero el menos significativo. Un número negativo tiene bytes\nsolo en el modo {{ui:options.twos}}: {{ui:details.noBytes}}\n\n### ¿Qué dígitos usa una base superior a 16? {#faq.digits}\n\nTras `0`–`9` vienen las letras de la `a` a la `z`, así que la base 36 las usa todas. Las mayúsculas y las minúsculas se\nleen igual; {{ui:options.uppercase}} escribe los resultados en mayúsculas.\n\n## Herramientas relacionadas {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   },
+   "fr": {
+    "front": {
+     "slug": "number-base",
+     "params": {
+      "demo": {
+       "tour": "main",
+       "poster": "twos-complement"
+      },
+      "settings": {
+       "negative": {
+        "label": "ui:options.negative",
+        "values": {
+         "sign": "ui:options.sign",
+         "twos": "ui:options.twos"
+        },
+        "shot": "twos-complement"
+       },
+       "width": {
+        "label": "ui:options.width",
+        "values": {
+         "8": "8",
+         "16": "16",
+         "32": "32",
+         "64": "64"
+        }
+       },
+       "uppercase": {
+        "label": "ui:options.uppercase"
+       },
+       "grouped": {
+        "label": "ui:options.grouped",
+        "shot": "grouped"
+       },
+       "prefixes": {
+        "label": "ui:options.prefixes"
+       },
+       "radix": {
+        "label": "ui:fields.base"
+       }
+      },
+      "limits": [
+       "MAX_DIGITS",
+       "MIN_RADIX",
+       "MAX_RADIX",
+       "MAX_SHOWN_BYTES"
+      ],
+      "keyphrases": [
+       "convertisseur de bases",
+       "hex en décimal"
+      ]
+     },
+     "title": "Convertisseur de bases : binaire, octal, hex",
+     "description": "Convertissez un entier entre binaire, octal, décimal, hex et toute base jusqu’à 36, avec complément à deux et octets. Exact à toute longueur, hors ligne.",
+     "draft": true,
+     "keywords": [
+      "convertisseur de bases",
+      "convertisseur binaire",
+      "hex en décimal",
+      "décimal en binaire",
+      "calculatrice de complément à deux",
+      "convertisseur de base numérique",
+      "number base converter"
+     ]
+    },
+    "body": "\n# Convertisseur de bases numériques\n\n{{facts.summary}}\n\n{{media.demo}}\n\nL’outil Bases numériques montre un entier en binaire, octal, décimal, hexadécimal et une base de plus de votre choix,\njusqu’à 36. Il lit les nombres négatifs avec un signe moins ou en complément à deux, et montre les octets du nombre.\n\nLes nombres sont exacts quelle que soit leur longueur : un nombre de 30 chiffres n’est pas arrondi. Tout se passe dans\nl’onglet du navigateur, hors ligne.\n\n## Comment ça marche {#how}\n\nSaisissez ou collez un nombre dans n’importe quel champ : {{ui:fields.binary}}, {{ui:fields.octal}},\n{{ui:fields.decimal}}, {{ui:fields.hexadecimal}} ou {{ui:fields.base}}. Ce champ garde votre texte tel que saisi ; les\nquatre autres montrent le nombre dans leur base. La base du dernier champ est le nombre à côté de son nom, de\n{{facts.limits.MIN_RADIX}} à {{facts.limits.MAX_RADIX}}.\n\nUn préfixe comme `0x`, `0o` ou `0b` est compris dans son propre champ. Les espaces, `_` et `'` entre les chiffres sont\nignorés, de même que les virgules entre les milliers dans {{ui:fields.decimal}}. Quand un caractère n’a pas sa place, le\nmessage sous le champ nomme sa colonne et dit pourquoi.\n\nSous les champs, {{ui:details.label}} montre la longueur en bits et en octets et les octets dans les deux sens. Avec\n{{ui:options.twos}}, il montre aussi le nombre lu comme {{ui:details.signed}} et comme {{ui:details.unsigned}}. Chaque\nchamp et chaque ligne a son propre bouton de copie.\n\n## Pas à pas {#steps}\n\n### Convertir un nombre, et un négatif en complément à deux {#tour.main}\n\n1. Collez un nombre hex : il s’affiche dans chaque base. {#step.main.hex}\n2. Choisissez {{ui:options.twos}} pour les nombres négatifs. {#step.main.twos}\n3. Un nombre négatif devient son motif sur 32 bits. {#step.main.decimal}\n4. Chaque champ a son bouton de copie. {#step.main.copy}\n\n### Virgules et groupes de chiffres {#tour.grouping}\n\n1. Les virgules entre groupes de trois chiffres sont acceptées. {#step.grouping.commas}\n2. {{ui:options.grouped}} découpe le binaire en groupes de quatre. {#step.grouping.group}\n\n### Ce qui n’est pas un entier {#tour.errors}\n\n{{media.shot.fraction}}\n\n1. Une fraction est refusée, et le message nomme la colonne. {#step.errors.fraction}\n2. La notation exponentielle aussi : seuls les entiers sont lus. {#step.errors.exponent}\n\n## Réglages {#settings}\n\n{{facts.settings}}\n\n- {{ui:options.sign}} lit et écrit `-255`. {{ui:options.twos}} écrit un nombre négatif comme le motif de bits qu’un\n  ordinateur stocke, et lit comme négatif un motif dont le bit de poids fort est à 1. {#setting.negative}\n- Le nombre de bits en mode {{ui:options.twos}} : 8, 16, 32 ou 64. Un nombre qui ne tient pas est refusé, et le message\n  donne la plage. {#setting.width}\n- Écrit les chiffres au-dessus de 9 en lettres capitales : `FF` au lieu de `ff`. {#setting.uppercase}\n- Découpe les chiffres en groupes : quatre en binaire et en hex, trois en octal, milliers avec virgules en décimal. La\n  copie prend le nombre sans eux. {#setting.grouped}\n- Écrit `0b`, `0o` et `0x` devant les nombres binaires, octaux et hex. {#setting.prefixes}\n- La base du dernier champ, de {{facts.limits.MIN_RADIX}} à {{facts.limits.MAX_RADIX}}. {#setting.radix}\n\n## Limites {#limits}\n\n{{facts.limits}}\n\n## Ce qui reste sur votre ordinateur {#privacy}\n\n{{facts.history}}\n\n## Depuis le nouvel onglet {#new-tab}\n\n{{facts.newTab}}\n\n## Questions et réponses {#faq}\n\n### Comment écrit-il un nombre négatif en binaire ou en hex ? {#faq.negative}\n\nDe deux façons, choisies dans {{ui:options.negative}}. {{ui:options.sign}} écrit le moins dans chaque base : `-255` est\n`-ff` en hex. {{ui:options.twos}} écrit le motif de bits qu’un ordinateur stocke dans la {{ui:options.width}} choisie :\n`-1` est `ff` sur 8 bits et `ffffffff` sur 32 bits, et {{ui:fields.binary}} et {{ui:fields.hexadecimal}} sont complétés\nsur toute la largeur. {{ui:fields.decimal}} montre toujours le nombre signé.\n\n### Comment lire FFFF comme un nombre négatif ? {#faq.signed}\n\nActivez {{ui:options.twos}}, choisissez la {{ui:options.width}} dans laquelle la valeur a été stockée, et saisissez-la\ndans {{ui:fields.hexadecimal}}. Un motif dont le bit de poids fort est à 1 est lu comme négatif : `ffff` sur 16 bits\nvaut `-1`. Sous {{ui:details.label}}, l’outil montre les mêmes bits lus des deux façons, {{ui:details.signed}} et\n{{ui:details.unsigned}}. Un nombre qui ne tient pas dans la largeur est refusé, et le message donne la plage.\n\n### Peut-il convertir des fractions ou des nombres comme 1e3 ? {#faq.fractions}\n\nNon. L’outil ne convertit que des entiers, et dit {{ui:errors.fraction}} pour `1.5` et {{ui:errors.exponent}} pour\n`1e3`.\n\n### Quels préfixes et séparateurs comprend-il ? {#faq.prefixes}\n\n`0x`, `0o` et `0b`, en toute casse, chacun dans son propre champ : {{ui:fields.hexadecimal}}, {{ui:fields.octal}} et\n{{ui:fields.binary}}. Le préfixe d’un autre champ, comme `0x` dans {{ui:fields.decimal}}, reçoit un message qui nomme le\nbon champ. {{ui:fields.decimal}} ne prend aucun préfixe : un zéro initial n’y est qu’un zéro, `010` vaut dix. Les\nespaces, `_` et `'` entre les chiffres sont ignorés, de même que les virgules entre les milliers dans\n{{ui:fields.decimal}} ; {{ui:options.prefixes}} et {{ui:options.grouped}} les écrivent dans les résultats.\n\n### Que signifient les messages d’erreur ? {#faq.messages}\n\nChacun nomme la colonne du premier caractère qui n’a pas sa place.\n\n- Un caractère qui n’est pas un chiffre de la base du champ, comme `g` en hex ou `2` en binaire.\n- {{ui:errors.noDigits}}\n- {{ui:errors.commas}}\n- {{ui:errors.comma}}\n- {{ui:errors.radix}}\n\n### Quelle taille de nombre peut-il prendre ? {#faq.limits}\n\nJusqu’à {{facts.limits.MAX_DIGITS}} chiffres, et chaque chiffre est exact : l’outil compte avec de grands entiers, un\nnombre de 30 chiffres n’est donc pas arrondi. Sous {{ui:details.label}}, jusqu’à {{facts.limits.MAX_SHOWN_BYTES}} octets\nsont écrits, et un nombre plus long donne le compte.\n\n### Que sont les octets big-endian et little-endian ? {#faq.bytes}\n\nLes mêmes octets du nombre dans deux ordres. {{ui:details.bytesBigEndian}} met l’octet de poids fort en premier, comme\nle nombre s’écrit ; {{ui:details.bytesLittleEndian}} met l’octet de poids faible en premier. Un nombre négatif n’a des\noctets qu’en mode {{ui:options.twos}} : {{ui:details.noBytes}}\n\n### Quels chiffres utilise une base supérieure à 16 ? {#faq.digits}\n\nAprès `0`–`9` viennent les lettres `a` à `z`, donc la base 36 les utilise toutes. Les majuscules et les minuscules sont\nlues de la même façon ; {{ui:options.uppercase}} écrit les résultats en capitales.\n\n## Outils liés {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   },
+   "pt_BR": {
+    "front": {
+     "slug": "number-base",
+     "params": {
+      "demo": {
+       "tour": "main",
+       "poster": "twos-complement"
+      },
+      "settings": {
+       "negative": {
+        "label": "ui:options.negative",
+        "values": {
+         "sign": "ui:options.sign",
+         "twos": "ui:options.twos"
+        },
+        "shot": "twos-complement"
+       },
+       "width": {
+        "label": "ui:options.width",
+        "values": {
+         "8": "8",
+         "16": "16",
+         "32": "32",
+         "64": "64"
+        }
+       },
+       "uppercase": {
+        "label": "ui:options.uppercase"
+       },
+       "grouped": {
+        "label": "ui:options.grouped",
+        "shot": "grouped"
+       },
+       "prefixes": {
+        "label": "ui:options.prefixes"
+       },
+       "radix": {
+        "label": "ui:fields.base"
+       }
+      },
+      "limits": [
+       "MAX_DIGITS",
+       "MIN_RADIX",
+       "MAX_RADIX",
+       "MAX_SHOWN_BYTES"
+      ],
+      "keyphrases": [
+       "conversor de bases numéricas",
+       "hex para decimal"
+      ]
+     },
+     "title": "Conversor de bases: binário, octal e hex",
+     "description": "Converta um número inteiro entre binário, octal, decimal, hex e qualquer base até 36, com complemento de dois e bytes. Exato em qualquer tamanho, offline.",
+     "draft": true,
+     "keywords": [
+      "conversor de bases numéricas",
+      "conversor binário",
+      "hex para decimal",
+      "decimal para binário",
+      "calculadora de complemento de dois",
+      "conversor de base"
+     ]
+    },
+    "body": "\n# Conversor de bases numéricas\n\n{{facts.summary}}\n\n{{media.demo}}\n\nA ferramenta Number Bases mostra um número inteiro em binário, octal, decimal, hexadecimal e mais uma base à sua escolha,\naté 36. Ela lê números negativos com um sinal de menos ou em complemento de dois, e mostra os bytes do número.\n\nOs números são exatos em qualquer tamanho: um número de 30 dígitos não é arredondado. Tudo acontece na guia do navegador,\noffline.\n\n## Como funciona {#how}\n\nDigite ou cole um número em qualquer campo: {{ui:fields.binary}}, {{ui:fields.octal}}, {{ui:fields.decimal}},\n{{ui:fields.hexadecimal}} ou {{ui:fields.base}}. Esse campo guarda o seu texto como digitado; os outros quatro mostram o\nnúmero na sua base. A base do último campo é o número ao lado do nome dele, de {{facts.limits.MIN_RADIX}} a\n{{facts.limits.MAX_RADIX}}.\n\nUm prefixo como `0x`, `0o` ou `0b` é entendido no seu próprio campo. Espaços, `_` e `'` entre dígitos são ignorados, e\ntambém as vírgulas entre milhares em {{ui:fields.decimal}}. Quando um caractere não pertence, a mensagem abaixo do campo\nnomeia a coluna e diz por quê.\n\nAbaixo dos campos, {{ui:details.label}} mostra o tamanho em bits e bytes e os bytes nas duas ordens. Com\n{{ui:options.twos}} ele também mostra o número lido como {{ui:details.signed}} e como {{ui:details.unsigned}}. Cada campo e\ncada linha tem o seu botão de copiar.\n\n## Passo a passo {#steps}\n\n### Converter um número, e um negativo em complemento de dois {#tour.main}\n\n1. Cole um número hex: ele aparece em todas as bases. {#step.main.hex}\n2. Escolha {{ui:options.twos}} para números negativos. {#step.main.twos}\n3. Um número negativo vira o seu padrão de 32 bits. {#step.main.decimal}\n4. Cada campo tem o seu botão de copiar. {#step.main.copy}\n\n### Vírgulas e grupos de dígitos {#tour.grouping}\n\n1. Vírgulas entre grupos de três dígitos são aceitas. {#step.grouping.commas}\n2. {{ui:options.grouped}} divide o binário em grupos de quatro. {#step.grouping.group}\n\n### O que não é um número inteiro {#tour.errors}\n\n{{media.shot.fraction}}\n\n1. Uma fração é recusada, e a mensagem nomeia a coluna. {#step.errors.fraction}\n2. A notação exponencial também: só números inteiros são lidos. {#step.errors.exponent}\n\n## Configurações {#settings}\n\n{{facts.settings}}\n\n- {{ui:options.sign}} lê e escreve `-255`. {{ui:options.twos}} escreve um número negativo como o padrão de bits que um\n  computador guarda, e lê um padrão com o bit mais alto ligado como negativo. {#setting.negative}\n- O número de bits no modo {{ui:options.twos}}: 8, 16, 32 ou 64. Um número que não cabe é recusado, e a mensagem dá o\n  intervalo. {#setting.width}\n- Escreve os dígitos acima de 9 como letras maiúsculas: `FF` em vez de `ff`. {#setting.uppercase}\n- Divide os dígitos em grupos: quatro em binário e hex, três em octal, milhares com vírgulas em decimal. Copiar leva o\n  número sem eles. {#setting.grouped}\n- Escreve `0b`, `0o` e `0x` na frente dos números binários, octais e hex. {#setting.prefixes}\n- A base do último campo, de {{facts.limits.MIN_RADIX}} a {{facts.limits.MAX_RADIX}}. {#setting.radix}\n\n## Limites {#limits}\n\n{{facts.limits}}\n\n## O que fica no seu computador {#privacy}\n\n{{facts.history}}\n\n## Da nova guia {#new-tab}\n\n{{facts.newTab}}\n\n## Perguntas e respostas {#faq}\n\n### Como ele escreve um número negativo em binário ou hex? {#faq.negative}\n\nDe dois jeitos, escolhidos em {{ui:options.negative}}. {{ui:options.sign}} escreve o menos em todas as bases: `-255` é\n`-ff` em hex. {{ui:options.twos}} escreve o padrão de bits que um computador guarda na {{ui:options.width}} escolhida: `-1`\né `ff` em 8 bits e `ffffffff` em 32 bits, e {{ui:fields.binary}} e {{ui:fields.hexadecimal}} são preenchidos até a largura\ninteira. {{ui:fields.decimal}} continua mostrando o número com sinal.\n\n### Como leio FFFF como um número negativo? {#faq.signed}\n\nLigue {{ui:options.twos}}, escolha a {{ui:options.width}} em que o valor foi guardado e digite-o em\n{{ui:fields.hexadecimal}}. Um padrão com o bit mais alto ligado é lido como negativo: `ffff` em 16 bits é `-1`. Em\n{{ui:details.label}} a ferramenta mostra os mesmos bits lidos das duas formas, {{ui:details.signed}} e\n{{ui:details.unsigned}}. Um número que não cabe na largura é recusado, e a mensagem dá o intervalo.\n\n### Ele converte frações ou números como 1e3? {#faq.fractions}\n\nNão. A ferramenta converte só números inteiros, e diz {{ui:errors.fraction}} para `1.5` e {{ui:errors.exponent}} para\n`1e3`.\n\n### Que prefixos e separadores ele entende? {#faq.prefixes}\n\n`0x`, `0o` e `0b`, em qualquer caixa, cada um no seu próprio campo: {{ui:fields.hexadecimal}}, {{ui:fields.octal}} e\n{{ui:fields.binary}}. O prefixo de outro campo, como `0x` em {{ui:fields.decimal}}, recebe uma mensagem que nomeia o campo\ncerto. {{ui:fields.decimal}} não aceita prefixo, então um zero à esquerda ali é só um zero: `010` é dez. Espaços, `_` e `'`\nentre dígitos são ignorados, e também as vírgulas entre milhares em {{ui:fields.decimal}}; {{ui:options.prefixes}} e\n{{ui:options.grouped}} os escrevem nos resultados.\n\n### O que significam as mensagens de erro? {#faq.messages}\n\nCada uma nomeia a coluna do primeiro caractere que não pertence.\n\n- Um caractere que não é um dígito da base do campo, como `g` em hex ou `2` em binário.\n- {{ui:errors.noDigits}}\n- {{ui:errors.commas}}\n- {{ui:errors.comma}}\n- {{ui:errors.radix}}\n\n### Que tamanho de número ele aceita? {#faq.limits}\n\nAté {{facts.limits.MAX_DIGITS}} dígitos, e cada dígito é exato: a ferramenta conta com inteiros grandes, então um número\nde 30 dígitos não é arredondado. Em {{ui:details.label}}, até {{facts.limits.MAX_SHOWN_BYTES}} bytes são escritos, e um\nnúmero mais longo dá a contagem.\n\n### O que são os bytes big-endian e little-endian? {#faq.bytes}\n\nOs mesmos bytes do número em duas ordens. {{ui:details.bytesBigEndian}} põe o byte mais significativo primeiro, como o\nnúmero é escrito; {{ui:details.bytesLittleEndian}} põe o byte menos significativo primeiro. Um número negativo só tem bytes\nno modo {{ui:options.twos}}: {{ui:details.noBytes}}\n\n### Que dígitos uma base acima de 16 usa? {#faq.digits}\n\nDepois de `0`–`9` vêm as letras de `a` a `z`, então a base 36 usa todas elas. Maiúsculas e minúsculas são lidas do mesmo\njeito; {{ui:options.uppercase}} escreve os resultados em maiúsculas.\n\n## Ferramentas relacionadas {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   },
+   "ru": {
+    "front": {
+     "slug": "number-base",
+     "params": {
+      "demo": {
+       "tour": "main",
+       "poster": "twos-complement"
+      },
+      "settings": {
+       "negative": {
+        "label": "ui:options.negative",
+        "values": {
+         "sign": "ui:options.sign",
+         "twos": "ui:options.twos"
+        },
+        "shot": "twos-complement"
+       },
+       "width": {
+        "label": "ui:options.width",
+        "values": {
+         "8": "8",
+         "16": "16",
+         "32": "32",
+         "64": "64"
+        }
+       },
+       "uppercase": {
+        "label": "ui:options.uppercase"
+       },
+       "grouped": {
+        "label": "ui:options.grouped",
+        "shot": "grouped"
+       },
+       "prefixes": {
+        "label": "ui:options.prefixes"
+       },
+       "radix": {
+        "label": "ui:fields.base"
+       }
+      },
+      "limits": [
+       "MAX_DIGITS",
+       "MIN_RADIX",
+       "MAX_RADIX",
+       "MAX_SHOWN_BYTES"
+      ],
+      "keyphrases": [
+       "конвертер систем счисления",
+       "hex в десятичное"
+      ]
+     },
+     "title": "Системы счисления: двоичная, восьмеричная, hex",
+     "description": "Переводите целое число между двоичной, восьмеричной, десятичной, hex и любой системой до 36, с дополнительным кодом и байтами. Точно при любой длине, без сети.",
+     "draft": true,
+     "keywords": [
+      "конвертер систем счисления",
+      "двоичный конвертер",
+      "hex в десятичное",
+      "десятичное в двоичное",
+      "калькулятор дополнительного кода",
+      "перевод систем счисления"
+     ]
+    },
+    "body": "\n# Конвертер систем счисления\n\n{{facts.summary}}\n\n{{media.demo}}\n\nИнструмент «Системы счисления» показывает одно целое число в двоичной, восьмеричной, десятичной, шестнадцатеричной и ещё\nодной системе на ваш выбор — до 36. Он читает отрицательные числа со знаком минус или в дополнительном коде и показывает\nбайты числа.\n\nЧисла точны при любой длине: 30-значное число не округляется. Всё происходит во вкладке браузера, без сети.\n\n## Как это работает {#how}\n\nВведите или вставьте число в любое поле: {{ui:fields.binary}}, {{ui:fields.octal}}, {{ui:fields.decimal}},\n{{ui:fields.hexadecimal}} или {{ui:fields.base}}. Это поле сохраняет ваш текст как набран; остальные четыре показывают\nчисло в своей системе. Основание последнего поля — число рядом с его названием, от {{facts.limits.MIN_RADIX}} до\n{{facts.limits.MAX_RADIX}}.\n\nПрефикс вроде `0x`, `0o` или `0b` понимается в своём поле. Пробелы, `_` и `'` между цифрами пропускаются, как и запятые\nмежду тысячами в {{ui:fields.decimal}}. Если знак не подходит, сообщение под полем называет его столбец и говорит почему.\n\nПод полями {{ui:details.label}} показывает длину в битах и байтах и байты в обоих порядках. С {{ui:options.twos}} он\nтакже показывает число, прочитанное как {{ui:details.signed}} и как {{ui:details.unsigned}}. У каждого поля и каждой\nстроки своя кнопка копирования.\n\n## Пошагово {#steps}\n\n### Переведите число, в том числе отрицательное, в дополнительный код {#tour.main}\n\n1. Вставьте число в hex: оно показывается во всех системах. {#step.main.hex}\n2. Для отрицательных чисел выберите {{ui:options.twos}}. {#step.main.twos}\n3. Отрицательное число становится 32-битным образцом. {#step.main.decimal}\n4. У каждого поля своя кнопка копирования. {#step.main.copy}\n\n### Запятые и группы цифр {#tour.grouping}\n\n1. Запятые между группами из трёх цифр принимаются. {#step.grouping.commas}\n2. {{ui:options.grouped}} делит двоичную запись на группы по четыре. {#step.grouping.group}\n\n### Что не является целым числом {#tour.errors}\n\n{{media.shot.fraction}}\n\n1. Дробь отклоняется, а сообщение называет столбец. {#step.errors.fraction}\n2. Так же и экспоненциальная запись: читаются только целые числа. {#step.errors.exponent}\n\n## Настройки {#settings}\n\n{{facts.settings}}\n\n- {{ui:options.sign}} читает и пишет `-255`. {{ui:options.twos}} пишет отрицательное число как битовый образец, который\n  хранит компьютер, и читает образец со старшим битом, равным единице, как отрицательный. {#setting.negative}\n- Число битов в режиме {{ui:options.twos}}: 8, 16, 32 или 64. Число, которое не помещается, отклоняется, а сообщение\n  называет диапазон. {#setting.width}\n- Пишет цифры выше 9 заглавными буквами: `FF` вместо `ff`. {#setting.uppercase}\n- Делит цифры на группы: по четыре в двоичной и hex, по три в восьмеричной, тысячи запятыми в десятичной. Копирование\n  берёт число без них. {#setting.grouped}\n- Пишет `0b`, `0o` и `0x` перед двоичными, восьмеричными и шестнадцатеричными числами. {#setting.prefixes}\n- Основание последнего поля, от {{facts.limits.MIN_RADIX}} до {{facts.limits.MAX_RADIX}}. {#setting.radix}\n\n## Лимиты {#limits}\n\n{{facts.limits}}\n\n## Что остаётся на вашем компьютере {#privacy}\n\n{{facts.history}}\n\n## С новой вкладки {#new-tab}\n\n{{facts.newTab}}\n\n## Вопросы и ответы {#faq}\n\n### Как он пишет отрицательное число в двоичной или hex? {#faq.negative}\n\nДвумя способами, выбор — в {{ui:options.negative}}. {{ui:options.sign}} пишет минус в каждой системе: `-255` — это `-ff`\nв hex. {{ui:options.twos}} пишет битовый образец, который хранит компьютер, в выбранной {{ui:options.width}}: `-1` — это\n`ff` в 8 битах и `ffffffff` в 32 битах, а {{ui:fields.binary}} и {{ui:fields.hexadecimal}} дополняются до полной\nширины. {{ui:fields.decimal}} по-прежнему показывает число со знаком.\n\n### Как прочитать FFFF как отрицательное число? {#faq.signed}\n\nВключите {{ui:options.twos}}, выберите {{ui:options.width}}, в которой значение было сохранено, и введите его в\n{{ui:fields.hexadecimal}}. Образец со старшим битом, равным единице, читается как отрицательный: `ffff` в 16 битах — это\n`-1`. Под {{ui:details.label}} инструмент показывает те же биты, прочитанные обоими способами, {{ui:details.signed}} и\n{{ui:details.unsigned}}. Число, не помещающееся в ширину, отклоняется, а сообщение называет диапазон.\n\n### Умеет ли он переводить дроби или числа вроде 1e3? {#faq.fractions}\n\nНет. Инструмент переводит только целые числа и говорит {{ui:errors.fraction}} про `1.5` и {{ui:errors.exponent}} про\n`1e3`.\n\n### Какие префиксы и разделители он понимает? {#faq.prefixes}\n\n`0x`, `0o` и `0b` в любом регистре, каждый в своём поле: {{ui:fields.hexadecimal}}, {{ui:fields.octal}} и\n{{ui:fields.binary}}. Префикс другого поля, например `0x` в {{ui:fields.decimal}}, получает сообщение, называющее нужное\nполе. {{ui:fields.decimal}} префикса не принимает, поэтому ведущий ноль там — просто ноль: `010` — это десять. Пробелы,\n`_` и `'` между цифрами пропускаются, как и запятые между тысячами в {{ui:fields.decimal}}; {{ui:options.prefixes}} и\n{{ui:options.grouped}} пишут их в результатах.\n\n### Что значат сообщения об ошибках? {#faq.messages}\n\nКаждое называет столбец первого неподходящего знака.\n\n- Знак, не являющийся цифрой системы поля, например `g` в hex или `2` в двоичной.\n- {{ui:errors.noDigits}}\n- {{ui:errors.commas}}\n- {{ui:errors.comma}}\n- {{ui:errors.radix}}\n\n### Какое большое число он принимает? {#faq.limits}\n\nДо {{facts.limits.MAX_DIGITS}} цифр, и каждая цифра точна: инструмент считает большими целыми, поэтому 30-значное число\nне округляется. Под {{ui:details.label}} выписывается до {{facts.limits.MAX_SHOWN_BYTES}} байт, а у более длинного числа\nдано их количество.\n\n### Что такое байты big-endian и little-endian? {#faq.bytes}\n\nОдни и те же байты числа в двух порядках. {{ui:details.bytesBigEndian}} ставит старший байт первым, как записывается\nчисло; {{ui:details.bytesLittleEndian}} ставит первым младший байт. У отрицательного числа байты есть только в режиме\n{{ui:options.twos}}: {{ui:details.noBytes}}\n\n### Какие цифры использует система выше 16? {#faq.digits}\n\nПосле `0`–`9` идут буквы от `a` до `z`, так что система 36 использует их все. Заглавные и строчные буквы читаются\nодинаково; {{ui:options.uppercase}} пишет результаты заглавными.\n\n## Похожие инструменты {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
    }
   },
   "links": {
@@ -937,31 +1263,56 @@
     {
      "tool": "hex-ascii",
      "reason": {
-      "en": "Turn text into hex bytes and back."
+      "en": "Turn text into hex bytes and back.",
+      "de": "Machen Sie aus Text Hex-Bytes und umgekehrt.",
+      "es": "Convierte texto en bytes hexadecimales y viceversa.",
+      "fr": "Transformez du texte en octets hex et inversement.",
+      "pt_BR": "Transforme texto em bytes hex e vice-versa.",
+      "ru": "Превратите текст в байты hex и обратно."
      }
     },
     {
      "tool": "data-units",
      "reason": {
-      "en": "Bytes, KB and KiB, bits and bytes — exact."
+      "en": "Bytes, KB and KiB, bits and bytes — exact.",
+      "de": "Bytes, KB und KiB, Bits und Bytes — exakt.",
+      "es": "Bytes, KB y KiB, bits y bytes: con exactitud.",
+      "fr": "Octets, Ko et Kio, bits et octets — exacts.",
+      "pt_BR": "Bytes, KB e KiB, bits e bytes — com exatidão.",
+      "ru": "Байты, КБ и КиБ, биты и байты — точно."
      }
     },
     {
      "tool": "subnet",
      "reason": {
-      "en": "IPv4 and IPv6 masks, ranges and host counts."
+      "en": "IPv4 and IPv6 masks, ranges and host counts.",
+      "de": "IPv4- und IPv6-Masken, Bereiche und Host-Anzahlen.",
+      "es": "Máscaras, rangos y cantidad de hosts de IPv4 e IPv6.",
+      "fr": "Masques, plages et nombres d’hôtes IPv4 et IPv6.",
+      "pt_BR": "Máscaras, intervalos e contagens de hosts de IPv4 e IPv6.",
+      "ru": "Маски, диапазоны и число хостов IPv4 и IPv6."
      }
     },
     {
      "tool": "color",
      "reason": {
-      "en": "A hex colour is three numbers in base 16."
+      "en": "A hex colour is three numbers in base 16.",
+      "de": "Eine Hex-Farbe besteht aus drei Zahlen zur Basis 16.",
+      "es": "Un color hex son tres números en base 16.",
+      "fr": "Une couleur hex est trois nombres en base 16.",
+      "pt_BR": "Uma cor hex são três números na base 16.",
+      "ru": "Цвет в hex — это три числа в системе 16."
      }
     },
     {
      "tool": "unix-time",
      "reason": {
-      "en": "A Unix timestamp is a number: see its date."
+      "en": "A Unix timestamp is a number: see its date.",
+      "de": "Ein Unix-Zeitstempel ist eine Zahl: Sehen Sie sein Datum.",
+      "es": "Una marca de tiempo Unix es un número: mira su fecha.",
+      "fr": "Un timestamp Unix est un nombre : voyez sa date.",
+      "pt_BR": "Um timestamp Unix é um número: veja a sua data.",
+      "ru": "Метка времени Unix — число: посмотрите её дату."
      }
     }
    ]
@@ -970,7 +1321,7 @@
    "version": 1,
    "tool": "number-base",
    "facts": "96f2838890219c75",
-   "links": "bae10f650bcfad85",
+   "links": "190d389d0d3fc419",
    "tours": {
     "main": {
      "source": "0afdb9e1d542d85b",
@@ -994,6 +1345,47 @@
     }
    },
    "pages": {
+    "de": {
+     "front": "3bfa4559b185a8b2",
+     "sections": {
+      "_top": {
+       "text": "9a4c26ba8f5ccbd0",
+       "refs": "5cab22c2c30cc1f9"
+      },
+      "how": {
+       "text": "502725dea08bc54f",
+       "refs": "a7a4da6835d70e33"
+      },
+      "steps": {
+       "text": "2a89a4b5f1f72e4c",
+       "refs": "9262b35e7e4b92ff"
+      },
+      "settings": {
+       "text": "f75d15417ee7f61b",
+       "refs": "f85d65b4531e2624"
+      },
+      "limits": {
+       "text": "6133be9b05cbf074",
+       "refs": "93b6571506e69d04"
+      },
+      "privacy": {
+       "text": "ea371938f89a9553",
+       "refs": "4650a78357f15afb"
+      },
+      "new-tab": {
+       "text": "f20da4affd9d2891",
+       "refs": "241a95032ba48577"
+      },
+      "faq": {
+       "text": "3081891adf8b2734",
+       "refs": "d83d134237f8b078"
+      },
+      "related": {
+       "text": "6e092719422dda30",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    },
     "en": {
      "front": "f72539e23a4a1b50",
      "sections": {
@@ -1031,6 +1423,170 @@
       },
       "related": {
        "text": "a80875a5ef6ed01d",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    },
+    "es": {
+     "front": "629b486b9a4a1ac4",
+     "sections": {
+      "_top": {
+       "text": "a764fdba59d35f9e",
+       "refs": "8c5d41aab46bfe61"
+      },
+      "how": {
+       "text": "7312bc3a4d896f05",
+       "refs": "6bd71178f2101151"
+      },
+      "steps": {
+       "text": "858de14d39ed2e3f",
+       "refs": "f469f6bcc01e677b"
+      },
+      "settings": {
+       "text": "53806aaede8b3b21",
+       "refs": "f10f48d69b4205e2"
+      },
+      "limits": {
+       "text": "7ac69069aedce3ff",
+       "refs": "93b6571506e69d04"
+      },
+      "privacy": {
+       "text": "c580002b1b9ab248",
+       "refs": "4650a78357f15afb"
+      },
+      "new-tab": {
+       "text": "9489cafc579369af",
+       "refs": "241a95032ba48577"
+      },
+      "faq": {
+       "text": "d9aebf0dc84e61c7",
+       "refs": "2466ed476177cc4d"
+      },
+      "related": {
+       "text": "80f00eee19b568be",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    },
+    "fr": {
+     "front": "5018872bb7207332",
+     "sections": {
+      "_top": {
+       "text": "02157403b38e6388",
+       "refs": "ef784387c106e1b4"
+      },
+      "how": {
+       "text": "914a66cba72f1795",
+       "refs": "92d64b863e3174bf"
+      },
+      "steps": {
+       "text": "b6e5276f2b461a57",
+       "refs": "1c522b78f5960b0d"
+      },
+      "settings": {
+       "text": "b60d615d1009e237",
+       "refs": "317c300909c14bd4"
+      },
+      "limits": {
+       "text": "cfdb15f7e5934b75",
+       "refs": "93b6571506e69d04"
+      },
+      "privacy": {
+       "text": "a66182140200e9ee",
+       "refs": "4650a78357f15afb"
+      },
+      "new-tab": {
+       "text": "175cf136d2f33dd1",
+       "refs": "241a95032ba48577"
+      },
+      "faq": {
+       "text": "c449bd2d17da43a9",
+       "refs": "6d71186bb1865344"
+      },
+      "related": {
+       "text": "9cf45614661c6c72",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    },
+    "pt_BR": {
+     "front": "61af563b5145faba",
+     "sections": {
+      "_top": {
+       "text": "0e3d16c54155185a",
+       "refs": "7d785092149e2ef3"
+      },
+      "how": {
+       "text": "6ebf95861bf2f2e3",
+       "refs": "08ff8aec9e731bdd"
+      },
+      "steps": {
+       "text": "d01289ee5dae7165",
+       "refs": "fe92f221505468de"
+      },
+      "settings": {
+       "text": "c9fd5bbd2c793738",
+       "refs": "037b960b243ba155"
+      },
+      "limits": {
+       "text": "cfdb15f7e5934b75",
+       "refs": "93b6571506e69d04"
+      },
+      "privacy": {
+       "text": "1c447220bacbfe78",
+       "refs": "4650a78357f15afb"
+      },
+      "new-tab": {
+       "text": "bd53cd8df0cb6652",
+       "refs": "241a95032ba48577"
+      },
+      "faq": {
+       "text": "94383de0096d6981",
+       "refs": "3d742bcab6898d07"
+      },
+      "related": {
+       "text": "3aa666a26cdf799b",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    },
+    "ru": {
+     "front": "516eeabe6017a220",
+     "sections": {
+      "_top": {
+       "text": "d7ae5cc0de65fe57",
+       "refs": "766222ff8c2c6305"
+      },
+      "how": {
+       "text": "1a447d51438e44f3",
+       "refs": "ba1bc2b8aac7fe98"
+      },
+      "steps": {
+       "text": "a2df59fe3d94f0eb",
+       "refs": "a8eb1faf43aa11f3"
+      },
+      "settings": {
+       "text": "cf76a2f20058354f",
+       "refs": "fac7cbe977a5e7f8"
+      },
+      "limits": {
+       "text": "6e05d57a1298088d",
+       "refs": "93b6571506e69d04"
+      },
+      "privacy": {
+       "text": "a10e21117ad2feb2",
+       "refs": "4650a78357f15afb"
+      },
+      "new-tab": {
+       "text": "7695d015f1190e87",
+       "refs": "241a95032ba48577"
+      },
+      "faq": {
+       "text": "9a0480475f412c40",
+       "refs": "45fc06ac163cd104"
+      },
+      "related": {
+       "text": "228070ec3b187994",
        "refs": "7f8b85dbb5bbf36c"
       }
      }

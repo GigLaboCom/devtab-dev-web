@@ -3,7 +3,7 @@
  "version": 1,
  "from": {
   "version": "0.0.1",
-  "commit": "e7acf3f",
+  "commit": "e9a2756a",
   "dirty": false
  },
  "tool": "date-calc",
@@ -1582,6 +1582,52 @@
    ]
   },
   "pages": {
+   "de": {
+    "front": {
+     "slug": "date-calc",
+     "params": {
+      "demo": {
+       "tour": "main",
+       "poster": "difference"
+      },
+      "settings": {
+       "zones": {
+        "label": "ui:table.label",
+        "shot": "zones"
+       },
+       "operation": {
+        "label": "ui:operation.label",
+        "values": {
+         "add": "ui:operation.add",
+         "subtract": "ui:operation.subtract"
+        },
+        "shot": "subtracted"
+       }
+      },
+      "limits": [
+       "MAX_INPUT",
+       "MAX_ZONES"
+      ],
+      "keyphrases": [
+       "datumsrechner",
+       "tage zwischen zwei daten"
+      ]
+     },
+     "title": "Datumsrechner und Zeitzonen-Umrechner",
+     "description": "Zeit zwischen zwei Daten zählen, Dauer addieren oder abziehen, einen Zeitpunkt in vielen Zeitzonen sehen. Zeitumstellungen werden berücksichtigt und genannt.",
+     "draft": true,
+     "keywords": [
+      "datumsrechner",
+      "tage zwischen zwei daten",
+      "datumsdifferenz",
+      "tage addieren",
+      "zeitzonen umrechnen",
+      "zeitzonenrechner",
+      "iso 8601 dauer"
+     ]
+    },
+    "body": "\n# Datumsrechner und Zeitzonen-Umrechner\n\n{{facts.summary}}\n\n{{media.demo}}\n\nDer Datumsrechner hat drei Teile auf einer Seite: {{ui:parts.difference}}, {{ui:parts.shift}} und {{ui:parts.zones}}.\nJedes Zeitpunkt-Feld hat eine eigene Zeitzone und eine Schaltfläche „{{ui:moment.now}}“. Er läuft im Browser-Tab und\nfunktioniert auch ohne Netz.\n\nEr rechnet mit den Zeitzonenregeln Ihres Browsers. Wenn zwischen zwei Zeitpunkten die Uhr umgestellt wird, sagt das\nWerkzeug es und zeigt, wo Kalendertage und exakte Zeit auseinandergehen.\n\n## So funktioniert es {#how}\n\nEin Zeitpunkt-Feld nimmt ein Datum (`2024-03-31`), Datum und Uhrzeit (`2024-03-31T14:30`), einen Zeitpunkt mit Versatz\noder Zone (`2024-03-31T14:30:00Z`) oder einen Unix-Zeitstempel in Sekunden oder Millisekunden. Datum und Uhrzeit ohne\nVersatz werden in der Zone gelesen, die neben dem Feld gewählt ist. Unter dem Feld steht, wie das Werkzeug den Text\ngelesen hat oder warum es ihn nicht lesen konnte.\n\n{{ui:parts.difference}} gibt die Länge von {{ui:fields.from}} bis {{ui:fields.to}} auf drei Arten an:\n{{ui:rows.calendar}} in Jahren, Monaten und Tagen, {{ui:rows.calendarDays}} und {{ui:rows.exact}} in Tagen zu 24\nStunden. Darunter stehen die Summen in je einer Einheit und zwei ISO-8601-Dauern. Kalendereinheiten werden nach der Uhr\nder Zone von {{ui:fields.from}} gezählt.\n\n{{ui:parts.shift}} verschiebt {{ui:fields.start}} um eine {{ui:fields.duration}}: `1h30m`, `90 min`, `2 weeks`, `-3d`\noder ISO 8601 wie `P3DT4H`. Ein Tag ist ein Kalendertag, daher kann ein Tag über eine Zeitumstellung hinweg 23 oder 25\nStunden dauern. Ein Monat ab dem 31. Januar endet am letzten Februartag, und das Werkzeug sagt es.\n\n{{ui:parts.zones}} zeigt einen Zeitpunkt in jeder Zone Ihrer Liste: die Ortszeit, den Versatz und ob Sommerzeit gilt.\nDie Liste stellen Sie selbst zusammen und können sie umsortieren.\n\nNichts läuft mit der Uhr mit: Ein leeres Feld bleibt leer, und „{{ui:moment.now}}“ schreibt die aktuelle Sekunde\neinmalig.\n\n## Schritt für Schritt {#steps}\n\n### Zeit zwischen zwei Zeitpunkten {#tour.main}\n\n1. Ersten Zeitpunkt in {{ui:fields.from}}: Das Werkzeug sagt, wie es ihn las. {#step.main.from}\n2. Den zweiten bei {{ui:fields.to}}: Der Unterschied erscheint in Kalendereinheiten und als exakte Zeit. {#step.main.to}\n3. Die Summen geben dieselbe Länge in je einer Einheit an. {#step.main.totals}\n4. Zeile kopieren, hier die ISO-8601-Dauer. {#step.main.copy}\n\n### Dauer addieren oder abziehen {#tour.shift}\n\n1. „{{ui:moment.now}}“ schreibt die aktuelle Sekunde in {{ui:fields.start}}. {#step.shift.now}\n2. Dauer eingeben. Ein Monat ab dem 31. Januar endet am letzten Februartag, das Werkzeug sagt es.\n   {#step.shift.duration}\n3. „{{ui:operation.subtract}}“ geht um dieselbe Dauer zurück. {#step.shift.subtract}\n\n### Ein Zeitpunkt in vielen Zeitzonen {#tour.zones}\n\n{{media.shot.zones}}\n\n1. Zeitpunkt bei {{ui:fields.moment}} eingeben: Jede Zone zeigt ihre Ortszeit. {#step.zones.moment}\n2. Zone bei {{ui:fields.addZone}} suchen, mit Enter hinzufügen. {#step.zones.add}\n3. „{{ui:table.copyAll}}“ kopiert den Zeitpunkt je Zone, eine Zeile. {#step.zones.copyAll}\n\n## Einstellungen {#settings}\n\n{{facts.settings}}\n\n- Die Zonen des Teils {{ui:parts.zones}} in Ihrer Reihenfolge: zunächst die Zone Ihres Browsers und UTC. {#setting.zones}\n- Ob {{ui:parts.shift}} die Dauer addiert oder abzieht. {#setting.operation}\n\n## Grenzen {#limits}\n\n{{facts.limits}}\n\n## Was auf Ihrem Computer bleibt {#privacy}\n\n{{facts.history}}\n\n## Vom neuen Tab aus {#new-tab}\n\n{{facts.newTab}}\n\n## Fragen und Antworten {#faq}\n\n### Zählt die Anzahl der Tage den letzten Tag mit? {#faq.inclusive}\n\nNein. {{ui:parts.difference}} zählt von {{ui:fields.from}} bis {{ui:fields.to}} so, wie es eine Uhr tut: Vom\n2024-01-31 bis zum 2024-02-29 sind es 29 Tage, und dasselbe Datum in beiden Feldern ergibt 0. Ein Datum ohne Uhrzeit\nist Mitternacht in der Zone neben dem Feld. Für eine Zählung, die erstes und letztes Datum einschließt, addieren Sie\neinen Tag.\n\n### Was ist der Unterschied zwischen {{ui:rows.calendar}}, {{ui:rows.calendarDays}} und {{ui:rows.exact}}? {#faq.rows}\n\n{{ui:rows.calendar}} gibt Jahre, Monate und Tage an, dann die übrige Zeit; {{ui:rows.calendarDays}} gibt dieselbe Länge\nmit Tagen als größter Einheit an. Beide werden nach der Uhr der Zone von {{ui:fields.from}} gezählt. {{ui:rows.exact}}\nist die tatsächlich vergangene Zeit in Tagen zu 24 Stunden. Sie gehen auseinander, wenn dazwischen die Uhr umgestellt\nwurde: Vom 1. März bis zum 1. April 2024 in Europe/Berlin sind es 1 Monat, 31 Kalendertage und exakt 30 Tage 23\nStunden. Die Summen geben die exakte Zeit in je einer Einheit an; eine Summe, die nicht innerhalb von sechs\nNachkommastellen endet, wird gerundet und mit `≈` markiert. {{ui:rows.isoExact}} zählt in Stunden, `PT743H`, weil ein\nTag einer ISO-8601-Dauer ein Kalendertag ist, nicht 24 Stunden.\n\n### Was ist ein Monat nach dem 31. Januar? {#faq.months}\n\nDer letzte Tag des Februars: 2024-01-31 plus ein Monat ist 2024-02-29, 2023-01-31 plus ein Monat ist 2023-02-28, und\nein Hinweis sagt, dass es den 31. im Februar nicht gibt und der letzte Tag verwendet wird. Der 29. Februar 2024 plus ein\nJahr ist der 28. Februar 2025. Einen Monat zu addieren und wieder abzuziehen führt also nicht immer zurück: 2024-02-29\nminus ein Monat ist 2024-01-29. Jahre und Monate werden zuerst addiert, dann Wochen und Tage, dann Stunden und kleinere\nEinheiten: `P1M1D` ab 2023-01-30 ergibt 2023-03-01. Das sind die Regeln von\n[Temporal](https://tc39.es/proposal-temporal/), dem TC39-Vorschlag für Datumsangaben in JavaScript, im eigenen Code des\nWerkzeugs ausgeschrieben.\n\n### Wie geht es mit der Sommerzeit um? {#faq.dst}\n\nMit den Zeitzonenregeln Ihres Browsers. Ein Tag ist ein Kalendertag: Ein Tag nach dem 30. März 2024, 12:00 in\nEurope/Berlin, ist der 31. März, 12:00, also 23 Stunden später, während `24h` 13:00 ergibt. Wenn zwischen\n{{ui:fields.from}} und {{ui:fields.to}} oder zwischen {{ui:fields.start}} und dem Ergebnis die Uhr umgestellt wird,\nnennt ein Hinweis die Zone, ihre Versätze an beiden Enden und jede Umstellung. In {{ui:parts.zones}} vergleicht die\nSpalte {{ui:table.dst}} den Versatz einer Zone mit dem niedrigsten Versatz, den sie in dem Jahr hat: Darüber ist\nSommerzeit. {{ui:table.footnote}}\n\n### Was, wenn eine Uhrzeit nicht existiert oder doppelt vorkommt? {#faq.gap}\n\nWenn die Uhr vorgestellt wird, gibt es die Uhrzeiten in der Lücke nicht: 02:30 am 2024-03-31 in Europe/Berlin wird als\n03:30 gelesen, um die Länge der Lücke vorgeschoben. Wenn die Uhr zurückgestellt wird, kommt eine Uhrzeit zweimal vor:\nDas Werkzeug nimmt die erste, und sein Hinweis nennt die zweite mit ihrem Versatz, `2024-10-27T02:30:00+01:00`, die\nSie stattdessen eingeben können. Ein Ergebnis von {{ui:parts.shift}}, das dorthin fällt, wird genauso behandelt, und\nein Hinweis sagt es jedes Mal. Das ist die Wahl `compatible` von Temporal. Ein Zeitpunkt mit Versatz oder `Z` ist nie\nmehrdeutig.\n\n### Welche Daten und Uhrzeiten kann ich eingeben? {#faq.formats}\n\nISO 8601, wie es [RFC 3339](https://www.rfc-editor.org/rfc/rfc3339.html) schreibt: ein Datum (`2024-03-31`), Datum und\nUhrzeit (`2024-03-31T14:30` oder mit einem Leerzeichen statt `T`), mit Sekunden und Bruchteil, mit Versatz oder `Z` und\nmit einer Zone in eckigen Klammern, wie [RFC 9557](https://www.rfc-editor.org/rfc/rfc9557.html) sie ergänzt\n(`2023-11-14T23:13:20+01:00[Europe/Berlin]`). Ein Unix-Zeitstempel mit bis zu 11 Ziffern wird als Sekunden gelesen,\nmit 12 bis 14 Ziffern als Millisekunden, und das Werkzeug sagt, was es angenommen hat; mehr Ziffern werden abgelehnt,\nund {{tool:unix-time}} liest sie. Die Zeit wird in ganzen Millisekunden gezählt: {{ui:says.finerDropped}}\n{{ui:says.leapSecond}} Ein Datum, das es nicht gibt, etwa 2023-02-29, wird mit der Tageszahl seines Monats abgelehnt.\nAndere Schreibweisen werden ebenfalls abgelehnt:\n\n- {{ui:says.slashed}}\n- {{ui:says.notAMoment}}\n\n### Welche Dauern kann ich eingeben? {#faq.durations}\n\nSo, wie Menschen sie schreiben — `1h30m`, `90 min`, `2 weeks`, `1 year, 2 months and 3 days`, `-3d` — oder als\nISO-8601-Dauern wie `P3DT4H` und `PT1.5H` ([RFC 3339, Anhang A](https://www.rfc-editor.org/rfc/rfc3339.html#appendix-A)).\nUnter dem Feld sagt das Werkzeug, wie es die Dauer gelesen hat, in ISO 8601 und in Worten. Einheiten werden nicht in\ngrößere umgerechnet: `90 min` bleiben 90 Minuten. Die üblichen Überraschungen, in den Worten des Werkzeugs:\n\n- {{ui:says.mIsMinutes}}\n- {{ui:says.wholeNumbers}}\n- {{ui:says.signAtStart}}\n- {{ui:says.isoTimeAfterT}}\n- {{ui:says.isoOrder}}\n\n### Kann es Werktage zählen oder Wochenenden überspringen? {#faq.business}\n\nNein. Es zählt Kalendertage und exakte Zeit und kennt weder Wochenenden noch Feiertage. Wochentage nennt es aber: Ein\nZeitpunkt-Feld nennt den Wochentag des Gelesenen, und {{ui:parts.shift}} zeigt den {{ui:rows.weekday}} des Ergebnisses.\n\n### Wie lang darf eine Eingabe sein, und welche Daten liegen im Bereich? {#faq.limits}\n\nEin Zeitpunkt oder eine Dauer nimmt bis zu {{facts.limits.MAX_INPUT}} Zeichen, und die Liste von {{ui:parts.zones}}\nfasst bis zu {{facts.limits.MAX_ZONES}} Zonen. Der Bereich ist der eines JavaScript-Datums\n([ECMA-262, Zeitwerte](https://tc39.es/ecma262/#sec-time-values-and-time-range)): {{ui:says.outOfRange}} Die\nZeitumstellungen werden für Zeiträume bis zu {{facts.limits.MAX_SCAN_DAYS}} Tagen einzeln aufgeführt; bei einem\nlängeren Zeitraum nennt der Hinweis nur die Versätze an beiden Enden.\n\n### Wird das, was ich eingebe, irgendwohin gesendet? {#faq.sent}\n\nNein. Das Werkzeug rechnet im Browser-Tab mit den Zeitzonendaten des Browsers, sein Code stellt keine Netzwerkanfrage,\nund es funktioniert ohne Netz. Mit Pro speichert der Verlauf die eingegebenen Zeitpunkte, Dauern und Zonen im Klartext:\nEin Master-Passwort verschlüsselt sie nicht.\n\n## Ähnliche Tools {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   },
    "en": {
     "front": {
      "slug": "date-calc",
@@ -1626,6 +1672,187 @@
      ]
     },
     "body": "\n# Date calculator and time zone converter\n\n{{facts.summary}}\n\n{{media.demo}}\n\nThe Date Calculator has three parts on one page: {{ui:parts.difference}}, {{ui:parts.shift}} and\n{{ui:parts.zones}}. Each moment field has its own time zone and a {{ui:moment.now}} button. It runs in the browser tab\nand works offline.\n\nIt counts with the time zone rules of your browser. When the clocks change between two moments, the tool says so and\nshows where calendar days and exact time part.\n\n## How it works {#how}\n\nA moment field takes a date (`2024-03-31`), a date and time (`2024-03-31T14:30`), a moment with an offset or a zone\n(`2024-03-31T14:30:00Z`), or a Unix timestamp in seconds or milliseconds. A date and time without an offset is read in\nthe zone chosen beside the field. Under the field the tool says how it read the text, or why it could not.\n\n{{ui:parts.difference}} gives the length from {{ui:fields.from}} to {{ui:fields.to}} three ways:\n{{ui:rows.calendar}} in years, months and days, {{ui:rows.calendarDays}}, and {{ui:rows.exact}} in days of 24 hours.\nBelow are the totals in one unit each and two ISO 8601 durations. Calendar units are counted on the clocks of the zone\nof {{ui:fields.from}}.\n\n{{ui:parts.shift}} moves {{ui:fields.start}} by a {{ui:fields.duration}}: `1h30m`, `90 min`, `2 weeks`, `-3d` or ISO\n8601 such as `P3DT4H`. A day is a calendar day, so one day across a clock change can be 23 or 25 hours. A month from\n31 January ends on the last day of February, and the tool says so.\n\n{{ui:parts.zones}} shows one moment in every zone of your list: the local time, the offset and whether daylight saving\ntime is in effect. You build the list yourself and can reorder it.\n\nNothing follows the clock: an empty field stays empty, and {{ui:moment.now}} writes the current second once.\n\n## Step by step {#steps}\n\n### Time between two moments {#tour.main}\n\n1. Type the first moment in {{ui:fields.from}}. The tool says how it read it. {#step.main.from}\n2. Type the second in {{ui:fields.to}}: the difference appears in calendar units and in exact time. {#step.main.to}\n3. The totals give the same length in one unit each. {#step.main.totals}\n4. Copy any row, here the ISO 8601 duration. {#step.main.copy}\n\n### Add or subtract a duration {#tour.shift}\n\n1. {{ui:moment.now}} writes the current moment into {{ui:fields.start}}, to the second. {#step.shift.now}\n2. Type a duration. A month from 31 January ends on the last day of February, and the tool says so.\n   {#step.shift.duration}\n3. {{ui:operation.subtract}} goes back by the same duration. {#step.shift.subtract}\n\n### One moment in many time zones {#tour.zones}\n\n{{media.shot.zones}}\n\n1. Type a moment in {{ui:fields.moment}}: each zone of the list shows its local time. {#step.zones.moment}\n2. Search a zone in {{ui:fields.addZone}} and press Enter to add it to the list. {#step.zones.add}\n3. {{ui:table.copyAll}} copies the moment in every zone, one line each. {#step.zones.copyAll}\n\n## Settings {#settings}\n\n{{facts.settings}}\n\n- The zones of the {{ui:parts.zones}} part, in your order: at first your browser's zone and UTC. {#setting.zones}\n- Whether {{ui:parts.shift}} adds the duration or subtracts it. {#setting.operation}\n\n## Limits {#limits}\n\n{{facts.limits}}\n\n## What stays on your computer {#privacy}\n\n{{facts.history}}\n\n## From the new tab {#new-tab}\n\n{{facts.newTab}}\n\n## Questions and answers {#faq}\n\n### Does the count of days include the last day? {#faq.inclusive}\n\nNo. {{ui:parts.difference}} counts from {{ui:fields.from}} to {{ui:fields.to}} the way a clock does: from 2024-01-31\nto 2024-02-29 is 29 days, and the same date in both fields is 0. A date without a time is midnight in the zone beside\nthe field. For a count that includes both the first and the last date, add one day.\n\n### What is the difference between {{ui:rows.calendar}}, {{ui:rows.calendarDays}} and {{ui:rows.exact}}? {#faq.rows}\n\n{{ui:rows.calendar}} gives years, months and days, then the time left; {{ui:rows.calendarDays}} gives the same length\nwith days as the largest unit. Both are counted on the clocks of the zone of {{ui:fields.from}}. {{ui:rows.exact}} is\nthe time that passed, in days of 24 hours. They part when the clocks changed in between: from 1 March to 1 April 2024\nin Europe/Berlin is 1 month, 31 calendar days and 30 days 23 hours exact. The totals give the exact time in one unit\neach; a total that does not end within six decimal places is rounded and marked `≈`. {{ui:rows.isoExact}} counts in\nhours, `PT743H`, because a day of an ISO 8601 duration is a calendar day, not 24 hours.\n\n### What is one month after 31 January? {#faq.months}\n\nThe last day of February: 2024-01-31 plus one month is 2024-02-29, 2023-01-31 plus one month is 2023-02-28, and a note\nsays that day 31 does not exist in February and the last day is used. 29 February 2024 plus one year is 28 February\n2025. So adding a month and subtracting it again does not always come back: 2024-02-29 minus one month is 2024-01-29.\nYears and months are added first, then weeks and days, then hours and smaller units: `P1M1D` from 2023-01-30 is\n2023-03-01. These are the rules of [Temporal](https://tc39.es/proposal-temporal/), the TC39 proposal for dates in\nJavaScript, written out in the tool's own code.\n\n### How does it handle daylight saving time? {#faq.dst}\n\nWith the time zone rules of your browser. A day is a calendar day: one day after 30 March 2024 12:00 in Europe/Berlin\nis 31 March 12:00, 23 hours later, while `24h` gives 13:00. When the clocks change between {{ui:fields.from}} and\n{{ui:fields.to}}, or between {{ui:fields.start}} and the result, a note names the zone, its offsets at both ends and\neach change. In {{ui:parts.zones}}, the column {{ui:table.dst}} compares a zone's offset with the lowest offset it has\nthat year: above it is daylight saving time. {{ui:table.footnote}}\n\n### What if a time does not exist, or happens twice? {#faq.gap}\n\nWhen the clocks move forward, the wall times in the gap do not exist: 02:30 on 2024-03-31 in Europe/Berlin is read as\n03:30, moved forward by the length of the gap. When the clocks move back, a wall time happens twice: the tool takes the\nfirst, and its note gives the second with its offset, `2024-10-27T02:30:00+01:00`, to type instead. A result of\n{{ui:parts.shift}} that falls there is treated the same way, and a note says so each time. This is Temporal's\n`compatible` choice. A moment written with an offset or `Z` is never ambiguous.\n\n### Which dates and times can I type? {#faq.formats}\n\nISO 8601 as [RFC 3339](https://www.rfc-editor.org/rfc/rfc3339.html) writes it: a date (`2024-03-31`), a date and time\n(`2024-03-31T14:30` or with a space instead of `T`), with seconds and a fraction, with an offset or `Z`, and with a zone\nin brackets as [RFC 9557](https://www.rfc-editor.org/rfc/rfc9557.html) adds it (`2023-11-14T23:13:20+01:00[Europe/Berlin]`).\nA Unix timestamp of up to 11 digits is read as seconds, of 12 to 14 digits as milliseconds, and the tool says which;\nmore digits are refused, and {{tool:unix-time}} reads them. Time is counted in whole milliseconds:\n{{ui:says.finerDropped}} {{ui:says.leapSecond}} A date that does not exist, such as 2023-02-29, is refused with the\nnumber of days of its month. Other writing is refused too:\n\n- {{ui:says.slashed}}\n- {{ui:says.notAMoment}}\n\n### Which durations can I type? {#faq.durations}\n\nAs people write them — `1h30m`, `90 min`, `2 weeks`, `1 year, 2 months and 3 days`, `-3d` — or as ISO 8601 durations\nsuch as `P3DT4H` and `PT1.5H` ([RFC 3339, appendix A](https://www.rfc-editor.org/rfc/rfc3339.html#appendix-A)). Under the\nfield the tool says how it read the duration, in ISO 8601 and in words. Units are not turned into larger ones: `90 min`\nstays 90 minutes. The usual surprises, in the tool's words:\n\n- {{ui:says.mIsMinutes}}\n- {{ui:says.wholeNumbers}}\n- {{ui:says.signAtStart}}\n- {{ui:says.isoTimeAfterT}}\n- {{ui:says.isoOrder}}\n\n### Can it count business days or skip weekends? {#faq.business}\n\nNo. It counts calendar days and exact time, and knows no weekends or holidays. It does name days of the week: a moment\nfield says the weekday of what it read, and {{ui:parts.shift}} shows the {{ui:rows.weekday}} of the result.\n\n### How long can an input be, and which dates are in range? {#faq.limits}\n\nA moment or a duration takes up to {{facts.limits.MAX_INPUT}} characters, and the list of {{ui:parts.zones}} holds up to\n{{facts.limits.MAX_ZONES}} zones. The range is that of a JavaScript date\n([ECMA-262, time values](https://tc39.es/ecma262/#sec-time-values-and-time-range)): {{ui:says.outOfRange}} The clock\nchanges are listed one by one for spans of up to {{facts.limits.MAX_SCAN_DAYS}} days; over a longer span the note gives\nonly the offsets at both ends.\n\n### Is what I type sent anywhere? {#faq.sent}\n\nNo. The tool counts in the browser tab with the browser's own time zone data, its code makes no network request, and it\nworks offline. With Pro, the history keeps the moments, durations and zones you entered, in clear: a master password\ndoes not encrypt them.\n\n## Related tools {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   },
+   "es": {
+    "front": {
+     "slug": "date-calc",
+     "params": {
+      "demo": {
+       "tour": "main",
+       "poster": "difference"
+      },
+      "settings": {
+       "zones": {
+        "label": "ui:table.label",
+        "shot": "zones"
+       },
+       "operation": {
+        "label": "ui:operation.label",
+        "values": {
+         "add": "ui:operation.add",
+         "subtract": "ui:operation.subtract"
+        },
+        "shot": "subtracted"
+       }
+      },
+      "limits": [
+       "MAX_INPUT",
+       "MAX_ZONES"
+      ],
+      "keyphrases": [
+       "calculadora de fechas",
+       "días entre fechas"
+      ]
+     },
+     "title": "Calculadora de fechas y zonas horarias",
+     "description": "Cuenta el tiempo entre dos fechas, suma o resta una duración y ve un instante en varias zonas horarias. Los cambios de hora se tienen en cuenta y se nombran.",
+     "draft": true,
+     "keywords": [
+      "calculadora de fechas",
+      "días entre fechas",
+      "diferencia entre fechas",
+      "sumar días a una fecha",
+      "conversor de zonas horarias",
+      "duración iso 8601"
+     ]
+    },
+    "body": "\n# Calculadora de fechas y conversor de zonas horarias\n\n{{facts.summary}}\n\n{{media.demo}}\n\nLa calculadora de fechas tiene tres partes en una misma página: {{ui:parts.difference}}, {{ui:parts.shift}} y\n{{ui:parts.zones}}. Cada campo de instante tiene su propia zona horaria y un botón {{ui:moment.now}}. Funciona en la\npestaña del navegador y sin conexión.\n\nCuenta con las reglas de zona horaria de tu navegador. Cuando el reloj cambia entre dos instantes, la herramienta lo\ndice y muestra en qué se separan los días de calendario y el tiempo exacto.\n\n## Cómo funciona {#how}\n\nUn campo de instante acepta una fecha (`2024-03-31`), una fecha y hora (`2024-03-31T14:30`), un instante con\ndesfase o zona (`2024-03-31T14:30:00Z`) o una marca de tiempo Unix en segundos o milisegundos. Una fecha y hora sin\ndesfase se lee en la zona elegida junto al campo. Bajo el campo, la herramienta dice cómo leyó el texto, o por qué no\npudo.\n\n{{ui:parts.difference}} da la distancia de {{ui:fields.from}} a {{ui:fields.to}} de tres maneras:\n{{ui:rows.calendar}} en años, meses y días, {{ui:rows.calendarDays}} y {{ui:rows.exact}} en días de 24 horas.\nDebajo están los totales en una sola unidad cada uno y dos duraciones ISO 8601. Las unidades de calendario se cuentan\ncon el reloj de la zona de {{ui:fields.from}}.\n\n{{ui:parts.shift}} mueve {{ui:fields.start}} una {{ui:fields.duration}}: `1h30m`, `90 min`, `2 weeks`, `-3d` o ISO\n8601, como `P3DT4H`. Un día es un día de calendario, así que un día a través de un cambio de hora puede durar 23 o 25\nhoras. Un mes desde el 31 de enero termina el último día de febrero, y la herramienta lo avisa.\n\n{{ui:parts.zones}} muestra un instante en cada zona de tu lista: la hora local, el desfase y si está en vigor el\nhorario de verano. La lista la armas tú y puedes reordenarla.\n\nNada sigue al reloj: un campo vacío sigue vacío y {{ui:moment.now}} escribe el segundo actual una sola vez.\n\n## Paso a paso {#steps}\n\n### Tiempo entre dos instantes {#tour.main}\n\n1. Escribe el primer instante en {{ui:fields.from}}; se dice cómo se leyó. {#step.main.from}\n2. Escribe el segundo en {{ui:fields.to}}: la diferencia aparece en unidades de calendario y en tiempo exacto. {#step.main.to}\n3. Los totales dan la misma distancia en una sola unidad. {#step.main.totals}\n4. Copia cualquier fila, aquí la duración ISO. {#step.main.copy}\n\n### Sumar o restar una duración {#tour.shift}\n\n1. {{ui:moment.now}} escribe el instante actual en {{ui:fields.start}}, al segundo. {#step.shift.now}\n2. Escribe una duración. Un mes desde el 31 de enero acaba el último día de febrero, y se avisa. {#step.shift.duration}\n3. {{ui:operation.subtract}} retrocede la misma duración. {#step.shift.subtract}\n\n### Un instante en varias zonas horarias {#tour.zones}\n\n{{media.shot.zones}}\n\n1. Escribe un instante en {{ui:fields.moment}}: cada zona muestra su hora local. {#step.zones.moment}\n2. Busca una zona en {{ui:fields.addZone}} y pulsa Intro para añadirla. {#step.zones.add}\n3. {{ui:table.copyAll}} copia el instante en cada zona, una por línea. {#step.zones.copyAll}\n\n## Ajustes {#settings}\n\n{{facts.settings}}\n\n- Las zonas de la parte {{ui:parts.zones}}, en tu orden: al principio, la zona de tu navegador y UTC. {#setting.zones}\n- Si {{ui:parts.shift}} suma la duración o la resta. {#setting.operation}\n\n## Límites {#limits}\n\n{{facts.limits}}\n\n## Qué se queda en tu ordenador {#privacy}\n\n{{facts.history}}\n\n## Desde la pestaña nueva {#new-tab}\n\n{{facts.newTab}}\n\n## Preguntas y respuestas {#faq}\n\n### ¿El recuento de días incluye el último día? {#faq.inclusive}\n\nNo. {{ui:parts.difference}} cuenta de {{ui:fields.from}} a {{ui:fields.to}} como lo hace un reloj: del 2024-01-31\nal 2024-02-29 hay 29 días, y la misma fecha en ambos campos da 0. Una fecha sin hora es la medianoche de la zona junto\nal campo. Para un recuento que incluya la primera y la última fecha, suma un día.\n\n### ¿Qué diferencia hay entre {{ui:rows.calendar}}, {{ui:rows.calendarDays}} y {{ui:rows.exact}}? {#faq.rows}\n\n{{ui:rows.calendar}} da años, meses y días, y luego el tiempo restante; {{ui:rows.calendarDays}} da la misma distancia\ncon los días como unidad mayor. Ambos se cuentan con el reloj de la zona de {{ui:fields.from}}. {{ui:rows.exact}} es\nel tiempo transcurrido, en días de 24 horas. Se separan cuando el reloj cambió entre medias: del 1 de marzo al 1 de\nabril de 2024 en Europe/Berlin hay 1 mes, 31 días de calendario y 30 días 23 horas exactas. Los totales dan el tiempo\nexacto en una sola unidad; un total que no termina en seis decimales se redondea y se marca con `≈`.\n{{ui:rows.isoExact}} cuenta en horas, `PT743H`, porque un día de una duración ISO 8601 es un día de calendario, no 24\nhoras.\n\n### ¿Qué es un mes después del 31 de enero? {#faq.months}\n\nEl último día de febrero: 2024-01-31 más un mes es 2024-02-29, 2023-01-31 más un mes es 2023-02-28, y una nota avisa\nde que el día 31 no existe en febrero y se usa el último día. El 29 de febrero de 2024 más un año es el 28 de febrero\nde 2025. Por eso sumar un mes y volver a restarlo no siempre devuelve al punto de partida: 2024-02-29 menos un mes es\n2024-01-29. Primero se suman años y meses, después semanas y días, y por último horas y unidades menores: `P1M1D` desde\n2023-01-30 es 2023-03-01. Son las reglas de [Temporal](https://tc39.es/proposal-temporal/), la propuesta del TC39 para\nlas fechas en JavaScript, escritas en el código de la propia herramienta.\n\n### ¿Cómo trata el horario de verano? {#faq.dst}\n\nCon las reglas de zona horaria de tu navegador. Un día es un día de calendario: un día después del 30 de marzo de 2024\na las 12:00 en Europe/Berlin es el 31 de marzo a las 12:00, 23 horas más tarde, mientras que `24h` da las 13:00. Cuando\nel reloj cambia entre {{ui:fields.from}} y {{ui:fields.to}}, o entre {{ui:fields.start}} y el resultado, una nota\nnombra la zona, sus desfases en ambos extremos y cada cambio. En {{ui:parts.zones}}, la columna {{ui:table.dst}}\ncompara el desfase de una zona con el más bajo que tiene ese año: por encima de él rige el horario de verano.\n{{ui:table.footnote}}\n\n### ¿Qué pasa si una hora no existe o se repite? {#faq.gap}\n\nCuando el reloj se adelanta, las horas del salto no existen: las 02:30 del 2024-03-31 en Europe/Berlin se leen como\nlas 03:30, adelantadas por la duración del salto. Cuando el reloj se atrasa, una hora se repite: la herramienta toma\nla primera, y su nota da la segunda con su desfase, `2024-10-27T02:30:00+01:00`, para que la escribas en su lugar. Un\nresultado de {{ui:parts.shift}} que cae ahí se trata igual, y una nota lo dice cada vez. Es la opción `compatible` de\nTemporal. Un instante escrito con desfase o `Z` nunca es ambiguo.\n\n### ¿Qué fechas y horas puedo escribir? {#faq.formats}\n\nISO 8601 tal como lo escribe [RFC 3339](https://www.rfc-editor.org/rfc/rfc3339.html): una fecha (`2024-03-31`), una\nfecha y hora (`2024-03-31T14:30` o con un espacio en lugar de `T`), con segundos y fracción, con desfase o `Z`, y con\nuna zona entre corchetes como la añade [RFC 9557](https://www.rfc-editor.org/rfc/rfc9557.html)\n(`2023-11-14T23:13:20+01:00[Europe/Berlin]`). Una marca de tiempo Unix de hasta 11 dígitos se lee como segundos, de 12\na 14 dígitos como milisegundos, y la herramienta dice cuál; con más dígitos se rechaza, y {{tool:unix-time}} los lee.\nEl tiempo se cuenta en milisegundos enteros: {{ui:says.finerDropped}} {{ui:says.leapSecond}} Una fecha que no existe,\ncomo 2023-02-29, se rechaza indicando los días de su mes. Otras formas de escribir también se rechazan:\n\n- {{ui:says.slashed}}\n- {{ui:says.notAMoment}}\n\n### ¿Qué duraciones puedo escribir? {#faq.durations}\n\nComo las escribe la gente — `1h30m`, `90 min`, `2 weeks`, `1 year, 2 months and 3 days`, `-3d` — o como duraciones ISO\n8601, por ejemplo `P3DT4H` y `PT1.5H` ([RFC 3339, apéndice A](https://www.rfc-editor.org/rfc/rfc3339.html#appendix-A)).\nBajo el campo, la herramienta dice cómo leyó la duración, en ISO 8601 y con palabras. Las unidades no se convierten en\notras mayores: `90 min` sigue siendo 90 minutos. Las sorpresas habituales, con las palabras de la herramienta:\n\n- {{ui:says.mIsMinutes}}\n- {{ui:says.wholeNumbers}}\n- {{ui:says.signAtStart}}\n- {{ui:says.isoTimeAfterT}}\n- {{ui:says.isoOrder}}\n\n### ¿Puede contar días laborables o saltarse los fines de semana? {#faq.business}\n\nNo. Cuenta días de calendario y tiempo exacto, y no conoce fines de semana ni festivos. Sí nombra los días de la\nsemana: un campo de instante dice el día de la semana de lo que leyó, y {{ui:parts.shift}} muestra el\n{{ui:rows.weekday}} del resultado.\n\n### ¿Qué longitud puede tener una entrada y qué fechas están en el rango? {#faq.limits}\n\nUn instante o una duración admite hasta {{facts.limits.MAX_INPUT}} caracteres, y la lista de {{ui:parts.zones}} admite\nhasta {{facts.limits.MAX_ZONES}} zonas. El rango es el de una fecha de JavaScript\n([ECMA-262, time values](https://tc39.es/ecma262/#sec-time-values-and-time-range)): {{ui:says.outOfRange}} Los cambios\nde hora se listan uno a uno en intervalos de hasta {{facts.limits.MAX_SCAN_DAYS}} días; en un intervalo más largo, la\nnota da solo los desfases en ambos extremos.\n\n### ¿Lo que escribo se envía a algún sitio? {#faq.sent}\n\nNo. La herramienta cuenta en la pestaña del navegador con los datos de zonas horarias del propio navegador, su código\nno hace ninguna petición de red y funciona sin conexión. Con Pro, el historial guarda los instantes, las duraciones y\nlas zonas que introdujiste, en claro: una contraseña maestra no los cifra.\n\n## Herramientas relacionadas {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   },
+   "fr": {
+    "front": {
+     "slug": "date-calc",
+     "params": {
+      "demo": {
+       "tour": "main",
+       "poster": "difference"
+      },
+      "settings": {
+       "zones": {
+        "label": "ui:table.label",
+        "shot": "zones"
+       },
+       "operation": {
+        "label": "ui:operation.label",
+        "values": {
+         "add": "ui:operation.add",
+         "subtract": "ui:operation.subtract"
+        },
+        "shot": "subtracted"
+       }
+      },
+      "limits": [
+       "MAX_INPUT",
+       "MAX_ZONES"
+      ],
+      "keyphrases": [
+       "calculateur de dates",
+       "jours entre deux dates"
+      ]
+     },
+     "title": "Calculateur de dates et fuseaux horaires",
+     "description": "Comptez le temps entre deux dates, ajoutez ou retranchez une durée, voyez un instant dans plusieurs fuseaux. Les changements d’heure sont pris en compte.",
+     "draft": true,
+     "keywords": [
+      "calculateur de dates",
+      "nombre de jours entre deux dates",
+      "différence entre deux dates",
+      "ajouter des jours à une date",
+      "convertisseur de fuseaux horaires",
+      "durée iso 8601",
+      "date calculator"
+     ]
+    },
+    "body": "\n# Calculateur de dates et convertisseur de fuseaux horaires\n\n{{facts.summary}}\n\n{{media.demo}}\n\nLe calculateur de dates réunit trois parties sur une seule page : {{ui:parts.difference}}, {{ui:parts.shift}} et\n{{ui:parts.zones}}. Chaque champ d’instant a son propre fuseau horaire et un bouton {{ui:moment.now}}. Il s’exécute dans\nl’onglet du navigateur et fonctionne hors ligne.\n\nIl calcule avec les règles de fuseaux horaires de votre navigateur. Quand les horloges changent entre deux instants,\nl’outil le signale et montre où les jours du calendrier et le temps exact divergent.\n\n## Comment ça marche {#how}\n\nUn champ d’instant accepte une date (`2024-03-31`), une date et une heure (`2024-03-31T14:30`), un instant avec un\ndécalage ou un fuseau (`2024-03-31T14:30:00Z`), ou un horodatage Unix en secondes ou en millisecondes. Une date et une\nheure sans décalage sont lues dans le fuseau choisi à côté du champ. Sous le champ, l’outil indique comment il a lu le\ntexte, ou pourquoi il n’a pas pu.\n\n{{ui:parts.difference}} donne la durée de {{ui:fields.from}} à {{ui:fields.to}} de trois façons :\n{{ui:rows.calendar}} en années, mois et jours, {{ui:rows.calendarDays}}, et {{ui:rows.exact}} en jours de 24 heures.\nViennent ensuite les totaux, chacun dans une seule unité, et deux durées ISO 8601. Les unités du calendrier sont\ncomptées sur l’horloge du fuseau de {{ui:fields.from}}.\n\n{{ui:parts.shift}} décale {{ui:fields.start}} d’une {{ui:fields.duration}} : `1h30m`, `90 min`, `2 weeks`, `-3d` ou une\ndurée ISO 8601 comme `P3DT4H`. Un jour est un jour de calendrier : un jour à travers un changement d’heure peut donc\ndurer 23 ou 25 heures. Un mois à partir du 31 janvier se termine le dernier jour de février, et l’outil le signale.\n\n{{ui:parts.zones}} montre un même instant dans chaque fuseau de votre liste : l’heure locale, le décalage et la présence\nou non de l’heure d’été. Vous construisez la liste vous-même et pouvez la réordonner.\n\nRien ne suit l’horloge : un champ vide reste vide, et {{ui:moment.now}} écrit la seconde actuelle une seule fois.\n\n## Pas à pas {#steps}\n\n### Le temps entre deux instants {#tour.main}\n\n1. Saisissez le premier instant dans {{ui:fields.from}}. L’outil dit sa lecture. {#step.main.from}\n2. Saisissez le second dans {{ui:fields.to}} : la différence s’affiche en unités du calendrier et en temps exact. {#step.main.to}\n3. Les totaux donnent la même durée, une unité chacun. {#step.main.totals}\n4. Copiez une ligne, ici la durée ISO 8601. {#step.main.copy}\n\n### Ajouter ou retrancher une durée {#tour.shift}\n\n1. {{ui:moment.now}} écrit l’instant actuel dans {{ui:fields.start}}, à la seconde. {#step.shift.now}\n2. Saisissez une durée. Un mois après le 31 janvier finit en février, et l’outil le dit. {#step.shift.duration}\n3. {{ui:operation.subtract}} recule de la même durée. {#step.shift.subtract}\n\n### Un instant dans plusieurs fuseaux horaires {#tour.zones}\n\n{{media.shot.zones}}\n\n1. Saisissez un instant dans {{ui:fields.moment}} : chaque fuseau affiche son heure. {#step.zones.moment}\n2. Cherchez un fuseau dans {{ui:fields.addZone}} ; Entrée l’ajoute. {#step.zones.add}\n3. {{ui:table.copyAll}} copie tous les fuseaux, une ligne chacun. {#step.zones.copyAll}\n\n## Réglages {#settings}\n\n{{facts.settings}}\n\n- Les fuseaux de la partie {{ui:parts.zones}}, dans votre ordre : au départ, le fuseau de votre navigateur et UTC. {#setting.zones}\n- Indique si {{ui:parts.shift}} ajoute la durée ou la retranche. {#setting.operation}\n\n## Limites {#limits}\n\n{{facts.limits}}\n\n## Ce qui reste sur votre ordinateur {#privacy}\n\n{{facts.history}}\n\n## Depuis le nouvel onglet {#new-tab}\n\n{{facts.newTab}}\n\n## Questions et réponses {#faq}\n\n### Le décompte des jours inclut-il le dernier jour ? {#faq.inclusive}\n\nNon. {{ui:parts.difference}} compte de {{ui:fields.from}} à {{ui:fields.to}} comme une horloge : du 2024-01-31 au\n2024-02-29, il y a 29 jours, et la même date dans les deux champs donne 0. Une date sans heure est minuit dans le fuseau\nindiqué à côté du champ. Pour un décompte qui inclut à la fois la première et la dernière date, ajoutez un jour.\n\n### Quelle est la différence entre {{ui:rows.calendar}}, {{ui:rows.calendarDays}} et {{ui:rows.exact}} ? {#faq.rows}\n\n{{ui:rows.calendar}} donne des années, des mois et des jours, puis le temps restant ; {{ui:rows.calendarDays}} donne la\nmême durée avec le jour comme plus grande unité. Les deux sont comptés sur l’horloge du fuseau de {{ui:fields.from}}.\n{{ui:rows.exact}} est le temps écoulé, en jours de 24 heures. Ils divergent quand les horloges ont changé entre les deux\ndates : du 1er mars au 1er avril 2024 en Europe/Berlin, cela fait 1 mois, 31 jours de calendrier et 30 jours 23 heures en\ntemps exact. Les totaux donnent le temps exact dans une seule unité chacun ; un total qui ne se termine pas en six\ndécimales est arrondi et marqué `≈`. {{ui:rows.isoExact}} compte en heures, `PT743H`, car un jour d’une durée ISO 8601\nest un jour de calendrier, et non 24 heures.\n\n### Quel jour tombe un mois après le 31 janvier ? {#faq.months}\n\nLe dernier jour de février : 2024-01-31 plus un mois donne 2024-02-29, 2023-01-31 plus un mois donne 2023-02-28, et une\nnote précise que le jour 31 n’existe pas en février et que le dernier jour est utilisé. Le 29 février 2024 plus un an\ndonne le 28 février 2025. Ajouter un mois puis le retrancher ne ramène donc pas toujours au point de départ : 2024-02-29\nmoins un mois donne 2024-01-29. Les années et les mois sont ajoutés d’abord, puis les semaines et les jours, puis les\nheures et les unités plus petites : `P1M1D` à partir du 2023-01-30 donne 2023-03-01. Ce sont les règles de\n[Temporal](https://tc39.es/proposal-temporal/), la proposition du TC39 pour les dates en JavaScript, écrites dans le code\nmême de l’outil.\n\n### Comment gère-t-il l’heure d’été ? {#faq.dst}\n\nAvec les règles de fuseaux horaires de votre navigateur. Un jour est un jour de calendrier : un jour après le\n30 mars 2024 à 12:00 en Europe/Berlin, c’est le 31 mars à 12:00, soit 23 heures plus tard, alors que `24h` donne 13:00.\nQuand les horloges changent entre {{ui:fields.from}} et {{ui:fields.to}}, ou entre {{ui:fields.start}} et le résultat,\nune note nomme le fuseau, ses décalages aux deux extrémités et chaque changement. Dans {{ui:parts.zones}}, la colonne\n{{ui:table.dst}} compare le décalage d’un fuseau au plus bas qu’il connaît cette année-là : au-dessus, c’est l’heure\nd’été. {{ui:table.footnote}}\n\n### Que se passe-t-il si une heure n’existe pas ou se produit deux fois ? {#faq.gap}\n\nQuand les horloges avancent, les heures du créneau sauté n’existent pas : 02:30 le 2024-03-31 en Europe/Berlin est lue\ncomme 03:30, avancée de la durée du saut. Quand les horloges reculent, une heure se produit deux fois : l’outil retient\nla première, et sa note donne la seconde avec son décalage, `2024-10-27T02:30:00+01:00`, à saisir à la place. Un résultat\nde {{ui:parts.shift}} qui tombe là est traité de la même façon, et une note le signale à chaque fois. C’est le choix\n`compatible` de Temporal. Un instant écrit avec un décalage ou `Z` n’est jamais ambigu.\n\n### Quelles dates et heures puis-je saisir ? {#faq.formats}\n\nL’ISO 8601 telle que la décrit la [RFC 3339](https://www.rfc-editor.org/rfc/rfc3339.html) : une date (`2024-03-31`), une\ndate et une heure (`2024-03-31T14:30` ou avec une espace à la place du `T`), avec des secondes et une fraction, avec un\ndécalage ou `Z`, et avec un fuseau entre crochets comme l’ajoute la\n[RFC 9557](https://www.rfc-editor.org/rfc/rfc9557.html) (`2023-11-14T23:13:20+01:00[Europe/Berlin]`). Un horodatage Unix\nde 11 chiffres au plus est lu en secondes, de 12 à 14 chiffres en millisecondes, et l’outil indique lequel ; au-delà, il\nest refusé, et {{tool:unix-time}} le lit. Le temps est compté en millisecondes entières : {{ui:says.finerDropped}}\n{{ui:says.leapSecond}} Une date qui n’existe pas, comme 2023-02-29, est refusée avec le nombre de jours de son mois.\nD’autres écritures sont refusées aussi :\n\n- {{ui:says.slashed}}\n- {{ui:says.notAMoment}}\n\n### Quelles durées puis-je saisir ? {#faq.durations}\n\nComme on les écrit : `1h30m`, `90 min`, `2 weeks`, `1 year, 2 months and 3 days`, `-3d` ; ou en durées ISO 8601 comme\n`P3DT4H` et `PT1.5H` ([RFC 3339, annexe A](https://www.rfc-editor.org/rfc/rfc3339.html#appendix-A)). Sous le champ,\nl’outil indique comment il a lu la durée, en ISO 8601 et en toutes lettres. Les unités ne sont pas converties en unités\nplus grandes : `90 min` reste 90 minutes. Les surprises habituelles, dans les mots de l’outil :\n\n- {{ui:says.mIsMinutes}}\n- {{ui:says.wholeNumbers}}\n- {{ui:says.signAtStart}}\n- {{ui:says.isoTimeAfterT}}\n- {{ui:says.isoOrder}}\n\n### Peut-il compter les jours ouvrés ou ignorer les week-ends ? {#faq.business}\n\nNon. Il compte des jours de calendrier et du temps exact, et ne connaît ni week-ends ni jours fériés. Il nomme en\nrevanche les jours de la semaine : un champ d’instant indique le jour de la semaine de ce qu’il a lu, et\n{{ui:parts.shift}} affiche le {{ui:rows.weekday}} du résultat.\n\n### Quelle longueur de saisie est permise, et quelles dates sont acceptées ? {#faq.limits}\n\nUn instant ou une durée accepte jusqu’à {{facts.limits.MAX_INPUT}} caractères, et la liste de {{ui:parts.zones}}\ncontient jusqu’à {{facts.limits.MAX_ZONES}} fuseaux. La plage est celle d’une date JavaScript\n([ECMA-262, time values](https://tc39.es/ecma262/#sec-time-values-and-time-range)) : {{ui:says.outOfRange}} Les\nchangements d’heure sont listés un par un pour des périodes allant jusqu’à {{facts.limits.MAX_SCAN_DAYS}} jours ; au-delà,\nla note ne donne que les décalages aux deux extrémités.\n\n### Ce que je saisis est-il envoyé quelque part ? {#faq.sent}\n\nNon. L’outil calcule dans l’onglet du navigateur avec les données de fuseaux horaires du navigateur, son code ne fait\naucune requête réseau, et il fonctionne hors ligne. Avec Pro, l’historique conserve en clair les instants, les durées et\nles fuseaux que vous avez saisis : un mot de passe maître ne les chiffre pas.\n\n## Outils associés {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   },
+   "pt_BR": {
+    "front": {
+     "slug": "date-calc",
+     "params": {
+      "demo": {
+       "tour": "main",
+       "poster": "difference"
+      },
+      "settings": {
+       "zones": {
+        "label": "ui:table.label",
+        "shot": "zones"
+       },
+       "operation": {
+        "label": "ui:operation.label",
+        "values": {
+         "add": "ui:operation.add",
+         "subtract": "ui:operation.subtract"
+        },
+        "shot": "subtracted"
+       }
+      },
+      "limits": [
+       "MAX_INPUT",
+       "MAX_ZONES"
+      ],
+      "keyphrases": [
+       "calculadora de datas",
+       "dias entre datas"
+      ]
+     },
+     "title": "Calculadora de datas e fusos horários",
+     "description": "Calcule o tempo entre duas datas, some ou subtraia uma duração e veja um momento em vários fusos horários. As mudanças de horário entram na conta e são citadas.",
+     "draft": true,
+     "keywords": [
+      "calculadora de datas",
+      "dias entre duas datas",
+      "diferença entre datas",
+      "somar dias a uma data",
+      "conversor de fuso horário",
+      "duração iso 8601"
+     ]
+    },
+    "body": "\n# Calculadora de datas e fusos horários\n\n{{facts.summary}}\n\n{{media.demo}}\n\nA calculadora de datas tem três partes em uma só página: {{ui:parts.difference}}, {{ui:parts.shift}} e\n{{ui:parts.zones}}. Cada campo de momento tem seu próprio fuso horário e um botão {{ui:moment.now}}. Ela funciona na\naba do navegador e também offline.\n\nA conta usa as regras de fuso horário do seu navegador. Quando o relógio muda entre dois momentos, a ferramenta avisa e\nmostra onde os dias do calendário e o tempo exato se separam.\n\n## Como funciona {#how}\n\nUm campo de momento aceita uma data (`2024-03-31`), uma data com hora (`2024-03-31T14:30`), um momento com deslocamento\nou fuso (`2024-03-31T14:30:00Z`) ou um timestamp Unix em segundos ou milissegundos. Uma data com hora sem deslocamento é\nlida no fuso escolhido ao lado do campo. Abaixo do campo, a ferramenta diz como leu o texto ou por que não conseguiu.\n\n{{ui:parts.difference}} dá o intervalo de {{ui:fields.from}} até {{ui:fields.to}} de três maneiras:\n{{ui:rows.calendar}} em anos, meses e dias, {{ui:rows.calendarDays}} e {{ui:rows.exact}} em dias de 24 horas.\nAbaixo estão os totais em uma unidade cada e duas durações ISO 8601. As unidades do calendário são contadas no relógio\ndo fuso de {{ui:fields.from}}.\n\n{{ui:parts.shift}} desloca {{ui:fields.start}} por uma {{ui:fields.duration}}: `1h30m`, `90 min`, `2 weeks`, `-3d` ou\nISO 8601, como `P3DT4H`. Um dia é um dia do calendário, então um dia atravessando uma mudança de horário pode ter 23 ou\n25 horas. Um mês a partir de 31 de janeiro termina no último dia de fevereiro, e a ferramenta avisa.\n\n{{ui:parts.zones}} mostra um momento em cada fuso da sua lista: a hora local, o deslocamento e se o horário de verão\nestá em vigor. Você monta a lista e pode reordená-la.\n\nNada acompanha o relógio: um campo vazio continua vazio, e {{ui:moment.now}} escreve o segundo atual uma única vez.\n\n## Passo a passo {#steps}\n\n### Tempo entre dois momentos {#tour.main}\n\n1. Digite o primeiro momento em {{ui:fields.from}}. A ferramenta diz como o leu. {#step.main.from}\n2. Digite o segundo em {{ui:fields.to}}: a diferença aparece em unidades do calendário e em tempo exato. {#step.main.to}\n3. Os totais dão o mesmo intervalo em uma unidade cada. {#step.main.totals}\n4. Copie uma linha, aqui a duração ISO 8601. {#step.main.copy}\n\n### Somar ou subtrair uma duração {#tour.shift}\n\n1. {{ui:moment.now}} escreve o momento atual em {{ui:fields.start}}, até o segundo. {#step.shift.now}\n2. Digite uma duração. Um mês após 31 de janeiro termina em fevereiro, e a ferramenta avisa. {#step.shift.duration}\n3. {{ui:operation.subtract}} volta pela mesma duração. {#step.shift.subtract}\n\n### Um momento em vários fusos horários {#tour.zones}\n\n{{media.shot.zones}}\n\n1. Digite um momento em {{ui:fields.moment}}: cada fuso da lista mostra sua hora local. {#step.zones.moment}\n2. Busque um fuso em {{ui:fields.addZone}} e tecle Enter para adicioná-lo. {#step.zones.add}\n3. {{ui:table.copyAll}} copia o momento em cada fuso, uma linha cada. {#step.zones.copyAll}\n\n## Configurações {#settings}\n\n{{facts.settings}}\n\n- Os fusos da parte {{ui:parts.zones}}, na ordem que você definir: no início, o fuso do seu navegador e UTC.\n  {#setting.zones}\n- Se {{ui:parts.shift}} soma a duração ou a subtrai. {#setting.operation}\n\n## Limites {#limits}\n\n{{facts.limits}}\n\n## O que fica no seu computador {#privacy}\n\n{{facts.history}}\n\n## Pela nova guia {#new-tab}\n\n{{facts.newTab}}\n\n## Perguntas e respostas {#faq}\n\n### A contagem de dias inclui o último dia? {#faq.inclusive}\n\nNão. {{ui:parts.difference}} conta de {{ui:fields.from}} até {{ui:fields.to}} como um relógio conta: de 2024-01-31\na 2024-02-29 são 29 dias, e a mesma data nos dois campos dá 0. Uma data sem hora é meia-noite no fuso ao lado do campo.\nPara uma contagem que inclua a primeira e a última data, some um dia.\n\n### Qual é a diferença entre {{ui:rows.calendar}}, {{ui:rows.calendarDays}} e {{ui:rows.exact}}? {#faq.rows}\n\n{{ui:rows.calendar}} dá anos, meses e dias, depois o tempo que sobra; {{ui:rows.calendarDays}} dá o mesmo intervalo\ncom o dia como maior unidade. Os dois são contados no relógio do fuso de {{ui:fields.from}}. {{ui:rows.exact}} é o\ntempo que passou, em dias de 24 horas. Eles se separam quando o relógio mudou no meio do caminho: de 1º de março a 1º de\nabril de 2024 em Europe/Berlin são 1 mês, 31 dias do calendário e 30 dias e 23 horas exatos. Os totais dão o tempo\nexato em uma unidade cada; um total que não termina em seis casas decimais é arredondado e marcado com `≈`.\n{{ui:rows.isoExact}} conta em horas, `PT743H`, porque o dia de uma duração ISO 8601 é um dia do calendário, não 24\nhoras.\n\n### Quanto é um mês depois de 31 de janeiro? {#faq.months}\n\nO último dia de fevereiro: 2024-01-31 mais um mês é 2024-02-29, 2023-01-31 mais um mês é 2023-02-28, e uma nota diz que\no dia 31 não existe em fevereiro e que o último dia foi usado. 29 de fevereiro de 2024 mais um ano é 28 de fevereiro de\n2025. Por isso, somar um mês e subtrair de novo nem sempre volta ao ponto de partida: 2024-02-29 menos um mês é\n2024-01-29. Primeiro se somam anos e meses, depois semanas e dias, depois horas e unidades menores: `P1M1D` a partir de\n2023-01-30 é 2023-03-01. São as regras do [Temporal](https://tc39.es/proposal-temporal/), a proposta do TC39 para datas\nem JavaScript, escritas no código da própria ferramenta.\n\n### Como ela trata o horário de verão? {#faq.dst}\n\nCom as regras de fuso horário do seu navegador. Um dia é um dia do calendário: um dia depois de 30 de março de 2024,\n12:00 em Europe/Berlin, é 31 de março, 12:00, 23 horas depois, enquanto `24h` dá 13:00. Quando o relógio muda entre\n{{ui:fields.from}} e {{ui:fields.to}}, ou entre {{ui:fields.start}} e o resultado, uma nota cita o fuso, seus\ndeslocamentos nas duas pontas e cada mudança. Em {{ui:parts.zones}}, a coluna {{ui:table.dst}} compara o deslocamento\nde um fuso com o menor deslocamento que ele tem naquele ano: acima dele, é horário de verão. {{ui:table.footnote}}\n\n### E se um horário não existe ou acontece duas vezes? {#faq.gap}\n\nQuando o relógio adianta, os horários dentro do intervalo não existem: 02:30 em 2024-03-31 em Europe/Berlin é lido como\n03:30, adiantado pelo tamanho do intervalo. Quando o relógio atrasa, um horário acontece duas vezes: a ferramenta\nescolhe o primeiro, e sua nota dá o segundo com o deslocamento, `2024-10-27T02:30:00+01:00`, para você digitar no lugar.\nUm resultado de {{ui:parts.shift}} que cai nesse ponto é tratado do mesmo modo, e uma nota avisa a cada vez. É a escolha\n`compatible` do Temporal. Um momento escrito com deslocamento ou `Z` nunca é ambíguo.\n\n### Quais datas e horas posso digitar? {#faq.formats}\n\nISO 8601 como a [RFC 3339](https://www.rfc-editor.org/rfc/rfc3339.html) a escreve: uma data (`2024-03-31`), uma data com\nhora (`2024-03-31T14:30` ou com espaço no lugar do `T`), com segundos e fração, com deslocamento ou `Z`, e com um fuso\nentre colchetes como a [RFC 9557](https://www.rfc-editor.org/rfc/rfc9557.html) acrescenta\n(`2023-11-14T23:13:20+01:00[Europe/Berlin]`). Um timestamp Unix de até 11 dígitos é lido como segundos, de 12 a 14\ndígitos como milissegundos, e a ferramenta diz qual; mais dígitos são recusados, e {{tool:unix-time}} os lê. O tempo é\ncontado em milissegundos inteiros: {{ui:says.finerDropped}} {{ui:says.leapSecond}} Uma data que não existe, como\n2023-02-29, é recusada com o número de dias do mês. Outras escritas também são recusadas:\n\n- {{ui:says.slashed}}\n- {{ui:says.notAMoment}}\n\n### Quais durações posso digitar? {#faq.durations}\n\nComo as pessoas escrevem — `1h30m`, `90 min`, `2 weeks`, `1 year, 2 months and 3 days`, `-3d` — ou como durações ISO\n8601, como `P3DT4H` e `PT1.5H` ([RFC 3339, apêndice A](https://www.rfc-editor.org/rfc/rfc3339.html#appendix-A)).\nAbaixo do campo, a ferramenta diz como leu a duração, em ISO 8601 e em palavras. As unidades não são convertidas em\nmaiores: `90 min` continua sendo 90 minutos. As surpresas mais comuns, nas palavras da ferramenta:\n\n- {{ui:says.mIsMinutes}}\n- {{ui:says.wholeNumbers}}\n- {{ui:says.signAtStart}}\n- {{ui:says.isoTimeAfterT}}\n- {{ui:says.isoOrder}}\n\n### Ela conta dias úteis ou pula fins de semana? {#faq.business}\n\nNão. Ela conta dias do calendário e tempo exato, e não conhece fins de semana nem feriados. Ela diz o dia da semana: um\ncampo de momento informa o dia da semana do que leu, e {{ui:parts.shift}} mostra o {{ui:rows.weekday}} do resultado.\n\n### Qual o tamanho máximo de uma entrada, e quais datas são aceitas? {#faq.limits}\n\nUm momento ou uma duração aceita até {{facts.limits.MAX_INPUT}} caracteres, e a lista de {{ui:parts.zones}} comporta\naté {{facts.limits.MAX_ZONES}} fusos. O intervalo é o de uma data do JavaScript\n([ECMA-262, time values](https://tc39.es/ecma262/#sec-time-values-and-time-range)): {{ui:says.outOfRange}} As mudanças\nde horário são listadas uma a uma em intervalos de até {{facts.limits.MAX_SCAN_DAYS}} dias; em intervalos maiores, a\nnota dá apenas os deslocamentos nas duas pontas.\n\n### O que eu digito é enviado para algum lugar? {#faq.sent}\n\nNão. A ferramenta calcula na aba do navegador, com os dados de fuso horário do próprio navegador; seu código não faz\nnenhuma requisição de rede, e ela funciona offline. Com o Pro, o histórico guarda os momentos, as durações e os fusos\nque você informou, em texto claro: uma senha mestra não os criptografa.\n\n## Ferramentas relacionadas {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   },
+   "ru": {
+    "front": {
+     "slug": "date-calc",
+     "params": {
+      "demo": {
+       "tour": "main",
+       "poster": "difference"
+      },
+      "settings": {
+       "zones": {
+        "label": "ui:table.label",
+        "shot": "zones"
+       },
+       "operation": {
+        "label": "ui:operation.label",
+        "values": {
+         "add": "ui:operation.add",
+         "subtract": "ui:operation.subtract"
+        },
+        "shot": "subtracted"
+       }
+      },
+      "limits": [
+       "MAX_INPUT",
+       "MAX_ZONES"
+      ],
+      "keyphrases": [
+       "калькулятор дат",
+       "сколько дней между датами"
+      ]
+     },
+     "title": "Калькулятор дат и конвертер часовых поясов",
+     "description": "Считайте время между двумя датами, прибавляйте и вычитайте промежуток, смотрите один момент в разных часовых поясах. Переводы часов учитываются и названы.",
+     "draft": true,
+     "keywords": [
+      "калькулятор дат",
+      "сколько дней между датами",
+      "разница между датами",
+      "прибавить дни к дате",
+      "конвертер часовых поясов",
+      "длительность iso 8601"
+     ]
+    },
+    "body": "\n# Калькулятор дат и конвертер часовых поясов\n\n{{facts.summary}}\n\n{{media.demo}}\n\nВ калькуляторе дат на одной странице три части: «{{ui:parts.difference}}», «{{ui:parts.shift}}» и «{{ui:parts.zones}}».\nУ каждого поля момента свой часовой пояс и кнопка «{{ui:moment.now}}». Инструмент работает во вкладке браузера, в том\nчисле без сети.\n\nОн считает по правилам часовых поясов вашего браузера. Если между двумя моментами переводились часы, инструмент\nсообщает об этом и показывает, где календарные дни расходятся с точным временем.\n\n## Как это работает {#how}\n\nВ поле момента можно ввести дату (`2024-03-31`), дату и время (`2024-03-31T14:30`), момент со смещением или поясом\n(`2024-03-31T14:30:00Z`) либо метку времени Unix в секундах или миллисекундах. Дата и время без смещения читаются в\nпоясе, выбранном рядом с полем. Под полем инструмент пишет, как он прочитал текст, или почему не смог.\n\n«{{ui:parts.difference}}» даёт длину от «{{ui:fields.from}}» до «{{ui:fields.to}}» тремя способами: «{{ui:rows.calendar}}» —\nв годах, месяцах и днях, «{{ui:rows.calendarDays}}» и «{{ui:rows.exact}}» — в сутках по 24 часа. Ниже идут итоги в одной\nединице и две длительности ISO 8601. Календарные единицы считаются по часам пояса поля «{{ui:fields.from}}».\n\n«{{ui:parts.shift}}» сдвигает «{{ui:fields.start}}» на «{{ui:fields.duration}}»: `1h30m`, `90 min`, `2 weeks`, `-3d` или\nISO 8601, например `P3DT4H`. День — календарный, поэтому один день через перевод часов может длиться 23 или 25 часов.\nМесяц от 31 января заканчивается в последний день февраля, и инструмент об этом сообщает.\n\n«{{ui:parts.zones}}» показывает один момент в каждом поясе вашего списка: местное время, смещение и действует ли летнее\nвремя. Список вы составляете сами и можете менять порядок.\n\nНичто не следует за часами: пустое поле остаётся пустым, а «{{ui:moment.now}}» один раз записывает текущую секунду.\n\n## Пошагово {#steps}\n\n### Время между двумя моментами {#tour.main}\n\n1. Введите первый момент в «{{ui:fields.from}}»: видно, как он прочитан. {#step.main.from}\n2. Введите второй в «{{ui:fields.to}}»: разница появится в календарных единицах и в точном времени. {#step.main.to}\n3. Итоги дают ту же длину в одной единице. {#step.main.totals}\n4. Скопируйте строку, здесь — ISO 8601. {#step.main.copy}\n\n### Прибавить или вычесть промежуток {#tour.shift}\n\n1. «{{ui:moment.now}}» пишет текущий момент в «{{ui:fields.start}}». {#step.shift.now}\n2. Введите промежуток: месяц от 31 января кончается 28 февраля, и инструмент это отмечает.\n   {#step.shift.duration}\n3. «{{ui:operation.subtract}}» отнимает тот же промежуток. {#step.shift.subtract}\n\n### Один момент в разных часовых поясах {#tour.zones}\n\n{{media.shot.zones}}\n\n1. Введите момент в «{{ui:fields.moment}}»: каждый пояс покажет своё время. {#step.zones.moment}\n2. Найдите пояс в «{{ui:fields.addZone}}» и нажмите Enter: он в списке. {#step.zones.add}\n3. «{{ui:table.copyAll}}» копирует момент во всех поясах. {#step.zones.copyAll}\n\n## Настройки {#settings}\n\n{{facts.settings}}\n\n- Пояса части «{{ui:parts.zones}}» в вашем порядке: сначала пояс браузера и UTC. {#setting.zones}\n- Прибавляет ли «{{ui:parts.shift}}» промежуток или вычитает его. {#setting.operation}\n\n## Ограничения {#limits}\n\n{{facts.limits}}\n\n## Что остаётся на вашем компьютере {#privacy}\n\n{{facts.history}}\n\n## С новой вкладки {#new-tab}\n\n{{facts.newTab}}\n\n## Вопросы и ответы {#faq}\n\n### Входит ли последний день в подсчёт дней? {#faq.inclusive}\n\nНет. «{{ui:parts.difference}}» считает от «{{ui:fields.from}}» до «{{ui:fields.to}}» так, как считают часы: от 2024-01-31\nдо 2024-02-29 — 29 дней, а одна и та же дата в обоих полях даёт 0. Дата без времени — это полночь в поясе рядом с\nполем. Чтобы посчитать с первой и последней датой включительно, прибавьте один день.\n\n### Чем отличаются «{{ui:rows.calendar}}», «{{ui:rows.calendarDays}}» и «{{ui:rows.exact}}»? {#faq.rows}\n\n«{{ui:rows.calendar}}» даёт годы, месяцы и дни, затем оставшееся время; «{{ui:rows.calendarDays}}» даёт ту же длину, где\nсамая крупная единица — дни. Обе считаются по часам пояса поля «{{ui:fields.from}}». «{{ui:rows.exact}}» — время,\nкоторое прошло, в сутках по 24 часа. Они расходятся, если между моментами переводили часы: с 1 марта по 1 апреля 2024\nв Europe/Berlin — это 1 месяц, 31 календарный день и 30 суток 23 часа точного времени. Итоги дают точное время в одной\nединице; итог, который не заканчивается в шестом знаке после запятой, округляется и помечается `≈`.\n«{{ui:rows.isoExact}}» считает в часах, `PT743H`, потому что сутки в длительности ISO 8601 — календарные, а не по 24 часа.\n\n### Что будет через месяц после 31 января? {#faq.months}\n\nПоследний день февраля: 2024-01-31 плюс месяц — 2024-02-29, 2023-01-31 плюс месяц — 2023-02-28, а заметка сообщает, что\n31-го числа в феврале нет и взят последний день. 29 февраля 2024 плюс год — 28 февраля 2025. Поэтому прибавить месяц и\nвычесть его обратно не всегда значит вернуться назад: 2024-02-29 минус месяц — 2024-01-29. Сначала прибавляются годы и\nмесяцы, потом недели и дни, потом часы и более мелкие единицы: `P1M1D` от 2023-01-30 — это 2023-03-01. Так устроены\nправила [Temporal](https://tc39.es/proposal-temporal/), предложения TC39 о датах в JavaScript, они записаны в коде\nсамого инструмента.\n\n### Как он обращается с летним временем? {#faq.dst}\n\nПо правилам часовых поясов вашего браузера. День — календарный: через день после 30 марта 2024, 12:00 в Europe/Berlin\nнаступит 31 марта, 12:00, то есть через 23 часа, а `24h` даёт 13:00. Если между «{{ui:fields.from}}» и\n«{{ui:fields.to}}» или между «{{ui:fields.start}}» и результатом переводились часы, заметка называет пояс, его смещения\nна обоих концах и каждый перевод. В «{{ui:parts.zones}}» столбец «{{ui:table.dst}}» сравнивает смещение пояса с\nнаименьшим смещением, которое у него бывает в этом году: больше него — летнее время. {{ui:table.footnote}}\n\n### Что, если такого времени нет или оно бывает дважды? {#faq.gap}\n\nКогда часы переводят вперёд, времени в пропуске не существует: 02:30 2024-03-31 в Europe/Berlin читается как 03:30,\nто есть сдвигается вперёд на длину пропуска. Когда часы переводят назад, одно и то же время на часах бывает дважды:\nинструмент берёт первое, а в заметке указано второе вместе со смещением, `2024-10-27T02:30:00+01:00` — введите его,\nесли нужно именно оно. Результат «{{ui:parts.shift}}», попавший в такое время, обрабатывается так же, и заметка каждый\nраз об этом говорит. Это выбор `compatible` из Temporal. Момент, записанный со смещением или `Z`, никогда не бывает\nнеоднозначным.\n\n### Какие даты и время можно вводить? {#faq.formats}\n\nISO 8601 в том виде, как его записывает [RFC 3339](https://www.rfc-editor.org/rfc/rfc3339.html): дату (`2024-03-31`),\nдату и время (`2024-03-31T14:30` или с пробелом вместо `T`), с секундами и долями, со смещением или `Z`, а также с\nпоясом в скобках, как его добавляет [RFC 9557](https://www.rfc-editor.org/rfc/rfc9557.html)\n(`2023-11-14T23:13:20+01:00[Europe/Berlin]`). Метка времени Unix до 11 цифр читается как секунды, из 12–14 цифр — как\nмиллисекунды, и инструмент говорит, как именно; более длинные отклоняются, их читает {{tool:unix-time}}. Время считается\nцелыми миллисекундами: {{ui:says.finerDropped}} {{ui:says.leapSecond}} Несуществующая дата, например 2023-02-29,\nотклоняется с указанием числа дней в её месяце. Другие записи тоже отклоняются:\n\n- {{ui:says.slashed}}\n- {{ui:says.notAMoment}}\n\n### Какие промежутки можно вводить? {#faq.durations}\n\nТак, как их пишут люди, — `1h30m`, `90 min`, `2 weeks`, `1 year, 2 months and 3 days`, `-3d` — или в виде длительностей\nISO 8601, например `P3DT4H` и `PT1.5H` ([RFC 3339, приложение A](https://www.rfc-editor.org/rfc/rfc3339.html#appendix-A)).\nПод полем инструмент пишет, как прочитал промежуток, в ISO 8601 и словами. Единицы не переводятся в более крупные:\n`90 min` остаются 90 минутами. Обычные неожиданности — словами инструмента:\n\n- {{ui:says.mIsMinutes}}\n- {{ui:says.wholeNumbers}}\n- {{ui:says.signAtStart}}\n- {{ui:says.isoTimeAfterT}}\n- {{ui:says.isoOrder}}\n\n### Умеет ли он считать рабочие дни и пропускать выходные? {#faq.business}\n\nНет. Он считает календарные дни и точное время, а выходных и праздников не знает. Дни недели он называет: поле момента\nпишет день недели прочитанного, а «{{ui:parts.shift}}» показывает «{{ui:rows.weekday}}» результата.\n\n### Какой длины может быть ввод и какие даты допустимы? {#faq.limits}\n\nМомент или промежуток — до {{facts.limits.MAX_INPUT}} знаков, а список «{{ui:parts.zones}}» вмещает до\n{{facts.limits.MAX_ZONES}} поясов. Диапазон — как у даты в JavaScript\n([ECMA-262, значения времени](https://tc39.es/ecma262/#sec-time-values-and-time-range)): {{ui:says.outOfRange}} Переводы\nчасов перечисляются по одному для промежутков до {{facts.limits.MAX_SCAN_DAYS}} дней; для более длинного заметка\nназывает только смещения на концах.\n\n### Отправляется ли куда-нибудь то, что я ввожу? {#faq.sent}\n\nНет. Инструмент считает во вкладке браузера по данным часовых поясов самого браузера, его код не делает сетевых\nзапросов, и он работает без сети. В Pro история хранит введённые вами моменты, промежутки и пояса открытыми: мастер-пароль\nих не шифрует.\n\n## Похожие инструменты {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
    }
   },
   "links": {
@@ -1644,19 +1871,34 @@
     {
      "tool": "unix-time",
      "reason": {
-      "en": "Turn a Unix timestamp into a date, and back."
+      "en": "Turn a Unix timestamp into a date, and back.",
+      "de": "Machen Sie aus einem Unix-Zeitstempel ein Datum und umgekehrt.",
+      "es": "Convierte una marca de tiempo Unix en fecha, y viceversa.",
+      "fr": "Transformez un timestamp Unix en date, et inversement.",
+      "pt_BR": "Transforme um timestamp Unix em data, e vice-versa.",
+      "ru": "Превратите метку времени Unix в дату и обратно."
      }
     },
     {
      "tool": "cron",
      "reason": {
-      "en": "List the next runs of a cron expression."
+      "en": "List the next runs of a cron expression.",
+      "de": "Listen Sie die nächsten Ausführungen eines Cron-Ausdrucks auf.",
+      "es": "Lista las próximas ejecuciones de una expresión cron.",
+      "fr": "Listez les prochaines exécutions d’une expression cron.",
+      "pt_BR": "Liste as próximas execuções de uma expressão cron.",
+      "ru": "Покажите ближайшие запуски выражения cron."
      }
     },
     {
      "tool": "data-units",
      "reason": {
-      "en": "How long a transfer of a given size takes."
+      "en": "How long a transfer of a given size takes.",
+      "de": "Wie lange eine Übertragung einer bestimmten Größe dauert.",
+      "es": "Cuánto tarda una transferencia de un tamaño dado.",
+      "fr": "Combien de temps prend le transfert d’une taille donnée.",
+      "pt_BR": "Quanto tempo leva uma transferência de um dado tamanho.",
+      "ru": "Сколько займёт передача данных заданного размера."
      }
     }
    ]
@@ -1665,7 +1907,7 @@
    "version": 1,
    "tool": "date-calc",
    "facts": "9bcf9ce6737ad052",
-   "links": "566919b65be57612",
+   "links": "8bb7f710cdbac4f6",
    "tours": {
     "main": {
      "source": "fca965026a8c5111",
@@ -1688,6 +1930,47 @@
     }
    },
    "pages": {
+    "de": {
+     "front": "84f165a50b37a27a",
+     "sections": {
+      "_top": {
+       "text": "02e1e44ce047c9be",
+       "refs": "4fe75f7c855e0b10"
+      },
+      "how": {
+       "text": "fb9d27263f43e6f8",
+       "refs": "d16ea45231f15c5a"
+      },
+      "steps": {
+       "text": "46b820702aff47ce",
+       "refs": "b556ed04503f1701"
+      },
+      "settings": {
+       "text": "5bc1f25576d170f8",
+       "refs": "6a83bac260b52f30"
+      },
+      "limits": {
+       "text": "6133be9b05cbf074",
+       "refs": "93b6571506e69d04"
+      },
+      "privacy": {
+       "text": "ea371938f89a9553",
+       "refs": "4650a78357f15afb"
+      },
+      "new-tab": {
+       "text": "f20da4affd9d2891",
+       "refs": "241a95032ba48577"
+      },
+      "faq": {
+       "text": "0c0b6acd2df105af",
+       "refs": "2789e7b2863acf0c"
+      },
+      "related": {
+       "text": "9314d2b51e484dd6",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    },
     "en": {
      "front": "64e3cd7e038c3d21",
      "sections": {
@@ -1725,6 +2008,170 @@
       },
       "related": {
        "text": "a80875a5ef6ed01d",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    },
+    "es": {
+     "front": "65fa9e12c91028c6",
+     "sections": {
+      "_top": {
+       "text": "1912f32d12786ccf",
+       "refs": "e24ce60448f984bb"
+      },
+      "how": {
+       "text": "a94a55066b3126ca",
+       "refs": "3bb69001ab3d1ed3"
+      },
+      "steps": {
+       "text": "21975a8c2d6d7089",
+       "refs": "8e26d6eb4ad829ed"
+      },
+      "settings": {
+       "text": "9c85aa7c4b699d20",
+       "refs": "c665535a51cd2d83"
+      },
+      "limits": {
+       "text": "7ac69069aedce3ff",
+       "refs": "93b6571506e69d04"
+      },
+      "privacy": {
+       "text": "c580002b1b9ab248",
+       "refs": "4650a78357f15afb"
+      },
+      "new-tab": {
+       "text": "9489cafc579369af",
+       "refs": "241a95032ba48577"
+      },
+      "faq": {
+       "text": "1f7637634961f3b4",
+       "refs": "dda183b372a40db4"
+      },
+      "related": {
+       "text": "80f00eee19b568be",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    },
+    "fr": {
+     "front": "8a99da96dd4ccaa8",
+     "sections": {
+      "_top": {
+       "text": "010e590a9ec22c06",
+       "refs": "62cf5ff9e3eb1b55"
+      },
+      "how": {
+       "text": "f28acb07142be152",
+       "refs": "412c641df4147aee"
+      },
+      "steps": {
+       "text": "b00f08f1a0fcb1d9",
+       "refs": "81767ac92ce7b5c9"
+      },
+      "settings": {
+       "text": "07e6f09773381d68",
+       "refs": "1e9322a72aae2c8d"
+      },
+      "limits": {
+       "text": "cfdb15f7e5934b75",
+       "refs": "93b6571506e69d04"
+      },
+      "privacy": {
+       "text": "a66182140200e9ee",
+       "refs": "4650a78357f15afb"
+      },
+      "new-tab": {
+       "text": "175cf136d2f33dd1",
+       "refs": "241a95032ba48577"
+      },
+      "faq": {
+       "text": "8cdeefc881923050",
+       "refs": "306ca8df66226ae1"
+      },
+      "related": {
+       "text": "47b92b4620623415",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    },
+    "pt_BR": {
+     "front": "33e0e50109305059",
+     "sections": {
+      "_top": {
+       "text": "a86690c412f7ede6",
+       "refs": "a26a55d303025991"
+      },
+      "how": {
+       "text": "7468cb744dbbcdd0",
+       "refs": "75e304d62b45c8a3"
+      },
+      "steps": {
+       "text": "a8023e0f51075b9b",
+       "refs": "58ce1ec8ae33eb1e"
+      },
+      "settings": {
+       "text": "d38a5d774494f8ae",
+       "refs": "7a320fe7e4d9b59e"
+      },
+      "limits": {
+       "text": "cfdb15f7e5934b75",
+       "refs": "93b6571506e69d04"
+      },
+      "privacy": {
+       "text": "1c447220bacbfe78",
+       "refs": "4650a78357f15afb"
+      },
+      "new-tab": {
+       "text": "3f7f1e183e8107ff",
+       "refs": "241a95032ba48577"
+      },
+      "faq": {
+       "text": "b84658ff928a7f61",
+       "refs": "c0ed427bd75377ea"
+      },
+      "related": {
+       "text": "3aa666a26cdf799b",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    },
+    "ru": {
+     "front": "f53592ebe6ea2c60",
+     "sections": {
+      "_top": {
+       "text": "badfc03ffe053918",
+       "refs": "86b5f50fe4805f7b"
+      },
+      "how": {
+       "text": "15348f6c572f1b86",
+       "refs": "704cc722b6eb9c0e"
+      },
+      "steps": {
+       "text": "c75782ee36fbaa76",
+       "refs": "73442be80ed87e91"
+      },
+      "settings": {
+       "text": "acec1b31bae81742",
+       "refs": "631e0171fd8f1f5c"
+      },
+      "limits": {
+       "text": "2186b3c4179f2386",
+       "refs": "93b6571506e69d04"
+      },
+      "privacy": {
+       "text": "a10e21117ad2feb2",
+       "refs": "4650a78357f15afb"
+      },
+      "new-tab": {
+       "text": "7695d015f1190e87",
+       "refs": "241a95032ba48577"
+      },
+      "faq": {
+       "text": "278e980bccb6a634",
+       "refs": "82c97d25c024bb6f"
+      },
+      "related": {
+       "text": "228070ec3b187994",
        "refs": "7f8b85dbb5bbf36c"
       }
      }

@@ -3,7 +3,7 @@
  "version": 1,
  "from": {
   "version": "0.0.1",
-  "commit": "e7acf3f",
+  "commit": "e9a2756a",
   "dirty": false
  },
  "tool": "base64",
@@ -668,6 +668,68 @@
    ]
   },
   "pages": {
+   "de": {
+    "front": {
+     "slug": "base64",
+     "params": {
+      "demo": {
+       "tour": "main",
+       "poster": "url-safe"
+      },
+      "settings": {
+       "mode": {
+        "label": "ui:options.direction",
+        "values": {
+         "encode": "ui:options.encode",
+         "decode": "ui:options.decode"
+        },
+        "shot": "swapped"
+       },
+       "alphabet": {
+        "label": "ui:options.alphabet",
+        "values": {
+         "standard": "ui:options.standard",
+         "url": "ui:options.urlSafe"
+        },
+        "shot": "url-safe"
+       },
+       "padding": {
+        "label": "ui:options.padding"
+       },
+       "lineLength": {
+        "label": "ui:options.lineLength",
+        "values": {
+         "0": "ui:options.noWrapping",
+         "64": "64",
+         "76": "76"
+        }
+       }
+      },
+      "limits": [
+       "MAX_INPUT",
+       "LIVE_INPUT"
+      ],
+      "keyphrases": [
+       "base64 kodieren",
+       "base64 dekodieren"
+      ]
+     },
+     "title": "Base64 kodieren und dekodieren, auch URL-sicher",
+     "description": "Text in Base64 kodieren oder zurück dekodieren, im Standard- oder URL-sicheren Alphabet, mit oder ohne Padding. Alles geschieht im Tab: Nichts wird gesendet.",
+     "draft": true,
+     "keywords": [
+      "base64 kodieren",
+      "base64 dekodieren",
+      "base64 decode",
+      "base64 encode",
+      "base64url",
+      "url-sicheres base64",
+      "base64 konverter",
+      "base64 in text umwandeln"
+     ]
+    },
+    "body": "\n# Base64 kodieren und dekodieren\n\n{{facts.summary}}\n\n{{media.demo}}\n\nDas Base64-Tool macht aus Text Base64 und aus Base64 wieder Text. Der Text gilt als UTF-8, sodass jede Sprache und jedes\nEmoji unverändert zurückkommen.\n\nEs arbeitet im Browser-Tab, auch offline: Weder der Text noch das Base64 wird irgendwohin gesendet.\n\n## So funktioniert es {#how}\n\nIm Modus {{ui:options.encode}} tippen oder fügen Sie Text in {{ui:panes.input}} ein; das Base64 erscheint während der\nEingabe in {{ui:panes.result}}. Wählen Sie das {{ui:options.alphabet}}, ob {{ui:options.padding}} angehängt wird, und\neine {{ui:options.lineLength}}, falls das Base64 in Zeilen geteilt werden soll.\n\nIm Modus {{ui:options.decode}} gibt es nichts zu wählen: Das Tool nimmt beide Alphabete, mit oder ohne Padding, und\nüberspringt Leerzeichen und Zeilenumbrüche, sodass ein aus einer PEM-Datei kopierter Block vollständig dekodiert wird.\nEin Fehler nennt Zeile und Spalte des ersten falschen Zeichens, und das Ergebnis bleibt leer. Bytes, die kein UTF-8-Text\nsind, werden als Hex angezeigt, und ein Hinweis sagt das.\n\n{{ui:options.swap}} verschiebt das Ergebnis in die Eingabe und wechselt in den anderen Modus. Eingaben bis\n{{facts.limits.LIVE_INPUT}} Zeichen werden während der Eingabe verarbeitet, größere einen Moment nach der letzten\nEingabe. Das Tool nimmt bis zu {{facts.limits.MAX_INPUT}} Zeichen.\n\n## Schritt für Schritt {#steps}\n\n### Kodieren, URL-sicher machen, zurück dekodieren {#tour.main}\n\n1. Text einfügen: Er wird sofort kodiert. {#step.main.paste}\n2. {{ui:options.urlSafe}} schreibt `-` und `_` statt `+` und `/` und schaltet {{ui:options.padding}} aus.\n   {#step.main.alphabet}\n3. {{ui:options.swap}} dekodiert das Ergebnis: derselbe Text kommt zurück. {#step.main.swap}\n\n### Dekodieren und ein falsches Zeichen {#tour.decode}\n\n{{media.shot.error}}\n\n1. Im Modus {{ui:options.decode}} Base64 einfügen: Der Text erscheint. {#step.decode.paste}\n2. Ein `=`, wo kein Padding hingehört: Der Fehler nennt Zeile und Spalte. {#step.decode.padding}\n\n## Einstellungen {#settings}\n\n{{facts.settings}}\n\n- {{ui:options.encode}} macht aus Text Base64, {{ui:options.decode}} macht aus Base64 wieder Text. {#setting.mode}\n- {{ui:options.standard}} verwendet `+` und `/`. {{ui:options.urlSafe}} verwendet `-` und `_`, die ohne Maskierung in\n  einer Webadresse oder einem Dateinamen stehen können. Beim Wechsel wird auch {{ui:options.padding}} so gesetzt, wie es\n  dieses Alphabet üblicherweise hat. {#setting.alphabet}\n- Hängt `=` an, sodass die Länge ein Vielfaches von vier ist. {#setting.padding}\n- Teilt das Base64 in Zeilen von 64 Zeichen (wie in PEM-Dateien) oder 76 (wie in E-Mails) oder lässt es in einer Zeile.\n  {#setting.lineLength}\n\n## Grenzen {#limits}\n\n{{facts.limits}}\n\n## Was auf Ihrem Computer bleibt {#privacy}\n\n{{facts.history}}\n\n## Vom neuen Tab aus {#new-tab}\n\n{{facts.newTab}}\n\n## Fragen und Antworten {#faq}\n\n### Ist Base64 eine Verschlüsselung? {#faq.encryption}\n\nNein. Base64 schreibt Bytes mit 64 druckbaren Zeichen, und jeder kann es ohne Schlüssel zurückwandeln: Fügen Sie\n`YWRtaW46c2VjcmV0` im Modus {{ui:options.decode}} ein, und `admin:secret` erscheint. Der Standard sagt es selbst: Base64\nverbirgt leicht erkennbare Informationen wie Passwörter vor dem Auge, bietet aber keine Vertraulichkeit\n([RFC 4648, Abschnitt 12](https://www.rfc-editor.org/rfc/rfc4648.html#section-12)).\n\n### Wird der eingefügte Text irgendwohin gesendet? {#faq.sent}\n\nNein. Das Tool kodiert und dekodiert im Browser-Tab, sein Code stellt keine Netzwerkanfrage, es funktioniert also auch\noffline. Mit Pro speichert der Verlauf Text oder Base64, Optionen und Ergebnis in diesem Browser, unverschlüsselt: Ein\nMaster-Passwort verschlüsselt sie nicht. Eine Eingabe, die größer ist, als das Tool nimmt, wird nicht gespeichert.\n\n### Was ist der Unterschied zwischen {{ui:options.standard}} und {{ui:options.urlSafe}}? {#faq.alphabets}\n\nNur zwei Zeichen. {{ui:options.standard}} verwendet `+` und `/`\n([RFC 4648, Abschnitt 4](https://www.rfc-editor.org/rfc/rfc4648.html#section-4)); {{ui:options.urlSafe}}, auch\nbase64url genannt, verwendet `-` und `_`, die ohne Maskierung in einer Webadresse oder einem Dateinamen stehen können\n([RFC 4648, Abschnitt 5](https://www.rfc-editor.org/rfc/rfc4648.html#section-5)). Die Teile eines JSON Web Tokens sind\nbase64url ([RFC 7515, Abschnitt 2](https://www.rfc-editor.org/rfc/rfc7515.html#section-2)). Die Wahl des Alphabets setzt\nauch {{ui:options.padding}}: ein für {{ui:options.standard}}, aus für {{ui:options.urlSafe}}. Im Modus\n{{ui:options.decode}} nimmt das Tool beide Alphabete, sogar gemischt in einer Eingabe.\n\n### Was ist das = am Ende, und kann ich es weglassen? {#faq.padding}\n\nBase64 macht aus je 3 Bytes 4 Zeichen. Hat die letzte Gruppe nur 1 oder 2 Bytes, endet sie mit `==` oder `=`, sodass\ndie Länge ein Vielfaches von vier ist ([RFC 4648, Abschnitt 4](https://www.rfc-editor.org/rfc/rfc4648.html#section-4)).\nDas Padding kann entfallen, wenn die Länge auf andere Weise bekannt ist, wie bei base64url in Adressen üblich\n([RFC 4648, Abschnitte 3.2 und 5](https://www.rfc-editor.org/rfc/rfc4648.html#section-3.2)). {{ui:options.padding}}\nentscheidet beim Kodieren darüber; beim Dekodieren wird Base64 mit oder ohne Padding genommen.\n\n### Was bedeuten die Fehlermeldungen? {#faq.messages}\n\nEin Fehler nennt Zeile und Spalte des ersten falschen Zeichens, und das Ergebnis bleibt leer.\n\n- {{ui:errors.misplacedPadding}}: Ein `=` steht vor dem Ende, oder die Länge samt `=` ist kein Vielfaches von vier. Gibt\n  man `=` hinter `YWRtaW46c2VjcmV0` ein, erscheint er in Zeile 1, Spalte 17.\n- {{ui:errors.oneTooMany}}: Nach den Vierergruppen bleibt ein Zeichen übrig. Ein Zeichen fasst 6 Bit, weniger als ein\n  Byte ([RFC 4648, Abschnitt 4](https://www.rfc-editor.org/rfc/rfc4648.html#section-4)), also ging ein Zeichen verloren\n  oder kam hinzu.\n- Ein ungültiges Zeichen, in Anführungszeichen genannt: Es steht in keinem der beiden Alphabete, und dann muss Base64\n  abgelehnt werden ([RFC 4648, Abschnitt 3.3](https://www.rfc-editor.org/rfc/rfc4648.html#section-3.3)). Leerzeichen,\n  Tabulatoren und Zeilenumbrüche werden übersprungen; ein unsichtbares Zeichen, etwa ein geschütztes Leerzeichen, wird\n  mit seinem Codepunkt genannt (`U+00A0`).\n- {{ui:errors.dataUrl}} Die Eingabe beginnt mit `data:`; {{tool:base64-image}} zeigt das Bild darin.\n\n### Warum wird das Ergebnis als Hex angezeigt? {#faq.hex}\n\nDie dekodierten Bytes sind kein UTF-8-Text: ein Bild, ein Archiv, ein Schlüssel oder eine fehlerhafte UTF-8-Folge. Das\nTool zeigt sie als Hex, und ein Hinweis sagt das und zählt die Bytes. {{tool:base64-file}} speichert solche Bytes als\nDatei. Beginnt der Text mit einer Byte-Reihenfolge-Marke, bleibt sie im Text, und das Tool sagt {{ui:messages.bom}}\n\n### Funktioniert es mit Emoji und Text in jeder Sprache? {#faq.unicode}\n\nJa. Der Text gilt in beiden Richtungen als UTF-8, sodass jede Sprache und jedes Emoji nach einem Hin und Zurück\nunverändert bleiben. Ein einzelnes Surrogat, die Hälfte eines Zeichens, die UTF-8 nicht schreiben kann, wird als U+FFFD\nkodiert, das Ersatzzeichen.\n\n### Warum Base64 in Zeilen von 64 oder 76 Zeichen teilen? {#faq.lines}\n\nManche Formate verlangen es: PEM-Dateien nutzen Zeilen von 64 Zeichen, MIME-E-Mails von 76. Sonst sollte Base64 keine\nZeilenumbrüche haben ([RFC 4648, Abschnitt 3.1](https://www.rfc-editor.org/rfc/rfc4648.html#section-3.1)), daher ist\n{{ui:options.lineLength}} standardmäßig {{facts.defaults.lineLength}}. Beim Dekodieren werden Zeilenumbrüche\nübersprungen, ein aus einer PEM-Datei kopierter Block wird also vollständig dekodiert.\n\n### Wie langen Text verarbeitet es? {#faq.limits}\n\nBis zu {{facts.limits.MAX_INPUT}} Zeichen; darüber sagt das Tool {{ui:messages.tooLarge max=MAX_INPUT}} Bis zu\n{{facts.limits.LIVE_INPUT}} Zeichen werden während der Eingabe verarbeitet, eine größere Eingabe einen Moment nach der\nletzten Eingabe.\n\n### Welchem Standard folgt es? {#faq.standard}\n\n[RFC 4648](https://www.rfc-editor.org/rfc/rfc4648.html): Base64 in Abschnitt 4, base64url in Abschnitt 5, Padding in\nAbschnitt 3.2. Die Tests des Tools prüfen die Testvektoren des Standards\n([Abschnitt 10](https://www.rfc-editor.org/rfc/rfc4648.html#section-10)) in beide Richtungen und in beiden Alphabeten.\n\n## Ähnliche Tools {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   },
    "en": {
     "front": {
      "slug": "base64",
@@ -727,6 +789,249 @@
      ]
     },
     "body": "\n# Base64 encoder and decoder\n\n{{facts.summary}}\n\n{{media.demo}}\n\nThe Base64 tool turns text into Base64 and Base64 back into text. The text is taken as UTF-8, so any language and any\nemoji come back the same.\n\nIt works in the browser tab, offline: neither the text nor the Base64 is sent anywhere.\n\n## How it works {#how}\n\nIn {{ui:options.encode}} mode, type or paste text into {{ui:panes.input}}; the Base64 appears in {{ui:panes.result}}\nas you type. Choose the {{ui:options.alphabet}}, whether to add {{ui:options.padding}}, and a {{ui:options.lineLength}}\nif the Base64 should be cut into lines.\n\nIn {{ui:options.decode}} mode there is nothing to choose: the tool takes both alphabets, with or without padding, and\nskips spaces and line breaks, so a block copied from a PEM file decodes whole. An error names the line and the column of\nthe first wrong character, and the result stays empty. Bytes that are not UTF-8 text are shown as hex, and a note says\nso.\n\n{{ui:options.swap}} moves the result into the input and turns to the other mode. Input of up to\n{{facts.limits.LIVE_INPUT}} characters is worked on as you type, a larger one a moment after you stop. The tool takes up\nto {{facts.limits.MAX_INPUT}} characters.\n\n## Step by step {#steps}\n\n### Encode, make it URL-safe, decode back {#tour.main}\n\n1. Paste text: it is encoded at once. {#step.main.paste}\n2. {{ui:options.urlSafe}} writes `-` and `_` instead of `+` and `/`, and turns {{ui:options.padding}} off.\n   {#step.main.alphabet}\n3. {{ui:options.swap}} decodes the result: the same text comes back. {#step.main.swap}\n\n### Decode, and a wrong character {#tour.decode}\n\n{{media.shot.error}}\n\n1. In {{ui:options.decode}} mode, paste Base64: the text appears. {#step.decode.paste}\n2. An `=` where no padding belongs: the error names the line and the column. {#step.decode.padding}\n\n## Settings {#settings}\n\n{{facts.settings}}\n\n- {{ui:options.encode}} turns text into Base64, {{ui:options.decode}} turns Base64 back into text. {#setting.mode}\n- {{ui:options.standard}} uses `+` and `/`. {{ui:options.urlSafe}} uses `-` and `_`, which can stand in a web address\n  or a file name without escaping. Changing it also sets {{ui:options.padding}} the way that alphabet usually has it.\n  {#setting.alphabet}\n- Adds `=` at the end so the length is a multiple of four. {#setting.padding}\n- Cuts the Base64 into lines of 64 characters (as in PEM files) or 76 (as in email), or leaves it on one line.\n  {#setting.lineLength}\n\n## Limits {#limits}\n\n{{facts.limits}}\n\n## What stays on your computer {#privacy}\n\n{{facts.history}}\n\n## From the new tab {#new-tab}\n\n{{facts.newTab}}\n\n## Questions and answers {#faq}\n\n### Is Base64 encryption? {#faq.encryption}\n\nNo. Base64 writes bytes with 64 printable characters, and anyone can turn it back without a key: paste\n`YWRtaW46c2VjcmV0` in {{ui:options.decode}} mode and `admin:secret` appears. The standard says so: Base64 hides\neasily recognized information such as passwords from the eye, but gives no confidentiality\n([RFC 4648, section 12](https://www.rfc-editor.org/rfc/rfc4648.html#section-12)).\n\n### Is the text I paste sent anywhere? {#faq.sent}\n\nNo. The tool encodes and decodes in the browser tab, and its code makes no network request, so it works offline too.\nWith Pro, the history keeps the text or Base64, the options and the result in this browser, in clear: a master password\ndoes not encrypt them. An input larger than the tool takes is not kept.\n\n### What is the difference between {{ui:options.standard}} and {{ui:options.urlSafe}}? {#faq.alphabets}\n\nOnly two characters. {{ui:options.standard}} uses `+` and `/`\n([RFC 4648, section 4](https://www.rfc-editor.org/rfc/rfc4648.html#section-4)); {{ui:options.urlSafe}}, also called\nbase64url, uses `-` and `_`, which can stand in a web address or a file name without escaping\n([RFC 4648, section 5](https://www.rfc-editor.org/rfc/rfc4648.html#section-5)). The parts of a JSON Web Token are base64url\n([RFC 7515, section 2](https://www.rfc-editor.org/rfc/rfc7515.html#section-2)). Choosing an\nalphabet also sets {{ui:options.padding}}: on for {{ui:options.standard}}, off for {{ui:options.urlSafe}}. In\n{{ui:options.decode}} mode the tool takes both alphabets, even mixed in one input.\n\n### What is the = at the end, and can I leave it out? {#faq.padding}\n\nBase64 turns every 3 bytes into 4 characters. When the last group has only 1 or 2 bytes, it ends with `==` or `=` so\nthe length is a multiple of four ([RFC 4648, section 4](https://www.rfc-editor.org/rfc/rfc4648.html#section-4)). Padding can\nbe left out where the length is known some other way, as base64url in addresses usually does\n([RFC 4648, sections 3.2 and 5](https://www.rfc-editor.org/rfc/rfc4648.html#section-3.2)). {{ui:options.padding}} decides it\nwhen encoding; decoding takes Base64 with or without it.\n\n### What do the error messages mean? {#faq.messages}\n\nAn error names the line and the column of the first wrong character, and the result stays empty.\n\n- {{ui:errors.misplacedPadding}}: an `=` stands before the end, or the length with it is not a multiple of four. Typing\n  `=` after `YWRtaW46c2VjcmV0` gives it at line 1, column 17.\n- {{ui:errors.oneTooMany}}: one character is left over after the groups of four. One character holds 6 bits, less than\n  a byte ([RFC 4648, section 4](https://www.rfc-editor.org/rfc/rfc4648.html#section-4)), so a character was lost or added.\n- An invalid character, quoted: it is in neither alphabet, and Base64 must be refused then\n  ([RFC 4648, section 3.3](https://www.rfc-editor.org/rfc/rfc4648.html#section-3.3)). Spaces, tabs and line breaks are\n  skipped; a character you cannot see, such as a no-break space, is named by its code point (`U+00A0`).\n- {{ui:errors.dataUrl}} The input starts with `data:`; {{tool:base64-image}} shows the image in it.\n\n### Why is the result shown as hex? {#faq.hex}\n\nThe decoded bytes are not UTF-8 text: an image, an archive, a key, or a broken UTF-8 sequence. The tool shows them\nas hex, and a note says so and counts the bytes. {{tool:base64-file}} saves such bytes as a file. When the text starts\nwith a byte order mark, it stays in the text and the tool says {{ui:messages.bom}}\n\n### Does it work with emoji and text in any language? {#faq.unicode}\n\nYes. The text is taken as UTF-8 both ways, so any language and any emoji come back the same after a round trip. A lone\nsurrogate, half of a character that UTF-8 cannot write, is encoded as U+FFFD, the replacement character.\n\n### Why cut Base64 into lines of 64 or 76 characters? {#faq.lines}\n\nSome formats ask for it: PEM files use lines of 64 characters and MIME email lines of 76. Elsewhere Base64 should have\nno line breaks ([RFC 4648, section 3.1](https://www.rfc-editor.org/rfc/rfc4648.html#section-3.1)), so\n{{ui:options.lineLength}} is {{facts.defaults.lineLength}} by default. Decoding skips line breaks, so a block copied\nfrom a PEM file decodes whole.\n\n### How long a text can it take? {#faq.limits}\n\nUp to {{facts.limits.MAX_INPUT}} characters; above that the tool says {{ui:messages.tooLarge max=MAX_INPUT}} Up to\n{{facts.limits.LIVE_INPUT}} characters are worked on as you type, a larger input a moment after you stop.\n\n### Which standard does it follow? {#faq.standard}\n\n[RFC 4648](https://www.rfc-editor.org/rfc/rfc4648.html): Base64 in section 4, base64url in section 5, padding in section\n3.2. The tool's tests check the standard's test vectors\n([section 10](https://www.rfc-editor.org/rfc/rfc4648.html#section-10)) both ways, in both alphabets.\n\n## Related tools {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   },
+   "es": {
+    "front": {
+     "slug": "base64",
+     "params": {
+      "demo": {
+       "tour": "main",
+       "poster": "url-safe"
+      },
+      "settings": {
+       "mode": {
+        "label": "ui:options.direction",
+        "values": {
+         "encode": "ui:options.encode",
+         "decode": "ui:options.decode"
+        },
+        "shot": "swapped"
+       },
+       "alphabet": {
+        "label": "ui:options.alphabet",
+        "values": {
+         "standard": "ui:options.standard",
+         "url": "ui:options.urlSafe"
+        },
+        "shot": "url-safe"
+       },
+       "padding": {
+        "label": "ui:options.padding"
+       },
+       "lineLength": {
+        "label": "ui:options.lineLength",
+        "values": {
+         "0": "ui:options.noWrapping",
+         "64": "64",
+         "76": "76"
+        }
+       }
+      },
+      "limits": [
+       "MAX_INPUT",
+       "LIVE_INPUT"
+      ],
+      "keyphrases": [
+       "codificar base64",
+       "decodificar base64"
+      ]
+     },
+     "title": "Codificador y decodificador Base64",
+     "description": "Codifica texto a Base64 o decodifícalo, con el alfabeto estándar o URL-safe, con o sin relleno. Todo ocurre en la pestaña: no se envía nada.",
+     "draft": true,
+     "keywords": [
+      "codificar base64",
+      "decodificar base64",
+      "base64url",
+      "base64 url-safe",
+      "conversor base64",
+      "decodificar base64 a texto"
+     ]
+    },
+    "body": "\n# Codificador y decodificador Base64\n\n{{facts.summary}}\n\n{{media.demo}}\n\nLa herramienta Base64 convierte texto en Base64 y Base64 de vuelta en texto. El texto se toma como UTF-8, así que\ncualquier idioma y cualquier emoji vuelven igual.\n\nFunciona en la pestaña del navegador, sin conexión: ni el texto ni el Base64 se envían a ningún sitio.\n\n## Cómo funciona {#how}\n\nEn el modo {{ui:options.encode}}, escribe o pega texto en {{ui:panes.input}}; el Base64 aparece en {{ui:panes.result}}\nmientras escribes. Elige el {{ui:options.alphabet}}, si añadir {{ui:options.padding}} y una {{ui:options.lineLength}}\nsi el Base64 debe partirse en líneas.\n\nEn el modo {{ui:options.decode}} no hay nada que elegir: la herramienta acepta ambos alfabetos, con o sin relleno, y\nomite los espacios y los saltos de línea, así que un bloque copiado de un archivo PEM se decodifica entero. Un error\nindica la línea y la columna del primer carácter incorrecto, y el resultado queda vacío. Los bytes que no son texto\nUTF-8 se muestran en hex, y una nota lo avisa.\n\n{{ui:options.swap}} pasa el resultado a la entrada y cambia al otro modo. Una entrada de hasta\n{{facts.limits.LIVE_INPUT}} caracteres se procesa mientras escribes; una mayor, un momento después de que pares. La\nherramienta acepta hasta {{facts.limits.MAX_INPUT}} caracteres.\n\n## Paso a paso {#steps}\n\n### Codificar, hacerlo URL-safe, decodificar de vuelta {#tour.main}\n\n1. Pega texto: se codifica al instante. {#step.main.paste}\n2. {{ui:options.urlSafe}} escribe `-` y `_` en lugar de `+` y `/`, y desactiva {{ui:options.padding}}.\n   {#step.main.alphabet}\n3. {{ui:options.swap}} decodifica el resultado: vuelve el mismo texto. {#step.main.swap}\n\n### Decodificar, y un carácter incorrecto {#tour.decode}\n\n{{media.shot.error}}\n\n1. En el modo {{ui:options.decode}}, pega Base64: aparece el texto. {#step.decode.paste}\n2. Un `=` donde no corresponde relleno: el error indica la línea y la columna. {#step.decode.padding}\n\n## Ajustes {#settings}\n\n{{facts.settings}}\n\n- {{ui:options.encode}} convierte texto en Base64, {{ui:options.decode}} convierte Base64 de vuelta en texto. {#setting.mode}\n- {{ui:options.standard}} usa `+` y `/`. {{ui:options.urlSafe}} usa `-` y `_`, que pueden ir en una dirección web o en\n  un nombre de archivo sin escapar. Al cambiarlo, {{ui:options.padding}} también se ajusta como suele ir en ese\n  alfabeto. {#setting.alphabet}\n- Añade `=` al final para que la longitud sea múltiplo de cuatro. {#setting.padding}\n- Parte el Base64 en líneas de 64 caracteres (como en los archivos PEM) o de 76 (como en el correo), o lo deja en una\n  sola línea. {#setting.lineLength}\n\n## Límites {#limits}\n\n{{facts.limits}}\n\n## Qué se queda en tu ordenador {#privacy}\n\n{{facts.history}}\n\n## Desde la nueva pestaña {#new-tab}\n\n{{facts.newTab}}\n\n## Preguntas y respuestas {#faq}\n\n### ¿Es Base64 un cifrado? {#faq.encryption}\n\nNo. Base64 escribe bytes con 64 caracteres imprimibles, y cualquiera puede revertirlo sin clave: pega\n`YWRtaW46c2VjcmV0` en el modo {{ui:options.decode}} y aparece `admin:secret`. El estándar lo dice: Base64 oculta a la\nvista información fácilmente reconocible, como las contraseñas, pero no da confidencialidad\n([RFC 4648, sección 12](https://www.rfc-editor.org/rfc/rfc4648.html#section-12)).\n\n### ¿Se envía a algún sitio el texto que pego? {#faq.sent}\n\nNo. La herramienta codifica y decodifica en la pestaña del navegador, y su código no hace ninguna petición de red, así\nque funciona también sin conexión. Con Pro, el historial guarda en este navegador el texto o el Base64, las opciones y\nel resultado, en claro: una contraseña maestra no los cifra. Una entrada mayor de lo que acepta la herramienta no se\nguarda.\n\n### ¿Qué diferencia hay entre {{ui:options.standard}} y {{ui:options.urlSafe}}? {#faq.alphabets}\n\nSolo dos caracteres. {{ui:options.standard}} usa `+` y `/`\n([RFC 4648, sección 4](https://www.rfc-editor.org/rfc/rfc4648.html#section-4)); {{ui:options.urlSafe}}, también llamado\nbase64url, usa `-` y `_`, que pueden ir en una dirección web o en un nombre de archivo sin escapar\n([RFC 4648, sección 5](https://www.rfc-editor.org/rfc/rfc4648.html#section-5)). Las partes de un JSON Web Token son base64url\n([RFC 7515, sección 2](https://www.rfc-editor.org/rfc/rfc7515.html#section-2)). Elegir un\nalfabeto también ajusta {{ui:options.padding}}: activado para {{ui:options.standard}}, desactivado para {{ui:options.urlSafe}}. En\nel modo {{ui:options.decode}} la herramienta acepta ambos alfabetos, incluso mezclados en una misma entrada.\n\n### ¿Qué es el = del final y puedo omitirlo? {#faq.padding}\n\nBase64 convierte cada 3 bytes en 4 caracteres. Cuando el último grupo tiene solo 1 o 2 bytes, termina con `==` o `=`\npara que la longitud sea múltiplo de cuatro ([RFC 4648, sección 4](https://www.rfc-editor.org/rfc/rfc4648.html#section-4)). El relleno puede\nomitirse cuando la longitud se conoce de otra manera, como suele hacer base64url en las direcciones\n([RFC 4648, secciones 3.2 y 5](https://www.rfc-editor.org/rfc/rfc4648.html#section-3.2)). {{ui:options.padding}} lo decide\nal codificar; al decodificar se acepta Base64 con o sin él.\n\n### ¿Qué significan los mensajes de error? {#faq.messages}\n\nUn error indica la línea y la columna del primer carácter incorrecto, y el resultado queda vacío.\n\n- {{ui:errors.misplacedPadding}}: hay un `=` antes del final, o la longitud con él no es múltiplo de cuatro. Si escribes\n  `=` después de `YWRtaW46c2VjcmV0`, sale en la línea 1, columna 17.\n- {{ui:errors.oneTooMany}}: sobra un carácter después de los grupos de cuatro. Un carácter guarda 6 bits, menos que\n  un byte ([RFC 4648, sección 4](https://www.rfc-editor.org/rfc/rfc4648.html#section-4)), así que se perdió o se añadió un carácter.\n- Un carácter no válido, entre comillas: no está en ninguno de los dos alfabetos, y entonces Base64 debe rechazarse\n  ([RFC 4648, sección 3.3](https://www.rfc-editor.org/rfc/rfc4648.html#section-3.3)). Los espacios, las tabulaciones y los\n  saltos de línea se omiten; un carácter que no se ve, como un espacio de no separación, se nombra por su punto de\n  código (`U+00A0`).\n- {{ui:errors.dataUrl}} La entrada empieza con `data:`; {{tool:base64-image}} muestra la imagen que contiene.\n\n### ¿Por qué el resultado se muestra en hex? {#faq.hex}\n\nLos bytes decodificados no son texto UTF-8: una imagen, un archivo comprimido, una clave o una secuencia UTF-8 rota.\nLa herramienta los muestra en hex, y una nota lo avisa y cuenta los bytes. {{tool:base64-file}} guarda esos bytes como\narchivo. Cuando el texto empieza con una marca de orden de bytes, esta se queda en el texto y la herramienta dice\n{{ui:messages.bom}}\n\n### ¿Funciona con emoji y con texto en cualquier idioma? {#faq.unicode}\n\nSí. El texto se toma como UTF-8 en ambos sentidos, así que cualquier idioma y cualquier emoji vuelven igual tras ir y\nvolver. Un sustituto suelto, la mitad de un carácter que UTF-8 no puede escribir, se codifica como U+FFFD, el carácter\nde reemplazo.\n\n### ¿Por qué partir Base64 en líneas de 64 o 76 caracteres? {#faq.lines}\n\nAlgunos formatos lo piden: los archivos PEM usan líneas de 64 caracteres y el correo MIME, de 76. En otros sitios Base64\nno debería llevar saltos de línea ([RFC 4648, sección 3.1](https://www.rfc-editor.org/rfc/rfc4648.html#section-3.1)), así que\n{{ui:options.lineLength}} es {{facts.defaults.lineLength}} de forma predeterminada. Al decodificar se omiten los saltos\nde línea, así que un bloque copiado de un archivo PEM se decodifica entero.\n\n### ¿Qué longitud de texto acepta? {#faq.limits}\n\nHasta {{facts.limits.MAX_INPUT}} caracteres; por encima, la herramienta dice {{ui:messages.tooLarge max=MAX_INPUT}} Hasta\n{{facts.limits.LIVE_INPUT}} caracteres se procesan mientras escribes, y una entrada mayor, un momento después de que pares.\n\n### ¿Qué estándar sigue? {#faq.standard}\n\n[RFC 4648](https://www.rfc-editor.org/rfc/rfc4648.html): Base64 en la sección 4, base64url en la sección 5, el relleno\nen la sección 3.2. Las pruebas de la herramienta comprueban los vectores de prueba del estándar\n([sección 10](https://www.rfc-editor.org/rfc/rfc4648.html#section-10)) en ambos sentidos y con ambos alfabetos.\n\n## Herramientas relacionadas {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   },
+   "fr": {
+    "front": {
+     "slug": "base64",
+     "params": {
+      "demo": {
+       "tour": "main",
+       "poster": "url-safe"
+      },
+      "settings": {
+       "mode": {
+        "label": "ui:options.direction",
+        "values": {
+         "encode": "ui:options.encode",
+         "decode": "ui:options.decode"
+        },
+        "shot": "swapped"
+       },
+       "alphabet": {
+        "label": "ui:options.alphabet",
+        "values": {
+         "standard": "ui:options.standard",
+         "url": "ui:options.urlSafe"
+        },
+        "shot": "url-safe"
+       },
+       "padding": {
+        "label": "ui:options.padding"
+       },
+       "lineLength": {
+        "label": "ui:options.lineLength",
+        "values": {
+         "0": "ui:options.noWrapping",
+         "64": "64",
+         "76": "76"
+        }
+       }
+      },
+      "limits": [
+       "MAX_INPUT",
+       "LIVE_INPUT"
+      ],
+      "keyphrases": [
+       "base64 encode",
+       "décoder base64"
+      ]
+     },
+     "title": "Encodeur et décodeur Base64, avec URL-safe",
+     "description": "Encodez du texte en Base64 ou décodez-le, avec l’alphabet standard ou URL-safe, avec ou sans remplissage. Tout se passe dans l’onglet : rien n’est envoyé.",
+     "draft": true,
+     "keywords": [
+      "base64 encode",
+      "base64 decode",
+      "encoder en base64",
+      "décoder base64",
+      "base64url",
+      "base64 url-safe",
+      "convertisseur base64",
+      "décoder base64 en texte"
+     ]
+    },
+    "body": "\n# Encodeur et décodeur Base64\n\n{{facts.summary}}\n\n{{media.demo}}\n\nL’outil Base64 transforme du texte en Base64 et du Base64 en texte. Le texte est pris en UTF-8 : toutes les langues et\ntous les emoji reviennent à l’identique.\n\nIl fonctionne dans l’onglet du navigateur, hors ligne : ni le texte ni le Base64 ne sont envoyés nulle part.\n\n## Comment ça marche {#how}\n\nEn mode {{ui:options.encode}}, tapez ou collez du texte dans {{ui:panes.input}} ; le Base64 apparaît dans\n{{ui:panes.result}} au fil de la frappe. Choisissez l’{{ui:options.alphabet}}, ajoutez ou non le\n{{ui:options.padding}}, et une {{ui:options.lineLength}} si le Base64 doit être coupé en lignes.\n\nEn mode {{ui:options.decode}}, il n’y a rien à choisir : l’outil accepte les deux alphabets, avec ou sans remplissage,\net ignore les espaces et les sauts de ligne, si bien qu’un bloc copié depuis un fichier PEM se décode d’un coup. Une\nerreur donne la ligne et la colonne du premier caractère incorrect, et le résultat reste vide. Les octets qui ne sont\npas du texte UTF-8 sont affichés en hexadécimal, et une note le signale.\n\n{{ui:options.swap}} place le résultat dans la saisie et passe à l’autre mode. Une saisie de\n{{facts.limits.LIVE_INPUT}} caractères au plus est traitée au fil de la frappe, une saisie plus longue un instant après\nl’arrêt de la frappe. L’outil accepte jusqu’à {{facts.limits.MAX_INPUT}} caractères.\n\n## Pas à pas {#steps}\n\n### Encoder, passer en URL-safe, décoder de nouveau {#tour.main}\n\n1. Collez un texte : il est encodé aussitôt. {#step.main.paste}\n2. {{ui:options.urlSafe}} écrit `-` et `_` au lieu de `+` et `/`, et désactive le {{ui:options.padding}}.\n   {#step.main.alphabet}\n3. {{ui:options.swap}} décode le résultat : le même texte revient. {#step.main.swap}\n\n### Décoder, et un caractère incorrect {#tour.decode}\n\n{{media.shot.error}}\n\n1. En mode {{ui:options.decode}}, collez du Base64 : le texte apparaît. {#step.decode.paste}\n2. Un `=` là où il n’a pas sa place : l’erreur donne la ligne et la colonne. {#step.decode.padding}\n\n## Réglages {#settings}\n\n{{facts.settings}}\n\n- {{ui:options.encode}} transforme du texte en Base64, {{ui:options.decode}} transforme du Base64 en texte.\n  {#setting.mode}\n- {{ui:options.standard}} utilise `+` et `/`. {{ui:options.urlSafe}} utilise `-` et `_`, qui peuvent figurer dans une\n  adresse web ou un nom de fichier sans échappement. Le changer règle aussi le {{ui:options.padding}} comme cet alphabet\n  l’a d’ordinaire. {#setting.alphabet}\n- Ajoute des `=` à la fin pour que la longueur soit un multiple de quatre. {#setting.padding}\n- Coupe le Base64 en lignes de 64 caractères (comme dans les fichiers PEM) ou de 76 (comme dans les e-mails), ou le\n  laisse sur une seule ligne. {#setting.lineLength}\n\n## Limites {#limits}\n\n{{facts.limits}}\n\n## Ce qui reste sur votre ordinateur {#privacy}\n\n{{facts.history}}\n\n## Depuis le nouvel onglet {#new-tab}\n\n{{facts.newTab}}\n\n## Questions et réponses {#faq}\n\n### Le Base64, est-ce du chiffrement ? {#faq.encryption}\n\nNon. Le Base64 écrit des octets avec 64 caractères imprimables, et n’importe qui peut l’inverser sans clé : collez\n`YWRtaW46c2VjcmV0` en mode {{ui:options.decode}} et `admin:secret` apparaît. La norme le dit : le Base64 cache à l’œil\ndes informations facilement reconnaissables comme des mots de passe, mais n’apporte aucune confidentialité\n([RFC 4648, section 12](https://www.rfc-editor.org/rfc/rfc4648.html#section-12)).\n\n### Le texte que je colle est-il envoyé quelque part ? {#faq.sent}\n\nNon. L’outil encode et décode dans l’onglet du navigateur, son code ne fait aucune requête réseau, et il fonctionne donc\naussi hors ligne. Avec Pro, l’historique garde dans ce navigateur le texte ou le Base64, les options et le résultat, en\nclair : un mot de passe maître ne les chiffre pas. Une saisie plus grande que ce que l’outil accepte n’est pas conservée.\n\n### Quelle différence entre {{ui:options.standard}} et {{ui:options.urlSafe}} ? {#faq.alphabets}\n\nSeulement deux caractères. {{ui:options.standard}} utilise `+` et `/`\n([RFC 4648, section 4](https://www.rfc-editor.org/rfc/rfc4648.html#section-4)) ; {{ui:options.urlSafe}}, aussi appelé\nbase64url, utilise `-` et `_`, qui peuvent figurer dans une adresse web ou un nom de fichier sans échappement\n([RFC 4648, section 5](https://www.rfc-editor.org/rfc/rfc4648.html#section-5)). Les parties d’un JSON Web Token sont en\nbase64url ([RFC 7515, section 2](https://www.rfc-editor.org/rfc/rfc7515.html#section-2)). Choisir un alphabet règle aussi\nle {{ui:options.padding}} : activé pour {{ui:options.standard}}, désactivé pour {{ui:options.urlSafe}}. En mode\n{{ui:options.decode}}, l’outil accepte les deux alphabets, même mélangés dans une seule saisie.\n\n### À quoi sert le = à la fin, et puis-je le supprimer ? {#faq.padding}\n\nLe Base64 transforme chaque groupe de 3 octets en 4 caractères. Quand le dernier groupe n’a que 1 ou 2 octets, il se\ntermine par `==` ou `=` pour que la longueur soit un multiple de quatre\n([RFC 4648, section 4](https://www.rfc-editor.org/rfc/rfc4648.html#section-4)). Le remplissage peut être omis quand la\nlongueur est connue autrement, comme le fait d’ordinaire le base64url dans les adresses\n([RFC 4648, sections 3.2 et 5](https://www.rfc-editor.org/rfc/rfc4648.html#section-3.2)). {{ui:options.padding}} en décide\nà l’encodage ; le décodage accepte le Base64 avec ou sans remplissage.\n\n### Que signifient les messages d’erreur ? {#faq.messages}\n\nUne erreur donne la ligne et la colonne du premier caractère incorrect, et le résultat reste vide.\n\n- {{ui:errors.misplacedPadding}} : un `=` se trouve avant la fin, ou la longueur avec lui n’est pas un multiple de\n  quatre. Taper `=` après `YWRtaW46c2VjcmV0` le signale à la ligne 1, colonne 17.\n- {{ui:errors.oneTooMany}} : il reste un caractère après les groupes de quatre. Un caractère porte 6 bits, moins qu’un\n  octet ([RFC 4648, section 4](https://www.rfc-editor.org/rfc/rfc4648.html#section-4)) : un caractère a donc été perdu\n  ou ajouté.\n- Un caractère invalide, cité : il n’appartient à aucun des deux alphabets, et le Base64 doit alors être refusé\n  ([RFC 4648, section 3.3](https://www.rfc-editor.org/rfc/rfc4648.html#section-3.3)). Les espaces, les tabulations et\n  les sauts de ligne sont ignorés ; un caractère invisible, comme une espace insécable, est désigné par son point de\n  code (`U+00A0`).\n- {{ui:errors.dataUrl}} La saisie commence par `data:` ; {{tool:base64-image}} affiche l’image qu’elle contient.\n\n### Pourquoi le résultat s’affiche-t-il en hexadécimal ? {#faq.hex}\n\nLes octets décodés ne sont pas du texte UTF-8 : une image, une archive, une clé, ou une séquence UTF-8 brisée. L’outil\nles affiche en hexadécimal, et une note le dit et compte les octets. {{tool:base64-file}} enregistre de tels octets dans\nun fichier. Quand le texte commence par une marque d’ordre des octets, elle reste dans le texte et l’outil affiche\n{{ui:messages.bom}}\n\n### Fonctionne-t-il avec les emoji et le texte de n’importe quelle langue ? {#faq.unicode}\n\nOui. Le texte est pris en UTF-8 dans les deux sens : toutes les langues et tous les emoji reviennent à l’identique après\nun aller-retour. Un demi-codet isolé, moitié d’un caractère que l’UTF-8 ne peut pas écrire, est encodé en U+FFFD, le\ncaractère de remplacement.\n\n### Pourquoi couper le Base64 en lignes de 64 ou 76 caractères ? {#faq.lines}\n\nCertains formats l’exigent : les fichiers PEM utilisent des lignes de 64 caractères et les e-mails MIME des lignes de\n76. Ailleurs, le Base64 ne devrait pas avoir de sauts de ligne\n([RFC 4648, section 3.1](https://www.rfc-editor.org/rfc/rfc4648.html#section-3.1)) ; la {{ui:options.lineLength}} est donc\n{{facts.defaults.lineLength}} par défaut. Le décodage ignore les sauts de ligne, si bien qu’un bloc copié depuis un\nfichier PEM se décode d’un coup.\n\n### Quelle longueur de texte accepte-t-il ? {#faq.limits}\n\nJusqu’à {{facts.limits.MAX_INPUT}} caractères ; au-delà, l’outil affiche {{ui:messages.tooLarge max=MAX_INPUT}} Jusqu’à\n{{facts.limits.LIVE_INPUT}} caractères sont traités au fil de la frappe, une saisie plus longue un instant après l’arrêt\nde la frappe.\n\n### Quelle norme suit-il ? {#faq.standard}\n\n[RFC 4648](https://www.rfc-editor.org/rfc/rfc4648.html) : le Base64 à la section 4, le base64url à la section 5, le\nremplissage à la section 3.2. Les tests de l’outil vérifient les vecteurs de test de la norme\n([section 10](https://www.rfc-editor.org/rfc/rfc4648.html#section-10)) dans les deux sens et dans les deux alphabets.\n\n## Outils liés {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   },
+   "pt_BR": {
+    "front": {
+     "slug": "base64",
+     "params": {
+      "demo": {
+       "tour": "main",
+       "poster": "url-safe"
+      },
+      "settings": {
+       "mode": {
+        "label": "ui:options.direction",
+        "values": {
+         "encode": "ui:options.encode",
+         "decode": "ui:options.decode"
+        },
+        "shot": "swapped"
+       },
+       "alphabet": {
+        "label": "ui:options.alphabet",
+        "values": {
+         "standard": "ui:options.standard",
+         "url": "ui:options.urlSafe"
+        },
+        "shot": "url-safe"
+       },
+       "padding": {
+        "label": "ui:options.padding"
+       },
+       "lineLength": {
+        "label": "ui:options.lineLength",
+        "values": {
+         "0": "ui:options.noWrapping",
+         "64": "64",
+         "76": "76"
+        }
+       }
+      },
+      "limits": [
+       "MAX_INPUT",
+       "LIVE_INPUT"
+      ],
+      "keyphrases": [
+       "codificar base64",
+       "decodificar base64"
+      ]
+     },
+     "title": "Codificador e decodificador Base64 e URL-safe",
+     "description": "Codifique texto em Base64 ou decodifique de volta, no alfabeto padrão ou no seguro para URL, com ou sem preenchimento. Tudo acontece na guia: nada é enviado.",
+     "draft": true,
+     "keywords": [
+      "codificar base64",
+      "decodificar base64",
+      "base64url",
+      "base64 seguro para url",
+      "conversor base64",
+      "decodificar base64 para texto"
+     ]
+    },
+    "body": "\n# Codificador e decodificador Base64\n\n{{facts.summary}}\n\n{{media.demo}}\n\nA ferramenta Base64 transforma texto em Base64 e Base64 de volta em texto. O texto é tomado como UTF-8, então qualquer\nidioma e qualquer emoji voltam iguais.\n\nEla funciona na guia do navegador, offline: nem o texto nem o Base64 são enviados a lugar nenhum.\n\n## Como funciona {#how}\n\nNo modo {{ui:options.encode}}, digite ou cole o texto em {{ui:panes.input}}; o Base64 aparece em {{ui:panes.result}}\nenquanto você digita. Escolha o {{ui:options.alphabet}}, se deve acrescentar {{ui:options.padding}} e um\n{{ui:options.lineLength}} se o Base64 deve ser cortado em linhas.\n\nNo modo {{ui:options.decode}} não há o que escolher: a ferramenta aceita os dois alfabetos, com ou sem preenchimento, e\nignora espaços e quebras de linha, então um bloco copiado de um arquivo PEM é decodificado inteiro. Um erro informa a\nlinha e a coluna do primeiro caractere incorreto, e o resultado fica vazio. Bytes que não são texto UTF-8 são mostrados\nem hexadecimal, e uma observação avisa isso.\n\n{{ui:options.swap}} move o resultado para a entrada e passa para o outro modo. Entradas de até\n{{facts.limits.LIVE_INPUT}} caracteres são processadas enquanto você digita; uma maior, logo depois que você para. A\nferramenta aceita até {{facts.limits.MAX_INPUT}} caracteres.\n\n## Passo a passo {#steps}\n\n### Codificar, tornar seguro para URL, decodificar de volta {#tour.main}\n\n1. Cole um texto: ele é codificado na hora. {#step.main.paste}\n2. {{ui:options.urlSafe}} escreve `-` e `_` no lugar de `+` e `/`, e desativa {{ui:options.padding}}.\n   {#step.main.alphabet}\n3. {{ui:options.swap}} decodifica o resultado: o mesmo texto volta. {#step.main.swap}\n\n### Decodificar e um caractere incorreto {#tour.decode}\n\n{{media.shot.error}}\n\n1. No modo {{ui:options.decode}}, cole um Base64: o texto aparece. {#step.decode.paste}\n2. Um `=` onde não cabe preenchimento: o erro informa a linha e a coluna. {#step.decode.padding}\n\n## Configurações {#settings}\n\n{{facts.settings}}\n\n- {{ui:options.encode}} transforma texto em Base64, {{ui:options.decode}} transforma Base64 de volta em texto.\n  {#setting.mode}\n- {{ui:options.standard}} usa `+` e `/`. {{ui:options.urlSafe}} usa `-` e `_`, que podem aparecer em um endereço web ou\n  em um nome de arquivo sem escape. Ao mudar, também ajusta {{ui:options.padding}} como esse alfabeto costuma ter.\n  {#setting.alphabet}\n- Acrescenta `=` no final para que o comprimento seja múltiplo de quatro. {#setting.padding}\n- Corta o Base64 em linhas de 64 caracteres (como em arquivos PEM) ou de 76 (como em e-mail), ou o deixa em uma só\n  linha. {#setting.lineLength}\n\n## Limites {#limits}\n\n{{facts.limits}}\n\n## O que fica no seu computador {#privacy}\n\n{{facts.history}}\n\n## Da nova guia {#new-tab}\n\n{{facts.newTab}}\n\n## Perguntas e respostas {#faq}\n\n### Base64 é criptografia? {#faq.encryption}\n\nNão. O Base64 escreve bytes com 64 caracteres imprimíveis, e qualquer pessoa os converte de volta sem chave: cole\n`YWRtaW46c2VjcmV0` no modo {{ui:options.decode}} e `admin:secret` aparece. O padrão diz isso: o Base64 esconde do olhar\ninformações facilmente reconhecíveis, como senhas, mas não dá confidencialidade\n([RFC 4648, section 12](https://www.rfc-editor.org/rfc/rfc4648.html#section-12)).\n\n### O texto que eu colo é enviado a algum lugar? {#faq.sent}\n\nNão. A ferramenta codifica e decodifica na guia do navegador, e o código dela não faz nenhuma requisição de rede, então\nfunciona offline também. Com o Pro, o histórico guarda o texto ou o Base64, as opções e o resultado neste navegador, em\nclaro: uma senha mestra não os criptografa. Uma entrada maior do que a ferramenta aceita não é guardada.\n\n### Qual é a diferença entre {{ui:options.standard}} e {{ui:options.urlSafe}}? {#faq.alphabets}\n\nApenas dois caracteres. {{ui:options.standard}} usa `+` e `/`\n([RFC 4648, section 4](https://www.rfc-editor.org/rfc/rfc4648.html#section-4)); {{ui:options.urlSafe}}, também chamado de\nbase64url, usa `-` e `_`, que podem aparecer em um endereço web ou em um nome de arquivo sem escape\n([RFC 4648, section 5](https://www.rfc-editor.org/rfc/rfc4648.html#section-5)). As partes de um JSON Web Token são\nbase64url ([RFC 7515, section 2](https://www.rfc-editor.org/rfc/rfc7515.html#section-2)). Escolher um alfabeto também\najusta {{ui:options.padding}}: ativado para {{ui:options.standard}}, desativado para {{ui:options.urlSafe}}. No modo\n{{ui:options.decode}}, a ferramenta aceita os dois alfabetos, até misturados em uma mesma entrada.\n\n### O que é o = no final, e posso omiti-lo? {#faq.padding}\n\nO Base64 transforma cada 3 bytes em 4 caracteres. Quando o último grupo tem só 1 ou 2 bytes, ele termina com `==` ou `=`\npara que o comprimento seja múltiplo de quatro ([RFC 4648, section 4](https://www.rfc-editor.org/rfc/rfc4648.html#section-4)).\nO preenchimento pode ser omitido onde o comprimento é conhecido de outro modo, como o base64url em endereços costuma\nfazer ([RFC 4648, sections 3.2 and 5](https://www.rfc-editor.org/rfc/rfc4648.html#section-3.2)).\n{{ui:options.padding}} decide isso ao codificar; a decodificação aceita Base64 com ou sem ele.\n\n### O que significam as mensagens de erro? {#faq.messages}\n\nUm erro informa a linha e a coluna do primeiro caractere incorreto, e o resultado fica vazio.\n\n- {{ui:errors.misplacedPadding}}: um `=` aparece antes do fim, ou o comprimento com ele não é múltiplo de quatro.\n  Digitar `=` depois de `YWRtaW46c2VjcmV0` resulta nisso na linha 1, coluna 17.\n- {{ui:errors.oneTooMany}}: sobra um caractere depois dos grupos de quatro. Um caractere guarda 6 bits, menos que um\n  byte ([RFC 4648, section 4](https://www.rfc-editor.org/rfc/rfc4648.html#section-4)), então um caractere se perdeu ou\n  foi acrescentado.\n- Um caractere inválido, entre aspas: ele não está em nenhum dos dois alfabetos, e nesse caso o Base64 deve ser recusado\n  ([RFC 4648, section 3.3](https://www.rfc-editor.org/rfc/rfc4648.html#section-3.3)). Espaços, tabulações e quebras de\n  linha são ignorados; um caractere que você não vê, como um espaço não separável, é nomeado pelo seu ponto de código\n  (`U+00A0`).\n- {{ui:errors.dataUrl}} A entrada começa com `data:`; {{tool:base64-image}} mostra a imagem que há nela.\n\n### Por que o resultado é mostrado em hexadecimal? {#faq.hex}\n\nOs bytes decodificados não são texto UTF-8: uma imagem, um arquivo compactado, uma chave ou uma sequência UTF-8 quebrada.\nA ferramenta os mostra em hexadecimal, e uma observação avisa isso e conta os bytes. {{tool:base64-file}} salva esses\nbytes como um arquivo. Quando o texto começa com uma marca de ordem de bytes, ela permanece no texto e a ferramenta diz\n{{ui:messages.bom}}\n\n### Funciona com emoji e com texto em qualquer idioma? {#faq.unicode}\n\nSim. O texto é tomado como UTF-8 nos dois sentidos, então qualquer idioma e qualquer emoji voltam iguais depois de ida e\nvolta. Um substituto solto (metade de um caractere que o UTF-8 não consegue escrever) é codificado como U+FFFD, o\ncaractere de substituição.\n\n### Por que cortar o Base64 em linhas de 64 ou 76 caracteres? {#faq.lines}\n\nAlguns formatos pedem isso: arquivos PEM usam linhas de 64 caracteres e e-mails MIME, de 76. Em outros lugares o Base64\nnão deve ter quebras de linha ([RFC 4648, section 3.1](https://www.rfc-editor.org/rfc/rfc4648.html#section-3.1)), então\n{{ui:options.lineLength}} é {{facts.defaults.lineLength}} por padrão. A decodificação ignora quebras de linha, então um\nbloco copiado de um arquivo PEM é decodificado inteiro.\n\n### Que tamanho de texto ela aceita? {#faq.limits}\n\nAté {{facts.limits.MAX_INPUT}} caracteres; acima disso a ferramenta diz {{ui:messages.tooLarge max=MAX_INPUT}} Até\n{{facts.limits.LIVE_INPUT}} caracteres são processados enquanto você digita, uma entrada maior logo depois que você\npara.\n\n### Que padrão ela segue? {#faq.standard}\n\n[RFC 4648](https://www.rfc-editor.org/rfc/rfc4648.html): Base64 na seção 4, base64url na seção 5, preenchimento na seção\n3.2. Os testes da ferramenta conferem os vetores de teste do padrão\n([seção 10](https://www.rfc-editor.org/rfc/rfc4648.html#section-10)) nos dois sentidos, nos dois alfabetos.\n\n## Ferramentas relacionadas {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   },
+   "ru": {
+    "front": {
+     "slug": "base64",
+     "params": {
+      "demo": {
+       "tour": "main",
+       "poster": "url-safe"
+      },
+      "settings": {
+       "mode": {
+        "label": "ui:options.direction",
+        "values": {
+         "encode": "ui:options.encode",
+         "decode": "ui:options.decode"
+        },
+        "shot": "swapped"
+       },
+       "alphabet": {
+        "label": "ui:options.alphabet",
+        "values": {
+         "standard": "ui:options.standard",
+         "url": "ui:options.urlSafe"
+        },
+        "shot": "url-safe"
+       },
+       "padding": {
+        "label": "ui:options.padding"
+       },
+       "lineLength": {
+        "label": "ui:options.lineLength",
+        "values": {
+         "0": "ui:options.noWrapping",
+         "64": "64",
+         "76": "76"
+        }
+       }
+      },
+      "limits": [
+       "MAX_INPUT",
+       "LIVE_INPUT"
+      ],
+      "keyphrases": [
+       "base64 кодировать",
+       "base64 декодировать"
+      ]
+     },
+     "title": "Base64: кодирование и декодирование, URL-safe",
+     "description": "Кодируйте текст в Base64 или декодируйте обратно, в стандартном или URL-safe алфавите, с заполнением или без. Всё происходит во вкладке: ничего не отправляется.",
+     "draft": true,
+     "keywords": [
+      "base64 кодировать",
+      "base64 декодировать",
+      "base64 онлайн",
+      "base64url",
+      "url-safe base64",
+      "конвертер base64",
+      "декодировать base64 в текст"
+     ]
+    },
+    "body": "\n# Кодирование и декодирование Base64\n\n{{facts.summary}}\n\n{{media.demo}}\n\nИнструмент Base64 превращает текст в Base64, а Base64 обратно в текст. Текст берётся как UTF-8, поэтому любой язык и\nлюбое эмодзи возвращаются прежними.\n\nОн работает во вкладке браузера, в том числе без сети: ни текст, ни Base64 никуда не отправляются.\n\n## Как это работает {#how}\n\nВ режиме «{{ui:options.encode}}» наберите или вставьте текст в поле «{{ui:panes.input}}»: Base64 появляется в поле\n«{{ui:panes.result}}» по мере ввода. Выберите «{{ui:options.alphabet}}», нужно ли «{{ui:options.padding}}», и\n«{{ui:options.lineLength}}», если Base64 надо разрезать на строки.\n\nВ режиме «{{ui:options.decode}}» выбирать нечего: инструмент принимает оба алфавита, с заполнением и без, и пропускает\nпробелы и переводы строк, поэтому блок, скопированный из файла PEM, декодируется целиком. Ошибка называет строку и\nстолбец первого неверного символа, а результат остаётся пустым. Байты, которые не являются текстом UTF-8, показываются\nкак hex, и заметка об этом сообщает.\n\n«{{ui:options.swap}}» переносит результат в ввод и переключает на другой режим. Ввод до {{facts.limits.LIVE_INPUT}}\nсимволов обрабатывается по мере набора, больший — через мгновение после того, как вы перестали печатать. Инструмент\nпринимает до {{facts.limits.MAX_INPUT}} символов.\n\n## Пошагово {#steps}\n\n### Закодируйте, сделайте URL-safe, декодируйте обратно {#tour.main}\n\n1. Вставьте текст: он сразу закодирован. {#step.main.paste}\n2. «{{ui:options.urlSafe}}» пишет `-` и `_` вместо `+` и `/` и выключает «{{ui:options.padding}}». {#step.main.alphabet}\n3. «{{ui:options.swap}}» декодирует результат: возвращается тот же текст. {#step.main.swap}\n\n### Декодирование и неверный символ {#tour.decode}\n\n{{media.shot.error}}\n\n1. В режиме «{{ui:options.decode}}» вставьте Base64: появится текст. {#step.decode.paste}\n2. `=` там, где заполнению не место: ошибка называет строку и столбец. {#step.decode.padding}\n\n## Настройки {#settings}\n\n{{facts.settings}}\n\n- «{{ui:options.encode}}» превращает текст в Base64, «{{ui:options.decode}}» — Base64 обратно в текст. {#setting.mode}\n- «{{ui:options.standard}}» использует `+` и `/`. «{{ui:options.urlSafe}}» — `-` и `_`, которые можно ставить в адрес\n  сайта или имя файла без экранирования. При смене алфавита «{{ui:options.padding}}» ставится так, как обычно принято\n  для него. {#setting.alphabet}\n- Добавляет `=` в конце, чтобы длина делилась на четыре. {#setting.padding}\n- Режет Base64 на строки по 64 символа (как в файлах PEM) или по 76 (как в почте) либо оставляет одной строкой.\n  {#setting.lineLength}\n\n## Лимиты {#limits}\n\n{{facts.limits}}\n\n## Что остаётся на вашем компьютере {#privacy}\n\n{{facts.history}}\n\n## Из новой вкладки {#new-tab}\n\n{{facts.newTab}}\n\n## Вопросы и ответы {#faq}\n\n### Base64 — это шифрование? {#faq.encryption}\n\nНет. Base64 записывает байты 64 печатными символами, и любой может вернуть их без ключа: вставьте\n`YWRtaW46c2VjcmV0` в режиме «{{ui:options.decode}}», и появится `admin:secret`. Так сказано и в стандарте: Base64\nпрячет от глаза легко узнаваемые сведения вроде паролей, но конфиденциальности не даёт\n([RFC 4648, раздел 12](https://www.rfc-editor.org/rfc/rfc4648.html#section-12)).\n\n### Отправляется ли вставленный текст куда-нибудь? {#faq.sent}\n\nНет. Инструмент кодирует и декодирует во вкладке браузера, его код не делает сетевых запросов, поэтому он работает и\nбез сети. С Pro история хранит текст или Base64, параметры и результат в этом браузере открытыми: мастер-пароль их не\nшифрует. Ввод больше допустимого не сохраняется.\n\n### Чем различаются «{{ui:options.standard}}» и «{{ui:options.urlSafe}}»? {#faq.alphabets}\n\nТолько двумя символами. «{{ui:options.standard}}» использует `+` и `/`\n([RFC 4648, раздел 4](https://www.rfc-editor.org/rfc/rfc4648.html#section-4)); «{{ui:options.urlSafe}}», он же\nbase64url, — `-` и `_`, которые можно ставить в адрес сайта или имя файла без экранирования\n([RFC 4648, раздел 5](https://www.rfc-editor.org/rfc/rfc4648.html#section-5)). Части JSON Web Token записаны в base64url\n([RFC 7515, раздел 2](https://www.rfc-editor.org/rfc/rfc7515.html#section-2)). Выбор алфавита задаёт и «{{ui:options.padding}}»:\nвключено для «{{ui:options.standard}}», выключено для «{{ui:options.urlSafe}}». В режиме «{{ui:options.decode}}»\nинструмент принимает оба алфавита, даже смешанные в одном вводе.\n\n### Что за = в конце и можно ли его не писать? {#faq.padding}\n\nBase64 превращает каждые 3 байта в 4 символа. Если в последней группе только 1 или 2 байта, она заканчивается на `==`\nили `=`, чтобы длина делилась на четыре ([RFC 4648, раздел 4](https://www.rfc-editor.org/rfc/rfc4648.html#section-4)).\nЗаполнение можно опустить там, где длина известна иначе, как обычно делает base64url в адресах\n([RFC 4648, разделы 3.2 и 5](https://www.rfc-editor.org/rfc/rfc4648.html#section-3.2)). При кодировании это решает\n«{{ui:options.padding}}»; декодирование принимает Base64 и с ним, и без него.\n\n### Что означают сообщения об ошибках? {#faq.messages}\n\nОшибка называет строку и столбец первого неверного символа, а результат остаётся пустым.\n\n- {{ui:errors.misplacedPadding}}: `=` стоит до конца или длина вместе с ним не делится на четыре. Если дописать `=`\n  после `YWRtaW46c2VjcmV0`, ошибка будет в строке 1, столбце 17.\n- {{ui:errors.oneTooMany}}: после групп по четыре остался один символ. Один символ несёт 6 бит, меньше байта\n  ([RFC 4648, раздел 4](https://www.rfc-editor.org/rfc/rfc4648.html#section-4)), значит, символ потерян или добавлен.\n- Недопустимый символ в кавычках: его нет ни в одном алфавите, и тогда Base64 нужно отвергнуть\n  ([RFC 4648, раздел 3.3](https://www.rfc-editor.org/rfc/rfc4648.html#section-3.3)). Пробелы, табуляции и переводы строк\n  пропускаются; невидимый символ, например неразрывный пробел, называется кодовой точкой (`U+00A0`).\n- {{ui:errors.dataUrl}} Ввод начинается с `data:`; {{tool:base64-image}} покажет изображение в нём.\n\n### Почему результат показан как hex? {#faq.hex}\n\nДекодированные байты — не текст UTF-8: это изображение, архив, ключ или испорченная последовательность UTF-8.\nИнструмент показывает их как hex, а заметка об этом сообщает и считает байты. {{tool:base64-file}} сохраняет такие байты\nв файл. Если текст начинается с метки порядка байтов, она остаётся в тексте, и инструмент сообщает: {{ui:messages.bom}}\n\n### Работает ли он с эмодзи и текстом на любом языке? {#faq.unicode}\n\nДа. Текст берётся как UTF-8 в обе стороны, поэтому любой язык и любое эмодзи после круга туда и обратно возвращаются\nпрежними. Одиночный суррогат — половина символа, которую UTF-8 записать не может, — кодируется как U+FFFD, символ\nзамены.\n\n### Зачем резать Base64 на строки по 64 или 76 символов? {#faq.lines}\n\nНекоторые форматы этого требуют: файлы PEM используют строки по 64 символа, а почта MIME — по 76. В остальных случаях у\nBase64 не должно быть переводов строк ([RFC 4648, раздел 3.1](https://www.rfc-editor.org/rfc/rfc4648.html#section-3.1)),\nпоэтому «{{ui:options.lineLength}}» по умолчанию — {{facts.defaults.lineLength}}. Декодирование пропускает переводы\nстрок, так что блок, скопированный из файла PEM, декодируется целиком.\n\n### Какой длины текст он принимает? {#faq.limits}\n\nДо {{facts.limits.MAX_INPUT}} символов; больше — и инструмент ответит: {{ui:messages.tooLarge max=MAX_INPUT}} До\n{{facts.limits.LIVE_INPUT}} символов обрабатываются по мере набора, больший ввод — через мгновение после того, как вы\nперестали печатать.\n\n### Какому стандарту он следует? {#faq.standard}\n\n[RFC 4648](https://www.rfc-editor.org/rfc/rfc4648.html): Base64 в разделе 4, base64url в разделе 5, заполнение в\nразделе 3.2. Тесты инструмента проверяют тестовые векторы стандарта\n([раздел 10](https://www.rfc-editor.org/rfc/rfc4648.html#section-10)) в обе стороны и в обоих алфавитах.\n\n## Связанные инструменты {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
    }
   },
   "links": {
@@ -745,31 +1050,56 @@
     {
      "tool": "base64-file",
      "reason": {
-      "en": "Encode a whole file, or decode Base64 back into a file."
+      "en": "Encode a whole file, or decode Base64 back into a file.",
+      "de": "Kodieren Sie eine ganze Datei oder dekodieren Sie Base64 zurück in eine Datei.",
+      "es": "Codifica un archivo completo, o decodifica Base64 de vuelta a un archivo.",
+      "fr": "Encodez un fichier entier, ou décodez du Base64 en fichier.",
+      "pt_BR": "Codifique um arquivo inteiro, ou decodifique Base64 de volta em arquivo.",
+      "ru": "Кодируйте файл целиком или декодируйте Base64 обратно в файл."
      }
     },
     {
      "tool": "base64-image",
      "reason": {
-      "en": "Turn an image into a data URI, or a data URI back into an image."
+      "en": "Turn an image into a data URI, or a data URI back into an image.",
+      "de": "Machen Sie aus einem Bild eine Data-URI oder aus einer Data-URI wieder ein Bild.",
+      "es": "Convierte una imagen en un data URI, o un data URI de vuelta en imagen.",
+      "fr": "Transformez une image en URI de données, ou une URI de données en image.",
+      "pt_BR": "Transforme uma imagem em data URI, ou uma data URI de volta em imagem.",
+      "ru": "Превратите изображение в data URI или data URI обратно в изображение."
      }
     },
     {
      "tool": "url",
      "reason": {
-      "en": "Percent-encode text for a URL instead."
+      "en": "Percent-encode text for a URL instead.",
+      "de": "Kodieren Sie Text stattdessen prozentweise für eine URL.",
+      "es": "Codifica el texto con porcentaje para una URL, en su lugar.",
+      "fr": "Encodez plutôt du texte en pourcentage pour une URL.",
+      "pt_BR": "Codifique o texto com porcentagem para uma URL.",
+      "ru": "Закодируйте текст процентной записью для URL."
      }
     },
     {
      "tool": "hex-ascii",
      "reason": {
-      "en": "See text as hex bytes, or hex as text."
+      "en": "See text as hex bytes, or hex as text.",
+      "de": "Sehen Sie Text als Hex-Bytes oder Hex als Text.",
+      "es": "Ve el texto como bytes en hexadecimal, o el hexadecimal como texto.",
+      "fr": "Voyez un texte en octets hex, ou du hex en texte.",
+      "pt_BR": "Veja o texto como bytes em hex, ou o hex como texto.",
+      "ru": "Посмотрите на текст как на байты hex или на hex как на текст."
      }
     },
     {
      "tool": "jwt",
      "reason": {
-      "en": "Decode a JSON Web Token: its parts are Base64url."
+      "en": "Decode a JSON Web Token: its parts are Base64url.",
+      "de": "Dekodieren Sie ein JSON Web Token: Seine Teile sind Base64url.",
+      "es": "Decodifica un JSON Web Token: sus partes están en Base64url.",
+      "fr": "Décodez un JSON Web Token : ses parties sont en Base64url.",
+      "pt_BR": "Decodifique um JSON Web Token: suas partes estão em Base64url.",
+      "ru": "Декодируйте JSON Web Token: его части записаны в Base64url."
      }
     }
    ]
@@ -778,7 +1108,7 @@
    "version": 1,
    "tool": "base64",
    "facts": "ad46366af89da620",
-   "links": "4a9c3f0b61b9c440",
+   "links": "856d77839550733c",
    "tours": {
     "main": {
      "source": "9cd86f6e4fddd108",
@@ -797,6 +1127,47 @@
     }
    },
    "pages": {
+    "de": {
+     "front": "936eae274b3021cd",
+     "sections": {
+      "_top": {
+       "text": "0b34c6281fd91108",
+       "refs": "8f0f6879eb17ace4"
+      },
+      "how": {
+       "text": "a031a3556bc18b52",
+       "refs": "4ba6de07d01844a4"
+      },
+      "steps": {
+       "text": "89314bb703e2170d",
+       "refs": "340701cf729d50ef"
+      },
+      "settings": {
+       "text": "b420b6596f245ddd",
+       "refs": "8d3bf83c12541cbd"
+      },
+      "limits": {
+       "text": "6133be9b05cbf074",
+       "refs": "93b6571506e69d04"
+      },
+      "privacy": {
+       "text": "ea371938f89a9553",
+       "refs": "4650a78357f15afb"
+      },
+      "new-tab": {
+       "text": "f20da4affd9d2891",
+       "refs": "241a95032ba48577"
+      },
+      "faq": {
+       "text": "1d2878c75d02a011",
+       "refs": "eb2ee45fa2807ca5"
+      },
+      "related": {
+       "text": "9314d2b51e484dd6",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    },
     "en": {
      "front": "691aadf64fbc1ed1",
      "sections": {
@@ -834,6 +1205,170 @@
       },
       "related": {
        "text": "a80875a5ef6ed01d",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    },
+    "es": {
+     "front": "5ed153e1cefdbb03",
+     "sections": {
+      "_top": {
+       "text": "3118516467583f9c",
+       "refs": "c8523e7e026fc81b"
+      },
+      "how": {
+       "text": "025240a55fb8f71d",
+       "refs": "65abca03fefee8e6"
+      },
+      "steps": {
+       "text": "530132d9be1af1ff",
+       "refs": "4e345d2a6c706e56"
+      },
+      "settings": {
+       "text": "28cb7e0227927298",
+       "refs": "e4992e77f830ce08"
+      },
+      "limits": {
+       "text": "7ac69069aedce3ff",
+       "refs": "93b6571506e69d04"
+      },
+      "privacy": {
+       "text": "c580002b1b9ab248",
+       "refs": "4650a78357f15afb"
+      },
+      "new-tab": {
+       "text": "47b24d4b51ec89e8",
+       "refs": "241a95032ba48577"
+      },
+      "faq": {
+       "text": "88ded908a77931f6",
+       "refs": "8b72368d228a9379"
+      },
+      "related": {
+       "text": "80f00eee19b568be",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    },
+    "fr": {
+     "front": "874e66ac2dc47bf0",
+     "sections": {
+      "_top": {
+       "text": "3b45b5df69e792fb",
+       "refs": "4033074943926940"
+      },
+      "how": {
+       "text": "4090c7cf0a1fb074",
+       "refs": "20fc27832b5c7968"
+      },
+      "steps": {
+       "text": "d0407db407c55270",
+       "refs": "edc57f561a24b7ff"
+      },
+      "settings": {
+       "text": "921eb2500e4a47b6",
+       "refs": "b0f87263c8238d4f"
+      },
+      "limits": {
+       "text": "cfdb15f7e5934b75",
+       "refs": "93b6571506e69d04"
+      },
+      "privacy": {
+       "text": "a66182140200e9ee",
+       "refs": "4650a78357f15afb"
+      },
+      "new-tab": {
+       "text": "175cf136d2f33dd1",
+       "refs": "241a95032ba48577"
+      },
+      "faq": {
+       "text": "2091b49481f47c8e",
+       "refs": "39eee5f6858c7fe3"
+      },
+      "related": {
+       "text": "9cf45614661c6c72",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    },
+    "pt_BR": {
+     "front": "46ecd285aa891e2b",
+     "sections": {
+      "_top": {
+       "text": "b410a71042ae3822",
+       "refs": "e1646300b54ff0c5"
+      },
+      "how": {
+       "text": "496cfbe1e53ebe7c",
+       "refs": "d7e0e71bef285962"
+      },
+      "steps": {
+       "text": "8c0e3c1eed00bf91",
+       "refs": "590f437f3a747f1d"
+      },
+      "settings": {
+       "text": "a74c8b0d77a8b9f4",
+       "refs": "6e6a2330a1fcc271"
+      },
+      "limits": {
+       "text": "cfdb15f7e5934b75",
+       "refs": "93b6571506e69d04"
+      },
+      "privacy": {
+       "text": "1c447220bacbfe78",
+       "refs": "4650a78357f15afb"
+      },
+      "new-tab": {
+       "text": "bd53cd8df0cb6652",
+       "refs": "241a95032ba48577"
+      },
+      "faq": {
+       "text": "44de9ecbe6fec290",
+       "refs": "2b7fe6bb5d3454ba"
+      },
+      "related": {
+       "text": "3aa666a26cdf799b",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    },
+    "ru": {
+     "front": "bad7b510d810e579",
+     "sections": {
+      "_top": {
+       "text": "47f9a60f6e3f1b2a",
+       "refs": "915e20f249fc5cde"
+      },
+      "how": {
+       "text": "a154e00515691990",
+       "refs": "7e3a1402a6d82552"
+      },
+      "steps": {
+       "text": "31b31f7d7d7f44fa",
+       "refs": "afda42f3b2697d43"
+      },
+      "settings": {
+       "text": "35d38675d7972798",
+       "refs": "1905d2cd6096c2f5"
+      },
+      "limits": {
+       "text": "6e05d57a1298088d",
+       "refs": "93b6571506e69d04"
+      },
+      "privacy": {
+       "text": "a10e21117ad2feb2",
+       "refs": "4650a78357f15afb"
+      },
+      "new-tab": {
+       "text": "3dd754afc36a6d0c",
+       "refs": "241a95032ba48577"
+      },
+      "faq": {
+       "text": "58af015453c33f7a",
+       "refs": "e0b6d14c7d6ba1a5"
+      },
+      "related": {
+       "text": "bcc10031cbbca41b",
        "refs": "7f8b85dbb5bbf36c"
       }
      }

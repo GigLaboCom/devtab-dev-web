@@ -3,7 +3,7 @@
  "version": 1,
  "from": {
   "version": "0.0.1",
-  "commit": "e7acf3f",
+  "commit": "e9a2756a",
   "dirty": false
  },
  "tool": "code-format",
@@ -194,8 +194,8 @@
     "one": "{count} Byte",
     "other": "{count} Bytes"
    },
-   "size.kb": "{value} KB",
-   "size.mb": "{value} MB",
+   "size.kb": "{value} KiB",
+   "size.mb": "{value} MiB",
    "restore.locked": "Dieser Eintrag ist verschlüsselt: Entsperren Sie den Verlauf, um ihn zu öffnen.",
    "restore.newer": "Dieser Eintrag wurde von einer neueren Version des Tools gespeichert.",
    "restore.failed": "Dieser Eintrag konnte nicht geöffnet werden.",
@@ -270,8 +270,8 @@
     "one": "{count} byte",
     "other": "{count} bytes"
    },
-   "size.kb": "{value} KB",
-   "size.mb": "{value} MB",
+   "size.kb": "{value} KiB",
+   "size.mb": "{value} MiB",
    "restore.locked": "This entry is encrypted: unlock the history to open it.",
    "restore.newer": "This entry was kept by a newer version of the tool.",
    "restore.failed": "This entry could not be opened.",
@@ -348,8 +348,8 @@
     "many": "{count} bytes",
     "other": "{count} bytes"
    },
-   "size.kb": "{value} KB",
-   "size.mb": "{value} MB",
+   "size.kb": "{value} KiB",
+   "size.mb": "{value} MiB",
    "restore.locked": "Esta entrada está cifrada: desbloquea el historial para abrirla.",
    "restore.newer": "Esta entrada la guardó una versión más reciente de la herramienta.",
    "restore.failed": "No se pudo abrir esta entrada.",
@@ -427,8 +427,8 @@
     "many": "{count} octets",
     "other": "{count} octets"
    },
-   "size.kb": "{value} Ko",
-   "size.mb": "{value} Mo",
+   "size.kb": "{value} Kio",
+   "size.mb": "{value} Mio",
    "restore.locked": "Cette entrée est chiffrée : déverrouillez l’historique pour l’ouvrir.",
    "restore.newer": "Cette entrée a été conservée par une version plus récente de l’outil.",
    "restore.failed": "Impossible d’ouvrir cette entrée.",
@@ -506,8 +506,8 @@
     "many": "{count} bytes",
     "other": "{count} bytes"
    },
-   "size.kb": "{value} KB",
-   "size.mb": "{value} MB",
+   "size.kb": "{value} KiB",
+   "size.mb": "{value} MiB",
    "restore.locked": "Esta entrada está criptografada: desbloqueie o histórico para abri-la.",
    "restore.newer": "Esta entrada foi guardada por uma versão mais nova da ferramenta.",
    "restore.failed": "Não foi possível abrir esta entrada.",
@@ -587,8 +587,8 @@
     "many": "{count} байт",
     "other": "{count} байта"
    },
-   "size.kb": "{value} КБ",
-   "size.mb": "{value} МБ",
+   "size.kb": "{value} КиБ",
+   "size.mb": "{value} МиБ",
    "restore.locked": "Эта запись зашифрована: чтобы открыть её, разблокируйте историю.",
    "restore.newer": "Эту запись сохранила более новая версия инструмента.",
    "restore.failed": "Не удалось открыть эту запись.",
@@ -869,6 +869,105 @@
    ]
   },
   "pages": {
+   "de": {
+    "front": {
+     "slug": "code-format",
+     "params": {
+      "demo": {
+       "tour": "main",
+       "poster": "formatted"
+      },
+      "settings": {
+       "language": {
+        "label": "ui:options.language",
+        "values": {
+         "auto": "ui:options.auto",
+         "javascript": "JavaScript",
+         "typescript": "TypeScript",
+         "css": "CSS",
+         "scss": "SCSS",
+         "less": "LESS",
+         "html": "HTML",
+         "xml": "XML",
+         "markdown": "Markdown",
+         "yaml": "YAML"
+        },
+        "shot": "xml"
+       },
+       "indent": {
+        "label": "ui:options.indent",
+        "values": {
+         "2": "ui:options.spaces2",
+         "4": "ui:options.spaces4",
+         "tab": "ui:options.tab"
+        },
+        "shot": "xml-indent"
+       },
+       "lineWidth": {
+        "label": "ui:options.lineWidth",
+        "values": {
+         "80": "80",
+         "100": "100",
+         "120": "120"
+        }
+       },
+       "semi": {
+        "label": "ui:options.semicolons",
+        "shot": "no-semicolons"
+       },
+       "singleQuote": {
+        "label": "ui:options.quotes",
+        "shot": "single-quotes"
+       },
+       "trailingComma": {
+        "label": "ui:options.trailingCommas",
+        "values": {
+         "all": "ui:options.trailingAll",
+         "es5": "ui:options.trailingEs5",
+         "none": "ui:options.trailingNone"
+        }
+       },
+       "whitespace": {
+        "label": "ui:options.whitespace",
+        "values": {
+         "css": "ui:options.whitespaceCss",
+         "strict": "ui:options.whitespaceStrict",
+         "ignore": "ui:options.whitespaceIgnore"
+        }
+       },
+       "proseWrap": {
+        "label": "ui:options.proseWrap",
+        "values": {
+         "preserve": "ui:options.wrapPreserve",
+         "always": "ui:options.wrapAlways",
+         "never": "ui:options.wrapNever"
+        }
+       }
+      },
+      "limits": [
+       "LIVE_INPUT"
+      ],
+      "keyphrases": [
+       "code formatter",
+       "prettier formatter"
+      ]
+     },
+     "title": "Code-Formatierer für JavaScript, CSS, HTML, XML",
+     "description": "JavaScript, TypeScript, CSS, HTML, XML, Markdown und YAML im Browser-Tab mit Prettier formatieren. Fehler nennen die Zeile; der Code wird nie gesendet.",
+     "draft": true,
+     "keywords": [
+      "code formatter",
+      "prettier formatter",
+      "javascript formatter",
+      "css formatter",
+      "html formatter",
+      "xml formatter",
+      "code formatieren",
+      "code verschönern"
+     ]
+    },
+    "body": "\n# Code-Formatierer für JavaScript, CSS, HTML, XML und mehr\n\n{{facts.summary}}\n\n{{media.demo}}\n\nDer Code-Formatierer bringt Code in Form, der in einer einzigen Zeile oder im Stil eines anderen vorliegt. Acht seiner Sprachen formatiert Prettier, XML der eigene Drucker des Tools nach einer strengen Prüfung auf Wohlgeformtheit. Er läuft im Browser-Tab und funktioniert offline: Der Code wird nie irgendwohin gesendet.\n\nEr ändert das Layout, nicht die Bedeutung. In XML bleibt ein Element mit Text in einer Zeile, weil ein Zeilenumbruch dort den Text verändern würde.\n\n## So funktioniert es {#how}\n\nFügen Sie Code in {{ui:panes.code}} ein oder tippen Sie ihn ein, oder öffnen Sie eine Datei mit {{ui:options.openFile}}. Steht {{ui:options.language}} auf {{ui:options.auto}}, erkennt das Tool die Sprache am Text und nennt sie in der Liste. Das Ergebnis erscheint in {{ui:panes.formatted}}. Lässt sich der Code nicht parsen, nennt die Zeile darunter Zeile und Spalte des ersten Fehlers; klicken Sie darauf, um den Cursor dorthin zu setzen.\n\nCode bis {{facts.limits.LIVE_INPUT}} Zeichen wird einen Moment nach dem letzten Tastenanschlag formatiert, nach einer Änderung der Optionen sofort. Größerer Code wartet auf {{ui:options.run}} (Strg+Eingabe), und {{ui:options.cancel}} bricht ab. Jede Sprache hat eine eigene Obergrenze; Code darüber wird abgelehnt. Die Arbeit läuft in einem Hintergrund-Worker, die Seite bleibt also bedienbar.\n\nUnter der Sprachliste zeigt eine zweite Zeile nur die Optionen der gewählten Sprache. {{kit:copy.copy}} und {{ui:buttons.save}} übernehmen das Ergebnis; eine gespeicherte Datei erhält die Endung der Sprache.\n\n## Schritt für Schritt {#steps}\n\n### Eine Funktion in den Stil Ihres Projekts bringen {#tour.main}\n\n1. Code einfügen. {{ui:options.auto}} erkennt JavaScript, der Code wird sofort formatiert. {#step.main.paste}\n2. {{ui:options.quoteSingle}} wählen: Nur die Strings ändern sich. {#step.main.quotes}\n3. {{ui:options.semicolons}} ausschalten: Die Anweisungen enden ohne Semikolon. {#step.main.semicolons}\n\n### Einen Syntaxfehler finden {#tour.error}\n\n{{media.shot.error}}\n\n1. Ein Syntaxfehler wird mit Zeile und Spalte genannt. Ein Klick setzt den Cursor dorthin. {#step.error.paste}\n\n### XML einrücken {#tour.xml}\n\n1. XML in einer Zeile: Jedes Element beginnt eine Zeile, ein Element mit Text bleibt ganz. {#step.xml.paste}\n2. In {{ui:options.indent}} {{ui:options.spaces4}} wählen. {#step.xml.indent}\n\n## Einstellungen {#settings}\n\n{{facts.settings}}\n\nDas Tool hält einen Satz Optionen für alle Sprachen: Die für JavaScript gewählten {{ui:options.quotes}} gelten auch für CSS.\n\n- {{ui:options.auto}} erkennt die Sprache am Textanfang. Wählen Sie eine Sprache, wenn das Tool sie nicht erkennt oder wenn der Text als eine andere formatiert werden soll. {#setting.language}\n- Wie weit jede Ebene eingerückt wird. YAML erlaubt keine Tabulatoren: Bei gewähltem {{ui:options.tab}} erhält YAML 2 Leerzeichen. {#setting.indent}\n- Die Breite, in der Prettier die Zeilen hält, wenn es kann. XML hat keine Zeilenbreite. {#setting.lineWidth}\n- JavaScript und TypeScript: Anweisungen mit Semikolon beenden. {#setting.semi}\n- Strings in {{ui:options.quoteDouble}} oder {{ui:options.quoteSingle}} Anführungszeichen: JavaScript, TypeScript, CSS, SCSS, LESS und YAML. {#setting.singleQuote}\n- JavaScript und TypeScript, in einer Liste über mehrere Zeilen: ein Komma nach dem letzten Eintrag, wo die Syntax es erlaubt ({{ui:options.trailingAll}}), nur in Arrays und Objekten ({{ui:options.trailingEs5}}) oder nie ({{ui:options.trailingNone}}). {#setting.trailingComma}\n- HTML: wie Leerraum zwischen Tags behandelt wird. {{ui:options.whitespaceCss}} folgt dem CSS-display jedes Elements, {{ui:options.whitespaceStrict}} behandelt jedes Leerzeichen als bedeutsam, {{ui:options.whitespaceIgnore}} als Layout. {#setting.whitespace}\n- Markdown: ob lange Textzeilen an der Zeilenbreite umgebrochen, zusammengefügt oder wie geschrieben belassen werden. {#setting.proseWrap}\n\n## Grenzen {#limits}\n\n{{facts.limits}}\n\n## Was auf Ihrem Computer bleibt {#privacy}\n\n{{facts.history}}\n\n## Vom neuen Tab aus {#new-tab}\n\n{{facts.newTab}}\n\n## Fragen und Antworten {#faq}\n\n### Welche Sprachen kann er formatieren? {#faq.languages}\n\nJavaScript (einschließlich JSX), TypeScript (einschließlich TSX), CSS, SCSS, LESS, HTML, Markdown und YAML mit Prettier sowie XML mit dem eigenen Drucker des Tools. In HTML wird auch Code in `<script>`, `<style>` und `style`-Attributen formatiert. In Markdown bleiben Codeblöcke wie geschrieben. JSON gehört nicht zu seinen Sprachen: {{tool:json}} formatiert es.\n\n### Warum erkennt er meinen Code nicht? {#faq.undetected}\n\nSteht {{ui:options.language}} auf {{ui:options.auto}}, sieht das Tool den Textanfang an. Erkennt es keine seiner Sprachen, sagt es {{ui:status.undetected}} Wählen Sie die Sprache in der Liste, dann wird der Code als diese Sprache formatiert. JSON erhält dieselbe Meldung: Dieses Tool überlässt es {{tool:json}}.\n\n### Wie finde ich einen Syntaxfehler? {#faq.errors}\n\nLässt sich der Code nicht parsen, nennt die Zeile darunter Zeile und Spalte des ersten Fehlers mit der Meldung des Parsers, etwa `Unexpected token` in JavaScript oder `unclosed tag: b` in XML. Ein Klick setzt den Cursor dorthin. HTML wird nach den Regeln von HTML gelesen, nicht von XML: `<div><p>x</div>` ist kein Fehler, das Ergebnis ist `<div><p>x</p></div>`.\n\n### Warum meldet XML „undefined entity“? {#faq.entity}\n\nEine Entität wie `&nbsp;` ist in XML nicht definiert, das nur fünf benannte Entitäten kennt: `&amp;`, `&lt;`, `&gt;`, `&apos;` und `&quot;` ([XML 1.0, Abschnitt 4.6](https://www.w3.org/TR/xml/#sec-predefined-ent)). `&nbsp;` gehört zu HTML. Schreiben Sie stattdessen `&#160;` oder deklarieren Sie die Entität im DOCTYPE, zwischen dessen Klammern: Das Tool kennt die dort deklarierten Entitäten. Vor dem Drucken prüft das Tool, ob das XML wohlgeformt ist ([XML 1.0, Abschnitt 2.1](https://www.w3.org/TR/xml/#sec-well-formed)); gegen eine DTD validiert es nicht.\n\n### Warum bleibt ein Element mit Text in einer Zeile? {#faq.xml}\n\nWeil ein Zeilenumbruch darin seinen Text verändern würde: Ein XML-Prozessor reicht jedes Zeichen, das kein Markup ist, an die Anwendung weiter ([XML 1.0, Abschnitt 2.10](https://www.w3.org/TR/xml/#sec-white-space)). Ein Element, das nur andere Elemente enthält, erhält pro Kind eine Zeile, eine Ebene tiefer. Ein Element mit Text, CDATA oder `xml:space=\"preserve\"` bleibt mit seinem Inhalt wie geschrieben in einer Zeile, Leerzeichen im Text bleiben erhalten.\n\n### Kann ich in JavaScript einfache und in CSS doppelte Anführungszeichen verwenden? {#faq.quotes}\n\nNein. Das Tool hält einen Satz Optionen für alle Sprachen, die für JavaScript gewählten {{ui:options.quotes}} gelten also auch für CSS, SCSS, LESS und YAML. Mit {{ui:options.quoteSingle}} ändern sich die Anführungszeichen der Strings, sonst nichts.\n\n### Was bedeuten die Auswahlmöglichkeiten von {{ui:options.trailingCommas}}? {#faq.trailing}\n\nSie gelten für JavaScript und TypeScript und nur für eine Liste, die über mehrere Zeilen umgebrochen ist; eine Liste, die in eine Zeile passt, erhält kein Komma am Ende. {{ui:options.trailingAll}} setzt ein Komma nach dem letzten Eintrag, wo die Syntax es erlaubt, auch bei den Argumenten eines Funktionsaufrufs. {{ui:options.trailingEs5}} setzt es nur in Arrays und Objekten. {{ui:options.trailingNone}} setzt es nie.\n\n### Warum erhält YAML Leerzeichen, wenn ich {{ui:options.tab}} wähle? {#faq.yaml}\n\nYAML erlaubt keine Tabulatoren in der Einrückung ([YAML 1.2.2, Abschnitt 6.1](https://yaml.org/spec/1.2.2/#61-indentation-spaces)). Bei gewähltem {{ui:options.tab}} wird YAML mit {{ui:options.spaces2}} eingerückt, Ihre Wahl bleibt für die anderen Sprachen bestehen.\n\n### Wird der eingefügte Code irgendwohin gesendet? {#faq.sent}\n\nNein. Das Tool formatiert im Browser-Tab, sein Code stellt keine Netzwerkanfrage, es funktioniert also auch offline. Die Module von Prettier werden mit dem Tool ausgeliefert und von dort geladen, nur für die Sprache, die Sie formatieren. Mit Pro speichert der Verlauf in diesem Browser den Code, seine Sprache, die Optionen und das Ergebnis im Klartext wie geschrieben, Geheimnisse darin eingeschlossen: Ein Master-Passwort verschlüsselt ihn nicht.\n\n### Wie groß darf eine Datei sein? {#faq.limits}\n\nBis {{facts.limits.LIVE_INPUT}} Zeichen wird der Code einen Moment nach dem letzten Tastenanschlag formatiert. Größerer Code wartet: {{ui:status.large}} Jede Sprache hat eine eigene Obergrenze, niedriger bei Markdown und LESS, deren Formatierung mit wachsendem Code schneller langsamer wird; darüber sagt das Tool, wie viel es verarbeitet. Eine Formatierung, die zu lange läuft, wird abgebrochen, und zu tief verschachtelter Code meldet {{ui:status.tooDeep}}\n\n## Verwandte Tools {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   },
    "en": {
     "front": {
      "slug": "code-format",
@@ -966,6 +1065,401 @@
      ]
     },
     "body": "\n# Code formatter for JavaScript, CSS, HTML, XML and more\n\n{{facts.summary}}\n\n{{media.demo}}\n\nThe Code Formatter lays out code that came on one line or in someone else's style. Eight of its languages are formatted\nby Prettier, XML by the tool's own printer after a strict well-formedness check. It runs in the browser tab and works\noffline: the code is never sent anywhere.\n\nIt changes the layout, not the meaning. In XML an element with text in it stays on one line, because a line break\nthere would change the text.\n\n## How it works {#how}\n\nPaste or type code into {{ui:panes.code}}, or open a file with {{ui:options.openFile}}. With {{ui:options.language}} on\n{{ui:options.auto}}, the tool recognises the language from the text and names it in the list. The result appears in\n{{ui:panes.formatted}}. When the code does not parse, the line under it names the line and the column of the first\nerror; press the error to put the caret there.\n\nCode of up to {{facts.limits.LIVE_INPUT}} characters is formatted a moment after you stop typing, and at once after an\noption changes. Larger code waits for {{ui:options.run}} (Ctrl+Enter), and {{ui:options.cancel}} stops it. Each\nlanguage has its own upper limit; code over it is refused. The work happens in a background worker, so the page keeps\nanswering.\n\nUnder the language list, a second row shows only the options of the chosen language. {{kit:copy.copy}} and\n{{ui:buttons.save}} take the result; a saved file gets the language's extension.\n\n## Step by step {#steps}\n\n### Put a function in your project's style {#tour.main}\n\n1. Paste code. {{ui:options.auto}} recognises JavaScript, and the code is formatted at once. {#step.main.paste}\n2. Choose {{ui:options.quoteSingle}} quotes: the strings change, nothing else. {#step.main.quotes}\n3. Turn off {{ui:options.semicolons}}: the statements end without them. {#step.main.semicolons}\n\n### Find a syntax error {#tour.error}\n\n{{media.shot.error}}\n\n1. A syntax error is named with its line and column. Press it to put the caret there. {#step.error.paste}\n\n### Indent XML {#tour.xml}\n\n1. XML on one line: each element starts a line, an element with text stays whole. {#step.xml.paste}\n2. Choose {{ui:options.spaces4}} in {{ui:options.indent}}. {#step.xml.indent}\n\n## Settings {#settings}\n\n{{facts.settings}}\n\nThe tool keeps one set of options for every language: {{ui:options.quotes}} chosen for JavaScript also applies to CSS.\n\n- {{ui:options.auto}} recognises the language from the start of the text. Choose a language when the tool cannot tell,\n  or to format the text as another one. {#setting.language}\n- How far each level is indented. YAML does not allow tabs: with {{ui:options.tab}} chosen, YAML gets 2 spaces.\n  {#setting.indent}\n- The width Prettier keeps lines within when it can. XML has no line width. {#setting.lineWidth}\n- JavaScript and TypeScript: end statements with a semicolon. {#setting.semi}\n- Strings in {{ui:options.quoteDouble}} or {{ui:options.quoteSingle}} quotes: JavaScript, TypeScript, CSS, SCSS, LESS\n  and YAML. {#setting.singleQuote}\n- JavaScript and TypeScript, in a list that spans lines: a comma after the last item wherever the syntax allows\n  ({{ui:options.trailingAll}}), only in arrays and objects ({{ui:options.trailingEs5}}), or never\n  ({{ui:options.trailingNone}}). {#setting.trailingComma}\n- HTML: how spaces between tags are treated. {{ui:options.whitespaceCss}} follows each element's CSS display,\n  {{ui:options.whitespaceStrict}} keeps every space as meaningful, {{ui:options.whitespaceIgnore}} treats them as\n  layout. {#setting.whitespace}\n- Markdown: whether long lines of text are wrapped at the line width, joined, or kept as written. {#setting.proseWrap}\n\n## Limits {#limits}\n\n{{facts.limits}}\n\n## What stays on your computer {#privacy}\n\n{{facts.history}}\n\n## From the new tab {#new-tab}\n\n{{facts.newTab}}\n\n## Questions and answers {#faq}\n\n### Which languages can it format? {#faq.languages}\n\nJavaScript (JSX included), TypeScript (TSX included), CSS, SCSS, LESS, HTML, Markdown and YAML, with Prettier, and XML\nwith the tool's own printer. In HTML, code inside `<script>`, `<style>` and `style` attributes is formatted too. In\nMarkdown, code blocks stay as written. JSON is not one of its languages: {{tool:json}} formats it.\n\n### Why does it not recognise my code? {#faq.undetected}\n\nWith {{ui:options.language}} on {{ui:options.auto}}, the tool looks at the start of the text. When it recognises none of\nits languages, it says {{ui:status.undetected}} Choose the language in the list, and the code is formatted as that\nlanguage. JSON gets the same message: this tool leaves it to {{tool:json}}.\n\n### How do I find a syntax error? {#faq.errors}\n\nWhen the code does not parse, the line under it names the line and the column of the first error with the parser's\nmessage, such as `Unexpected token` in JavaScript or `unclosed tag: b` in XML. Press it to put the caret there. HTML is\nread by HTML's rules, not XML's: `<div><p>x</div>` is no error, and the result is `<div><p>x</p></div>`.\n\n### Why does it say \"undefined entity\" in XML? {#faq.entity}\n\nAn entity such as `&nbsp;` is not defined in XML, which has only five named entities: `&amp;`, `&lt;`, `&gt;`, `&apos;` and `&quot;`\n([XML 1.0, section 4.6](https://www.w3.org/TR/xml/#sec-predefined-ent)). `&nbsp;` is HTML's. Write `&#160;` instead, or\ndeclare the entity in the DOCTYPE, between its brackets: the tool knows the entities declared there. Before it prints, the tool\nchecks that the XML is well-formed ([XML 1.0, section 2.1](https://www.w3.org/TR/xml/#sec-well-formed)); it does not\nvalidate it against a DTD.\n\n### Why does an element with text stay on one line? {#faq.xml}\n\nBecause a line break inside it would change its text: an XML processor passes every character that is not markup to the\napplication ([XML 1.0, section 2.10](https://www.w3.org/TR/xml/#sec-white-space)). An element that holds only other\nelements gets one child per line, a level deeper. An element with text, CDATA or `xml:space=\"preserve\"` stays on one\nline with its content as written, and spaces inside text are kept.\n\n### Can I use single quotes in JavaScript but double quotes in CSS? {#faq.quotes}\n\nNo. The tool keeps one set of options for every language, so {{ui:options.quotes}} chosen for JavaScript also applies to\nCSS, SCSS, LESS and YAML. Choosing {{ui:options.quoteSingle}} changes the quotes of the strings, nothing else.\n\n### What do the {{ui:options.trailingCommas}} choices mean? {#faq.trailing}\n\nThey apply to JavaScript and TypeScript, and only to a list that is broken over several lines; a list that fits on one\nline gets no trailing comma. {{ui:options.trailingAll}} puts a comma after the last item wherever the syntax allows,\nthe arguments of a function call included. {{ui:options.trailingEs5}} puts it only in arrays and objects.\n{{ui:options.trailingNone}} never puts it.\n\n### Why does YAML get spaces when I choose {{ui:options.tab}}? {#faq.yaml}\n\nYAML does not allow tabs in indentation ([YAML 1.2.2, section 6.1](https://yaml.org/spec/1.2.2/#61-indentation-spaces)).\nWith {{ui:options.tab}} chosen, YAML is indented with {{ui:options.spaces2}}, and your choice stays for the other\nlanguages.\n\n### Is the code I paste sent anywhere? {#faq.sent}\n\nNo. The tool formats in the browser tab, and its code makes no network request, so it works offline too. Prettier's\nmodules ship with the tool and load from it, only for the language you format. With Pro, the history keeps the\ncode, its language, the options and the result in this browser, in clear as written, secrets in it included: a master\npassword does not encrypt it.\n\n### How large a file can it format? {#faq.limits}\n\nUp to {{facts.limits.LIVE_INPUT}} characters, the code is formatted a moment after you stop typing. Larger code waits:\n{{ui:status.large}} Each language has its own upper limit, lower for Markdown and LESS, whose formatting slows down\nfaster as the code grows; above it the tool says how much it takes. Formatting that runs too long is stopped, and code nested too deeply\nsays {{ui:status.tooDeep}}\n\n## Related tools {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   },
+   "es": {
+    "front": {
+     "slug": "code-format",
+     "params": {
+      "demo": {
+       "tour": "main",
+       "poster": "formatted"
+      },
+      "settings": {
+       "language": {
+        "label": "ui:options.language",
+        "values": {
+         "auto": "ui:options.auto",
+         "javascript": "JavaScript",
+         "typescript": "TypeScript",
+         "css": "CSS",
+         "scss": "SCSS",
+         "less": "LESS",
+         "html": "HTML",
+         "xml": "XML",
+         "markdown": "Markdown",
+         "yaml": "YAML"
+        },
+        "shot": "xml"
+       },
+       "indent": {
+        "label": "ui:options.indent",
+        "values": {
+         "2": "ui:options.spaces2",
+         "4": "ui:options.spaces4",
+         "tab": "ui:options.tab"
+        },
+        "shot": "xml-indent"
+       },
+       "lineWidth": {
+        "label": "ui:options.lineWidth",
+        "values": {
+         "80": "80",
+         "100": "100",
+         "120": "120"
+        }
+       },
+       "semi": {
+        "label": "ui:options.semicolons",
+        "shot": "no-semicolons"
+       },
+       "singleQuote": {
+        "label": "ui:options.quotes",
+        "shot": "single-quotes"
+       },
+       "trailingComma": {
+        "label": "ui:options.trailingCommas",
+        "values": {
+         "all": "ui:options.trailingAll",
+         "es5": "ui:options.trailingEs5",
+         "none": "ui:options.trailingNone"
+        }
+       },
+       "whitespace": {
+        "label": "ui:options.whitespace",
+        "values": {
+         "css": "ui:options.whitespaceCss",
+         "strict": "ui:options.whitespaceStrict",
+         "ignore": "ui:options.whitespaceIgnore"
+        }
+       },
+       "proseWrap": {
+        "label": "ui:options.proseWrap",
+        "values": {
+         "preserve": "ui:options.wrapPreserve",
+         "always": "ui:options.wrapAlways",
+         "never": "ui:options.wrapNever"
+        }
+       }
+      },
+      "limits": [
+       "LIVE_INPUT"
+      ],
+      "keyphrases": [
+       "formateador de código",
+       "formateador prettier"
+      ]
+     },
+     "title": "Formateador de código: JS, CSS, HTML, XML",
+     "description": "Formatea JavaScript, TypeScript, CSS, HTML, XML, Markdown y YAML con Prettier en una pestaña del navegador. Los errores indican la línea; no se envía nada.",
+     "draft": true,
+     "keywords": [
+      "formateador de código",
+      "formatear código",
+      "formateador prettier",
+      "formatear javascript",
+      "formatear css",
+      "formatear html",
+      "formatear xml",
+      "embellecer código"
+     ]
+    },
+    "body": "\n# Formateador de código para JavaScript, CSS, HTML, XML y más\n\n{{facts.summary}}\n\n{{media.demo}}\n\nEl formateador de código ordena código que llegó en una sola línea o con el estilo de otra persona. Ocho de sus\nlenguajes los formatea Prettier; XML, el impresor propio de la herramienta tras una comprobación estricta de que está\nbien formado. Se ejecuta en la pestaña del navegador y funciona sin conexión: el código no se envía a ningún sitio.\n\nCambia la disposición, no el significado. En XML, un elemento con texto se queda en una sola línea, porque un salto de\nlínea ahí cambiaría el texto.\n\n## Cómo funciona {#how}\n\nPega o escribe código en {{ui:panes.code}}, o abre un archivo con {{ui:options.openFile}}. Con {{ui:options.language}}\nen {{ui:options.auto}}, la herramienta reconoce el lenguaje por el texto y lo nombra en la lista. El resultado aparece\nen {{ui:panes.formatted}}. Cuando el código no se puede analizar, la línea que hay debajo indica la línea y la columna\ndel primer error; púlsala para poner el cursor ahí.\n\nEl código de hasta {{facts.limits.LIVE_INPUT}} caracteres se formatea un momento después de que dejes de escribir, y al\ninstante cuando cambia una opción. El código mayor espera a {{ui:options.run}} (Ctrl+Enter), y {{ui:options.cancel}} lo\ndetiene. Cada lenguaje tiene su propio límite superior; el código que lo supera se rechaza. El trabajo se hace en un\nworker en segundo plano, así que la página sigue respondiendo.\n\nBajo la lista de lenguajes, una segunda fila muestra solo las opciones del lenguaje elegido. {{kit:copy.copy}} y\n{{ui:buttons.save}} toman el resultado; un archivo guardado recibe la extensión del lenguaje.\n\n## Paso a paso {#steps}\n\n### Poner una función en el estilo de tu proyecto {#tour.main}\n\n1. Pega código. {{ui:options.auto}} reconoce JavaScript, y el código se formatea al instante. {#step.main.paste}\n2. Elige las comillas {{ui:options.quoteSingle}}: cambian las cadenas, nada más. {#step.main.quotes}\n3. Desactiva {{ui:options.semicolons}}: las sentencias terminan sin ellos. {#step.main.semicolons}\n\n### Encontrar un error de sintaxis {#tour.error}\n\n{{media.shot.error}}\n\n1. Un error de sintaxis se nombra con su línea y su columna. Púlsalo para poner el cursor ahí. {#step.error.paste}\n\n### Dar sangría a XML {#tour.xml}\n\n1. XML en una línea: cada elemento empieza una línea, y un elemento con texto se queda entero. {#step.xml.paste}\n2. Elige {{ui:options.spaces4}} en {{ui:options.indent}}. {#step.xml.indent}\n\n## Ajustes {#settings}\n\n{{facts.settings}}\n\nLa herramienta guarda un único conjunto de opciones para todos los lenguajes: las {{ui:options.quotes}} elegidas para\nJavaScript también valen para CSS.\n\n- {{ui:options.auto}} reconoce el lenguaje por el principio del texto. Elige un lenguaje cuando la herramienta no pueda\n  saberlo, o para formatear el texto como otro. {#setting.language}\n- Cuánto se sangra cada nivel. YAML no admite tabulaciones: con {{ui:options.tab}} elegido, YAML recibe 2 espacios.\n  {#setting.indent}\n- El ancho dentro del cual Prettier mantiene las líneas cuando puede. XML no tiene ancho de línea. {#setting.lineWidth}\n- JavaScript y TypeScript: terminar las sentencias con punto y coma. {#setting.semi}\n- Las cadenas con comillas {{ui:options.quoteDouble}} o {{ui:options.quoteSingle}}: JavaScript, TypeScript, CSS, SCSS,\n  LESS y YAML. {#setting.singleQuote}\n- JavaScript y TypeScript, en una lista que ocupa varias líneas: una coma tras el último elemento dondequiera que la\n  sintaxis lo permita ({{ui:options.trailingAll}}), solo en arrays y objetos ({{ui:options.trailingEs5}}), o nunca\n  ({{ui:options.trailingNone}}). {#setting.trailingComma}\n- HTML: cómo se tratan los espacios entre etiquetas. {{ui:options.whitespaceCss}} sigue el display de CSS de cada\n  elemento, {{ui:options.whitespaceStrict}} conserva todo espacio como significativo, {{ui:options.whitespaceIgnore}} los\n  trata como disposición. {#setting.whitespace}\n- Markdown: si las líneas largas de texto se ajustan al ancho de línea, se unen o se dejan como están escritas.\n  {#setting.proseWrap}\n\n## Límites {#limits}\n\n{{facts.limits}}\n\n## Qué se queda en tu ordenador {#privacy}\n\n{{facts.history}}\n\n## Desde la nueva pestaña {#new-tab}\n\n{{facts.newTab}}\n\n## Preguntas y respuestas {#faq}\n\n### ¿Qué lenguajes puede formatear? {#faq.languages}\n\nJavaScript (JSX incluido), TypeScript (TSX incluido), CSS, SCSS, LESS, HTML, Markdown y YAML, con Prettier, y XML con\nel impresor propio de la herramienta. En HTML, también se formatea el código dentro de `<script>`, `<style>` y los\natributos `style`. En Markdown, los bloques de código se quedan como están escritos. JSON no es uno de sus lenguajes:\n{{tool:json}} lo formatea.\n\n### ¿Por qué no reconoce mi código? {#faq.undetected}\n\nCon {{ui:options.language}} en {{ui:options.auto}}, la herramienta mira el principio del texto. Cuando no reconoce\nninguno de sus lenguajes, dice {{ui:status.undetected}} Elige el lenguaje en la lista, y el código se formatea como ese\nlenguaje. JSON recibe el mismo mensaje: esta herramienta se lo deja a {{tool:json}}.\n\n### ¿Cómo encuentro un error de sintaxis? {#faq.errors}\n\nCuando el código no se puede analizar, la línea que hay debajo indica la línea y la columna del primer error con el\nmensaje del analizador, como `Unexpected token` en JavaScript o `unclosed tag: b` en XML. Púlsala para poner el cursor\nahí. HTML se lee con las reglas de HTML, no con las de XML: `<div><p>x</div>` no es un error, y el resultado es\n`<div><p>x</p></div>`.\n\n### ¿Por qué dice «undefined entity» en XML? {#faq.entity}\n\nUna entidad como `&nbsp;` no está definida en XML, que solo tiene cinco entidades con nombre: `&amp;`, `&lt;`, `&gt;`,\n`&apos;` y `&quot;` ([XML 1.0, sección 4.6](https://www.w3.org/TR/xml/#sec-predefined-ent)). `&nbsp;` es de HTML.\nEscribe `&#160;` en su lugar, o declara la entidad en el DOCTYPE, entre sus corchetes: la herramienta conoce las\nentidades declaradas ahí. Antes de imprimir, la herramienta comprueba que el XML está bien formado\n([XML 1.0, sección 2.1](https://www.w3.org/TR/xml/#sec-well-formed)); no lo valida contra un DTD.\n\n### ¿Por qué un elemento con texto se queda en una sola línea? {#faq.xml}\n\nPorque un salto de línea dentro cambiaría su texto: un procesador XML pasa a la aplicación todo carácter que no es\nmarcado ([XML 1.0, sección 2.10](https://www.w3.org/TR/xml/#sec-white-space)). Un elemento que solo contiene otros\nelementos recibe un hijo por línea, un nivel más adentro. Un elemento con texto, CDATA o `xml:space=\"preserve\"` se queda\nen una sola línea con su contenido tal como está escrito, y los espacios dentro del texto se conservan.\n\n### ¿Puedo usar comillas simples en JavaScript y dobles en CSS? {#faq.quotes}\n\nNo. La herramienta guarda un único conjunto de opciones para todos los lenguajes, así que las {{ui:options.quotes}}\nelegidas para JavaScript también valen para CSS, SCSS, LESS y YAML. Elegir {{ui:options.quoteSingle}} cambia las\ncomillas de las cadenas, nada más.\n\n### ¿Qué significan las opciones de {{ui:options.trailingCommas}}? {#faq.trailing}\n\nValen para JavaScript y TypeScript, y solo para una lista que se parte en varias líneas; una lista que cabe en una línea\nno recibe coma final. {{ui:options.trailingAll}} pone una coma tras el último elemento dondequiera que la sintaxis lo\npermita, incluidos los argumentos de una llamada a función. {{ui:options.trailingEs5}} la pone solo en arrays y\nobjetos. {{ui:options.trailingNone}} nunca la pone.\n\n### ¿Por qué YAML recibe espacios cuando elijo {{ui:options.tab}}? {#faq.yaml}\n\nYAML no admite tabulaciones en la sangría ([YAML 1.2.2, sección 6.1](https://yaml.org/spec/1.2.2/#61-indentation-spaces)).\nCon {{ui:options.tab}} elegido, YAML se sangra con {{ui:options.spaces2}}, y tu elección se mantiene para los demás\nlenguajes.\n\n### ¿Se envía a algún sitio el código que pego? {#faq.sent}\n\nNo. La herramienta formatea en la pestaña del navegador, y su código no hace ninguna petición de red, así que funciona\ntambién sin conexión. Los módulos de Prettier vienen con la herramienta y se cargan desde ella, solo para el lenguaje\nque formateas. Con Pro, el historial guarda en este navegador el código, su lenguaje, las opciones y el resultado, en\nclaro tal como está escrito, con los secretos que contenga: una contraseña maestra no lo cifra.\n\n### ¿De qué tamaño puede ser el archivo que formatea? {#faq.limits}\n\nHasta {{facts.limits.LIVE_INPUT}} caracteres, el código se formatea un momento después de que dejes de escribir. El\ncódigo mayor espera: {{ui:status.large}} Cada lenguaje tiene su propio límite superior, más bajo para Markdown y LESS,\ncuyo formateo se ralentiza más deprisa a medida que crece el código; por encima, la herramienta dice cuánto acepta. Un\nformateo que dura demasiado se detiene, y el código con un anidamiento demasiado profundo dice {{ui:status.tooDeep}}\n\n## Herramientas relacionadas {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   },
+   "fr": {
+    "front": {
+     "slug": "code-format",
+     "params": {
+      "demo": {
+       "tour": "main",
+       "poster": "formatted"
+      },
+      "settings": {
+       "language": {
+        "label": "ui:options.language",
+        "values": {
+         "auto": "ui:options.auto",
+         "javascript": "JavaScript",
+         "typescript": "TypeScript",
+         "css": "CSS",
+         "scss": "SCSS",
+         "less": "LESS",
+         "html": "HTML",
+         "xml": "XML",
+         "markdown": "Markdown",
+         "yaml": "YAML"
+        },
+        "shot": "xml"
+       },
+       "indent": {
+        "label": "ui:options.indent",
+        "values": {
+         "2": "ui:options.spaces2",
+         "4": "ui:options.spaces4",
+         "tab": "ui:options.tab"
+        },
+        "shot": "xml-indent"
+       },
+       "lineWidth": {
+        "label": "ui:options.lineWidth",
+        "values": {
+         "80": "80",
+         "100": "100",
+         "120": "120"
+        }
+       },
+       "semi": {
+        "label": "ui:options.semicolons",
+        "shot": "no-semicolons"
+       },
+       "singleQuote": {
+        "label": "ui:options.quotes",
+        "shot": "single-quotes"
+       },
+       "trailingComma": {
+        "label": "ui:options.trailingCommas",
+        "values": {
+         "all": "ui:options.trailingAll",
+         "es5": "ui:options.trailingEs5",
+         "none": "ui:options.trailingNone"
+        }
+       },
+       "whitespace": {
+        "label": "ui:options.whitespace",
+        "values": {
+         "css": "ui:options.whitespaceCss",
+         "strict": "ui:options.whitespaceStrict",
+         "ignore": "ui:options.whitespaceIgnore"
+        }
+       },
+       "proseWrap": {
+        "label": "ui:options.proseWrap",
+        "values": {
+         "preserve": "ui:options.wrapPreserve",
+         "always": "ui:options.wrapAlways",
+         "never": "ui:options.wrapNever"
+        }
+       }
+      },
+      "limits": [
+       "LIVE_INPUT"
+      ],
+      "keyphrases": [
+       "formateur de code",
+       "prettier en ligne"
+      ]
+     },
+     "title": "Formateur de code JavaScript, CSS, HTML, XML",
+     "description": "Formatez JavaScript, TypeScript, CSS, HTML, XML, Markdown et YAML dans un onglet avec Prettier. Les erreurs nomment la ligne ; le code n’est jamais envoyé.",
+     "draft": true,
+     "keywords": [
+      "formateur de code",
+      "prettier",
+      "formater javascript",
+      "formater css",
+      "formater html",
+      "formater xml",
+      "embellir du code",
+      "code formatter",
+      "beautify code"
+     ]
+    },
+    "body": "\n# Formateur de code pour JavaScript, CSS, HTML, XML et plus\n\n{{facts.summary}}\n\n{{media.demo}}\n\nLe formateur de code met en page du code arrivé sur une seule ligne ou écrit dans le style de quelqu’un d’autre. Huit de\nses langages sont formatés par Prettier, le XML par l’imprimeur propre à l’outil, après un contrôle strict de\nl’aspect bien formé. Il tourne dans l’onglet du navigateur et fonctionne hors ligne : le code n’est jamais envoyé\nailleurs.\n\nIl change la mise en page, pas le sens. En XML, un élément qui contient du texte reste sur une seule ligne, car un saut\nde ligne y changerait le texte.\n\n## Comment ça marche {#how}\n\nCollez ou saisissez du code dans {{ui:panes.code}}, ou ouvrez un fichier avec {{ui:options.openFile}}. Quand\n{{ui:options.language}} est sur {{ui:options.auto}}, l’outil reconnaît le langage d’après le texte et le nomme dans la\nliste. Le résultat apparaît dans {{ui:panes.formatted}}. Quand le code ne s’analyse pas, la ligne dessous donne la ligne\net la colonne de la première erreur ; appuyez sur l’erreur pour y placer le curseur.\n\nLe code jusqu’à {{facts.limits.LIVE_INPUT}} caractères est formaté un instant après la fin de la saisie, et aussitôt\naprès le changement d’une option. Un code plus long attend {{ui:options.run}} (Ctrl+Entrée), et {{ui:options.cancel}}\nl’arrête. Chaque langage a sa propre limite haute ; un code qui la dépasse est refusé. Le travail se fait dans un\nworker en arrière-plan, la page reste donc réactive.\n\nSous la liste des langages, une seconde rangée montre seulement les options du langage choisi. {{kit:copy.copy}} et\n{{ui:buttons.save}} prennent le résultat ; un fichier enregistré reçoit l’extension du langage.\n\n## Pas à pas {#steps}\n\n### Mettre une fonction au style de votre projet {#tour.main}\n\n1. Collez du code. {{ui:options.auto}} reconnaît JavaScript, et le code est formaté aussitôt. {#step.main.paste}\n2. Guillemets {{ui:options.quoteSingle}} : les chaînes changent, rien d’autre. {#step.main.quotes}\n3. Sans {{ui:options.semicolons}} : les instructions se terminent sans eux. {#step.main.semicolons}\n\n### Trouver une erreur de syntaxe {#tour.error}\n\n{{media.shot.error}}\n\n1. Une erreur de syntaxe donne sa ligne et sa colonne. Appuyez dessus pour y placer le curseur. {#step.error.paste}\n\n### Indenter du XML {#tour.xml}\n\n1. XML sur une ligne : chaque élément ouvre une ligne, un élément avec du texte reste entier. {#step.xml.paste}\n2. Choisissez {{ui:options.spaces4}} dans {{ui:options.indent}}. {#step.xml.indent}\n\n## Réglages {#settings}\n\n{{facts.settings}}\n\nL’outil garde un seul jeu d’options pour tous les langages : {{ui:options.quotes}} choisi pour JavaScript vaut aussi\npour CSS.\n\n- {{ui:options.auto}} reconnaît le langage d’après le début du texte. Choisissez un langage quand l’outil ne sait pas\n  trancher, ou pour formater le texte comme un autre. {#setting.language}\n- De combien chaque niveau est indenté. YAML n’admet pas les tabulations : avec {{ui:options.tab}} choisi, YAML reçoit\n  2 espaces. {#setting.indent}\n- La largeur dans laquelle Prettier garde les lignes quand il le peut. Le XML n’a pas de largeur de ligne.\n  {#setting.lineWidth}\n- JavaScript et TypeScript : terminer les instructions par un point-virgule. {#setting.semi}\n- Chaînes entre guillemets {{ui:options.quoteDouble}} ou {{ui:options.quoteSingle}} : JavaScript, TypeScript, CSS,\n  SCSS, LESS et YAML. {#setting.singleQuote}\n- JavaScript et TypeScript, dans une liste qui s’étend sur plusieurs lignes : une virgule après le dernier élément\n  partout où la syntaxe le permet ({{ui:options.trailingAll}}), seulement dans les tableaux et les objets\n  ({{ui:options.trailingEs5}}), ou jamais ({{ui:options.trailingNone}}). {#setting.trailingComma}\n- HTML : comment sont traités les espaces entre les balises. {{ui:options.whitespaceCss}} suit le display CSS de\n  chaque élément, {{ui:options.whitespaceStrict}} garde chaque espace comme significatif, {{ui:options.whitespaceIgnore}}\n  les traite comme de la mise en page. {#setting.whitespace}\n- Markdown : si les longues lignes de texte sont coupées à la largeur de ligne, jointes ou gardées telles quelles.\n  {#setting.proseWrap}\n\n## Limites {#limits}\n\n{{facts.limits}}\n\n## Ce qui reste sur votre ordinateur {#privacy}\n\n{{facts.history}}\n\n## Depuis le nouvel onglet {#new-tab}\n\n{{facts.newTab}}\n\n## Questions et réponses {#faq}\n\n### Quels langages peut-il formater ? {#faq.languages}\n\nJavaScript (JSX compris), TypeScript (TSX compris), CSS, SCSS, LESS, HTML, Markdown et YAML, avec Prettier, et le XML\navec l’imprimeur propre à l’outil. En HTML, le code dans `<script>`, `<style>` et les attributs `style` est formaté\naussi. En Markdown, les blocs de code restent tels quels. JSON n’est pas l’un de ses langages : {{tool:json}} le formate.\n\n### Pourquoi ne reconnaît-il pas mon code ? {#faq.undetected}\n\nAvec {{ui:options.language}} sur {{ui:options.auto}}, l’outil regarde le début du texte. Quand il ne reconnaît aucun de\nses langages, il dit {{ui:status.undetected}} Choisissez le langage dans la liste, et le code est formaté comme ce\nlangage. JSON reçoit le même message : cet outil le laisse à {{tool:json}}.\n\n### Comment trouver une erreur de syntaxe ? {#faq.errors}\n\nQuand le code ne s’analyse pas, la ligne dessous donne la ligne et la colonne de la première erreur avec le message de\nl’analyseur, comme `Unexpected token` en JavaScript ou `unclosed tag: b` en XML. Appuyez dessus pour y placer le\ncurseur. Le HTML est lu selon les règles du HTML, pas du XML : `<div><p>x</div>` n’est pas une erreur, et le résultat\nest `<div><p>x</p></div>`.\n\n### Pourquoi dit-il « undefined entity » en XML ? {#faq.entity}\n\nUne entité comme `&nbsp;` n’est pas définie en XML, qui n’a que cinq entités nommées : `&amp;`, `&lt;`, `&gt;`, `&apos;`\net `&quot;` ([XML 1.0, section 4.6](https://www.w3.org/TR/xml/#sec-predefined-ent)). `&nbsp;` est celle du HTML. Écrivez\nplutôt `&#160;`, ou déclarez l’entité dans le DOCTYPE, entre ses crochets : l’outil connaît les entités déclarées\nlà. Avant d’imprimer, l’outil vérifie que le XML est bien formé ([XML 1.0, section 2.1](https://www.w3.org/TR/xml/#sec-well-formed)) ;\nil ne le valide pas par rapport à une DTD.\n\n### Pourquoi un élément avec du texte reste-t-il sur une seule ligne ? {#faq.xml}\n\nParce qu’un saut de ligne à l’intérieur changerait son texte : un processeur XML transmet à l’application chaque\ncaractère qui n’est pas du balisage ([XML 1.0, section 2.10](https://www.w3.org/TR/xml/#sec-white-space)). Un élément qui\nne contient que d’autres éléments reçoit un enfant par ligne, un niveau plus bas. Un élément avec du texte, du CDATA\nou `xml:space=\"preserve\"` reste sur une ligne avec son contenu tel quel, et les espaces dans le texte sont conservés.\n\n### Puis-je utiliser des guillemets simples en JavaScript et des guillemets doubles en CSS ? {#faq.quotes}\n\nNon. L’outil garde un seul jeu d’options pour tous les langages : {{ui:options.quotes}} choisi pour JavaScript vaut\naussi pour CSS, SCSS, LESS et YAML. Choisir {{ui:options.quoteSingle}} change les guillemets des chaînes, rien d’autre.\n\n### Que signifient les choix de {{ui:options.trailingCommas}} ? {#faq.trailing}\n\nIls valent pour JavaScript et TypeScript, et seulement pour une liste répartie sur plusieurs lignes ; une liste qui\ntient sur une ligne ne reçoit pas de virgule finale. {{ui:options.trailingAll}} met une virgule après le dernier élément\npartout où la syntaxe le permet, arguments d’un appel de fonction compris. {{ui:options.trailingEs5}} ne la met que dans\nles tableaux et les objets. {{ui:options.trailingNone}} ne la met jamais.\n\n### Pourquoi YAML reçoit-il des espaces quand je choisis {{ui:options.tab}} ? {#faq.yaml}\n\nYAML n’admet pas les tabulations dans l’indentation ([YAML 1.2.2, section 6.1](https://yaml.org/spec/1.2.2/#61-indentation-spaces)).\nAvec {{ui:options.tab}} choisi, YAML est indenté avec {{ui:options.spaces2}}, et votre choix reste pour les autres\nlangages.\n\n### Le code que je colle est-il envoyé quelque part ? {#faq.sent}\n\nNon. L’outil formate dans l’onglet du navigateur, et son code ne fait aucune requête réseau : il fonctionne donc hors\nligne. Les modules de Prettier sont livrés avec l’outil et chargés depuis lui, seulement pour le langage que vous\nformatez. Avec Pro, l’historique garde le code, son langage, les options et le résultat dans ce navigateur, en clair\ntels qu’écrits, secrets compris : un mot de passe principal ne les chiffre pas.\n\n### Quelle taille de fichier peut-il formater ? {#faq.limits}\n\nJusqu’à {{facts.limits.LIVE_INPUT}} caractères, le code est formaté un instant après la fin de la saisie. Un code plus\nlong attend : {{ui:status.large}} Chaque langage a sa propre limite haute, plus basse pour Markdown et LESS, dont le\nformatage ralentit plus vite quand le code grandit ; au-delà, l’outil dit combien il en accepte. Un formatage trop long\nest arrêté, et un code trop profondément imbriqué dit {{ui:status.tooDeep}}\n\n## Outils liés {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   },
+   "pt_BR": {
+    "front": {
+     "slug": "code-format",
+     "params": {
+      "demo": {
+       "tour": "main",
+       "poster": "formatted"
+      },
+      "settings": {
+       "language": {
+        "label": "ui:options.language",
+        "values": {
+         "auto": "ui:options.auto",
+         "javascript": "JavaScript",
+         "typescript": "TypeScript",
+         "css": "CSS",
+         "scss": "SCSS",
+         "less": "LESS",
+         "html": "HTML",
+         "xml": "XML",
+         "markdown": "Markdown",
+         "yaml": "YAML"
+        },
+        "shot": "xml"
+       },
+       "indent": {
+        "label": "ui:options.indent",
+        "values": {
+         "2": "ui:options.spaces2",
+         "4": "ui:options.spaces4",
+         "tab": "ui:options.tab"
+        },
+        "shot": "xml-indent"
+       },
+       "lineWidth": {
+        "label": "ui:options.lineWidth",
+        "values": {
+         "80": "80",
+         "100": "100",
+         "120": "120"
+        }
+       },
+       "semi": {
+        "label": "ui:options.semicolons",
+        "shot": "no-semicolons"
+       },
+       "singleQuote": {
+        "label": "ui:options.quotes",
+        "shot": "single-quotes"
+       },
+       "trailingComma": {
+        "label": "ui:options.trailingCommas",
+        "values": {
+         "all": "ui:options.trailingAll",
+         "es5": "ui:options.trailingEs5",
+         "none": "ui:options.trailingNone"
+        }
+       },
+       "whitespace": {
+        "label": "ui:options.whitespace",
+        "values": {
+         "css": "ui:options.whitespaceCss",
+         "strict": "ui:options.whitespaceStrict",
+         "ignore": "ui:options.whitespaceIgnore"
+        }
+       },
+       "proseWrap": {
+        "label": "ui:options.proseWrap",
+        "values": {
+         "preserve": "ui:options.wrapPreserve",
+         "always": "ui:options.wrapAlways",
+         "never": "ui:options.wrapNever"
+        }
+       }
+      },
+      "limits": [
+       "LIVE_INPUT"
+      ],
+      "keyphrases": [
+       "formatador de código",
+       "formatador prettier"
+      ]
+     },
+     "title": "Formatador de código: JavaScript, CSS, HTML",
+     "description": "Formate JavaScript, TypeScript, CSS, HTML, XML, Markdown e YAML em uma guia do navegador com o Prettier. Os erros indicam a linha; o código nunca é enviado.",
+     "draft": true,
+     "keywords": [
+      "formatador de código",
+      "formatador prettier",
+      "formatador javascript",
+      "formatador css",
+      "formatador html",
+      "formatador xml",
+      "embelezar código"
+     ]
+    },
+    "body": "\n# Formatador de código para JavaScript, CSS, HTML, XML e mais\n\n{{facts.summary}}\n\n{{media.demo}}\n\nO Code Formatter organiza código que veio em uma só linha ou no estilo de outra pessoa. Oito das suas linguagens são\nformatadas pelo Prettier, e o XML pelo impressor próprio da ferramenta, depois de uma verificação rigorosa de boa\nformação. Ele roda na guia do navegador e funciona offline: o código nunca é enviado a lugar nenhum.\n\nEle muda o layout, não o significado. No XML, um elemento com texto fica em uma só linha, porque uma quebra de linha ali\nmudaria o texto.\n\n## Como funciona {#how}\n\nCole ou digite o código em {{ui:panes.code}}, ou abra um arquivo com {{ui:options.openFile}}. Com\n{{ui:options.language}} em {{ui:options.auto}}, a ferramenta reconhece a linguagem pelo texto e a indica na lista. O\nresultado aparece em {{ui:panes.formatted}}. Quando o código não é interpretado, a linha abaixo dele informa a linha e a\ncoluna do primeiro erro; pressione o erro para levar o cursor até lá.\n\nCódigo de até {{facts.limits.LIVE_INPUT}} caracteres é formatado logo depois que você para de digitar, e na hora quando\numa opção muda. Código maior espera por {{ui:options.run}} (Ctrl+Enter), e {{ui:options.cancel}} o interrompe. Cada\nlinguagem tem o seu limite superior; código acima dele é recusado. O trabalho acontece em um worker em segundo plano,\nentão a página continua respondendo.\n\nAbaixo da lista de linguagens, uma segunda linha mostra apenas as opções da linguagem escolhida. {{kit:copy.copy}} e\n{{ui:buttons.save}} levam o resultado; um arquivo salvo recebe a extensão da linguagem.\n\n## Passo a passo {#steps}\n\n### Pôr uma função no estilo do seu projeto {#tour.main}\n\n1. Cole um código. {{ui:options.auto}} reconhece JavaScript, e o código é formatado na hora. {#step.main.paste}\n2. Escolha aspas {{ui:options.quoteSingle}}: as strings mudam, mais nada. {#step.main.quotes}\n3. Desative {{ui:options.semicolons}}: as instruções terminam sem eles. {#step.main.semicolons}\n\n### Encontrar um erro de sintaxe {#tour.error}\n\n{{media.shot.error}}\n\n1. Um erro de sintaxe é indicado com a linha e a coluna. Pressione-o para levar o cursor até lá. {#step.error.paste}\n\n### Indentar XML {#tour.xml}\n\n1. XML em uma só linha: cada elemento abre uma linha, e um elemento com texto fica inteiro. {#step.xml.paste}\n2. Escolha {{ui:options.spaces4}} em {{ui:options.indent}}. {#step.xml.indent}\n\n## Configurações {#settings}\n\n{{facts.settings}}\n\nA ferramenta guarda um só conjunto de opções para todas as linguagens: {{ui:options.quotes}} escolhidas para JavaScript\nvalem também para CSS.\n\n- {{ui:options.auto}} reconhece a linguagem pelo início do texto. Escolha uma linguagem quando a ferramenta não\n  conseguir distinguir, ou para formatar o texto como se fosse outra. {#setting.language}\n- Quanto cada nível é indentado. O YAML não permite tabulações: com {{ui:options.tab}} escolhida, o YAML recebe 2\n  espaços. {#setting.indent}\n- A largura dentro da qual o Prettier mantém as linhas quando pode. O XML não tem largura de linha. {#setting.lineWidth}\n- JavaScript e TypeScript: terminar as instruções com ponto e vírgula. {#setting.semi}\n- Strings com aspas {{ui:options.quoteDouble}} ou {{ui:options.quoteSingle}}: JavaScript, TypeScript, CSS, SCSS, LESS e\n  YAML. {#setting.singleQuote}\n- JavaScript e TypeScript, em uma lista que ocupa várias linhas: uma vírgula depois do último item onde a sintaxe\n  permitir ({{ui:options.trailingAll}}), só em arrays e objetos ({{ui:options.trailingEs5}}), ou nunca\n  ({{ui:options.trailingNone}}). {#setting.trailingComma}\n- HTML: como os espaços entre as tags são tratados. {{ui:options.whitespaceCss}} segue o display CSS de cada elemento,\n  {{ui:options.whitespaceStrict}} considera todo espaço significativo, {{ui:options.whitespaceIgnore}} os trata como\n  layout. {#setting.whitespace}\n- Markdown: se as linhas longas de texto são quebradas na largura da linha, unidas ou mantidas como escritas.\n  {#setting.proseWrap}\n\n## Limites {#limits}\n\n{{facts.limits}}\n\n## O que fica no seu computador {#privacy}\n\n{{facts.history}}\n\n## Da nova guia {#new-tab}\n\n{{facts.newTab}}\n\n## Perguntas e respostas {#faq}\n\n### Que linguagens ela consegue formatar? {#faq.languages}\n\nJavaScript (JSX incluído), TypeScript (TSX incluído), CSS, SCSS, LESS, HTML, Markdown e YAML, com o Prettier, e XML com o\nimpressor próprio da ferramenta. No HTML, o código dentro de `<script>`, `<style>` e de atributos `style` também é\nformatado. No Markdown, os blocos de código ficam como escritos. O JSON não é uma das linguagens dela: {{tool:json}} o\nformata.\n\n### Por que ela não reconhece o meu código? {#faq.undetected}\n\nCom {{ui:options.language}} em {{ui:options.auto}}, a ferramenta olha o início do texto. Quando não reconhece nenhuma das\nsuas linguagens, ela diz {{ui:status.undetected}} Escolha a linguagem na lista, e o código é formatado como essa\nlinguagem. O JSON recebe a mesma mensagem: esta ferramenta o deixa para {{tool:json}}.\n\n### Como encontro um erro de sintaxe? {#faq.errors}\n\nQuando o código não é interpretado, a linha abaixo dele informa a linha e a coluna do primeiro erro com a mensagem do\nanalisador, como `Unexpected token` em JavaScript ou `unclosed tag: b` em XML. Pressione-a para levar o cursor até lá. O\nHTML é lido pelas regras do HTML, não do XML: `<div><p>x</div>` não é um erro, e o resultado é `<div><p>x</p></div>`.\n\n### Por que ela diz \"undefined entity\" no XML? {#faq.entity}\n\nUma entidade como `&nbsp;` não está definida no XML, que tem apenas cinco entidades nomeadas: `&amp;`, `&lt;`, `&gt;`,\n`&apos;` e `&quot;` ([XML 1.0, section 4.6](https://www.w3.org/TR/xml/#sec-predefined-ent)). `&nbsp;` é do HTML. Escreva\n`&#160;`, ou declare a entidade no DOCTYPE, entre os colchetes dele: a ferramenta conhece as entidades declaradas ali.\nAntes de imprimir, a ferramenta confere se o XML é bem formado\n([XML 1.0, section 2.1](https://www.w3.org/TR/xml/#sec-well-formed)); ela não o valida contra um DTD.\n\n### Por que um elemento com texto fica em uma só linha? {#faq.xml}\n\nPorque uma quebra de linha dentro dele mudaria o texto: um processador XML passa à aplicação todo caractere que não é\nmarcação ([XML 1.0, section 2.10](https://www.w3.org/TR/xml/#sec-white-space)). Um elemento que só contém outros\nelementos recebe um filho por linha, um nível mais fundo. Um elemento com texto, CDATA ou `xml:space=\"preserve\"` fica em\numa só linha com o conteúdo como escrito, e os espaços dentro do texto são mantidos.\n\n### Posso usar aspas simples em JavaScript e aspas duplas em CSS? {#faq.quotes}\n\nNão. A ferramenta guarda um só conjunto de opções para todas as linguagens, então {{ui:options.quotes}} escolhidas para\nJavaScript valem também para CSS, SCSS, LESS e YAML. Escolher {{ui:options.quoteSingle}} muda as aspas das strings, mais\nnada.\n\n### O que significam as opções de {{ui:options.trailingCommas}}? {#faq.trailing}\n\nElas valem para JavaScript e TypeScript, e só para uma lista quebrada em várias linhas; uma lista que cabe em uma só\nlinha não recebe vírgula final. {{ui:options.trailingAll}} coloca uma vírgula depois do último item onde a sintaxe\npermitir, inclusive nos argumentos de uma chamada de função. {{ui:options.trailingEs5}} a coloca apenas em arrays e\nobjetos. {{ui:options.trailingNone}} nunca a coloca.\n\n### Por que o YAML recebe espaços quando escolho {{ui:options.tab}}? {#faq.yaml}\n\nO YAML não permite tabulações na indentação ([YAML 1.2.2, section 6.1](https://yaml.org/spec/1.2.2/#61-indentation-spaces)).\nCom {{ui:options.tab}} escolhida, o YAML é indentado com {{ui:options.spaces2}}, e a sua escolha continua valendo para\nas outras linguagens.\n\n### O código que eu colo é enviado a algum lugar? {#faq.sent}\n\nNão. A ferramenta formata na guia do navegador, e o código dela não faz nenhuma requisição de rede, então funciona\noffline também. Os módulos do Prettier acompanham a ferramenta e são carregados dela, apenas para a linguagem que você\nformata. Com o Pro, o histórico guarda o código, a linguagem, as opções e o resultado neste navegador, em claro como\nescritos, segredos incluídos: uma senha mestra não os criptografa.\n\n### Que tamanho de arquivo ela consegue formatar? {#faq.limits}\n\nAté {{facts.limits.LIVE_INPUT}} caracteres, o código é formatado logo depois que você para de digitar. Código maior\nespera: {{ui:status.large}} Cada linguagem tem o seu limite superior, menor para Markdown e LESS, cuja formatação fica\nlenta mais depressa conforme o código cresce; acima dele a ferramenta diz quanto aceita. Uma formatação que demora demais\né interrompida, e um código com aninhamento fundo demais diz {{ui:status.tooDeep}}\n\n## Ferramentas relacionadas {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   },
+   "ru": {
+    "front": {
+     "slug": "code-format",
+     "params": {
+      "demo": {
+       "tour": "main",
+       "poster": "formatted"
+      },
+      "settings": {
+       "language": {
+        "label": "ui:options.language",
+        "values": {
+         "auto": "ui:options.auto",
+         "javascript": "JavaScript",
+         "typescript": "TypeScript",
+         "css": "CSS",
+         "scss": "SCSS",
+         "less": "LESS",
+         "html": "HTML",
+         "xml": "XML",
+         "markdown": "Markdown",
+         "yaml": "YAML"
+        },
+        "shot": "xml"
+       },
+       "indent": {
+        "label": "ui:options.indent",
+        "values": {
+         "2": "ui:options.spaces2",
+         "4": "ui:options.spaces4",
+         "tab": "ui:options.tab"
+        },
+        "shot": "xml-indent"
+       },
+       "lineWidth": {
+        "label": "ui:options.lineWidth",
+        "values": {
+         "80": "80",
+         "100": "100",
+         "120": "120"
+        }
+       },
+       "semi": {
+        "label": "ui:options.semicolons",
+        "shot": "no-semicolons"
+       },
+       "singleQuote": {
+        "label": "ui:options.quotes",
+        "shot": "single-quotes"
+       },
+       "trailingComma": {
+        "label": "ui:options.trailingCommas",
+        "values": {
+         "all": "ui:options.trailingAll",
+         "es5": "ui:options.trailingEs5",
+         "none": "ui:options.trailingNone"
+        }
+       },
+       "whitespace": {
+        "label": "ui:options.whitespace",
+        "values": {
+         "css": "ui:options.whitespaceCss",
+         "strict": "ui:options.whitespaceStrict",
+         "ignore": "ui:options.whitespaceIgnore"
+        }
+       },
+       "proseWrap": {
+        "label": "ui:options.proseWrap",
+        "values": {
+         "preserve": "ui:options.wrapPreserve",
+         "always": "ui:options.wrapAlways",
+         "never": "ui:options.wrapNever"
+        }
+       }
+      },
+      "limits": [
+       "LIVE_INPUT"
+      ],
+      "keyphrases": [
+       "форматтер кода",
+       "prettier онлайн"
+      ]
+     },
+     "title": "Форматтер кода для JavaScript, CSS, HTML, XML",
+     "description": "Форматируйте JavaScript, TypeScript, CSS, HTML, XML, Markdown и YAML в браузере через Prettier. Ошибки называют строку; код никуда не отправляется.",
+     "draft": true,
+     "keywords": [
+      "форматтер кода",
+      "prettier онлайн",
+      "форматирование javascript",
+      "форматирование css",
+      "форматирование html",
+      "форматирование xml",
+      "красивый код"
+     ]
+    },
+    "body": "\n# Форматтер кода для JavaScript, CSS, HTML, XML и других языков\n\n{{facts.summary}}\n\n{{media.demo}}\n\nФорматтер кода раскладывает код, пришедший в одну строку или в чужом стиле. Восемь его языков форматирует Prettier, а\nXML — собственный принтер инструмента после строгой проверки well-formed. Он работает во вкладке браузера и без сети:\nкод никуда не отправляется.\n\nОн меняет оформление, а не смысл. В XML элемент с текстом остаётся в одной строке, потому что перенос внутри него\nизменил бы текст.\n\n## Как это работает {#how}\n\nВставьте или введите код в {{ui:panes.code}} либо откройте файл через {{ui:options.openFile}}. Если в\n{{ui:options.language}} выбрано {{ui:options.auto}}, инструмент определяет язык по тексту и называет его в списке.\nРезультат появляется в {{ui:panes.formatted}}. Если код не разбирается, строка под ним называет строку и столбец первой\nошибки; нажмите на ошибку, и курсор встанет туда.\n\nКод до {{facts.limits.LIVE_INPUT}} знаков форматируется через мгновение после того, как вы перестали печатать, и сразу\nпосле смены параметра. Больший код ждёт {{ui:options.run}} (Ctrl+Enter), а {{ui:options.cancel}} останавливает работу.\nУ каждого языка свой верхний предел; код сверх него отклоняется. Работа идёт в фоновом worker, поэтому страница\nпродолжает отвечать.\n\nПод списком языков вторая строка показывает только параметры выбранного языка. {{kit:copy.copy}} и\n{{ui:buttons.save}} забирают результат; сохранённый файл получает расширение языка.\n\n## Пошагово {#steps}\n\n### Приведите функцию к стилю вашего проекта {#tour.main}\n\n1. Вставьте код. {{ui:options.auto}} определит JavaScript, и код сразу отформатируется. {#step.main.paste}\n2. Выберите кавычки {{ui:options.quoteSingle}}: меняются строки, больше ничего. {#step.main.quotes}\n3. Выключите {{ui:options.semicolons}}: операторы заканчиваются без них. {#step.main.semicolons}\n\n### Найдите синтаксическую ошибку {#tour.error}\n\n{{media.shot.error}}\n\n1. Синтаксическая ошибка названа со строкой и столбцом. Нажмите на неё, и курсор встанет туда. {#step.error.paste}\n\n### Отступы в XML {#tour.xml}\n\n1. XML в одной строке: каждый элемент начинает строку, элемент с текстом остаётся цельным. {#step.xml.paste}\n2. Выберите {{ui:options.spaces4}} в {{ui:options.indent}}. {#step.xml.indent}\n\n## Настройки {#settings}\n\n{{facts.settings}}\n\nИнструмент хранит один набор параметров для всех языков: {{ui:options.quotes}}, выбранные для JavaScript, действуют и\nдля CSS.\n\n- {{ui:options.auto}} определяет язык по началу текста. Выберите язык, когда инструмент не может его определить или\n  когда текст нужно отформатировать как другой язык. {#setting.language}\n- На сколько сдвигается каждый уровень. YAML не допускает табуляции: при выбранной {{ui:options.tab}} YAML получает 2\n  пробела. {#setting.indent}\n- Ширина, в которой Prettier по возможности держит строки. У XML ширины строки нет. {#setting.lineWidth}\n- JavaScript и TypeScript: заканчивать операторы точкой с запятой. {#setting.semi}\n- Строки в {{ui:options.quoteDouble}} или {{ui:options.quoteSingle}} кавычках: JavaScript, TypeScript, CSS, SCSS, LESS и\n  YAML. {#setting.singleQuote}\n- JavaScript и TypeScript, в списке на несколько строк: запятая после последнего элемента везде, где позволяет синтаксис\n  ({{ui:options.trailingAll}}), только в массивах и объектах ({{ui:options.trailingEs5}}) или никогда\n  ({{ui:options.trailingNone}}). {#setting.trailingComma}\n- HTML: как обращаться с пробелами между тегами. {{ui:options.whitespaceCss}} следует CSS display каждого элемента,\n  {{ui:options.whitespaceStrict}} считает каждый пробел значимым, {{ui:options.whitespaceIgnore}} считает их\n  оформлением. {#setting.whitespace}\n- Markdown: переносить ли длинные строки текста по ширине строки, склеивать их или оставлять как написаны.\n  {#setting.proseWrap}\n\n## Лимиты {#limits}\n\n{{facts.limits}}\n\n## Что остаётся на вашем компьютере {#privacy}\n\n{{facts.history}}\n\n## С новой вкладки {#new-tab}\n\n{{facts.newTab}}\n\n## Вопросы и ответы {#faq}\n\n### Какие языки он форматирует? {#faq.languages}\n\nJavaScript (включая JSX), TypeScript (включая TSX), CSS, SCSS, LESS, HTML, Markdown и YAML — через Prettier, а XML —\nсобственным принтером инструмента. В HTML форматируется и код внутри `<script>`, `<style>` и атрибутов `style`. В\nMarkdown блоки кода остаются как написаны. JSON среди его языков нет: его форматирует {{tool:json}}.\n\n### Почему он не узнаёт мой код? {#faq.undetected}\n\nЕсли в {{ui:options.language}} выбрано {{ui:options.auto}}, инструмент смотрит на начало текста. Не узнав ни один из\nсвоих языков, он говорит {{ui:status.undetected}} Выберите язык в списке, и код отформатируется как этот язык. С JSON\nто же сообщение: этот инструмент оставляет его {{tool:json}}.\n\n### Как найти синтаксическую ошибку? {#faq.errors}\n\nЕсли код не разбирается, строка под ним называет строку и столбец первой ошибки вместе с сообщением разборщика, например\n`Unexpected token` в JavaScript или `unclosed tag: b` в XML. Нажмите на неё, и курсор встанет туда. HTML читается по\nправилам HTML, а не XML: `<div><p>x</div>` ошибкой не считается, и результат — `<div><p>x</p></div>`.\n\n### Почему в XML он пишет «undefined entity»? {#faq.entity}\n\nСущность вроде `&nbsp;` в XML не определена: там всего пять именованных сущностей — `&amp;`, `&lt;`, `&gt;`, `&apos;` и\n`&quot;` ([XML 1.0, раздел 4.6](https://www.w3.org/TR/xml/#sec-predefined-ent)). `&nbsp;` принадлежит HTML. Напишите\nвместо неё `&#160;` или объявите сущность в DOCTYPE, между его скобками: инструмент знает сущности, объявленные там.\nПеред печатью инструмент проверяет, что XML well-formed ([XML 1.0, раздел 2.1](https://www.w3.org/TR/xml/#sec-well-formed));\nпо DTD он его не проверяет.\n\n### Почему элемент с текстом остаётся в одной строке? {#faq.xml}\n\nПотому что перенос внутри него изменил бы его текст: XML-процессор передаёт приложению каждый символ, не являющийся\nразметкой ([XML 1.0, раздел 2.10](https://www.w3.org/TR/xml/#sec-white-space)). Элемент, в котором только другие\nэлементы, получает по одному потомку в строке, уровнем глубже. Элемент с текстом, CDATA или `xml:space=\"preserve\"`\nостаётся в одной строке с содержимым как написано, а пробелы внутри текста сохраняются.\n\n### Можно ли в JavaScript одинарные кавычки, а в CSS двойные? {#faq.quotes}\n\nНет. Инструмент хранит один набор параметров для всех языков, поэтому {{ui:options.quotes}}, выбранные для JavaScript,\nдействуют и для CSS, SCSS, LESS и YAML. Выбор {{ui:options.quoteSingle}} меняет кавычки строк, больше ничего.\n\n### Что значат варианты {{ui:options.trailingCommas}}? {#faq.trailing}\n\nОни относятся к JavaScript и TypeScript и только к списку, разбитому на несколько строк; список, умещающийся в одну\nстроку, запятой в конце не получает. {{ui:options.trailingAll}} ставит запятую после последнего элемента везде, где\nпозволяет синтаксис, в том числе после аргументов вызова функции. {{ui:options.trailingEs5}} ставит её только в массивах\nи объектах. {{ui:options.trailingNone}} не ставит никогда.\n\n### Почему YAML получает пробелы, когда я выбираю {{ui:options.tab}}? {#faq.yaml}\n\nYAML не допускает табуляции в отступах ([YAML 1.2.2, раздел 6.1](https://yaml.org/spec/1.2.2/#61-indentation-spaces)).\nПри выбранной {{ui:options.tab}} YAML получает отступ {{ui:options.spaces2}}, а ваш выбор сохраняется для остальных\nязыков.\n\n### Отправляется ли вставленный код куда-нибудь? {#faq.sent}\n\nНет. Инструмент форматирует во вкладке браузера, его код не делает сетевых запросов, поэтому он работает и без сети.\nМодули Prettier поставляются вместе с инструментом и загружаются из него, только для того языка, который вы форматируете.\nС Pro история хранит в этом браузере код, его язык, параметры и результат открытым текстом, как написано, вместе с\nсекретами в нём: мастер-пароль его не шифрует.\n\n### Файл какого размера он может отформатировать? {#faq.limits}\n\nКод до {{facts.limits.LIVE_INPUT}} знаков форматируется через мгновение после остановки ввода. Больший код ждёт:\n{{ui:status.large}} У каждого языка свой верхний предел, ниже для Markdown и LESS, форматирование которых с ростом кода\nзамедляется быстрее; сверх него инструмент говорит, сколько он принимает. Слишком долгое форматирование\nостанавливается, а слишком глубоко вложенный код получает {{ui:status.tooDeep}}\n\n## Похожие инструменты {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
    }
   },
   "links": {
@@ -984,31 +1478,56 @@
     {
      "tool": "json",
      "reason": {
-      "en": "JSON alone: format, validate and minify it, numbers kept as written."
+      "en": "JSON alone: format, validate and minify it, numbers kept as written.",
+      "de": "Nur JSON: formatieren, validieren und minimieren Sie es, Zahlen bleiben wie geschrieben.",
+      "es": "Solo JSON: dale formato, valídalo y minifícalo, con los números tal como están escritos.",
+      "fr": "Le JSON seul : formatez-le, validez-le et minifiez-le, nombres gardés tels qu’écrits.",
+      "pt_BR": "Só o JSON: formate, valide e minifique, com os números mantidos como foram escritos.",
+      "ru": "Только JSON: форматирование, проверка и минификация, числа остаются как записаны."
      }
     },
     {
      "tool": "sql-format",
      "reason": {
-      "en": "Lay out SQL queries for reading."
+      "en": "Lay out SQL queries for reading.",
+      "de": "Formatieren Sie SQL-Abfragen für bessere Lesbarkeit.",
+      "es": "Da formato a las consultas SQL para leerlas mejor.",
+      "fr": "Mettez en page des requêtes SQL pour la lecture.",
+      "pt_BR": "Organize consultas SQL para facilitar a leitura.",
+      "ru": "Оформите SQL-запросы так, чтобы их было удобно читать."
      }
     },
     {
      "tool": "html-to-jsx",
      "reason": {
-      "en": "Convert HTML or SVG markup to JSX for React."
+      "en": "Convert HTML or SVG markup to JSX for React.",
+      "de": "Wandeln Sie HTML- oder SVG-Markup in JSX für React um.",
+      "es": "Convierte el marcado HTML o SVG a JSX para React.",
+      "fr": "Convertissez du balisage HTML ou SVG en JSX pour React.",
+      "pt_BR": "Converta marcação HTML ou SVG em JSX para o React.",
+      "ru": "Преобразуйте HTML или SVG в JSX для React."
      }
     },
     {
      "tool": "markdown-preview",
      "reason": {
-      "en": "See how the Markdown renders."
+      "en": "See how the Markdown renders.",
+      "de": "Sehen Sie, wie das Markdown dargestellt wird.",
+      "es": "Mira cómo se renderiza el Markdown.",
+      "fr": "Voyez comment le Markdown s’affiche.",
+      "pt_BR": "Veja como o Markdown é renderizado.",
+      "ru": "Посмотрите, как отображается Markdown."
      }
     },
     {
      "tool": "text-diff",
      "reason": {
-      "en": "Compare two versions side by side."
+      "en": "Compare two versions side by side.",
+      "de": "Vergleichen Sie zwei Versionen nebeneinander.",
+      "es": "Compara dos versiones lado a lado.",
+      "fr": "Comparez deux versions côte à côte.",
+      "pt_BR": "Compare duas versões lado a lado.",
+      "ru": "Сравните две версии рядом."
      }
     }
    ]
@@ -1017,7 +1536,7 @@
    "version": 1,
    "tool": "code-format",
    "facts": "d1925f29e4e03289",
-   "links": "d8c1882c4f62f5a2",
+   "links": "ad30e431bf6fdd5a",
    "tours": {
     "main": {
      "source": "7b0cc35f9376f6a5",
@@ -1042,6 +1561,47 @@
     }
    },
    "pages": {
+    "de": {
+     "front": "438c4ec3f02ed140",
+     "sections": {
+      "_top": {
+       "text": "892de96de4e31a02",
+       "refs": "45f08a2ae0af5c66"
+      },
+      "how": {
+       "text": "d786e4a872c44c6a",
+       "refs": "c27821844510b18c"
+      },
+      "steps": {
+       "text": "1daa0ae18c08dc75",
+       "refs": "67184dfaae860101"
+      },
+      "settings": {
+       "text": "d78ffcdf37dca2ac",
+       "refs": "0ed53ff72b6159e9"
+      },
+      "limits": {
+       "text": "6133be9b05cbf074",
+       "refs": "93b6571506e69d04"
+      },
+      "privacy": {
+       "text": "ea371938f89a9553",
+       "refs": "4650a78357f15afb"
+      },
+      "new-tab": {
+       "text": "f20da4affd9d2891",
+       "refs": "241a95032ba48577"
+      },
+      "faq": {
+       "text": "e1bf3d0f7c1e0ee6",
+       "refs": "b437103bd573a778"
+      },
+      "related": {
+       "text": "6e092719422dda30",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    },
     "en": {
      "front": "e770945db029e670",
      "sections": {
@@ -1079,6 +1639,170 @@
       },
       "related": {
        "text": "a80875a5ef6ed01d",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    },
+    "es": {
+     "front": "99e413e967db622c",
+     "sections": {
+      "_top": {
+       "text": "ccec43c6691832a9",
+       "refs": "b3496db756a1f8d3"
+      },
+      "how": {
+       "text": "531a2f4f98ebe3a7",
+       "refs": "e631c93ff9de2fb1"
+      },
+      "steps": {
+       "text": "7ecc28b0087e6224",
+       "refs": "be5e59fd0e745a45"
+      },
+      "settings": {
+       "text": "3eb79867a3a0f28b",
+       "refs": "3e7c8338c1434fb2"
+      },
+      "limits": {
+       "text": "7ac69069aedce3ff",
+       "refs": "93b6571506e69d04"
+      },
+      "privacy": {
+       "text": "c580002b1b9ab248",
+       "refs": "4650a78357f15afb"
+      },
+      "new-tab": {
+       "text": "47b24d4b51ec89e8",
+       "refs": "241a95032ba48577"
+      },
+      "faq": {
+       "text": "60e43b396be74558",
+       "refs": "5dd7941be0942621"
+      },
+      "related": {
+       "text": "80f00eee19b568be",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    },
+    "fr": {
+     "front": "f1ad3eb5a9a58842",
+     "sections": {
+      "_top": {
+       "text": "82e04c703e1ca3fb",
+       "refs": "e7cf3d996a75e883"
+      },
+      "how": {
+       "text": "f26f2fd3a09003b2",
+       "refs": "9b77a149073985ed"
+      },
+      "steps": {
+       "text": "4426bc837bfc39e2",
+       "refs": "14adff5e15b8ff3f"
+      },
+      "settings": {
+       "text": "88b3fbfd0f3337f4",
+       "refs": "5649369d1a46f2c5"
+      },
+      "limits": {
+       "text": "cfdb15f7e5934b75",
+       "refs": "93b6571506e69d04"
+      },
+      "privacy": {
+       "text": "a66182140200e9ee",
+       "refs": "4650a78357f15afb"
+      },
+      "new-tab": {
+       "text": "175cf136d2f33dd1",
+       "refs": "241a95032ba48577"
+      },
+      "faq": {
+       "text": "19f0533f7aa91fda",
+       "refs": "7eacbf9b85509d94"
+      },
+      "related": {
+       "text": "9cf45614661c6c72",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    },
+    "pt_BR": {
+     "front": "97ee8c047e09cb89",
+     "sections": {
+      "_top": {
+       "text": "811fe9f64b8363ad",
+       "refs": "de30f7eb6031a57b"
+      },
+      "how": {
+       "text": "8333d356df75bc45",
+       "refs": "c83fd68205045a00"
+      },
+      "steps": {
+       "text": "9522bc347018c04d",
+       "refs": "9952a10637573870"
+      },
+      "settings": {
+       "text": "00f5621dc0f24e1b",
+       "refs": "3f4d20a73bcf497c"
+      },
+      "limits": {
+       "text": "cfdb15f7e5934b75",
+       "refs": "93b6571506e69d04"
+      },
+      "privacy": {
+       "text": "1c447220bacbfe78",
+       "refs": "4650a78357f15afb"
+      },
+      "new-tab": {
+       "text": "bd53cd8df0cb6652",
+       "refs": "241a95032ba48577"
+      },
+      "faq": {
+       "text": "31651b8dd483244a",
+       "refs": "29cd6a545c1f5ca8"
+      },
+      "related": {
+       "text": "3aa666a26cdf799b",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    },
+    "ru": {
+     "front": "9255ff4b7518c4c3",
+     "sections": {
+      "_top": {
+       "text": "5fac741a4c97c5d3",
+       "refs": "b4f7a05197ca5809"
+      },
+      "how": {
+       "text": "3ee21bdc5450c809",
+       "refs": "91d974d3511938ad"
+      },
+      "steps": {
+       "text": "80d3320cdb681231",
+       "refs": "6b098daa291c5cec"
+      },
+      "settings": {
+       "text": "9e5e0829c402a548",
+       "refs": "64e445ecb87f7d61"
+      },
+      "limits": {
+       "text": "6e05d57a1298088d",
+       "refs": "93b6571506e69d04"
+      },
+      "privacy": {
+       "text": "a10e21117ad2feb2",
+       "refs": "4650a78357f15afb"
+      },
+      "new-tab": {
+       "text": "7695d015f1190e87",
+       "refs": "241a95032ba48577"
+      },
+      "faq": {
+       "text": "a363d735004cb7b0",
+       "refs": "2ff4408a6f25b4c2"
+      },
+      "related": {
+       "text": "228070ec3b187994",
        "refs": "7f8b85dbb5bbf36c"
       }
      }

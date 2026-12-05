@@ -3,7 +3,7 @@
  "version": 1,
  "from": {
   "version": "0.0.1",
-  "commit": "e7acf3f",
+  "commit": "e9a2756a",
   "dirty": false
  },
  "tool": "text-diff",
@@ -211,6 +211,35 @@
  "docs": {
   "tour": null,
   "pages": {
+   "de": {
+    "front": {
+     "slug": "compare-code",
+     "aliases": [
+      "/tools/text-diff/"
+     ],
+     "params": {
+      "settings": {},
+      "keyphrases": [
+       "textvergleich",
+       "code vergleichen",
+       "diff checker"
+      ]
+     },
+     "title": "Code vergleichen – zwei Texte nebeneinander",
+     "description": "Zwei Dateien oder zwei eingefügte Texte nebeneinander vergleichen, mit Syntaxhervorhebung und Live-Bearbeitung. Läuft im Tab; nichts wird gesendet.",
+     "draft": true,
+     "keywords": [
+      "textvergleich",
+      "diff checker",
+      "texte vergleichen",
+      "code vergleichen",
+      "zwei dateien vergleichen",
+      "diff nebeneinander",
+      "diff tool"
+     ]
+    },
+    "body": "\n# Code vergleichen – zwei Texte nebeneinander\n\n{{facts.summary}}\n\nDer Textvergleich ist der Weg aus den Tools zu „Code vergleichen“: Öffnen Sie ihn aus der Liste der Tools, der Suche oder der Palette, und die Erweiterung geht direkt zu „Code vergleichen“, dem Vergleich zweier Texte. Es gibt in DevTab.Dev einen Vergleich, und er ist derselbe, den Sie für Code nutzen.\n\n„Code vergleichen“ zeigt links das Original und rechts den geänderten Text. Geänderte Blöcke sind eingefärbt, die Zeilen sind auf beiden Seiten nummeriert, und ein Zähler sagt, wie viele Blöcke sich geändert haben und wie viele Zeilen hinzugekommen oder entfernt worden sind. Die Texte werden in der gewählten Sprache hervorgehoben; die Sprache wird am Dateinamen erkannt, wenn es einen gibt.\n\n## So funktioniert es {#how}\n\nLegen Sie eine oder zwei Dateien auf der Seite ab, öffnen Sie sie, fügen Sie auf jeder Seite einen Text ein oder schalten Sie eine Seite auf Bearbeiten und tippen Sie. Werden zwei Dateien auf einmal abgelegt, ist die erste das Original. Der Vergleich folgt jeder Änderung, und eine bearbeitete Seite lässt sich in eine Datei speichern.\n\nDer Vergleich läuft im Browser-Tab, in einem aus Rust kompilierten Modul, und funktioniert offline: Die Texte werden nie irgendwohin gesendet und nicht gespeichert. Bis Sie Ihre eigenen Texte mitbringen, wird ein Beispiel gezeigt.\n\n## Was auf Ihrem Computer bleibt {#privacy}\n\n{{facts.history}}\n\n## Fragen und Antworten {#faq}\n\n### Warum öffnet der Textvergleich „Code vergleichen“? {#faq.opens}\n\nDevTab.Dev hat einen Vergleich zweier Texte, „Code vergleichen“, und der Textvergleich ist der Weg dorthin aus den Tools: Die Liste, die Suche und die Palette finden ihn mit Wörtern wie diff, vergleichen und nebeneinander. Der Textvergleich hat keine eigene Seite; geöffnet, bittet er die Erweiterung, zu „Code vergleichen“ zu gehen.\n\n### Bringt mich „Zurück“ dorthin, wo ich war? {#faq.back}\n\nJa. Der Textvergleich ersetzt seine eigene Adresse durch die von „Code vergleichen“, statt eine hinzuzufügen, sodass „Zurück“ zur Seite führt, auf der Sie waren, bevor Sie ihn geöffnet haben.\n\n### Ist es sicher, meine Texte einzufügen? {#faq.safe}\n\nDer Textvergleich selbst sieht sie nie: Er nimmt keinen Text, gibt nichts an „Code vergleichen“ weiter, und sein Code stellt keine Netzwerkanfrage. Die Texte bringen Sie zu „Code vergleichen“. Was der Verlauf speichert: {{ui:history.records}}\n\n### Kann ich ihn öffnen, indem ich auf dem neuen Tab einen Text oder ein Diff einfüge? {#faq.paste}\n\nNein. Ein Vergleich braucht zwei Texte, und der neue Tab sieht nur den, den Sie einfügen, der Textvergleich bietet sich daher für einen eingefügten Text nicht an. Auch ein eingefügtes Unified Diff wird nicht erkannt. Öffnen Sie den Textvergleich oder „Code vergleichen“ und bringen Sie beide Texte dorthin.\n\n### Warum heißt es, er sei hier nicht verfügbar? {#faq.unavailable}\n\n{{ui:messages.unavailable}} Sie sehen diese Zeile, wenn die Seite, die das Tool zeigt, „Code vergleichen“ nicht öffnen kann: Sie hat keinen Vergleich, oder der Wechsel dorthin ist fehlgeschlagen. In der Erweiterung öffnet der Textvergleich „Code vergleichen“ sofort.\n\n## Verwandte Tools {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   },
    "en": {
     "front": {
      "slug": "compare-code",
@@ -239,6 +268,123 @@
      ]
     },
     "body": "\n# Compare code — diff two texts side by side\n\n{{facts.summary}}\n\nText Diff is the way to Compare code from the tools: open it from the list of tools, the search or the palette, and the\nextension goes straight to Compare code, the comparison of two texts. There is one comparison in DevTab.Dev, and it is\nthe same one you use for code.\n\nCompare code shows the original on the left and the changed text on the right. Changed blocks are coloured, the lines\nare numbered on both sides, and a counter says how many blocks changed and how many lines were added and removed. The\ntexts are highlighted in the language you choose; the language is picked from the file name when there is one.\n\n## How it works {#how}\n\nDrop one or two files on the page, open them, paste a text on each side, or switch a side to editing and type. With two\nfiles dropped at once, the first one is the original. The comparison follows every edit, and a side you edited can be\nsaved to a file.\n\nThe comparison runs in the browser tab, in a module compiled from Rust, and works offline: the texts are never sent\nanywhere and are not stored. Until you bring your own texts, an example is shown.\n\n## What stays on your computer {#privacy}\n\n{{facts.history}}\n\n## Questions and answers {#faq}\n\n### Why does Text Diff open Compare code? {#faq.opens}\n\nDevTab.Dev has one comparison of two texts, Compare code, and Text Diff is the way to it from the tools: the list, the\nsearch and the palette find it by words such as diff, compare and side by side. Text Diff has no page of its own;\nopened, it asks the extension to go to Compare code.\n\n### Will Back take me to where I was? {#faq.back}\n\nYes. Text Diff replaces its own address with Compare code's instead of adding one, so Back returns to the page you were\non before you opened it.\n\n### Is it safe to paste my texts? {#faq.safe}\n\nText Diff itself never sees them: it takes no text, hands nothing over to Compare code, and its code makes no network\nrequest. You bring the texts to Compare code. What the history keeps: {{ui:history.records}}\n\n### Can I open it by pasting a text or a diff on the new tab? {#faq.paste}\n\nNo. A comparison takes two texts, and the new tab sees the one you paste, so Text Diff does not offer itself for a\npasted text. A pasted unified diff is not recognised either. Open Text Diff, or Compare code, and bring both texts\nthere.\n\n### Why does it say it is not available here? {#faq.unavailable}\n\n{{ui:messages.unavailable}} You see this line when the page that shows the tool cannot open Compare code: it has no\ncomparison, or going there failed. In the extension, Text Diff opens Compare code at once.\n\n## Related tools {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   },
+   "es": {
+    "front": {
+     "slug": "compare-code",
+     "aliases": [
+      "/tools/text-diff/"
+     ],
+     "params": {
+      "settings": {},
+      "keyphrases": [
+       "diff de texto",
+       "comparar código",
+       "comparador diff"
+      ]
+     },
+     "title": "Comparar código: dos textos en paralelo",
+     "description": "Compara dos archivos o dos textos pegados en paralelo, con resaltado de sintaxis y edición en vivo. La comparación se hace en tu pestaña; no se envía nada.",
+     "draft": true,
+     "keywords": [
+      "diff de texto",
+      "comparador diff",
+      "comparar texto",
+      "comparar código",
+      "comparar dos archivos",
+      "diff en paralelo",
+      "herramienta diff"
+     ]
+    },
+    "body": "\n# Comparar código: diff de dos textos en paralelo\n\n{{facts.summary}}\n\nText Diff es el camino hacia Comparar código desde las herramientas: ábrelo desde la lista de herramientas, la búsqueda o\nla paleta, y la extensión va directamente a Comparar código, la comparación de dos textos. En DevTab.Dev hay una sola\ncomparación, y es la misma que usas para el código.\n\nComparar código muestra el original a la izquierda y el texto cambiado a la derecha. Los bloques cambiados van en color,\nlas líneas se numeran en ambos lados, y un contador dice cuántos bloques cambiaron y cuántas líneas se añadieron y\nquitaron. Los textos se resaltan en el lenguaje que elijas; el lenguaje se toma del nombre del archivo cuando lo hay.\n\n## Cómo funciona {#how}\n\nSuelta uno o dos archivos en la página, ábrelos, pega un texto en cada lado, o cambia un lado a edición y escribe. Con dos\narchivos soltados a la vez, el primero es el original. La comparación sigue cada edición, y un lado que editaste se puede\nguardar en un archivo.\n\nLa comparación se hace en la pestaña del navegador, en un módulo compilado desde Rust, y funciona sin conexión: los textos\nnunca se envían a ningún sitio y no se guardan. Hasta que traigas tus propios textos, se muestra un ejemplo.\n\n## Qué se queda en tu ordenador {#privacy}\n\n{{facts.history}}\n\n## Preguntas y respuestas {#faq}\n\n### ¿Por qué Text Diff abre Comparar código? {#faq.opens}\n\nDevTab.Dev tiene una sola comparación de dos textos, Comparar código, y Text Diff es el camino hacia ella desde las\nherramientas: la lista, la búsqueda y la paleta lo encuentran con palabras como diff, comparar y en paralelo. Text Diff no\ntiene página propia; al abrirlo, pide a la extensión que vaya a Comparar código.\n\n### ¿Me devuelve Atrás adonde estaba? {#faq.back}\n\nSí. Text Diff sustituye su propia dirección por la de Comparar código en lugar de añadir una, así que Atrás vuelve a la\npágina en la que estabas antes de abrirlo.\n\n### ¿Es seguro pegar mis textos? {#faq.safe}\n\nText Diff en sí nunca los ve: no toma ningún texto, no entrega nada a Comparar código, y su código no hace ninguna\npetición de red. Los textos los traes a Comparar código. Qué guarda el historial: {{ui:history.records}}\n\n### ¿Puedo abrirlo pegando un texto o un diff en la pestaña nueva? {#faq.paste}\n\nNo. Una comparación necesita dos textos, y la pestaña nueva ve solo el que pegas, así que Text Diff no se ofrece para un\ntexto pegado. Tampoco se reconoce un diff unificado pegado. Abre Text Diff, o Comparar código, y trae ahí los dos textos.\n\n### ¿Por qué dice que no está disponible aquí? {#faq.unavailable}\n\n{{ui:messages.unavailable}} Ves esta línea cuando la página que muestra la herramienta no puede abrir Comparar código: no\ntiene comparación, o ir hasta ella falló. En la extensión, Text Diff abre Comparar código al instante.\n\n## Herramientas relacionadas {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   },
+   "fr": {
+    "front": {
+     "slug": "compare-code",
+     "aliases": [
+      "/tools/text-diff/"
+     ],
+     "params": {
+      "settings": {},
+      "keyphrases": [
+       "diff de texte",
+       "comparer du code",
+       "comparateur de texte"
+      ]
+     },
+     "title": "Comparer du code — deux textes côte à côte",
+     "description": "Comparez deux fichiers ou deux textes collés côte à côte, avec coloration syntaxique et édition en direct. Comparaison dans l’onglet ; rien n’est envoyé.",
+     "draft": true,
+     "keywords": [
+      "diff de texte",
+      "comparateur de texte",
+      "comparer du texte",
+      "comparer du code",
+      "comparer deux fichiers",
+      "diff côte à côte",
+      "outil de diff",
+      "text diff"
+     ]
+    },
+    "body": "\n# Comparer du code — deux textes côte à côte\n\n{{facts.summary}}\n\nText Diff est le chemin vers Comparer du code depuis les outils : ouvrez-le depuis la liste des outils, la recherche ou la\npalette, et l’extension va droit à Comparer du code, la comparaison de deux textes. Il n’y a qu’une comparaison dans\nDevTab.Dev, et c’est la même que celle que vous utilisez pour le code.\n\nComparer du code montre l’original à gauche et le texte modifié à droite. Les blocs modifiés sont colorés, les lignes\nsont numérotées des deux côtés, et un compteur dit combien de blocs ont changé et combien de lignes ont été ajoutées et\nsupprimées. Les textes sont colorés dans le langage que vous choisissez ; le langage est pris d’après le nom du fichier\nquand il y en a un.\n\n## Comment ça marche {#how}\n\nDéposez un ou deux fichiers sur la page, ouvrez-les, collez un texte de chaque côté, ou passez un côté en édition et\ntapez. Avec deux fichiers déposés d’un coup, le premier est l’original. La comparaison suit chaque modification, et un\ncôté que vous avez modifié peut être enregistré dans un fichier.\n\nLa comparaison s’exécute dans l’onglet du navigateur, dans un module compilé depuis Rust, et fonctionne hors ligne : les\ntextes ne sont jamais envoyés ailleurs et ne sont pas stockés. Tant que vous n’apportez pas vos propres textes, un\nexemple est montré.\n\n## Ce qui reste sur votre ordinateur {#privacy}\n\n{{facts.history}}\n\n## Questions et réponses {#faq}\n\n### Pourquoi Text Diff ouvre-t-il Comparer du code ? {#faq.opens}\n\nDevTab.Dev a une seule comparaison de deux textes, Comparer du code, et Text Diff est le chemin qui y mène depuis les\noutils : la liste, la recherche et la palette le trouvent avec des mots comme diff, comparer et côte à côte. Text Diff\nn’a pas de page à lui ; ouvert, il demande à l’extension d’aller à Comparer du code.\n\n### Retour me ramènera-t-il là où j’étais ? {#faq.back}\n\nOui. Text Diff remplace sa propre adresse par celle de Comparer du code au lieu d’en ajouter une, si bien que Retour\nramène à la page où vous étiez avant de l’ouvrir.\n\n### Peut-on coller ses textes sans risque ? {#faq.safe}\n\nText Diff lui-même ne les voit jamais : il ne prend aucun texte, ne transmet rien à Comparer du code, et son code ne\nfait aucune requête réseau. Vous apportez les textes à Comparer du code. Ce que garde l’historique :\n{{ui:history.records}}\n\n### Puis-je l’ouvrir en collant un texte ou un diff dans le nouvel onglet ? {#faq.paste}\n\nNon. Une comparaison prend deux textes, et le nouvel onglet ne voit que celui que vous collez : Text Diff ne se propose\ndonc pas pour un texte collé. Un diff unifié collé n’est pas reconnu non plus. Ouvrez Text Diff, ou Comparer du code, et\napportez-y les deux textes.\n\n### Pourquoi dit-il qu’il n’est pas disponible ici ? {#faq.unavailable}\n\n{{ui:messages.unavailable}} Vous voyez cette ligne quand la page qui montre l’outil ne peut pas ouvrir Comparer du code :\nelle n’a pas de comparaison, ou l’accès a échoué. Dans l’extension, Text Diff ouvre aussitôt Comparer du code.\n\n## Outils liés {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   },
+   "pt_BR": {
+    "front": {
+     "slug": "compare-code",
+     "aliases": [
+      "/tools/text-diff/"
+     ],
+     "params": {
+      "settings": {},
+      "keyphrases": [
+       "diff de texto",
+       "comparar código",
+       "verificador de diff"
+      ]
+     },
+     "title": "Comparar código — dois textos lado a lado",
+     "description": "Compare dois arquivos ou dois textos colados lado a lado, com destaque de sintaxe e edição ao vivo. A comparação roda na guia do navegador; nada é enviado.",
+     "draft": true,
+     "keywords": [
+      "diff de texto",
+      "verificador de diff",
+      "comparar texto",
+      "comparar código",
+      "comparar dois arquivos",
+      "diff lado a lado",
+      "ferramenta de diff"
+     ]
+    },
+    "body": "\n# Comparar código — dois textos lado a lado\n\n{{facts.summary}}\n\nO Text Diff é o caminho para o Comparar código a partir das ferramentas: abra-o pela lista de ferramentas, pela busca ou\npela paleta, e a extensão vai direto para o Comparar código, a comparação de dois textos. Há uma só comparação no\nDevTab.Dev, e é a mesma que você usa para código.\n\nO Comparar código mostra o original à esquerda e o texto alterado à direita. Os blocos alterados são coloridos, as linhas\nsão numeradas dos dois lados, e um contador diz quantos blocos mudaram e quantas linhas foram adicionadas e removidas. Os\ntextos são destacados na linguagem que você escolher; a linguagem é escolhida pelo nome do arquivo quando há um.\n\n## Como funciona {#how}\n\nSolte um ou dois arquivos na página, abra-os, cole um texto em cada lado, ou mude um lado para edição e digite. Com dois\narquivos soltos de uma vez, o primeiro é o original. A comparação acompanha cada edição, e um lado que você editou pode ser\nsalvo em um arquivo.\n\nA comparação roda na guia do navegador, em um módulo compilado a partir de Rust, e funciona offline: os textos nunca são\nenviados a lugar nenhum e não são guardados. Até você trazer os seus textos, um exemplo é mostrado.\n\n## O que fica no seu computador {#privacy}\n\n{{facts.history}}\n\n## Perguntas e respostas {#faq}\n\n### Por que o Text Diff abre o Comparar código? {#faq.opens}\n\nO DevTab.Dev tem uma comparação de dois textos, o Comparar código, e o Text Diff é o caminho até ela a partir das\nferramentas: a lista, a busca e a paleta o encontram por palavras como diff, comparar e lado a lado. O Text Diff não tem\npágina própria; ao ser aberto, ele pede à extensão que vá para o Comparar código.\n\n### O botão Voltar me leva de volta ao lugar onde eu estava? {#faq.back}\n\nSim. O Text Diff substitui o próprio endereço pelo do Comparar código em vez de acrescentar um, então o Voltar retorna à\npágina em que você estava antes de abri-lo.\n\n### É seguro colar os meus textos? {#faq.safe}\n\nO próprio Text Diff nunca os vê: ele não recebe texto, não passa nada ao Comparar código, e o código dele não faz nenhuma\nrequisição de rede. Você traz os textos para o Comparar código. O que o histórico guarda: {{ui:history.records}}\n\n### Posso abri-lo colando um texto ou um diff na nova guia? {#faq.paste}\n\nNão. Uma comparação leva dois textos, e a nova guia vê só o que você cola, então o Text Diff não se oferece para um texto\ncolado. Um diff unificado colado também não é reconhecido. Abra o Text Diff, ou o Comparar código, e traga os dois textos\npara lá.\n\n### Por que ele diz que não está disponível aqui? {#faq.unavailable}\n\n{{ui:messages.unavailable}} Você vê esta linha quando a página que mostra a ferramenta não consegue abrir o Comparar\ncódigo: ela não tem comparação, ou a ida até lá falhou. Na extensão, o Text Diff abre o Comparar código na hora.\n\n## Ferramentas relacionadas {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   },
+   "ru": {
+    "front": {
+     "slug": "compare-code",
+     "aliases": [
+      "/tools/text-diff/"
+     ],
+     "params": {
+      "settings": {},
+      "keyphrases": [
+       "сравнение текстов",
+       "сравнить код",
+       "diff онлайн"
+      ]
+     },
+     "title": "Сравнение кода — diff двух текстов рядом",
+     "description": "Сравнивайте два файла или два вставленных текста рядом, с подсветкой синтаксиса и правкой на месте. Сравнение идёт во вкладке браузера; ничего не отправляется.",
+     "draft": true,
+     "keywords": [
+      "сравнение текстов",
+      "diff онлайн",
+      "сравнить текст",
+      "сравнить код",
+      "сравнить два файла",
+      "diff рядом",
+      "инструмент diff"
+     ]
+    },
+    "body": "\n# Сравнение кода — diff двух текстов рядом\n\n{{facts.summary}}\n\n«Сравнение текстов» — это путь из инструментов к разделу «Сравнение кода»: откройте его из списка инструментов, поиска или\nпалитры, и расширение сразу перейдёт в «Сравнение кода» — сравнение двух текстов. В DevTab.Dev одно сравнение, и это то же\nсамое, которым вы пользуетесь для кода.\n\n«Сравнение кода» показывает оригинал слева, а изменённый текст справа. Изменённые блоки подсвечены цветом, строки\nпронумерованы с обеих сторон, а счётчик говорит, сколько блоков изменилось и сколько строк добавлено и удалено. Тексты\nподсвечиваются на выбранном вами языке; язык выбирается по имени файла, если оно есть.\n\n## Как это работает {#how}\n\nПеретащите на страницу один или два файла, откройте их, вставьте по тексту с каждой стороны либо переключите сторону на\nправку и печатайте. Если перетащить сразу два файла, первый считается оригиналом. Сравнение следует за каждой правкой, а\nсторону, которую вы правили, можно сохранить в файл.\n\nСравнение выполняется во вкладке браузера, в модуле, скомпилированном из Rust, и работает без сети: тексты никуда не\nотправляются и не сохраняются. Пока вы не принесёте свои тексты, показывается пример.\n\n## Что остаётся на вашем компьютере {#privacy}\n\n{{facts.history}}\n\n## Вопросы и ответы {#faq}\n\n### Почему «Сравнение текстов» открывает «Сравнение кода»? {#faq.opens}\n\nВ DevTab.Dev одно сравнение двух текстов — «Сравнение кода», а «Сравнение текстов» — путь к нему из инструментов: список,\nпоиск и палитра находят его по словам вроде diff, сравнить и рядом. У «Сравнения текстов» нет своей страницы; открытое, оно\nпросит расширение перейти в «Сравнение кода».\n\n### Вернёт ли «Назад» туда, где я был? {#faq.back}\n\nДа. «Сравнение текстов» заменяет свой адрес адресом «Сравнения кода», а не добавляет новый, так что «Назад» возвращает на\nстраницу, где вы были до его открытия.\n\n### Безопасно ли вставлять мои тексты? {#faq.safe}\n\nСам инструмент «Сравнение текстов» их никогда не видит: он не принимает текст, ничего не передаёт в «Сравнение кода», а его\nкод не делает сетевых запросов. Тексты вы приносите в «Сравнение кода». Что хранит история: {{ui:history.records}}\n\n### Можно ли открыть его, вставив текст или diff на новой вкладке? {#faq.paste}\n\nНет. Для сравнения нужны два текста, а новая вкладка видит тот, который вы вставили, поэтому «Сравнение текстов» не\nпредлагает себя для вставленного текста. Вставленный унифицированный diff тоже не распознаётся. Откройте «Сравнение\nтекстов» или «Сравнение кода» и принесите оба текста туда.\n\n### Почему он говорит, что здесь недоступен? {#faq.unavailable}\n\n{{ui:messages.unavailable}} Вы видите эту строку, когда страница, показывающая инструмент, не может открыть «Сравнение\nкода»: в ней нет сравнения или переход не удался. В расширении «Сравнение текстов» сразу открывает «Сравнение кода».\n\n## Похожие инструменты {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
    }
   },
   "links": {
@@ -257,25 +403,45 @@
     {
      "tool": "json",
      "reason": {
-      "en": "Sort the keys of two JSON documents before comparing them."
+      "en": "Sort the keys of two JSON documents before comparing them.",
+      "de": "Sortieren Sie die Schlüssel zweier JSON-Dokumente, bevor Sie sie vergleichen.",
+      "es": "Ordena las claves de dos documentos JSON antes de compararlos.",
+      "fr": "Triez les clés de deux documents JSON avant de les comparer.",
+      "pt_BR": "Ordene as chaves de dois documentos JSON antes de compará-los.",
+      "ru": "Отсортируйте ключи двух документов JSON перед сравнением."
      }
     },
     {
      "tool": "code-format",
      "reason": {
-      "en": "Format both texts the same way first."
+      "en": "Format both texts the same way first.",
+      "de": "Formatieren Sie zuerst beide Texte gleich.",
+      "es": "Primero da a ambos textos el mismo formato.",
+      "fr": "Formatez d’abord les deux textes de la même façon.",
+      "pt_BR": "Formate os dois textos do mesmo jeito primeiro.",
+      "ru": "Сначала отформатируйте оба текста одинаково."
      }
     },
     {
      "tool": "lines",
      "reason": {
-      "en": "Sort both lists before comparing them."
+      "en": "Sort both lists before comparing them.",
+      "de": "Sortieren Sie beide Listen, bevor Sie sie vergleichen.",
+      "es": "Ordena ambas listas antes de compararlas.",
+      "fr": "Triez d’abord les deux listes avant de les comparer.",
+      "pt_BR": "Ordene as duas listas antes de compará-las.",
+      "ru": "Отсортируйте оба списка перед сравнением."
      }
     },
     {
      "tool": "sql-format",
      "reason": {
-      "en": "Lay out two queries the same way first."
+      "en": "Lay out two queries the same way first.",
+      "de": "Formatieren Sie zuerst beide Abfragen gleich.",
+      "es": "Primero da a las dos consultas el mismo formato.",
+      "fr": "Mettez d’abord deux requêtes en page de la même façon.",
+      "pt_BR": "Organize as duas consultas do mesmo jeito primeiro.",
+      "ru": "Сначала разложите два запроса одинаково."
      }
     }
    ]
@@ -284,9 +450,33 @@
    "version": 1,
    "tool": "text-diff",
    "facts": "a0af1e98d6615e98",
-   "links": "3cf714e506eeb44f",
+   "links": "5a5cdcb6cf95be1f",
    "tours": {},
    "pages": {
+    "de": {
+     "front": "5c174e8dcd5c6de3",
+     "sections": {
+      "_top": {
+       "text": "778ad8b62559c2c7",
+       "refs": "6fd92b99fd64de1f"
+      },
+      "how": {
+       "text": "74bf590a2c11826c"
+      },
+      "privacy": {
+       "text": "ea371938f89a9553",
+       "refs": "4650a78357f15afb"
+      },
+      "faq": {
+       "text": "f94776659a1c6d33",
+       "refs": "5a1a4e14777bd4fd"
+      },
+      "related": {
+       "text": "6e092719422dda30",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    },
     "en": {
      "front": "01bb468dcae659fd",
      "sections": {
@@ -307,6 +497,102 @@
       },
       "related": {
        "text": "a80875a5ef6ed01d",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    },
+    "es": {
+     "front": "d6fc1dd945f07bdb",
+     "sections": {
+      "_top": {
+       "text": "c1085b785da9d610",
+       "refs": "832d1eadfc4aff9a"
+      },
+      "how": {
+       "text": "479a2afe5c93c9d9"
+      },
+      "privacy": {
+       "text": "c580002b1b9ab248",
+       "refs": "4650a78357f15afb"
+      },
+      "faq": {
+       "text": "b11c5ff4050939e8",
+       "refs": "9e83fcd055ae09ed"
+      },
+      "related": {
+       "text": "80f00eee19b568be",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    },
+    "fr": {
+     "front": "533e1cdb49474039",
+     "sections": {
+      "_top": {
+       "text": "68a169bb4639a935",
+       "refs": "a39819c9e3066104"
+      },
+      "how": {
+       "text": "87077d4ed931f795"
+      },
+      "privacy": {
+       "text": "a66182140200e9ee",
+       "refs": "4650a78357f15afb"
+      },
+      "faq": {
+       "text": "fce86d0e2c8e91a2",
+       "refs": "2fdc3d43c876133a"
+      },
+      "related": {
+       "text": "9cf45614661c6c72",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    },
+    "pt_BR": {
+     "front": "3d6ff820fc2fec5a",
+     "sections": {
+      "_top": {
+       "text": "a27f02e0d856c56b",
+       "refs": "75c323260873fd0c"
+      },
+      "how": {
+       "text": "ba241bdacec66dbe"
+      },
+      "privacy": {
+       "text": "1c447220bacbfe78",
+       "refs": "4650a78357f15afb"
+      },
+      "faq": {
+       "text": "bb114f4477fe52df",
+       "refs": "4a078b7689fba6e9"
+      },
+      "related": {
+       "text": "3aa666a26cdf799b",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    },
+    "ru": {
+     "front": "607b0d24b7c6fe3c",
+     "sections": {
+      "_top": {
+       "text": "4f9808c77ab0da02",
+       "refs": "6e140f4f08eec280"
+      },
+      "how": {
+       "text": "4dea29ae4fde403f"
+      },
+      "privacy": {
+       "text": "a10e21117ad2feb2",
+       "refs": "4650a78357f15afb"
+      },
+      "faq": {
+       "text": "b1ecd992b1883527",
+       "refs": "9e697667f9aa2411"
+      },
+      "related": {
+       "text": "228070ec3b187994",
        "refs": "7f8b85dbb5bbf36c"
       }
      }

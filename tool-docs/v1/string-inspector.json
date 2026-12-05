@@ -3,7 +3,7 @@
  "version": 1,
  "from": {
   "version": "0.0.1",
-  "commit": "e7acf3f",
+  "commit": "e9a2756a",
   "dirty": false
  },
  "tool": "string-inspector",
@@ -960,6 +960,41 @@
    ]
   },
   "pages": {
+   "de": {
+    "front": {
+     "slug": "string-inspector",
+     "params": {
+      "demo": {
+       "tour": "main",
+       "poster": "invisible"
+      },
+      "settings": {},
+      "limits": [
+       "LIVE_INPUT",
+       "MAX_INPUT",
+       "MAX_VISIBLE",
+       "MAX_ROWS"
+      ],
+      "keyphrases": [
+       "string länge",
+       "unsichtbare zeichen finden"
+      ]
+     },
+     "title": "String-Inspektor: Bytes, unsichtbare Zeichen",
+     "description": "Zeichen, Codepunkte und UTF-8-Bytes eines Strings zählen und unsichtbare Zeichen, Richtungssteuerzeichen und Doppelgänger finden. Nichts verlässt den Computer.",
+     "draft": true,
+     "keywords": [
+      "zeichen zähler",
+      "string länge",
+      "utf-8 bytes zählen",
+      "unsichtbare zeichen",
+      "zero width space",
+      "homoglyphen erkennen",
+      "unicode inspektor"
+     ]
+    },
+    "body": "\n# String-Inspektor: Zeichen, Bytes, unsichtbare Zeichen\n\n{{facts.summary}}\n\n{{media.demo}}\n\nDer String-Inspektor sagt, wie lang ein Text in jedem Sinn ist, der für Programmierer zählt: Zeichen, wie ein Leser sie sieht, Unicode-Codepunkte, UTF-16-Code-Einheiten, UTF-8- und UTF-16-Bytes, Wörter und Zeilen. Er zeigt auch, was das Auge nicht sieht: Zero-Width-Spaces, Byte-Order-Marks, Steuerzeichen, die den Text umordnen, und Buchstaben anderer Schriften, die wie lateinische aussehen.\n\nEr läuft im Browser-Tab und funktioniert offline: Der Text wird nie irgendwohin gesendet. Die Zählungen folgen den Unicode-Daten dieses Browsers, und das Tool sagt, welche Version das ist.\n\n## So funktioniert es {#how}\n\nFügen Sie einen String in {{ui:panes.text}} ein oder tippen Sie ihn ein. {{ui:panes.summary}} gibt die Zählungen sofort an und sagt, ob der Text bereits in der Normalisierungsform NFC oder NFD vorliegt. Ist etwas im Text verdächtig, sagt eine Zeile unter der Zusammenfassung was: unsichtbare Zeichen, bidirektionale Steuerzeichen, Wörter, die Schriften mischen, Zeichen, die wie ASCII aussehen, einzelne Surrogate, Private-Use- oder nicht zugewiesene Codepunkte.\n\n{{ui:panes.visible}} zeigt den Text mit jedem unsichtbaren Zeichen durch eine kleine Marke mit seinem Kurznamen ersetzt, etwa ZWSP oder RLO. Kein Richtungssteuerzeichen erreicht die Seite, ein verstecktes kann also nicht umordnen, was Sie lesen. Darunter hat {{ui:panes.characters}} eine Zeile pro Codepunkt: seine Nummer, Kategorie, Schrift, UTF-8- und UTF-16-Bytes und ein Escape für Code. Namen gibt es für druckbares ASCII und für die Zeichen, die das Tool markiert.\n\n{{ui:panes.copySummary}} und {{ui:panes.copyTable}} kopieren die Zählungen und die Tabelle, die Tabelle als durch Tabulatoren getrennten Text.\n\nEin Text bis {{facts.limits.LIVE_INPUT}} UTF-16-Code-Einheiten wird bei jeder Änderung untersucht; ein längerer einen Moment nach der letzten Änderung, in einem Hintergrund-Worker, die Seite bleibt also bedienbar. Das Tool nimmt bis {{facts.limits.MAX_INPUT}} Code-Einheiten.\n\n## Schritt für Schritt {#steps}\n\n### Einen String zählen und finden, was darin versteckt ist {#tour.main}\n\n1. Text einfügen: 10 Zeichen brauchen 19 Bytes in UTF-8. {#step.main.counts}\n2. Ein unsichtbares Zeichen erhält eine Warnung und eine Marke im Text. {#step.main.invisible}\n3. Die Tabelle zeigt jeden Codepunkt: Nummer, Schrift und Bytes. {#step.main.table}\n\n### Richtungssteuerzeichen {#tour.bidi}\n\n{{media.shot.bidi}}\n\n1. Steuerzeichen, die den Text umordnen, wie bei Trojan Source, werden benannt. {#step.bidi.controls}\n\n### Doppelgänger-Zeichen {#tour.lookalikes}\n\n1. Typografische Anführungszeichen und Striche, die wie ASCII aussehen, werden aufgelistet. {#step.lookalikes.quotes}\n\n## Grenzen {#limits}\n\n{{facts.limits}}\n\n## Was auf Ihrem Computer bleibt {#privacy}\n\n{{facts.history}}\n\n## Vom neuen Tab aus {#new-tab}\n\n{{facts.newTab}}\n\n## Fragen und Antworten {#faq}\n\n### Warum weicht die Zeichenzahl von der Länge in JavaScript ab? {#faq.length}\n\nSie zählen Verschiedenes, und das Tool gibt jedes an. {{ui:summary.graphemes}} sind das, was ein Leser als ein Zeichen sieht ([UAX #29, Grapheme-Cluster](https://www.unicode.org/reports/tr29/#Grapheme_Cluster_Boundaries)). {{ui:summary.codePoints}} sind Unicode-Zeichen. {{ui:summary.utf16Units}} sind das, was [`String.length`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/length) in JavaScript liefert. Ein Daumen hoch 👍 ist 1 Zeichen, 1 Codepunkt und 2 UTF-16-Code-Einheiten. Mit Hautton 👍🏽 ist es noch 1 Zeichen, aber 2 Codepunkte und 4 Code-Einheiten. `é`, geschrieben als `e` und ein kombinierender Akzent, ist 1 Zeichen und 2 Codepunkte.\n\n### Wie viele Bytes braucht ein String in UTF-8? {#faq.bytes}\n\n{{ui:summary.utf8Bytes}} gibt es an. Ein Codepunkt braucht in UTF-8 1 bis 4 Bytes ([RFC 3629, Abschnitt 3](https://www.rfc-editor.org/rfc/rfc3629.html#section-3)): ASCII 1, Kyrillisch 2, Chinesisch 3 und ein Codepunkt über U+FFFF, wie die meisten Emoji, 4. So braucht `Привет мир`, 10 Zeichen, 19 Bytes. {{ui:summary.utf16Bytes}} sind immer das Doppelte der UTF-16-Code-Einheiten. Ein einzelnes Surrogat, die Hälfte eines UTF-16-Paares, ist kein gültiges Unicode: Das Tool warnt davor und zählt es in UTF-8 als U+FFFD, 3 Bytes, wie der Encoder des Browsers es schreibt.\n\n### Wie finde ich einen Zero-Width-Space oder andere unsichtbare Zeichen? {#faq.invisible}\n\nFügen Sie den Text ein. Eine Warnung listet die unsichtbaren Zeichen mit ihren Kurznamen und ihrer Häufigkeit auf, und {{ui:panes.visible}} zeigt jedes an seiner Stelle als Marke: ZWSP für einen Zero-Width-Space, BOM für U+FEFF, NBSP für ein geschütztes Leerzeichen, TAB, CR, SHY für einen weichen Trennstrich. Markiert werden Steuerzeichen, andere Leerzeichen als das einfache, Formatzeichen, Joiner, Richtungssteuerzeichen, Füller, Variationsselektoren und Tag-Zeichen. Das einfache Leerzeichen und der Zeilenumbruch werden nie markiert. Ein Joiner oder Variationsselektor in einem Emoji gehört zum Emoji und wird nicht markiert. Das Tool ändert den Text nicht, und es gibt keine Schaltfläche, die sie entfernt: {{ui:panes.characters}} gibt für jedes Zeichen sein {{ui:table.escape}} an, etwa `​`, um in Ihrem Code danach zu suchen.\n\n### Was ist das BOM-Zeichen am Anfang eines Textes? {#faq.bom}\n\nU+FEFF, die Byte-Order-Mark. Manche Programme schreiben sie als Signatur an den Anfang einer UTF-8-Datei, etwa einer CSV ([RFC 3629, Abschnitt 6](https://www.rfc-editor.org/rfc/rfc3629.html#section-6)); ein Programm, das sie nicht erwartet, liest sie als Teil des ersten Wertes. Das Tool markiert sie als BOM, warnt davor als unsichtbares Zeichen und zählt sie als 1 Codepunkt und 3 UTF-8-Bytes.\n\n### Was sind bidirektionale Steuerzeichen, und warum warnt das Tool davor? {#faq.bidi}\n\nEs sind unsichtbare Zeichen, die die Reihenfolge ändern, in der Text angezeigt wird, etwa RLO, das Right-to-Left-Override, und die Isolates LRI, RLI, FSI und PDI ([UAX #9, Abschnitt 2](https://www.unicode.org/reports/tr9/#Directional_Formatting_Characters)). In Quellcode versteckt, können sie ihn anders lesen lassen, als er wirkt, wie beim Trojan-Source-Angriff. Das Tool nennt jedes, das es findet. Keines erreicht die Seite: {{ui:panes.visible}} zeigt an seiner Stelle eine Marke, ein verstecktes kann also nicht umordnen, was Sie lesen.\n\n### Kann es Doppelgänger-Zeichen erkennen? {#faq.lookalikes}\n\nJa, zwei Arten. Zeichen, die wie ASCII aussehen, werden mit dem Zeichen aufgelistet, dem sie ähneln: typografische Anführungszeichen, Striche und das Minuszeichen sowie Vollbreitenformen wie `Ａ`. Ein Wort, das Buchstaben aus Lateinisch, Kyrillisch, Griechisch oder Armenisch mischt, etwa `pаypal` mit einem kyrillischen `а`, wird mit den Schriften zitiert, die es mischt. Ein Wort ganz in Kyrillisch oder Griechisch ist normaler Text und erhält keine Warnung. In {{ui:panes.characters}} zeigt die Spalte {{ui:table.script}}, zu welcher Schrift jeder Buchstabe gehört.\n\n### Was bedeuten NFC und NFD? {#faq.normalization}\n\nEs sind die Unicode-Normalisierungsformen ([UAX #15](https://www.unicode.org/reports/tr15/#Norm_Forms)). `é` kann ein Codepunkt sein, U+00E9 (NFC), oder `e` gefolgt von U+0301 (NFD): Beide sehen gleich aus, vergleichen sich aber als verschiedene Strings. Die Zeile {{ui:summary.normalization}} sagt, ob der Text schon NFC, NFD, {{ui:summary.nfcAndNfd}} oder {{ui:summary.neither}} ist. Eine Zeile unter der Zusammenfassung sagt, was NFC, NFD, NFKC und NFKD ändern würden, in Codepunkten und UTF-8-Bytes. NFKC und NFKD ersetzen auch Kompatibilitätszeichen, etwa ein Vollbreiten-`Ａ` durch `A`. Eine Folge von mehr als {{facts.limits.MAX_MARK_RUN}} kombinierenden Zeichen ist {{ui:summary.notChecked}}: Sie zu normalisieren würde das Tool sekundenlang aufhalten.\n\n### Wie lang darf ein Text sein? {#faq.limits}\n\nBis {{facts.limits.MAX_INPUT}} UTF-16-Code-Einheiten; darüber sagt das Tool {{ui:panes.tooLarge max=MAX_INPUT}} Bis {{facts.limits.LIVE_INPUT}} Code-Einheiten werden bei jeder Änderung untersucht. Ein längerer Text wird einen Moment nach der letzten Änderung in einem Hintergrund-Worker untersucht, und {{ui:panes.counting}} erscheint währenddessen. Die Zählungen und die Warnungen gelten für den ganzen Text; {{ui:panes.visible}} zeigt die ersten {{facts.limits.MAX_VISIBLE}} Codepunkte und {{ui:panes.characters}} die ersten {{facts.limits.MAX_ROWS}}.\n\n### Wird der eingefügte Text irgendwohin gesendet? {#faq.sent}\n\nNein. Das Tool zählt im Browser-Tab, sein Code stellt keine Netzwerkanfrage, und die Tabelle der Zeichennamen ist Teil des Tools, es funktioniert also auch offline. Mit Pro speichert der Verlauf den untersuchten Text in diesem Browser im Klartext: Ein Master-Passwort verschlüsselt ihn nicht. Die Verlaufsliste zeigt nur die Zählungen, nie den Text.\n\n### Welchen Standards und welcher Unicode-Version folgt es? {#faq.standards}\n\nDen Unicode-Daten dieses Browsers, und die Zusammenfassung sagt, welche Version das ist. Zeichen und Wörter folgen [UAX #29](https://www.unicode.org/reports/tr29/), die Normalisierung [UAX #15](https://www.unicode.org/reports/tr15/), Richtungssteuerzeichen [UAX #9](https://www.unicode.org/reports/tr9/), und die Spalte {{ui:table.category}} den General-Category-Werten von [UAX #44](https://www.unicode.org/reports/tr44/#General_Category_Values). Bytes werden so gezählt, wie [RFC 3629](https://www.rfc-editor.org/rfc/rfc3629.html#section-3) (UTF-8) und [RFC 2781](https://www.rfc-editor.org/rfc/rfc2781.html#section-2) (UTF-16) sie definieren. Ein Codepunkt, der Private-Use, in der Unicode-Version dieses Browsers nicht zugewiesen oder ein Noncharacter ist, erhält eine eigene Warnung.\n\n## Verwandte Tools {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   },
    "en": {
     "front": {
      "slug": "string-inspector",
@@ -994,6 +1029,147 @@
      ]
     },
     "body": "\n# String inspector: characters, bytes, invisible characters\n\n{{facts.summary}}\n\n{{media.demo}}\n\nThe String Inspector says how long a text is in every sense that matters to a programmer: characters as a reader sees\nthem, Unicode code points, UTF-16 code units, UTF-8 and UTF-16 bytes, words and lines. It also shows what the eye does\nnot: zero width spaces, byte order marks, controls that reorder the text, and letters of other scripts that look like\nLatin ones.\n\nIt runs in the browser tab and works offline: the text is never sent anywhere. The counts follow the Unicode data of\nthis browser, and the tool says which version that is.\n\n## How it works {#how}\n\nPaste or type a string into {{ui:panes.text}}. {{ui:panes.summary}} gives the counts at once, and says whether the text\nis already in the NFC or NFD normalization form. When something in the text is suspicious, a line under the summary\nsays what: invisible characters, bidirectional controls, words that mix scripts, characters that look like ASCII, lone\nsurrogates, private-use or unassigned code points.\n\n{{ui:panes.visible}} shows the text with each invisible character replaced by a small mark with its short name, such as\nZWSP or RLO. No direction control reaches the page, so a hidden one cannot reorder what you read. Below it,\n{{ui:panes.characters}} has a row per code point: its number, category, script, UTF-8 and UTF-16 bytes and an escape for\ncode. Names are given for printable ASCII and for the characters the tool marks.\n\n{{ui:panes.copySummary}} and {{ui:panes.copyTable}} copy the counts and the table, the table as tab-separated text.\n\nA text of up to {{facts.limits.LIVE_INPUT}} UTF-16 code units is inspected on every change; a longer one a moment after\nthe last edit, in a background worker, so the page keeps answering. The tool takes up to {{facts.limits.MAX_INPUT}}\ncode units.\n\n## Step by step {#steps}\n\n### Count a string and find what is hidden in it {#tour.main}\n\n1. Paste a text: 10 characters take 19 bytes in UTF-8. {#step.main.counts}\n2. An invisible character gets a warning and a mark in the text. {#step.main.invisible}\n3. The table shows each code point: its number, script and bytes. {#step.main.table}\n\n### Direction controls {#tour.bidi}\n\n{{media.shot.bidi}}\n\n1. Controls that reorder the text, as in Trojan Source, are named. {#step.bidi.controls}\n\n### Look-alike characters {#tour.lookalikes}\n\n1. Typographic quotes and dashes that look like ASCII are listed. {#step.lookalikes.quotes}\n\n## Limits {#limits}\n\n{{facts.limits}}\n\n## What stays on your computer {#privacy}\n\n{{facts.history}}\n\n## From the new tab {#new-tab}\n\n{{facts.newTab}}\n\n## Questions and answers {#faq}\n\n### Why is the character count different from the length in JavaScript? {#faq.length}\n\nThey count different things, and the tool gives each. {{ui:summary.graphemes}} are what a reader sees as one\ncharacter ([UAX #29, grapheme clusters](https://www.unicode.org/reports/tr29/#Grapheme_Cluster_Boundaries)).\n{{ui:summary.codePoints}} are Unicode characters. {{ui:summary.utf16Units}} are what\n[`String.length`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/length) gives\nin JavaScript. A thumbs-up 👍 is 1 character, 1 code point and 2 UTF-16 code units. With a skin tone 👍🏽 it is still\n1 character, but 2 code points and 4 code units. `é` written as `e` and a combining accent is 1 character and 2 code\npoints.\n\n### How many bytes does a string take in UTF-8? {#faq.bytes}\n\n{{ui:summary.utf8Bytes}} gives it. A code point takes 1 to 4 bytes in UTF-8 ([RFC 3629, section\n3](https://www.rfc-editor.org/rfc/rfc3629.html#section-3)): ASCII 1, Cyrillic 2, Chinese 3, and a code point above U+FFFF, as\nmost emoji are, 4. So `Привет мир`, 10 characters, takes 19 bytes. {{ui:summary.utf16Bytes}} are always twice the UTF-16\ncode units. A lone surrogate, half of a UTF-16 pair, is not valid Unicode: the tool warns of it, and counts it in UTF-8\nas U+FFFD, 3 bytes, as the browser's encoder writes it.\n\n### How do I find a zero width space or other invisible characters? {#faq.invisible}\n\nPaste the text. A warning lists the invisible characters by their short names and how many times each occurs, and\n{{ui:panes.visible}} shows each one in its place as a mark: ZWSP for a zero width space, BOM for U+FEFF, NBSP for a\nno-break space, TAB, CR, SHY for a soft hyphen. Marked are control characters, spaces other than the plain space, format\ncharacters, joiners, direction controls, fillers, variation selectors and tag characters. The plain space and the line\nbreak are never marked. A joiner or a variation selector inside an emoji is part of the emoji and is not marked. The\ntool does not change the text, and there is no button that removes them: {{ui:panes.characters}} gives each character's\n{{ui:table.escape}}, such as `\\u200B`, to search for in your code.\n\n### What is the BOM character at the start of a text? {#faq.bom}\n\nU+FEFF, the byte order mark. Some programs write it at the start of a UTF-8 file, such as a CSV, as a signature\n([RFC 3629, section 6](https://www.rfc-editor.org/rfc/rfc3629.html#section-6)); a program that does not expect it reads it as\npart of the first value. The tool marks it as BOM, warns of it as an invisible character, and counts it as 1 code point\nand 3 UTF-8 bytes.\n\n### What are bidirectional controls, and why does the tool warn about them? {#faq.bidi}\n\nThey are invisible characters that change the order in which text is displayed, such as RLO, the right-to-left\noverride, and the isolates LRI, RLI, FSI and PDI\n([UAX #9, section 2](https://www.unicode.org/reports/tr9/#Directional_Formatting_Characters)). Hidden in source code,\nthey can make it read differently from what it does, as in the Trojan Source attack. The tool names every one it finds.\nNone of them reaches the page: {{ui:panes.visible}} shows a mark in its place, so a hidden one cannot reorder what you\nread.\n\n### Can it detect look-alike characters? {#faq.lookalikes}\n\nYes, two kinds. Characters that look like ASCII are listed with the character they look like: typographic quotes, dashes\nand the minus sign, and full-width forms such as `Ａ`. A word that mixes letters of Latin, Cyrillic, Greek or Armenian,\nsuch as `pаypal` with a Cyrillic `а`, is quoted with the scripts it mixes. A word wholly in Cyrillic or Greek is\nordinary text and gets no warning. In {{ui:panes.characters}}, the {{ui:table.script}} column shows which script each\nletter belongs to.\n\n### What do NFC and NFD mean? {#faq.normalization}\n\nThey are the Unicode normalization forms ([UAX #15](https://www.unicode.org/reports/tr15/#Norm_Forms)). `é` can be one\ncode point, U+00E9 (NFC), or `e` followed by U+0301 (NFD): both look the same, but compare as different strings. The\n{{ui:summary.normalization}} line says whether the text is already NFC, NFD, {{ui:summary.nfcAndNfd}}, or\n{{ui:summary.neither}}. A line under the summary says what NFC, NFD, NFKC and NFKD would change, in code points and\nUTF-8 bytes. NFKC and NFKD also replace compatibility characters, such as a full-width `Ａ` with `A`. A run of more than\n{{facts.limits.MAX_MARK_RUN}} combining marks is {{ui:summary.notChecked}}: normalizing it would hold the tool for\nseconds.\n\n### How long a text can it take? {#faq.limits}\n\nUp to {{facts.limits.MAX_INPUT}} UTF-16 code units; above that the tool says {{ui:panes.tooLarge max=MAX_INPUT}} Up to\n{{facts.limits.LIVE_INPUT}} code units are inspected on every change. A longer text is inspected a moment after the last\nedit, in a background worker, and {{ui:panes.counting}} shows meanwhile. The counts and the warnings cover the whole\ntext; {{ui:panes.visible}} shows the first {{facts.limits.MAX_VISIBLE}} code points and {{ui:panes.characters}} the\nfirst {{facts.limits.MAX_ROWS}}.\n\n### Is the text I paste sent anywhere? {#faq.sent}\n\nNo. The tool counts in the browser tab, its code makes no network request, and the table of character names is part of\nthe tool, so it works offline too. With Pro, the history keeps the text you inspected in this browser, in clear: a\nmaster password does not encrypt it. The History list shows only the counts, never the text.\n\n### Which standards and Unicode version does it follow? {#faq.standards}\n\nThe Unicode data of this browser, and the summary says which version that is. Characters and words follow\n[UAX #29](https://www.unicode.org/reports/tr29/), normalization [UAX #15](https://www.unicode.org/reports/tr15/),\ndirection controls [UAX #9](https://www.unicode.org/reports/tr9/), and the {{ui:table.category}} column the General\nCategory values of [UAX #44](https://www.unicode.org/reports/tr44/#General_Category_Values). Bytes are counted as\n[RFC 3629](https://www.rfc-editor.org/rfc/rfc3629.html#section-3) (UTF-8) and\n[RFC 2781](https://www.rfc-editor.org/rfc/rfc2781.html#section-2) (UTF-16) define them. A code point that is private-use,\nunassigned in this browser's Unicode version, or a noncharacter gets a warning of its own.\n\n## Related tools {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   },
+   "es": {
+    "front": {
+     "slug": "string-inspector",
+     "params": {
+      "demo": {
+       "tour": "main",
+       "poster": "invisible"
+      },
+      "settings": {},
+      "limits": [
+       "LIVE_INPUT",
+       "MAX_INPUT",
+       "MAX_VISIBLE",
+       "MAX_ROWS"
+      ],
+      "keyphrases": [
+       "longitud de cadena",
+       "detector de caracteres invisibles"
+      ]
+     },
+     "title": "Inspector de cadenas: bytes e invisibles",
+     "description": "Cuenta caracteres, puntos de código y bytes UTF-8 de una cadena, y encuentra caracteres invisibles, controles de dirección y homoglifos. Nada sale de tu equipo.",
+     "draft": true,
+     "keywords": [
+      "contador de caracteres",
+      "longitud de cadena",
+      "contador de bytes utf-8",
+      "caracteres invisibles",
+      "espacio de ancho cero",
+      "detector de homoglifos",
+      "inspector unicode"
+     ]
+    },
+    "body": "\n# Inspector de cadenas: caracteres, bytes y caracteres invisibles\n\n{{facts.summary}}\n\n{{media.demo}}\n\nEl inspector de cadenas dice cuánto mide un texto en todos los sentidos que importan a un programador: caracteres tal\ncomo los ve un lector, puntos de código Unicode, unidades de código UTF-16, bytes UTF-8 y UTF-16, palabras y líneas.\nTambién muestra lo que el ojo no ve: espacios de ancho cero, marcas de orden de bytes, controles que reordenan el texto\ny letras de otras escrituras que se parecen a las latinas.\n\nSe ejecuta en la pestaña del navegador y funciona sin conexión: el texto no se envía nunca a ningún sitio. Los\nrecuentos siguen los datos Unicode de este navegador, y la herramienta dice qué versión es.\n\n## Cómo funciona {#how}\n\nPega o escribe una cadena en {{ui:panes.text}}. {{ui:panes.summary}} da los recuentos al instante e indica si el texto\nya está en la forma de normalización NFC o NFD. Cuando algo del texto resulta sospechoso, una línea bajo el resumen dice\nqué: caracteres invisibles, controles bidireccionales, palabras que mezclan escrituras, caracteres que parecen ASCII,\nsustitutos sueltos, puntos de código de uso privado o sin asignar.\n\n{{ui:panes.visible}} muestra el texto con cada carácter invisible sustituido por una pequeña marca con su nombre corto,\ncomo ZWSP o RLO. Ningún control de dirección llega a la página, así que uno oculto no puede reordenar lo que lees.\nDebajo, {{ui:panes.characters}} tiene una fila por punto de código: su número, categoría, escritura, bytes UTF-8 y\nUTF-16 y una secuencia de escape para código. Se dan nombres para el ASCII imprimible y para los caracteres que la\nherramienta marca.\n\n{{ui:panes.copySummary}} y {{ui:panes.copyTable}} copian los recuentos y la tabla, esta como texto separado por\ntabuladores.\n\nUn texto de hasta {{facts.limits.LIVE_INPUT}} unidades de código UTF-16 se inspecciona en cada cambio; uno más largo, un\nmomento después de la última edición, en un worker en segundo plano, así que la página sigue respondiendo. La\nherramienta admite hasta {{facts.limits.MAX_INPUT}} unidades de código.\n\n## Paso a paso {#steps}\n\n### Cuenta una cadena y encuentra lo que se esconde en ella {#tour.main}\n\n1. Pega un texto: 10 caracteres ocupan 19 bytes en UTF-8. {#step.main.counts}\n2. Un carácter invisible recibe un aviso y una marca en el texto. {#step.main.invisible}\n3. La tabla muestra cada punto de código: su número, escritura y bytes. {#step.main.table}\n\n### Controles de dirección {#tour.bidi}\n\n{{media.shot.bidi}}\n\n1. Se nombran los controles que reordenan el texto, como en Trojan Source. {#step.bidi.controls}\n\n### Caracteres parecidos {#tour.lookalikes}\n\n1. Se listan las comillas y rayas tipográficas que parecen ASCII. {#step.lookalikes.quotes}\n\n## Límites {#limits}\n\n{{facts.limits}}\n\n## Qué se queda en tu ordenador {#privacy}\n\n{{facts.history}}\n\n## Desde la pestaña nueva {#new-tab}\n\n{{facts.newTab}}\n\n## Preguntas y respuestas {#faq}\n\n### ¿Por qué el número de caracteres difiere de la longitud en JavaScript? {#faq.length}\n\nCuentan cosas distintas, y la herramienta da cada una. {{ui:summary.graphemes}} son lo que un lector ve como un solo\ncarácter ([UAX #29, grapheme clusters](https://www.unicode.org/reports/tr29/#Grapheme_Cluster_Boundaries)).\n{{ui:summary.codePoints}} son caracteres Unicode. {{ui:summary.utf16Units}} es lo que da\n[`String.length`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/length) en\nJavaScript. Un pulgar hacia arriba 👍 es 1 carácter, 1 punto de código y 2 unidades de código UTF-16. Con un tono de\npiel 👍🏽 sigue siendo 1 carácter, pero 2 puntos de código y 4 unidades de código. Una `é` escrita como `e` y un acento\ncombinante es 1 carácter y 2 puntos de código.\n\n### ¿Cuántos bytes ocupa una cadena en UTF-8? {#faq.bytes}\n\n{{ui:summary.utf8Bytes}} lo da. Un punto de código ocupa de 1 a 4 bytes en UTF-8 ([RFC 3629, sección\n3](https://www.rfc-editor.org/rfc/rfc3629.html#section-3)): ASCII 1, cirílico 2, chino 3, y un punto de código por\nencima de U+FFFF, como lo son la mayoría de los emoji, 4. Así, `Привет мир`, 10 caracteres, ocupa 19 bytes.\n{{ui:summary.utf16Bytes}} son siempre el doble de las unidades de código UTF-16. Un sustituto suelto, la mitad de un\npar UTF-16, no es Unicode válido: la herramienta lo avisa y lo cuenta en UTF-8 como U+FFFD, 3 bytes, como lo escribe el\ncodificador del navegador.\n\n### ¿Cómo encuentro un espacio de ancho cero u otros caracteres invisibles? {#faq.invisible}\n\nPega el texto. Un aviso lista los caracteres invisibles por sus nombres cortos y cuántas veces aparece cada uno, y\n{{ui:panes.visible}} muestra cada uno en su lugar como una marca: ZWSP para un espacio de ancho cero, BOM para U+FEFF,\nNBSP para un espacio de no separación, TAB, CR, SHY para un guion blando. Se marcan los caracteres de control, los\nespacios distintos del espacio normal, los caracteres de formato, los unidores, los controles de dirección, los\nrellenos, los selectores de variación y los caracteres de etiqueta. El espacio normal y el salto de línea nunca se\nmarcan. Un unidor o un selector de variación dentro de un emoji es parte del emoji y no se marca. La herramienta no\ncambia el texto, y no hay ningún botón que los elimine: {{ui:panes.characters}} da la {{ui:table.escape}} de cada\ncarácter, como `​`, para buscarla en tu código.\n\n### ¿Qué es el carácter BOM al principio de un texto? {#faq.bom}\n\nU+FEFF, la marca de orden de bytes. Algunos programas la escriben al principio de un archivo UTF-8, como un CSV, a modo\nde firma ([RFC 3629, sección 6](https://www.rfc-editor.org/rfc/rfc3629.html#section-6)); un programa que no la espera\nla lee como parte del primer valor. La herramienta la marca como BOM, la avisa como carácter invisible y la cuenta como\n1 punto de código y 3 bytes UTF-8.\n\n### ¿Qué son los controles bidireccionales y por qué los avisa la herramienta? {#faq.bidi}\n\nSon caracteres invisibles que cambian el orden en que se muestra el texto, como RLO, la anulación de derecha a\nizquierda, y los aislantes LRI, RLI, FSI y PDI\n([UAX #9, sección 2](https://www.unicode.org/reports/tr9/#Directional_Formatting_Characters)). Ocultos en el código\nfuente, pueden hacer que se lea distinto de lo que hace, como en el ataque Trojan Source. La herramienta nombra cada uno\nque encuentra. Ninguno llega a la página: {{ui:panes.visible}} muestra una marca en su lugar, así que uno oculto no\npuede reordenar lo que lees.\n\n### ¿Puede detectar caracteres parecidos? {#faq.lookalikes}\n\nSí, de dos clases. Los caracteres que parecen ASCII se listan con el carácter al que se parecen: comillas y rayas\ntipográficas y el signo menos, y formas de ancho completo como `Ａ`. Una palabra que mezcla letras latinas, cirílicas,\ngriegas o armenias, como `pаypal` con una `а` cirílica, se cita con las escrituras que mezcla. Una palabra totalmente en\ncirílico o griego es texto normal y no recibe aviso. En {{ui:panes.characters}}, la columna {{ui:table.script}} muestra\na qué escritura pertenece cada letra.\n\n### ¿Qué significan NFC y NFD? {#faq.normalization}\n\nSon las formas de normalización de Unicode ([UAX #15](https://www.unicode.org/reports/tr15/#Norm_Forms)). Una `é`\npuede ser un solo punto de código, U+00E9 (NFC), o una `e` seguida de U+0301 (NFD): las dos se ven igual, pero se\ncomparan como cadenas distintas. La línea {{ui:summary.normalization}} dice si el texto ya está en NFC, en NFD, en\n{{ui:summary.nfcAndNfd}} o en {{ui:summary.neither}}. Una línea bajo el resumen dice qué cambiarían NFC, NFD, NFKC y\nNFKD, en puntos de código y bytes UTF-8. NFKC y NFKD también sustituyen los caracteres de compatibilidad, como una `Ａ`\nde ancho completo por `A`. Una racha de más de {{facts.limits.MAX_MARK_RUN}} marcas combinantes queda\n{{ui:summary.notChecked}}: normalizarla bloquearía la herramienta durante segundos.\n\n### ¿Qué longitud de texto admite? {#faq.limits}\n\nHasta {{facts.limits.MAX_INPUT}} unidades de código UTF-16; por encima, la herramienta dice\n{{ui:panes.tooLarge max=MAX_INPUT}} Hasta {{facts.limits.LIVE_INPUT}} unidades de código se inspeccionan en cada\ncambio. Un texto más largo se inspecciona un momento después de la última edición, en un worker en segundo plano, y\nmientras tanto se muestra {{ui:panes.counting}}. Los recuentos y los avisos abarcan todo el texto;\n{{ui:panes.visible}} muestra los primeros {{facts.limits.MAX_VISIBLE}} puntos de código y {{ui:panes.characters}} los\nprimeros {{facts.limits.MAX_ROWS}}.\n\n### ¿Se envía a algún sitio el texto que pego? {#faq.sent}\n\nNo. La herramienta cuenta en la pestaña del navegador, su código no hace ninguna petición de red, y la tabla de nombres\nde caracteres forma parte de la herramienta, así que también funciona sin conexión. Con Pro, el historial guarda en este\nnavegador el texto que inspeccionaste, en claro: una contraseña maestra no lo cifra. La lista del Historial muestra solo\nlos recuentos, nunca el texto.\n\n### ¿Qué estándares y qué versión de Unicode sigue? {#faq.standards}\n\nLos datos Unicode de este navegador, y el resumen dice qué versión es. Los caracteres y las palabras siguen\n[UAX #29](https://www.unicode.org/reports/tr29/), la normalización [UAX #15](https://www.unicode.org/reports/tr15/), los\ncontroles de dirección [UAX #9](https://www.unicode.org/reports/tr9/), y la columna {{ui:table.category}} los valores de\nGeneral Category de [UAX #44](https://www.unicode.org/reports/tr44/#General_Category_Values). Los bytes se cuentan como\nlos definen [RFC 3629](https://www.rfc-editor.org/rfc/rfc3629.html#section-3) (UTF-8) y\n[RFC 2781](https://www.rfc-editor.org/rfc/rfc2781.html#section-2) (UTF-16). Un punto de código de uso privado, sin\nasignar en la versión de Unicode de este navegador, o un no-carácter recibe un aviso propio.\n\n## Herramientas relacionadas {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   },
+   "fr": {
+    "front": {
+     "slug": "string-inspector",
+     "params": {
+      "demo": {
+       "tour": "main",
+       "poster": "invisible"
+      },
+      "settings": {},
+      "limits": [
+       "LIVE_INPUT",
+       "MAX_INPUT",
+       "MAX_VISIBLE",
+       "MAX_ROWS"
+      ],
+      "keyphrases": [
+       "longueur d’une chaîne",
+       "détecteur de caractères invisibles"
+      ]
+     },
+     "title": "Inspecteur de chaînes : octets, invisibles",
+     "description": "Comptez caractères, points de code et octets UTF-8, trouvez caractères invisibles, contrôles de direction et sosies. Rien ne quitte votre ordinateur.",
+     "draft": true,
+     "keywords": [
+      "compteur de caractères",
+      "longueur d’une chaîne",
+      "compteur d’octets utf-8",
+      "caractères invisibles",
+      "espace de largeur nulle",
+      "détecteur d’homoglyphes",
+      "inspecteur unicode",
+      "string length"
+     ]
+    },
+    "body": "\n# Inspecteur de chaînes : caractères, octets, caractères invisibles\n\n{{facts.summary}}\n\n{{media.demo}}\n\nL’inspecteur de chaînes dit quelle est la longueur d’un texte dans chaque sens qui compte pour un programmeur : les\ncaractères tels qu’un lecteur les voit, les points de code Unicode, les unités de code UTF-16, les octets UTF-8 et\nUTF-16, les mots et les lignes. Il montre aussi ce que l’œil ne voit pas : espaces de largeur nulle, marques d’ordre des\noctets, contrôles qui réordonnent le texte, et lettres d’autres écritures qui ressemblent à des latines.\n\nIl tourne dans l’onglet du navigateur et fonctionne hors ligne : le texte n’est jamais envoyé ailleurs. Les comptes\nsuivent les données Unicode de ce navigateur, et l’outil dit de quelle version il s’agit.\n\n## Comment ça marche {#how}\n\nCollez ou saisissez une chaîne dans {{ui:panes.text}}. {{ui:panes.summary}} donne aussitôt les comptes, et dit si le\ntexte est déjà en forme de normalisation NFC ou NFD. Quand quelque chose dans le texte est suspect, une ligne sous le\nrésumé dit quoi : caractères invisibles, contrôles bidirectionnels, mots qui mêlent des écritures, caractères qui\nressemblent à de l’ASCII, substituts isolés, points de code d’usage privé ou non attribués.\n\n{{ui:panes.visible}} montre le texte avec chaque caractère invisible remplacé par une petite marque avec son nom court,\ncomme ZWSP ou RLO. Aucun contrôle de direction n’atteint la page : un contrôle caché ne peut donc pas réordonner ce que\nvous lisez. Dessous, {{ui:panes.characters}} a une ligne par point de code : son numéro, sa catégorie, son écriture, ses\noctets UTF-8 et UTF-16 et une séquence d’échappement pour le code. Les noms sont donnés pour l’ASCII imprimable et pour\nles caractères que l’outil marque.\n\n{{ui:panes.copySummary}} et {{ui:panes.copyTable}} copient les comptes et le tableau, le tableau comme du texte séparé\npar des tabulations.\n\nUn texte jusqu’à {{facts.limits.LIVE_INPUT}} unités de code UTF-16 est inspecté à chaque modification ; un plus long un\ninstant après la dernière modification, dans un worker en arrière-plan, la page reste donc réactive. L’outil accepte\njusqu’à {{facts.limits.MAX_INPUT}} unités de code.\n\n## Pas à pas {#steps}\n\n### Compter une chaîne et trouver ce qui s’y cache {#tour.main}\n\n1. Collez un texte : 10 caractères prennent 19 octets en UTF-8. {#step.main.counts}\n2. Un caractère invisible reçoit un avertissement et une marque dans le texte. {#step.main.invisible}\n3. Le tableau montre chaque point de code : son numéro, son écriture, ses octets. {#step.main.table}\n\n### Contrôles de direction {#tour.bidi}\n\n{{media.shot.bidi}}\n\n1. Les contrôles qui réordonnent le texte, comme dans Trojan Source, sont nommés. {#step.bidi.controls}\n\n### Caractères sosies {#tour.lookalikes}\n\n1. Les guillemets et tirets typographiques qui ressemblent à de l’ASCII sont listés. {#step.lookalikes.quotes}\n\n## Limites {#limits}\n\n{{facts.limits}}\n\n## Ce qui reste sur votre ordinateur {#privacy}\n\n{{facts.history}}\n\n## Depuis le nouvel onglet {#new-tab}\n\n{{facts.newTab}}\n\n## Questions et réponses {#faq}\n\n### Pourquoi le nombre de caractères diffère-t-il de la longueur en JavaScript ? {#faq.length}\n\nIls comptent des choses différentes, et l’outil donne chacune. {{ui:summary.graphemes}} sont ce qu’un lecteur voit comme\nun seul caractère ([UAX #29, grapheme clusters](https://www.unicode.org/reports/tr29/#Grapheme_Cluster_Boundaries)).\n{{ui:summary.codePoints}} sont les caractères Unicode. {{ui:summary.utf16Units}} sont ce que donne\n[`String.length`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/length) en\nJavaScript. Un pouce levé 👍 fait 1 caractère, 1 point de code et 2 unités de code UTF-16. Avec une teinte de peau 👍🏽,\nc’est toujours 1 caractère, mais 2 points de code et 4 unités de code. `é` écrit comme `e` suivi d’un accent combinant\nfait 1 caractère et 2 points de code.\n\n### Combien d’octets une chaîne prend-elle en UTF-8 ? {#faq.bytes}\n\n{{ui:summary.utf8Bytes}} le donne. Un point de code prend de 1 à 4 octets en UTF-8 ([RFC 3629, section\n3](https://www.rfc-editor.org/rfc/rfc3629.html#section-3)) : l’ASCII 1, le cyrillique 2, le chinois 3, et un point de code\nau-dessus de U+FFFF, comme la plupart des emojis, 4. Ainsi `Привет мир`, 10 caractères, prend 19 octets.\n{{ui:summary.utf16Bytes}} valent toujours le double des unités de code UTF-16. Un substitut isolé, moitié d’une paire\nUTF-16, n’est pas de l’Unicode valide : l’outil le signale, et le compte en UTF-8 comme U+FFFD, 3 octets, comme\nl’encodeur du navigateur l’écrit.\n\n### Comment trouver une espace de largeur nulle ou d’autres caractères invisibles ? {#faq.invisible}\n\nCollez le texte. Un avertissement liste les caractères invisibles par leurs noms courts et le nombre de fois que chacun\napparaît, et {{ui:panes.visible}} montre chacun à sa place comme une marque : ZWSP pour une espace de largeur nulle, BOM\npour U+FEFF, NBSP pour une espace insécable, TAB, CR, SHY pour un trait d’union conditionnel. Sont marqués les caractères\nde contrôle, les espaces autres que l’espace simple, les caractères de format, les liants, les contrôles de direction,\nles caractères de remplissage, les sélecteurs de variation et les caractères d’étiquette. L’espace simple et le saut de\nligne ne sont jamais marqués. Un liant ou un sélecteur de variation dans un emoji fait partie de l’emoji et n’est pas\nmarqué. L’outil ne change pas le texte, et il n’y a aucun bouton qui les retire : {{ui:panes.characters}} donne\nl’{{ui:table.escape}} de chaque caractère, comme `​`, à chercher dans votre code.\n\n### Qu’est-ce que le caractère BOM au début d’un texte ? {#faq.bom}\n\nU+FEFF, la marque d’ordre des octets. Certains programmes l’écrivent au début d’un fichier UTF-8, comme un CSV, en\nsignature ([RFC 3629, section 6](https://www.rfc-editor.org/rfc/rfc3629.html#section-6)) ; un programme qui ne l’attend pas\nla lit comme une partie de la première valeur. L’outil la marque BOM, la signale comme un caractère invisible, et la\ncompte comme 1 point de code et 3 octets UTF-8.\n\n### Que sont les contrôles bidirectionnels, et pourquoi l’outil les signale-t-il ? {#faq.bidi}\n\nCe sont des caractères invisibles qui changent l’ordre dans lequel le texte est affiché, comme RLO, le forçage de droite\nà gauche, et les isolats LRI, RLI, FSI et PDI\n([UAX #9, section 2](https://www.unicode.org/reports/tr9/#Directional_Formatting_Characters)). Cachés dans un code\nsource, ils peuvent le faire lire autrement que ce qu’il fait, comme dans l’attaque Trojan Source. L’outil nomme chacun\nde ceux qu’il trouve. Aucun n’atteint la page : {{ui:panes.visible}} montre une marque à sa place, un contrôle caché ne\npeut donc pas réordonner ce que vous lisez.\n\n### Peut-il détecter les caractères sosies ? {#faq.lookalikes}\n\nOui, de deux sortes. Les caractères qui ressemblent à de l’ASCII sont listés avec le caractère auquel ils ressemblent :\nguillemets et tirets typographiques et signe moins, et formes pleine chasse comme `Ａ`. Un mot qui mêle des lettres\nlatines, cyrilliques, grecques ou arméniennes, comme `pаypal` avec un `а` cyrillique, est cité avec les écritures qu’il\nmêle. Un mot entièrement en cyrillique ou en grec est du texte ordinaire et ne reçoit aucun avertissement. Dans\n{{ui:panes.characters}}, la colonne {{ui:table.script}} montre à quelle écriture appartient chaque lettre.\n\n### Que signifient NFC et NFD ? {#faq.normalization}\n\nCe sont les formes de normalisation Unicode ([UAX #15](https://www.unicode.org/reports/tr15/#Norm_Forms)). `é` peut être\nun seul point de code, U+00E9 (NFC), ou `e` suivi de U+0301 (NFD) : les deux ont le même aspect, mais se comparent comme\ndes chaînes différentes. La ligne {{ui:summary.normalization}} dit si le texte est déjà en NFC, NFD,\n{{ui:summary.nfcAndNfd}}, ou {{ui:summary.neither}}. Une ligne sous le résumé dit ce que NFC, NFD, NFKC et NFKD\nchangeraient, en points de code et en octets UTF-8. NFKC et NFKD remplacent aussi les caractères de compatibilité, comme\nun `Ａ` pleine chasse par `A`. Une suite de plus de {{facts.limits.MAX_MARK_RUN}} marques combinantes est\n{{ui:summary.notChecked}} : la normaliser bloquerait l’outil pendant des secondes.\n\n### Quelle longueur de texte peut-il prendre ? {#faq.limits}\n\nJusqu’à {{facts.limits.MAX_INPUT}} unités de code UTF-16 ; au-delà l’outil dit {{ui:panes.tooLarge max=MAX_INPUT}}\nJusqu’à {{facts.limits.LIVE_INPUT}} unités de code sont inspectées à chaque modification. Un texte plus long est inspecté\nun instant après la dernière modification, dans un worker en arrière-plan, et {{ui:panes.counting}} s’affiche entre-temps.\nLes comptes et les avertissements couvrent tout le texte ; {{ui:panes.visible}} montre les {{facts.limits.MAX_VISIBLE}}\npremiers points de code et {{ui:panes.characters}} les {{facts.limits.MAX_ROWS}} premiers.\n\n### Le texte que je colle est-il envoyé quelque part ? {#faq.sent}\n\nNon. L’outil compte dans l’onglet du navigateur, son code ne fait aucune requête réseau, et la table des noms de\ncaractères fait partie de l’outil : il fonctionne donc hors ligne. Avec Pro, l’historique garde dans ce navigateur le\ntexte que vous avez inspecté, en clair : un mot de passe principal ne le chiffre pas. La liste de l’historique ne montre\nque les comptes, jamais le texte.\n\n### Quelles normes et quelle version d’Unicode suit-il ? {#faq.standards}\n\nLes données Unicode de ce navigateur, et le résumé dit de quelle version il s’agit. Les caractères et les mots suivent\nl’[UAX #29](https://www.unicode.org/reports/tr29/), la normalisation l’[UAX #15](https://www.unicode.org/reports/tr15/),\nles contrôles de direction l’[UAX #9](https://www.unicode.org/reports/tr9/), et la colonne {{ui:table.category}} les\nvaleurs de General Category de l’[UAX #44](https://www.unicode.org/reports/tr44/#General_Category_Values). Les octets sont\ncomptés comme les définissent la [RFC 3629](https://www.rfc-editor.org/rfc/rfc3629.html#section-3) (UTF-8) et la\n[RFC 2781](https://www.rfc-editor.org/rfc/rfc2781.html#section-2) (UTF-16). Un point de code d’usage privé, non attribué\ndans la version d’Unicode de ce navigateur, ou non-caractère reçoit un avertissement à part.\n\n## Outils liés {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   },
+   "pt_BR": {
+    "front": {
+     "slug": "string-inspector",
+     "params": {
+      "demo": {
+       "tour": "main",
+       "poster": "invisible"
+      },
+      "settings": {},
+      "limits": [
+       "LIVE_INPUT",
+       "MAX_INPUT",
+       "MAX_VISIBLE",
+       "MAX_ROWS"
+      ],
+      "keyphrases": [
+       "contador de caracteres",
+       "detector de caracteres invisíveis"
+      ]
+     },
+     "title": "Inspetor de strings e caracteres invisíveis",
+     "description": "Conte caracteres, code points e bytes UTF-8 de uma string e encontre caracteres invisíveis, controles de direção e sósias. Nada sai do seu computador.",
+     "draft": true,
+     "keywords": [
+      "contador de caracteres",
+      "tamanho de string",
+      "contador de bytes utf-8",
+      "caracteres invisíveis",
+      "zero width space",
+      "detector de homóglifos",
+      "inspetor unicode"
+     ]
+    },
+    "body": "\n# Inspetor de strings: caracteres, bytes, caracteres invisíveis\n\n{{facts.summary}}\n\n{{media.demo}}\n\nO Inspetor de Strings diz o tamanho de um texto em todos os sentidos que importam a quem programa: caracteres como o\nleitor os vê, code points Unicode, unidades de código UTF-16, bytes em UTF-8 e UTF-16, palavras e linhas. Ele também\nmostra o que o olho não vê: espaços de largura zero, marcas de ordem de bytes, controles que reordenam o texto e letras\nde outros alfabetos que parecem latinas.\n\nEle roda na aba do navegador e funciona offline: o texto nunca é enviado a lugar nenhum. As contagens seguem os dados\nUnicode deste navegador, e a ferramenta diz qual é a versão.\n\n## Como funciona {#how}\n\nCole ou digite uma string em {{ui:panes.text}}. {{ui:panes.summary}} dá as contagens na hora e diz se o texto já está na\nforma de normalização NFC ou NFD. Quando algo no texto é suspeito, uma linha abaixo do resumo diz o quê: caracteres\ninvisíveis, controles bidirecionais, palavras que misturam alfabetos, caracteres parecidos com ASCII, surrogates\nisolados, code points de uso privado ou não atribuídos.\n\n{{ui:panes.visible}} mostra o texto com cada caractere invisível trocado por uma pequena marca com seu nome curto, como\nZWSP ou RLO. Nenhum controle de direção chega à página, então um controle oculto não pode reordenar o que você lê.\nAbaixo, {{ui:panes.characters}} tem uma linha por code point: seu número, categoria, alfabeto, bytes UTF-8 e UTF-16 e uma\nsequência de escape para código. Os nomes são dados para o ASCII imprimível e para os caracteres que a ferramenta marca.\n\n{{ui:panes.copySummary}} e {{ui:panes.copyTable}} copiam as contagens e a tabela, a tabela como texto separado por\ntabulações.\n\nUm texto de até {{facts.limits.LIVE_INPUT}} unidades de código UTF-16 é inspecionado a cada alteração; um mais longo,\num instante depois da última edição, em um worker em segundo plano, então a página continua respondendo. A ferramenta\naceita até {{facts.limits.MAX_INPUT}} unidades de código.\n\n## Passo a passo {#steps}\n\n### Contar uma string e achar o que está escondido nela {#tour.main}\n\n1. Cole um texto: 10 caracteres ocupam 19 bytes em UTF-8. {#step.main.counts}\n2. Um caractere invisível recebe um aviso e uma marca no texto. {#step.main.invisible}\n3. A tabela mostra cada code point: número, alfabeto e bytes. {#step.main.table}\n\n### Controles de direção {#tour.bidi}\n\n{{media.shot.bidi}}\n\n1. Controles que reordenam o texto, como no Trojan Source, são nomeados. {#step.bidi.controls}\n\n### Caracteres parecidos {#tour.lookalikes}\n\n1. Aspas e traços tipográficos que parecem ASCII são listados. {#step.lookalikes.quotes}\n\n## Limites {#limits}\n\n{{facts.limits}}\n\n## O que fica no seu computador {#privacy}\n\n{{facts.history}}\n\n## A partir da nova guia {#new-tab}\n\n{{facts.newTab}}\n\n## Perguntas e respostas {#faq}\n\n### Por que a contagem de caracteres é diferente do length do JavaScript? {#faq.length}\n\nElas contam coisas diferentes, e a ferramenta mostra cada uma. {{ui:summary.graphemes}} são o que um leitor vê como um\nsó caractere ([UAX #29, grapheme clusters](https://www.unicode.org/reports/tr29/#Grapheme_Cluster_Boundaries)).\n{{ui:summary.codePoints}} são os caracteres Unicode. {{ui:summary.utf16Units}} são o que\n[`String.length`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/length) dá em\nJavaScript. Um polegar para cima 👍 é 1 caractere, 1 code point e 2 unidades de código UTF-16. Com um tom de pele 👍🏽\ncontinua sendo 1 caractere, mas 2 code points e 4 unidades de código. Um `é` escrito como `e` mais um acento combinante\né 1 caractere e 2 code points.\n\n### Quantos bytes uma string ocupa em UTF-8? {#faq.bytes}\n\n{{ui:summary.utf8Bytes}} dá a resposta. Um code point ocupa de 1 a 4 bytes em UTF-8 ([RFC 3629, seção\n3](https://www.rfc-editor.org/rfc/rfc3629.html#section-3)): ASCII 1, cirílico 2, chinês 3, e um code point acima de\nU+FFFF, como a maioria dos emojis, 4. Assim, `Привет мир`, 10 caracteres, ocupa 19 bytes. {{ui:summary.utf16Bytes}}\nsão sempre o dobro das unidades de código UTF-16. Um surrogate isolado, metade de um par UTF-16, não é Unicode válido:\na ferramenta avisa e o conta em UTF-8 como U+FFFD, 3 bytes, como o codificador do navegador o escreve.\n\n### Como encontro um espaço de largura zero ou outros caracteres invisíveis? {#faq.invisible}\n\nCole o texto. Um aviso lista os caracteres invisíveis por seus nomes curtos e quantas vezes cada um ocorre, e\n{{ui:panes.visible}} mostra cada um em seu lugar como uma marca: ZWSP para um espaço de largura zero, BOM para U+FEFF,\nNBSP para um espaço não separável, TAB, CR, SHY para um hífen condicional. São marcados os caracteres de controle,\nespaços que não sejam o espaço comum, caracteres de formatação, joiners, controles de direção, preenchimentos,\nseletores de variação e caracteres de tag. O espaço comum e a quebra de linha nunca são marcados. Um joiner ou um\nseletor de variação dentro de um emoji faz parte do emoji e não é marcado. A ferramenta não altera o texto, e não há\nbotão que os remova: {{ui:panes.characters}} dá o {{ui:table.escape}} de cada caractere, como `​`, para você\nprocurar no seu código.\n\n### O que é o caractere BOM no início de um texto? {#faq.bom}\n\nU+FEFF, a marca de ordem de bytes (byte order mark). Alguns programas a escrevem no início de um arquivo UTF-8, como um\nCSV, como assinatura ([RFC 3629, seção 6](https://www.rfc-editor.org/rfc/rfc3629.html#section-6)); um programa que não a\nespera a lê como parte do primeiro valor. A ferramenta a marca como BOM, avisa dela como caractere invisível e a conta\ncomo 1 code point e 3 bytes UTF-8.\n\n### O que são controles bidirecionais, e por que a ferramenta avisa deles? {#faq.bidi}\n\nSão caracteres invisíveis que mudam a ordem em que o texto é exibido, como o RLO, a substituição da direção para a\nesquerda (right-to-left override), e os isolados LRI, RLI, FSI e PDI\n([UAX #9, seção 2](https://www.unicode.org/reports/tr9/#Directional_Formatting_Characters)). Escondidos no código-fonte,\npodem fazê-lo parecer diferente do que ele faz, como no ataque Trojan Source. A ferramenta nomeia cada um que encontra.\nNenhum deles chega à página: {{ui:panes.visible}} mostra uma marca no lugar, então um controle oculto não pode reordenar\no que você lê.\n\n### Ele detecta caracteres parecidos? {#faq.lookalikes}\n\nSim, de dois tipos. Caracteres que parecem ASCII são listados com o caractere a que se parecem: aspas e traços\ntipográficos e o sinal de menos, e formas de largura total como `Ａ`. Uma palavra que mistura letras latinas, cirílicas,\ngregas ou armênias, como `pаypal` com um `а` cirílico, é citada com os alfabetos que mistura. Uma palavra toda em\ncirílico ou grego é texto comum e não recebe aviso. Em {{ui:panes.characters}}, a coluna {{ui:table.script}} mostra a\nque alfabeto cada letra pertence.\n\n### O que significam NFC e NFD? {#faq.normalization}\n\nSão as formas de normalização do Unicode ([UAX #15](https://www.unicode.org/reports/tr15/#Norm_Forms)). Um `é` pode ser\num só code point, U+00E9 (NFC), ou `e` seguido de U+0301 (NFD): os dois têm a mesma aparência, mas são comparados como\nstrings diferentes. A linha {{ui:summary.normalization}} diz se o texto já está em NFC, NFD, {{ui:summary.nfcAndNfd}} ou\n{{ui:summary.neither}}. Uma linha abaixo do resumo diz o que NFC, NFD, NFKC e NFKD mudariam, em code points e bytes\nUTF-8. NFKC e NFKD também substituem caracteres de compatibilidade, como um `Ａ` de largura total por `A`. Uma sequência\nde mais de {{facts.limits.MAX_MARK_RUN}} marcas combinantes é {{ui:summary.notChecked}}: normalizá-la prenderia a\nferramenta por segundos.\n\n### Que tamanho de texto ele aguenta? {#faq.limits}\n\nAté {{facts.limits.MAX_INPUT}} unidades de código UTF-16; acima disso a ferramenta diz {{ui:panes.tooLarge max=MAX_INPUT}}\nAté {{facts.limits.LIVE_INPUT}} unidades de código são inspecionadas a cada alteração. Um texto mais longo é inspecionado\num instante depois da última edição, em um worker em segundo plano, e {{ui:panes.counting}} aparece enquanto isso. As\ncontagens e os avisos cobrem o texto inteiro; {{ui:panes.visible}} mostra os primeiros {{facts.limits.MAX_VISIBLE}} code\npoints e {{ui:panes.characters}} as primeiras {{facts.limits.MAX_ROWS}}.\n\n### O texto que eu colo é enviado para algum lugar? {#faq.sent}\n\nNão. A ferramenta conta na aba do navegador, seu código não faz nenhuma requisição de rede, e a tabela de nomes de\ncaracteres faz parte da ferramenta, então ela funciona offline também. Com o Pro, o histórico guarda o texto inspecionado\nneste navegador, em claro: uma senha mestra não o criptografa. A lista do Histórico mostra só as contagens, nunca o\ntexto.\n\n### Que padrões e versão do Unicode ele segue? {#faq.standards}\n\nOs dados Unicode deste navegador, e o resumo diz qual é a versão. Caracteres e palavras seguem o\n[UAX #29](https://www.unicode.org/reports/tr29/), a normalização o [UAX #15](https://www.unicode.org/reports/tr15/), os\ncontroles de direção o [UAX #9](https://www.unicode.org/reports/tr9/), e a coluna {{ui:table.category}} os valores de\nGeneral Category do [UAX #44](https://www.unicode.org/reports/tr44/#General_Category_Values). Os bytes são contados como\na [RFC 3629](https://www.rfc-editor.org/rfc/rfc3629.html#section-3) (UTF-8) e a\n[RFC 2781](https://www.rfc-editor.org/rfc/rfc2781.html#section-2) (UTF-16) os definem. Um code point de uso privado, não\natribuído na versão do Unicode deste navegador ou um noncharacter recebe um aviso próprio.\n\n## Ferramentas relacionadas {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   },
+   "ru": {
+    "front": {
+     "slug": "string-inspector",
+     "params": {
+      "demo": {
+       "tour": "main",
+       "poster": "invisible"
+      },
+      "settings": {},
+      "limits": [
+       "LIVE_INPUT",
+       "MAX_INPUT",
+       "MAX_VISIBLE",
+       "MAX_ROWS"
+      ],
+      "keyphrases": [
+       "длина строки",
+       "поиск невидимых символов"
+      ]
+     },
+     "title": "Инспектор строк: байты, невидимые символы",
+     "description": "Считайте символы, кодовые точки и байты UTF-8 строки и находите невидимые символы, управляющие направлением и похожие знаки. Ничто не покидает компьютер.",
+     "draft": true,
+     "keywords": [
+      "счётчик символов",
+      "длина строки",
+      "счётчик байтов utf-8",
+      "невидимые символы",
+      "пробел нулевой ширины",
+      "детектор гомоглифов",
+      "инспектор unicode"
+     ]
+    },
+    "body": "\n# Инспектор строк: символы, байты, невидимые символы\n\n{{facts.summary}}\n\n{{media.demo}}\n\nИнспектор строк говорит, какой длины текст во всех смыслах, важных программисту: символы так, как их видит читатель,\nкодовые точки Unicode, кодовые единицы UTF-16, байты UTF-8 и UTF-16, слова и строки. Он также показывает то, чего не видит\nглаз: пробелы нулевой ширины, метки порядка байтов, управляющие символы, меняющие порядок текста, и буквы других письменностей,\nпохожие на латинские.\n\nОн работает во вкладке браузера и без сети: текст никуда не отправляется. Счёт следует данным Unicode этого браузера, и\nинструмент говорит, какая это версия.\n\n## Как это работает {#how}\n\nВставьте или введите строку в {{ui:panes.text}}. {{ui:panes.summary}} сразу даёт счёт и говорит, находится ли текст уже в\nформе нормализации NFC или NFD. Если в тексте есть что-то подозрительное, строка под сводкой говорит что: невидимые\nсимволы, двунаправленные управляющие символы, слова со смесью письменностей, знаки, похожие на ASCII, одиночные\nсуррогаты, кодовые точки для частного использования или неназначенные.\n\n{{ui:panes.visible}} показывает текст, где каждый невидимый символ заменён маленькой меткой с его коротким именем, такой\nкак ZWSP или RLO. Ни один управляющий символ направления не попадает на страницу, поэтому скрытый не может переставить\nто, что вы читаете. Ниже {{ui:panes.characters}} даёт строку на каждую кодовую точку: номер, категорию, письменность,\nбайты UTF-8 и UTF-16 и escape-последовательность для кода. Имена даются для печатаемого ASCII и для символов, которые\nинструмент отмечает.\n\n{{ui:panes.copySummary}} и {{ui:panes.copyTable}} копируют счёт и таблицу, таблицу — как текст с табуляциями.\n\nТекст до {{facts.limits.LIVE_INPUT}} кодовых единиц UTF-16 исследуется при каждом изменении; более длинный — через\nмгновение после последней правки, в фоновом worker, поэтому страница продолжает отвечать. Инструмент принимает до\n{{facts.limits.MAX_INPUT}} кодовых единиц.\n\n## Пошагово {#steps}\n\n### Сосчитайте строку и найдите скрытое в ней {#tour.main}\n\n1. Вставьте текст: 10 символов занимают 19 байт в UTF-8. {#step.main.counts}\n2. Невидимый символ получает предупреждение и метку в тексте. {#step.main.invisible}\n3. Таблица показывает кодовые точки: номер, письменность и байты. {#step.main.table}\n\n### Управляющие символы направления {#tour.bidi}\n\n{{media.shot.bidi}}\n\n1. Символы, меняющие порядок текста, как в Trojan Source, названы. {#step.bidi.controls}\n\n### Похожие символы {#tour.lookalikes}\n\n1. Типографские кавычки и тире, похожие на ASCII, перечислены. {#step.lookalikes.quotes}\n\n## Лимиты {#limits}\n\n{{facts.limits}}\n\n## Что остаётся на вашем компьютере {#privacy}\n\n{{facts.history}}\n\n## С новой вкладки {#new-tab}\n\n{{facts.newTab}}\n\n## Вопросы и ответы {#faq}\n\n### Почему число символов отличается от длины в JavaScript? {#faq.length}\n\nОни считают разное, и инструмент даёт каждое. {{ui:summary.graphemes}} — то, что читатель видит как один символ\n([UAX #29, кластеры графем](https://www.unicode.org/reports/tr29/#Grapheme_Cluster_Boundaries)).\n{{ui:summary.codePoints}} — символы Unicode. {{ui:summary.utf16Units}} — то, что в JavaScript даёт\n[`String.length`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/length).\nБольшой палец вверх 👍 — это 1 символ, 1 кодовая точка и 2 кодовые единицы UTF-16. С оттенком кожи 👍🏽 это всё ещё 1\nсимвол, но 2 кодовые точки и 4 кодовые единицы. `é`, записанная как `e` и сочетаемый акцент, — это 1 символ и 2\nкодовые точки.\n\n### Сколько байт занимает строка в UTF-8? {#faq.bytes}\n\nЭто даёт {{ui:summary.utf8Bytes}}. Кодовая точка занимает в UTF-8 от 1 до 4 байт ([RFC 3629, раздел\n3](https://www.rfc-editor.org/rfc/rfc3629.html#section-3)): ASCII — 1, кириллица — 2, китайские — 3, а кодовая точка выше\nU+FFFF, как у большинства эмодзи, — 4. Так что `Привет мир`, 10 символов, занимает 19 байт. {{ui:summary.utf16Bytes}}\nвсегда вдвое больше кодовых единиц UTF-16. Одиночный суррогат, половина пары UTF-16, не является корректным Unicode:\nинструмент предупреждает о нём и считает его в UTF-8 как U+FFFD, 3 байта, как пишет кодировщик браузера.\n\n### Как найти пробел нулевой ширины или другие невидимые символы? {#faq.invisible}\n\nВставьте текст. Предупреждение перечисляет невидимые символы по коротким именам и числу вхождений каждого, а\n{{ui:panes.visible}} показывает каждый на своём месте меткой: ZWSP для пробела нулевой ширины, BOM для U+FEFF, NBSP для\nнеразрывного пробела, TAB, CR, SHY для мягкого переноса. Отмечаются управляющие символы, пробелы, кроме обычного,\nсимволы формата, соединители, управляющие направлением, заполнители, селекторы вариантов и символы-теги. Обычный пробел\nи перевод строки не отмечаются никогда. Соединитель или селектор варианта внутри эмодзи — часть эмодзи и не отмечается.\nИнструмент не меняет текст, и кнопки, которая их убирает, нет: {{ui:panes.characters}} даёт для каждого символа\n{{ui:table.escape}}, например `​`, чтобы искать его в вашем коде.\n\n### Что за символ BOM в начале текста? {#faq.bom}\n\nU+FEFF, метка порядка байтов. Некоторые программы пишут её в начале файла UTF-8, например CSV, как подпись\n([RFC 3629, раздел 6](https://www.rfc-editor.org/rfc/rfc3629.html#section-6)); программа, которая её не ждёт, читает её как\nчасть первого значения. Инструмент отмечает её как BOM, предупреждает о ней как о невидимом символе и считает как 1\nкодовую точку и 3 байта UTF-8.\n\n### Что такое двунаправленные управляющие символы и почему инструмент о них предупреждает? {#faq.bidi}\n\nЭто невидимые символы, меняющие порядок отображения текста, например RLO — переопределение справа налево — и изоляты\nLRI, RLI, FSI и PDI ([UAX #9, раздел 2](https://www.unicode.org/reports/tr9/#Directional_Formatting_Characters)). Спрятанные\nв исходном коде, они могут сделать так, что он читается иначе, чем работает, как в атаке Trojan Source. Инструмент\nназывает каждый найденный. Ни один из них не попадает на страницу: {{ui:panes.visible}} показывает на его месте метку,\nпоэтому скрытый не может переставить то, что вы читаете.\n\n### Умеет ли он находить похожие символы? {#faq.lookalikes}\n\nДа, двух видов. Символы, похожие на ASCII, перечисляются с символом, на который они похожи: типографские кавычки, тире и\nзнак минус и полноширинные формы вроде `Ａ`. Слово со смесью латинских, кириллических, греческих или армянских букв,\nнапример `pаypal` с кириллической `а`, приводится с письменностями, которые в нём смешаны. Слово целиком на кириллице или\nгреческом — обычный текст и предупреждения не получает. В {{ui:panes.characters}} столбец {{ui:table.script}} показывает,\nк какой письменности относится каждая буква.\n\n### Что значат NFC и NFD? {#faq.normalization}\n\nЭто формы нормализации Unicode ([UAX #15](https://www.unicode.org/reports/tr15/#Norm_Forms)). `é` может быть одной\nкодовой точкой, U+00E9 (NFC), или `e`, за которой следует U+0301 (NFD): обе выглядят одинаково, но сравниваются как разные\nстроки. Строка {{ui:summary.normalization}} говорит, находится ли текст уже в NFC, NFD, {{ui:summary.nfcAndNfd}} или\n{{ui:summary.neither}}. Строка под сводкой говорит, что изменили бы NFC, NFD, NFKC и NFKD, в кодовых точках и байтах\nUTF-8. NFKC и NFKD заменяют ещё и символы совместимости, например полноширинную `Ａ` на `A`. Серия из более чем\n{{facts.limits.MAX_MARK_RUN}} сочетаемых знаков {{ui:summary.notChecked}}: её нормализация держала бы инструмент\nсекунды.\n\n### Какой длины текст он принимает? {#faq.limits}\n\nДо {{facts.limits.MAX_INPUT}} кодовых единиц UTF-16; больше — и инструмент скажет {{ui:panes.tooLarge max=MAX_INPUT}} До\n{{facts.limits.LIVE_INPUT}} кодовых единиц исследуется при каждом изменении. Более длинный текст исследуется через\nмгновение после последней правки, в фоновом worker, а пока показывается {{ui:panes.counting}}. Счёт и предупреждения\nохватывают весь текст; {{ui:panes.visible}} показывает первые {{facts.limits.MAX_VISIBLE}} кодовых точек, а\n{{ui:panes.characters}} — первые {{facts.limits.MAX_ROWS}}.\n\n### Отправляется ли вставленный текст куда-нибудь? {#faq.sent}\n\nНет. Инструмент считает во вкладке браузера, его код не делает сетевых запросов, а таблица имён символов входит в\nинструмент, поэтому он работает и без сети. С Pro история хранит в этом браузере исследованный текст открытым текстом:\nмастер-пароль его не шифрует. Список истории показывает только счёт, никогда не текст.\n\n### Каким стандартам и какой версии Unicode он следует? {#faq.standards}\n\nДанным Unicode этого браузера, а сводка говорит, какая это версия. Символы и слова следуют\n[UAX #29](https://www.unicode.org/reports/tr29/), нормализация — [UAX #15](https://www.unicode.org/reports/tr15/),\nуправляющие символы направления — [UAX #9](https://www.unicode.org/reports/tr9/), а столбец {{ui:table.category}} —\nзначениям General Category из [UAX #44](https://www.unicode.org/reports/tr44/#General_Category_Values). Байты считаются так,\nкак их определяют [RFC 3629](https://www.rfc-editor.org/rfc/rfc3629.html#section-3) (UTF-8) и\n[RFC 2781](https://www.rfc-editor.org/rfc/rfc2781.html#section-2) (UTF-16). Кодовая точка для частного использования,\nненазначенная в версии Unicode этого браузера или нехарактер получает собственное предупреждение.\n\n## Похожие инструменты {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
    }
   },
   "links": {
@@ -1012,25 +1188,45 @@
     {
      "tool": "hex-ascii",
      "reason": {
-      "en": "See the text's bytes as hex."
+      "en": "See the text's bytes as hex.",
+      "de": "Sehen Sie die Bytes des Texts als Hex.",
+      "es": "Ve los bytes del texto en hexadecimal.",
+      "fr": "Voyez les octets du texte en hex.",
+      "pt_BR": "Veja os bytes do texto em hex.",
+      "ru": "Посмотрите байты текста в hex."
      }
     },
     {
      "tool": "backslash-escape",
      "reason": {
-      "en": "Escape the text for a string literal."
+      "en": "Escape the text for a string literal.",
+      "de": "Maskieren Sie den Text für ein String-Literal.",
+      "es": "Escapa el texto para un literal de cadena.",
+      "fr": "Échappez le texte pour un littéral de chaîne.",
+      "pt_BR": "Escape o texto para um literal de string.",
+      "ru": "Экранируйте текст для строкового литерала."
      }
     },
     {
      "tool": "html-entities",
      "reason": {
-      "en": "Write characters as HTML character references."
+      "en": "Write characters as HTML character references.",
+      "de": "Schreiben Sie Zeichen als HTML-Zeichenreferenzen.",
+      "es": "Escribe los caracteres como referencias de caracteres HTML.",
+      "fr": "Écrivez des caractères comme références de caractères HTML.",
+      "pt_BR": "Escreva caracteres como referências de caractere HTML.",
+      "ru": "Запишите символы как символьные ссылки HTML."
      }
     },
     {
      "tool": "lines",
      "reason": {
-      "en": "Sort, deduplicate and trim lines of text."
+      "en": "Sort, deduplicate and trim lines of text.",
+      "de": "Sortieren, entdoppeln und trimmen Sie Textzeilen.",
+      "es": "Ordena, deduplica y recorta líneas de texto.",
+      "fr": "Triez, dédoublonnez et rognez des lignes de texte.",
+      "pt_BR": "Ordene, remova duplicatas e apare linhas de texto.",
+      "ru": "Сортируйте, убирайте дубликаты и обрезайте строки текста."
      }
     }
    ]
@@ -1039,7 +1235,7 @@
    "version": 1,
    "tool": "string-inspector",
    "facts": "42168088168582c3",
-   "links": "24cb1f0f5822c517",
+   "links": "722ba84926d92c08",
    "tours": {
     "main": {
      "source": "50cb102686ec2db2",
@@ -1063,6 +1259,43 @@
     }
    },
    "pages": {
+    "de": {
+     "front": "0f25d5a85ef2b33b",
+     "sections": {
+      "_top": {
+       "text": "0f82c7d804071cff",
+       "refs": "e0a6c697195eac25"
+      },
+      "how": {
+       "text": "0bdf840b98653d80",
+       "refs": "c81380cf330c4c7b"
+      },
+      "steps": {
+       "text": "b7ecb27f3ba42bfc",
+       "refs": "9a4f339675dafb8d"
+      },
+      "limits": {
+       "text": "6133be9b05cbf074",
+       "refs": "93b6571506e69d04"
+      },
+      "privacy": {
+       "text": "ea371938f89a9553",
+       "refs": "4650a78357f15afb"
+      },
+      "new-tab": {
+       "text": "f20da4affd9d2891",
+       "refs": "241a95032ba48577"
+      },
+      "faq": {
+       "text": "e9bc98b3a0d11cc0",
+       "refs": "800c12c7d6452147"
+      },
+      "related": {
+       "text": "6e092719422dda30",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    },
     "en": {
      "front": "0943d661c6cd106d",
      "sections": {
@@ -1096,6 +1329,154 @@
       },
       "related": {
        "text": "a80875a5ef6ed01d",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    },
+    "es": {
+     "front": "d2c4d85cac39d7ae",
+     "sections": {
+      "_top": {
+       "text": "f2f230a3b725b959",
+       "refs": "b81e59f9bf32d24b"
+      },
+      "how": {
+       "text": "52020b481d0b3217",
+       "refs": "ddbbdfb9faef1897"
+      },
+      "steps": {
+       "text": "96221c184d0b60f2",
+       "refs": "9a4f339675dafb8d"
+      },
+      "limits": {
+       "text": "7ac69069aedce3ff",
+       "refs": "93b6571506e69d04"
+      },
+      "privacy": {
+       "text": "c580002b1b9ab248",
+       "refs": "4650a78357f15afb"
+      },
+      "new-tab": {
+       "text": "9489cafc579369af",
+       "refs": "241a95032ba48577"
+      },
+      "faq": {
+       "text": "2aeb31b9868d71e1",
+       "refs": "cc2f32e3cd6db20f"
+      },
+      "related": {
+       "text": "80f00eee19b568be",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    },
+    "fr": {
+     "front": "f2d78b1a8001ae57",
+     "sections": {
+      "_top": {
+       "text": "04ecd8d4945b3533",
+       "refs": "1d34acc430d581f0"
+      },
+      "how": {
+       "text": "5a745eeec4074253",
+       "refs": "b72f7bd1b47f7ec9"
+      },
+      "steps": {
+       "text": "a5ebd8111480499f",
+       "refs": "9a4f339675dafb8d"
+      },
+      "limits": {
+       "text": "cfdb15f7e5934b75",
+       "refs": "93b6571506e69d04"
+      },
+      "privacy": {
+       "text": "a66182140200e9ee",
+       "refs": "4650a78357f15afb"
+      },
+      "new-tab": {
+       "text": "175cf136d2f33dd1",
+       "refs": "241a95032ba48577"
+      },
+      "faq": {
+       "text": "e9f96488f7ba4867",
+       "refs": "0070c1710fa5c33b"
+      },
+      "related": {
+       "text": "9cf45614661c6c72",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    },
+    "pt_BR": {
+     "front": "6f255c1c4b2adeab",
+     "sections": {
+      "_top": {
+       "text": "d34cc4d65bcdb8da",
+       "refs": "741729f5e2cbc120"
+      },
+      "how": {
+       "text": "99239e548f79b5a5",
+       "refs": "708e2972fe8fc5fa"
+      },
+      "steps": {
+       "text": "d9da0f5b44405e42",
+       "refs": "9a4f339675dafb8d"
+      },
+      "limits": {
+       "text": "cfdb15f7e5934b75",
+       "refs": "93b6571506e69d04"
+      },
+      "privacy": {
+       "text": "1c447220bacbfe78",
+       "refs": "4650a78357f15afb"
+      },
+      "new-tab": {
+       "text": "a4035b379c95b4b1",
+       "refs": "241a95032ba48577"
+      },
+      "faq": {
+       "text": "50dc472eece91ff3",
+       "refs": "2023d08aadd30c9d"
+      },
+      "related": {
+       "text": "3aa666a26cdf799b",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    },
+    "ru": {
+     "front": "9ce1f89ac6056208",
+     "sections": {
+      "_top": {
+       "text": "075051c17969d87c",
+       "refs": "39cf6e51047eaf9f"
+      },
+      "how": {
+       "text": "a2a4726359d4060c",
+       "refs": "21e79926a896e4de"
+      },
+      "steps": {
+       "text": "d2c8bb851c8b3797",
+       "refs": "9a4f339675dafb8d"
+      },
+      "limits": {
+       "text": "6e05d57a1298088d",
+       "refs": "93b6571506e69d04"
+      },
+      "privacy": {
+       "text": "a10e21117ad2feb2",
+       "refs": "4650a78357f15afb"
+      },
+      "new-tab": {
+       "text": "7695d015f1190e87",
+       "refs": "241a95032ba48577"
+      },
+      "faq": {
+       "text": "ba3092c0b8e50e99",
+       "refs": "5c7aa1b98b8eae52"
+      },
+      "related": {
+       "text": "228070ec3b187994",
        "refs": "7f8b85dbb5bbf36c"
       }
      }

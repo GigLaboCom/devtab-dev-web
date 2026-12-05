@@ -3,7 +3,7 @@
  "version": 1,
  "from": {
   "version": "0.0.1",
-  "commit": "e7acf3f",
+  "commit": "e9a2756a",
   "dirty": false
  },
  "tool": "html-entities",
@@ -598,6 +598,65 @@
    ]
   },
   "pages": {
+   "de": {
+    "front": {
+     "slug": "html-entities",
+     "params": {
+      "demo": {
+       "tour": "main",
+       "poster": "hex"
+      },
+      "settings": {
+       "mode": {
+        "label": "ui:options.direction",
+        "values": {
+         "encode": "ui:options.encode",
+         "decode": "ui:options.decode"
+        }
+       },
+       "scope": {
+        "label": "ui:options.scope",
+        "values": {
+         "special": "ui:scopes.special",
+         "nonAscii": "ui:scopes.nonAscii"
+        },
+        "shot": "non-ascii"
+       },
+       "format": {
+        "label": "ui:options.numbersAs",
+        "values": {
+         "decimal": "ui:formats.decimal",
+         "hex": "ui:formats.hex"
+        },
+        "shot": "hex"
+       }
+      },
+      "limits": [
+       "MAX_INPUT",
+       "LIVE_INPUT"
+      ],
+      "keyphrases": [
+       "html entities",
+       "html entitäten dekodieren",
+       "html kodieren"
+      ]
+     },
+     "title": "HTML-Entitäten kodieren und dekodieren",
+     "description": "Text für HTML maskieren und &amp;, &eacute; und &#233; wieder in Zeichen umwandeln, so wie ein Browser sie liest. Läuft im Browser-Tab, auch ohne Netz.",
+     "draft": true,
+     "keywords": [
+      "html entities",
+      "html kodieren",
+      "html dekodieren",
+      "html escape",
+      "html unescape",
+      "html-entitäten dekodieren",
+      "html-entitäten kodieren",
+      "sonderzeichen html"
+     ]
+    },
+    "body": "\n# HTML-Entitäten kodieren und dekodieren\n\n{{facts.summary}}\n\n{{media.demo}}\n\nDas Werkzeug HTML-Entitäten wandelt Text in Text um, der sicher in HTML stehen kann, und wandelt Zeichenreferenzen\nzurück in Text. Es läuft im Browser-Tab und funktioniert auch ohne Netz: Der Text wird nie irgendwohin gesendet.\n\n„{{ui:options.decode}}“ liest Referenzen so, wie ein Browser den Text einer Seite liest: benannte wie `&eacute;`, Zahlen\nwie `&#233;` und `&#xE9;` und die alten Namen, die ein Browser ohne Semikolon akzeptiert, etwa `&copy 2024`.\n\n## So funktioniert es {#how}\n\nWählen Sie „{{ui:options.encode}}“ oder „{{ui:options.decode}}“ und fügen Sie dann etwas in {{ui:panes.input}} ein oder\ntippen Sie es. Das Ergebnis erscheint sofort in {{ui:panes.result}}.\n\n„{{ui:options.encode}}“ ersetzt `&`, `<`, `>`, `\"` und `'` durch Referenzen. Mit „{{ui:scopes.nonAscii}}“ schreibt es\naußerdem jedes Zeichen außerhalb von ASCII als Zahl. Hinweise unter dem Ergebnis sagen, was zu prüfen ist: Referenzen\nin der Eingabe, die erneut kodiert wurden, oder Namen, die „{{ui:options.decode}}“ nicht kennt und die deshalb bleiben,\nwie sie sind.\n\n„{{ui:options.swap}}“ setzt das Ergebnis in die Eingabe und ändert die Richtung, sodass Sie den Rückweg prüfen können.\n\nEingaben bis zu {{facts.limits.LIVE_INPUT}} Zeichen werden bei jeder Änderung verarbeitet, größere einen Moment, nachdem\nSie aufgehört haben zu tippen. Das Werkzeug nimmt bis zu {{facts.limits.MAX_INPUT}} Zeichen.\n\n## Schritt für Schritt {#steps}\n\n### Text für HTML maskieren {#tour.main}\n\n1. Text einfügen: Markup-Zeichen werden sofort zu Referenzen. {#step.main.paste}\n2. Mit „{{ui:scopes.nonAscii}}“ wird auch jedes Nicht-ASCII-Zeichen zur Zahl. {#step.main.scope}\n3. {{ui:formats.hex}} schreibt die Zahlen hexadezimal. {#step.main.format}\n4. „{{kit:copy.copy}}“ kopiert das Ergebnis. {#step.main.copy}\n\n### Referenzen dekodieren {#tour.decode}\n\n{{media.shot.decoded}}\n\n1. Schon maskierter Text wird erneut maskiert, ein Hinweis sagt es. {#step.decode.again}\n2. „{{ui:options.decode}}“ gibt den Text zurück. Ein unbekannter Name bleibt, und ein Hinweis nennt ihn.\n   {#step.decode.decode}\n\n## Einstellungen {#settings}\n\n{{facts.settings}}\n\n- „{{ui:options.encode}}“ maskiert Text für HTML. „{{ui:options.decode}}“ wandelt Referenzen zurück in Zeichen.\n  {#setting.mode}\n- „{{ui:scopes.special}}“ ersetzt nur die Zeichen, die HTML als Markup behandelt. „{{ui:scopes.nonAscii}}“ schreibt\n  außerdem jedes andere Zeichen außerhalb von ASCII als numerische Referenz, für eine Seite oder E-Mail, die reines ASCII\n  bleiben muss. {#setting.scope}\n- Wie „{{ui:scopes.nonAscii}}“ die Zahlen schreibt: `&#233;` oder `&#xE9;`. {#setting.format}\n\n## Grenzen {#limits}\n\n{{facts.limits}}\n\n## Was auf Ihrem Computer bleibt {#privacy}\n\n{{facts.history}}\n\n## Vom neuen Tab aus {#new-tab}\n\n{{facts.newTab}}\n\n## Fragen und Antworten {#faq}\n\n### Welche Zeichen maskiert es? {#faq.which}\n\n„{{ui:options.encode}}“ ersetzt immer `&` durch `&amp;`, `<` durch `&lt;`, `>` durch `&gt;`, `\"` durch `&quot;` und `'`\ndurch `&#39;`: `<` beginnt ein Tag, `&` beginnt eine Referenz, und die Anführungszeichen beenden einen Attributwert\n([MDN: Character reference](https://developer.mozilla.org/en-US/docs/Glossary/Character_reference)). Jedes andere Zeichen\nbleibt, wie es ist. Mit „{{ui:scopes.nonAscii}}“ wird auch jedes Zeichen außerhalb von ASCII zur Zahl, für eine Seite\noder E-Mail, die reines ASCII bleiben muss; die Steuerzeichen U+0080–U+009F bleiben, wie sie sind, und ein Hinweis\nzählt sie, weil HTML dafür keine Referenz hat.\n\n### Warum `&#39;` und nicht `&apos;`? {#faq.apos}\n\n`&apos;` gibt es in HTML 4 nicht ([HTML 4.01, character entity references](https://www.w3.org/TR/html401/sgml/entities.html)),\nin XML dagegen schon ([XML 1.0, Abschnitt 4.6](https://www.w3.org/TR/xml/#sec-predefined-ent)); `&#39;` liest jedes\nHTML und XML. Über die fünf hinaus schreibt „{{ui:options.encode}}“ Zahlen, nie Namen: Ein Zeichen hat oft mehrere\nNamen, und eine Zahl lesen HTML und XML gleichermaßen. „{{ui:options.decode}}“ liest auch `&apos;`.\n\n### Ist das Ergebnis sicher für eine Seite? {#faq.safe}\n\nIm Text eines Elements und in einem Attributwert in doppelten oder einfachen Anführungszeichen ja: Die fünf Zeichen, die\nHTML als Markup behandelt, werden alle ersetzt, der Text kann also kein Tag öffnen, keine Referenz beginnen und den Wert\nnicht beenden. Das Werkzeug weiß nicht, wohin der Text kommt, und maskiert nur für diese beiden Stellen.\n\n### Warum wird `&copy 2024` ohne Semikolon dekodiert? {#faq.semicolon}\n\nBrowser lesen 106 alte Namen ohne Semikolon, und „{{ui:options.decode}}“ liest Text so, wie ein Browser den Text einer\nSeite liest: `&copy 2024` ist `© 2024`, und `&notin` ist `¬in`, der längste passende alte Name. Andere Namen brauchen das\nSemikolon: `&hellip` bleibt, wie es ist. Ein Link, der im Seitentext als `?a=1&copy=2` steht, wird daher als `?a=1©=2`\ngelesen: Schreiben Sie `&` in einer Adresse als `&amp;`.\n\n### Warum bleibt eine Referenz unverändert? {#faq.unknown}\n\n„{{ui:options.decode}}“ kennt jede benannte Referenz des HTML-Standards, 2.125 Namen. Ein unbekannter Name bleibt, wie\ner geschrieben ist, und ein Hinweis unter dem Ergebnis führt ihn auf. Namen unterscheiden Groß- und Kleinschreibung:\n`&eacute;` ist `é`, `&Eacute;` ist `É`, und `&EACUTE;` ist kein Name. Ein Tippfehler wie `&nbps;` bleibt ebenfalls.\n\n### Warum sehe ich nach dem Dekodieren noch `&amp;`? {#faq.again}\n\nDer Text wurde zweimal maskiert: `&amp;amp;` wird einmal dekodiert, wie es ein Browser tut, zu `&amp;`. Fügen Sie das\nErgebnis in {{ui:panes.input}} ein und dekodieren Sie es erneut. In der Gegenrichtung, wenn Sie Text kodieren, der schon\nReferenzen enthält, sagt das Werkzeug {{ui:notes.encodedAgain}}\n\n### Was ist der Unterschied zwischen {{ui:formats.decimal}} und {{ui:formats.hex}}? {#faq.numbers}\n\nNur die Schreibweise der Zahl: `é` ist `&#233;` in {{ui:formats.decimal}} und `&#xE9;` in {{ui:formats.hex}}, ohne\nführende Nullen und mit Großbuchstaben. Beide meinen dasselbe Zeichen\n([MDN: Character reference](https://developer.mozilla.org/en-US/docs/Glossary/Character_reference)). Ein Zeichen\naußerhalb der Basic Multilingual Plane, etwa ein Emoji, ist eine Referenz, nie zwei Hälften eines Surrogatpaars.\n\n### Warum wird `&#150;` zu einem Strich dekodiert? {#faq.c1}\n\nEine Zahl von 128 bis 159 wird als das Windows-1252-Zeichen mit diesem Code gelesen, wie es ein Browser tut (die fünf\nCodes, die Windows-1252 leer lässt, bleiben Steuerzeichen): `&#128;` ist `€` und `&#150;` ist `–`. Eine Zahl, die kein\nZeichen ist — 0, ein Surrogat oder eine Zahl über U+10FFFF — wird zu `�`.\n\n### Wird der eingefügte Text irgendwohin gesendet? {#faq.sent}\n\nNein. Das Werkzeug kodiert und dekodiert im Browser-Tab, sein Code stellt keine Netzwerkanfrage, und die Namenstabelle\nkommt mit der Erweiterung, daher funktioniert es auch ohne Netz. Mit Pro speichert der Verlauf Text und Ergebnis in\ndiesem Browser im Klartext: Ein Master-Passwort verschlüsselt sie nicht.\n\n### Wie großen Text kann es verarbeiten? {#faq.limits}\n\nBis zu {{facts.limits.MAX_INPUT}} Zeichen; darüber sagt das Werkzeug {{ui:errors.tooLarge max=MAX_INPUT}} Bis zu\n{{facts.limits.LIVE_INPUT}} Zeichen folgt das Ergebnis jeder Änderung; ein größerer Text wird einen Moment verarbeitet,\nnachdem Sie aufgehört haben zu tippen.\n\n## Ähnliche Tools {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   },
    "en": {
     "front": {
      "slug": "html-entities",
@@ -655,6 +714,237 @@
      ]
     },
     "body": "\n# HTML entities encoder and decoder\n\n{{facts.summary}}\n\n{{media.demo}}\n\nThe HTML Entities tool turns text into text that is safe to put into HTML, and turns character references back into\ntext. It runs in the browser tab and works offline: the text is never sent anywhere.\n\n{{ui:options.decode}} reads references the way a browser reads the text of a page: named ones such as `&eacute;`,\nnumbers such as `&#233;` and `&#xE9;`, and the old names a browser accepts without a semicolon, such as `&copy 2024`.\n\n## How it works {#how}\n\nChoose {{ui:options.encode}} or {{ui:options.decode}}, then paste or type into {{ui:panes.input}}. The result appears in\n{{ui:panes.result}} at once.\n\n{{ui:options.encode}} replaces `&`, `<`, `>`, `\"` and `'` with references. With {{ui:scopes.nonAscii}} it also writes\nevery character outside ASCII as a number. Notes under the result say what to check: references in the input that were\nencoded again, or names {{ui:options.decode}} does not know, which stay as they are.\n\n{{ui:options.swap}} moves the result into the input and changes the direction, so you can check the way back.\n\nInput of up to {{facts.limits.LIVE_INPUT}} characters is processed on every change; a larger one a moment after you stop\ntyping. The tool takes up to {{facts.limits.MAX_INPUT}} characters.\n\n## Step by step {#steps}\n\n### Escape text for HTML {#tour.main}\n\n1. Paste text. The characters that HTML treats as markup become references at once. {#step.main.paste}\n2. With {{ui:scopes.nonAscii}}, every character outside ASCII becomes a number too. {#step.main.scope}\n3. {{ui:formats.hex}} writes the numbers in hexadecimal. {#step.main.format}\n4. {{kit:copy.copy}} puts the result on the clipboard. {#step.main.copy}\n\n### Decode references {#tour.decode}\n\n{{media.shot.decoded}}\n\n1. Text that is already escaped gets escaped again, and a note says so. {#step.decode.again}\n2. {{ui:options.decode}} gives the text back. A name the tool does not know stays as it is, and a note names it.\n   {#step.decode.decode}\n\n## Settings {#settings}\n\n{{facts.settings}}\n\n- {{ui:options.encode}} escapes text for HTML. {{ui:options.decode}} turns references back into characters.\n  {#setting.mode}\n- {{ui:scopes.special}} replaces only the characters that HTML treats as markup. {{ui:scopes.nonAscii}} also writes every\n  other character outside ASCII as a numeric reference, for a page or an email that must stay plain ASCII.\n  {#setting.scope}\n- How {{ui:scopes.nonAscii}} writes the numbers: `&#233;` or `&#xE9;`. {#setting.format}\n\n## Limits {#limits}\n\n{{facts.limits}}\n\n## What stays on your computer {#privacy}\n\n{{facts.history}}\n\n## From the new tab {#new-tab}\n\n{{facts.newTab}}\n\n## Questions and answers {#faq}\n\n### Which characters does it escape? {#faq.which}\n\n{{ui:options.encode}} always replaces `&` with `&amp;`, `<` with `&lt;`, `>` with `&gt;`, `\"` with `&quot;` and `'`\nwith `&#39;`: `<` starts a tag, `&` starts a reference, and the quotes end an attribute value\n([MDN: Character reference](https://developer.mozilla.org/en-US/docs/Glossary/Character_reference)). Every other\ncharacter stays as it is. With {{ui:scopes.nonAscii}}, every character outside ASCII becomes a number as well, for a\npage or an email that must stay plain ASCII; the controls U+0080–U+009F stay as they are, and a note counts them,\nbecause HTML has no reference for them.\n\n### Why `&#39;` and not `&apos;`? {#faq.apos}\n\n`&apos;` is not in HTML 4 ([HTML 4.01, character entity references](https://www.w3.org/TR/html401/sgml/entities.html)),\nwhile XML has it ([XML 1.0, section 4.6](https://www.w3.org/TR/xml/#sec-predefined-ent)); `&#39;` is read by every\nHTML and XML. Beyond the five, {{ui:options.encode}} writes numbers, never names: a character often has several names,\nand a number is read by HTML and XML alike. {{ui:options.decode}} reads `&apos;` too.\n\n### Is the result safe to put into a page? {#faq.safe}\n\nIn the text of an element and in an attribute value in double or single quotes, yes: the five characters that HTML\ntreats as markup are all replaced, so the text cannot open a tag, start a reference or end the value. The tool does not\nknow where the text goes, and escapes for these two places only.\n\n### Why does `&copy 2024` decode without a semicolon? {#faq.semicolon}\n\nBrowsers read 106 old names without the semicolon, and {{ui:options.decode}} reads text as a browser reads the text\nof a page: `&copy 2024` is `© 2024`, and `&notin` is `¬in`, the longest old name that fits. Other names need the\nsemicolon: `&hellip` stays as it is. So a link written in page text as `?a=1&copy=2` reads `?a=1©=2`: write `&` in\nan address as `&amp;`.\n\n### Why is a reference left as it is? {#faq.unknown}\n\n{{ui:options.decode}} knows every named reference of the HTML Standard, 2,125 names. A name it does not know is kept as\nwritten, and a note under the result lists it. Names are case-sensitive: `&eacute;` is `é`, `&Eacute;` is `É`, and\n`&EACUTE;` is not a name. A misspelling such as `&nbps;` stays too.\n\n### Why do I still see `&amp;` after decoding? {#faq.again}\n\nThe text was escaped twice: `&amp;amp;` decodes once, as a browser does, to `&amp;`. Paste the result into\n{{ui:panes.input}} and decode it again. The other way, if you encode text that already has references, the tool\nsays {{ui:notes.encodedAgain}}\n\n### What is the difference between {{ui:formats.decimal}} and {{ui:formats.hex}}? {#faq.numbers}\n\nOnly the way the number is written: `é` is `&#233;` in {{ui:formats.decimal}} and `&#xE9;` in {{ui:formats.hex}},\nwithout leading zeros and with capital letters. Both mean the same character\n([MDN: Character reference](https://developer.mozilla.org/en-US/docs/Glossary/Character_reference)). A character\noutside the Basic Multilingual Plane, such as an emoji, is one reference, never two halves of a surrogate pair.\n\n### Why does `&#150;` decode to a dash? {#faq.c1}\n\nA number from 128 to 159 is read as the Windows-1252 character with that code, as a browser reads it (the five codes\nWindows-1252 leaves empty stay controls): `&#128;` is `€` and `&#150;` is `–`. A number that is not a character — 0, a\nsurrogate, or one past U+10FFFF — becomes `�`.\n\n### Is the text I paste sent anywhere? {#faq.sent}\n\nNo. The tool encodes and decodes in the browser tab, its code makes no network request, and the table of names comes\nwith the extension, so it works offline. With Pro, the history keeps the text and the result in this browser, in clear:\na master password does not encrypt it.\n\n### How large a text can it take? {#faq.limits}\n\nUp to {{facts.limits.MAX_INPUT}} characters; above that the tool says {{ui:errors.tooLarge max=MAX_INPUT}} Up to\n{{facts.limits.LIVE_INPUT}} characters the result follows every change; a larger text is processed a moment after you\nstop typing.\n\n## Related tools {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   },
+   "es": {
+    "front": {
+     "slug": "html-entities",
+     "params": {
+      "demo": {
+       "tour": "main",
+       "poster": "hex"
+      },
+      "settings": {
+       "mode": {
+        "label": "ui:options.direction",
+        "values": {
+         "encode": "ui:options.encode",
+         "decode": "ui:options.decode"
+        }
+       },
+       "scope": {
+        "label": "ui:options.scope",
+        "values": {
+         "special": "ui:scopes.special",
+         "nonAscii": "ui:scopes.nonAscii"
+        },
+        "shot": "non-ascii"
+       },
+       "format": {
+        "label": "ui:options.numbersAs",
+        "values": {
+         "decimal": "ui:formats.decimal",
+         "hex": "ui:formats.hex"
+        },
+        "shot": "hex"
+       }
+      },
+      "limits": [
+       "MAX_INPUT",
+       "LIVE_INPUT"
+      ],
+      "keyphrases": [
+       "entidades html",
+       "decodificar html",
+       "codificar html"
+      ]
+     },
+     "title": "Codificador y decodificador de entidades HTML",
+     "description": "Escapa texto para HTML y decodifica &amp;, &eacute; y &#233; a caracteres, como los lee un navegador. Funciona en una pestaña del navegador, sin conexión.",
+     "draft": true,
+     "keywords": [
+      "entidades html",
+      "codificar html",
+      "decodificar html",
+      "escapar html",
+      "decodificar entidades html",
+      "codificar entidades html"
+     ]
+    },
+    "body": "\n# Codificador y decodificador de entidades HTML\n\n{{facts.summary}}\n\n{{media.demo}}\n\nLa herramienta Entidades HTML convierte un texto en otro que se puede poner con seguridad en HTML, y convierte las\nreferencias de caracteres de nuevo en texto. Funciona en la pestaña del navegador y sin conexión: el texto nunca se\nenvía a ningún sitio.\n\n{{ui:options.decode}} lee las referencias como un navegador lee el texto de una página: las que tienen nombre, como\n`&eacute;`, los números, como `&#233;` y `&#xE9;`, y los nombres antiguos que un navegador acepta sin punto y coma,\ncomo `&copy 2024`.\n\n## Cómo funciona {#how}\n\nElige {{ui:options.encode}} o {{ui:options.decode}}, y luego pega o escribe en {{ui:panes.input}}. El resultado\naparece enseguida en {{ui:panes.result}}.\n\n{{ui:options.encode}} sustituye `&`, `<`, `>`, `\"` y `'` por referencias. Con {{ui:scopes.nonAscii}} escribe además\ncomo número cada carácter que no es ASCII. Las notas bajo el resultado dicen qué revisar: referencias de la entrada\nque se codificaron otra vez, o nombres que {{ui:options.decode}} no conoce, que se quedan como están.\n\n{{ui:options.swap}} pasa el resultado a la entrada y cambia la dirección, para que puedas comprobar el camino de\nvuelta.\n\nUna entrada de hasta {{facts.limits.LIVE_INPUT}} caracteres se procesa en cada cambio; una mayor, un momento después\nde que dejes de escribir. La herramienta admite hasta {{facts.limits.MAX_INPUT}} caracteres.\n\n## Paso a paso {#steps}\n\n### Escapar texto para HTML {#tour.main}\n\n1. Pega un texto. Lo que HTML trata como marcado pasa enseguida a referencias. {#step.main.paste}\n2. Con {{ui:scopes.nonAscii}}, cada carácter no ASCII pasa también a número. {#step.main.scope}\n3. {{ui:formats.hex}} escribe los números en hexadecimal. {#step.main.format}\n4. {{kit:copy.copy}} copia el resultado. {#step.main.copy}\n\n### Decodificar referencias {#tour.decode}\n\n{{media.shot.decoded}}\n\n1. Un texto ya escapado se escapa otra vez, y una nota lo avisa. {#step.decode.again}\n2. {{ui:options.decode}} devuelve el texto. Un nombre desconocido se queda como está, y una nota lo dice. {#step.decode.decode}\n\n## Ajustes {#settings}\n\n{{facts.settings}}\n\n- {{ui:options.encode}} escapa el texto para HTML. {{ui:options.decode}} convierte las referencias de nuevo en\n  caracteres. {#setting.mode}\n- {{ui:scopes.special}} sustituye solo los caracteres que HTML trata como marcado. {{ui:scopes.nonAscii}} escribe\n  además cada otro carácter que no es ASCII como referencia numérica, para una página o un correo que debe seguir\n  siendo ASCII puro. {#setting.scope}\n- Cómo escribe {{ui:scopes.nonAscii}} los números: `&#233;` o `&#xE9;`. {#setting.format}\n\n## Límites {#limits}\n\n{{facts.limits}}\n\n## Qué se queda en tu ordenador {#privacy}\n\n{{facts.history}}\n\n## Desde la pestaña nueva {#new-tab}\n\n{{facts.newTab}}\n\n## Preguntas y respuestas {#faq}\n\n### ¿Qué caracteres escapa? {#faq.which}\n\n{{ui:options.encode}} sustituye siempre `&` por `&amp;`, `<` por `&lt;`, `>` por `&gt;`, `\"` por `&quot;` y `'` por\n`&#39;`: `<` abre una etiqueta, `&` abre una referencia y las comillas cierran el valor de un atributo\n([MDN: Character reference](https://developer.mozilla.org/en-US/docs/Glossary/Character_reference)). Los demás\ncaracteres se quedan como están. Con {{ui:scopes.nonAscii}}, cada carácter que no es ASCII pasa también a número, para\nuna página o un correo que debe seguir siendo ASCII puro; los controles U+0080–U+009F se quedan como están, y una nota\nlos cuenta, porque HTML no tiene referencia para ellos.\n\n### ¿Por qué `&#39;` y no `&apos;`? {#faq.apos}\n\n`&apos;` no está en HTML 4 ([HTML 4.01, character entity references](https://www.w3.org/TR/html401/sgml/entities.html)),\nmientras que XML sí lo tiene ([XML 1.0, sección 4.6](https://www.w3.org/TR/xml/#sec-predefined-ent)); `&#39;` lo lee\ncualquier HTML y XML. Más allá de los cinco, {{ui:options.encode}} escribe números, nunca nombres: un carácter suele\ntener varios nombres, y un número lo leen por igual HTML y XML. {{ui:options.decode}} lee también `&apos;`.\n\n### ¿Es seguro poner el resultado en una página? {#faq.safe}\n\nEn el texto de un elemento y en el valor de un atributo entre comillas dobles o simples, sí: los cinco caracteres que\nHTML trata como marcado se sustituyen todos, así que el texto no puede abrir una etiqueta, iniciar una referencia ni\ncerrar el valor. La herramienta no sabe adónde va el texto, y escapa solo para estos dos sitios.\n\n### ¿Por qué `&copy 2024` se decodifica sin punto y coma? {#faq.semicolon}\n\nLos navegadores leen 106 nombres antiguos sin el punto y coma, y {{ui:options.decode}} lee el texto como un navegador\nlee el texto de una página: `&copy 2024` es `© 2024`, y `&notin` es `¬in`, el nombre antiguo más largo que encaja. Los\ndemás nombres necesitan el punto y coma: `&hellip` se queda como está. Por eso un enlace escrito en el texto de una\npágina como `?a=1&copy=2` se lee `?a=1©=2`: escribe `&` en una dirección como `&amp;`.\n\n### ¿Por qué una referencia se queda como está? {#faq.unknown}\n\n{{ui:options.decode}} conoce todas las referencias con nombre del estándar HTML, 2125 nombres. Un nombre que no conoce\nse conserva como se escribió, y una nota bajo el resultado lo enumera. Los nombres distinguen mayúsculas: `&eacute;`\nes `é`, `&Eacute;` es `É` y `&EACUTE;` no es un nombre. Una errata como `&nbps;` también se queda.\n\n### ¿Por qué sigo viendo `&amp;` después de decodificar? {#faq.again}\n\nEl texto estaba escapado dos veces: `&amp;amp;` se decodifica una vez, como hace un navegador, en `&amp;`. Pega el\nresultado en {{ui:panes.input}} y decodifícalo otra vez. Al revés, si codificas un texto que ya tiene referencias, la\nherramienta dice {{ui:notes.encodedAgain}}\n\n### ¿Qué diferencia hay entre {{ui:formats.decimal}} y {{ui:formats.hex}}? {#faq.numbers}\n\nSolo la forma de escribir el número: `é` es `&#233;` en {{ui:formats.decimal}} y `&#xE9;` en {{ui:formats.hex}}, sin\nceros a la izquierda y con letras mayúsculas. Ambos significan el mismo carácter\n([MDN: Character reference](https://developer.mozilla.org/en-US/docs/Glossary/Character_reference)). Un carácter\nfuera del plano multilingüe básico, como un emoji, es una sola referencia, nunca las dos mitades de un par sustituto.\n\n### ¿Por qué `&#150;` se decodifica como un guion? {#faq.c1}\n\nUn número de 128 a 159 se lee como el carácter de Windows-1252 con ese código, como lo lee un navegador (los cinco\ncódigos que Windows-1252 deja vacíos siguen siendo controles): `&#128;` es `€` y `&#150;` es `–`. Un número que no es\nun carácter — 0, un sustituto o uno por encima de U+10FFFF — se convierte en `�`.\n\n### ¿El texto que pego se envía a algún sitio? {#faq.sent}\n\nNo. La herramienta codifica y decodifica en la pestaña del navegador, su código no hace ninguna petición de red y la\ntabla de nombres viene con la extensión, así que funciona sin conexión. Con Pro, el historial guarda en este\nnavegador el texto y el resultado, en claro: una contraseña maestra no los cifra.\n\n### ¿Qué tamaño de texto admite? {#faq.limits}\n\nHasta {{facts.limits.MAX_INPUT}} caracteres; por encima, la herramienta dice {{ui:errors.tooLarge max=MAX_INPUT}}\nHasta {{facts.limits.LIVE_INPUT}} caracteres el resultado sigue cada cambio; un texto mayor se procesa un momento\ndespués de que dejes de escribir.\n\n## Herramientas relacionadas {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   },
+   "fr": {
+    "front": {
+     "slug": "html-entities",
+     "params": {
+      "demo": {
+       "tour": "main",
+       "poster": "hex"
+      },
+      "settings": {
+       "mode": {
+        "label": "ui:options.direction",
+        "values": {
+         "encode": "ui:options.encode",
+         "decode": "ui:options.decode"
+        }
+       },
+       "scope": {
+        "label": "ui:options.scope",
+        "values": {
+         "special": "ui:scopes.special",
+         "nonAscii": "ui:scopes.nonAscii"
+        },
+        "shot": "non-ascii"
+       },
+       "format": {
+        "label": "ui:options.numbersAs",
+        "values": {
+         "decimal": "ui:formats.decimal",
+         "hex": "ui:formats.hex"
+        },
+        "shot": "hex"
+       }
+      },
+      "limits": [
+       "MAX_INPUT",
+       "LIVE_INPUT"
+      ],
+      "keyphrases": [
+       "entités html",
+       "décoder html",
+       "encoder html"
+      ]
+     },
+     "title": "Encodeur et décodeur d’entités HTML",
+     "description": "Échappez du texte pour HTML et décodez &amp;, &eacute; et &#233; en caractères, comme le lit un navigateur. Dans un onglet du navigateur, hors ligne.",
+     "draft": true,
+     "keywords": [
+      "entités html",
+      "encoder html",
+      "décoder html",
+      "échapper html",
+      "déséchapper html",
+      "décoder les entités html",
+      "encoder les entités html",
+      "html entities"
+     ]
+    },
+    "body": "\n# Encodeur et décodeur d’entités HTML\n\n{{facts.summary}}\n\n{{media.demo}}\n\nL’outil Entités HTML transforme un texte en texte que l’on peut mettre sans risque dans du HTML, et retransforme les\nréférences de caractères en texte. Il tourne dans l’onglet du navigateur et fonctionne hors ligne : le texte n’est\njamais envoyé ailleurs.\n\n{{ui:options.decode}} lit les références comme un navigateur lit le texte d’une page : les références nommées comme\n`&eacute;`, les nombres comme `&#233;` et `&#xE9;`, et les anciens noms qu’un navigateur accepte sans point-virgule,\ncomme `&copy 2024`.\n\n## Comment ça marche {#how}\n\nChoisissez {{ui:options.encode}} ou {{ui:options.decode}}, puis collez ou saisissez dans {{ui:panes.input}}. Le\nrésultat apparaît aussitôt dans {{ui:panes.result}}.\n\n{{ui:options.encode}} remplace `&`, `<`, `>`, `\"` et `'` par des références. Avec {{ui:scopes.nonAscii}}, il écrit\naussi chaque caractère hors ASCII sous forme de nombre. Des notes sous le résultat disent quoi vérifier : des références\nde l’entrée qui ont été encodées une seconde fois, ou des noms que {{ui:options.decode}} ne connaît pas et qui restent\ntels quels.\n\n{{ui:options.swap}} déplace le résultat dans l’entrée et inverse le sens, pour que vous puissiez vérifier le chemin\ndu retour.\n\nUne entrée jusqu’à {{facts.limits.LIVE_INPUT}} caractères est traitée à chaque modification ; une plus grande, un\ninstant après la fin de la saisie. L’outil accepte jusqu’à {{facts.limits.MAX_INPUT}} caractères.\n\n## Pas à pas {#steps}\n\n### Échapper du texte pour HTML {#tour.main}\n\n1. Collez un texte : le balisage devient aussitôt des références. {#step.main.paste}\n2. Avec {{ui:scopes.nonAscii}}, le hors-ASCII devient nombres. {#step.main.scope}\n3. {{ui:formats.hex}} écrit les nombres en hexadécimal. {#step.main.format}\n4. {{kit:copy.copy}} copie le résultat. {#step.main.copy}\n\n### Décoder des références {#tour.decode}\n\n{{media.shot.decoded}}\n\n1. Un texte déjà échappé l’est une seconde fois, et une note le dit. {#step.decode.again}\n2. {{ui:options.decode}} rend le texte. Un nom inconnu de l’outil reste tel quel, et une note le nomme.\n   {#step.decode.decode}\n\n## Réglages {#settings}\n\n{{facts.settings}}\n\n- {{ui:options.encode}} échappe le texte pour HTML. {{ui:options.decode}} retransforme les références en caractères.\n  {#setting.mode}\n- {{ui:scopes.special}} ne remplace que les caractères que HTML traite comme du balisage. {{ui:scopes.nonAscii}} écrit\n  aussi chaque autre caractère hors ASCII sous forme de référence numérique, pour une page ou un e-mail qui doit rester\n  en ASCII pur. {#setting.scope}\n- Comment {{ui:scopes.nonAscii}} écrit les nombres : `&#233;` ou `&#xE9;`. {#setting.format}\n\n## Limites {#limits}\n\n{{facts.limits}}\n\n## Ce qui reste sur votre ordinateur {#privacy}\n\n{{facts.history}}\n\n## Depuis le nouvel onglet {#new-tab}\n\n{{facts.newTab}}\n\n## Questions et réponses {#faq}\n\n### Quels caractères échappe-t-il ? {#faq.which}\n\n{{ui:options.encode}} remplace toujours `&` par `&amp;`, `<` par `&lt;`, `>` par `&gt;`, `\"` par `&quot;` et `'` par\n`&#39;` : `<` ouvre une balise, `&` ouvre une référence, et les guillemets terminent la valeur d’un attribut\n([MDN : référence de caractère](https://developer.mozilla.org/en-US/docs/Glossary/Character_reference)). Tout autre\ncaractère reste tel quel. Avec {{ui:scopes.nonAscii}}, chaque caractère hors ASCII devient aussi un nombre, pour une\npage ou un e-mail qui doit rester en ASCII pur ; les caractères de contrôle U+0080–U+009F restent tels quels, et une\nnote les compte, car HTML n’a pas de référence pour eux.\n\n### Pourquoi `&#39;` et non `&apos;` ? {#faq.apos}\n\n`&apos;` n’existe pas en HTML 4 ([HTML 4.01, références d’entités de caractères](https://www.w3.org/TR/html401/sgml/entities.html)),\nalors que XML l’a ([XML 1.0, section 4.6](https://www.w3.org/TR/xml/#sec-predefined-ent)) ; `&#39;` est lu par tout HTML\net tout XML. Au-delà de ces cinq, {{ui:options.encode}} écrit des nombres, jamais des noms : un caractère a souvent\nplusieurs noms, et un nombre est lu de la même façon par HTML et XML. {{ui:options.decode}} lit aussi `&apos;`.\n\n### Le résultat peut-il être mis sans risque dans une page ? {#faq.safe}\n\nDans le texte d’un élément et dans la valeur d’un attribut entre guillemets doubles ou simples, oui : les cinq\ncaractères que HTML traite comme du balisage sont tous remplacés, le texte ne peut donc ni ouvrir une balise, ni\ncommencer une référence, ni terminer la valeur. L’outil ne sait pas où va le texte, et n’échappe que pour ces deux\nendroits.\n\n### Pourquoi `&copy 2024` se décode-t-il sans point-virgule ? {#faq.semicolon}\n\nLes navigateurs lisent 106 anciens noms sans point-virgule, et {{ui:options.decode}} lit le texte comme un navigateur\nlit le texte d’une page : `&copy 2024` donne `© 2024`, et `&notin` donne `¬in`, le plus long ancien nom qui convient.\nLes autres noms demandent le point-virgule : `&hellip` reste tel quel. Ainsi, un lien écrit dans le texte d’une page\ncomme `?a=1&copy=2` se lit `?a=1©=2` : écrivez `&` dans une adresse sous la forme `&amp;`.\n\n### Pourquoi une référence est-elle laissée telle quelle ? {#faq.unknown}\n\n{{ui:options.decode}} connaît chaque référence nommée du standard HTML, 2 125 noms. Un nom qu’il ne connaît pas est\ngardé tel qu’écrit, et une note sous le résultat le liste. Les noms sont sensibles à la casse : `&eacute;` donne `é`,\n`&Eacute;` donne `É`, et `&EACUTE;` n’est pas un nom. Une faute comme `&nbps;` reste aussi.\n\n### Pourquoi vois-je encore `&amp;` après le décodage ? {#faq.again}\n\nLe texte avait été échappé deux fois : `&amp;amp;` se décode une fois, comme le fait un navigateur, en `&amp;`. Collez\nle résultat dans {{ui:panes.input}} et décodez-le encore. Dans l’autre sens, si vous encodez un texte qui a déjà des\nréférences, l’outil dit {{ui:notes.encodedAgain}}\n\n### Quelle différence entre {{ui:formats.decimal}} et {{ui:formats.hex}} ? {#faq.numbers}\n\nSeulement la façon d’écrire le nombre : `é` donne `&#233;` en {{ui:formats.decimal}} et `&#xE9;` en {{ui:formats.hex}},\nsans zéros initiaux et avec des lettres majuscules. Les deux désignent le même caractère\n([MDN : référence de caractère](https://developer.mozilla.org/en-US/docs/Glossary/Character_reference)). Un caractère hors\ndu plan multilingue de base, comme un emoji, est une seule référence, jamais deux moitiés d’une paire de substituts.\n\n### Pourquoi `&#150;` se décode-t-il en tiret ? {#faq.c1}\n\nUn nombre de 128 à 159 est lu comme le caractère Windows-1252 de ce code, comme un navigateur le lit (les cinq codes que\nWindows-1252 laisse vides restent des contrôles) : `&#128;` donne `€` et `&#150;` donne `–`. Un nombre qui n’est pas un\ncaractère — 0, un substitut, ou un au-delà de U+10FFFF — devient `�`.\n\n### Le texte que je colle est-il envoyé quelque part ? {#faq.sent}\n\nNon. L’outil encode et décode dans l’onglet du navigateur, son code ne fait aucune requête réseau, et la table des noms\nvient avec l’extension : il fonctionne donc hors ligne. Avec Pro, l’historique garde le texte et le résultat dans ce\nnavigateur, en clair : un mot de passe principal ne les chiffre pas.\n\n### Quelle taille de texte peut-il prendre ? {#faq.limits}\n\nJusqu’à {{facts.limits.MAX_INPUT}} caractères ; au-delà l’outil dit {{ui:errors.tooLarge max=MAX_INPUT}} Jusqu’à\n{{facts.limits.LIVE_INPUT}} caractères, le résultat suit chaque modification ; un texte plus grand est traité un\ninstant après la fin de la saisie.\n\n## Outils liés {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   },
+   "pt_BR": {
+    "front": {
+     "slug": "html-entities",
+     "params": {
+      "demo": {
+       "tour": "main",
+       "poster": "hex"
+      },
+      "settings": {
+       "mode": {
+        "label": "ui:options.direction",
+        "values": {
+         "encode": "ui:options.encode",
+         "decode": "ui:options.decode"
+        }
+       },
+       "scope": {
+        "label": "ui:options.scope",
+        "values": {
+         "special": "ui:scopes.special",
+         "nonAscii": "ui:scopes.nonAscii"
+        },
+        "shot": "non-ascii"
+       },
+       "format": {
+        "label": "ui:options.numbersAs",
+        "values": {
+         "decimal": "ui:formats.decimal",
+         "hex": "ui:formats.hex"
+        },
+        "shot": "hex"
+       }
+      },
+      "limits": [
+       "MAX_INPUT",
+       "LIVE_INPUT"
+      ],
+      "keyphrases": [
+       "entidades html",
+       "decodificar html",
+       "codificar html"
+      ]
+     },
+     "title": "Codificador e decodificador de entidades HTML",
+     "description": "Escape texto para HTML e decodifique &amp;, &eacute; e &#233; de volta em caracteres, como o navegador os lê. Funciona em uma aba do navegador, offline.",
+     "draft": true,
+     "keywords": [
+      "entidades html",
+      "codificar html",
+      "decodificar html",
+      "escapar html",
+      "desfazer escape html",
+      "decodificar entidades html",
+      "codificar entidades html"
+     ]
+    },
+    "body": "\n# Codificador e decodificador de entidades HTML\n\n{{facts.summary}}\n\n{{media.demo}}\n\nA ferramenta Entidades HTML transforma um texto em outro que pode ser colocado com segurança no HTML e transforma\nreferências de caracteres de volta em texto. Funciona na aba do navegador e também offline: o texto nunca é enviado a\nlugar nenhum.\n\n{{ui:options.decode}} lê as referências como o navegador lê o texto de uma página: as nomeadas, como `&eacute;`, as\nnuméricas, como `&#233;` e `&#xE9;`, e os nomes antigos que o navegador aceita sem ponto e vírgula, como `&copy 2024`.\n\n## Como funciona {#how}\n\nEscolha {{ui:options.encode}} ou {{ui:options.decode}} e cole ou digite em {{ui:panes.input}}. O resultado aparece em\n{{ui:panes.result}} na hora.\n\n{{ui:options.encode}} troca `&`, `<`, `>`, `\"` e `'` por referências. Com {{ui:scopes.nonAscii}}, ele também escreve\ncomo número todo caractere fora do ASCII. As notas abaixo do resultado dizem o que conferir: referências da entrada que\nforam codificadas de novo, ou nomes que {{ui:options.decode}} não conhece, que ficam como estão.\n\n{{ui:options.swap}} move o resultado para a entrada e inverte a direção, para você conferir o caminho de volta.\n\nUma entrada de até {{facts.limits.LIVE_INPUT}} caracteres é processada a cada alteração; uma maior, um instante depois\nque você para de digitar. A ferramenta aceita até {{facts.limits.MAX_INPUT}} caracteres.\n\n## Passo a passo {#steps}\n\n### Escapar texto para HTML {#tour.main}\n\n1. Cole um texto. Os caracteres de marcação HTML viram referências na hora. {#step.main.paste}\n2. Com {{ui:scopes.nonAscii}}, todo caractere fora do ASCII também vira número. {#step.main.scope}\n3. {{ui:formats.hex}} escreve os números em hexadecimal. {#step.main.format}\n4. {{kit:copy.copy}} copia o resultado. {#step.main.copy}\n\n### Decodificar referências {#tour.decode}\n\n{{media.shot.decoded}}\n\n1. Um texto que já foi escapado é escapado de novo, e uma nota avisa. {#step.decode.again}\n2. {{ui:options.decode}} devolve o texto. Um nome desconhecido fica como está, e uma nota o cita. {#step.decode.decode}\n\n## Configurações {#settings}\n\n{{facts.settings}}\n\n- {{ui:options.encode}} escapa o texto para HTML. {{ui:options.decode}} transforma as referências de volta em\n  caracteres. {#setting.mode}\n- {{ui:scopes.special}} troca só os caracteres que o HTML trata como marcação. {{ui:scopes.nonAscii}} também escreve\n  todos os outros caracteres fora do ASCII como referência numérica, para uma página ou um e-mail que precise continuar\n  em ASCII puro. {#setting.scope}\n- Como {{ui:scopes.nonAscii}} escreve os números: `&#233;` ou `&#xE9;`. {#setting.format}\n\n## Limites {#limits}\n\n{{facts.limits}}\n\n## O que fica no seu computador {#privacy}\n\n{{facts.history}}\n\n## Pela nova guia {#new-tab}\n\n{{facts.newTab}}\n\n## Perguntas e respostas {#faq}\n\n### Quais caracteres ela escapa? {#faq.which}\n\n{{ui:options.encode}} sempre troca `&` por `&amp;`, `<` por `&lt;`, `>` por `&gt;`, `\"` por `&quot;` e `'` por\n`&#39;`: `<` abre uma tag, `&` abre uma referência, e as aspas encerram o valor de um atributo\n([MDN: Character reference](https://developer.mozilla.org/en-US/docs/Glossary/Character_reference)). Todos os outros\ncaracteres ficam como estão. Com {{ui:scopes.nonAscii}}, todo caractere fora do ASCII também vira número, para uma\npágina ou um e-mail que precise continuar em ASCII puro; os controles U+0080–U+009F ficam como estão, e uma nota os\nconta, porque o HTML não tem referência para eles.\n\n### Por que `&#39;` e não `&apos;`? {#faq.apos}\n\n`&apos;` não existe no HTML 4 ([HTML 4.01, character entity references](https://www.w3.org/TR/html401/sgml/entities.html)),\nenquanto o XML o tem ([XML 1.0, seção 4.6](https://www.w3.org/TR/xml/#sec-predefined-ent)); `&#39;` é lido por todo HTML\ne XML. Além desses cinco, {{ui:options.encode}} escreve números, nunca nomes: um caractere costuma ter vários nomes, e um\nnúmero é lido igualmente pelo HTML e pelo XML. {{ui:options.decode}} também lê `&apos;`.\n\n### O resultado é seguro para colocar em uma página? {#faq.safe}\n\nNo texto de um elemento e no valor de um atributo entre aspas duplas ou simples, sim: os cinco caracteres que o HTML\ntrata como marcação são todos substituídos, então o texto não consegue abrir uma tag, iniciar uma referência nem\nencerrar o valor. A ferramenta não sabe para onde o texto vai e escapa apenas para esses dois lugares.\n\n### Por que `&copy 2024` é decodificado sem ponto e vírgula? {#faq.semicolon}\n\nOs navegadores leem 106 nomes antigos sem o ponto e vírgula, e {{ui:options.decode}} lê o texto como o navegador lê o\ntexto de uma página: `&copy 2024` é `© 2024`, e `&notin` é `¬in`, o nome antigo mais longo que cabe. Os outros nomes\nprecisam do ponto e vírgula: `&hellip` fica como está. Assim, um link escrito no texto da página como `?a=1&copy=2` é\nlido como `?a=1©=2`: escreva `&` em um endereço como `&amp;`.\n\n### Por que uma referência fica como está? {#faq.unknown}\n\n{{ui:options.decode}} conhece todas as referências nomeadas do HTML Standard, 2.125 nomes. Um nome que ela não conhece\né mantido como foi escrito, e uma nota abaixo do resultado o lista. Os nomes diferenciam maiúsculas de minúsculas:\n`&eacute;` é `é`, `&Eacute;` é `É`, e `&EACUTE;` não é um nome. Um erro de grafia como `&nbps;` também fica.\n\n### Por que ainda vejo `&amp;` depois de decodificar? {#faq.again}\n\nO texto foi escapado duas vezes: `&amp;amp;` é decodificado uma vez, como faz o navegador, para `&amp;`. Cole o resultado\nem {{ui:panes.input}} e decodifique de novo. No sentido contrário, se você codifica um texto que já tem referências, a\nferramenta diz {{ui:notes.encodedAgain}}\n\n### Qual é a diferença entre {{ui:formats.decimal}} e {{ui:formats.hex}}? {#faq.numbers}\n\nApenas a forma de escrever o número: `é` é `&#233;` em {{ui:formats.decimal}} e `&#xE9;` em {{ui:formats.hex}}, sem\nzeros à esquerda e com letras maiúsculas. Os dois significam o mesmo caractere\n([MDN: Character reference](https://developer.mozilla.org/en-US/docs/Glossary/Character_reference)). Um caractere fora do\nPlano Multilíngue Básico, como um emoji, é uma única referência, nunca as duas metades de um par de surrogates.\n\n### Por que `&#150;` é decodificado como um traço? {#faq.c1}\n\nUm número de 128 a 159 é lido como o caractere do Windows-1252 com esse código, como o navegador o lê (os cinco códigos\nque o Windows-1252 deixa vazios continuam controles): `&#128;` é `€` e `&#150;` é `–`. Um número que não é um\ncaractere — 0, um surrogate ou um acima de U+10FFFF — vira `�`.\n\n### O texto que eu colo é enviado para algum lugar? {#faq.sent}\n\nNão. A ferramenta codifica e decodifica na aba do navegador, seu código não faz nenhuma requisição de rede, e a tabela\nde nomes vem com a extensão, então ela funciona offline. Com o Pro, o histórico guarda o texto e o resultado neste\nnavegador, em texto claro: uma senha mestra não os criptografa.\n\n### Qual o tamanho máximo de texto? {#faq.limits}\n\nAté {{facts.limits.MAX_INPUT}} caracteres; acima disso, a ferramenta diz {{ui:errors.tooLarge max=MAX_INPUT}} Até\n{{facts.limits.LIVE_INPUT}} caracteres o resultado acompanha cada alteração; um texto maior é processado um instante\ndepois que você para de digitar.\n\n## Ferramentas relacionadas {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   },
+   "ru": {
+    "front": {
+     "slug": "html-entities",
+     "params": {
+      "demo": {
+       "tour": "main",
+       "poster": "hex"
+      },
+      "settings": {
+       "mode": {
+        "label": "ui:options.direction",
+        "values": {
+         "encode": "ui:options.encode",
+         "decode": "ui:options.decode"
+        }
+       },
+       "scope": {
+        "label": "ui:options.scope",
+        "values": {
+         "special": "ui:scopes.special",
+         "nonAscii": "ui:scopes.nonAscii"
+        },
+        "shot": "non-ascii"
+       },
+       "format": {
+        "label": "ui:options.numbersAs",
+        "values": {
+         "decimal": "ui:formats.decimal",
+         "hex": "ui:formats.hex"
+        },
+        "shot": "hex"
+       }
+      },
+      "limits": [
+       "MAX_INPUT",
+       "LIVE_INPUT"
+      ],
+      "keyphrases": [
+       "html сущности",
+       "декодировать html"
+      ]
+     },
+     "title": "Кодирование и декодирование HTML-сущностей",
+     "description": "Экранируйте текст для HTML и декодируйте &amp;, &eacute; и &#233; обратно в символы так, как их читает браузер. Работает во вкладке браузера, без сети.",
+     "draft": true,
+     "keywords": [
+      "html сущности",
+      "html encode",
+      "html decode",
+      "экранирование html",
+      "html entities",
+      "декодировать html сущности",
+      "кодировать html сущности"
+     ]
+    },
+    "body": "\n# Кодирование и декодирование HTML-сущностей\n\n{{facts.summary}}\n\n{{media.demo}}\n\nИнструмент «HTML-сущности» превращает текст в текст, который можно безопасно вставлять в HTML, а символьные ссылки —\nобратно в текст. Он работает во вкладке браузера и без сети: текст никуда не отправляется.\n\n{{ui:options.decode}} читает ссылки так, как браузер читает текст страницы: именованные вроде `&eacute;`, числовые вроде\n`&#233;` и `&#xE9;` и старые имена, которые браузер принимает без точки с запятой, например `&copy 2024`.\n\n## Как это работает {#how}\n\nВыберите {{ui:options.encode}} или {{ui:options.decode}}, затем вставьте или введите текст в {{ui:panes.input}}. Результат\nсразу появляется в {{ui:panes.result}}.\n\n{{ui:options.encode}} заменяет `&`, `<`, `>`, `\"` и `'` ссылками. С {{ui:scopes.nonAscii}} он ещё и записывает числом\nкаждый символ вне ASCII. Заметки под результатом говорят, что проверить: ссылки на входе, закодированные ещё раз, или\nимена, которых {{ui:options.decode}} не знает и которые остаются как есть.\n\n{{ui:options.swap}} переносит результат во вход и меняет направление, чтобы можно было проверить обратный путь.\n\nТекст до {{facts.limits.LIVE_INPUT}} знаков обрабатывается при каждом изменении; больший — через мгновение после\nостановки ввода. Инструмент принимает до {{facts.limits.MAX_INPUT}} знаков.\n\n## Пошагово {#steps}\n\n### Экранируйте текст для HTML {#tour.main}\n\n1. Вставьте текст. Символы-разметка HTML сразу становятся ссылками. {#step.main.paste}\n2. С {{ui:scopes.nonAscii}} числом становится и каждый символ вне ASCII. {#step.main.scope}\n3. {{ui:formats.hex}} записывает числа шестнадцатеричными. {#step.main.format}\n4. {{kit:copy.copy}} копирует результат. {#step.main.copy}\n\n### Декодируйте ссылки {#tour.decode}\n\n{{media.shot.decoded}}\n\n1. Уже экранированный текст экранируется снова, о чём говорит заметка. {#step.decode.again}\n2. {{ui:options.decode}} возвращает текст. Неизвестное имя остаётся как есть, его называет заметка.\n   {#step.decode.decode}\n\n## Настройки {#settings}\n\n{{facts.settings}}\n\n- {{ui:options.encode}} экранирует текст для HTML. {{ui:options.decode}} превращает ссылки обратно в символы.\n  {#setting.mode}\n- {{ui:scopes.special}} заменяет только символы, которые HTML считает разметкой. {{ui:scopes.nonAscii}} записывает числовой\n  ссылкой ещё и каждый другой символ вне ASCII — для страницы или письма, которые должны остаться чистым ASCII.\n  {#setting.scope}\n- Как {{ui:scopes.nonAscii}} записывает числа: `&#233;` или `&#xE9;`. {#setting.format}\n\n## Лимиты {#limits}\n\n{{facts.limits}}\n\n## Что остаётся на вашем компьютере {#privacy}\n\n{{facts.history}}\n\n## С новой вкладки {#new-tab}\n\n{{facts.newTab}}\n\n## Вопросы и ответы {#faq}\n\n### Какие символы он экранирует? {#faq.which}\n\n{{ui:options.encode}} всегда заменяет `&` на `&amp;`, `<` на `&lt;`, `>` на `&gt;`, `\"` на `&quot;` и `'` на `&#39;`:\n`<` начинает тег, `&` начинает ссылку, а кавычки заканчивают значение атрибута\n([MDN: Character reference](https://developer.mozilla.org/en-US/docs/Glossary/Character_reference)). Все остальные\nсимволы остаются как есть. С {{ui:scopes.nonAscii}} числом становится и каждый символ вне ASCII — для страницы или\nписьма, которые должны остаться чистым ASCII; управляющие символы U+0080–U+009F остаются как есть, а заметка их\nсчитает, потому что в HTML для них нет ссылок.\n\n### Почему `&#39;`, а не `&apos;`? {#faq.apos}\n\n`&apos;` нет в HTML 4 ([HTML 4.01, character entity references](https://www.w3.org/TR/html401/sgml/entities.html)), а в\nXML он есть ([XML 1.0, раздел 4.6](https://www.w3.org/TR/xml/#sec-predefined-ent)); `&#39;` читают и HTML, и XML. Сверх\nэтих пяти {{ui:options.encode}} пишет числа, а не имена: у символа часто несколько имён, а число читают и HTML, и XML.\n{{ui:options.decode}} читает и `&apos;`.\n\n### Безопасно ли вставлять результат в страницу? {#faq.safe}\n\nВ текст элемента и в значение атрибута в двойных или одинарных кавычках — да: все пять символов, которые HTML считает\nразметкой, заменены, так что текст не может открыть тег, начать ссылку или закончить значение. Инструмент не знает, куда\nпойдёт текст, и экранирует только для этих двух мест.\n\n### Почему `&copy 2024` декодируется без точки с запятой? {#faq.semicolon}\n\nБраузеры читают 106 старых имён без точки с запятой, а {{ui:options.decode}} читает текст так, как браузер читает текст\nстраницы: `&copy 2024` — это `© 2024`, а `&notin` — это `¬in`, самое длинное старое имя из подходящих. Остальным именам\nточка с запятой нужна: `&hellip` остаётся как есть. Поэтому ссылка, записанная в тексте страницы как `?a=1&copy=2`,\nчитается как `?a=1©=2`: в адресе пишите `&` как `&amp;`.\n\n### Почему ссылка осталась как есть? {#faq.unknown}\n\n{{ui:options.decode}} знает все именованные ссылки стандарта HTML, 2125 имён. Неизвестное имя сохраняется как написано, а\nзаметка под результатом его перечисляет. Имена чувствительны к регистру: `&eacute;` — это `é`, `&Eacute;` — это `É`, а\n`&EACUTE;` не имя. Опечатка вроде `&nbps;` тоже остаётся.\n\n### Почему после декодирования я всё ещё вижу `&amp;`? {#faq.again}\n\nТекст был экранирован дважды: `&amp;amp;` декодируется один раз, как это делает браузер, в `&amp;`. Вставьте результат в\n{{ui:panes.input}} и декодируйте ещё раз. В обратную сторону: если вы кодируете текст, в котором уже есть ссылки,\nинструмент говорит {{ui:notes.encodedAgain}}\n\n### Чем отличаются {{ui:formats.decimal}} и {{ui:formats.hex}}? {#faq.numbers}\n\nТолько записью числа: `é` — это `&#233;` в {{ui:formats.decimal}} и `&#xE9;` в {{ui:formats.hex}}, без ведущих нулей и с\nзаглавными буквами. Оба означают один и тот же символ\n([MDN: Character reference](https://developer.mozilla.org/en-US/docs/Glossary/Character_reference)). Символ вне\nбазовой многоязычной плоскости, например эмодзи, — это одна ссылка, а не две половины суррогатной пары.\n\n### Почему `&#150;` декодируется в тире? {#faq.c1}\n\nЧисло от 128 до 159 читается как символ Windows-1252 с этим кодом, как его читает браузер (пять кодов, которые\nWindows-1252 оставляет пустыми, остаются управляющими): `&#128;` — это `€`, а `&#150;` — это `–`. Число, не являющееся\nсимволом — 0, суррогат или больше U+10FFFF, — становится `�`.\n\n### Отправляется ли вставленный текст куда-нибудь? {#faq.sent}\n\nНет. Инструмент кодирует и декодирует во вкладке браузера, его код не делает сетевых запросов, а таблица имён поставляется\nвместе с расширением, поэтому он работает без сети. С Pro история хранит в этом браузере текст и результат открытым\nтекстом: мастер-пароль их не шифрует.\n\n### Какой объём текста он принимает? {#faq.limits}\n\nДо {{facts.limits.MAX_INPUT}} знаков; больше — и инструмент скажет {{ui:errors.tooLarge max=MAX_INPUT}} До\n{{facts.limits.LIVE_INPUT}} знаков результат следует за каждым изменением; больший текст обрабатывается через мгновение\nпосле остановки ввода.\n\n## Похожие инструменты {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
    }
   },
   "links": {
@@ -673,25 +963,45 @@
     {
      "tool": "url",
      "reason": {
-      "en": "Percent-encode text for a URL instead."
+      "en": "Percent-encode text for a URL instead.",
+      "de": "Kodieren Sie Text stattdessen prozentweise für eine URL.",
+      "es": "Codifica el texto con porcentaje para una URL, en su lugar.",
+      "fr": "Encodez plutôt du texte en pourcentage pour une URL.",
+      "pt_BR": "Codifique o texto com porcentagem para uma URL.",
+      "ru": "Закодируйте текст для URL процентной записью."
      }
     },
     {
      "tool": "backslash-escape",
      "reason": {
-      "en": "Escape text for a JSON, JavaScript, Python or C string instead."
+      "en": "Escape text for a JSON, JavaScript, Python or C string instead.",
+      "de": "Maskieren Sie Text stattdessen für einen JSON-, JavaScript-, Python- oder C-String.",
+      "es": "Escapa el texto para una cadena de JSON, JavaScript, Python o C, en su lugar.",
+      "fr": "Échappez plutôt du texte pour une chaîne JSON, JavaScript, Python ou C.",
+      "pt_BR": "Escape o texto para uma string JSON, JavaScript, Python ou C.",
+      "ru": "Экранируйте текст для строки JSON, JavaScript, Python или C."
      }
     },
     {
      "tool": "html-preview",
      "reason": {
-      "en": "Render the HTML and see the result."
+      "en": "Render the HTML and see the result.",
+      "de": "Stellen Sie das HTML dar und sehen Sie das Ergebnis.",
+      "es": "Renderiza el HTML y mira el resultado.",
+      "fr": "Affichez le HTML et voyez le résultat.",
+      "pt_BR": "Renderize o HTML e veja o resultado.",
+      "ru": "Отрисуйте HTML и посмотрите результат."
      }
     },
     {
      "tool": "html-to-jsx",
      "reason": {
-      "en": "Convert the HTML to JSX for React."
+      "en": "Convert the HTML to JSX for React.",
+      "de": "Wandeln Sie das HTML in JSX für React um.",
+      "es": "Convierte el HTML a JSX para React.",
+      "fr": "Convertissez le HTML en JSX pour React.",
+      "pt_BR": "Converta o HTML em JSX para o React.",
+      "ru": "Преобразуйте HTML в JSX для React."
      }
     }
    ]
@@ -700,7 +1010,7 @@
    "version": 1,
    "tool": "html-entities",
    "facts": "605c75e28628fefb",
-   "links": "8c25a703b655d098",
+   "links": "277a256205ddfbd3",
    "tours": {
     "main": {
      "source": "582b32a2b0926ca5",
@@ -719,6 +1029,47 @@
     }
    },
    "pages": {
+    "de": {
+     "front": "a410b804db37e323",
+     "sections": {
+      "_top": {
+       "text": "0e0ae0feda79bda3",
+       "refs": "c1033b873cd6a7de"
+      },
+      "how": {
+       "text": "9b993b899da00a63",
+       "refs": "bf6372ea3a6cd01b"
+      },
+      "steps": {
+       "text": "64fc82ef25e16b30",
+       "refs": "c4bfd135c82d2083"
+      },
+      "settings": {
+       "text": "ea5a3979636a9fb3",
+       "refs": "cd9fc369ee859c9b"
+      },
+      "limits": {
+       "text": "6133be9b05cbf074",
+       "refs": "93b6571506e69d04"
+      },
+      "privacy": {
+       "text": "ea371938f89a9553",
+       "refs": "4650a78357f15afb"
+      },
+      "new-tab": {
+       "text": "f20da4affd9d2891",
+       "refs": "241a95032ba48577"
+      },
+      "faq": {
+       "text": "cd132b572df26f2e",
+       "refs": "d0af3586aeecb2ec"
+      },
+      "related": {
+       "text": "9314d2b51e484dd6",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    },
     "en": {
      "front": "954947e0f9566277",
      "sections": {
@@ -756,6 +1107,170 @@
       },
       "related": {
        "text": "a80875a5ef6ed01d",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    },
+    "es": {
+     "front": "bba4d5115cced4b1",
+     "sections": {
+      "_top": {
+       "text": "88420256e59a20e0",
+       "refs": "af81909b935fb904"
+      },
+      "how": {
+       "text": "aea2ccd503cf45b2",
+       "refs": "2038b7ead9a23b53"
+      },
+      "steps": {
+       "text": "6458d3d69c554632",
+       "refs": "1384c0dfb4f18815"
+      },
+      "settings": {
+       "text": "52badccaed0ea254",
+       "refs": "a7502d17f9054e84"
+      },
+      "limits": {
+       "text": "7ac69069aedce3ff",
+       "refs": "93b6571506e69d04"
+      },
+      "privacy": {
+       "text": "c580002b1b9ab248",
+       "refs": "4650a78357f15afb"
+      },
+      "new-tab": {
+       "text": "9489cafc579369af",
+       "refs": "241a95032ba48577"
+      },
+      "faq": {
+       "text": "20ae87a8e400f90e",
+       "refs": "d5e003546119419e"
+      },
+      "related": {
+       "text": "80f00eee19b568be",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    },
+    "fr": {
+     "front": "fecd48cfd3875874",
+     "sections": {
+      "_top": {
+       "text": "ea3a6baba874f0ac",
+       "refs": "29d53d3c0464dab6"
+      },
+      "how": {
+       "text": "1f3a6705b2056e9e",
+       "refs": "7490b5e967c35133"
+      },
+      "steps": {
+       "text": "f81b164452fed116",
+       "refs": "0a8fe6c0cbb93ce7"
+      },
+      "settings": {
+       "text": "3ed53d47a17948fb",
+       "refs": "8236db7f8bcb78b5"
+      },
+      "limits": {
+       "text": "cfdb15f7e5934b75",
+       "refs": "93b6571506e69d04"
+      },
+      "privacy": {
+       "text": "a66182140200e9ee",
+       "refs": "4650a78357f15afb"
+      },
+      "new-tab": {
+       "text": "175cf136d2f33dd1",
+       "refs": "241a95032ba48577"
+      },
+      "faq": {
+       "text": "0b279d17fca327eb",
+       "refs": "160bedd4cec841ac"
+      },
+      "related": {
+       "text": "9cf45614661c6c72",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    },
+    "pt_BR": {
+     "front": "893a559dd575d0e1",
+     "sections": {
+      "_top": {
+       "text": "54567c4d421f7520",
+       "refs": "f220cac2197d5237"
+      },
+      "how": {
+       "text": "74ff72a48a3cb2fa",
+       "refs": "d37b92090c0a83e7"
+      },
+      "steps": {
+       "text": "9b9cf1e83b197c1c",
+       "refs": "cb780ab90fbb969d"
+      },
+      "settings": {
+       "text": "661bea253f451584",
+       "refs": "7987910adac3a1bd"
+      },
+      "limits": {
+       "text": "cfdb15f7e5934b75",
+       "refs": "93b6571506e69d04"
+      },
+      "privacy": {
+       "text": "1c447220bacbfe78",
+       "refs": "4650a78357f15afb"
+      },
+      "new-tab": {
+       "text": "3f7f1e183e8107ff",
+       "refs": "241a95032ba48577"
+      },
+      "faq": {
+       "text": "d14619a9a15cae41",
+       "refs": "98021f255d0b6162"
+      },
+      "related": {
+       "text": "3aa666a26cdf799b",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    },
+    "ru": {
+     "front": "1f998d5c6f8f2d66",
+     "sections": {
+      "_top": {
+       "text": "cefc20a591f5b993",
+       "refs": "6e7058121d1d1900"
+      },
+      "how": {
+       "text": "3bc7b7037654dc48",
+       "refs": "f1f6f093d3d0e425"
+      },
+      "steps": {
+       "text": "9798d3597c98a639",
+       "refs": "a62b55b1e481e1da"
+      },
+      "settings": {
+       "text": "ccc8adeafbf42248",
+       "refs": "39dd57b2ac25bdab"
+      },
+      "limits": {
+       "text": "6e05d57a1298088d",
+       "refs": "93b6571506e69d04"
+      },
+      "privacy": {
+       "text": "a10e21117ad2feb2",
+       "refs": "4650a78357f15afb"
+      },
+      "new-tab": {
+       "text": "7695d015f1190e87",
+       "refs": "241a95032ba48577"
+      },
+      "faq": {
+       "text": "b70eb147a83c6b67",
+       "refs": "99de823e98e552d8"
+      },
+      "related": {
+       "text": "228070ec3b187994",
        "refs": "7f8b85dbb5bbf36c"
       }
      }

@@ -3,7 +3,7 @@
  "version": 1,
  "from": {
   "version": "0.0.1",
-  "commit": "e7acf3f",
+  "commit": "e9a2756a",
   "dirty": false
  },
  "tool": "base64-image",
@@ -823,6 +823,69 @@
    ]
   },
   "pages": {
+   "de": {
+    "front": {
+     "slug": "base64-image",
+     "params": {
+      "demo": {
+       "tour": "main",
+       "poster": "encoded"
+      },
+      "settings": {
+       "mode": {
+        "label": "ui:options.direction",
+        "values": {
+         "encode": "ui:options.encode",
+         "decode": "ui:options.decode"
+        },
+        "shot": "declared"
+       },
+       "form": {
+        "label": "ui:options.output",
+        "values": {
+         "dataUri": "Data URI",
+         "base64": "Base64",
+         "img": "HTML <img>",
+         "css": "CSS url()"
+        },
+        "shot": "css"
+       },
+       "lineLength": {
+        "label": "ui:options.lineLength",
+        "values": {
+         "0": "ui:options.noWrapping",
+         "64": "64",
+         "76": "76"
+        }
+       }
+      },
+      "limits": [
+       "MAX_IMAGE_BYTES",
+       "MAX_INPUT_CHARS",
+       "LIVE_INPUT_CHARS",
+       "MAX_PREVIEW_PIXELS"
+      ],
+      "keyphrases": [
+       "bild in base64",
+       "base64 in bild"
+      ]
+     },
+     "title": "Bild in Base64 und Data-URI dekodieren",
+     "description": "Bild in Data-URI, Base64, img-Tag oder CSS-url() umwandeln, Data-URI zurück in ein Bild zum Ansehen und Speichern. Nichts verlässt Ihren Rechner.",
+     "draft": true,
+     "keywords": [
+      "bild in base64",
+      "base64 in bild",
+      "data uri",
+      "png in base64",
+      "svg in data uri",
+      "css background base64",
+      "base64 bild anzeigen",
+      "base64 image decoder"
+     ]
+    },
+    "body": "\n# Bild in Base64 und Data-URI dekodieren\n\n{{facts.summary}}\n\n{{media.demo}}\n\nBase64 Image bringt ein Icon oder ein Bild als Text in HTML, CSS oder JSON und zeigt das Bild, das in einer Data-URI\nsteckt. Es nimmt PNG, JPEG, GIF, WebP, AVIF, BMP, ICO und SVG.\n\nEs arbeitet im Browser-Tab, auch offline. Das Bild wird auf Ihrem Computer gelesen und nirgendwohin gesendet, und das\nTool ruft nie eine Adresse ab.\n\n## So funktioniert es {#how}\n\nIm Modus {{ui:options.encode}} ziehen Sie ein Bild auf die Seite, fügen es ein oder drücken {{ui:drop.choose}}. Das Tool\nerkennt das Format an den Bytes, nicht am Dateinamen, und zeigt eine Vorschau mit Typ, Abmessungen, Größe und Länge des\nBase64. {{ui:panes.result}} enthält das Bild in der unter {{ui:options.output}} gewählten Form.\n\nIm Modus {{ui:options.decode}} fügen Sie eine Data-URI oder nacktes Base64 ein; auch ein `url(…)` aus CSS oder ein\n`<img>`-Tag mit seinem `src` funktioniert. Das Tool zeigt das Bild mit denselben Angaben. Gibt die Data-URI einen anderen\nTyp an, als die Bytes haben, sagt es das. {{ui:buttons.saveImage}} speichert das Bild mit der richtigen Endung,\n{{ui:buttons.copyDataUri}} kopiert es als Data-URI mit dem wahren Typ, und {{ui:buttons.copyImage}} kopiert das Bild\nselbst.\n\nEin SVG wird als Bild angezeigt: Seine Skripte laufen nicht, und seine Links werden nicht geladen. Enthält es welche,\nwarnt ein Hinweis, dass sie laufen können, wenn die gespeicherte Datei in einem Browser geöffnet wird.\n\n## Schritt für Schritt {#steps}\n\n### Ein Icon in CSS einbetten {#tour.main}\n\n1. Bild wählen: Es wird mit Typ, Größe und Data-URI angezeigt. {#step.main.image}\n2. Unter {{ui:options.output}} verpackt CSS url() die Data-URI für ein Stylesheet. {#step.main.css}\n3. {{kit:copy.copy}} kopiert das Ergebnis. {#step.main.copy}\n\n### Das Bild in einer Data-URI sehen {#tour.decode}\n\n{{media.shot.declared}}\n\n1. {{ui:options.decode}} nimmt eine Data-URI oder Base64. {#step.decode.mode}\n2. Data-URI einfügen: Das Bild wird gezeigt, ein falscher angegebener Typ benannt. {#step.decode.paste}\n\n## Einstellungen {#settings}\n\n{{facts.settings}}\n\n- {{ui:options.encode}} macht aus einem Bild Text; {{ui:options.decode}} macht aus Text wieder ein Bild. {#setting.mode}\n- In welcher Form {{ui:panes.result}} das Bild enthält: als Data-URI, als nacktes Base64, als HTML-`<img>`-Tag mit Breite\n  und Höhe oder als CSS-`url()`. {#setting.form}\n- Für nacktes Base64: eine Zeile oder Zeilen von 64 oder 76 Zeichen. {#setting.lineLength}\n\n## Grenzen {#limits}\n\n{{facts.limits}}\n\n## Was auf Ihrem Computer bleibt {#privacy}\n\n{{facts.history}}\n\n## Vom neuen Tab aus {#new-tab}\n\n{{facts.newTab}}\n\n## Fragen und Antworten {#faq}\n\n### Wie bette ich ein Base64-Bild in HTML oder CSS ein? {#faq.embed}\n\nWählen Sie im Modus {{ui:options.encode}} das Bild und dann die Form unter {{ui:options.output}}. HTML `<img>` ergibt\n`<img src=\"data:image/png;base64,…\" width=\"…\" height=\"…\" alt=\"\">`, mit Breite und Höhe aus dem Bild (weggelassen, wenn\ndas Bild sie nicht angibt). CSS `url()` ergibt `url(\"data:…\")` für ein Stylesheet. Beide enthalten eine Data-URI, das in\ndie Adresse geschriebene Bild ([MDN: data: URLs](https://developer.mozilla.org/en-US/docs/Web/URI/Reference/Schemes/data)).\nFür ein SVG als CSS-`background-image` oder `mask-image` gibt es außerdem {{tool:svg-to-css}}.\n\n### Wie sehe ich das Bild in einer Data-URI? {#faq.decode}\n\nFügen Sie im Modus {{ui:options.decode}} die Data-URI, nacktes Base64, ein CSS-`url(…)` oder ein ganzes `<img>`-Tag\nein. Das Tool zeigt das Bild mit Typ, Abmessungen und Größe. {{ui:buttons.saveImage}} speichert es mit der Endung seines\nwahren Typs, {{ui:buttons.copyDataUri}} kopiert es als Data-URI mit diesem Typ, und {{ui:buttons.copyImage}} kopiert das\nBild als PNG. Gibt die Data-URI einen anderen Typ an, als die Bytes haben, etwa `image/gif` für ein PNG, sagt ein Hinweis\ndas.\n\n### Welche Bildformate nimmt es? {#faq.formats}\n\nPNG, JPEG, GIF, WebP, AVIF, BMP, ICO und SVG, erkannt an den Bytes und nie am Namen: Ein JPEG namens logo.png ist ein\nJPEG. TIFF und HEIC werden beim Namen abgelehnt, weil Chrome sie nicht anzeigen kann. Alles andere, ein PDF oder reiner\nText, ist {{ui:errors.notAnImage}}. {{tool:base64-file}} nimmt eine Datei beliebiger Art.\n\n### Ist es sicher, ein SVG aus einer Data-URI zu öffnen? {#faq.svg}\n\nHier ja: Das Tool zeigt ein SVG nur als Bild, wo ein Browser kein Skript ausführt und keine externe Datei lädt\n([MDN: SVG as an image](https://developer.mozilla.org/en-US/docs/Web/SVG/Guides/SVG_as_an_image)). Die Tests der\nErweiterung fügen feindliche SVGs ein und prüfen, dass kein Skript läuft und keine Anfrage den Browser verlässt. Als\nDokument geöffnet, kann die gespeicherte Datei handeln; hat das SVG Skripte oder externe Verweise, sagt das Tool:\n{{ui:messages.activeSvg}}\n\n### Wird mein Bild irgendwohin gesendet? {#faq.sent}\n\nNein. Das Bild wird im Browser-Tab gelesen, und der Code des Tools stellt keine Netzwerkanfrage, es funktioniert also\nauch offline. Eine im Modus {{ui:options.decode}} eingefügte Adresse wird nicht abgerufen: {{ui:errors.address}} Mit Pro\nspeichert der Verlauf das Bild bis 1 MiB in diesem Browser, mit Typ, Größe, Abmessungen und Ausgabeform, unverschlüsselt.\nDen Dateinamen oder den Base64-Text speichert er nie.\n\n### Warum ist das Base64 größer als das Bild? {#faq.size}\n\nBase64 schreibt je 3 Bytes als 4 Zeichen ([RFC 4648, Abschnitt 4](https://www.rfc-editor.org/rfc/rfc4648.html#section-4)),\nist also etwa ein Drittel länger als die Datei: Ein PNG von 78 Bytes sind 104 Zeichen. Das Tool zeigt beides,\n{{ui:facts.size}} und {{ui:facts.base64Length}}. Der Standard für Data-URIs nennt das Schema nur für kurze Werte nützlich\n([RFC 2397, Abschnitt 2](https://www.rfc-editor.org/rfc/rfc2397.html#section-2)).\n\n### Was bedeuten die Fehlermeldungen? {#faq.messages}\n\n- {{ui:errors.noComma}}: Die Eingabe beginnt mit `data:`, aber nichts trennt den Typ von den Daten.\n- {{ui:errors.noSrc}}\n- Ein ungültiges Zeichen, in Anführungszeichen genannt, mit Zeile und Spalte: Es steht in keinem Base64-Alphabet.\n  Leerzeichen und Zeilenumbrüche werden übersprungen. {{ui:errors.misplacedPadding}} und {{ui:errors.oneTooMany}} heißen,\n  dass das Base64 abgeschnitten ist oder überzählige Zeichen hat\n  ([RFC 4648, Abschnitt 4](https://www.rfc-editor.org/rfc/rfc4648.html#section-4)).\n- {{ui:errors.notAnImage}}: Die Bytes gehören zu keinem der Formate, die es nimmt.\n- {{ui:preview.damaged}} Der Typ wurde erkannt, aber der Browser konnte das Bild nicht zeichnen.\n- Keine Vorschau für ein Bild, dessen Header mehr als {{facts.limits.MAX_PREVIEW_PIXELS}} Pixel angibt: Eine kleine Datei\n  kann eine riesige Größe angeben, und sie zu dekodieren würde Gigabytes brauchen. Die Meldung nennt die Größe, die der\n  Header angibt.\n\n### Wie große Bilder verarbeitet es? {#faq.limits}\n\nEine Datei bis {{facts.limits.MAX_IMAGE_BYTES}} Byte beim Kodieren und bis {{facts.limits.MAX_INPUT_CHARS}} Zeichen beim\nDekodieren; eine längere Eingabe sagt {{ui:messages.inputTooLarge max=MAX_INPUT_CHARS}} Bis zu\n{{facts.limits.LIVE_INPUT_CHARS}} Zeichen werden während der Eingabe dekodiert, eine längere Eingabe einen Moment nach\nder letzten Eingabe.\n\n### Welches Base64 schreibt und liest es? {#faq.standard}\n\nEs schreibt das Standard-Alphabet mit Padding ([RFC 4648, Abschnitt 4](https://www.rfc-editor.org/rfc/rfc4648.html#section-4))\nund die Data-URI mit dem Typ, den die Bytes haben ([RFC 2397](https://www.rfc-editor.org/rfc/rfc2397.html)).\n{{ui:options.lineLength}} teilt nur nacktes Base64: Eine Data-URI, ein `<img>`-Tag und ein `url()` bleiben in einer\nZeile. Es liest sowohl das Standard- als auch das URL-sichere Alphabet, mit oder ohne Padding und Zeilenumbrüche, und\neine mit Prozent-Maskierung statt Base64 geschriebene Data-URI.\n\n## Ähnliche Tools {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   },
    "en": {
     "front": {
      "slug": "base64-image",
@@ -883,6 +946,252 @@
      ]
     },
     "body": "\n# Base64 image encoder and data URI decoder\n\n{{facts.summary}}\n\n{{media.demo}}\n\nBase64 Image puts an icon or a picture into HTML, CSS or JSON as text, and shows the image hidden in a data URI. It\ntakes PNG, JPEG, GIF, WebP, AVIF, BMP, ICO and SVG.\n\nIt works in the browser tab, offline. The image is read on your computer and is never sent anywhere, and the tool never\nfetches an address.\n\n## How it works {#how}\n\nIn {{ui:options.encode}} mode, drop an image on the page, paste it, or press {{ui:drop.choose}}. The tool names the\nformat by the bytes, not by the file's name, and shows a preview with the type, the dimensions, the size and the length\nof the Base64. {{ui:panes.result}} holds the image in the form chosen in {{ui:options.output}}.\n\nIn {{ui:options.decode}} mode, paste a data URI or bare Base64; a `url(…)` from CSS or an `<img>` tag with its `src`\nworks too. The tool shows the image with the same facts. When the data URI declares another type than the bytes are,\nit says so. {{ui:buttons.saveImage}} saves the image with the right extension, {{ui:buttons.copyDataUri}} copies it as a\ndata URI with the true type, and {{ui:buttons.copyImage}} copies the picture itself.\n\nAn SVG is shown as an image: its scripts do not run and its links are not loaded. If it has any, a note warns that\nthey may run when the saved file is opened in a browser.\n\n## Step by step {#steps}\n\n### Put an icon into CSS {#tour.main}\n\n1. Choose an image: it is shown with its type, size and data URI. {#step.main.image}\n2. In {{ui:options.output}}, CSS url() wraps the data URI for a style sheet. {#step.main.css}\n3. {{kit:copy.copy}} puts the result on the clipboard. {#step.main.copy}\n\n### See the image in a data URI {#tour.decode}\n\n{{media.shot.declared}}\n\n1. {{ui:options.decode}} takes a data URI or Base64. {#step.decode.mode}\n2. Paste a data URI: the image is shown, and a wrong declared type is named. {#step.decode.paste}\n\n## Settings {#settings}\n\n{{facts.settings}}\n\n- {{ui:options.encode}} turns an image into text; {{ui:options.decode}} turns text back into an image. {#setting.mode}\n- How {{ui:panes.result}} holds the image: a data URI, Base64 alone, an HTML `<img>` tag with the width and height, or\n  a CSS `url()`. {#setting.form}\n- For Base64 alone: one line, or lines of 64 or 76 characters. {#setting.lineLength}\n\n## Limits {#limits}\n\n{{facts.limits}}\n\n## What stays on your computer {#privacy}\n\n{{facts.history}}\n\n## From the new tab {#new-tab}\n\n{{facts.newTab}}\n\n## Questions and answers {#faq}\n\n### How do I put a Base64 image into HTML or CSS? {#faq.embed}\n\nIn {{ui:options.encode}} mode, choose the image, then the form in {{ui:options.output}}. HTML `<img>` gives\n`<img src=\"data:image/png;base64,…\" width=\"…\" height=\"…\" alt=\"\">`, with the width and the height read from the image\n(left out when the image does not say them). CSS `url()` gives `url(\"data:…\")` for a style sheet. Both carry a data URI,\nthe image written into the address ([MDN: data: URLs](https://developer.mozilla.org/en-US/docs/Web/URI/Reference/Schemes/data)).\nFor an SVG as a CSS `background-image` or `mask-image`, there is also {{tool:svg-to-css}}.\n\n### How do I see the image in a data URI? {#faq.decode}\n\nIn {{ui:options.decode}} mode, paste the data URI, bare Base64, a CSS `url(…)` or a whole `<img>` tag. The tool shows\nthe image with its type, dimensions and size. {{ui:buttons.saveImage}} saves it with the extension of its real type,\n{{ui:buttons.copyDataUri}} copies it as a data URI with that type, and {{ui:buttons.copyImage}} copies the picture as PNG.\nWhen the data URI declares another type than the bytes are, such as `image/gif` for a PNG, a note says so.\n\n### Which image formats does it take? {#faq.formats}\n\nPNG, JPEG, GIF, WebP, AVIF, BMP, ICO and SVG, told by the bytes and never by the name: a JPEG called logo.png is a JPEG.\nTIFF and HEIC are refused by name, because Chrome cannot show them. Anything else, a PDF or plain text, is\n{{ui:errors.notAnImage}}. {{tool:base64-file}} takes a file of any kind.\n\n### Is it safe to open an SVG from a data URI? {#faq.svg}\n\nHere, yes: the tool shows an SVG only as an image, where a browser runs no script and loads no external file\n([MDN: SVG as an image](https://developer.mozilla.org/en-US/docs/Web/SVG/Guides/SVG_as_an_image)). The extension's tests\npaste hostile SVGs and check that no script runs and no request leaves the browser. Opened as a document, the saved file\ncan act; if the SVG has scripts or external references, the tool says: {{ui:messages.activeSvg}}\n\n### Is my image sent anywhere? {#faq.sent}\n\nNo. The image is read in the browser tab, and the tool's code makes no network request, so it works offline too. An\naddress pasted in {{ui:options.decode}} mode is not fetched: {{ui:errors.address}} With Pro, the history keeps the image\nof up to 1 MiB in this browser, with its type, size, dimensions and the output form, not encrypted. It never keeps the\nfile's name or the Base64 text.\n\n### Why is the Base64 larger than the image? {#faq.size}\n\nBase64 writes every 3 bytes as 4 characters ([RFC 4648, section 4](https://www.rfc-editor.org/rfc/rfc4648.html#section-4)), so\nit is about a third longer than the file: a PNG of 78 bytes is 104 characters. The tool shows both, {{ui:facts.size}}\nand {{ui:facts.base64Length}}. The data URI standard calls the scheme useful only for short values\n([RFC 2397, section 2](https://www.rfc-editor.org/rfc/rfc2397.html#section-2)).\n\n### What do the error messages mean? {#faq.messages}\n\n- {{ui:errors.noComma}}: the input starts with `data:`, but nothing separates the type from the data.\n- {{ui:errors.noSrc}}\n- An invalid character, quoted, with its line and column: it is in no Base64 alphabet. Spaces and line breaks are\n  skipped. {{ui:errors.misplacedPadding}} and {{ui:errors.oneTooMany}} mean the Base64 is cut or has extra characters\n  ([RFC 4648, section 4](https://www.rfc-editor.org/rfc/rfc4648.html#section-4)).\n- {{ui:errors.notAnImage}}: the bytes are not one of the formats it takes.\n- {{ui:preview.damaged}} The type was recognised, but the browser could not draw the picture.\n- No preview for an image whose header claims more than {{facts.limits.MAX_PREVIEW_PIXELS}} pixels: a small file can\n  claim a huge size, and decoding it would take gigabytes. The message names the size the header claims.\n\n### How large an image can it take? {#faq.limits}\n\nA file of up to {{facts.limits.MAX_IMAGE_BYTES}} bytes to encode, and up to {{facts.limits.MAX_INPUT_CHARS}} characters\nto decode; a longer input says {{ui:messages.inputTooLarge max=MAX_INPUT_CHARS}} Up to {{facts.limits.LIVE_INPUT_CHARS}} characters are\ndecoded as you type, a longer input a moment after you stop.\n\n### Which Base64 does it write and read? {#faq.standard}\n\nIt writes the standard alphabet with padding ([RFC 4648, section 4](https://www.rfc-editor.org/rfc/rfc4648.html#section-4)),\nand the data URI with the type the bytes are ([RFC 2397](https://www.rfc-editor.org/rfc/rfc2397.html)).\n{{ui:options.lineLength}} cuts only bare Base64: a data URI, an `<img>` tag and a `url()` stay on one line. It reads both\nthe standard and the URL-safe alphabet, with or without padding and line breaks, and a data URI written with\npercent-escapes instead of Base64.\n\n## Related tools {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   },
+   "es": {
+    "front": {
+     "slug": "base64-image",
+     "params": {
+      "demo": {
+       "tour": "main",
+       "poster": "encoded"
+      },
+      "settings": {
+       "mode": {
+        "label": "ui:options.direction",
+        "values": {
+         "encode": "ui:options.encode",
+         "decode": "ui:options.decode"
+        },
+        "shot": "declared"
+       },
+       "form": {
+        "label": "ui:options.output",
+        "values": {
+         "dataUri": "Data URI",
+         "base64": "Base64",
+         "img": "HTML <img>",
+         "css": "CSS url()"
+        },
+        "shot": "css"
+       },
+       "lineLength": {
+        "label": "ui:options.lineLength",
+        "values": {
+         "0": "ui:options.noWrapping",
+         "64": "64",
+         "76": "76"
+        }
+       }
+      },
+      "limits": [
+       "MAX_IMAGE_BYTES",
+       "MAX_INPUT_CHARS",
+       "LIVE_INPUT_CHARS",
+       "MAX_PREVIEW_PIXELS"
+      ],
+      "keyphrases": [
+       "imagen a base64",
+       "base64 a imagen"
+      ]
+     },
+     "title": "Base64 de imágenes y decodificador de data URI",
+     "description": "Convierte una imagen en data URI, Base64, etiqueta img o url() de CSS, y un data URI de vuelta en imagen para ver y guardar. Nada sale de tu ordenador.",
+     "draft": true,
+     "keywords": [
+      "imagen a base64",
+      "base64 a imagen",
+      "data uri",
+      "png a base64",
+      "svg a data uri",
+      "fondo css base64"
+     ]
+    },
+    "body": "\n# Codificador Base64 de imágenes y decodificador de data URI\n\n{{facts.summary}}\n\n{{media.demo}}\n\nBase64 Image mete un icono o una imagen en HTML, CSS o JSON como texto, y muestra la imagen escondida en un data URI.\nAcepta PNG, JPEG, GIF, WebP, AVIF, BMP, ICO y SVG.\n\nFunciona en la pestaña del navegador, sin conexión. La imagen se lee en tu ordenador y no se envía a ningún sitio, y la\nherramienta nunca descarga una dirección.\n\n## Cómo funciona {#how}\n\nEn el modo {{ui:options.encode}}, suelta una imagen en la página, pégala o pulsa {{ui:drop.choose}}. La herramienta\nnombra el formato por los bytes, no por el nombre del archivo, y muestra una vista previa con el tipo, las dimensiones,\nel tamaño y la longitud del Base64. {{ui:panes.result}} contiene la imagen en la forma elegida en {{ui:options.output}}.\n\nEn el modo {{ui:options.decode}}, pega un data URI o Base64 sin más; también sirve un `url(…)` de CSS o una etiqueta\n`<img>` con su `src`. La herramienta muestra la imagen con los mismos datos. Cuando el data URI declara un tipo\ndistinto del que son los bytes, lo dice. {{ui:buttons.saveImage}} guarda la imagen con la extensión correcta,\n{{ui:buttons.copyDataUri}} la copia como data URI con el tipo verdadero, y {{ui:buttons.copyImage}} copia la propia\nimagen.\n\nUn SVG se muestra como imagen: sus scripts no se ejecutan y sus enlaces no se cargan. Si los tiene, una nota avisa de\nque podrían ejecutarse al abrir el archivo guardado en un navegador.\n\n## Paso a paso {#steps}\n\n### Poner un icono en CSS {#tour.main}\n\n1. Elige una imagen: se muestra con su tipo, su tamaño y su data URI. {#step.main.image}\n2. En {{ui:options.output}}, CSS url() envuelve el data URI para una hoja de estilos. {#step.main.css}\n3. {{kit:copy.copy}} pone el resultado en el portapapeles. {#step.main.copy}\n\n### Ver la imagen de un data URI {#tour.decode}\n\n{{media.shot.declared}}\n\n1. {{ui:options.decode}} acepta un data URI o Base64. {#step.decode.mode}\n2. Pega un data URI: se muestra la imagen, y un tipo declarado incorrecto se nombra. {#step.decode.paste}\n\n## Ajustes {#settings}\n\n{{facts.settings}}\n\n- {{ui:options.encode}} convierte una imagen en texto; {{ui:options.decode}} convierte texto de vuelta en una imagen. {#setting.mode}\n- Cómo contiene {{ui:panes.result}} la imagen: un data URI, solo Base64, una etiqueta HTML `<img>` con el ancho y el\n  alto, o un `url()` de CSS. {#setting.form}\n- Para solo Base64: una línea, o líneas de 64 o 76 caracteres. {#setting.lineLength}\n\n## Límites {#limits}\n\n{{facts.limits}}\n\n## Qué se queda en tu ordenador {#privacy}\n\n{{facts.history}}\n\n## Desde la nueva pestaña {#new-tab}\n\n{{facts.newTab}}\n\n## Preguntas y respuestas {#faq}\n\n### ¿Cómo pongo una imagen Base64 en HTML o CSS? {#faq.embed}\n\nEn el modo {{ui:options.encode}}, elige la imagen y luego la forma en {{ui:options.output}}. HTML `<img>` da\n`<img src=\"data:image/png;base64,…\" width=\"…\" height=\"…\" alt=\"\">`, con el ancho y el alto leídos de la imagen\n(se omiten cuando la imagen no los indica). CSS `url()` da `url(\"data:…\")` para una hoja de estilos. Ambos llevan un\ndata URI, la imagen escrita dentro de la dirección ([MDN: data: URLs](https://developer.mozilla.org/en-US/docs/Web/URI/Reference/Schemes/data)).\nPara un SVG como `background-image` o `mask-image` de CSS, también existe {{tool:svg-to-css}}.\n\n### ¿Cómo veo la imagen de un data URI? {#faq.decode}\n\nEn el modo {{ui:options.decode}}, pega el data URI, Base64 sin más, un `url(…)` de CSS o una etiqueta `<img>` entera. La\nherramienta muestra la imagen con su tipo, sus dimensiones y su tamaño. {{ui:buttons.saveImage}} la guarda con la\nextensión de su tipo real, {{ui:buttons.copyDataUri}} la copia como data URI con ese tipo, y {{ui:buttons.copyImage}}\ncopia la imagen como PNG. Cuando el data URI declara un tipo distinto del que son los bytes, como `image/gif` para un\nPNG, una nota lo dice.\n\n### ¿Qué formatos de imagen acepta? {#faq.formats}\n\nPNG, JPEG, GIF, WebP, AVIF, BMP, ICO y SVG, reconocidos por los bytes y nunca por el nombre: un JPEG llamado logo.png\nes un JPEG. TIFF y HEIC se rechazan por su nombre, porque Chrome no puede mostrarlos. Cualquier otra cosa, un PDF o\ntexto plano, es {{ui:errors.notAnImage}}. {{tool:base64-file}} acepta un archivo de cualquier tipo.\n\n### ¿Es seguro abrir un SVG desde un data URI? {#faq.svg}\n\nAquí, sí: la herramienta muestra un SVG solo como imagen, donde un navegador no ejecuta ningún script ni carga ningún\narchivo externo ([MDN: SVG as an image](https://developer.mozilla.org/en-US/docs/Web/SVG/Guides/SVG_as_an_image)). Las\npruebas de la extensión pegan SVG hostiles y comprueban que no se ejecuta ningún script y que ninguna petición sale del\nnavegador. Abierto como documento, el archivo guardado puede actuar; si el SVG tiene scripts o referencias externas, la\nherramienta dice: {{ui:messages.activeSvg}}\n\n### ¿Se envía mi imagen a algún sitio? {#faq.sent}\n\nNo. La imagen se lee en la pestaña del navegador, y el código de la herramienta no hace ninguna petición de red, así\nque funciona también sin conexión. Una dirección pegada en el modo {{ui:options.decode}} no se descarga:\n{{ui:errors.address}} Con Pro, el historial guarda en este navegador la imagen, de hasta 1 MiB, con su tipo, su tamaño,\nsus dimensiones y la forma de salida, sin cifrar. Nunca guarda el nombre del archivo ni el texto Base64.\n\n### ¿Por qué el Base64 es más grande que la imagen? {#faq.size}\n\nBase64 escribe cada 3 bytes como 4 caracteres ([RFC 4648, sección 4](https://www.rfc-editor.org/rfc/rfc4648.html#section-4)), así que\nes aproximadamente un tercio más largo que el archivo: un PNG de 78 bytes son 104 caracteres. La herramienta muestra\nambos, {{ui:facts.size}} y {{ui:facts.base64Length}}. El estándar de los data URI dice que el esquema solo es útil para\nvalores cortos ([RFC 2397, sección 2](https://www.rfc-editor.org/rfc/rfc2397.html#section-2)).\n\n### ¿Qué significan los mensajes de error? {#faq.messages}\n\n- {{ui:errors.noComma}}: la entrada empieza con `data:`, pero nada separa el tipo de los datos.\n- {{ui:errors.noSrc}}\n- Un carácter no válido, entre comillas, con su línea y su columna: no está en ningún alfabeto Base64. Los espacios y\n  los saltos de línea se omiten. {{ui:errors.misplacedPadding}} y {{ui:errors.oneTooMany}} significan que el Base64\n  está cortado o tiene caracteres de más ([RFC 4648, sección 4](https://www.rfc-editor.org/rfc/rfc4648.html#section-4)).\n- {{ui:errors.notAnImage}}: los bytes no son de ninguno de los formatos que acepta.\n- {{ui:preview.damaged}} Se reconoció el tipo, pero el navegador no pudo dibujar la imagen.\n- No hay vista previa para una imagen cuyo encabezado afirma más de {{facts.limits.MAX_PREVIEW_PIXELS}} píxeles: un\n  archivo pequeño puede afirmar un tamaño enorme, y decodificarlo requeriría gigabytes. El mensaje nombra el tamaño que\n  afirma el encabezado.\n\n### ¿De qué tamaño puede ser la imagen? {#faq.limits}\n\nUn archivo de hasta {{facts.limits.MAX_IMAGE_BYTES}} bytes para codificar, y hasta {{facts.limits.MAX_INPUT_CHARS}}\ncaracteres para decodificar; una entrada más larga dice {{ui:messages.inputTooLarge max=MAX_INPUT_CHARS}} Hasta\n{{facts.limits.LIVE_INPUT_CHARS}} caracteres se decodifican mientras escribes, y una entrada más larga, un momento\ndespués de que pares.\n\n### ¿Qué Base64 escribe y lee? {#faq.standard}\n\nEscribe el alfabeto estándar con relleno ([RFC 4648, sección 4](https://www.rfc-editor.org/rfc/rfc4648.html#section-4)),\ny el data URI con el tipo que son los bytes ([RFC 2397](https://www.rfc-editor.org/rfc/rfc2397.html)).\n{{ui:options.lineLength}} parte solo el Base64 sin más: un data URI, una etiqueta `<img>` y un `url()` se quedan en una\nsola línea. Lee tanto el alfabeto estándar como el URL-safe, con o sin relleno y saltos de línea, y un data URI escrito\ncon escapes de porcentaje en lugar de Base64.\n\n## Herramientas relacionadas {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   },
+   "fr": {
+    "front": {
+     "slug": "base64-image",
+     "params": {
+      "demo": {
+       "tour": "main",
+       "poster": "encoded"
+      },
+      "settings": {
+       "mode": {
+        "label": "ui:options.direction",
+        "values": {
+         "encode": "ui:options.encode",
+         "decode": "ui:options.decode"
+        },
+        "shot": "declared"
+       },
+       "form": {
+        "label": "ui:options.output",
+        "values": {
+         "dataUri": "Data URI",
+         "base64": "Base64",
+         "img": "HTML <img>",
+         "css": "CSS url()"
+        },
+        "shot": "css"
+       },
+       "lineLength": {
+        "label": "ui:options.lineLength",
+        "values": {
+         "0": "ui:options.noWrapping",
+         "64": "64",
+         "76": "76"
+        }
+       }
+      },
+      "limits": [
+       "MAX_IMAGE_BYTES",
+       "MAX_INPUT_CHARS",
+       "LIVE_INPUT_CHARS",
+       "MAX_PREVIEW_PIXELS"
+      ],
+      "keyphrases": [
+       "image en base64",
+       "base64 en image"
+      ]
+     },
+     "title": "Base64 d’image et décodeur d’URI de données",
+     "description": "Transformez une image en URI de données, Base64, balise img ou url() CSS, et une URI de données en image à voir et enregistrer. Rien ne quitte votre ordinateur.",
+     "draft": true,
+     "keywords": [
+      "image en base64",
+      "base64 en image",
+      "data uri",
+      "png en base64",
+      "svg en data uri",
+      "background css base64",
+      "image to base64"
+     ]
+    },
+    "body": "\n# Encodeur Base64 d’images et décodeur d’URI de données\n\n{{facts.summary}}\n\n{{media.demo}}\n\nBase64 Image place une icône ou une image dans du HTML, du CSS ou du JSON sous forme de texte, et affiche l’image cachée\ndans une URI de données. Il accepte PNG, JPEG, GIF, WebP, AVIF, BMP, ICO et SVG.\n\nIl fonctionne dans l’onglet du navigateur, hors ligne. L’image est lue sur votre ordinateur et n’est envoyée nulle part,\net l’outil ne récupère jamais une adresse.\n\n## Comment ça marche {#how}\n\nEn mode {{ui:options.encode}}, déposez une image sur la page, collez-la, ou appuyez sur {{ui:drop.choose}}. L’outil\nreconnaît le format d’après les octets, pas d’après le nom du fichier, et affiche un aperçu avec le type, les\ndimensions, la taille et la longueur du Base64. {{ui:panes.result}} contient l’image sous la forme choisie dans\n{{ui:options.output}}.\n\nEn mode {{ui:options.decode}}, collez une URI de données ou du Base64 seul ; un `url(…)` de CSS ou une balise `<img>`\navec son `src` fonctionnent aussi. L’outil affiche l’image avec les mêmes informations. Quand l’URI de données déclare un\nautre type que celui des octets, il le signale. {{ui:buttons.saveImage}} enregistre l’image avec la bonne extension,\n{{ui:buttons.copyDataUri}} la copie comme URI de données avec le vrai type, et {{ui:buttons.copyImage}} copie l’image\nelle-même.\n\nUn SVG est affiché comme une image : ses scripts ne s’exécutent pas et ses liens ne sont pas chargés. S’il en contient,\nune note avertit qu’ils peuvent s’exécuter quand le fichier enregistré est ouvert dans un navigateur.\n\n## Pas à pas {#steps}\n\n### Mettre une icône dans du CSS {#tour.main}\n\n1. Choisissez une image : type, taille et URI de données s’affichent. {#step.main.image}\n2. {{ui:options.output}} : CSS url() entoure l’URI pour une feuille de style. {#step.main.css}\n3. {{kit:copy.copy}} copie le résultat. {#step.main.copy}\n\n### Voir l’image d’une URI de données {#tour.decode}\n\n{{media.shot.declared}}\n\n1. {{ui:options.decode}} accepte une URI de données ou du Base64. {#step.decode.mode}\n2. Collez une URI de données : l’image s’affiche, et un type déclaré faux est signalé. {#step.decode.paste}\n\n## Réglages {#settings}\n\n{{facts.settings}}\n\n- {{ui:options.encode}} transforme une image en texte ; {{ui:options.decode}} retransforme du texte en image.\n  {#setting.mode}\n- La forme sous laquelle {{ui:panes.result}} contient l’image : une URI de données, du Base64 seul, une balise HTML\n  `<img>` avec la largeur et la hauteur, ou un `url()` CSS. {#setting.form}\n- Pour du Base64 seul : une seule ligne, ou des lignes de 64 ou 76 caractères. {#setting.lineLength}\n\n## Limites {#limits}\n\n{{facts.limits}}\n\n## Ce qui reste sur votre ordinateur {#privacy}\n\n{{facts.history}}\n\n## Depuis le nouvel onglet {#new-tab}\n\n{{facts.newTab}}\n\n## Questions et réponses {#faq}\n\n### Comment mettre une image Base64 dans du HTML ou du CSS ? {#faq.embed}\n\nEn mode {{ui:options.encode}}, choisissez l’image, puis la forme dans {{ui:options.output}}. HTML `<img>` donne\n`<img src=\"data:image/png;base64,…\" width=\"…\" height=\"…\" alt=\"\">`, avec la largeur et la hauteur lues dans l’image\n(omises quand l’image ne les indique pas). CSS `url()` donne `url(\"data:…\")` pour une feuille de style. Les deux portent\nune URI de données, l’image écrite dans l’adresse\n([MDN : URL data:](https://developer.mozilla.org/en-US/docs/Web/URI/Reference/Schemes/data)). Pour un SVG en\n`background-image` ou en `mask-image` CSS, il y a aussi {{tool:svg-to-css}}.\n\n### Comment voir l’image d’une URI de données ? {#faq.decode}\n\nEn mode {{ui:options.decode}}, collez l’URI de données, du Base64 seul, un `url(…)` CSS ou une balise `<img>` entière.\nL’outil affiche l’image avec son type, ses dimensions et sa taille. {{ui:buttons.saveImage}} l’enregistre avec\nl’extension de son vrai type, {{ui:buttons.copyDataUri}} la copie comme URI de données avec ce type, et\n{{ui:buttons.copyImage}} copie l’image en PNG. Quand l’URI de données déclare un autre type que celui des octets, comme\n`image/gif` pour un PNG, une note le signale.\n\n### Quels formats d’image accepte-t-il ? {#faq.formats}\n\nPNG, JPEG, GIF, WebP, AVIF, BMP, ICO et SVG, reconnus d’après les octets et jamais d’après le nom : un JPEG appelé\nlogo.png est un JPEG. TIFF et HEIC sont refusés d’après le nom, car Chrome ne sait pas les afficher. Tout le reste, un\nPDF ou du texte brut, est {{ui:errors.notAnImage}}. {{tool:base64-file}} accepte un fichier de n’importe quel type.\n\n### Est-il sûr d’ouvrir un SVG depuis une URI de données ? {#faq.svg}\n\nIci, oui : l’outil n’affiche un SVG que comme une image, où un navigateur n’exécute aucun script et ne charge aucun\nfichier externe\n([MDN : SVG comme image](https://developer.mozilla.org/en-US/docs/Web/SVG/Guides/SVG_as_an_image)). Les tests de\nl’extension collent des SVG hostiles et vérifient qu’aucun script ne s’exécute et qu’aucune requête ne quitte le\nnavigateur. Ouvert comme un document, le fichier enregistré peut agir ; si le SVG contient des scripts ou des références\nexternes, l’outil le dit : {{ui:messages.activeSvg}}\n\n### Mon image est-elle envoyée quelque part ? {#faq.sent}\n\nNon. L’image est lue dans l’onglet du navigateur, le code de l’outil ne fait aucune requête réseau, et il fonctionne donc\naussi hors ligne. Une adresse collée en mode {{ui:options.decode}} n’est pas récupérée : {{ui:errors.address}} Avec Pro,\nl’historique garde dans ce navigateur l’image jusqu’à 1 Mio, avec son type, sa taille, ses dimensions et la forme de\nsortie, sans chiffrement. Il ne garde jamais le nom du fichier ni le texte Base64.\n\n### Pourquoi le Base64 est-il plus grand que l’image ? {#faq.size}\n\nLe Base64 écrit chaque groupe de 3 octets en 4 caractères\n([RFC 4648, section 4](https://www.rfc-editor.org/rfc/rfc4648.html#section-4)) : il est donc plus long d’environ un\ntiers que le fichier : un PNG de 78 octets fait 104 caractères. L’outil affiche les deux, {{ui:facts.size}} et\n{{ui:facts.base64Length}}. La norme des URI de données juge ce schéma utile seulement pour de courtes valeurs\n([RFC 2397, section 2](https://www.rfc-editor.org/rfc/rfc2397.html#section-2)).\n\n### Que signifient les messages d’erreur ? {#faq.messages}\n\n- {{ui:errors.noComma}} : la saisie commence par `data:`, mais rien ne sépare le type des données.\n- {{ui:errors.noSrc}}\n- Un caractère invalide, cité, avec sa ligne et sa colonne : il n’appartient à aucun alphabet Base64. Les espaces et les\n  sauts de ligne sont ignorés. {{ui:errors.misplacedPadding}} et {{ui:errors.oneTooMany}} signifient que le Base64 est\n  coupé ou contient des caractères en trop\n  ([RFC 4648, section 4](https://www.rfc-editor.org/rfc/rfc4648.html#section-4)).\n- {{ui:errors.notAnImage}} : les octets ne sont d’aucun des formats acceptés.\n- {{ui:preview.damaged}} Le type a été reconnu, mais le navigateur n’a pas pu dessiner l’image.\n- Pas d’aperçu pour une image dont l’en-tête annonce plus de {{facts.limits.MAX_PREVIEW_PIXELS}} pixels : un petit\n  fichier peut annoncer une taille énorme, et la décoder prendrait des gigaoctets. Le message donne la taille annoncée\n  par l’en-tête.\n\n### Quelle taille d’image accepte-t-il ? {#faq.limits}\n\nUn fichier de {{facts.limits.MAX_IMAGE_BYTES}} octets au plus à encoder, et {{facts.limits.MAX_INPUT_CHARS}} caractères\nau plus à décoder ; une saisie plus longue affiche {{ui:messages.inputTooLarge max=MAX_INPUT_CHARS}} Jusqu’à\n{{facts.limits.LIVE_INPUT_CHARS}} caractères sont décodés au fil de la frappe, une saisie plus longue un instant après\nl’arrêt de la frappe.\n\n### Quel Base64 écrit-il et lit-il ? {#faq.standard}\n\nIl écrit l’alphabet standard avec remplissage\n([RFC 4648, section 4](https://www.rfc-editor.org/rfc/rfc4648.html#section-4)), et l’URI de données avec le type des\noctets ([RFC 2397](https://www.rfc-editor.org/rfc/rfc2397.html)). {{ui:options.lineLength}} ne coupe que le Base64\nseul : une URI de données, une balise `<img>` et un `url()` restent sur une seule ligne. Il lit l’alphabet standard comme\nl’alphabet URL-safe, avec ou sans remplissage ni sauts de ligne, et une URI de données écrite avec des séquences\nd’échappement en pourcentage au lieu du Base64.\n\n## Outils liés {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   },
+   "pt_BR": {
+    "front": {
+     "slug": "base64-image",
+     "params": {
+      "demo": {
+       "tour": "main",
+       "poster": "encoded"
+      },
+      "settings": {
+       "mode": {
+        "label": "ui:options.direction",
+        "values": {
+         "encode": "ui:options.encode",
+         "decode": "ui:options.decode"
+        },
+        "shot": "declared"
+       },
+       "form": {
+        "label": "ui:options.output",
+        "values": {
+         "dataUri": "Data URI",
+         "base64": "Base64",
+         "img": "HTML <img>",
+         "css": "CSS url()"
+        },
+        "shot": "css"
+       },
+       "lineLength": {
+        "label": "ui:options.lineLength",
+        "values": {
+         "0": "ui:options.noWrapping",
+         "64": "64",
+         "76": "76"
+        }
+       }
+      },
+      "limits": [
+       "MAX_IMAGE_BYTES",
+       "MAX_INPUT_CHARS",
+       "LIVE_INPUT_CHARS",
+       "MAX_PREVIEW_PIXELS"
+      ],
+      "keyphrases": [
+       "imagem para base64",
+       "base64 para imagem"
+      ]
+     },
+     "title": "Imagem em Base64 e decodificador de data URI",
+     "description": "Transforme uma imagem em data URI, Base64, tag img ou url() de CSS, e um data URI de volta em imagem que você vê e salva. Nada sai do seu computador.",
+     "draft": true,
+     "keywords": [
+      "imagem para base64",
+      "base64 para imagem",
+      "data uri",
+      "png para base64",
+      "svg para data uri",
+      "css background base64"
+     ]
+    },
+    "body": "\n# Codificador Base64 de imagens e decodificador de data URI\n\n{{facts.summary}}\n\n{{media.demo}}\n\nO Base64 Image coloca um ícone ou uma imagem em HTML, CSS ou JSON como texto, e mostra a imagem escondida em um data\nURI. Ele aceita PNG, JPEG, GIF, WebP, AVIF, BMP, ICO e SVG.\n\nEle funciona na guia do navegador, offline. A imagem é lida no seu computador e nunca é enviada a lugar nenhum, e a\nferramenta nunca busca um endereço.\n\n## Como funciona {#how}\n\nNo modo {{ui:options.encode}}, solte uma imagem na página, cole-a ou pressione {{ui:drop.choose}}. A ferramenta\nidentifica o formato pelos bytes, não pelo nome do arquivo, e mostra uma prévia com o tipo, as dimensões, o tamanho e o\ncomprimento do Base64. {{ui:panes.result}} guarda a imagem na forma escolhida em {{ui:options.output}}.\n\nNo modo {{ui:options.decode}}, cole um data URI ou um Base64 puro; um `url(…)` de CSS ou uma tag `<img>` com o seu `src`\ntambém funciona. A ferramenta mostra a imagem com os mesmos dados. Quando o data URI declara um tipo diferente do dos\nbytes, ela avisa. {{ui:buttons.saveImage}} salva a imagem com a extensão certa, {{ui:buttons.copyDataUri}} a copia como\ndata URI com o tipo verdadeiro, e {{ui:buttons.copyImage}} copia a própria imagem.\n\nUm SVG é mostrado como imagem: os scripts dele não são executados e os links não são carregados. Se ele tiver algum,\numa observação avisa que eles podem ser executados quando o arquivo salvo for aberto em um navegador.\n\n## Passo a passo {#steps}\n\n### Colocar um ícone no CSS {#tour.main}\n\n1. Escolha uma imagem: ela é mostrada com o tipo, o tamanho e o data URI. {#step.main.image}\n2. Em {{ui:options.output}}, CSS url() envolve o data URI para uma folha de estilo. {#step.main.css}\n3. {{kit:copy.copy}} copia o resultado. {#step.main.copy}\n\n### Ver a imagem de um data URI {#tour.decode}\n\n{{media.shot.declared}}\n\n1. {{ui:options.decode}} aceita um data URI ou Base64. {#step.decode.mode}\n2. Cole um data URI: a imagem é mostrada, e um tipo declarado errado é apontado. {#step.decode.paste}\n\n## Configurações {#settings}\n\n{{facts.settings}}\n\n- {{ui:options.encode}} transforma uma imagem em texto; {{ui:options.decode}} transforma texto de volta em imagem.\n  {#setting.mode}\n- Como {{ui:panes.result}} guarda a imagem: um data URI, só o Base64, uma tag HTML `<img>` com largura e altura, ou um\n  `url()` de CSS. {#setting.form}\n- Para Base64 puro: uma só linha, ou linhas de 64 ou 76 caracteres. {#setting.lineLength}\n\n## Limites {#limits}\n\n{{facts.limits}}\n\n## O que fica no seu computador {#privacy}\n\n{{facts.history}}\n\n## Da nova guia {#new-tab}\n\n{{facts.newTab}}\n\n## Perguntas e respostas {#faq}\n\n### Como coloco uma imagem em Base64 em HTML ou CSS? {#faq.embed}\n\nNo modo {{ui:options.encode}}, escolha a imagem e depois a forma em {{ui:options.output}}. HTML `<img>` resulta em\n`<img src=\"data:image/png;base64,…\" width=\"…\" height=\"…\" alt=\"\">`, com largura e altura lidas da imagem (omitidas quando\na imagem não as informa). CSS `url()` resulta em `url(\"data:…\")` para uma folha de estilo. Os dois levam um data URI, a\nimagem escrita dentro do endereço\n([MDN: data: URLs](https://developer.mozilla.org/en-US/docs/Web/URI/Reference/Schemes/data)). Para um SVG como\n`background-image` ou `mask-image` do CSS, há também {{tool:svg-to-css}}.\n\n### Como vejo a imagem de um data URI? {#faq.decode}\n\nNo modo {{ui:options.decode}}, cole o data URI, um Base64 puro, um `url(…)` de CSS ou uma tag `<img>` inteira. A\nferramenta mostra a imagem com o tipo, as dimensões e o tamanho. {{ui:buttons.saveImage}} a salva com a extensão do tipo\nreal, {{ui:buttons.copyDataUri}} a copia como data URI com esse tipo, e {{ui:buttons.copyImage}} copia a imagem como PNG.\nQuando o data URI declara um tipo diferente do dos bytes, como `image/gif` para um PNG, uma observação avisa.\n\n### Que formatos de imagem ela aceita? {#faq.formats}\n\nPNG, JPEG, GIF, WebP, AVIF, BMP, ICO e SVG, identificados pelos bytes e nunca pelo nome: um JPEG chamado logo.png é um\nJPEG. TIFF e HEIC são recusados pelo nome, porque o Chrome não consegue mostrá-los. Qualquer outra coisa, um PDF ou\ntexto simples, é {{ui:errors.notAnImage}}. {{tool:base64-file}} aceita um arquivo de qualquer tipo.\n\n### É seguro abrir um SVG de um data URI? {#faq.svg}\n\nAqui, sim: a ferramenta mostra um SVG apenas como imagem, onde um navegador não executa nenhum script e não carrega nenhum\narquivo externo ([MDN: SVG as an image](https://developer.mozilla.org/en-US/docs/Web/SVG/Guides/SVG_as_an_image)). Os\ntestes da extensão colam SVGs hostis e conferem que nenhum script é executado e nenhuma requisição sai do navegador.\nAberto como documento, o arquivo salvo pode agir; se o SVG tem scripts ou referências externas, a ferramenta avisa:\n{{ui:messages.activeSvg}}\n\n### Minha imagem é enviada para algum lugar? {#faq.sent}\n\nNão. A imagem é lida na guia do navegador, e o código da ferramenta não faz nenhuma requisição de rede, então funciona\noffline também. Um endereço colado no modo {{ui:options.decode}} não é buscado: {{ui:errors.address}} Com o Pro, o\nhistórico guarda a imagem de até 1 MiB neste navegador, com o tipo, o tamanho, as dimensões e a forma de saída, sem\ncriptografia. Ele nunca guarda o nome do arquivo nem o texto Base64.\n\n### Por que o Base64 é maior que a imagem? {#faq.size}\n\nO Base64 escreve cada 3 bytes como 4 caracteres ([RFC 4648, section 4](https://www.rfc-editor.org/rfc/rfc4648.html#section-4)),\nentão é cerca de um terço mais longo que o arquivo: um PNG de 78 bytes tem 104 caracteres. A ferramenta mostra os dois,\n{{ui:facts.size}} e {{ui:facts.base64Length}}. O padrão de data URI diz que o esquema só é útil para valores curtos\n([RFC 2397, section 2](https://www.rfc-editor.org/rfc/rfc2397.html#section-2)).\n\n### O que significam as mensagens de erro? {#faq.messages}\n\n- {{ui:errors.noComma}}: a entrada começa com `data:`, mas nada separa o tipo dos dados.\n- {{ui:errors.noSrc}}\n- Um caractere inválido, entre aspas, com a linha e a coluna: ele não está em nenhum alfabeto Base64. Espaços e quebras\n  de linha são ignorados. {{ui:errors.misplacedPadding}} e {{ui:errors.oneTooMany}} significam que o Base64 foi cortado\n  ou tem caracteres a mais ([RFC 4648, section 4](https://www.rfc-editor.org/rfc/rfc4648.html#section-4)).\n- {{ui:errors.notAnImage}}: os bytes não são de nenhum dos formatos que ela aceita.\n- {{ui:preview.damaged}} O tipo foi reconhecido, mas o navegador não conseguiu desenhar a imagem.\n- Sem prévia para uma imagem cujo cabeçalho declara mais de {{facts.limits.MAX_PREVIEW_PIXELS}} pixels: um arquivo\n  pequeno pode declarar um tamanho enorme, e decodificá-lo exigiria gigabytes. A mensagem informa o tamanho que o\n  cabeçalho declara.\n\n### Que tamanho de imagem ela aceita? {#faq.limits}\n\nUm arquivo de até {{facts.limits.MAX_IMAGE_BYTES}} bytes para codificar, e até {{facts.limits.MAX_INPUT_CHARS}}\ncaracteres para decodificar; uma entrada mais longa diz {{ui:messages.inputTooLarge max=MAX_INPUT_CHARS}} Até\n{{facts.limits.LIVE_INPUT_CHARS}} caracteres são decodificados enquanto você digita, uma entrada mais longa logo depois\nque você para.\n\n### Que Base64 ela escreve e lê? {#faq.standard}\n\nEla escreve o alfabeto padrão com preenchimento ([RFC 4648, section 4](https://www.rfc-editor.org/rfc/rfc4648.html#section-4)),\ne o data URI com o tipo que os bytes têm ([RFC 2397](https://www.rfc-editor.org/rfc/rfc2397.html)).\n{{ui:options.lineLength}} corta apenas o Base64 puro: um data URI, uma tag `<img>` e um `url()` ficam em uma só linha.\nEla lê tanto o alfabeto padrão quanto o seguro para URL, com ou sem preenchimento e quebras de linha, e um data URI\nescrito com escapes de porcentagem em vez de Base64.\n\n## Ferramentas relacionadas {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   },
+   "ru": {
+    "front": {
+     "slug": "base64-image",
+     "params": {
+      "demo": {
+       "tour": "main",
+       "poster": "encoded"
+      },
+      "settings": {
+       "mode": {
+        "label": "ui:options.direction",
+        "values": {
+         "encode": "ui:options.encode",
+         "decode": "ui:options.decode"
+        },
+        "shot": "declared"
+       },
+       "form": {
+        "label": "ui:options.output",
+        "values": {
+         "dataUri": "Data URI",
+         "base64": "Base64",
+         "img": "HTML <img>",
+         "css": "CSS url()"
+        },
+        "shot": "css"
+       },
+       "lineLength": {
+        "label": "ui:options.lineLength",
+        "values": {
+         "0": "ui:options.noWrapping",
+         "64": "64",
+         "76": "76"
+        }
+       }
+      },
+      "limits": [
+       "MAX_IMAGE_BYTES",
+       "MAX_INPUT_CHARS",
+       "LIVE_INPUT_CHARS",
+       "MAX_PREVIEW_PIXELS"
+      ],
+      "keyphrases": [
+       "изображение в base64",
+       "base64 в изображение"
+      ]
+     },
+     "title": "Изображение в Base64 и data URI обратно",
+     "description": "Превратите изображение в data URI, Base64, тег img или CSS url(), а data URI — обратно в изображение, которое можно сохранить. Ничто не покидает компьютер.",
+     "draft": true,
+     "keywords": [
+      "изображение в base64",
+      "base64 в изображение",
+      "картинка в base64",
+      "data uri",
+      "png в base64",
+      "svg в data uri",
+      "css background base64"
+     ]
+    },
+    "body": "\n# Изображение в Base64 и data URI обратно\n\n{{facts.summary}}\n\n{{media.demo}}\n\nИнструмент кладёт значок или картинку в HTML, CSS или JSON как текст и показывает изображение, спрятанное в data URI.\nОн принимает PNG, JPEG, GIF, WebP, AVIF, BMP, ICO и SVG.\n\nОн работает во вкладке браузера, в том числе без сети. Изображение читается на вашем компьютере и никуда не\nотправляется, а адреса инструмент никогда не загружает.\n\n## Как это работает {#how}\n\nВ режиме «{{ui:options.encode}}» перетащите изображение на страницу, вставьте его или нажмите «{{ui:drop.choose}}».\nИнструмент определяет формат по байтам, а не по имени файла, и показывает предпросмотр с типом, размерами, размером\nфайла и длиной Base64. В поле «{{ui:panes.result}}» изображение записано в виде, выбранном в «{{ui:options.output}}».\n\nВ режиме «{{ui:options.decode}}» вставьте data URI или чистый Base64; подойдёт и `url(…)` из CSS, и тег `<img>` с его\n`src`. Инструмент покажет изображение с теми же сведениями. Если data URI объявляет не тот тип, что у байтов, он об\nэтом скажет. «{{ui:buttons.saveImage}}» сохраняет изображение с правильным расширением, «{{ui:buttons.copyDataUri}}»\nкопирует его как data URI с настоящим типом, а «{{ui:buttons.copyImage}}» копирует саму картинку.\n\nSVG показывается как изображение: его скрипты не запускаются, ссылки не загружаются. Если они в нём есть, заметка\nпредупреждает, что они могут сработать, когда сохранённый файл откроют в браузере.\n\n## Пошагово {#steps}\n\n### Положите значок в CSS {#tour.main}\n\n1. Выберите изображение: оно показано с типом, размером и data URI. {#step.main.image}\n2. В «{{ui:options.output}}» CSS url() оборачивает data URI для таблицы стилей. {#step.main.css}\n3. «{{kit:copy.copy}}» кладёт результат в буфер обмена. {#step.main.copy}\n\n### Посмотрите изображение в data URI {#tour.decode}\n\n{{media.shot.declared}}\n\n1. «{{ui:options.decode}}» принимает data URI или Base64. {#step.decode.mode}\n2. Вставьте data URI: изображение показано, а неверный объявленный тип назван. {#step.decode.paste}\n\n## Настройки {#settings}\n\n{{facts.settings}}\n\n- «{{ui:options.encode}}» превращает изображение в текст; «{{ui:options.decode}}» — текст обратно в изображение.\n  {#setting.mode}\n- Как в поле «{{ui:panes.result}}» записано изображение: data URI, чистый Base64, HTML-тег `<img>` с шириной и высотой\n  или CSS `url()`. {#setting.form}\n- Для чистого Base64: одна строка или строки по 64 или 76 символов. {#setting.lineLength}\n\n## Лимиты {#limits}\n\n{{facts.limits}}\n\n## Что остаётся на вашем компьютере {#privacy}\n\n{{facts.history}}\n\n## Из новой вкладки {#new-tab}\n\n{{facts.newTab}}\n\n## Вопросы и ответы {#faq}\n\n### Как вставить изображение в Base64 в HTML или CSS? {#faq.embed}\n\nВ режиме «{{ui:options.encode}}» выберите изображение, затем вид в «{{ui:options.output}}». HTML `<img>` даёт\n`<img src=\"data:image/png;base64,…\" width=\"…\" height=\"…\" alt=\"\">`, где ширина и высота прочитаны из изображения (их нет,\nесли изображение их не сообщает). CSS `url()` даёт `url(\"data:…\")` для таблицы стилей. В обоих случаях это data URI,\nизображение, записанное в адрес\n([MDN: data: URLs](https://developer.mozilla.org/en-US/docs/Web/URI/Reference/Schemes/data)). Для SVG в CSS\n`background-image` или `mask-image` есть ещё {{tool:svg-to-css}}.\n\n### Как увидеть изображение в data URI? {#faq.decode}\n\nВ режиме «{{ui:options.decode}}» вставьте data URI, чистый Base64, CSS `url(…)` или целый тег `<img>`. Инструмент\nпокажет изображение с типом, размерами и размером файла. «{{ui:buttons.saveImage}}» сохраняет его с расширением\nнастоящего типа, «{{ui:buttons.copyDataUri}}» копирует как data URI с этим типом, а «{{ui:buttons.copyImage}}» копирует\nкартинку как PNG. Если data URI объявляет не тот тип, что у байтов, например `image/gif` для PNG, заметка об этом\nсообщает.\n\n### Какие форматы изображений он принимает? {#faq.formats}\n\nPNG, JPEG, GIF, WebP, AVIF, BMP, ICO и SVG, определяются по байтам, а не по имени: JPEG с именем logo.png — всё равно\nJPEG. TIFF и HEIC отклоняются по имени, потому что Chrome не умеет их показывать. Всё остальное, PDF или простой текст,\n— {{ui:errors.notAnImage}}. Файл любого вида принимает {{tool:base64-file}}.\n\n### Безопасно ли открывать SVG из data URI? {#faq.svg}\n\nЗдесь — да: инструмент показывает SVG только как изображение, а в нём браузер не запускает скрипты и не загружает\nвнешние файлы ([MDN: SVG as an image](https://developer.mozilla.org/en-US/docs/Web/SVG/Guides/SVG_as_an_image)). Тесты\nрасширения вставляют враждебные SVG и проверяют, что скрипты не запускаются, а запросы из браузера не уходят. Сохранённый\nфайл, открытый как документ, может действовать; если в SVG есть скрипты или внешние ссылки, инструмент сообщает:\n{{ui:messages.activeSvg}}\n\n### Отправляется ли моё изображение куда-нибудь? {#faq.sent}\n\nНет. Изображение читается во вкладке браузера, код инструмента не делает сетевых запросов, поэтому он работает и без\nсети. Адрес, вставленный в режиме «{{ui:options.decode}}», не загружается: {{ui:errors.address}} С Pro история хранит в\nэтом браузере изображение до 1 МиБ с его типом, размером, размерами и видом результата без шифрования. Имя файла и\nтекст Base64 она не хранит никогда.\n\n### Почему Base64 больше изображения? {#faq.size}\n\nBase64 записывает каждые 3 байта четырьмя символами\n([RFC 4648, раздел 4](https://www.rfc-editor.org/rfc/rfc4648.html#section-4)), поэтому он примерно на треть длиннее\nфайла: PNG в 78 байт — это 104 символа. Инструмент показывает обе величины, «{{ui:facts.size}}» и\n«{{ui:facts.base64Length}}». Стандарт data URI называет эту схему полезной только для коротких значений\n([RFC 2397, раздел 2](https://www.rfc-editor.org/rfc/rfc2397.html#section-2)).\n\n### Что означают сообщения об ошибках? {#faq.messages}\n\n- {{ui:errors.noComma}}: ввод начинается с `data:`, но ничто не отделяет тип от данных.\n- {{ui:errors.noSrc}}\n- Недопустимый символ в кавычках, со строкой и столбцом: его нет ни в одном алфавите Base64. Пробелы и переводы строк\n  пропускаются. {{ui:errors.misplacedPadding}} и {{ui:errors.oneTooMany}} значат, что Base64 обрезан или в нём лишние\n  символы ([RFC 4648, раздел 4](https://www.rfc-editor.org/rfc/rfc4648.html#section-4)).\n- {{ui:errors.notAnImage}}: байты не относятся ни к одному из принимаемых форматов.\n- {{ui:preview.damaged}} Тип распознан, но браузер не смог нарисовать картинку.\n- Нет предпросмотра для изображения, в заголовке которого заявлено больше {{facts.limits.MAX_PREVIEW_PIXELS}} пикселей:\n  маленький файл может заявить огромный размер, и его декодирование заняло бы гигабайты. Сообщение называет размер,\n  заявленный в заголовке.\n\n### Изображение какого размера он принимает? {#faq.limits}\n\nФайл до {{facts.limits.MAX_IMAGE_BYTES}} байт для кодирования и до {{facts.limits.MAX_INPUT_CHARS}} символов для\nдекодирования; более длинный ввод получает ответ: {{ui:messages.inputTooLarge max=MAX_INPUT_CHARS}} До\n{{facts.limits.LIVE_INPUT_CHARS}} символов декодируются по мере набора, более длинный ввод — через мгновение после того,\nкак вы перестали печатать.\n\n### Какой Base64 он пишет и читает? {#faq.standard}\n\nОн пишет стандартный алфавит с заполнением ([RFC 4648, раздел 4](https://www.rfc-editor.org/rfc/rfc4648.html#section-4)) и\ndata URI с типом, которым являются байты ([RFC 2397](https://www.rfc-editor.org/rfc/rfc2397.html)).\n«{{ui:options.lineLength}}» режет только чистый Base64: data URI, тег `<img>` и `url()` остаются одной строкой. Читает\nон и стандартный, и URL-safe алфавит, с заполнением и без, с переводами строк или без, а также data URI, записанный\nпроцентными последовательностями вместо Base64.\n\n## Связанные инструменты {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
    }
   },
   "links": {
@@ -901,25 +1210,45 @@
     {
      "tool": "base64-file",
      "reason": {
-      "en": "Any other file to Base64 or a data URI."
+      "en": "Any other file to Base64 or a data URI.",
+      "de": "Jede andere Datei als Base64 oder Data-URI.",
+      "es": "Cualquier otro archivo a Base64 o a un data URI.",
+      "fr": "Tout autre fichier en Base64 ou en URI de données.",
+      "pt_BR": "Qualquer outro arquivo para Base64 ou data URI.",
+      "ru": "Любой другой файл в Base64 или data URI."
      }
     },
     {
      "tool": "image-convert",
      "reason": {
-      "en": "Convert or resize the image before encoding it."
+      "en": "Convert or resize the image before encoding it.",
+      "de": "Konvertieren oder skalieren Sie das Bild, bevor Sie es kodieren.",
+      "es": "Convierte o redimensiona la imagen antes de codificarla.",
+      "fr": "Convertissez ou redimensionnez l’image avant de l’encoder.",
+      "pt_BR": "Converta ou redimensione a imagem antes de codificá-la.",
+      "ru": "Преобразуйте изображение или измените его размер перед кодированием."
      }
     },
     {
      "tool": "svg-to-css",
      "reason": {
-      "en": "An SVG as a data URI for CSS background-image or mask-image."
+      "en": "An SVG as a data URI for CSS background-image or mask-image.",
+      "de": "Ein SVG als Data-URI für CSS background-image oder mask-image.",
+      "es": "Un SVG como data URI para background-image o mask-image de CSS.",
+      "fr": "Un SVG en URI de données pour background-image ou mask-image en CSS.",
+      "pt_BR": "Um SVG como data URI para o background-image ou mask-image do CSS.",
+      "ru": "SVG как data URI для background-image или mask-image в CSS."
      }
     },
     {
      "tool": "base64",
      "reason": {
-      "en": "Encode and decode text."
+      "en": "Encode and decode text.",
+      "de": "Kodieren und dekodieren Sie Text.",
+      "es": "Codifica y decodifica texto.",
+      "fr": "Encodez et décodez du texte.",
+      "pt_BR": "Codifique e decodifique texto.",
+      "ru": "Кодируйте и декодируйте текст."
      }
     }
    ]
@@ -928,7 +1257,7 @@
    "version": 1,
    "tool": "base64-image",
    "facts": "98fbddec9cf08831",
-   "links": "3c30ccd20d87045d",
+   "links": "55a4af9763ddb180",
    "tours": {
     "main": {
      "source": "c0d4569170820a66",
@@ -945,6 +1274,47 @@
     }
    },
    "pages": {
+    "de": {
+     "front": "ccb962d9e6340f4c",
+     "sections": {
+      "_top": {
+       "text": "1c72c7a027b04fba",
+       "refs": "08f33549db253da5"
+      },
+      "how": {
+       "text": "a27ddddca417eb97",
+       "refs": "11363a24068d4868"
+      },
+      "steps": {
+       "text": "bca2cfc9f23c4cf6",
+       "refs": "0e9513e061a5cd6a"
+      },
+      "settings": {
+       "text": "432e91e6b72fe0ed",
+       "refs": "178439896f472505"
+      },
+      "limits": {
+       "text": "6133be9b05cbf074",
+       "refs": "93b6571506e69d04"
+      },
+      "privacy": {
+       "text": "ea371938f89a9553",
+       "refs": "4650a78357f15afb"
+      },
+      "new-tab": {
+       "text": "f20da4affd9d2891",
+       "refs": "241a95032ba48577"
+      },
+      "faq": {
+       "text": "592d632bc589a96f",
+       "refs": "6cbf3e0fc9b4c0e6"
+      },
+      "related": {
+       "text": "9314d2b51e484dd6",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    },
     "en": {
      "front": "5503bf0bdbc40967",
      "sections": {
@@ -982,6 +1352,170 @@
       },
       "related": {
        "text": "a80875a5ef6ed01d",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    },
+    "es": {
+     "front": "b8b050c720c069bd",
+     "sections": {
+      "_top": {
+       "text": "0cf052f4add26e4b",
+       "refs": "5c3892ab9ad78e9f"
+      },
+      "how": {
+       "text": "cbf3c3d369af0099",
+       "refs": "82c41719c654aa3b"
+      },
+      "steps": {
+       "text": "eb165bfc567d553a",
+       "refs": "4ed137dd16a19d33"
+      },
+      "settings": {
+       "text": "46766a31e97a90c7",
+       "refs": "e0df42cef880b0d5"
+      },
+      "limits": {
+       "text": "7ac69069aedce3ff",
+       "refs": "93b6571506e69d04"
+      },
+      "privacy": {
+       "text": "c580002b1b9ab248",
+       "refs": "4650a78357f15afb"
+      },
+      "new-tab": {
+       "text": "47b24d4b51ec89e8",
+       "refs": "241a95032ba48577"
+      },
+      "faq": {
+       "text": "299811a23e18349e",
+       "refs": "2511163fd19ec429"
+      },
+      "related": {
+       "text": "80f00eee19b568be",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    },
+    "fr": {
+     "front": "69bfb4f1bca8669d",
+     "sections": {
+      "_top": {
+       "text": "17fb234981592fba",
+       "refs": "5f0c20a7317877a2"
+      },
+      "how": {
+       "text": "46d7844ff038dd26",
+       "refs": "96ad5dc46c56b5a8"
+      },
+      "steps": {
+       "text": "0cd8329878bb399f",
+       "refs": "035562f5f29121c0"
+      },
+      "settings": {
+       "text": "6d1df3f4514f8488",
+       "refs": "2beecc35d3d7b1b7"
+      },
+      "limits": {
+       "text": "cfdb15f7e5934b75",
+       "refs": "93b6571506e69d04"
+      },
+      "privacy": {
+       "text": "a66182140200e9ee",
+       "refs": "4650a78357f15afb"
+      },
+      "new-tab": {
+       "text": "175cf136d2f33dd1",
+       "refs": "241a95032ba48577"
+      },
+      "faq": {
+       "text": "dceb8858023c2730",
+       "refs": "f0e26d191045df15"
+      },
+      "related": {
+       "text": "9cf45614661c6c72",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    },
+    "pt_BR": {
+     "front": "80a8b834550c587a",
+     "sections": {
+      "_top": {
+       "text": "68de1de6bc317f71",
+       "refs": "a288d8b3060d20cc"
+      },
+      "how": {
+       "text": "3fb25ea6a0851da1",
+       "refs": "b34ecdfb9ecd099d"
+      },
+      "steps": {
+       "text": "eb90d5cb4fd64177",
+       "refs": "444b45ab1f072afe"
+      },
+      "settings": {
+       "text": "8afcfdc4098e1af7",
+       "refs": "e0df42cef880b0d5"
+      },
+      "limits": {
+       "text": "cfdb15f7e5934b75",
+       "refs": "93b6571506e69d04"
+      },
+      "privacy": {
+       "text": "1c447220bacbfe78",
+       "refs": "4650a78357f15afb"
+      },
+      "new-tab": {
+       "text": "bd53cd8df0cb6652",
+       "refs": "241a95032ba48577"
+      },
+      "faq": {
+       "text": "b2a131978d987f1b",
+       "refs": "1be3d602d8f3e94b"
+      },
+      "related": {
+       "text": "3aa666a26cdf799b",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    },
+    "ru": {
+     "front": "d7f4c65004781c79",
+     "sections": {
+      "_top": {
+       "text": "523b58aab500a5f1",
+       "refs": "47d4dcb777bd212f"
+      },
+      "how": {
+       "text": "b3e29de765384e11",
+       "refs": "a9ec6c0d22518a5c"
+      },
+      "steps": {
+       "text": "749db25ea57fcc44",
+       "refs": "8dd4f3d29c92b27b"
+      },
+      "settings": {
+       "text": "e6c7836578a364d8",
+       "refs": "c8f8db6ded7b1284"
+      },
+      "limits": {
+       "text": "6e05d57a1298088d",
+       "refs": "93b6571506e69d04"
+      },
+      "privacy": {
+       "text": "a10e21117ad2feb2",
+       "refs": "4650a78357f15afb"
+      },
+      "new-tab": {
+       "text": "3dd754afc36a6d0c",
+       "refs": "241a95032ba48577"
+      },
+      "faq": {
+       "text": "b3901b7b0ae883d9",
+       "refs": "1ed6f72fadc71f12"
+      },
+      "related": {
+       "text": "bcc10031cbbca41b",
        "refs": "7f8b85dbb5bbf36c"
       }
      }

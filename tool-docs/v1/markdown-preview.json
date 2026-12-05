@@ -3,7 +3,7 @@
  "version": 1,
  "from": {
   "version": "0.0.1",
-  "commit": "e7acf3f",
+  "commit": "e9a2756a",
   "dirty": false
  },
  "tool": "markdown-preview",
@@ -389,6 +389,38 @@
    ]
   },
   "pages": {
+   "de": {
+    "front": {
+     "slug": "markdown-preview",
+     "params": {
+      "demo": {
+       "tour": "main",
+       "poster": "rendered"
+      },
+      "settings": {},
+      "limits": [
+       "LIVE_INPUT",
+       "MAX_INPUT"
+      ],
+      "keyphrases": [
+       "markdown vorschau",
+       "markdown in html"
+      ]
+     },
+     "title": "Markdown-Vorschau, offline und sicher",
+     "description": "Sehen Sie, wie Markdown aussieht: Überschriften, Tabellen, Code, Aufgabenlisten. Nichts wird geladen oder ausgeführt, der Text bleibt auf Ihrem Computer.",
+     "draft": true,
+     "keywords": [
+      "markdown vorschau",
+      "markdown viewer",
+      "markdown in html",
+      "readme vorschau",
+      "gfm vorschau",
+      "markdown editor"
+     ]
+    },
+    "body": "\n# Markdown-Vorschau\n\n{{facts.summary}}\n\n{{media.demo}}\n\nDas Tool Markdown-Vorschau zeigt, wie eine README, die Beschreibung eines Pull Requests oder eine Antwort aussieht, bevor Sie sie absenden: Überschriften, Listen, Tabellen, Code, Zitate, Links und Aufgabenlisten.\n\nDie Vorschau lädt nichts und führt nichts aus. Ein Bild wird nicht abgerufen, ein Skript nicht ausgeführt, und ein Link öffnet sich nur, wenn Sie ihn anklicken, in einem neuen Tab. Der Text bleibt im Browser-Tab, und das Tool funktioniert offline.\n\n## So funktioniert es {#how}\n\nTippen oder fügen Sie Markdown links ein. Die Vorschau rechts folgt jeder Änderung. Text über {{facts.limits.LIVE_INPUT}} Zeichen wird einen Moment, nachdem Sie aufgehört haben zu tippen, in einem Hintergrund-Worker gezeichnet, die Seite bleibt also bedienbar. Das Tool nimmt bis {{facts.limits.MAX_INPUT}} Zeichen.\n\nAnstelle eines Bildes zeichnet die Vorschau einen Rahmen mit dem Text des Bildes; fahren Sie darüber, um die Adresse zu sehen, die nicht geladen wurde. Ein Link auf eine andere Datei eines Repositorys, etwa `./CONTRIBUTING.md`, wird gezeigt, öffnet sich aber nicht. In Markdown geschriebenes HTML wird als Text gezeigt, nicht ausgeführt.\n\n{{ui:panes.copyHtml}} kopiert das HTML der Vorschau, wie es gezeichnet ist, zum Einfügen in eine E-Mail oder ein CMS.\n\n## Schritt für Schritt {#steps}\n\n### Eine README in der Vorschau ansehen und ihr HTML kopieren {#tour.main}\n\n1. Markdown einfügen: Die Vorschau zeichnet es sofort. {#step.main.paste}\n2. Das Bild wird nicht geladen: Ein Rahmen zeigt stattdessen seinen Text. {#step.main.image}\n3. {{ui:panes.copyHtml}} kopiert das HTML der Vorschau. {#step.main.copy}\n\n### HTML in Markdown {#tour.raw}\n\n{{media.shot.raw-html}}\n\n1. HTML-Tags im Markdown werden als Text gezeigt, nicht ausgeführt. {#step.raw.paste}\n2. Das kopierte HTML enthält sie ebenfalls als Text. {#step.raw.copy}\n\n## Grenzen {#limits}\n\n{{facts.limits}}\n\n## Was auf Ihrem Computer bleibt {#privacy}\n\n{{facts.history}}\n\n## Fragen und Antworten {#faq}\n\n### Welchem Markdown folgt es? {#faq.flavour}\n\n[CommonMark 0.31.2](https://spec.commonmark.org/0.31.2/), mit Tabellen, Durchstreichen mit zwei Tilden (`~~text~~`) und Aufgabenlisten aus [GitHub Flavored Markdown](https://github.github.com/gfm/). Eine Adresse mit `https://` oder `http://` und eine E-Mail-Adresse werden zu Links; `www.example.com` ohne Schema bleibt Text. Die Tests des Tools führen jedes Beispiel der CommonMark-Spezifikation aus: Sie werden so dargestellt, wie die Spezifikation es sagt, außer wo das Tool HTML als Text zeigt, ein Bild als Rahmen zeichnet oder aus einer Adresse einen Link macht. Fußnoten, Mathematik, Diagramme, Überschrift-IDs und Farben im Code werden nicht unterstützt: Eine Fußnotenmarke wie `[^1]` erscheint als Link, der sich nicht öffnet, und ein Codeblock behält seine Sprache nur als Klasse.\n\n### Warum wird ein einzelner Zeilenumbruch ignoriert? {#faq.breaks}\n\nIn einem Absatz ist ein einzelner Zeilenumbruch ein weicher Umbruch und erscheint als Leerzeichen ([CommonMark, soft line breaks](https://spec.commonmark.org/0.31.2/#soft-line-breaks)). Um die Zeile umzubrechen, beenden Sie sie mit zwei Leerzeichen oder einem Backslash ([hard line breaks](https://spec.commonmark.org/0.31.2/#hard-line-breaks)); eine leere Zeile beginnt einen neuen Absatz. `<br>` ist HTML, und die Vorschau zeigt es als Text.\n\n### Warum wird meine Tabelle nicht als Tabelle gezeigt? {#faq.tables}\n\nEine Tabelle braucht eine Kopfzeile und direkt darunter eine Trennzeile wie `|---|---|` mit ebenso vielen Zellen wie der Kopf ([GitHub Flavored Markdown, Tabellen](https://github.github.com/gfm/#tables-extension-)). Ohne die Trennzeile oder mit einer anderen Zahl von Zellen bleiben die Zeilen ein Absatz. Die senkrechten Striche an den Enden einer Zeile dürfen entfallen, Doppelpunkte in der Trennzeile richten eine Spalte aus, und eine Tabelle darf hier ohne Leerzeile auf eine Textzeile folgen. Ein senkrechter Strich in einer Zelle wird `\\|` geschrieben, auch in Code. Eine Zelle kann keinen Zeilenumbruch enthalten: `<br>` erscheint als Text.\n\n### Warum wird meine Überschrift oder Liste nicht gezeigt? {#faq.blocks}\n\n- `#Titel` ist Text: Eine Überschrift braucht ein Leerzeichen nach dem `#` ([CommonMark, ATX headings](https://spec.commonmark.org/0.31.2/#atx-headings)).\n- Eine nummerierte Liste, die direkt nach einer Textzeile beginnt, muss mit `1.` beginnen; `2.` ist dort Teil des Absatzes ([CommonMark, lists](https://spec.commonmark.org/0.31.2/#lists)).\n- Ein verschachtelter Eintrag wird so weit eingerückt wie der Text des Eintrags darüber, zwei Leerzeichen unter `- `; mit einem Leerzeichen ist er der nächste Eintrag derselben Liste ([CommonMark, list items](https://spec.commonmark.org/0.31.2/#list-items)).\n\n### Warum werden Bilder nicht gezeigt? {#faq.images}\n\nDie Vorschau lädt nichts, daher nimmt das Öffnen eines Textes nie Kontakt zu einem Server auf. Anstelle eines Bildes zeichnet sie einen Rahmen mit dem Alternativtext des Bildes; fahren Sie über den Rahmen, um die Adresse zu sehen, die nicht geladen wurde. Auch die Größe eines Bildes lässt sich nicht festlegen: Das `<img>`-Tag, das sie festlegen würde, ist HTML und wird als Text gezeigt.\n\n### Warum wird mein HTML als Text gezeigt? {#faq.html}\n\nIn Markdown geschriebenes HTML wird nie ausgeführt, ein eingefügter Text kann also kein Skript ausführen oder etwas laden. Ein Tag, ein Kommentar `<!-- … -->`, `<details>` oder `<br>` erscheint als der Text, den Sie geschrieben haben. CommonMark erlaubt solches HTML ([HTML blocks](https://spec.commonmark.org/0.31.2/#html-blocks)); diese Vorschau schaltet es absichtlich ab.\n\n### Warum öffnet sich ein Link nicht? {#faq.links}\n\nNur Links mit `https:`, `http:` und `mailto:` öffnen sich, in einem neuen Tab, wenn Sie sie anklicken. Ein Link auf eine andere Datei eines Repositorys, etwa `./CONTRIBUTING.md`, und ein Link auf eine Überschrift, etwa `#install`, werden gezeigt, öffnen sich aber nicht; fahren Sie darüber, um die Adresse zu sehen. Ein `javascript:`- oder `data:`-Link bleibt der Text, den Sie geschrieben haben.\n\n### Was kopiert {{ui:panes.copyHtml}}? {#faq.copy}\n\nDas HTML der Vorschau, wie es gezeichnet ist: nur die Elemente und Attribute, die die Vorschau behält, Links mit `target=\"_blank\"` und `rel=\"noopener noreferrer\"`, Bilder als Rahmen und Spaltenausrichtung als Klassen statt Styles. Es ist bereit zum Einfügen in eine E-Mail oder ein CMS.\n\n### Wie groß darf ein Text sein? {#faq.limits}\n\nBis {{facts.limits.MAX_INPUT}} Zeichen; ein größerer: {{ui:errors.tooLarge max=MAX_INPUT}} Bis {{facts.limits.LIVE_INPUT}} Zeichen folgt die Vorschau jeder Änderung; ein längerer Text wird {{facts.limits.SETTLE_MS}} ms, nachdem Sie aufgehört haben zu tippen, in einem Hintergrund-Worker gezeichnet.\n\n### Wird mein Text irgendwohin gesendet? {#faq.sent}\n\nNein. Die Vorschau wird im Browser-Tab gezeichnet, der Code des Tools stellt keine Netzwerkanfrage, lädt kein Bild und führt kein Skript aus, und es funktioniert offline. Mit Pro speichert der Verlauf das Markdown in diesem Browser im Klartext: Ein Master-Passwort verschlüsselt es nicht.\n\n## Verwandte Tools {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   },
    "en": {
     "front": {
      "slug": "markdown-preview",
@@ -420,6 +452,136 @@
      ]
     },
     "body": "\n# Markdown preview\n\n{{facts.summary}}\n\n{{media.demo}}\n\nThe Markdown Preview tool shows how a README, a pull request description or a reply looks before you send it: headings,\nlists, tables, code, quotes, links and task lists.\n\nThe preview loads nothing and runs nothing. An image is not fetched, a script is not run, and a link opens only when you\nclick it, in a new tab. The text stays in the browser tab, and the tool works offline.\n\n## How it works {#how}\n\nType or paste Markdown on the left. The preview on the right follows every edit. Text over\n{{facts.limits.LIVE_INPUT}} characters is drawn a moment after you stop typing, in a background worker, so the page\nkeeps answering. The tool takes up to {{facts.limits.MAX_INPUT}} characters.\n\nIn place of an image the preview draws a frame with the image's text; hover over it to see the address that was not\nloaded. A link to another file of a repository, such as `./CONTRIBUTING.md`, is shown but does not open. HTML written\ninside the Markdown is shown as text, not run.\n\n{{ui:panes.copyHtml}} copies the HTML of the preview as it is drawn, to paste into an email or a CMS.\n\n## Step by step {#steps}\n\n### Preview a README and copy its HTML {#tour.main}\n\n1. Paste Markdown: the preview draws it at once. {#step.main.paste}\n2. The image is not loaded: a frame shows its text instead. {#step.main.image}\n3. {{ui:panes.copyHtml}} copies the preview's HTML. {#step.main.copy}\n\n### HTML inside Markdown {#tour.raw}\n\n{{media.shot.raw-html}}\n\n1. HTML tags in the Markdown are shown as text, not run. {#step.raw.paste}\n2. The copied HTML has them as text too. {#step.raw.copy}\n\n## Limits {#limits}\n\n{{facts.limits}}\n\n## What stays on your computer {#privacy}\n\n{{facts.history}}\n\n## Questions and answers {#faq}\n\n### Which Markdown does it follow? {#faq.flavour}\n\n[CommonMark 0.31.2](https://spec.commonmark.org/0.31.2/), with tables, strikethrough with two tildes (`~~text~~`) and\ntask lists of [GitHub Flavored Markdown](https://github.github.com/gfm/). An address with `https://` or `http://` and a\nmail address become links; `www.example.com` without a scheme stays text. The tool's tests run every example of the\nCommonMark specification: they render as the specification says, except where the tool shows HTML as text, draws an\nimage as a frame, or makes a link of an address. Footnotes, math, diagrams, heading ids and colours in code are not\nsupported: a footnote mark such as `[^1]` shows as a link that does not open, and a fenced block keeps its language only\nas a class.\n\n### Why is a single line break ignored? {#faq.breaks}\n\nInside a paragraph, a single line break is a soft break and shows as a space\n([CommonMark, soft line breaks](https://spec.commonmark.org/0.31.2/#soft-line-breaks)). To break the line, end it with\ntwo spaces or a backslash ([hard line breaks](https://spec.commonmark.org/0.31.2/#hard-line-breaks)); an empty line\nstarts a new paragraph. `<br>` is HTML, and the preview shows it as text.\n\n### Why is my table not shown as a table? {#faq.tables}\n\nA table needs a header row and, right under it, a delimiter row such as `|---|---|` with as many cells as the header\n([GitHub Flavored Markdown, tables](https://github.github.com/gfm/#tables-extension-)). Without the delimiter row, or\nwith another number of cells in it, the lines stay a paragraph. The pipes at the ends of a row may be left out, colons\nin the delimiter row align a column, and here a table may follow a line of text without an empty line between them. A\npipe inside a cell is written `\\|`, in code too. A cell cannot hold a line break: `<br>` shows as text.\n\n### Why is my heading or list not shown? {#faq.blocks}\n\n- `#Title` is text: a heading needs a space after the `#`\n  ([CommonMark, ATX headings](https://spec.commonmark.org/0.31.2/#atx-headings)).\n- A numbered list that starts right after a line of text must start with `1.`; `2.` there is part of the paragraph\n  ([CommonMark, lists](https://spec.commonmark.org/0.31.2/#lists)).\n- A nested item is indented as far as the text of the item above it, two spaces under `- `; with one space it is the\n  next item of the same list ([CommonMark, list items](https://spec.commonmark.org/0.31.2/#list-items)).\n\n### Why are images not shown? {#faq.images}\n\nThe preview loads nothing, so opening a text never contacts a server. In place of an image it draws a frame with the\nimage's alternative text; hover over the frame to see the address that was not loaded. An image's size cannot be set\neither: the `<img>` tag that would set it is HTML, shown as text.\n\n### Why is my HTML shown as text? {#faq.html}\n\nHTML written inside the Markdown is never run, so a pasted text cannot run a script or load anything. A tag, a comment\n`<!-- … -->`, `<details>` or `<br>` shows as the text you wrote. CommonMark allows such HTML\n([HTML blocks](https://spec.commonmark.org/0.31.2/#html-blocks)); this preview turns it off on purpose.\n\n### Why does a link not open? {#faq.links}\n\nOnly `https:`, `http:` and `mailto:` links open, in a new tab, when you click them. A link to another file of a\nrepository, such as `./CONTRIBUTING.md`, and a link to a heading, such as `#install`, are shown but do not open; hover\nto see the address. A `javascript:` or `data:` link stays as the text you wrote.\n\n### What does {{ui:panes.copyHtml}} copy? {#faq.copy}\n\nThe HTML of the preview as it is drawn: only the elements and attributes the preview keeps, links with `target=\"_blank\"`\nand `rel=\"noopener noreferrer\"`, images as frames, and column alignment as classes instead of styles. It is ready to\npaste into an email or a CMS.\n\n### How large a text can it take? {#faq.limits}\n\nUp to {{facts.limits.MAX_INPUT}} characters; a larger one: {{ui:errors.tooLarge max=MAX_INPUT}} Up to {{facts.limits.LIVE_INPUT}}\ncharacters the preview follows every edit; a longer text is drawn {{facts.limits.SETTLE_MS}} ms after you stop typing,\nin a background worker.\n\n### Is my text sent anywhere? {#faq.sent}\n\nNo. The preview is drawn in the browser tab, the tool's code makes no network request, it loads no image and runs no\nscript, and it works offline. With Pro, the history keeps the Markdown in this browser, in clear: a master password does\nnot encrypt it.\n\n## Related tools {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   },
+   "es": {
+    "front": {
+     "slug": "markdown-preview",
+     "params": {
+      "demo": {
+       "tour": "main",
+       "poster": "rendered"
+      },
+      "settings": {},
+      "limits": [
+       "LIVE_INPUT",
+       "MAX_INPUT"
+      ],
+      "keyphrases": [
+       "vista previa de markdown",
+       "markdown a html"
+      ]
+     },
+     "title": "Vista previa de Markdown, sin conexión y segura",
+     "description": "Mira cómo se muestra Markdown: títulos, tablas, código, listas de tareas. No se carga ni se ejecuta nada, y el texto no sale de tu ordenador.",
+     "draft": true,
+     "keywords": [
+      "vista previa de markdown",
+      "visor de markdown",
+      "markdown a html",
+      "vista previa de readme",
+      "vista previa gfm",
+      "editor de markdown"
+     ]
+    },
+    "body": "\n# Vista previa de Markdown\n\n{{facts.summary}}\n\n{{media.demo}}\n\nLa herramienta Markdown Preview muestra cómo se ve un README, la descripción de una pull request o una respuesta antes de\nenviarlos: títulos, listas, tablas, código, citas, enlaces y listas de tareas.\n\nLa vista previa no carga nada ni ejecuta nada. Una imagen no se descarga, un script no se ejecuta, y un enlace solo se\nabre cuando haces clic, en una pestaña nueva. El texto se queda en la pestaña del navegador y la herramienta funciona sin\nconexión.\n\n## Cómo funciona {#how}\n\nEscribe o pega Markdown a la izquierda. La vista previa de la derecha sigue cada edición. Un texto de más de\n{{facts.limits.LIVE_INPUT}} caracteres se dibuja un momento después de que dejas de escribir, en un worker en segundo\nplano, así que la página sigue respondiendo. La herramienta admite hasta {{facts.limits.MAX_INPUT}} caracteres.\n\nEn lugar de una imagen, la vista previa dibuja un marco con el texto de la imagen; pasa el cursor por encima para ver la\ndirección que no se cargó. Un enlace a otro archivo de un repositorio, como `./CONTRIBUTING.md`, se muestra pero no se\nabre. El HTML escrito dentro del Markdown se muestra como texto, no se ejecuta.\n\n{{ui:panes.copyHtml}} copia el HTML de la vista previa tal como está dibujada, para pegarlo en un correo o un CMS.\n\n## Paso a paso {#steps}\n\n### Ver un README y copiar su HTML {#tour.main}\n\n1. Pega Markdown: la vista previa lo dibuja al instante. {#step.main.paste}\n2. La imagen no se carga: un marco muestra su texto. {#step.main.image}\n3. {{ui:panes.copyHtml}} copia el HTML de la vista previa. {#step.main.copy}\n\n### HTML dentro de Markdown {#tour.raw}\n\n{{media.shot.raw-html}}\n\n1. Las etiquetas HTML del Markdown se muestran como texto, no se ejecutan. {#step.raw.paste}\n2. El HTML copiado también las lleva como texto. {#step.raw.copy}\n\n## Límites {#limits}\n\n{{facts.limits}}\n\n## Qué se queda en tu ordenador {#privacy}\n\n{{facts.history}}\n\n## Preguntas y respuestas {#faq}\n\n### ¿Qué Markdown sigue? {#faq.flavour}\n\n[CommonMark 0.31.2](https://spec.commonmark.org/0.31.2/), con las tablas, el tachado con dos virgulillas (`~~texto~~`) y\nlas listas de tareas de [GitHub Flavored Markdown](https://github.github.com/gfm/). Una dirección con `https://` o\n`http://` y una dirección de correo se convierten en enlaces; `www.example.com` sin esquema se queda como texto. Las\npruebas de la herramienta ejecutan todos los ejemplos de la especificación de CommonMark: se dibujan como dice la\nespecificación, salvo donde la herramienta muestra HTML como texto, dibuja una imagen como un marco o convierte una\ndirección en enlace. Las notas al pie, las fórmulas, los diagramas, los ids de títulos y los colores en el código no\nestán admitidos: una marca de nota al pie como `[^1]` se muestra como un enlace que no se abre, y un bloque delimitado\nconserva su lenguaje solo como clase.\n\n### ¿Por qué se ignora un salto de línea simple? {#faq.breaks}\n\nDentro de un párrafo, un salto de línea simple es un salto suave y se muestra como un espacio\n([CommonMark, saltos de línea suaves](https://spec.commonmark.org/0.31.2/#soft-line-breaks)). Para romper la línea,\ntermínala con dos espacios o una barra invertida\n([saltos de línea duros](https://spec.commonmark.org/0.31.2/#hard-line-breaks)); una línea vacía empieza un párrafo\nnuevo. `<br>` es HTML, y la vista previa lo muestra como texto.\n\n### ¿Por qué mi tabla no se muestra como tabla? {#faq.tables}\n\nUna tabla necesita una fila de encabezado y, justo debajo, una fila delimitadora como `|---|---|` con tantas celdas como\nel encabezado ([GitHub Flavored Markdown, tablas](https://github.github.com/gfm/#tables-extension-)). Sin la fila\ndelimitadora, o con otro número de celdas en ella, las líneas siguen siendo un párrafo. Las barras verticales de los\nextremos de una fila pueden omitirse, los dos puntos de la fila delimitadora alinean una columna, y aquí una tabla puede\nseguir a una línea de texto sin línea vacía entre ellas. Una barra vertical dentro de una celda se escribe `\\|`, también\nen código. Una celda no puede contener un salto de línea: `<br>` se muestra como texto.\n\n### ¿Por qué no se muestra mi título o mi lista? {#faq.blocks}\n\n- `#Título` es texto: un título necesita un espacio tras el `#`\n  ([CommonMark, títulos ATX](https://spec.commonmark.org/0.31.2/#atx-headings)).\n- Una lista numerada que empieza justo después de una línea de texto debe empezar por `1.`; un `2.` ahí es parte del\n  párrafo ([CommonMark, listas](https://spec.commonmark.org/0.31.2/#lists)).\n- Un elemento anidado se sangra tanto como el texto del elemento de arriba, dos espacios bajo `- `; con un espacio es el\n  siguiente elemento de la misma lista ([CommonMark, elementos de lista](https://spec.commonmark.org/0.31.2/#list-items)).\n\n### ¿Por qué no se muestran las imágenes? {#faq.images}\n\nLa vista previa no carga nada, así que abrir un texto nunca contacta con un servidor. En lugar de una imagen dibuja un\nmarco con el texto alternativo de la imagen; pasa el cursor por el marco para ver la dirección que no se cargó. Tampoco\nse puede fijar el tamaño de una imagen: la etiqueta `<img>` que lo haría es HTML, mostrado como texto.\n\n### ¿Por qué mi HTML se muestra como texto? {#faq.html}\n\nEl HTML escrito dentro del Markdown nunca se ejecuta, así que un texto pegado no puede ejecutar un script ni cargar nada.\nUna etiqueta, un comentario `<!-- … -->`, `<details>` o `<br>` se muestran como el texto que escribiste. CommonMark\npermite ese HTML ([bloques HTML](https://spec.commonmark.org/0.31.2/#html-blocks)); esta vista previa lo desactiva a\npropósito.\n\n### ¿Por qué no se abre un enlace? {#faq.links}\n\nSolo se abren los enlaces `https:`, `http:` y `mailto:`, en una pestaña nueva, cuando haces clic. Un enlace a otro\narchivo de un repositorio, como `./CONTRIBUTING.md`, y un enlace a un título, como `#install`, se muestran pero no se\nabren; pasa el cursor para ver la dirección. Un enlace `javascript:` o `data:` se queda como el texto que escribiste.\n\n### ¿Qué copia {{ui:panes.copyHtml}}? {#faq.copy}\n\nEl HTML de la vista previa tal como está dibujada: solo los elementos y atributos que conserva la vista previa, los\nenlaces con `target=\"_blank\"` y `rel=\"noopener noreferrer\"`, las imágenes como marcos y la alineación de columnas como\nclases en lugar de estilos. Está listo para pegarlo en un correo o un CMS.\n\n### ¿Qué tamaño de texto admite? {#faq.limits}\n\nHasta {{facts.limits.MAX_INPUT}} caracteres; uno mayor: {{ui:errors.tooLarge max=MAX_INPUT}} Hasta\n{{facts.limits.LIVE_INPUT}} caracteres la vista previa sigue cada edición; un texto más largo se dibuja\n{{facts.limits.SETTLE_MS}} ms después de que dejas de escribir, en un worker en segundo plano.\n\n### ¿Se envía mi texto a algún sitio? {#faq.sent}\n\nNo. La vista previa se dibuja en la pestaña del navegador, el código de la herramienta no hace ninguna petición de red,\nno carga ninguna imagen ni ejecuta ningún script, y funciona sin conexión. Con Pro, el historial guarda el Markdown en\neste navegador, en claro: una contraseña maestra no lo cifra.\n\n## Herramientas relacionadas {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   },
+   "fr": {
+    "front": {
+     "slug": "markdown-preview",
+     "params": {
+      "demo": {
+       "tour": "main",
+       "poster": "rendered"
+      },
+      "settings": {},
+      "limits": [
+       "LIVE_INPUT",
+       "MAX_INPUT"
+      ],
+      "keyphrases": [
+       "aperçu markdown",
+       "markdown vers html"
+      ]
+     },
+     "title": "Aperçu Markdown, hors ligne et sûr",
+     "description": "Voyez comment le Markdown s’affiche : titres, tableaux, code, listes de tâches. Rien n’est chargé ni exécuté, et le texte ne quitte jamais votre ordinateur.",
+     "draft": true,
+     "keywords": [
+      "aperçu markdown",
+      "visionneuse markdown",
+      "markdown vers html",
+      "aperçu readme",
+      "aperçu gfm",
+      "éditeur markdown",
+      "markdown preview",
+      "markdown to html"
+     ]
+    },
+    "body": "\n# Aperçu Markdown\n\n{{facts.summary}}\n\n{{media.demo}}\n\nL’outil Markdown Preview montre à quoi ressemble un README, la description d’une pull request ou une réponse avant que\nvous l’envoyiez : titres, listes, tableaux, code, citations, liens et listes de tâches.\n\nL’aperçu ne charge rien et n’exécute rien. Une image n’est pas téléchargée, un script n’est pas exécuté, et un lien ne\ns’ouvre que lorsque vous cliquez dessus, dans un nouvel onglet. Le texte reste dans l’onglet du navigateur, et l’outil\nfonctionne hors ligne.\n\n## Comment ça marche {#how}\n\nTapez ou collez du Markdown à gauche. L’aperçu à droite suit chaque modification. Un texte de plus de\n{{facts.limits.LIVE_INPUT}} caractères est dessiné un instant après que vous avez cessé de taper, dans un worker en\narrière-plan, la page reste donc réactive. L’outil accepte jusqu’à {{facts.limits.MAX_INPUT}} caractères.\n\nÀ la place d’une image, l’aperçu dessine un cadre avec le texte de l’image ; survolez-le pour voir l’adresse qui n’a pas\nété chargée. Un lien vers un autre fichier d’un dépôt, comme `./CONTRIBUTING.md`, est affiché mais ne s’ouvre pas. Le HTML\nécrit dans le Markdown est affiché comme du texte, pas exécuté.\n\n{{ui:panes.copyHtml}} copie le HTML de l’aperçu tel qu’il est dessiné, à coller dans un e-mail ou un CMS.\n\n## Pas à pas {#steps}\n\n### Prévisualiser un README et copier son HTML {#tour.main}\n\n1. Collez du Markdown : l’aperçu le dessine aussitôt. {#step.main.paste}\n2. L’image n’est pas chargée : un cadre affiche son texte à la place. {#step.main.image}\n3. {{ui:panes.copyHtml}} copie le HTML de l’aperçu. {#step.main.copy}\n\n### Du HTML dans le Markdown {#tour.raw}\n\n{{media.shot.raw-html}}\n\n1. Les balises HTML du Markdown sont affichées comme du texte, pas exécutées. {#step.raw.paste}\n2. Le HTML copié les contient aussi comme du texte. {#step.raw.copy}\n\n## Limites {#limits}\n\n{{facts.limits}}\n\n## Ce qui reste sur votre ordinateur {#privacy}\n\n{{facts.history}}\n\n## Questions et réponses {#faq}\n\n### Quel Markdown suit-il ? {#faq.flavour}\n\n[CommonMark 0.31.2](https://spec.commonmark.org/0.31.2/), avec les tableaux, le barré à deux tildes (`~~texte~~`) et les\nlistes de tâches de [GitHub Flavored Markdown](https://github.github.com/gfm/). Une adresse avec `https://` ou `http://`\net une adresse e-mail deviennent des liens ; `www.example.com` sans schéma reste du texte. Les tests de l’outil exécutent\nchaque exemple de la spécification CommonMark : ils s’affichent comme la spécification le dit, sauf quand l’outil affiche\nle HTML comme du texte, dessine une image comme un cadre ou fait un lien d’une adresse. Les notes de bas de page, les\nformules mathématiques, les diagrammes, les identifiants de titres et les couleurs dans le code ne sont pas pris en\ncharge : une marque de note comme `[^1]` s’affiche comme un lien qui ne s’ouvre pas, et un bloc délimité ne conserve son\nlangage que comme classe.\n\n### Pourquoi un simple saut de ligne est-il ignoré ? {#faq.breaks}\n\nDans un paragraphe, un simple saut de ligne est un saut doux et s’affiche comme une espace\n([CommonMark, soft line breaks](https://spec.commonmark.org/0.31.2/#soft-line-breaks)). Pour couper la ligne,\nterminez-la par deux espaces ou une barre oblique inverse\n([hard line breaks](https://spec.commonmark.org/0.31.2/#hard-line-breaks)) ; une ligne vide commence un nouveau\nparagraphe. `<br>` est du HTML, et l’aperçu l’affiche comme du texte.\n\n### Pourquoi mon tableau ne s’affiche-t-il pas comme un tableau ? {#faq.tables}\n\nUn tableau demande une ligne d’en-tête et, juste en dessous, une ligne de séparation comme `|---|---|` avec autant de\ncellules que l’en-tête\n([GitHub Flavored Markdown, tables](https://github.github.com/gfm/#tables-extension-)). Sans la ligne de séparation, ou\navec un autre nombre de cellules, les lignes restent un paragraphe. Les barres verticales aux extrémités d’une ligne\npeuvent être omises, les deux-points dans la ligne de séparation alignent une colonne, et ici un tableau peut suivre une\nligne de texte sans ligne vide entre les deux. Une barre verticale dans une cellule s’écrit `\\|`, y compris dans du code.\nUne cellule ne peut pas contenir de saut de ligne : `<br>` s’affiche comme du texte.\n\n### Pourquoi mon titre ou ma liste ne s’affiche-t-il pas ? {#faq.blocks}\n\n- `#Titre` est du texte : un titre demande une espace après le `#`\n  ([CommonMark, ATX headings](https://spec.commonmark.org/0.31.2/#atx-headings)).\n- Une liste numérotée qui commence juste après une ligne de texte doit commencer par `1.` ; `2.` à cet endroit fait\n  partie du paragraphe ([CommonMark, lists](https://spec.commonmark.org/0.31.2/#lists)).\n- Un élément imbriqué est indenté autant que le texte de l’élément au-dessus, deux espaces sous `- ` ; avec une seule\n  espace, c’est l’élément suivant de la même liste\n  ([CommonMark, list items](https://spec.commonmark.org/0.31.2/#list-items)).\n\n### Pourquoi les images ne s’affichent-elles pas ? {#faq.images}\n\nL’aperçu ne charge rien : ouvrir un texte ne contacte donc jamais un serveur. À la place d’une image, il dessine un\ncadre avec le texte alternatif de l’image ; survolez le cadre pour voir l’adresse qui n’a pas été chargée. La taille\nd’une image ne peut pas non plus être définie : la balise `<img>` qui la définirait est du HTML, affiché comme du texte.\n\n### Pourquoi mon HTML s’affiche-t-il comme du texte ? {#faq.html}\n\nLe HTML écrit dans le Markdown n’est jamais exécuté : un texte collé ne peut donc ni exécuter un script ni rien charger.\nUne balise, un commentaire `<!-- … -->`, `<details>` ou `<br>` s’affiche comme le texte que vous avez écrit. CommonMark\nautorise ce HTML ([HTML blocks](https://spec.commonmark.org/0.31.2/#html-blocks)) ; cet aperçu le désactive\nvolontairement.\n\n### Pourquoi un lien ne s’ouvre-t-il pas ? {#faq.links}\n\nSeuls les liens `https:`, `http:` et `mailto:` s’ouvrent, dans un nouvel onglet, quand vous cliquez dessus. Un lien vers\nun autre fichier d’un dépôt, comme `./CONTRIBUTING.md`, et un lien vers un titre, comme `#install`, sont affichés mais\nne s’ouvrent pas ; survolez-les pour voir l’adresse. Un lien `javascript:` ou `data:` reste le texte que vous avez\nécrit.\n\n### Que copie {{ui:panes.copyHtml}} ? {#faq.copy}\n\nLe HTML de l’aperçu tel qu’il est dessiné : uniquement les éléments et attributs que l’aperçu conserve, des liens avec\n`target=\"_blank\"` et `rel=\"noopener noreferrer\"`, des images sous forme de cadres, et l’alignement des colonnes en\nclasses plutôt qu’en styles. Il est prêt à coller dans un e-mail ou un CMS.\n\n### Quelle taille de texte peut-il traiter ? {#faq.limits}\n\nJusqu’à {{facts.limits.MAX_INPUT}} caractères ; pour un texte plus grand : {{ui:errors.tooLarge max=MAX_INPUT}} Jusqu’à\n{{facts.limits.LIVE_INPUT}} caractères, l’aperçu suit chaque modification ; un texte plus long est dessiné\n{{facts.limits.SETTLE_MS}} ms après que vous avez cessé de taper, dans un worker en arrière-plan.\n\n### Mon texte est-il envoyé quelque part ? {#faq.sent}\n\nNon. L’aperçu est dessiné dans l’onglet du navigateur, le code de l’outil ne fait aucune requête réseau, il ne charge\naucune image, n’exécute aucun script et fonctionne hors ligne. Avec Pro, l’historique conserve le Markdown dans ce\nnavigateur, en clair : un mot de passe principal ne le chiffre pas.\n\n## Outils associés {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   },
+   "pt_BR": {
+    "front": {
+     "slug": "markdown-preview",
+     "params": {
+      "demo": {
+       "tour": "main",
+       "poster": "rendered"
+      },
+      "settings": {},
+      "limits": [
+       "LIVE_INPUT",
+       "MAX_INPUT"
+      ],
+      "keyphrases": [
+       "prévia de markdown",
+       "markdown para html"
+      ]
+     },
+     "title": "Prévia de Markdown, offline e segura",
+     "description": "Veja como o Markdown é renderizado: títulos, tabelas, código, listas de tarefas. Nada é carregado nem executado, e o texto não sai do seu computador.",
+     "draft": true,
+     "keywords": [
+      "prévia de markdown",
+      "visualizador de markdown",
+      "markdown para html",
+      "prévia de readme",
+      "prévia gfm",
+      "editor de markdown"
+     ]
+    },
+    "body": "\n# Prévia de Markdown\n\n{{facts.summary}}\n\n{{media.demo}}\n\nA ferramenta Markdown Preview mostra como fica um README, a descrição de um pull request ou uma resposta antes de você\nenviar: títulos, listas, tabelas, código, citações, links e listas de tarefas.\n\nA prévia não carrega nada e não executa nada. Uma imagem não é buscada, um script não é executado, e um link só abre quando\nvocê clica nele, em uma nova guia. O texto fica na guia do navegador, e a ferramenta funciona offline.\n\n## Como funciona {#how}\n\nDigite ou cole Markdown à esquerda. A prévia à direita acompanha cada edição. Um texto com mais de\n{{facts.limits.LIVE_INPUT}} caracteres é desenhado um instante depois que você para de digitar, em um worker em segundo\nplano, para que a página continue respondendo. A ferramenta aceita até {{facts.limits.MAX_INPUT}} caracteres.\n\nNo lugar de uma imagem, a prévia desenha uma moldura com o texto da imagem; passe o mouse sobre ela para ver o endereço que\nnão foi carregado. Um link para outro arquivo de um repositório, como `./CONTRIBUTING.md`, é mostrado mas não abre. O HTML\nescrito dentro do Markdown é mostrado como texto, e não executado.\n\n{{ui:panes.copyHtml}} copia o HTML da prévia como foi desenhado, para colar em um e-mail ou em um CMS.\n\n## Passo a passo {#steps}\n\n### Ver a prévia de um README e copiar o seu HTML {#tour.main}\n\n1. Cole Markdown: a prévia o desenha na hora. {#step.main.paste}\n2. A imagem não é carregada: uma moldura mostra o texto dela. {#step.main.image}\n3. {{ui:panes.copyHtml}} copia o HTML da prévia. {#step.main.copy}\n\n### HTML dentro do Markdown {#tour.raw}\n\n{{media.shot.raw-html}}\n\n1. Tags HTML no Markdown são mostradas como texto, e não executadas. {#step.raw.paste}\n2. O HTML copiado também as tem como texto. {#step.raw.copy}\n\n## Limites {#limits}\n\n{{facts.limits}}\n\n## O que fica no seu computador {#privacy}\n\n{{facts.history}}\n\n## Perguntas e respostas {#faq}\n\n### Que Markdown ele segue? {#faq.flavour}\n\n[CommonMark 0.31.2](https://spec.commonmark.org/0.31.2/), com tabelas, tachado com dois til (`~~texto~~`) e listas de\ntarefas do [GitHub Flavored Markdown](https://github.github.com/gfm/). Um endereço com `https://` ou `http://` e um\nendereço de e-mail viram links; `www.example.com` sem esquema continua texto. Os testes da ferramenta executam todos os\nexemplos da especificação CommonMark: eles são renderizados como a especificação diz, exceto onde a ferramenta mostra o\nHTML como texto, desenha uma imagem como uma moldura ou faz um link de um endereço. Notas de rodapé, matemática, diagramas,\nids de títulos e cores no código não são suportados: uma marca de nota de rodapé como `[^1]` aparece como um link que não\nabre, e um bloco delimitado guarda a sua linguagem só como uma classe.\n\n### Por que uma quebra de linha simples é ignorada? {#faq.breaks}\n\nDentro de um parágrafo, uma quebra de linha simples é uma quebra suave e aparece como um espaço\n([CommonMark, quebras de linha suaves](https://spec.commonmark.org/0.31.2/#soft-line-breaks)). Para quebrar a linha,\ntermine-a com dois espaços ou uma barra invertida ([quebras de linha duras](https://spec.commonmark.org/0.31.2/#hard-line-breaks));\numa linha vazia começa um novo parágrafo. `<br>` é HTML, e a prévia o mostra como texto.\n\n### Por que minha tabela não aparece como tabela? {#faq.tables}\n\nUma tabela precisa de uma linha de cabeçalho e, logo abaixo dela, de uma linha delimitadora como `|---|---|` com tantas\ncélulas quanto o cabeçalho\n([GitHub Flavored Markdown, tabelas](https://github.github.com/gfm/#tables-extension-)). Sem a linha delimitadora, ou com\noutro número de células nela, as linhas continuam um parágrafo. As barras verticais nas pontas de uma linha podem ser\nomitidas, dois-pontos na linha delimitadora alinham uma coluna, e aqui uma tabela pode vir logo depois de uma linha de texto,\nsem linha vazia entre elas. Uma barra vertical dentro de uma célula se escreve `\\|`, também no código. Uma célula não pode\nconter uma quebra de linha: `<br>` aparece como texto.\n\n### Por que meu título ou minha lista não aparece? {#faq.blocks}\n\n- `#Título` é texto: um título precisa de um espaço depois do `#`\n  ([CommonMark, títulos ATX](https://spec.commonmark.org/0.31.2/#atx-headings)).\n- Uma lista numerada que começa logo depois de uma linha de texto deve começar com `1.`; um `2.` ali faz parte do parágrafo\n  ([CommonMark, listas](https://spec.commonmark.org/0.31.2/#lists)).\n- Um item aninhado é recuado até onde vai o texto do item acima dele, dois espaços sob `- `; com um espaço ele é o próximo\n  item da mesma lista ([CommonMark, itens de lista](https://spec.commonmark.org/0.31.2/#list-items)).\n\n### Por que as imagens não aparecem? {#faq.images}\n\nA prévia não carrega nada, então abrir um texto nunca contata um servidor. No lugar de uma imagem ela desenha uma moldura\ncom o texto alternativo da imagem; passe o mouse sobre a moldura para ver o endereço que não foi carregado. O tamanho de uma\nimagem também não pode ser definido: a tag `<img>` que o definiria é HTML, mostrado como texto.\n\n### Por que meu HTML aparece como texto? {#faq.html}\n\nO HTML escrito dentro do Markdown nunca é executado, então um texto colado não pode executar um script nem carregar nada. Uma\ntag, um comentário `<!-- … -->`, `<details>` ou `<br>` aparece como o texto que você escreveu. O CommonMark permite esse HTML\n([blocos HTML](https://spec.commonmark.org/0.31.2/#html-blocks)); esta prévia o desliga de propósito.\n\n### Por que um link não abre? {#faq.links}\n\nSó links `https:`, `http:` e `mailto:` abrem, em uma nova guia, quando você clica neles. Um link para outro arquivo de um\nrepositório, como `./CONTRIBUTING.md`, e um link para um título, como `#install`, são mostrados mas não abrem; passe o mouse\npara ver o endereço. Um link `javascript:` ou `data:` continua como o texto que você escreveu.\n\n### O que {{ui:panes.copyHtml}} copia? {#faq.copy}\n\nO HTML da prévia como foi desenhado: só os elementos e atributos que a prévia mantém, links com `target=\"_blank\"` e\n`rel=\"noopener noreferrer\"`, imagens como molduras e o alinhamento de colunas como classes em vez de estilos. Ele está pronto\npara colar em um e-mail ou em um CMS.\n\n### Que tamanho de texto ele aceita? {#faq.limits}\n\nAté {{facts.limits.MAX_INPUT}} caracteres; um texto maior: {{ui:errors.tooLarge max=MAX_INPUT}} Até\n{{facts.limits.LIVE_INPUT}} caracteres a prévia acompanha cada edição; um texto mais longo é desenhado\n{{facts.limits.SETTLE_MS}} ms depois que você para de digitar, em um worker em segundo plano.\n\n### Meu texto é enviado a algum lugar? {#faq.sent}\n\nNão. A prévia é desenhada na guia do navegador, o código da ferramenta não faz nenhuma requisição de rede, não carrega\nnenhuma imagem e não executa nenhum script, e funciona offline. Com o Pro, o histórico guarda neste navegador o Markdown,\nem texto aberto: uma senha mestra não o criptografa.\n\n## Ferramentas relacionadas {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   },
+   "ru": {
+    "front": {
+     "slug": "markdown-preview",
+     "params": {
+      "demo": {
+       "tour": "main",
+       "poster": "rendered"
+      },
+      "settings": {},
+      "limits": [
+       "LIVE_INPUT",
+       "MAX_INPUT"
+      ],
+      "keyphrases": [
+       "предпросмотр markdown",
+       "markdown в html"
+      ]
+     },
+     "title": "Предпросмотр Markdown без сети и безопасный",
+     "description": "Смотрите, как отображается Markdown: заголовки, таблицы, код, списки задач. Ничего не загружается и не выполняется, а текст не покидает компьютер.",
+     "draft": true,
+     "keywords": [
+      "предпросмотр markdown",
+      "просмотр markdown",
+      "markdown в html",
+      "предпросмотр readme",
+      "предпросмотр gfm",
+      "редактор markdown"
+     ]
+    },
+    "body": "\n# Предпросмотр Markdown\n\n{{facts.summary}}\n\n{{media.demo}}\n\nИнструмент «Предпросмотр Markdown» показывает, как будет выглядеть README, описание pull request или ответ, до отправки:\nзаголовки, списки, таблицы, код, цитаты, ссылки и списки задач.\n\nПредпросмотр ничего не загружает и ничего не выполняет. Изображение не запрашивается, скрипт не запускается, а ссылка\nоткрывается, только когда вы щёлкаете по ней, в новой вкладке. Текст остаётся во вкладке браузера, и инструмент работает\nбез сети.\n\n## Как это работает {#how}\n\nВведите или вставьте Markdown слева. Предпросмотр справа следует за каждой правкой. Текст больше\n{{facts.limits.LIVE_INPUT}} знаков рисуется через мгновение после остановки ввода, в фоновом worker, поэтому страница\nпродолжает отвечать. Инструмент принимает до {{facts.limits.MAX_INPUT}} знаков.\n\nНа месте изображения предпросмотр рисует рамку с текстом изображения; наведите на неё курсор, чтобы увидеть адрес,\nкоторый не был загружен. Ссылка на другой файл репозитория, например `./CONTRIBUTING.md`, показывается, но не открывается.\nHTML, написанный внутри Markdown, показывается как текст и не выполняется.\n\n{{ui:panes.copyHtml}} копирует HTML предпросмотра в том виде, как он нарисован, чтобы вставить в письмо или CMS.\n\n## Пошагово {#steps}\n\n### Просмотрите README и скопируйте его HTML {#tour.main}\n\n1. Вставьте Markdown: предпросмотр сразу его рисует. {#step.main.paste}\n2. Изображение не загружено: вместо него рамка с его текстом. {#step.main.image}\n3. {{ui:panes.copyHtml}} копирует HTML предпросмотра. {#step.main.copy}\n\n### HTML внутри Markdown {#tour.raw}\n\n{{media.shot.raw-html}}\n\n1. Теги HTML в Markdown показываются как текст и не выполняются. {#step.raw.paste}\n2. В скопированном HTML они тоже текст. {#step.raw.copy}\n\n## Лимиты {#limits}\n\n{{facts.limits}}\n\n## Что остаётся на вашем компьютере {#privacy}\n\n{{facts.history}}\n\n## Вопросы и ответы {#faq}\n\n### Какому Markdown он следует? {#faq.flavour}\n\n[CommonMark 0.31.2](https://spec.commonmark.org/0.31.2/) с таблицами, зачёркиванием двумя тильдами (`~~text~~`) и\nсписками задач из [GitHub Flavored Markdown](https://github.github.com/gfm/). Адрес с `https://` или `http://` и адрес\nпочты становятся ссылками; `www.example.com` без схемы остаётся текстом. Тесты инструмента выполняют каждый пример\nспецификации CommonMark: они отображаются так, как говорит спецификация, кроме мест, где инструмент показывает HTML как\nтекст, рисует изображение рамкой или делает ссылку из адреса. Сноски, математика, диаграммы, идентификаторы заголовков и\nцвета в коде не поддерживаются: метка сноски вроде `[^1]` показывается как ссылка, которая не открывается, а блок кода\nсохраняет свой язык только как класс.\n\n### Почему одиночный перевод строки игнорируется? {#faq.breaks}\n\nВнутри абзаца одиночный перевод строки — мягкий перенос и показывается пробелом\n([CommonMark, мягкие переносы строк](https://spec.commonmark.org/0.31.2/#soft-line-breaks)). Чтобы перенести строку,\nзакончите её двумя пробелами или обратной косой чертой ([жёсткие переносы строк](https://spec.commonmark.org/0.31.2/#hard-line-breaks));\nпустая строка начинает новый абзац. `<br>` — это HTML, и предпросмотр показывает его как текст.\n\n### Почему моя таблица не показана как таблица? {#faq.tables}\n\nТаблице нужна строка заголовков и сразу под ней строка-разделитель вроде `|---|---|` с тем же числом ячеек, что и в\nзаголовке ([GitHub Flavored Markdown, таблицы](https://github.github.com/gfm/#tables-extension-)). Без строки-разделителя\nили с другим числом ячеек в ней строки остаются абзацем. Вертикальные черты по краям строки можно опустить, двоеточия в\nстроке-разделителе выравнивают столбец, а таблица здесь может идти сразу за строкой текста без пустой строки между ними.\nВертикальная черта внутри ячейки пишется `\\|`, в коде тоже. Ячейка не может содержать перевод строки: `<br>`\nпоказывается как текст.\n\n### Почему мой заголовок или список не показан? {#faq.blocks}\n\n- `#Title` — это текст: после `#` для заголовка нужен пробел\n  ([CommonMark, заголовки ATX](https://spec.commonmark.org/0.31.2/#atx-headings)).\n- Нумерованный список, начинающийся сразу после строки текста, должен начинаться с `1.`; `2.` там — часть абзаца\n  ([CommonMark, списки](https://spec.commonmark.org/0.31.2/#lists)).\n- Вложенный элемент сдвигается ровно настолько, насколько начинается текст элемента выше, то есть на два пробела под\n  `- `; с одним пробелом это следующий элемент того же списка\n  ([CommonMark, элементы списка](https://spec.commonmark.org/0.31.2/#list-items)).\n\n### Почему не показаны изображения? {#faq.images}\n\nПредпросмотр ничего не загружает, поэтому открытие текста никогда не обращается к серверу. На месте изображения он\nрисует рамку с его альтернативным текстом; наведите курсор на рамку, чтобы увидеть адрес, который не был загружен.\nРазмер изображения тоже задать нельзя: тег `<img>`, который его задаёт, — это HTML, показываемый как текст.\n\n### Почему мой HTML показан как текст? {#faq.html}\n\nHTML, написанный внутри Markdown, никогда не выполняется, поэтому вставленный текст не может запустить скрипт или\nчто-то загрузить. Тег, комментарий `<!-- … -->`, `<details>` или `<br>` показывается как написанный вами текст. CommonMark\nдопускает такой HTML ([блоки HTML](https://spec.commonmark.org/0.31.2/#html-blocks)); этот предпросмотр отключает его\nнамеренно.\n\n### Почему ссылка не открывается? {#faq.links}\n\nОткрываются только ссылки `https:`, `http:` и `mailto:`, в новой вкладке, когда вы по ним щёлкаете. Ссылка на другой файл\nрепозитория, например `./CONTRIBUTING.md`, и ссылка на заголовок, например `#install`, показываются, но не открываются;\nнаведите курсор, чтобы увидеть адрес. Ссылка `javascript:` или `data:` остаётся текстом, как вы её написали.\n\n### Что копирует {{ui:panes.copyHtml}}? {#faq.copy}\n\nHTML предпросмотра в том виде, как он нарисован: только те элементы и атрибуты, которые предпросмотр сохраняет, ссылки с\n`target=\"_blank\"` и `rel=\"noopener noreferrer\"`, изображения как рамки и выравнивание столбцов классами вместо стилей.\nОн готов для вставки в письмо или CMS.\n\n### Какой объём текста он принимает? {#faq.limits}\n\nДо {{facts.limits.MAX_INPUT}} знаков; больше — {{ui:errors.tooLarge max=MAX_INPUT}} До {{facts.limits.LIVE_INPUT}} знаков\nпредпросмотр следует за каждой правкой; более длинный текст рисуется через {{facts.limits.SETTLE_MS}} мс после остановки\nввода, в фоновом worker.\n\n### Отправляется ли мой текст куда-нибудь? {#faq.sent}\n\nНет. Предпросмотр рисуется во вкладке браузера, код инструмента не делает сетевых запросов, не загружает изображений и не\nзапускает скриптов, и он работает без сети. С Pro история хранит Markdown в этом браузере открытым текстом: мастер-пароль\nего не шифрует.\n\n## Похожие инструменты {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
    }
   },
   "links": {
@@ -438,19 +600,34 @@
     {
      "tool": "html-preview",
      "reason": {
-      "en": "Render HTML with its styles."
+      "en": "Render HTML with its styles.",
+      "de": "Stellen Sie HTML mit seinen Styles dar.",
+      "es": "Renderiza HTML con sus estilos.",
+      "fr": "Affichez du HTML avec ses styles.",
+      "pt_BR": "Renderize o HTML com seus estilos.",
+      "ru": "Отрисуйте HTML вместе со стилями."
      }
     },
     {
      "tool": "code-format",
      "reason": {
-      "en": "Format the Markdown."
+      "en": "Format the Markdown.",
+      "de": "Formatieren Sie das Markdown.",
+      "es": "Da formato al Markdown.",
+      "fr": "Formatez le Markdown.",
+      "pt_BR": "Formate o Markdown.",
+      "ru": "Отформатируйте Markdown."
      }
     },
     {
      "tool": "text-diff",
      "reason": {
-      "en": "Compare two versions side by side."
+      "en": "Compare two versions side by side.",
+      "de": "Vergleichen Sie zwei Versionen nebeneinander.",
+      "es": "Compara dos versiones lado a lado.",
+      "fr": "Comparez deux versions côte à côte.",
+      "pt_BR": "Compare duas versões lado a lado.",
+      "ru": "Сравните две версии рядом."
      }
     }
    ]
@@ -459,7 +636,7 @@
    "version": 1,
    "tool": "markdown-preview",
    "facts": "95f5cba785ad1972",
-   "links": "59cf4fcfe9baf2be",
+   "links": "6ca0fa73199395d7",
    "tours": {
     "main": {
      "source": "714f13bb355a557b",
@@ -475,6 +652,39 @@
     }
    },
    "pages": {
+    "de": {
+     "front": "229fa89688f4b5e2",
+     "sections": {
+      "_top": {
+       "text": "bede385e69d059ad",
+       "refs": "1e4a7a55d002d944"
+      },
+      "how": {
+       "text": "0383d8bf75fdff8c",
+       "refs": "ad19a937ae9c12a8"
+      },
+      "steps": {
+       "text": "0e55617c9ee9f28b",
+       "refs": "3b36bd3d446a478d"
+      },
+      "limits": {
+       "text": "6133be9b05cbf074",
+       "refs": "93b6571506e69d04"
+      },
+      "privacy": {
+       "text": "ea371938f89a9553",
+       "refs": "4650a78357f15afb"
+      },
+      "faq": {
+       "text": "69662cbbfa4104c4",
+       "refs": "5691c75c670f2f7b"
+      },
+      "related": {
+       "text": "6e092719422dda30",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    },
     "en": {
      "front": "863f73d88b67d542",
      "sections": {
@@ -504,6 +714,138 @@
       },
       "related": {
        "text": "a80875a5ef6ed01d",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    },
+    "es": {
+     "front": "de939eaaa07b62e6",
+     "sections": {
+      "_top": {
+       "text": "751131e7d610560a",
+       "refs": "2c9c523c7cf770ab"
+      },
+      "how": {
+       "text": "d392956351ba8dc2",
+       "refs": "7b24d81fa24a3aa0"
+      },
+      "steps": {
+       "text": "1358cf3d6367cfb7",
+       "refs": "e9a09acdcb453905"
+      },
+      "limits": {
+       "text": "7ac69069aedce3ff",
+       "refs": "93b6571506e69d04"
+      },
+      "privacy": {
+       "text": "c580002b1b9ab248",
+       "refs": "4650a78357f15afb"
+      },
+      "faq": {
+       "text": "fc44ffc03efdce7b",
+       "refs": "9184d91b930337e1"
+      },
+      "related": {
+       "text": "80f00eee19b568be",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    },
+    "fr": {
+     "front": "52c15b4929cee565",
+     "sections": {
+      "_top": {
+       "text": "84f18b13033a1be9",
+       "refs": "79ad354b2d96c988"
+      },
+      "how": {
+       "text": "878ed383a1d133a2",
+       "refs": "e05d4d2f90ccef85"
+      },
+      "steps": {
+       "text": "a7d32cecf85c408a",
+       "refs": "11720dc810941fcb"
+      },
+      "limits": {
+       "text": "cfdb15f7e5934b75",
+       "refs": "93b6571506e69d04"
+      },
+      "privacy": {
+       "text": "a66182140200e9ee",
+       "refs": "4650a78357f15afb"
+      },
+      "faq": {
+       "text": "f9e36f2cc93a125d",
+       "refs": "40ec53b8197387ad"
+      },
+      "related": {
+       "text": "47b92b4620623415",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    },
+    "pt_BR": {
+     "front": "57cf39c246c05803",
+     "sections": {
+      "_top": {
+       "text": "359f78e96fd74773",
+       "refs": "c92017e78ef4f624"
+      },
+      "how": {
+       "text": "54a99ea3f5db2269",
+       "refs": "7b24d81fa24a3aa0"
+      },
+      "steps": {
+       "text": "9ef82e493644f16d",
+       "refs": "e9a09acdcb453905"
+      },
+      "limits": {
+       "text": "cfdb15f7e5934b75",
+       "refs": "93b6571506e69d04"
+      },
+      "privacy": {
+       "text": "1c447220bacbfe78",
+       "refs": "4650a78357f15afb"
+      },
+      "faq": {
+       "text": "831cc366ebd005cc",
+       "refs": "3f90eb18bf992c54"
+      },
+      "related": {
+       "text": "3aa666a26cdf799b",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    },
+    "ru": {
+     "front": "882e3afa977e0f71",
+     "sections": {
+      "_top": {
+       "text": "83655a0e6416f05b",
+       "refs": "70138560b02032e0"
+      },
+      "how": {
+       "text": "ab67fcbcd8e1d4bf",
+       "refs": "e7732998fc7bd692"
+      },
+      "steps": {
+       "text": "f4ef8578bbb0ddf2",
+       "refs": "e6bded3fe9de3737"
+      },
+      "limits": {
+       "text": "6e05d57a1298088d",
+       "refs": "93b6571506e69d04"
+      },
+      "privacy": {
+       "text": "a10e21117ad2feb2",
+       "refs": "4650a78357f15afb"
+      },
+      "faq": {
+       "text": "e2c5c25d0777697a",
+       "refs": "7aea81552cb8f73e"
+      },
+      "related": {
+       "text": "228070ec3b187994",
        "refs": "7f8b85dbb5bbf36c"
       }
      }

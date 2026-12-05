@@ -3,7 +3,7 @@
  "version": 1,
  "from": {
   "version": "0.0.1",
-  "commit": "e7acf3f",
+  "commit": "e9a2756a",
   "dirty": false
  },
  "tool": "json",
@@ -118,7 +118,7 @@
    "messages.validWithComments": "Gültiges JSON mit Kommentaren",
    "messages.lineColumn": "Zeile {line}, Spalte {column}: {message}",
    "messages.commentsNotAllowed": "Kommentare sind in JSON nicht erlaubt („Kommentare erlauben“ einschalten)",
-   "messages.megabytes": "{size} MB",
+   "messages.megabytes": "{size} MiB",
    "messages.fileSize": "{name} – {size}",
    "messages.resultTooLarge": {
     "one": "Ergebnis: {size}, {count} Zeile. Zu groß, um es hier anzuzeigen.",
@@ -196,7 +196,7 @@
    "messages.validWithComments": "Valid JSON with comments",
    "messages.lineColumn": "Line {line}, column {column}: {message}",
    "messages.commentsNotAllowed": "comments are not allowed in JSON (turn on \"Allow comments\")",
-   "messages.megabytes": "{size} MB",
+   "messages.megabytes": "{size} MiB",
    "messages.fileSize": "{name} — {size}",
    "messages.resultTooLarge": {
     "one": "Result: {size}, {count} lines. Too large to show here.",
@@ -274,7 +274,7 @@
    "messages.validWithComments": "JSON válido con comentarios",
    "messages.lineColumn": "Línea {line}, columna {column}: {message}",
    "messages.commentsNotAllowed": "los comentarios no se permiten en JSON (activa «Permitir comentarios»)",
-   "messages.megabytes": "{size} MB",
+   "messages.megabytes": "{size} MiB",
    "messages.fileSize": "{name} — {size}",
    "messages.resultTooLarge": {
     "one": "Resultado: {size}, {count} línea. Demasiado grande para mostrarlo aquí.",
@@ -358,7 +358,7 @@
    "messages.validWithComments": "JSON valide avec commentaires",
    "messages.lineColumn": "Ligne {line}, colonne {column} : {message}",
    "messages.commentsNotAllowed": "les commentaires ne sont pas autorisés en JSON (activez « Autoriser les commentaires »)",
-   "messages.megabytes": "{size} Mo",
+   "messages.megabytes": "{size} Mio",
    "messages.fileSize": "{name} — {size}",
    "messages.resultTooLarge": {
     "one": "Résultat : {size}, {count} ligne. Trop volumineux pour être affiché ici.",
@@ -442,7 +442,7 @@
    "messages.validWithComments": "JSON válido com comentários",
    "messages.lineColumn": "Linha {line}, coluna {column}: {message}",
    "messages.commentsNotAllowed": "comentários não são permitidos em JSON (ative “Permitir comentários”)",
-   "messages.megabytes": "{size} MB",
+   "messages.megabytes": "{size} MiB",
    "messages.fileSize": "{name} — {size}",
    "messages.resultTooLarge": {
     "one": "Resultado: {size}, {count} linha. Grande demais para mostrar aqui.",
@@ -526,7 +526,7 @@
    "messages.validWithComments": "JSON корректен, с комментариями",
    "messages.lineColumn": "Строка {line}, столбец {column}: {message}",
    "messages.commentsNotAllowed": "в JSON комментарии не допускаются (включите «Разрешить комментарии»)",
-   "messages.megabytes": "{size} МБ",
+   "messages.megabytes": "{size} МиБ",
    "messages.fileSize": "{name} — {size}",
    "messages.resultTooLarge": {
     "one": "Результат: {size}, {count} строка. Слишком велик, чтобы показать его здесь.",
@@ -833,6 +833,64 @@
    ]
   },
   "pages": {
+   "de": {
+    "front": {
+     "slug": "json",
+     "params": {
+      "demo": {
+       "tour": "main",
+       "poster": "formatted"
+      },
+      "settings": {
+       "mode": {
+        "label": "ui:options.mode",
+        "values": {
+         "format": "ui:options.format",
+         "minify": "ui:options.minify"
+        }
+       },
+       "indent": {
+        "label": "ui:options.indent",
+        "values": {
+         "2": "ui:indents.spaces2",
+         "4": "ui:indents.spaces4",
+         "tab": "ui:indents.tab"
+        }
+       },
+       "sortKeys": {
+        "label": "ui:options.sortKeys",
+        "shot": "sorted"
+       },
+       "allowComments": {
+        "label": "ui:options.allowComments",
+        "shot": "comment-allowed"
+       }
+      },
+      "limits": [
+       "MAX_INPUT",
+       "LIVE_INPUT",
+       "MAX_DEPTH"
+      ],
+      "keyphrases": [
+       "json formatter",
+       "json prüfen"
+      ]
+     },
+     "title": "JSON-Formatierer und -Validator",
+     "description": "JSON im Tab formatieren, prüfen, minimieren. Zahlen und Schlüsselreihenfolge bleiben wie geschrieben, Fehler nennen die Zeile, nichts verlässt den Rechner.",
+     "draft": true,
+     "keywords": [
+      "json formatter",
+      "json validator",
+      "json prüfen",
+      "json formatieren",
+      "json minimieren",
+      "json schlüssel sortieren",
+      "jsonc"
+     ]
+    },
+    "body": "\n# JSON-Formatierer und -Validator\n\n{{facts.summary}}\n\n{{media.demo}}\n\nDas JSON-Tool formatiert, prüft und minimiert JSON, während Sie es einfügen. Es läuft im Browser-Tab und funktioniert offline: Der Text wird nie irgendwohin gesendet.\n\nEs ändert das Layout und sonst nichts. Zahlen bleiben wie geschrieben, eine 20-stellige ID wird also nicht gerundet. Schlüssel behalten ihre Reihenfolge, sofern Sie nicht sortieren wollen, und ein Schlüssel, der sich wiederholt, bleibt erhalten und wird gemeldet.\n\n## So funktioniert es {#how}\n\nFügen Sie JSON in {{ui:panes.input}} ein oder tippen Sie es ein, oder öffnen Sie eine Datei mit {{ui:options.openFile}}. Das Ergebnis erscheint sofort in {{ui:panes.result}}. Unter der Eingabe sagt das Tool {{ui:messages.valid}} oder nennt Zeile und Spalte des ersten Fehlers; klicken Sie auf den Fehler, um den Cursor dorthin zu setzen.\n\nEingaben bis {{facts.limits.LIVE_INPUT}} Zeichen werden bei jeder Änderung geprüft. Eine größere wartet auf {{ui:options.run}} und wird in einem Hintergrund-Worker verarbeitet, die Seite bleibt also bedienbar. Das Tool nimmt bis {{facts.limits.MAX_INPUT}} Zeichen.\n\n## Schritt für Schritt {#steps}\n\n### Formatieren, sortieren und minimieren {#tour.main}\n\n1. JSON einfügen: sofort formatiert, {{ui:messages.valid}}. {#step.main.paste}\n2. {{ui:options.sortKeys}} an: Schlüssel alphabetisch, Arrays bleiben. {#step.main.sort}\n3. {{ui:options.minify}} wählen: eine Zeile ohne Leerzeichen. {#step.main.minify}\n4. {{kit:copy.copy}} nimmt das Ergebnis. {#step.main.copy}\n\n### JSON mit Kommentaren {#tour.comments}\n\n{{media.shot.comment-refused}}\n\n1. Ein Kommentar ist kein JSON: Das Tool nennt Zeile und Spalte. {#step.comments.refused}\n2. Mit {{ui:options.allowComments}} ist das Ergebnis striktes JSON, ohne Kommentar und das letzte Komma. {#step.comments.allowed}\n\n## Einstellungen {#settings}\n\n{{facts.settings}}\n\n- {{ui:options.format}} gibt das JSON eingerückt aus. {{ui:options.minify}} entfernt jedes Leerzeichen und jeden Zeilenumbruch, den die Syntax nicht braucht. {#setting.mode}\n- Wie weit jede Ebene im Modus {{ui:options.format}} eingerückt wird. {#setting.indent}\n- Bringt die Schlüssel jedes Objekts auf jeder Ebene in alphabetische Reihenfolge. Arrays behalten ihre Reihenfolge. Nützlich vor dem Vergleich zweier Dokumente. {#setting.sortKeys}\n- Nimmt JSON mit Kommentaren und nachgestellten Kommas, etwa eine tsconfig.json. Das Ergebnis ist striktes JSON: Die Kommentare und die nachgestellten Kommas werden entfernt, und ein Hinweis sagt, wie viele. {#setting.allowComments}\n\n## Grenzen {#limits}\n\n{{facts.limits}}\n\n## Was auf Ihrem Computer bleibt {#privacy}\n\n{{facts.history}}\n\n## Vom neuen Tab aus {#new-tab}\n\n{{facts.newTab}}\n\n## Fragen und Antworten {#faq}\n\n### Warum ist mein JSON ungültig? {#faq.invalid}\n\nDas Tool nennt Zeile und Spalte des ersten Fehlers und sagt, was falsch ist; klicken Sie auf den Fehler, um den Cursor dorthin zu setzen. Die üblichen Ursachen, in den Worten des Tools:\n\n- {{logic:trailing comma}}: ein Komma nach dem letzten Eintrag eines Objekts oder Arrays. JSON kennt keines ([RFC 8259, Abschnitte 4 und 5](https://www.rfc-editor.org/rfc/rfc8259.html#section-4)).\n- {{logic:strings must be in double quotes}} oder {{logic:property names must be in double quotes}}: Einfache Anführungszeichen sind JavaScript, nicht JSON ([RFC 8259, Abschnitt 7](https://www.rfc-editor.org/rfc/rfc8259.html#section-7)).\n- {{logic:expected a property name in double quotes}}: ein Schlüssel ohne Anführungszeichen.\n- {{ui:messages.commentsNotAllowed}}: ein Kommentar.\n\n### Was bedeuten die anderen Fehlermeldungen? {#faq.messages}\n\n- {{logic:unexpected end of input}}: Der Text endet, bevor ein Objekt, ein Array oder ein String geschlossen ist.\n- {{logic:unexpected text after the JSON value: several values, one per line, are JSON Lines, which this tool does not read}}: Das Tool liest einen JSON-Wert.\n- {{logic:leading zeros are not allowed}}: eine Zahl wie `01` ([RFC 8259, Abschnitt 6](https://www.rfc-editor.org/rfc/rfc8259.html#section-6)).\n- {{logic:empty input}}: Es ist nichts da, oder nur Leerzeichen und Zeilenumbrüche.\n- Ein unsichtbares Zeichen, etwa ein von einer Webseite kopiertes geschütztes Leerzeichen, wird mit seinem Codepunkt und {{logic:(an invisible character)}} genannt.\n- {{ui:messages.notUtf8}}: Eine Datei muss UTF-8 sein ([RFC 8259, Abschnitt 8.1](https://www.rfc-editor.org/rfc/rfc8259.html#section-8.1)).\n\n### Kann JSON Kommentare haben? {#faq.comments}\n\nStriktes JSON nicht: [RFC 8259](https://www.rfc-editor.org/rfc/rfc8259.html) kennt keine Kommentare, und das Tool sagt {{ui:messages.commentsNotAllowed}}. Dateien wie tsconfig.json sind JSON mit Kommentaren und nachgestellten Kommas. Mit eingeschaltetem {{ui:options.allowComments}} sagt das Tool {{ui:messages.validWithComments}}, und das Ergebnis ist striktes JSON ohne die Kommentare und die nachgestellten Kommas; ein Hinweis sagt, wie viele entfernt wurden.\n\n### Ändert es meine Zahlen oder die Reihenfolge der Schlüssel? {#faq.numbers}\n\nNein. Zahlen werden wie geschrieben übernommen, `12345678901234567890` wird also nicht gerundet und `1.0` bleibt `1.0`. Lässt sich eine Zahl nicht exakt als double halten, sagt ein Hinweis, dass `JSON.parse` in JavaScript sie verändern würde ([RFC 8259, Abschnitt 6](https://www.rfc-editor.org/rfc/rfc8259.html#section-6)). Schlüssel behalten ihre Reihenfolge, solange {{ui:options.sortKeys}} nicht eingeschaltet ist. Ein Schlüssel, der sich wiederholt, bleibt erhalten und wird gemeldet: Parser sind sich uneins, welcher gewinnt ([RFC 8259, Abschnitt 4](https://www.rfc-editor.org/rfc/rfc8259.html#section-4)).\n\n### Was ist der Unterschied zwischen {{ui:options.format}} und {{ui:options.minify}}? {#faq.modes}\n\n{{ui:options.format}} gibt das JSON eingerückt aus: standardmäßig {{facts.defaults.indent}} oder in {{ui:options.indent}} {{ui:indents.spaces4}} oder {{ui:indents.tab}}. {{ui:options.minify}} entfernt jedes Leerzeichen und jeden Zeilenumbruch, den die Syntax nicht braucht, und ergibt eine Zeile. Beide prüfen das JSON auf dieselbe Weise und übernehmen Zahlen, Strings und ihre Escapes wie geschrieben.\n\n### Wie groß darf ein JSON sein? {#faq.limits}\n\nBis {{facts.limits.MAX_INPUT}} Zeichen; darüber sagt das Tool {{ui:messages.tooLarge max=MAX_INPUT}} Eine Datei mit mehr Byte wird nicht gelesen: {{ui:messages.fileTooLarge max=MAX_INPUT}} Bis {{facts.limits.LIVE_INPUT}} Zeichen werden bei jeder Änderung geprüft. Eine größere Eingabe sagt {{ui:messages.large}} und wird in einem Hintergrund-Worker verarbeitet, die Seite bleibt also bedienbar. Eine Verschachtelung tiefer als {{facts.limits.MAX_DEPTH}} Ebenen beendet die Prüfung.\n\n### Wird das eingefügte JSON irgendwohin gesendet? {#faq.sent}\n\nNein. Das Tool formatiert und prüft im Browser-Tab, sein Code stellt keine Netzwerkanfrage, es funktioniert also auch offline. Mit Pro speichert der Verlauf in diesem Browser, woran Sie arbeiten, und behält JSON im Klartext: Ein Master-Passwort verschlüsselt es nicht.\n\n### Kann es JSON gegen ein Schema validieren? {#faq.schema}\n\nNein, dieses Tool prüft nur die Syntax. {{tool:json-schema}} prüft JSON gegen ein JSON Schema.\n\n### Welchem Standard folgt es? {#faq.standard}\n\n[RFC 8259](https://www.rfc-editor.org/rfc/rfc8259.html), dem JSON-Standard. Seine Hinweise nennen die Abschnitte, auf denen sie beruhen: Eine Byte-Order-Mark am Anfang wird mit {{ui:notes.bom}} übersprungen\n\n## Verwandte Tools {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   },
    "en": {
     "front": {
      "slug": "json",
@@ -889,6 +947,180 @@
      ]
     },
     "body": "\n# JSON formatter and validator\n\n{{facts.summary}}\n\n{{media.demo}}\n\nThe JSON tool formats, checks and minifies JSON as you paste it. It runs in the browser tab and works offline: the text\nis never sent anywhere.\n\nIt changes the layout and nothing else. Numbers stay as written, so a 20-digit id is not rounded. Keys keep their order\nunless you ask to sort them, and a key that repeats is kept and reported.\n\n## How it works {#how}\n\nPaste or type JSON into {{ui:panes.input}}, or open a file with {{ui:options.openFile}}. The result appears in\n{{ui:panes.result}} at once. Under the input the tool says {{ui:messages.valid}} or names the line and the column of the\nfirst error; press the error to put the caret there.\n\nInput of up to {{facts.limits.LIVE_INPUT}} characters is checked on every change. A larger one waits for\n{{ui:options.run}} and is processed in a background worker, so the page keeps answering. The tool takes up to\n{{facts.limits.MAX_INPUT}} characters.\n\n## Step by step {#steps}\n\n### Format, sort and minify {#tour.main}\n\n1. Paste JSON. It is formatted at once, and the tool says {{ui:messages.valid}}. {#step.main.paste}\n2. Turn on {{ui:options.sortKeys}}: the keys go in alphabetical order, arrays stay as they are. {#step.main.sort}\n3. Choose {{ui:options.minify}} for one line without spaces. {#step.main.minify}\n4. {{kit:copy.copy}} puts the result on the clipboard. {#step.main.copy}\n\n### JSON with comments {#tour.comments}\n\n{{media.shot.comment-refused}}\n\n1. A comment is not JSON: the tool names the line and the column. {#step.comments.refused}\n2. With {{ui:options.allowComments}} on, the result is strict JSON, without the comment and the trailing comma.\n   {#step.comments.allowed}\n\n## Settings {#settings}\n\n{{facts.settings}}\n\n- {{ui:options.format}} prints the JSON with indentation. {{ui:options.minify}} removes every space and line break the\n  syntax does not need. {#setting.mode}\n- How far each level is indented in {{ui:options.format}} mode. {#setting.indent}\n- Puts the keys of every object in alphabetical order, on every level. Arrays keep their order. Useful before comparing\n  two documents. {#setting.sortKeys}\n- Takes JSON with comments and trailing commas, such as a tsconfig.json. The result is strict JSON: the comments and the\n  trailing commas are removed, and a note says how many. {#setting.allowComments}\n\n## Limits {#limits}\n\n{{facts.limits}}\n\n## What stays on your computer {#privacy}\n\n{{facts.history}}\n\n## From the new tab {#new-tab}\n\n{{facts.newTab}}\n\n## Questions and answers {#faq}\n\n### Why is my JSON invalid? {#faq.invalid}\n\nThe tool names the line and the column of the first error and says what is wrong; press the error to put the caret\nthere. The usual causes, in the tool's words:\n\n- {{logic:trailing comma}}: a comma after the last item of an object or an array. JSON has none\n  ([RFC 8259, sections 4 and 5](https://www.rfc-editor.org/rfc/rfc8259.html#section-4)).\n- {{logic:strings must be in double quotes}} or {{logic:property names must be in double quotes}}: single quotes are\n  JavaScript, not JSON ([RFC 8259, section 7](https://www.rfc-editor.org/rfc/rfc8259.html#section-7)).\n- {{logic:expected a property name in double quotes}}: a key without quotes.\n- {{ui:messages.commentsNotAllowed}}: a comment.\n\n### What do the other error messages mean? {#faq.messages}\n\n- {{logic:unexpected end of input}}: the text stops before an object, an array or a string is closed.\n- {{logic:unexpected text after the JSON value: several values, one per line, are JSON Lines, which this tool does not read}}:\n  the tool reads one JSON value.\n- {{logic:leading zeros are not allowed}}: a number such as `01`\n  ([RFC 8259, section 6](https://www.rfc-editor.org/rfc/rfc8259.html#section-6)).\n- {{logic:empty input}}: there is nothing, or only spaces and line breaks.\n- A character you cannot see, such as a no-break space copied from a web page, is named by its code point and\n  {{logic:(an invisible character)}}.\n- {{ui:messages.notUtf8}}: a file must be UTF-8 ([RFC 8259, section 8.1](https://www.rfc-editor.org/rfc/rfc8259.html#section-8.1)).\n\n### Can JSON have comments? {#faq.comments}\n\nNot strict JSON: [RFC 8259](https://www.rfc-editor.org/rfc/rfc8259.html) has no comments, and the tool says\n{{ui:messages.commentsNotAllowed}}. Files such as tsconfig.json are JSON with comments and trailing commas. With\n{{ui:options.allowComments}} on, the tool says {{ui:messages.validWithComments}}, and the result is strict JSON without\nthe comments and the trailing commas; a note says how many were removed.\n\n### Will it change my numbers or the order of keys? {#faq.numbers}\n\nNo. Numbers are copied as written, so `12345678901234567890` is not rounded and `1.0` stays `1.0`. When a number cannot\nbe held exactly by a double, a note says that `JSON.parse` in JavaScript would change it\n([RFC 8259, section 6](https://www.rfc-editor.org/rfc/rfc8259.html#section-6)). Keys keep their order unless\n{{ui:options.sortKeys}} is on. A key that repeats is kept and reported: parsers disagree on which one wins\n([RFC 8259, section 4](https://www.rfc-editor.org/rfc/rfc8259.html#section-4)).\n\n### What is the difference between {{ui:options.format}} and {{ui:options.minify}}? {#faq.modes}\n\n{{ui:options.format}} prints the JSON with indentation: {{facts.defaults.indent}} by default, or {{ui:indents.spaces4}}\nor {{ui:indents.tab}} in {{ui:options.indent}}. {{ui:options.minify}} removes every space and line break the syntax does\nnot need and gives one line. Both check the JSON the same way and copy numbers, strings and their escapes as written.\n\n### How large a JSON can it take? {#faq.limits}\n\nUp to {{facts.limits.MAX_INPUT}} characters; above that the tool says {{ui:messages.tooLarge max=MAX_INPUT}} A file of\nmore bytes than that is not read: {{ui:messages.fileTooLarge max=MAX_INPUT}} Up to {{facts.limits.LIVE_INPUT}}\ncharacters are checked on every change. A larger input says {{ui:messages.large}}, and is\nprocessed in a background worker, so the page keeps answering. Nesting deeper than {{facts.limits.MAX_DEPTH}} levels\nstops the check.\n\n### Is the JSON I paste sent anywhere? {#faq.sent}\n\nNo. The tool formats and checks in the browser tab, and its code makes no network request, so it works offline too.\nWith Pro, the history keeps what you work on in this browser, and keeps JSON in clear: a master password does not\nencrypt it.\n\n### Can it validate JSON against a schema? {#faq.schema}\n\nNo, this tool checks the syntax only. {{tool:json-schema}} checks JSON against a JSON Schema.\n\n### Which standard does it follow? {#faq.standard}\n\n[RFC 8259](https://www.rfc-editor.org/rfc/rfc8259.html), the JSON standard. Its notes name the sections they rest on: a\nbyte order mark at the start is skipped with {{ui:notes.bom}}\n\n## Related tools {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   },
+   "es": {
+    "front": {
+     "slug": "json",
+     "params": {
+      "demo": {
+       "tour": "main",
+       "poster": "formatted"
+      },
+      "settings": {
+       "mode": {
+        "label": "ui:options.mode",
+        "values": {
+         "format": "ui:options.format",
+         "minify": "ui:options.minify"
+        }
+       },
+       "indent": {
+        "label": "ui:options.indent",
+        "values": {
+         "2": "ui:indents.spaces2",
+         "4": "ui:indents.spaces4",
+         "tab": "ui:indents.tab"
+        }
+       },
+       "sortKeys": {
+        "label": "ui:options.sortKeys",
+        "shot": "sorted"
+       },
+       "allowComments": {
+        "label": "ui:options.allowComments",
+        "shot": "comment-allowed"
+       }
+      },
+      "limits": [
+       "MAX_INPUT",
+       "LIVE_INPUT",
+       "MAX_DEPTH"
+      ],
+      "keyphrases": [
+       "formateador json",
+       "validador json"
+      ]
+     },
+     "title": "Formateador y validador de JSON",
+     "description": "Formatea, valida y minifica JSON en una pestaña del navegador. Números y orden de claves se respetan, los errores nombran la línea y nada sale de tu equipo.",
+     "draft": true,
+     "keywords": [
+      "formateador json",
+      "validador json",
+      "embellecedor json",
+      "minificar json",
+      "ordenar claves json",
+      "jsonc"
+     ]
+    },
+    "body": "\n# Formateador y validador de JSON\n\n{{facts.summary}}\n\n{{media.demo}}\n\nLa herramienta JSON formatea, comprueba y minifica JSON mientras lo pegas. Funciona en la pestaña del navegador y sin\nconexión: el texto no se envía a ningún sitio.\n\nCambia la disposición y nada más. Los números se quedan como están escritos, así que un id de 20 dígitos no se redondea.\nLas claves conservan su orden salvo que pidas ordenarlas, y una clave repetida se conserva y se señala.\n\n## Cómo funciona {#how}\n\nPega o escribe JSON en {{ui:panes.input}}, o abre un archivo con {{ui:options.openFile}}. El resultado aparece en\n{{ui:panes.result}} al instante. Bajo la entrada, la herramienta dice {{ui:messages.valid}} o nombra la línea y la\ncolumna del primer error; púlsalo para poner el cursor ahí.\n\nUna entrada de hasta {{facts.limits.LIVE_INPUT}} caracteres se comprueba con cada cambio. Una mayor espera a\n{{ui:options.run}} y se procesa en un worker en segundo plano, así que la página sigue respondiendo. La herramienta\nadmite hasta {{facts.limits.MAX_INPUT}} caracteres.\n\n## Paso a paso {#steps}\n\n### Formatear, ordenar y minificar {#tour.main}\n\n1. Pega JSON. Se formatea al instante: {{ui:messages.valid}}. {#step.main.paste}\n2. Activa {{ui:options.sortKeys}}: claves en orden alfabético; los arrays no cambian. {#step.main.sort}\n3. Elige {{ui:options.minify}} para una línea sin espacios. {#step.main.minify}\n4. {{kit:copy.copy}} copia el resultado. {#step.main.copy}\n\n### JSON con comentarios {#tour.comments}\n\n{{media.shot.comment-refused}}\n\n1. Un comentario no es JSON: se nombran línea y columna. {#step.comments.refused}\n2. Con {{ui:options.allowComments}}, el resultado es JSON estricto, sin comentario ni coma final. {#step.comments.allowed}\n\n## Ajustes {#settings}\n\n{{facts.settings}}\n\n- {{ui:options.format}} imprime el JSON con sangría. {{ui:options.minify}} quita todos los espacios y saltos de línea\n  que la sintaxis no necesita. {#setting.mode}\n- Cuánto se sangra cada nivel en el modo {{ui:options.format}}. {#setting.indent}\n- Pone las claves de cada objeto en orden alfabético, en todos los niveles. Los arrays conservan su orden. Útil antes de\n  comparar dos documentos. {#setting.sortKeys}\n- Admite JSON con comentarios y comas finales, como un tsconfig.json. El resultado es JSON estricto: los comentarios y\n  las comas finales se quitan, y una nota dice cuántos. {#setting.allowComments}\n\n## Límites {#limits}\n\n{{facts.limits}}\n\n## Qué se queda en tu ordenador {#privacy}\n\n{{facts.history}}\n\n## Desde la pestaña nueva {#new-tab}\n\n{{facts.newTab}}\n\n## Preguntas y respuestas {#faq}\n\n### ¿Por qué mi JSON no es válido? {#faq.invalid}\n\nLa herramienta nombra la línea y la columna del primer error y dice qué falla; púlsalo para poner el cursor ahí. Las\ncausas habituales, con las palabras de la herramienta:\n\n- {{logic:trailing comma}}: una coma tras el último elemento de un objeto o un array. JSON no la admite\n  ([RFC 8259, secciones 4 y 5](https://www.rfc-editor.org/rfc/rfc8259.html#section-4)).\n- {{logic:strings must be in double quotes}} o {{logic:property names must be in double quotes}}: las comillas simples son\n  JavaScript, no JSON ([RFC 8259, sección 7](https://www.rfc-editor.org/rfc/rfc8259.html#section-7)).\n- {{logic:expected a property name in double quotes}}: una clave sin comillas.\n- {{ui:messages.commentsNotAllowed}}: un comentario.\n\n### ¿Qué significan los demás mensajes de error? {#faq.messages}\n\n- {{logic:unexpected end of input}}: el texto se acaba antes de cerrar un objeto, un array o una cadena.\n- {{logic:unexpected text after the JSON value: several values, one per line, are JSON Lines, which this tool does not read}}:\n  la herramienta lee un solo valor JSON.\n- {{logic:leading zeros are not allowed}}: un número como `01`\n  ([RFC 8259, sección 6](https://www.rfc-editor.org/rfc/rfc8259.html#section-6)).\n- {{logic:empty input}}: no hay nada, o solo espacios y saltos de línea.\n- Un carácter que no se ve, como un espacio duro copiado de una página web, se nombra por su punto de código y\n  {{logic:(an invisible character)}}.\n- {{ui:messages.notUtf8}}: un archivo debe ser UTF-8 ([RFC 8259, sección 8.1](https://www.rfc-editor.org/rfc/rfc8259.html#section-8.1)).\n\n### ¿Puede JSON tener comentarios? {#faq.comments}\n\nNo el JSON estricto: la [RFC 8259](https://www.rfc-editor.org/rfc/rfc8259.html) no tiene comentarios, y la herramienta\ndice {{ui:messages.commentsNotAllowed}}. Archivos como tsconfig.json son JSON con comentarios y comas finales. Con\n{{ui:options.allowComments}} activado, la herramienta dice {{ui:messages.validWithComments}}, y el resultado es JSON\nestricto sin los comentarios ni las comas finales; una nota dice cuántos se quitaron.\n\n### ¿Cambiará mis números o el orden de las claves? {#faq.numbers}\n\nNo. Los números se copian como están escritos, así que `12345678901234567890` no se redondea y `1.0` sigue siendo `1.0`.\nCuando un número no se puede guardar exactamente en un double, una nota dice que `JSON.parse` en JavaScript lo\ncambiaría ([RFC 8259, sección 6](https://www.rfc-editor.org/rfc/rfc8259.html#section-6)). Las claves conservan su orden\nsalvo que {{ui:options.sortKeys}} esté activado. Una clave repetida se conserva y se señala: los analizadores no se ponen\nde acuerdo en cuál gana ([RFC 8259, sección 4](https://www.rfc-editor.org/rfc/rfc8259.html#section-4)).\n\n### ¿Qué diferencia hay entre {{ui:options.format}} y {{ui:options.minify}}? {#faq.modes}\n\n{{ui:options.format}} imprime el JSON con sangría: {{facts.defaults.indent}} por defecto, o {{ui:indents.spaces4}} o\n{{ui:indents.tab}} en {{ui:options.indent}}. {{ui:options.minify}} quita todos los espacios y saltos de línea que la\nsintaxis no necesita y da una sola línea. Ambos comprueban el JSON igual y copian números, cadenas y sus escapes tal\ncomo están escritos.\n\n### ¿Qué tamaño de JSON admite? {#faq.limits}\n\nHasta {{facts.limits.MAX_INPUT}} caracteres; por encima, la herramienta dice {{ui:messages.tooLarge max=MAX_INPUT}} Un\narchivo de más bytes que eso no se lee: {{ui:messages.fileTooLarge max=MAX_INPUT}} Hasta {{facts.limits.LIVE_INPUT}}\ncaracteres se comprueban con cada cambio. Una entrada mayor dice {{ui:messages.large}} y se procesa en un worker en\nsegundo plano, así que la página sigue respondiendo. Un anidamiento de más de {{facts.limits.MAX_DEPTH}} niveles detiene\nla comprobación.\n\n### ¿Se envía a algún sitio el JSON que pego? {#faq.sent}\n\nNo. La herramienta formatea y comprueba en la pestaña del navegador, y su código no hace ninguna petición de red, así\nque funciona también sin conexión. Con Pro, el historial guarda en este navegador aquello en lo que trabajas, y guarda\nel JSON en claro: una contraseña maestra no lo cifra.\n\n### ¿Puede validar JSON con un esquema? {#faq.schema}\n\nNo, esta herramienta solo comprueba la sintaxis. {{tool:json-schema}} comprueba JSON con un JSON Schema.\n\n### ¿Qué estándar sigue? {#faq.standard}\n\nLa [RFC 8259](https://www.rfc-editor.org/rfc/rfc8259.html), el estándar de JSON. Sus notas nombran las secciones en las\nque se apoyan: una marca de orden de bytes al principio se omite con {{ui:notes.bom}}\n\n## Herramientas relacionadas {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   },
+   "fr": {
+    "front": {
+     "slug": "json",
+     "params": {
+      "demo": {
+       "tour": "main",
+       "poster": "formatted"
+      },
+      "settings": {
+       "mode": {
+        "label": "ui:options.mode",
+        "values": {
+         "format": "ui:options.format",
+         "minify": "ui:options.minify"
+        }
+       },
+       "indent": {
+        "label": "ui:options.indent",
+        "values": {
+         "2": "ui:indents.spaces2",
+         "4": "ui:indents.spaces4",
+         "tab": "ui:indents.tab"
+        }
+       },
+       "sortKeys": {
+        "label": "ui:options.sortKeys",
+        "shot": "sorted"
+       },
+       "allowComments": {
+        "label": "ui:options.allowComments",
+        "shot": "comment-allowed"
+       }
+      },
+      "limits": [
+       "MAX_INPUT",
+       "LIVE_INPUT",
+       "MAX_DEPTH"
+      ],
+      "keyphrases": [
+       "formateur json",
+       "validateur json"
+      ]
+     },
+     "title": "Formateur et validateur de JSON",
+     "description": "Formatez, validez et minifiez du JSON dans un onglet. Nombres et ordre des clés restent tels qu’écrits, erreurs avec la ligne, rien n’est envoyé.",
+     "draft": true,
+     "keywords": [
+      "formateur json",
+      "validateur json",
+      "embellir json",
+      "minifier json",
+      "trier les clés json",
+      "jsonc",
+      "json formatter",
+      "json validator",
+      "json beautifier"
+     ]
+    },
+    "body": "\n# Formateur et validateur de JSON\n\n{{facts.summary}}\n\n{{media.demo}}\n\nL’outil JSON formate, contrôle et minifie du JSON au fur et à mesure que vous le collez. Il tourne dans l’onglet du\nnavigateur et fonctionne hors ligne : le texte n’est jamais envoyé ailleurs.\n\nIl ne change que la mise en page. Les nombres restent tels qu’écrits, un identifiant de 20 chiffres n’est donc pas\narrondi. Les clés gardent leur ordre tant que vous ne demandez pas de les trier, et une clé qui se répète est gardée et\nsignalée.\n\n## Comment ça marche {#how}\n\nCollez ou saisissez du JSON dans {{ui:panes.input}}, ou ouvrez un fichier avec {{ui:options.openFile}}. Le résultat\napparaît aussitôt dans {{ui:panes.result}}. Sous l’entrée, l’outil dit {{ui:messages.valid}} ou donne la ligne et la\ncolonne de la première erreur ; appuyez sur l’erreur pour y placer le curseur.\n\nUne entrée jusqu’à {{facts.limits.LIVE_INPUT}} caractères est contrôlée à chaque modification. Une plus grande attend\n{{ui:options.run}} et est traitée dans un worker en arrière-plan, la page reste donc réactive. L’outil accepte jusqu’à\n{{facts.limits.MAX_INPUT}} caractères.\n\n## Pas à pas {#steps}\n\n### Formater, trier et minifier {#tour.main}\n\n1. Collez du JSON : formaté aussitôt, {{ui:messages.valid}}. {#step.main.paste}\n2. Activez {{ui:options.sortKeys}} : clés par ordre alphabétique, tableaux inchangés. {#step.main.sort}\n3. {{ui:options.minify}} : une seule ligne, sans espaces. {#step.main.minify}\n4. {{kit:copy.copy}} copie le résultat. {#step.main.copy}\n\n### JSON avec commentaires {#tour.comments}\n\n{{media.shot.comment-refused}}\n\n1. Un commentaire n’est pas du JSON : ligne et colonne données. {#step.comments.refused}\n2. Avec {{ui:options.allowComments}} : JSON strict, sans commentaire ni virgule finale.\n   {#step.comments.allowed}\n\n## Réglages {#settings}\n\n{{facts.settings}}\n\n- {{ui:options.format}} imprime le JSON avec indentation. {{ui:options.minify}} retire chaque espace et saut de ligne\n  que la syntaxe n’exige pas. {#setting.mode}\n- De combien chaque niveau est indenté en mode {{ui:options.format}}. {#setting.indent}\n- Met les clés de chaque objet par ordre alphabétique, à tous les niveaux. Les tableaux gardent leur ordre. Utile avant\n  de comparer deux documents. {#setting.sortKeys}\n- Accepte du JSON avec commentaires et virgules finales, comme un tsconfig.json. Le résultat est du JSON strict : les\n  commentaires et les virgules finales sont retirés, et une note dit combien. {#setting.allowComments}\n\n## Limites {#limits}\n\n{{facts.limits}}\n\n## Ce qui reste sur votre ordinateur {#privacy}\n\n{{facts.history}}\n\n## Depuis le nouvel onglet {#new-tab}\n\n{{facts.newTab}}\n\n## Questions et réponses {#faq}\n\n### Pourquoi mon JSON est-il invalide ? {#faq.invalid}\n\nL’outil donne la ligne et la colonne de la première erreur et dit ce qui ne va pas ; appuyez sur l’erreur pour y placer\nle curseur. Les causes habituelles, dans les mots de l’outil :\n\n- {{logic:trailing comma}} : une virgule après le dernier élément d’un objet ou d’un tableau. JSON n’en a pas\n  ([RFC 8259, sections 4 et 5](https://www.rfc-editor.org/rfc/rfc8259.html#section-4)).\n- {{logic:strings must be in double quotes}} ou {{logic:property names must be in double quotes}} : les guillemets\n  simples sont du JavaScript, pas du JSON ([RFC 8259, section 7](https://www.rfc-editor.org/rfc/rfc8259.html#section-7)).\n- {{logic:expected a property name in double quotes}} : une clé sans guillemets.\n- {{ui:messages.commentsNotAllowed}} : un commentaire.\n\n### Que signifient les autres messages d’erreur ? {#faq.messages}\n\n- {{logic:unexpected end of input}} : le texte s’arrête avant qu’un objet, un tableau ou une chaîne soit fermé.\n- {{logic:unexpected text after the JSON value: several values, one per line, are JSON Lines, which this tool does not read}} :\n  l’outil lit une seule valeur JSON.\n- {{logic:leading zeros are not allowed}} : un nombre comme `01`\n  ([RFC 8259, section 6](https://www.rfc-editor.org/rfc/rfc8259.html#section-6)).\n- {{logic:empty input}} : il n’y a rien, ou seulement des espaces et des sauts de ligne.\n- Un caractère invisible, comme une espace insécable copiée d’une page web, est nommé par son point de code et\n  {{logic:(an invisible character)}}.\n- {{ui:messages.notUtf8}} : un fichier doit être en UTF-8 ([RFC 8259, section 8.1](https://www.rfc-editor.org/rfc/rfc8259.html#section-8.1)).\n\n### Le JSON peut-il avoir des commentaires ? {#faq.comments}\n\nPas le JSON strict : la [RFC 8259](https://www.rfc-editor.org/rfc/rfc8259.html) n’a pas de commentaires, et l’outil dit\n{{ui:messages.commentsNotAllowed}}. Des fichiers comme tsconfig.json sont du JSON avec commentaires et virgules\nfinales. Avec {{ui:options.allowComments}} activé, l’outil dit {{ui:messages.validWithComments}}, et le résultat est du\nJSON strict sans les commentaires ni les virgules finales ; une note dit combien ont été retirés.\n\n### Changera-t-il mes nombres ou l’ordre des clés ? {#faq.numbers}\n\nNon. Les nombres sont copiés tels qu’écrits : `12345678901234567890` n’est pas arrondi et `1.0` reste `1.0`. Quand un\nnombre ne peut pas être tenu exactement par un double, une note dit que `JSON.parse` en JavaScript le changerait\n([RFC 8259, section 6](https://www.rfc-editor.org/rfc/rfc8259.html#section-6)). Les clés gardent leur ordre sauf si\n{{ui:options.sortKeys}} est activé. Une clé qui se répète est gardée et signalée : les analyseurs ne s’accordent pas sur\ncelle qui l’emporte ([RFC 8259, section 4](https://www.rfc-editor.org/rfc/rfc8259.html#section-4)).\n\n### Quelle différence entre {{ui:options.format}} et {{ui:options.minify}} ? {#faq.modes}\n\n{{ui:options.format}} imprime le JSON avec indentation : {{facts.defaults.indent}} par défaut, ou {{ui:indents.spaces4}}\nou {{ui:indents.tab}} dans {{ui:options.indent}}. {{ui:options.minify}} retire chaque espace et saut de ligne que la\nsyntaxe n’exige pas et donne une seule ligne. Les deux contrôlent le JSON de la même façon et copient les nombres, les\nchaînes et leurs échappements tels qu’écrits.\n\n### Quelle taille de JSON peut-il prendre ? {#faq.limits}\n\nJusqu’à {{facts.limits.MAX_INPUT}} caractères ; au-delà l’outil dit {{ui:messages.tooLarge max=MAX_INPUT}} Un fichier de\nplus d’octets que cela n’est pas lu : {{ui:messages.fileTooLarge max=MAX_INPUT}} Jusqu’à {{facts.limits.LIVE_INPUT}}\ncaractères sont contrôlés à chaque modification. Une entrée plus grande dit {{ui:messages.large}} et est traitée dans un\nworker en arrière-plan, la page reste donc réactive. Une imbrication plus profonde que {{facts.limits.MAX_DEPTH}} niveaux\narrête le contrôle.\n\n### Le JSON que je colle est-il envoyé quelque part ? {#faq.sent}\n\nNon. L’outil formate et contrôle dans l’onglet du navigateur, et son code ne fait aucune requête réseau : il fonctionne\ndonc hors ligne. Avec Pro, l’historique garde ce sur quoi vous travaillez dans ce navigateur, et garde le JSON en clair :\nun mot de passe principal ne le chiffre pas.\n\n### Peut-il valider du JSON par rapport à un schéma ? {#faq.schema}\n\nNon, cet outil ne contrôle que la syntaxe. {{tool:json-schema}} contrôle du JSON par rapport à un JSON Schema.\n\n### Quelle norme suit-il ? {#faq.standard}\n\nLa [RFC 8259](https://www.rfc-editor.org/rfc/rfc8259.html), le standard JSON. Ses notes nomment les sections sur\nlesquelles elles reposent : une marque d’ordre des octets au début est ignorée avec {{ui:notes.bom}}\n\n## Outils liés {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   },
+   "pt_BR": {
+    "front": {
+     "slug": "json",
+     "params": {
+      "demo": {
+       "tour": "main",
+       "poster": "formatted"
+      },
+      "settings": {
+       "mode": {
+        "label": "ui:options.mode",
+        "values": {
+         "format": "ui:options.format",
+         "minify": "ui:options.minify"
+        }
+       },
+       "indent": {
+        "label": "ui:options.indent",
+        "values": {
+         "2": "ui:indents.spaces2",
+         "4": "ui:indents.spaces4",
+         "tab": "ui:indents.tab"
+        }
+       },
+       "sortKeys": {
+        "label": "ui:options.sortKeys",
+        "shot": "sorted"
+       },
+       "allowComments": {
+        "label": "ui:options.allowComments",
+        "shot": "comment-allowed"
+       }
+      },
+      "limits": [
+       "MAX_INPUT",
+       "LIVE_INPUT",
+       "MAX_DEPTH"
+      ],
+      "keyphrases": [
+       "formatador de json",
+       "validador de json"
+      ]
+     },
+     "title": "Formatador e validador de JSON",
+     "description": "Formate, valide e minifique JSON na guia do navegador. Números e ordem das chaves ficam como escritos, erros nomeiam a linha, e nada sai do computador.",
+     "draft": true,
+     "keywords": [
+      "formatador de json",
+      "validador de json",
+      "embelezador de json",
+      "minificar json",
+      "ordenar chaves json",
+      "jsonc"
+     ]
+    },
+    "body": "\n# Formatador e validador de JSON\n\n{{facts.summary}}\n\n{{media.demo}}\n\nA ferramenta JSON formata, confere e minifica JSON enquanto você cola. Roda na guia do navegador e funciona offline: o\ntexto nunca é enviado a lugar nenhum.\n\nEla muda o layout e nada mais. Os números ficam como escritos, então um id de 20 dígitos não é arredondado. As chaves mantêm\na ordem, a menos que você peça para ordená-las, e uma chave que se repete é mantida e apontada.\n\n## Como funciona {#how}\n\nCole ou digite JSON em {{ui:panes.input}}, ou abra um arquivo com {{ui:options.openFile}}. O resultado aparece em\n{{ui:panes.result}} na hora. Abaixo da entrada, a ferramenta diz {{ui:messages.valid}} ou nomeia a linha e a coluna do\nprimeiro erro; clique no erro para levar o cursor até lá.\n\nUma entrada de até {{facts.limits.LIVE_INPUT}} caracteres é conferida a cada alteração. Uma maior espera por\n{{ui:options.run}} e é processada em um worker em segundo plano, para que a página continue respondendo. A ferramenta aceita\naté {{facts.limits.MAX_INPUT}} caracteres.\n\n## Passo a passo {#steps}\n\n### Formatar, ordenar e minificar {#tour.main}\n\n1. Cole JSON: ele é formatado na hora, e vem {{ui:messages.valid}}. {#step.main.paste}\n2. Ligue {{ui:options.sortKeys}}: chaves em ordem alfabética, arrays intactos. {#step.main.sort}\n3. Escolha {{ui:options.minify}} para uma linha sem espaços. {#step.main.minify}\n4. {{kit:copy.copy}} copia o resultado. {#step.main.copy}\n\n### JSON com comentários {#tour.comments}\n\n{{media.shot.comment-refused}}\n\n1. Comentário não é JSON: a ferramenta nomeia a linha e a coluna. {#step.comments.refused}\n2. Com {{ui:options.allowComments}}, sai JSON estrito, sem comentário nem vírgula final.\n   {#step.comments.allowed}\n\n## Configurações {#settings}\n\n{{facts.settings}}\n\n- {{ui:options.format}} escreve o JSON com recuo. {{ui:options.minify}} remove todo espaço e quebra de linha que a sintaxe\n  não exige. {#setting.mode}\n- Quanto cada nível é recuado no modo {{ui:options.format}}. {#setting.indent}\n- Põe as chaves de todo objeto em ordem alfabética, em todos os níveis. Os arrays mantêm a ordem. Útil antes de comparar dois\n  documentos. {#setting.sortKeys}\n- Aceita JSON com comentários e vírgulas finais, como um tsconfig.json. O resultado é JSON estrito: os comentários e as\n  vírgulas finais são removidos, e uma nota diz quantos. {#setting.allowComments}\n\n## Limites {#limits}\n\n{{facts.limits}}\n\n## O que fica no seu computador {#privacy}\n\n{{facts.history}}\n\n## Da nova guia {#new-tab}\n\n{{facts.newTab}}\n\n## Perguntas e respostas {#faq}\n\n### Por que o meu JSON é inválido? {#faq.invalid}\n\nA ferramenta nomeia a linha e a coluna do primeiro erro e diz o que há de errado; clique no erro para levar o cursor até\nlá. As causas comuns, nas palavras da ferramenta:\n\n- {{logic:trailing comma}}: uma vírgula depois do último item de um objeto ou de um array. O JSON não tem nenhuma\n  ([RFC 8259, seções 4 e 5](https://www.rfc-editor.org/rfc/rfc8259.html#section-4)).\n- {{logic:strings must be in double quotes}} ou {{logic:property names must be in double quotes}}: aspas simples são\n  JavaScript, e não JSON ([RFC 8259, seção 7](https://www.rfc-editor.org/rfc/rfc8259.html#section-7)).\n- {{logic:expected a property name in double quotes}}: uma chave sem aspas.\n- {{ui:messages.commentsNotAllowed}}: um comentário.\n\n### O que significam as outras mensagens de erro? {#faq.messages}\n\n- {{logic:unexpected end of input}}: o texto termina antes de um objeto, um array ou uma string ser fechado.\n- {{logic:unexpected text after the JSON value: several values, one per line, are JSON Lines, which this tool does not read}}:\n  a ferramenta lê um valor JSON.\n- {{logic:leading zeros are not allowed}}: um número como `01`\n  ([RFC 8259, seção 6](https://www.rfc-editor.org/rfc/rfc8259.html#section-6)).\n- {{logic:empty input}}: não há nada, ou só espaços e quebras de linha.\n- Um caractere que você não vê, como um espaço não separável copiado de uma página web, é nomeado pelo seu ponto de código e\n  por {{logic:(an invisible character)}}.\n- {{ui:messages.notUtf8}}: um arquivo deve ser UTF-8 ([RFC 8259, seção 8.1](https://www.rfc-editor.org/rfc/rfc8259.html#section-8.1)).\n\n### O JSON pode ter comentários? {#faq.comments}\n\nNão o JSON estrito: a [RFC 8259](https://www.rfc-editor.org/rfc/rfc8259.html) não tem comentários, e a ferramenta diz\n{{ui:messages.commentsNotAllowed}}. Arquivos como tsconfig.json são JSON com comentários e vírgulas finais. Com\n{{ui:options.allowComments}} ligado, a ferramenta diz {{ui:messages.validWithComments}}, e o resultado é JSON estrito sem os\ncomentários e sem as vírgulas finais; uma nota diz quantos foram removidos.\n\n### Ele muda os meus números ou a ordem das chaves? {#faq.numbers}\n\nNão. Os números são copiados como escritos, então `12345678901234567890` não é arredondado e `1.0` continua `1.0`. Quando um\nnúmero não pode ser guardado com exatidão por um double, uma nota diz que o `JSON.parse` do JavaScript o mudaria\n([RFC 8259, seção 6](https://www.rfc-editor.org/rfc/rfc8259.html#section-6)). As chaves mantêm a ordem, a menos que\n{{ui:options.sortKeys}} esteja ligado. Uma chave que se repete é mantida e apontada: os parsers discordam sobre qual delas\nvale ([RFC 8259, seção 4](https://www.rfc-editor.org/rfc/rfc8259.html#section-4)).\n\n### Qual é a diferença entre {{ui:options.format}} e {{ui:options.minify}}? {#faq.modes}\n\n{{ui:options.format}} escreve o JSON com recuo: {{facts.defaults.indent}} por padrão, ou {{ui:indents.spaces4}} ou\n{{ui:indents.tab}} em {{ui:options.indent}}. {{ui:options.minify}} remove todo espaço e quebra de linha que a sintaxe não\nexige e dá uma linha. Os dois conferem o JSON do mesmo jeito e copiam números, strings e os escapes delas como escritos.\n\n### Que tamanho de JSON ele aceita? {#faq.limits}\n\nAté {{facts.limits.MAX_INPUT}} caracteres; acima disso a ferramenta diz {{ui:messages.tooLarge max=MAX_INPUT}} Um arquivo com\nmais bytes que isso não é lido: {{ui:messages.fileTooLarge max=MAX_INPUT}} Até {{facts.limits.LIVE_INPUT}} caracteres são\nconferidos a cada alteração. Uma entrada maior diz {{ui:messages.large}}, e é processada em um worker em segundo plano, para\nque a página continue respondendo. Um aninhamento mais fundo que {{facts.limits.MAX_DEPTH}} níveis interrompe a\nconferência.\n\n### O JSON que eu colo é enviado a algum lugar? {#faq.sent}\n\nNão. A ferramenta formata e confere na guia do navegador, e o código dela não faz nenhuma requisição de rede, então\nfunciona offline também. Com o Pro, o histórico guarda neste navegador o que você trabalha, e guarda o JSON em texto aberto:\numa senha mestra não o criptografa.\n\n### Ele consegue validar JSON com um esquema? {#faq.schema}\n\nNão, esta ferramenta confere só a sintaxe. {{tool:json-schema}} confere o JSON com um JSON Schema.\n\n### Que padrão ele segue? {#faq.standard}\n\nA [RFC 8259](https://www.rfc-editor.org/rfc/rfc8259.html), o padrão do JSON. As notas dela nomeiam as seções em que se\napoiam: uma marca de ordem de bytes no início é ignorada com {{ui:notes.bom}}\n\n## Ferramentas relacionadas {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
    },
    "ru": {
     "front": {
@@ -968,6 +1200,10 @@
      "tool": "json-query",
      "reason": {
       "en": "Query the JSON with JSONPath and get the matching values with their paths.",
+      "de": "Fragen Sie das JSON mit JSONPath ab und erhalten Sie Treffer samt Pfaden.",
+      "es": "Consulta el JSON con JSONPath y obtén los valores encontrados junto con sus rutas.",
+      "fr": "Interrogez le JSON avec JSONPath et obtenez les valeurs trouvées avec leurs chemins.",
+      "pt_BR": "Consulte o JSON com JSONPath e receba os valores encontrados junto com seus caminhos.",
       "ru": "Запросите JSON через JSONPath и получите найденные значения вместе с путями."
      }
     },
@@ -975,6 +1211,10 @@
      "tool": "json-schema",
      "reason": {
       "en": "Validate the JSON against a JSON Schema and see every violation in place.",
+      "de": "Validieren Sie das JSON gegen ein JSON Schema und sehen Sie jeden Verstoß vor Ort.",
+      "es": "Valida el JSON con un JSON Schema y ve cada infracción en su sitio.",
+      "fr": "Validez le JSON avec un JSON Schema et voyez chaque violation sur place.",
+      "pt_BR": "Valide o JSON com um JSON Schema e veja cada violação no próprio lugar.",
       "ru": "Проверьте JSON по JSON Schema и увидьте каждое нарушение на месте."
      }
     },
@@ -982,6 +1222,10 @@
      "tool": "yaml-json",
      "reason": {
       "en": "Convert the JSON to YAML, or YAML to JSON.",
+      "de": "Wandeln Sie JSON in YAML um oder YAML in JSON.",
+      "es": "Convierte el JSON a YAML, o el YAML a JSON.",
+      "fr": "Convertissez le JSON en YAML, ou le YAML en JSON.",
+      "pt_BR": "Converta o JSON em YAML, ou o YAML em JSON.",
       "ru": "Преобразуйте JSON в YAML или YAML в JSON."
      }
     },
@@ -989,6 +1233,10 @@
      "tool": "json-csv",
      "reason": {
       "en": "Turn a JSON array into CSV for a spreadsheet.",
+      "de": "Machen Sie aus einem JSON-Array eine CSV für eine Tabellenkalkulation.",
+      "es": "Convierte un array JSON en CSV para una hoja de cálculo.",
+      "fr": "Transformez un tableau JSON en CSV pour un tableur.",
+      "pt_BR": "Transforme um array JSON em CSV para uma planilha.",
       "ru": "Превратите массив JSON в CSV для таблицы."
      }
     },
@@ -996,6 +1244,10 @@
      "tool": "json-to-code",
      "reason": {
       "en": "Generate TypeScript, Go, Rust or Python types from the JSON.",
+      "de": "Erzeugen Sie TypeScript-, Go-, Rust- oder Python-Typen aus dem JSON.",
+      "es": "Genera tipos de TypeScript, Go, Rust o Python a partir del JSON.",
+      "fr": "Générez des types TypeScript, Go, Rust ou Python à partir du JSON.",
+      "pt_BR": "Gere tipos em TypeScript, Go, Rust ou Python a partir do JSON.",
       "ru": "Сгенерируйте типы TypeScript, Go, Rust или Python по JSON."
      }
     }
@@ -1005,7 +1257,7 @@
    "version": 1,
    "tool": "json",
    "facts": "b3de153744593b02",
-   "links": "e6eef23ab9e04291",
+   "links": "7bbb645119efaee2",
    "tours": {
     "main": {
      "source": "8718916104b02fd7",
@@ -1024,6 +1276,47 @@
     }
    },
    "pages": {
+    "de": {
+     "front": "4eda3e2aa1b8e444",
+     "sections": {
+      "_top": {
+       "text": "383a447c838ac800",
+       "refs": "2c986e3ef5c8ed30"
+      },
+      "how": {
+       "text": "0e48b6be3fe65aeb",
+       "refs": "5f38e791e33618eb"
+      },
+      "steps": {
+       "text": "40e94b19e78b0869",
+       "refs": "5a29a645a9db85ac"
+      },
+      "settings": {
+       "text": "2e5d491628be207c",
+       "refs": "d1a050aacaf40b52"
+      },
+      "limits": {
+       "text": "6133be9b05cbf074",
+       "refs": "93b6571506e69d04"
+      },
+      "privacy": {
+       "text": "ea371938f89a9553",
+       "refs": "4650a78357f15afb"
+      },
+      "new-tab": {
+       "text": "f20da4affd9d2891",
+       "refs": "241a95032ba48577"
+      },
+      "faq": {
+       "text": "cfc82a456c2c32de",
+       "refs": "e5cf8e5ae2d8d0b2"
+      },
+      "related": {
+       "text": "6e092719422dda30",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    },
     "en": {
      "front": "60932924bf25dea9",
      "sections": {
@@ -1061,6 +1354,129 @@
       },
       "related": {
        "text": "a80875a5ef6ed01d",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    },
+    "es": {
+     "front": "59d7af20bc266e71",
+     "sections": {
+      "_top": {
+       "text": "6148c824322f4d40",
+       "refs": "3d00de6acad41707"
+      },
+      "how": {
+       "text": "1ab1e66448a8ca30",
+       "refs": "c227527cd85ab2a7"
+      },
+      "steps": {
+       "text": "ebfacf575b3e3638",
+       "refs": "efcccf7404c89793"
+      },
+      "settings": {
+       "text": "1b5e91ff4b912dca",
+       "refs": "2916a4509100976c"
+      },
+      "limits": {
+       "text": "7ac69069aedce3ff",
+       "refs": "93b6571506e69d04"
+      },
+      "privacy": {
+       "text": "c580002b1b9ab248",
+       "refs": "4650a78357f15afb"
+      },
+      "new-tab": {
+       "text": "9489cafc579369af",
+       "refs": "241a95032ba48577"
+      },
+      "faq": {
+       "text": "a2ee4c18fe9b086b",
+       "refs": "d6a9576b934551d5"
+      },
+      "related": {
+       "text": "80f00eee19b568be",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    },
+    "fr": {
+     "front": "5a10c09ec1437aa6",
+     "sections": {
+      "_top": {
+       "text": "901afe35dc4f6781",
+       "refs": "060d79a9b4bb9ff1"
+      },
+      "how": {
+       "text": "03cbda52db55e4c0",
+       "refs": "bb131f362758e2b0"
+      },
+      "steps": {
+       "text": "c32986a0878a52a3",
+       "refs": "5ef2f05b5d9f548f"
+      },
+      "settings": {
+       "text": "8a392c43ba193bfb",
+       "refs": "5e4ed9c85c1b9abf"
+      },
+      "limits": {
+       "text": "cfdb15f7e5934b75",
+       "refs": "93b6571506e69d04"
+      },
+      "privacy": {
+       "text": "a66182140200e9ee",
+       "refs": "4650a78357f15afb"
+      },
+      "new-tab": {
+       "text": "175cf136d2f33dd1",
+       "refs": "241a95032ba48577"
+      },
+      "faq": {
+       "text": "40ec23ffe68e6644",
+       "refs": "2d5dc59a7859d793"
+      },
+      "related": {
+       "text": "9cf45614661c6c72",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    },
+    "pt_BR": {
+     "front": "5e9a09b4ebb1ca25",
+     "sections": {
+      "_top": {
+       "text": "294d97d42f720148",
+       "refs": "61b7883d4e4cf506"
+      },
+      "how": {
+       "text": "8c37a74a2c5a8ec1",
+       "refs": "33d4119d2640fa93"
+      },
+      "steps": {
+       "text": "de0d57a5e325c5a3",
+       "refs": "fdb750546a0acb2a"
+      },
+      "settings": {
+       "text": "5bde2940acd0d9cb",
+       "refs": "2f85b772a139501e"
+      },
+      "limits": {
+       "text": "cfdb15f7e5934b75",
+       "refs": "93b6571506e69d04"
+      },
+      "privacy": {
+       "text": "1c447220bacbfe78",
+       "refs": "4650a78357f15afb"
+      },
+      "new-tab": {
+       "text": "bd53cd8df0cb6652",
+       "refs": "241a95032ba48577"
+      },
+      "faq": {
+       "text": "ccab97ead0db776d",
+       "refs": "ae1332919ec46668"
+      },
+      "related": {
+       "text": "3aa666a26cdf799b",
        "refs": "7f8b85dbb5bbf36c"
       }
      }

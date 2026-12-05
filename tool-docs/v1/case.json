@@ -3,7 +3,7 @@
  "version": 1,
  "from": {
   "version": "0.0.1",
-  "commit": "e7acf3f",
+  "commit": "e9a2756a",
   "dirty": false
  },
  "tool": "case",
@@ -475,6 +475,40 @@
    ]
   },
   "pages": {
+   "de": {
+    "front": {
+     "slug": "case",
+     "params": {
+      "demo": {
+       "tour": "main",
+       "poster": "converted"
+      },
+      "settings": {},
+      "limits": [
+       "MAX_INPUT",
+       "LIVE_INPUT"
+      ],
+      "keyphrases": [
+       "case converter",
+       "camelcase in snake_case"
+      ]
+     },
+     "title": "Schreibweisen umwandeln: camelCase, snake_case",
+     "description": "Namen und Text zeilenweise gleichzeitig in camelCase, PascalCase, snake_case, kebab-case, Title Case und acht weitere Schreibweisen umwandeln, im Browser-Tab.",
+     "draft": true,
+     "keywords": [
+      "case converter",
+      "camelcase umwandeln",
+      "snake case konverter",
+      "kebab case",
+      "pascal case",
+      "title case",
+      "groß und kleinschreibung umwandeln",
+      "schreibweise ändern"
+     ]
+    },
+    "body": "\n# Schreibweisen umwandeln\n\n{{facts.summary}}\n\n{{media.demo}}\n\n{{facts.title}} zeigt einen Namen oder einen Text gleichzeitig in dreizehn Schreibweisen, von camelCase bis UPPER CASE,\njede mit eigener Schaltfläche {{kit:copy.copy}}. Es gibt nichts zu wählen: einfügen und die benötigte Form kopieren.\n\nEs arbeitet im Browser-Tab, auch offline: Der Text wird nirgendwohin gesendet.\n\n## So funktioniert es {#how}\n\nTippen oder fügen Sie Text in {{ui:panes.text}} ein. Jede Zeile wird für sich umgewandelt, eine Liste von Namen bleibt\nalso eine Liste. Ein Name wird an Leerzeichen, an Satzzeichen, an `_ - . /` und an Wechseln der Schreibweise in Wörter\nzerlegt; Großbuchstaben hintereinander bleiben ein Wort, also ist `XMLHttpRequest` `XML`, `Http` und `Request`, und eine\nZiffer bleibt beim Wort davor.\n\nDie aus Wörtern gebauten Formen lassen die Satzzeichen zwischen den Wörtern weg. lower case und UPPER CASE ändern nur die\nBuchstaben und lassen alles andere, wie es ist. Eine Zeile ohne Wörter ergibt eine leere Form, und ihr\n{{kit:copy.copy}} ist ausgeschaltet.\n\nText bis {{facts.limits.LIVE_INPUT}} Zeichen wird während der Eingabe umgewandelt; größerer einen Moment nach der letzten\nEingabe. Das Tool nimmt bis zu {{facts.limits.MAX_INPUT}} Zeichen.\n\n## Schritt für Schritt {#steps}\n\n### Einen Namen umwandeln {#tour.main}\n\n1. Namen einfügen: Alle Schreibweisen erscheinen auf einmal, untereinander. {#step.main.paste}\n2. Title Case lässt ein Wort in Großbuchstaben, wie es ist: `XML Http Request`. {#step.main.title}\n3. Jede Schreibweise: {{kit:copy.copy}}. {#step.main.copy}\n\n### Eine Liste umwandeln {#tour.lines}\n\n{{media.shot.lines}}\n\n1. Mehrere Namen einfügen, einen pro Zeile: Jede Zeile wird für sich umgewandelt. {#step.lines.paste}\n2. {{kit:copy.copy}} nimmt jede Zeile der Form. {#step.lines.copy}\n\n## Grenzen {#limits}\n\n{{facts.limits}}\n\n## Was auf Ihrem Computer bleibt {#privacy}\n\n{{facts.history}}\n\n## Fragen und Antworten {#faq}\n\n### Was ist der Unterschied zwischen camelCase, PascalCase, snake_case und kebab-case? {#faq.cases}\n\nSie verbinden dieselben Wörter auf verschiedene Weise. Für `user id`:\n\n- {{logic:camelCase}}: das erste Wort klein, die übrigen mit Großbuchstaben, nichts dazwischen: `userId`.\n- {{logic:PascalCase}}: jedes Wort mit Großbuchstaben: `UserId`.\n- {{logic:snake_case}} und {{logic:CONSTANT_CASE}}: Wörter mit `_` verbunden, klein oder groß: `user_id`, `USER_ID`.\n- {{logic:kebab-case}}, {{logic:UPPER-KEBAB-CASE}} und {{logic:Train-Case}}: Wörter mit `-` verbunden: `user-id`,\n  `USER-ID`, `User-Id`.\n- {{logic:dot.case}} und {{logic:path/case}}: Wörter mit `.` oder `/` verbunden: `user.id`, `user/id`.\n- {{logic:Title Case}} und {{logic:Sentence case}}: Wörter mit Leerzeichen, für Text: `User Id`, `User id`.\n- {{logic:lower case}} und {{logic:UPPER CASE}}: die ganze Zeile, nur mit geänderten Buchstaben.\n\nDas Tool zeigt alle gleichzeitig.\n\n### Wie zerlegt es einen Namen in Wörter? {#faq.words}\n\nAn Leerzeichen, an Satzzeichen, an `_ - . /` und an Wechseln der Schreibweise: `firstName` ist `first` und `Name`.\nGroßbuchstaben hintereinander sind ein Wort, und der letzte von ihnen beginnt das nächste Wort, wenn ein Kleinbuchstabe\nfolgt: `XMLHttpRequest` ist `XML`, `Http` und `Request`. Eine Ziffer bleibt bei den Buchstaben davor: `base64Encode` ist\n`base64` und `Encode`, und `v2Api` ist `v2` und `Api`. Trennzeichen am Anfang oder Ende oder mehrere hintereinander\nergeben keine leeren Wörter, also ergibt `_private` `private`.\n\n### Was passiert mit Akronymen wie ID oder HTTP? {#faq.acronyms}\n\nIn den Formen für Code wird ein Akronym zu einem Wort wie die anderen: `getID` ergibt `getId` in {{logic:camelCase}} und\n`get_id` in {{logic:snake_case}}; `HTTPServer` ergibt `httpServer` und `HttpServer`. {{logic:Title Case}} und\n{{logic:Sentence case}} behalten ein Akronym in Großbuchstaben: `Get ID`, `HTTP server`. Eine ganz in Großbuchstaben\ngeschriebene Zeile bleibt nicht so: `USE HTTP` ergibt `Use Http` in {{logic:Title Case}}.\n\n### Welche Wörter lässt Title Case klein? {#faq.title}\n\nInnerhalb einer Zeile die Artikel `a`, `an` und `the`; die Konjunktionen `and`, `but`, `or`, `nor`, `for`, `so` und\n`yet`; und die kurzen Präpositionen `as`, `at`, `by`, `in`, `of`, `off`, `on`, `per`, `to`, `up`, `via` und `vs`. Das\nerste und das letzte Wort erhalten immer einen Großbuchstaben: `of mice and men` ergibt `Of Mice and Men`.\n{{logic:Sentence case}} schreibt nur das erste Wort groß und setzt keinen Punkt.\n\n### Kann ich camelCase zurück in snake_case umwandeln? {#faq.back}\n\nJa: Fügen Sie den camelCase-Namen ein, und {{logic:snake_case}} ist unter den Formen. Manche Namen kommen nicht genau\nzurück, weil das Verbinden von Wörtern ohne Zeichen dazwischen verliert, wo sie sich trafen: `a b c` in\n{{logic:camelCase}} ist `aBC`, was zurückgelesen `a` und `BC` ergibt, und `version 2` ist `version2`, ein Wort.\n\n### Kann es eine Liste von Namen auf einmal umwandeln? {#faq.lines}\n\nJa. Jede Zeile wird für sich umgewandelt, und die Zeilenumbrüche bleiben, wo sie waren, eine Liste bleibt also eine\nListe. Leere Zeilen bleiben ebenfalls; in den aus Wörtern gebauten Formen entfallen Leerzeichen am Zeilenanfang.\n{{kit:copy.copy}} nimmt jede Zeile der Form.\n\n### Was passiert mit Apostrophen, Satzzeichen und Emoji? {#faq.punctuation}\n\nDie aus Wörtern gebauten Formen behalten nur die Wörter. Ein Apostroph in einem Wort bleibt in {{logic:Title Case}} und\n{{logic:Sentence case}} und entfällt in den Formen für Code: `don't` ergibt `DONT` in {{logic:CONSTANT_CASE}}. Ein Emoji\noder ein anderes Zeichen zwischen Buchstaben trennt Wörter: `foo😀bar` ergibt `fooBar`. {{logic:lower case}} und\n{{logic:UPPER CASE}} ändern nur die Buchstaben und behalten alles andere, Emoji eingeschlossen.\n\n### Funktioniert es mit anderen als englischen Buchstaben? {#faq.unicode}\n\nJa. Buchstaben jeder Schrift sind Wortzeichen, also ergibt `привет мир` in {{logic:camelCase}} `приветМир`. Buchstaben\nwerden nach den Unicode-Abbildungen für Groß- und Kleinschreibung geändert, in jeder Sprache gleich\n([ECMA-262, String.prototype.toLowerCase](https://tc39.es/ecma262/#sec-string.prototype.tolowercase)): `istanbul` ergibt\n`ISTANBUL`, nicht das türkische `İSTANBUL`, und das griechische `ΟΣ` ergibt `Ος` mit seinem Schluss-Sigma. Buchstaben ohne\nGroß- und Kleinschreibung, etwa Chinesisch, werden nicht nach Schreibweise zerlegt.\n\n### Wird der eingefügte Text irgendwohin gesendet? {#faq.sent}\n\nNein. Das Tool wandelt im Browser-Tab um, und sein Code stellt keine Netzwerkanfrage, es funktioniert also auch offline.\nMit Pro speichert der Verlauf den getippten oder eingefügten Text und die kopierte Schreibweise in diesem Browser; die\numgewandelten Formen werden nie gespeichert, sie werden aus dem Text neu berechnet.\n\n### Wie viel Text verarbeitet es? {#faq.limits}\n\nBis zu {{facts.limits.MAX_INPUT}} Zeichen; darüber sagt das Tool {{ui:messages.tooLarge max=MAX_INPUT}} Bis zu\n{{facts.limits.LIVE_INPUT}} Zeichen werden während der Eingabe umgewandelt, ein größerer Text einen Moment nach der\nletzten Eingabe.\n\n## Ähnliche Tools {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   },
    "en": {
     "front": {
      "slug": "case",
@@ -507,6 +541,139 @@
      ]
     },
     "body": "\n# Case converter\n\n{{facts.summary}}\n\n{{media.demo}}\n\n{{facts.title}} shows a name or a text in thirteen cases at once, from camelCase to UPPER CASE, each with its own\n{{kit:copy.copy}} button. There is nothing to choose: paste, and copy the form you need.\n\nIt works in the browser tab, offline: the text is never sent anywhere.\n\n## How it works {#how}\n\nType or paste into {{ui:panes.text}}. Each line is converted on its own, so a list of names stays a list. A name is cut\ninto words at spaces, at punctuation, at `_ - . /` and where the case changes; letters in capitals stay one word, so\n`XMLHttpRequest` is `XML`, `Http` and `Request`, and a digit stays with the word before it.\n\nThe forms built from words drop the punctuation between them. lower case and UPPER CASE only change the letters and keep\neverything else as it is. A line with no words gives an empty form, and its {{kit:copy.copy}} is off.\n\nText of up to {{facts.limits.LIVE_INPUT}} characters is converted as you type; a larger one a moment after you stop. The\ntool takes up to {{facts.limits.MAX_INPUT}} characters.\n\n## Step by step {#steps}\n\n### Convert a name {#tour.main}\n\n1. Paste a name: every case is shown at once, one under another. {#step.main.paste}\n2. Title Case keeps a word in capitals as it is: `XML Http Request`. {#step.main.title}\n3. Each case has its own {{kit:copy.copy}} button. {#step.main.copy}\n\n### Convert a list {#tour.lines}\n\n{{media.shot.lines}}\n\n1. Paste several names, one per line: each line is converted on its own. {#step.lines.paste}\n2. {{kit:copy.copy}} takes every line of the form. {#step.lines.copy}\n\n## Limits {#limits}\n\n{{facts.limits}}\n\n## What stays on your computer {#privacy}\n\n{{facts.history}}\n\n## Questions and answers {#faq}\n\n### What is the difference between camelCase, PascalCase, snake_case and kebab-case? {#faq.cases}\n\nThey join the same words in different ways. For `user id`:\n\n- {{logic:camelCase}}: the first word in lower case, the others with a capital, nothing between: `userId`.\n- {{logic:PascalCase}}: every word with a capital: `UserId`.\n- {{logic:snake_case}} and {{logic:CONSTANT_CASE}}: words joined with `_`, in lower or in upper case: `user_id`,\n  `USER_ID`.\n- {{logic:kebab-case}}, {{logic:UPPER-KEBAB-CASE}} and {{logic:Train-Case}}: words joined with `-`: `user-id`,\n  `USER-ID`, `User-Id`.\n- {{logic:dot.case}} and {{logic:path/case}}: words joined with `.` or `/`: `user.id`, `user/id`.\n- {{logic:Title Case}} and {{logic:Sentence case}}: words with spaces, for text: `User Id`, `User id`.\n- {{logic:lower case}} and {{logic:UPPER CASE}}: the whole line with only its letters changed.\n\nThe tool shows all of them at once.\n\n### How does it split a name into words? {#faq.words}\n\nAt spaces, at punctuation, at `_ - . /` and where the case changes: `firstName` is `first` and `Name`. Capitals in a row\nare one word, and the last of them starts the next word when a lower-case letter follows: `XMLHttpRequest` is `XML`,\n`Http` and `Request`. A digit stays with the letters before it: `base64Encode` is `base64` and `Encode`, and `v2Api` is\n`v2` and `Api`. Separators at the start or the end, or several in a row, make no empty words, so `_private` gives\n`private`.\n\n### What happens to acronyms like ID or HTTP? {#faq.acronyms}\n\nIn the forms for code an acronym becomes a word like the others: `getID` gives `getId` in {{logic:camelCase}} and\n`get_id` in {{logic:snake_case}}; `HTTPServer` gives `httpServer` and `HttpServer`. {{logic:Title Case}} and\n{{logic:Sentence case}} keep an acronym in capitals: `Get ID`, `HTTP server`. A line written all in capitals is not kept\nthat way: `USE HTTP` gives `Use Http` in {{logic:Title Case}}.\n\n### Which words does Title Case keep in lower case? {#faq.title}\n\nInside a line, the articles `a`, `an` and `the`; the conjunctions `and`, `but`, `or`, `nor`, `for`, `so` and `yet`; and\nthe short prepositions `as`, `at`, `by`, `in`, `of`, `off`, `on`, `per`, `to`, `up`, `via` and `vs`. The first and the\nlast word always get a capital: `of mice and men` gives `Of Mice and Men`. {{logic:Sentence case}} gives a capital only\nto the first word and adds no full stop.\n\n### Can I convert camelCase back to snake_case? {#faq.back}\n\nYes: paste the camelCase name, and {{logic:snake_case}} is among the forms. Some names do not come back exactly, because\njoining words with nothing between them loses where they met: `a b c` in {{logic:camelCase}} is `aBC`, which reads back\nas `a` and `BC`, and `version 2` is `version2`, one word.\n\n### Can it convert a list of names at once? {#faq.lines}\n\nYes. Each line is converted on its own, and the line breaks stay where they were, so a list stays a list. Empty lines\nstay too; in the forms built from words, spaces at the start of a line go. {{kit:copy.copy}} takes every line of the form.\n\n### What happens to apostrophes, punctuation and emoji? {#faq.punctuation}\n\nThe forms built from words keep only the words. An apostrophe inside a word stays in {{logic:Title Case}} and\n{{logic:Sentence case}} and goes in the forms for code: `don't` gives `DONT` in {{logic:CONSTANT_CASE}}. An emoji or\nanother sign between letters separates words: `foo😀bar` gives `fooBar`. {{logic:lower case}} and {{logic:UPPER CASE}}\nchange only the letters and keep everything else, emoji included.\n\n### Does it work with letters other than English? {#faq.unicode}\n\nYes. Letters of any script are word characters, so `привет мир` gives `приветМир` in {{logic:camelCase}}. Letters are\nchanged by the Unicode case mappings, the same in every language\n([ECMA-262, String.prototype.toLowerCase](https://tc39.es/ecma262/#sec-string.prototype.tolowercase)): `istanbul` gives\n`ISTANBUL`, not the Turkish `İSTANBUL`, and Greek `ΟΣ` gives `Ος` with its final sigma. Letters without case, such as\nChinese, are not split by case.\n\n### Is the text I paste sent anywhere? {#faq.sent}\n\nNo. The tool converts in the browser tab, and its code makes no network request, so it works offline too. With Pro, the\nhistory keeps the text you typed or pasted and which case you copied, in this browser; the converted forms are never\nkept, they are worked out again from the text.\n\n### How much text can it take? {#faq.limits}\n\nUp to {{facts.limits.MAX_INPUT}} characters; above that the tool says {{ui:messages.tooLarge max=MAX_INPUT}} Up to\n{{facts.limits.LIVE_INPUT}} characters are converted as you type, a larger text a moment after you stop.\n\n## Related tools {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   },
+   "es": {
+    "front": {
+     "slug": "case",
+     "params": {
+      "demo": {
+       "tour": "main",
+       "poster": "converted"
+      },
+      "settings": {},
+      "limits": [
+       "MAX_INPUT",
+       "LIVE_INPUT"
+      ],
+      "keyphrases": [
+       "conversor de mayúsculas",
+       "camelcase a snake_case"
+      ]
+     },
+     "title": "Conversor de mayúsculas y estilos de texto",
+     "description": "Convierte nombres y texto a camelCase, PascalCase, snake_case, kebab-case, Title Case y ocho estilos más a la vez, línea por línea, en una pestaña.",
+     "draft": true,
+     "keywords": [
+      "conversor de mayúsculas",
+      "conversor camelcase",
+      "conversor snake case",
+      "kebab case",
+      "pascal case",
+      "title case",
+      "cambiar mayúsculas y minúsculas"
+     ]
+    },
+    "body": "\n# Conversor de mayúsculas y estilos\n\n{{facts.summary}}\n\n{{media.demo}}\n\n{{facts.title}} muestra un nombre o un texto en trece formatos a la vez, de camelCase a UPPER CASE, cada uno con su\npropio botón {{kit:copy.copy}}. No hay nada que elegir: pega y copia el formato que necesites.\n\nFunciona en la pestaña del navegador, sin conexión: el texto no se envía a ningún sitio.\n\n## Cómo funciona {#how}\n\nEscribe o pega en {{ui:panes.text}}. Cada línea se convierte por separado, así que una lista de nombres sigue siendo una\nlista. Un nombre se corta en palabras en los espacios, en la puntuación, en `_ - . /` y donde cambia entre mayúsculas y\nminúsculas; las letras en mayúsculas seguidas forman una sola palabra, así que `XMLHttpRequest` es `XML`, `Http` y\n`Request`, y un dígito se queda con la palabra anterior.\n\nLos formatos construidos con palabras quitan la puntuación que hay entre ellas. lower case y UPPER CASE solo cambian las\nletras y dejan todo lo demás como está. Una línea sin palabras da un formato vacío, y su {{kit:copy.copy}} queda\ndesactivado.\n\nEl texto de hasta {{facts.limits.LIVE_INPUT}} caracteres se convierte mientras escribes; uno mayor, un momento después\nde que pares. La herramienta acepta hasta {{facts.limits.MAX_INPUT}} caracteres.\n\n## Paso a paso {#steps}\n\n### Convertir un nombre {#tour.main}\n\n1. Pega un nombre: todos los formatos salen a la vez, uno bajo otro. {#step.main.paste}\n2. Title Case deja tal cual una palabra en mayúsculas: `XML Http Request`. {#step.main.title}\n3. Cada formato tiene su propio botón {{kit:copy.copy}}. {#step.main.copy}\n\n### Convertir una lista {#tour.lines}\n\n{{media.shot.lines}}\n\n1. Pega varios nombres, uno por línea: cada línea se convierte por separado. {#step.lines.paste}\n2. {{kit:copy.copy}} toma todas las líneas del formato. {#step.lines.copy}\n\n## Límites {#limits}\n\n{{facts.limits}}\n\n## Qué se queda en tu ordenador {#privacy}\n\n{{facts.history}}\n\n## Preguntas y respuestas {#faq}\n\n### ¿Qué diferencia hay entre camelCase, PascalCase, snake_case y kebab-case? {#faq.cases}\n\nUnen las mismas palabras de maneras distintas. Para `user id`:\n\n- {{logic:camelCase}}: la primera palabra en minúsculas, las demás con mayúscula inicial, sin nada entre ellas: `userId`.\n- {{logic:PascalCase}}: todas las palabras con mayúscula inicial: `UserId`.\n- {{logic:snake_case}} y {{logic:CONSTANT_CASE}}: palabras unidas con `_`, en minúsculas o en mayúsculas: `user_id`,\n  `USER_ID`.\n- {{logic:kebab-case}}, {{logic:UPPER-KEBAB-CASE}} y {{logic:Train-Case}}: palabras unidas con `-`: `user-id`,\n  `USER-ID`, `User-Id`.\n- {{logic:dot.case}} y {{logic:path/case}}: palabras unidas con `.` o `/`: `user.id`, `user/id`.\n- {{logic:Title Case}} y {{logic:Sentence case}}: palabras con espacios, para texto: `User Id`, `User id`.\n- {{logic:lower case}} y {{logic:UPPER CASE}}: toda la línea con solo sus letras cambiadas.\n\nLa herramienta los muestra todos a la vez.\n\n### ¿Cómo divide un nombre en palabras? {#faq.words}\n\nEn los espacios, en la puntuación, en `_ - . /` y donde cambia entre mayúsculas y minúsculas: `firstName` es `first` y\n`Name`. Varias mayúsculas seguidas son una palabra, y la última de ellas empieza la palabra siguiente cuando va seguida\nde una minúscula: `XMLHttpRequest` es `XML`, `Http` y `Request`. Un dígito se queda con las letras anteriores:\n`base64Encode` es `base64` y `Encode`, y `v2Api` es `v2` y `Api`. Los separadores al principio o al final, o varios\nseguidos, no crean palabras vacías, así que `_private` da `private`.\n\n### ¿Qué pasa con siglas como ID o HTTP? {#faq.acronyms}\n\nEn los formatos para código una sigla pasa a ser una palabra como las demás: `getID` da `getId` en {{logic:camelCase}}\ny `get_id` en {{logic:snake_case}}; `HTTPServer` da `httpServer` y `HttpServer`. {{logic:Title Case}} y\n{{logic:Sentence case}} dejan la sigla en mayúsculas: `Get ID`, `HTTP server`. Una línea escrita toda en mayúsculas no\nse conserva así: `USE HTTP` da `Use Http` en {{logic:Title Case}}.\n\n### ¿Qué palabras deja Title Case en minúsculas? {#faq.title}\n\nDentro de una línea, los artículos `a`, `an` y `the`; las conjunciones `and`, `but`, `or`, `nor`, `for`, `so` y `yet`; y\nlas preposiciones cortas `as`, `at`, `by`, `in`, `of`, `off`, `on`, `per`, `to`, `up`, `via` y `vs`. La primera y la\núltima palabra siempre llevan mayúscula: `of mice and men` da `Of Mice and Men`. {{logic:Sentence case}} pone mayúscula\nsolo en la primera palabra y no añade punto final.\n\n### ¿Puedo convertir camelCase de vuelta a snake_case? {#faq.back}\n\nSí: pega el nombre en camelCase y {{logic:snake_case}} está entre los formatos. Algunos nombres no vuelven exactamente,\nporque unir palabras sin nada entre ellas pierde el sitio donde se juntaron: `a b c` en {{logic:camelCase}} es `aBC`,\nque se lee de vuelta como `a` y `BC`, y `version 2` es `version2`, una sola palabra.\n\n### ¿Puede convertir una lista de nombres a la vez? {#faq.lines}\n\nSí. Cada línea se convierte por separado, y los saltos de línea se quedan donde estaban, así que una lista sigue siendo\nuna lista. Las líneas vacías también se quedan; en los formatos construidos con palabras, los espacios al principio de\nuna línea desaparecen. {{kit:copy.copy}} toma todas las líneas del formato.\n\n### ¿Qué pasa con los apóstrofos, la puntuación y los emoji? {#faq.punctuation}\n\nLos formatos construidos con palabras conservan solo las palabras. Un apóstrofo dentro de una palabra se queda en\n{{logic:Title Case}} y {{logic:Sentence case}} y desaparece en los formatos para código: `don't` da `DONT` en\n{{logic:CONSTANT_CASE}}. Un emoji u otro signo entre letras separa palabras: `foo😀bar` da `fooBar`.\n{{logic:lower case}} y {{logic:UPPER CASE}} cambian solo las letras y conservan todo lo demás, emoji incluidos.\n\n### ¿Funciona con letras que no son inglesas? {#faq.unicode}\n\nSí. Las letras de cualquier escritura son caracteres de palabra, así que `привет мир` da `приветМир` en\n{{logic:camelCase}}. Las letras se cambian con las correspondencias de mayúsculas de Unicode, iguales en todos los\nidiomas ([ECMA-262, String.prototype.toLowerCase](https://tc39.es/ecma262/#sec-string.prototype.tolowercase)):\n`istanbul` da `ISTANBUL`, no el turco `İSTANBUL`, y el griego `ΟΣ` da `Ος` con su sigma final. Las letras sin\nmayúsculas, como el chino, no se dividen por mayúsculas.\n\n### ¿Se envía a algún sitio el texto que pego? {#faq.sent}\n\nNo. La herramienta convierte en la pestaña del navegador, y su código no hace ninguna petición de red, así que\nfunciona también sin conexión. Con Pro, el historial guarda en este navegador el texto que escribiste o pegaste y el\nformato que copiaste; los formatos convertidos nunca se guardan, se calculan de nuevo a partir del texto.\n\n### ¿Cuánto texto acepta? {#faq.limits}\n\nHasta {{facts.limits.MAX_INPUT}} caracteres; por encima, la herramienta dice {{ui:messages.tooLarge max=MAX_INPUT}} Hasta\n{{facts.limits.LIVE_INPUT}} caracteres se convierten mientras escribes, y un texto mayor, un momento después de que\npares.\n\n## Herramientas relacionadas {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   },
+   "fr": {
+    "front": {
+     "slug": "case",
+     "params": {
+      "demo": {
+       "tour": "main",
+       "poster": "converted"
+      },
+      "settings": {},
+      "limits": [
+       "MAX_INPUT",
+       "LIVE_INPUT"
+      ],
+      "keyphrases": [
+       "convertisseur de casse",
+       "camelcase en snake_case"
+      ]
+     },
+     "title": "Convertisseur de casse camelCase et snake_case",
+     "description": "Convertissez des noms et du texte en camelCase, PascalCase, snake_case, kebab-case, Title Case et huit autres casses, ligne par ligne, dans un onglet.",
+     "draft": true,
+     "keywords": [
+      "convertisseur de casse",
+      "convertir camelcase",
+      "camelcase en snake_case",
+      "snake case",
+      "kebab case",
+      "pascal case",
+      "title case",
+      "case converter"
+     ]
+    },
+    "body": "\n# Convertisseur de casse\n\n{{facts.summary}}\n\n{{media.demo}}\n\n{{facts.title}} affiche un nom ou un texte dans treize casses à la fois, de camelCase à UPPER CASE, chacune avec son\npropre bouton {{kit:copy.copy}}. Il n’y a rien à choisir : collez, et copiez la forme dont vous avez besoin.\n\nIl fonctionne dans l’onglet du navigateur, hors ligne : le texte n’est envoyé nulle part.\n\n## Comment ça marche {#how}\n\nTapez ou collez dans {{ui:panes.text}}. Chaque ligne est convertie séparément, si bien qu’une liste de noms reste une\nliste. Un nom est découpé en mots aux espaces, à la ponctuation, aux `_ - . /` et là où la casse change ; des lettres en\ncapitales forment un seul mot, donc `XMLHttpRequest` donne `XML`, `Http` et `Request`, et un chiffre reste avec le mot\nqui le précède.\n\nLes formes construites à partir de mots suppriment la ponctuation entre eux. lower case et UPPER CASE ne changent que les\nlettres et gardent tout le reste tel quel. Une ligne sans mot donne une forme vide, et son {{kit:copy.copy}} est\ndésactivé.\n\nUn texte de {{facts.limits.LIVE_INPUT}} caractères au plus est converti au fil de la frappe ; un texte plus long, un\ninstant après l’arrêt de la frappe. L’outil accepte jusqu’à {{facts.limits.MAX_INPUT}} caractères.\n\n## Pas à pas {#steps}\n\n### Convertir un nom {#tour.main}\n\n1. Collez un nom : toutes les casses s’affichent, les unes sous les autres. {#step.main.paste}\n2. Title Case garde tel quel un mot en capitales : `XML Http Request`. {#step.main.title}\n3. Chaque casse a son propre bouton {{kit:copy.copy}}. {#step.main.copy}\n\n### Convertir une liste {#tour.lines}\n\n{{media.shot.lines}}\n\n1. Collez plusieurs noms, un par ligne : chaque ligne est convertie séparément. {#step.lines.paste}\n2. {{kit:copy.copy}} prend toutes les lignes de la forme. {#step.lines.copy}\n\n## Limites {#limits}\n\n{{facts.limits}}\n\n## Ce qui reste sur votre ordinateur {#privacy}\n\n{{facts.history}}\n\n## Questions et réponses {#faq}\n\n### Quelle différence entre camelCase, PascalCase, snake_case et kebab-case ? {#faq.cases}\n\nIls assemblent les mêmes mots de façons différentes. Pour `user id` :\n\n- {{logic:camelCase}} : le premier mot en minuscules, les autres avec une majuscule, rien entre eux : `userId`.\n- {{logic:PascalCase}} : chaque mot avec une majuscule : `UserId`.\n- {{logic:snake_case}} et {{logic:CONSTANT_CASE}} : mots reliés par `_`, en minuscules ou en majuscules : `user_id`,\n  `USER_ID`.\n- {{logic:kebab-case}}, {{logic:UPPER-KEBAB-CASE}} et {{logic:Train-Case}} : mots reliés par `-` : `user-id`, `USER-ID`,\n  `User-Id`.\n- {{logic:dot.case}} et {{logic:path/case}} : mots reliés par `.` ou `/` : `user.id`, `user/id`.\n- {{logic:Title Case}} et {{logic:Sentence case}} : mots séparés par des espaces, pour du texte : `User Id`, `User id`.\n- {{logic:lower case}} et {{logic:UPPER CASE}} : toute la ligne, avec seulement ses lettres changées.\n\nL’outil les affiche toutes à la fois.\n\n### Comment découpe-t-il un nom en mots ? {#faq.words}\n\nAux espaces, à la ponctuation, aux `_ - . /` et là où la casse change : `firstName` donne `first` et `Name`. Des\ncapitales à la suite forment un seul mot, et la dernière commence le mot suivant quand une minuscule la suit :\n`XMLHttpRequest` donne `XML`, `Http` et `Request`. Un chiffre reste avec les lettres qui le précèdent : `base64Encode`\ndonne `base64` et `Encode`, et `v2Api` donne `v2` et `Api`. Des séparateurs au début ou à la fin, ou plusieurs à la\nsuite, ne produisent pas de mots vides : `_private` donne donc `private`.\n\n### Que deviennent les sigles comme ID ou HTTP ? {#faq.acronyms}\n\nDans les formes pour le code, un sigle devient un mot comme les autres : `getID` donne `getId` en {{logic:camelCase}} et\n`get_id` en {{logic:snake_case}} ; `HTTPServer` donne `httpServer` et `HttpServer`. {{logic:Title Case}} et\n{{logic:Sentence case}} gardent un sigle en capitales : `Get ID`, `HTTP server`. Une ligne écrite tout en capitales n’est\npas conservée ainsi : `USE HTTP` donne `Use Http` en {{logic:Title Case}}.\n\n### Quels mots Title Case laisse-t-il en minuscules ? {#faq.title}\n\nÀ l’intérieur d’une ligne, les articles `a`, `an` et `the` ; les conjonctions `and`, `but`, `or`, `nor`, `for`, `so` et\n`yet` ; et les prépositions courtes `as`, `at`, `by`, `in`, `of`, `off`, `on`, `per`, `to`, `up`, `via` et `vs`. Le\npremier et le dernier mot reçoivent toujours une majuscule : `of mice and men` donne `Of Mice and Men`.\n{{logic:Sentence case}} ne met une majuscule qu’au premier mot et n’ajoute pas de point final.\n\n### Puis-je reconvertir du camelCase en snake_case ? {#faq.back}\n\nOui : collez le nom en camelCase, et {{logic:snake_case}} figure parmi les formes. Certains noms ne reviennent pas\nexactement, car relier des mots sans rien entre eux fait perdre l’endroit où ils se rejoignaient : `a b c` en\n{{logic:camelCase}} donne `aBC`, qui se relit `a` et `BC`, et `version 2` donne `version2`, un seul mot.\n\n### Peut-il convertir une liste de noms d’un coup ? {#faq.lines}\n\nOui. Chaque ligne est convertie séparément, et les sauts de ligne restent où ils étaient, si bien qu’une liste reste une\nliste. Les lignes vides restent aussi ; dans les formes construites à partir de mots, les espaces en début de ligne\ndisparaissent. {{kit:copy.copy}} prend toutes les lignes de la forme.\n\n### Que deviennent les apostrophes, la ponctuation et les emoji ? {#faq.punctuation}\n\nLes formes construites à partir de mots ne gardent que les mots. Une apostrophe à l’intérieur d’un mot reste dans\n{{logic:Title Case}} et {{logic:Sentence case}}, et disparaît dans les formes pour le code : `don't` donne `DONT` en\n{{logic:CONSTANT_CASE}}. Un emoji ou un autre signe entre des lettres sépare des mots : `foo😀bar` donne `fooBar`.\n{{logic:lower case}} et {{logic:UPPER CASE}} ne changent que les lettres et gardent tout le reste, emoji compris.\n\n### Fonctionne-t-il avec d’autres lettres que celles de l’anglais ? {#faq.unicode}\n\nOui. Les lettres de n’importe quelle écriture sont des caractères de mot, donc `привет мир` donne `приветМир` en\n{{logic:camelCase}}. Les lettres sont changées selon les correspondances de casse d’Unicode, les mêmes dans toutes les\nlangues ([ECMA-262, String.prototype.toLowerCase](https://tc39.es/ecma262/#sec-string.prototype.tolowercase)) :\n`istanbul` donne `ISTANBUL`, pas le `İSTANBUL` turc, et le grec `ΟΣ` donne `Ος` avec son sigma final. Les lettres sans\ncasse, comme le chinois, ne sont pas découpées selon la casse.\n\n### Le texte que je colle est-il envoyé quelque part ? {#faq.sent}\n\nNon. L’outil convertit dans l’onglet du navigateur, son code ne fait aucune requête réseau, et il fonctionne donc aussi\nhors ligne. Avec Pro, l’historique garde dans ce navigateur le texte que vous avez tapé ou collé et la casse que vous\navez copiée ; les formes converties ne sont jamais conservées, elles sont recalculées à partir du texte.\n\n### Quelle quantité de texte accepte-t-il ? {#faq.limits}\n\nJusqu’à {{facts.limits.MAX_INPUT}} caractères ; au-delà, l’outil affiche {{ui:messages.tooLarge max=MAX_INPUT}} Jusqu’à\n{{facts.limits.LIVE_INPUT}} caractères sont convertis au fil de la frappe, un texte plus long un instant après l’arrêt de\nla frappe.\n\n## Outils liés {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   },
+   "pt_BR": {
+    "front": {
+     "slug": "case",
+     "params": {
+      "demo": {
+       "tour": "main",
+       "poster": "converted"
+      },
+      "settings": {},
+      "limits": [
+       "MAX_INPUT",
+       "LIVE_INPUT"
+      ],
+      "keyphrases": [
+       "conversor de caixa",
+       "camelcase para snake_case"
+      ]
+     },
+     "title": "Conversor de caixa: camelCase e snake_case",
+     "description": "Converta nomes e textos para camelCase, PascalCase, snake_case, kebab-case, Title Case e mais oito formas de uma vez, linha por linha, em uma guia do navegador.",
+     "draft": true,
+     "keywords": [
+      "conversor de caixa",
+      "conversor camelcase",
+      "conversor snake case",
+      "kebab case",
+      "pascal case",
+      "title case",
+      "converter maiúsculas e minúsculas"
+     ]
+    },
+    "body": "\n# Conversor de caixa\n\n{{facts.summary}}\n\n{{media.demo}}\n\n{{facts.title}} mostra um nome ou um texto em treze formas de uma vez, de camelCase a UPPER CASE, cada uma com o seu\npróprio botão {{kit:copy.copy}}. Não há nada a escolher: cole e copie a forma de que você precisa.\n\nEle funciona na guia do navegador, offline: o texto nunca é enviado a lugar nenhum.\n\n## Como funciona {#how}\n\nDigite ou cole em {{ui:panes.text}}. Cada linha é convertida por conta própria, então uma lista de nomes continua sendo\numa lista. Um nome é cortado em palavras nos espaços, na pontuação, em `_ - . /` e onde a caixa muda; letras maiúsculas\nseguidas formam uma só palavra, então `XMLHttpRequest` é `XML`, `Http` e `Request`, e um dígito fica com a palavra que\nvem antes.\n\nAs formas construídas a partir de palavras descartam a pontuação entre elas. lower case e UPPER CASE só mudam as letras\ne mantêm todo o resto como está. Uma linha sem palavras resulta em uma forma vazia, e o seu {{kit:copy.copy}} fica\ndesativado.\n\nTextos de até {{facts.limits.LIVE_INPUT}} caracteres são convertidos enquanto você digita; um maior, logo depois que\nvocê para. A ferramenta aceita até {{facts.limits.MAX_INPUT}} caracteres.\n\n## Passo a passo {#steps}\n\n### Converter um nome {#tour.main}\n\n1. Cole um nome: todas as formas são mostradas de uma vez, uma sob a outra. {#step.main.paste}\n2. Title Case mantém uma palavra já em maiúsculas: `XML Http Request`. {#step.main.title}\n3. Cada forma tem o seu próprio botão {{kit:copy.copy}}. {#step.main.copy}\n\n### Converter uma lista {#tour.lines}\n\n{{media.shot.lines}}\n\n1. Cole vários nomes, um por linha: cada linha é convertida por conta própria. {#step.lines.paste}\n2. {{kit:copy.copy}} leva todas as linhas da forma. {#step.lines.copy}\n\n## Limites {#limits}\n\n{{facts.limits}}\n\n## O que fica no seu computador {#privacy}\n\n{{facts.history}}\n\n## Perguntas e respostas {#faq}\n\n### Qual é a diferença entre camelCase, PascalCase, snake_case e kebab-case? {#faq.cases}\n\nElas juntam as mesmas palavras de maneiras diferentes. Para `user id`:\n\n- {{logic:camelCase}}: a primeira palavra em minúsculas, as outras com inicial maiúscula, nada entre elas: `userId`.\n- {{logic:PascalCase}}: toda palavra com inicial maiúscula: `UserId`.\n- {{logic:snake_case}} e {{logic:CONSTANT_CASE}}: palavras unidas por `_`, em minúsculas ou em maiúsculas: `user_id`,\n  `USER_ID`.\n- {{logic:kebab-case}}, {{logic:UPPER-KEBAB-CASE}} e {{logic:Train-Case}}: palavras unidas por `-`: `user-id`,\n  `USER-ID`, `User-Id`.\n- {{logic:dot.case}} e {{logic:path/case}}: palavras unidas por `.` ou `/`: `user.id`, `user/id`.\n- {{logic:Title Case}} e {{logic:Sentence case}}: palavras com espaços, para texto: `User Id`, `User id`.\n- {{logic:lower case}} e {{logic:UPPER CASE}}: a linha inteira com apenas as letras alteradas.\n\nA ferramenta mostra todas de uma vez.\n\n### Como ela divide um nome em palavras? {#faq.words}\n\nNos espaços, na pontuação, em `_ - . /` e onde a caixa muda: `firstName` é `first` e `Name`. Maiúsculas seguidas formam\numa só palavra, e a última delas começa a palavra seguinte quando uma letra minúscula vem depois: `XMLHttpRequest` é\n`XML`, `Http` e `Request`. Um dígito fica com as letras que vêm antes: `base64Encode` é `base64` e `Encode`, e `v2Api` é\n`v2` e `Api`. Separadores no início ou no fim, ou vários seguidos, não geram palavras vazias, então `_private` resulta\nem `private`.\n\n### O que acontece com siglas como ID ou HTTP? {#faq.acronyms}\n\nNas formas para código, uma sigla vira uma palavra como as outras: `getID` resulta em `getId` em {{logic:camelCase}} e em\n`get_id` em {{logic:snake_case}}; `HTTPServer` resulta em `httpServer` e `HttpServer`. {{logic:Title Case}} e\n{{logic:Sentence case}} mantêm a sigla em maiúsculas: `Get ID`, `HTTP server`. Uma linha escrita toda em maiúsculas não\né mantida assim: `USE HTTP` resulta em `Use Http` em {{logic:Title Case}}.\n\n### Que palavras o Title Case mantém em minúsculas? {#faq.title}\n\nDentro de uma linha, os artigos `a`, `an` e `the`; as conjunções `and`, `but`, `or`, `nor`, `for`, `so` e `yet`; e as\npreposições curtas `as`, `at`, `by`, `in`, `of`, `off`, `on`, `per`, `to`, `up`, `via` e `vs`. A primeira e a última\npalavra sempre recebem inicial maiúscula: `of mice and men` resulta em `Of Mice and Men`. {{logic:Sentence case}} dá\ninicial maiúscula apenas à primeira palavra e não acrescenta ponto final. As palavras da lista são as do inglês: o\nTitle Case da ferramenta segue as regras dessa língua.\n\n### Posso converter camelCase de volta para snake_case? {#faq.back}\n\nSim: cole o nome em camelCase, e {{logic:snake_case}} está entre as formas. Alguns nomes não voltam exatamente, porque\njuntar palavras sem nada entre elas perde o ponto em que se encontravam: `a b c` em {{logic:camelCase}} é `aBC`, que é\nlido de volta como `a` e `BC`, e `version 2` é `version2`, uma só palavra.\n\n### Ela converte uma lista de nomes de uma vez? {#faq.lines}\n\nSim. Cada linha é convertida por conta própria, e as quebras de linha ficam onde estavam, então uma lista continua sendo\numa lista. As linhas vazias também ficam; nas formas construídas a partir de palavras, os espaços no início de uma linha\nsomem. {{kit:copy.copy}} leva todas as linhas da forma.\n\n### O que acontece com apóstrofos, pontuação e emoji? {#faq.punctuation}\n\nAs formas construídas a partir de palavras mantêm apenas as palavras. Um apóstrofo dentro de uma palavra permanece em\n{{logic:Title Case}} e {{logic:Sentence case}} e some nas formas para código: `don't` resulta em `DONT` em\n{{logic:CONSTANT_CASE}}. Um emoji ou outro sinal entre letras separa palavras: `foo😀bar` resulta em `fooBar`.\n{{logic:lower case}} e {{logic:UPPER CASE}} mudam apenas as letras e mantêm todo o resto, emoji incluído.\n\n### Funciona com letras que não são do inglês? {#faq.unicode}\n\nSim. Letras de qualquer escrita são caracteres de palavra, então `привет мир` resulta em `приветМир` em\n{{logic:camelCase}}. As letras são alteradas pelos mapeamentos de caixa do Unicode, iguais em todas as línguas\n([ECMA-262, String.prototype.toLowerCase](https://tc39.es/ecma262/#sec-string.prototype.tolowercase)): `istanbul`\nresulta em `ISTANBUL`, não no turco `İSTANBUL`, e o grego `ΟΣ` resulta em `Ος` com o sigma final. Letras sem caixa,\ncomo as do chinês, não são divididas pela caixa.\n\n### O texto que eu colo é enviado a algum lugar? {#faq.sent}\n\nNão. A ferramenta converte na guia do navegador, e o código dela não faz nenhuma requisição de rede, então funciona\noffline também. Com o Pro, o histórico guarda o texto que você digitou ou colou e qual forma você copiou, neste\nnavegador; as formas convertidas nunca são guardadas, elas são calculadas de novo a partir do texto.\n\n### Quanto texto ela aceita? {#faq.limits}\n\nAté {{facts.limits.MAX_INPUT}} caracteres; acima disso a ferramenta diz {{ui:messages.tooLarge max=MAX_INPUT}} Até\n{{facts.limits.LIVE_INPUT}} caracteres são convertidos enquanto você digita, um texto maior logo depois que você para.\n\n## Ferramentas relacionadas {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   },
+   "ru": {
+    "front": {
+     "slug": "case",
+     "params": {
+      "demo": {
+       "tour": "main",
+       "poster": "converted"
+      },
+      "settings": {},
+      "limits": [
+       "MAX_INPUT",
+       "LIVE_INPUT"
+      ],
+      "keyphrases": [
+       "конвертер регистра",
+       "camelcase в snake_case"
+      ]
+     },
+     "title": "Конвертер регистра camelCase и snake_case",
+     "description": "Преобразуйте имена и текст в camelCase, PascalCase, snake_case, kebab-case, Title Case и ещё восемь видов записи сразу, строка за строкой, во вкладке браузера.",
+     "draft": true,
+     "keywords": [
+      "конвертер регистра",
+      "camelcase конвертер",
+      "snake case конвертер",
+      "kebab case",
+      "pascal case",
+      "title case",
+      "смена регистра"
+     ]
+    },
+    "body": "\n# Конвертер регистра\n\n{{facts.summary}}\n\n{{media.demo}}\n\n{{facts.title}} показывает имя или текст сразу в тринадцати видах записи, от camelCase до UPPER CASE, у каждого своя\nкнопка {{kit:copy.copy}}. Выбирать ничего не нужно: вставьте текст и скопируйте нужный вид.\n\nВсё работает во вкладке браузера, без сети: текст никуда не отправляется.\n\n## Как это работает {#how}\n\nВведите или вставьте текст в {{ui:panes.text}}. Каждая строка преобразуется отдельно, поэтому список имён остаётся\nсписком. Имя делится на слова по пробелам, знакам препинания, символам `_ - . /` и там, где меняется регистр; подряд\nидущие заглавные буквы остаются одним словом, так что `XMLHttpRequest` — это `XML`, `Http` и `Request`, а цифра\nостаётся со словом перед ней.\n\nВиды записи, собранные из слов, отбрасывают знаки между ними. lower case и UPPER CASE меняют только буквы, всё\nостальное оставляют как есть. У строки без слов вид пустой, и его {{kit:copy.copy}} выключена.\n\nТекст до {{facts.limits.LIVE_INPUT}} знаков преобразуется по мере ввода, больший — через мгновение после остановки.\nИнструмент принимает до {{facts.limits.MAX_INPUT}} знаков.\n\n## Пошагово {#steps}\n\n### Преобразование имени {#tour.main}\n\n1. Вставьте имя: сразу видны все виды записи, один под другим. {#step.main.paste}\n2. Title Case оставляет слово из заглавных как есть: `XML Http Request`. {#step.main.title}\n3. У каждого вида своя кнопка {{kit:copy.copy}}. {#step.main.copy}\n\n### Преобразование списка {#tour.lines}\n\n{{media.shot.lines}}\n\n1. Вставьте несколько имён по одному в строке: каждая строка преобразуется отдельно. {#step.lines.paste}\n2. {{kit:copy.copy}} копирует все строки вида. {#step.lines.copy}\n\n## Лимиты {#limits}\n\n{{facts.limits}}\n\n## Что остаётся на вашем компьютере {#privacy}\n\n{{facts.history}}\n\n## Вопросы и ответы {#faq}\n\n### Чем отличаются camelCase, PascalCase, snake_case и kebab-case? {#faq.cases}\n\nОни склеивают одни и те же слова по-разному. Для `user id`:\n\n- {{logic:camelCase}}: первое слово строчными, остальные с заглавной, между ними ничего: `userId`.\n- {{logic:PascalCase}}: каждое слово с заглавной: `UserId`.\n- {{logic:snake_case}} и {{logic:CONSTANT_CASE}}: слова через `_`, строчными или прописными: `user_id`, `USER_ID`.\n- {{logic:kebab-case}}, {{logic:UPPER-KEBAB-CASE}} и {{logic:Train-Case}}: слова через `-`: `user-id`, `USER-ID`,\n  `User-Id`.\n- {{logic:dot.case}} и {{logic:path/case}}: слова через `.` или `/`: `user.id`, `user/id`.\n- {{logic:Title Case}} и {{logic:Sentence case}}: слова через пробел, для текста: `User Id`, `User id`.\n- {{logic:lower case}} и {{logic:UPPER CASE}}: вся строка, у которой меняются только буквы.\n\nИнструмент показывает их все сразу.\n\n### Как имя делится на слова? {#faq.words}\n\nПо пробелам, знакам препинания, символам `_ - . /` и там, где меняется регистр: `firstName` — это `first` и `Name`.\nПодряд идущие заглавные — одно слово, а последняя из них начинает следующее, если за ней идёт строчная буква:\n`XMLHttpRequest` — это `XML`, `Http` и `Request`. Цифра остаётся с буквами перед ней: `base64Encode` — это `base64` и\n`Encode`, а `v2Api` — это `v2` и `Api`. Разделители в начале или в конце, а также несколько подряд пустых слов не\nсоздают, поэтому `_private` даёт `private`.\n\n### Что происходит с аббревиатурами вроде ID или HTTP? {#faq.acronyms}\n\nВ видах для кода аббревиатура становится обычным словом: `getID` даёт `getId` в {{logic:camelCase}} и `get_id` в\n{{logic:snake_case}}; `HTTPServer` даёт `httpServer` и `HttpServer`. {{logic:Title Case}} и {{logic:Sentence case}}\nоставляют аббревиатуру заглавными: `Get ID`, `HTTP server`. Строка, целиком написанная заглавными, такой не остаётся:\n`USE HTTP` в {{logic:Title Case}} даёт `Use Http`.\n\n### Какие слова Title Case оставляет строчными? {#faq.title}\n\nВнутри строки — артикли `a`, `an` и `the`; союзы `and`, `but`, `or`, `nor`, `for`, `so` и `yet`; короткие предлоги `as`,\n`at`, `by`, `in`, `of`, `off`, `on`, `per`, `to`, `up`, `via` и `vs`. Первое и последнее слово всегда получают\nзаглавную: `of mice and men` даёт `Of Mice and Men`. {{logic:Sentence case}} ставит заглавную только в первом слове и не\nдобавляет точку.\n\n### Можно ли вернуть camelCase в snake_case? {#faq.back}\n\nДа: вставьте имя в camelCase, и {{logic:snake_case}} окажется среди видов. Некоторые имена вернуться в точности не могут,\nпотому что склейка слов без разделителя теряет место стыка: `a b c` в {{logic:camelCase}} — это `aBC`, которое читается\nобратно как `a` и `BC`, а `version 2` — это `version2`, одно слово.\n\n### Можно ли преобразовать сразу список имён? {#faq.lines}\n\nДа. Каждая строка преобразуется отдельно, переводы строк остаются на местах, так что список остаётся списком. Пустые\nстроки тоже остаются; в видах, собранных из слов, пробелы в начале строки пропадают. {{kit:copy.copy}} копирует все\nстроки вида.\n\n### Что происходит с апострофами, знаками препинания и эмодзи? {#faq.punctuation}\n\nВиды, собранные из слов, оставляют только слова. Апостроф внутри слова сохраняется в {{logic:Title Case}} и\n{{logic:Sentence case}} и пропадает в видах для кода: `don't` даёт `DONT` в {{logic:CONSTANT_CASE}}. Эмодзи или другой\nзнак между буквами разделяет слова: `foo😀bar` даёт `fooBar`. {{logic:lower case}} и {{logic:UPPER CASE}} меняют только\nбуквы, а остальное, в том числе эмодзи, оставляют.\n\n### Работает ли он с буквами не английского алфавита? {#faq.unicode}\n\nДа. Буквы любого письма — символы слов, так что `привет мир` даёт `приветМир` в {{logic:camelCase}}. Регистр букв\nменяется по таблицам Unicode, одинаковым для всех языков\n([ECMA-262, String.prototype.toLowerCase](https://tc39.es/ecma262/#sec-string.prototype.tolowercase)): `istanbul` даёт\n`ISTANBUL`, а не турецкое `İSTANBUL`, а греческое `ΟΣ` даёт `Ος` с конечной сигмой. Буквы без регистра, например\nкитайские, по регистру не делятся.\n\n### Отправляется ли вставленный текст куда-нибудь? {#faq.sent}\n\nНет. Инструмент преобразует текст во вкладке браузера, его код не делает сетевых запросов, поэтому он работает и без\nсети. С Pro история хранит в этом браузере введённый или вставленный текст и то, какой вид вы скопировали; сами\nпреобразованные виды не хранятся, они вычисляются заново из текста.\n\n### Сколько текста он принимает? {#faq.limits}\n\nДо {{facts.limits.MAX_INPUT}} знаков; больше — и инструмент скажет {{ui:messages.tooLarge max=MAX_INPUT}} До\n{{facts.limits.LIVE_INPUT}} знаков преобразуется по мере ввода, больший текст — через мгновение после остановки.\n\n## Похожие инструменты {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
    }
   },
   "links": {
@@ -525,19 +692,34 @@
     {
      "tool": "lines",
      "reason": {
-      "en": "Sort, deduplicate and join many identifiers, one per line."
+      "en": "Sort, deduplicate and join many identifiers, one per line.",
+      "de": "Sortieren, entdoppeln und verbinden Sie viele Kennungen, eine pro Zeile.",
+      "es": "Ordena, deduplica y une muchos identificadores, uno por línea.",
+      "fr": "Triez, dédoublonnez et joignez de nombreux identifiants, un par ligne.",
+      "pt_BR": "Ordene, remova duplicatas e junte muitos identificadores, um por linha.",
+      "ru": "Отсортируйте, уберите повторы и склейте много идентификаторов, по одному в строке."
      }
     },
     {
      "tool": "string-inspector",
      "reason": {
-      "en": "Count characters and reveal invisible ones."
+      "en": "Count characters and reveal invisible ones.",
+      "de": "Zählen Sie Zeichen und machen Sie unsichtbare sichtbar.",
+      "es": "Cuenta caracteres y descubre los invisibles.",
+      "fr": "Comptez les caractères et révélez les invisibles.",
+      "pt_BR": "Conte caracteres e revele os invisíveis.",
+      "ru": "Посчитайте символы и покажите невидимые."
      }
     },
     {
      "tool": "text-diff",
      "reason": {
-      "en": "Compare the text before and after."
+      "en": "Compare the text before and after.",
+      "de": "Vergleichen Sie den Text vorher und nachher.",
+      "es": "Compara el texto antes y después.",
+      "fr": "Comparez le texte avant et après.",
+      "pt_BR": "Compare o texto antes e depois.",
+      "ru": "Сравните текст до и после."
      }
     }
    ]
@@ -546,7 +728,7 @@
    "version": 1,
    "tool": "case",
    "facts": "b0b6821f3742f644",
-   "links": "cc79e7e87e5feb28",
+   "links": "a14a37e0f488625b",
    "tours": {
     "main": {
      "source": "b96db2460deb0e6c",
@@ -563,6 +745,39 @@
     }
    },
    "pages": {
+    "de": {
+     "front": "a94bff4d20815e01",
+     "sections": {
+      "_top": {
+       "text": "bf4aac4eb9745a57",
+       "refs": "f22643d370feb59b"
+      },
+      "how": {
+       "text": "172bb2da7d6590aa",
+       "refs": "9f9fa9b98a3026e9"
+      },
+      "steps": {
+       "text": "42ef8395eec75b0f",
+       "refs": "fcee446cf9d755d2"
+      },
+      "limits": {
+       "text": "6133be9b05cbf074",
+       "refs": "93b6571506e69d04"
+      },
+      "privacy": {
+       "text": "ea371938f89a9553",
+       "refs": "4650a78357f15afb"
+      },
+      "faq": {
+       "text": "18e4db83955212ad",
+       "refs": "bf0d50e17c7c6d89"
+      },
+      "related": {
+       "text": "9314d2b51e484dd6",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    },
     "en": {
      "front": "6b89c67865c851dd",
      "sections": {
@@ -592,6 +807,138 @@
       },
       "related": {
        "text": "a80875a5ef6ed01d",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    },
+    "es": {
+     "front": "86efba66102cbae9",
+     "sections": {
+      "_top": {
+       "text": "dec0b5a8ebdbdc2e",
+       "refs": "13bde45d176cc52b"
+      },
+      "how": {
+       "text": "595109c434ef0fbd",
+       "refs": "3fb641ebea56dc4b"
+      },
+      "steps": {
+       "text": "b809e131c444e0b4",
+       "refs": "d971d91442e9710c"
+      },
+      "limits": {
+       "text": "7ac69069aedce3ff",
+       "refs": "93b6571506e69d04"
+      },
+      "privacy": {
+       "text": "c580002b1b9ab248",
+       "refs": "4650a78357f15afb"
+      },
+      "faq": {
+       "text": "631823f3040acde3",
+       "refs": "96294890c0c6c128"
+      },
+      "related": {
+       "text": "80f00eee19b568be",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    },
+    "fr": {
+     "front": "45d4864f571f38d0",
+     "sections": {
+      "_top": {
+       "text": "4fcfff5d1687c49b",
+       "refs": "fe22ae63b3e5d804"
+      },
+      "how": {
+       "text": "63a067f6402fa540",
+       "refs": "a45f8efeae7ce967"
+      },
+      "steps": {
+       "text": "fa29dc394fcd400f",
+       "refs": "fbb606f3884a9637"
+      },
+      "limits": {
+       "text": "cfdb15f7e5934b75",
+       "refs": "93b6571506e69d04"
+      },
+      "privacy": {
+       "text": "a66182140200e9ee",
+       "refs": "4650a78357f15afb"
+      },
+      "faq": {
+       "text": "2af0bc198ec79776",
+       "refs": "f76ef76d99fded62"
+      },
+      "related": {
+       "text": "9cf45614661c6c72",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    },
+    "pt_BR": {
+     "front": "9d645d46fc23c974",
+     "sections": {
+      "_top": {
+       "text": "245d6fb80ee493f6",
+       "refs": "039a0d69e4f12523"
+      },
+      "how": {
+       "text": "e8213ad161f4b7a0",
+       "refs": "3fb641ebea56dc4b"
+      },
+      "steps": {
+       "text": "2551c1f919f16f84",
+       "refs": "d971d91442e9710c"
+      },
+      "limits": {
+       "text": "cfdb15f7e5934b75",
+       "refs": "93b6571506e69d04"
+      },
+      "privacy": {
+       "text": "1c447220bacbfe78",
+       "refs": "4650a78357f15afb"
+      },
+      "faq": {
+       "text": "09e56a6dd32f11a3",
+       "refs": "10fcff28720cb0cd"
+      },
+      "related": {
+       "text": "3aa666a26cdf799b",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    },
+    "ru": {
+     "front": "860d3e2d18a84001",
+     "sections": {
+      "_top": {
+       "text": "f86df857d2cf0d15",
+       "refs": "523095e5e8b39922"
+      },
+      "how": {
+       "text": "daeeee070d498fd5",
+       "refs": "1fefadc5272634f7"
+      },
+      "steps": {
+       "text": "e4e91ddbb580a53f",
+       "refs": "6077b545f010c70c"
+      },
+      "limits": {
+       "text": "6e05d57a1298088d",
+       "refs": "93b6571506e69d04"
+      },
+      "privacy": {
+       "text": "a10e21117ad2feb2",
+       "refs": "4650a78357f15afb"
+      },
+      "faq": {
+       "text": "8f2b610ce802e7ee",
+       "refs": "6305c123634e9a74"
+      },
+      "related": {
+       "text": "228070ec3b187994",
        "refs": "7f8b85dbb5bbf36c"
       }
      }

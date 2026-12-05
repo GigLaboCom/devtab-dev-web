@@ -3,7 +3,7 @@
  "version": 1,
  "from": {
   "version": "0.0.1",
-  "commit": "e7acf3f",
+  "commit": "e9a2756a",
   "dirty": false
  },
  "tool": "svg-to-css",
@@ -711,6 +711,60 @@
    ]
   },
   "pages": {
+   "de": {
+    "front": {
+     "slug": "svg-to-css",
+     "params": {
+      "demo": {
+       "tour": "main",
+       "poster": "converted"
+      },
+      "settings": {
+       "output": {
+        "label": "ui:options.output",
+        "values": {
+         "background-image": "background-image",
+         "mask-image": "mask-image",
+         "url": "url()",
+         "data-uri": "Data URI"
+        },
+        "shot": "mask"
+       },
+       "encoding": {
+        "label": "ui:options.encoding",
+        "values": {
+         "url": "ui:options.urlEncoded",
+         "base64": "Base64"
+        },
+        "shot": "base64"
+       },
+       "minify": {
+        "label": "ui:options.minify"
+       }
+      },
+      "limits": [
+       "MAX_INPUT",
+       "LIVE_INPUT"
+      ],
+      "keyphrases": [
+       "svg in css",
+       "svg data uri"
+      ]
+     },
+     "title": "SVG in CSS-Data-URI umwandeln",
+     "description": "Ein SVG in eine Data-URI für CSS background-image oder mask-image umwandeln, URL-kodiert oder als Base64, mit Vorschau. Alles im Tab: nichts wird gesendet.",
+     "draft": true,
+     "keywords": [
+      "svg in css",
+      "svg in data uri",
+      "svg background-image",
+      "svg mask-image",
+      "svg für css kodieren",
+      "svg url encoder"
+     ]
+    },
+    "body": "\n# SVG in CSS-Data-URI umwandeln\n\n{{facts.summary}}\n\n{{media.demo}}\n\nDas Tool SVG in CSS macht aus einem SVG eine `data:`-URI und schreibt sie als CSS-Zeile: ein `background-image`, ein `mask-image`, ein bloßes `url()` oder nur die URI. Es zeigt die Länge der URI in beiden Kodierungen und eine Vorschau des Bildes.\n\nEs arbeitet im Browser-Tab, offline: Das SVG wird nie irgendwohin gesendet. Die Vorschau zeigt das SVG als Bild, ein Skript darin läuft also nicht, und eine externe Datei wird nicht geladen.\n\n## So funktioniert es {#how}\n\nFügen Sie ein SVG in das linke Feld ein oder tippen Sie es ein, legen Sie eine Datei darauf ab oder öffnen Sie eine mit {{ui:options.openFile}}. Das CSS erscheint sofort rechts, mit einer Zeile, die seine Länge und die Länge in der anderen Kodierung nennt. Darunter zeigt eine Vorschau das Bild auf einem Schachbrettmuster, bei `mask-image` auch die Form als Maske.\n\nBei eingeschaltetem {{ui:options.minify}} lässt das Tool weg, was ein Browser nicht braucht: die XML-Deklaration, Kommentare, den Doctype und den Leerraum zwischen Tags. Text, Attributwerte und die `viewBox` bleiben, wie sie sind. Fehlt dem Wurzelelement der SVG-Namensraum, ergänzt das Tool ihn, da eine Data-URI ohne ihn nicht dargestellt wird, und ein Hinweis sagt es.\n\nIst das SVG kein wohlgeformtes XML, nennt die Zeile unter der Eingabe Zeile und Spalte des Fehlers; klicken Sie darauf, um den Cursor dorthin zu setzen. Ein SVG bis {{facts.limits.LIVE_INPUT}} Zeichen wird bei jeder Änderung umgewandelt, ein größeres einen Moment, nachdem Sie aufgehört haben zu tippen, in einem Hintergrund-Worker. Das Tool nimmt bis {{facts.limits.MAX_INPUT}} Zeichen.\n\n## Schritt für Schritt {#steps}\n\n### Ein SVG für CSS umwandeln {#tour.main}\n\n1. SVG einfügen: Das CSS ist sofort fertig, ohne XML-Kopf und Kommentar. {#step.main.paste}\n2. In Base64 ist diese URI länger; die Zeile darunter nennt beide Längen. {#step.main.base64}\n3. {{kit:copy.copy}} legt das CSS in die Zwischenablage. {#step.main.copy}\n\n### Ein Icon als Maske {#tour.mask}\n\n1. Als `mask-image` zeigt die Vorschau auch die Form in der Textfarbe gemalt. {#step.mask.output}\n\n### Korrekturen und Fehler {#tour.errors}\n\n1. Einem von einer Webseite kopierten SVG fehlt oft der Namensraum: Das Tool ergänzt ihn und sagt es. {#step.errors.xmlns}\n2. Ein offen gelassenes Tag: Das Tool nennt Zeile und Spalte und liefert kein CSS. {#step.errors.broken}\n\n## Einstellungen {#settings}\n\n{{facts.settings}}\n\n- Was das Ergebnis ist: eine ganze `background-image`- oder `mask-image`-Deklaration, ein `url()`-Wert oder die bloße Data-URI. {#setting.output}\n- Wie das SVG in der URI geschrieben wird. URL-kodiert bleibt lesbar und ist bei reinem ASCII meist kürzer; Base64 kann kürzer sein, wenn das SVG viel Text in anderen Alphabeten enthält. {#setting.encoding}\n- Entfernt, was das Bild nicht verändert: die XML-Deklaration, Kommentare, den Doctype, Leerraum zwischen Tags. {#setting.minify}\n\n## Grenzen {#limits}\n\n{{facts.limits}}\n\n## Was auf Ihrem Computer bleibt {#privacy}\n\n{{facts.history}}\n\n## Vom neuen Tab aus {#new-tab}\n\n{{facts.newTab}}\n\n## Fragen und Antworten {#faq}\n\n### Wie nutze ich ein SVG als CSS-Hintergrundbild? {#faq.background}\n\nFügen Sie das SVG ein und lassen Sie {{ui:options.output}} auf `background-image`. Das Tool schreibt eine ganze Deklaration, etwa `background-image: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' …\");`, und {{kit:copy.copy}} legt sie in die Zwischenablage. Das Bild steckt als `data:`-URI im CSS ([RFC 2397, Abschnitt 3](https://www.rfc-editor.org/rfc/rfc2397.html#section-3)), die Seite braucht also keine eigene Datei. Für eine andere Eigenschaft wählen Sie `url()` und setzen den Wert dorthin, wo Sie ihn brauchen; `Data URI` liefert die bloße URI, etwa für das `src` eines `<img>`.\n\n### Soll ich URL-Kodierung oder Base64 nehmen? {#faq.encoding}\n\nWas kürzer ist, und die Zeile unter dem Ergebnis sagt es: Sie nennt die Länge in der aktuellen Kodierung und in der anderen und markiert die andere als kürzer, wenn sie es ist. Bei einem SVG in reinem ASCII ist die URL-Kodierung meist kürzer und bleibt lesbar: Ein kleines Icon braucht 144 Zeichen URL-kodiert und 174 in Base64. Base64 schreibt 4 Zeichen für je 3 Bytes ([RFC 4648, Abschnitt 4](https://www.rfc-editor.org/rfc/rfc4648.html#section-4)), die URL-Kodierung dagegen 3 für jedes Byte eines Buchstabens außerhalb von ASCII, bei einem SVG mit viel Text in einem anderen Alphabet kann Base64 also kürzer sein.\n\n### Welche Zeichen kodiert es, und warum wird # als %23 geschrieben? {#faq.characters}\n\nNur, was kodiert werden muss, als `%` und zwei Hex-Ziffern ([RFC 3986, Abschnitt 2.1](https://www.rfc-editor.org/rfc/rfc3986.html#section-2.1)): `%`; `#`, das das Fragment beginnen und den Rest der URI abschneiden würde ([RFC 3986, Abschnitt 3.5](https://www.rfc-editor.org/rfc/rfc3986.html#section-3.5)); `\"`, das `url(\"…\")` beenden würde; `\\`, das in CSS ein Escape beginnt; `&` für ein HTML-Attribut; `<` und `>`; Steuerzeichen, darunter Zeilenumbrüche und Tabulatoren; und jedes Zeichen außerhalb von ASCII, als die Bytes seines UTF-8. Leerzeichen, `'`, `=`, `/` und der Rest bleiben, wie sie sind. Attributwerte in doppelten Anführungszeichen werden in einfachen umgeschrieben, brauchen also in `url(\"…\")` keine Kodierung; ein Wert mit einem Apostroph behält seine doppelten Anführungszeichen, als `%22` geschrieben.\n\n### Warum wird mein SVG-Hintergrundbild nicht angezeigt? {#faq.not-showing}\n\nDie üblichen Ursachen sind das, was das Tool behebt. Ein SVG ohne den SVG-Namensraum am Wurzelelement, wie ein von einer Webseite kopiertes es oft ist, wird aus einer Data-URI nicht gezeichnet: Das Tool ergänzt ihn und sagt {{ui:notes.addedXmlns}} Ein SVG, das `xlink:href` ohne Deklaration des Präfixes nutzt: {{ui:notes.addedXlink}} Ein unkodiertes `#`, wie in der Farbe `#ff0000`, schneidet die URI ab; das Tool schreibt es als `%23`. Ein Skript und eine Datei, auf die das SVG verweist, funktionieren in einem CSS-Bild gar nicht: {{ui:notes.activeContent}}\n\n### Warum heißt es, mein SVG sei kein wohlgeformtes XML? {#faq.invalid}\n\nEine Data-URI wird als XML gelesen, daher prüft das Tool das SVG als XML ([XML 1.0, Abschnitt 2.1](https://www.w3.org/TR/xml/#sec-well-formed)). Ist es das nicht, sagt das Tool {{ui:errors.notWellFormed}} Nennt der Parser des Browsers eine Stelle, gibt die Meldung Zeile und Spalte an; klicken Sie darauf, um den Cursor dorthin zu setzen. Die üblichen Ursachen sind ein offen gelassenes Tag, zwei Wurzelelemente, ein Präfix wie `inkscape:` ohne Deklaration und eine Entität wie `&nbsp;`, die XML nicht definiert ([XML 1.0, Entity Declared](https://www.w3.org/TR/xml/#wf-entdeclared)). Ein Dokument, dessen Wurzel nicht `<svg>` ist, etwa ein SVG, das mit dem umgebenden HTML kopiert wurde, wird mit dem Namen seiner Wurzel abgelehnt.\n\n### Wie ändere ich die Farbe eines SVG-Icons in CSS? {#faq.color}\n\nEntweder ändern Sie das `fill` im SVG und wandeln es erneut um, oder Sie wählen `mask-image` in {{ui:options.output}}. Als Maske zeigt die Form den eigenen Hintergrund des Elements, wo das SVG deckend ist ([CSS Masking, mask-image](https://www.w3.org/TR/css-masking-1/#the-mask-image)), `background-color: currentColor` malt sie also in der Textfarbe. Die Vorschau zeigt die Form dann ein zweites Mal, so gemalt.\n\n### Was entfernt {{ui:options.minify}}? {#faq.minify}\n\nWas ein Browser nicht zeichnet: die XML-Deklaration, Kommentare, den Doctype und den Leerraum zwischen Tags. In Tags lässt es ein Leerzeichen zwischen Attributen und schreibt einen Zeilenumbruch oder Tabulator in einem Wert als das Leerzeichen, als das XML ihn liest ([XML 1.0, Abschnitt 3.3.3](https://www.w3.org/TR/xml/#AVNormalize)). Leerraum in `<text>`, `<foreignObject>`, `<style>` und `<script>` bleibt, ebenso ein Doctype, der Entitäten deklariert. Es rundet keine Zahlen, schreibt keine Pfade um und ändert weder Attributwerte noch ihre Reihenfolge, noch `viewBox`, `width` oder `height`, das Bild behält also Größe und Proportionen; wie groß es gezeichnet wird, bestimmt CSS, etwa [`background-size`](https://www.w3.org/TR/css-backgrounds-3/#background-size).\n\n### Wie groß darf ein SVG sein? {#faq.limits}\n\nBis {{facts.limits.MAX_INPUT}} Zeichen oder eine Datei mit so vielen Bytes; darüber sagt das Tool {{ui:messages.tooLarge max=MAX_INPUT}} Eine größere Datei: {{ui:messages.fileTooLarge max=MAX_INPUT}} Bis {{facts.limits.LIVE_INPUT}} Zeichen werden bei jeder Änderung umgewandelt. Ein größeres SVG wird einen Moment, nachdem Sie aufgehört haben zu tippen, in einem Hintergrund-Worker umgewandelt, und {{ui:messages.working}} erscheint währenddessen. Ein sehr langes Ergebnis wird teilweise gezeigt, und {{kit:copy.copy}} nimmt trotzdem alles.\n\n### Wird das eingefügte SVG irgendwohin gesendet? {#faq.sent}\n\nNein. Das Tool wandelt im Browser-Tab um, und sein Code stellt keine Netzwerkanfrage, es funktioniert also auch offline. Die Vorschau zeigt das SVG als Bild, ein Skript darin läuft also nicht, und eine Datei, auf die es verweist, wird nicht geladen. Mit Pro speichert der Verlauf das SVG und das Ergebnis in diesem Browser im Klartext: Ein Master-Passwort verschlüsselt es nicht. Er speichert nie den Namen einer geöffneten Datei und ein großes SVG gar nicht: {{ui:messages.notKept}}\n\n## Verwandte Tools {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   },
    "en": {
     "front": {
      "slug": "svg-to-css",
@@ -764,6 +818,223 @@
      ]
     },
     "body": "\n# SVG to CSS data URI converter\n\n{{facts.summary}}\n\n{{media.demo}}\n\nThe SVG to CSS tool turns an SVG into a `data:` URI and writes it as a CSS line: a `background-image`, a `mask-image`,\na bare `url()` or the URI alone. It shows the length of the URI in both encodings and a preview of the image.\n\nIt works in the browser tab, offline: the SVG is never sent anywhere. The preview shows the SVG as an image, so a\nscript in it does not run and an external file does not load.\n\n## How it works {#how}\n\nPaste or type an SVG into the left field, drop a file on it, or open one with {{ui:options.openFile}}. The CSS appears\non the right at once, with a line that gives its length and the length in the other encoding. Under it a preview shows\nthe image on a checkerboard, and for `mask-image` also the shape as a mask.\n\nWith {{ui:options.minify}} on, the tool drops what a browser does not need: the XML declaration, comments, the doctype\nand the white space between tags. Text, attribute values and the `viewBox` stay as they are. If the root element lacks\nthe SVG namespace the tool adds it, since a data URI does not render without it, and a note says so.\n\nIf the SVG is not well-formed XML, the line under the input names the line and the column of the error; press it to\nput the caret there. An SVG of up to {{facts.limits.LIVE_INPUT}} characters is converted on every edit, a larger one a\nmoment after you stop typing, in a background worker. The tool takes up to {{facts.limits.MAX_INPUT}} characters.\n\n## Step by step {#steps}\n\n### Convert an SVG for CSS {#tour.main}\n\n1. Paste an SVG: the CSS is ready at once, without the XML header and the comment. {#step.main.paste}\n2. In Base64 this URI is longer; the line below gives both lengths. {#step.main.base64}\n3. {{kit:copy.copy}} puts the CSS on the clipboard. {#step.main.copy}\n\n### An icon as a mask {#tour.mask}\n\n1. As `mask-image`, the preview also shows the shape painted in the text colour. {#step.mask.output}\n\n### Fixes and errors {#tour.errors}\n\n1. An SVG copied from a web page often lacks its namespace: the tool adds it and says so. {#step.errors.xmlns}\n2. A tag left open: the tool names the line and the column, and gives no CSS. {#step.errors.broken}\n\n## Settings {#settings}\n\n{{facts.settings}}\n\n- What the result is: a whole `background-image` or `mask-image` declaration, a `url()` value, or the bare data URI.\n  {#setting.output}\n- How the SVG is written in the URI. URL-encoded keeps it readable and is usually shorter for plain ASCII; Base64 can be\n  shorter when the SVG holds much text in other alphabets. {#setting.encoding}\n- Removes what does not change the picture: the XML declaration, comments, the doctype, white space between tags.\n  {#setting.minify}\n\n## Limits {#limits}\n\n{{facts.limits}}\n\n## What stays on your computer {#privacy}\n\n{{facts.history}}\n\n## From the new tab {#new-tab}\n\n{{facts.newTab}}\n\n## Questions and answers {#faq}\n\n### How do I use an SVG as a CSS background image? {#faq.background}\n\nPaste the SVG and keep {{ui:options.output}} at `background-image`. The tool writes a whole declaration, such as\n`background-image: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' …\");`, and\n{{kit:copy.copy}} puts it on the clipboard. The image is inside the CSS as a `data:` URI\n([RFC 2397, section 3](https://www.rfc-editor.org/rfc/rfc2397.html#section-3)), so the page needs no separate file. For\nanother property, choose `url()` and put the value where you need it; `Data URI` gives the bare URI, for an `<img>`\n`src`, for example.\n\n### Should I use URL encoding or Base64? {#faq.encoding}\n\nWhichever is shorter, and the line under the result says it: it gives the length in the current encoding and in the\nother one, and marks the other as shorter when it is. For an SVG in plain ASCII, URL encoding is usually shorter and\nstays readable: a small icon takes 144 characters URL-encoded and 174 in Base64. Base64 writes 4 characters for every\n3 bytes ([RFC 4648, section 4](https://www.rfc-editor.org/rfc/rfc4648.html#section-4)), while URL encoding writes 3 for every\nbyte of a letter outside ASCII, so for an SVG with much text in another alphabet Base64 can be shorter.\n\n### Which characters does it encode, and why is # written as %23? {#faq.characters}\n\nOnly what has to be encoded, as `%` and two hex digits\n([RFC 3986, section 2.1](https://www.rfc-editor.org/rfc/rfc3986.html#section-2.1)): `%`; `#`, which would start the\nfragment and cut the rest of the URI off ([RFC 3986, section 3.5](https://www.rfc-editor.org/rfc/rfc3986.html#section-3.5));\n`\"`, which would end `url(\"…\")`; `\\`, which starts an escape in CSS; `&`, for an HTML attribute; `<` and `>`; control\ncharacters, line breaks and tabs among them; and every character outside ASCII, as the bytes of its UTF-8. Spaces,\n`'`, `=`, `/` and the rest stay as they are. Attribute values in double quotes are rewritten in single quotes, so they\nneed no encoding inside `url(\"…\")`; a value that holds an apostrophe keeps its double quotes, written as `%22`.\n\n### Why is my SVG background image not showing? {#faq.not-showing}\n\nThe usual causes are what the tool fixes. An SVG without the SVG namespace on its root, as one copied from a web page\noften is, is not drawn from a data URI: the tool adds it and says {{ui:notes.addedXmlns}} An SVG that uses `xlink:href`\nwithout declaring the prefix: {{ui:notes.addedXlink}} A `#` left unencoded, as in a color `#ff0000`, cuts the URI off;\nthe tool writes it as `%23`. A script and a file the SVG refers to do not work in a CSS image at all:\n{{ui:notes.activeContent}}\n\n### Why does it say my SVG is not well-formed XML? {#faq.invalid}\n\nA data URI is read as XML, so the tool checks the SVG as XML\n([XML 1.0, section 2.1](https://www.w3.org/TR/xml/#sec-well-formed)). When it is not, the tool says\n{{ui:errors.notWellFormed}} When the browser's parser names a place, the\nmessage gives the line and the column; press it to put the caret there. The usual causes are a tag left open, two root\nelements, a prefix such as `inkscape:` used without its declaration, and an entity such as `&nbsp;` that XML does not\ndefine ([XML 1.0, Entity Declared](https://www.w3.org/TR/xml/#wf-entdeclared)). A document whose root is not `<svg>`,\nsuch as an SVG copied with the HTML around it, is refused with the name of its root.\n\n### How do I change the color of an SVG icon in CSS? {#faq.color}\n\nEither change the `fill` in the SVG and convert it again, or choose `mask-image` in {{ui:options.output}}. As a mask,\nthe shape shows the element's own background where the SVG is opaque\n([CSS Masking, mask-image](https://www.w3.org/TR/css-masking-1/#the-mask-image)), so `background-color: currentColor`\npaints it in the text color. The preview then shows the shape a second time, painted that way.\n\n### What does {{ui:options.minify}} remove? {#faq.minify}\n\nWhat a browser does not draw: the XML declaration, comments, the doctype and the white space between tags. Inside tags\nit leaves one space between attributes, and writes a line break or a tab in a value as the space XML reads it as\n([XML 1.0, section 3.3.3](https://www.w3.org/TR/xml/#AVNormalize)). White space inside `<text>`, `<foreignObject>`,\n`<style>` and `<script>` stays, and so does a doctype that declares entities. It does not round numbers, rewrite paths\nor change attribute values, their order, the `viewBox`, `width` or `height`, so the image keeps its size and\nproportions; how large it is drawn is up to CSS, such as\n[`background-size`](https://www.w3.org/TR/css-backgrounds-3/#background-size).\n\n### How large an SVG can it take? {#faq.limits}\n\nUp to {{facts.limits.MAX_INPUT}} characters, or a file of as many bytes; above that the tool says\n{{ui:messages.tooLarge max=MAX_INPUT}} A larger file: {{ui:messages.fileTooLarge max=MAX_INPUT}} Up to\n{{facts.limits.LIVE_INPUT}} characters are converted on every edit. A larger SVG is converted a moment after you stop\ntyping, in a background worker, and {{ui:messages.working}} shows meanwhile. A very long result is shown in part, and\n{{kit:copy.copy}} still takes all of it.\n\n### Is the SVG I paste sent anywhere? {#faq.sent}\n\nNo. The tool converts in the browser tab and its code makes no network request, so it works offline too. The preview\nshows the SVG as an image, so a script in it does not run and a file it refers to does not load. With Pro, the history\nkeeps the SVG and the result in this browser, in clear: a master password does not encrypt it. It never keeps the name\nof a file you opened, and a large SVG not at all: {{ui:messages.notKept}}\n\n## Related tools {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   },
+   "es": {
+    "front": {
+     "slug": "svg-to-css",
+     "params": {
+      "demo": {
+       "tour": "main",
+       "poster": "converted"
+      },
+      "settings": {
+       "output": {
+        "label": "ui:options.output",
+        "values": {
+         "background-image": "background-image",
+         "mask-image": "mask-image",
+         "url": "url()",
+         "data-uri": "Data URI"
+        },
+        "shot": "mask"
+       },
+       "encoding": {
+        "label": "ui:options.encoding",
+        "values": {
+         "url": "ui:options.urlEncoded",
+         "base64": "Base64"
+        },
+        "shot": "base64"
+       },
+       "minify": {
+        "label": "ui:options.minify"
+       }
+      },
+      "limits": [
+       "MAX_INPUT",
+       "LIVE_INPUT"
+      ],
+      "keyphrases": [
+       "svg a css",
+       "svg data uri"
+      ]
+     },
+     "title": "Conversor de SVG a data URI para CSS",
+     "description": "Convierte un SVG en un data URI para background-image o mask-image de CSS, con codificación URL o Base64 y vista previa. Todo en la pestaña: no se envía nada.",
+     "draft": true,
+     "keywords": [
+      "svg a css",
+      "svg a data uri",
+      "svg background-image",
+      "svg mask-image",
+      "codificar svg para css",
+      "codificador url de svg"
+     ]
+    },
+    "body": "\n# Conversor de SVG a data URI para CSS\n\n{{facts.summary}}\n\n{{media.demo}}\n\nLa herramienta SVG to CSS convierte un SVG en un URI `data:` y lo escribe como una línea de CSS: un `background-image`, un\n`mask-image`, un `url()` suelto o solo el URI. Muestra la longitud del URI en ambas codificaciones y una vista previa de la\nimagen.\n\nFunciona en la pestaña del navegador, sin conexión: el SVG no se envía a ningún sitio. La vista previa muestra el SVG como\nimagen, así que un script dentro no se ejecuta y un archivo externo no se carga.\n\n## Cómo funciona {#how}\n\nPega o escribe un SVG en el campo de la izquierda, suelta un archivo sobre él o abre uno con {{ui:options.openFile}}. El\nCSS aparece a la derecha al instante, con una línea que da su longitud y la longitud en la otra codificación. Debajo, una\nvista previa muestra la imagen sobre un damero, y para `mask-image` también la forma como máscara.\n\nCon {{ui:options.minify}} activado, la herramienta quita lo que un navegador no necesita: la declaración XML, los\ncomentarios, el doctype y el espacio en blanco entre etiquetas. El texto, los valores de atributos y el `viewBox` se\nquedan como están. Si el elemento raíz no tiene el espacio de nombres SVG, la herramienta lo añade, ya que un data URI no\nse dibuja sin él, y una nota lo dice.\n\nSi el SVG no es XML bien formado, la línea bajo la entrada nombra la línea y la columna del error; púlsala para poner el\ncursor ahí. Un SVG de hasta {{facts.limits.LIVE_INPUT}} caracteres se convierte con cada edición, uno mayor un momento\ndespués de que dejas de escribir, en un worker en segundo plano. La herramienta admite hasta {{facts.limits.MAX_INPUT}}\ncaracteres.\n\n## Paso a paso {#steps}\n\n### Convertir un SVG para CSS {#tour.main}\n\n1. Pega un SVG: el CSS está listo al instante, sin la cabecera XML ni el comentario. {#step.main.paste}\n2. En Base64 este URI es más largo; la línea de abajo da ambas longitudes. {#step.main.base64}\n3. {{kit:copy.copy}} pone el CSS en el portapapeles. {#step.main.copy}\n\n### Un icono como máscara {#tour.mask}\n\n1. Como `mask-image`, la vista previa muestra también la forma pintada con el color del texto. {#step.mask.output}\n\n### Correcciones y errores {#tour.errors}\n\n1. Un SVG copiado de una página web suele carecer de su espacio de nombres: la herramienta lo añade y lo dice.\n   {#step.errors.xmlns}\n2. Una etiqueta sin cerrar: la herramienta nombra la línea y la columna, y no da CSS. {#step.errors.broken}\n\n## Ajustes {#settings}\n\n{{facts.settings}}\n\n- Qué es el resultado: una declaración `background-image` o `mask-image` entera, un valor `url()` o el data URI solo.\n  {#setting.output}\n- Cómo se escribe el SVG en el URI. La codificación URL lo mantiene legible y suele ser más corta para ASCII sencillo;\n  Base64 puede ser más corto cuando el SVG contiene mucho texto en otros alfabetos. {#setting.encoding}\n- Quita lo que no cambia la imagen: la declaración XML, los comentarios, el doctype y el espacio en blanco entre\n  etiquetas. {#setting.minify}\n\n## Límites {#limits}\n\n{{facts.limits}}\n\n## Qué se queda en tu ordenador {#privacy}\n\n{{facts.history}}\n\n## Desde la pestaña nueva {#new-tab}\n\n{{facts.newTab}}\n\n## Preguntas y respuestas {#faq}\n\n### ¿Cómo uso un SVG como imagen de fondo en CSS? {#faq.background}\n\nPega el SVG y deja {{ui:options.output}} en `background-image`. La herramienta escribe una declaración entera, como\n`background-image: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' …\");`, y {{kit:copy.copy}} la pone\nen el portapapeles. La imagen va dentro del CSS como un URI `data:`\n([RFC 2397, sección 3](https://www.rfc-editor.org/rfc/rfc2397.html#section-3)), así que la página no necesita un archivo\naparte. Para otra propiedad, elige `url()` y pon el valor donde lo necesites; `Data URI` da el URI solo, para el `src` de\nun `<img>`, por ejemplo.\n\n### ¿Debo usar codificación URL o Base64? {#faq.encoding}\n\nLa que sea más corta, y la línea bajo el resultado lo dice: da la longitud en la codificación actual y en la otra, y marca\nla otra como más corta cuando lo es. Para un SVG en ASCII sencillo, la codificación URL suele ser más corta y sigue siendo\nlegible: un icono pequeño ocupa 144 caracteres codificado en URL y 174 en Base64. Base64 escribe 4 caracteres por cada 3\nbytes ([RFC 4648, sección 4](https://www.rfc-editor.org/rfc/rfc4648.html#section-4)), mientras que la codificación URL\nescribe 3 por cada byte de una letra fuera de ASCII, así que para un SVG con mucho texto en otro alfabeto Base64 puede ser\nmás corto.\n\n### ¿Qué caracteres codifica, y por qué # se escribe %23? {#faq.characters}\n\nSolo lo que hay que codificar, como `%` y dos dígitos hex\n([RFC 3986, sección 2.1](https://www.rfc-editor.org/rfc/rfc3986.html#section-2.1)): `%`; `#`, que empezaría el fragmento y\ncortaría el resto del URI ([RFC 3986, sección 3.5](https://www.rfc-editor.org/rfc/rfc3986.html#section-3.5)); `\"`, que\nterminaría `url(\"…\")`; `\\`, que en CSS inicia un escape; `&`, para un atributo HTML; `<` y `>`; los caracteres de control,\nentre ellos saltos de línea y tabuladores; y todo carácter fuera de ASCII, como los bytes de su UTF-8. Los espacios, `'`,\n`=`, `/` y el resto se quedan como están. Los valores de atributos entre comillas dobles se reescriben entre comillas\nsimples, para que no necesiten codificación dentro de `url(\"…\")`; un valor que contiene un apóstrofo conserva sus comillas\ndobles, escritas como `%22`.\n\n### ¿Por qué no se muestra mi imagen de fondo SVG? {#faq.not-showing}\n\nLas causas habituales son las que corrige la herramienta. Un SVG sin el espacio de nombres SVG en su raíz, como suele\npasar con uno copiado de una página web, no se dibuja desde un data URI: la herramienta lo añade y dice\n{{ui:notes.addedXmlns}} Un SVG que usa `xlink:href` sin declarar el prefijo: {{ui:notes.addedXlink}} Un `#` sin codificar,\ncomo en un color `#ff0000`, corta el URI; la herramienta lo escribe como `%23`. Un script y un archivo al que se refiere\nel SVG no funcionan en absoluto en una imagen de CSS: {{ui:notes.activeContent}}\n\n### ¿Por qué dice que mi SVG no es XML bien formado? {#faq.invalid}\n\nUn data URI se lee como XML, así que la herramienta comprueba el SVG como XML\n([XML 1.0, sección 2.1](https://www.w3.org/TR/xml/#sec-well-formed)). Cuando no lo es, la herramienta dice\n{{ui:errors.notWellFormed}} Cuando el analizador del navegador nombra un lugar, el mensaje da la línea y la columna;\npúlsalo para poner el cursor ahí. Las causas habituales son una etiqueta sin cerrar, dos elementos raíz, un prefijo como\n`inkscape:` usado sin su declaración y una entidad como `&nbsp;` que XML no define\n([XML 1.0, Entity Declared](https://www.w3.org/TR/xml/#wf-entdeclared)). Un documento cuya raíz no es `<svg>`, como un SVG\ncopiado con el HTML que lo rodea, se rechaza con el nombre de su raíz.\n\n### ¿Cómo cambio el color de un icono SVG en CSS? {#faq.color}\n\nO cambias el `fill` en el SVG y lo conviertes otra vez, o eliges `mask-image` en {{ui:options.output}}. Como máscara, la\nforma muestra el fondo propio del elemento donde el SVG es opaco\n([CSS Masking, mask-image](https://www.w3.org/TR/css-masking-1/#the-mask-image)), así que `background-color: currentColor`\nla pinta con el color del texto. La vista previa muestra entonces la forma una segunda vez, pintada así.\n\n### ¿Qué quita {{ui:options.minify}}? {#faq.minify}\n\nLo que un navegador no dibuja: la declaración XML, los comentarios, el doctype y el espacio en blanco entre etiquetas.\nDentro de las etiquetas deja un espacio entre atributos, y escribe un salto de línea o un tabulador en un valor como el\nespacio con que lo lee XML ([XML 1.0, sección 3.3.3](https://www.w3.org/TR/xml/#AVNormalize)). El espacio en blanco dentro\nde `<text>`, `<foreignObject>`, `<style>` y `<script>` se queda, y también un doctype que declara entidades. No redondea\nnúmeros, no reescribe rutas ni cambia los valores de atributos, su orden, el `viewBox`, `width` o `height`, así que la\nimagen conserva su tamaño y proporciones; el tamaño con que se dibuja depende de CSS, como\n[`background-size`](https://www.w3.org/TR/css-backgrounds-3/#background-size).\n\n### ¿Qué tamaño de SVG admite? {#faq.limits}\n\nHasta {{facts.limits.MAX_INPUT}} caracteres, o un archivo de tantos bytes; por encima, la herramienta dice\n{{ui:messages.tooLarge max=MAX_INPUT}} Un archivo mayor: {{ui:messages.fileTooLarge max=MAX_INPUT}} Hasta\n{{facts.limits.LIVE_INPUT}} caracteres se convierten con cada edición. Un SVG mayor se convierte un momento después de que\ndejas de escribir, en un worker en segundo plano, y mientras tanto se muestra {{ui:messages.working}}. Un resultado muy\nlargo se muestra en parte, y {{kit:copy.copy}} sigue tomándolo entero.\n\n### ¿Se envía a algún sitio el SVG que pego? {#faq.sent}\n\nNo. La herramienta convierte en la pestaña del navegador y su código no hace ninguna petición de red, así que funciona\ntambién sin conexión. La vista previa muestra el SVG como imagen, así que un script dentro no se ejecuta y un archivo al\nque se refiere no se carga. Con Pro, el historial guarda el SVG y el resultado en este navegador, en claro: una\ncontraseña maestra no lo cifra. Nunca guarda el nombre de un archivo que abriste, y un SVG grande no se guarda en\nabsoluto: {{ui:messages.notKept}}\n\n## Herramientas relacionadas {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   },
+   "fr": {
+    "front": {
+     "slug": "svg-to-css",
+     "params": {
+      "demo": {
+       "tour": "main",
+       "poster": "converted"
+      },
+      "settings": {
+       "output": {
+        "label": "ui:options.output",
+        "values": {
+         "background-image": "background-image",
+         "mask-image": "mask-image",
+         "url": "url()",
+         "data-uri": "Data URI"
+        },
+        "shot": "mask"
+       },
+       "encoding": {
+        "label": "ui:options.encoding",
+        "values": {
+         "url": "ui:options.urlEncoded",
+         "base64": "Base64"
+        },
+        "shot": "base64"
+       },
+       "minify": {
+        "label": "ui:options.minify"
+       }
+      },
+      "limits": [
+       "MAX_INPUT",
+       "LIVE_INPUT"
+      ],
+      "keyphrases": [
+       "svg en css",
+       "uri de données svg"
+      ]
+     },
+     "title": "Convertisseur de SVG en URI de données CSS",
+     "description": "Transformez un SVG en URI de données pour background-image ou mask-image en CSS, encodé en URL ou en Base64, avec aperçu. Tout reste dans l’onglet.",
+     "draft": true,
+     "keywords": [
+      "svg en css",
+      "svg en uri de données",
+      "svg background-image",
+      "svg mask-image",
+      "encoder un svg pour css",
+      "encodeur d’url svg",
+      "svg to css"
+     ]
+    },
+    "body": "\n# Convertisseur de SVG en URI de données CSS\n\n{{facts.summary}}\n\n{{media.demo}}\n\nL’outil SVG vers CSS transforme un SVG en URI `data:` et l’écrit comme une ligne de CSS : un `background-image`, un\n`mask-image`, un simple `url()` ou l’URI seule. Il montre la longueur de l’URI dans les deux encodages et un aperçu de\nl’image.\n\nIl fonctionne dans l’onglet du navigateur, hors ligne : le SVG n’est jamais envoyé ailleurs. L’aperçu montre le SVG comme\nune image : un script qu’il contient ne s’exécute donc pas et un fichier externe ne se charge pas.\n\n## Comment ça marche {#how}\n\nCollez ou saisissez un SVG dans le champ de gauche, déposez un fichier dessus, ou ouvrez-en un avec\n{{ui:options.openFile}}. Le CSS apparaît aussitôt à droite, avec une ligne qui donne sa longueur et la longueur dans\nl’autre encodage. Dessous, un aperçu montre l’image sur un damier, et pour `mask-image` aussi la forme comme masque.\n\nAvec {{ui:options.minify}} activé, l’outil retire ce dont un navigateur n’a pas besoin : la déclaration XML, les\ncommentaires, le doctype et les espaces entre les balises. Le texte, les valeurs d’attributs et la `viewBox` restent tels\nquels. Si l’élément racine n’a pas l’espace de noms SVG, l’outil l’ajoute, car une URI de données ne s’affiche pas\nsans lui, et une note le dit.\n\nSi le SVG n’est pas du XML bien formé, la ligne sous l’entrée donne la ligne et la colonne de l’erreur ; appuyez dessus\npour y placer le curseur. Un SVG jusqu’à {{facts.limits.LIVE_INPUT}} caractères est converti à chaque modification, un\nplus grand un instant après la fin de la saisie, dans un worker en arrière-plan. L’outil accepte jusqu’à\n{{facts.limits.MAX_INPUT}} caractères.\n\n## Pas à pas {#steps}\n\n### Convertir un SVG pour CSS {#tour.main}\n\n1. Collez un SVG : le CSS est prêt aussitôt, sans l’en-tête XML ni le commentaire. {#step.main.paste}\n2. En Base64, cette URI est plus longue ; la ligne dessous donne les deux longueurs. {#step.main.base64}\n3. {{kit:copy.copy}} copie le CSS. {#step.main.copy}\n\n### Une icône comme masque {#tour.mask}\n\n1. En `mask-image`, l’aperçu montre aussi la forme peinte dans la couleur du texte. {#step.mask.output}\n\n### Corrections et erreurs {#tour.errors}\n\n1. Un SVG copié d’une page web n’a souvent pas son espace de noms : l’outil l’ajoute et le dit. {#step.errors.xmlns}\n2. Une balise laissée ouverte : l’outil nomme la ligne et la colonne, et ne donne pas de CSS. {#step.errors.broken}\n\n## Réglages {#settings}\n\n{{facts.settings}}\n\n- Ce qu’est le résultat : une déclaration `background-image` ou `mask-image` entière, une valeur `url()`, ou l’URI de\n  données seule. {#setting.output}\n- Comment le SVG est écrit dans l’URI. L’encodage en URL le garde lisible et est en général plus court pour de l’ASCII\n  simple ; le Base64 peut être plus court quand le SVG contient beaucoup de texte dans d’autres alphabets.\n  {#setting.encoding}\n- Retire ce qui ne change pas l’image : la déclaration XML, les commentaires, le doctype, les espaces entre les balises.\n  {#setting.minify}\n\n## Limites {#limits}\n\n{{facts.limits}}\n\n## Ce qui reste sur votre ordinateur {#privacy}\n\n{{facts.history}}\n\n## Depuis le nouvel onglet {#new-tab}\n\n{{facts.newTab}}\n\n## Questions et réponses {#faq}\n\n### Comment utiliser un SVG comme image de fond CSS ? {#faq.background}\n\nCollez le SVG et gardez {{ui:options.output}} sur `background-image`. L’outil écrit une déclaration entière, comme\n`background-image: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' …\");`, et {{kit:copy.copy}} la met\ndans le presse-papiers. L’image est dans le CSS comme une URI `data:`\n([RFC 2397, section 3](https://www.rfc-editor.org/rfc/rfc2397.html#section-3)), la page n’a donc pas besoin d’un fichier\nséparé. Pour une autre propriété, choisissez `url()` et mettez la valeur où il le faut ; `Data URI` donne l’URI seule,\npar exemple pour le `src` d’un `<img>`.\n\n### Faut-il utiliser l’encodage URL ou le Base64 ? {#faq.encoding}\n\nLe plus court, et la ligne sous le résultat le dit : elle donne la longueur dans l’encodage actuel et dans l’autre, et\nmarque l’autre comme plus court quand il l’est. Pour un SVG en ASCII simple, l’encodage URL est en général plus court et\nreste lisible : une petite icône prend 144 caractères encodée en URL et 174 en Base64. Le Base64 écrit 4 caractères pour\n3 octets ([RFC 4648, section 4](https://www.rfc-editor.org/rfc/rfc4648.html#section-4)), alors que l’encodage URL en\nécrit 3 par octet d’une lettre hors ASCII : pour un SVG avec beaucoup de texte dans un autre alphabet, le Base64 peut\ndonc être plus court.\n\n### Quels caractères encode-t-il, et pourquoi # est-il écrit %23 ? {#faq.characters}\n\nSeulement ce qui doit l’être, sous la forme `%` et deux chiffres hex\n([RFC 3986, section 2.1](https://www.rfc-editor.org/rfc/rfc3986.html#section-2.1)) : `%` ; `#`, qui ouvrirait le\nfragment et couperait le reste de l’URI ([RFC 3986, section 3.5](https://www.rfc-editor.org/rfc/rfc3986.html#section-3.5)) ;\n`\"`, qui terminerait `url(\"…\")` ; `\\`, qui ouvre un échappement en CSS ; `&`, pour un attribut HTML ; `<` et `>` ; les\ncaractères de contrôle, sauts de ligne et tabulations compris ; et tout caractère hors ASCII, comme les octets de son\nUTF-8. Les espaces, `'`, `=`, `/` et le reste restent tels quels. Les valeurs d’attributs entre guillemets doubles sont\nréécrites entre guillemets simples, pour ne pas avoir besoin d’encodage dans `url(\"…\")` ; une valeur qui contient une\napostrophe garde ses guillemets doubles, écrits `%22`.\n\n### Pourquoi mon image de fond SVG ne s’affiche-t-elle pas ? {#faq.not-showing}\n\nLes causes habituelles sont ce que l’outil corrige. Un SVG sans l’espace de noms SVG sur sa racine, comme l’est souvent\nun SVG copié d’une page web, n’est pas dessiné depuis une URI de données : l’outil l’ajoute et dit\n{{ui:notes.addedXmlns}} Un SVG qui utilise `xlink:href` sans déclarer le préfixe : {{ui:notes.addedXlink}} Un `#` non\nencodé, comme dans une couleur `#ff0000`, coupe l’URI ; l’outil l’écrit `%23`. Un script et un fichier auquel le SVG\nrenvoie ne fonctionnent pas du tout dans une image CSS : {{ui:notes.activeContent}}\n\n### Pourquoi dit-il que mon SVG n’est pas du XML bien formé ? {#faq.invalid}\n\nUne URI de données est lue comme du XML : l’outil contrôle donc le SVG comme du XML\n([XML 1.0, section 2.1](https://www.w3.org/TR/xml/#sec-well-formed)). Quand il ne l’est pas, l’outil dit\n{{ui:errors.notWellFormed}} Quand l’analyseur du navigateur nomme un endroit, le message donne la ligne et la colonne ;\nappuyez dessus pour y placer le curseur. Les causes habituelles sont une balise laissée ouverte, deux éléments racines,\nun préfixe comme `inkscape:` utilisé sans sa déclaration, et une entité comme `&nbsp;` que XML ne définit pas\n([XML 1.0, Entity Declared](https://www.w3.org/TR/xml/#wf-entdeclared)). Un document dont la racine n’est pas `<svg>`,\ncomme un SVG copié avec le HTML autour, est refusé avec le nom de sa racine.\n\n### Comment changer la couleur d’une icône SVG en CSS ? {#faq.color}\n\nSoit changez le `fill` dans le SVG et convertissez-le de nouveau, soit choisissez `mask-image` dans\n{{ui:options.output}}. Comme masque, la forme montre l’arrière-plan propre de l’élément là où le SVG est opaque\n([CSS Masking, mask-image](https://www.w3.org/TR/css-masking-1/#the-mask-image)) : `background-color: currentColor` la\npeint donc dans la couleur du texte. L’aperçu montre alors la forme une seconde fois, peinte ainsi.\n\n### Que retire {{ui:options.minify}} ? {#faq.minify}\n\nCe qu’un navigateur ne dessine pas : la déclaration XML, les commentaires, le doctype et les espaces entre les balises.\nDans les balises, il laisse une espace entre les attributs, et écrit un saut de ligne ou une tabulation dans une valeur\ncomme l’espace que XML y lit ([XML 1.0, section 3.3.3](https://www.w3.org/TR/xml/#AVNormalize)). Les espaces dans\n`<text>`, `<foreignObject>`, `<style>` et `<script>` restent, de même qu’un doctype qui déclare des entités. Il n’arrondit\npas les nombres, ne réécrit pas les chemins et ne change ni les valeurs d’attributs, ni leur ordre, ni la `viewBox`, la\n`width` ou la `height` : l’image garde donc sa taille et ses proportions ; la taille à laquelle elle est dessinée\ndépend du CSS, comme [`background-size`](https://www.w3.org/TR/css-backgrounds-3/#background-size).\n\n### Quelle taille de SVG peut-il prendre ? {#faq.limits}\n\nJusqu’à {{facts.limits.MAX_INPUT}} caractères, ou un fichier d’autant d’octets ; au-delà l’outil dit\n{{ui:messages.tooLarge max=MAX_INPUT}} Un fichier plus grand : {{ui:messages.fileTooLarge max=MAX_INPUT}} Jusqu’à\n{{facts.limits.LIVE_INPUT}} caractères sont convertis à chaque modification. Un SVG plus grand est converti un instant\naprès la fin de la saisie, dans un worker en arrière-plan, et {{ui:messages.working}} s’affiche entre-temps. Un\nrésultat très long est montré en partie, et {{kit:copy.copy}} le prend quand même en entier.\n\n### Le SVG que je colle est-il envoyé quelque part ? {#faq.sent}\n\nNon. L’outil convertit dans l’onglet du navigateur et son code ne fait aucune requête réseau : il fonctionne donc hors\nligne. L’aperçu montre le SVG comme une image : un script qu’il contient ne s’exécute pas et un fichier auquel il\nrenvoie ne se charge pas. Avec Pro, l’historique garde le SVG et le résultat dans ce navigateur, en clair : un mot de\npasse principal ne les chiffre pas. Il ne garde jamais le nom d’un fichier ouvert, et pas du tout un gros SVG :\n{{ui:messages.notKept}}\n\n## Outils liés {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   },
+   "pt_BR": {
+    "front": {
+     "slug": "svg-to-css",
+     "params": {
+      "demo": {
+       "tour": "main",
+       "poster": "converted"
+      },
+      "settings": {
+       "output": {
+        "label": "ui:options.output",
+        "values": {
+         "background-image": "background-image",
+         "mask-image": "mask-image",
+         "url": "url()",
+         "data-uri": "Data URI"
+        },
+        "shot": "mask"
+       },
+       "encoding": {
+        "label": "ui:options.encoding",
+        "values": {
+         "url": "ui:options.urlEncoded",
+         "base64": "Base64"
+        },
+        "shot": "base64"
+       },
+       "minify": {
+        "label": "ui:options.minify"
+       }
+      },
+      "limits": [
+       "MAX_INPUT",
+       "LIVE_INPUT"
+      ],
+      "keyphrases": [
+       "svg para css",
+       "svg data uri"
+      ]
+     },
+     "title": "Conversor de SVG para data URI em CSS",
+     "description": "Transforme um SVG em data URI para background-image ou mask-image do CSS, codificado como URL ou em Base64, com prévia. Tudo na aba: nada é enviado.",
+     "draft": true,
+     "keywords": [
+      "svg para css",
+      "svg para data uri",
+      "svg background-image",
+      "svg mask-image",
+      "codificar svg para css",
+      "codificador de url svg"
+     ]
+    },
+    "body": "\n# Conversor de SVG para data URI em CSS\n\n{{facts.summary}}\n\n{{media.demo}}\n\nA ferramenta SVG to CSS transforma um SVG em um URI `data:` e o escreve como uma linha de CSS: um `background-image`, um\n`mask-image`, um `url()` puro ou só o URI. Ela mostra o tamanho do URI nas duas codificações e uma prévia da imagem.\n\nFunciona na aba do navegador, offline: o SVG nunca é enviado a lugar nenhum. A prévia mostra o SVG como imagem, então um\nscript nele não roda e um arquivo externo não é carregado.\n\n## Como funciona {#how}\n\nCole ou digite um SVG no campo da esquerda, solte um arquivo sobre ele ou abra um com {{ui:options.openFile}}. O CSS\naparece à direita na hora, com uma linha que dá o seu tamanho e o tamanho na outra codificação. Embaixo, uma prévia\nmostra a imagem sobre um xadrez e, para `mask-image`, também a forma como máscara.\n\nCom {{ui:options.minify}} ativado, a ferramenta descarta o que o navegador não precisa: a declaração XML, os\ncomentários, o doctype e o espaço em branco entre as tags. Texto, valores de atributos e o `viewBox` ficam como estão.\nSe o elemento raiz não tem o namespace do SVG, a ferramenta o adiciona, pois um data URI não é renderizado sem ele, e\numa nota avisa.\n\nSe o SVG não é XML bem formado, a linha abaixo da entrada indica a linha e a coluna do erro; clique nela para levar o\ncursor até lá. Um SVG de até {{facts.limits.LIVE_INPUT}} caracteres é convertido a cada edição, um maior um instante\ndepois de você parar de digitar, em um worker em segundo plano. A ferramenta aceita até {{facts.limits.MAX_INPUT}}\ncaracteres.\n\n## Passo a passo {#steps}\n\n### Converter um SVG para CSS {#tour.main}\n\n1. Cole um SVG: o CSS fica pronto na hora, sem o cabeçalho XML e o comentário. {#step.main.paste}\n2. Em Base64 este URI é mais longo; a linha abaixo dá os dois tamanhos. {#step.main.base64}\n3. {{kit:copy.copy}} coloca o CSS na área de transferência. {#step.main.copy}\n\n### Um ícone como máscara {#tour.mask}\n\n1. Como `mask-image`, a prévia também mostra a forma pintada na cor do texto. {#step.mask.output}\n\n### Correções e erros {#tour.errors}\n\n1. Um SVG copiado de uma página web costuma não ter o namespace: a ferramenta o adiciona e avisa. {#step.errors.xmlns}\n2. Uma tag deixada aberta: a ferramenta indica a linha e a coluna e não dá CSS. {#step.errors.broken}\n\n## Configurações {#settings}\n\n{{facts.settings}}\n\n- O que é o resultado: uma declaração `background-image` ou `mask-image` completa, um valor `url()` ou o data URI puro.\n  {#setting.output}\n- Como o SVG é escrito no URI. Codificado como URL, ele fica legível e costuma ser mais curto para ASCII simples; o\n  Base64 pode ser mais curto quando o SVG tem muito texto em outros alfabetos. {#setting.encoding}\n- Remove o que não muda a imagem: a declaração XML, os comentários, o doctype e o espaço em branco entre as tags.\n  {#setting.minify}\n\n## Limites {#limits}\n\n{{facts.limits}}\n\n## O que fica no seu computador {#privacy}\n\n{{facts.history}}\n\n## A partir da nova guia {#new-tab}\n\n{{facts.newTab}}\n\n## Perguntas e respostas {#faq}\n\n### Como uso um SVG como imagem de fundo em CSS? {#faq.background}\n\nCole o SVG e mantenha {{ui:options.output}} em `background-image`. A ferramenta escreve uma declaração completa, como\n`background-image: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' …\");`, e {{kit:copy.copy}} a\ncoloca na área de transferência. A imagem está dentro do CSS como um URI `data:`\n([RFC 2397, seção 3](https://www.rfc-editor.org/rfc/rfc2397.html#section-3)), então a página não precisa de um arquivo\nseparado. Para outra propriedade, escolha `url()` e ponha o valor onde precisar; `Data URI` dá o URI puro, para o `src`\nde um `<img>`, por exemplo.\n\n### Devo usar codificação de URL ou Base64? {#faq.encoding}\n\nA que for mais curta, e a linha abaixo do resultado diz qual: ela dá o tamanho na codificação atual e na outra, e marca\na outra como mais curta quando for. Para um SVG em ASCII simples, a codificação de URL costuma ser mais curta e continua\nlegível: um ícone pequeno ocupa 144 caracteres codificado como URL e 174 em Base64. O Base64 escreve 4 caracteres para\ncada 3 bytes ([RFC 4648, seção 4](https://www.rfc-editor.org/rfc/rfc4648.html#section-4)), enquanto a codificação de URL\nescreve 3 para cada byte de uma letra fora do ASCII, então para um SVG com muito texto em outro alfabeto o Base64 pode\nser mais curto.\n\n### Que caracteres ele codifica, e por que # é escrito como %23? {#faq.characters}\n\nSó o que precisa ser codificado, como `%` e dois dígitos hexadecimais\n([RFC 3986, seção 2.1](https://www.rfc-editor.org/rfc/rfc3986.html#section-2.1)): `%`; `#`, que iniciaria o fragmento e\ncortaria o resto do URI ([RFC 3986, seção 3.5](https://www.rfc-editor.org/rfc/rfc3986.html#section-3.5)); `\"`, que\nencerraria o `url(\"…\")`; `\\`, que inicia um escape no CSS; `&`, por causa de um atributo HTML; `<` e `>`; caracteres de\ncontrole, entre eles quebras de linha e tabulações; e todo caractere fora do ASCII, como os bytes de seu UTF-8.\nEspaços, `'`, `=`, `/` e o resto ficam como estão. Valores de atributos entre aspas duplas são reescritos entre aspas\nsimples, para não precisarem de codificação dentro de `url(\"…\")`; um valor que contém um apóstrofo mantém suas aspas\nduplas, escritas como `%22`.\n\n### Por que minha imagem de fundo SVG não aparece? {#faq.not-showing}\n\nAs causas usuais são justamente o que a ferramenta corrige. Um SVG sem o namespace do SVG na raiz, como o copiado de uma\npágina web costuma ser, não é desenhado a partir de um data URI: a ferramenta o adiciona e diz {{ui:notes.addedXmlns}}\nUm SVG que usa `xlink:href` sem declarar o prefixo: {{ui:notes.addedXlink}} Um `#` sem codificar, como na cor\n`#ff0000`, corta o URI; a ferramenta o escreve como `%23`. Um script e um arquivo a que o SVG se refere não funcionam\nde jeito nenhum em uma imagem CSS: {{ui:notes.activeContent}}\n\n### Por que ele diz que meu SVG não é XML bem formado? {#faq.invalid}\n\nUm data URI é lido como XML, então a ferramenta verifica o SVG como XML\n([XML 1.0, seção 2.1](https://www.w3.org/TR/xml/#sec-well-formed)). Quando ele não é, a ferramenta diz\n{{ui:errors.notWellFormed}} Quando o parser do navegador nomeia um lugar, a mensagem dá a linha e a coluna; clique nela\npara levar o cursor até lá. As causas usuais são uma tag deixada aberta, dois elementos raiz, um prefixo como\n`inkscape:` usado sem sua declaração e uma entidade como `&nbsp;` que o XML não define\n([XML 1.0, Entity Declared](https://www.w3.org/TR/xml/#wf-entdeclared)). Um documento cuja raiz não é `<svg>`, como um\nSVG copiado com o HTML ao redor, é recusado com o nome de sua raiz.\n\n### Como mudo a cor de um ícone SVG em CSS? {#faq.color}\n\nOu você muda o `fill` no SVG e o converte de novo, ou escolhe `mask-image` em {{ui:options.output}}. Como máscara, a\nforma mostra o fundo do próprio elemento onde o SVG é opaco\n([CSS Masking, mask-image](https://www.w3.org/TR/css-masking-1/#the-mask-image)), então `background-color: currentColor`\na pinta na cor do texto. A prévia então mostra a forma uma segunda vez, pintada assim.\n\n### O que {{ui:options.minify}} remove? {#faq.minify}\n\nO que um navegador não desenha: a declaração XML, os comentários, o doctype e o espaço em branco entre as tags. Dentro\ndas tags, deixa um espaço entre os atributos e escreve uma quebra de linha ou uma tabulação em um valor como o espaço\nque o XML lê ([XML 1.0, seção 3.3.3](https://www.w3.org/TR/xml/#AVNormalize)). O espaço em branco dentro de `<text>`,\n`<foreignObject>`, `<style>` e `<script>` permanece, assim como um doctype que declara entidades. Ele não arredonda\nnúmeros, não reescreve caminhos e não muda os valores dos atributos, sua ordem, o `viewBox`, `width` ou `height`, então\na imagem mantém seu tamanho e proporções; o tamanho em que é desenhada fica por conta do CSS, como\n[`background-size`](https://www.w3.org/TR/css-backgrounds-3/#background-size).\n\n### Que tamanho de SVG ele aguenta? {#faq.limits}\n\nAté {{facts.limits.MAX_INPUT}} caracteres, ou um arquivo com esse número de bytes; acima disso a ferramenta diz\n{{ui:messages.tooLarge max=MAX_INPUT}} Um arquivo maior: {{ui:messages.fileTooLarge max=MAX_INPUT}} Até\n{{facts.limits.LIVE_INPUT}} caracteres são convertidos a cada edição. Um SVG maior é convertido um instante depois de\nvocê parar de digitar, em um worker em segundo plano, e {{ui:messages.working}} aparece enquanto isso. Um resultado\nmuito longo é mostrado em parte, e {{kit:copy.copy}} ainda leva tudo.\n\n### O SVG que eu colo é enviado para algum lugar? {#faq.sent}\n\nNão. A ferramenta converte na aba do navegador e seu código não faz nenhuma requisição de rede, então funciona offline\ntambém. A prévia mostra o SVG como imagem, então um script nele não roda e um arquivo a que ele se refere não é\ncarregado. Com o Pro, o histórico guarda o SVG e o resultado neste navegador, em claro: uma senha mestra não o\ncriptografa. Ele nunca guarda o nome de um arquivo que você abriu, e um SVG grande não é guardado de jeito nenhum:\n{{ui:messages.notKept}}\n\n## Ferramentas relacionadas {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   },
+   "ru": {
+    "front": {
+     "slug": "svg-to-css",
+     "params": {
+      "demo": {
+       "tour": "main",
+       "poster": "converted"
+      },
+      "settings": {
+       "output": {
+        "label": "ui:options.output",
+        "values": {
+         "background-image": "background-image",
+         "mask-image": "mask-image",
+         "url": "url()",
+         "data-uri": "Data URI"
+        },
+        "shot": "mask"
+       },
+       "encoding": {
+        "label": "ui:options.encoding",
+        "values": {
+         "url": "ui:options.urlEncoded",
+         "base64": "Base64"
+        },
+        "shot": "base64"
+       },
+       "minify": {
+        "label": "ui:options.minify"
+       }
+      },
+      "limits": [
+       "MAX_INPUT",
+       "LIVE_INPUT"
+      ],
+      "keyphrases": [
+       "svg в css",
+       "svg data uri"
+      ]
+     },
+     "title": "Конвертер SVG в CSS data URI",
+     "description": "Превратите SVG в data URI для CSS background-image или mask-image, с процентной записью или в Base64, с предпросмотром. Всё во вкладке: ничего не отправляется.",
+     "draft": true,
+     "keywords": [
+      "svg в css",
+      "svg в data uri",
+      "svg background-image",
+      "svg mask-image",
+      "кодирование svg для css",
+      "кодировщик svg для url"
+     ]
+    },
+    "body": "\n# Конвертер SVG в CSS data URI\n\n{{facts.summary}}\n\n{{media.demo}}\n\nИнструмент «SVG в CSS» превращает SVG в URI `data:` и записывает его строкой CSS: `background-image`, `mask-image`, голым\n`url()` или одним URI. Он показывает длину URI в обеих кодировках и предпросмотр изображения.\n\nОн работает во вкладке браузера, без сети: SVG никуда не отправляется. Предпросмотр показывает SVG как изображение, поэтому\nскрипт в нём не выполняется, а внешний файл не загружается.\n\n## Как это работает {#how}\n\nВставьте или введите SVG в левое поле, перетащите на него файл либо откройте его через {{ui:options.openFile}}. CSS\nсразу появляется справа, со строкой, где указана его длина и длина в другой кодировке. Под ним предпросмотр показывает\nизображение на шахматном фоне, а для `mask-image` ещё и форму как маску.\n\nЕсли включено {{ui:options.minify}}, инструмент убирает то, что браузеру не нужно: объявление XML, комментарии, doctype и\nпробельные символы между тегами. Текст, значения атрибутов и `viewBox` остаются как есть. Если у корневого элемента нет\nпространства имён SVG, инструмент его добавляет, поскольку data URI без него не отображается, и заметка об этом говорит.\n\nЕсли SVG не является корректным XML, строка под вводом называет строку и столбец ошибки; нажмите на неё, и курсор встанет\nтуда. SVG до {{facts.limits.LIVE_INPUT}} знаков преобразуется при каждой правке, больший — через мгновение после\nостановки ввода, в фоновом worker. Инструмент принимает до {{facts.limits.MAX_INPUT}} знаков.\n\n## Пошагово {#steps}\n\n### Преобразуйте SVG для CSS {#tour.main}\n\n1. Вставьте SVG: CSS готов сразу, без заголовка XML и комментария. {#step.main.paste}\n2. В Base64 этот URI длиннее; строка ниже даёт обе длины. {#step.main.base64}\n3. {{kit:copy.copy}} копирует CSS в буфер обмена. {#step.main.copy}\n\n### Значок как маска {#tour.mask}\n\n1. Как `mask-image` предпросмотр показывает ещё и форму, закрашенную цветом текста. {#step.mask.output}\n\n### Исправления и ошибки {#tour.errors}\n\n1. У SVG, скопированного со страницы, часто нет пространства имён: инструмент добавляет его и говорит об этом. {#step.errors.xmlns}\n2. Незакрытый тег: инструмент называет строку и столбец и CSS не выдаёт. {#step.errors.broken}\n\n## Настройки {#settings}\n\n{{facts.settings}}\n\n- Что получается: целое объявление `background-image` или `mask-image`, значение `url()` или голый data URI.\n  {#setting.output}\n- Как SVG записывается в URI. Процентная запись остаётся читаемой и обычно короче для простого ASCII; Base64 может быть\n  короче, если в SVG много текста на других алфавитах. {#setting.encoding}\n- Убирает то, что не меняет картинку: объявление XML, комментарии, doctype, пробельные символы между тегами.\n  {#setting.minify}\n\n## Лимиты {#limits}\n\n{{facts.limits}}\n\n## Что остаётся на вашем компьютере {#privacy}\n\n{{facts.history}}\n\n## С новой вкладки {#new-tab}\n\n{{facts.newTab}}\n\n## Вопросы и ответы {#faq}\n\n### Как использовать SVG как фоновое изображение CSS? {#faq.background}\n\nВставьте SVG и оставьте в {{ui:options.output}} значение `background-image`. Инструмент напишет целое объявление, например\n`background-image: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' …\");`, а {{kit:copy.copy}}\nскопирует его в буфер обмена. Изображение находится внутри CSS как URI `data:`\n([RFC 2397, раздел 3](https://www.rfc-editor.org/rfc/rfc2397.html#section-3)), поэтому странице не нужен отдельный\nфайл. Для другого свойства выберите `url()` и вставьте значение, куда нужно; `Data URI` даёт голый URI, например для\n`src` у `<img>`.\n\n### Что выбрать: процентную запись или Base64? {#faq.encoding}\n\nТо, что короче, и строка под результатом это говорит: она даёт длину в текущей кодировке и в другой и помечает другую\nкак более короткую, если это так. Для SVG на простом ASCII процентная запись обычно короче и остаётся читаемой: небольшой\nзначок занимает 144 знака в процентной записи и 174 в Base64. Base64 пишет 4 знака на каждые 3 байта\n([RFC 4648, раздел 4](https://www.rfc-editor.org/rfc/rfc4648.html#section-4)), а процентная запись — по 3 на каждый байт\nбуквы вне ASCII, поэтому для SVG с большим текстом на другом алфавите Base64 может быть короче.\n\n### Какие знаки он кодирует и почему # пишется как %23? {#faq.characters}\n\nТолько то, что нужно закодировать, как `%` и две шестнадцатеричные цифры\n([RFC 3986, раздел 2.1](https://www.rfc-editor.org/rfc/rfc3986.html#section-2.1)): `%`; `#`, который начал бы фрагмент и\nотрезал бы остаток URI ([RFC 3986, раздел 3.5](https://www.rfc-editor.org/rfc/rfc3986.html#section-3.5)); `\"`, который\nзакончил бы `url(\"…\")`; `\\`, начинающий экранирование в CSS; `&` — для атрибута HTML; `<` и `>`; управляющие символы, в\nтом числе переводы строк и табуляции; и каждый символ вне ASCII — байтами его UTF-8. Пробелы, `'`, `=`, `/` и остальное\nостаются как есть. Значения атрибутов в двойных кавычках переписываются в одинарные, чтобы внутри `url(\"…\")` их не\nприходилось кодировать; значение с апострофом сохраняет двойные кавычки, записанные как `%22`.\n\n### Почему не показывается мой фон SVG? {#faq.not-showing}\n\nОбычные причины — то, что инструмент исправляет. SVG без пространства имён SVG у корня, как часто бывает у скопированного\nсо страницы, из data URI не рисуется: инструмент добавляет его и говорит {{ui:notes.addedXmlns}} SVG, использующий\n`xlink:href` без объявления префикса: {{ui:notes.addedXlink}} Незакодированный `#`, как в цвете `#ff0000`, отрезает URI;\nинструмент пишет его как `%23`. Скрипт и файл, на который ссылается SVG, в изображении CSS не работают вовсе:\n{{ui:notes.activeContent}}\n\n### Почему он говорит, что мой SVG — не корректный XML? {#faq.invalid}\n\nData URI читается как XML, поэтому инструмент проверяет SVG как XML\n([XML 1.0, раздел 2.1](https://www.w3.org/TR/xml/#sec-well-formed)). Если это не так, инструмент говорит\n{{ui:errors.notWellFormed}} Когда разборщик браузера называет место, сообщение даёт строку и столбец; нажмите на него, и\nкурсор встанет туда. Обычные причины — незакрытый тег, два корневых элемента, префикс вроде `inkscape:` без объявления и\nсущность вроде `&nbsp;`, которую XML не определяет ([XML 1.0, Entity Declared](https://www.w3.org/TR/xml/#wf-entdeclared)).\nДокумент, корень которого не `<svg>`, например SVG, скопированный вместе с окружающим HTML, отклоняется с названием его\nкорня.\n\n### Как поменять цвет значка SVG в CSS? {#faq.color}\n\nЛибо поменяйте `fill` в SVG и преобразуйте его снова, либо выберите `mask-image` в {{ui:options.output}}. Как маска форма\nпоказывает собственный фон элемента там, где SVG непрозрачен\n([CSS Masking, mask-image](https://www.w3.org/TR/css-masking-1/#the-mask-image)), поэтому `background-color: currentColor`\nзакрашивает её цветом текста. Предпросмотр тогда показывает форму второй раз, закрашенную так.\n\n### Что убирает {{ui:options.minify}}? {#faq.minify}\n\nТо, что браузер не рисует: объявление XML, комментарии, doctype и пробельные символы между тегами. Внутри тегов он\nоставляет один пробел между атрибутами и пишет перевод строки или табуляцию в значении как пробел, которым их читает XML\n([XML 1.0, раздел 3.3.3](https://www.w3.org/TR/xml/#AVNormalize)). Пробельные символы внутри `<text>`, `<foreignObject>`,\n`<style>` и `<script>` остаются, как и doctype, объявляющий сущности. Он не округляет числа, не переписывает пути и не\nменяет значения атрибутов, их порядок, `viewBox`, `width` и `height`, так что изображение сохраняет размер и\nпропорции; насколько большим оно рисуется, решает CSS, например\n[`background-size`](https://www.w3.org/TR/css-backgrounds-3/#background-size).\n\n### Какого размера SVG он принимает? {#faq.limits}\n\nДо {{facts.limits.MAX_INPUT}} знаков или файл в столько же байт; больше — и инструмент скажет\n{{ui:messages.tooLarge max=MAX_INPUT}} Больший файл: {{ui:messages.fileTooLarge max=MAX_INPUT}} До\n{{facts.limits.LIVE_INPUT}} знаков преобразуется при каждой правке. Больший SVG преобразуется через мгновение после\nостановки ввода, в фоновом worker, а пока показывается {{ui:messages.working}}. Очень длинный результат показывается\nчастично, а {{kit:copy.copy}} всё равно берёт его целиком.\n\n### Отправляется ли вставленный SVG куда-нибудь? {#faq.sent}\n\nНет. Инструмент преобразует во вкладке браузера, а его код не делает сетевых запросов, поэтому он работает и без сети.\nПредпросмотр показывает SVG как изображение, так что скрипт в нём не выполняется, а файл, на который он ссылается, не\nзагружается. С Pro история хранит в этом браузере SVG и результат открытым текстом: мастер-пароль их не шифрует. Имя\nоткрытого файла она не хранит никогда, а большой SVG не хранит вовсе: {{ui:messages.notKept}}\n\n## Похожие инструменты {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
    }
   },
   "links": {
@@ -782,25 +1053,45 @@
     {
      "tool": "base64-image",
      "reason": {
-      "en": "Turn any image into a data URI."
+      "en": "Turn any image into a data URI.",
+      "de": "Machen Sie aus jedem Bild eine Data-URI.",
+      "es": "Convierte cualquier imagen en un data URI.",
+      "fr": "Transformez n’importe quelle image en URI de données.",
+      "pt_BR": "Transforme qualquer imagem em data URI.",
+      "ru": "Превратите любое изображение в data URI."
      }
     },
     {
      "tool": "image-convert",
      "reason": {
-      "en": "Rasterise the SVG to PNG, JPEG or WebP instead."
+      "en": "Rasterise the SVG to PNG, JPEG or WebP instead.",
+      "de": "Rastern Sie das SVG stattdessen zu PNG, JPEG oder WebP.",
+      "es": "Rasteriza el SVG a PNG, JPEG o WebP, en su lugar.",
+      "fr": "Convertissez plutôt le SVG en image PNG, JPEG ou WebP.",
+      "pt_BR": "Rasterize o SVG em PNG, JPEG ou WebP.",
+      "ru": "Растеризуйте SVG в PNG, JPEG или WebP."
      }
     },
     {
      "tool": "html-to-jsx",
      "reason": {
-      "en": "Use the SVG in React as JSX instead."
+      "en": "Use the SVG in React as JSX instead.",
+      "de": "Verwenden Sie das SVG stattdessen als JSX in React.",
+      "es": "Usa el SVG en React como JSX, en su lugar.",
+      "fr": "Utilisez plutôt le SVG en React sous forme de JSX.",
+      "pt_BR": "Use o SVG no React como JSX.",
+      "ru": "Используйте SVG в React как JSX."
      }
     },
     {
      "tool": "color",
      "reason": {
-      "en": "Convert a CSS colour between hex, rgb, hsl and oklch."
+      "en": "Convert a CSS colour between hex, rgb, hsl and oklch.",
+      "de": "Wandeln Sie eine CSS-Farbe zwischen hex, rgb, hsl und oklch um.",
+      "es": "Convierte un color CSS entre hex, rgb, hsl y oklch.",
+      "fr": "Convertissez une couleur CSS entre hex, rgb, hsl et oklch.",
+      "pt_BR": "Converta uma cor CSS entre hex, rgb, hsl e oklch.",
+      "ru": "Переведите цвет CSS между hex, rgb, hsl и oklch."
      }
     }
    ]
@@ -809,7 +1100,7 @@
    "version": 1,
    "tool": "svg-to-css",
    "facts": "a650f26410956bfd",
-   "links": "98b9a28153efb9ce",
+   "links": "8537cfc197f625ee",
    "tours": {
     "main": {
      "source": "97f57d644d10933e",
@@ -833,6 +1124,47 @@
     }
    },
    "pages": {
+    "de": {
+     "front": "0ddd086be0c26700",
+     "sections": {
+      "_top": {
+       "text": "d05c24c717a820c5",
+       "refs": "73bd08df6d493c7c"
+      },
+      "how": {
+       "text": "c965cc604af15ea6",
+       "refs": "d1e2751206276343"
+      },
+      "steps": {
+       "text": "c6a65e9730dc3320",
+       "refs": "c36810746e66c382"
+      },
+      "settings": {
+       "text": "1048863cc2d48788",
+       "refs": "27ff19e6459e13e8"
+      },
+      "limits": {
+       "text": "6133be9b05cbf074",
+       "refs": "93b6571506e69d04"
+      },
+      "privacy": {
+       "text": "ea371938f89a9553",
+       "refs": "4650a78357f15afb"
+      },
+      "new-tab": {
+       "text": "f20da4affd9d2891",
+       "refs": "241a95032ba48577"
+      },
+      "faq": {
+       "text": "4e0352793cd1e03a",
+       "refs": "da080ff009daab23"
+      },
+      "related": {
+       "text": "6e092719422dda30",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    },
     "en": {
      "front": "ff2cf9289c2d26a9",
      "sections": {
@@ -870,6 +1202,170 @@
       },
       "related": {
        "text": "a80875a5ef6ed01d",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    },
+    "es": {
+     "front": "862bea7aac1eb1b8",
+     "sections": {
+      "_top": {
+       "text": "3db7954134d47814",
+       "refs": "c05d62b7cc181609"
+      },
+      "how": {
+       "text": "9e1d6ab0afd25179",
+       "refs": "a024336cc9921b5a"
+      },
+      "steps": {
+       "text": "3b731e3955642da5",
+       "refs": "50a0abd2f6be3b27"
+      },
+      "settings": {
+       "text": "8011decd148b6a0e",
+       "refs": "27ff19e6459e13e8"
+      },
+      "limits": {
+       "text": "7ac69069aedce3ff",
+       "refs": "93b6571506e69d04"
+      },
+      "privacy": {
+       "text": "c580002b1b9ab248",
+       "refs": "4650a78357f15afb"
+      },
+      "new-tab": {
+       "text": "9489cafc579369af",
+       "refs": "241a95032ba48577"
+      },
+      "faq": {
+       "text": "41f4b21321db2d29",
+       "refs": "6e668be73c32917b"
+      },
+      "related": {
+       "text": "80f00eee19b568be",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    },
+    "fr": {
+     "front": "c3d1b58427741808",
+     "sections": {
+      "_top": {
+       "text": "125adb14346ff75d",
+       "refs": "5dd7a53a2fb6be64"
+      },
+      "how": {
+       "text": "6e6ac1eb6a111c73",
+       "refs": "2849a3e18f560f1b"
+      },
+      "steps": {
+       "text": "6b2bcffc286eef19",
+       "refs": "f476009d0c75041b"
+      },
+      "settings": {
+       "text": "f9f8ae20bd2eef00",
+       "refs": "27ff19e6459e13e8"
+      },
+      "limits": {
+       "text": "cfdb15f7e5934b75",
+       "refs": "93b6571506e69d04"
+      },
+      "privacy": {
+       "text": "a66182140200e9ee",
+       "refs": "4650a78357f15afb"
+      },
+      "new-tab": {
+       "text": "175cf136d2f33dd1",
+       "refs": "241a95032ba48577"
+      },
+      "faq": {
+       "text": "e2f21db1455edd19",
+       "refs": "13c617b72c477646"
+      },
+      "related": {
+       "text": "9cf45614661c6c72",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    },
+    "pt_BR": {
+     "front": "0e1e175c9e4328ad",
+     "sections": {
+      "_top": {
+       "text": "9afd1a54b6512557",
+       "refs": "f33246b051faff5c"
+      },
+      "how": {
+       "text": "332d7a6d6ba98567",
+       "refs": "3a824e8013ab61da"
+      },
+      "steps": {
+       "text": "9f23e6c91304d6e4",
+       "refs": "50a0abd2f6be3b27"
+      },
+      "settings": {
+       "text": "ac5d665a43156069",
+       "refs": "27ff19e6459e13e8"
+      },
+      "limits": {
+       "text": "cfdb15f7e5934b75",
+       "refs": "93b6571506e69d04"
+      },
+      "privacy": {
+       "text": "1c447220bacbfe78",
+       "refs": "4650a78357f15afb"
+      },
+      "new-tab": {
+       "text": "a4035b379c95b4b1",
+       "refs": "241a95032ba48577"
+      },
+      "faq": {
+       "text": "90020c863b44b90f",
+       "refs": "7fdd53cf1b22e129"
+      },
+      "related": {
+       "text": "3aa666a26cdf799b",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    },
+    "ru": {
+     "front": "a4da8826945bd9ae",
+     "sections": {
+      "_top": {
+       "text": "6fa76d4af075afa5",
+       "refs": "54413b010b93b956"
+      },
+      "how": {
+       "text": "d9e26b2abeccdbd2",
+       "refs": "dee4796244f2394c"
+      },
+      "steps": {
+       "text": "78501ce085c0ba76",
+       "refs": "956645bbd36cb5eb"
+      },
+      "settings": {
+       "text": "f918f8888fa00404",
+       "refs": "27ff19e6459e13e8"
+      },
+      "limits": {
+       "text": "6e05d57a1298088d",
+       "refs": "93b6571506e69d04"
+      },
+      "privacy": {
+       "text": "a10e21117ad2feb2",
+       "refs": "4650a78357f15afb"
+      },
+      "new-tab": {
+       "text": "7695d015f1190e87",
+       "refs": "241a95032ba48577"
+      },
+      "faq": {
+       "text": "a0b2d68a607ff0b7",
+       "refs": "ca054cf1c2c4db06"
+      },
+      "related": {
+       "text": "228070ec3b187994",
        "refs": "7f8b85dbb5bbf36c"
       }
      }

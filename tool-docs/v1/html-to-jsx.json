@@ -3,7 +3,7 @@
  "version": 1,
  "from": {
   "version": "0.0.1",
-  "commit": "e7acf3f",
+  "commit": "e9a2756a",
   "dirty": false
  },
  "tool": "html-to-jsx",
@@ -530,6 +530,44 @@
    ]
   },
   "pages": {
+   "de": {
+    "front": {
+     "slug": "html-to-jsx",
+     "params": {
+      "demo": {
+       "tour": "main",
+       "poster": "component"
+      },
+      "settings": {
+       "component": {
+        "label": "ui:options.component",
+        "shot": "component"
+       }
+      },
+      "limits": [
+       "MAX_INPUT",
+       "LIVE_INPUT",
+       "MAX_NESTING"
+      ],
+      "keyphrases": [
+       "html in jsx",
+       "svg in jsx"
+      ]
+     },
+     "title": "HTML in JSX umwandeln",
+     "description": "HTML- oder SVG-Markup in JSX für React umwandeln: className, htmlFor, Style-Objekte, selbstschließende Tags und Handler. Läuft im Browser-Tab, offline.",
+     "draft": true,
+     "keywords": [
+      "html in jsx",
+      "html zu react",
+      "html in jsx umwandeln",
+      "svg in jsx",
+      "jsx konverter",
+      "classname"
+     ]
+    },
+    "body": "\n# HTML-in-JSX-Konverter\n\n{{facts.summary}}\n\n{{media.demo}}\n\nDas Tool HTML in JSX macht aus einem Stück Markup – einem Layout aus einem Entwurf, einem Icon, einem Beispiel aus der Dokumentation – JSX, das Sie in eine React-Komponente setzen können. Es läuft im Browser-Tab und funktioniert offline: Das Markup wird nie irgendwohin gesendet.\n\nDas Markup wird vom HTML-Parser des Browsers gelesen, nicht geschlossene und falsch platzierte Tags werden also so repariert, wie eine Seite sie repariert. Nichts darin wird ausgeführt, und nichts wird geladen.\n\n## So funktioniert es {#how}\n\nFügen Sie links HTML oder SVG ein oder tippen Sie es ein. Rechts erscheint sofort das JSX:\n\n- `class` wird zu `className`, `for` zu `htmlFor`, `tabindex` zu `tabIndex`, `stroke-width` zu `strokeWidth`; `data-*` und `aria-*` bleiben, wie sie sind.\n- `style=\"…\"` wird zu einem Style-Objekt, und `<br>` wird zu `<br />`.\n- `checked` und `value` an einem Formularfeld werden zu `defaultChecked` und `defaultValue`, damit React nicht vor einem Feld ohne `onChange` warnt.\n- Ein Inline-Handler wie `onclick=\"save()\"` wird zu einer Pfeilfunktion mit demselben Code. Ein Hinweis bittet Sie, ihn zu prüfen.\n- Kommentare werden zu `{/* … */}`, und geschweifte Klammern im Text werden maskiert.\n- Mehrere Elemente nebeneinander werden in `<>…</>` gepackt. Eine ganze Seite ergibt den Inhalt ihres `<body>`.\n\nHinweise unter dem Ergebnis sagen, was sich über die Namen hinaus geändert hat oder was ausgelassen wurde.\n\nEingaben bis {{facts.limits.LIVE_INPUT}} Zeichen werden bei jeder Änderung umgewandelt. Eine größere wartet auf {{ui:options.convert}} (Strg+Eingabe). Das Tool nimmt bis {{facts.limits.MAX_INPUT}} Zeichen.\n\n## Schritt für Schritt {#steps}\n\n### Ein Formularfeld umwandeln und in eine Komponente packen {#tour.main}\n\n1. HTML einfügen: `class`, `for`, `style` werden zu JSX, ein Hinweis nennt den Handler. {#step.main.paste}\n2. {{ui:options.component}} an: Das JSX kommt in eine Funktion. {#step.main.component}\n3. {{kit:copy.copy}} nimmt das Ergebnis. {#step.main.copy}\n\n### Eine ganze Seite mit einem SVG-Icon {#tour.page}\n\n{{media.shot.document}}\n\n1. Ganze Seite einfügen: Ergebnis ist ihr body, SVG-Attribute erhalten React-Namen. {#step.page.document}\n\n## Einstellungen {#settings}\n\n{{facts.settings}}\n\n- Packt das JSX in `export default function Component() { return (…); }`, bereit zum Speichern als Datei. {#setting.component}\n\n## Grenzen {#limits}\n\n{{facts.limits}}\n\n## Was auf Ihrem Computer bleibt {#privacy}\n\n{{facts.history}}\n\n## Fragen und Antworten {#faq}\n\n### Welche Attribute benennt es um? {#faq.attributes}\n\nDie, deren React-Name abweicht, nach der eigenen Namenstabelle von React: `class` wird zu `className`, `for` zu `htmlFor`, `tabindex` zu `tabIndex`, `charset` zu `charSet`, `stroke-width` zu `strokeWidth`, `xlink:href` zu `xlinkHref`, `viewbox` zu `viewBox`. `id`, `href`, `role`, `data-*`, `aria-*` und Namen, die React nicht kennt, wie `hx-get`, bleiben wie geschrieben. Außer den Namen gilt:\n\n- Ein Flag wie `disabled` oder `open` wird unabhängig von seinem Wert ohne Wert geschrieben: In HTML zählt sein Vorhandensein, daher ist `disabled=\"false\"` weiterhin deaktiviert ([MDN](https://developer.mozilla.org/en-US/docs/Glossary/Boolean/HTML)).\n- Eine Zahl wird zu `{2}` in einer Eigenschaft, die React als Zahl typisiert, etwa `colSpan` oder `tabIndex`, nur wenn sie so geschrieben ist, wie JavaScript sie schreibt; `007` bleibt ein String.\n- An einem benutzerdefinierten Element wie `<my-el>` bleibt jeder Name wie geschrieben, außer `class`.\n- Ein Name, den JSX nicht schreiben kann, wie `@click` oder `:class`, kommt in ein Spread-Objekt: `{...{ '@click': 'go()' }}`.\n\n### Wie wandelt es das style-Attribut um? {#faq.style}\n\n`style=\"…\"` ([MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/style)) wird zu einem Objekt: `margin-top` wird zu `marginTop`, `-webkit-line-clamp` zu `WebkitLineClamp`, `-ms-flex` zu `msFlex`, und eine benutzerdefinierte Eigenschaft wie `--gap` bleibt ein Schlüssel in Anführungszeichen. Werte bleiben Strings, wie geschrieben, außer `0` und Zahlen bei Eigenschaften, bei denen React keine Einheit ergänzt, wie `opacity`, `zIndex` oder `lineHeight`. Ein Semikolon in Anführungszeichen oder in `url(…)` trennt keine Deklaration. Wiederholt sich eine Eigenschaft, gewinnt die letzte, wie in CSS. Ein React-Style-Objekt kann kein `!important` tragen, es entfällt, und das Tool sagt {{ui:notes.important}}\n\n### Warum endet jedes leere Tag mit />? {#faq.self-closing}\n\nJSX schließt jedes Element. Ein Void-Element wie `<br>`, `<img>` oder `<input>` ([MDN](https://developer.mozilla.org/en-US/docs/Glossary/Void_element)) wird zu `<br />`, und jedes Element ohne Kinder wird genauso geschrieben: `<div></div>` wird zu `<div />`.\n\n### Warum wurde value zu defaultValue? {#faq.default-value}\n\nAn `<input>`, `<select>` und `<textarea>` wird `value` zu `defaultValue` und `checked` zu `defaultChecked`, damit das Feld mit diesem Wert beginnt und die Person es weiterhin ändern kann. Der Text in einem `<textarea>` wird zu dessen `defaultValue`. Eine mit `selected` markierte `<option>` wandert zu ihrem `<select>`, und das Tool sagt {{ui:notes.selected}} Ein einfaches Select nimmt die letzte als selected markierte Option, die ein Browser auch zeigt; ein `multiple`-Select nimmt alle, als Array. An anderen Elementen, etwa `<button>`, bleibt `value` ein `value`.\n\n### Was geschieht mit onclick und anderen Inline-Handlern? {#faq.handlers}\n\nEin Ereignisattribut, das React kennt, wird zu einer Pfeilfunktion mit demselben Code: `onclick=\"save()\"` wird zu `onClick={() => { save() }}`, mit `(event)`, wenn der Code `event` verwendet. `ondblclick` wird zu `onDoubleClick`, `onfocusin` zu `onFocus`, `onfocusout` zu `onBlur`. Ein Hinweis zählt die Handler und bittet, sie zu prüfen, weil der Code nicht umgeschrieben wird. Ein Ereignisattribut, das React nicht kennt, wird ausgelassen, ebenso Code, dessen Klammern, Anführungszeichen oder Kommentare nicht schließen; Hinweise nennen sie. Ein `<script>` behält seinen Code in einem Template-Literal, und das Tool sagt {{ui:notes.script}}\n\n### Wie werden Kommentare, Text und Leerraum geschrieben? {#faq.text}\n\nEin Kommentar wird zu `{/* … */}`; ein `*/` darin wird zu `* /`, damit er den Kommentar nicht vorzeitig beendet. `{`, `}`, `<` und `>` im Text werden zu `{'{'}` und Ähnlichem, ein geschütztes Leerzeichen wird zu `&nbsp;`. Andere Zeichen wie `©`, Kyrillisch oder Emoji bleiben, wie sie sind. Leerraum wird so behalten, wie ein Browser ihn zeigt: Eine Folge davon ist ein Leerzeichen, und die an den Rändern eines Blocks entfallen. Der Text eines `<pre>` bleibt exakt erhalten, in einem Template-Literal.\n\n### Kann es eine ganze Seite oder eine SVG-Datei umwandeln? {#faq.document}\n\nJa. Eine Eingabe, die mit `<!doctype` oder `<html` beginnt, ergibt den Inhalt ihres `<body>`, und das Tool sagt {{ui:notes.document}} SVG-Attribute erhalten ihre React-Namen, und der Leerraum zwischen Formen, der nur Layout ist, entfällt. Mehrere Elemente nebeneinander werden in ein Fragment `<>…</>` gepackt, und {{ui:options.component}} setzt das Ergebnis in eine Funktionskomponente. Eine allein eingefügte Tabellenzeile oder -zelle wird innerhalb einer Tabelle gelesen und geht daher nicht verloren.\n\n### Was, wenn mein HTML kaputt ist? {#faq.broken}\n\nDas Markup wird vom HTML-Parser des Browsers gelesen und so repariert, wie eine Seite es repariert: Ein nicht geschlossenes `<div>` wird geschlossen, und falsch verschachtelte Tags wie `<b><i>x</b></i>` werden zu `<b><i>x</i></b>`. Es gibt keine Fehlermeldung; das Ergebnis ist das, was der Browser gebaut hat. Ein Element, dessen Namen JSX nicht schreiben kann, wird ausgelassen, sein Inhalt bleibt, und ein Hinweis nennt es.\n\n### Führt eingefügtes HTML etwas aus oder lädt es etwas? {#faq.safe}\n\nNein. Das Tool parst das Markup mit dem `DOMParser` des Browsers in ein Dokument, das nie angezeigt wird ([MDN](https://developer.mozilla.org/en-US/docs/Web/API/DOMParser/parseFromString)): Seine Skripte und Handler laufen nicht, und seine Bilder, Frames, verlinkten Dateien und `url()` in Styles werden nicht geladen – die Browsertests des Tools prüfen, dass keine Anfrage gestellt wird. Der eigene Code des Tools stellt keine Netzwerkanfrage, es funktioniert also offline. Mit Pro speichert der Verlauf in diesem Browser das HTML und das JSX im Klartext: Ein Master-Passwort verschlüsselt sie nicht.\n\n### Wie groß darf eine Eingabe sein? {#faq.limits}\n\nBis {{facts.limits.MAX_INPUT}} Zeichen; darüber {{ui:status.tooLarge max=MAX_INPUT}} Bis {{facts.limits.LIVE_INPUT}} Zeichen werden bei jeder Änderung umgewandelt; eine größere Eingabe sagt {{ui:status.large}} Markup, das Elemente tiefer als {{facts.limits.MAX_NESTING}} Ebenen verschachtelt, `<html>` und `<body>` mitgezählt, wird vor dem Parsen abgelehnt: Darüber hinaus verschachtelt der Parser von Chrome nicht weiter, und das Ergebnis wäre nicht die Verschachtelung, die Sie geschrieben haben.\n\n## Verwandte Tools {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   },
    "en": {
     "front": {
      "slug": "html-to-jsx",
@@ -567,6 +605,159 @@
      ]
     },
     "body": "\n# HTML to JSX converter\n\n{{facts.summary}}\n\n{{media.demo}}\n\nThe HTML to JSX tool turns a piece of markup — a layout from a design, an icon, an example from documentation — into\nJSX you can put into a React component. It runs in the browser tab and works offline: the markup is never sent anywhere.\n\nThe markup is read by the browser's own HTML parser, so unclosed and misplaced tags are fixed the way a page fixes\nthem. Nothing in it runs and nothing loads.\n\n## How it works {#how}\n\nPaste or type HTML or SVG on the left. The JSX appears on the right at once:\n\n- `class` becomes `className`, `for` becomes `htmlFor`, `tabindex` becomes `tabIndex`, `stroke-width` becomes\n  `strokeWidth`; `data-*` and `aria-*` stay as they are.\n- `style=\"…\"` becomes a style object, and `<br>` becomes `<br />`.\n- `checked` and `value` on a form field become `defaultChecked` and `defaultValue`, so React does not warn about a\n  field without `onChange`.\n- An inline handler such as `onclick=\"save()\"` becomes an arrow function with the same code. A note asks you to check\n  it.\n- Comments become `{/* … */}`, and curly braces in text are escaped.\n- Several elements side by side are wrapped in `<>…</>`. A whole page gives the contents of its `<body>`.\n\nNotes under the result say what changed beyond the names, or what was left out.\n\nInput of up to {{facts.limits.LIVE_INPUT}} characters is converted on every change. A larger one waits for\n{{ui:options.convert}} (Ctrl+Enter). The tool takes up to {{facts.limits.MAX_INPUT}} characters.\n\n## Step by step {#steps}\n\n### Convert a form field and wrap it in a component {#tour.main}\n\n1. Paste HTML. `class`, `for` and `style` become JSX at once, and a note asks you to check the handler.\n   {#step.main.paste}\n2. Turn on {{ui:options.component}}: the JSX goes inside a function component. {#step.main.component}\n3. {{kit:copy.copy}} puts the result on the clipboard. {#step.main.copy}\n\n### A whole page with an SVG icon {#tour.page}\n\n{{media.shot.document}}\n\n1. Paste a whole page: the result is the contents of its body, and SVG attributes get their React names.\n   {#step.page.document}\n\n## Settings {#settings}\n\n{{facts.settings}}\n\n- Wraps the JSX in `export default function Component() { return (…); }`, ready to save as a file.\n  {#setting.component}\n\n## Limits {#limits}\n\n{{facts.limits}}\n\n## What stays on your computer {#privacy}\n\n{{facts.history}}\n\n## Questions and answers {#faq}\n\n### Which attributes does it rename? {#faq.attributes}\n\nThose whose React name differs, from React's own table of names: `class` becomes `className`, `for` `htmlFor`,\n`tabindex` `tabIndex`, `charset` `charSet`, `stroke-width` `strokeWidth`, `xlink:href` `xlinkHref`, `viewbox`\n`viewBox`. `id`, `href`, `role`, `data-*`, `aria-*` and names React does not know, such as `hx-get`, stay as written.\nBesides the names:\n\n- A flag such as `disabled` or `open` is written bare, whatever its value: in HTML its presence is what counts, so\n  `disabled=\"false\"` is still disabled ([MDN](https://developer.mozilla.org/en-US/docs/Glossary/Boolean/HTML)).\n- A number becomes `{2}` in a property React types as a number, such as `colSpan` or `tabIndex`, only when it is\n  written as JavaScript writes it; `007` stays a string.\n- On a custom element, such as `<my-el>`, every name stays as written except `class`.\n- A name JSX cannot write, such as `@click` or `:class`, goes into a spread object: `{...{ '@click': 'go()' }}`.\n\n### How does it convert the style attribute? {#faq.style}\n\n`style=\"…\"` ([MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/style)) becomes an\nobject: `margin-top` becomes `marginTop`, `-webkit-line-clamp` `WebkitLineClamp`, `-ms-flex` `msFlex`, and a custom\nproperty such as `--gap` stays a quoted key. Values stay strings, as written, except `0` and numbers in the properties\nwhere React adds no unit, such as `opacity`, `zIndex` or `lineHeight`. A semicolon inside quotes or `url(…)` does not\nsplit a declaration. When a property repeats, the last one wins, as in CSS. A React style object cannot carry\n`!important`, so it is dropped, and the tool says {{ui:notes.important}}\n\n### Why does every empty tag end with />? {#faq.self-closing}\n\nJSX closes every element. A void element such as `<br>`, `<img>` or `<input>`\n([MDN](https://developer.mozilla.org/en-US/docs/Glossary/Void_element)) becomes `<br />`, and any element without\nchildren is written the same way: `<div></div>` becomes `<div />`.\n\n### Why did value become defaultValue? {#faq.default-value}\n\nOn `<input>`, `<select>` and `<textarea>`, `value` becomes `defaultValue` and `checked` becomes `defaultChecked`, so the\nfield starts with that value and the person can still change it. The text inside a `<textarea>` becomes its\n`defaultValue`. An `<option>` marked `selected` moves to its `<select>`, and the tool says {{ui:notes.selected}} A\nsingle select takes the last option marked selected, which is the one a browser shows; a `multiple` one takes all of\nthem, as an array. On other elements, such as `<button>`, `value` stays `value`.\n\n### What happens to onclick and other inline handlers? {#faq.handlers}\n\nAn event attribute that React knows becomes an arrow function with the same code: `onclick=\"save()\"` becomes\n`onClick={() => { save() }}`, with `(event)` when the code uses `event`. `ondblclick` becomes `onDoubleClick`,\n`onfocusin` `onFocus`, `onfocusout` `onBlur`. A note counts the handlers and asks you to check them, because the code\nis not rewritten. An event attribute React does not know is left out, and so is code whose brackets, quotes or comments\ndo not close; notes name them. A `<script>` keeps its code in a template literal, and the tool says {{ui:notes.script}}\n\n### How are comments, text and spaces written? {#faq.text}\n\nA comment becomes `{/* … */}`; a `*/` inside it becomes `* /`, so it cannot end the comment early. `{`, `}`, `<` and\n`>` in text become `{'{'}` and the like, and a no-break space becomes `&nbsp;`. Other characters, such as `©`, Cyrillic\nor emoji, stay as they are. Spaces and line breaks are kept the way a browser shows them: a run of them is one space,\nand the ones at the edges of a block go. The text of a `<pre>` is kept exactly, in a template literal.\n\n### Can it convert a whole page or an SVG file? {#faq.document}\n\nYes. Input that starts with `<!doctype` or `<html` gives the contents of its `<body>`, and the tool says\n{{ui:notes.document}} SVG attributes get their React names, and the spaces between shapes, which are only layout, go.\nSeveral elements side by side are wrapped in a fragment, `<>…</>`, and {{ui:options.component}} puts the result inside\na function component. A table row or cell pasted alone is read inside a table, so it is not lost.\n\n### What if my HTML is broken? {#faq.broken}\n\nThe markup is read by the browser's own HTML parser, so it is fixed the way a page fixes it: an unclosed `<div>` is\nclosed, and misnested tags such as `<b><i>x</b></i>` become `<b><i>x</i></b>`. There is no error message; the result\nis what the browser built. An element whose name JSX cannot write is left out with its contents kept, and a note names\nit.\n\n### Does pasted HTML run or load anything? {#faq.safe}\n\nNo. The tool parses the markup with the browser's `DOMParser` into a document that is never shown\n([MDN](https://developer.mozilla.org/en-US/docs/Web/API/DOMParser/parseFromString)): its scripts and handlers do not run,\nand its images, frames, linked files and `url()` in styles are not fetched — the tool's browser tests check that no\nrequest is made. The tool's own code makes no network request, so it works offline. With Pro, the history keeps the\nHTML and the JSX in this browser, in clear: a master password does not encrypt them.\n\n### How large an input can it take? {#faq.limits}\n\nUp to {{facts.limits.MAX_INPUT}} characters; above that, {{ui:status.tooLarge max=MAX_INPUT}} Up to {{facts.limits.LIVE_INPUT}}\ncharacters are converted on every change; a larger input says {{ui:status.large}} Markup that nests elements deeper\nthan {{facts.limits.MAX_NESTING}} levels, counting `<html>` and `<body>`, is refused before it is parsed: beyond that\nChrome's parser stops nesting, and the result would not be the nesting you wrote.\n\n## Related tools {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   },
+   "es": {
+    "front": {
+     "slug": "html-to-jsx",
+     "params": {
+      "demo": {
+       "tour": "main",
+       "poster": "component"
+      },
+      "settings": {
+       "component": {
+        "label": "ui:options.component",
+        "shot": "component"
+       }
+      },
+      "limits": [
+       "MAX_INPUT",
+       "LIVE_INPUT",
+       "MAX_NESTING"
+      ],
+      "keyphrases": [
+       "html a jsx",
+       "svg a jsx"
+      ]
+     },
+     "title": "Conversor de HTML a JSX",
+     "description": "Convierte HTML o SVG a JSX para React: className, htmlFor, objetos de estilo, etiquetas autocerradas y manejadores. Funciona en la pestaña, sin conexión.",
+     "draft": true,
+     "keywords": [
+      "html a jsx",
+      "html a react",
+      "convertir html a jsx",
+      "svg a jsx",
+      "conversor jsx",
+      "classname"
+     ]
+    },
+    "body": "\n# Conversor de HTML a JSX\n\n{{facts.summary}}\n\n{{media.demo}}\n\nLa herramienta HTML a JSX convierte un trozo de marcado — un diseño de una maqueta, un icono, un ejemplo de la\ndocumentación — en JSX que puedes poner en un componente de React. Funciona en la pestaña del navegador y sin\nconexión: el marcado nunca se envía a ningún sitio.\n\nEl marcado lo lee el propio analizador de HTML del navegador, así que las etiquetas sin cerrar o mal colocadas se\ncorrigen como las corrige una página. Nada de lo que contiene se ejecuta y nada se carga.\n\n## Cómo funciona {#how}\n\nPega o escribe HTML o SVG a la izquierda. El JSX aparece enseguida a la derecha:\n\n- `class` pasa a `className`, `for` a `htmlFor`, `tabindex` a `tabIndex`, `stroke-width` a `strokeWidth`; `data-*` y\n  `aria-*` se quedan como están.\n- `style=\"…\"` pasa a un objeto de estilo, y `<br>` pasa a `<br />`.\n- `checked` y `value` en un campo de formulario pasan a `defaultChecked` y `defaultValue`, para que React no avise de\n  un campo sin `onChange`.\n- Un manejador en línea como `onclick=\"save()\"` pasa a una función flecha con el mismo código. Una nota te pide que lo\n  revises.\n- Los comentarios pasan a `{/* … */}`, y las llaves en el texto se escapan.\n- Varios elementos juntos se envuelven en `<>…</>`. Una página entera da el contenido de su `<body>`.\n\nLas notas bajo el resultado dicen qué cambió además de los nombres, o qué se dejó fuera.\n\nUna entrada de hasta {{facts.limits.LIVE_INPUT}} caracteres se convierte en cada cambio. Una mayor espera a\n{{ui:options.convert}} (Ctrl+Intro). La herramienta admite hasta {{facts.limits.MAX_INPUT}} caracteres.\n\n## Paso a paso {#steps}\n\n### Convertir un campo de formulario y envolverlo en un componente {#tour.main}\n\n1. Pega HTML. `class`, `for` y `style` pasan a JSX al instante, y una nota pide revisar el manejador.\n   {#step.main.paste}\n2. Activa {{ui:options.component}}: el JSX va en un componente. {#step.main.component}\n3. {{kit:copy.copy}} copia el resultado. {#step.main.copy}\n\n### Una página entera con un icono SVG {#tour.page}\n\n{{media.shot.document}}\n\n1. Pega una página entera: sale el contenido del body, y los atributos SVG toman nombres de React. {#step.page.document}\n\n## Ajustes {#settings}\n\n{{facts.settings}}\n\n- Envuelve el JSX en `export default function Component() { return (…); }`, listo para guardarlo como archivo.\n  {#setting.component}\n\n## Límites {#limits}\n\n{{facts.limits}}\n\n## Qué se queda en tu ordenador {#privacy}\n\n{{facts.history}}\n\n## Preguntas y respuestas {#faq}\n\n### ¿Qué atributos renombra? {#faq.attributes}\n\nAquellos cuyo nombre en React es distinto, según la tabla de nombres del propio React: `class` pasa a `className`,\n`for` a `htmlFor`, `tabindex` a `tabIndex`, `charset` a `charSet`, `stroke-width` a `strokeWidth`, `xlink:href` a\n`xlinkHref`, `viewbox` a `viewBox`. `id`, `href`, `role`, `data-*`, `aria-*` y los nombres que React no conoce, como\n`hx-get`, se quedan como se escribieron. Además de los nombres:\n\n- Un indicador como `disabled` u `open` se escribe sin valor, sea cual sea su valor: en HTML lo que cuenta es su\n  presencia, así que `disabled=\"false\"` sigue estando desactivado\n  ([MDN](https://developer.mozilla.org/en-US/docs/Glossary/Boolean/HTML)).\n- Un número pasa a `{2}` en una propiedad que React tipa como número, como `colSpan` o `tabIndex`, solo cuando está\n  escrito como lo escribe JavaScript; `007` se queda como cadena.\n- En un elemento personalizado, como `<my-el>`, todos los nombres se quedan como se escribieron salvo `class`.\n- Un nombre que JSX no puede escribir, como `@click` o `:class`, va a un objeto de propagación:\n  `{...{ '@click': 'go()' }}`.\n\n### ¿Cómo convierte el atributo style? {#faq.style}\n\n`style=\"…\"` ([MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/style)) pasa a un\nobjeto: `margin-top` pasa a `marginTop`, `-webkit-line-clamp` a `WebkitLineClamp`, `-ms-flex` a `msFlex`, y una\npropiedad personalizada como `--gap` se queda como clave entre comillas. Los valores se quedan como cadenas, como se\nescribieron, salvo `0` y los números en las propiedades en las que React no añade unidad, como `opacity`, `zIndex` o\n`lineHeight`. Un punto y coma dentro de comillas o de `url(…)` no divide una declaración. Cuando una propiedad se\nrepite, gana la última, como en CSS. Un objeto de estilo de React no puede llevar `!important`, así que se descarta, y\nla herramienta dice {{ui:notes.important}}\n\n### ¿Por qué cada etiqueta vacía termina en />? {#faq.self-closing}\n\nJSX cierra cada elemento. Un elemento vacío como `<br>`, `<img>` o `<input>`\n([MDN](https://developer.mozilla.org/en-US/docs/Glossary/Void_element)) pasa a `<br />`, y cualquier elemento sin\nhijos se escribe igual: `<div></div>` pasa a `<div />`.\n\n### ¿Por qué value pasó a defaultValue? {#faq.default-value}\n\nEn `<input>`, `<select>` y `<textarea>`, `value` pasa a `defaultValue` y `checked` pasa a `defaultChecked`, para que el\ncampo empiece con ese valor y la persona aún pueda cambiarlo. El texto dentro de un `<textarea>` pasa a su\n`defaultValue`. Una `<option>` marcada con `selected` se traslada a su `<select>`, y la herramienta dice\n{{ui:notes.selected}} Un select simple toma la última opción marcada como seleccionada, que es la que muestra un\nnavegador; uno con `multiple` las toma todas, como un array. En otros elementos, como `<button>`, `value` sigue siendo\n`value`.\n\n### ¿Qué pasa con onclick y otros manejadores en línea? {#faq.handlers}\n\nUn atributo de evento que React conoce pasa a una función flecha con el mismo código: `onclick=\"save()\"` pasa a\n`onClick={() => { save() }}`, con `(event)` cuando el código usa `event`. `ondblclick` pasa a `onDoubleClick`,\n`onfocusin` a `onFocus`, `onfocusout` a `onBlur`. Una nota cuenta los manejadores y te pide que los revises, porque el\ncódigo no se reescribe. Un atributo de evento que React no conoce se deja fuera, y también el código cuyos paréntesis,\ncomillas o comentarios no se cierran; las notas los nombran. Un `<script>` guarda su código en una plantilla literal, y\nla herramienta dice {{ui:notes.script}}\n\n### ¿Cómo se escriben los comentarios, el texto y los espacios? {#faq.text}\n\nUn comentario pasa a `{/* … */}`; un `*/` dentro de él pasa a `* /`, para que no pueda terminar el comentario antes de\ntiempo. `{`, `}`, `<` y `>` en el texto pasan a `{'{'}` y similares, y un espacio de no separación pasa a `&nbsp;`. Los\ndemás caracteres, como `©`, el cirílico o los emojis, se quedan como están. Los espacios y los saltos de línea se\nconservan como los muestra un navegador: una tira de ellos es un solo espacio, y los de los bordes de un bloque se\neliminan. El texto de un `<pre>` se conserva exactamente, en una plantilla literal.\n\n### ¿Puede convertir una página entera o un archivo SVG? {#faq.document}\n\nSí. Una entrada que empieza por `<!doctype` o `<html` da el contenido de su `<body>`, y la herramienta dice\n{{ui:notes.document}} Los atributos SVG toman sus nombres de React, y los espacios entre formas, que son solo\nmaquetación, se eliminan. Varios elementos juntos se envuelven en un fragmento, `<>…</>`, y {{ui:options.component}}\npone el resultado dentro de un componente de función. Una fila o una celda de tabla pegada sola se lee dentro de una\ntabla, así que no se pierde.\n\n### ¿Y si mi HTML está roto? {#faq.broken}\n\nEl marcado lo lee el propio analizador de HTML del navegador, así que se corrige como lo corrige una página: un `<div>`\nsin cerrar se cierra, y las etiquetas mal anidadas como `<b><i>x</b></i>` pasan a `<b><i>x</i></b>`. No hay mensaje de\nerror; el resultado es lo que construyó el navegador. Un elemento cuyo nombre JSX no puede escribir se deja fuera,\nconservando su contenido, y una nota lo nombra.\n\n### ¿El HTML pegado ejecuta o carga algo? {#faq.safe}\n\nNo. La herramienta analiza el marcado con el `DOMParser` del navegador en un documento que nunca se muestra\n([MDN](https://developer.mozilla.org/en-US/docs/Web/API/DOMParser/parseFromString)): sus scripts y manejadores no se\nejecutan, y sus imágenes, marcos, archivos enlazados y `url()` en los estilos no se descargan — las pruebas de\nnavegador de la herramienta comprueban que no se hace ninguna petición. El código de la propia herramienta no hace\nninguna petición de red, así que funciona sin conexión. Con Pro, el historial guarda en este navegador el HTML y el\nJSX, en claro: una contraseña maestra no los cifra.\n\n### ¿Qué tamaño de entrada admite? {#faq.limits}\n\nHasta {{facts.limits.MAX_INPUT}} caracteres; por encima, {{ui:status.tooLarge max=MAX_INPUT}} Hasta\n{{facts.limits.LIVE_INPUT}} caracteres se convierten en cada cambio; una entrada mayor dice {{ui:status.large}} Un\nmarcado que anida elementos a más de {{facts.limits.MAX_NESTING}} niveles, contando `<html>` y `<body>`, se rechaza\nantes de analizarlo: más allá, el analizador de Chrome deja de anidar, y el resultado no sería el anidamiento que\nescribiste.\n\n## Herramientas relacionadas {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   },
+   "fr": {
+    "front": {
+     "slug": "html-to-jsx",
+     "params": {
+      "demo": {
+       "tour": "main",
+       "poster": "component"
+      },
+      "settings": {
+       "component": {
+        "label": "ui:options.component",
+        "shot": "component"
+       }
+      },
+      "limits": [
+       "MAX_INPUT",
+       "LIVE_INPUT",
+       "MAX_NESTING"
+      ],
+      "keyphrases": [
+       "html en jsx",
+       "svg en jsx"
+      ]
+     },
+     "title": "Convertisseur de HTML en JSX",
+     "description": "Convertissez du HTML ou du SVG en JSX pour React : className, htmlFor, objets de style, balises auto-fermantes et gestionnaires. Dans un onglet, hors ligne.",
+     "draft": true,
+     "keywords": [
+      "html en jsx",
+      "html vers react",
+      "convertir html en jsx",
+      "svg en jsx",
+      "convertisseur jsx",
+      "classname",
+      "html to jsx"
+     ]
+    },
+    "body": "\n# Convertisseur de HTML en JSX\n\n{{facts.summary}}\n\n{{media.demo}}\n\nL’outil HTML vers JSX transforme un morceau de balisage — une mise en page issue d’une maquette, une icône, un exemple\nde documentation — en JSX que vous pouvez mettre dans un composant React. Il tourne dans l’onglet du navigateur et\nfonctionne hors ligne : le balisage n’est jamais envoyé ailleurs.\n\nLe balisage est lu par l’analyseur HTML du navigateur lui-même : les balises non fermées ou mal placées sont corrigées\ncomme une page les corrige. Rien de ce qu’il contient ne s’exécute et rien ne se charge.\n\n## Comment ça marche {#how}\n\nCollez ou saisissez du HTML ou du SVG à gauche. Le JSX apparaît aussitôt à droite :\n\n- `class` devient `className`, `for` devient `htmlFor`, `tabindex` devient `tabIndex`, `stroke-width` devient\n  `strokeWidth` ; `data-*` et `aria-*` restent tels quels.\n- `style=\"…\"` devient un objet de style, et `<br>` devient `<br />`.\n- `checked` et `value` sur un champ de formulaire deviennent `defaultChecked` et `defaultValue`, pour que React\n  n’avertisse pas d’un champ sans `onChange`.\n- Un gestionnaire en ligne comme `onclick=\"save()\"` devient une fonction fléchée avec le même code. Une note vous\n  demande de le vérifier.\n- Les commentaires deviennent `{/* … */}`, et les accolades dans le texte sont échappées.\n- Plusieurs éléments côte à côte sont enveloppés dans `<>…</>`. Une page entière donne le contenu de son `<body>`.\n\nDes notes sous le résultat disent ce qui a changé au-delà des noms, ou ce qui a été laissé de côté.\n\nUne entrée jusqu’à {{facts.limits.LIVE_INPUT}} caractères est convertie à chaque modification. Une plus grande attend\n{{ui:options.convert}} (Ctrl+Entrée). L’outil accepte jusqu’à {{facts.limits.MAX_INPUT}} caractères.\n\n## Pas à pas {#steps}\n\n### Convertir un champ de formulaire et l’envelopper dans un composant {#tour.main}\n\n1. Collez du HTML : le JSX apparaît, une note demande de vérifier le gestionnaire. {#step.main.paste}\n2. Activez {{ui:options.component}} : le JSX va dans un composant. {#step.main.component}\n3. {{kit:copy.copy}} copie le résultat. {#step.main.copy}\n\n### Une page entière avec une icône SVG {#tour.page}\n\n{{media.shot.document}}\n\n1. Collez une page entière : le contenu du body, attributs SVG aux noms React. {#step.page.document}\n\n## Réglages {#settings}\n\n{{facts.settings}}\n\n- Enveloppe le JSX dans `export default function Component() { return (…); }`, prêt à enregistrer comme fichier.\n  {#setting.component}\n\n## Limites {#limits}\n\n{{facts.limits}}\n\n## Ce qui reste sur votre ordinateur {#privacy}\n\n{{facts.history}}\n\n## Questions et réponses {#faq}\n\n### Quels attributs renomme-t-il ? {#faq.attributes}\n\nCeux dont le nom React diffère, d’après la table de noms de React elle-même : `class` devient `className`, `for`\n`htmlFor`, `tabindex` `tabIndex`, `charset` `charSet`, `stroke-width` `strokeWidth`, `xlink:href` `xlinkHref`, `viewbox`\n`viewBox`. `id`, `href`, `role`, `data-*`, `aria-*` et les noms que React ne connaît pas, comme `hx-get`, restent tels\nqu’écrits. Outre les noms :\n\n- Un indicateur comme `disabled` ou `open` est écrit nu, quelle que soit sa valeur : en HTML, c’est sa présence qui\n  compte, donc `disabled=\"false\"` reste désactivé ([MDN](https://developer.mozilla.org/en-US/docs/Glossary/Boolean/HTML)).\n- Un nombre devient `{2}` dans une propriété que React type comme nombre, comme `colSpan` ou `tabIndex`, seulement\n  quand il est écrit comme l’écrit JavaScript ; `007` reste une chaîne.\n- Sur un élément personnalisé, comme `<my-el>`, chaque nom reste tel qu’écrit sauf `class`.\n- Un nom que JSX ne sait pas écrire, comme `@click` ou `:class`, va dans un objet étalé : `{...{ '@click': 'go()' }}`.\n\n### Comment convertit-il l’attribut style ? {#faq.style}\n\n`style=\"…\"` ([MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/style)) devient un objet :\n`margin-top` devient `marginTop`, `-webkit-line-clamp` `WebkitLineClamp`, `-ms-flex` `msFlex`, et une propriété\npersonnalisée comme `--gap` reste une clé entre guillemets. Les valeurs restent des chaînes, telles qu’écrites, sauf `0`\net les nombres dans les propriétés où React n’ajoute pas d’unité, comme `opacity`, `zIndex` ou `lineHeight`. Un\npoint-virgule entre guillemets ou dans `url(…)` ne coupe pas une déclaration. Quand une propriété se répète, la dernière\nl’emporte, comme en CSS. Un objet de style React ne peut pas porter `!important`, il est donc abandonné, et l’outil\ndit {{ui:notes.important}}\n\n### Pourquoi chaque balise vide se termine-t-elle par /> ? {#faq.self-closing}\n\nJSX ferme chaque élément. Un élément vide comme `<br>`, `<img>` ou `<input>`\n([MDN](https://developer.mozilla.org/en-US/docs/Glossary/Void_element)) devient `<br />`, et tout élément sans enfants est\nécrit de la même façon : `<div></div>` devient `<div />`.\n\n### Pourquoi value est-il devenu defaultValue ? {#faq.default-value}\n\nSur `<input>`, `<select>` et `<textarea>`, `value` devient `defaultValue` et `checked` devient `defaultChecked` : le\nchamp commence avec cette valeur et la personne peut encore la changer. Le texte dans un `<textarea>` devient son\n`defaultValue`. Une `<option>` marquée `selected` passe à son `<select>`, et l’outil dit {{ui:notes.selected}} Un select\nsimple prend la dernière option marquée sélectionnée, celle qu’un navigateur montre ; un `multiple` les prend toutes,\nsous forme de tableau. Sur d’autres éléments, comme `<button>`, `value` reste `value`.\n\n### Que deviennent onclick et les autres gestionnaires en ligne ? {#faq.handlers}\n\nUn attribut d’événement que React connaît devient une fonction fléchée avec le même code : `onclick=\"save()\"` devient\n`onClick={() => { save() }}`, avec `(event)` quand le code utilise `event`. `ondblclick` devient `onDoubleClick`,\n`onfocusin` `onFocus`, `onfocusout` `onBlur`. Une note compte les gestionnaires et vous demande de les vérifier, car le\ncode n’est pas réécrit. Un attribut d’événement que React ne connaît pas est laissé de côté, de même qu’un code dont les\nparenthèses, guillemets ou commentaires ne se ferment pas ; des notes les nomment. Un `<script>` garde son code dans un\nlittéral de gabarit, et l’outil dit {{ui:notes.script}}\n\n### Comment les commentaires, le texte et les espaces sont-ils écrits ? {#faq.text}\n\nUn commentaire devient `{/* … */}` ; un `*/` à l’intérieur devient `* /`, pour qu’il ne puisse pas terminer le\ncommentaire trop tôt. `{`, `}`, `<` et `>` dans le texte deviennent `{'{'}` et ainsi de suite, et une espace insécable\ndevient `&nbsp;`. Les autres caractères, comme `©`, le cyrillique ou les emojis, restent tels quels. Les espaces et les\nsauts de ligne sont gardés comme un navigateur les montre : une suite d’entre eux fait une espace, et ceux aux bords d’un\nbloc disparaissent. Le texte d’un `<pre>` est gardé exactement, dans un littéral de gabarit.\n\n### Peut-il convertir une page entière ou un fichier SVG ? {#faq.document}\n\nOui. Une entrée qui commence par `<!doctype` ou `<html` donne le contenu de son `<body>`, et l’outil dit\n{{ui:notes.document}} Les attributs SVG prennent leurs noms React, et les espaces entre les formes, qui ne sont que de\nla mise en page, disparaissent. Plusieurs éléments côte à côte sont enveloppés dans un fragment, `<>…</>`, et\n{{ui:options.component}} met le résultat dans un composant fonction. Une ligne ou une cellule de tableau collée seule\nest lue dans un tableau, elle n’est donc pas perdue.\n\n### Et si mon HTML est cassé ? {#faq.broken}\n\nLe balisage est lu par l’analyseur HTML du navigateur lui-même, il est donc corrigé comme une page le corrige : un\n`<div>` non fermé est fermé, et des balises mal imbriquées comme `<b><i>x</b></i>` deviennent `<b><i>x</i></b>`. Il n’y\na pas de message d’erreur ; le résultat est ce que le navigateur a construit. Un élément dont JSX ne sait pas écrire le\nnom est laissé de côté avec son contenu gardé, et une note le nomme.\n\n### Le HTML collé exécute-t-il ou charge-t-il quelque chose ? {#faq.safe}\n\nNon. L’outil analyse le balisage avec le `DOMParser` du navigateur dans un document qui n’est jamais montré\n([MDN](https://developer.mozilla.org/en-US/docs/Web/API/DOMParser/parseFromString)) : ses scripts et ses gestionnaires ne\ns’exécutent pas, et ses images, cadres, fichiers liés et `url()` dans les styles ne sont pas récupérés — les tests\nnavigateur de l’outil vérifient qu’aucune requête n’est faite. Le code de l’outil lui-même ne fait aucune requête\nréseau : il fonctionne donc hors ligne. Avec Pro, l’historique garde le HTML et le JSX dans ce navigateur, en clair : un\nmot de passe principal ne les chiffre pas.\n\n### Quelle taille d’entrée peut-il prendre ? {#faq.limits}\n\nJusqu’à {{facts.limits.MAX_INPUT}} caractères ; au-delà, {{ui:status.tooLarge max=MAX_INPUT}} Jusqu’à\n{{facts.limits.LIVE_INPUT}} caractères, la conversion se fait à chaque modification ; une entrée plus grande dit\n{{ui:status.large}} Un balisage qui imbrique des éléments plus profondément que {{facts.limits.MAX_NESTING}} niveaux,\n`<html>` et `<body>` compris, est refusé avant d’être analysé : au-delà, l’analyseur de Chrome cesse d’imbriquer, et le\nrésultat ne serait pas l’imbrication que vous avez écrite.\n\n## Outils liés {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   },
+   "pt_BR": {
+    "front": {
+     "slug": "html-to-jsx",
+     "params": {
+      "demo": {
+       "tour": "main",
+       "poster": "component"
+      },
+      "settings": {
+       "component": {
+        "label": "ui:options.component",
+        "shot": "component"
+       }
+      },
+      "limits": [
+       "MAX_INPUT",
+       "LIVE_INPUT",
+       "MAX_NESTING"
+      ],
+      "keyphrases": [
+       "html para jsx",
+       "svg para jsx"
+      ]
+     },
+     "title": "Conversor de HTML para JSX",
+     "description": "Converta HTML ou SVG em JSX para React: className, htmlFor, objetos de estilo, tags autofechadas e manipuladores. Funciona em uma aba do navegador, offline.",
+     "draft": true,
+     "keywords": [
+      "html para jsx",
+      "html para react",
+      "converter html em jsx",
+      "svg para jsx",
+      "conversor jsx",
+      "classname"
+     ]
+    },
+    "body": "\n# Conversor de HTML para JSX\n\n{{facts.summary}}\n\n{{media.demo}}\n\nA ferramenta HTML para JSX transforma um trecho de marcação — um layout de um design, um ícone, um exemplo de\ndocumentação — em JSX que você pode colocar em um componente React. Funciona na aba do navegador e também offline: a\nmarcação nunca é enviada a lugar nenhum.\n\nA marcação é lida pelo parser de HTML do próprio navegador, então tags não fechadas ou fora do lugar são corrigidas como\numa página as corrige. Nada nela roda e nada é carregado.\n\n## Como funciona {#how}\n\nCole ou digite HTML ou SVG à esquerda. O JSX aparece à direita na hora:\n\n- `class` vira `className`, `for` vira `htmlFor`, `tabindex` vira `tabIndex`, `stroke-width` vira `strokeWidth`;\n  `data-*` e `aria-*` ficam como estão.\n- `style=\"…\"` vira um objeto de estilo, e `<br>` vira `<br />`.\n- `checked` e `value` em um campo de formulário viram `defaultChecked` e `defaultValue`, para que o React não avise\n  sobre um campo sem `onChange`.\n- Um manipulador inline como `onclick=\"save()\"` vira uma arrow function com o mesmo código. Uma nota pede que você o\n  confira.\n- Comentários viram `{/* … */}`, e chaves no texto são escapadas.\n- Vários elementos lado a lado são envolvidos em `<>…</>`. Uma página inteira dá o conteúdo do seu `<body>`.\n\nAs notas abaixo do resultado dizem o que mudou além dos nomes ou o que ficou de fora.\n\nUma entrada de até {{facts.limits.LIVE_INPUT}} caracteres é convertida a cada alteração. Uma maior espera\n{{ui:options.convert}} (Ctrl+Enter). A ferramenta aceita até {{facts.limits.MAX_INPUT}} caracteres.\n\n## Passo a passo {#steps}\n\n### Converter um campo de formulário e envolvê-lo em um componente {#tour.main}\n\n1. Cole o HTML. `class`, `for` e `style` viram JSX; uma nota pede conferir o manipulador.\n   {#step.main.paste}\n2. Ligue {{ui:options.component}}: o JSX vira um componente de função. {#step.main.component}\n3. {{kit:copy.copy}} copia o resultado. {#step.main.copy}\n\n### Uma página inteira com um ícone SVG {#tour.page}\n\n{{media.shot.document}}\n\n1. Cole uma página inteira: sai o conteúdo do body, e os atributos SVG usam os nomes do React.\n   {#step.page.document}\n\n## Configurações {#settings}\n\n{{facts.settings}}\n\n- Envolve o JSX em `export default function Component() { return (…); }`, pronto para salvar como arquivo.\n  {#setting.component}\n\n## Limites {#limits}\n\n{{facts.limits}}\n\n## O que fica no seu computador {#privacy}\n\n{{facts.history}}\n\n## Perguntas e respostas {#faq}\n\n### Quais atributos ela renomeia? {#faq.attributes}\n\nAqueles cujo nome no React é diferente, segundo a tabela de nomes do próprio React: `class` vira `className`, `for`\n`htmlFor`, `tabindex` `tabIndex`, `charset` `charSet`, `stroke-width` `strokeWidth`, `xlink:href` `xlinkHref`, `viewbox`\n`viewBox`. `id`, `href`, `role`, `data-*`, `aria-*` e nomes que o React não conhece, como `hx-get`, ficam como foram\nescritos. Além dos nomes:\n\n- Um flag como `disabled` ou `open` é escrito sozinho, qualquer que seja o valor: no HTML, o que conta é a sua presença,\n  então `disabled=\"false\"` continua desabilitado ([MDN](https://developer.mozilla.org/en-US/docs/Glossary/Boolean/HTML)).\n- Um número vira `{2}` em uma propriedade que o React tipa como número, como `colSpan` ou `tabIndex`, apenas quando é\n  escrito como o JavaScript o escreve; `007` continua uma string.\n- Em um elemento personalizado, como `<my-el>`, todo nome fica como foi escrito, exceto `class`.\n- Um nome que o JSX não consegue escrever, como `@click` ou `:class`, vai para um objeto com spread:\n  `{...{ '@click': 'go()' }}`.\n\n### Como ela converte o atributo style? {#faq.style}\n\n`style=\"…\"` ([MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/style)) vira um objeto:\n`margin-top` vira `marginTop`, `-webkit-line-clamp` `WebkitLineClamp`, `-ms-flex` `msFlex`, e uma propriedade\npersonalizada como `--gap` continua uma chave entre aspas. Os valores continuam strings, como foram escritos, exceto `0`\ne os números em propriedades em que o React não acrescenta unidade, como `opacity`, `zIndex` ou `lineHeight`. Um ponto e\nvírgula dentro de aspas ou de `url(…)` não divide uma declaração. Quando uma propriedade se repete, vale a última, como\nno CSS. Um objeto de estilo do React não pode levar `!important`, então ele é descartado, e a ferramenta diz\n{{ui:notes.important}}\n\n### Por que toda tag vazia termina com />? {#faq.self-closing}\n\nO JSX fecha todo elemento. Um elemento void como `<br>`, `<img>` ou `<input>`\n([MDN](https://developer.mozilla.org/en-US/docs/Glossary/Void_element)) vira `<br />`, e qualquer elemento sem filhos é\nescrito do mesmo jeito: `<div></div>` vira `<div />`.\n\n### Por que value virou defaultValue? {#faq.default-value}\n\nEm `<input>`, `<select>` e `<textarea>`, `value` vira `defaultValue` e `checked` vira `defaultChecked`, para que o campo\ncomece com esse valor e a pessoa ainda possa alterá-lo. O texto dentro de um `<textarea>` vira o seu `defaultValue`. Um\n`<option>` marcado como `selected` vai para o seu `<select>`, e a ferramenta diz {{ui:notes.selected}} Um select simples\nfica com a última opção marcada como selecionada, que é a que o navegador mostra; um `multiple` fica com todas, como um\narray. Em outros elementos, como `<button>`, `value` continua `value`.\n\n### O que acontece com onclick e outros manipuladores inline? {#faq.handlers}\n\nUm atributo de evento que o React conhece vira uma arrow function com o mesmo código: `onclick=\"save()\"` vira\n`onClick={() => { save() }}`, com `(event)` quando o código usa `event`. `ondblclick` vira `onDoubleClick`, `onfocusin`\n`onFocus`, `onfocusout` `onBlur`. Uma nota conta os manipuladores e pede que você os confira, porque o código não é\nreescrito. Um atributo de evento que o React não conhece é deixado de fora, assim como o código cujos parênteses,\naspas ou comentários não se fecham; as notas os citam. Um `<script>` guarda o seu código em um template literal, e a\nferramenta diz {{ui:notes.script}}\n\n### Como comentários, texto e espaços são escritos? {#faq.text}\n\nUm comentário vira `{/* … */}`; um `*/` dentro dele vira `* /`, para não encerrar o comentário antes da hora. `{`, `}`,\n`<` e `>` no texto viram `{'{'}` e semelhantes, e um espaço não separável vira `&nbsp;`. Outros caracteres, como `©`,\ncirílico ou emoji, ficam como estão. Espaços e quebras de linha são mantidos como o navegador os mostra: uma sequência\ndeles vira um espaço, e os das bordas de um bloco somem. O texto de um `<pre>` é mantido exatamente, em um template\nliteral.\n\n### Ela converte uma página inteira ou um arquivo SVG? {#faq.document}\n\nSim. Uma entrada que começa com `<!doctype` ou `<html` dá o conteúdo do seu `<body>`, e a ferramenta diz\n{{ui:notes.document}} Os atributos SVG recebem os nomes do React, e os espaços entre as formas, que são só layout,\nsomem. Vários elementos lado a lado são envolvidos em um fragment, `<>…</>`, e {{ui:options.component}} coloca o\nresultado dentro de um componente de função. Uma linha ou célula de tabela colada sozinha é lida dentro de uma tabela,\npara não se perder.\n\n### E se o meu HTML estiver quebrado? {#faq.broken}\n\nA marcação é lida pelo parser de HTML do próprio navegador, então é corrigida como uma página a corrige: um `<div>` não\nfechado é fechado, e tags mal aninhadas como `<b><i>x</b></i>` viram `<b><i>x</i></b>`. Não há mensagem de erro; o\nresultado é o que o navegador montou. Um elemento cujo nome o JSX não consegue escrever é deixado de fora com o seu\nconteúdo mantido, e uma nota o cita.\n\n### O HTML colado executa ou carrega alguma coisa? {#faq.safe}\n\nNão. A ferramenta analisa a marcação com o `DOMParser` do navegador em um documento que nunca é exibido\n([MDN](https://developer.mozilla.org/en-US/docs/Web/API/DOMParser/parseFromString)): seus scripts e manipuladores não\nrodam, e suas imagens, frames, arquivos ligados e `url()` em estilos não são buscados — os testes de navegador da\nferramenta verificam que nenhuma requisição é feita. O código da própria ferramenta não faz nenhuma requisição de rede,\nentão ela funciona offline. Com o Pro, o histórico guarda o HTML e o JSX neste navegador, em texto claro: uma senha\nmestra não os criptografa.\n\n### Qual o tamanho máximo de entrada? {#faq.limits}\n\nAté {{facts.limits.MAX_INPUT}} caracteres; acima disso, {{ui:status.tooLarge max=MAX_INPUT}} Até\n{{facts.limits.LIVE_INPUT}} caracteres são convertidos a cada alteração; uma entrada maior diz {{ui:status.large}} Uma\nmarcação que aninha elementos além de {{facts.limits.MAX_NESTING}} níveis, contando `<html>` e `<body>`, é recusada\nantes de ser analisada: além disso, o parser do Chrome para de aninhar, e o resultado não seria o aninhamento que você\nescreveu.\n\n## Ferramentas relacionadas {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
+   },
+   "ru": {
+    "front": {
+     "slug": "html-to-jsx",
+     "params": {
+      "demo": {
+       "tour": "main",
+       "poster": "component"
+      },
+      "settings": {
+       "component": {
+        "label": "ui:options.component",
+        "shot": "component"
+       }
+      },
+      "limits": [
+       "MAX_INPUT",
+       "LIVE_INPUT",
+       "MAX_NESTING"
+      ],
+      "keyphrases": [
+       "html в jsx",
+       "svg в jsx"
+      ]
+     },
+     "title": "Конвертер HTML в JSX",
+     "description": "Преобразуйте разметку HTML или SVG в JSX для React: className, htmlFor, объекты style, самозакрывающиеся теги и обработчики. Работает в браузере, без сети.",
+     "draft": true,
+     "keywords": [
+      "html в jsx",
+      "html в react",
+      "конвертер html в jsx",
+      "svg в jsx",
+      "jsx конвертер",
+      "classname"
+     ]
+    },
+    "body": "\n# Конвертер HTML в JSX\n\n{{facts.summary}}\n\n{{media.demo}}\n\nИнструмент HTML to JSX превращает кусок разметки — вёрстку из макета, значок, пример из документации — в JSX, который\nможно положить в компонент React. Он работает во вкладке браузера, без сети: разметка никуда не отправляется.\n\nРазметку читает собственный HTML-парсер браузера, поэтому незакрытые и неуместные теги исправляются так, как их\nисправляет страница. Ничего из неё не выполняется и не загружается.\n\n## Как это работает {#how}\n\nВставьте или наберите HTML или SVG слева. JSX сразу появится справа:\n\n- `class` становится `className`, `for` — `htmlFor`, `tabindex` — `tabIndex`, `stroke-width` — `strokeWidth`; `data-*` и\n  `aria-*` остаются как есть.\n- `style=\"…\"` становится объектом style, а `<br>` — `<br />`.\n- `checked` и `value` у поля формы становятся `defaultChecked` и `defaultValue`, чтобы React не предупреждал о поле без\n  `onChange`.\n- Встроенный обработчик вроде `onclick=\"save()\"` становится стрелочной функцией с тем же кодом. Заметка просит его\n  проверить.\n- Комментарии становятся `{/* … */}`, а фигурные скобки в тексте экранируются.\n- Несколько элементов рядом оборачиваются в `<>…</>`. Для целой страницы получается содержимое её `<body>`.\n\nЗаметки под результатом сообщают, что изменилось помимо имён и что было отброшено.\n\nВвод до {{facts.limits.LIVE_INPUT}} знаков преобразуется при каждом изменении. Более длинный ждёт кнопки\n«{{ui:options.convert}}» (Ctrl+Enter). Инструмент принимает до {{facts.limits.MAX_INPUT}} знаков.\n\n## Пошагово {#steps}\n\n### Преобразовать поле формы и обернуть в компонент {#tour.main}\n\n1. Вставьте HTML. `class`, `for` и `style` сразу становятся JSX, а заметка просит проверить обработчик.\n   {#step.main.paste}\n2. Включите «{{ui:options.component}}»: JSX окажется в компоненте-функции. {#step.main.component}\n3. «{{kit:copy.copy}}» кладёт результат в буфер. {#step.main.copy}\n\n### Целая страница со значком SVG {#tour.page}\n\n{{media.shot.document}}\n\n1. Вставьте целую страницу: результат — содержимое её body, а атрибуты SVG получают имена React.\n   {#step.page.document}\n\n## Настройки {#settings}\n\n{{facts.settings}}\n\n- Оборачивает JSX в `export default function Component() { return (…); }`, готовый для сохранения в файл.\n  {#setting.component}\n\n## Ограничения {#limits}\n\n{{facts.limits}}\n\n## Что остаётся на вашем компьютере {#privacy}\n\n{{facts.history}}\n\n## Вопросы и ответы {#faq}\n\n### Какие атрибуты он переименовывает? {#faq.attributes}\n\nТе, у которых имя в React отличается, по собственной таблице имён React: `class` становится `className`, `for` —\n`htmlFor`, `tabindex` — `tabIndex`, `charset` — `charSet`, `stroke-width` — `strokeWidth`, `xlink:href` — `xlinkHref`,\n`viewbox` — `viewBox`. `id`, `href`, `role`, `data-*`, `aria-*` и неизвестные React имена, такие как `hx-get`,\nостаются как написаны. Кроме имён:\n\n- Флаг вроде `disabled` или `open` пишется без значения, каким бы оно ни было: в HTML важно его наличие, поэтому\n  `disabled=\"false\"` всё равно отключён ([MDN](https://developer.mozilla.org/en-US/docs/Glossary/Boolean/HTML)).\n- Число становится `{2}` в свойстве, которое React считает числовым, например `colSpan` или `tabIndex`, только если оно\n  записано так, как его пишет JavaScript; `007` остаётся строкой.\n- У пользовательского элемента, например `<my-el>`, все имена остаются как написаны, кроме `class`.\n- Имя, которое JSX записать не может, например `@click` или `:class`, попадает в spread-объект:\n  `{...{ '@click': 'go()' }}`.\n\n### Как он преобразует атрибут style? {#faq.style}\n\n`style=\"…\"` ([MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/style)) становится\nобъектом: `margin-top` — `marginTop`, `-webkit-line-clamp` — `WebkitLineClamp`, `-ms-flex` — `msFlex`, а\nпользовательское свойство вроде `--gap` остаётся ключом в кавычках. Значения остаются строками, как написаны, кроме `0` и\nчисел в свойствах, где React не добавляет единицу, например `opacity`, `zIndex` или `lineHeight`. Точка с запятой внутри\nкавычек или `url(…)` не разделяет объявление. Если свойство повторяется, побеждает последнее, как в CSS. Объект style в\nReact не может нести `!important`, поэтому оно отбрасывается, и инструмент сообщает: {{ui:notes.important}}\n\n### Почему каждый пустой тег заканчивается на />? {#faq.self-closing}\n\nJSX закрывает каждый элемент. Пустой элемент вроде `<br>`, `<img>` или `<input>`\n([MDN](https://developer.mozilla.org/en-US/docs/Glossary/Void_element)) становится `<br />`, и любой элемент без\nпотомков записывается так же: `<div></div>` становится `<div />`.\n\n### Почему value стало defaultValue? {#faq.default-value}\n\nУ `<input>`, `<select>` и `<textarea>` `value` становится `defaultValue`, а `checked` — `defaultChecked`, поэтому поле\nначинает с этим значением, а человек всё равно может его изменить. Текст внутри `<textarea>` становится его\n`defaultValue`. `<option>` с `selected` переходит на свой `<select>`, и инструмент сообщает: {{ui:notes.selected}}\nОдиночный select берёт последний отмеченный `selected` вариант: его и показывает браузер; select с `multiple` берёт все,\nмассивом. У других элементов, например `<button>`, `value` остаётся `value`.\n\n### Что происходит с onclick и другими встроенными обработчиками? {#faq.handlers}\n\nАтрибут события, который знает React, становится стрелочной функцией с тем же кодом: `onclick=\"save()\"` становится\n`onClick={() => { save() }}`, а `(event)` добавляется, если код использует `event`. `ondblclick` становится\n`onDoubleClick`, `onfocusin` — `onFocus`, `onfocusout` — `onBlur`. Заметка считает обработчики и просит их проверить,\nпотому что код не переписывается. Атрибут события, которого React не знает, отбрасывается, как и код, в котором не\nзакрыты скобки, кавычки или комментарии; заметки их называют. `<script>` хранит свой код в шаблонной строке, и\nинструмент сообщает: {{ui:notes.script}}\n\n### Как записываются комментарии, текст и пробелы? {#faq.text}\n\nКомментарий становится `{/* … */}`; `*/` внутри него становится `* /`, чтобы он не мог закончиться раньше времени. `{`,\n`}`, `<` и `>` в тексте становятся `{'{'}` и тому подобным, а неразрывный пробел — `&nbsp;`. Прочие символы, такие как\n`©`, кириллица или эмодзи, остаются как есть. Пробелы и переносы строк сохраняются так, как их показывает браузер:\nподряд идущие — один пробел, а стоящие по краям блока убираются. Текст `<pre>` сохраняется точно, в шаблонной строке.\n\n### Может ли он преобразовать целую страницу или файл SVG? {#faq.document}\n\nДа. Ввод, начинающийся с `<!doctype` или `<html`, даёт содержимое его `<body>`, и инструмент сообщает:\n{{ui:notes.document}} Атрибуты SVG получают имена React, а пробелы между фигурами, служащие лишь оформлением,\nубираются. Несколько элементов рядом оборачиваются во фрагмент `<>…</>`, а «{{ui:options.component}}» помещает результат\nв функциональный компонент. Строка или ячейка таблицы, вставленная отдельно, читается внутри таблицы, чтобы не\nпропасть.\n\n### Что, если мой HTML сломан? {#faq.broken}\n\nРазметку читает собственный HTML-парсер браузера, поэтому она исправляется так, как исправляет страница: незакрытый\n`<div>` закрывается, а неверно вложенные теги, такие как `<b><i>x</b></i>`, становятся `<b><i>x</i></b>`. Сообщения об\nошибке нет; результат — то, что построил браузер. Элемент, имя которого JSX записать не может, отбрасывается с сохранением\nсодержимого, а заметка его называет.\n\n### Выполняет ли вставленный HTML что-нибудь или загружает? {#faq.safe}\n\nНет. Инструмент разбирает разметку через `DOMParser` браузера в документ, который никогда не показывается\n([MDN](https://developer.mozilla.org/en-US/docs/Web/API/DOMParser/parseFromString)): его скрипты и обработчики не\nвыполняются, а картинки, фреймы, подключённые файлы и `url()` в стилях не запрашиваются — браузерные тесты инструмента\nпроверяют, что ни один запрос не уходит. Собственный код инструмента не делает сетевых запросов, поэтому он работает без\nсети. В Pro история хранит HTML и JSX в этом браузере открытыми: мастер-пароль их не шифрует.\n\n### Какого размера ввод он принимает? {#faq.limits}\n\nДо {{facts.limits.MAX_INPUT}} знаков; больше — {{ui:status.tooLarge max=MAX_INPUT}} До {{facts.limits.LIVE_INPUT}}\nзнаков преобразуются при каждом изменении; более крупный ввод сообщает: {{ui:status.large}} Разметка, вкладывающая\nэлементы глубже {{facts.limits.MAX_NESTING}} уровней, считая `<html>` и `<body>`, отклоняется до разбора: дальше этого\nпарсер Chrome перестаёт вкладывать, и результат не был бы вложенностью, которую вы написали.\n\n## Похожие инструменты {#related}\n\n{{facts.related}}\n\n{{facts.checked}}\n"
    }
   },
   "links": {
@@ -585,25 +776,45 @@
     {
      "tool": "code-format",
      "reason": {
-      "en": "Format the HTML first."
+      "en": "Format the HTML first.",
+      "de": "Formatieren Sie zuerst das HTML.",
+      "es": "Primero da formato al HTML.",
+      "fr": "Formatez d’abord le HTML.",
+      "pt_BR": "Formate o HTML primeiro.",
+      "ru": "Сначала отформатируйте HTML."
      }
     },
     {
      "tool": "html-preview",
      "reason": {
-      "en": "Render the HTML and see the result."
+      "en": "Render the HTML and see the result.",
+      "de": "Stellen Sie das HTML dar und sehen Sie das Ergebnis.",
+      "es": "Renderiza el HTML y mira el resultado.",
+      "fr": "Affichez le HTML et voyez le résultat.",
+      "pt_BR": "Renderize o HTML e veja o resultado.",
+      "ru": "Отрисуйте HTML и посмотрите результат."
      }
     },
     {
      "tool": "html-entities",
      "reason": {
-      "en": "Decode the character references in the markup."
+      "en": "Decode the character references in the markup.",
+      "de": "Dekodieren Sie die Zeichenreferenzen im Markup.",
+      "es": "Decodifica las referencias de caracteres del marcado.",
+      "fr": "Décodez les références de caractères du balisage.",
+      "pt_BR": "Decodifique as referências de caractere da marcação.",
+      "ru": "Декодируйте символьные ссылки в разметке."
      }
     },
     {
      "tool": "svg-to-css",
      "reason": {
-      "en": "Use the SVG in CSS as a data URI instead."
+      "en": "Use the SVG in CSS as a data URI instead.",
+      "de": "Verwenden Sie das SVG stattdessen als Data-URI in CSS.",
+      "es": "Usa el SVG en CSS como data URI, en su lugar.",
+      "fr": "Utilisez plutôt le SVG en CSS comme URI de données.",
+      "pt_BR": "Use o SVG no CSS como data URI.",
+      "ru": "Либо используйте SVG в CSS как data URI."
      }
     }
    ]
@@ -612,7 +823,7 @@
    "version": 1,
    "tool": "html-to-jsx",
    "facts": "260ea84c5091bb70",
-   "links": "f75a8be09640735a",
+   "links": "ee1acc77edecf09d",
    "tours": {
     "main": {
      "source": "f56844e702fb86cb",
@@ -629,6 +840,43 @@
     }
    },
    "pages": {
+    "de": {
+     "front": "ccd6b04ba3f50072",
+     "sections": {
+      "_top": {
+       "text": "0d6f046e4402ad90",
+       "refs": "102390067c6c4e53"
+      },
+      "how": {
+       "text": "9d4d1ba0f8b55790",
+       "refs": "f072eefdf94c6154"
+      },
+      "steps": {
+       "text": "d207760656741760",
+       "refs": "48c7c11c49e02428"
+      },
+      "settings": {
+       "text": "ce648a1adf176851",
+       "refs": "27ff19e6459e13e8"
+      },
+      "limits": {
+       "text": "6133be9b05cbf074",
+       "refs": "93b6571506e69d04"
+      },
+      "privacy": {
+       "text": "ea371938f89a9553",
+       "refs": "4650a78357f15afb"
+      },
+      "faq": {
+       "text": "c2d10fef33c6a4cf",
+       "refs": "b48136002126beb7"
+      },
+      "related": {
+       "text": "6e092719422dda30",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    },
     "en": {
      "front": "b1d945d6d5f42a38",
      "sections": {
@@ -662,6 +910,154 @@
       },
       "related": {
        "text": "a80875a5ef6ed01d",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    },
+    "es": {
+     "front": "98e4ba5f4f231635",
+     "sections": {
+      "_top": {
+       "text": "94294880e413f25d",
+       "refs": "5f31fe5c82a1930b"
+      },
+      "how": {
+       "text": "170d0dc8d4aca829",
+       "refs": "c569083deb6cdc9f"
+      },
+      "steps": {
+       "text": "9dbf08df10ce3242",
+       "refs": "3776de2c18fd7f03"
+      },
+      "settings": {
+       "text": "f88b4e10b799b4e3",
+       "refs": "27ff19e6459e13e8"
+      },
+      "limits": {
+       "text": "7ac69069aedce3ff",
+       "refs": "93b6571506e69d04"
+      },
+      "privacy": {
+       "text": "c580002b1b9ab248",
+       "refs": "4650a78357f15afb"
+      },
+      "faq": {
+       "text": "b576d75f7286879d",
+       "refs": "33b16d21588678b9"
+      },
+      "related": {
+       "text": "80f00eee19b568be",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    },
+    "fr": {
+     "front": "404e8a12fdc1501b",
+     "sections": {
+      "_top": {
+       "text": "816a46b42c864576",
+       "refs": "9d937a8b010a9545"
+      },
+      "how": {
+       "text": "37e3199da2fe01c5",
+       "refs": "d9886ac11c1c0b89"
+      },
+      "steps": {
+       "text": "907d92e395e6f776",
+       "refs": "319ec2236e85dc3e"
+      },
+      "settings": {
+       "text": "1115d829fa41ee2e",
+       "refs": "27ff19e6459e13e8"
+      },
+      "limits": {
+       "text": "cfdb15f7e5934b75",
+       "refs": "93b6571506e69d04"
+      },
+      "privacy": {
+       "text": "a66182140200e9ee",
+       "refs": "4650a78357f15afb"
+      },
+      "faq": {
+       "text": "ea7a057d7d6ecd0b",
+       "refs": "4a93a18b1d121f6f"
+      },
+      "related": {
+       "text": "9cf45614661c6c72",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    },
+    "pt_BR": {
+     "front": "33f44691fdfa487d",
+     "sections": {
+      "_top": {
+       "text": "ada856c7f8ffd324",
+       "refs": "b6ad41d36d66e56c"
+      },
+      "how": {
+       "text": "1382c99750023b67",
+       "refs": "a381ceacb12d633b"
+      },
+      "steps": {
+       "text": "0523705631cad762",
+       "refs": "34e25e43ed684f0a"
+      },
+      "settings": {
+       "text": "2e687924b94900b6",
+       "refs": "27ff19e6459e13e8"
+      },
+      "limits": {
+       "text": "cfdb15f7e5934b75",
+       "refs": "93b6571506e69d04"
+      },
+      "privacy": {
+       "text": "1c447220bacbfe78",
+       "refs": "4650a78357f15afb"
+      },
+      "faq": {
+       "text": "73fe07f0fa4786be",
+       "refs": "765d1a9fd656252b"
+      },
+      "related": {
+       "text": "3aa666a26cdf799b",
+       "refs": "7f8b85dbb5bbf36c"
+      }
+     }
+    },
+    "ru": {
+     "front": "f397cb10778a9e85",
+     "sections": {
+      "_top": {
+       "text": "7e89e787af6a3b9f",
+       "refs": "bee3db80494d724e"
+      },
+      "how": {
+       "text": "a4974560b78107c4",
+       "refs": "7e311cac967fc8c1"
+      },
+      "steps": {
+       "text": "5197db23dffc0787",
+       "refs": "1ee6ce0a0e38ecf5"
+      },
+      "settings": {
+       "text": "f77a27c997ed1132",
+       "refs": "27ff19e6459e13e8"
+      },
+      "limits": {
+       "text": "2186b3c4179f2386",
+       "refs": "93b6571506e69d04"
+      },
+      "privacy": {
+       "text": "a10e21117ad2feb2",
+       "refs": "4650a78357f15afb"
+      },
+      "faq": {
+       "text": "59316b38e859e88a",
+       "refs": "639db40232a47529"
+      },
+      "related": {
+       "text": "228070ec3b187994",
        "refs": "7f8b85dbb5bbf36c"
       }
      }
