@@ -18,6 +18,8 @@ export default defineConfig(
       'contract/',
       'config/',
       '.sqlx/',
+      // Throwaway files (AGENTS.md, "Never committed"): builds made to look at, notes, reports.
+      '.scratch/',
       // Written by script/gen from the API's code.
       'src/lib/api/schema.gen.ts',
     ],
