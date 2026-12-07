@@ -17,10 +17,11 @@ use tokio::sync::watch;
 use tokio::task::JoinHandle;
 
 use crate::mail::{MailError, compose};
+use crate::payments::biz;
 use crate::payments::check::{self, Paid};
 use crate::payments::process::{self, ProcessError};
 use crate::state::AppState;
-use crate::store::{events, jobs};
+use crate::store::{events, jobs, licences};
 
 /// Processing a stored provider event: `{"event": <provider_events.id>}`.
 pub const PROCESS_EVENT: &str = "process_event";
@@ -79,32 +80,43 @@ pub async fn run_due(state: &AppState) -> Result<usize, sqlx::Error> {
             tx.rollback().await?;
             break;
         };
-        run_one(state, &mut tx, &job, now).await?;
+        let lines = run_one(state, &mut tx, &job, now).await?;
         tx.commit().await?;
+        // Business events only once their change is committed.
+        for line in lines {
+            tracing::info!("{line}");
+        }
         ran += 1;
     }
     Ok(ran)
 }
 
+/// Runs one job in a savepoint; the business event lines to write once the
+/// caller's transaction commits.
 async fn run_one(
     state: &AppState,
     conn: &mut PgConnection,
     job: &jobs::JobRow,
     now: OffsetDateTime,
-) -> Result<(), sqlx::Error> {
+) -> Result<Vec<String>, sqlx::Error> {
     let mut savepoint = conn.begin().await?;
     let result = match job.kind.as_str() {
         PROCESS_EVENT => process_event(state, &mut savepoint, &job.payload, now).await,
-        PAYMENT_CHECK => payment_check(state, &mut savepoint, &job.payload, now).await,
-        MAIL => send_mail(state, &mut savepoint, job, now).await,
+        PAYMENT_CHECK => payment_check(state, &mut savepoint, &job.payload, now)
+            .await
+            .map(|()| Vec::new()),
+        MAIL => send_mail(state, &mut savepoint, job, now)
+            .await
+            .map(|()| Vec::new()),
         other => Err(ProcessError::Permanent(format!(
             "unknown job kind `{other}`"
         ))),
     };
     match result {
-        Ok(()) => {
+        Ok(lines) => {
             savepoint.commit().await?;
-            jobs::complete(&mut *conn, job.id, now).await
+            jobs::complete(&mut *conn, job.id, now).await?;
+            Ok(lines)
         }
         Err(err) => {
             savepoint.rollback().await?;
@@ -132,17 +144,18 @@ async fn run_one(
                 }
                 events::fail(&mut *conn, event, &message, retry.is_none()).await?;
             }
-            Ok(())
+            Ok(Vec::new())
         }
     }
 }
 
+/// Processes a stored event; its business event lines (a sale, a refund).
 async fn process_event(
     state: &AppState,
     conn: &mut PgConnection,
     payload: &Value,
     now: OffsetDateTime,
-) -> Result<(), ProcessError> {
+) -> Result<Vec<String>, ProcessError> {
     let id = payload
         .get("event")
         .and_then(Value::as_i64)
@@ -181,7 +194,18 @@ async fn process_event(
         )
         .await?;
     }
-    Ok(())
+    let sales = report.changes.iter().filter_map(|change| match change {
+        process::LicenceChange::Issued(id) => Some((biz::BizEvent::Purchased, *id)),
+        _ => None,
+    });
+    let refunds = report.revoked.iter().map(|id| (biz::BizEvent::Refund, *id));
+    let mut lines = Vec::new();
+    for (event, licence) in sales.chain(refunds) {
+        if let Some(sale) = licences::sale_of(&mut *conn, licence).await? {
+            lines.push(biz::line(event, &sale));
+        }
+    }
+    Ok(lines)
 }
 
 /// Reads a `payment_check` job's payment.
@@ -232,9 +256,15 @@ async fn send_mail(
         .mailer
         .as_ref()
         .ok_or_else(|| ProcessError::Retry("no mailer is configured".to_owned()))?;
-    let composed = compose::compose(conn, &job.payload, &state.catalogue.site_url, now)
-        .await
-        .map_err(mail_error)?;
+    let composed = compose::compose(
+        conn,
+        &job.payload,
+        &state.catalogue.site_url,
+        state.mail_schedule.owner_address.as_deref(),
+        now,
+    )
+    .await
+    .map_err(mail_error)?;
     match composed {
         compose::Composed::Skip(reason) => {
             tracing::info!(job = job.id, reason, "mail skipped");

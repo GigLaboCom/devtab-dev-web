@@ -84,3 +84,7 @@ de = "Sie wurden in ein DevTab.Dev-Team eingeladen"
 es = "Te han invitado a un equipo de DevTab.Dev"
 fr = "Vous êtes invité dans une équipe DevTab.Dev"
 "pt-BR" = "Você foi convidado para uma equipe do DevTab.Dev"
+
+# To the operator (DEVTAB_MAIL_OWNER), English only: a sale or a refund.
+[owner-payment]
+en = "DevTab.Dev {{ .Tx.Data.event }}: {{ .Tx.Data.plan_name }} {{ .Tx.Data.amount }}"

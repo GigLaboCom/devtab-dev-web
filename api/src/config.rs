@@ -848,6 +848,17 @@ impl Config {
         }
         config.mail_schedule.renewal_remind_days =
             whole(get, "DEVTAB_MAIL_RENEWAL_REMIND_DAYS", (7, 1, 60), problems);
+        if let Some(owner) = get("DEVTAB_MAIL_OWNER") {
+            let owner = owner.trim().to_owned();
+            if owner.len() > 200
+                || owner.chars().any(char::is_control)
+                || crate::accounts::normal_email(&owner).is_none()
+            {
+                problems.push("DEVTAB_MAIL_OWNER must be an address".to_owned());
+            } else {
+                config.mail_schedule.owner_address = Some(owner);
+            }
+        }
     }
 
     /// The trial without a card: its length, 7 to 14 days, and its plan.
@@ -1566,6 +1577,7 @@ mod tests {
             ("DEVTAB_MAIL_FROM", "DevTab.Dev <no-reply@example.invalid>"),
             ("DEVTAB_MAIL_TRIAL_REMIND_DAYS", "1, 5,3"),
             ("DEVTAB_MAIL_RENEWAL_REMIND_DAYS", "14"),
+            ("DEVTAB_MAIL_OWNER", "sales@example.invalid"),
         ])
         .unwrap();
         let MailSettings::Listmonk(listmonk) = &config.mail else {
@@ -1576,6 +1588,10 @@ mod tests {
         assert_eq!(listmonk.list_id, Some(9));
         assert_eq!(config.mail_schedule.trial_remind_days, [5, 3, 1]);
         assert_eq!(config.mail_schedule.renewal_remind_days, 14);
+        assert_eq!(
+            config.mail_schedule.owner_address.as_deref(),
+            Some("sales@example.invalid")
+        );
         let err = load(&[
             ("DEVTAB_DATABASE_URL", "postgres://u@h/db"),
             ("DEVTAB_MAIL", "listmonk"),

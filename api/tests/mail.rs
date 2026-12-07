@@ -227,7 +227,7 @@ async fn the_templates_are_listed_dry_then_created_then_updated_and_their_ids_pr
         .await
         .unwrap();
     let text = String::from_utf8(out).unwrap();
-    let count = MailKind::ALL.len() * LOCALES.len();
+    let count = MailKind::ALL.len() * LOCALES.len() + MailKind::OWNER.len();
     assert_eq!(
         text.matches("would create DevTab.Dev: ").count(),
         count,

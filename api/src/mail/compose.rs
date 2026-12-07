@@ -40,11 +40,13 @@ fn uuid_at(value: &Value, path: &[&str]) -> Option<Uuid> {
     at.as_str().and_then(|s| Uuid::parse_str(s).ok())
 }
 
-/// The mail a `mail` job's `payload` asks for, as things stand at `now`.
+/// The mail a `mail` job's `payload` asks for, as things stand at `now`;
+/// a mail to the operator goes to `owner` (none: skipped).
 pub async fn compose(
     conn: &mut PgConnection,
     payload: &Value,
     site_url: &str,
+    owner: Option<&str>,
     now: OffsetDateTime,
 ) -> Result<Composed, MailError> {
     let kind = payload
@@ -58,6 +60,10 @@ pub async fn compose(
         .filter(|l| LOCALES.contains(l))
         .unwrap_or(LOCALES[0])
         .to_owned();
+
+    if payload.get("owner").and_then(Value::as_bool) == Some(true) {
+        return compose_owner(conn, kind, payload, site_url, owner).await;
+    }
 
     // The recipient.
     let (to, licence_id) = if let Some(user) = uuid_at(payload, &["user"]) {
@@ -100,6 +106,51 @@ pub async fn compose(
         kind,
         to,
         locale,
+        data,
+    }))
+}
+
+/// A mail to the operator about a licence's sale or refund: the plan, the
+/// licence's id and the catalogue's price; nothing about the buyer.
+async fn compose_owner(
+    conn: &mut PgConnection,
+    kind: MailKind,
+    payload: &Value,
+    site_url: &str,
+    owner: Option<&str>,
+) -> Result<Composed, MailError> {
+    let Some(owner) = owner else {
+        return Ok(Composed::Skip("no owner address (DEVTAB_MAIL_OWNER)"));
+    };
+    let licence = uuid_at(payload, &["data", "licence"])
+        .ok_or_else(|| MailError::Permanent(format!("a {kind} mail names no licence")))?;
+    let event = payload
+        .get("data")
+        .and_then(|d| d.get("event"))
+        .and_then(Value::as_str)
+        .filter(|e| matches!(*e, "sale" | "refund"))
+        .ok_or_else(|| MailError::Permanent(format!("a {kind} mail names no event")))?;
+    let Some(sale) = licences::sale_of(&mut *conn, licence).await? else {
+        return Ok(Composed::Skip("the licence is gone"));
+    };
+    let plan_name = plans::name_in(&mut *conn, &sale.plan_id, "en")
+        .await?
+        .unwrap_or_else(|| sale.plan_id.clone());
+    let mut data = Map::new();
+    let mut put = |key: &str, value: String| {
+        data.insert(key.to_owned(), json!(value));
+    };
+    put("event", event.to_owned());
+    put("plan", sale.plan_id.clone());
+    put("plan_name", plan_name);
+    put("kind", sale.kind.clone());
+    put("lid", sale.lid.clone());
+    put("amount", sale.amount_text());
+    put("site_url", site_url.to_owned());
+    Ok(Composed::Send(Mail {
+        kind,
+        to: owner.to_owned(),
+        locale: LOCALES[0].to_owned(),
         data,
     }))
 }

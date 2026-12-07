@@ -1,0 +1,29 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "with before as (select id, status from app.licences where id = $1 for update)\n           update app.licences l set\n             status = 'revoked', revoke_reason = 'refund', revoked_at = coalesce(l.revoked_at, $2)\n           from before b\n           where l.id = b.id\n           returning b.status as \"was!\"",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "was!",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "app.licences",
+            "name": "status"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Timestamptz"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "f25ae9bd963afaa08173a1c86e30bd8ce05977663cc785a375bd3d4914e78fa2"
+}

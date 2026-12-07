@@ -9,6 +9,7 @@
 //! stays usable as `dyn PaymentProvider` without another crate: a provider
 //! that answers over HTTP, with its own price ids, fits behind it unchanged.
 
+pub mod biz;
 pub mod check;
 pub mod fake;
 pub mod process;

@@ -817,6 +817,35 @@ async fn a_lifetime_purchase_issues_one_licence_without_an_end_and_a_refund_revo
         rows[0].get::<Option<String>, _>("revoke_reason").as_deref(),
         Some("refund")
     );
+
+    // The operator hears of the sale and of the refund once each, however
+    // often the refund comes; the mail names the plan and the price.
+    let again = world
+        .event("charge.refunded", json!({ "id": "ch_lifetime" }), now)
+        .await;
+    world.process(&double, again, now).await.unwrap();
+    let licence: Uuid = rows[0].get("id");
+    let owner_mails: Vec<Value> = sqlx::query_scalar(
+        "select payload from app.jobs where kind = 'mail' and payload->>'mail' = 'owner-payment'
+           and payload->'data'->>'licence' = $1::text order by id",
+    )
+    .bind(licence)
+    .fetch_all(&mut world.owner)
+    .await
+    .unwrap();
+    let events: Vec<&str> = owner_mails
+        .iter()
+        .map(|p| p["data"]["event"].as_str().unwrap())
+        .collect();
+    assert_eq!(events, ["sale", "refund"]);
+    assert_eq!(owner_mails[0]["owner"], true);
+    assert!(owner_mails[0].get("user").is_none());
+    let mail = composed(&world, &owner_mails[0], now).await.unwrap();
+    assert_eq!(mail.to, "owner@example.invalid");
+    assert_eq!(mail.locale, "en");
+    assert_eq!(mail.data["amount"], "EUR 9.00");
+    assert_eq!(mail.data["kind"], "one_time");
+    assert_eq!(mail.data["event"], "sale");
     world.clean().await;
 }
 
@@ -1741,7 +1770,7 @@ impl World {
     async fn mail_jobs(&mut self, licence: Uuid) -> Vec<Value> {
         sqlx::query_scalar(
             "select payload from app.jobs where kind = 'mail'
-             and payload->'data'->>'licence' = $1::text order by id",
+             and payload->'data'->>'licence' = $1::text and payload->>'mail' <> 'owner-payment' order by id",
         )
         .bind(licence)
         .fetch_all(&mut self.owner)
@@ -2291,7 +2320,8 @@ impl World {
     async fn mails_of(&mut self, licence: Uuid) -> Vec<(String, OffsetDateTime, bool)> {
         sqlx::query_as::<_, (String, OffsetDateTime, bool)>(
             "select payload->>'mail', run_at, done_at is not null from app.jobs
-             where kind = 'mail' and payload->'data'->>'licence' = $1::text order by run_at, id",
+             where kind = 'mail' and payload->'data'->>'licence' = $1::text
+               and payload->>'mail' <> 'owner-payment' order by run_at, id",
         )
         .bind(licence)
         .fetch_all(&mut self.owner)
@@ -2338,9 +2368,15 @@ async fn composed(
 ) -> Option<devtab_api::mail::Mail> {
     let pool = support::api_pool(&world.url).await;
     let mut conn = pool.acquire().await.unwrap();
-    match devtab_api::mail::compose::compose(&mut conn, payload, "https://web.example.invalid", now)
-        .await
-        .unwrap()
+    match devtab_api::mail::compose::compose(
+        &mut conn,
+        payload,
+        "https://web.example.invalid",
+        Some("owner@example.invalid"),
+        now,
+    )
+    .await
+    .unwrap()
     {
         devtab_api::mail::compose::Composed::Send(mail) => Some(mail),
         devtab_api::mail::compose::Composed::Skip(_) => None,

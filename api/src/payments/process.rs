@@ -133,8 +133,8 @@ pub struct Report {
     pub event_id: String,
     pub event_type: String,
     pub changes: Vec<LicenceChange>,
-    /// A refund or a lost dispute revoked a licence.
-    pub revoked: bool,
+    /// The licences a refund or a lost dispute revoked now (not before).
+    pub revoked: Vec<Uuid>,
     pub checks: Vec<Check>,
 }
 
@@ -144,7 +144,7 @@ impl Report {
     pub fn outcome(&self, processed: &Processed) -> &'static str {
         if *processed == Processed::Ignored {
             "ignored"
-        } else if self.revoked {
+        } else if !self.revoked.is_empty() {
             "revoked-refund"
         } else if self
             .changes
@@ -253,14 +253,18 @@ pub async fn process_event_reporting(
                 acted = true;
                 let payment = source.charge(&charge).await?;
                 if payment.refunded_fully {
-                    report.revoked |= revoke(conn, source, &payment, now).await?.is_some();
+                    report
+                        .revoked
+                        .extend(revoke(conn, source, &payment, now).await?);
                 }
             }
             Signal::DisputeClosed { dispute } => {
                 acted = true;
                 let payment = source.dispute(&dispute).await?;
                 if payment.dispute_lost {
-                    report.revoked |= revoke(conn, source, &payment, now).await?.is_some();
+                    report
+                        .revoked
+                        .extend(revoke(conn, source, &payment, now).await?);
                 }
             }
         }
@@ -567,6 +571,7 @@ async fn issue_from_checkout(
         &id.to_string(),
     )
     .await?;
+    queue_owner_mail(conn, id, "sale", now).await?;
     if let Some(subscription) = purchase.subscription
         && let Some(licence) =
             licences::find_by_subscription_for_update(&mut *conn, provider, subscription).await?
@@ -889,9 +894,30 @@ async fn find_buyer(
     users::id_by_canonical_email(&mut *conn, inbox).await
 }
 
+/// The operator's mail about a licence's `event` (`sale`, `refund`), once per
+/// licence and event (D84, as giglabo's stores do).
+async fn queue_owner_mail(
+    conn: &mut PgConnection,
+    licence: Uuid,
+    event: &str,
+    now: OffsetDateTime,
+) -> Result<(), sqlx::Error> {
+    queue::queue(
+        &mut *conn,
+        MailKind::OwnerPayment,
+        To::Owner,
+        None,
+        serde_json::json!({ "licence": licence, "event": event }),
+        now,
+        &format!("{event}:{licence}"),
+    )
+    .await
+    .map(|_| ())
+}
+
 /// A full refund or a lost dispute revokes the licence of the subscription
 /// the payment paid for, or of the one-time order that is the payment; the
-/// licence revoked, if any.
+/// licence revoked now, if one was (none when it was revoked already).
 pub async fn revoke(
     conn: &mut PgConnection,
     source: &dyn EventSource,
@@ -908,12 +934,16 @@ pub async fn revoke(
     } else {
         None
     };
-    if let Some(licence) = licence {
-        licences::revoke_for_refund(&mut *conn, licence, now).await?;
-        tracing::info!(
-            provider = source.id(),
-            "licence revoked after a refund or a lost dispute"
-        );
+    let Some(licence) = licence else {
+        return Ok(None);
+    };
+    if !licences::revoke_for_refund(&mut *conn, licence, now).await? {
+        return Ok(None);
     }
-    Ok(licence)
+    queue_owner_mail(conn, licence, "refund", now).await?;
+    tracing::info!(
+        provider = source.id(),
+        "licence revoked after a refund or a lost dispute"
+    );
+    Ok(Some(licence))
 }

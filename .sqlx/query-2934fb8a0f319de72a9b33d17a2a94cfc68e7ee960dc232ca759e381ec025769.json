@@ -1,0 +1,76 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "select l.lid, l.plan_id, l.kind,\n                  p.amount_minor as \"amount_minor?\", p.currency as \"currency?\"\n           from app.licences l\n           left join app.checkouts c on c.licence_id = l.id\n           left join app.plan_prices p on p.id = c.price_id\n           where l.id = $1\n           order by c.created_at\n           limit 1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "lid",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "app.licences",
+            "name": "lid"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "plan_id",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "app.licences",
+            "name": "plan_id"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "kind",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "app.licences",
+            "name": "kind"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "amount_minor?",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "app.plan_prices",
+            "name": "amount_minor"
+          }
+        }
+      },
+      {
+        "ordinal": 4,
+        "name": "currency?",
+        "type_info": "Bpchar",
+        "origin": {
+          "Table": {
+            "table": "app.plan_prices",
+            "name": "currency"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "2934fb8a0f319de72a9b33d17a2a94cfc68e7ee960dc232ca759e381ec025769"
+}
