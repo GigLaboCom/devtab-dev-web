@@ -46,6 +46,8 @@ export default {
       notOpen: 'Les achats ne sont pas encore ouverts.',
       trial: 'Essayez Pro gratuitement pendant {days} jours. Aucune carte requise.',
       trialStart: 'Commencer l’essai gratuit',
+      owned: 'Vous avez Pro.',
+      manage: 'Gérer votre licence',
       empty: 'Aucune formule n’est encore proposée.',
       unavailable: 'Impossible de charger les formules. Réessayez plus tard.',
     },

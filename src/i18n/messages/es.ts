@@ -46,6 +46,8 @@ export default {
       notOpen: 'Las compras aún no están abiertas.',
       trial: 'Prueba Pro gratis durante {days} días. Sin tarjeta.',
       trialStart: 'Empezar la prueba gratuita',
+      owned: 'Tienes Pro.',
+      manage: 'Gestionar tu licencia',
       empty: 'Todavía no se ofrece ningún plan.',
       unavailable: 'No se pudieron cargar los planes. Inténtalo más tarde.',
     },

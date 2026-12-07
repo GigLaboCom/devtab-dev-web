@@ -1325,3 +1325,24 @@ test('/pro/manage/ lists a signed-in person’s licences and opens the portal of
   assert.ok(hrefs(none.html).includes('/pro/'));
   Object.assign(stub, { portal: 'open' });
 });
+
+test('/pro/ offers no trial to someone who holds Pro, and is not cached for them', async () => {
+  Object.assign(stub, { down: false, empty: false, available: [], team: false, trialDays: 7 });
+  const jar = await signedInJar('203.0.113.70');
+  stub.licences = [SUBSCRIPTION];
+  const owner = await fetch(`${base}/pro/`, { headers: { cookie: jar.header } });
+  const ownerHtml = await owner.text();
+  assert.equal(owner.headers.get('cache-control'), 'private, no-store');
+  assert.deepEqual(owner.headers.getSetCookie(), [], 'the session is read, never written');
+  assert.ok(!hrefs(ownerHtml).includes('/pro/trial/'), 'no trial for an owner');
+  assert.ok(hrefs(ownerHtml).includes('/pro/manage/'));
+  assert.ok(text(ownerHtml).includes(en.pages.pro.owned));
+
+  stub.licences = [{ ...SUBSCRIPTION, status: 'ended' }];
+  const former = await page('/pro/', jar.header);
+  assert.ok(hrefs(former.html).includes('/pro/trial/'), 'an ended licence is not Pro');
+  const anonymous = await get('/pro/');
+  assert.equal(anonymous.headers.get('cache-control'), 'public, max-age=300');
+  assert.ok(hrefs(anonymous.html).includes('/pro/trial/'));
+  Object.assign(stub, { trialDays: null, licences: [] });
+});

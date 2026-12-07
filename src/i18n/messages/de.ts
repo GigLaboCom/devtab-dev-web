@@ -46,6 +46,8 @@ export default {
       notOpen: 'Käufe sind noch nicht möglich.',
       trial: 'Testen Sie Pro {days} Tage kostenlos. Keine Karte nötig.',
       trialStart: 'Kostenlose Testphase starten',
+      owned: 'Sie haben Pro.',
+      manage: 'Lizenz verwalten',
       empty: 'Es werden noch keine Tarife angeboten.',
       unavailable: 'Die Tarife konnten nicht geladen werden. Versuchen Sie es später erneut.',
     },

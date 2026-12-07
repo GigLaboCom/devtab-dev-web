@@ -4,12 +4,16 @@
  * `GET /v1/plans` (the API's `GET /internal/plans`, in this page's language;
  * a plan without texts in it shows its English ones). Rendered by the server
  * on each request and kept by caches for five minutes; nothing on it depends
- * on who asks. A paid plan that cannot be bought now says "soon" instead of
- * its button.
+ * on who asks, but for the trial: a visitor who brings a session (an `sb-`
+ * cookie, read and never written by `src/middleware.ts`) and holds Pro
+ * already is not offered one; they get a link to /pro/manage/ instead, and
+ * that answer is never cached. A paid plan that cannot be bought now says
+ * "soon" instead of its button.
  */
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import { defaultLocale, fill, localeOfParam, localePath, messages } from '../../../i18n';
 import { plans } from '../../../lib/api/client';
+import { holdsPro, me } from '../../../lib/manage';
 import { formatPrice } from '../../../lib/price';
 import { keepPromo } from '../../../lib/promo';
 
@@ -21,8 +25,15 @@ if (!locale) return new Response(null, { status: 404 });
 const t = messages(locale).pages.pro;
 
 const catalogue = await plans(locale);
-if (catalogue) {
+/** The visitor brought a session: the answer may be theirs alone. */
+const personal = (Astro.request.headers.get('cookie') ?? '').split(';').some(part => part.trim().startsWith('sb-'));
+const person = Astro.locals.auth ? await me(Astro.locals) : null;
+const owned = person !== null && holdsPro(person.licences);
+Astro.response.headers.set('Vary', 'Cookie');
+if (catalogue && !personal) {
   Astro.response.headers.set('Cache-Control', 'public, max-age=300');
+} else if (catalogue) {
+  Astro.response.headers.set('Cache-Control', 'private, no-store');
 } else {
   Astro.response.status = 503;
   Astro.response.headers.set('Cache-Control', 'no-store');
@@ -35,10 +46,10 @@ const checkoutHref = (id: string) => `${prefix}/pro/checkout/?${new URLSearchPar
 keepPromo(Astro.cookies, Astro.url);
 /** A free plan's price: zero in the paid plans' currency. */
 const zero = cards.find(plan => plan.price)?.price?.currency;
-const personal = cards.filter(plan => plan.minMembers == null);
+const personalPlans = cards.filter(plan => plan.minMembers == null);
 const teams = cards.filter(plan => plan.minMembers != null);
 const groups = [
-  { id: 'personal', heading: null, intro: null, plans: personal },
+  { id: 'personal', heading: null, intro: null, plans: personalPlans },
   { id: 'teams', heading: t.teamsHeading, intro: t.teamsIntro, plans: teams },
 ].filter(group => group.plans.length > 0);
 const period = (plan: (typeof cards)[number]) =>
@@ -67,7 +78,17 @@ const steps = (plan: (typeof cards)[number]) => {
   {catalogue === null && <p class="mt-4 text-lg">{t.unavailable}</p>}
   {catalogue !== null && cards.length === 0 && <p class="mt-4 text-lg">{t.empty}</p>}
   {cards.length > 0 && !open && <p class="mt-4 text-lg text-muted-foreground">{t.notOpen}</p>}
-  {catalogue?.trialDays != null && (
+  {owned && (
+    <p class="mt-6 flex flex-wrap items-center gap-4">
+      <span class="text-lg">{t.owned}</span>
+      <a
+        href={`${prefix}/pro/manage/`}
+        class="rounded-md bg-accent px-4 py-2 text-sm font-medium text-accent-foreground hover:opacity-90">
+        {t.manage}
+      </a>
+    </p>
+  )}
+  {!owned && catalogue?.trialDays != null && (
     <p class="mt-6 flex flex-wrap items-center gap-4">
       <span class="text-lg">{fill(t.trial, { days: String(catalogue.trialDays) })}</span>
       <a

@@ -51,6 +51,8 @@ const en = {
       notOpen: 'Purchases are not open yet.',
       trial: 'Try Pro free for {days} days. No card needed.',
       trialStart: 'Start the free trial',
+      owned: 'You have Pro.',
+      manage: 'Manage your licence',
       empty: 'No plans are offered yet.',
       unavailable: 'Couldn’t load the plans. Try again later.',
     },

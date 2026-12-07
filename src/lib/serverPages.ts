@@ -24,7 +24,7 @@ interface ServerPage {
 }
 
 const list = {
-  pro: { path: 'pro/', index: true, session: false, signIn: false, script: false, modified: '2026-11-30' },
+  pro: { path: 'pro/', index: true, session: false, signIn: false, script: false, modified: '2026-12-07' },
   signIn: { path: 'sign-in/', index: false, session: true, signIn: false, script: false, modified: '2026-11-28' },
   // The pages of the `password` sign-in method (src/lib/auth/config.ts): 404 when it is off.
   signUp: { path: 'sign-up/', index: false, session: true, signIn: false, script: false, modified: '2026-11-27' },
