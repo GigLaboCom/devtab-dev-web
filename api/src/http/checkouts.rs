@@ -47,6 +47,19 @@ pub struct NewCheckout {
     /// absent; the buyer may change it on the provider's page). Not for a
     /// personal plan.
     pub members: Option<u32>,
+    /// A promotion code the buyer came with (`/pro/?promo=CODE`, kept by the
+    /// site for the session), `[A-Za-z0-9_-]{1,64}`: applied on the
+    /// provider's page when it is an active code there; otherwise the buyer
+    /// may type one on that page.
+    pub promo: Option<String>,
+}
+
+/// Whether `code` may be a promotion code: `[A-Za-z0-9_-]{1,64}`.
+pub fn is_promo_code(code: &str) -> bool {
+    (1..=64).contains(&code.len())
+        && code
+            .bytes()
+            .all(|b| b.is_ascii_alphanumeric() || b == b'_' || b == b'-')
 }
 
 /// Stripe's form for the site's own page.
@@ -188,6 +201,16 @@ async fn begin(
         return Err(AppError::PlanUnavailable);
     }
     let (quantity, adjustable_from) = team_quantity(plan.min_members, body.members)?;
+    let promo = body
+        .promo
+        .as_deref()
+        .map(str::trim)
+        .filter(|p| !p.is_empty());
+    if promo.is_some_and(|p| !is_promo_code(p)) {
+        return Err(AppError::BadRequest(
+            "promo is [A-Za-z0-9_-]{1,64}".to_owned(),
+        ));
+    }
     let price = plans::active_price_of_plan(pool, &plan.id, stripe::ID)
         .await?
         .ok_or(AppError::PlanUnavailable)?;
@@ -217,6 +240,19 @@ async fn begin(
         },
     )
     .await?;
+    // An unknown or inactive code is not an error: the buyer may type
+    // another on the provider's page.
+    let promotion_code = match promo {
+        Some(code) => payments
+            .stripe
+            .promotion_code(code)
+            .await
+            .unwrap_or_else(|err| {
+                tracing::warn!(error = %err, "the provider did not look up a promotion code");
+                None
+            }),
+        None => None,
+    };
     let prefix = crate::plans::site_prefix(locale);
     let site = &state.catalogue.site_url;
     let request = CheckoutRequest {
@@ -226,6 +262,7 @@ async fn begin(
         adjustable_from,
         customer: customer.map(|c| c.provider_customer_id),
         one_time,
+        promotion_code,
         locale: Some(locale.to_owned()),
         success_url: format!("{site}{prefix}/pro/thanks/?ref={id}"),
         cancel_url: format!("{site}{prefix}/pro/"),

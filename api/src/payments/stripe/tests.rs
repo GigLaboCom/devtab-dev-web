@@ -202,6 +202,7 @@ fn settings(api_url: &str, ui: CheckoutUi, managed: bool) -> StripeSettings {
         api_version: DEFAULT_API_VERSION.to_owned(),
         timeout_s: 5,
         webhook_tolerance_s: 300,
+        promotion_codes: true,
         store: "devtab".to_owned(),
     }
 }
@@ -221,6 +222,7 @@ fn request() -> CheckoutRequest {
         adjustable_from: None,
         customer: None,
         one_time: false,
+        promotion_code: None,
         locale: Some("en".to_owned()),
         success_url: "https://web.example.invalid/pro/thanks/".to_owned(),
         cancel_url: "https://web.example.invalid/pro/".to_owned(),
@@ -506,6 +508,30 @@ async fn a_volume_tiered_price_carries_its_steps_and_other_tiers_are_refused() {
         .await
         .unwrap();
     assert!(flat.tiers.is_empty());
+}
+
+#[test]
+fn a_checkout_takes_a_promotion_code_or_offers_the_field_for_one() {
+    let stripe = provider("http://127.0.0.1:9", CheckoutUi::Hosted, true);
+    let form = stripe.checkout_form(&request());
+    assert_eq!(value(&form, "allow_promotion_codes"), Some("true"));
+    assert_eq!(value(&form, "discounts[0][promotion_code]"), None);
+    let mut coded = request();
+    coded.promotion_code = Some("promo_1".to_owned());
+    let form = stripe.checkout_form(&coded);
+    assert_eq!(
+        value(&form, "discounts[0][promotion_code]"),
+        Some("promo_1")
+    );
+    assert_eq!(value(&form, "allow_promotion_codes"), None, "never both");
+    let mut off = settings("http://127.0.0.1:9", CheckoutUi::Hosted, true);
+    off.promotion_codes = false;
+    let key = ApiKey::parse("rk_test_key", StripeMode::Sandbox).unwrap();
+    let without = StripeProvider::with_key(off, key).unwrap();
+    assert_eq!(
+        value(&without.checkout_form(&request()), "allow_promotion_codes"),
+        None
+    );
 }
 
 #[test]

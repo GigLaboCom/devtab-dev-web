@@ -127,6 +127,10 @@ pub struct StripeSettings {
     /// `DEVTAB_STRIPE_WEBHOOK_TOLERANCE`: seconds a webhook's signature
     /// stays valid after Stripe made it.
     pub webhook_tolerance_s: u32,
+    /// `DEVTAB_STRIPE_PROMOTION_CODES`: the checkout page has a field for a
+    /// promotion code (`allow_promotion_codes`), unless a code is applied
+    /// already.
+    pub promotion_codes: bool,
     /// `DEVTAB_STRIPE_STORE`: this store's name on a Stripe account shared
     /// with other stores (D84). Every checkout and subscription it starts
     /// carries it as `metadata.store_id`; events about objects of another
@@ -178,6 +182,9 @@ pub struct CheckoutRequest {
     /// A one-time purchase (the lifetime plan): Checkout in `payment` mode,
     /// no subscription; Stripe makes a customer when none is named.
     pub one_time: bool,
+    /// An active promotion code's id (`promo_…`) to apply; Stripe takes it
+    /// or the field for one, never both.
+    pub promotion_code: Option<String>,
     /// The checkout's language (`en`, `ru`, `pt-BR`, …, all of them Stripe's
     /// too); Stripe's own choice without.
     pub locale: Option<String>,
@@ -294,6 +301,11 @@ impl StripeProvider {
         if request.one_time && request.customer.is_none() {
             form.push(("customer_creation".into(), "always".into()));
         }
+        if let Some(code) = &request.promotion_code {
+            form.push(("discounts[0][promotion_code]".into(), code.clone()));
+        } else if self.settings.promotion_codes {
+            form.push(("allow_promotion_codes".into(), "true".into()));
+        }
         if let Some(min) = request.adjustable_from {
             form.push((
                 "line_items[0][adjustable_quantity][enabled]".into(),
@@ -362,6 +374,26 @@ impl StripeProvider {
             provider_checkout_id: id,
             step,
         })
+    }
+
+    /// The id of the active promotion code `code` (as the buyer typed it),
+    /// if there is one.
+    pub async fn promotion_code(&self, code: &str) -> Result<Option<String>, ProviderError> {
+        let list = self
+            .client
+            .get(
+                "/v1/promotion_codes",
+                &[("code", code), ("active", "true"), ("limit", "1")],
+            )
+            .await?;
+        Ok(list
+            .get("data")
+            .and_then(Value::as_array)
+            .and_then(|data| data.first())
+            .and_then(|promo| promo.get("id"))
+            .and_then(Value::as_str)
+            .filter(|id| is_object_id(id))
+            .map(str::to_owned))
     }
 
     /// A customer portal session for `customer`, which returns to

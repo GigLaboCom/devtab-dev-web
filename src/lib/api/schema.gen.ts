@@ -323,6 +323,13 @@ export interface components {
             members?: number | null;
             /** @description The plan's id, such as `pro-monthly`. */
             plan: string;
+            /**
+             * @description A promotion code the buyer came with (`/pro/?promo=CODE`, kept by the
+             *     site for the session), `[A-Za-z0-9_-]{1,64}`: applied on the
+             *     provider's page when it is an active code there; otherwise the buyer
+             *     may type one on that page.
+             */
+            promo?: string | null;
         };
         /** @description A trial to start. */
         NewTrial: {

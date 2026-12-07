@@ -31,6 +31,7 @@ import { allowAttempt, clientAddress, signInHref } from '../../../lib/auth/serve
 import { ui } from '../../../lib/auth/ui';
 import { guestCheckoutEnabled, keepClaim, startCheckout } from '../../../lib/checkout';
 import { formatPrice } from '../../../lib/price';
+import { keepPromo } from '../../../lib/promo';
 
 export const prerender = false;
 
@@ -48,6 +49,7 @@ const guestOn = guestCheckoutEnabled();
 const signInOn = authConfig() !== null && enabledMethods().size > 0;
 
 let planId = Astro.url.searchParams.get('plan')?.trim() ?? '';
+const promo = keepPromo(Astro.cookies, Astro.url);
 let membersRaw = Astro.url.searchParams.get('members')?.trim() ?? '';
 let error: string | undefined;
 /** The provider's page, once the checkout has started. */
@@ -73,6 +75,7 @@ if (Astro.request.method === 'POST') {
       plan: planId,
       locale,
       ...(members === undefined ? {} : { members }),
+      ...(promo ? { promo } : {}),
     });
     if (started.ok) {
       if (started.claim) keepClaim(Astro.cookies, Astro.url, started.checkout, started.claim);

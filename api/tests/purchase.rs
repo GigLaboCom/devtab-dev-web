@@ -968,6 +968,17 @@ async fn stand_in() -> (String, Arc<StandIn>) {
             ),
         )
         .route(
+            "/v1/promotion_codes",
+            get(|Query(query): Query<HashMap<String, String>>| async move {
+                let data = if query.get("code").map(String::as_str) == Some("LAUNCH") {
+                    json!([{ "id": "promo_launch", "code": "LAUNCH", "active": true }])
+                } else {
+                    json!([])
+                };
+                Json(json!({ "object": "list", "data": data, "has_more": false }))
+            }),
+        )
+        .route(
             "/v1/checkout/sessions/{id}",
             get(|State(s): State<Arc<StandIn>>, Path(id): Path<String>| async move {
                 let email = s.email.lock().unwrap().clone();
@@ -994,6 +1005,7 @@ fn payments(api_url: &str) -> Payments {
         api_version: stripe::DEFAULT_API_VERSION.to_owned(),
         timeout_s: 5,
         webhook_tolerance_s: 300,
+        promotion_codes: true,
         store: "devtab".to_owned(),
     };
     let key = ApiKey::parse("rk_test_purchase", StripeMode::Sandbox).unwrap();
@@ -1251,7 +1263,43 @@ async fn a_signed_in_person_starts_a_checkout_and_alone_sees_its_key_once() {
             Some(format!("https://web.example.invalid/ru/pro/thanks/?ref={checkout}").as_str())
         );
         assert_eq!(value("locale"), Some("ru"));
+        assert_eq!(value("allow_promotion_codes"), Some("true"));
     }
+
+    // A code the buyer came with: applied when active, else the field.
+    for (promo, applied) in [("LAUNCH", Some("promo_launch")), ("NOPE", None)] {
+        let (status, body) = call(
+            state.clone(),
+            "POST",
+            "/internal/checkouts",
+            &buyer_token,
+            Some(json!({"plan": world.plan, "promo": promo})),
+        )
+        .await;
+        assert_eq!(status, StatusCode::CREATED, "{body}");
+        let sent = stand.checkouts.lock().unwrap();
+        let form = sent.last().unwrap();
+        let value = |k: &str| {
+            form.iter()
+                .find(|(key, _)| key == k)
+                .map(|(_, v)| v.as_str())
+        };
+        assert_eq!(value("discounts[0][promotion_code]"), applied, "{promo}");
+        assert_eq!(
+            value("allow_promotion_codes"),
+            applied.is_none().then_some("true"),
+            "{promo}"
+        );
+    }
+    let (status, _) = call(
+        state.clone(),
+        "POST",
+        "/internal/checkouts",
+        &buyer_token,
+        Some(json!({"plan": world.plan, "promo": "no spaces"})),
+    )
+    .await;
+    assert_eq!(status, StatusCode::BAD_REQUEST);
 
     let path = format!("/internal/checkouts/{checkout}");
     let (status, body) = call(state.clone(), "GET", &path, &someone_token, None).await;

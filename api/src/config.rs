@@ -449,6 +449,7 @@ fn read_stripe(
         (300, 60, 600),
         problems,
     );
+    let promotion_codes = flag(get, "DEVTAB_STRIPE_PROMOTION_CODES", true, problems);
     let store = get("DEVTAB_STRIPE_STORE").unwrap_or_else(|| stripe::DEFAULT_STORE.to_owned());
     if !stripe::is_store_name(&store) {
         problems.push(format!(
@@ -468,6 +469,7 @@ fn read_stripe(
             api_version,
             timeout_s,
             webhook_tolerance_s,
+            promotion_codes,
             store,
         }),
         _ => None,
@@ -1348,6 +1350,7 @@ mod tests {
         assert_eq!(stripe.api_version, stripe::DEFAULT_API_VERSION);
         assert_eq!((stripe.timeout_s, stripe.webhook_tolerance_s), (8, 300));
         assert_eq!(stripe.store, "devtab");
+        assert!(stripe.promotion_codes);
         let fake = load(&[("DEVTAB_DATABASE_URL", "postgres://u@h/db")]).unwrap();
         assert_eq!(fake.stripe, None, "no Stripe settings without the provider");
     }
@@ -1368,6 +1371,7 @@ mod tests {
             ("DEVTAB_STRIPE_TIMEOUT", "3"),
             ("DEVTAB_STRIPE_WEBHOOK_TOLERANCE", "120"),
             ("DEVTAB_STRIPE_STORE", "devtab-staging"),
+            ("DEVTAB_STRIPE_PROMOTION_CODES", "false"),
         ]))
         .unwrap();
         let stripe = config.stripe.unwrap();
@@ -1383,6 +1387,7 @@ mod tests {
         assert_eq!(stripe.api_version, "2026-09-30.endive");
         assert_eq!((stripe.timeout_s, stripe.webhook_tolerance_s), (3, 120));
         assert_eq!(stripe.store, "devtab-staging");
+        assert!(!stripe.promotion_codes);
         let bad = load(&stripe_env(&[("DEVTAB_STRIPE_STORE", "Dev Tab")])).unwrap_err();
         assert!(
             format!("{bad:#}").contains("DEVTAB_STRIPE_STORE"),

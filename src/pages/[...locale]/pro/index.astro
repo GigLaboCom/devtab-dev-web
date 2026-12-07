@@ -11,6 +11,7 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
 import { defaultLocale, fill, localeOfParam, localePath, messages } from '../../../i18n';
 import { plans } from '../../../lib/api/client';
 import { formatPrice } from '../../../lib/price';
+import { keepPromo } from '../../../lib/promo';
 
 export const prerender = false;
 
@@ -30,6 +31,8 @@ const cards = catalogue?.plans ?? [];
 const open = cards.some(plan => plan.kind === 'paid' && plan.available);
 const prefix = locale === defaultLocale ? '' : `/${localePath(locale)}`;
 const checkoutHref = (id: string) => `${prefix}/pro/checkout/?${new URLSearchParams({ plan: id })}`;
+// A `?promo=CODE` is kept for the session and goes with the checkout.
+keepPromo(Astro.cookies, Astro.url);
 /** A free plan's price: zero in the paid plans' currency. */
 const zero = cards.find(plan => plan.price)?.price?.currency;
 const personal = cards.filter(plan => plan.minMembers == null);
