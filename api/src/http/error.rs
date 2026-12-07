@@ -65,6 +65,10 @@ pub enum AppError {
     /// Members are for a team licence only.
     #[error("This licence is not a team's.")]
     NotATeam,
+    /// The licence has no provider's account to manage (a trial, a
+    /// complimentary licence).
+    #[error("This licence has no subscription to manage.")]
+    NoProvider,
     /// Every member the team bought is invited.
     #[error("Every member of this team is invited already.")]
     TeamFull,
@@ -115,6 +119,7 @@ impl AppError {
             Self::SeatLimit
             | Self::PlanUnavailable
             | Self::NotATeam
+            | Self::NoProvider
             | Self::TeamFull
             | Self::TrialUsed
             | Self::TrialNotEligible => StatusCode::CONFLICT,
@@ -147,6 +152,7 @@ impl AppError {
             Self::NoLicence => "no-licence",
             Self::NotATeam => "not-a-team",
             Self::TeamFull => "team-full",
+            Self::NoProvider => "no-provider",
             Self::Internal(_) => "internal",
         }
     }

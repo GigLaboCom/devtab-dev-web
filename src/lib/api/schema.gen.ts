@@ -153,6 +153,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/internal/manage/portal": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * `POST /internal/manage/portal`: a provider's portal session for the
+         *     signed-in person's subscription, returning to `/pro/manage/`.
+         */
+        post: operations["portal"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/internal/me": {
         parameters: {
             query?: never;
@@ -299,6 +319,11 @@ export interface components {
             /** @description The account's e-mail address, from Supabase Auth. */
             email: string | null;
             /**
+             * @description The person's own licences (bought, trial, complimentary), newest
+             *     first; not those of a team that invited them.
+             */
+            licences: components["schemas"]["OwnedLicence"][];
+            /**
              * Format: uuid
              * @description The person's id: the access token's `sub`.
              */
@@ -336,6 +361,29 @@ export interface components {
             /** @description The language of the trial's mails. */
             locale?: components["schemas"]["Locale"];
         };
+        /** @description One of the signed-in person's licences, as `/pro/manage/` lists it. */
+        OwnedLicence: {
+            /** @description The subscription ends at `paid_until` instead of renewing. */
+            cancel_at_period_end: boolean;
+            /** @description The key's last four characters. */
+            key_hint: string;
+            /** @description `subscription`, `one_time` (lifetime), `trial` or `complimentary`. */
+            kind: string;
+            lid: string;
+            /**
+             * @description Paid until, RFC 3339: the next renewal, or the end when it does not
+             *     renew; null for a licence without an end.
+             */
+            paid_until: string | null;
+            /** @description The plan's id, such as `pro-monthly`. */
+            plan: string;
+            /** @description The provider's portal manages it (`POST /internal/manage/portal`). */
+            portal: boolean;
+            /** @description `active`, `ended` or `revoked`. */
+            status: string;
+            /** @description A subscription's billing period (`month`, `year`). */
+            term: string | null;
+        };
         /** @description A plan as its card shows it. */
         Plan: {
             /** @description At most 24 characters. */
@@ -366,6 +414,17 @@ export interface components {
          * @enum {string}
          */
         PlanKind: "free" | "paid";
+        /** @description Where to send the person: the provider's portal, valid for a short while. */
+        Portal: {
+            /** @description Answer it with 303. */
+            url: string;
+        };
+        /** @description The licence whose portal to open. */
+        PortalRequest: {
+            lid: string;
+            /** @description The language of the page the portal returns to. */
+            locale?: components["schemas"]["Locale"];
+        };
         /** @description A price: the amount in the currency's minor units, and the currency. */
         Price: {
             /**
@@ -939,6 +998,66 @@ export interface operations {
             };
             /** @description `not-a-team` */
             409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    portal: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PortalRequest"];
+            };
+        };
+        responses: {
+            /** @description The portal's address */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Portal"];
+                };
+            };
+            /** @description No access token, or one that does not pass */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description No such licence of this person */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description `no-provider`: a lifetime, trial or complimentary licence */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description `payments-unavailable`: no provider, or it did not answer */
+            503: {
                 headers: {
                     [name: string]: unknown;
                 };

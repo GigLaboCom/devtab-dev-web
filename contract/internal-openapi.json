@@ -585,6 +585,82 @@
         ]
       }
     },
+    "/internal/manage/portal": {
+      "post": {
+        "tags": [
+          "licences"
+        ],
+        "summary": "`POST /internal/manage/portal`: a provider's portal session for the\nsigned-in person's subscription, returning to `/pro/manage/`.",
+        "operationId": "portal",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PortalRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The portal's address",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Portal"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No access token, or one that does not pass",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No such licence of this person",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "`no-provider`: a lifetime, trial or complimentary licence",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "`payments-unavailable`: no provider, or it did not answer",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
     "/internal/me": {
       "get": {
         "tags": [
@@ -1000,7 +1076,8 @@
         "description": "The signed-in person, as the API knows them.",
         "required": [
           "user",
-          "email"
+          "email",
+          "licences"
         ],
         "properties": {
           "email": {
@@ -1009,6 +1086,13 @@
               "null"
             ],
             "description": "The account's e-mail address, from Supabase Auth."
+          },
+          "licences": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OwnedLicence"
+            },
+            "description": "The person's own licences (bought, trial, complimentary), newest\nfirst; not those of a team that invited them."
           },
           "user": {
             "type": "string",
@@ -1078,6 +1162,64 @@
           }
         },
         "additionalProperties": false
+      },
+      "OwnedLicence": {
+        "type": "object",
+        "description": "One of the signed-in person's licences, as `/pro/manage/` lists it.",
+        "required": [
+          "lid",
+          "plan",
+          "kind",
+          "status",
+          "term",
+          "paid_until",
+          "cancel_at_period_end",
+          "key_hint",
+          "portal"
+        ],
+        "properties": {
+          "cancel_at_period_end": {
+            "type": "boolean",
+            "description": "The subscription ends at `paid_until` instead of renewing."
+          },
+          "key_hint": {
+            "type": "string",
+            "description": "The key's last four characters."
+          },
+          "kind": {
+            "type": "string",
+            "description": "`subscription`, `one_time` (lifetime), `trial` or `complimentary`."
+          },
+          "lid": {
+            "type": "string"
+          },
+          "paid_until": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Paid until, RFC 3339: the next renewal, or the end when it does not\nrenew; null for a licence without an end."
+          },
+          "plan": {
+            "type": "string",
+            "description": "The plan's id, such as `pro-monthly`."
+          },
+          "portal": {
+            "type": "boolean",
+            "description": "The provider's portal manages it (`POST /internal/manage/portal`)."
+          },
+          "status": {
+            "type": "string",
+            "description": "`active`, `ended` or `revoked`."
+          },
+          "term": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "A subscription's billing period (`month`, `year`)."
+          }
+        }
       },
       "Plan": {
         "type": "object",
@@ -1181,6 +1323,36 @@
           "free",
           "paid"
         ]
+      },
+      "Portal": {
+        "type": "object",
+        "description": "Where to send the person: the provider's portal, valid for a short while.",
+        "required": [
+          "url"
+        ],
+        "properties": {
+          "url": {
+            "type": "string",
+            "description": "Answer it with 303."
+          }
+        }
+      },
+      "PortalRequest": {
+        "type": "object",
+        "description": "The licence whose portal to open.",
+        "required": [
+          "lid"
+        ],
+        "properties": {
+          "lid": {
+            "type": "string"
+          },
+          "locale": {
+            "$ref": "#/components/schemas/Locale",
+            "description": "The language of the page the portal returns to."
+          }
+        },
+        "additionalProperties": false
       },
       "Price": {
         "type": "object",

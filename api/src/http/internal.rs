@@ -17,7 +17,7 @@ use utoipa::{Modify, OpenApi, ToSchema};
 use uuid::Uuid;
 
 use super::error::{AppError, ErrorBody};
-use super::{checkouts, connect, members, plans, trials};
+use super::{checkouts, connect, manage, members, plans, trials};
 use crate::auth::CurrentUser;
 use crate::config::Config;
 use crate::plans::catalogue::{Plan, PlanKind, Price, PriceTier, SiteCatalogue, SitePlan, Term};
@@ -50,6 +50,9 @@ pub struct Me {
     /// The account's e-mail address, from Supabase Auth.
     #[schema(required = true)]
     pub email: Option<String>,
+    /// The person's own licences (bought, trial, complimentary), newest
+    /// first; not those of a team that invited them.
+    pub licences: Vec<manage::OwnedLicence>,
 }
 
 /// `GET /internal/me`: who the access token says is signed in. Never cached.
@@ -68,9 +71,11 @@ pub struct Me {
 )]
 pub async fn me(State(state): State<AppState>, user: CurrentUser) -> Result<Response, AppError> {
     let email = crate::store::users::email_of(state.store.pool(), user.id).await?;
+    let licences = manage::owned(&state, user.id).await?;
     let mut response = Json(Me {
         user: user.id,
         email,
+        licences,
     })
     .into_response();
     response
@@ -103,6 +108,7 @@ pub fn routes(_config: &Config, state: AppState) -> Router {
         .route("/internal/checkouts/{id}", get(checkouts::read))
         .route("/internal/checkouts/{id}/claim", post(checkouts::claim))
         .route("/internal/trials", post(trials::start))
+        .route("/internal/manage/portal", post(manage::portal))
         .route("/internal/licences/connect", post(connect::connect))
         .route(
             "/internal/licences/{lid}/members",
@@ -132,6 +138,7 @@ pub fn routes(_config: &Config, state: AppState) -> Router {
         checkouts::read,
         checkouts::claim,
         trials::start,
+        manage::portal,
         connect::connect,
         members::list,
         members::invite,
@@ -165,7 +172,10 @@ pub fn routes(_config: &Config, state: AppState) -> Router {
         connect::Connected,
         members::Team,
         members::Member,
-        members::Invite
+        members::Invite,
+        manage::OwnedLicence,
+        manage::PortalRequest,
+        manage::Portal
     ))
 )]
 struct InternalApi;
@@ -197,6 +207,7 @@ mod tests {
                 "/internal/licences/connect",
                 "/internal/licences/{lid}/members",
                 "/internal/licences/{lid}/members/{email}",
+                "/internal/manage/portal",
                 "/internal/me",
                 "/internal/plans",
                 "/internal/trials"
