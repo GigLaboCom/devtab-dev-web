@@ -13,7 +13,13 @@ import { serverPages } from '../serverPages.ts';
 import type { AuthConfig } from './config.ts';
 import { safeNext, signInLimit } from './config.ts';
 
-export function serverClient(cfg: AuthConfig, request: Request, cookies: AstroCookies, responseHeaders: Headers) {
+export function serverClient(
+  cfg: AuthConfig,
+  request: Request,
+  cookies: AstroCookies,
+  responseHeaders: Headers,
+  readOnly = false,
+) {
   const secure = new URL(request.url).protocol === 'https:';
   return createServerClient(cfg.url, cfg.key, {
     cookieOptions: { httpOnly: true, secure, sameSite: 'lax', path: '/' },
@@ -25,6 +31,9 @@ export function serverClient(cfg: AuthConfig, request: Request, cookies: AstroCo
         }));
       },
       setAll(toSet, headers) {
+        // A page a cache may keep reads the session and never writes it: a
+        // refreshed token lives for this request only.
+        if (readOnly) return;
         for (const { name, value, options } of toSet) cookies.set(name, value, options);
         // A response that sets the session's cookies is never cached.
         for (const [key, value] of Object.entries(headers)) responseHeaders.set(key, value);

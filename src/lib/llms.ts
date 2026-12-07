@@ -113,7 +113,7 @@ export function llmsTxt(input: LlmsInput): string {
     '',
     '### Not listed',
     '',
-    '- The pages for signing in, buying, a free trial and connecting the extension to an account: they are personal, carry `noindex`, and are reached from the pages above.',
+    '- The pages for signing in, buying, a free trial, managing your licences and subscription, and connecting the extension to an account: they are personal, carry `noindex`, and are reached from the pages above.',
     '',
   ];
 

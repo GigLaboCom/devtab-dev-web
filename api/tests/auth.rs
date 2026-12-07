@@ -422,7 +422,7 @@ async fn me_is_the_tokens_person_never_one_named_elsewhere() {
     assert_eq!(headers["cache-control"], "no-store");
     assert_eq!(
         body,
-        json!({ "user": person, "email": "signed-in@example.invalid" })
+        json!({ "user": person, "email": "signed-in@example.invalid", "licences": [] })
     );
 
     // A token that passes for someone the API has no row for.

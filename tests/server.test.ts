@@ -61,6 +61,35 @@ const stub = {
   /** How `POST /internal/trials` answers: started, or one of its refusals. */
   trial: 'started' as 'started' | 'trial-used' | 'trial-not-eligible',
   trialAsked: [] as { body: Record<string, unknown>; bearer: string }[],
+  /** The licences `GET /internal/me` lists for the stub's person. */
+  licences: [] as Record<string, unknown>[],
+  /** How `POST /internal/manage/portal` answers: the portal, or a refusal. */
+  portal: 'open' as 'open' | 'no-provider' | 'down',
+  portalAsked: [] as { body: Record<string, unknown>; bearer: string }[],
+};
+const PORTAL_URL = 'https://billing.example.invalid/p/session/test_1';
+/** A subscription that renews, and a lifetime licence: as `GET /internal/me` lists them. */
+const SUBSCRIPTION = {
+  lid: 'lic_SUBSCRIPTION0000000000000',
+  plan: 'pro-monthly',
+  kind: 'subscription',
+  status: 'active',
+  term: 'month',
+  paid_until: '2027-01-07T10:00:00Z',
+  cancel_at_period_end: false,
+  key_hint: 'WXYZ',
+  portal: true,
+};
+const LIFETIME = {
+  lid: 'lic_LIFETIME00000000000000000',
+  plan: 'pro-lifetime',
+  kind: 'one_time',
+  status: 'active',
+  term: null,
+  paid_until: null,
+  cancel_at_period_end: false,
+  key_hint: 'LIFE',
+  portal: false,
 };
 
 /** The checkouts the stub of the internal API starts and shows. */
@@ -284,6 +313,30 @@ before(async () => {
               : [409, { error: stub.trial, message: stub.trial }];
         response.writeHead(status, { 'content-type': 'application/json' });
         response.end(JSON.stringify(answer));
+      });
+      return;
+    }
+    if (url.pathname === '/internal/me' || url.pathname === '/internal/manage/portal') {
+      let body = '';
+      request.on('data', chunk => (body += chunk));
+      request.on('end', () => {
+        const bearer = request.headers.authorization?.replace(/^Bearer /, '') ?? '';
+        let answer: readonly [number, unknown];
+        if (bearer !== stubToken) {
+          answer = [401, { error: 'unauthorized', message: 'no' }];
+        } else if (url.pathname === '/internal/me') {
+          answer = [200, { user: stubAuth.userId, email: stubAuth.email, licences: stub.licences }];
+        } else {
+          stub.portalAsked.push({ body: body ? (JSON.parse(body) as Record<string, unknown>) : {}, bearer });
+          answer =
+            stub.portal === 'open'
+              ? [200, { url: PORTAL_URL }]
+              : stub.portal === 'no-provider'
+                ? [409, { error: 'no-provider', message: 'no' }]
+                : [503, { error: 'payments-unavailable', message: 'no' }];
+        }
+        response.writeHead(answer[0], { 'content-type': 'application/json' });
+        response.end(JSON.stringify(answer[1]));
       });
       return;
     }
@@ -1217,4 +1270,79 @@ test('/pro/trial/ starts a signed-in person’s trial and shows its key once, or
   const foreign = await post('/pro/trial/', {}, '203.0.113.54', jar.header, 'https://elsewhere.example.invalid');
   assert.equal(foreign.status, 403);
   Object.assign(stub, { trialDays: null, trial: 'started' });
+});
+
+test('/pro/manage/ lists a signed-in person’s licences and opens the portal of a subscription only', async () => {
+  Object.assign(stub, { down: false, empty: false, available: [], team: false, trialDays: null, portal: 'open' });
+  stub.licences = [SUBSCRIPTION, LIFETIME];
+  stub.portalAsked.length = 0;
+  const jar = await signedInJar('203.0.113.60');
+  const listed = await page('/pro/manage/', jar.header);
+  assert.equal(listed.status, 200);
+  assert.ok(listed.text.includes(fill(en.pages.manage.renews, { date: 'January 7, 2027' })), listed.text);
+  assert.ok(listed.text.includes(fill(en.pages.manage.key, { hint: 'WXYZ' })));
+  assert.ok(listed.text.includes(fill(en.pages.manage.key, { hint: 'LIFE' })));
+  assert.ok(listed.text.includes(en.pages.manage.lifetimeNote), 'a lifetime licence says why it has no portal');
+  assert.deepEqual(actions(listed.html), ['/pro/manage/'], 'one portal form: the subscription’s');
+  const lids = tags(listed.html, 'input')
+    .filter(input => input.get('name') === 'lid')
+    .map(input => input.get('value'));
+  assert.deepEqual(lids, [SUBSCRIPTION.lid]);
+
+  const open = await fetch(`${base}/ru/pro/manage/`, {
+    method: 'POST',
+    headers: { origin: base, cookie: jar.header, 'content-type': 'application/x-www-form-urlencoded' },
+    body: new URLSearchParams({ lid: SUBSCRIPTION.lid }),
+  });
+  assert.equal(open.headers.get('cache-control'), 'no-store');
+  assert.equal(refreshOf(await open.text()), PORTAL_URL);
+  assert.deepEqual(stub.portalAsked, [{ body: { lid: SUBSCRIPTION.lid, locale: 'ru' }, bearer: stubToken }]);
+
+  const submit = (lid: string) =>
+    fetch(`${base}/pro/manage/`, {
+      method: 'POST',
+      headers: { origin: base, cookie: jar.header, 'content-type': 'application/x-www-form-urlencoded' },
+      body: new URLSearchParams({ lid }),
+    }).then(r => r.text());
+  stub.portal = 'no-provider';
+  const refused = await submit(LIFETIME.lid);
+  assert.ok(text(refused).includes(en.pages.manage.errorNoProvider));
+  stub.portal = 'down';
+  const down = await submit(SUBSCRIPTION.lid);
+  assert.ok(text(down).includes(en.pages.manage.errorUnavailable));
+  const foreign = await post(
+    '/pro/manage/',
+    { lid: SUBSCRIPTION.lid },
+    '203.0.113.63',
+    jar.header,
+    'https://elsewhere.example.invalid',
+  );
+  assert.equal(foreign.status, 403);
+
+  stub.licences = [];
+  const none = await page('/pro/manage/', jar.header);
+  assert.ok(none.text.includes(en.pages.manage.none), none.text);
+  assert.ok(hrefs(none.html).includes('/pro/'));
+  Object.assign(stub, { portal: 'open' });
+});
+
+test('/pro/ offers no trial to someone who holds Pro, and is not cached for them', async () => {
+  Object.assign(stub, { down: false, empty: false, available: [], team: false, trialDays: 7 });
+  const jar = await signedInJar('203.0.113.70');
+  stub.licences = [SUBSCRIPTION];
+  const owner = await fetch(`${base}/pro/`, { headers: { cookie: jar.header } });
+  const ownerHtml = await owner.text();
+  assert.equal(owner.headers.get('cache-control'), 'private, no-store');
+  assert.deepEqual(owner.headers.getSetCookie(), [], 'the session is read, never written');
+  assert.ok(!hrefs(ownerHtml).includes('/pro/trial/'), 'no trial for an owner');
+  assert.ok(hrefs(ownerHtml).includes('/pro/manage/'));
+  assert.ok(text(ownerHtml).includes(en.pages.pro.owned));
+
+  stub.licences = [{ ...SUBSCRIPTION, status: 'ended' }];
+  const former = await page('/pro/', jar.header);
+  assert.ok(hrefs(former.html).includes('/pro/trial/'), 'an ended licence is not Pro');
+  const anonymous = await get('/pro/');
+  assert.equal(anonymous.headers.get('cache-control'), 'public, max-age=300');
+  assert.ok(hrefs(anonymous.html).includes('/pro/trial/'));
+  Object.assign(stub, { trialDays: null, licences: [] });
 });

@@ -943,6 +943,7 @@ async fn the_payment_checks_repair_a_missed_event_and_raise_money_without_a_lice
 struct StandIn {
     subscription: Mutex<Option<Value>>,
     checkouts: Mutex<Vec<Vec<(String, String)>>>,
+    portals: Mutex<Vec<Vec<(String, String)>>>,
     /// The address every checkout session says its buyer typed.
     email: Mutex<Option<String>>,
 }
@@ -977,6 +978,16 @@ async fn stand_in() -> (String, Arc<StandIn>) {
                 };
                 Json(json!({ "object": "list", "data": data, "has_more": false }))
             }),
+        )
+        .route(
+            "/v1/billing_portal/sessions",
+            post(
+                |State(s): State<Arc<StandIn>>,
+                 axum::Form(form): axum::Form<Vec<(String, String)>>| async move {
+                    s.portals.lock().unwrap().push(form);
+                    Json(json!({"id": "bps_test_standin", "url": "https://billing.stripe.com/p/session/test_standin"}))
+                },
+            ),
         )
         .route(
             "/v1/checkout/sessions/{id}",
@@ -2833,5 +2844,160 @@ async fn an_invited_team_member_gets_one_mail_while_still_invited() {
     .execute(&mut world.owner)
     .await
     .unwrap();
+    world.clean().await;
+}
+
+// ---- /pro/manage/: the licences and the provider's portal ----
+
+/// A licence of `user` on the world's plan, straight into the table.
+async fn insert_licence(
+    world: &mut World,
+    user: Uuid,
+    kind: &str,
+    customer: Option<Uuid>,
+    paid_until: Option<OffsetDateTime>,
+) -> String {
+    let lid = devtab_api::licence::key::new_lid().unwrap();
+    let key = devtab_api::licence::key::generate().unwrap();
+    sqlx::query(
+        "insert into app.licences (lid, user_id, customer_id, plan_id, kind, seats, paid_until,
+           key_hash, key_hint)
+         values ($1, $2, $3, $4, $5, 2, $6, $7, $8)",
+    )
+    .bind(&lid)
+    .bind(user)
+    .bind(customer)
+    .bind(&world.plan)
+    .bind(kind)
+    .bind(paid_until)
+    .bind(key.hash.as_slice())
+    .bind(&key.hint)
+    .execute(&mut world.owner)
+    .await
+    .unwrap();
+    lid
+}
+
+#[tokio::test]
+async fn the_owner_lists_their_licences_and_opens_the_portal_of_a_subscription_only() {
+    let Some(mut world) = World::new(false).await else {
+        return;
+    };
+    let clock = ManualClock::new(OffsetDateTime::now_utc());
+    let keys = keys();
+    let (api, stand) = stand_in().await;
+    let state = support::api_state(&world.url, shared(&clock), &Config::default())
+        .await
+        .with_auth(Verifier::fixed(
+            &json!({"keys": [keys.jwk]}),
+            ISSUER.to_owned(),
+            shared(&clock),
+        ))
+        .with_payments(payments(&api));
+    let (buyer, someone) = (world.person().await, world.person().await);
+    let cus = format!("cus_{}", Uuid::new_v4().simple());
+    let customer: Uuid = sqlx::query_scalar(
+        "insert into app.customers (user_id, provider, provider_customer_id)
+         values ($1, 'stripe', $2) returning id",
+    )
+    .bind(buyer)
+    .bind(&cus)
+    .fetch_one(&mut world.owner)
+    .await
+    .unwrap();
+    let renews = clock.now() + Duration::days(30);
+    let subscription = insert_licence(
+        &mut world,
+        buyer,
+        "subscription",
+        Some(customer),
+        Some(renews),
+    )
+    .await;
+    let lifetime = insert_licence(&mut world, buyer, "one_time", Some(customer), None).await;
+    let trial = insert_licence(&mut world, buyer, "trial", None, Some(renews)).await;
+    let (buyer_token, someone_token) = (token(&keys, buyer, &clock), token(&keys, someone, &clock));
+
+    let (status, me) = call(state.clone(), "GET", "/internal/me", &buyer_token, None).await;
+    assert_eq!(status, StatusCode::OK, "{me}");
+    let listed = me["licences"].as_array().unwrap();
+    assert_eq!(listed.len(), 3);
+    let find = |lid: &str| listed.iter().find(|l| l["lid"] == lid).unwrap().clone();
+    let sub = find(&subscription);
+    assert_eq!(sub["portal"], true);
+    assert_eq!(sub["kind"], "subscription");
+    assert_eq!(sub["term"], "month");
+    assert_eq!(sub["status"], "active");
+    assert_eq!(sub["cancel_at_period_end"], false);
+    assert_eq!(sub["key_hint"].as_str().unwrap().len(), 4);
+    assert!(sub["paid_until"].as_str().unwrap().ends_with('Z'));
+    assert_eq!(find(&lifetime)["portal"], false);
+    assert_eq!(find(&lifetime)["paid_until"], Value::Null);
+    assert_eq!(find(&trial)["portal"], false);
+    let (_, other) = call(state.clone(), "GET", "/internal/me", &someone_token, None).await;
+    assert_eq!(other["licences"], json!([]));
+
+    let (status, body) = call(
+        state.clone(),
+        "POST",
+        "/internal/manage/portal",
+        &buyer_token,
+        Some(json!({"lid": subscription, "locale": "pt-BR"})),
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK, "{body}");
+    assert_eq!(
+        body["url"],
+        "https://billing.stripe.com/p/session/test_standin"
+    );
+    let sent = stand.portals.lock().unwrap().pop().unwrap();
+    assert!(sent.contains(&("customer".to_owned(), cus.clone())));
+    assert!(sent.contains(&(
+        "return_url".to_owned(),
+        format!("{}/pt-br/pro/manage/", state.catalogue.site_url)
+    )));
+
+    for lid in [&lifetime, &trial] {
+        let (status, body) = call(
+            state.clone(),
+            "POST",
+            "/internal/manage/portal",
+            &buyer_token,
+            Some(json!({"lid": lid})),
+        )
+        .await;
+        assert_eq!(
+            (status, body["error"].as_str()),
+            (StatusCode::CONFLICT, Some("no-provider"))
+        );
+    }
+    for (who, lid) in [
+        (&someone_token, subscription.as_str()),
+        (&buyer_token, "lic_00000000000000000000000000"),
+        (&buyer_token, "not a lid"),
+    ] {
+        let (status, _) = call(
+            state.clone(),
+            "POST",
+            "/internal/manage/portal",
+            who,
+            Some(json!({"lid": lid})),
+        )
+        .await;
+        assert_eq!(status, StatusCode::NOT_FOUND, "{lid}");
+    }
+    let (status, _) = call(
+        state.clone(),
+        "POST",
+        "/internal/manage/portal",
+        "",
+        Some(json!({"lid": subscription})),
+    )
+    .await;
+    assert_eq!(status, StatusCode::UNAUTHORIZED);
+    assert!(
+        stand.portals.lock().unwrap().is_empty(),
+        "only the owner's subscription reached the provider"
+    );
     world.clean().await;
 }
