@@ -161,6 +161,9 @@ export default {
       errorSignedOut: 'Você não está mais conectado. Entre novamente para comprar.',
       errorGuestOff: 'Comprar sem conta não está disponível agora. Entre para comprar.',
       errorPayments: 'Não foi possível iniciar o pagamento. Tente novamente mais tarde.',
+      modalLabel: 'Pagamento',
+      modalClose: 'Fechar',
+      modalLoading: 'Carregando o formulário de pagamento…',
     },
     trial: {
       title: 'Teste grátis',

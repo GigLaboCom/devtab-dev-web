@@ -27,7 +27,7 @@ use super::json::JsonBody;
 use super::plans::Locale;
 use crate::auth::CurrentUser;
 use crate::licence::{secret, wire};
-use crate::payments::stripe::{self, CheckoutRequest, CheckoutStep};
+use crate::payments::stripe::{self, CheckoutRequest, CheckoutStep, CheckoutUi};
 use crate::state::AppState;
 use crate::store::{checkouts, customers, licences, plans, reveals};
 
@@ -52,6 +52,11 @@ pub struct NewCheckout {
     /// provider's page when it is an active code there; otherwise the buyer
     /// may type one on that page.
     pub promo: Option<String>,
+    /// `hosted` (the provider's page, answered with a redirect) or
+    /// `embedded` (its form, for the site to mount); the deployment's
+    /// `DEVTAB_STRIPE_CHECKOUT_UI` when absent. The form needs
+    /// `DEVTAB_STRIPE_PUBLISHABLE_KEY`; without it the checkout does not start.
+    pub ui: Option<CheckoutUi>,
 }
 
 /// Whether `code` may be a promotion code: `[A-Za-z0-9_-]{1,64}`.
@@ -266,6 +271,7 @@ async fn begin(
         locale: Some(locale.to_owned()),
         success_url: format!("{site}{prefix}/pro/thanks/?ref={id}"),
         cancel_url: format!("{site}{prefix}/pro/"),
+        ui: body.ui,
     };
     let started = payments
         .stripe

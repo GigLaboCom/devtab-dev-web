@@ -10,9 +10,11 @@
  * that answer is never cached. A paid plan that cannot be bought now says
  * "soon" instead of its button.
  */
+import EmbeddedCheckout from '../../../components/EmbeddedCheckout.astro';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import { defaultLocale, fill, localeOfParam, localePath, messages } from '../../../i18n';
 import { plans } from '../../../lib/api/client';
+import { embeddedCheckoutOn, guestCheckoutEnabled } from '../../../lib/checkout';
 import { holdsPro, me } from '../../../lib/manage';
 import { formatPrice } from '../../../lib/price';
 import { keepPromo } from '../../../lib/promo';
@@ -41,6 +43,14 @@ if (catalogue && !personal) {
 const cards = catalogue?.plans ?? [];
 const open = cards.some(plan => plan.kind === 'paid' && plan.available);
 const prefix = locale === defaultLocale ? '' : `/${localePath(locale)}`;
+/**
+ * Who buys a personal plan straight from its card, in the modal of
+ * src/components/EmbeddedCheckout.astro: the signed-in person, or a guest
+ * where the deployment sells without an account. A team plan (its number of
+ * members) and a visitor who must sign in first go to /pro/checkout/, as do
+ * all of them without script.
+ */
+const buyer = person ? 'account' : guestCheckoutEnabled() ? 'guest' : null;
 const checkoutHref = (id: string) => `${prefix}/pro/checkout/?${new URLSearchParams({ plan: id })}`;
 // A `?promo=CODE` is kept for the session and goes with the checkout.
 keepPromo(Astro.cookies, Astro.url);
@@ -172,6 +182,9 @@ const steps = (plan: (typeof cards)[number]) => {
                     plan.available ? (
                       <a
                         href={checkoutHref(plan.id)}
+                        data-checkout-as={plan.minMembers == null && buyer ? buyer : undefined}
+                        data-checkout-plan={plan.id}
+                        data-checkout-action={`${prefix}/pro/checkout/`}
                         class={`flex w-full justify-center rounded-md px-4 py-2.5 text-sm font-medium ${
                           featured ? 'bg-accent text-accent-foreground' : 'bg-primary text-primary-foreground'
                         } hover:opacity-90`}>
@@ -195,4 +208,5 @@ const steps = (plan: (typeof cards)[number]) => {
       </ul>
     </section>
   ))}
+  {embeddedCheckoutOn() && <EmbeddedCheckout locale={locale} />}
 </BaseLayout>

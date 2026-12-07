@@ -226,6 +226,7 @@ fn request() -> CheckoutRequest {
         locale: Some("en".to_owned()),
         success_url: "https://web.example.invalid/pro/thanks/".to_owned(),
         cancel_url: "https://web.example.invalid/pro/".to_owned(),
+        ui: None,
     }
 }
 
@@ -563,4 +564,33 @@ fn a_lifetime_checkout_is_one_payment_that_makes_a_customer() {
     let form = stripe.checkout_form(&once);
     assert_eq!(value(&form, "customer_creation"), None);
     assert_eq!(value(&form, "customer"), Some("cus_1"));
+}
+
+#[tokio::test]
+async fn the_caller_may_ask_for_the_page_where_the_deployment_embeds() {
+    let (url, seen) = stand_in(0).await;
+    let stripe = provider(&url, CheckoutUi::Embedded, false);
+    let mut request = request();
+    request.ui = Some(CheckoutUi::Hosted);
+    let start = stripe.create_checkout(&request).await.unwrap();
+    assert!(matches!(start.step, CheckoutStep::Redirect { .. }));
+    let form = &seen.lock().unwrap().requests[0].2;
+    assert_eq!(value(form, "ui_mode"), None);
+    assert_eq!(
+        value(form, "success_url"),
+        Some("https://web.example.invalid/pro/thanks/")
+    );
+}
+
+#[tokio::test]
+async fn the_caller_may_ask_for_the_form_where_the_deployment_hosts() {
+    let (url, seen) = stand_in(0).await;
+    let stripe = provider(&url, CheckoutUi::Hosted, false);
+    let mut request = request();
+    request.ui = Some(CheckoutUi::Embedded);
+    let start = stripe.create_checkout(&request).await.unwrap();
+    assert!(matches!(start.step, CheckoutStep::Embedded { .. }));
+    let form = &seen.lock().unwrap().requests[0].2;
+    assert_eq!(value(form, "ui_mode"), Some("embedded_page"));
+    assert_eq!(value(form, "cancel_url"), None);
 }

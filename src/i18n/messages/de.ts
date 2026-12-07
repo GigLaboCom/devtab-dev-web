@@ -166,6 +166,9 @@ export default {
       errorSignedOut: 'Sie sind nicht mehr angemeldet. Melden Sie sich erneut an, um zu kaufen.',
       errorGuestOff: 'Kaufen ohne Konto ist gerade nicht möglich. Melden Sie sich zum Kaufen an.',
       errorPayments: 'Die Zahlung konnte nicht gestartet werden. Versuchen Sie es später erneut.',
+      modalLabel: 'Zahlung',
+      modalClose: 'Schließen',
+      modalLoading: 'Zahlungsformular wird geladen…',
     },
     trial: {
       title: 'Kostenlose Testphase',

@@ -1,0 +1,175 @@
+---
+/**
+ * Stripe's embedded checkout in a modal over the page (/pro/ and
+ * /pro/checkout/). The pages render it only where the deployment shows the
+ * form (`embeddedCheckoutOn()`, `DEVTAB_STRIPE_CHECKOUT_UI=embedded`,
+ * src/lib/checkout.ts); otherwise the page has neither its script nor
+ * Stripe's hosts in its policy.
+ *
+ * Rendered, the page's policy allows what Stripe's form needs and nothing
+ * more (`STRIPE_CSP`), and the script takes over the purchase forms marked
+ * `data-embedded-checkout` and the plan links marked `data-checkout-as`:
+ * it posts the same fields to /pro/checkout/ on the same origin, asking for
+ * JSON. The answer is Stripe's form, mounted here with Stripe.js of the
+ * session's API version, or Stripe's page (the API was set to it), where the
+ * browser goes; an error shows in the modal. When the payment is through,
+ * Stripe moves the page to the return address, /pro/thanks/?ref=…, which
+ * shows the key and the steps to connect the extension. Closing the modal
+ * drops the form; a `?promo=CODE` stays in its cookie and goes with the next
+ * try. Without script, the forms post as before and go to Stripe's page.
+ */
+import { messages, type Locale } from '../i18n';
+import { STRIPE_CSP } from '../lib/checkout';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = messages(locale).pages.checkout;
+
+if (Astro.csp) {
+  // Added to the site's directives (astro.config.mjs): Astro merges a
+  // directive of the same name (GA4's hosts stay), and a page that names a
+  // script host must name 'self' too, which Astro adds only when none is named.
+  for (const resource of ["'self'", ...STRIPE_CSP.script]) Astro.csp.insertScriptResource(resource);
+  Astro.csp.insertDirective(`frame-src ${STRIPE_CSP.frame.join(' ')}`);
+  Astro.csp.insertDirective(`connect-src 'self' ${STRIPE_CSP.connect.join(' ')}`);
+  Astro.csp.insertDirective(`img-src 'self' ${STRIPE_CSP.img.join(' ')}`);
+}
+---
+
+<dialog
+  id="embedded-checkout"
+  aria-label={t.modalLabel}
+  data-failed={t.errorPayments}
+  class="m-0 h-dvh max-h-none w-full max-w-none bg-background p-0 text-foreground backdrop:bg-black/60 md:m-auto md:h-auto md:max-h-[95vh] md:max-w-3xl md:rounded-xl md:border md:border-border">
+  <div class="flex h-full flex-col">
+    <div class="flex items-center justify-between border-b border-border px-4 py-3">
+      <p class="font-semibold">{t.modalLabel}</p>
+      <button
+        type="button"
+        data-close
+        class="rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:bg-muted hover:text-foreground">
+        {t.modalClose}
+      </button>
+    </div>
+    <div class="flex-1 overflow-y-auto">
+      <p data-status role="status" class="px-4 py-6 text-sm text-muted-foreground">
+        {t.modalLoading}
+      </p>
+      <div data-mount class="min-h-96 bg-white" />
+    </div>
+  </div>
+</dialog>
+
+<script>
+  type Embedded = { destroy: () => void; mount: (where: HTMLElement) => void };
+  type StripeInstance = {
+    createEmbeddedCheckoutPage?: (options: { fetchClientSecret: () => Promise<string> }) => Promise<Embedded>;
+    initEmbeddedCheckout?: (options: { fetchClientSecret: () => Promise<string> }) => Promise<Embedded>;
+  };
+  type StripeFactory = (publishableKey: string) => StripeInstance;
+  type Answer = {
+    embedded?: { clientSecret: string; publishableKey: string; apiVersion: string };
+    redirect?: string;
+    error?: string;
+  };
+
+  const dialog = document.getElementById('embedded-checkout') as HTMLDialogElement | null;
+  const status = dialog?.querySelector<HTMLElement>('[data-status]');
+  const mountPoint = dialog?.querySelector<HTMLElement>('[data-mount]');
+  const loading = status?.textContent ?? '';
+  let current: Embedded | null = null;
+
+  // Stripe.js of the release the session was made with ("2026-11-18.endive" -> /endive/stripe.js).
+  const scripts = new Map<string, Promise<StripeFactory>>();
+  function stripeJs(apiVersion: string): Promise<StripeFactory> {
+    const release = /^\d{4}-\d{2}-\d{2}\.([a-z]+)$/.exec(apiVersion)?.[1] ?? 'v3';
+    let loaded = scripts.get(release);
+    if (!loaded) {
+      loaded = new Promise((resolve, reject) => {
+        const script = document.createElement('script');
+        script.src = `https://js.stripe.com/${release}/stripe.js`;
+        script.onload = () => {
+          const factory = (globalThis as { Stripe?: StripeFactory }).Stripe;
+          if (factory) resolve(factory);
+          else reject(new Error('Stripe.js did not load'));
+        };
+        script.onerror = () => reject(new Error('Stripe.js did not load'));
+        document.head.append(script);
+      });
+      scripts.set(release, loaded);
+    }
+    return loaded;
+  }
+
+  function close(): void {
+    current?.destroy();
+    current = null;
+    if (dialog?.open) dialog.close();
+  }
+
+  function fail(message: string | undefined): void {
+    if (status) {
+      status.textContent = message || dialog?.dataset.failed || '';
+      status.hidden = false;
+    }
+  }
+
+  async function open(action: string, fields: FormData): Promise<void> {
+    if (!dialog || !status || !mountPoint) return;
+    close();
+    status.textContent = loading;
+    status.hidden = false;
+    dialog.showModal();
+    const response = await fetch(action, {
+      method: 'POST',
+      headers: { accept: 'application/json' },
+      body: fields,
+    }).catch(() => null);
+    const answer = (await response?.json().catch(() => null)) as Answer | null;
+    if (answer?.redirect) {
+      location.assign(answer.redirect);
+      return;
+    }
+    if (!response?.ok || !answer?.embedded) return fail(answer?.error);
+    const { clientSecret, publishableKey, apiVersion } = answer.embedded;
+    try {
+      const stripe = (await stripeJs(apiVersion))(publishableKey);
+      const create = stripe.createEmbeddedCheckoutPage ?? stripe.initEmbeddedCheckout;
+      if (!create) throw new Error('Stripe.js has no embedded checkout');
+      const form = await create.call(stripe, { fetchClientSecret: () => Promise.resolve(clientSecret) });
+      if (!dialog.open) return form.destroy();
+      current = form;
+      status.hidden = true;
+      form.mount(mountPoint);
+    } catch {
+      fail(undefined);
+    }
+  }
+
+  dialog?.querySelector('[data-close]')?.addEventListener('click', close);
+  dialog?.addEventListener('close', () => {
+    current?.destroy();
+    current = null;
+  });
+
+  for (const form of document.querySelectorAll<HTMLFormElement>('form[data-embedded-checkout]')) {
+    form.addEventListener('submit', event => {
+      if (!form.reportValidity()) return;
+      event.preventDefault();
+      void open(form.action, new FormData(form));
+    });
+  }
+  for (const link of document.querySelectorAll<HTMLAnchorElement>('a[data-checkout-as]')) {
+    link.addEventListener('click', event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+      event.preventDefault();
+      const fields = new FormData();
+      fields.set('as', link.dataset.checkoutAs ?? '');
+      fields.set('plan', link.dataset.checkoutPlan ?? '');
+      void open(link.dataset.checkoutAction ?? link.href, fields);
+    });
+  }
+</script>

@@ -173,6 +173,9 @@ const en = {
       errorSignedOut: 'You’re not signed in any more. Sign in again to buy.',
       errorGuestOff: 'Buying without an account isn’t available right now. Sign in to buy.',
       errorPayments: 'Couldn’t start the payment. Try again later.',
+      modalLabel: 'Payment',
+      modalClose: 'Close',
+      modalLoading: 'Loading the payment form…',
     },
     /** /pro/trial/: the trial without a card; awaiting the owner. */
     trial: {

@@ -254,6 +254,11 @@ export interface components {
          * @enum {string}
          */
         CheckoutStatus: "open" | "completed" | "expired";
+        /**
+         * @description How the buyer sees the checkout.
+         * @enum {string}
+         */
+        CheckoutUi: "hosted" | "embedded";
         /** @description The installation to connect. */
         ConnectRequest: {
             /** @description The extension's installation id: 22 base64url characters. */
@@ -355,6 +360,7 @@ export interface components {
              *     may type one on that page.
              */
             promo?: string | null;
+            ui?: null | components["schemas"]["CheckoutUi"];
         };
         /** @description A trial to start. */
         NewTrial: {

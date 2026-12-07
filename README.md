@@ -540,6 +540,7 @@ The server reads it when it runs; every value is public.
 | `DEVTAB_SIGN_IN_METHODS`          | `email`                 | the sign-in methods offered: `email`, `password`, `google`     |
 | `DEVTAB_EXTENSION_IDS`            | none                    | the extension builds `/pro/connect/` talks to, comma-separated |
 | `DEVTAB_GUEST_CHECKOUT`           | none (off)              | `true`: anyone may buy without an account (the API's too)      |
+| `DEVTAB_STRIPE_CHECKOUT_UI`       | none (Stripe's page)    | `embedded`: Stripe's form in a modal on /pro/, /pro/checkout/  |
 
 ### Deploying the site
 
@@ -585,6 +586,35 @@ font, picture or other file as one (`vite.build.assetsInlineLimit` in
 `astro.config.mjs`; small scripts and stylesheets may still go into the page,
 allowed by their hashes), and the policy does not allow `data:`. `pnpm test`
 checks every page's policy and that the build has no `data:` URL.
+
+**Stripe's embedded checkout** is the other exception, and only on /pro/ and
+/pro/checkout/ of a server run with `DEVTAB_STRIPE_CHECKOUT_UI=embedded`
+(`src/components/EmbeddedCheckout.astro`, the hosts in `STRIPE_CSP` of
+`src/lib/checkout.ts`, after https://docs.stripe.com/security/guide). Those
+two pages add, and no other page has:
+
+| Directive     | Added                                                                                                      | Why                                                                    |
+| ------------- | ---------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| `script-src`  | `'self'` `https://js.stripe.com` `https://*.js.stripe.com`                                                 | Stripe.js, loaded by the modal's script; `'self'` stays for the site's |
+| `frame-src`   | `https://js.stripe.com` `https://*.js.stripe.com` `https://checkout.stripe.com` `https://hooks.stripe.com` | the form's frames, and 3D Secure's                                     |
+| `connect-src` | `'self'` `https://api.stripe.com` `https://checkout.stripe.com`                                            | Stripe.js's calls                                                      |
+| `img-src`     | `'self'` `https://*.stripe.com`                                                                            | card brands and Stripe's pictures outside the frames                   |
+
+`form-action` stays `'self'`: the modal posts to /pro/checkout/ on the site
+(`Accept: application/json`), and the forms posted without script still move
+to Stripe's page by a refresh and a link. The frames Stripe opens inside its
+own frames (hCaptcha, Link, `m.stripe.network`) are under Stripe's policy,
+not ours. The server sends the policy as a header on these server-rendered
+pages.
+
+**A 303 to Stripe's portal** (not applied): /pro/manage/ moves to the portal
+the same way, by a page with a refresh and a link, because a form's redirect
+to another host needs that host in `form-action`. Answering the form with a
+real 303 to `billing.stripe.com` would need `form-action 'self'
+https://billing.stripe.com` on /pro/manage/ (Chrome checks every hop of a
+form's redirects against `form-action`); a hosted checkout answered with a
+303 likewise `https://checkout.stripe.com` on /pro/checkout/. Nothing else
+changes: the portal is a top-level page, not a frame.
 
 ## Styling
 
@@ -1062,10 +1092,9 @@ each secret is a file the setting names.
   session and its subscription, with an idempotency key. `hosted` (the
   default) sends the buyer to Stripe's page; `embedded` answers the session's
   client secret, the publishable key (`DEVTAB_STRIPE_PUBLISHABLE_KEY`) and the
-  API version for Stripe.js, so the site needs no Stripe setting of its own.
-  The purchase pages will have to widen the content security policy for
-  Stripe: `form-action` for its checkout and portal hosts when a form posts
-  there, and Stripe.js and its frames for the embedded form.
+  API version for Stripe.js. A request may choose for itself (`ui`:
+  `hosted` or `embedded`): the site's forms ask for the page when the
+  browser runs no script, so the hosted page stays the fallback.
 - **Webhooks.** `POST /api/webhooks/stripe` on the public listener (the
   site's host routes `/api/*` there; bodies up to 256 KB). The signature is
   checked on the raw body (`api/src/payments/stripe/webhook.rs`: `t` and every
@@ -1109,13 +1138,29 @@ with a missing secret, a secret key, or a key of the other mode.
 
 ### The purchase
 
+**The modal.** With `DEVTAB_STRIPE_CHECKOUT_UI=embedded` on the site (the
+same setting and value as the API's), /pro/'s personal plans (signed in, or
+where guests may buy) and /pro/checkout/'s forms open Stripe's form in a
+modal: the script posts the form's fields to /pro/checkout/ asking for JSON,
+gets `{ embedded }` (client secret, publishable key, API version), loads
+Stripe.js of that version's release (`js.stripe.com/<release>/stripe.js`)
+and mounts the form; `{ redirect }` (the API gives Stripe's page) moves the
+browser there instead. When the payment is through, Stripe moves the page to
+/pro/thanks/?ref=…, which shows the key and the steps to connect the
+extension. A `?promo=CODE` goes with the checkout as before. A team plan
+goes to /pro/checkout/ first for its number of members. Without script, or
+without the setting, the forms ask the API for Stripe's page (`"ui":
+"hosted"`). The API must know `ui` before the site sends it: deploy the API
+first.
+
 A purchase is made signed in or, where the deployment allows it, without an
 account (D35 of the specifications). A signed-in person starts a checkout of
 a plan on sale (`POST /internal/checkouts {"plan", "locale", "members"}`: a
 row in `app.checkouts`, then the provider's session, naming the account's
 customer if it has one; the answer is the provider's page or its embedded
 form; 404 `plan-unknown`, 409 `plan-unavailable`, 503
-`payments-unavailable`). The provider returns the buyer to
+`payments-unavailable`; `"ui": "hosted"` or `"embedded"` overrides the API's
+`DEVTAB_STRIPE_CHECKOUT_UI` for this checkout). The provider returns the buyer to
 `<DEVTAB_SITE_URL>[/<locale>]/pro/thanks/?ref=<checkout>`, which reads
 `GET /internal/checkouts/{id}`: `open`, `expired`, or `completed` with the
 key the first time it is asked for within a day, and only to the person who
