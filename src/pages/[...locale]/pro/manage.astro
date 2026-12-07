@@ -1,0 +1,153 @@
+---
+/**
+ * /pro/manage/: where `manageUrl` of the plans leads (the extension's
+ * "Manage subscription"). Signed out, the person is sent to the sign-in page
+ * and back. Signed in, it lists the account's own licences (plan, kind,
+ * status, renewal or end, the key's last four characters); a subscription
+ * has a "Manage subscription" form that posts to this page, which asks the
+ * API for a portal session of the payment provider (cancel, resume, switch,
+ * card, invoices) and moves there. The portal comes back here. A lifetime
+ * licence, a trial or a complimentary licence has no portal: the page says
+ * why instead.
+ *
+ * As on /pro/checkout/, the move to the provider's page is a
+ * `<meta http-equiv="refresh">` and a link, not a redirect: a form's
+ * redirect to another host would need that host in the policy's
+ * `form-action`. The form is checked like the other forms (Astro's origin
+ * check and the `Origin` again). Personal: never cached, never indexed.
+ */
+import AuthCard from '../../../components/auth/AuthCard.astro';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { defaultLocale, fill, localeOfParam, localePath, messages } from '../../../i18n';
+import { plans } from '../../../lib/api/client';
+import { signInHref } from '../../../lib/auth/server';
+import { ui } from '../../../lib/auth/ui';
+import { me, type OwnedLicence, openPortal } from '../../../lib/manage';
+
+export const prerender = false;
+
+const locale = localeOfParam(Astro.params.locale);
+// No page here: the server answers with the site's 404 page.
+if (!locale) return new Response(null, { status: 404 });
+const t = messages(locale).pages.manage;
+Astro.response.headers.set('Cache-Control', 'no-store');
+
+const prefix = locale === defaultLocale ? '' : `/${localePath(locale)}`;
+const here = `${prefix}/pro/manage/`;
+if (!Astro.locals.auth) return Astro.redirect(signInHref(locale, here), 303);
+
+let error: string | undefined;
+/** The provider's portal, once its session is open. */
+let go: string | undefined;
+if (Astro.request.method === 'POST') {
+  if (Astro.request.headers.get('origin') !== Astro.url.origin) return new Response(null, { status: 403 });
+  const form = await Astro.request.formData().catch(() => new FormData());
+  const lid = form.get('lid')?.toString().trim() ?? '';
+  const result = await openPortal(Astro.locals, lid, locale);
+  if (result.ok) go = result.url;
+  else error = result.error;
+}
+
+const person = go ? null : await me(Astro.locals);
+const catalogue = person && person.licences.length > 0 ? await plans(locale) : null;
+const planName = (id: string) => catalogue?.plans.find(plan => plan.id === id)?.name ?? id;
+const date = (iso: string) =>
+  new Intl.DateTimeFormat(locale, { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(iso));
+const kinds: Record<string, string> = {
+  subscription: t.kindSubscription,
+  one_time: t.kindLifetime,
+  trial: t.kindTrial,
+  complimentary: t.kindComplimentary,
+};
+const statuses: Record<string, string> = {
+  active: t.statusActive,
+  ended: t.statusEnded,
+  revoked: t.statusRevoked,
+};
+/** The line under a licence's name: when it renews or ends. */
+const when = (licence: OwnedLicence): string | null => {
+  if (licence.status === 'revoked') return null;
+  if (!licence.paid_until) return licence.kind === 'one_time' ? null : t.noEnd;
+  const on = date(licence.paid_until);
+  if (licence.status === 'ended') return fill(t.endedOn, { date: on });
+  if (licence.kind === 'trial') return fill(t.trialEnds, { date: on });
+  if (licence.kind === 'subscription' && !licence.cancel_at_period_end) return fill(t.renews, { date: on });
+  return fill(t.endsOn, { date: on });
+};
+/** Why a licence has no portal button. */
+const why: Record<string, string> = {
+  one_time: t.lifetimeNote,
+  trial: t.trialNote,
+  complimentary: t.complimentaryNote,
+};
+const errors: Record<string, string> = {
+  'not-found': t.errorNotFound,
+  'no-provider': t.errorNoProvider,
+  'signed-out': t.errorSignedOut,
+  unavailable: t.errorUnavailable,
+};
+const message = error ? errors[error] : person === null && !go ? t.errorLoad : undefined;
+---
+
+<BaseLayout locale={locale} page="manage" refresh={go}>
+  {go && (
+    <AuthCard heading={t.continueHeading}>
+      <p role="status">{t.continueNote}</p>
+      <a href={go} class={ui.primary}>
+        {t.continue}
+      </a>
+    </AuthCard>
+  )}
+  {!go && (
+    <div class="mx-auto w-full max-w-2xl">
+      <h1 class="text-3xl font-semibold tracking-tight sm:text-4xl">{t.heading}</h1>
+      {person?.email && <p class={`mt-2 ${ui.note}`}>{fill(t.signedInAs, { email: person.email })}</p>}
+      {message && (
+        <p role="alert" class="mt-6 rounded-md border border-border bg-muted px-3 py-2 text-sm">
+          {message}
+        </p>
+      )}
+      {person && person.licences.length === 0 && (
+        <div class="mt-6">
+          <p>{t.none}</p>
+          <p class={`mt-2 ${ui.note}`}>{t.noneNote}</p>
+          <a href={`${prefix}/pro/`} class={`mt-4 inline-flex ${ui.link}`}>
+            {t.plans}
+          </a>
+        </div>
+      )}
+      {person && person.licences.length > 0 && (
+        <>
+          <ul role="list" aria-label={t.listLabel} class="mt-6 space-y-4">
+            {person.licences.map(licence => (
+              <li class="rounded-xl border border-border bg-card p-6 shadow-sm">
+                <h2 class="flex flex-wrap items-baseline gap-x-3 text-lg font-semibold">
+                  <span>{planName(licence.plan)}</span>
+                  <span class="text-sm font-normal text-muted-foreground">{kinds[licence.kind] ?? licence.kind}</span>
+                  <span class="rounded-full bg-muted px-2 py-0.5 text-xs font-medium">
+                    {statuses[licence.status] ?? licence.status}
+                  </span>
+                </h2>
+                {when(licence) && <p class="mt-2 text-sm">{when(licence)}</p>}
+                <p class={`mt-1 ${ui.note}`}>{fill(t.key, { hint: licence.key_hint })}</p>
+                {licence.portal && licence.status !== 'revoked' && (
+                  <form method="post" action={here} class="mt-4">
+                    <input type="hidden" name="lid" value={licence.lid} />
+                    <button
+                      type="submit"
+                      class="rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:opacity-90">
+                      {t.portal}
+                    </button>
+                    <p class={`mt-2 ${ui.note}`}>{t.portalNote}</p>
+                  </form>
+                )}
+                {!licence.portal && why[licence.kind] && <p class={`mt-4 ${ui.note}`}>{why[licence.kind]}</p>}
+              </li>
+            ))}
+          </ul>
+          <p class={`mt-6 ${ui.note}`}>{t.checkNow}</p>
+        </>
+      )}
+    </div>
+  )}
+</BaseLayout>
