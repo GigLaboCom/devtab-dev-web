@@ -20,7 +20,7 @@ available = true
 [plan.texts.en]
 name = "Free"
 summary = "Every tool, in full, offline."
-includes = ["All 44 tools", "Nothing you paste leaves this browser"]
+includes = ["All 44 tools, every function in full", "Works offline", "Nothing you paste leaves this browser", "Compare code, Projects and Terminal", "Editor settings per language"]
 
 [[plan]]
 id = "pro-monthly"
@@ -32,7 +32,7 @@ available = true
 [plan.texts.en]
 name = "Monthly"
 summary = "Pro, billed every month."
-includes = ["Tool history and its archive", "Tools remember your options", "Copy automatically after generating"]
+includes = ["Tool history: open again and export your work", "Tools remember your options", "Generators copy their result automatically", "Editor profiles and .editorconfig support", "Edit files opened from your computer", "Terminal layouts, notifications, kept and restored sessions", "Use in up to 3 browsers at once"]
 price_note = "Excl. VAT, added at checkout."
 [[plan.prices]]
 provider = "stripe"
@@ -48,7 +48,7 @@ available = true
 [plan.texts.en]
 name = "Annually"
 summary = "Pro, billed once a year."
-includes = ["Everything in Monthly"]
+includes = ["Tool history: open again and export your work", "Tools remember your options", "Generators copy their result automatically", "Editor profiles and .editorconfig support", "Edit files opened from your computer", "Terminal layouts, notifications, kept and restored sessions", "Use in up to 3 browsers at once"]
 price_note = "Excl. VAT, added at checkout."
 badge = "Save 33%"
 [[plan.prices]]
@@ -65,7 +65,7 @@ available = true
 [plan.texts.en]
 name = "Lifetime"
 summary = "Pro, paid once, yours for good."
-includes = ["Everything in Annually", "No renewals"]
+includes = ["Tool history: open again and export your work", "Tools remember your options", "Generators copy their result automatically", "Editor profiles and .editorconfig support", "Edit files opened from your computer", "Terminal layouts, notifications, kept and restored sessions", "Use in up to 3 browsers at once", "Paid once, no renewals"]
 price_note = "Excl. VAT, added at checkout."
 [[plan.prices]]
 provider = "stripe"

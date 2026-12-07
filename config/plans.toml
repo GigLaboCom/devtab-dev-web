@@ -19,7 +19,11 @@
 #   file names the Stripe prices by lookup key (plans.stripe.example.toml).
 #
 # The texts are placeholders of the extension's specification of the plans;
-# the final wording is not decided. Nothing is sold yet, so no plan is
+# the final wording is not decided. The paid cards list the same Pro (pro-page,
+# 2026-12-07): one line per gated feature of the extension's Edition; the
+# extension's Pro page shows the full table of Free and Pro beside them, in
+# its own words (extension/src/plans/comparison.ts). The seats line says the
+# plan's `seats`; change both together. Nothing is sold yet, so no plan is
 # available, and GET /v1/plans answers an empty list.
 
 [[plan]]
@@ -30,7 +34,7 @@ available = false
 [plan.texts.en]
 name = "Free"
 summary = "Every tool, in full, offline."
-includes = ["All 44 tools", "Nothing you paste leaves this browser"]
+includes = ["All 44 tools, every function in full", "Works offline", "Nothing you paste leaves this browser", "Compare code, Projects and Terminal", "Editor settings per language"]
 
 [[plan]]
 id = "pro-monthly"
@@ -42,7 +46,7 @@ available = false
 [plan.texts.en]
 name = "Monthly"
 summary = "Pro, billed every month."
-includes = ["Tool history and its archive", "Tools remember your options", "Copy automatically after generating"]
+includes = ["Tool history: open again and export your work", "Tools remember your options", "Generators copy their result automatically", "Editor profiles and .editorconfig support", "Edit files opened from your computer", "Terminal layouts, notifications, kept and restored sessions", "Use in up to 3 browsers at once"]
 price_note = "Excl. VAT, added at checkout."
 [[plan.prices]]
 provider = "fake"
@@ -60,7 +64,7 @@ available = false
 [plan.texts.en]
 name = "Annually"
 summary = "Pro, billed once a year."
-includes = ["Everything in Monthly"]
+includes = ["Tool history: open again and export your work", "Tools remember your options", "Generators copy their result automatically", "Editor profiles and .editorconfig support", "Edit files opened from your computer", "Terminal layouts, notifications, kept and restored sessions", "Use in up to 3 browsers at once"]
 price_note = "Excl. VAT, added at checkout."
 badge = "Save with a year"
 [[plan.prices]]
@@ -81,7 +85,7 @@ available = false
 [plan.texts.en]
 name = "Lifetime"
 summary = "Pro, paid once, yours for good."
-includes = ["Everything in Annually", "No renewals"]
+includes = ["Tool history: open again and export your work", "Tools remember your options", "Generators copy their result automatically", "Editor profiles and .editorconfig support", "Edit files opened from your computer", "Terminal layouts, notifications, kept and restored sessions", "Use in up to 3 browsers at once", "Paid once, no renewals"]
 price_note = "Excl. VAT, added at checkout."
 [[plan.prices]]
 provider = "fake"
