@@ -78,7 +78,8 @@ impl fmt::Display for StripeMode {
 }
 
 /// How the buyer sees the checkout.
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, serde::Deserialize, utoipa::ToSchema)]
+#[serde(rename_all = "lowercase")]
 pub enum CheckoutUi {
     /// The site sends the buyer to Stripe's page and back.
     Hosted,
@@ -193,6 +194,10 @@ pub struct CheckoutRequest {
     pub success_url: String,
     /// Where Stripe's back button goes (hosted only).
     pub cancel_url: String,
+    /// The caller's choice of page or form; `DEVTAB_STRIPE_CHECKOUT_UI`
+    /// without. The site asks for the page when the buyer's browser runs no
+    /// script, and for the form when it shows it.
+    pub ui: Option<CheckoutUi>,
 }
 
 /// How the site continues a started checkout.
@@ -320,7 +325,7 @@ impl StripeProvider {
                 "1000".into(),
             ));
         }
-        match self.settings.checkout_ui {
+        match self.ui_of(request) {
             CheckoutUi::Hosted => {
                 form.push(("success_url".into(), request.success_url.clone()));
                 form.push(("cancel_url".into(), request.cancel_url.clone()));
@@ -344,6 +349,11 @@ impl StripeProvider {
         form
     }
 
+    /// The page or the form: the caller's choice, else the deployment's.
+    fn ui_of(&self, request: &CheckoutRequest) -> CheckoutUi {
+        request.ui.unwrap_or(self.settings.checkout_ui)
+    }
+
     /// Starts a subscription checkout for one price.
     pub async fn create_checkout(
         &self,
@@ -356,7 +366,7 @@ impl StripeProvider {
             .post("/v1/checkout/sessions", &form, &key)
             .await?;
         let id = text(&session, "id")?;
-        let step = match self.settings.checkout_ui {
+        let step = match self.ui_of(request) {
             CheckoutUi::Hosted => CheckoutStep::Redirect {
                 url: text(&session, "url")?,
             },

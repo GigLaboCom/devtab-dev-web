@@ -900,6 +900,14 @@
           "expired"
         ]
       },
+      "CheckoutUi": {
+        "type": "string",
+        "description": "How the buyer sees the checkout.",
+        "enum": [
+          "hosted",
+          "embedded"
+        ]
+      },
       "ConnectRequest": {
         "type": "object",
         "description": "The installation to connect.",
@@ -1148,6 +1156,17 @@
               "null"
             ],
             "description": "A promotion code the buyer came with (`/pro/?promo=CODE`, kept by the\nsite for the session), `[A-Za-z0-9_-]{1,64}`: applied on the\nprovider's page when it is an active code there; otherwise the buyer\nmay type one on that page."
+          },
+          "ui": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/CheckoutUi",
+                "description": "`hosted` (the provider's page, answered with a redirect) or\n`embedded` (its form, for the site to mount); the deployment's\n`DEVTAB_STRIPE_CHECKOUT_UI` when absent. The form needs\n`DEVTAB_STRIPE_PUBLISHABLE_KEY`; without it the checkout does not start."
+              }
+            ]
           }
         },
         "additionalProperties": false

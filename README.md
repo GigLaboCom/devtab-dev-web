@@ -1062,10 +1062,9 @@ each secret is a file the setting names.
   session and its subscription, with an idempotency key. `hosted` (the
   default) sends the buyer to Stripe's page; `embedded` answers the session's
   client secret, the publishable key (`DEVTAB_STRIPE_PUBLISHABLE_KEY`) and the
-  API version for Stripe.js, so the site needs no Stripe setting of its own.
-  The purchase pages will have to widen the content security policy for
-  Stripe: `form-action` for its checkout and portal hosts when a form posts
-  there, and Stripe.js and its frames for the embedded form.
+  API version for Stripe.js. A request may choose for itself (`ui`:
+  `hosted` or `embedded`): the site's forms ask for the page when the
+  browser runs no script, so the hosted page stays the fallback.
 - **Webhooks.** `POST /api/webhooks/stripe` on the public listener (the
   site's host routes `/api/*` there; bodies up to 256 KB). The signature is
   checked on the raw body (`api/src/payments/stripe/webhook.rs`: `t` and every
