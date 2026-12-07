@@ -190,7 +190,7 @@ function proBody({ locale, t, url, plans: catalogue }: TwinInput): string[] {
     ...(plan.badge ? ['', `*${plain(plan.badge)}*`] : []),
     '',
     plan.price
-      ? `**${plain(formatPrice(plan.price, locale))}** ${plain(period(plan))}`
+      ? `**${plain(formatPrice(plan.price, locale))}** ${plain(p.plusVat)} ${plain(period(plan))}`
       : `**${plain(zero ? formatPrice({ amount: 0, currency: zero }, locale) : p.free)}**`,
     ...(steps(plan).length > 0 ? ['', ...steps(plan).map(step => `- ${plain(step)}`)] : []),
     ...(plan.summary ? ['', plain(plan.summary)] : []),

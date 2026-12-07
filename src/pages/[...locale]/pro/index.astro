@@ -114,6 +114,7 @@ const steps = (plan: (typeof cards)[number]) => {
                   {plan.price ? (
                     <>
                       <span class="text-4xl font-semibold tracking-tight">{formatPrice(plan.price, locale)}</span>
+                      <span class="text-sm font-medium">{t.plusVat}</span>
                       <span class="text-sm text-muted-foreground">{period(plan)}</span>
                     </>
                   ) : (

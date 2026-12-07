@@ -33,6 +33,7 @@ export default {
       perYear: 'por ano',
       // English placeholder: awaits its working translation (D55).
       once: 'once',
+      plusVat: '+ VAT',
       perMemberMonth: 'por membro por mês',
       perMemberYear: 'por membro por ano',
       fromMembers: '{price} cada, a partir de {count} membros',

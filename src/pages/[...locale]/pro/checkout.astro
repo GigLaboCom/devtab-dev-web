@@ -141,6 +141,7 @@ const message = error ? errors[error] : undefined;
           </p>
           <p class="mt-1 flex items-baseline gap-2">
             <span class="text-2xl font-semibold tracking-tight">{formatPrice(plan.price, locale)}</span>
+            <span class="text-sm font-medium">{p.plusVat}</span>
             <span class="text-sm text-muted-foreground">{period}</span>
           </p>
           {plan.priceNote && <p class={`mt-1 ${ui.note}`}>{plan.priceNote}</p>}
