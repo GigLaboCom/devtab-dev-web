@@ -54,6 +54,9 @@ pub enum MailKind {
     SubscriptionEnded,
     /// A team's owner invited this address.
     TeamInvite,
+    /// To the operator, not a user: a sale or a refund (`DEVTAB_MAIL_OWNER`),
+    /// in English only.
+    OwnerPayment,
 }
 
 impl MailKind {
@@ -82,12 +85,20 @@ impl MailKind {
             Self::SubscriptionCancelled => "subscription-cancelled",
             Self::SubscriptionEnded => "subscription-ended",
             Self::TeamInvite => "team-invite",
+            Self::OwnerPayment => "owner-payment",
         }
     }
 
     pub fn parse(text: &str) -> Option<Self> {
-        Self::ALL.into_iter().find(|kind| kind.as_str() == text)
+        Self::ALL
+            .into_iter()
+            .chain(Self::OWNER)
+            .find(|kind| kind.as_str() == text)
     }
+
+    /// The kinds to the operator, in English only (not in [`Self::ALL`],
+    /// whose kinds go to users in every language).
+    pub const OWNER: [Self; 1] = [Self::OwnerPayment];
 }
 
 impl fmt::Display for MailKind {
@@ -174,6 +185,9 @@ pub struct MailSchedule {
     /// Days before a yearly subscription renews
     /// (`DEVTAB_MAIL_RENEWAL_REMIND_DAYS`, default 7).
     pub renewal_remind_days: u32,
+    /// `DEVTAB_MAIL_OWNER`: where the mails about sales and refunds go; none:
+    /// they are skipped when due.
+    pub owner_address: Option<String>,
 }
 
 impl Default for MailSchedule {
@@ -181,6 +195,7 @@ impl Default for MailSchedule {
         Self {
             trial_remind_days: vec![3, 1],
             renewal_remind_days: 7,
+            owner_address: None,
         }
     }
 }
@@ -214,7 +229,7 @@ mod tests {
 
     #[test]
     fn every_kind_has_a_name_and_comes_back_from_it() {
-        for kind in MailKind::ALL {
+        for kind in MailKind::ALL.into_iter().chain(MailKind::OWNER) {
             assert_eq!(MailKind::parse(kind.as_str()), Some(kind));
         }
         assert_eq!(MailKind::parse("spam"), None);

@@ -74,7 +74,7 @@ export type StartResult =
 export async function startCheckout(
   locals: App.Locals,
   guest: boolean,
-  body: { plan: string; locale: string; members?: number },
+  body: { plan: string; locale: string; members?: number; promo?: string },
 ): Promise<StartResult> {
   const path = guest ? '/internal/checkouts/guest' : '/internal/checkouts';
   const { status, body: answer } = await apiFromServer<StartedGuestCheckout & { error?: string }>(

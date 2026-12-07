@@ -30,6 +30,9 @@ export default {
       listLabel: 'Formules Pro',
       perMonth: 'par mois',
       perYear: 'par an',
+      // English placeholder: awaits its working translation (D55).
+      once: 'once',
+      plusVat: '+ VAT',
       perMemberMonth: 'par membre et par mois',
       perMemberYear: 'par membre et par an',
       fromMembers: '{price} chacun à partir de {count} membres',

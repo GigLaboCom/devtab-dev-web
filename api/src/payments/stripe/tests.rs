@@ -202,6 +202,8 @@ fn settings(api_url: &str, ui: CheckoutUi, managed: bool) -> StripeSettings {
         api_version: DEFAULT_API_VERSION.to_owned(),
         timeout_s: 5,
         webhook_tolerance_s: 300,
+        promotion_codes: true,
+        store: "devtab".to_owned(),
     }
 }
 
@@ -219,6 +221,8 @@ fn request() -> CheckoutRequest {
         quantity: 1,
         adjustable_from: None,
         customer: None,
+        one_time: false,
+        promotion_code: None,
         locale: Some("en".to_owned()),
         success_url: "https://web.example.invalid/pro/thanks/".to_owned(),
         cancel_url: "https://web.example.invalid/pro/".to_owned(),
@@ -336,6 +340,8 @@ async fn a_hosted_checkout_with_managed_payments() {
         ("client_reference_id", id.as_str()),
         ("metadata[devtab_checkout]", id.as_str()),
         ("subscription_data[metadata][devtab_checkout]", id.as_str()),
+        ("metadata[store_id]", "devtab"),
+        ("subscription_data[metadata][store_id]", "devtab"),
         ("success_url", "https://web.example.invalid/pro/thanks/"),
         ("cancel_url", "https://web.example.invalid/pro/"),
         ("locale", "en"),
@@ -502,4 +508,59 @@ async fn a_volume_tiered_price_carries_its_steps_and_other_tiers_are_refused() {
         .await
         .unwrap();
     assert!(flat.tiers.is_empty());
+}
+
+#[test]
+fn a_checkout_takes_a_promotion_code_or_offers_the_field_for_one() {
+    let stripe = provider("http://127.0.0.1:9", CheckoutUi::Hosted, true);
+    let form = stripe.checkout_form(&request());
+    assert_eq!(value(&form, "allow_promotion_codes"), Some("true"));
+    assert_eq!(value(&form, "discounts[0][promotion_code]"), None);
+    let mut coded = request();
+    coded.promotion_code = Some("promo_1".to_owned());
+    let form = stripe.checkout_form(&coded);
+    assert_eq!(
+        value(&form, "discounts[0][promotion_code]"),
+        Some("promo_1")
+    );
+    assert_eq!(value(&form, "allow_promotion_codes"), None, "never both");
+    let mut off = settings("http://127.0.0.1:9", CheckoutUi::Hosted, true);
+    off.promotion_codes = false;
+    let key = ApiKey::parse("rk_test_key", StripeMode::Sandbox).unwrap();
+    let without = StripeProvider::with_key(off, key).unwrap();
+    assert_eq!(
+        value(&without.checkout_form(&request()), "allow_promotion_codes"),
+        None
+    );
+}
+
+#[test]
+fn a_lifetime_checkout_is_one_payment_that_makes_a_customer() {
+    let stripe = provider("http://127.0.0.1:9", CheckoutUi::Hosted, true);
+    let mut once = request();
+    once.one_time = true;
+    let form = stripe.checkout_form(&once);
+    let id = Uuid::from_u128(1).to_string();
+    for (key, want) in [
+        ("mode", "payment"),
+        ("metadata[devtab_checkout]", id.as_str()),
+        ("metadata[store_id]", "devtab"),
+        (
+            "payment_intent_data[metadata][devtab_checkout]",
+            id.as_str(),
+        ),
+        ("payment_intent_data[metadata][store_id]", "devtab"),
+        ("customer_creation", "always"),
+        ("managed_payments[enabled]", "true"),
+    ] {
+        assert_eq!(value(&form, key), Some(want), "{key}");
+    }
+    assert!(
+        form.iter()
+            .all(|(k, _)| !k.starts_with("subscription_data"))
+    );
+    once.customer = Some("cus_1".to_owned());
+    let form = stripe.checkout_form(&once);
+    assert_eq!(value(&form, "customer_creation"), None);
+    assert_eq!(value(&form, "customer"), Some("cus_1"));
 }

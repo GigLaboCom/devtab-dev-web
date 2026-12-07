@@ -33,7 +33,7 @@ available = true
 name = "Monthly"
 summary = "Pro, billed every month."
 includes = ["Tool history and its archive", "Tools remember your options", "Copy automatically after generating"]
-price_note = "Tax calculated at checkout."
+price_note = "Excl. VAT, added at checkout."
 [[plan.prices]]
 provider = "stripe"
 lookup_key = "devtab-pro-monthly"
@@ -49,11 +49,27 @@ available = true
 name = "Annually"
 summary = "Pro, billed once a year."
 includes = ["Everything in Monthly"]
-price_note = "Tax calculated at checkout."
+price_note = "Excl. VAT, added at checkout."
 badge = "Save 33%"
 [[plan.prices]]
 provider = "stripe"
 lookup_key = "devtab-pro-annual"
+
+# Paid once (a one-time Stripe price, no interval): Checkout in payment mode.
+[[plan]]
+id = "pro-lifetime"
+kind = "one_time"
+seats = 3
+sort = 4
+available = true
+[plan.texts.en]
+name = "Lifetime"
+summary = "Pro, paid once, yours for good."
+includes = ["Everything in Annually", "No renewals"]
+price_note = "Excl. VAT, added at checkout."
+[[plan.prices]]
+provider = "stripe"
+lookup_key = "devtab-pro-lifetime"
 
 # Team plans: sold per member on the site only (the extension's cards show
 # the personal plans). Each member gets the plan's seats; the buyer picks the
@@ -68,7 +84,7 @@ id = "team-monthly"
 kind = "subscription"
 interval = "month"
 seats = 3
-sort = 4
+sort = 5
 available = true
 min_members = 2
 [plan.texts.en]
@@ -85,7 +101,7 @@ id = "team-annual"
 kind = "subscription"
 interval = "year"
 seats = 3
-sort = 5
+sort = 6
 available = true
 min_members = 2
 [plan.texts.en]

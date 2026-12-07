@@ -1057,6 +1057,13 @@
           "plan": {
             "type": "string",
             "description": "The plan's id, such as `pro-monthly`."
+          },
+          "promo": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "A promotion code the buyer came with (`/pro/?promo=CODE`, kept by the\nsite for the session), `[A-Za-z0-9_-]{1,64}`: applied on the\nprovider's page when it is an active code there; otherwise the buyer\nmay type one on that page."
           }
         },
         "additionalProperties": false
@@ -1432,10 +1439,11 @@
       },
       "Term": {
         "type": "string",
-        "description": "A subscription's billing period.",
+        "description": "A subscription's billing period, or `lifetime`: paid once, no end. An\nextension that knows only `month` and `year` skips a lifetime plan and\nshows the rest (the plans contract, `contract/plans-v1`).",
         "enum": [
           "month",
-          "year"
+          "year",
+          "lifetime"
         ]
       }
     },

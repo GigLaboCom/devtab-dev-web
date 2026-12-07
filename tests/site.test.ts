@@ -334,3 +334,12 @@ test('the policy check catches a missing directive, another host, a style attrib
   assert.equal(cspProblems(page(good, '<p style="color: red">x</p>')).length, 1);
   assert.equal(cspProblems(page(good, '<script>alert(1)</script>')).length, 1);
 });
+
+test('a promotion code is letters, digits, _ and -, at most 64', async () => {
+  const { promoCode } = await import('../src/lib/promo.ts');
+  assert.equal(promoCode(' LAUNCH-26 '), 'LAUNCH-26');
+  assert.equal(promoCode('BF_2026'), 'BF_2026');
+  for (const bad of ['', 'no spaces', 'x'.repeat(65), '<script>', null, undefined]) {
+    assert.equal(promoCode(bad), null, String(bad));
+  }
+});

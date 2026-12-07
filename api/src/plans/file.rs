@@ -205,13 +205,7 @@ fn check_plan(
         None if kind != "free" => count("only a free plan has no seats".to_owned()),
         _ => {}
     }
-    if kind == "one_time" && spec.available {
-        count(
-            "a one-time plan cannot be available: the extension's catalogue (v1) skips a paid plan \
-             without a term"
-                .to_owned(),
-        );
-    }
+
     let until = spec
         .until
         .as_deref()
@@ -452,16 +446,23 @@ amount_minor = 1111
         let path = Path::new(env!("CARGO_MANIFEST_DIR")).join("../config/plans.toml");
         let file = read(&path).unwrap();
         let ids: Vec<&str> = file.plans.iter().map(|p| p.plan.id.as_str()).collect();
-        assert_eq!(ids, ["free", "pro-monthly", "pro-annual"]);
+        assert_eq!(ids, ["free", "pro-monthly", "pro-annual", "pro-lifetime"]);
         assert!(
             file.plans.iter().all(|p| !p.plan.available),
             "nothing is sold yet"
         );
-        // The only prices are the fake provider's, in the test currency.
-        for price in file.plans.iter().flat_map(|p| &p.prices) {
-            assert_eq!(price.provider, "fake");
-            assert_eq!(price.stated.as_ref().unwrap().currency, "XTS");
-        }
+        // The only prices are the fake provider's: the owner's, in euros (D84).
+        let prices: Vec<(&str, i64)> = file
+            .plans
+            .iter()
+            .flat_map(|p| &p.prices)
+            .map(|price| {
+                assert_eq!(price.provider, "fake");
+                let stated = price.stated.as_ref().unwrap();
+                (stated.currency.as_str(), stated.amount_minor)
+            })
+            .collect();
+        assert_eq!(prices, [("EUR", 600), ("EUR", 4900), ("EUR", 14_900)]);
     }
 
     #[test]
@@ -488,6 +489,10 @@ amount_minor = 1111
                 (
                     "pro-annual",
                     &PriceKey::LookupKey("devtab-pro-annual".to_owned())
+                ),
+                (
+                    "pro-lifetime",
+                    &PriceKey::LookupKey("devtab-pro-lifetime".to_owned())
                 ),
                 (
                     "team-monthly",
@@ -526,7 +531,6 @@ amount_minor = 1111
             "[[plan]]\nid = \"a\"\nkind = \"free\"\nsort = 1\nuntil = \"soon\"\n[plan.texts.en]\nname = \"F\"\n",
             "[[plan]]\nid = \"a\"\nkind = \"free\"\nsort = 1\n",
             "[[plan]]\nid = \"a\"\nkind = \"free\"\nsort = 1\n[plan.texts.de]\nname = \"F\"\n",
-            "[[plan]]\nid = \"a\"\nkind = \"one_time\"\nseats = 1\nsort = 1\navailable = true\n[plan.texts.en]\nname = \"F\"\n",
         ] {
             assert!(parse(broken).is_err(), "{broken}");
         }

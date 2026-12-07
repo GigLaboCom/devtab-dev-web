@@ -30,6 +30,9 @@ export default {
       listLabel: 'Pro-Tarife',
       perMonth: 'pro Monat',
       perYear: 'pro Jahr',
+      // English placeholder: awaits its working translation (D55).
+      once: 'once',
+      plusVat: '+ VAT',
       perMemberMonth: 'pro Mitglied und Monat',
       perMemberYear: 'pro Mitglied und Jahr',
       fromMembers: '{price} pro Person ab {count} Mitgliedern',

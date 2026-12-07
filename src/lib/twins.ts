@@ -164,13 +164,15 @@ function proBody({ locale, t, url, plans: catalogue }: TwinInput): string[] {
   const zero = cards.find(plan => plan.price)?.price?.currency;
   const others = [...new Set(cards.map(plan => plan.locale).filter(other => other !== locale))];
   const period = (plan: SitePlan) =>
-    plan.minMembers == null
-      ? plan.term === 'year'
-        ? p.perYear
-        : p.perMonth
-      : plan.term === 'year'
-        ? p.perMemberYear
-        : p.perMemberMonth;
+    plan.term === 'lifetime'
+      ? p.once
+      : plan.minMembers == null
+        ? plan.term === 'year'
+          ? p.perYear
+          : p.perMonth
+        : plan.term === 'year'
+          ? p.perMemberYear
+          : p.perMemberMonth;
   const steps = (plan: SitePlan) => {
     if (!plan.tiers || !plan.price) return [];
     const currency = plan.price.currency;
@@ -188,7 +190,7 @@ function proBody({ locale, t, url, plans: catalogue }: TwinInput): string[] {
     ...(plan.badge ? ['', `*${plain(plan.badge)}*`] : []),
     '',
     plan.price
-      ? `**${plain(formatPrice(plan.price, locale))}** ${plain(period(plan))}`
+      ? `**${plain(formatPrice(plan.price, locale))}** ${plain(p.plusVat)} ${plain(period(plan))}`
       : `**${plain(zero ? formatPrice({ amount: 0, currency: zero }, locale) : p.free)}**`,
     ...(steps(plan).length > 0 ? ['', ...steps(plan).map(step => `- ${plain(step)}`)] : []),
     ...(plan.summary ? ['', plain(plan.summary)] : []),

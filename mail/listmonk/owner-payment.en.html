@@ -1,0 +1,11 @@
+{{- /* DevTab.Dev, owner-payment (en): to the operator (DEVTAB_MAIL_OWNER) on a sale or a refund, once per licence and event. Data: .Tx.Data.event (sale or refund), plan_name, plan, kind (subscription or one_time), lid, amount (the catalogue's price, without VAT), site_url (api/src/mail/compose.rs). No buyer's address or name. */ -}}
+<!doctype html>
+<html lang="en">
+  <body>
+    <h1>DevTab.Dev {{ .Tx.Data.event }}</h1>
+    <p>Plan: {{ .Tx.Data.plan_name }} ({{ .Tx.Data.plan }}, {{ .Tx.Data.kind }})</p>
+    <p>Price: {{ .Tx.Data.amount }}</p>
+    <p>Licence: {{ .Tx.Data.lid }}</p>
+    <p><small><a href="{{ .Tx.Data.site_url }}">DevTab.Dev</a></small></p>
+  </body>
+</html>

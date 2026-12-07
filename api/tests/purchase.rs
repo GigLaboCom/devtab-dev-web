@@ -30,13 +30,14 @@ use devtab_api::clock::{Clock as _, ManualClock, SharedClock};
 use devtab_api::jobs::worker;
 use devtab_api::licence::signer;
 use devtab_api::mail::MailKind;
+use devtab_api::payments::check::{self, Paid, Verdict};
 use devtab_api::payments::process::{self, ProcessError, Processed};
 use devtab_api::payments::stripe::keys::{ApiKey, WebhookSecret};
 use devtab_api::payments::stripe::{
     self, CheckoutUi, StripeMode, StripeProvider, StripeSettings, subscriptions,
 };
 use devtab_api::payments::{
-    EventSource, PaymentSnapshot, Payments, ProviderError, ProviderFuture, Signal,
+    EventSource, OrderSnapshot, PaymentSnapshot, Payments, ProviderError, ProviderFuture, Signal,
     SubscriptionSnapshot, SubscriptionStatus,
 };
 use devtab_api::store::{checkouts, events};
@@ -68,6 +69,10 @@ struct Double {
     payment: Mutex<Option<PaymentSnapshot>>,
     /// The address typed in each provider checkout, by its id.
     emails: Mutex<HashMap<String, String>>,
+    /// Each one-time checkout's state, by its id.
+    orders: Mutex<HashMap<String, OrderSnapshot>>,
+    /// The payments the provider reports as paid, whatever the window.
+    paid: Mutex<Vec<Paid>>,
 }
 
 impl Double {
@@ -84,7 +89,7 @@ impl EventSource for Double {
     }
 
     fn signals(&self, kind: &str, object: &Value) -> Vec<Signal> {
-        subscriptions::signals(kind, object)
+        subscriptions::signals(kind, object, "devtab")
     }
 
     fn subscription<'a>(&'a self, id: &'a str) -> ProviderFuture<'a, SubscriptionSnapshot> {
@@ -118,6 +123,26 @@ impl EventSource for Double {
     fn checkout_email<'a>(&'a self, id: &'a str) -> ProviderFuture<'a, Option<String>> {
         Box::pin(async move { Ok(self.emails.lock().unwrap().get(id).cloned()) })
     }
+
+    fn order<'a>(&'a self, id: &'a str) -> ProviderFuture<'a, OrderSnapshot> {
+        Box::pin(async move {
+            tokio::task::yield_now().await;
+            self.orders
+                .lock()
+                .unwrap()
+                .get(id)
+                .cloned()
+                .ok_or_else(|| ProviderError::NotFound(format!("checkout session {id}")))
+        })
+    }
+
+    fn paid_between(
+        &self,
+        _from: OffsetDateTime,
+        _to: OffsetDateTime,
+    ) -> ProviderFuture<'_, Vec<Paid>> {
+        Box::pin(async move { Ok(self.paid.lock().unwrap().clone()) })
+    }
 }
 
 // ---- the world of one test ----
@@ -138,18 +163,38 @@ impl World {
     /// A world whose plan is a team plan of at least `min_members`, or a
     /// personal one.
     async fn with(available: bool, min_members: Option<i16>) -> Option<Self> {
+        Self::of_kind(available, min_members, Some("month")).await
+    }
+
+    /// A world whose plan is paid once (the lifetime plan).
+    async fn lifetime() -> Option<Self> {
+        Self::of_kind(false, None, None).await
+    }
+
+    async fn of_kind(
+        available: bool,
+        min_members: Option<i16>,
+        interval: Option<&str>,
+    ) -> Option<Self> {
         let url = support::database_url()?;
         let mut owner = PgConnection::connect(&url).await.unwrap();
         let tag = &Uuid::new_v4().simple().to_string()[..12];
         let plan = format!("buy-{tag}");
         let price = format!("price_{tag}");
+        let kind = if interval.is_some() {
+            "subscription"
+        } else {
+            "one_time"
+        };
         sqlx::query(
             r#"insert into app.plans (id, kind, "interval", seats, sort, available, min_members)
-               values ($1, 'subscription', 'month', 2, 99, $2, $3)"#,
+               values ($1, $4, $5, 2, 99, $2, $3)"#,
         )
         .bind(&plan)
         .bind(available)
         .bind(min_members)
+        .bind(kind)
+        .bind(interval)
         .execute(&mut owner)
         .await
         .unwrap();
@@ -253,6 +298,7 @@ impl World {
             customer: customer.to_owned(),
             period_paid: true,
             checkout: None,
+            ours: true,
         }
     }
 
@@ -320,6 +366,16 @@ impl World {
 
     async fn clean(mut self) {
         sqlx::query(
+            "delete from app.jobs where kind = 'payment_check' and (
+               payload->>'subscription' in
+                 (select provider_subscription_id from app.licences where plan_id = $1)
+               or (payload->>'checkout')::uuid in (select id from app.checkouts where plan_id = $1))",
+        )
+        .bind(&self.plan)
+        .execute(&mut self.owner)
+        .await
+        .unwrap();
+        sqlx::query(
             "delete from app.jobs where kind = 'mail' and (payload->'data'->>'licence')::uuid in
                (select id from app.licences where plan_id = $1)",
         )
@@ -373,7 +429,7 @@ impl World {
 fn session(checkout: Uuid, customer: &str, subscription: &str) -> Value {
     json!({
         "id": format!("cs_{}", Uuid::new_v4().simple()), "object": "checkout.session",
-        "mode": "subscription", "client_reference_id": checkout.to_string(),
+        "mode": "subscription", "metadata": { "store_id": "devtab" }, "client_reference_id": checkout.to_string(),
         "customer": customer, "subscription": subscription,
     })
 }
@@ -527,6 +583,7 @@ async fn renewals_overdue_payments_and_refunds_follow_the_subscription() {
     // A partial refund changes nothing; a full one revokes.
     *double.payment.lock().unwrap() = Some(PaymentSnapshot {
         subscription: Some(sub.clone()),
+        order: None,
         refunded_fully: false,
         dispute_lost: false,
     });
@@ -540,6 +597,7 @@ async fn renewals_overdue_payments_and_refunds_follow_the_subscription() {
     );
     *double.payment.lock().unwrap() = Some(PaymentSnapshot {
         subscription: Some(sub.clone()),
+        order: None,
         refunded_fully: true,
         dispute_lost: false,
     });
@@ -614,6 +672,268 @@ async fn a_customer_of_another_account_or_a_paid_subscription_without_our_checko
         matches!(&err, ProcessError::Permanent(m) if m.contains("no checkout")),
         "{err}"
     );
+
+    // Another store's paid subscription on the shared account, at a price no
+    // plan of ours has: skipped, no alarm, no licence.
+    let (theirs, their_cus) = ids();
+    let mut snapshot = world.snapshot(&theirs, &their_cus, now + Duration::days(30));
+    snapshot.price_id = "price_of_another_store".to_owned();
+    snapshot.ours = false;
+    double.set(snapshot);
+    for kind in ["customer.subscription.created", "invoice.paid"] {
+        let object = if kind == "invoice.paid" {
+            paid_invoice(&theirs)
+        } else {
+            json!({ "id": theirs })
+        };
+        let event = world.event(kind, object, now).await;
+        assert_eq!(
+            world.process(&double, event, now).await.unwrap(),
+            Processed::Ignored,
+            "{kind}"
+        );
+    }
+    // Its session never reaches the subscription.
+    let mut their_session = session(checkout, &their_cus, &theirs);
+    their_session["metadata"] = json!({ "store_id": "giglabo-mp" });
+    let event = world
+        .event("checkout.session.completed", their_session, now)
+        .await;
+    assert_eq!(
+        world.process(&double, event, now).await.unwrap(),
+        Processed::Ignored
+    );
+    assert!(world.licences_of(&theirs).await.is_empty());
+    world.clean().await;
+}
+
+#[tokio::test]
+async fn a_lifetime_purchase_issues_one_licence_without_an_end_and_a_refund_revokes_it() {
+    let Some(mut world) = World::lifetime().await else {
+        return;
+    };
+    let now = OffsetDateTime::now_utc();
+    let buyer = world.person().await;
+    let checkout = world.checkout(buyer, now).await;
+    let session_id = format!("cs_{}", Uuid::new_v4().simple());
+    checkouts::set_provider_checkout(&mut world.owner, checkout, &session_id)
+        .await
+        .unwrap();
+    let (_, cus) = ids();
+    let order = format!("pi_{}", Uuid::new_v4().simple());
+    let double = Double::default();
+    let session = json!({
+        "id": session_id, "object": "checkout.session", "mode": "payment",
+        "metadata": { "store_id": "devtab" }, "client_reference_id": checkout.to_string(),
+        "payment_intent": order,
+    });
+    // A delayed payment method: completed, not paid yet.
+    double.orders.lock().unwrap().insert(
+        session_id.clone(),
+        OrderSnapshot {
+            paid: false,
+            order: None,
+            customer: Some(cus.clone()),
+        },
+    );
+    let completed = world
+        .event("checkout.session.completed", session.clone(), now)
+        .await;
+    assert_eq!(
+        world.process(&double, completed, now).await.unwrap(),
+        Processed::Processed
+    );
+    let count = |rows: Vec<sqlx::postgres::PgRow>| rows.len();
+    let of_order =
+        "select id, kind, status, revoke_reason, paid_until, cancel_at_period_end, user_id
+                    from app.licences where provider = 'stripe' and provider_order_id = $1";
+    let rows = sqlx::query(of_order)
+        .bind(&order)
+        .fetch_all(&mut world.owner)
+        .await
+        .unwrap();
+    assert_eq!(count(rows), 0, "no licence before the money");
+
+    double.orders.lock().unwrap().insert(
+        session_id.clone(),
+        OrderSnapshot {
+            paid: true,
+            order: Some(order.clone()),
+            customer: Some(cus.clone()),
+        },
+    );
+    let succeeded = world
+        .event(
+            "checkout.session.async_payment_succeeded",
+            session.clone(),
+            now,
+        )
+        .await;
+    let again = world
+        .event("checkout.session.completed", session, now)
+        .await;
+    let (a, b) = tokio::join!(
+        world.process(&double, succeeded, now),
+        world.process(&double, again, now)
+    );
+    a.unwrap();
+    b.unwrap();
+    let rows = sqlx::query(of_order)
+        .bind(&order)
+        .fetch_all(&mut world.owner)
+        .await
+        .unwrap();
+    assert_eq!(rows.len(), 1, "one licence");
+    let licence = &rows[0];
+    assert_eq!(licence.get::<String, _>("kind"), "one_time");
+    assert_eq!(licence.get::<String, _>("status"), "active");
+    assert_eq!(licence.get::<Option<OffsetDateTime>, _>("paid_until"), None);
+    assert_eq!(licence.get::<Option<Uuid>, _>("user_id"), Some(buyer));
+    let status: String = sqlx::query_scalar("select status from app.checkouts where id = $1")
+        .bind(checkout)
+        .fetch_one(&mut world.owner)
+        .await
+        .unwrap();
+    assert_eq!(status, "completed");
+
+    // A full refund of the payment revokes it.
+    *double.payment.lock().unwrap() = Some(PaymentSnapshot {
+        subscription: None,
+        order: Some(order.clone()),
+        refunded_fully: true,
+        dispute_lost: false,
+    });
+    let refunded = world
+        .event("charge.refunded", json!({ "id": "ch_lifetime" }), now)
+        .await;
+    world.process(&double, refunded, now).await.unwrap();
+    let rows = sqlx::query(of_order)
+        .bind(&order)
+        .fetch_all(&mut world.owner)
+        .await
+        .unwrap();
+    assert_eq!(rows[0].get::<String, _>("status"), "revoked");
+    assert_eq!(
+        rows[0].get::<Option<String>, _>("revoke_reason").as_deref(),
+        Some("refund")
+    );
+
+    // The operator hears of the sale and of the refund once each, however
+    // often the refund comes; the mail names the plan and the price.
+    let again = world
+        .event("charge.refunded", json!({ "id": "ch_lifetime" }), now)
+        .await;
+    world.process(&double, again, now).await.unwrap();
+    let licence: Uuid = rows[0].get("id");
+    let owner_mails: Vec<Value> = sqlx::query_scalar(
+        "select payload from app.jobs where kind = 'mail' and payload->>'mail' = 'owner-payment'
+           and payload->'data'->>'licence' = $1::text order by id",
+    )
+    .bind(licence)
+    .fetch_all(&mut world.owner)
+    .await
+    .unwrap();
+    let events: Vec<&str> = owner_mails
+        .iter()
+        .map(|p| p["data"]["event"].as_str().unwrap())
+        .collect();
+    assert_eq!(events, ["sale", "refund"]);
+    assert_eq!(owner_mails[0]["owner"], true);
+    assert!(owner_mails[0].get("user").is_none());
+    let mail = composed(&world, &owner_mails[0], now).await.unwrap();
+    assert_eq!(mail.to, "owner@example.invalid");
+    assert_eq!(mail.locale, "en");
+    assert_eq!(mail.data["amount"], "EUR 9.00");
+    assert_eq!(mail.data["kind"], "one_time");
+    assert_eq!(mail.data["event"], "sale");
+    world.clean().await;
+}
+
+#[tokio::test]
+async fn the_payment_checks_repair_a_missed_event_and_raise_money_without_a_licence() {
+    let Some(mut world) = World::new(false).await else {
+        return;
+    };
+    let now = OffsetDateTime::now_utc();
+    let pool = support::api_pool(&world.url).await;
+    let schedule = devtab_api::mail::MailSchedule::default();
+    let hooks = process::Hooks {
+        accounts: None,
+        schedule: &schedule,
+    };
+    let double = Double::default();
+
+    // Paid at the provider, every event of it missed: the check issues it.
+    let buyer = world.person().await;
+    let checkout = world.checkout(buyer, now).await;
+    let (sub, cus) = ids();
+    let mut snapshot = world.snapshot(&sub, &cus, now + Duration::days(30));
+    snapshot.checkout = Some(checkout);
+    double.set(snapshot.clone());
+    let paid = Paid::Subscription(sub.clone());
+    let mut tx = pool.begin().await.unwrap();
+    let verdict = check::check(&mut tx, &double, &hooks, &paid, now)
+        .await
+        .unwrap();
+    tx.commit().await.unwrap();
+    assert_eq!(verdict, Verdict::Repaired);
+    assert_eq!(world.licences_of(&sub).await.len(), 1);
+    let mut tx = pool.begin().await.unwrap();
+    let verdict = check::check(&mut tx, &double, &hooks, &paid, now)
+        .await
+        .unwrap();
+    tx.commit().await.unwrap();
+    assert_eq!(verdict, Verdict::Covered);
+
+    // Paid, ours, but no checkout to give the key from: an alarm, once a day too.
+    let (stray, stray_cus) = ids();
+    let mut lost = world.snapshot(&stray, &stray_cus, now + Duration::days(30));
+    lost.ours = true;
+    double.set(lost);
+    *double.paid.lock().unwrap() = vec![Paid::Subscription(stray.clone()), paid.clone()];
+    let tally = check::reconcile_payments(&pool, &double, &hooks, now)
+        .await
+        .unwrap();
+    assert_eq!(
+        (tally.checked, tally.repaired, tally.unpaid, tally.failed),
+        (2, 0, 1, 0)
+    );
+    assert!(world.licences_of(&stray).await.is_empty());
+
+    // Another store's paid subscription is nothing to check.
+    let (theirs, their_cus) = ids();
+    let mut foreign = world.snapshot(&theirs, &their_cus, now + Duration::days(30));
+    foreign.ours = false;
+    double.set(foreign);
+    let mut tx = pool.begin().await.unwrap();
+    let verdict = check::check(&mut tx, &double, &hooks, &Paid::Subscription(theirs), now)
+        .await
+        .unwrap();
+    tx.commit().await.unwrap();
+    assert_eq!(verdict, Verdict::NothingDue);
+
+    // The daily reconcile reads a licence whose period ended days ago: the
+    // renewal it missed moves it on.
+    sqlx::query(
+        "update app.licences set paid_until = $2 where provider = 'stripe' and provider_subscription_id = $1",
+    )
+    .bind(&sub)
+    .bind(now - Duration::days(5))
+    .execute(&mut world.owner)
+    .await
+    .unwrap();
+    let renewed = now + Duration::days(25);
+    snapshot.current_period_end = renewed;
+    double.set(snapshot);
+    check::reconcile_daily(&pool, &double, &hooks, now)
+        .await
+        .unwrap();
+    let rows = world.licences_of(&sub).await;
+    let paid_until: Option<OffsetDateTime> = rows[0].get("paid_until");
+    assert_eq!(
+        paid_until.map(OffsetDateTime::unix_timestamp),
+        Some(renewed.unix_timestamp())
+    );
     world.clean().await;
 }
 
@@ -648,6 +968,17 @@ async fn stand_in() -> (String, Arc<StandIn>) {
             ),
         )
         .route(
+            "/v1/promotion_codes",
+            get(|Query(query): Query<HashMap<String, String>>| async move {
+                let data = if query.get("code").map(String::as_str) == Some("LAUNCH") {
+                    json!([{ "id": "promo_launch", "code": "LAUNCH", "active": true }])
+                } else {
+                    json!([])
+                };
+                Json(json!({ "object": "list", "data": data, "has_more": false }))
+            }),
+        )
+        .route(
             "/v1/checkout/sessions/{id}",
             get(|State(s): State<Arc<StandIn>>, Path(id): Path<String>| async move {
                 let email = s.email.lock().unwrap().clone();
@@ -674,6 +1005,8 @@ fn payments(api_url: &str) -> Payments {
         api_version: stripe::DEFAULT_API_VERSION.to_owned(),
         timeout_s: 5,
         webhook_tolerance_s: 300,
+        promotion_codes: true,
+        store: "devtab".to_owned(),
     };
     let key = ApiKey::parse("rk_test_purchase", StripeMode::Sandbox).unwrap();
     Payments {
@@ -930,7 +1263,43 @@ async fn a_signed_in_person_starts_a_checkout_and_alone_sees_its_key_once() {
             Some(format!("https://web.example.invalid/ru/pro/thanks/?ref={checkout}").as_str())
         );
         assert_eq!(value("locale"), Some("ru"));
+        assert_eq!(value("allow_promotion_codes"), Some("true"));
     }
+
+    // A code the buyer came with: applied when active, else the field.
+    for (promo, applied) in [("LAUNCH", Some("promo_launch")), ("NOPE", None)] {
+        let (status, body) = call(
+            state.clone(),
+            "POST",
+            "/internal/checkouts",
+            &buyer_token,
+            Some(json!({"plan": world.plan, "promo": promo})),
+        )
+        .await;
+        assert_eq!(status, StatusCode::CREATED, "{body}");
+        let sent = stand.checkouts.lock().unwrap();
+        let form = sent.last().unwrap();
+        let value = |k: &str| {
+            form.iter()
+                .find(|(key, _)| key == k)
+                .map(|(_, v)| v.as_str())
+        };
+        assert_eq!(value("discounts[0][promotion_code]"), applied, "{promo}");
+        assert_eq!(
+            value("allow_promotion_codes"),
+            applied.is_none().then_some("true"),
+            "{promo}"
+        );
+    }
+    let (status, _) = call(
+        state.clone(),
+        "POST",
+        "/internal/checkouts",
+        &buyer_token,
+        Some(json!({"plan": world.plan, "promo": "no spaces"})),
+    )
+    .await;
+    assert_eq!(status, StatusCode::BAD_REQUEST);
 
     let path = format!("/internal/checkouts/{checkout}");
     let (status, body) = call(state.clone(), "GET", &path, &someone_token, None).await;
@@ -1449,7 +1818,7 @@ impl World {
     async fn mail_jobs(&mut self, licence: Uuid) -> Vec<Value> {
         sqlx::query_scalar(
             "select payload from app.jobs where kind = 'mail'
-             and payload->'data'->>'licence' = $1::text order by id",
+             and payload->'data'->>'licence' = $1::text and payload->>'mail' <> 'owner-payment' order by id",
         )
         .bind(licence)
         .fetch_all(&mut self.owner)
@@ -1999,7 +2368,8 @@ impl World {
     async fn mails_of(&mut self, licence: Uuid) -> Vec<(String, OffsetDateTime, bool)> {
         sqlx::query_as::<_, (String, OffsetDateTime, bool)>(
             "select payload->>'mail', run_at, done_at is not null from app.jobs
-             where kind = 'mail' and payload->'data'->>'licence' = $1::text order by run_at, id",
+             where kind = 'mail' and payload->'data'->>'licence' = $1::text
+               and payload->>'mail' <> 'owner-payment' order by run_at, id",
         )
         .bind(licence)
         .fetch_all(&mut self.owner)
@@ -2046,9 +2416,15 @@ async fn composed(
 ) -> Option<devtab_api::mail::Mail> {
     let pool = support::api_pool(&world.url).await;
     let mut conn = pool.acquire().await.unwrap();
-    match devtab_api::mail::compose::compose(&mut conn, payload, "https://web.example.invalid", now)
-        .await
-        .unwrap()
+    match devtab_api::mail::compose::compose(
+        &mut conn,
+        payload,
+        "https://web.example.invalid",
+        Some("owner@example.invalid"),
+        now,
+    )
+    .await
+    .unwrap()
     {
         devtab_api::mail::compose::Composed::Send(mail) => Some(mail),
         devtab_api::mail::compose::Composed::Skip(_) => None,

@@ -449,6 +449,13 @@ fn read_stripe(
         (300, 60, 600),
         problems,
     );
+    let promotion_codes = flag(get, "DEVTAB_STRIPE_PROMOTION_CODES", true, problems);
+    let store = get("DEVTAB_STRIPE_STORE").unwrap_or_else(|| stripe::DEFAULT_STORE.to_owned());
+    if !stripe::is_store_name(&store) {
+        problems.push(format!(
+            "DEVTAB_STRIPE_STORE must match [a-z0-9_-]{{1,40}}, got `{store}`"
+        ));
+    }
     match (mode, api_key_file) {
         (Some(mode), Some(api_key_file)) if problems.len() == before => Some(StripeSettings {
             mode,
@@ -462,6 +469,8 @@ fn read_stripe(
             api_version,
             timeout_s,
             webhook_tolerance_s,
+            promotion_codes,
+            store,
         }),
         _ => None,
     }
@@ -841,6 +850,17 @@ impl Config {
         }
         config.mail_schedule.renewal_remind_days =
             whole(get, "DEVTAB_MAIL_RENEWAL_REMIND_DAYS", (7, 1, 60), problems);
+        if let Some(owner) = get("DEVTAB_MAIL_OWNER") {
+            let owner = owner.trim().to_owned();
+            if owner.len() > 200
+                || owner.chars().any(char::is_control)
+                || crate::accounts::normal_email(&owner).is_none()
+            {
+                problems.push("DEVTAB_MAIL_OWNER must be an address".to_owned());
+            } else {
+                config.mail_schedule.owner_address = Some(owner);
+            }
+        }
     }
 
     /// The trial without a card: its length, 7 to 14 days, and its plan.
@@ -1329,6 +1349,8 @@ mod tests {
         assert_eq!(stripe.api_url, "https://api.stripe.com");
         assert_eq!(stripe.api_version, stripe::DEFAULT_API_VERSION);
         assert_eq!((stripe.timeout_s, stripe.webhook_tolerance_s), (8, 300));
+        assert_eq!(stripe.store, "devtab");
+        assert!(stripe.promotion_codes);
         let fake = load(&[("DEVTAB_DATABASE_URL", "postgres://u@h/db")]).unwrap();
         assert_eq!(fake.stripe, None, "no Stripe settings without the provider");
     }
@@ -1348,6 +1370,8 @@ mod tests {
             ("DEVTAB_STRIPE_API_VERSION", "2026-09-30.endive"),
             ("DEVTAB_STRIPE_TIMEOUT", "3"),
             ("DEVTAB_STRIPE_WEBHOOK_TOLERANCE", "120"),
+            ("DEVTAB_STRIPE_STORE", "devtab-staging"),
+            ("DEVTAB_STRIPE_PROMOTION_CODES", "false"),
         ]))
         .unwrap();
         let stripe = config.stripe.unwrap();
@@ -1362,6 +1386,13 @@ mod tests {
         assert_eq!(stripe.api_url, "http://127.0.0.1:12111");
         assert_eq!(stripe.api_version, "2026-09-30.endive");
         assert_eq!((stripe.timeout_s, stripe.webhook_tolerance_s), (3, 120));
+        assert_eq!(stripe.store, "devtab-staging");
+        assert!(!stripe.promotion_codes);
+        let bad = load(&stripe_env(&[("DEVTAB_STRIPE_STORE", "Dev Tab")])).unwrap_err();
+        assert!(
+            format!("{bad:#}").contains("DEVTAB_STRIPE_STORE"),
+            "{bad:#}"
+        );
     }
 
     #[test]
@@ -1551,6 +1582,7 @@ mod tests {
             ("DEVTAB_MAIL_FROM", "DevTab.Dev <no-reply@example.invalid>"),
             ("DEVTAB_MAIL_TRIAL_REMIND_DAYS", "1, 5,3"),
             ("DEVTAB_MAIL_RENEWAL_REMIND_DAYS", "14"),
+            ("DEVTAB_MAIL_OWNER", "sales@example.invalid"),
         ])
         .unwrap();
         let MailSettings::Listmonk(listmonk) = &config.mail else {
@@ -1561,6 +1593,10 @@ mod tests {
         assert_eq!(listmonk.list_id, Some(9));
         assert_eq!(config.mail_schedule.trial_remind_days, [5, 3, 1]);
         assert_eq!(config.mail_schedule.renewal_remind_days, 14);
+        assert_eq!(
+            config.mail_schedule.owner_address.as_deref(),
+            Some("sales@example.invalid")
+        );
         let err = load(&[
             ("DEVTAB_DATABASE_URL", "postgres://u@h/db"),
             ("DEVTAB_MAIL", "listmonk"),

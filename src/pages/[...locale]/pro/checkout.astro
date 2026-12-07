@@ -31,6 +31,7 @@ import { allowAttempt, clientAddress, signInHref } from '../../../lib/auth/serve
 import { ui } from '../../../lib/auth/ui';
 import { guestCheckoutEnabled, keepClaim, startCheckout } from '../../../lib/checkout';
 import { formatPrice } from '../../../lib/price';
+import { keepPromo } from '../../../lib/promo';
 
 export const prerender = false;
 
@@ -48,6 +49,7 @@ const guestOn = guestCheckoutEnabled();
 const signInOn = authConfig() !== null && enabledMethods().size > 0;
 
 let planId = Astro.url.searchParams.get('plan')?.trim() ?? '';
+const promo = keepPromo(Astro.cookies, Astro.url);
 let membersRaw = Astro.url.searchParams.get('members')?.trim() ?? '';
 let error: string | undefined;
 /** The provider's page, once the checkout has started. */
@@ -73,6 +75,7 @@ if (Astro.request.method === 'POST') {
       plan: planId,
       locale,
       ...(members === undefined ? {} : { members }),
+      ...(promo ? { promo } : {}),
     });
     if (started.ok) {
       if (started.claim) keepClaim(Astro.cookies, Astro.url, started.checkout, started.claim);
@@ -90,13 +93,15 @@ const minMembers = plan?.minMembers ?? null;
 const members = minMembers === null ? null : Math.max(minMembers, Number.parseInt(membersRaw, 10) || minMembers);
 const period = !plan
   ? ''
-  : minMembers === null
-    ? plan.term === 'year'
-      ? p.perYear
-      : p.perMonth
-    : plan.term === 'year'
-      ? p.perMemberYear
-      : p.perMemberMonth;
+  : plan.term === 'lifetime'
+    ? p.once
+    : minMembers === null
+      ? plan.term === 'year'
+        ? p.perYear
+        : p.perMonth
+      : plan.term === 'year'
+        ? p.perMemberYear
+        : p.perMemberMonth;
 const here = `${prefix}/pro/checkout/?${new URLSearchParams({ plan: planId })}`;
 const errors: Record<string, string> = {
   unavailable: t.errorUnavailable,
@@ -136,6 +141,7 @@ const message = error ? errors[error] : undefined;
           </p>
           <p class="mt-1 flex items-baseline gap-2">
             <span class="text-2xl font-semibold tracking-tight">{formatPrice(plan.price, locale)}</span>
+            <span class="text-sm font-medium">{p.plusVat}</span>
             <span class="text-sm text-muted-foreground">{period}</span>
           </p>
           {plan.priceNote && <p class={`mt-1 ${ui.note}`}>{plan.priceNote}</p>}

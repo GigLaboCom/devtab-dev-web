@@ -323,6 +323,13 @@ export interface components {
             members?: number | null;
             /** @description The plan's id, such as `pro-monthly`. */
             plan: string;
+            /**
+             * @description A promotion code the buyer came with (`/pro/?promo=CODE`, kept by the
+             *     site for the session), `[A-Za-z0-9_-]{1,64}`: applied on the
+             *     provider's page when it is an active code there; otherwise the buyer
+             *     may type one on that page.
+             */
+            promo?: string | null;
         };
         /** @description A trial to start. */
         NewTrial: {
@@ -479,10 +486,12 @@ export interface components {
             members: number;
         };
         /**
-         * @description A subscription's billing period.
+         * @description A subscription's billing period, or `lifetime`: paid once, no end. An
+         *     extension that knows only `month` and `year` skips a lifetime plan and
+         *     shows the rest (the plans contract, `contract/plans-v1`).
          * @enum {string}
          */
-        Term: "month" | "year";
+        Term: "month" | "year" | "lifetime";
     };
     responses: never;
     parameters: never;

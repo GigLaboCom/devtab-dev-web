@@ -101,7 +101,8 @@ fn answer(
 /// `GET /v1/plans`: the catalogue for the extension.
 async fn v1_plans(State(state): State<AppState>, headers: HeaderMap) -> Result<Response, AppError> {
     let rows = load(&state).await?;
-    let body = catalogue::public(&rows, &state.catalogue, state.clock.now());
+    let mut body = catalogue::public(&rows, &state.catalogue, state.clock.now());
+    body.trial_days = state.trial.as_ref().map(|trial| trial.days);
     answer(&body, &headers, Some(MAX_ANSWER_BYTES))
 }
 

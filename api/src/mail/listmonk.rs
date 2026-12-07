@@ -59,9 +59,9 @@ pub struct ListmonkSettings {
 impl ListmonkSettings {
     /// The `<kind>.<locale>` pairs without a template id.
     pub fn missing_templates(&self) -> Vec<String> {
-        MailKind::ALL
-            .iter()
-            .flat_map(|kind| LOCALES.iter().map(move |locale| format!("{kind}.{locale}")))
+        super::templates::keys()
+            .into_iter()
+            .map(|(kind, locale)| format!("{kind}.{locale}"))
             .filter(|key| !self.templates.contains_key(key))
             .collect()
     }
@@ -350,7 +350,10 @@ mod tests {
             from: None,
         };
         let missing = settings.missing_templates();
-        assert_eq!(missing.len(), MailKind::ALL.len() * LOCALES.len() - 2);
+        assert_eq!(
+            missing.len(),
+            MailKind::ALL.len() * LOCALES.len() + MailKind::OWNER.len() - 2
+        );
         assert!(!missing.contains(&"welcome.en".to_owned()));
     }
 

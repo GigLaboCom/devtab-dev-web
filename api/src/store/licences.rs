@@ -44,6 +44,8 @@ pub struct NewLicence<'a> {
     pub cancel_at_period_end: bool,
     pub provider: Option<&'a str>,
     pub provider_subscription_id: Option<&'a str>,
+    /// A one-time purchase: the provider's payment (Stripe's payment intent).
+    pub provider_order_id: Option<&'a str>,
     pub key_hash: &'a [u8],
     pub key_hint: &'a str,
     pub note: Option<&'a str>,
@@ -53,8 +55,9 @@ pub async fn insert(db: impl PgExecutor<'_>, new: &NewLicence<'_>) -> Result<Uui
     sqlx::query_scalar!(
         "insert into app.licences
            (lid, user_id, customer_id, plan_id, kind, seats, paid_until, cancel_at_period_end,
-            provider, provider_subscription_id, key_hash, key_hint, note, members)
-         values ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14)
+            provider, provider_subscription_id, key_hash, key_hint, note, members,
+            provider_order_id)
+         values ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15)
          returning id",
         new.lid,
         new.user_id,
@@ -70,8 +73,87 @@ pub async fn insert(db: impl PgExecutor<'_>, new: &NewLicence<'_>) -> Result<Uui
         new.key_hint,
         new.note,
         new.members,
+        new.provider_order_id,
     )
     .fetch_one(db)
+    .await
+}
+
+/// What a sale was, for the operator's mail and the business event: the
+/// licence's id, plan and kind, and the price its checkout paid (the
+/// catalogue's, without tax), when it came from one.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Sale {
+    pub lid: String,
+    pub plan_id: String,
+    pub kind: String,
+    pub amount_minor: Option<i64>,
+    pub currency: Option<String>,
+}
+
+impl Sale {
+    /// `EUR 6.00`, or `unknown` without a checkout's price.
+    pub fn amount_text(&self) -> String {
+        match (self.amount_minor, &self.currency) {
+            (Some(minor), Some(currency)) => {
+                format!("{currency} {}.{:02}", minor / 100, (minor % 100).abs())
+            }
+            _ => "unknown".to_owned(),
+        }
+    }
+}
+
+pub async fn sale_of(db: impl PgExecutor<'_>, id: Uuid) -> Result<Option<Sale>, sqlx::Error> {
+    sqlx::query_as!(
+        Sale,
+        r#"select l.lid, l.plan_id, l.kind,
+                  p.amount_minor as "amount_minor?", p.currency as "currency?"
+           from app.licences l
+           left join app.checkouts c on c.licence_id = l.id
+           left join app.plan_prices p on p.id = c.price_id
+           where l.id = $1
+           order by c.created_at
+           limit 1"#,
+        id,
+    )
+    .fetch_optional(db)
+    .await
+}
+
+/// The provider's subscriptions of the active subscription licences whose
+/// paid period ended before `before`.
+pub async fn overdue_subscriptions(
+    db: impl PgExecutor<'_>,
+    provider: &str,
+    before: OffsetDateTime,
+) -> Result<Vec<String>, sqlx::Error> {
+    sqlx::query_scalar!(
+        r#"select provider_subscription_id as "id!" from app.licences
+           where kind = 'subscription' and status = 'active' and provider = $1
+             and provider_subscription_id is not null and paid_until < $2
+           order by paid_until"#,
+        provider,
+        before,
+    )
+    .fetch_all(db)
+    .await
+}
+
+/// The licence of a one-time purchase, by the provider's payment, locked for
+/// the rest of the transaction.
+pub async fn find_by_order_for_update(
+    db: impl PgExecutor<'_>,
+    provider: &str,
+    order: &str,
+) -> Result<Option<Uuid>, sqlx::Error> {
+    sqlx::query_scalar!(
+        "select id from app.licences
+         where provider = $1 and provider_order_id = $2
+         for update",
+        provider,
+        order,
+    )
+    .fetch_optional(db)
     .await
 }
 
@@ -172,21 +254,25 @@ pub async fn block_key(
 }
 
 /// Records a refund: the licence is revoked (`refund`).
+/// Revokes the licence for a refund; true when it was not revoked before.
 pub async fn revoke_for_refund(
     db: impl PgExecutor<'_>,
     id: Uuid,
     at: OffsetDateTime,
-) -> Result<(), sqlx::Error> {
-    sqlx::query!(
-        "update app.licences set
-           status = 'revoked', revoke_reason = 'refund', revoked_at = coalesce(revoked_at, $2)
-         where id = $1",
+) -> Result<bool, sqlx::Error> {
+    let was = sqlx::query_scalar!(
+        r#"with before as (select id, status from app.licences where id = $1 for update)
+           update app.licences l set
+             status = 'revoked', revoke_reason = 'refund', revoked_at = coalesce(l.revoked_at, $2)
+           from before b
+           where l.id = b.id
+           returning b.status as "was!""#,
         id,
         at,
     )
-    .execute(db)
-    .await
-    .map(|_| ())
+    .fetch_optional(db)
+    .await?;
+    Ok(was.is_some_and(|status| status != "revoked"))
 }
 
 /// Replaces the key; returns the new key version. Installations activated

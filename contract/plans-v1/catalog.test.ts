@@ -89,14 +89,21 @@ test('the copies match SOURCES.sha256, and every copy is recorded', () => {
   }
 });
 
-test("a test or development build reads every answer of the server whole: nothing dropped", () => {
-  assert.equal(vectors.cases.length, 4);
+// A lifetime plan (term `lifetime`, D84) is the one plan the server sends that this reader drops: an extension that
+// knows only month and year skips its card and shows the rest.
+const isLifetime = (c: Case, index: number) => c.body.plans[index]?.term === 'lifetime';
+
+test('a test or development build reads every answer of the server whole: nothing dropped but a lifetime plan', () => {
+  assert.equal(vectors.cases.length, 5);
   for (const c of vectors.cases) {
     const result = parseCatalog(c.body, testRules);
     assert.deepEqual(reading(result), c.expect.test, c.name);
     if (result.ok) {
-      assert.deepEqual(result.dropped, [], `${c.name}: nothing dropped`);
-      assert.equal(result.catalog.plans.length, c.body.plans.length, `${c.name}: every plan kept`);
+      for (const d of result.dropped) {
+        assert.ok(isLifetime(c, d.index) && d.why === 'term', `${c.name}: only a lifetime plan is dropped`);
+      }
+      const lifetimes = c.body.plans.filter(plan => plan.term === 'lifetime').length;
+      assert.equal(result.catalog.plans.length, c.body.plans.length - lifetimes, `${c.name}: every other plan kept`);
     }
   }
 });
@@ -116,7 +123,9 @@ test("the contract's catalogue rules agree: nothing the server should not have s
     const check = catalogCheck(c.body, { payHosts: vectors.payHosts, currencies: testCurrencies(), now: vectors.now });
     if (c.expect.test.ok) {
       assert.equal(check.ok, true, c.name);
-      assert.deepEqual(check.problems, [], c.name);
+      // The rules of format 1 know month and year; a lifetime plan is their one problem.
+      const lifetimes = c.body.plans.flatMap((plan, index) => (plan.term === 'lifetime' ? [`plan ${index}: term (term lifetime)`] : []));
+      assert.deepEqual(check.problems, lifetimes, c.name);
       assert.deepEqual(check.kept, c.expect.test.kept, c.name);
     } else {
       assert.deepEqual([check.ok, check.why], [false, c.expect.test.why], c.name);

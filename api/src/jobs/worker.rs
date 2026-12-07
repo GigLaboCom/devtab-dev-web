@@ -17,12 +17,22 @@ use tokio::sync::watch;
 use tokio::task::JoinHandle;
 
 use crate::mail::{MailError, compose};
+use crate::payments::biz;
+use crate::payments::check::{self, Paid};
 use crate::payments::process::{self, ProcessError};
 use crate::state::AppState;
-use crate::store::{events, jobs};
+use crate::store::{events, jobs, licences};
 
 /// Processing a stored provider event: `{"event": <provider_events.id>}`.
 pub const PROCESS_EVENT: &str = "process_event";
+
+/// Checking that a paid payment has its licence, two minutes after the
+/// event that said it was paid: `{"subscription": "sub_…"}` or
+/// `{"checkout": <uuid>, "session": "cs_…"}` (`crate::payments::check`).
+pub const PAYMENT_CHECK: &str = "payment_check";
+
+/// How long after a payment's event its check runs.
+pub const PAYMENT_CHECK_AFTER: Duration = Duration::minutes(2);
 
 /// A mail of a kind to a user or a team member, in a language, with record
 /// ids (`crate::mail::queue`); run only when a mailer is configured
@@ -31,7 +41,7 @@ pub use crate::mail::queue::MAIL;
 
 /// The kinds of jobs this worker runs now; a job of any other kind waits.
 pub fn runs(state: &AppState) -> Vec<&'static str> {
-    let mut kinds = vec![PROCESS_EVENT];
+    let mut kinds = vec![PROCESS_EVENT, PAYMENT_CHECK];
     if state.mailer.is_some() {
         kinds.push(MAIL);
     }
@@ -70,31 +80,43 @@ pub async fn run_due(state: &AppState) -> Result<usize, sqlx::Error> {
             tx.rollback().await?;
             break;
         };
-        run_one(state, &mut tx, &job, now).await?;
+        let lines = run_one(state, &mut tx, &job, now).await?;
         tx.commit().await?;
+        // Business events only once their change is committed.
+        for line in lines {
+            tracing::info!("{line}");
+        }
         ran += 1;
     }
     Ok(ran)
 }
 
+/// Runs one job in a savepoint; the business event lines to write once the
+/// caller's transaction commits.
 async fn run_one(
     state: &AppState,
     conn: &mut PgConnection,
     job: &jobs::JobRow,
     now: OffsetDateTime,
-) -> Result<(), sqlx::Error> {
+) -> Result<Vec<String>, sqlx::Error> {
     let mut savepoint = conn.begin().await?;
     let result = match job.kind.as_str() {
         PROCESS_EVENT => process_event(state, &mut savepoint, &job.payload, now).await,
-        MAIL => send_mail(state, &mut savepoint, job, now).await,
+        PAYMENT_CHECK => payment_check(state, &mut savepoint, &job.payload, now)
+            .await
+            .map(|()| Vec::new()),
+        MAIL => send_mail(state, &mut savepoint, job, now)
+            .await
+            .map(|()| Vec::new()),
         other => Err(ProcessError::Permanent(format!(
             "unknown job kind `{other}`"
         ))),
     };
     match result {
-        Ok(()) => {
+        Ok(lines) => {
             savepoint.commit().await?;
-            jobs::complete(&mut *conn, job.id, now).await
+            jobs::complete(&mut *conn, job.id, now).await?;
+            Ok(lines)
         }
         Err(err) => {
             savepoint.rollback().await?;
@@ -114,19 +136,26 @@ async fn run_one(
             if job.kind == PROCESS_EVENT
                 && let Some(event) = job.payload.get("event").and_then(Value::as_i64)
             {
+                let outcome = if retry.is_some() { "retry" } else { "failed" };
+                if retry.is_some() {
+                    tracing::warn!(event, outcome, attempt = attempt + 1, "payment_outcome");
+                } else {
+                    tracing::error!(event, outcome, attempt = attempt + 1, "payment_outcome");
+                }
                 events::fail(&mut *conn, event, &message, retry.is_none()).await?;
             }
-            Ok(())
+            Ok(Vec::new())
         }
     }
 }
 
+/// Processes a stored event; its business event lines (a sale, a refund).
 async fn process_event(
     state: &AppState,
     conn: &mut PgConnection,
     payload: &Value,
     now: OffsetDateTime,
-) -> Result<(), ProcessError> {
+) -> Result<Vec<String>, ProcessError> {
     let id = payload
         .get("event")
         .and_then(Value::as_i64)
@@ -139,7 +168,78 @@ async fn process_event(
         accounts: state.accounts.as_deref(),
         schedule: &state.mail_schedule,
     };
-    process::process_event(conn, &payments.stripe, &hooks, id, now).await?;
+    let (processed, report) =
+        process::process_event_reporting(conn, &payments.stripe, &hooks, id, now).await?;
+    if processed != process::Processed::AlreadyDone {
+        tracing::info!(
+            provider = crate::payments::stripe::ID,
+            event_id = %report.event_id,
+            event_type = %report.event_type,
+            outcome = report.outcome(&processed),
+            "payment_outcome"
+        );
+    }
+    for paid in report.checks {
+        let payload = match paid {
+            process::Check::Subscription(id) => serde_json::json!({ "subscription": id }),
+            process::Check::Order { checkout, session } => {
+                serde_json::json!({ "checkout": checkout, "session": session })
+            }
+        };
+        jobs::enqueue(
+            &mut *conn,
+            PAYMENT_CHECK,
+            &payload,
+            now + PAYMENT_CHECK_AFTER,
+        )
+        .await?;
+    }
+    let sales = report.changes.iter().filter_map(|change| match change {
+        process::LicenceChange::Issued(id) => Some((biz::BizEvent::Purchased, *id)),
+        _ => None,
+    });
+    let refunds = report.revoked.iter().map(|id| (biz::BizEvent::Refund, *id));
+    let mut lines = Vec::new();
+    for (event, licence) in sales.chain(refunds) {
+        if let Some(sale) = licences::sale_of(&mut *conn, licence).await? {
+            lines.push(biz::line(event, &sale));
+        }
+    }
+    Ok(lines)
+}
+
+/// Reads a `payment_check` job's payment.
+fn paid_of(payload: &Value) -> Option<Paid> {
+    let text = |name: &str| payload.get(name).and_then(Value::as_str).map(str::to_owned);
+    if let Some(id) = text("subscription") {
+        return Some(Paid::Subscription(id));
+    }
+    Some(Paid::Order {
+        checkout: text("checkout").and_then(|id| uuid::Uuid::parse_str(&id).ok())?,
+        session: text("session")?,
+    })
+}
+
+/// Checks that a paid payment has its licence; money without one is logged
+/// as an alarm, and the job is done either way (repeating cannot help).
+async fn payment_check(
+    state: &AppState,
+    conn: &mut PgConnection,
+    payload: &Value,
+    now: OffsetDateTime,
+) -> Result<(), ProcessError> {
+    let paid = paid_of(payload)
+        .ok_or_else(|| ProcessError::Permanent("the job names no payment".to_owned()))?;
+    let payments = state
+        .payments
+        .as_ref()
+        .ok_or_else(|| ProcessError::Retry("no payment provider is configured".to_owned()))?;
+    let hooks = process::Hooks {
+        accounts: state.accounts.as_deref(),
+        schedule: &state.mail_schedule,
+    };
+    let verdict = check::check(conn, &payments.stripe, &hooks, &paid, now).await?;
+    check::log_check(crate::payments::stripe::ID, PAYMENT_CHECK, &paid, verdict);
     Ok(())
 }
 
@@ -156,9 +256,15 @@ async fn send_mail(
         .mailer
         .as_ref()
         .ok_or_else(|| ProcessError::Retry("no mailer is configured".to_owned()))?;
-    let composed = compose::compose(conn, &job.payload, &state.catalogue.site_url, now)
-        .await
-        .map_err(mail_error)?;
+    let composed = compose::compose(
+        conn,
+        &job.payload,
+        &state.catalogue.site_url,
+        state.mail_schedule.owner_address.as_deref(),
+        now,
+    )
+    .await
+    .map_err(mail_error)?;
     match composed {
         compose::Composed::Skip(reason) => {
             tracing::info!(job = job.id, reason, "mail skipped");

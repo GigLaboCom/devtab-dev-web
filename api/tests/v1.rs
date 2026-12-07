@@ -243,6 +243,7 @@ impl Fixture {
                 cancel_at_period_end: !renews,
                 provider: customer.map(|_| "test"),
                 provider_subscription_id: customer.map(|_| subscription_id.as_str()),
+                provider_order_id: None,
                 key_hash: &new_key.hash,
                 key_hint: &new_key.hint,
                 note: None,

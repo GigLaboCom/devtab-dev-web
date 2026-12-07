@@ -26,6 +26,9 @@ export default {
       listLabel: 'Планы Pro',
       perMonth: 'в месяц',
       perYear: 'в год',
+      // English placeholder: awaits its working translation (D55).
+      once: 'once',
+      plusVat: '+ VAT',
       perMemberMonth: 'за участника в месяц',
       perMemberYear: 'за участника в год',
       fromMembers: '{price} за каждого от {count} участников',

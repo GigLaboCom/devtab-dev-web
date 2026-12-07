@@ -119,6 +119,44 @@ async fn cases() -> Vec<(
     let mut offer = three.clone();
     offer.plans[2].until = Some(at("2027-01-01T00:00:00Z"));
     let repository = rows_of(&support::repo("config/plans.toml"), "2026-11-24.1").await;
+    // The lifetime plan, paid once (D84): term `lifetime`, which an extension
+    // that knows only month and year drops by itself, keeping the rest.
+    let mut lifetime = three.clone();
+    let mut plan = lifetime.plans[2].clone();
+    "pro-lifetime".clone_into(&mut plan.id);
+    "one_time".clone_into(&mut plan.kind);
+    plan.interval = None;
+    plan.sort = 4;
+    lifetime.plans.push(plan);
+    let mut texts = lifetime
+        .texts
+        .iter()
+        .find(|t| t.plan_id == "pro-annual")
+        .unwrap()
+        .clone();
+    "pro-lifetime".clone_into(&mut texts.plan_id);
+    "Lifetime".clone_into(&mut texts.name);
+    texts.badge = None;
+    lifetime.texts.push(texts);
+    let mut price = lifetime.prices[1].clone();
+    "pro-lifetime".clone_into(&mut price.plan_id);
+    "pri_TEST_0003".clone_into(&mut price.provider_price_id);
+    price.amount_minor = 33_330;
+    lifetime.prices.push(price);
+    let lifetime_test = json!({
+        "ok": true,
+        "kept": ["free", "pro-monthly", "pro-annual"],
+        "dropped": [{ "index": 3, "why": "term" }],
+    });
+    let lifetime_production = json!({
+        "ok": true,
+        "kept": ["free"],
+        "dropped": [
+            { "index": 1, "why": "currency" },
+            { "index": 2, "why": "currency" },
+            { "index": 3, "why": "term" },
+        ],
+    });
     let all_kept =
         json!({ "ok": true, "kept": ["free", "pro-monthly", "pro-annual"], "dropped": [] });
     let paid_dropped = json!({
@@ -156,6 +194,13 @@ async fn cases() -> Vec<(
             repository,
             CatalogueSettings::default(),
             json!({ "test": empty, "production": empty }),
+        ),
+        (
+            "with-lifetime",
+            "dev",
+            lifetime,
+            CatalogueSettings::default(),
+            json!({ "test": lifetime_test, "production": lifetime_production }),
         ),
     ]
 }
@@ -905,6 +950,25 @@ async fn the_endpoints_answer_from_the_stored_catalogue() {
     );
     assert_eq!(body["manageUrl"], "https://web.example.invalid/pro/manage/");
     assert_eq!(body["maxAge"], 86_400);
+    assert!(body.get("trialDays").is_none(), "no trial is offered");
+
+    // With a trial offered, its days, within the schema.
+    let with_trial = Config {
+        trial: Some(devtab_api::trial::TrialSettings {
+            days: 14,
+            plan: "test-cat-month".to_owned(),
+        }),
+        ..config.clone()
+    };
+    let trial_app = public_app(
+        &with_trial,
+        support::api_state(&url, clock.clone(), &with_trial).await,
+    );
+    let offered = send(&trial_app, get("/v1/plans").body(Body::empty()).unwrap()).await;
+    let offered = offered.json();
+    assert_eq!(offered["trialDays"], 14);
+    let found = problems(&support::schema::load(SCHEMA), &offered);
+    assert!(found.is_empty(), "{found:?}");
 
     // The same tag again: 304 without a body, with the tag and CORS.
     let again = send(

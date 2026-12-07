@@ -27,6 +27,8 @@ pub enum To {
     /// A team member (`app.licence_members.id`): the address the owner
     /// invited.
     Member(Uuid),
+    /// The operator (`DEVTAB_MAIL_OWNER`, read when the mail is sent).
+    Owner,
 }
 
 /// Queues `kind` to `to` in `locale` with `data`, due at `run_at`, unless a
@@ -45,6 +47,7 @@ pub async fn queue(
     match to {
         To::User(id) => payload["user"] = json!(id),
         To::Member(id) => payload["member"] = json!(id),
+        To::Owner => payload["owner"] = json!(true),
     }
     jobs::enqueue_once(db, MAIL, &payload, run_at, &format!("mail:{kind}:{key}")).await
 }

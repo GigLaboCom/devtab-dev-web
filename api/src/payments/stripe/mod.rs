@@ -127,6 +127,26 @@ pub struct StripeSettings {
     /// `DEVTAB_STRIPE_WEBHOOK_TOLERANCE`: seconds a webhook's signature
     /// stays valid after Stripe made it.
     pub webhook_tolerance_s: u32,
+    /// `DEVTAB_STRIPE_PROMOTION_CODES`: the checkout page has a field for a
+    /// promotion code (`allow_promotion_codes`), unless a code is applied
+    /// already.
+    pub promotion_codes: bool,
+    /// `DEVTAB_STRIPE_STORE`: this store's name on a Stripe account shared
+    /// with other stores (D84). Every checkout and subscription it starts
+    /// carries it as `metadata.store_id`; events about objects of another
+    /// store are skipped.
+    pub store: String,
+}
+
+/// The store's name unless `DEVTAB_STRIPE_STORE` names another.
+pub const DEFAULT_STORE: &str = "devtab";
+
+/// Whether `text` may name a store: `[a-z0-9_-]{1,40}`.
+pub fn is_store_name(text: &str) -> bool {
+    (1..=40).contains(&text.len())
+        && text
+            .bytes()
+            .all(|b| b.is_ascii_lowercase() || b.is_ascii_digit() || b == b'_' || b == b'-')
 }
 
 /// Whether `text` is an API version as Stripe writes it, `YYYY-MM-DD.name`,
@@ -159,6 +179,12 @@ pub struct CheckoutRequest {
     pub adjustable_from: Option<u32>,
     /// The buyer's Stripe customer, when the account already has one.
     pub customer: Option<String>,
+    /// A one-time purchase (the lifetime plan): Checkout in `payment` mode,
+    /// no subscription; Stripe makes a customer when none is named.
+    pub one_time: bool,
+    /// An active promotion code's id (`promo_…`) to apply; Stripe takes it
+    /// or the field for one, never both.
+    pub promotion_code: Option<String>,
     /// The checkout's language (`en`, `ru`, `pt-BR`, …, all of them Stripe's
     /// too); Stripe's own choice without.
     pub locale: Option<String>,
@@ -193,6 +219,10 @@ pub struct CheckoutStart {
 
 /// The metadata key that ties Stripe's objects to our checkout.
 pub const CHECKOUT_METADATA_KEY: &str = "devtab_checkout";
+
+/// The metadata key that names the store an object belongs to; the other
+/// stores on a shared account use the same.
+pub const STORE_METADATA_KEY: &str = "store_id";
 
 /// Stripe as a payment provider.
 #[derive(Debug, Clone)]
@@ -233,8 +263,24 @@ impl StripeProvider {
     /// The form of `POST /v1/checkout/sessions` for `request`.
     pub fn checkout_form(&self, request: &CheckoutRequest) -> Vec<(String, String)> {
         let checkout = request.checkout_id.to_string();
+        let store = self.settings.store.clone();
+        // A subscription's metadata goes on the subscription, a one-time
+        // purchase's on its payment, so that later events carry it too.
+        let carrier = if request.one_time {
+            "payment_intent_data"
+        } else {
+            "subscription_data"
+        };
         let mut form: Vec<(String, String)> = vec![
-            ("mode".into(), "subscription".into()),
+            (
+                "mode".into(),
+                if request.one_time {
+                    "payment"
+                } else {
+                    "subscription"
+                }
+                .into(),
+            ),
             ("line_items[0][price]".into(), request.price_id.clone()),
             (
                 "line_items[0][quantity]".into(),
@@ -246,10 +292,20 @@ impl StripeProvider {
                 checkout.clone(),
             ),
             (
-                format!("subscription_data[metadata][{CHECKOUT_METADATA_KEY}]"),
+                format!("{carrier}[metadata][{CHECKOUT_METADATA_KEY}]"),
                 checkout,
             ),
+            (format!("metadata[{STORE_METADATA_KEY}]"), store.clone()),
+            (format!("{carrier}[metadata][{STORE_METADATA_KEY}]"), store),
         ];
+        if request.one_time && request.customer.is_none() {
+            form.push(("customer_creation".into(), "always".into()));
+        }
+        if let Some(code) = &request.promotion_code {
+            form.push(("discounts[0][promotion_code]".into(), code.clone()));
+        } else if self.settings.promotion_codes {
+            form.push(("allow_promotion_codes".into(), "true".into()));
+        }
         if let Some(min) = request.adjustable_from {
             form.push((
                 "line_items[0][adjustable_quantity][enabled]".into(),
@@ -318,6 +374,26 @@ impl StripeProvider {
             provider_checkout_id: id,
             step,
         })
+    }
+
+    /// The id of the active promotion code `code` (as the buyer typed it),
+    /// if there is one.
+    pub async fn promotion_code(&self, code: &str) -> Result<Option<String>, ProviderError> {
+        let list = self
+            .client
+            .get(
+                "/v1/promotion_codes",
+                &[("code", code), ("active", "true"), ("limit", "1")],
+            )
+            .await?;
+        Ok(list
+            .get("data")
+            .and_then(Value::as_array)
+            .and_then(|data| data.first())
+            .and_then(|promo| promo.get("id"))
+            .and_then(Value::as_str)
+            .filter(|id| is_object_id(id))
+            .map(str::to_owned))
     }
 
     /// A customer portal session for `customer`, which returns to

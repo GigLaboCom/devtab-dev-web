@@ -65,12 +65,15 @@ pub enum PlanKind {
     Paid,
 }
 
-/// A subscription's billing period.
+/// A subscription's billing period, or `lifetime`: paid once, no end. An
+/// extension that knows only `month` and `year` skips a lifetime plan and
+/// shows the rest (the plans contract, `contract/plans-v1`).
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, ToSchema)]
 #[serde(rename_all = "lowercase")]
 pub enum Term {
     Month,
     Year,
+    Lifetime,
 }
 
 /// A price: the amount in the currency's minor units, and the currency.
@@ -125,6 +128,11 @@ pub struct Catalogue {
     pub max_age: u32,
     pub manage_url: String,
     pub plans: Vec<Plan>,
+    /// The days of the trial without a card (`DEVTAB_TRIAL_DAYS`, 7–14), when
+    /// one is offered; absent otherwise. Optional: an extension that does not
+    /// know it ignores it.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub trial_days: Option<u32>,
 }
 
 /// A plan as the site's pages show it.
@@ -205,7 +213,7 @@ fn card(
         ("free", _) => (PlanKind::Free, None),
         (_, Some("month")) => (PlanKind::Paid, Some(Term::Month)),
         (_, Some("year")) => (PlanKind::Paid, Some(Term::Year)),
-        // A paid plan without a term (one-time): the extension skips it.
+        ("one_time", None) => (PlanKind::Paid, Some(Term::Lifetime)),
         _ => (PlanKind::Paid, None),
     };
     let price = if kind == PlanKind::Free {
@@ -275,6 +283,7 @@ pub fn public(
         max_age: settings.max_age_s,
         manage_url: manage_url(settings),
         plans,
+        trial_days: None,
     }
 }
 

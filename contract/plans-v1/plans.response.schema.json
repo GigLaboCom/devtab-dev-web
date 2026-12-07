@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "GET /v1/plans: the body of a 200 answer",
-  "description": "The plans catalogue as this server sends it: format 1, every plan valid by the extension's rules so that none is skipped. Lengths count Unicode code points of the trimmed text. The extension allows extra fields; this server sends none. An empty list is what the server sends when nothing is offered; the extension reads it as 'empty' (no usable answer) and keeps what it had.",
+  "description": "The plans catalogue as this server sends it: format 1, every plan valid by the extension's rules so that none is skipped, except a lifetime plan (term `lifetime`, paid once, D84), which an extension that knows only `month` and `year` skips while showing the rest. Lengths count Unicode code points of the trimmed text. The extension allows extra fields; this server sends none. An empty list is what the server sends when nothing is offered; the extension reads it as 'empty' (no usable answer) and keeps what it had.",
   "type": "object",
   "properties": {
     "v": {
@@ -15,6 +15,12 @@
       "type": "integer",
       "minimum": 3600,
       "maximum": 604800
+    },
+    "trialDays": {
+      "description": "The days of the trial without a card, when one is offered; absent otherwise. Optional and ignored by an extension that does not know it.",
+      "type": "integer",
+      "minimum": 7,
+      "maximum": 14
     },
     "manageUrl": {
       "type": "string",
@@ -35,7 +41,7 @@
             "enum": ["free", "paid"]
           },
           "term": {
-            "enum": ["month", "year", null]
+            "enum": ["month", "year", "lifetime", null]
           },
           "name": {
             "type": "string",
@@ -136,7 +142,7 @@
         "else": {
           "properties": {
             "term": {
-              "enum": ["month", "year"]
+              "enum": ["month", "year", "lifetime"]
             },
             "price": {
               "type": "object"

@@ -26,7 +26,8 @@ macro_rules! body {
 }
 
 /// Every body: kind, locale, HTML.
-const BODIES: [(&str, &str, &str); 60] = [
+const BODIES: [(&str, &str, &str); 61] = [
+    body!("owner-payment", "en"),
     body!("trial-started", "en"),
     body!("trial-started", "ru"),
     body!("trial-started", "de"),
@@ -103,30 +104,38 @@ pub struct Template {
     pub body: &'static str,
 }
 
-/// Every template, in the order of [`MailKind::ALL`] and [`LOCALES`].
+/// The kind and language of every template: the users' kinds in every
+/// language of [`LOCALES`], the operator's in English.
+pub fn keys() -> Vec<(MailKind, &'static str)> {
+    MailKind::ALL
+        .into_iter()
+        .flat_map(|kind| LOCALES.into_iter().map(move |locale| (kind, locale)))
+        .chain(MailKind::OWNER.into_iter().map(|kind| (kind, LOCALES[0])))
+        .collect()
+}
+
+/// Every template, in the order of [`keys`].
 pub fn all() -> anyhow::Result<Vec<Template>> {
     let subjects: BTreeMap<String, BTreeMap<String, String>> =
         toml::from_str(SUBJECTS).context("mail/listmonk/templates.toml")?;
     let mut out = Vec::new();
-    for kind in MailKind::ALL {
-        for locale in LOCALES {
-            let body = BODIES
-                .iter()
-                .find(|(k, l, _)| *k == kind.as_str() && *l == locale)
-                .map(|(_, _, body)| *body)
-                .ok_or_else(|| anyhow!("no body for {kind}.{locale}"))?;
-            let subject = subjects
-                .get(kind.as_str())
-                .and_then(|by| by.get(locale))
-                .ok_or_else(|| anyhow!("no subject for {kind}.{locale} in templates.toml"))?;
-            out.push(Template {
-                kind,
-                locale,
-                name: format!("DevTab.Dev: {kind} ({locale})"),
-                subject: subject.clone(),
-                body,
-            });
-        }
+    for (kind, locale) in keys() {
+        let body = BODIES
+            .iter()
+            .find(|(k, l, _)| *k == kind.as_str() && *l == locale)
+            .map(|(_, _, body)| *body)
+            .ok_or_else(|| anyhow!("no body for {kind}.{locale}"))?;
+        let subject = subjects
+            .get(kind.as_str())
+            .and_then(|by| by.get(locale))
+            .ok_or_else(|| anyhow!("no subject for {kind}.{locale} in templates.toml"))?;
+        out.push(Template {
+            kind,
+            locale,
+            name: format!("DevTab.Dev: {kind} ({locale})"),
+            subject: subject.clone(),
+            body,
+        });
     }
     Ok(out)
 }
@@ -138,7 +147,10 @@ mod tests {
     #[test]
     fn every_kind_has_a_subject_and_a_body_in_every_language() {
         let all = all().unwrap();
-        assert_eq!(all.len(), MailKind::ALL.len() * LOCALES.len());
+        assert_eq!(
+            all.len(),
+            MailKind::ALL.len() * LOCALES.len() + MailKind::OWNER.len()
+        );
         for template in &all {
             assert!(
                 template

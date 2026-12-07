@@ -9,6 +9,8 @@
 //! stays usable as `dyn PaymentProvider` without another crate: a provider
 //! that answers over HTTP, with its own price ids, fits behind it unchanged.
 
+pub mod biz;
+pub mod check;
 pub mod fake;
 pub mod process;
 pub mod reconcile;
@@ -135,6 +137,12 @@ pub struct SubscriptionSnapshot {
     pub period_paid: bool,
     /// Our checkout, from the subscription's metadata.
     pub checkout: Option<Uuid>,
+    /// Started by this store: its metadata names our store, or names no
+    /// store and our checkout. A provider account may be shared with other
+    /// stores (D84), and a subscription made by hand in the provider's
+    /// dashboard is no one's: neither is ours, and both are skipped without
+    /// an alarm.
+    pub ours: bool,
 }
 
 /// What an event means to us, read from it without the network.
@@ -156,6 +164,9 @@ pub enum Signal {
     Refunded { charge: String },
     /// A dispute over a payment is closed, won or lost.
     DisputeClosed { dispute: String },
+    /// A one-time checkout of ours completed (or its delayed payment went
+    /// through): its order may be paid. `session` is the provider's checkout.
+    OrderCompleted { checkout: Uuid, session: String },
     /// Nothing for us.
     Ignored,
 }
@@ -168,7 +179,10 @@ impl Signal {
             | Self::SubscriptionChanged { subscription }
             | Self::InvoicePaid { subscription }
             | Self::PaymentFailed { subscription } => Some(subscription),
-            Self::Refunded { .. } | Self::DisputeClosed { .. } | Self::Ignored => None,
+            Self::Refunded { .. }
+            | Self::DisputeClosed { .. }
+            | Self::OrderCompleted { .. }
+            | Self::Ignored => None,
         }
     }
 }
@@ -180,13 +194,28 @@ pub struct Payments {
     pub webhook_secret: stripe::keys::WebhookSecret,
 }
 
-/// What became of a payment: the subscription it paid for, whether it was
+/// What became of a payment: the subscription it paid for (or, for a
+/// one-time purchase, the payment itself as the order), whether it was
 /// refunded in full, whether a dispute over it was lost.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct PaymentSnapshot {
     pub subscription: Option<String>,
+    /// The provider's payment (Stripe's payment intent): a one-time
+    /// purchase's licence records it as its order.
+    pub order: Option<String>,
     pub refunded_fully: bool,
     pub dispute_lost: bool,
+}
+
+/// A one-time checkout as its provider states it now.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct OrderSnapshot {
+    /// Paid in full; a delayed payment method may still be pending.
+    pub paid: bool,
+    /// The provider's payment, the licence's order id.
+    pub order: Option<String>,
+    /// The provider's customer the checkout made or used.
+    pub customer: Option<String>,
 }
 
 /// What processing a provider's events needs from it: what an event means,
@@ -210,6 +239,17 @@ pub trait EventSource: Send + Sync + fmt::Debug {
     /// `provider_checkout_id`), as typed: whose account a guest checkout's
     /// licence goes to. None when the provider has none.
     fn checkout_email<'a>(&'a self, id: &'a str) -> ProviderFuture<'a, Option<String>>;
+
+    /// The one-time checkout `id` (its `provider_checkout_id`) now.
+    fn order<'a>(&'a self, id: &'a str) -> ProviderFuture<'a, OrderSnapshot>;
+
+    /// The payments of this store paid between `from` and `to`: the
+    /// subscriptions of paid invoices and our paid one-time checkouts.
+    fn paid_between(
+        &self,
+        from: OffsetDateTime,
+        to: OffsetDateTime,
+    ) -> ProviderFuture<'_, Vec<check::Paid>>;
 }
 
 /// A payment provider: `fake` (development and tests) or a real one.

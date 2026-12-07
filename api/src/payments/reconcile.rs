@@ -142,6 +142,7 @@ mod tests {
             customer: "cus_1".to_owned(),
             period_paid: paid,
             checkout: None,
+            ours: true,
         }
     }
 
