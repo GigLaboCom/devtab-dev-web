@@ -950,6 +950,25 @@ async fn the_endpoints_answer_from_the_stored_catalogue() {
     );
     assert_eq!(body["manageUrl"], "https://web.example.invalid/pro/manage/");
     assert_eq!(body["maxAge"], 86_400);
+    assert!(body.get("trialDays").is_none(), "no trial is offered");
+
+    // With a trial offered, its days, within the schema.
+    let with_trial = Config {
+        trial: Some(devtab_api::trial::TrialSettings {
+            days: 14,
+            plan: "test-cat-month".to_owned(),
+        }),
+        ..config.clone()
+    };
+    let trial_app = public_app(
+        &with_trial,
+        support::api_state(&url, clock.clone(), &with_trial).await,
+    );
+    let offered = send(&trial_app, get("/v1/plans").body(Body::empty()).unwrap()).await;
+    let offered = offered.json();
+    assert_eq!(offered["trialDays"], 14);
+    let found = problems(&support::schema::load(SCHEMA), &offered);
+    assert!(found.is_empty(), "{found:?}");
 
     // The same tag again: 304 without a body, with the tag and CORS.
     let again = send(

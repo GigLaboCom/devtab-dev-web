@@ -128,6 +128,11 @@ pub struct Catalogue {
     pub max_age: u32,
     pub manage_url: String,
     pub plans: Vec<Plan>,
+    /// The days of the trial without a card (`DEVTAB_TRIAL_DAYS`, 7–14), when
+    /// one is offered; absent otherwise. Optional: an extension that does not
+    /// know it ignores it.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub trial_days: Option<u32>,
 }
 
 /// A plan as the site's pages show it.
@@ -278,6 +283,7 @@ pub fn public(
         max_age: settings.max_age_s,
         manage_url: manage_url(settings),
         plans,
+        trial_days: None,
     }
 }
 

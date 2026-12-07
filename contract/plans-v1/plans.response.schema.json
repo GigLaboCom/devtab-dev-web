@@ -16,6 +16,12 @@
       "minimum": 3600,
       "maximum": 604800
     },
+    "trialDays": {
+      "description": "The days of the trial without a card, when one is offered; absent otherwise. Optional and ignored by an extension that does not know it.",
+      "type": "integer",
+      "minimum": 7,
+      "maximum": 14
+    },
     "manageUrl": {
       "type": "string",
       "pattern": "^https://[a-z0-9.-]+/pro/manage/$",
