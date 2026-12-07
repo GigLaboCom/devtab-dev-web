@@ -1,0 +1,103 @@
+#!/usr/bin/env bash
+#
+# The whole purchase loop on this machine, with the site on
+# http://127.0.0.1:4321 instead of https://devtab.dev: starts the API
+# (script/api-dev, :8080 and 127.0.0.1:8081) and the built site
+# (script/site-server, 127.0.0.1:4321) with Stripe's sandbox, so every
+# address the API makes — checkout's success and cancel, the portal's return,
+# the sign-in mail's callback, the mails' links, the extension's plan links —
+# points at the local site. The API takes an http://127.0.0.1:<port> site
+# only in dev with DEVTAB_PAYMENTS_ENV=sandbox (never in prod, never live).
+# Ctrl-C stops both.
+#
+#   DEVTAB_PAYMENTS_API_KEY_FILE=<file> \
+#   DEVTAB_PAYMENTS_WEBHOOK_SECRET_FILE=<file> \
+#   script/local-stack [--build] [--extension-id <32 letters a-p>]...
+#
+# Needs: the local Supabase stack (script/auth-up; Mailpit on :54334 shows the
+# sign-in codes), the database (script/db-up, script/db-migrate), Stripe's
+# sandbox key and webhook secret as files (only their paths are passed; the
+# webhook reaches :8080 through a tunnel of your own, e.g. cloudflared).
+# --build runs `pnpm build` first (always when there is no build yet).
+# --extension-id adds an extension allowed to call the API besides the store
+# id and the unpacked development id (the local-licence build loaded from
+# another folder has its own id).
+#
+# The extension: in devtab-dev-extension,
+#   DEVTAB_LICENCE_KEYS_FILE=<this repo>/.state/signing/test-keys.json pnpm build:local-licence
+# and load .state/licence-builds/local unpacked (its Get Pro opens this site).
+#
+# Every DEVTAB_* variable passes through (DEVTAB_STRIPE_PUBLISHABLE_KEY turns
+# on the embedded checkout form; without it the hosted page is used).
+
+set -euo pipefail
+
+root="$(git -C "$(dirname "${BASH_SOURCE[0]}")" rev-parse --show-toplevel)"
+cd "$root"
+
+build=0
+origins="chrome-extension://niijoiacnoohghbelefcjnipmneklpfn,chrome-extension://midalbanecoidffkpmpmkhpledchmbke"
+while [[ $# -gt 0 ]]; do
+  case "$1" in
+    --build) build=1 ;;
+    --extension-id)
+      [[ "${2:-}" =~ ^[a-p]{32}$ ]] || { echo "--extension-id needs 32 letters a-p" >&2; exit 2; }
+      origins="$origins,chrome-extension://$2"
+      shift
+      ;;
+    *) echo "unknown argument: $1 (see the header of $0)" >&2; exit 2 ;;
+  esac
+  shift
+done
+
+for name in DEVTAB_PAYMENTS_API_KEY_FILE DEVTAB_PAYMENTS_WEBHOOK_SECRET_FILE; do
+  if [[ -z "${!name:-}" || ! -s "${!name}" ]]; then
+    echo "$name must name the Stripe sandbox's file (see the header of $0)" >&2
+    exit 2
+  fi
+done
+
+export DEVTAB_SITE_URL="${DEVTAB_SITE_URL:-http://127.0.0.1:4321}"
+export DEVTAB_PAYMENTS=stripe
+export DEVTAB_PAYMENTS_ENV=sandbox
+export DEVTAB_EXTENSION_ORIGINS="${DEVTAB_EXTENSION_ORIGINS:-$origins}"
+# The site's /pro/connect/ hands the licence to these extensions.
+export DEVTAB_EXTENSION_IDS="${DEVTAB_EXTENSION_IDS:-$(printf %s "$DEVTAB_EXTENSION_ORIGINS" | sed 's#chrome-extension://##g')}"
+export DEVTAB_GUEST_CHECKOUT="${DEVTAB_GUEST_CHECKOUT:-true}"
+export DEVTAB_STRIPE_MANAGED_PAYMENTS="${DEVTAB_STRIPE_MANAGED_PAYMENTS:-true}"
+export DEVTAB_STRIPE_PROMOTION_CODES="${DEVTAB_STRIPE_PROMOTION_CODES:-true}"
+export DEVTAB_TRIAL_DAYS="${DEVTAB_TRIAL_DAYS:-14}"
+export DEVTAB_TRIAL_PLAN="${DEVTAB_TRIAL_PLAN:-pro-monthly}"
+export DEVTAB_RATE_SIGN_IN_PER_IP="${DEVTAB_RATE_SIGN_IN_PER_IP:-1000}"
+if [[ -z "${DEVTAB_SUPABASE_SECRET_KEY_FILE:-}" && -s .state/supabase-secret-key ]]; then
+  export DEVTAB_SUPABASE_SECRET_KEY_FILE="$root/.state/supabase-secret-key"
+fi
+if [[ -n "${DEVTAB_STRIPE_PUBLISHABLE_KEY:-}" ]]; then
+  export DEVTAB_STRIPE_CHECKOUT_UI="${DEVTAB_STRIPE_CHECKOUT_UI:-embedded}"
+fi
+
+if [[ $build == 1 || ! -f dist/server/entry.mjs ]]; then
+  pnpm build
+fi
+
+pids=()
+stop() {
+  trap - INT TERM EXIT
+  for pid in "${pids[@]}"; do kill "$pid" 2>/dev/null || true; done
+  wait 2>/dev/null || true
+}
+trap stop INT TERM EXIT
+
+script/api-dev &
+pids+=($!)
+for _ in $(seq 1 600); do
+  curl -fsS -o /dev/null http://127.0.0.1:8080/api/healthz 2>/dev/null && break
+  kill -0 "${pids[0]}" 2>/dev/null || { echo "the API stopped" >&2; exit 1; }
+  sleep 1
+done
+script/site-server &
+pids+=($!)
+
+echo "local stack: site $DEVTAB_SITE_URL, API http://localhost:8080, Mailpit http://127.0.0.1:54334; Ctrl-C stops"
+# Until either stops (bash 3.2 has no `wait -n`).
+while kill -0 "${pids[0]}" 2>/dev/null && kill -0 "${pids[1]}" 2>/dev/null; do sleep 2; done

@@ -256,6 +256,19 @@ fn site_url(text: &str) -> Option<String> {
         .then(|| format!("https://{}", host.to_ascii_lowercase()))
 }
 
+/// `http://127.0.0.1:<port>` or `http://localhost:<port>`, with at most one
+/// slash after it: the site served on this machine (script/local-stack). The
+/// caller allows it only in a sandbox.
+fn local_site_url(text: &str) -> Option<String> {
+    let rest = text.strip_prefix("http://")?;
+    let rest = rest.strip_suffix('/').unwrap_or(rest);
+    let (host, port) = rest.split_once(':')?;
+    let host = host.to_ascii_lowercase();
+    let port_ok = port.parse::<u16>().is_ok_and(|p| p > 0) && !port.starts_with('0');
+    ((host == "127.0.0.1" || host == "localhost") && port_ok)
+        .then(|| format!("http://{host}:{port}"))
+}
+
 /// `http(s)://<host>[:<port>]`, with at most one slash after it, as the
 /// Supabase project's address: the slash dropped. `http` only in `dev` (the
 /// local stack).
@@ -691,12 +704,14 @@ impl Config {
     /// catalogue's `maxAge`.
     fn read_plans(&mut self, get: &impl Fn(&str) -> Option<String>, problems: &mut Vec<String>) {
         let config = self;
-        match get("DEVTAB_SITE_URL") {
-            Some(text) => match site_url(&text) {
+        let site_text = get("DEVTAB_SITE_URL");
+        match &site_text {
+            Some(text) => match site_url(text).or_else(|| local_site_url(text)) {
                 Some(url) => config.site_url = url,
                 None => problems.push(format!(
                     "DEVTAB_SITE_URL must be https:// and a host name, no port or path, such as \
-                     https://web.example.invalid; got `{text}`"
+                     https://web.example.invalid (or http://127.0.0.1:<port> / \
+                     http://localhost:<port> with a sandbox); got `{text}`"
                 )),
             },
             None if !config.env.is_dev() => {
@@ -728,6 +743,20 @@ impl Config {
 
         if config.payments.as_deref() == Some(stripe::ID) {
             config.stripe = read_stripe(config.env, get, problems);
+        }
+
+        // A site on this machine (http://127.0.0.1:<port>) only where no real
+        // money moves: never in prod, never with Stripe's live mode.
+        if config.site_url.starts_with("http://") {
+            let live = config.payments.as_deref() == Some(stripe::ID)
+                && get("DEVTAB_PAYMENTS_ENV").as_deref().map(str::trim) != Some("sandbox");
+            if config.env == Env::Prod || live {
+                problems.push(format!(
+                    "DEVTAB_SITE_URL={} (a site on this machine) is refused in prod and with \
+                     DEVTAB_PAYMENTS_ENV=live",
+                    config.site_url
+                ));
+            }
         }
 
         if let Some(text) = get("DEVTAB_PLANS_MAX_AGE") {
@@ -1330,6 +1359,59 @@ mod tests {
         ];
         pairs.extend_from_slice(extra);
         pairs
+    }
+
+    #[test]
+    fn a_site_on_this_machine_is_taken_only_in_a_sandbox() {
+        for (text, url) in [
+            ("http://127.0.0.1:4321", "http://127.0.0.1:4321"),
+            ("http://LocalHost:4321/", "http://localhost:4321"),
+        ] {
+            let config = load(&stripe_env(&[("DEVTAB_SITE_URL", text)])).unwrap();
+            assert_eq!(config.site_url, url);
+        }
+        // Development with the fake provider: no money either.
+        let config = load(&[
+            ("DEVTAB_DATABASE_URL", "postgres://u@h/db"),
+            ("DEVTAB_SITE_URL", "http://127.0.0.1:4321"),
+        ])
+        .unwrap();
+        assert_eq!(config.site_url, "http://127.0.0.1:4321");
+        // Stripe's live mode refuses it.
+        let mut live = stripe_env(&[("DEVTAB_SITE_URL", "http://127.0.0.1:4321")]);
+        live.retain(|(name, _)| *name != "DEVTAB_PAYMENTS_ENV");
+        live.push(("DEVTAB_PAYMENTS_ENV", "live"));
+        let err = load(&live).unwrap_err();
+        assert!(
+            err.0.iter().any(|p| p.contains("a site on this machine")),
+            "{err}"
+        );
+        // Prod refuses it.
+        let err = load(&[
+            ("DEVTAB_ENV", "prod"),
+            ("DEVTAB_DATABASE_URL", "postgres://u@h/db"),
+            ("DEVTAB_LICENCE_HOST", "licence.example.invalid"),
+            ("DEVTAB_EXTENSION_ORIGINS", ORIGIN),
+            ("DEVTAB_SITE_URL", "http://127.0.0.1:4321"),
+            ("DEVTAB_SUPABASE_URL", "https://project.example.invalid"),
+        ])
+        .unwrap_err();
+        assert!(
+            err.0.iter().any(|p| p.contains("a site on this machine")),
+            "{err}"
+        );
+        // Other hosts, no port, a path or https with a port stay refused.
+        for text in [
+            "http://192.168.1.5:4321",
+            "http://127.0.0.1",
+            "http://127.0.0.1:4321/pro",
+            "http://127.0.0.1:0",
+            "https://127.0.0.1:4321",
+            "http://evil.example.invalid:4321",
+        ] {
+            let err = load(&stripe_env(&[("DEVTAB_SITE_URL", text)])).unwrap_err();
+            assert!(err.0[0].contains("DEVTAB_SITE_URL"), "{text}: {err}");
+        }
     }
 
     #[test]

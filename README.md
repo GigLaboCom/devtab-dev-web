@@ -1441,22 +1441,24 @@ writes `server-catalogs.json` again.
 
 ### Commands
 
-| Command                       | What it does                                                                                                            |
-| ----------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
-| `script/db-up`                | Starts the local Supabase Postgres alone (port 54330, database `postgres`) and prints the URLs                          |
-| `script/db-migrate`           | Applies the migrations in `supabase/migrations/` that the local database does not have yet                              |
-| `script/db-reset`             | Recreates the local database and applies every migration from zero                                                      |
-| `script/api-dev`              | Runs the API against the local database as `devtab_api`, signing with a local test key                                  |
-| `script/auth-up`              | Starts the local stack for sign-in: Postgres, Auth, the gateway on 54332 and the mail catcher on 54334                  |
-| `script/site-server`          | Runs the built site's server on 127.0.0.1:4321 with the API and, when the stack runs, sign-in                           |
-| `node script/e2e-sign-in.ts`  | Signs in end to end against the running stack, API and site: the code and the link of a real local mail                 |
-| `script/sqlx-prepare`         | Writes the queries' offline data, `.sqlx/`, from the local database (`--check` compares)                                |
-| `script/contract-sync <path>` | Copies the extension's side of the contracts into `contract/*-v1/` (`--check` compares)                                 |
-| `script/gen`                  | Writes `contract/internal-openapi.json` and `src/lib/api/schema.gen.ts` (`--check` compares)                            |
-| `pnpm test:contract`          | The contract tests on the extension's side: tokens and catalogues through the copied modules                            |
-| `script/api-check`            | fmt, clippy with `-D warnings`, the tests (with the database), the `.sqlx/` check, `cargo deny`                         |
-| `script/check-migrations`     | Fails when a migration of `origin/main` (or another base) was edited, renamed or deleted                                |
-| `script/check-all`            | `pnpm check`, `script/gen --check`, `pnpm test:contract`, `script/check-migrations`, `script/api-check`: what CI checks |
+| Command                          | What it does                                                                                                            |
+| -------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| `script/db-up`                   | Starts the local Supabase Postgres alone (port 54330, database `postgres`) and prints the URLs                          |
+| `script/db-migrate`              | Applies the migrations in `supabase/migrations/` that the local database does not have yet                              |
+| `script/db-reset`                | Recreates the local database and applies every migration from zero                                                      |
+| `script/api-dev`                 | Runs the API against the local database as `devtab_api`, signing with a local test key                                  |
+| `script/auth-up`                 | Starts the local stack for sign-in: Postgres, Auth, the gateway on 54332 and the mail catcher on 54334                  |
+| `script/site-server`             | Runs the built site's server on 127.0.0.1:4321 with the API and, when the stack runs, sign-in                           |
+| `node script/e2e-sign-in.ts`     | Signs in end to end against the running stack, API and site: the code and the link of a real local mail                 |
+| `script/local-stack`             | API + site with the site at http://127.0.0.1:4321 and Stripe's sandbox: the whole purchase loop on this machine         |
+| `node script/e2e-local-loop.mjs` | That loop in Playwright with the local-licence extension build: buy, connect, manage, trial                             |
+| `script/sqlx-prepare`            | Writes the queries' offline data, `.sqlx/`, from the local database (`--check` compares)                                |
+| `script/contract-sync <path>`    | Copies the extension's side of the contracts into `contract/*-v1/` (`--check` compares)                                 |
+| `script/gen`                     | Writes `contract/internal-openapi.json` and `src/lib/api/schema.gen.ts` (`--check` compares)                            |
+| `pnpm test:contract`             | The contract tests on the extension's side: tokens and catalogues through the copied modules                            |
+| `script/api-check`               | fmt, clippy with `-D warnings`, the tests (with the database), the `.sqlx/` check, `cargo deny`                         |
+| `script/check-migrations`        | Fails when a migration of `origin/main` (or another base) was edited, renamed or deleted                                |
+| `script/check-all`               | `pnpm check`, `script/gen --check`, `pnpm test:contract`, `script/check-migrations`, `script/api-check`: what CI checks |
 
 ```bash
 script/db-up
@@ -1598,7 +1600,7 @@ inboxes that had one.
 | `DEVTAB_RATE_REFRESH_PER_INSTALLATION`    | `6`                                                  | requests an hour, by licence and installation                         |
 | `DEVTAB_RATE_DEACTIVATE_PER_INSTALLATION` | `10`                                                 | requests an hour, by licence and installation                         |
 | `DEVTAB_RATE_PLANS_PER_IP`                | `60`                                                 | `GET /v1/plans`: requests a minute, by client address                 |
-| `DEVTAB_SITE_URL`                         | `https://web.example.invalid` in `dev`               | required outside `dev`: `https://<host>`, checkout, manage            |
+| `DEVTAB_SITE_URL`                         | `https://web.example.invalid` in `dev`               | `https://<host>`; `http://127.0.0.1:<port>` only in a sandbox         |
 | `DEVTAB_PAYMENTS`                         | `fake` in `dev`; none otherwise                      | `fake` or `stripe`: whose prices are served; `fake` refused in `prod` |
 | `DEVTAB_PAYMENTS_ENV`                     | none: required with `stripe`                         | `sandbox` or `live`; `prod` takes `live` only                         |
 | `DEVTAB_PAYMENTS_API_KEY_FILE`            | none: required with `stripe`                         | the file of a restricted key of that mode, `rk_test_…`/`rk_live_…`    |
