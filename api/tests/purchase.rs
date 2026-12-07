@@ -84,7 +84,7 @@ impl EventSource for Double {
     }
 
     fn signals(&self, kind: &str, object: &Value) -> Vec<Signal> {
-        subscriptions::signals(kind, object)
+        subscriptions::signals(kind, object, "devtab")
     }
 
     fn subscription<'a>(&'a self, id: &'a str) -> ProviderFuture<'a, SubscriptionSnapshot> {
@@ -253,6 +253,7 @@ impl World {
             customer: customer.to_owned(),
             period_paid: true,
             checkout: None,
+            ours: true,
         }
     }
 
@@ -373,7 +374,7 @@ impl World {
 fn session(checkout: Uuid, customer: &str, subscription: &str) -> Value {
     json!({
         "id": format!("cs_{}", Uuid::new_v4().simple()), "object": "checkout.session",
-        "mode": "subscription", "client_reference_id": checkout.to_string(),
+        "mode": "subscription", "metadata": { "store_id": "devtab" }, "client_reference_id": checkout.to_string(),
         "customer": customer, "subscription": subscription,
     })
 }
@@ -614,6 +615,38 @@ async fn a_customer_of_another_account_or_a_paid_subscription_without_our_checko
         matches!(&err, ProcessError::Permanent(m) if m.contains("no checkout")),
         "{err}"
     );
+
+    // Another store's paid subscription on the shared account, at a price no
+    // plan of ours has: skipped, no alarm, no licence.
+    let (theirs, their_cus) = ids();
+    let mut snapshot = world.snapshot(&theirs, &their_cus, now + Duration::days(30));
+    snapshot.price_id = "price_of_another_store".to_owned();
+    snapshot.ours = false;
+    double.set(snapshot);
+    for kind in ["customer.subscription.created", "invoice.paid"] {
+        let object = if kind == "invoice.paid" {
+            paid_invoice(&theirs)
+        } else {
+            json!({ "id": theirs })
+        };
+        let event = world.event(kind, object, now).await;
+        assert_eq!(
+            world.process(&double, event, now).await.unwrap(),
+            Processed::Ignored,
+            "{kind}"
+        );
+    }
+    // Its session never reaches the subscription.
+    let mut their_session = session(checkout, &their_cus, &theirs);
+    their_session["metadata"] = json!({ "store_id": "giglabo-mp" });
+    let event = world
+        .event("checkout.session.completed", their_session, now)
+        .await;
+    assert_eq!(
+        world.process(&double, event, now).await.unwrap(),
+        Processed::Ignored
+    );
+    assert!(world.licences_of(&theirs).await.is_empty());
     world.clean().await;
 }
 
@@ -674,6 +707,7 @@ fn payments(api_url: &str) -> Payments {
         api_version: stripe::DEFAULT_API_VERSION.to_owned(),
         timeout_s: 5,
         webhook_tolerance_s: 300,
+        store: "devtab".to_owned(),
     };
     let key = ApiKey::parse("rk_test_purchase", StripeMode::Sandbox).unwrap();
     Payments {

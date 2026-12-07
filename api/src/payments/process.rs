@@ -12,6 +12,10 @@
 //! invoice, which arrive together in either order) cannot both find no
 //! licence and issue two.
 //!
+//! The provider account may be shared with other stores (D84): a
+//! subscription that is not ours ([`SubscriptionSnapshot::ours`]) is skipped
+//! before its price is looked up, and the event is `ignored`, not an alarm.
+//!
 //! A licence is issued only from one of our checkouts, to the person who
 //! started it (never by an address in the event): the provider's customer is
 //! tied to that person, the key is kept to be shown once, and the checkout is
@@ -90,6 +94,9 @@ pub enum LicenceChange {
     Unchanged,
     /// No licence, and none due yet.
     Waiting,
+    /// Not our subscription: another store's on a shared account, or one made
+    /// by hand at the provider. Nothing was read or changed.
+    Foreign,
 }
 
 /// What processing uses besides the provider: `accounts` invites the buyers
@@ -137,14 +144,17 @@ pub async fn process_event(
                 subscription,
                 ..
             } => {
-                acted = true;
-                sync_subscription(conn, source, hooks, &subscription, Some(checkout), now).await?;
+                let change =
+                    sync_subscription(conn, source, hooks, &subscription, Some(checkout), now)
+                        .await?;
+                acted |= change != LicenceChange::Foreign;
             }
             Signal::SubscriptionChanged { subscription }
             | Signal::InvoicePaid { subscription }
             | Signal::PaymentFailed { subscription } => {
-                acted = true;
-                sync_subscription(conn, source, hooks, &subscription, None, now).await?;
+                let change =
+                    sync_subscription(conn, source, hooks, &subscription, None, now).await?;
+                acted |= change != LicenceChange::Foreign;
             }
             Signal::Refunded { charge } => {
                 acted = true;
@@ -202,6 +212,14 @@ pub async fn sync_subscription(
     let provider = source.id();
     lock(conn, provider, subscription).await?;
     let snapshot = source.subscription(subscription).await?;
+    if !snapshot.ours {
+        tracing::info!(
+            provider,
+            subscription,
+            "not a subscription of this store: skipped"
+        );
+        return Ok(LicenceChange::Foreign);
+    }
     let price = plans::find_price(&mut *conn, provider, &snapshot.price_id)
         .await?
         .ok_or_else(|| {

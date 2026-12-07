@@ -11,19 +11,23 @@ use serde_json::Value;
 use time::OffsetDateTime;
 use uuid::Uuid;
 
-use super::{CHECKOUT_METADATA_KEY, StripeProvider, is_object_id, text};
+use super::{CHECKOUT_METADATA_KEY, STORE_METADATA_KEY, StripeProvider, is_object_id, text};
 use crate::payments::{
     EventSource, PaymentSnapshot, ProviderError, ProviderFuture, Signal, SubscriptionSnapshot,
     SubscriptionStatus,
 };
 
-/// What an event of `kind` about `object` (its `data.object`) means to us.
-pub fn signals(kind: &str, object: &Value) -> Vec<Signal> {
+/// What an event of `kind` about `object` (its `data.object`) means to
+/// `store`: a session counts only with our store in its metadata; a
+/// subscription or invoice whose metadata names another store is skipped
+/// here, and one that names none is read and skipped unless it is ours
+/// ([`SubscriptionSnapshot::ours`]).
+pub fn signals(kind: &str, object: &Value, store: &str) -> Vec<Signal> {
     let str_field = |name: &str| object.get(name).and_then(Value::as_str).map(str::to_owned);
     let signal = match kind {
-        "checkout.session.completed" => checkout_completed(object),
+        "checkout.session.completed" => checkout_completed(object, store),
         "checkout.session.async_payment_succeeded" | "checkout.session.async_payment_failed" => {
-            ours(object)
+            ours(object, store)
                 .and(str_field("subscription"))
                 .map(|subscription| Signal::SubscriptionChanged { subscription })
         }
@@ -31,14 +35,14 @@ pub fn signals(kind: &str, object: &Value) -> Vec<Signal> {
         | "customer.subscription.updated"
         | "customer.subscription.deleted"
         | "customer.subscription.paused"
-        | "customer.subscription.resumed" => {
-            str_field("id").map(|subscription| Signal::SubscriptionChanged { subscription })
-        }
-        "invoice.paid" => {
-            invoice_subscription(object).map(|subscription| Signal::InvoicePaid { subscription })
-        }
+        | "customer.subscription.resumed" => str_field("id")
+            .filter(|_| !of_another_store(object.get("metadata"), store))
+            .map(|subscription| Signal::SubscriptionChanged { subscription }),
+        "invoice.paid" => invoice_subscription(object, store)
+            .map(|subscription| Signal::InvoicePaid { subscription }),
         "invoice.payment_failed" | "invoice.payment_action_required" => {
-            invoice_subscription(object).map(|subscription| Signal::PaymentFailed { subscription })
+            invoice_subscription(object, store)
+                .map(|subscription| Signal::PaymentFailed { subscription })
         }
         "charge.refunded" => str_field("id").map(|charge| Signal::Refunded { charge }),
         "charge.dispute.closed" => str_field("id").map(|dispute| Signal::DisputeClosed { dispute }),
@@ -47,10 +51,22 @@ pub fn signals(kind: &str, object: &Value) -> Vec<Signal> {
     vec![signal.unwrap_or(Signal::Ignored)]
 }
 
-/// Our checkout id, when the session is ours (a subscription checkout with
-/// our id as its client reference).
-fn ours(session: &Value) -> Option<Uuid> {
-    if session.get("mode").and_then(Value::as_str) != Some("subscription") {
+/// The store `metadata` names.
+fn store_of(metadata: Option<&Value>) -> Option<&str> {
+    metadata?.get(STORE_METADATA_KEY)?.as_str()
+}
+
+/// `metadata` names a store, and not `store`.
+fn of_another_store(metadata: Option<&Value>, store: &str) -> bool {
+    store_of(metadata).is_some_and(|named| named != store)
+}
+
+/// Our checkout id, when the session is ours (a subscription checkout of
+/// our store, with our id as its client reference).
+fn ours(session: &Value, store: &str) -> Option<Uuid> {
+    if session.get("mode").and_then(Value::as_str) != Some("subscription")
+        || store_of(session.get("metadata")) != Some(store)
+    {
         return None;
     }
     session
@@ -59,8 +75,8 @@ fn ours(session: &Value) -> Option<Uuid> {
         .and_then(|id| Uuid::parse_str(id).ok())
 }
 
-fn checkout_completed(session: &Value) -> Option<Signal> {
-    let checkout = ours(session)?;
+fn checkout_completed(session: &Value, store: &str) -> Option<Signal> {
+    let checkout = ours(session, store)?;
     let id_of = |name: &str| {
         session.get(name).and_then(|value| match value {
             Value::String(id) => Some(id.clone()),
@@ -77,14 +93,18 @@ fn checkout_completed(session: &Value) -> Option<Signal> {
 }
 
 /// `parent.subscription_details.subscription` of an invoice whose parent is
-/// a subscription.
-fn invoice_subscription(invoice: &Value) -> Option<String> {
+/// a subscription, unless the subscription's metadata (which Stripe copies
+/// there) names another store than `store`.
+fn invoice_subscription(invoice: &Value, store: &str) -> Option<String> {
     let parent = invoice.get("parent")?;
     if parent.get("type").and_then(Value::as_str) != Some("subscription_details") {
         return None;
     }
-    parent
-        .get("subscription_details")?
+    let details = parent.get("subscription_details")?;
+    if of_another_store(details.get("metadata"), store) {
+        return None;
+    }
+    details
         .get("subscription")
         .and_then(Value::as_str)
         .map(str::to_owned)
@@ -106,7 +126,7 @@ impl StripeProvider {
                 &[("expand[]", "latest_invoice")],
             )
             .await?;
-        read_subscription(&subscription)
+        read_subscription(&subscription, &self.settings.store)
     }
 
     /// The payment behind a refunded charge.
@@ -187,7 +207,9 @@ impl StripeProvider {
             .client
             .get(&format!("/v1/invoices/{invoice}"), &[])
             .await?;
-        Ok(invoice_subscription(&invoice))
+        // A refund or a dispute changes only a licence this server issued for
+        // the subscription; another store's invoice finds none.
+        Ok(invoice_subscription(&invoice, &self.settings.store))
     }
 }
 
@@ -197,7 +219,7 @@ impl EventSource for StripeProvider {
     }
 
     fn signals(&self, kind: &str, object: &Value) -> Vec<Signal> {
-        signals(kind, object)
+        signals(kind, object, &self.settings.store)
     }
 
     fn subscription<'a>(&'a self, id: &'a str) -> ProviderFuture<'a, SubscriptionSnapshot> {
@@ -228,8 +250,11 @@ pub fn checkout_email(session: &Value) -> Option<String> {
         .map(str::to_owned)
 }
 
-/// A Subscription object with `latest_invoice` expanded.
-pub fn read_subscription(subscription: &Value) -> Result<SubscriptionSnapshot, ProviderError> {
+/// A Subscription object with `latest_invoice` expanded, as `store` sees it.
+pub fn read_subscription(
+    subscription: &Value,
+    store: &str,
+) -> Result<SubscriptionSnapshot, ProviderError> {
     let id = text(subscription, "id")?;
     let status = match text(subscription, "status")?.as_str() {
         // No trials are offered; a trialing subscription would be running.
@@ -296,6 +321,10 @@ pub fn read_subscription(subscription: &Value) -> Result<SubscriptionSnapshot, P
         .and_then(|metadata| metadata.get(CHECKOUT_METADATA_KEY))
         .and_then(Value::as_str)
         .and_then(|id| Uuid::parse_str(id).ok());
+    let ours = match store_of(subscription.get("metadata")) {
+        Some(named) => named == store,
+        None => checkout.is_some(),
+    };
     Ok(SubscriptionSnapshot {
         id,
         status,
@@ -306,6 +335,7 @@ pub fn read_subscription(subscription: &Value) -> Result<SubscriptionSnapshot, P
         customer,
         period_paid,
         checkout,
+        ours,
     })
 }
 
@@ -316,9 +346,10 @@ mod tests {
     use super::*;
 
     const CHECKOUT: &str = "00000000-0000-0000-0000-000000000001";
+    const STORE: &str = "devtab";
 
     fn one(kind: &str, object: &Value) -> Signal {
-        let mut list = signals(kind, object);
+        let mut list = signals(kind, object, STORE);
         assert_eq!(list.len(), 1);
         list.remove(0)
     }
@@ -326,7 +357,7 @@ mod tests {
     #[test]
     fn a_completed_checkout_of_ours_is_read_and_others_are_ignored() {
         let session = json!({
-            "id": "cs_1", "mode": "subscription", "client_reference_id": CHECKOUT,
+            "id": "cs_1", "mode": "subscription", "metadata": {"store_id": "devtab"}, "client_reference_id": CHECKOUT,
             "customer": "cus_1", "subscription": {"id": "sub_1"},
         });
         assert_eq!(
@@ -358,7 +389,7 @@ mod tests {
         assert_eq!(
             one(
                 "checkout.session.async_payment_succeeded",
-                &json!({"mode": "subscription", "client_reference_id": CHECKOUT, "subscription": "sub_2"})
+                &json!({"mode": "subscription", "metadata": {"store_id": "devtab"}, "client_reference_id": CHECKOUT, "subscription": "sub_2"})
             ),
             sub("sub_2")
         );
@@ -422,6 +453,62 @@ mod tests {
         );
     }
 
+    #[test]
+    fn events_about_another_store_s_objects_are_ignored() {
+        let session = |metadata: Value| {
+            json!({"id": "cs_1", "mode": "subscription", "client_reference_id": CHECKOUT,
+                   "metadata": metadata, "customer": "c", "subscription": "s"})
+        };
+        for metadata in [
+            json!({"store_id": "giglabo-mp"}),
+            json!({}),
+            json!({"devtab_checkout": CHECKOUT}),
+        ] {
+            assert_eq!(
+                one("checkout.session.completed", &session(metadata.clone())),
+                Signal::Ignored,
+                "{metadata}"
+            );
+        }
+        let theirs = json!({"id": "sub_9", "metadata": {"store_id": "giglabo-mp"}});
+        assert_eq!(
+            one("customer.subscription.updated", &theirs),
+            Signal::Ignored
+        );
+        // No store named: read, and skipped then unless ours.
+        assert_eq!(
+            one(
+                "customer.subscription.updated",
+                &json!({"id": "sub_9", "metadata": {}})
+            ),
+            Signal::SubscriptionChanged {
+                subscription: "sub_9".to_owned()
+            }
+        );
+        let invoice = json!({"id": "in_9", "parent": {"type": "subscription_details",
+            "subscription_details": {"subscription": "sub_9", "metadata": {"store_id": "other"}}}});
+        assert_eq!(one("invoice.paid", &invoice), Signal::Ignored);
+        assert_eq!(one("invoice.payment_failed", &invoice), Signal::Ignored);
+    }
+
+    #[test]
+    fn a_subscription_is_ours_by_its_store_or_without_one_by_our_checkout() {
+        let mut ours = subscription("active", "paid");
+        ours["metadata"]["store_id"] = json!(STORE);
+        assert!(read_subscription(&ours, STORE).unwrap().ours);
+        assert!(
+            read_subscription(&subscription("active", "paid"), STORE)
+                .unwrap()
+                .ours
+        );
+        let mut theirs = subscription("active", "paid");
+        theirs["metadata"]["store_id"] = json!("giglabo-mp");
+        assert!(!read_subscription(&theirs, STORE).unwrap().ours);
+        let mut by_hand = subscription("active", "paid");
+        by_hand["metadata"] = json!({});
+        assert!(!read_subscription(&by_hand, STORE).unwrap().ours);
+    }
+
     fn subscription(status: &str, invoice: &str) -> Value {
         json!({
             "id": "sub_1", "status": status, "customer": "cus_1",
@@ -434,7 +521,7 @@ mod tests {
 
     #[test]
     fn a_subscription_s_state_is_read_from_its_item_and_latest_invoice() {
-        let snapshot = read_subscription(&subscription("active", "paid")).unwrap();
+        let snapshot = read_subscription(&subscription("active", "paid"), STORE).unwrap();
         assert_eq!(snapshot.status, SubscriptionStatus::Active);
         assert_eq!(snapshot.price_id, "price_month");
         assert_eq!(snapshot.current_period_end.unix_timestamp(), 1_796_083_200);
@@ -443,7 +530,7 @@ mod tests {
         assert_eq!(snapshot.customer, "cus_1");
         assert_eq!(snapshot.checkout, Uuid::parse_str(CHECKOUT).ok());
         assert!(
-            !read_subscription(&subscription("active", "open"))
+            !read_subscription(&subscription("active", "open"), STORE)
                 .unwrap()
                 .period_paid
         );
@@ -456,7 +543,7 @@ mod tests {
             ("incomplete_expired", SubscriptionStatus::Ended),
         ] {
             assert_eq!(
-                read_subscription(&subscription(status, "open"))
+                read_subscription(&subscription(status, "open"), STORE)
                     .unwrap()
                     .status,
                 want
@@ -464,11 +551,15 @@ mod tests {
         }
         let mut cancel_at = subscription("active", "paid");
         cancel_at["cancel_at"] = json!(1_796_083_200);
-        assert!(read_subscription(&cancel_at).unwrap().cancel_at_period_end);
+        assert!(
+            read_subscription(&cancel_at, STORE)
+                .unwrap()
+                .cancel_at_period_end
+        );
         let mut two_items = subscription("active", "paid");
         two_items["items"]["data"] = json!([{"price": {"id": "a"}}, {"price": {"id": "b"}}]);
         assert!(matches!(
-            read_subscription(&two_items),
+            read_subscription(&two_items, STORE),
             Err(ProviderError::Refused(_))
         ));
     }

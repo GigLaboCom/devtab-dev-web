@@ -202,6 +202,7 @@ fn settings(api_url: &str, ui: CheckoutUi, managed: bool) -> StripeSettings {
         api_version: DEFAULT_API_VERSION.to_owned(),
         timeout_s: 5,
         webhook_tolerance_s: 300,
+        store: "devtab".to_owned(),
     }
 }
 
@@ -336,6 +337,8 @@ async fn a_hosted_checkout_with_managed_payments() {
         ("client_reference_id", id.as_str()),
         ("metadata[devtab_checkout]", id.as_str()),
         ("subscription_data[metadata][devtab_checkout]", id.as_str()),
+        ("metadata[store_id]", "devtab"),
+        ("subscription_data[metadata][store_id]", "devtab"),
         ("success_url", "https://web.example.invalid/pro/thanks/"),
         ("cancel_url", "https://web.example.invalid/pro/"),
         ("locale", "en"),

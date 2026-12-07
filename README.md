@@ -1566,6 +1566,7 @@ inboxes that had one.
 | `DEVTAB_STRIPE_API_URL`                   | `https://api.stripe.com`                             | `https://<host>[:port]`; `http` to the loopback address in `dev` only |
 | `DEVTAB_STRIPE_TIMEOUT`                   | `8`                                                  | seconds per attempt of a request, 1 to 60                             |
 | `DEVTAB_STRIPE_WEBHOOK_TOLERANCE`         | `300`                                                | seconds a webhook's signature stays valid, 60 to 600                  |
+| `DEVTAB_STRIPE_STORE`                     | `devtab`                                             | `metadata.store_id` on a shared account; others' events are skipped   |
 | `DEVTAB_PLANS_MAX_AGE`                    | `86400`                                              | `maxAge` of `GET /v1/plans`, 3600 to 604800 seconds                   |
 | `DEVTAB_SUPABASE_URL`                     | none in `dev`; required otherwise                    | the project (`script/api-dev`: http://127.0.0.1:54332): JWKS          |
 | `DEVTAB_JWT_ISSUER`                       | `<DEVTAB_SUPABASE_URL>/auth/v1`                      | the access tokens' `iss`                                              |

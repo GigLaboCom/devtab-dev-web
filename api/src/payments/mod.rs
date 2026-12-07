@@ -135,6 +135,12 @@ pub struct SubscriptionSnapshot {
     pub period_paid: bool,
     /// Our checkout, from the subscription's metadata.
     pub checkout: Option<Uuid>,
+    /// Started by this store: its metadata names our store, or names no
+    /// store and our checkout. A provider account may be shared with other
+    /// stores (D84), and a subscription made by hand in the provider's
+    /// dashboard is no one's: neither is ours, and both are skipped without
+    /// an alarm.
+    pub ours: bool,
 }
 
 /// What an event means to us, read from it without the network.

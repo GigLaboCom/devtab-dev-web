@@ -127,6 +127,22 @@ pub struct StripeSettings {
     /// `DEVTAB_STRIPE_WEBHOOK_TOLERANCE`: seconds a webhook's signature
     /// stays valid after Stripe made it.
     pub webhook_tolerance_s: u32,
+    /// `DEVTAB_STRIPE_STORE`: this store's name on a Stripe account shared
+    /// with other stores (D84). Every checkout and subscription it starts
+    /// carries it as `metadata.store_id`; events about objects of another
+    /// store are skipped.
+    pub store: String,
+}
+
+/// The store's name unless `DEVTAB_STRIPE_STORE` names another.
+pub const DEFAULT_STORE: &str = "devtab";
+
+/// Whether `text` may name a store: `[a-z0-9_-]{1,40}`.
+pub fn is_store_name(text: &str) -> bool {
+    (1..=40).contains(&text.len())
+        && text
+            .bytes()
+            .all(|b| b.is_ascii_lowercase() || b.is_ascii_digit() || b == b'_' || b == b'-')
 }
 
 /// Whether `text` is an API version as Stripe writes it, `YYYY-MM-DD.name`,
@@ -194,6 +210,10 @@ pub struct CheckoutStart {
 /// The metadata key that ties Stripe's objects to our checkout.
 pub const CHECKOUT_METADATA_KEY: &str = "devtab_checkout";
 
+/// The metadata key that names the store an object belongs to; the other
+/// stores on a shared account use the same.
+pub const STORE_METADATA_KEY: &str = "store_id";
+
 /// Stripe as a payment provider.
 #[derive(Debug, Clone)]
 pub struct StripeProvider {
@@ -248,6 +268,14 @@ impl StripeProvider {
             (
                 format!("subscription_data[metadata][{CHECKOUT_METADATA_KEY}]"),
                 checkout,
+            ),
+            (
+                format!("metadata[{STORE_METADATA_KEY}]"),
+                self.settings.store.clone(),
+            ),
+            (
+                format!("subscription_data[metadata][{STORE_METADATA_KEY}]"),
+                self.settings.store.clone(),
             ),
         ];
         if let Some(min) = request.adjustable_from {
