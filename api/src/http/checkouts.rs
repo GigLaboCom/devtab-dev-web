@@ -180,8 +180,10 @@ async fn begin(
     let plan = plans::find(pool, &body.plan)
         .await?
         .ok_or(AppError::PlanUnknown)?;
-    let on_sale =
-        plan.kind == "subscription" && plan.available && plan.until.is_none_or(|until| until > now);
+    let one_time = plan.kind == "one_time";
+    let on_sale = (plan.kind == "subscription" || one_time)
+        && plan.available
+        && plan.until.is_none_or(|until| until > now);
     if !on_sale {
         return Err(AppError::PlanUnavailable);
     }
@@ -223,6 +225,7 @@ async fn begin(
         quantity,
         adjustable_from,
         customer: customer.map(|c| c.provider_customer_id),
+        one_time,
         locale: Some(locale.to_owned()),
         success_url: format!("{site}{prefix}/pro/thanks/?ref={id}"),
         cancel_url: format!("{site}{prefix}/pro/"),

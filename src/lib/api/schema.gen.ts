@@ -479,10 +479,12 @@ export interface components {
             members: number;
         };
         /**
-         * @description A subscription's billing period.
+         * @description A subscription's billing period, or `lifetime`: paid once, no end. An
+         *     extension that knows only `month` and `year` skips a lifetime plan and
+         *     shows the rest (the plans contract, `contract/plans-v1`).
          * @enum {string}
          */
-        Term: "month" | "year";
+        Term: "month" | "year" | "lifetime";
     };
     responses: never;
     parameters: never;

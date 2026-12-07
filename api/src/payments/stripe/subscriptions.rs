@@ -13,8 +13,8 @@ use uuid::Uuid;
 
 use super::{CHECKOUT_METADATA_KEY, STORE_METADATA_KEY, StripeProvider, is_object_id, text};
 use crate::payments::{
-    EventSource, PaymentSnapshot, ProviderError, ProviderFuture, Signal, SubscriptionSnapshot,
-    SubscriptionStatus,
+    EventSource, OrderSnapshot, PaymentSnapshot, ProviderError, ProviderFuture, Signal,
+    SubscriptionSnapshot, SubscriptionStatus,
 };
 
 /// What an event of `kind` about `object` (its `data.object`) means to
@@ -25,12 +25,19 @@ use crate::payments::{
 pub fn signals(kind: &str, object: &Value, store: &str) -> Vec<Signal> {
     let str_field = |name: &str| object.get(name).and_then(Value::as_str).map(str::to_owned);
     let signal = match kind {
-        "checkout.session.completed" => checkout_completed(object, store),
-        "checkout.session.async_payment_succeeded" | "checkout.session.async_payment_failed" => {
-            ours(object, store)
-                .and(str_field("subscription"))
-                .map(|subscription| Signal::SubscriptionChanged { subscription })
+        "checkout.session.completed" => {
+            order_completed(object, store).or_else(|| checkout_completed(object, store))
         }
+        "checkout.session.async_payment_succeeded" => {
+            order_completed(object, store).or_else(|| {
+                ours(object, store)
+                    .and(str_field("subscription"))
+                    .map(|subscription| Signal::SubscriptionChanged { subscription })
+            })
+        }
+        "checkout.session.async_payment_failed" => ours(object, store)
+            .and(str_field("subscription"))
+            .map(|subscription| Signal::SubscriptionChanged { subscription }),
         "customer.subscription.created"
         | "customer.subscription.updated"
         | "customer.subscription.deleted"
@@ -73,6 +80,21 @@ fn ours(session: &Value, store: &str) -> Option<Uuid> {
         .get("client_reference_id")
         .and_then(Value::as_str)
         .and_then(|id| Uuid::parse_str(id).ok())
+}
+
+/// A one-time checkout of our store with our id as its client reference.
+fn order_completed(session: &Value, store: &str) -> Option<Signal> {
+    if session.get("mode").and_then(Value::as_str) != Some("payment")
+        || store_of(session.get("metadata")) != Some(store)
+    {
+        return None;
+    }
+    let checkout = session
+        .get("client_reference_id")
+        .and_then(Value::as_str)
+        .and_then(|id| Uuid::parse_str(id).ok())?;
+    let session = session.get("id").and_then(Value::as_str)?.to_owned();
+    Some(Signal::OrderCompleted { checkout, session })
 }
 
 fn checkout_completed(session: &Value, store: &str) -> Option<Signal> {
@@ -138,6 +160,7 @@ impl StripeProvider {
         let refunded_fully = charge.get("refunded").and_then(Value::as_bool) == Some(true);
         Ok(PaymentSnapshot {
             subscription: self.subscription_of_payment(&charge).await?,
+            order: payment_intent(&charge),
             refunded_fully,
             dispute_lost: false,
         })
@@ -152,9 +175,23 @@ impl StripeProvider {
         let dispute_lost = dispute.get("status").and_then(Value::as_str) == Some("lost");
         Ok(PaymentSnapshot {
             subscription: self.subscription_of_payment(&dispute).await?,
+            order: payment_intent(&dispute),
             refunded_fully: false,
             dispute_lost,
         })
+    }
+
+    /// A one-time Checkout Session now: paid or not, its payment intent and
+    /// customer.
+    pub async fn fetch_order(&self, id: &str) -> Result<OrderSnapshot, ProviderError> {
+        if !is_object_id(id) {
+            return Err(ProviderError::NotFound(format!("checkout session `{id}`")));
+        }
+        let session = self
+            .client
+            .get(&format!("/v1/checkout/sessions/{id}"), &[])
+            .await?;
+        Ok(read_order(&session))
     }
 
     /// The address the buyer typed in a Checkout Session: its
@@ -236,6 +273,35 @@ impl EventSource for StripeProvider {
 
     fn checkout_email<'a>(&'a self, id: &'a str) -> ProviderFuture<'a, Option<String>> {
         Box::pin(self.fetch_checkout_email(id))
+    }
+
+    fn order<'a>(&'a self, id: &'a str) -> ProviderFuture<'a, OrderSnapshot> {
+        Box::pin(self.fetch_order(id))
+    }
+}
+
+/// The payment intent a charge or dispute belongs to.
+fn payment_intent(object: &Value) -> Option<String> {
+    match object.get("payment_intent")? {
+        Value::String(id) => Some(id.clone()),
+        object @ Value::Object(_) => object.get("id").and_then(Value::as_str).map(str::to_owned),
+        _ => None,
+    }
+}
+
+/// A one-time Checkout Session: paid when its `payment_status` is `paid`.
+pub fn read_order(session: &Value) -> OrderSnapshot {
+    let id_of = |name: &str| match session.get(name) {
+        Some(Value::String(id)) => Some(id.clone()),
+        Some(object @ Value::Object(_)) => {
+            object.get("id").and_then(Value::as_str).map(str::to_owned)
+        }
+        _ => None,
+    };
+    OrderSnapshot {
+        paid: session.get("payment_status").and_then(Value::as_str) == Some("paid"),
+        order: id_of("payment_intent"),
+        customer: id_of("customer"),
     }
 }
 
@@ -450,6 +516,36 @@ mod tests {
         assert_eq!(
             checkout_email(&json!({"customer_details": {"email": ""}})),
             None
+        );
+    }
+
+    #[test]
+    fn a_one_time_checkout_of_ours_is_an_order() {
+        let session = json!({"id": "cs_9", "mode": "payment", "client_reference_id": CHECKOUT,
+                             "metadata": {"store_id": STORE}, "payment_intent": "pi_1"});
+        let want = Signal::OrderCompleted {
+            checkout: Uuid::parse_str(CHECKOUT).unwrap(),
+            session: "cs_9".to_owned(),
+        };
+        assert_eq!(one("checkout.session.completed", &session), want);
+        assert_eq!(
+            one("checkout.session.async_payment_succeeded", &session),
+            want
+        );
+        let mut theirs = session.clone();
+        theirs["metadata"]["store_id"] = json!("giglabo-mp");
+        assert_eq!(one("checkout.session.completed", &theirs), Signal::Ignored);
+        let order = read_order(
+            &json!({"payment_status": "paid", "payment_intent": {"id": "pi_1"},
+                                       "customer": "cus_1"}),
+        );
+        assert!(order.paid);
+        assert_eq!(order.order.as_deref(), Some("pi_1"));
+        assert_eq!(order.customer.as_deref(), Some("cus_1"));
+        assert!(!read_order(&json!({"payment_status": "unpaid"})).paid);
+        assert_eq!(
+            payment_intent(&json!({"payment_intent": "pi_2"})).as_deref(),
+            Some("pi_2")
         );
     }
 

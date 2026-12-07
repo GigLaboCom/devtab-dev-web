@@ -31,6 +31,8 @@ export default {
       listLabel: 'Planos Pro',
       perMonth: 'por mês',
       perYear: 'por ano',
+      // English placeholder: awaits its working translation (D55).
+      once: 'once',
       perMemberMonth: 'por membro por mês',
       perMemberYear: 'por membro por ano',
       fromMembers: '{price} cada, a partir de {count} membros',

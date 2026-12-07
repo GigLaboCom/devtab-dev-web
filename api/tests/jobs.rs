@@ -39,6 +39,7 @@ async fn complimentary(conn: &mut PgConnection) -> Uuid {
             cancel_at_period_end: false,
             provider: None,
             provider_subscription_id: None,
+            provider_order_id: None,
             key_hash: &new_key.hash,
             key_hint: &new_key.hint,
             note: None,

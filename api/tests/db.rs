@@ -458,6 +458,7 @@ async fn subscription(tx: &mut PgConnection, user: Uuid, customer: Uuid) -> Uuid
             cancel_at_period_end: false,
             provider: Some("test"),
             provider_subscription_id: Some(&format!("sub_TEST_{}", Uuid::new_v4())),
+            provider_order_id: None,
             key_hash: &new_key.hash,
             key_hint: &new_key.hint,
             note: None,

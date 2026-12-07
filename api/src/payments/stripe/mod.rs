@@ -175,6 +175,9 @@ pub struct CheckoutRequest {
     pub adjustable_from: Option<u32>,
     /// The buyer's Stripe customer, when the account already has one.
     pub customer: Option<String>,
+    /// A one-time purchase (the lifetime plan): Checkout in `payment` mode,
+    /// no subscription; Stripe makes a customer when none is named.
+    pub one_time: bool,
     /// The checkout's language (`en`, `ru`, `pt-BR`, …, all of them Stripe's
     /// too); Stripe's own choice without.
     pub locale: Option<String>,
@@ -253,8 +256,24 @@ impl StripeProvider {
     /// The form of `POST /v1/checkout/sessions` for `request`.
     pub fn checkout_form(&self, request: &CheckoutRequest) -> Vec<(String, String)> {
         let checkout = request.checkout_id.to_string();
+        let store = self.settings.store.clone();
+        // A subscription's metadata goes on the subscription, a one-time
+        // purchase's on its payment, so that later events carry it too.
+        let carrier = if request.one_time {
+            "payment_intent_data"
+        } else {
+            "subscription_data"
+        };
         let mut form: Vec<(String, String)> = vec![
-            ("mode".into(), "subscription".into()),
+            (
+                "mode".into(),
+                if request.one_time {
+                    "payment"
+                } else {
+                    "subscription"
+                }
+                .into(),
+            ),
             ("line_items[0][price]".into(), request.price_id.clone()),
             (
                 "line_items[0][quantity]".into(),
@@ -266,18 +285,15 @@ impl StripeProvider {
                 checkout.clone(),
             ),
             (
-                format!("subscription_data[metadata][{CHECKOUT_METADATA_KEY}]"),
+                format!("{carrier}[metadata][{CHECKOUT_METADATA_KEY}]"),
                 checkout,
             ),
-            (
-                format!("metadata[{STORE_METADATA_KEY}]"),
-                self.settings.store.clone(),
-            ),
-            (
-                format!("subscription_data[metadata][{STORE_METADATA_KEY}]"),
-                self.settings.store.clone(),
-            ),
+            (format!("metadata[{STORE_METADATA_KEY}]"), store.clone()),
+            (format!("{carrier}[metadata][{STORE_METADATA_KEY}]"), store),
         ];
+        if request.one_time && request.customer.is_none() {
+            form.push(("customer_creation".into(), "always".into()));
+        }
         if let Some(min) = request.adjustable_from {
             form.push((
                 "line_items[0][adjustable_quantity][enabled]".into(),

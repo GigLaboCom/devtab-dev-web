@@ -16,6 +16,13 @@
 //! subscription that is not ours ([`SubscriptionSnapshot::ours`]) is skipped
 //! before its price is looked up, and the event is `ignored`, not an alarm.
 //!
+//! A one-time purchase (the lifetime plan) has no subscription: a completed
+//! one-time checkout of ours makes the provider's checkout be read, and once
+//! it is paid a licence of kind `one_time` with no end is issued, its order
+//! the provider's payment; a full refund or a lost dispute of that payment
+//! revokes it. Under an advisory lock on the checkout, so that the completed
+//! checkout and its delayed payment cannot both issue.
+//!
 //! A licence is issued only from one of our checkouts, to the person who
 //! started it (never by an address in the event): the provider's customer is
 //! tied to that person, the key is kept to be shown once, and the checkout is
@@ -37,7 +44,7 @@ use time::{Duration, OffsetDateTime};
 use uuid::Uuid;
 
 use super::reconcile::{Decision, LicenceState, LicenceStatus, reconcile};
-use super::{EventSource, ProviderError, Signal, SubscriptionSnapshot};
+use super::{EventSource, PaymentSnapshot, ProviderError, Signal, SubscriptionSnapshot};
 use crate::accounts::{AccountError, Accounts, Invitation, canonical_email, normal_email};
 use crate::licence::key;
 use crate::mail::queue::{self, To};
@@ -156,18 +163,22 @@ pub async fn process_event(
                     sync_subscription(conn, source, hooks, &subscription, None, now).await?;
                 acted |= change != LicenceChange::Foreign;
             }
+            Signal::OrderCompleted { checkout, session } => {
+                acted = true;
+                sync_order(conn, source, hooks, checkout, &session, now).await?;
+            }
             Signal::Refunded { charge } => {
                 acted = true;
                 let payment = source.charge(&charge).await?;
                 if payment.refunded_fully {
-                    revoke(conn, source, payment.subscription.as_deref(), now).await?;
+                    revoke(conn, source, &payment, now).await?;
                 }
             }
             Signal::DisputeClosed { dispute } => {
                 acted = true;
                 let payment = source.dispute(&dispute).await?;
                 if payment.dispute_lost {
-                    revoke(conn, source, payment.subscription.as_deref(), now).await?;
+                    revoke(conn, source, &payment, now).await?;
                 }
             }
         }
@@ -250,14 +261,14 @@ pub async fn sync_subscription(
                     ),
                 })
             })?;
+            let purchase = Purchase::of_subscription(&snapshot, &state);
             let id = issue_from_checkout(
                 conn,
                 source,
                 hooks,
-                &snapshot,
+                &purchase,
                 &checkout,
                 &price.plan_id,
-                state,
                 now,
             )
             .await?;
@@ -336,19 +347,110 @@ async fn complete_open(
     Ok(())
 }
 
-/// The first licence of a paid subscription from our `checkout`: for the
+/// What a licence is issued for: a paid subscription or a paid one-time
+/// order.
+#[derive(Debug, Clone, Copy)]
+pub struct Purchase<'a> {
+    /// `subscription` or `one_time`.
+    pub kind: &'a str,
+    /// The provider's customer.
+    pub customer: &'a str,
+    pub quantity: u32,
+    pub subscription: Option<&'a str>,
+    pub order: Option<&'a str>,
+    /// None for a one-time purchase: no end.
+    pub paid_until: Option<OffsetDateTime>,
+    pub cancel_at_period_end: bool,
+}
+
+impl<'a> Purchase<'a> {
+    /// A paid subscription in `state`.
+    fn of_subscription(snapshot: &'a SubscriptionSnapshot, state: &LicenceState) -> Self {
+        Self {
+            kind: "subscription",
+            customer: &snapshot.customer,
+            quantity: snapshot.quantity,
+            subscription: Some(&snapshot.id),
+            order: None,
+            paid_until: state.paid_until,
+            cancel_at_period_end: state.cancel_at_period_end,
+        }
+    }
+}
+
+/// Reads our one-time checkout `session` and, once paid, issues its licence
+/// (once: a second event finds it by its order).
+async fn sync_order(
+    conn: &mut PgConnection,
+    source: &dyn EventSource,
+    hooks: &Hooks<'_>,
+    checkout_id: Uuid,
+    session: &str,
+    now: OffsetDateTime,
+) -> Result<LicenceChange, ProcessError> {
+    let provider = source.id();
+    lock_key(conn, &format!("payments:{provider}:checkout:{checkout_id}")).await?;
+    let snapshot = source.order(session).await?;
+    if !snapshot.paid {
+        return Ok(LicenceChange::Waiting);
+    }
+    let order = snapshot.order.as_deref().ok_or_else(|| {
+        ProcessError::Permanent(format!("checkout {session} is paid but names no payment"))
+    })?;
+    if let Some(id) = licences::find_by_order_for_update(&mut *conn, provider, order).await? {
+        complete_open(conn, checkout_id, id, now).await?;
+        return Ok(LicenceChange::Unchanged);
+    }
+    let checkout = checkouts::find_for_update(&mut *conn, checkout_id)
+        .await?
+        .ok_or_else(|| {
+            ProcessError::Permanent(format!(
+                "order {order} is paid, but its checkout {checkout_id} is gone \
+                 (the account was deleted?): no one to give the key to"
+            ))
+        })?;
+    if checkout.provider_checkout_id.as_deref() != Some(session) {
+        return Err(ProcessError::Permanent(format!(
+            "checkout {checkout_id} was started as another session than {session}"
+        )));
+    }
+    let plan = plans::find(&mut *conn, &checkout.plan_id)
+        .await?
+        .ok_or_else(|| ProcessError::Permanent(format!("no plan `{}`", checkout.plan_id)))?;
+    if plan.kind != "one_time" {
+        return Err(ProcessError::Permanent(format!(
+            "checkout {checkout_id} paid once for plan `{}`, which is not one-time",
+            plan.id
+        )));
+    }
+    let customer = snapshot.customer.as_deref().ok_or_else(|| {
+        ProcessError::Permanent(format!("checkout {session} is paid but names no customer"))
+    })?;
+    let purchase = Purchase {
+        kind: "one_time",
+        customer,
+        quantity: 1,
+        subscription: None,
+        order: Some(order),
+        paid_until: None,
+        cancel_at_period_end: false,
+    };
+    let id = issue_from_checkout(conn, source, hooks, &purchase, &checkout, &plan.id, now).await?;
+    complete_open(conn, checkout_id, id, now).await?;
+    Ok(LicenceChange::Issued(id))
+}
+
+/// The first licence of a paid purchase from our `checkout`: for the
 /// person who started it, or a guest checkout's buyer, found or invited now.
 /// A buyer who had an account gets no invite, and the mail that says the
 /// licence is in their account is queued (a `licence-added` mail).
-#[allow(clippy::too_many_arguments)]
 async fn issue_from_checkout(
     conn: &mut PgConnection,
     source: &dyn EventSource,
     hooks: &Hooks<'_>,
-    snapshot: &SubscriptionSnapshot,
+    purchase: &Purchase<'_>,
     checkout: &checkouts::CheckoutRow,
     plan_id: &str,
-    state: LicenceState,
     now: OffsetDateTime,
 ) -> Result<Uuid, ProcessError> {
     let provider = source.id();
@@ -359,10 +461,7 @@ async fn issue_from_checkout(
         checkouts::set_buyer(&mut *conn, checkout.id, buyer.user(), buyer.as_str()).await?;
         (buyer.user(), Some(buyer))
     };
-    let id = issue(
-        conn, provider, snapshot, checkout, owner, plan_id, state, now,
-    )
-    .await?;
+    let id = issue(conn, provider, purchase, checkout, owner, plan_id, now).await?;
     licences::set_locale(&mut *conn, id, &checkout.locale).await?;
     // A purchase replaces a running trial.
     let trials = licences::end_trials_of(&mut *conn, owner, now).await?;
@@ -386,8 +485,9 @@ async fn issue_from_checkout(
         &id.to_string(),
     )
     .await?;
-    if let Some(licence) =
-        licences::find_by_subscription_for_update(&mut *conn, provider, &snapshot.id).await?
+    if let Some(subscription) = purchase.subscription
+        && let Some(licence) =
+            licences::find_by_subscription_for_update(&mut *conn, provider, subscription).await?
     {
         queue_subscription_mails(conn, hooks.schedule, None, &licence, now).await?;
     }
@@ -484,17 +584,15 @@ async fn queue_subscription_mails(
     Ok(())
 }
 
-/// The first licence of a paid subscription, for `owner`: the person who
+/// The first licence of a paid purchase, for `owner`: the person who
 /// started the checkout, or a guest checkout's buyer.
-#[allow(clippy::too_many_arguments)]
 async fn issue(
     conn: &mut PgConnection,
     provider: &str,
-    snapshot: &SubscriptionSnapshot,
+    purchase: &Purchase<'_>,
     checkout: &checkouts::CheckoutRow,
     owner: Uuid,
     plan_id: &str,
-    state: LicenceState,
     now: OffsetDateTime,
 ) -> Result<Uuid, ProcessError> {
     if checkout.provider != provider {
@@ -503,11 +601,11 @@ async fn issue(
             checkout.id, checkout.provider
         )));
     }
-    let (members, seats) = team_size(conn, plan_id, snapshot.quantity).await?;
+    let (members, seats) = team_size(conn, plan_id, purchase.quantity).await?;
     let customer = customer_of(
         conn,
         provider,
-        &snapshot.customer,
+        purchase.customer,
         owner,
         checkout.is_guest(),
     )
@@ -521,13 +619,14 @@ async fn issue(
             user_id: Some(owner),
             customer_id: Some(customer),
             plan_id,
-            kind: "subscription",
+            kind: purchase.kind,
             seats,
             members,
-            paid_until: state.paid_until,
-            cancel_at_period_end: state.cancel_at_period_end,
+            paid_until: purchase.paid_until,
+            cancel_at_period_end: purchase.cancel_at_period_end,
             provider: Some(provider),
-            provider_subscription_id: Some(&snapshot.id),
+            provider_subscription_id: purchase.subscription,
+            provider_order_id: purchase.order,
             key_hash: &new_key.hash,
             key_hint: &new_key.hint,
             note: None,
@@ -708,21 +807,26 @@ async fn find_buyer(
     users::id_by_canonical_email(&mut *conn, inbox).await
 }
 
-/// A full refund or a lost dispute revokes the subscription's licence.
+/// A full refund or a lost dispute revokes the licence of the subscription
+/// the payment paid for, or of the one-time order that is the payment.
 async fn revoke(
     conn: &mut PgConnection,
     source: &dyn EventSource,
-    subscription: Option<&str>,
+    payment: &PaymentSnapshot,
     now: OffsetDateTime,
 ) -> Result<(), ProcessError> {
-    let Some(subscription) = subscription else {
-        return Ok(());
+    let licence = if let Some(subscription) = payment.subscription.as_deref() {
+        lock(conn, source.id(), subscription).await?;
+        licences::find_by_subscription_for_update(&mut *conn, source.id(), subscription)
+            .await?
+            .map(|l| l.id)
+    } else if let Some(order) = payment.order.as_deref() {
+        licences::find_by_order_for_update(&mut *conn, source.id(), order).await?
+    } else {
+        None
     };
-    lock(conn, source.id(), subscription).await?;
-    if let Some(licence) =
-        licences::find_by_subscription_for_update(&mut *conn, source.id(), subscription).await?
-    {
-        licences::revoke_for_refund(&mut *conn, licence.id, now).await?;
+    if let Some(licence) = licence {
+        licences::revoke_for_refund(&mut *conn, licence, now).await?;
         tracing::info!(
             provider = source.id(),
             "licence revoked after a refund or a lost dispute"

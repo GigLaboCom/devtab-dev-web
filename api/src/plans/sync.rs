@@ -785,7 +785,11 @@ mod tests {
             .collect();
         assert_eq!(
             summary,
-            [("pro-monthly", "XTS", 1111), ("pro-annual", "XTS", 11110)]
+            [
+                ("pro-monthly", "EUR", 600),
+                ("pro-annual", "EUR", 4900),
+                ("pro-lifetime", "EUR", 14_900)
+            ]
         );
     }
 }

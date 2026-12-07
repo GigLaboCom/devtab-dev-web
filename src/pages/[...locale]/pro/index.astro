@@ -39,13 +39,15 @@ const groups = [
   { id: 'teams', heading: t.teamsHeading, intro: t.teamsIntro, plans: teams },
 ].filter(group => group.plans.length > 0);
 const period = (plan: (typeof cards)[number]) =>
-  plan.minMembers == null
-    ? plan.term === 'year'
-      ? t.perYear
-      : t.perMonth
-    : plan.term === 'year'
-      ? t.perMemberYear
-      : t.perMemberMonth;
+  plan.term === 'lifetime'
+    ? t.once
+    : plan.minMembers == null
+      ? plan.term === 'year'
+        ? t.perYear
+        : t.perMonth
+      : plan.term === 'year'
+        ? t.perMemberYear
+        : t.perMemberMonth;
 /** "€5.00 each from 5 members": the steps after the first, in the card's currency. */
 const steps = (plan: (typeof cards)[number]) => {
   if (!plan.tiers || !plan.price) return [];

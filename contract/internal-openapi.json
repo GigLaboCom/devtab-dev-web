@@ -1432,10 +1432,11 @@
       },
       "Term": {
         "type": "string",
-        "description": "A subscription's billing period.",
+        "description": "A subscription's billing period, or `lifetime`: paid once, no end. An\nextension that knows only `month` and `year` skips a lifetime plan and\nshows the rest (the plans contract, `contract/plans-v1`).",
         "enum": [
           "month",
-          "year"
+          "year",
+          "lifetime"
         ]
       }
     },

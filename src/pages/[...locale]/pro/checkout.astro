@@ -90,13 +90,15 @@ const minMembers = plan?.minMembers ?? null;
 const members = minMembers === null ? null : Math.max(minMembers, Number.parseInt(membersRaw, 10) || minMembers);
 const period = !plan
   ? ''
-  : minMembers === null
-    ? plan.term === 'year'
-      ? p.perYear
-      : p.perMonth
-    : plan.term === 'year'
-      ? p.perMemberYear
-      : p.perMemberMonth;
+  : plan.term === 'lifetime'
+    ? p.once
+    : minMembers === null
+      ? plan.term === 'year'
+        ? p.perYear
+        : p.perMonth
+      : plan.term === 'year'
+        ? p.perMemberYear
+        : p.perMemberMonth;
 const here = `${prefix}/pro/checkout/?${new URLSearchParams({ plan: planId })}`;
 const errors: Record<string, string> = {
   unavailable: t.errorUnavailable,

@@ -44,6 +44,8 @@ pub struct NewLicence<'a> {
     pub cancel_at_period_end: bool,
     pub provider: Option<&'a str>,
     pub provider_subscription_id: Option<&'a str>,
+    /// A one-time purchase: the provider's payment (Stripe's payment intent).
+    pub provider_order_id: Option<&'a str>,
     pub key_hash: &'a [u8],
     pub key_hint: &'a str,
     pub note: Option<&'a str>,
@@ -53,8 +55,9 @@ pub async fn insert(db: impl PgExecutor<'_>, new: &NewLicence<'_>) -> Result<Uui
     sqlx::query_scalar!(
         "insert into app.licences
            (lid, user_id, customer_id, plan_id, kind, seats, paid_until, cancel_at_period_end,
-            provider, provider_subscription_id, key_hash, key_hint, note, members)
-         values ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14)
+            provider, provider_subscription_id, key_hash, key_hint, note, members,
+            provider_order_id)
+         values ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15)
          returning id",
         new.lid,
         new.user_id,
@@ -70,8 +73,27 @@ pub async fn insert(db: impl PgExecutor<'_>, new: &NewLicence<'_>) -> Result<Uui
         new.key_hint,
         new.note,
         new.members,
+        new.provider_order_id,
     )
     .fetch_one(db)
+    .await
+}
+
+/// The licence of a one-time purchase, by the provider's payment, locked for
+/// the rest of the transaction.
+pub async fn find_by_order_for_update(
+    db: impl PgExecutor<'_>,
+    provider: &str,
+    order: &str,
+) -> Result<Option<Uuid>, sqlx::Error> {
+    sqlx::query_scalar!(
+        "select id from app.licences
+         where provider = $1 and provider_order_id = $2
+         for update",
+        provider,
+        order,
+    )
+    .fetch_optional(db)
     .await
 }
 

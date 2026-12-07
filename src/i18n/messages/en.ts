@@ -37,6 +37,7 @@ const en = {
       listLabel: 'Pro plans',
       perMonth: 'per month',
       perYear: 'per year',
+      once: 'once',
       perMemberMonth: 'per member a month',
       perMemberYear: 'per member a year',
       fromMembers: '{price} each from {count} members',

@@ -36,7 +36,7 @@ use devtab_api::payments::stripe::{
     self, CheckoutUi, StripeMode, StripeProvider, StripeSettings, subscriptions,
 };
 use devtab_api::payments::{
-    EventSource, PaymentSnapshot, Payments, ProviderError, ProviderFuture, Signal,
+    EventSource, OrderSnapshot, PaymentSnapshot, Payments, ProviderError, ProviderFuture, Signal,
     SubscriptionSnapshot, SubscriptionStatus,
 };
 use devtab_api::store::{checkouts, events};
@@ -68,6 +68,8 @@ struct Double {
     payment: Mutex<Option<PaymentSnapshot>>,
     /// The address typed in each provider checkout, by its id.
     emails: Mutex<HashMap<String, String>>,
+    /// Each one-time checkout's state, by its id.
+    orders: Mutex<HashMap<String, OrderSnapshot>>,
 }
 
 impl Double {
@@ -118,6 +120,18 @@ impl EventSource for Double {
     fn checkout_email<'a>(&'a self, id: &'a str) -> ProviderFuture<'a, Option<String>> {
         Box::pin(async move { Ok(self.emails.lock().unwrap().get(id).cloned()) })
     }
+
+    fn order<'a>(&'a self, id: &'a str) -> ProviderFuture<'a, OrderSnapshot> {
+        Box::pin(async move {
+            tokio::task::yield_now().await;
+            self.orders
+                .lock()
+                .unwrap()
+                .get(id)
+                .cloned()
+                .ok_or_else(|| ProviderError::NotFound(format!("checkout session {id}")))
+        })
+    }
 }
 
 // ---- the world of one test ----
@@ -138,18 +152,38 @@ impl World {
     /// A world whose plan is a team plan of at least `min_members`, or a
     /// personal one.
     async fn with(available: bool, min_members: Option<i16>) -> Option<Self> {
+        Self::of_kind(available, min_members, Some("month")).await
+    }
+
+    /// A world whose plan is paid once (the lifetime plan).
+    async fn lifetime() -> Option<Self> {
+        Self::of_kind(false, None, None).await
+    }
+
+    async fn of_kind(
+        available: bool,
+        min_members: Option<i16>,
+        interval: Option<&str>,
+    ) -> Option<Self> {
         let url = support::database_url()?;
         let mut owner = PgConnection::connect(&url).await.unwrap();
         let tag = &Uuid::new_v4().simple().to_string()[..12];
         let plan = format!("buy-{tag}");
         let price = format!("price_{tag}");
+        let kind = if interval.is_some() {
+            "subscription"
+        } else {
+            "one_time"
+        };
         sqlx::query(
             r#"insert into app.plans (id, kind, "interval", seats, sort, available, min_members)
-               values ($1, 'subscription', 'month', 2, 99, $2, $3)"#,
+               values ($1, $4, $5, 2, 99, $2, $3)"#,
         )
         .bind(&plan)
         .bind(available)
         .bind(min_members)
+        .bind(kind)
+        .bind(interval)
         .execute(&mut owner)
         .await
         .unwrap();
@@ -528,6 +562,7 @@ async fn renewals_overdue_payments_and_refunds_follow_the_subscription() {
     // A partial refund changes nothing; a full one revokes.
     *double.payment.lock().unwrap() = Some(PaymentSnapshot {
         subscription: Some(sub.clone()),
+        order: None,
         refunded_fully: false,
         dispute_lost: false,
     });
@@ -541,6 +576,7 @@ async fn renewals_overdue_payments_and_refunds_follow_the_subscription() {
     );
     *double.payment.lock().unwrap() = Some(PaymentSnapshot {
         subscription: Some(sub.clone()),
+        order: None,
         refunded_fully: true,
         dispute_lost: false,
     });
@@ -647,6 +683,119 @@ async fn a_customer_of_another_account_or_a_paid_subscription_without_our_checko
         Processed::Ignored
     );
     assert!(world.licences_of(&theirs).await.is_empty());
+    world.clean().await;
+}
+
+#[tokio::test]
+async fn a_lifetime_purchase_issues_one_licence_without_an_end_and_a_refund_revokes_it() {
+    let Some(mut world) = World::lifetime().await else {
+        return;
+    };
+    let now = OffsetDateTime::now_utc();
+    let buyer = world.person().await;
+    let checkout = world.checkout(buyer, now).await;
+    let session_id = format!("cs_{}", Uuid::new_v4().simple());
+    checkouts::set_provider_checkout(&mut world.owner, checkout, &session_id)
+        .await
+        .unwrap();
+    let (_, cus) = ids();
+    let order = format!("pi_{}", Uuid::new_v4().simple());
+    let double = Double::default();
+    let session = json!({
+        "id": session_id, "object": "checkout.session", "mode": "payment",
+        "metadata": { "store_id": "devtab" }, "client_reference_id": checkout.to_string(),
+        "payment_intent": order,
+    });
+    // A delayed payment method: completed, not paid yet.
+    double.orders.lock().unwrap().insert(
+        session_id.clone(),
+        OrderSnapshot {
+            paid: false,
+            order: None,
+            customer: Some(cus.clone()),
+        },
+    );
+    let completed = world
+        .event("checkout.session.completed", session.clone(), now)
+        .await;
+    assert_eq!(
+        world.process(&double, completed, now).await.unwrap(),
+        Processed::Processed
+    );
+    let count = |rows: Vec<sqlx::postgres::PgRow>| rows.len();
+    let of_order =
+        "select id, kind, status, revoke_reason, paid_until, cancel_at_period_end, user_id
+                    from app.licences where provider = 'stripe' and provider_order_id = $1";
+    let rows = sqlx::query(of_order)
+        .bind(&order)
+        .fetch_all(&mut world.owner)
+        .await
+        .unwrap();
+    assert_eq!(count(rows), 0, "no licence before the money");
+
+    double.orders.lock().unwrap().insert(
+        session_id.clone(),
+        OrderSnapshot {
+            paid: true,
+            order: Some(order.clone()),
+            customer: Some(cus.clone()),
+        },
+    );
+    let succeeded = world
+        .event(
+            "checkout.session.async_payment_succeeded",
+            session.clone(),
+            now,
+        )
+        .await;
+    let again = world
+        .event("checkout.session.completed", session, now)
+        .await;
+    let (a, b) = tokio::join!(
+        world.process(&double, succeeded, now),
+        world.process(&double, again, now)
+    );
+    a.unwrap();
+    b.unwrap();
+    let rows = sqlx::query(of_order)
+        .bind(&order)
+        .fetch_all(&mut world.owner)
+        .await
+        .unwrap();
+    assert_eq!(rows.len(), 1, "one licence");
+    let licence = &rows[0];
+    assert_eq!(licence.get::<String, _>("kind"), "one_time");
+    assert_eq!(licence.get::<String, _>("status"), "active");
+    assert_eq!(licence.get::<Option<OffsetDateTime>, _>("paid_until"), None);
+    assert_eq!(licence.get::<Option<Uuid>, _>("user_id"), Some(buyer));
+    let status: String = sqlx::query_scalar("select status from app.checkouts where id = $1")
+        .bind(checkout)
+        .fetch_one(&mut world.owner)
+        .await
+        .unwrap();
+    assert_eq!(status, "completed");
+
+    // A full refund of the payment revokes it.
+    *double.payment.lock().unwrap() = Some(PaymentSnapshot {
+        subscription: None,
+        order: Some(order.clone()),
+        refunded_fully: true,
+        dispute_lost: false,
+    });
+    let refunded = world
+        .event("charge.refunded", json!({ "id": "ch_lifetime" }), now)
+        .await;
+    world.process(&double, refunded, now).await.unwrap();
+    let rows = sqlx::query(of_order)
+        .bind(&order)
+        .fetch_all(&mut world.owner)
+        .await
+        .unwrap();
+    assert_eq!(rows[0].get::<String, _>("status"), "revoked");
+    assert_eq!(
+        rows[0].get::<Option<String>, _>("revoke_reason").as_deref(),
+        Some("refund")
+    );
     world.clean().await;
 }
 

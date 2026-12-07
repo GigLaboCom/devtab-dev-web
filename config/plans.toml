@@ -11,12 +11,16 @@
 #   control or text-direction characters.
 # - Prices: the provider and its price id. A real provider states the amount
 #   and currency itself, and the sync reads them from it; only the fake
-#   provider's prices are written here, in XTS, the code ISO 4217 reserves for
-#   tests, which only development serves.
+#   provider's prices are written here, under placeholder price ids. They are
+#   the prices the owner set (D84): Monthly EUR 6, Annually EUR 49, Lifetime
+#   EUR 149 paid once, all without VAT, which Stripe adds at checkout
+#   (Managed Payments, tax_behavior exclusive). The fake provider is refused
+#   outside development, so these rows are never served there; a deployment's
+#   file names the Stripe prices by lookup key (plans.stripe.example.toml).
 #
-# The texts are the placeholders of the extension's specification of the
-# plans; the final wording and the prices are not decided. Nothing is sold
-# yet, so no plan is available, and GET /v1/plans answers an empty list.
+# The texts are placeholders of the extension's specification of the plans;
+# the final wording is not decided. Nothing is sold yet, so no plan is
+# available, and GET /v1/plans answers an empty list.
 
 [[plan]]
 id = "free"
@@ -39,12 +43,12 @@ available = false
 name = "Monthly"
 summary = "Pro, billed every month."
 includes = ["Tool history and its archive", "Tools remember your options", "Copy automatically after generating"]
-price_note = "Tax calculated at checkout."
+price_note = "Excl. VAT, added at checkout."
 [[plan.prices]]
 provider = "fake"
 provider_price_id = "pri_TEST_0001"
-currency = "XTS"
-amount_minor = 1111
+currency = "EUR"
+amount_minor = 600
 
 [[plan]]
 id = "pro-annual"
@@ -57,10 +61,30 @@ available = false
 name = "Annually"
 summary = "Pro, billed once a year."
 includes = ["Everything in Monthly"]
-price_note = "Tax calculated at checkout."
+price_note = "Excl. VAT, added at checkout."
 badge = "Save with a year"
 [[plan.prices]]
 provider = "fake"
 provider_price_id = "pri_TEST_0002"
-currency = "XTS"
-amount_minor = 11110
+currency = "EUR"
+amount_minor = 4900
+
+# Paid once, no end, no renewal: Checkout in payment mode, a licence of kind
+# one_time. GET /v1/plans sends its term as "lifetime"; an extension that
+# knows only month and year skips the card and shows the rest.
+[[plan]]
+id = "pro-lifetime"
+kind = "one_time"
+seats = 3
+sort = 4
+available = false
+[plan.texts.en]
+name = "Lifetime"
+summary = "Pro, paid once, yours for good."
+includes = ["Everything in Annually", "No renewals"]
+price_note = "Excl. VAT, added at checkout."
+[[plan.prices]]
+provider = "fake"
+provider_price_id = "pri_TEST_0003"
+currency = "EUR"
+amount_minor = 14900

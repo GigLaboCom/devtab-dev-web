@@ -30,6 +30,8 @@ export default {
       listLabel: 'Planes Pro',
       perMonth: 'al mes',
       perYear: 'al año',
+      // English placeholder: awaits its working translation (D55).
+      once: 'once',
       perMemberMonth: 'por miembro al mes',
       perMemberYear: 'por miembro al año',
       fromMembers: '{price} cada uno a partir de {count} miembros',
