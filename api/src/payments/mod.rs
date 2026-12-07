@@ -9,6 +9,7 @@
 //! stays usable as `dyn PaymentProvider` without another crate: a provider
 //! that answers over HTTP, with its own price ids, fits behind it unchanged.
 
+pub mod check;
 pub mod fake;
 pub mod process;
 pub mod reconcile;
@@ -240,6 +241,14 @@ pub trait EventSource: Send + Sync + fmt::Debug {
 
     /// The one-time checkout `id` (its `provider_checkout_id`) now.
     fn order<'a>(&'a self, id: &'a str) -> ProviderFuture<'a, OrderSnapshot>;
+
+    /// The payments of this store paid between `from` and `to`: the
+    /// subscriptions of paid invoices and our paid one-time checkouts.
+    fn paid_between(
+        &self,
+        from: OffsetDateTime,
+        to: OffsetDateTime,
+    ) -> ProviderFuture<'_, Vec<check::Paid>>;
 }
 
 /// A payment provider: `fake` (development and tests) or a real one.

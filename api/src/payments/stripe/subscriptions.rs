@@ -12,6 +12,7 @@ use time::OffsetDateTime;
 use uuid::Uuid;
 
 use super::{CHECKOUT_METADATA_KEY, STORE_METADATA_KEY, StripeProvider, is_object_id, text};
+use crate::payments::check::Paid;
 use crate::payments::{
     EventSource, OrderSnapshot, PaymentSnapshot, ProviderError, ProviderFuture, Signal,
     SubscriptionSnapshot, SubscriptionStatus,
@@ -278,6 +279,108 @@ impl EventSource for StripeProvider {
     fn order<'a>(&'a self, id: &'a str) -> ProviderFuture<'a, OrderSnapshot> {
         Box::pin(self.fetch_order(id))
     }
+
+    fn paid_between(
+        &self,
+        from: OffsetDateTime,
+        to: OffsetDateTime,
+    ) -> ProviderFuture<'_, Vec<Paid>> {
+        Box::pin(self.fetch_paid_between(from, to))
+    }
+}
+
+/// At most this many pages of 100 per list: a day of a small store's sales
+/// is far less.
+const MAX_PAGES: usize = 20;
+
+impl StripeProvider {
+    /// Every object of the list at `path` created in `[from, to]`, page by
+    /// page.
+    async fn list_created(
+        &self,
+        path: &str,
+        extra: &[(&str, &str)],
+        from: OffsetDateTime,
+        to: OffsetDateTime,
+    ) -> Result<Vec<Value>, ProviderError> {
+        let (gte, lte) = (
+            from.unix_timestamp().to_string(),
+            to.unix_timestamp().to_string(),
+        );
+        let mut all = Vec::new();
+        let mut after: Option<String> = None;
+        for _ in 0..MAX_PAGES {
+            let mut query: Vec<(&str, &str)> = vec![
+                ("created[gte]", gte.as_str()),
+                ("created[lte]", lte.as_str()),
+                ("limit", "100"),
+            ];
+            query.extend_from_slice(extra);
+            if let Some(id) = &after {
+                query.push(("starting_after", id.as_str()));
+            }
+            let page = self.client.get(path, &query).await?;
+            let data = page
+                .get("data")
+                .and_then(Value::as_array)
+                .cloned()
+                .unwrap_or_default();
+            after = data
+                .last()
+                .and_then(|o| o.get("id"))
+                .and_then(Value::as_str)
+                .map(str::to_owned);
+            all.extend(data);
+            if page.get("has_more").and_then(Value::as_bool) != Some(true) || after.is_none() {
+                return Ok(all);
+            }
+        }
+        tracing::warn!(
+            path,
+            "more than {MAX_PAGES} pages of payments: the rest is left"
+        );
+        Ok(all)
+    }
+
+    /// The payments of this store paid in `[from, to]`.
+    pub async fn fetch_paid_between(
+        &self,
+        from: OffsetDateTime,
+        to: OffsetDateTime,
+    ) -> Result<Vec<Paid>, ProviderError> {
+        let store = self.settings.store.as_str();
+        let invoices = self
+            .list_created("/v1/invoices", &[("status", "paid")], from, to)
+            .await?;
+        let sessions = self
+            .list_created("/v1/checkout/sessions", &[("status", "complete")], from, to)
+            .await?;
+        Ok(paid_of(&invoices, &sessions, store))
+    }
+}
+
+/// The payments of `store` among paid invoices and completed sessions: each
+/// subscription once, and the paid one-time sessions of ours.
+pub fn paid_of(invoices: &[Value], sessions: &[Value], store: &str) -> Vec<Paid> {
+    let mut paid: Vec<Paid> = Vec::new();
+    for invoice in invoices {
+        if let Some(subscription) = invoice_subscription(invoice, store) {
+            let item = Paid::Subscription(subscription);
+            if !paid.contains(&item) {
+                paid.push(item);
+            }
+        }
+    }
+    for session in sessions {
+        if session.get("payment_status").and_then(Value::as_str) != Some("paid") {
+            continue;
+        }
+        if let Some(Signal::OrderCompleted { checkout, session }) = order_completed(session, store)
+        {
+            paid.push(Paid::Order { checkout, session });
+        }
+    }
+    paid
 }
 
 /// The payment intent a charge or dispute belongs to.
@@ -546,6 +649,39 @@ mod tests {
         assert_eq!(
             payment_intent(&json!({"payment_intent": "pi_2"})).as_deref(),
             Some("pi_2")
+        );
+    }
+
+    #[test]
+    fn the_paid_payments_are_this_store_s_subscriptions_and_paid_orders() {
+        let invoice = |sub: &str, store: &str| {
+            json!({"parent": {"type": "subscription_details", "subscription_details":
+                   {"subscription": sub, "metadata": {"store_id": store}}}})
+        };
+        let invoices = [
+            invoice("sub_1", STORE),
+            invoice("sub_1", STORE),
+            invoice("sub_2", "giglabo-mp"),
+            json!({"parent": {"type": "quote_details"}}),
+        ];
+        let session = |status: &str, store: &str| {
+            json!({"id": "cs_1", "mode": "payment", "payment_status": status,
+                   "client_reference_id": CHECKOUT, "metadata": {"store_id": store}})
+        };
+        let sessions = [
+            session("paid", STORE),
+            session("unpaid", STORE),
+            session("paid", "giglabo-mp"),
+        ];
+        assert_eq!(
+            paid_of(&invoices, &sessions, STORE),
+            [
+                Paid::Subscription("sub_1".to_owned()),
+                Paid::Order {
+                    checkout: Uuid::parse_str(CHECKOUT).unwrap(),
+                    session: "cs_1".to_owned()
+                },
+            ]
         );
     }
 

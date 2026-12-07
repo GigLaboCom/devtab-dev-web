@@ -1,0 +1,29 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "select provider_subscription_id as \"id!\" from app.licences\n           where kind = 'subscription' and status = 'active' and provider = $1\n             and provider_subscription_id is not null and paid_until < $2\n           order by paid_until",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id!",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "app.licences",
+            "name": "provider_subscription_id"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Text",
+        "Timestamptz"
+      ]
+    },
+    "nullable": [
+      true
+    ]
+  },
+  "hash": "02e55b90cdb1b1dddd756af49146105a323c8bb26361ad6c3f77964242e8bb83"
+}

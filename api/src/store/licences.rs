@@ -79,6 +79,25 @@ pub async fn insert(db: impl PgExecutor<'_>, new: &NewLicence<'_>) -> Result<Uui
     .await
 }
 
+/// The provider's subscriptions of the active subscription licences whose
+/// paid period ended before `before`.
+pub async fn overdue_subscriptions(
+    db: impl PgExecutor<'_>,
+    provider: &str,
+    before: OffsetDateTime,
+) -> Result<Vec<String>, sqlx::Error> {
+    sqlx::query_scalar!(
+        r#"select provider_subscription_id as "id!" from app.licences
+           where kind = 'subscription' and status = 'active' and provider = $1
+             and provider_subscription_id is not null and paid_until < $2
+           order by paid_until"#,
+        provider,
+        before,
+    )
+    .fetch_all(db)
+    .await
+}
+
 /// The licence of a one-time purchase, by the provider's payment, locked for
 /// the rest of the transaction.
 pub async fn find_by_order_for_update(

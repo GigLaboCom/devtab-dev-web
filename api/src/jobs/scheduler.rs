@@ -9,13 +9,19 @@ use std::time::Duration;
 use tokio::sync::watch;
 use tokio::task::JoinHandle;
 
-use super::RELEASE_INACTIVE_LOCK;
+use super::{RECONCILE_LOCK, RELEASE_INACTIVE_LOCK};
 use crate::licence::seats;
+use crate::payments::check;
+use crate::payments::process::Hooks;
 use crate::state::AppState;
 use crate::store::installations::Released;
 
 /// How often the scheduler wakes up.
 pub const TICK: Duration = Duration::from_secs(60 * 60);
+
+/// How often the daily tasks run: every 24th tick, the first right after
+/// start.
+pub const DAILY_EVERY: u32 = 24;
 
 /// What one run of a task did.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -44,6 +50,43 @@ pub async fn release_inactive(state: &AppState) -> Result<Run, sqlx::Error> {
     Ok(Run::Done(released))
 }
 
+/// The daily payment checks, `reconcile_daily` then `reconcile_payments`,
+/// under their advisory lock (held by a transaction of its own while each
+/// payment is checked in its own); false when another process holds it or
+/// no payment provider is configured.
+pub async fn daily(state: &AppState) -> Result<bool, sqlx::Error> {
+    let Some(payments) = state.payments.as_ref() else {
+        return Ok(false);
+    };
+    let pool = state.store.pool();
+    let mut lock = pool.begin().await?;
+    let locked = sqlx::query_scalar!(
+        r#"select pg_try_advisory_xact_lock($1) as "locked!""#,
+        RECONCILE_LOCK,
+    )
+    .fetch_one(&mut *lock)
+    .await?;
+    if !locked {
+        lock.rollback().await?;
+        return Ok(false);
+    }
+    let hooks = Hooks {
+        accounts: state.accounts.as_deref(),
+        schedule: &state.mail_schedule,
+    };
+    let now = state.clock.now();
+    match check::reconcile_daily(pool, &payments.stripe, &hooks, now).await {
+        Ok(tally) => tracing::info!(?tally, "reconcile_daily"),
+        Err(err) => tracing::warn!(error = %err, "reconcile_daily failed"),
+    }
+    match check::reconcile_payments(pool, &payments.stripe, &hooks, now).await {
+        Ok(tally) => tracing::info!(?tally, "reconcile_payments"),
+        Err(err) => tracing::warn!(error = %err, "reconcile_payments failed"),
+    }
+    lock.rollback().await?;
+    Ok(true)
+}
+
 /// One tick: every task, each failure logged and left for the next tick.
 pub async fn tick(state: &AppState) {
     match release_inactive(state).await {
@@ -61,9 +104,18 @@ pub fn spawn(state: AppState, mut stop: watch::Receiver<()>) -> JoinHandle<()> {
     tokio::spawn(async move {
         let mut interval = tokio::time::interval(TICK);
         interval.set_missed_tick_behavior(tokio::time::MissedTickBehavior::Delay);
+        let mut ticks: u32 = 0;
         loop {
             tokio::select! {
-                _ = interval.tick() => tick(&state).await,
+                _ = interval.tick() => {
+                    tick(&state).await;
+                    if ticks.is_multiple_of(DAILY_EVERY)
+                        && let Err(err) = daily(&state).await
+                    {
+                        tracing::warn!(error = %err, "the daily payment checks failed");
+                    }
+                    ticks = ticks.wrapping_add(1);
+                }
                 _ = stop.changed() => break,
             }
         }

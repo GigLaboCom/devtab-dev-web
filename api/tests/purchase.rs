@@ -30,6 +30,7 @@ use devtab_api::clock::{Clock as _, ManualClock, SharedClock};
 use devtab_api::jobs::worker;
 use devtab_api::licence::signer;
 use devtab_api::mail::MailKind;
+use devtab_api::payments::check::{self, Paid, Verdict};
 use devtab_api::payments::process::{self, ProcessError, Processed};
 use devtab_api::payments::stripe::keys::{ApiKey, WebhookSecret};
 use devtab_api::payments::stripe::{
@@ -70,6 +71,8 @@ struct Double {
     emails: Mutex<HashMap<String, String>>,
     /// Each one-time checkout's state, by its id.
     orders: Mutex<HashMap<String, OrderSnapshot>>,
+    /// The payments the provider reports as paid, whatever the window.
+    paid: Mutex<Vec<Paid>>,
 }
 
 impl Double {
@@ -131,6 +134,14 @@ impl EventSource for Double {
                 .cloned()
                 .ok_or_else(|| ProviderError::NotFound(format!("checkout session {id}")))
         })
+    }
+
+    fn paid_between(
+        &self,
+        _from: OffsetDateTime,
+        _to: OffsetDateTime,
+    ) -> ProviderFuture<'_, Vec<Paid>> {
+        Box::pin(async move { Ok(self.paid.lock().unwrap().clone()) })
     }
 }
 
@@ -354,6 +365,16 @@ impl World {
     }
 
     async fn clean(mut self) {
+        sqlx::query(
+            "delete from app.jobs where kind = 'payment_check' and (
+               payload->>'subscription' in
+                 (select provider_subscription_id from app.licences where plan_id = $1)
+               or (payload->>'checkout')::uuid in (select id from app.checkouts where plan_id = $1))",
+        )
+        .bind(&self.plan)
+        .execute(&mut self.owner)
+        .await
+        .unwrap();
         sqlx::query(
             "delete from app.jobs where kind = 'mail' and (payload->'data'->>'licence')::uuid in
                (select id from app.licences where plan_id = $1)",
@@ -795,6 +816,94 @@ async fn a_lifetime_purchase_issues_one_licence_without_an_end_and_a_refund_revo
     assert_eq!(
         rows[0].get::<Option<String>, _>("revoke_reason").as_deref(),
         Some("refund")
+    );
+    world.clean().await;
+}
+
+#[tokio::test]
+async fn the_payment_checks_repair_a_missed_event_and_raise_money_without_a_licence() {
+    let Some(mut world) = World::new(false).await else {
+        return;
+    };
+    let now = OffsetDateTime::now_utc();
+    let pool = support::api_pool(&world.url).await;
+    let schedule = devtab_api::mail::MailSchedule::default();
+    let hooks = process::Hooks {
+        accounts: None,
+        schedule: &schedule,
+    };
+    let double = Double::default();
+
+    // Paid at the provider, every event of it missed: the check issues it.
+    let buyer = world.person().await;
+    let checkout = world.checkout(buyer, now).await;
+    let (sub, cus) = ids();
+    let mut snapshot = world.snapshot(&sub, &cus, now + Duration::days(30));
+    snapshot.checkout = Some(checkout);
+    double.set(snapshot.clone());
+    let paid = Paid::Subscription(sub.clone());
+    let mut tx = pool.begin().await.unwrap();
+    let verdict = check::check(&mut tx, &double, &hooks, &paid, now)
+        .await
+        .unwrap();
+    tx.commit().await.unwrap();
+    assert_eq!(verdict, Verdict::Repaired);
+    assert_eq!(world.licences_of(&sub).await.len(), 1);
+    let mut tx = pool.begin().await.unwrap();
+    let verdict = check::check(&mut tx, &double, &hooks, &paid, now)
+        .await
+        .unwrap();
+    tx.commit().await.unwrap();
+    assert_eq!(verdict, Verdict::Covered);
+
+    // Paid, ours, but no checkout to give the key from: an alarm, once a day too.
+    let (stray, stray_cus) = ids();
+    let mut lost = world.snapshot(&stray, &stray_cus, now + Duration::days(30));
+    lost.ours = true;
+    double.set(lost);
+    *double.paid.lock().unwrap() = vec![Paid::Subscription(stray.clone()), paid.clone()];
+    let tally = check::reconcile_payments(&pool, &double, &hooks, now)
+        .await
+        .unwrap();
+    assert_eq!(
+        (tally.checked, tally.repaired, tally.unpaid, tally.failed),
+        (2, 0, 1, 0)
+    );
+    assert!(world.licences_of(&stray).await.is_empty());
+
+    // Another store's paid subscription is nothing to check.
+    let (theirs, their_cus) = ids();
+    let mut foreign = world.snapshot(&theirs, &their_cus, now + Duration::days(30));
+    foreign.ours = false;
+    double.set(foreign);
+    let mut tx = pool.begin().await.unwrap();
+    let verdict = check::check(&mut tx, &double, &hooks, &Paid::Subscription(theirs), now)
+        .await
+        .unwrap();
+    tx.commit().await.unwrap();
+    assert_eq!(verdict, Verdict::NothingDue);
+
+    // The daily reconcile reads a licence whose period ended days ago: the
+    // renewal it missed moves it on.
+    sqlx::query(
+        "update app.licences set paid_until = $2 where provider = 'stripe' and provider_subscription_id = $1",
+    )
+    .bind(&sub)
+    .bind(now - Duration::days(5))
+    .execute(&mut world.owner)
+    .await
+    .unwrap();
+    let renewed = now + Duration::days(25);
+    snapshot.current_period_end = renewed;
+    double.set(snapshot);
+    check::reconcile_daily(&pool, &double, &hooks, now)
+        .await
+        .unwrap();
+    let rows = world.licences_of(&sub).await;
+    let paid_until: Option<OffsetDateTime> = rows[0].get("paid_until");
+    assert_eq!(
+        paid_until.map(OffsetDateTime::unix_timestamp),
+        Some(renewed.unix_timestamp())
     );
     world.clean().await;
 }

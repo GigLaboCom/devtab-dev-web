@@ -115,6 +115,55 @@ pub struct Hooks<'a> {
     pub schedule: &'a MailSchedule,
 }
 
+/// A payment to check a little later: that it has its licence
+/// ([`super::check`]).
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum Check {
+    /// A subscription whose period was paid.
+    Subscription(String),
+    /// A one-time checkout of ours, by the provider's checkout `session`.
+    Order { checkout: Uuid, session: String },
+}
+
+/// What processing an event did, for its `payment_outcome` log line and the
+/// checks to queue.
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
+pub struct Report {
+    /// The provider's id of the event (`evt_…`) and its type.
+    pub event_id: String,
+    pub event_type: String,
+    pub changes: Vec<LicenceChange>,
+    /// A refund or a lost dispute revoked a licence.
+    pub revoked: bool,
+    pub checks: Vec<Check>,
+}
+
+impl Report {
+    /// The outcome the log line names (`backend.md` §8.4): issued, updated,
+    /// revoked, or nothing changed.
+    pub fn outcome(&self, processed: &Processed) -> &'static str {
+        if *processed == Processed::Ignored {
+            "ignored"
+        } else if self.revoked {
+            "revoked-refund"
+        } else if self
+            .changes
+            .iter()
+            .any(|c| matches!(c, LicenceChange::Issued(_)))
+        {
+            "licence-issued"
+        } else if self
+            .changes
+            .iter()
+            .any(|c| matches!(c, LicenceChange::Updated(_)))
+        {
+            "updated"
+        } else {
+            "unchanged"
+        }
+    }
+}
+
 /// Processes the stored event `id` in the caller's transaction.
 pub async fn process_event(
     conn: &mut PgConnection,
@@ -123,11 +172,29 @@ pub async fn process_event(
     id: i64,
     now: OffsetDateTime,
 ) -> Result<Processed, ProcessError> {
+    process_event_reporting(conn, source, hooks, id, now)
+        .await
+        .map(|(processed, _)| processed)
+}
+
+/// [`process_event`], with what it did.
+pub async fn process_event_reporting(
+    conn: &mut PgConnection,
+    source: &dyn EventSource,
+    hooks: &Hooks<'_>,
+    id: i64,
+    now: OffsetDateTime,
+) -> Result<(Processed, Report), ProcessError> {
     let event = events::find_for_update(&mut *conn, id)
         .await?
         .ok_or_else(|| ProcessError::Permanent(format!("no event {id}")))?;
+    let mut report = Report {
+        event_id: event.event_id.clone(),
+        event_type: event.event_type.clone(),
+        ..Report::default()
+    };
     if matches!(event.status.as_str(), "processed" | "ignored") {
-        return Ok(Processed::AlreadyDone);
+        return Ok((Processed::AlreadyDone, report));
     }
     if event.provider != source.id() {
         return Err(ProcessError::Permanent(format!(
@@ -154,31 +221,46 @@ pub async fn process_event(
                 let change =
                     sync_subscription(conn, source, hooks, &subscription, Some(checkout), now)
                         .await?;
-                acted |= change != LicenceChange::Foreign;
+                if change != LicenceChange::Foreign {
+                    acted = true;
+                    report.checks.push(Check::Subscription(subscription));
+                }
+                report.changes.push(change);
             }
             Signal::SubscriptionChanged { subscription }
-            | Signal::InvoicePaid { subscription }
             | Signal::PaymentFailed { subscription } => {
                 let change =
                     sync_subscription(conn, source, hooks, &subscription, None, now).await?;
                 acted |= change != LicenceChange::Foreign;
+                report.changes.push(change);
+            }
+            Signal::InvoicePaid { subscription } => {
+                let change =
+                    sync_subscription(conn, source, hooks, &subscription, None, now).await?;
+                if change != LicenceChange::Foreign {
+                    acted = true;
+                    report.checks.push(Check::Subscription(subscription));
+                }
+                report.changes.push(change);
             }
             Signal::OrderCompleted { checkout, session } => {
                 acted = true;
-                sync_order(conn, source, hooks, checkout, &session, now).await?;
+                let change = sync_order(conn, source, hooks, checkout, &session, now).await?;
+                report.changes.push(change);
+                report.checks.push(Check::Order { checkout, session });
             }
             Signal::Refunded { charge } => {
                 acted = true;
                 let payment = source.charge(&charge).await?;
                 if payment.refunded_fully {
-                    revoke(conn, source, &payment, now).await?;
+                    report.revoked |= revoke(conn, source, &payment, now).await?.is_some();
                 }
             }
             Signal::DisputeClosed { dispute } => {
                 acted = true;
                 let payment = source.dispute(&dispute).await?;
                 if payment.dispute_lost {
-                    revoke(conn, source, &payment, now).await?;
+                    report.revoked |= revoke(conn, source, &payment, now).await?.is_some();
                 }
             }
         }
@@ -190,7 +272,7 @@ pub async fn process_event(
     };
     let status = if acted { "processed" } else { "ignored" };
     events::finish(&mut *conn, id, status, now).await?;
-    Ok(outcome)
+    Ok((outcome, report))
 }
 
 /// Takes the subscription's advisory lock for the rest of the transaction.
@@ -380,7 +462,7 @@ impl<'a> Purchase<'a> {
 
 /// Reads our one-time checkout `session` and, once paid, issues its licence
 /// (once: a second event finds it by its order).
-async fn sync_order(
+pub async fn sync_order(
     conn: &mut PgConnection,
     source: &dyn EventSource,
     hooks: &Hooks<'_>,
@@ -808,13 +890,14 @@ async fn find_buyer(
 }
 
 /// A full refund or a lost dispute revokes the licence of the subscription
-/// the payment paid for, or of the one-time order that is the payment.
-async fn revoke(
+/// the payment paid for, or of the one-time order that is the payment; the
+/// licence revoked, if any.
+pub async fn revoke(
     conn: &mut PgConnection,
     source: &dyn EventSource,
     payment: &PaymentSnapshot,
     now: OffsetDateTime,
-) -> Result<(), ProcessError> {
+) -> Result<Option<Uuid>, ProcessError> {
     let licence = if let Some(subscription) = payment.subscription.as_deref() {
         lock(conn, source.id(), subscription).await?;
         licences::find_by_subscription_for_update(&mut *conn, source.id(), subscription)
@@ -832,5 +915,5 @@ async fn revoke(
             "licence revoked after a refund or a lost dispute"
         );
     }
-    Ok(())
+    Ok(licence)
 }
