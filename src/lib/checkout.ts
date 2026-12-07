@@ -62,19 +62,56 @@ export function claimOf(cookies: AstroCookies, checkout: string): string | null 
   return /^[A-Za-z0-9_-]{32,128}$/.test(claim) ? claim : null;
 }
 
-/** What starting a checkout came to: the provider's address, or why not. */
+/** Stripe's form, as the page mounts it (src/components/EmbeddedCheckout.astro). */
+export type EmbeddedForm = { clientSecret: string; publishableKey: string; apiVersion: string };
+
+/** What starting a checkout came to: the provider's address or its form, or why not. */
 export type StartResult =
   | { ok: true; redirect: string; checkout: string; claim?: string }
+  | { ok: true; embedded: EmbeddedForm; checkout: string; claim?: string }
   | { ok: false; error: 'unavailable' | 'members' | 'signed-out' | 'guest-off' | 'payments' };
 
 /**
+ * Whether the purchase pages show Stripe's form in a modal:
+ * `DEVTAB_STRIPE_CHECKOUT_UI=embedded`, the same setting (and value) as the
+ * API's. Only then does a page allow Stripe's hosts in its policy and carry
+ * the script that opens the modal; the forms keep working without script,
+ * through Stripe's page.
+ */
+export function embeddedCheckoutOn(): boolean {
+  return process.env.DEVTAB_STRIPE_CHECKOUT_UI?.trim().toLowerCase() === 'embedded';
+}
+
+/**
+ * What Stripe's embedded checkout needs from a page's policy, and no more
+ * (https://docs.stripe.com/security/guide, "Stripe.js" and "Checkout"):
+ * Stripe.js from js.stripe.com (its frames may come from subdomains of it),
+ * the checkout's frame on checkout.stripe.com, 3D Secure's frame on
+ * hooks.stripe.com, the calls of Stripe.js and the form to api.stripe.com
+ * and checkout.stripe.com, and the card brands' pictures from Stripe's hosts.
+ */
+export const STRIPE_CSP = {
+  script: ['https://js.stripe.com', 'https://*.js.stripe.com'],
+  frame: [
+    'https://js.stripe.com',
+    'https://*.js.stripe.com',
+    'https://checkout.stripe.com',
+    'https://hooks.stripe.com',
+  ],
+  connect: ['https://api.stripe.com', 'https://checkout.stripe.com'],
+  img: ['https://*.stripe.com'],
+} as const;
+
+/**
  * Starts a checkout of `plan` in `locale` (`members` for a team): as the
- * signed-in person of `locals`, or without an account when `guest`.
+ * signed-in person of `locals`, or without an account when `guest`. `ui`
+ * chooses Stripe's page (`hosted`, for a form posted without script) or its
+ * form (`embedded`); the API's own setting decides without.
  */
 export async function startCheckout(
   locals: App.Locals,
   guest: boolean,
-  body: { plan: string; locale: string; members?: number; promo?: string },
+  body: { plan: string; locale: string; members?: number; promo?: string; ui?: 'hosted' | 'embedded' },
 ): Promise<StartResult> {
   const path = guest ? '/internal/checkouts/guest' : '/internal/checkouts';
   const { status, body: answer } = await apiFromServer<StartedGuestCheckout & { error?: string }>(
@@ -83,18 +120,19 @@ export async function startCheckout(
     { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) },
   );
   if (status === 201 && answer) {
-    // The site sends the buyer to the provider's page; the embedded form
-    // would need Stripe.js, which the site does not load.
-    if (!answer.redirect_url) {
-      console.error('checkout: the API started an embedded checkout, which the site does not show');
-      return { ok: false, error: 'payments' };
+    const claim = guest && answer.claim ? { claim: answer.claim } : {};
+    if (answer.redirect_url) return { ok: true, redirect: answer.redirect_url, checkout: answer.checkout, ...claim };
+    if (answer.embedded) {
+      const { client_secret, publishable_key, api_version } = answer.embedded;
+      return {
+        ok: true,
+        embedded: { clientSecret: client_secret, publishableKey: publishable_key, apiVersion: api_version },
+        checkout: answer.checkout,
+        ...claim,
+      };
     }
-    return {
-      ok: true,
-      redirect: answer.redirect_url,
-      checkout: answer.checkout,
-      ...(guest && answer.claim ? { claim: answer.claim } : {}),
-    };
+    console.error('checkout: the API answered neither an address nor a form');
+    return { ok: false, error: 'payments' };
   }
   if (status !== 404 && status !== 409) console.error(`POST ${path} answered ${status} ${answer?.error ?? ''}`);
   if (status === 401) return { ok: false, error: 'signed-out' };

@@ -22,6 +22,8 @@ const allowed = new Set([
   'DEVTAB_SIGN_IN_METHODS',
   'DEVTAB_EXTENSION_IDS',
   'DEVTAB_GUEST_CHECKOUT',
+  // Stripe's page or its form in a modal; not a secret.
+  'DEVTAB_STRIPE_CHECKOUT_UI',
   'SITE_URL',
   // The GA4 measurement id, a build value that every visitor's page carries anyway.
   'PUBLIC_GA_ID',

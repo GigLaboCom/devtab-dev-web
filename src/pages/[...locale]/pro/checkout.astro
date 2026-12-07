@@ -20,16 +20,30 @@
  * a link: a form's redirect to another host would need that host in the
  * policy's `form-action`, and the policy names no other host. Personal:
  * never cached, never indexed.
+ *
+ * Where the deployment shows Stripe's form (`DEVTAB_STRIPE_CHECKOUT_UI=
+ * embedded`), the page's script posts the same forms asking for JSON
+ * (`Accept: application/json`) and the answer is `{ embedded }` (the form for
+ * the modal, src/components/EmbeddedCheckout.astro), `{ redirect }` (the API
+ * gave Stripe's page) or `{ error }` (the message). A form posted without
+ * script always asks the API for Stripe's page, so it works either way.
  */
 import AuthCard from '../../../components/auth/AuthCard.astro';
 import OrDivider from '../../../components/auth/OrDivider.astro';
+import EmbeddedCheckout from '../../../components/EmbeddedCheckout.astro';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import { defaultLocale, fill, localeOfParam, localePath, messages } from '../../../i18n';
 import { plans } from '../../../lib/api/client';
 import { authConfig, enabledMethods } from '../../../lib/auth/config';
 import { allowAttempt, clientAddress, signInHref } from '../../../lib/auth/server';
 import { ui } from '../../../lib/auth/ui';
-import { guestCheckoutEnabled, keepClaim, startCheckout } from '../../../lib/checkout';
+import {
+  type EmbeddedForm,
+  embeddedCheckoutOn,
+  guestCheckoutEnabled,
+  keepClaim,
+  startCheckout,
+} from '../../../lib/checkout';
 import { formatPrice } from '../../../lib/price';
 import { keepPromo } from '../../../lib/promo';
 
@@ -54,6 +68,10 @@ let membersRaw = Astro.url.searchParams.get('members')?.trim() ?? '';
 let error: string | undefined;
 /** The provider's page, once the checkout has started. */
 let go: string | undefined;
+/** The page's script asked: the answer is JSON, for the modal. */
+const asJson =
+  Astro.request.method === 'POST' && (Astro.request.headers.get('accept') ?? '').includes('application/json');
+let embedded: EmbeddedForm | undefined;
 
 if (Astro.request.method === 'POST') {
   if (Astro.request.headers.get('origin') !== Astro.url.origin) return new Response(null, { status: 403 });
@@ -76,15 +94,30 @@ if (Astro.request.method === 'POST') {
       locale,
       ...(members === undefined ? {} : { members }),
       ...(promo ? { promo } : {}),
+      // Without script only Stripe's page works; the modal takes what the API is set to.
+      ...(asJson ? {} : { ui: 'hosted' as const }),
     });
     if (started.ok) {
       if (started.claim) keepClaim(Astro.cookies, Astro.url, started.checkout, started.claim);
-      go = started.redirect;
+      if ('redirect' in started) go = started.redirect;
+      else embedded = started.embedded;
     } else {
       error = started.error;
     }
   }
 }
+
+if (asJson) {
+  const json = (status: number, body: object) =>
+    new Response(JSON.stringify(body), {
+      status,
+      headers: { 'content-type': 'application/json', 'cache-control': 'no-store' },
+    });
+  if (embedded) return json(201, { embedded });
+  if (go) return json(201, { redirect: go });
+}
+// A form posted without script never gets the form; the API answered it anyway.
+if (embedded && !asJson) error = 'payments';
 
 const catalogue = go ? null : await plans(locale);
 const plan = catalogue?.plans.find(candidate => candidate.id === planId && candidate.kind === 'paid');
@@ -112,6 +145,12 @@ const errors: Record<string, string> = {
   rate: all.signIn.errorRate,
 };
 const message = error ? errors[error] : undefined;
+if (asJson) {
+  return new Response(JSON.stringify({ error: message ?? t.errorPayments }), {
+    status: error === 'rate' ? 429 : 400,
+    headers: { 'content-type': 'application/json', 'cache-control': 'no-store' },
+  });
+}
 ---
 
 <BaseLayout locale={locale} page="checkout" refresh={go}>
@@ -146,7 +185,7 @@ const message = error ? errors[error] : undefined;
           </p>
           {plan.priceNote && <p class={`mt-1 ${ui.note}`}>{plan.priceNote}</p>}
           {person && (
-            <form method="post" action={`${prefix}/pro/checkout/`} class="mt-6">
+            <form method="post" action={`${prefix}/pro/checkout/`} class="mt-6" data-embedded-checkout>
               <p class={ui.note}>{fill(t.signedInAs, { email: person.email ?? '' })}</p>
               <input type="hidden" name="as" value="account" />
               <input type="hidden" name="plan" value={plan.id} />
@@ -174,7 +213,7 @@ const message = error ? errors[error] : undefined;
             </form>
           )}
           {!person && guestOn && (
-            <form method="post" action={`${prefix}/pro/checkout/`} class="mt-6">
+            <form method="post" action={`${prefix}/pro/checkout/`} class="mt-6" data-embedded-checkout>
               <p class={ui.note}>{t.guestNote}</p>
               <input type="hidden" name="as" value="guest" />
               <input type="hidden" name="plan" value={plan.id} />
@@ -215,4 +254,5 @@ const message = error ? errors[error] : undefined;
       )}
     </AuthCard>
   )}
+  {embeddedCheckoutOn() && <EmbeddedCheckout locale={locale} />}
 </BaseLayout>

@@ -166,6 +166,9 @@ export default {
       errorSignedOut: 'Vous n’êtes plus connecté. Reconnectez-vous pour acheter.',
       errorGuestOff: 'L’achat sans compte n’est pas disponible pour le moment. Connectez-vous pour acheter.',
       errorPayments: 'Impossible de lancer le paiement. Réessayez plus tard.',
+      modalLabel: 'Paiement',
+      modalClose: 'Fermer',
+      modalLoading: 'Chargement du formulaire de paiement…',
     },
     /** /pro/trial/: the trial without a card; awaiting the owner. */
     trial: {

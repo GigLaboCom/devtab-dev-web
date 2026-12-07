@@ -23,7 +23,8 @@ import ru from '../src/i18n/messages/ru.ts';
 import { formatPrice } from '../src/lib/price.ts';
 import { serverPages } from '../src/lib/serverPages.ts';
 import { siteUrl } from '../src/lib/site.ts';
-import { cspProblems } from './csp.ts';
+import { cspProblems, directives, metaPolicy } from './csp.ts';
+import { STRIPE_CSP } from '../src/lib/checkout.ts';
 import { tags, text } from './html.ts';
 import { documentTitle } from '../src/lib/seo.ts';
 import { expectedPage, headProblems, ldJsonProblems } from './seo.ts';
@@ -1023,6 +1024,61 @@ async function signedInJar(from: string): Promise<Jar> {
   return new Jar().take(signedIn.cookies);
 }
 
+test('with DEVTAB_STRIPE_CHECKOUT_UI=embedded, /pro/ and /pro/checkout/ carry the modal and allow Stripe’s hosts, and no other page does', async () => {
+  const embedded = await startSite('email,password,google', {
+    DEVTAB_GUEST_CHECKOUT: 'true',
+    DEVTAB_STRIPE_CHECKOUT_UI: 'embedded',
+  });
+  for (const path of ['/pro/', '/pro/checkout/?plan=pro-monthly']) {
+    const response = await fetch(`${embedded}${path}`);
+    const html = await response.text();
+    assert.ok(html.includes('id="embedded-checkout"'), `${path}: the modal`);
+    const found = directives(response.headers.get('content-security-policy') ?? metaPolicy(html) ?? '');
+    assert.ok(found.get('script-src')?.includes("'self'"), `${path}: the site's own scripts`);
+    for (const host of STRIPE_CSP.script) assert.ok(found.get('script-src')?.includes(host), `${path}: script ${host}`);
+    assert.deepEqual(found.get('frame-src'), [...STRIPE_CSP.frame], `${path}: frames`);
+    assert.deepEqual(found.get('connect-src'), ["'self'", ...STRIPE_CSP.connect], `${path}: calls`);
+    assert.deepEqual(found.get('img-src'), ["'self'", ...STRIPE_CSP.img], `${path}: pictures`);
+    assert.equal(found.get('default-src')?.join(' '), "'self'");
+    assert.equal(found.get('form-action')?.join(' '), "'self'", `${path}: forms still post only to the site`);
+  }
+  for (const path of ['/', '/pro/thanks/', '/sign-in/']) {
+    const html = await (await fetch(`${embedded}${path}`)).text();
+    assert.ok(!html.includes('stripe.com'), `${path}: nothing of Stripe`);
+  }
+  const plain = await (await fetch(`${base}/pro/checkout/?plan=pro-monthly`)).text();
+  assert.ok(!plain.includes('embedded-checkout') && !plain.includes('stripe.com'), 'without the setting, no modal');
+});
+
+test('/pro/checkout/ answers the modal’s script in JSON and lets the API choose the page or the form', async () => {
+  checkouts.guestApi = 'on';
+  checkouts.asked.length = 0;
+  const ask = (fields: Record<string, string>) =>
+    fetch(`${base}/pro/checkout/`, {
+      method: 'POST',
+      headers: { origin: base, accept: 'application/json', 'x-forwarded-for': '203.0.113.77' },
+      body: (() => {
+        const form = new FormData();
+        for (const [name, value] of Object.entries(fields)) form.set(name, value);
+        return form;
+      })(),
+      redirect: 'manual',
+    });
+  const started = await ask({ as: 'guest', plan: 'pro-monthly' });
+  assert.equal(started.status, 201);
+  assert.equal(started.headers.get('content-type'), 'application/json');
+  assert.deepEqual(await started.json(), { redirect: PAY_URL }, 'the API gave Stripe’s page: the script goes there');
+  assert.deepEqual(checkouts.asked, [
+    { method: 'POST', path: '/internal/checkouts/guest', body: { plan: 'pro-monthly', locale: 'en' }, bearer: '' },
+  ]);
+  const kept = started.headers.getSetCookie().find(c => c.startsWith('devtab-checkout='));
+  assert.ok(kept && /HttpOnly/i.test(kept), 'the secret goes into the cookie as with the form');
+
+  const refused = await ask({ as: 'guest', plan: 'pro-monthly', members: '0' });
+  assert.equal(refused.status, 400);
+  assert.ok(String(((await refused.json()) as { error?: unknown }).error).length > 0, 'the message for the modal');
+});
+
 test('/pro/checkout/ sells a plan without an account and keeps the checkout’s secret in this browser', async () => {
   Object.assign(stub, { down: false, empty: false, available: ['pro-monthly'], team: false });
   checkouts.guestApi = 'on';
@@ -1050,7 +1106,12 @@ test('/pro/checkout/ sells a plan without an account and keeps the checkout’s 
   assert.ok(text(html).includes(ru.pages.checkout.continueNote));
   assert.deepEqual(cspProblems(html, response.headers.get('content-security-policy') ?? undefined), []);
   assert.deepEqual(checkouts.asked, [
-    { method: 'POST', path: '/internal/checkouts/guest', body: { plan: 'pro-monthly', locale: 'ru' }, bearer: '' },
+    {
+      method: 'POST',
+      path: '/internal/checkouts/guest',
+      body: { plan: 'pro-monthly', locale: 'ru', ui: 'hosted' },
+      bearer: '',
+    },
   ]);
   const kept = response.headers.getSetCookie().find(c => c.startsWith('devtab-checkout='));
   assert.ok(kept && /HttpOnly/i.test(kept) && /SameSite=Lax/i.test(kept), kept);
@@ -1093,7 +1154,7 @@ test('/pro/checkout/ asks a team’s size, and says so when the API refuses a gu
       body: new URLSearchParams(fields),
     }).then(async r => text(await r.text()));
   await post_({ as: 'guest', plan: 'team-monthly', members: '3' }, '203.0.113.20');
-  assert.deepEqual(checkouts.asked.at(-1)?.body, { plan: 'team-monthly', locale: 'en', members: 3 });
+  assert.deepEqual(checkouts.asked.at(-1)?.body, { plan: 'team-monthly', locale: 'en', members: 3, ui: 'hosted' });
   const wrong = await post_({ as: 'guest', plan: 'team-monthly', members: '0' }, '203.0.113.21');
   assert.ok(wrong.includes(fill(t.errorMembers, { min: '2' })), wrong);
   assert.equal(checkouts.asked.length, 1, 'a wrong size never reaches the API');
@@ -1126,7 +1187,12 @@ test('/pro/checkout/ buys for a signed-in person’s account', async () => {
   });
   assert.equal(refreshOf(await response.text()), PAY_URL);
   assert.deepEqual(checkouts.asked, [
-    { method: 'POST', path: '/internal/checkouts', body: { plan: 'pro-monthly', locale: 'en' }, bearer: stubToken },
+    {
+      method: 'POST',
+      path: '/internal/checkouts',
+      body: { plan: 'pro-monthly', locale: 'en', ui: 'hosted' },
+      bearer: stubToken,
+    },
   ]);
   assert.ok(!response.headers.getSetCookie().some(c => c.startsWith('devtab-checkout=')));
 });

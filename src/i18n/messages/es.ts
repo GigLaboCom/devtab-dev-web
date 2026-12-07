@@ -161,6 +161,9 @@ export default {
       errorSignedOut: 'Ya no tienes la sesión iniciada. Vuelve a iniciar sesión para comprar.',
       errorGuestOff: 'Ahora mismo no se puede comprar sin cuenta. Inicia sesión para comprar.',
       errorPayments: 'No se pudo iniciar el pago. Inténtalo más tarde.',
+      modalLabel: 'Pago',
+      modalClose: 'Cerrar',
+      modalLoading: 'Cargando el formulario de pago…',
     },
     trial: {
       title: 'Prueba gratuita',
