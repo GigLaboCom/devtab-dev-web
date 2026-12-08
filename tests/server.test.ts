@@ -699,7 +699,12 @@ async function page(path: string, cookie = '', at = base) {
 }
 
 const hrefs = (html: string) => tags(html, 'a').map(link => link.get('href') ?? '');
-const actions = (html: string) => tags(html, 'form').map(form => form.get('action') ?? '');
+/** The forms of the page's content; the header's (signing out) are left out. */
+const actions = (html: string) =>
+  tags(html.slice(Math.max(0, html.indexOf('<main'))), 'form').map(form => form.get('action') ?? '');
+/** The forms of the header alone. */
+const headerActions = (html: string) =>
+  tags(html.slice(0, Math.max(0, html.indexOf('</header>'))), 'form').map(form => form.get('action') ?? '');
 
 test('with every method on, the sign-in page offers Google, a password and the e-mail, and links the other pages', async () => {
   for (const locale of locales) {
@@ -1171,6 +1176,11 @@ test('/pro/checkout/ buys for a signed-in person’s account', async () => {
   const jar = await signedInJar('203.0.113.30');
   const offer = await page('/pro/checkout/?plan=pro-monthly', jar.header);
   assert.ok(offer.text.includes(fill(en.pages.checkout.signedInAs, { email: stubAuth.email })), offer.text);
+  // "Not you? Sign out" before paying, back here through signing in.
+  assert.ok(offer.text.includes(en.pages.checkout.notYou));
+  assert.deepEqual(actions(offer.html), ['/auth/signout/', '/pro/checkout/']);
+  const next = tags(offer.html, 'input').find(input => input.get('name') === 'next');
+  assert.ok(next?.get('value')?.includes(encodeURIComponent('/pro/checkout/?plan=pro-monthly')), next?.get('value'));
   const as = tags(offer.html, 'input').find(input => input.get('name') === 'as');
   assert.equal(as?.get('value'), 'account');
   assert.ok(!offer.text.includes(en.pages.checkout.payGuest));
@@ -1350,6 +1360,9 @@ test('/pro/manage/ lists a signed-in person’s licences and opens the portal of
   assert.ok(listed.text.includes(fill(en.pages.manage.key, { hint: 'LIFE' })));
   assert.ok(listed.text.includes(en.pages.manage.lifetimeNote), 'a lifetime licence says why it has no portal');
   assert.deepEqual(actions(listed.html), ['/pro/manage/'], 'one portal form: the subscription’s');
+  // The header knows the person: their address, their licences and signing out (twice: bar and menu).
+  assert.deepEqual(headerActions(listed.html), ['/auth/signout/', '/auth/signout/']);
+  assert.ok(!listed.html.slice(0, listed.html.indexOf('</header>')).includes('href="/sign-in/"'), 'no "Sign in"');
   const lids = tags(listed.html, 'input')
     .filter(input => input.get('name') === 'lid')
     .map(input => input.get('value'));

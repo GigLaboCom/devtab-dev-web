@@ -7,6 +7,7 @@ export default {
   site: {
     name: wordmark,
     skipToContent: 'Перейти к содержимому',
+    account: 'Аккаунт',
     /** The name of a page's table of contents (src/components/WithAside.astro). */
     onThisPage: 'На этой странице',
     themeSystem: 'Тема: как в системе. Переключить на светлую',
@@ -144,6 +145,7 @@ export default {
       membersLabel: 'Участники',
       membersNote: 'Не меньше {count}. Число можно изменить на странице оплаты и потом.',
       signedInAs: 'Вы покупаете как {email}: лицензия будет в этой учётной записи.',
+      notYou: 'Не вы?',
       pay: 'Перейти к оплате',
       guestNote:
         'Учётная запись не нужна: страница оплаты спросит адрес электронной почты, и лицензия будет в учётной записи на этот адрес. Если её ещё нет, мы пришлём письмо со ссылкой, чтобы её открыть.',

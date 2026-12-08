@@ -185,8 +185,17 @@ if (asJson) {
           </p>
           {plan.priceNote && <p class={`mt-1 ${ui.note}`}>{plan.priceNote}</p>}
           {person && (
-            <form method="post" action={`${prefix}/pro/checkout/`} class="mt-6" data-embedded-checkout>
-              <p class={ui.note}>{fill(t.signedInAs, { email: person.email ?? '' })}</p>
+            <form method="post" action="/auth/signout/" class={`mt-6 ${ui.note}`}>
+              <input type="hidden" name="locale" value={locale} />
+              <input type="hidden" name="next" value={signInHref(locale, here)} />
+              {fill(t.signedInAs, { email: person.email ?? '' })} {t.notYou}{' '}
+              <button type="submit" class="underline underline-offset-2 hover:text-foreground">
+                {all.signIn.signOut}
+              </button>
+            </form>
+          )}
+          {person && (
+            <form method="post" action={`${prefix}/pro/checkout/`} class="mt-4" data-embedded-checkout>
               <input type="hidden" name="as" value="account" />
               <input type="hidden" name="plan" value={plan.id} />
               {members !== null && (

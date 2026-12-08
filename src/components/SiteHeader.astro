@@ -6,7 +6,11 @@
  * 1024 pixels the sections and signing in move into a menu (signing in shows
  * in the bar from 1280 up, and is in the footer on every page) (a native
  * <details>, so it works without script; the head's script closes it on a
- * press outside or Escape).
+ * press outside or Escape). On a page that reads the session, a signed-in
+ * person (`account`) gets a menu under their address in place of signing in:
+ * their licences (/pro/manage/) and signing out (a form to /auth/signout/,
+ * back to the sign-in page). The static pages cannot know and always offer
+ * signing in.
  */
 import { getRelativeLocaleUrl } from 'astro:i18n';
 import { messages, type Locale } from '../i18n';
@@ -15,9 +19,11 @@ import BrandMark from './BrandMark.astro';
 
 interface Props {
   locale: Locale;
+  /** The signed-in person, on the pages that read the session; null or absent otherwise. */
+  account?: { email: string | null } | null;
 }
 
-const { locale } = Astro.props;
+const { locale, account = null } = Astro.props;
 const t = messages(locale);
 const nav = t.landing.nav;
 const home = getRelativeLocaleUrl(locale, '');
@@ -28,6 +34,8 @@ const links = [
   { href: getRelativeLocaleUrl(locale, serverPages.pro.path), label: nav.pro },
 ];
 const signIn = getRelativeLocaleUrl(locale, serverPages.signIn.path);
+const licences = getRelativeLocaleUrl(locale, serverPages.manage.path);
+const accountLabel = account?.email || t.site.account;
 ---
 
 <header class="sticky top-0 z-40 border-b border-border bg-(--header-bg) backdrop-blur-xl backdrop-saturate-150">
@@ -51,9 +59,32 @@ const signIn = getRelativeLocaleUrl(locale, serverPages.signIn.path);
     </nav>
     <div class="ml-auto flex items-center gap-1 sm:gap-1.5 lg:ml-2">
       <slot />
-      <a href={signIn} class="btn btn-sm btn-ghost hidden xl:inline-flex">
-        {t.pages.signIn.title}
-      </a>
+      {account ? (
+        <details class="relative hidden xl:block">
+          <summary class="btn btn-sm btn-ghost max-w-56 cursor-pointer list-none truncate [&::-webkit-details-marker]:hidden">
+            {accountLabel}
+          </summary>
+          <ul class="absolute right-0 z-50 mt-2 w-56 rounded-xl border border-border bg-card p-1.5 text-sm shadow-(--shadow-card)">
+            <li>
+              <a href={licences} class="block rounded-lg px-3 py-2 hover:bg-muted">
+                {t.pages.manage.title}
+              </a>
+            </li>
+            <li>
+              <form method="post" action="/auth/signout/">
+                <input type="hidden" name="locale" value={locale} />
+                <button type="submit" class="block w-full rounded-lg px-3 py-2 text-left hover:bg-muted">
+                  {t.pages.signIn.signOut}
+                </button>
+              </form>
+            </li>
+          </ul>
+        </details>
+      ) : (
+        <a href={signIn} class="btn btn-sm btn-ghost hidden xl:inline-flex">
+          {t.pages.signIn.title}
+        </a>
+      )}
       <a href={`${home}#get`} class="btn btn-sm btn-primary hidden sm:inline-flex">
         {nav.getExtension}
         <svg viewBox="0 0 14 14" width="14" height="14" fill="none" aria-hidden="true">
@@ -89,11 +120,32 @@ const signIn = getRelativeLocaleUrl(locale, serverPages.signIn.path);
               </a>
             </li>
           ))}
-          <li class="mt-1 border-t border-border pt-1">
-            <a href={signIn} class="block rounded-lg px-3 py-2 hover:bg-muted">
-              {t.pages.signIn.title}
-            </a>
-          </li>
+          {account ? (
+            <>
+              <li class="mt-1 truncate border-t border-border px-3 pt-2 pb-1 text-xs text-muted-foreground">
+                {accountLabel}
+              </li>
+              <li>
+                <a href={licences} class="block rounded-lg px-3 py-2 hover:bg-muted">
+                  {t.pages.manage.title}
+                </a>
+              </li>
+              <li>
+                <form method="post" action="/auth/signout/">
+                  <input type="hidden" name="locale" value={locale} />
+                  <button type="submit" class="block w-full rounded-lg px-3 py-2 text-left hover:bg-muted">
+                    {t.pages.signIn.signOut}
+                  </button>
+                </form>
+              </li>
+            </>
+          ) : (
+            <li class="mt-1 border-t border-border pt-1">
+              <a href={signIn} class="block rounded-lg px-3 py-2 hover:bg-muted">
+                {t.pages.signIn.title}
+              </a>
+            </li>
+          )}
           <li class="sm:hidden">
             <a href={`${home}#get`} class="btn btn-sm btn-primary mt-1 w-full">
               {nav.getExtension}

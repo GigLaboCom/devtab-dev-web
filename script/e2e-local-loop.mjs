@@ -164,7 +164,6 @@ try {
     await tab.reload();
     const thanks = await tab.locator('main').innerText();
     await shot(tab, '2-thanks');
-    const key = /\b(DTD?[-A-Z0-9]{16,})\b/.exec(thanks)?.[1];
     step(
       'thanks page: licence active',
       /active|licence key/i.test(thanks),

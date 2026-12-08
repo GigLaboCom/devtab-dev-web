@@ -11,6 +11,7 @@ const en = {
   site: {
     name: wordmark,
     skipToContent: 'Skip to content',
+    account: 'Account',
     /** The name of a page's table of contents (src/components/WithAside.astro). */
     onThisPage: 'On this page',
     themeSystem: 'Theme: as the system’s. Switch to light',
@@ -157,6 +158,7 @@ const en = {
       membersLabel: 'Members',
       membersNote: 'At least {count}. You can change the number on the payment page, and later.',
       signedInAs: 'You’re buying as {email}: the licence goes to this account.',
+      notYou: 'Not you?',
       pay: 'Continue to payment',
       guestNote:
         'No account needed: the payment page asks for your e-mail address, and the licence goes to the account of that address. If there is none yet, we’ll e-mail you a link to open it.',

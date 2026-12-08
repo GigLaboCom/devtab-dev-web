@@ -11,6 +11,7 @@ export default {
   site: {
     name: wordmark,
     skipToContent: 'Saltar al contenido',
+    account: 'Cuenta',
     /** The name of a page's table of contents (src/components/WithAside.astro). */
     onThisPage: 'En esta página',
     themeSystem: 'Tema: como el del sistema. Cambiar a claro',
@@ -145,6 +146,7 @@ export default {
       membersLabel: 'Miembros',
       membersNote: 'Al menos {count}. Puedes cambiar el número en la página de pago y más adelante.',
       signedInAs: 'Compras como {email}: la licencia va a esta cuenta.',
+      notYou: '¿No es usted?',
       pay: 'Continuar al pago',
       guestNote:
         'No necesitas cuenta: la página de pago te pide tu dirección de correo electrónico y la licencia va a la cuenta de esa dirección. Si aún no existe, te enviaremos un correo con un enlace para abrirla.',
