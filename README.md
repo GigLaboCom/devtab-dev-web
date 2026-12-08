@@ -1136,6 +1136,13 @@ and both secrets as `serve` does and finds every Stripe price of the file;
 `admin plans sync --file <plans file>` stores them. `serve` does not start
 with a missing secret, a secret key, or a key of the other mode.
 
+`admin plans sync` runs with the same payments settings as `serve`
+(`DEVTAB_PAYMENTS`, `DEVTAB_PAYMENTS_ENV`, `DEVTAB_PAYMENTS_API_KEY_FILE`):
+without them it reads no prices and stops with "no adapter". It prints the
+changes and asks before writing, reading the answer from stdin while it
+holds the catalogue's transaction; in a script or without a terminal, pass
+`--yes`, or it waits.
+
 ### The purchase
 
 **The modal.** With `DEVTAB_STRIPE_CHECKOUT_UI=embedded` on the site (the
@@ -1176,7 +1183,8 @@ checkout keeps only the SHA-256; `POST /internal/checkouts/{id}/claim
 `existing` once paid. With the setting off the route answers 403
 `guest-checkout-off`; on, but without the Supabase secret key, 503
 `guest-checkout-unavailable`; a signed-in purchase works either way. The
-site limits how often a client starts one.
+site limits how often a client starts one. So a guest checkout needs both
+`DEVTAB_GUEST_CHECKOUT=true` and `DEVTAB_SUPABASE_SECRET_KEY_FILE`.
 
 When a guest checkout's subscription is paid, the worker gives it a buyer
 before it issues the licence, inside the subscription's lock and the job's
