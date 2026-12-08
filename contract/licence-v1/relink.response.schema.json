@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "POST /v1/relink: the body of a 200 answer",
+  "description": "The account's usable licence for the same installation, as after an activation: its id, an active token (token.claims.schema.json) and a new secret. The request is refresh.request.schema.json.",
+  "type": "object",
+  "properties": {
+    "lid": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64
+    },
+    "token": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4096
+    },
+    "secret": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]{32,128}$"
+    }
+  },
+  "required": [
+    "lid",
+    "token",
+    "secret"
+  ],
+  "additionalProperties": false
+}

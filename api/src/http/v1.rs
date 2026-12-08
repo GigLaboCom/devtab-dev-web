@@ -27,7 +27,7 @@ use super::rate_limit;
 use crate::clock::SharedClock;
 use crate::config::Config;
 use crate::licence::wire::{self, short};
-use crate::licence::{activate, refresh, seats};
+use crate::licence::{activate, refresh, relink, seats};
 use crate::state::AppState;
 
 /// The largest request body of `/v1/*`.
@@ -114,6 +114,41 @@ async fn refresh(
     let token = refresh::refresh(&state, &body.lid, &body.inst, &body.secret).await?;
     tracing::info!(lid = %body.lid, inst = short(&body.inst), "refresh");
     Ok(Json(TokenAnswer { token }))
+}
+
+#[derive(Serialize)]
+struct RelinkAnswer {
+    lid: String,
+    token: String,
+    secret: String,
+}
+
+/// An installation whose licence ended asks for its account's licence now
+/// (`licence/relink.rs`); the same limits as a refresh.
+async fn relink(
+    State(state): State<AppState>,
+    JsonBody(body): JsonBody<InstallationBody>,
+) -> Result<Json<RelinkAnswer>, AppError> {
+    let body = body.checked()?;
+    rate_limit::check(
+        &state.limits.refresh_per_installation,
+        &(body.lid.clone(), body.inst.clone()),
+    )?;
+    let inst = short(&body.inst);
+    match relink::relink(&state, &body.lid, &body.inst, &body.secret).await {
+        Ok(done) => {
+            tracing::info!(from = %body.lid, lid = %done.lid, inst, outcome = "relinked", "relink");
+            Ok(Json(RelinkAnswer {
+                lid: done.lid,
+                token: done.token,
+                secret: done.secret,
+            }))
+        }
+        Err(err) => {
+            tracing::info!(lid = %body.lid, inst, outcome = err.code(), "relink refused");
+            Err(err)
+        }
+    }
 }
 
 async fn deactivate(
@@ -212,6 +247,13 @@ pub fn routes(config: &Config, state: AppState) -> Router {
         .route(
             "/v1/refresh",
             post(refresh).layer(from_fn_with_state(refresh_per_ip, rate_limit::per_ip)),
+        )
+        .route(
+            "/v1/relink",
+            post(relink).layer(from_fn_with_state(
+                state.limits.refresh_per_ip.clone(),
+                rate_limit::per_ip,
+            )),
         )
         .route("/v1/deactivate", post(deactivate))
         .layer(

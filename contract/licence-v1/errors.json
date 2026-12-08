@@ -8,7 +8,9 @@
     "seat-limit": 409,
     "payload-too-large": 413,
     "rate-limited": 429,
-    "unavailable": 503
+    "unavailable": 503,
+    "not-found": 404,
+    "no-licence": 404
   },
   "endpoints": {
     "activate": [
@@ -34,6 +36,17 @@
       "unavailable"
     ],
     "plans": [
+      "rate-limited",
+      "unavailable"
+    ],
+    "relink": [
+      "bad-request",
+      "not-found",
+      "no-licence",
+      "key-blocked",
+      "licence-inactive",
+      "seat-limit",
+      "payload-too-large",
       "rate-limited",
       "unavailable"
     ]

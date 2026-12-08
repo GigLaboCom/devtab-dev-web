@@ -7,6 +7,7 @@
 pub mod activate;
 pub mod key;
 pub mod refresh;
+pub mod relink;
 pub mod seats;
 pub mod secret;
 pub mod signer;

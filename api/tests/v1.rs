@@ -80,6 +80,7 @@ fn check_contract(endpoint: &str, answer: &Answer) {
     match (endpoint, answer.status.as_u16()) {
         ("activate", 200) => assert_valid("activate.response.schema.json", &answer.body),
         ("refresh", 200) => assert_valid("refresh.response.schema.json", &answer.body),
+        ("relink", 200) => assert_valid("relink.response.schema.json", &answer.body),
         ("deactivate", 204) => assert!(answer.body.is_null(), "204 without a body"),
         (_, status) => {
             assert_valid("error.schema.json", &answer.body);
@@ -723,6 +724,74 @@ async fn refresh_signs_every_row_of_its_table() {
 }
 
 // --- deactivation (database) -------------------------------------------------
+
+#[tokio::test]
+async fn relink_gives_an_ended_installation_its_accounts_next_licence() {
+    let Some(mut f) = Fixture::new(config()).await else {
+        return;
+    };
+    let old = f.issue(MONTHLY).await;
+    let (_, secret) = f.activate(&old.key, &inst(0)).await;
+    let user: Uuid = sqlx::query_scalar(
+        "select c.user_id from app.licences l join app.customers c on c.id = l.customer_id where l.id = $1",
+    )
+    .bind(old.id)
+    .fetch_one(&mut f.owner)
+    .await
+    .unwrap();
+    let own = |licence: Uuid| {
+        sqlx::query("update app.licences set user_id = $2 where id = $1")
+            .bind(licence)
+            .bind(user)
+    };
+    own(old.id).execute(&mut f.owner).await.unwrap();
+    let body = |lid: &str, secret: &str| json!({ "lid": lid, "inst": inst(0), "secret": secret });
+
+    // A wrong secret proves nothing.
+    let answer = f.call("relink", &body(&old.lid, &"A".repeat(43))).await;
+    assert_eq!(answer.status, StatusCode::NOT_FOUND);
+
+    // The licence ended and the account has no other: no-licence.
+    sqlx::query(
+        "update app.licences set paid_until = $2, cancel_at_period_end = true where id = $1",
+    )
+    .bind(old.id)
+    .bind(f.now() - Duration::days(60))
+    .execute(&mut f.owner)
+    .await
+    .unwrap();
+    assert_eq!(
+        f.refresh(&old.lid, &inst(0), &secret).await["status"],
+        "ended"
+    );
+    let answer = f.call("relink", &body(&old.lid, &secret)).await;
+    assert_eq!(
+        (answer.status, answer.body["error"].as_str()),
+        (StatusCode::NOT_FOUND, Some("no-licence"))
+    );
+
+    // A new purchase on the same account: the same installation gets it.
+    let new = f.issue(MONTHLY).await;
+    own(new.id).execute(&mut f.owner).await.unwrap();
+    let answer = f.call("relink", &body(&old.lid, &secret)).await;
+    assert_eq!(answer.status, StatusCode::OK, "{}", answer.body);
+    assert_eq!(answer.body["lid"], new.lid.as_str());
+    let c = claims(answer.body["token"].as_str().unwrap());
+    assert_eq!(
+        (c["lid"].as_str(), c["inst"].as_str(), c["status"].as_str()),
+        (
+            Some(new.lid.as_str()),
+            Some(inst(0).as_str()),
+            Some("active")
+        )
+    );
+    let fresh = answer.body["secret"].as_str().unwrap();
+    assert_eq!(
+        f.refresh(&new.lid, &inst(0), fresh).await["status"],
+        "active"
+    );
+    f.cleanup().await;
+}
 
 #[tokio::test]
 async fn deactivation_always_answers_204_and_changes_only_a_matching_installation() {

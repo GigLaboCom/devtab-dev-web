@@ -434,6 +434,8 @@ fn the_error_table_is_the_apis() {
         AppError::PayloadTooLarge,
         AppError::RateLimited { retry_after_s: 1 },
         AppError::Unavailable,
+        AppError::NotFound,
+        AppError::NoLicence,
     ];
     let codes = errors["codes"].as_object().unwrap();
     assert_eq!(codes.len(), api.len());
