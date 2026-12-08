@@ -49,6 +49,10 @@
       "payload-too-large",
       "rate-limited",
       "unavailable"
+    ],
+    "keys": [
+      "rate-limited",
+      "unavailable"
     ]
   }
 }

@@ -12,6 +12,7 @@
 # What is copied:
 #   contract/licence-v1/
 #     packages/licence/lib/{verify,state,base64url,types}.ts -> verifier/   the extension's token check and states
+#     packages/licence/lib/keys.ts -> verifier/keys.ts                    the key list check and trust rule (D85)
 #     packages/licence/testdata/vectors.json -> extension-vectors.json      tokens the extension signed
 #     scripts/mock-backend/contract.mjs -> verifier/contract.mjs           the contract's rules as code (issuing
 #                                                                         rules, error table, field and catalogue
@@ -40,6 +41,7 @@ files_licence_v1=(
   "packages/licence/lib/state.ts:verifier/state.ts"
   "packages/licence/lib/base64url.ts:verifier/base64url.ts"
   "packages/licence/lib/types.ts:verifier/types.ts"
+  "packages/licence/lib/keys.ts:verifier/keys.ts"
   "packages/licence/testdata/vectors.json:extension-vectors.json"
   "scripts/mock-backend/contract.mjs:verifier/contract.mjs"
 )

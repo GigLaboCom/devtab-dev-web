@@ -1,3 +1,4 @@
+/* global chrome */
 /**
  * The purchase loop of the local-licence extension build against the site on
  * this machine (script/local-stack), in Playwright: Get Pro → the local
@@ -192,6 +193,19 @@ try {
       live && /Pro is active — thank you!/.test(lt),
       lt.slice(0, 200).replace(/\s+/g, ' '),
     );
+    // D85: the extension bakes only the local test root; it fetched GET /v1/keys and keeps the signed list.
+    const held = await s
+      .evaluate(async () => {
+        const { licenceKeys } = await chrome.storage.local.get('licenceKeys');
+        if (typeof licenceKeys?.list !== 'string') return undefined;
+        const [head, body] = licenceKeys.list
+          .split('.')
+          .slice(0, 2)
+          .map(p => JSON.parse(atob(p.replace(/-/g, '+').replace(/_/g, '/'))));
+        return { root: head.kid, keys: body.keys.map(k => `${k.kid}:${k.status}`) };
+      })
+      .catch(() => undefined);
+    step('the extension keeps the root-signed key list (GET /v1/keys)', !!held, JSON.stringify(held));
     await s.reload();
     await s.waitForTimeout(3000);
     const st = await s.locator('main').innerText();
@@ -277,8 +291,14 @@ try {
     await s.bringToFront();
     await s.reload();
     await s.waitForTimeout(2000);
-    if (keyM) {
-      await s.getByLabel('Licence key').fill(keyM[1]);
+    // The trial page hands the licence to the extension by itself, as the thanks page does; the key is pasted only
+    // when the extension still asks for one.
+    const field = s.getByLabel('Licence key');
+    const asks = await field.isVisible().catch(() => false);
+    if (!asks) {
+      step('trial: the page handed the licence over by itself (no key field left)', true);
+    } else if (keyM) {
+      await field.fill(keyM[1]);
       await s.getByRole('button', { name: 'Activate' }).click();
     } else {
       const [cc] = await Promise.all([
@@ -298,7 +318,7 @@ try {
     const st = await s.locator('main').innerText();
     await shot(s, '9-trial-settings');
     step(
-      `trial licence reaches the extension (${keyM ? 'key paste' : 'connect'})`,
+      `trial licence reaches the extension (${!asks ? 'handed over' : keyM ? 'key paste' : 'connect'})`,
       /trial|days left|Pro is on|active/i.test(st) && !/Paste your licence key/.test(st),
       st.slice(st.indexOf('Pro'), st.indexOf('Pro') + 300).replace(/\s+/g, ' '),
     );

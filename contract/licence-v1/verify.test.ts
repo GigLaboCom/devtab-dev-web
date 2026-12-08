@@ -28,6 +28,7 @@ registerHooks({
 });
 const { verifyToken } = await import('./verifier/verify.ts');
 const { evaluate } = await import('./verifier/state.ts');
+const { verifyKeyList, trustedKeys } = await import('./verifier/keys.ts');
 
 const here = import.meta.dirname;
 const read = (name: string) => readFileSync(join(here, name));
@@ -43,10 +44,33 @@ interface Vector {
   state: Record<string, unknown>;
   licence?: Record<string, unknown>;
 }
+interface ListVector {
+  name: string;
+  list: string;
+  now: number;
+  verify: string;
+  trusted?: string[];
+}
 interface VectorFile {
   iat?: number;
   keys: { kid: string; jwk: Record<string, string> }[];
   vectors: Vector[];
+  /** The key lists (D85): a root made for one run and lists signed with it. */
+  roots?: { kid: string; jwk: Record<string, string> }[];
+  lists?: ListVector[];
+}
+
+/** What the extension makes of a key list vector: verifyKeyList's outcome and, when ok, the keys it trusts at `now`. */
+async function extensionReadsList(vector: ListVector, roots: NonNullable<VectorFile['roots']>) {
+  const verified = await verifyKeyList(vector.list, roots);
+  assert.equal(verified.ok ? 'ok' : verified.reason, vector.verify, `${vector.name}: verifyKeyList`);
+  if (verified.ok) {
+    assert.deepEqual(
+      trustedKeys(verified.list, vector.now).map((k: { kid: string }) => k.kid),
+      vector.trusted,
+      `${vector.name}: trustedKeys`,
+    );
+  }
 }
 
 /** The payload of a compact token as signed (seconds on the wire). */
@@ -96,6 +120,18 @@ test("the extension's own vectors read the same through the copies (the copies l
   for (const vector of file.vectors) await extensionReads(vector, file.keys);
 });
 
+test("every key list the server signed gets its stated outcome from the extension's own check", async () => {
+  const file: VectorFile = json('server-vectors.json');
+  assert.ok((file.lists?.length ?? 0) >= 8, 'server-vectors.json has key lists');
+  for (const vector of file.lists ?? []) await extensionReadsList(vector, file.roots ?? []);
+});
+
+test("the extension's own key lists read the same through the copies", async () => {
+  const file: VectorFile = json('extension-vectors.json');
+  assert.ok((file.lists?.length ?? 0) >= 8, 'extension-vectors.json has key lists');
+  for (const vector of file.lists ?? []) await extensionReadsList(vector, file.roots ?? []);
+});
+
 test('the server issues exactly what the contract issuing rules give, case by case', () => {
   const file: VectorFile = json('server-vectors.json');
   const cases = file.vectors.filter(v => v.licence);
@@ -130,7 +166,7 @@ test('errors.json is the reference error table for the licence and plans endpoin
   const errors = json('errors.json');
   assert.deepEqual(errors.codes, ERRORS);
   assert.deepEqual(Object.keys(errors.endpoints).sort(), Object.keys(ENDPOINT_ERRORS).sort());
-  for (const endpoint of ['activate', 'refresh', 'deactivate', 'plans']) {
+  for (const endpoint of ['activate', 'refresh', 'deactivate', 'plans', 'keys']) {
     assert.deepEqual(errors.endpoints[endpoint], ENDPOINT_ERRORS[endpoint], endpoint);
   }
 });
@@ -153,9 +189,14 @@ test('the schemas use the reference field rules', () => {
   assert.equal(claims.properties.inst.pattern, patterns.inst.source);
 });
 
-test('test keys only in the vectors, and never in production-keys.json', () => {
-  for (const entry of json('production-keys.json').keys) assert.ok(!entry.kid.startsWith('test-'), entry.kid);
+test('test keys and test roots only in the vectors; production-roots.json holds roots only, never a test one', () => {
+  for (const entry of json('production-roots.json').keys) {
+    assert.match(entry.kid, /^root-[a-z0-9-]{1,27}$/, entry.kid);
+    assert.ok(!entry.kid.startsWith('root-test-'), entry.kid);
+    assert.deepEqual(Object.keys(entry.jwk).sort(), ['crv', 'kty', 'x', 'y'], `${entry.kid}: public fields only`);
+  }
   for (const name of ['server-vectors.json', 'extension-vectors.json']) {
     for (const entry of json(name).keys) assert.ok(entry.kid.startsWith('test-'), `${name}: ${entry.kid}`);
+    for (const entry of json(name).roots ?? []) assert.ok(entry.kid.startsWith('root-test-'), `${name}: ${entry.kid}`);
   }
 });

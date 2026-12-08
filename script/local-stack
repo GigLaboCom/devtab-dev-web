@@ -24,8 +24,11 @@
 # another folder has its own id).
 #
 # The extension: in devtab-dev-extension,
-#   DEVTAB_LICENCE_KEYS_FILE=<this repo>/.state/signing/test-keys.json pnpm build:local-licence
-# and load .state/licence-builds/local unpacked (its Get Pro opens this site).
+#   DEVTAB_LICENCE_ROOTS_FILE=<this repo>/.state/signing/test-roots.json pnpm build:local-licence
+# (the default when the two repositories sit side by side) and load
+# .state/licence-builds/local unpacked (its Get Pro opens this site). The
+# build bakes only the local TEST root; the token keys come from GET /v1/keys
+# (the list script/api-dev signs with that root, D85).
 #
 # Every DEVTAB_* variable passes through (DEVTAB_STRIPE_PUBLISHABLE_KEY turns
 # on the embedded checkout form; without it the hosted page is used).
