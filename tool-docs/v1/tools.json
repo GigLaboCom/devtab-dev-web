@@ -2,8 +2,8 @@
   "generator": "script/tool-docs-sync.ts",
   "from": {
     "version": "0.0.1",
-    "commit": "8342b57b",
-    "dirty": false
+    "commit": "afaa67a2",
+    "dirty": true
   },
   "tools": {
     "backslash-escape": {

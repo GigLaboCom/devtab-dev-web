@@ -3,8 +3,8 @@
  "version": 1,
  "from": {
   "version": "0.0.1",
-  "commit": "8342b57b",
-  "dirty": false
+  "commit": "afaa67a2",
+  "dirty": true
  },
  "tool": "svg-to-css",
  "order": 34,
