@@ -26,6 +26,13 @@ description = "Licence tokens signed with test keys, for the contract tests"
 targetRules = ["jwt"]
 paths = ['''^contract/licence-v1/(server|extension)-vectors\.json$''']
 
+# The production key list (D85): a JWS signed by the offline root that carries only PUBLIC keys and is served to
+# everyone by GET /v1/keys. Public by design; one rule, one path.
+[[allowlists]]
+description = "The root-signed public key list served by GET /v1/keys"
+targetRules = ["jwt"]
+paths = ['''^config/key-list\.jws$''']
+
 # The extension's tool documentation, copied by script/tool-docs-sync.ts (README, "Tool pages"): the JWT tool's
 # export carries the published sample token of its specification (signed with the specification's test secret) that
 # its tours paste, and the tools' catalogues name the form of a private key in their hints ("-----BEGIN PRIVATE KEY-----

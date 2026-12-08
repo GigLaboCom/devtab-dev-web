@@ -1,4 +1,23 @@
 {
   "note": "The root public keys the API trusts to sign the key list (GET /v1/keys); built into devtab-api. The extension bakes the same keys (contract/licence-v1/production-roots.json). Empty until the owner's offline ceremony (script/licence-root init --kid root-1). Never a test root: in dev the API also trusts the developer's own test root from DEVTAB_DEV_ROOT_KEYS_FILE, which script/api-dev makes in .state/.",
-  "keys": []
+  "keys": [
+    {
+      "jwk": {
+        "crv": "P-256",
+        "kty": "EC",
+        "x": "4EN2giOpHGUCi1latDA6cbGiP7xGNCuAMFW3kPiAXa8",
+        "y": "ZjM2RuIx4AxxkIr-zf9cVsG8Fdm2YL3WWmK9m2kIt1c"
+      },
+      "kid": "root-1"
+    },
+    {
+      "jwk": {
+        "crv": "P-256",
+        "kty": "EC",
+        "x": "i_LwcgYgog0VvpqIw__lzUVPJ7dy9IYwoEaH_bZ4xl0",
+        "y": "_m7cmIt2jHeD5fWcHWgzRd3FWttDlXfykid0Zm2tYm8"
+      },
+      "kid": "root-2"
+    }
+  ]
 }

@@ -1,4 +1,23 @@
 {
-  "note": "The production ROOT public keys the extension bakes (kid, jwk): they sign the key list of GET /v1/keys. The same keys as config/root-keys.json. Empty until the owner's offline ceremony; a test root (root-test-…) never appears here.",
-  "keys": []
+  "note": "The production ROOT public keys the extension bakes (kid, jwk): they sign the key list of GET /v1/keys. The same keys as config/root-keys.json. Empty until the owner's offline ceremony; a test root (root-test-\u2026) never appears here.",
+  "keys": [
+    {
+      "jwk": {
+        "crv": "P-256",
+        "kty": "EC",
+        "x": "4EN2giOpHGUCi1latDA6cbGiP7xGNCuAMFW3kPiAXa8",
+        "y": "ZjM2RuIx4AxxkIr-zf9cVsG8Fdm2YL3WWmK9m2kIt1c"
+      },
+      "kid": "root-1"
+    },
+    {
+      "jwk": {
+        "crv": "P-256",
+        "kty": "EC",
+        "x": "i_LwcgYgog0VvpqIw__lzUVPJ7dy9IYwoEaH_bZ4xl0",
+        "y": "_m7cmIt2jHeD5fWcHWgzRd3FWttDlXfykid0Zm2tYm8"
+      },
+      "kid": "root-2"
+    }
+  ]
 }

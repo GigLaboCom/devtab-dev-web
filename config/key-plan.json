@@ -1,4 +1,25 @@
 {
   "note": "The plan of the next signed key list: the signing keys (kid, jwk from admin keys generate) with their status (current, standby, retired; exactly one current) and an optional notAfter (Unix seconds). devtab-api admin keys draft adds issued and expires; script/licence-root sign signs the draft offline with a root key. Never a test key.",
-  "keys": []
+  "keys": [
+    {
+      "kid": "p1",
+      "jwk": {
+        "kty": "EC",
+        "crv": "P-256",
+        "x": "O_aCBuR3vy-4v9inkAt6k63AZxdXEduJoXmz9xpJyM0",
+        "y": "XsuXO2jytaOyDey36r-4HIUyOQI5oxTLqpKGJPVKEXs"
+      },
+      "status": "current"
+    },
+    {
+      "kid": "p2",
+      "jwk": {
+        "kty": "EC",
+        "crv": "P-256",
+        "x": "zgZ3mpIvRcTVqDieARw8apX4GykPDG7pTwlc8Q0ilOA",
+        "y": "1zg22XswVNM-MpXJpxRClEsa2CpuPrqIlGhOwnUltHs"
+      },
+      "status": "standby"
+    }
+  ]
 }
