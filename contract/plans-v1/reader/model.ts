@@ -10,6 +10,13 @@ export type { Term } from '@extension/licence';
 
 export type PlanKind = 'free' | 'paid';
 
+/** A paid plan's term: a subscription's period, or `lifetime` — paid once, no end (D84). */
+export type PlanTerm = Term | 'lifetime';
+
+/** The trial's days the server may offer (the plans contract: 7 to 14); another value is read as no trial. */
+export const TRIAL_DAYS_MIN = 7;
+export const TRIAL_DAYS_MAX = 14;
+
 export interface Price {
   /** In the currency's minor units (cents); an integer ≥ 0. */
   readonly amount: number;
@@ -20,7 +27,7 @@ export interface Price {
 export interface Plan {
   readonly id: string;
   readonly kind: PlanKind;
-  readonly term: Term | null;
+  readonly term: PlanTerm | null;
   readonly name: string;
   readonly summary: string | null;
   readonly includes: readonly string[];
@@ -38,6 +45,8 @@ export interface Catalog {
   /** Already clamped to 1 h … 7 days, in milliseconds. */
   readonly maxAgeMs: number;
   readonly manageUrl: string | null;
+  /** The days of the trial without a card the site offers (`trialDays`, 7–14); null — none offered or unreadable. */
+  readonly trialDays: number | null;
   /** In the order to show; at least one. */
   readonly plans: readonly Plan[];
 }
@@ -60,7 +69,29 @@ export interface CatalogRules {
    * (['XTS'] in `test` and `mock`, [] in `production`). Default: the Intl list alone.
    */
   readonly currencies?: ReadonlySet<string>;
+  /**
+   * The build configuration a stored list was accepted under (`buildOf`): the worker writes it with each accepted list,
+   * and a list stored under another one is judged again by these rules (`fitsBuild`). Absent: not compared.
+   */
+  readonly build?: string;
 }
+
+/** The fingerprint of the rules a list depends on: the server it came from and the hosts its links may point at. */
+export const buildOf = (origin: string | undefined, payHosts: readonly string[]): string =>
+  `${origin ?? ''}|${[...payHosts].sort().join(',')}`;
+
+/**
+ * Whether a parsed list can be shown by this build: not when its paid plans were all refused for their address while it
+ * had some, nor when any was refused and it was stored under another build configuration (an earlier build whose
+ * links pointed elsewhere) — such a list is as if none were stored, and the next person's action fetches a new one.
+ */
+export const fitsBuild = (parse: CatalogParse, storedBuild: string | undefined, rules: CatalogRules): boolean => {
+  if (!parse.ok) return false;
+  const refused = parse.dropped.filter(drop => drop.why === 'url').length;
+  if (refused === 0) return true;
+  if (!parse.catalog.plans.some(plan => plan.kind === 'paid')) return false;
+  return rules.build === undefined || storedBuild === rules.build;
+};
 
 /** `maxAge` is kept within these bounds (seconds on the wire). */
 export const MAX_AGE_MIN_S = 3_600;
@@ -115,6 +146,8 @@ const text = (value: unknown, max: number, optional: boolean): string | null => 
   return trimmed;
 };
 
+const LOOPBACK_HOSTS = new Set(['127.0.0.1', 'localhost']);
+
 /** An address a card may link to: https, no user or password, no port, a host exactly one of `payHosts`, ≤ 300 code points. */
 export const payUrl = (value: string, payHosts: readonly string[]): string | undefined => {
   if (codePoints(value) > MAX_URL || FORBIDDEN.test(value)) return undefined;
@@ -123,6 +156,12 @@ export const payUrl = (value: string, payHosts: readonly string[]): string | und
     url = new URL(value);
   } catch {
     return undefined;
+  }
+  // A development build against the site on this machine (licence:local) names it `127.0.0.1:<port>` in payHosts: an
+  // http address on a loopback host with exactly that port. No other configuration has such an entry.
+  if (url.protocol === 'http:' && LOOPBACK_HOSTS.has(url.hostname) && url.port !== '') {
+    const plain = url.username === '' && url.password === '' && value.startsWith(`http://${url.host}/`);
+    return plain && payHosts.includes(url.host) ? value : undefined;
   }
   if (url.protocol !== 'https:' || url.username !== '' || url.password !== '' || url.port !== '') return undefined;
   // URL drops a default port (":443"); the address as it came must not name one at all.
@@ -137,7 +176,8 @@ const parsePlan = (raw: unknown, rules: CatalogRules, currencies: ReadonlySet<st
   const { id, kind, term, includes, price, checkoutUrl, until } = raw;
   if (typeof id !== 'string' || !PLAN_ID.test(id)) throw new Drop('shape');
   if (kind !== 'free' && kind !== 'paid') throw new Drop('kind');
-  if (kind === 'paid' ? term !== 'month' && term !== 'year' : term !== null) throw new Drop('term');
+  if (kind === 'paid' ? term !== 'month' && term !== 'year' && term !== 'lifetime' : term !== null)
+    throw new Drop('term');
   const name = text(raw.name, TEXT_LIMITS.name, false)!;
   const summary = text(raw.summary, TEXT_LIMITS.summary, true);
   if (!Array.isArray(includes)) throw new Drop('shape');
@@ -170,7 +210,7 @@ const parsePlan = (raw: unknown, rules: CatalogRules, currencies: ReadonlySet<st
   return {
     id,
     kind,
-    term: kind === 'paid' ? (term as Term) : null,
+    term: kind === 'paid' ? (term as PlanTerm) : null,
     name,
     summary,
     includes: lines,
@@ -187,7 +227,7 @@ export const parseCatalog = (raw: unknown, rules: CatalogRules): CatalogParse =>
   try {
     if (!isObject(raw)) return { ok: false, why: 'shape' };
     if (raw.v !== 1) return { ok: false, why: typeof raw.v === 'number' ? 'unsupported' : 'shape' };
-    const { catalog, maxAge, manageUrl, plans } = raw;
+    const { catalog, maxAge, manageUrl, plans, trialDays } = raw;
     if (typeof catalog !== 'string' || !CATALOG_ID.test(catalog)) return { ok: false, why: 'shape' };
     if (typeof maxAge !== 'number' || !Number.isFinite(maxAge)) return { ok: false, why: 'shape' };
     if (!(manageUrl === null || typeof manageUrl === 'string')) return { ok: false, why: 'shape' };
@@ -215,6 +255,13 @@ export const parseCatalog = (raw: unknown, rules: CatalogRules): CatalogParse =>
         catalog,
         maxAgeMs: Math.min(Math.max(maxAge, MAX_AGE_MIN_S), MAX_AGE_MAX_S) * 1000,
         manageUrl: manageUrl === null ? null : (payUrl(manageUrl, rules.payHosts) ?? null),
+        trialDays:
+          typeof trialDays === 'number' &&
+          Number.isInteger(trialDays) &&
+          trialDays >= TRIAL_DAYS_MIN &&
+          trialDays <= TRIAL_DAYS_MAX
+            ? trialDays
+            : null,
         plans: kept,
       },
       dropped,
