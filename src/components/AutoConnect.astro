@@ -1,0 +1,50 @@
+---
+/**
+ * The automatic connect on every signed-in page of the site (server pages:
+ * the person is known only there), as VoxWrite does on its signed-in pages:
+ * when the extension in this browser is present and has no Pro, the
+ * account's licence is handed to it (src/lib/handover.ts); after it is
+ * through (or the extension already has Pro) not again in this tab's
+ * session, otherwise on the next page (a late payment event); success shows a short line in the corner. /pro/connect/ and
+ * /pro/thanks/ do it themselves. Nothing renders for a signed-out visitor,
+ * on prerendered pages, or without extension ids.
+ */
+import { messages, type Locale } from '../i18n';
+import { extensionIds } from '../lib/extension';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const ids = Astro.locals.auth ? extensionIds() : [];
+const text = messages(locale).pages.thanks.active;
+---
+
+{ids.length > 0 && (
+  <div
+    id="auto-connect"
+    class="fixed right-4 bottom-4 z-50 rounded-md border border-border bg-background px-4 py-3 text-sm font-medium shadow-lg"
+    role="status"
+    aria-live="polite"
+    hidden
+    data-ids={JSON.stringify(ids)}
+    data-text={text}
+  />
+)}
+
+<script>
+  import { autoConnect } from '../lib/handover';
+
+  const box = document.getElementById('auto-connect');
+  const ids = JSON.parse(box?.dataset.ids ?? '[]') as string[];
+  const ONCE = 'devtab:auto-connect';
+  if (box && ids.length && !sessionStorage.getItem(ONCE)) {
+    void autoConnect(ids).then(state => {
+      if (state === 'skip' || state === 'connected') sessionStorage.setItem(ONCE, '1');
+      if (state !== 'connected') return;
+      box.textContent = box.dataset.text ?? '';
+      box.hidden = false;
+      setTimeout(() => (box.hidden = true), 8000);
+    });
+  }
+</script>

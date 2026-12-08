@@ -2,6 +2,7 @@
 import '@fontsource-variable/inter';
 import '@fontsource-variable/jetbrains-mono';
 import { getAbsoluteLocaleUrl } from 'astro:i18n';
+import AutoConnect from '../components/AutoConnect.astro';
 import ConsentBanner from '../components/consent/ConsentBanner.astro';
 import HeadIcons from '../components/HeadIcons.astro';
 import LanguageSwitch from '../components/LanguageSwitch.astro';
@@ -9,6 +10,7 @@ import SiteFooter from '../components/SiteFooter.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import ThemeSwitch from '../components/ThemeSwitch.astro';
 import { defaultLocale, locales, messages, type Locale } from '../i18n';
+import { extensionIds } from '../lib/extension';
 import { pages, type PageId } from '../lib/pages';
 import { serverPages, type ServerPageId } from '../lib/serverPages';
 import { consentScript, gaId, gtagBootstrap, gtagSrc } from '../lib/analytics';
@@ -172,5 +174,8 @@ const ldJson =
     )}
     <SiteFooter locale={locale} />
     {ga && <ConsentBanner locale={locale} />}
+    {Astro.locals.auth && extensionIds().length > 0 && page !== 'connect' && page !== 'thanks' && (
+      <AutoConnect locale={locale} />
+    )}
   </body>
 </html>

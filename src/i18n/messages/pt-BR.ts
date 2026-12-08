@@ -198,6 +198,12 @@ export default {
       openGuest:
         'Quando ele for concluído, a licença vai para a conta do endereço com que você pagou. Se ainda não houver uma, enviaremos por e-mail um link para abri-la.',
       reload: 'Recarregar a página',
+      waiting: 'Aguardando a confirmação do pagamento…',
+      waitingSlow:
+        'A confirmação está demorando mais que o normal. Recarregue a página em um minuto; sua chave de licença e os passos para conectar a extensão estarão aqui.',
+      handing: 'Ativando o Pro no DevTab.Dev neste navegador…',
+      active: 'O Pro agora está ativo no DevTab.Dev.',
+      hasLicence: 'O DevTab.Dev neste navegador já tem uma licença. Para usar esta, insira a chave na extensão.',
       expired: 'Esta compra expirou antes de ser paga.',
       done: 'Obrigado! Sua licença está ativa.',
       keyLabel: 'Sua chave de licença',

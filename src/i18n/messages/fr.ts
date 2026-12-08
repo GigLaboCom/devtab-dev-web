@@ -206,6 +206,13 @@ export default {
       openGuest:
         'Une fois le paiement passé, la licence va au compte de l’adresse utilisée pour payer. S’il n’existe pas encore, nous vous enverrons par e-mail un lien pour l’ouvrir.',
       reload: 'Recharger la page',
+      waiting: 'En attente de la confirmation du paiement…',
+      waitingSlow:
+        'La confirmation prend plus de temps que d’habitude. Rechargez la page dans une minute ; votre clé de licence et les étapes pour connecter l’extension seront ici.',
+      handing: 'Activation de Pro dans DevTab.Dev dans ce navigateur…',
+      active: 'Pro est maintenant actif dans DevTab.Dev.',
+      hasLicence:
+        'DevTab.Dev dans ce navigateur a déjà une licence. Pour utiliser celle-ci, saisissez la clé dans l’extension.',
       expired: 'Ce paiement a expiré avant d’être réglé.',
       done: 'Merci ! Votre licence est active.',
       keyLabel: 'Votre clé de licence',

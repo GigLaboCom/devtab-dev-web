@@ -2,8 +2,9 @@
  * The purchase loop of the local-licence extension build against the site on
  * this machine (script/local-stack), in Playwright: Get Pro → the local
  * checkout → sign-in by the code from Mailpit → Stripe's sandbox (4242) →
- * the local /pro/thanks/ → "Connect with your account" → Pro in the
- * extension → Manage → Stripe's portal → back to the local site; then a
+ * the local /pro/thanks/, which waits for the payment event and hands the
+ * licence to the extension by itself (no Connect click, no reload) → the
+ * extension's open Pro page says "Pro is active — thank you!" live → Manage → Stripe's portal → back to the local site; then a
  * trial on a second profile, its key pasted into the extension. Addresses
  * are new @example.com ones each run; keys are printed masked.
  *
@@ -160,40 +161,37 @@ try {
       true,
       tab.url().replace(/ref=.*/, 'ref=…'),
     );
-    await tab.waitForTimeout(5000);
-    await tab.reload();
+    // Automatic connect: no reload, no Connect click. The page waits for the
+    // payment event and hands the licence to the extension by itself.
+    const handed = await tab
+      .waitForFunction(() => globalThis.document.documentElement.dataset.proConnected === 'true', null, {
+        timeout: 120000,
+      })
+      .then(() => true)
+      .catch(() => false);
     const thanks = await tab.locator('main').innerText();
     await shot(tab, '2-thanks');
     step(
-      'thanks page: licence active',
-      /active|licence key/i.test(thanks),
+      'thanks page: Pro is now active in DevTab.Dev, without a click',
+      handed && /Pro is now active in DevTab\.Dev/.test(thanks),
       thanks
-        .slice(0, 200)
+        .slice(0, 240)
         .replace(/\s+/g, ' ')
         .replace(/DTD(-[A-Z0-9]{4}){5}/g, '<key>'),
     );
-    // Connect with your account.
+    // The extension tab that opened the checkout: live, without a reload.
     await s.bringToFront();
-    await s.reload();
-    await s.waitForTimeout(2000);
-    const [c] = await Promise.all([
-      ctx.waitForEvent('page'),
-      s
-        .getByRole('link', { name: /Connect with your account/ })
-        .or(s.getByRole('button', { name: /Connect with your account/ }))
-        .first()
-        .click(),
-    ]);
-    await c.waitForLoadState();
-    await c.waitForTimeout(6000);
-    await shot(c, '3-connect');
-    const ct = await c.locator('main').innerText();
+    const live = await s
+      .waitForSelector('[data-pro-activated]', { timeout: 20000 })
+      .then(() => true)
+      .catch(() => false);
+    await shot(s, '3-pro-page-live');
+    const lt = await s.locator('main').innerText();
     step(
-      'Connect with your account: the local /pro/connect/ hands the licence',
-      c.url().startsWith(SITE + '/pro/connect/') && /Done|connected/i.test(ct),
-      ct.slice(0, 160).replace(/\s+/g, ' '),
+      'extension Pro page, never reloaded: "Pro is active — thank you!"',
+      live && /Pro is active — thank you!/.test(lt),
+      lt.slice(0, 200).replace(/\s+/g, ' '),
     );
-    await s.bringToFront();
     await s.reload();
     await s.waitForTimeout(3000);
     const st = await s.locator('main').innerText();

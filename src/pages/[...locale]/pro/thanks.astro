@@ -17,6 +17,14 @@
  * optional link to set one (the session the invite started may, as after a
  * password reset). A guest is told where the licence is: in a new account
  * whose invite is in their mail, or in the account the address already had.
+ * Automatic connect (as VoxWrite does after a payment): while the payment
+ * is open the page reloads itself every few seconds ("Waiting for the
+ * payment confirmation…"), up to about a minute, then says to reload later.
+ * Completed, it hands the licence to the extension in this browser without
+ * a click (src/lib/handover.ts): the signed-in buyer's through the account
+ * (as /pro/connect/), a guest's by the key just shown. Success: "Pro is now
+ * active in DevTab.Dev". No extension, or it refuses: the key and the steps
+ * stay as they are. Embedded checkout returns here too, so it is the same.
  * Personal: never cached, never indexed.
  */
 import AuthCard from '../../../components/auth/AuthCard.astro';
@@ -25,6 +33,7 @@ import { defaultLocale, fill, localeOfParam, localePath, messages } from '../../
 import { authConfig, enabledMethods } from '../../../lib/auth/config';
 import { authHref, inResetSession, signInHref } from '../../../lib/auth/server';
 import { ui } from '../../../lib/auth/ui';
+import { extensionIds } from '../../../lib/extension';
 import {
   type GuestCheckoutState,
   checkoutOfBrowser,
@@ -61,6 +70,24 @@ if (ref && !seen) {
   if (claim) seen = await checkoutOfBrowser(ref, claim);
 }
 const signInOn = authConfig() !== null && enabledMethods().size > 0;
+const ids = extensionIds();
+const conn = all.connect;
+const handover = {
+  ids,
+  ref: ref ?? '',
+  how: seen?.status === 'completed' ? (mine ? 'account' : seen.key ? 'key' : '') : '',
+  key: !mine && seen?.status === 'completed' ? (seen.key ?? '') : '',
+  states: {
+    handing: t.handing,
+    connected: t.active,
+    hasLicence: t.hasLicence,
+    noLicence: conn.noLicence,
+    seats: conn.seats,
+    inactive: conn.inactive,
+    failed: conn.failed,
+    waitingSlow: t.waitingSlow,
+  },
+};
 const offerPassword = mine && enabledMethods().has('password') && inResetSession(Astro.cookies, person);
 ---
 
@@ -76,7 +103,10 @@ const offerPassword = mine && enabledMethods().has('password') && inResetSession
     )}
     {seen?.status === 'open' && (
       <>
-        <p role="status">{t.open}</p>
+        <p role="status" id="thanks-wait">
+          {t.waiting}
+        </p>
+        <p class={`mt-2 ${ui.note}`}>{t.open}</p>
         {!mine && <p class={`mt-2 ${ui.note}`}>{t.openGuest}</p>}
         <a href={here} class={ui.primary}>
           {t.reload}
@@ -94,6 +124,7 @@ const offerPassword = mine && enabledMethods().has('password') && inResetSession
     {seen?.status === 'completed' && (
       <>
         <p role="status">{t.done}</p>
+        <p id="thanks-handover" class="mt-3 font-medium" role="status" aria-live="polite" hidden></p>
         {seen.key && (
           <>
             <p class={`mt-5 ${ui.label}`}>{t.keyLabel}</p>
@@ -134,4 +165,57 @@ const offerPassword = mine && enabledMethods().has('password') && inResetSession
       </>
     )}
   </AuthCard>
+  <div id="thanks-data" hidden data-handover={JSON.stringify(handover)} data-status={seen?.status ?? ''}></div>
 </BaseLayout>
+
+<script>
+  import { extensionReachable, handOverAccount, handOverKey } from '../../../lib/handover';
+
+  type Data = {
+    ids: string[];
+    ref: string;
+    how: '' | 'account' | 'key';
+    key: string;
+    states: Record<string, string>;
+  };
+  const holder = document.getElementById('thanks-data');
+  const data = JSON.parse(holder?.dataset.handover ?? '{}') as Data;
+  const status = holder?.dataset.status ?? '';
+
+  // Open: the provider's event lands a few seconds after the buyer; ask again
+  // by reloading, about a minute in all, then say to come back.
+  const EVERY = 2000;
+  const TRIES = 30;
+  if (status === 'open' && data.ref) {
+    const name = `devtab:thanks:${data.ref}`;
+    const tries = Number(sessionStorage.getItem(name) ?? '0');
+    if (tries < TRIES) {
+      sessionStorage.setItem(name, String(tries + 1));
+      setTimeout(() => location.reload(), EVERY);
+    } else {
+      const wait = document.getElementById('thanks-wait');
+      if (wait) wait.textContent = data.states.waitingSlow ?? '';
+    }
+  }
+
+  // Completed: hand the licence to the extension in this browser, once per
+  // page; nothing reachable → the key and steps already on the page stay.
+  const line = document.getElementById('thanks-handover');
+  const show = (state: string): void => {
+    if (!line) return;
+    line.textContent = data.states[state] ?? data.states.failed ?? '';
+    line.hidden = false;
+  };
+  async function handOver(): Promise<void> {
+    if (status !== 'completed' || !data.how || !data.ids?.length || !extensionReachable()) return;
+    show('handing');
+    const state = data.how === 'account' ? await handOverAccount(data.ids) : await handOverKey(data.ids, data.key);
+    if (state === 'noExtension') {
+      if (line) line.hidden = true;
+      return;
+    }
+    show(state);
+    if (state === 'connected') document.documentElement.dataset.proConnected = 'true';
+  }
+  void handOver();
+</script>

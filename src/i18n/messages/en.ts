@@ -212,6 +212,12 @@ const en = {
       openGuest:
         'When it’s through, the licence goes to the account of the address you paid with. If there is none yet, we’ll e-mail you a link to open it.',
       reload: 'Reload the page',
+      waiting: 'Waiting for the payment confirmation…',
+      waitingSlow:
+        'The confirmation is taking longer than usual. Reload the page in a minute; your licence key and the steps to connect the extension will be here.',
+      handing: 'Turning on Pro in DevTab.Dev in this browser…',
+      active: 'Pro is now active in DevTab.Dev.',
+      hasLicence: 'DevTab.Dev in this browser already has a licence. To use this one, enter the key in the extension.',
       expired: 'This checkout expired before it was paid.',
       done: 'Thank you! Your licence is active.',
       keyLabel: 'Your licence key',

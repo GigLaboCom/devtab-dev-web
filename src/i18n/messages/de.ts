@@ -205,6 +205,13 @@ export default {
       openGuest:
         'Sobald sie durch ist, geht die Lizenz an das Konto der Adresse, mit der Sie bezahlt haben. Gibt es noch keins, senden wir Ihnen per E-Mail einen Link, um es zu öffnen.',
       reload: 'Seite neu laden',
+      waiting: 'Warten auf die Zahlungsbestätigung…',
+      waitingSlow:
+        'Die Bestätigung dauert länger als üblich. Laden Sie die Seite in einer Minute neu; hier erscheinen Ihr Lizenzschlüssel und die Schritte zum Verbinden der Erweiterung.',
+      handing: 'Pro wird in DevTab.Dev in diesem Browser aktiviert…',
+      active: 'Pro ist jetzt in DevTab.Dev aktiv.',
+      hasLicence:
+        'DevTab.Dev in diesem Browser hat bereits eine Lizenz. Um diese zu verwenden, geben Sie den Schlüssel in der Erweiterung ein.',
       expired: 'Dieser Kauf ist abgelaufen, bevor er bezahlt wurde.',
       done: 'Vielen Dank! Ihre Lizenz ist aktiv.',
       keyLabel: 'Ihr Lizenzschlüssel',
