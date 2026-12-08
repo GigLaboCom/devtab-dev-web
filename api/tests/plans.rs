@@ -298,9 +298,15 @@ async fn every_answer_follows_the_schema_and_its_size_limit() {
 
 /// A transaction acting as the API role, in which the catalogue is empty
 /// but for the plans' rows, none of them available: it holds only what the
-/// test syncs, whatever the local database had.
+/// test syncs, whatever the local database had. Checkouts left by a local
+/// purchase run point at prices and would block clearing them; they go too,
+/// as the owner, and come back when the transaction is rolled back.
 async fn begin(conn: &mut PgConnection) -> sqlx::Transaction<'_, sqlx::Postgres> {
     let mut tx = conn.begin().await.unwrap();
+    sqlx::query("delete from app.checkouts")
+        .execute(&mut *tx)
+        .await
+        .unwrap();
     sqlx::query("set local role devtab_api")
         .execute(&mut *tx)
         .await
