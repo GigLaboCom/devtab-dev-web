@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "GET /v1/keys: the body of a 200 answer",
+  "description": "The signed list of the keys that sign licence tokens: a compact JWS (keylist.header.schema.json, keylist.claims.schema.json) signed by a root key the extension bakes. Public: Access-Control-Allow-Origin: *, Cache-Control: public, max-age=3600, an ETag (304 to If-None-Match). The extension accepts a fetched list when it verifies, expires > now and issued >= the issued of the list it holds; a stored list stays in use offline after it expires.",
+  "type": "object",
+  "properties": {
+    "list": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 16384,
+      "pattern": "^[A-Za-z0-9_-]+\\.[A-Za-z0-9_-]+\\.[A-Za-z0-9_-]+$"
+    }
+  },
+  "required": [
+    "list"
+  ],
+  "additionalProperties": false
+}

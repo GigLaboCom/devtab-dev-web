@@ -1,0 +1,4 @@
+{
+  "note": "The production ROOT public keys the extension bakes (kid, jwk): they sign the key list of GET /v1/keys. The same keys as config/root-keys.json. Empty until the owner's offline ceremony; a test root (root-test-…) never appears here.",
+  "keys": []
+}

@@ -19,7 +19,8 @@ use uuid::Uuid;
 use crate::clock::{parse_rfc3339, rfc3339};
 use crate::config::{Config, Env};
 use crate::licence::key;
-use crate::licence::signer::{self, KeyList, Signer};
+use crate::licence::keylist::{self, Roots};
+use crate::licence::signer::{self, Signer};
 use crate::payments::PaymentProvider;
 use crate::payments::stripe::{self, CheckoutUi, StripeProvider, keys::WebhookSecret};
 use crate::plans::catalogue::CatalogueSettings;
@@ -155,28 +156,60 @@ pub enum PlansCommand {
 
 #[derive(Debug, Subcommand)]
 pub enum KeysCommand {
-    /// Make an ES256 key pair: the private key into `--out` (PKCS#8 PEM, a
-    /// new file, mode 600), the public key printed as the entry for
-    /// config/signing-keys.json.
+    /// Make an ES256 signing key pair: the private key into `--out` (PKCS#8
+    /// PEM, a new file, mode 600), the public entry `{kid, jwk}` printed for
+    /// config/key-plan.json.
     Generate {
         /// The key's id: p1, p2, … never reused.
         #[arg(long)]
         kid: Option<String>,
-        /// A test key instead (id test-<hex>): development and tests only,
-        /// never published.
+        /// A test key instead (id test-<hex>): development and tests only.
         #[arg(long)]
         test: bool,
         #[arg(long)]
         out: PathBuf,
-        /// Also write a key list holding just the public entry (a new file),
-        /// such as the one `DEVTAB_DEV_SIGNING_KEYS_FILE` names in dev.
+        /// Also write the public entry, on one line, into a new file.
         #[arg(long)]
-        list_out: Option<PathBuf>,
+        entry_out: Option<PathBuf>,
     },
-    /// Check `DEVTAB_SIGNING_KEY_FILE` and `DEVTAB_SIGNING_KID` against
-    /// config/signing-keys.json (in dev, plus `DEVTAB_DEV_SIGNING_KEYS_FILE`)
-    /// as `serve` does at start.
+    /// Check `DEVTAB_SIGNING_KEY_FILE`, `DEVTAB_SIGNING_KID` and
+    /// `DEVTAB_KEY_LIST_FILE` against config/root-keys.json (in dev, plus
+    /// `DEVTAB_DEV_ROOT_KEYS_FILE`) as `serve` does at start.
     Check,
+    /// The payload of a new key list from a plan (`{"keys": [{kid, jwk,
+    /// status, notAfter?}]}`), issued now and expiring `--days` later,
+    /// checked by every rule; written into a new file for
+    /// `script/licence-root sign`.
+    Draft {
+        #[arg(long, default_value = "config/key-plan.json")]
+        plan: PathBuf,
+        #[arg(long, default_value_t = 365)]
+        days: u32,
+        #[arg(long)]
+        out: PathBuf,
+    },
+    /// Verify a signed key list against the trusted roots (in dev, plus
+    /// `DEVTAB_DEV_ROOT_KEYS_FILE`) and print it.
+    Show {
+        /// The list file; `DEVTAB_KEY_LIST_FILE` when absent.
+        file: Option<PathBuf>,
+    },
+}
+
+/// Writes `bytes` into the new file `path` with `mode`; never overwrites.
+pub fn create_new(path: &Path, mode: u32, bytes: &[u8]) -> anyhow::Result<()> {
+    let mut options = std::fs::OpenOptions::new();
+    options.write(true).create_new(true);
+    #[cfg(unix)]
+    std::os::unix::fs::OpenOptionsExt::mode(&mut options, mode);
+    #[cfg(not(unix))]
+    let _ = mode;
+    let mut file = options
+        .open(path)
+        .with_context(|| format!("creating {} (it must not exist yet)", path.display()))?;
+    file.write_all(bytes)?;
+    file.sync_all()?;
+    Ok(())
 }
 
 /// Who runs a command and where its output goes.
@@ -576,49 +609,30 @@ async fn release(id: Uuid, conn: &mut PgConnection, ctx: &mut Context<'_>) -> an
 }
 
 /// `keys generate`: writes the private key into a new file (mode 600) and
-/// prints the public entry for config/signing-keys.json.
+/// prints the public entry for config/key-plan.json.
 pub fn keys_generate(
     kid: Option<&str>,
     test: bool,
     out_path: &Path,
-    list_out: Option<&Path>,
-    now: OffsetDateTime,
+    entry_out: Option<&Path>,
     out: &mut dyn Write,
 ) -> anyhow::Result<()> {
-    let (pem, entry) = signer::generate(kid, test, now)?;
-    let create = |path: &Path, mode: u32, bytes: &[u8]| -> anyhow::Result<()> {
-        let mut options = std::fs::OpenOptions::new();
-        options.write(true).create_new(true);
-        #[cfg(unix)]
-        std::os::unix::fs::OpenOptionsExt::mode(&mut options, mode);
-        #[cfg(not(unix))]
-        let _ = mode;
-        let mut file = options
-            .open(path)
-            .with_context(|| format!("creating {} (it must not exist yet)", path.display()))?;
-        file.write_all(bytes)?;
-        file.sync_all()?;
-        Ok(())
-    };
-    if let Some(list_path) = list_out {
-        anyhow::ensure!(
-            !list_path.exists(),
+    let (pem, entry) = signer::generate(kid, test)?;
+    if let Some(entry_path) = entry_out {
+        ensure!(
+            !entry_path.exists(),
             "{} exists already",
-            list_path.display()
+            entry_path.display()
         );
     }
-    create(out_path, 0o600, pem.as_bytes())?;
-    if let Some(list_path) = list_out {
-        let list = KeyList {
-            note: Some("Test public keys made on this machine; never committed.".to_owned()),
-            keys: vec![entry.clone()],
-        };
-        create(
-            list_path,
-            0o600,
-            format!("{}\n", serde_json::to_string_pretty(&list)?).as_bytes(),
+    create_new(out_path, 0o600, pem.as_bytes())?;
+    if let Some(entry_path) = entry_out {
+        create_new(
+            entry_path,
+            0o644,
+            format!("{}\n", serde_json::to_string(&entry)?).as_bytes(),
         )?;
-        writeln!(out, "key list: {}", list_path.display())?;
+        writeln!(out, "public entry: {}", entry_path.display())?;
     }
     writeln!(
         out,
@@ -626,40 +640,92 @@ pub fn keys_generate(
         out_path.display(),
         entry.kid
     )?;
-    writeln!(out, "the entry for config/signing-keys.json:")?;
+    writeln!(
+        out,
+        "the public entry for config/key-plan.json (add \"status\"):"
+    )?;
     writeln!(out, "{}", serde_json::to_string_pretty(&entry)?)?;
     if !test {
         writeln!(
             out,
-            "fill in shipped_in and sign_from when the extension ships the key; keep the private key \
-             off this repository"
+            "keep the private key off this repository; it signs once a list signed by a root \
+             names it current"
         )?;
     }
     Ok(())
 }
 
-/// `keys check`: the server's key against the published list, as `serve`
-/// checks it at start.
+/// `keys check`: the server's key and list against the trusted roots, as
+/// `serve` checks them at start.
 pub fn keys_check(
     env: Env,
     key_file: Option<&Path>,
     kid: Option<&str>,
-    dev_keys: Option<&Path>,
+    list_file: Option<&Path>,
+    dev_roots: Option<&Path>,
     now: OffsetDateTime,
     out: &mut dyn Write,
 ) -> anyhow::Result<()> {
     let (Some(key_file), Some(kid)) = (key_file, kid) else {
         bail!("set DEVTAB_SIGNING_KEY_FILE and DEVTAB_SIGNING_KID");
     };
+    let Some(list_file) = list_file else {
+        bail!("set DEVTAB_KEY_LIST_FILE");
+    };
     let signer = Signer::load(kid, key_file)?;
-    let keys = KeyList::trusted(env, dev_keys)?;
-    signer::check(&signer, &keys, env, now, false).map_err(|problems| {
-        anyhow::anyhow!("the signing key cannot be used: {}", problems.join("; "))
-    })?;
+    let (_, warnings) = keylist::start_check(&signer, list_file, env, dev_roots, now, false)?;
+    for warning in warnings {
+        writeln!(out, "warning: {warning}")?;
+    }
     writeln!(
         out,
-        "signing key `{kid}` matches the trusted keys and may sign now"
+        "signing key `{kid}` is the current key of the key list and may sign now"
     )?;
+    Ok(())
+}
+
+/// `keys draft`: the payload to sign, from a plan, into a new file.
+pub fn keys_draft(
+    plan: &Path,
+    days: u32,
+    out_path: &Path,
+    now: OffsetDateTime,
+    out: &mut dyn Write,
+) -> anyhow::Result<()> {
+    let text =
+        std::fs::read_to_string(plan).with_context(|| format!("reading {}", plan.display()))?;
+    let payload = keylist::draft(&text, now, days).with_context(|| plan.display().to_string())?;
+    create_new(
+        out_path,
+        0o644,
+        format!("{}\n", serde_json::to_string_pretty(&payload)?).as_bytes(),
+    )?;
+    let list = keylist::check_payload(&payload).map_err(|(_, why)| anyhow::anyhow!(why))?;
+    writeln!(out, "draft: {}", out_path.display())?;
+    write!(out, "{}", keylist::summary(&list, "(not signed yet)", now))?;
+    writeln!(
+        out,
+        "sign it offline: script/licence-root sign {} --root <root.pem> --kid <root kid> --out <list.jws>",
+        out_path.display()
+    )?;
+    Ok(())
+}
+
+/// `keys show`: a list verified against the trusted roots, printed.
+pub fn keys_show(
+    env: Env,
+    file: &Path,
+    dev_roots: Option<&Path>,
+    now: OffsetDateTime,
+    out: &mut dyn Write,
+) -> anyhow::Result<()> {
+    let roots = Roots::trusted(env, dev_roots)?;
+    let text = keylist::read_list(file)?;
+    let list = keylist::verify_explained(&text, &roots).map_err(|(refusal, why)| {
+        anyhow::anyhow!("{} is refused ({refusal}): {why}", file.display())
+    })?;
+    let root = keylist::signed_by(&text).unwrap_or_default();
+    write!(out, "{}", keylist::summary(&list, &root, now))?;
     Ok(())
 }
 

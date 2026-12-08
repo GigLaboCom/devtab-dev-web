@@ -8,6 +8,7 @@ pub mod error;
 pub mod health;
 pub mod internal;
 pub mod json;
+pub mod keys;
 pub mod manage;
 pub mod members;
 pub mod plans;
@@ -44,14 +45,15 @@ pub const BODY_LIMIT: usize = 16 * 1024;
 pub const REQUEST_TIMEOUT: Duration = Duration::from_secs(8);
 
 /// Routes of the public listener, without the standard middleware: the
-/// health checks and the extension's endpoints (licence and plans).
+/// health checks and the extension's endpoints (licence, plans, keys).
 pub fn public_routes(config: &Config, state: AppState) -> Router {
     Router::new()
         .route("/api/healthz", get(health::healthz))
         .route("/api/readyz", get(health::readyz))
         .with_state(state.clone())
         .merge(v1::routes(config, state.clone()))
-        .merge(plans::v1_routes(config, state))
+        .merge(plans::v1_routes(config, state.clone()))
+        .merge(keys::v1_routes(config, state))
         .fallback(|| async { AppError::NotFound })
 }
 

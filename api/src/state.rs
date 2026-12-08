@@ -8,6 +8,7 @@ use crate::accounts::Accounts;
 use crate::auth::{UserCache, Verifier};
 use crate::clock::SharedClock;
 use crate::config::Config;
+use crate::http::keys::KeysAnswer;
 use crate::http::rate_limit::Limits;
 use crate::licence::LicenceSettings;
 use crate::licence::signer::Signer;
@@ -22,6 +23,8 @@ pub struct AppState {
     pub store: Store,
     pub clock: SharedClock,
     pub signer: Arc<Signer>,
+    /// `GET /v1/keys`'s answer: the signed key list; `serve` always has one.
+    pub keys: Option<KeysAnswer>,
     pub limits: Arc<Limits>,
     pub licence: LicenceSettings,
     pub catalogue: Arc<CatalogueSettings>,
@@ -56,6 +59,7 @@ impl AppState {
             store,
             clock,
             signer: Arc::new(signer),
+            keys: None,
             limits: Arc::new(Limits::new(&config.rate_limits)),
             licence: config.licence,
             catalogue: Arc::new(config.catalogue()),
@@ -69,6 +73,13 @@ impl AppState {
             mail_schedule: Arc::new(config.mail_schedule.clone()),
             trial: config.trial.clone().map(Arc::new),
         }
+    }
+
+    /// The same state, serving `list` (the signed key list) at `/v1/keys`.
+    #[must_use]
+    pub fn with_key_list(mut self, list: &str) -> Self {
+        self.keys = Some(KeysAnswer::new(list));
+        self
     }
 
     /// The same state, sending mails with `mailer`.

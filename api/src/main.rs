@@ -14,7 +14,8 @@ use clap::{Parser, Subcommand};
 use devtab_api::admin::{self, AdminCommand, KeysCommand, MailCommand, StripeCommand};
 use devtab_api::clock::SystemClock;
 use devtab_api::config::Env;
-use devtab_api::licence::signer::{self, KeyList, Signer};
+use devtab_api::licence::keylist;
+use devtab_api::licence::signer::Signer;
 use devtab_api::store::audit;
 use devtab_api::{AppState, Config, Store, jobs, telemetry};
 use serde_json::json;
@@ -37,9 +38,9 @@ struct Cli {
 enum Command {
     /// Run the HTTP server: the public and the internal listener.
     Serve {
-        /// Sign with a key whose `sign_from` has not come yet: only when the
-        /// signing key leaked and the waiting key takes over. Logged and
-        /// recorded in `admin_audit`.
+        /// Also sign with a key the key list names `standby`: only when the
+        /// current key leaked and the standby key takes over before a new
+        /// list is signed. Logged and recorded in `admin_audit`.
         #[arg(long)]
         emergency_key: bool,
     },
@@ -108,31 +109,47 @@ fn main() -> ExitCode {
 /// `admin keys …`: no database, no other configuration.
 fn keys(command: &KeysCommand) -> anyhow::Result<()> {
     let mut out = std::io::stdout().lock();
+    let var = |key: &str| std::env::var(key).ok().filter(|v| !v.trim().is_empty());
     match command {
         KeysCommand::Generate {
             kid,
             test,
             out: path,
-            list_out,
-        } => admin::keys_generate(
-            kid.as_deref(),
-            *test,
-            path,
-            list_out.as_deref(),
-            OffsetDateTime::now_utc(),
-            &mut out,
-        ),
+            entry_out,
+        } => admin::keys_generate(kid.as_deref(), *test, path, entry_out.as_deref(), &mut out),
         KeysCommand::Check => {
-            let var = |key: &str| std::env::var(key).ok().filter(|v| !v.trim().is_empty());
             let env = Env::parse(var("DEVTAB_ENV").as_deref()).map_err(anyhow::Error::msg)?;
-            let file = var("DEVTAB_SIGNING_KEY_FILE").map(PathBuf::from);
-            let kid = var("DEVTAB_SIGNING_KID");
-            let dev_keys = var("DEVTAB_DEV_SIGNING_KEYS_FILE").map(PathBuf::from);
             admin::keys_check(
                 env,
-                file.as_deref(),
-                kid.as_deref(),
-                dev_keys.as_deref(),
+                var("DEVTAB_SIGNING_KEY_FILE").map(PathBuf::from).as_deref(),
+                var("DEVTAB_SIGNING_KID").as_deref(),
+                var("DEVTAB_KEY_LIST_FILE").map(PathBuf::from).as_deref(),
+                var("DEVTAB_DEV_ROOT_KEYS_FILE")
+                    .map(PathBuf::from)
+                    .as_deref(),
+                OffsetDateTime::now_utc(),
+                &mut out,
+            )
+        }
+        KeysCommand::Draft {
+            plan,
+            days,
+            out: path,
+        } => admin::keys_draft(plan, *days, path, OffsetDateTime::now_utc(), &mut out),
+        KeysCommand::Show { file } => {
+            let env = Env::parse(var("DEVTAB_ENV").as_deref()).map_err(anyhow::Error::msg)?;
+            let Some(file) = file
+                .clone()
+                .or_else(|| var("DEVTAB_KEY_LIST_FILE").map(PathBuf::from))
+            else {
+                anyhow::bail!("name the list file or set DEVTAB_KEY_LIST_FILE");
+            };
+            admin::keys_show(
+                env,
+                &file,
+                var("DEVTAB_DEV_ROOT_KEYS_FILE")
+                    .map(PathBuf::from)
+                    .as_deref(),
                 OffsetDateTime::now_utc(),
                 &mut out,
             )
@@ -241,28 +258,29 @@ fn mailer(config: &Config) -> anyhow::Result<Option<Arc<dyn devtab_api::mail::Ma
     Ok(mailer)
 }
 
-/// The signing key from `DEVTAB_SIGNING_KEY_FILE`, checked against the
-/// published list: `serve` does not start with a key it may not sign with.
-fn signing_key(config: &Config, emergency: bool) -> anyhow::Result<Signer> {
+/// The signing key from `DEVTAB_SIGNING_KEY_FILE` and the signed key list
+/// from `DEVTAB_KEY_LIST_FILE`, checked against the trusted roots: `serve`
+/// does not start with a list it cannot serve or a key it may not sign with.
+fn signing_key(config: &Config, emergency: bool) -> anyhow::Result<(Signer, String)> {
     let (Some(file), Some(kid)) = (&config.signing_key_file, &config.signing_kid) else {
         anyhow::bail!("DEVTAB_SIGNING_KEY_FILE and DEVTAB_SIGNING_KID are required to serve");
     };
+    let Some(list_file) = &config.key_list_file else {
+        anyhow::bail!("DEVTAB_KEY_LIST_FILE is required to serve");
+    };
     let signer = Signer::load(kid, file)?;
-    let keys = KeyList::trusted(config.env, config.dev_signing_keys_file.as_deref())?;
-    signer::check(
+    let (list, warnings) = keylist::start_check(
         &signer,
-        &keys,
+        list_file,
         config.env,
+        config.dev_root_keys_file.as_deref(),
         OffsetDateTime::now_utc(),
         emergency,
-    )
-    .map_err(|problems| {
-        anyhow::anyhow!(
-            "the signing key cannot be used:\n  - {}",
-            problems.join("\n  - ")
-        )
-    })?;
-    Ok(signer)
+    )?;
+    for warning in warnings {
+        tracing::warn!("{warning}");
+    }
+    Ok((signer, list))
 }
 
 fn run(fut: impl Future<Output = anyhow::Result<()>>) -> ExitCode {
@@ -289,7 +307,7 @@ async fn serve(emergency_key: bool) -> anyhow::Result<()> {
     let config = Config::from_env()?;
     telemetry::init(&config);
 
-    let signer = signing_key(&config, emergency_key)?;
+    let (signer, key_list) = signing_key(&config, emergency_key)?;
     let payments = config.stripe.as_ref().map(stripe_payments).transpose()?;
     if !config.env.is_dev() && config.payments.as_deref() == Some(devtab_api::payments::fake::ID) {
         tracing::warn!(
@@ -302,7 +320,7 @@ async fn serve(emergency_key: bool) -> anyhow::Result<()> {
     if emergency_key {
         tracing::warn!(
             kid = signer.kid(),
-            "signing with --emergency-key: sign_from not checked"
+            "signing with --emergency-key: a standby key may sign"
         );
         let recorded = audit::record(
             store.pool(),
@@ -318,7 +336,7 @@ async fn serve(emergency_key: bool) -> anyhow::Result<()> {
         }
     }
     let clock = Arc::new(SystemClock);
-    let mut state = AppState::new(store, clock.clone(), signer, &config);
+    let mut state = AppState::new(store, clock.clone(), signer, &config).with_key_list(&key_list);
     if let Some(payments) = payments {
         state = state.with_payments(payments);
     }

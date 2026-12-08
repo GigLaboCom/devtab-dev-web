@@ -6,6 +6,7 @@
 
 pub mod activate;
 pub mod key;
+pub mod keylist;
 pub mod refresh;
 pub mod relink;
 pub mod seats;

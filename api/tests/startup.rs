@@ -1,9 +1,11 @@
 //! `devtab-api serve` refuses to start with a signing key it may not sign
-//! with, before it opens a listener or touches the database: a private key
-//! that is not the trusted key of its id, an id nobody trusts, no key at all,
-//! a test key outside `dev`, and a developer's key list outside `dev`; nor
-//! does it start with the fake payment provider in `prod`. The keys are made
-//! for each test in a temporary folder.
+//! with or a key list it may not serve, before it opens a listener or touches
+//! the database: a private key that is not the list's key of its id, an id
+//! the list does not name, a standby key without `--emergency-key`, an
+//! expired list, a list signed by a root nobody trusts, no key or no list at
+//! all, a test key or a test root outside `dev`, and a developer's roots file
+//! outside `dev`; nor does it start with the fake payment provider in `prod`.
+//! The keys are made for each test in a temporary folder.
 #![allow(clippy::unwrap_used)]
 
 mod support;
@@ -11,15 +13,19 @@ mod support;
 use std::path::PathBuf;
 use std::process::{Command, Output};
 
-use devtab_api::licence::signer::{self, KeyList};
-use time::OffsetDateTime;
+use devtab_api::licence::keylist::RootSigner;
+use devtab_api::licence::signer::{self, PublicEntry};
+use serde_json::Value;
 
-/// A temporary folder with a fresh test key: its PEM, a key list with its
-/// public entry, and its id.
+/// A temporary folder with a fresh test signing key, a test root and a list
+/// naming the key current, signed by the root.
 struct Keys {
     dir: PathBuf,
     kid: String,
+    entry: PublicEntry,
+    root: RootSigner,
     pem: String,
+    roots: String,
     list: String,
 }
 
@@ -27,19 +33,30 @@ impl Keys {
     fn new() -> Self {
         let dir = std::env::temp_dir().join(format!("devtab-startup-{}", uuid::Uuid::new_v4()));
         std::fs::create_dir_all(&dir).unwrap();
-        let (pem, entry) = signer::generate(None, true, OffsetDateTime::now_utc()).unwrap();
+        let (pem, entry) = signer::generate(None, true).unwrap();
         std::fs::write(dir.join("key.pem"), pem).unwrap();
-        let list = KeyList {
-            note: None,
-            keys: vec![entry.clone()],
-        };
-        std::fs::write(dir.join("keys.json"), serde_json::to_string(&list).unwrap()).unwrap();
-        Self {
-            pem: dir.join("key.pem").to_str().unwrap().to_owned(),
-            list: dir.join("keys.json").to_str().unwrap().to_owned(),
+        let root = support::new_root();
+        std::fs::write(dir.join("roots.json"), support::roots_file(&root)).unwrap();
+        let path = |name: &str| dir.join(name).to_str().unwrap().to_owned();
+        let keys = Self {
+            pem: path("key.pem"),
+            roots: path("roots.json"),
+            list: path("keys.jws"),
+            kid: entry.kid.clone(),
+            entry,
+            root,
             dir,
-            kid: entry.kid,
-        }
+        };
+        keys.write_list(&support::list_payload(vec![keys.current()]));
+        keys
+    }
+
+    fn current(&self) -> Value {
+        support::list_entry(&self.kid, &self.entry.jwk, "current")
+    }
+
+    fn write_list(&self, payload: &Value) {
+        std::fs::write(&self.list, format!("{}\n", self.root.sign(payload))).unwrap();
     }
 }
 
@@ -50,9 +67,14 @@ impl Drop for Keys {
 }
 
 fn serve(env: &[(&str, &str)]) -> Output {
+    serve_with(env, &[])
+}
+
+fn serve_with(env: &[(&str, &str)], args: &[&str]) -> Output {
     let mut command = Command::new(env!("CARGO_BIN_EXE_devtab-api"));
     command
         .arg("serve")
+        .args(args)
         .env_clear()
         .env("PATH", std::env::var("PATH").unwrap_or_default())
         // Nothing listens there: the start must fail before the database matters.
@@ -80,47 +102,110 @@ const ORIGINS: (&str, &str) = (
 const SITE: (&str, &str) = ("DEVTAB_SITE_URL", "https://web.example.invalid");
 const SUPABASE: (&str, &str) = ("DEVTAB_SUPABASE_URL", "https://project.example.invalid");
 
+fn serve_dev(keys: &Keys, extra: &[(&str, &str)], args: &[&str]) -> Output {
+    let mut env = vec![
+        ("DEVTAB_SIGNING_KEY_FILE", keys.pem.as_str()),
+        ("DEVTAB_SIGNING_KID", keys.kid.as_str()),
+        ("DEVTAB_KEY_LIST_FILE", keys.list.as_str()),
+        ("DEVTAB_DEV_ROOT_KEYS_FILE", keys.roots.as_str()),
+    ];
+    env.extend_from_slice(extra);
+    serve_with(&env, args)
+}
+
 #[test]
-fn a_private_key_that_is_not_the_trusted_one_stops_the_start() {
+fn a_private_key_that_is_not_the_lists_stops_the_start() {
     let trusted = Keys::new();
     let other = Keys::new();
     // The other key's PEM under the trusted key's id.
-    let output = serve(&[
-        ("DEVTAB_SIGNING_KEY_FILE", &other.pem),
-        ("DEVTAB_SIGNING_KID", &trusted.kid),
-        ("DEVTAB_DEV_SIGNING_KEYS_FILE", &trusted.list),
-    ]);
+    let output = serve_dev(&trusted, &[("DEVTAB_SIGNING_KEY_FILE", &other.pem)], &[]);
     refused(&output, "does not match the public key");
 }
 
 #[test]
-fn an_id_nobody_trusts_stops_the_start() {
+fn an_id_the_list_does_not_name_stops_the_start() {
     let keys = Keys::new();
-    let output = serve(&[
-        ("DEVTAB_SIGNING_KEY_FILE", &keys.pem),
-        ("DEVTAB_SIGNING_KID", "p1"),
-        ("DEVTAB_DEV_SIGNING_KEYS_FILE", &keys.list),
-    ]);
-    refused(&output, "is not in config/signing-keys.json");
-    // Without the developer's list the published one, empty for now, is all there is.
-    let output = serve(&[
-        ("DEVTAB_SIGNING_KEY_FILE", &keys.pem),
-        ("DEVTAB_SIGNING_KID", &keys.kid),
-    ]);
-    refused(&output, "no key is published yet");
+    let output = serve_dev(&keys, &[("DEVTAB_SIGNING_KID", "p1")], &[]);
+    refused(&output, "is not in the key list");
 }
 
 #[test]
-fn no_signing_key_stops_the_start() {
+fn a_standby_key_signs_only_with_emergency_key() {
+    let keys = Keys::new();
+    let (_, other) = signer::generate(Some("p2"), false).unwrap();
+    let mut standby = keys.current();
+    standby["status"] = "standby".into();
+    keys.write_list(&support::list_payload(vec![
+        support::list_entry("p2", &other.jwk, "current"),
+        standby,
+    ]));
+    refused(&serve_dev(&keys, &[], &[]), "is standby in the key list");
+    // With the flag it gets past the key check, logs it, and stops only at a
+    // public address it cannot bind (a documentation address, not this
+    // machine's).
+    let output = serve_dev(
+        &keys,
+        &[("DEVTAB_PUBLIC_ADDR", "192.0.2.1:9")],
+        &["--emergency-key"],
+    );
+    refused(&output, "binding the public listener");
+    let all = format!(
+        "{}{}",
+        String::from_utf8_lossy(&output.stdout),
+        String::from_utf8_lossy(&output.stderr)
+    );
+    assert!(all.contains("a standby key may sign"), "{all}");
+}
+
+#[test]
+fn an_expired_list_stops_the_start() {
+    let keys = Keys::new();
+    let mut payload = support::list_payload(vec![keys.current()]);
+    payload["issued"] = 1_700_000_000.into();
+    payload["expires"] = 1_700_086_400.into();
+    keys.write_list(&payload);
+    refused(&serve_dev(&keys, &[], &[]), "the key list expired");
+}
+
+#[test]
+fn a_list_of_an_untrusted_root_stops_the_start() {
+    let keys = Keys::new();
+    let other = Keys::new();
+    let output = serve_dev(&keys, &[("DEVTAB_DEV_ROOT_KEYS_FILE", &other.roots)], &[]);
+    refused(&output, "(unknown-root)");
+    // Without the developer's roots the built-in ones, empty for now, are all there is.
+    let output = serve(&[
+        ("DEVTAB_SIGNING_KEY_FILE", &keys.pem),
+        ("DEVTAB_SIGNING_KID", &keys.kid),
+        ("DEVTAB_KEY_LIST_FILE", &keys.list),
+    ]);
+    refused(&output, "no root is trusted yet");
+}
+
+#[test]
+fn no_signing_key_or_list_stops_the_start() {
     refused(
         &serve(&[]),
         "DEVTAB_SIGNING_KEY_FILE and DEVTAB_SIGNING_KID are required",
     );
+    let keys = Keys::new();
     let output = serve(&[
-        ("DEVTAB_SIGNING_KEY_FILE", "/nonexistent/signing.pem"),
-        ("DEVTAB_SIGNING_KID", "test-00000000"),
+        ("DEVTAB_SIGNING_KEY_FILE", &keys.pem),
+        ("DEVTAB_SIGNING_KID", &keys.kid),
     ]);
+    refused(&output, "DEVTAB_KEY_LIST_FILE is required");
+    let output = serve_dev(
+        &keys,
+        &[("DEVTAB_SIGNING_KEY_FILE", "/nonexistent/signing.pem")],
+        &[],
+    );
     refused(&output, "reading the signing key");
+    let output = serve_dev(
+        &keys,
+        &[("DEVTAB_KEY_LIST_FILE", "/nonexistent/keys.jws")],
+        &[],
+    );
+    refused(&output, "reading the key list");
 }
 
 #[test]
@@ -131,12 +216,14 @@ fn a_test_key_stops_the_start_in_staging_and_prod() {
             ("DEVTAB_ENV", env),
             ("DEVTAB_SIGNING_KEY_FILE", &keys.pem),
             ("DEVTAB_SIGNING_KID", &keys.kid),
+            ("DEVTAB_KEY_LIST_FILE", &keys.list),
             HOST,
             ORIGINS,
             SITE,
             SUPABASE,
         ]);
-        refused(&output, "is a test key");
+        // The test root is not built in, so the list is refused first.
+        refused(&output, "(unknown-root)");
     }
 }
 
@@ -147,6 +234,7 @@ fn the_fake_payment_provider_stops_the_start_in_prod() {
         ("DEVTAB_ENV", "prod"),
         ("DEVTAB_SIGNING_KEY_FILE", &keys.pem),
         ("DEVTAB_SIGNING_KID", &keys.kid),
+        ("DEVTAB_KEY_LIST_FILE", &keys.list),
         HOST,
         ORIGINS,
         SITE,
@@ -157,14 +245,15 @@ fn the_fake_payment_provider_stops_the_start_in_prod() {
 }
 
 #[test]
-fn a_developers_key_list_stops_the_start_in_staging_and_prod() {
+fn a_developers_roots_file_stops_the_start_in_staging_and_prod() {
     let keys = Keys::new();
     for env in ["staging", "prod"] {
         let output = serve(&[
             ("DEVTAB_ENV", env),
             ("DEVTAB_SIGNING_KEY_FILE", &keys.pem),
             ("DEVTAB_SIGNING_KID", &keys.kid),
-            ("DEVTAB_DEV_SIGNING_KEYS_FILE", &keys.list),
+            ("DEVTAB_KEY_LIST_FILE", &keys.list),
+            ("DEVTAB_DEV_ROOT_KEYS_FILE", &keys.roots),
             HOST,
             ORIGINS,
         ]);

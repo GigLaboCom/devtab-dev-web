@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "The key list's header",
+  "description": "A compact JWS encoded as the licence token: base64url(header).base64url(payload).base64url(signature), without padding; the signature is 64 bytes r||s (ES256) over the ASCII of the first two parts as sent, by a root key. The header has exactly these three fields; a list is at most 16384 characters. Checked in this order, the first failure wins: size, three strict base64url parts, header and payload UTF-8 JSON objects (malformed); the header (unsupported); a 64-byte signature (malformed); the root among the baked roots (unknown-root); the signature (signature); the payload (keylist.claims.schema.json: a v other than 1 is unsupported, any other break claims). Test roots are root-test-<8 hex>.",
+  "type": "object",
+  "properties": {
+    "alg": {
+      "const": "ES256"
+    },
+    "kid": {
+      "type": "string",
+      "pattern": "^root-[a-z0-9-]{1,27}$"
+    },
+    "typ": {
+      "const": "devtab-keys"
+    }
+  },
+  "required": [
+    "alg",
+    "kid",
+    "typ"
+  ],
+  "additionalProperties": false
+}

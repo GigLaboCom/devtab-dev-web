@@ -11,10 +11,15 @@
 //!   `DEVTAB_WRITE_VECTORS=1` makes a new key and writes the file again.
 //!   `contract/licence-v1/verify.test.ts` runs the same file through the copy
 //!   of the extension's own check.
+//!   The same file carries `roots` (a test root made for the run) and
+//!   `lists`: key lists that root signed (or broken ones), each with what
+//!   the extension's list check must say and, when it verifies, the keys it
+//!   trusts at `now`.
 //! - `extension-vectors.json` (copied by `script/contract-sync`): the
-//!   extension's tokens through this server's check.
+//!   extension's tokens, and its key lists when it has them, through this
+//!   server's checks.
 //! - `errors.json` against the API's error codes, the schemas against
-//!   samples, `production-keys.json` against the published keys.
+//!   samples, `production-roots.json` against the built-in roots.
 #![allow(clippy::unwrap_used, clippy::too_many_lines)]
 
 mod support;
@@ -23,7 +28,8 @@ use axum::http::StatusCode;
 use base64::Engine as _;
 use base64::engine::general_purpose::URL_SAFE_NO_PAD;
 use devtab_api::http::error::AppError;
-use devtab_api::licence::signer::{self, Jwk, KeyList, Signer};
+use devtab_api::licence::keylist::{self, RootEntry, RootSigner, Roots};
+use devtab_api::licence::signer::{self, Jwk, Signer};
 use devtab_api::licence::token::{self, Entitlement, RevokeReason, Spans, Standing, Term};
 use serde_json::{Map, Value, json};
 use support::schema::{assert_valid, load, problems};
@@ -247,8 +253,119 @@ fn broken(signer: &Signer, good: &str) -> Vec<(&'static str, String, &'static st
     ]
 }
 
-/// The vectors file, signed by `signer`.
-fn vectors(signer: &Signer) -> Value {
+/// A list entry for a key made now (only its public half is used).
+fn list_key(kid: &str, status: &str, not_after: Option<i64>) -> Value {
+    let (_, entry) = signer::generate(Some(kid), false).unwrap();
+    let mut value = json!({ "kid": kid, "jwk": entry.jwk, "status": status });
+    if let Some(end) = not_after {
+        value["notAfter"] = end.into();
+    }
+    value
+}
+
+/// The key list vectors, signed by `root`: a good list and broken ones, each
+/// with the extension's outcome and, when it verifies, the kids trusted at
+/// `now`.
+fn list_vectors(root: &RootSigner) -> Vec<Value> {
+    let now = (IAT + DAY) * 1000;
+    let good = json!({
+        "v": 1,
+        "keys": [
+            list_key("p1", "current", None),
+            list_key("p2", "standby", None),
+            list_key("p0", "retired", None),
+            list_key("p3", "standby", Some(IAT)),
+            list_key("p4", "standby", Some(IAT + 30 * DAY)),
+        ],
+        "issued": IAT,
+        "expires": IAT + 365 * DAY,
+    });
+    let encode = |value: &Value| URL_SAFE_NO_PAD.encode(value.to_string());
+    let header = |typ: &str| encode(&json!({ "alg": "ES256", "kid": root.kid(), "typ": typ }));
+    let signed = root.sign(&good);
+    let parts: Vec<&str> = signed.split('.').collect();
+    let with = |edit: &dyn Fn(&mut Value)| {
+        let mut value = good.clone();
+        edit(&mut value);
+        value
+    };
+    let mut tampered = good.clone();
+    tampered["issued"] = (IAT + 1).into();
+    let stranger = {
+        let (pem, entry) = keylist::generate_root(None, true).unwrap();
+        RootSigner::from_pkcs8_pem(&entry.kid, &pem).unwrap()
+    };
+    let cases: Vec<(&str, String, &str)> = vec![
+        (
+            "list: current, standby, retired, and standby keys whose notAfter passed and has not",
+            signed.clone(),
+            "ok",
+        ),
+        (
+            "list broken: a payload byte changed after signing",
+            format!("{}.{}.{}", parts[0], encode(&tampered), parts[2]),
+            "signature",
+        ),
+        (
+            "list broken: signed by a root no build knows",
+            stranger.sign(&good),
+            "unknown-root",
+        ),
+        (
+            "list broken: typ devtab-licence",
+            root.sign_input(&format!("{}.{}", header("devtab-licence"), parts[1])),
+            "unsupported",
+        ),
+        (
+            "list broken: v 2",
+            root.sign(&with(&|v| v["v"] = 2.into())),
+            "unsupported",
+        ),
+        (
+            "list broken: two current keys",
+            root.sign(&with(&|v| v["keys"][1]["status"] = "current".into())),
+            "claims",
+        ),
+        (
+            "list broken: a root- kid among the keys",
+            root.sign(&with(&|v| v["keys"][1]["kid"] = "root-x".into())),
+            "claims",
+        ),
+        (
+            "list broken: a 70-byte (DER-sized) signature",
+            format!(
+                "{}.{}.{}",
+                parts[0],
+                parts[1],
+                URL_SAFE_NO_PAD.encode([7_u8; 70])
+            ),
+            "malformed",
+        ),
+        (
+            "list broken: a 63-byte signature",
+            format!(
+                "{}.{}.{}",
+                parts[0],
+                parts[1],
+                URL_SAFE_NO_PAD.encode([7_u8; 63])
+            ),
+            "malformed",
+        ),
+    ];
+    cases
+        .into_iter()
+        .map(|(name, list, verify)| {
+            let mut vector = json!({ "name": name, "list": list, "now": now, "verify": verify });
+            if verify == "ok" {
+                vector["trusted"] = json!(["p1", "p2", "p4"]);
+            }
+            vector
+        })
+        .collect()
+}
+
+/// The vectors file, signed by `signer`, its lists by `root`.
+fn vectors(signer: &Signer, root: &RootSigner) -> Value {
     let spans = Spans::default();
     let mut list = Vec::new();
     let mut first = None;
@@ -281,10 +398,12 @@ fn vectors(signer: &Signer) -> Value {
         }));
     }
     json!({
-        "note": "DEVTAB_LICENCE_TEST. Test vectors of the licence token from the licence server: a public key made for one run of the backend's contract test (its private key was never stored) and tokens it signed, one per case of the issuing rules and per revoke reason, plus broken ones. Not a key or a token of the product. `verify` is the outcome of verifyToken against `keys` (\"ok\" or the reason); `state` is what evaluate gives for the record { inst, token } at `now` with the clock mark `seen` (ms). Write a new file with DEVTAB_WRITE_VECTORS=1 cargo test -p devtab-api --test contract server_vectors.",
+        "note": "DEVTAB_LICENCE_TEST. Test vectors of the licence token from the licence server: a public key made for one run of the backend's contract test (its private key was never stored) and tokens it signed, one per case of the issuing rules and per revoke reason, plus broken ones. Not a key or a token of the product. `roots` is a test root made for the same run and `lists` key lists it signed (or broken ones): `verify` is the outcome of the list check against `roots` and `trusted` the kids trusted at `now` (ms) when it verifies. For `vectors`, `verify` is the outcome of verifyToken against `keys` (\"ok\" or the reason); `state` is what evaluate gives for the record { inst, token } at `now` with the clock mark `seen` (ms). Write a new file with DEVTAB_WRITE_VECTORS=1 cargo test -p devtab-api --test contract server_vectors.",
         "iat": IAT,
         "keys": [{ "kid": signer.kid(), "jwk": signer.jwk() }],
         "vectors": list,
+        "roots": [root.entry()],
+        "lists": list_vectors(root),
     })
 }
 
@@ -294,12 +413,19 @@ fn vectors_path() -> std::path::PathBuf {
 
 /// `DEVTAB_WRITE_VECTORS=1`: a key made now, the file written, the key gone.
 fn write_vectors_when_asked() {
+    static ONCE: std::sync::Once = std::sync::Once::new();
+    ONCE.call_once(write_vectors);
+}
+
+fn write_vectors() {
     if std::env::var("DEVTAB_WRITE_VECTORS").is_ok_and(|v| v == "1") {
-        let (pem, entry) = signer::generate(None, true, time::OffsetDateTime::now_utc()).unwrap();
+        let (pem, entry) = signer::generate(None, true).unwrap();
         let signer = Signer::from_pkcs8_pem(&entry.kid, &pem).unwrap();
+        let (root_pem, root_entry) = keylist::generate_root(None, true).unwrap();
+        let root = RootSigner::from_pkcs8_pem(&root_entry.kid, &root_pem).unwrap();
         let text = format!(
             "{}\n",
-            serde_json::to_string_pretty(&vectors(&signer)).unwrap()
+            serde_json::to_string_pretty(&vectors(&signer, &root)).unwrap()
         );
         std::fs::write(vectors_path(), text).unwrap();
     }
@@ -341,10 +467,6 @@ fn server_vectors_hold() {
     let keys = key_entries(&file);
     assert_eq!(keys.len(), 1);
     assert!(keys[0].0.starts_with("test-"), "a test key id");
-    assert!(
-        KeyList::published().unwrap().find(&keys[0].0).is_none(),
-        "never published"
-    );
 
     let spans = Spans::default();
     let cases = cases();
@@ -420,6 +542,98 @@ fn extension_vectors_pass_the_rust_check() {
             Err(refusal) => assert_eq!(vector["verify"], refusal.as_str(), "{name}"),
         }
     }
+}
+
+/// The roots of a vectors file.
+fn roots_of(file: &Value) -> Roots {
+    let entries: Vec<RootEntry> = serde_json::from_value(file["roots"].clone()).unwrap();
+    Roots::of(&entries).unwrap()
+}
+
+/// Each list vector gets its stated outcome from the Rust list check, and a
+/// verified one trusts exactly the stated kids at `now`.
+fn lists_hold(file: &Value) -> usize {
+    let roots = roots_of(file);
+    let lists = file["lists"].as_array().unwrap();
+    for vector in lists {
+        let name = vector["name"].as_str().unwrap();
+        let now = vector["now"].as_i64().unwrap();
+        match keylist::verify(vector["list"].as_str().unwrap(), &roots) {
+            Ok(list) => {
+                assert_eq!(vector["verify"], "ok", "{name}");
+                let trusted: Vec<&str> = list
+                    .keys
+                    .iter()
+                    .filter(|k| k.trusted_at_ms(now))
+                    .map(|k| k.kid.as_str())
+                    .collect();
+                assert_eq!(vector["trusted"], json!(trusted), "{name}");
+            }
+            Err(refusal) => {
+                assert_eq!(vector["verify"], refusal.as_str(), "{name}");
+                assert!(vector.get("trusted").is_none(), "{name}");
+            }
+        }
+    }
+    lists.len()
+}
+
+/// The server's key list vectors: a test root, and every list with its
+/// outcome; the good list's header and payload follow the schemas.
+#[test]
+fn server_list_vectors_hold() {
+    write_vectors_when_asked();
+    let file: Value =
+        serde_json::from_str(&std::fs::read_to_string(vectors_path()).unwrap()).unwrap();
+    let roots = file["roots"].as_array().unwrap();
+    assert_eq!(roots.len(), 1);
+    assert!(
+        roots[0]["kid"].as_str().unwrap().starts_with("root-test-"),
+        "a test root"
+    );
+    assert_eq!(lists_hold(&file), 9);
+    let good = file["lists"][0]["list"].as_str().unwrap();
+    let parts: Vec<&str> = good.split('.').collect();
+    let part = |i: usize| -> Value {
+        serde_json::from_slice(&URL_SAFE_NO_PAD.decode(parts[i]).unwrap()).unwrap()
+    };
+    assert_valid("keylist.header.schema.json", &part(0));
+    assert_valid("keylist.claims.schema.json", &part(1));
+    assert_valid("keys.response.schema.json", &json!({ "list": good }));
+    let outcomes: std::collections::BTreeSet<&str> = file["lists"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|v| v["verify"].as_str().unwrap())
+        .collect();
+    assert_eq!(
+        outcomes.into_iter().collect::<Vec<_>>(),
+        [
+            "claims",
+            "malformed",
+            "ok",
+            "signature",
+            "unknown-root",
+            "unsupported"
+        ]
+    );
+}
+
+/// The extension's key lists (in `extension-vectors.json` once the extension
+/// adds them) through the Rust list check.
+#[test]
+fn extension_list_vectors_pass_the_rust_check() {
+    let text = std::fs::read_to_string(support::repo("contract/licence-v1/extension-vectors.json"))
+        .unwrap();
+    let file: Value = serde_json::from_str(&text).unwrap();
+    if file.get("lists").is_none() {
+        eprintln!(
+            "extension-vectors.json has no `lists` yet (the extension adds them; \
+             script/contract-sync copies them): skipping"
+        );
+        return;
+    }
+    assert!(lists_hold(&file) >= 1);
 }
 
 #[test]
@@ -582,20 +796,62 @@ fn the_validator_refuses_a_keyword_it_does_not_know() {
 }
 
 #[test]
-fn production_keys_hold_no_test_key_and_only_published_keys() {
-    let production = load("production-keys.json");
-    let published = KeyList::published().unwrap();
-    for entry in production["keys"].as_array().unwrap() {
-        let kid = entry["kid"].as_str().unwrap();
-        assert!(!kid.starts_with("test-"), "{kid}");
-        let listed = published
-            .find(kid)
-            .unwrap_or_else(|| panic!("{kid} is not published"));
-        assert!(!listed.test, "{kid}");
+fn production_roots_are_the_built_in_roots_and_never_a_test_root() {
+    let production = load("production-roots.json");
+    let built_in = Roots::built_in().unwrap();
+    let entries: Vec<RootEntry> = serde_json::from_value(production["keys"].clone()).unwrap();
+    let production_roots = Roots::of(&entries).unwrap();
+    for entry in &entries {
+        assert!(keylist::is_root_kid(&entry.kid), "{}", entry.kid);
+        assert!(!entry.kid.starts_with("root-test-"), "{}", entry.kid);
         assert_eq!(
-            serde_json::to_value(&listed.jwk).unwrap(),
-            entry["jwk"],
-            "{kid}"
+            built_in.find(&entry.kid),
+            Some(&entry.jwk.verifying_key().unwrap()),
+            "{} is not in config/root-keys.json",
+            entry.kid
         );
     }
+    assert_eq!(
+        production_roots.kids().collect::<Vec<_>>(),
+        built_in.kids().collect::<Vec<_>>()
+    );
+}
+
+#[test]
+fn the_key_list_schemas_accept_good_bodies_and_refuse_broken_ones() {
+    let jwk = signer::generate(Some("p1"), false).unwrap().1.jwk;
+    let claims = json!({
+        "v": 1,
+        "keys": [{ "kid": "p1", "jwk": jwk, "status": "current", "notAfter": IAT }],
+        "issued": IAT,
+        "expires": IAT + DAY,
+    });
+    assert_valid("keylist.claims.schema.json", &claims);
+    assert_valid(
+        "keylist.header.schema.json",
+        &json!({ "alg": "ES256", "kid": "root-1", "typ": "devtab-keys" }),
+    );
+    let schema = load("keylist.claims.schema.json");
+    for (pointer, value) in [
+        ("/v", json!(2)),
+        ("/keys/0/kid", json!("root-1")),
+        ("/keys/0/status", json!("old")),
+        ("/keys/0/jwk/x", json!("short")),
+        ("/issued", json!(-1)),
+    ] {
+        let mut broken = claims.clone();
+        *broken.pointer_mut(pointer).unwrap() = value;
+        assert!(!problems(&schema, &broken).is_empty(), "accepted {broken}");
+    }
+    let header = load("keylist.header.schema.json");
+    for broken in [
+        json!({ "alg": "ES256", "kid": "p1", "typ": "devtab-keys" }),
+        json!({ "alg": "ES256", "kid": "root-1", "typ": "devtab-licence" }),
+        json!({ "alg": "ES256", "kid": "root-1", "typ": "devtab-keys", "x": 1 }),
+    ] {
+        assert!(!problems(&header, &broken).is_empty(), "accepted {broken}");
+    }
+    let response = load("keys.response.schema.json");
+    assert!(!problems(&response, &json!({ "list": "a.b" })).is_empty());
+    assert!(!problems(&response, &json!({ "list": "a.b.c", "x": 1 })).is_empty());
 }

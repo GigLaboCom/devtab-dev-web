@@ -6,6 +6,8 @@ edition.workspace = true
 rust-version.workspace = true
 license-file.workspace = true
 publish.workspace = true
+# script/licence-root is a second binary; plain `cargo run` runs the API.
+default-run = "devtab-api"
 
 [lints]
 workspace = true

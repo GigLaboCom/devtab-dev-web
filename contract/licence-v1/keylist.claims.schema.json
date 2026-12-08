@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "The key list's payload",
+  "description": "Times are whole Unix seconds whose milliseconds are safe integers. Beyond this schema: issued < expires; kids unique; exactly one key has status current; the point is not checked by the extension (the server's tools check it). A token key is trusted at time t when its status is not retired and it has no notAfter or t < notAfter; the tokens of a retired or removed key are refused (unknown-key). Extra fields (top level, entry, jwk) are allowed and not read.",
+  "type": "object",
+  "properties": {
+    "v": {
+      "const": 1
+    },
+    "keys": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 16,
+      "items": {
+        "type": "object",
+        "properties": {
+          "kid": {
+            "type": "string",
+            "allOf": [
+              {
+                "pattern": "^[a-z0-9-]{1,32}$"
+              },
+              {
+                "not": {
+                  "pattern": "^root-"
+                }
+              }
+            ]
+          },
+          "jwk": {
+            "type": "object",
+            "properties": {
+              "kty": {
+                "const": "EC"
+              },
+              "crv": {
+                "const": "P-256"
+              },
+              "x": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_-]{43}$"
+              },
+              "y": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_-]{43}$"
+              }
+            },
+            "required": [
+              "kty",
+              "crv",
+              "x",
+              "y"
+            ]
+          },
+          "status": {
+            "enum": [
+              "current",
+              "standby",
+              "retired"
+            ]
+          },
+          "notAfter": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740
+          }
+        },
+        "required": [
+          "kid",
+          "jwk",
+          "status"
+        ]
+      }
+    },
+    "issued": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740
+    },
+    "expires": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740
+    }
+  },
+  "required": [
+    "v",
+    "keys",
+    "issued",
+    "expires"
+  ]
+}

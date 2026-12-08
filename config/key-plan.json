@@ -1,0 +1,4 @@
+{
+  "note": "The plan of the next signed key list: the signing keys (kid, jwk from admin keys generate) with their status (current, standby, retired; exactly one current) and an optional notAfter (Unix seconds). devtab-api admin keys draft adds issued and expires; script/licence-root sign signs the draft offline with a root key. Never a test key.",
+  "keys": []
+}

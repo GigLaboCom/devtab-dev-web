@@ -106,9 +106,9 @@ async fn v1_plans(State(state): State<AppState>, headers: HeaderMap) -> Result<R
     answer(&body, &headers, Some(MAX_ANSWER_BYTES))
 }
 
-/// Any origin may read the plans, never with credentials; a preflight gets
+/// Any origin may read the plans and the key list, never with credentials; a preflight gets
 /// 204 with `GET` and a day's max age.
-async fn plans_cors(request: Request, next: Next) -> Response {
+pub(super) async fn public_cors(request: Request, next: Next) -> Response {
     let mut response = if request.method() == Method::OPTIONS {
         let mut response = StatusCode::NO_CONTENT.into_response();
         let headers = response.headers_mut();
@@ -140,7 +140,7 @@ pub fn v1_routes(config: &Config, state: AppState) -> Router {
         .layer(
             ServiceBuilder::new()
                 .layer(from_fn_with_state(guard.clone(), v1::licence_host))
-                .layer(from_fn(plans_cors))
+                .layer(from_fn(public_cors))
                 .layer(from_fn_with_state(guard, v1::maintenance))
                 .layer(RequestBodyLimitLayer::new(v1::BODY_LIMIT)),
         )

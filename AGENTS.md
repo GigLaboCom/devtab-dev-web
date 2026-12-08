@@ -23,7 +23,7 @@ pnpm icons      # the icons and the share cards into public/ (sharp), after chan
 # Needs Docker and the Supabase CLI.
 script/db-up          # the local Supabase Postgres alone, migrations applied
 script/db-migrate     # the migrations it does not have yet
-script/api-dev        # the API on :8080 and 127.0.0.1:8081, signing with a local test key
+script/api-dev        # the API on :8080 and 127.0.0.1:8081, signing with a local test key and test root
 script/auth-up        # the local stack for sign-in: + Auth, the gateway, the mail catcher (stop it after)
 script/site-server    # the built site's server on 127.0.0.1:4321, with sign-in when the stack runs
 node script/e2e-sign-in.ts  # sign-in end to end against the running stack, API and site
@@ -185,8 +185,10 @@ any default attribution a tool adds:
   in its secrets: they live in files on the server. That holds for test keys
   too: tests make theirs in memory, `script/api-dev` makes a developer's in
   the ignored `.state/`, and the contract's vectors are signed by a key made
-  for one run and never stored. `config/signing-keys.json` and
-  `contract/licence-v1/production-keys.json` never list a test key. The local stack's keys
+  for one run and never stored. A root private key never reaches the API:
+  only `script/licence-root` holds one, offline. `config/root-keys.json`
+  and `contract/licence-v1/production-roots.json` never list a test root,
+  and `config/key-plan.json` never a test key. The local stack's keys
   and URLs are read from `supabase status` at run time, never written into
   a tracked file; the API role's local password is generated into the
   ignored `.state/`. Thresholds that guard against abuse come from the

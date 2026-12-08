@@ -39,7 +39,7 @@ struct Keys {
 }
 
 fn keys() -> Keys {
-    let (pem, entry) = signer::generate(None, true, OffsetDateTime::now_utc()).unwrap();
+    let (pem, entry) = signer::generate(None, true).unwrap();
     let body: String = pem
         .lines()
         .filter(|line| !line.starts_with("-----"))

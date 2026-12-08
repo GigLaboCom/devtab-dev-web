@@ -970,18 +970,50 @@ licence comp`), `trial` ("The trial"), `one_time` (not sold yet).
   again only replaces its secret. An installation not seen for 60 days loses
   its seat (the scheduler, hourly, under a Postgres advisory lock) and gets
   it back at its next check if one is free.
-- **Signing keys**: the public keys are `config/signing-keys.json`, built into
-  the binary. The private key is a file on the server
-  (`DEVTAB_SIGNING_KEY_FILE`, id `DEVTAB_SIGNING_KID`), never in the
-  repository, the environment, the database or CI; `serve` refuses to start
-  unless it is the trusted key of that id and the key's `sign_from` has come.
-  No private key is in the repository, not even a test one, and the
-  published list stays empty until production keys exist. In `dev` the API
-  also trusts a developer's own test keys, listed in the file
-  `DEVTAB_DEV_SIGNING_KEYS_FILE`: `script/api-dev` makes one on first use
-  (`admin keys generate --test`) in the ignored `.state/signing/`, the
-  private key with mode 600. `staging` and `prod` refuse that setting and
-  any `test-` key. Tests make their keys in memory.
+- **Signing keys**: the extension bakes only root public keys; the keys
+  that sign tokens come from `GET /v1/keys`, a list signed by a root key the
+  API never holds (Supabase-style JWKS with an offline root of trust;
+  `api/src/licence/keylist.rs`). The list is a compact JWS (`typ:
+devtab-keys`, kid `root-…`) whose payload names each signing key
+  (`p1`, `p2`, …) with its JWK, its status (`current`, `standby`,
+  `retired`; exactly one current) and an optional `notAfter`, plus
+  `issued` and `expires`. A token key is trusted at time t when it is not
+  retired and t is before its `notAfter`, if any; a retired or removed
+  key's tokens are refused. The private signing key is a file on the server
+  (`DEVTAB_SIGNING_KEY_FILE`, id `DEVTAB_SIGNING_KID`) and the signed list
+  another (`DEVTAB_KEY_LIST_FILE`), never in the repository, the
+  environment, the database or CI. The trusted roots are
+  `config/root-keys.json`, built into the binary and empty until the
+  owner's offline ceremony. `serve` (and `admin keys check`) refuses to
+  start unless the list verifies against the roots, has not expired (it
+  warns when fewer than 30 days remain), and names the signing key
+  `current` with its own public key and before its `notAfter`;
+  `--emergency-key` also lets a `standby` key sign. In `dev` the API also
+  trusts a developer's test roots (`DEVTAB_DEV_ROOT_KEYS_FILE`, only
+  `root-test-…`): `script/api-dev` makes a test key, a test root and a list
+  in the ignored `.state/signing/`. `staging` and `prod` refuse that
+  setting, any `test-` key, any test root and a list naming a test key.
+  Tests make their keys in memory.
+
+  A rotation, with the root offline:
+
+  1. `devtab-api admin keys generate --kid p2 --out <p2.pem>` on the
+     server: the new key's public entry goes into `config/key-plan.json`
+     as `standby` (with the current `p1` and any retired keys).
+  2. `devtab-api admin keys draft --plan config/key-plan.json [--days 365]
+--out <draft.json>`: adds `issued` and `expires`, checks every rule.
+  3. On the offline machine: `script/licence-root sign <draft.json> --root
+<root-1.pem> --kid root-1 --out <keys.jws>`, then `script/licence-root
+verify <keys.jws> --roots config/root-keys.json`.
+  4. The server gets the new `DEVTAB_KEY_LIST_FILE`; once installations
+     have fetched the list with `p2`, a later list makes `p2` current
+     (`DEVTAB_SIGNING_KEY_FILE`/`KID` switch to it) and `p1` standby, then
+     retired.
+
+  The root itself: `script/licence-root init --kid root-1 --out
+<root-1.pem>` on the offline machine prints the public entry for
+  `config/root-keys.json`, `contract/licence-v1/production-roots.json` and
+  the extension. Lists expire (365 days by default): sign a new one before.
 
 ### Plans
 
@@ -1384,7 +1416,9 @@ its types from it; Prettier, ESLint and Tailwind skip the file.
 `contract/licence-v1/` is the machine-readable contract of the licence
 endpoints: JSON Schemas of the request and answer bodies and of the token's
 header and claims, `errors.json` (codes, HTTP statuses, which endpoint answers
-which), `production-keys.json` (empty until production keys exist) and
+which), the key list's schemas (`keys.response`, `keylist.header`,
+`keylist.claims`), `production-roots.json` (the root public keys the
+extension bakes; empty until the owner's ceremony) and
 `server-vectors.json`: tokens this server signs, one per case of the issuing
 rules and per revoke reason, plus broken ones, each with what the extension's
 `verifyToken` and `evaluate` must say. They are signed by a test key made for
@@ -1393,7 +1427,11 @@ stored. `cargo test --test contract` checks that every token verifies with
 that public key and that its claims are what the code issues for its case;
 after a change to the issuing rules,
 `DEVTAB_WRITE_VECTORS=1 cargo test -p devtab-api --test contract server_vectors`
-writes the file again with a new key.
+writes the file again with a new key. The same file has `roots`, a test
+root made for the run, and `lists`: key lists it signed and broken ones,
+each with the extension's outcome and the keys trusted at `now`; when the
+extension's vectors carry `lists` too, `cargo test --test contract` runs
+them through the Rust list check.
 
 `contract/licence-v1/verifier/` and `extension-vectors.json` are byte copies
 of the extension's side: its token check and state function
@@ -1526,27 +1564,33 @@ admin …` with `DEVTAB_DATABASE_URL` set, or the built binary). Every change is
 recorded in `app.admin_audit` with the machine's user name, in the same
 transaction; keys are printed once and never stored.
 
-| Command                                                                        | What it does                                                                                                           |
-| ------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------- |
-| `licence comp --plan <id> [--user <e-mail>] [--until <date>] [--note "…"]`     | Issues a licence free of charge (to an account or to nobody); prints its key                                           |
-| `licence show <lid \| e-mail>`                                                 | A licence, or an account's licences: installations, recent admin actions                                               |
-| `licence block <lid> --reason "…"`                                             | Blocks the key; installations get `revoked: key-blocked` at their next check                                           |
-| `licence revoke <lid> --refund`                                                | Records a refund the provider did not report: `revoked: refund`                                                        |
-| `licence rotate-key <lid>`                                                     | A new key, printed once; installations activated with the old one keep working                                         |
-| `user block <e-mail>`, `user unblock <e-mail>`                                 | `app.users.status`; licences are not touched                                                                           |
-| `installation release <id>`                                                    | Frees a seat; that installation's next check gets `revoked: deactivated`                                               |
-| `plans sync [--file config/plans.toml] [--yes]`                                | Makes the catalogue the file's: plans, texts, prices read from the provider; prints the changes, asks first            |
-| `keys generate --kid <p1, p2, …> --out <file>`, `keys generate --test --out …` | An ES256 key pair: the private key into a new file, the public entry printed (`--list-out <file>`: also as a key list) |
-| `keys check`                                                                   | The server's key against the trusted keys, as `serve` checks it                                                        |
-| `stripe check [--file config/plans.toml]`                                      | Stripe's settings and secrets as `serve` checks them; every Stripe price of the file found at Stripe; changes nothing  |
-| `mail templates [--apply]`                                                     | The listmonk templates of every mail: what it would do; `--apply` creates or updates them and prints their ids         |
+| Command                                                                        | What it does                                                                                                                       |
+| ------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------- |
+| `licence comp --plan <id> [--user <e-mail>] [--until <date>] [--note "…"]`     | Issues a licence free of charge (to an account or to nobody); prints its key                                                       |
+| `licence show <lid \| e-mail>`                                                 | A licence, or an account's licences: installations, recent admin actions                                                           |
+| `licence block <lid> --reason "…"`                                             | Blocks the key; installations get `revoked: key-blocked` at their next check                                                       |
+| `licence revoke <lid> --refund`                                                | Records a refund the provider did not report: `revoked: refund`                                                                    |
+| `licence rotate-key <lid>`                                                     | A new key, printed once; installations activated with the old one keep working                                                     |
+| `user block <e-mail>`, `user unblock <e-mail>`                                 | `app.users.status`; licences are not touched                                                                                       |
+| `installation release <id>`                                                    | Frees a seat; that installation's next check gets `revoked: deactivated`                                                           |
+| `plans sync [--file config/plans.toml] [--yes]`                                | Makes the catalogue the file's: plans, texts, prices read from the provider; prints the changes, asks first                        |
+| `keys generate --kid <p1, p2, …> --out <file>`, `keys generate --test --out …` | An ES256 key pair: the private key into a new file, the public entry `{kid, jwk}` printed (`--entry-out <file>`: also into a file) |
+| `keys check`                                                                   | The server's key and key list against the trusted roots, as `serve` checks them                                                    |
+| `keys draft [--plan config/key-plan.json] [--days 365] --out <file>`           | The payload of a new key list from a plan, issued now, checked by every rule, for `script/licence-root sign`                       |
+| `keys show [<list file>]`                                                      | A key list (default `DEVTAB_KEY_LIST_FILE`) verified against the trusted roots: kids, status, `notAfter`, issued, expires          |
+| `stripe check [--file config/plans.toml]`                                      | Stripe's settings and secrets as `serve` checks them; every Stripe price of the file found at Stripe; changes nothing              |
+| `mail templates [--apply]`                                                     | The listmonk templates of every mail: what it would do; `--apply` creates or updates them and prints their ids                     |
 
 `devtab-api openapi` prints the internal listener's OpenAPI document (what
 `script/gen` writes); it needs neither the database nor any setting.
 
-`serve --emergency-key` signs with a key whose `sign_from` has not come yet,
-for the day the signing key leaks and the waiting key takes over; it is
-logged and recorded in `app.admin_audit`.
+`serve --emergency-key` also lets a key the list names `standby` sign, for
+the day the current key leaks and the standby key takes over before a new
+list is signed; it is logged and recorded in `app.admin_audit`.
+
+`script/licence-root` (`init`, `sign`, `verify`) is the offline tool of the
+root keys: a separate binary that needs no database, no network and no
+setting of the API, and never runs as part of it.
 
 ### Queries and `.sqlx/`
 
@@ -1591,8 +1635,9 @@ inboxes that had one.
 | `DEVTAB_DB_MAX_CONNECTIONS`               | `10`                                                 | greater than 0                                                        |
 | `DEVTAB_LOG`                              | `info`                                               | `tracing` directives                                                  |
 | `DEVTAB_SIGNING_KEY_FILE`                 | none: `serve` needs it (`script/api-dev`: test key)  | the private key, PKCS#8 PEM                                           |
-| `DEVTAB_SIGNING_KID`                      | none: `serve` needs it (`script/api-dev`: test key)  | its id among the trusted keys                                         |
-| `DEVTAB_DEV_SIGNING_KEYS_FILE`            | none (`script/api-dev`: `.state/signing/`)           | `dev` only: a developer's test public keys; refused otherwise         |
+| `DEVTAB_SIGNING_KID`                      | none: `serve` needs it (`script/api-dev`: test key)  | its id: the key list's current key                                    |
+| `DEVTAB_KEY_LIST_FILE`                    | none: `serve` needs it (`script/api-dev`: test list) | the key list signed by a root (compact JWS), served at `/v1/keys`     |
+| `DEVTAB_DEV_ROOT_KEYS_FILE`               | none (`script/api-dev`: `.state/signing/`)           | `dev` only: a developer's test root public keys; refused otherwise    |
 | `DEVTAB_LICENCE_HOST`                     | none: any host in `dev`; required otherwise          | `/v1/*` answers 404 on any other `Host`                               |
 | `DEVTAB_EXTENSION_ORIGINS`                | none in `dev`; required otherwise                    | `chrome-extension://<id>`, comma-separated: CORS of `/v1/*`           |
 | `DEVTAB_MAINTENANCE_UNTIL`                | none                                                 | RFC 3339; until then `/v1/*` answers 503 with `Retry-After`           |
@@ -1674,7 +1719,8 @@ api/src/admin.rs          the admin commands
 api/tests/                HTTP, database, /v1/*, plans, sign-in, admin, scheduler, start-up and contract tests;
                           fixtures/plans/ (a test catalogue)
 .sqlx/                    the queries' offline data (script/sqlx-prepare)
-config/                   signing-keys.json (published public keys), plans.toml (the plans' catalogue),
+config/                   root-keys.json (the trusted root public keys), key-plan.json (the next key list's plan),
+                          plans.toml (the plans' catalogue),
                           plans.stripe.example.toml (the shape of a deployment's plans file with Stripe prices)
 deploy/                   api.env.example and web.env.example: every setting, the defaults commented out
 contract/licence-v1/      the licence contract: schemas, errors, vectors, the copied verifier, its test
@@ -1685,7 +1731,7 @@ mail/listmonk/            the API's mail templates for listmonk, a skeleton of e
 supabase/templates/       Auth's mails: sign-in or confirmation, password reset (link and code), the invite of a guest
                           purchase (the site's six languages)
 supabase/migrations/      SQL migrations, forward only
-script/                   db-up, db-migrate, db-reset, auth-up, api-dev, site-server, api-check, check-all,
+script/                   db-up, db-migrate, db-reset, auth-up, api-dev, licence-root, site-server, api-check, check-all,
                           check-migrations, sqlx-prepare, contract-sync, gen, e2e-sign-in.ts, layout-check.ts;
                           lib/supabase.sh
 .github/workflows/ci.yml  CI: secret scan, the site and the contract tests, the migrations check, the API and the

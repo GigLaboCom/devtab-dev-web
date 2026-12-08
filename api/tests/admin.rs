@@ -527,18 +527,27 @@ fn the_keys_commands_parse_and_generate_writes_a_new_file_only() {
             "--test",
             "--out",
             "x.pem",
-            "--list-out",
+            "--entry-out",
             "x.json"
         ]),
+        AdminCommand::Keys(_)
+    ));
+    assert!(matches!(
+        parse(&["keys", "draft", "--out", "draft.json"]),
+        AdminCommand::Keys(_)
+    ));
+    assert!(matches!(
+        parse(&["keys", "show", "keys.jws"]),
         AdminCommand::Keys(_)
     ));
     let dir = std::env::temp_dir().join(format!("devtab-keys-{}", Uuid::new_v4()));
     std::fs::create_dir_all(&dir).unwrap();
     let path = dir.join("signing-p9.pem");
     let mut out = Vec::new();
-    admin::keys_generate(Some("p9"), false, &path, None, now(), &mut out).unwrap();
+    admin::keys_generate(Some("p9"), false, &path, None, &mut out).unwrap();
     let printed = String::from_utf8(out).unwrap();
     assert!(printed.contains("\"kid\": \"p9\""));
+    assert!(!printed.contains("sign_from"));
     assert!(
         !printed.contains("PRIVATE KEY"),
         "the private key goes only into the file"
@@ -554,27 +563,72 @@ fn the_keys_commands_parse_and_generate_writes_a_new_file_only() {
         );
     }
     assert!(
-        admin::keys_generate(Some("p9"), false, &path, None, now(), &mut Vec::new()).is_err(),
+        admin::keys_generate(Some("p9"), false, &path, None, &mut Vec::new()).is_err(),
         "never overwrites"
     );
     std::fs::remove_dir_all(&dir).unwrap();
 }
 
-/// What `script/api-dev` does on a developer's machine: a test key and its
-/// key list, accepted by `keys check` in dev only.
+/// What `script/api-dev` does on a developer's machine: a test key with its
+/// public entry, a plan naming it current, a draft, a list signed by a test
+/// root; `keys check` and `keys show` accept it in dev only.
 #[test]
-fn a_local_test_key_is_made_with_its_list_and_trusted_in_dev_only() {
+fn a_local_test_key_and_list_are_trusted_in_dev_only() {
     use devtab_api::config::Env;
     let dir = std::env::temp_dir().join(format!("devtab-keys-{}", Uuid::new_v4()));
     std::fs::create_dir_all(&dir).unwrap();
     let pem = dir.join("test-key.pem");
-    let list = dir.join("test-keys.json");
+    let entry_path = dir.join("test-key.json");
+    admin::keys_generate(None, true, &pem, Some(&entry_path), &mut Vec::new()).unwrap();
+    let entry: Value =
+        serde_json::from_str(&std::fs::read_to_string(&entry_path).unwrap()).unwrap();
+    let kid = entry["kid"].as_str().unwrap().to_owned();
+    assert!(kid.starts_with("test-"));
+    assert!(
+        admin::keys_generate(
+            None,
+            true,
+            &dir.join("other.pem"),
+            Some(&entry_path),
+            &mut Vec::new()
+        )
+        .is_err(),
+        "never overwrites the entry"
+    );
+    assert!(
+        !dir.join("other.pem").exists(),
+        "nothing written when the entry exists"
+    );
+
+    let mut plan = entry.clone();
+    plan["status"] = "current".into();
+    let plan_path = dir.join("plan.json");
+    std::fs::write(
+        &plan_path,
+        serde_json::json!({ "keys": [plan] }).to_string(),
+    )
+    .unwrap();
+    let draft_path = dir.join("draft.json");
     let mut out = Vec::new();
-    admin::keys_generate(None, true, &pem, Some(&list), now(), &mut out).unwrap();
-    let keys: devtab_api::licence::signer::KeyList =
-        serde_json::from_str(&std::fs::read_to_string(&list).unwrap()).unwrap();
-    let kid = keys.keys[0].kid.clone();
-    assert!(kid.starts_with("test-") && keys.keys[0].test);
+    admin::keys_draft(&plan_path, 365, &draft_path, now(), &mut out).unwrap();
+    assert!(
+        String::from_utf8(out)
+            .unwrap()
+            .contains(&format!("{kid} current"))
+    );
+    assert!(admin::keys_draft(&plan_path, 365, &draft_path, now(), &mut Vec::new()).is_err());
+    let draft: Value =
+        serde_json::from_str(&std::fs::read_to_string(&draft_path).unwrap()).unwrap();
+    assert_eq!(
+        draft["expires"].as_i64().unwrap() - draft["issued"].as_i64().unwrap(),
+        365 * 86_400
+    );
+
+    let root = support::new_root();
+    let list = dir.join("test-keys.jws");
+    std::fs::write(&list, format!("{}\n", root.sign(&draft))).unwrap();
+    let roots = dir.join("test-roots.json");
+    std::fs::write(&roots, support::roots_file(&root)).unwrap();
 
     let mut out = Vec::new();
     admin::keys_check(
@@ -582,35 +636,42 @@ fn a_local_test_key_is_made_with_its_list_and_trusted_in_dev_only() {
         Some(&pem),
         Some(&kid),
         Some(&list),
+        Some(&roots),
         now(),
         &mut out,
     )
     .unwrap();
     assert!(String::from_utf8(out).unwrap().contains("may sign now"));
+    let mut out = Vec::new();
+    admin::keys_show(Env::Dev, &list, Some(&roots), now(), &mut out).unwrap();
+    let shown = String::from_utf8(out).unwrap();
+    assert!(
+        shown.contains(root.kid()) && shown.contains(&kid),
+        "{shown}"
+    );
     let err = admin::keys_check(
         Env::Dev,
         Some(&pem),
         Some(&kid),
+        Some(&list),
         None,
         now(),
         &mut Vec::new(),
     )
     .unwrap_err();
-    assert!(err.to_string().contains("no key is published yet"), "{err}");
+    assert!(err.to_string().contains("no root is trusted yet"), "{err}");
     for env in [Env::Staging, Env::Prod] {
         let err = admin::keys_check(
             env,
             Some(&pem),
             Some(&kid),
             Some(&list),
+            Some(&roots),
             now(),
             &mut Vec::new(),
         )
         .unwrap_err();
         assert!(err.to_string().contains("only in dev"), "{err}");
-        let err = admin::keys_check(env, Some(&pem), Some(&kid), None, now(), &mut Vec::new())
-            .unwrap_err();
-        assert!(err.to_string().contains("test key"), "{err}");
     }
     assert!(
         admin::keys_check(
@@ -618,26 +679,23 @@ fn a_local_test_key_is_made_with_its_list_and_trusted_in_dev_only() {
             None,
             Some(&kid),
             Some(&list),
+            Some(&roots),
             now(),
             &mut Vec::new()
         )
         .is_err()
     );
     assert!(
-        admin::keys_generate(
+        admin::keys_check(
+            Env::Dev,
+            Some(&pem),
+            Some(&kid),
             None,
-            true,
-            &dir.join("other.pem"),
-            Some(&list),
+            Some(&roots),
             now(),
             &mut Vec::new()
         )
-        .is_err(),
-        "never overwrites the list"
-    );
-    assert!(
-        !dir.join("other.pem").exists(),
-        "nothing written when the list exists"
+        .is_err()
     );
     std::fs::remove_dir_all(&dir).unwrap();
 }

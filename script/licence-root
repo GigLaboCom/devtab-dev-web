@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+#
+# The offline tool of the root keys that sign the licence key list
+# (api/src/bin/licence-root.rs). Run it on the offline machine that holds the
+# root's private key; it needs no database, no network and no setting of the
+# API, and never runs as part of the API.
+#
+#   script/licence-root init --kid root-1 --out <root.pem> [--roots-out <roots.json>]
+#   script/licence-root init --test --out <root.pem> [--roots-out <roots.json>]
+#   script/licence-root sign <draft.json> --root <root.pem> --kid <root kid> --out <list.jws>
+#   script/licence-root verify <list.jws> --roots <roots.json> [--now <RFC 3339>] [--require-current <kid>]
+#
+# The draft comes from `devtab-api admin keys draft --plan config/key-plan.json
+# --out <draft.json>`. README.md, "Signing keys", tells the whole rotation.
+
+set -euo pipefail
+
+# Paths stay relative to where it is run from.
+root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+
+# shellcheck source=lib/cargo.sh
+source "$root/script/lib/cargo.sh"
+find_cargo licence-root || exit 2
+
+exec cargo run -q --manifest-path "$root/Cargo.toml" -p devtab-api --bin licence-root -- "$@"

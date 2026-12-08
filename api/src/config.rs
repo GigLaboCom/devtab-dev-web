@@ -94,8 +94,10 @@ pub struct Config {
     /// The private signing key (PKCS#8 PEM) and its id; `serve` needs both.
     pub signing_key_file: Option<PathBuf>,
     pub signing_kid: Option<String>,
-    /// `dev` only: the developer's own test public keys (a key list file).
-    pub dev_signing_keys_file: Option<PathBuf>,
+    /// The signed key list (a compact JWS made offline); `serve` needs it.
+    pub key_list_file: Option<PathBuf>,
+    /// `dev` only: the developer's own test root public keys (a roots file).
+    pub dev_root_keys_file: Option<PathBuf>,
     pub licence: LicenceSettings,
     pub rate_limits: RateLimits,
     /// The site's address, `https://<host>`: the plans' checkout and manage
@@ -159,7 +161,8 @@ impl fmt::Debug for Config {
             .field("maintenance_until", &self.maintenance_until)
             .field("signing_key_file", &self.signing_key_file)
             .field("signing_kid", &self.signing_kid)
-            .field("dev_signing_keys_file", &self.dev_signing_keys_file)
+            .field("key_list_file", &self.key_list_file)
+            .field("dev_root_keys_file", &self.dev_root_keys_file)
             .field("licence", &self.licence)
             .field("rate_limits", &self.rate_limits)
             .field("site_url", &self.site_url)
@@ -208,7 +211,8 @@ impl Default for Config {
             maintenance_until: None,
             signing_key_file: None,
             signing_kid: None,
-            dev_signing_keys_file: None,
+            key_list_file: None,
+            dev_root_keys_file: None,
             licence: LicenceSettings::default(),
             rate_limits: RateLimits::default(),
             site_url: DEV_SITE_URL.to_owned(),
@@ -936,7 +940,8 @@ impl Config {
         config.trial = Some(TrialSettings { days, plan });
     }
 
-    /// The signing key's file and id, and in `dev` the developer's own key list.
+    /// The signing key's file and id, the signed key list, and in `dev` the
+    /// developer's own test roots.
     fn read_signing(&mut self, get: &impl Fn(&str) -> Option<String>, problems: &mut Vec<String>) {
         let config = self;
         config.signing_key_file = get("DEVTAB_SIGNING_KEY_FILE").map(PathBuf::from);
@@ -946,11 +951,12 @@ impl Config {
                 "DEVTAB_SIGNING_KEY_FILE and DEVTAB_SIGNING_KID go together: set both".to_owned(),
             );
         }
-        config.dev_signing_keys_file = get("DEVTAB_DEV_SIGNING_KEYS_FILE").map(PathBuf::from);
-        if config.dev_signing_keys_file.is_some() && !config.env.is_dev() {
+        config.key_list_file = get("DEVTAB_KEY_LIST_FILE").map(PathBuf::from);
+        config.dev_root_keys_file = get("DEVTAB_DEV_ROOT_KEYS_FILE").map(PathBuf::from);
+        if config.dev_root_keys_file.is_some() && !config.env.is_dev() {
             problems.push(
-                "DEVTAB_DEV_SIGNING_KEYS_FILE is accepted only in dev: staging and prod trust \
-                 only config/signing-keys.json"
+                "DEVTAB_DEV_ROOT_KEYS_FILE is accepted only in dev: staging and prod trust \
+                 only config/root-keys.json"
                     .to_owned(),
             );
         }
@@ -1306,18 +1312,23 @@ mod tests {
     }
 
     #[test]
-    fn the_dev_key_list_is_read_in_dev_and_refused_elsewhere() {
+    fn the_dev_roots_are_read_in_dev_and_refused_elsewhere() {
         let config = load(&[
             ("DEVTAB_DATABASE_URL", "postgres://u@h/db"),
             (
-                "DEVTAB_DEV_SIGNING_KEYS_FILE",
-                ".state/signing/test-keys.json",
+                "DEVTAB_DEV_ROOT_KEYS_FILE",
+                ".state/signing/test-roots.json",
             ),
+            ("DEVTAB_KEY_LIST_FILE", ".state/signing/test-keys.jws"),
         ])
         .unwrap();
         assert_eq!(
-            config.dev_signing_keys_file,
-            Some(PathBuf::from(".state/signing/test-keys.json"))
+            config.dev_root_keys_file,
+            Some(PathBuf::from(".state/signing/test-roots.json"))
+        );
+        assert_eq!(
+            config.key_list_file,
+            Some(PathBuf::from(".state/signing/test-keys.jws"))
         );
         for env in ["staging", "prod"] {
             let err = load(&[
@@ -1327,7 +1338,7 @@ mod tests {
                 ("DEVTAB_EXTENSION_ORIGINS", ORIGIN),
                 ("DEVTAB_SITE_URL", "https://web.example.invalid"),
                 ("DEVTAB_SUPABASE_URL", SUPABASE),
-                ("DEVTAB_DEV_SIGNING_KEYS_FILE", "/tmp/keys.json"),
+                ("DEVTAB_DEV_ROOT_KEYS_FILE", "/tmp/roots.json"),
             ])
             .unwrap_err();
             assert_eq!(err.0.len(), 1, "{env}: {err}");

@@ -1,5 +1,6 @@
-//! Shared by the integration tests: paths, a test signing key made in memory
-//! for this test process (never read from the repository), the database
+//! Shared by the integration tests: paths, a test signing key and a test root
+//! made in memory for this test process (never read from the repository), a
+//! key list signed by that root, the database
 //! (`DEVTAB_TEST_DATABASE_URL`) and a validator for the contract's JSON
 //! schemas.
 #![allow(dead_code, clippy::unwrap_used, clippy::expect_used)]
@@ -10,9 +11,11 @@ use std::path::PathBuf;
 use std::sync::{Arc, OnceLock};
 
 use devtab_api::clock::SharedClock;
-use devtab_api::licence::signer::{self, KeyList, PublishedKey, Signer};
+use devtab_api::licence::keylist::{self, RootSigner, Roots};
+use devtab_api::licence::signer::{self, PublicEntry, Signer};
 use devtab_api::{AppState, Config, Store};
 use p256::ecdsa::VerifyingKey;
+use serde_json::{Value, json};
 use sqlx::postgres::PgPoolOptions;
 use sqlx::{Connection as _, Executor as _, PgConnection, PgPool};
 
@@ -24,12 +27,9 @@ pub fn repo(path: &str) -> PathBuf {
 }
 
 /// This process's test key: its PEM and public entry, made once in memory.
-fn test_key() -> &'static (String, PublishedKey) {
-    static KEY: OnceLock<(String, PublishedKey)> = OnceLock::new();
-    KEY.get_or_init(|| {
-        let start = time::OffsetDateTime::from_unix_timestamp(1_700_000_000).unwrap();
-        signer::generate(None, true, start).unwrap()
-    })
+fn test_key() -> &'static (String, PublicEntry) {
+    static KEY: OnceLock<(String, PublicEntry)> = OnceLock::new();
+    KEY.get_or_init(|| signer::generate(None, true).unwrap())
 }
 
 /// A signer with this process's test key.
@@ -38,18 +38,48 @@ pub fn test_signer() -> Signer {
     Signer::from_pkcs8_pem(&entry.kid, pem).unwrap()
 }
 
-/// The key list holding this process's test key, as a developer's
-/// `DEVTAB_DEV_SIGNING_KEYS_FILE` would.
-pub fn test_key_list() -> KeyList {
-    KeyList {
-        note: None,
-        keys: vec![test_key().1.clone()],
-    }
+/// A new test root, made in memory.
+pub fn new_root() -> RootSigner {
+    let (pem, entry) = keylist::generate_root(None, true).unwrap();
+    RootSigner::from_pkcs8_pem(&entry.kid, &pem).unwrap()
 }
 
-/// What tokens signed by [`test_signer`] are checked against.
+/// This process's test root.
+pub fn test_root() -> &'static RootSigner {
+    static ROOT: OnceLock<RootSigner> = OnceLock::new();
+    ROOT.get_or_init(new_root)
+}
+
+/// The roots file of `root`, as a developer's `DEVTAB_DEV_ROOT_KEYS_FILE`.
+pub fn roots_file(root: &RootSigner) -> String {
+    json!({ "keys": [root.entry()] }).to_string()
+}
+
+/// A list payload: `keys` issued now (by the system clock) for a year.
+pub fn list_payload(keys: Vec<Value>) -> Value {
+    let now = time::OffsetDateTime::now_utc().unix_timestamp();
+    json!({ "v": 1, "keys": Value::Array(keys), "issued": now, "expires": now + 365 * 86_400 })
+}
+
+/// A list entry of a public key.
+pub fn list_entry(kid: &str, jwk: &signer::Jwk, status: &str) -> Value {
+    json!({ "kid": kid, "jwk": jwk, "status": status })
+}
+
+/// The key list naming this process's test key current, signed by the test root.
+pub fn test_key_list() -> String {
+    let entry = &test_key().1;
+    test_root().sign(&list_payload(vec![list_entry(
+        &entry.kid, &entry.jwk, "current",
+    )]))
+}
+
+/// What tokens signed by [`test_signer`] are checked against: the keys the
+/// verified test list trusts now.
 pub fn test_verifiers() -> Vec<(String, VerifyingKey)> {
-    test_key_list().verifiers()
+    let roots = Roots::of(&[test_root().entry()]).unwrap();
+    let list = keylist::verify(&test_key_list(), &roots).unwrap();
+    list.verifiers_at(time::OffsetDateTime::now_utc().unix_timestamp())
 }
 
 /// The owner's URL of the test database, or `None` (and a note) without one.
@@ -93,6 +123,7 @@ pub async fn api_state(url: &str, clock: SharedClock, config: &Config) -> AppSta
         test_signer(),
         config,
     )
+    .with_key_list(&test_key_list())
 }
 
 /// A state whose database is not there: fine for every route that does not
@@ -104,6 +135,7 @@ pub fn offline_state(config: &Config) -> AppState {
         test_signer(),
         config,
     )
+    .with_key_list(&test_key_list())
 }
 
 /// Plans the tests issue licences on, committed once and shared.

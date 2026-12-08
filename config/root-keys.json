@@ -1,0 +1,4 @@
+{
+  "note": "The root public keys the API trusts to sign the key list (GET /v1/keys); built into devtab-api. The extension bakes the same keys (contract/licence-v1/production-roots.json). Empty until the owner's offline ceremony (script/licence-root init --kid root-1). Never a test root: in dev the API also trusts the developer's own test root from DEVTAB_DEV_ROOT_KEYS_FILE, which script/api-dev makes in .state/.",
+  "keys": []
+}
