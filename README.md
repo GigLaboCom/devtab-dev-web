@@ -517,7 +517,7 @@ Locally the site's origin serves `/api/*` too, so the extension's local build
 `connect-src 'self'` already allows:
 
 ```bash
-script/api-dev                                             # :8080
+script/api-dev                                             # :8080; with DEVTAB_PAYMENTS_*_FILE: Stripe's sandbox
 DEVTAB_BUILD_DRAFTS=1 pnpm dev --host 127.0.0.1 --port 4321  # hot reload; /api/* → :8080
 # or the built site: pnpm build && script/site-server       # /api/* → :8080 as well
 curl http://127.0.0.1:4321/api/v1/plans
