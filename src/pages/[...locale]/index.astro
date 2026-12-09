@@ -12,7 +12,7 @@ import { getRelativeLocaleUrl } from 'astro:i18n';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { localeStaticPaths, messages, type Locale } from '../../i18n';
 import { serverPages } from '../../lib/serverPages';
-import { PROMO_CLIPS, PROMO_FILM } from '../../lib/promoVideo';
+import { PROMO_FILM, promoFor } from '../../lib/promoVideo';
 import YouTube from '../../components/YouTube.astro';
 
 export const getStaticPaths = localeStaticPaths;
@@ -26,7 +26,9 @@ const getExtension = '#get';
 const screen = (name: string) => `/images/screens/${name}.jpg`;
 const steps = ['step-1-new-tab', 'step-2-tools', 'step-3-review'];
 // The steps' clips, looping without sound as VoxWrite's sections do (src/lib/promoVideo.ts); the first step keeps its picture.
-const clips: (string | undefined)[] = [undefined, PROMO_CLIPS.tools.url, PROMO_CLIPS.projects.url];
+// The page's language when its files are on the host, else English (src/lib/promoVideo.ts).
+const promo = promoFor(locale);
+const clips: (string | undefined)[] = [undefined, promo.clips.tools, promo.clips.projects];
 const chips = ['', 'chip-green', 'chip-lime', ''];
 const featureIcons = [
   // Offline: a cloud crossed out.
@@ -100,10 +102,10 @@ const arrow =
             controls
             playsinline
             preload="none"
-            poster={PROMO_FILM.poster.url}
+            poster={promo.poster}
             aria-label={t.hero.imageAlt}>
-            <source src={PROMO_FILM.mp4.url} type="video/mp4" />
-            <track kind="subtitles" srclang={PROMO_FILM.language} label="English" src={PROMO_FILM.vtt.url} />
+            <source src={promo.mp4} type="video/mp4" />
+            <track kind="subtitles" srclang={promo.language} label={promo.trackLabel} src={promo.vtt} default />
           </video>
         )}
       </div>

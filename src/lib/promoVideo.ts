@@ -17,7 +17,14 @@
  * published file never changes under a cache. Budget: all of them under
  * 10 MB in git (now about 8 MB); anything bigger goes to a file host
  * outside the site, as VoxWrite's files-1 host is.
+ *
+ * Languages (docs: store/promo-assets.md §10): the film and the clips are
+ * made in all six languages (~8 MB each, 48 MB in all: over the budget), so
+ * the other five live on a file host, `PROMO_HOST`, under the names of
+ * `PROMO_HOSTED`. Until the host exists (`PROMO_HOST` null) every page gets
+ * the English files from git; `promoFor(locale)` picks.
  */
+import type { Locale } from '../i18n';
 import { isYoutubeId, youtubeEmbedUrl, youtubeThumbnailUrl, youtubeWatchUrl } from './youtube.ts';
 
 export interface PromoFile {
@@ -47,6 +54,120 @@ export const PROMO_CLIPS = {
   projects: { url: '/media/promo/projects.en.4d02e183cd.mp4', bytes: 1_222_925 },
   tools: { url: '/media/promo/tools.en.75663d8408.mp4', bytes: 682_914 },
 } as const satisfies Record<string, PromoFile>;
+
+/**
+ * The file host of the other languages' films, e.g.
+ * `https://files-1.devtab.dev/promo/` (a path on the cluster's file host,
+ * as VoxWrite's files-1) — null until it exists: then English everywhere.
+ */
+export const PROMO_HOST: string | null = null;
+
+export interface HostedPromo {
+  readonly film: PromoFile;
+  readonly vtt: PromoFile;
+  readonly poster: string;
+  readonly clips: { readonly projects: PromoFile; readonly tools: PromoFile };
+}
+
+/**
+ * The other languages' files on `PROMO_HOST` (names relative to it, hashed as
+ * the English ones): made 2026-12-09, kept in the docs repository under
+ * store/assets/<lang>/video/web/ until they are uploaded.
+ */
+export const PROMO_HOSTED: Partial<Record<Locale, HostedPromo>> = {
+  ru: {
+    film: { url: 'promo.ru.3839c85c2b.mp4', bytes: 6469348 },
+    vtt: { url: 'promo.ru.c18d5593e1.vtt', bytes: 691 },
+    poster: 'promo.ru.1d5230b751.jpg',
+    clips: {
+      projects: { url: 'projects.ru.906273db88.mp4', bytes: 1306625 },
+      tools: { url: 'tools.ru.af24c160af.mp4', bytes: 754187 },
+    },
+  },
+  de: {
+    film: { url: 'promo.de.aef97510df.mp4', bytes: 6384096 },
+    vtt: { url: 'promo.de.820b619bfa.vtt', bytes: 538 },
+    poster: 'promo.de.8504e612a0.jpg',
+    clips: {
+      projects: { url: 'projects.de.7ab3dcebfe.mp4', bytes: 1270669 },
+      tools: { url: 'tools.de.426d29d1d3.mp4', bytes: 719992 },
+    },
+  },
+  es: {
+    film: { url: 'promo.es.63b69aa1d3.mp4', bytes: 6449678 },
+    vtt: { url: 'promo.es.bcb13c659c.vtt', bytes: 559 },
+    poster: 'promo.es.da829ad7ed.jpg',
+    clips: {
+      projects: { url: 'projects.es.4fe8d70c97.mp4', bytes: 1298148 },
+      tools: { url: 'tools.es.58ea33c4ee.mp4', bytes: 735452 },
+    },
+  },
+  fr: {
+    film: { url: 'promo.fr.9a0e0af6b8.mp4', bytes: 6394911 },
+    vtt: { url: 'promo.fr.2a2358c6cb.vtt', bytes: 554 },
+    poster: 'promo.fr.33a490b006.jpg',
+    clips: {
+      projects: { url: 'projects.fr.53970f1201.mp4', bytes: 1295774 },
+      tools: { url: 'tools.fr.b304787783.mp4', bytes: 731505 },
+    },
+  },
+  'pt-BR': {
+    film: { url: 'promo.pt-BR.6b8339f637.mp4', bytes: 6460624 },
+    vtt: { url: 'promo.pt-BR.c85efaacdf.vtt', bytes: 554 },
+    poster: 'promo.pt-BR.573c6d4aa9.jpg',
+    clips: {
+      projects: { url: 'projects.pt-BR.dd732de98f.mp4', bytes: 1286216 },
+      tools: { url: 'tools.pt-BR.15bdf483be.mp4', bytes: 734811 },
+    },
+  },
+};
+
+/** The words of each language's subtitle track. */
+const TRACK_LABEL: Record<Locale, string> = {
+  en: 'English',
+  ru: 'Русский',
+  de: 'Deutsch',
+  es: 'Español',
+  fr: 'Français',
+  'pt-BR': 'Português (Brasil)',
+};
+
+export interface PromoChoice {
+  readonly mp4: string;
+  readonly vtt: string;
+  readonly poster: string;
+  readonly clips: { readonly projects: string; readonly tools: string };
+  /** The language the files speak: the page's, or English when it has none yet. */
+  readonly language: Locale;
+  readonly trackLabel: string;
+}
+
+/** The film and clips for a page's language, English when the host or its files are missing. */
+export function promoFor(
+  locale: Locale,
+  host: string | null = PROMO_HOST,
+  hosted: Partial<Record<Locale, HostedPromo>> = PROMO_HOSTED,
+): PromoChoice {
+  const files = locale === 'en' || !host ? undefined : hosted[locale];
+  if (!files || !host)
+    return {
+      mp4: PROMO_FILM.mp4.url,
+      vtt: PROMO_FILM.vtt.url,
+      poster: PROMO_FILM.poster.url,
+      clips: { projects: PROMO_CLIPS.projects.url, tools: PROMO_CLIPS.tools.url },
+      language: 'en',
+      trackLabel: TRACK_LABEL.en,
+    };
+  const at = (name: string) => new URL(name, host).href;
+  return {
+    mp4: at(files.film.url),
+    vtt: at(files.vtt.url),
+    poster: at(files.poster),
+    clips: { projects: at(files.clips.projects.url), tools: at(files.clips.tools.url) },
+    language: locale,
+    trackLabel: TRACK_LABEL[locale],
+  };
+}
 
 /** A film as the structured data and the sitemap give it (src/lib/ldjson.ts). */
 export interface FilmLd {

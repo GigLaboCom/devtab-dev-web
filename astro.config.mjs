@@ -14,7 +14,9 @@ import { dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { readToolMedia } from './src/lib/tools/media.ts';
 import { toolPagesWith } from './src/lib/tools/pages.ts';
-import { PROMO_FILM } from './src/lib/promoVideo.ts';
+import { PROMO_FILM, PROMO_HOST } from './src/lib/promoVideo.ts';
+// The file host of the promo film's other languages, once it exists (src/lib/promoVideo.ts): its films and posters.
+const promoHosts = PROMO_HOST ? [new URL(PROMO_HOST).origin] : [];
 import { docsYoutubeIds, youtubeFrameHosts } from './src/lib/youtube.ts';
 
 /** @returns {`sha256-${string}`} */
@@ -158,7 +160,16 @@ export default defineConfig({
             // Google's hosts with analytics on (GA4, Tag Manager or both); Cloudflare's always (src/lib/cloudflare.ts).
             // A container's Custom HTML tags or other vendors' tags are not allowed: they would need their hosts here.
             `connect-src 'self' ${[...(ga ? GA_HOSTS.connect : []), ...CLOUDFLARE_CSP.connect].join(' ')}`,
-            ...(ga ? [/** @type {`img-src ${string}`} */ (`img-src 'self' ${GA_HOSTS.img.join(' ')}`)] : []),
+            ...(ga || promoHosts.length
+              ? [
+                  /** @type {`img-src ${string}`} */ (
+                    `img-src 'self' ${[...(ga ? GA_HOSTS.img : []), ...promoHosts].join(' ')}`
+                  ),
+                ]
+              : []),
+            ...(promoHosts.length
+              ? [/** @type {`media-src ${string}`} */ (`media-src 'self' ${promoHosts.join(' ')}`)]
+              : []),
             // Cloudflare's challenge frame, and YouTube's privacy-enhanced frame only when some film has an id
             // (src/lib/youtube.ts); it loads after a click.
             `frame-src 'self' ${[...CLOUDFLARE_CSP.frame, ...frameHosts].join(' ')}`,
