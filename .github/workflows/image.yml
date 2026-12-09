@@ -1,6 +1,6 @@
 # Publishes the site's image, and only from a version tag: push `v1.2.3` and
 # this scans the history for secrets, runs the site's checks, then builds
-# ghcr.io/giglabocom/devtab-dev-web for linux/amd64 (the cluster is amd64) and pushes
+# ghcr.io/giglabocom/devtab-dev-web for linux/arm64 (the cluster is arm64), natively and pushes
 # it as {1.2.3, 1.2, 1, latest, sha-<commit>}, with OCI labels, provenance
 # and an SBOM. No branch, pull request or manual run publishes anything.
 #
@@ -74,7 +74,7 @@ jobs:
   image:
     name: image
     needs: [secrets, site]
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04-arm
     timeout-minutes: 45
     permissions:
       contents: read
@@ -124,7 +124,7 @@ jobs:
         uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
         with:
           context: .
-          platforms: linux/amd64
+          platforms: linux/arm64
           push: true
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
