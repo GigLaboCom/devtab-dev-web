@@ -5,7 +5,7 @@
  * owner approves them.
  */
 import { wordmark } from '../wordmark.ts';
-import en, { type Messages } from './en.ts';
+import type { Messages } from './en.ts';
 
 export default {
   language: { name: 'Português (Brasil)' },
@@ -653,8 +653,153 @@ export default {
       },
     },
   },
-  // English placeholders until the owner's texts (en.ts, `landing`).
-  landing: en.landing,
+  // Working translation (landing-copy), awaiting the owner.
+  landing: {
+    nav: {
+      label: 'Principal',
+      menu: 'Menu',
+      features: 'Recursos',
+      how: 'Como funciona',
+      review: 'Revisão',
+      pro: 'Pro',
+      getExtension: 'Adicionar ao Chrome',
+    },
+    hero: {
+      badge: 'Extensão do Chrome',
+      badgeNote: 'prévia inicial',
+      title1: 'Ferramentas para desenvolvedores',
+      title2: 'em cada nova guia,',
+      title3: 'e também offline.',
+      sub: 'JSON, JWT, Base64, hashes, expressões regulares, diffs e mais 38 ferramentas abrem junto com a guia. Compare código em um editor de verdade e revise as alterações que seus agentes de programação fizeram nos seus repositórios locais.',
+      ctaPrimary: 'Adicionar ao Chrome',
+      ctaSecondary: 'Ver as ferramentas',
+      imageAlt: 'Uma nova guia com as ferramentas para desenvolvedores',
+      stats: [
+        { value: '44', label: 'ferramentas' },
+        { value: '6', label: 'idiomas' },
+        { value: '0', label: 'servidores necessários' },
+      ],
+    },
+    tools: {
+      label: 'Na extensão',
+      items: [
+        'JSON',
+        'JWT',
+        'Base64',
+        'UUID',
+        'Hash',
+        'RegExp',
+        'Unix Time',
+        'Text Diff',
+        'Cron',
+        'SQL Formatter',
+        'QR Code',
+        'Subnet',
+      ],
+    },
+    features: {
+      eyebrow: 'Recursos',
+      title1: 'Tudo o que um desenvolvedor procura,',
+      title2: 'a uma guia de distância.',
+      body: 'O DevTab.Dev substitui a página de nova guia por um espaço de trabalho para desenvolvedores: ferramentas offline, um editor para comparar código, seus projetos locais e um terminal.',
+      items: [
+        {
+          label: 'Offline',
+          title: 'Funciona sem rede',
+          body: 'Cada ferramenta roda no navegador. Nada do que você digita, cola ou abre é enviado para lugar nenhum.',
+        },
+        {
+          label: 'Revisão',
+          title: 'Veja o que seus agentes alteraram',
+          body: 'Com o app complementar no macOS ou no Linux: as alterações nos seus repositórios, os commits, as branches e o histórico de cada arquivo.',
+        },
+        {
+          label: 'Rápido',
+          title: 'Abre junto com a guia',
+          body: 'Cole um texto na nova guia e o DevTab.Dev abre a ferramenta certa. Ou procure uma ferramenta e pressione Enter.',
+        },
+        {
+          label: 'Privado',
+          title: 'Sem necessidade de conta',
+          body: 'Todas as 44 ferramentas são gratuitas e completas, sem conta. O Pro adiciona histórico, opções salvas e mais.',
+        },
+      ],
+    },
+    how: {
+      eyebrow: 'Como funciona',
+      title1: 'Três passos',
+      titleEm: 'para um fluxo de trabalho',
+      title2: 'mais tranquilo.',
+      body: 'Instale, abra uma nova guia e conecte o app complementar quando quiser também os seus projetos.',
+      steps: [
+        {
+          title: 'Instale a extensão',
+          body: 'Adicione-a pela Chrome Web Store. Ela não pede acesso aos sites que você visita.',
+          imageAlt: 'Instalação da extensão',
+        },
+        {
+          title: 'Abra uma nova guia',
+          body: 'As ferramentas já estão lá. Procure uma, ou cole um texto e deixe o DevTab.Dev escolher a ferramenta.',
+          imageAlt: 'As ferramentas em uma nova guia',
+        },
+        {
+          title: 'Revise antes de fazer commit',
+          body: 'Instale o app complementar no macOS ou no Linux e veja as alterações nos seus repositórios locais antes de fazer commit.',
+          imageAlt: 'Revisão das alterações',
+        },
+      ],
+    },
+    review: {
+      eyebrow: 'Revisão',
+      title1: 'Cada alteração do agente,',
+      title2: 'antes de você fazer commit.',
+      body: 'Projetos mostra seus repositórios git locais no navegador: os arquivos, o que mudou, os commits, as branches e o histórico. O app complementar os lê no seu computador; nada sai dele.',
+      points: [
+        'Diffs lado a lado e em linha em um editor de verdade',
+        'Faça commit, pull e troque de branch pelo navegador',
+        'Git log, blame e o histórico de quaisquer linhas',
+      ],
+      imageAlt: 'Duas versões de um arquivo lado a lado',
+    },
+    plans: {
+      eyebrow: 'Planos',
+      title1: 'Grátis para começar,',
+      title2: 'Pro quando você precisar de mais.',
+      body: 'Todas as ferramentas continuam gratuitas e completas. O Pro lembra do seu trabalho e poupa passos. Os preços estão na página de planos.',
+      freeName: 'Free',
+      freeNote: 'Todas as ferramentas, sem limite de tempo',
+      freeFeatures: [
+        'Todas as 44 ferramentas, cada função completa',
+        'Compare código lado a lado',
+        'Sem necessidade de conta',
+      ],
+      proName: 'Pro',
+      proBadge: 'Teste grátis',
+      proNote: 'Seu trabalho lembrado',
+      proFeatures: [
+        'Histórico das ferramentas e opções salvas',
+        'Perfis de editor para cada projeto',
+        'Sessões de terminal que continuam rodando',
+      ],
+      cta: 'Ver os planos',
+    },
+    cta: {
+      eyebrow: 'Comece agora',
+      title1: 'Faça a nova guia',
+      titleEm: 'trabalhar',
+      title2: 'para você.',
+      body: 'Adicione o DevTab.Dev ao Chrome e abra uma nova guia.',
+      button: 'Adicionar ao Chrome',
+      note: 'Grátis, sem necessidade de conta',
+    },
+    footer: {
+      tagline: 'Ferramentas para desenvolvedores em cada nova guia.',
+      status: 'Todas as ferramentas funcionam offline',
+      product: 'Produto',
+      account: 'Conta',
+      rights: '© 2026 DevTab.Dev. Todos os direitos reservados.',
+    },
+  },
   tools: {
     draft: 'Rascunho',
     draftNote: 'Esta página é um rascunho: o texto aguarda aprovação e pode mudar.',

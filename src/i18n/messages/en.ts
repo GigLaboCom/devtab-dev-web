@@ -693,10 +693,8 @@ const en = {
   },
   /**
    * The home page's sections, the header's navigation and the footer.
-   * PLACEHOLDER copy, every word of it: the layout is being designed before
-   * the owner's texts exist. The other catalogues take this object as it is
-   * (`landing: en.landing`), so there is nothing to translate until the
-   * owner's words replace it; then each catalogue gets its own.
+   * Working draft (landing-copy, 2026-12-09), awaiting the owner: part 26 of
+   * texts-for-approval.md in the docs. Each catalogue has its own translation.
    */
   landing: {
     nav: {
@@ -714,12 +712,12 @@ const en = {
       title1: 'Developer tools',
       title2: 'in every new tab,',
       title3: 'and offline.',
-      sub: 'Placeholder text. JSON, JWT, Base64, hashes, diffs and forty more tools open with the tab, and the changes your coding agents made wait for review next to them.',
+      sub: 'JSON, JWT, Base64, hashes, regular expressions, diffs and 38 more tools open with the tab. Compare code in a real editor, and review the changes your coding agents made in your local repositories.',
       ctaPrimary: 'Add to Chrome',
       ctaSecondary: 'See the tools',
-      imageAlt: 'A new tab with the developer tools: placeholder picture',
+      imageAlt: 'A new tab with the developer tools',
       stats: [
-        { value: '40+', label: 'tools' },
+        { value: '44', label: 'tools' },
         { value: '6', label: 'languages' },
         { value: '0', label: 'servers needed' },
       ],
@@ -745,27 +743,27 @@ const en = {
       eyebrow: 'Features',
       title1: 'Everything a developer reaches for,',
       title2: 'one tab away.',
-      body: 'Placeholder text. A short paragraph about what the extension does and why it belongs in the new tab.',
+      body: 'DevTab.Dev replaces the new tab page with a developer workspace: offline tools, an editor to compare code, your local projects and a terminal.',
       items: [
         {
           label: 'Offline',
           title: 'Works without a network',
-          body: 'Placeholder text. Every tool runs in the browser; nothing you paste leaves the machine.',
+          body: 'Every tool runs in the browser. Nothing you type, paste or open is sent anywhere.',
         },
         {
           label: 'Review',
           title: 'See what your agents changed',
-          body: 'Placeholder text. Diffs, versions between commits and the history of every file, before you commit.',
+          body: 'With the companion app on macOS or Linux: the changes in your repositories, commits, branches and the history of every file.',
         },
         {
           label: 'Fast',
           title: 'Open with the tab',
-          body: 'Placeholder text. The new tab is the start page: search a tool, press Enter, work.',
+          body: 'Paste text into the new tab and DevTab.Dev opens the tool that fits it, or search a tool and press Enter.',
         },
         {
           label: 'Private',
           title: 'No account needed',
-          body: 'Placeholder text. The free tools need nothing; Pro adds more and asks only for an e-mail.',
+          body: 'All 44 tools are free and complete, with no account. Pro adds history, saved options and more.',
         },
       ],
     },
@@ -774,52 +772,52 @@ const en = {
       title1: 'Three steps',
       titleEm: 'to a calmer',
       title2: 'workflow.',
-      body: 'Placeholder text. A sentence on how one starts with the extension.',
+      body: 'Install it, open a new tab, and connect the companion when you want your projects too.',
       steps: [
         {
           title: 'Install the extension',
-          body: 'Placeholder text. Add it from the Chrome Web Store; it asks for no access to your sites.',
-          imageAlt: 'Installing the extension: placeholder picture',
+          body: 'Add it from the Chrome Web Store. It asks for no access to the sites you visit.',
+          imageAlt: 'Installing the extension',
         },
         {
           title: 'Open a new tab',
-          body: 'Placeholder text. The tools are there; pin the ones you use most.',
-          imageAlt: 'The tools in a new tab: placeholder picture',
+          body: 'The tools are there. Search one, or paste text and let DevTab.Dev pick the tool.',
+          imageAlt: 'The tools in a new tab',
         },
         {
           title: 'Review before you commit',
-          body: 'Placeholder text. Connect the companion and see every change your agents made, step by step.',
-          imageAlt: 'Reviewing changes: placeholder picture',
+          body: 'Install the companion app on macOS or Linux, and see the changes in your local repositories before you commit.',
+          imageAlt: 'Reviewing changes',
         },
       ],
     },
     review: {
       eyebrow: 'Review',
-      title1: 'Every step of the agent,',
-      title2: 'not just the last one.',
-      body: 'Placeholder text. A paragraph about reviewing the changes coding agents make, with the versions between commits.',
+      title1: 'Every change of the agent,',
+      title2: 'before you commit it.',
+      body: 'Projects shows your local git repositories in the browser: the files, what changed, commits, branches and history. The companion app reads them on your computer; nothing leaves it.',
       points: [
-        'Placeholder: side-by-side and inline diffs',
-        'Placeholder: versions between commits',
-        'Placeholder: commit from the browser',
+        'Side-by-side and inline diffs in a real editor',
+        'Commit, pull and switch branches from the browser',
+        'Git log, blame and the history of any lines',
       ],
-      imageAlt: 'Two versions of a file side by side: placeholder picture',
+      imageAlt: 'Two versions of a file side by side',
     },
     plans: {
       eyebrow: 'Plans',
       title1: 'Free to start,',
       title2: 'Pro when you need more.',
-      body: 'Placeholder text. The plans and their prices are on the plans page.',
+      body: 'Every tool stays free and complete. Pro remembers your work and saves you steps. Prices are on the plans page.',
       freeName: 'Free',
-      freeNote: 'Placeholder: the tools, forever',
-      freeFeatures: ['Placeholder: every offline tool', 'Placeholder: six languages', 'Placeholder: no account'],
+      freeNote: 'Every tool, with no time limit',
+      freeFeatures: ['All 44 tools, every function in full', 'Compare code side by side', 'No account needed'],
       proName: 'Pro',
-      proBadge: 'Placeholder badge',
-      proNote: 'Placeholder: review and more',
+      proBadge: 'Free trial',
+      proNote: 'Your work remembered',
       proFeatures: [
-        'Placeholder: review of agents’ changes',
-        'Placeholder: history of every file',
-        'Placeholder: more browsers',
+        'Tool history and saved options',
+        'Editor profiles for each project',
+        'Terminal sessions that keep running',
       ],
       cta: 'See the plans',
     },
@@ -828,16 +826,16 @@ const en = {
       title1: 'Make the new tab',
       titleEm: 'work',
       title2: 'for you.',
-      body: 'Placeholder text. One more sentence that asks to install.',
+      body: 'Add DevTab.Dev to Chrome and open a new tab.',
       button: 'Add to Chrome',
-      note: 'Placeholder: free, no account needed',
+      note: 'Free, no account needed',
     },
     footer: {
-      tagline: 'Placeholder: developer tools in every new tab.',
-      status: 'Placeholder: all tools work offline',
+      tagline: 'Developer tools in every new tab.',
+      status: 'All tools work offline',
       product: 'Product',
       account: 'Account',
-      rights: '© 2026 DevTab.Dev. Placeholder text.',
+      rights: '© 2026 DevTab.Dev. All rights reserved.',
     },
   },
   /**

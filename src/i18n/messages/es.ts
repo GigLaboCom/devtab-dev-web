@@ -4,7 +4,7 @@
  * awaiting the owner"): translated again once the owner approves them.
  */
 import { wordmark } from '../wordmark.ts';
-import en, { type Messages } from './en.ts';
+import type { Messages } from './en.ts';
 
 export default {
   language: { name: 'Español' },
@@ -654,8 +654,153 @@ export default {
       personalization: { name: 'Personalización', description: 'Recordarían más de tus preferencias. Ahora ninguna.' },
     },
   },
-  // English placeholders until the owner's texts (en.ts, `landing`).
-  landing: en.landing,
+  // Working translation (landing-copy), awaiting the owner.
+  landing: {
+    nav: {
+      label: 'Principal',
+      menu: 'Menú',
+      features: 'Funciones',
+      how: 'Cómo funciona',
+      review: 'Revisión',
+      pro: 'Pro',
+      getExtension: 'Añadir a Chrome',
+    },
+    hero: {
+      badge: 'Extensión de Chrome',
+      badgeNote: 'versión preliminar',
+      title1: 'Herramientas para desarrolladores',
+      title2: 'en cada pestaña nueva,',
+      title3: 'y sin conexión.',
+      sub: 'JSON, JWT, Base64, hashes, expresiones regulares, diffs y 38 herramientas más se abren con la pestaña. Compara código en un editor de verdad y revisa los cambios que tus agentes de programación han hecho en tus repositorios locales.',
+      ctaPrimary: 'Añadir a Chrome',
+      ctaSecondary: 'Ver las herramientas',
+      imageAlt: 'Una pestaña nueva con las herramientas para desarrolladores',
+      stats: [
+        { value: '44', label: 'herramientas' },
+        { value: '6', label: 'idiomas' },
+        { value: '0', label: 'servidores necesarios' },
+      ],
+    },
+    tools: {
+      label: 'En la extensión',
+      items: [
+        'JSON',
+        'JWT',
+        'Base64',
+        'UUID',
+        'Hash',
+        'RegExp',
+        'Unix Time',
+        'Text Diff',
+        'Cron',
+        'SQL Formatter',
+        'QR Code',
+        'Subnet',
+      ],
+    },
+    features: {
+      eyebrow: 'Funciones',
+      title1: 'Todo lo que un desarrollador necesita,',
+      title2: 'a una pestaña de distancia.',
+      body: 'DevTab.Dev sustituye la página de pestaña nueva por un espacio de trabajo para desarrolladores: herramientas sin conexión, un editor para comparar código, tus proyectos locales y un terminal.',
+      items: [
+        {
+          label: 'Sin conexión',
+          title: 'Funciona sin red',
+          body: 'Cada herramienta se ejecuta en el navegador. Nada de lo que escribes, pegas o abres se envía a ninguna parte.',
+        },
+        {
+          label: 'Revisión',
+          title: 'Ve lo que cambiaron tus agentes',
+          body: 'Con la app complementaria en macOS o Linux: los cambios en tus repositorios, los commits, las ramas y el historial de cada archivo.',
+        },
+        {
+          label: 'Rápido',
+          title: 'Se abre con la pestaña',
+          body: 'Pega texto en la pestaña nueva y DevTab.Dev abre la herramienta adecuada. O busca una herramienta y pulsa Intro.',
+        },
+        {
+          label: 'Privado',
+          title: 'Sin necesidad de cuenta',
+          body: 'Las 44 herramientas son gratuitas y completas, sin cuenta. Pro añade historial, opciones guardadas y más.',
+        },
+      ],
+    },
+    how: {
+      eyebrow: 'Cómo funciona',
+      title1: 'Tres pasos',
+      titleEm: 'hacia un flujo de trabajo',
+      title2: 'más tranquilo.',
+      body: 'Instálala, abre una pestaña nueva y conecta la app complementaria cuando también quieras tus proyectos.',
+      steps: [
+        {
+          title: 'Instala la extensión',
+          body: 'Añádela desde la Chrome Web Store. No pide acceso a los sitios que visitas.',
+          imageAlt: 'Instalación de la extensión',
+        },
+        {
+          title: 'Abre una pestaña nueva',
+          body: 'Las herramientas ya están ahí. Busca una, o pega texto y deja que DevTab.Dev elija la herramienta.',
+          imageAlt: 'Las herramientas en una pestaña nueva',
+        },
+        {
+          title: 'Revisa antes de hacer commit',
+          body: 'Instala la app complementaria en macOS o Linux y mira los cambios de tus repositorios locales antes de hacer commit.',
+          imageAlt: 'Revisión de los cambios',
+        },
+      ],
+    },
+    review: {
+      eyebrow: 'Revisión',
+      title1: 'Cada cambio del agente,',
+      title2: 'antes de que hagas commit.',
+      body: 'Proyectos muestra tus repositorios git locales en el navegador: los archivos, lo que cambió, los commits, las ramas y el historial. La app complementaria los lee en tu equipo; nada sale de él.',
+      points: [
+        'Diffs en paralelo y en línea en un editor de verdad',
+        'Haz commit, pull y cambia de rama desde el navegador',
+        'Git log, blame y el historial de cualquier línea',
+      ],
+      imageAlt: 'Dos versiones de un archivo, una junto a otra',
+    },
+    plans: {
+      eyebrow: 'Planes',
+      title1: 'Gratis para empezar,',
+      title2: 'Pro cuando necesites más.',
+      body: 'Todas las herramientas siguen siendo gratuitas y completas. Pro recuerda tu trabajo y te ahorra pasos. Los precios están en la página de planes.',
+      freeName: 'Free',
+      freeNote: 'Todas las herramientas, sin límite de tiempo',
+      freeFeatures: [
+        'Las 44 herramientas, cada función completa',
+        'Compara código en paralelo',
+        'Sin necesidad de cuenta',
+      ],
+      proName: 'Pro',
+      proBadge: 'Prueba gratuita',
+      proNote: 'Tu trabajo, recordado',
+      proFeatures: [
+        'Historial de herramientas y opciones guardadas',
+        'Perfiles de editor para cada proyecto',
+        'Sesiones de terminal que siguen en marcha',
+      ],
+      cta: 'Ver los planes',
+    },
+    cta: {
+      eyebrow: 'Empieza ahora',
+      title1: 'Haz que la pestaña nueva',
+      titleEm: 'trabaje',
+      title2: 'para ti.',
+      body: 'Añade DevTab.Dev a Chrome y abre una pestaña nueva.',
+      button: 'Añadir a Chrome',
+      note: 'Gratis, sin necesidad de cuenta',
+    },
+    footer: {
+      tagline: 'Herramientas para desarrolladores en cada pestaña nueva.',
+      status: 'Todas las herramientas funcionan sin conexión',
+      product: 'Producto',
+      account: 'Cuenta',
+      rights: '© 2026 DevTab.Dev. Todos los derechos reservados.',
+    },
+  },
   tools: {
     draft: 'Borrador',
     draftNote: 'Esta página es un borrador: su texto espera aprobación y puede cambiar.',

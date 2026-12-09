@@ -4,7 +4,7 @@
  * awaiting the owner"): translated again once the owner approves them.
  */
 import { wordmark } from '../wordmark.ts';
-import en, { type Messages } from './en.ts';
+import type { Messages } from './en.ts';
 
 export default {
   language: { name: 'Deutsch' },
@@ -669,8 +669,149 @@ export default {
       },
     },
   },
-  // English placeholders until the owner's texts (en.ts, `landing`).
-  landing: en.landing,
+  // Working translation (landing-copy), awaiting the owner.
+  landing: {
+    nav: {
+      label: 'Hauptmenü',
+      menu: 'Menü',
+      features: 'Funktionen',
+      how: 'So funktioniert es',
+      review: 'Review',
+      pro: 'Pro',
+      getExtension: 'Zu Chrome hinzufügen',
+    },
+    hero: {
+      badge: 'Chrome-Erweiterung',
+      badgeNote: 'frühe Vorschau',
+      title1: 'Entwickler-Tools',
+      title2: 'in jedem neuen Tab,',
+      title3: 'auch offline.',
+      sub: 'JSON, JWT, Base64, Hashes, reguläre Ausdrücke, Diffs und 38 weitere Tools öffnen sich mit dem Tab. Vergleichen Sie Code in einem echten Editor und prüfen Sie die Änderungen, die Ihre Coding-Agenten in Ihren lokalen Repositories vorgenommen haben.',
+      ctaPrimary: 'Zu Chrome hinzufügen',
+      ctaSecondary: 'Tools ansehen',
+      imageAlt: 'Ein neuer Tab mit den Entwickler-Tools',
+      stats: [
+        { value: '44', label: 'Tools' },
+        { value: '6', label: 'Sprachen' },
+        { value: '0', label: 'Server nötig' },
+      ],
+    },
+    tools: {
+      label: 'In der Erweiterung',
+      items: [
+        'JSON',
+        'JWT',
+        'Base64',
+        'UUID',
+        'Hash',
+        'RegExp',
+        'Unix Time',
+        'Text Diff',
+        'Cron',
+        'SQL Formatter',
+        'QR Code',
+        'Subnet',
+      ],
+    },
+    features: {
+      eyebrow: 'Funktionen',
+      title1: 'Alles, wonach Entwickler greifen,',
+      title2: 'nur einen Tab entfernt.',
+      body: 'DevTab.Dev ersetzt die Seite für neue Tabs durch einen Arbeitsplatz für Entwickler: Offline-Tools, ein Editor zum Vergleichen von Code, Ihre lokalen Projekte und ein Terminal.',
+      items: [
+        {
+          label: 'Offline',
+          title: 'Funktioniert ohne Netz',
+          body: 'Jedes Tool läuft im Browser. Nichts, was Sie eingeben, einfügen oder öffnen, wird irgendwohin gesendet.',
+        },
+        {
+          label: 'Review',
+          title: 'Sehen, was Ihre Agenten geändert haben',
+          body: 'Mit der Begleit-App auf macOS oder Linux: die Änderungen in Ihren Repositories, Commits, Branches und der Verlauf jeder Datei.',
+        },
+        {
+          label: 'Schnell',
+          title: 'Öffnet sich mit dem Tab',
+          body: 'Fügen Sie Text in den neuen Tab ein, und DevTab.Dev öffnet das passende Tool. Oder suchen Sie ein Tool und drücken Sie die Eingabetaste.',
+        },
+        {
+          label: 'Privat',
+          title: 'Kein Konto nötig',
+          body: 'Alle 44 Tools sind kostenlos und vollständig, ohne Konto. Pro bringt Verlauf, gespeicherte Optionen und mehr.',
+        },
+      ],
+    },
+    how: {
+      eyebrow: 'So funktioniert es',
+      title1: 'Drei Schritte',
+      titleEm: 'zu einem ruhigeren',
+      title2: 'Arbeitsablauf.',
+      body: 'Installieren Sie die Erweiterung, öffnen Sie einen neuen Tab und verbinden Sie die Begleit-App, wenn Sie auch Ihre Projekte haben möchten.',
+      steps: [
+        {
+          title: 'Erweiterung installieren',
+          body: 'Fügen Sie sie über den Chrome Web Store hinzu. Sie verlangt keinen Zugriff auf die Websites, die Sie besuchen.',
+          imageAlt: 'Die Erweiterung wird installiert',
+        },
+        {
+          title: 'Neuen Tab öffnen',
+          body: 'Die Tools sind schon da. Suchen Sie eines, oder fügen Sie Text ein, und DevTab.Dev wählt das Tool aus.',
+          imageAlt: 'Die Tools in einem neuen Tab',
+        },
+        {
+          title: 'Prüfen, bevor Sie committen',
+          body: 'Installieren Sie die Begleit-App auf macOS oder Linux und sehen Sie die Änderungen in Ihren lokalen Repositories, bevor Sie committen.',
+          imageAlt: 'Änderungen prüfen',
+        },
+      ],
+    },
+    review: {
+      eyebrow: 'Review',
+      title1: 'Jede Änderung des Agenten,',
+      title2: 'bevor Sie sie committen.',
+      body: 'Projekte zeigt Ihre lokalen git-Repositories im Browser: die Dateien, was sich geändert hat, Commits, Branches und den Verlauf. Die Begleit-App liest sie auf Ihrem Computer; nichts verlässt ihn.',
+      points: [
+        'Diffs nebeneinander und untereinander in einem echten Editor',
+        'Committen, pullen und Branches wechseln direkt im Browser',
+        'Git-Log, Blame und der Verlauf beliebiger Zeilen',
+      ],
+      imageAlt: 'Zwei Versionen einer Datei nebeneinander',
+    },
+    plans: {
+      eyebrow: 'Pläne',
+      title1: 'Kostenlos starten,',
+      title2: 'Pro, wenn Sie mehr brauchen.',
+      body: 'Jedes Tool bleibt kostenlos und vollständig. Pro merkt sich Ihre Arbeit und spart Ihnen Schritte. Die Preise stehen auf der Seite mit den Plänen.',
+      freeName: 'Free',
+      freeNote: 'Jedes Tool, ohne Zeitlimit',
+      freeFeatures: ['Alle 44 Tools, jede Funktion vollständig', 'Code nebeneinander vergleichen', 'Kein Konto nötig'],
+      proName: 'Pro',
+      proBadge: 'Kostenlos testen',
+      proNote: 'Ihre Arbeit bleibt erhalten',
+      proFeatures: [
+        'Tool-Verlauf und gespeicherte Optionen',
+        'Editor-Profile für jedes Projekt',
+        'Terminal-Sitzungen, die weiterlaufen',
+      ],
+      cta: 'Pläne ansehen',
+    },
+    cta: {
+      eyebrow: 'Loslegen',
+      title1: 'Lassen Sie den neuen Tab',
+      titleEm: 'für Sie',
+      title2: 'arbeiten.',
+      body: 'Fügen Sie DevTab.Dev zu Chrome hinzu und öffnen Sie einen neuen Tab.',
+      button: 'Zu Chrome hinzufügen',
+      note: 'Kostenlos, kein Konto nötig',
+    },
+    footer: {
+      tagline: 'Entwickler-Tools in jedem neuen Tab.',
+      status: 'Alle Tools funktionieren offline',
+      product: 'Produkt',
+      account: 'Konto',
+      rights: '© 2026 DevTab.Dev. Alle Rechte vorbehalten.',
+    },
+  },
   tools: {
     draft: 'Entwurf',
     draftNote: 'Diese Seite ist ein Entwurf: Ihr Text wartet auf Freigabe und kann sich ändern.',

@@ -4,7 +4,7 @@
  * awaiting the owner"): translated again once the owner approves them.
  */
 import { wordmark } from '../wordmark.ts';
-import en, { type Messages } from './en.ts';
+import type { Messages } from './en.ts';
 
 export default {
   language: { name: 'Français' },
@@ -669,8 +669,153 @@ export default {
       },
     },
   },
-  // English placeholders until the owner's texts (en.ts, `landing`).
-  landing: en.landing,
+  // Working translation (landing-copy), awaiting the owner.
+  landing: {
+    nav: {
+      label: 'Principal',
+      menu: 'Menu',
+      features: 'Fonctionnalités',
+      how: 'Comment ça marche',
+      review: 'Revue',
+      pro: 'Pro',
+      getExtension: 'Ajouter à Chrome',
+    },
+    hero: {
+      badge: 'Extension Chrome',
+      badgeNote: 'préversion',
+      title1: 'Des outils de développeur',
+      title2: 'dans chaque nouvel onglet,',
+      title3: 'même hors ligne.',
+      sub: 'JSON, JWT, Base64, hachages, expressions régulières, diffs et 38 autres outils s’ouvrent avec l’onglet. Comparez du code dans un vrai éditeur et passez en revue les modifications que vos agents de code ont faites dans vos dépôts locaux.',
+      ctaPrimary: 'Ajouter à Chrome',
+      ctaSecondary: 'Voir les outils',
+      imageAlt: 'Un nouvel onglet avec les outils de développeur',
+      stats: [
+        { value: '44', label: 'outils' },
+        { value: '6', label: 'langues' },
+        { value: '0', label: 'serveur nécessaire' },
+      ],
+    },
+    tools: {
+      label: 'Dans l’extension',
+      items: [
+        'JSON',
+        'JWT',
+        'Base64',
+        'UUID',
+        'Hash',
+        'RegExp',
+        'Unix Time',
+        'Text Diff',
+        'Cron',
+        'SQL Formatter',
+        'QR Code',
+        'Subnet',
+      ],
+    },
+    features: {
+      eyebrow: 'Fonctionnalités',
+      title1: 'Tout ce dont un développeur a besoin,',
+      title2: 'à un onglet de distance.',
+      body: 'DevTab.Dev remplace la page du nouvel onglet par un espace de travail de développeur : des outils hors ligne, un éditeur pour comparer du code, vos projets locaux et un terminal.',
+      items: [
+        {
+          label: 'Hors ligne',
+          title: 'Fonctionne sans réseau',
+          body: 'Chaque outil s’exécute dans le navigateur. Rien de ce que vous saisissez, collez ou ouvrez n’est envoyé quelque part.',
+        },
+        {
+          label: 'Revue',
+          title: 'Voyez ce que vos agents ont modifié',
+          body: 'Avec l’app compagnon sur macOS ou Linux : les modifications de vos dépôts, les commits, les branches et l’historique de chaque fichier.',
+        },
+        {
+          label: 'Rapide',
+          title: 'S’ouvre avec l’onglet',
+          body: 'Collez du texte dans le nouvel onglet et DevTab.Dev ouvre l’outil qui convient. Ou cherchez un outil et appuyez sur Entrée.',
+        },
+        {
+          label: 'Privé',
+          title: 'Aucun compte nécessaire',
+          body: 'Les 44 outils sont gratuits et complets, sans compte. Pro ajoute l’historique, les options enregistrées et plus encore.',
+        },
+      ],
+    },
+    how: {
+      eyebrow: 'Comment ça marche',
+      title1: 'Trois étapes',
+      titleEm: 'vers un flux de travail',
+      title2: 'plus serein.',
+      body: 'Installez l’extension, ouvrez un nouvel onglet et connectez l’app compagnon quand vous voulez aussi vos projets.',
+      steps: [
+        {
+          title: 'Installez l’extension',
+          body: 'Ajoutez-la depuis le Chrome Web Store. Elle ne demande aucun accès aux sites que vous visitez.',
+          imageAlt: 'Installation de l’extension',
+        },
+        {
+          title: 'Ouvrez un nouvel onglet',
+          body: 'Les outils sont là. Cherchez-en un, ou collez du texte et laissez DevTab.Dev choisir l’outil.',
+          imageAlt: 'Les outils dans un nouvel onglet',
+        },
+        {
+          title: 'Relisez avant de valider',
+          body: 'Installez l’app compagnon sur macOS ou Linux et voyez les modifications de vos dépôts locaux avant de les valider.',
+          imageAlt: 'Revue des modifications',
+        },
+      ],
+    },
+    review: {
+      eyebrow: 'Revue',
+      title1: 'Chaque modification de l’agent,',
+      title2: 'avant que vous la validiez.',
+      body: 'Projets affiche vos dépôts git locaux dans le navigateur : les fichiers, ce qui a changé, les commits, les branches et l’historique. L’app compagnon les lit sur votre ordinateur ; rien ne le quitte.',
+      points: [
+        'Diffs côte à côte et en ligne dans un vrai éditeur',
+        'Validez, faites un pull et changez de branche depuis le navigateur',
+        'Git log, blame et historique de n’importe quelles lignes',
+      ],
+      imageAlt: 'Deux versions d’un fichier côte à côte',
+    },
+    plans: {
+      eyebrow: 'Formules',
+      title1: 'Gratuit pour commencer,',
+      title2: 'Pro quand il vous en faut plus.',
+      body: 'Chaque outil reste gratuit et complet. Pro garde la trace de votre travail et vous fait gagner des étapes. Les prix sont sur la page des formules.',
+      freeName: 'Free',
+      freeNote: 'Tous les outils, sans limite de durée',
+      freeFeatures: [
+        'Les 44 outils, chaque fonction en entier',
+        'Comparez du code côte à côte',
+        'Aucun compte nécessaire',
+      ],
+      proName: 'Pro',
+      proBadge: 'Essai gratuit',
+      proNote: 'Votre travail retenu',
+      proFeatures: [
+        'Historique des outils et options enregistrées',
+        'Profils d’éditeur pour chaque projet',
+        'Sessions de terminal qui continuent de tourner',
+      ],
+      cta: 'Voir les formules',
+    },
+    cta: {
+      eyebrow: 'Pour commencer',
+      title1: 'Faites travailler',
+      titleEm: 'le nouvel onglet',
+      title2: 'pour vous.',
+      body: 'Ajoutez DevTab.Dev à Chrome et ouvrez un nouvel onglet.',
+      button: 'Ajouter à Chrome',
+      note: 'Gratuit, aucun compte nécessaire',
+    },
+    footer: {
+      tagline: 'Des outils de développeur dans chaque nouvel onglet.',
+      status: 'Tous les outils fonctionnent hors ligne',
+      product: 'Produit',
+      account: 'Compte',
+      rights: '© 2026 DevTab.Dev. Tous droits réservés.',
+    },
+  },
   tools: {
     draft: 'Brouillon',
     draftNote: 'Cette page est un brouillon : son texte attend d’être approuvé et peut changer.',
