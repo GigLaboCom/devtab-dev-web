@@ -7,14 +7,15 @@ description: Install the DevTab.Dev companion on macOS, Linux or Windows, connec
 The companion is a free program that gives the extension your projects and a terminal. It runs on your computer,
 as you, and opens no network port. [What it is and what it does](/docs/companion/).
 
-<!-- PLACEHOLDER(release-assets): the names are those of the companion's release workflow (script/package:
-devtab-<version>-<os>-<arch>.tar.gz, .zip on Windows, and SHA256SUMS). No release is tagged yet, and there is no
-installer: the steps unpack the archive where packaging/install-dev.sh puts the programs. Replace them when an
-installer exists. -->
+<!-- The release assets are those of the companion's release workflow: devtab-<version>-<os>-<arch>.tar.gz, .zip on
+Windows, and SHA256SUMS. There is no installer: the steps unpack the archive where packaging/install-dev.sh puts the
+programs. The commands were checked on Ubuntu 26.04 and Windows 10 with v0.1.0 (devtab-dev-docs,
+store/assets/docs-shots/FINDINGS.md). Update `v=0.1.0` below with each release. -->
 
 The companion is published on its [Releases page on GitHub](https://github.com/GigLaboCom/devtab-dev-server/releases)
-as one archive per system, `devtab-<version>-<system>-<processor>`, with a `SHA256SUMS` file to check them. You can
-also build it from its source.
+as one archive per system, `devtab-<version>-<system>-<processor>`, with a `SHA256SUMS` file to check them. The
+commands below use version 0.1.0; for a later release change only the `v=` line. You can also build it from its
+source.
 
 The extension's id that the companion must allow is that of the Chrome Web Store build:
 
@@ -22,8 +23,10 @@ The extension's id that the companion must allow is that of the Chrome Web Store
 {{STORE_EXTENSION_ID}}
 ```
 
-If you use another build of the extension (an unpacked one, for development), copy its id from
-`chrome://extensions` with **Developer mode** on: 32 letters from a to p.
+Until the store has given the extension its id, the line above is a placeholder, and `devtab init` refuses it
+(«is not an extension id»). Run `devtab init` without `--extension-id` for now, and run it again with the id once the
+extension is in the store: running it again is safe. If you use another build of the extension (an unpacked one, for
+development), copy its id from `chrome://extensions` with **Developer mode** on: 32 letters from a to p.
 
 ## macOS
 
@@ -33,17 +36,25 @@ The companion runs on Macs with Apple silicon or Intel processors.
 
 1. Download the archive for your Mac from the
    [Releases page](https://github.com/GigLaboCom/devtab-dev-server/releases): `devtab-<version>-macos-arm64.tar.gz`
-   for Apple silicon, `devtab-<version>-macos-x86_64.tar.gz` for Intel.
-2. Unpack it and put its programs in the companion's folder, then make the `devtab` command reachable:
+   for Apple silicon, `devtab-<version>-macos-x86_64.tar.gz` for Intel. Download `SHA256SUMS` too.
+2. In Terminal, go to the folder the browser saved them in, check the archive, unpack it, put its programs in the
+   companion's folder and make the `devtab` command reachable (on Intel write `x86_64` instead of `arm64`):
 
 ```sh
-tar -xzf devtab-<version>-macos-arm64.tar.gz
+cd ~/Downloads
+v=0.1.0
+a=macos-arm64
+shasum -a 256 --ignore-missing -c SHA256SUMS
+tar -xzf devtab-$v-$a.tar.gz
 mkdir -p ~/Library/Application\ Support/DevTab.Dev ~/.local/bin
-cp -R devtab-<version>-macos-arm64/bin ~/Library/Application\ Support/DevTab.Dev/
+cp -R devtab-$v-$a/bin ~/Library/Application\ Support/DevTab.Dev/
 ln -sf ~/Library/Application\ Support/DevTab.Dev/bin/devtab ~/.local/bin/devtab
 ```
 
-3. Set it up, in Terminal:
+The check must print `devtab-0.1.0-macos-arm64.tar.gz: OK`. `--ignore-missing` skips the lines of `SHA256SUMS` for
+the archives you did not download; without it they show as failed. If your archive does not say `OK`, do not use it.
+
+3. Set it up:
 
 ```sh
 devtab init --extension-id {{STORE_EXTENSION_ID}}
@@ -90,20 +101,55 @@ The companion runs on x86_64 and arm64, with `systemd --user`, on GNOME or KDE, 
 Brave, Edge and Vivaldi are supported when installed from deb or rpm packages. **Browsers from Flatpak or Snap
 cannot start the companion** — and Ubuntu's own Chromium is a Snap: use Google Chrome's deb package there.
 
+### Before you start
+
+- **A browser from a deb or rpm package.** Ubuntu's default Firefox, and its Chromium, are Snaps. Install
+  [Google Chrome](https://www.google.com/chrome/) from its deb package and open it once before `devtab init`, so that
+  `init` finds it. If you install the browser later, run `devtab init` again.
+- **The tray icon's library.** On a stock Ubuntu desktop the tray icon does not start without `libxkbcommon-x11`
+  (`init` still says the icon is in the tray). Install it first:
+
+```sh
+sudo apt install libxkbcommon-x11-0   # Ubuntu, Debian
+sudo dnf install libxkbcommon-x11     # Fedora
+```
+
 ### Install from the release
 
 1. Download the archive for your machine from the
    [Releases page](https://github.com/GigLaboCom/devtab-dev-server/releases): `devtab-<version>-linux-x86_64.tar.gz`
-   or `devtab-<version>-linux-arm64.tar.gz`.
-2. Unpack it into the companion's folder and set it up:
+   or `devtab-<version>-linux-arm64.tar.gz`. Download `SHA256SUMS` too.
+2. In a terminal, go to the folder the browser saved them in, check the archive and unpack it into the companion's
+   folder (on arm64 write `linux-arm64`):
 
 ```sh
-tar -xzf devtab-<version>-linux-x86_64.tar.gz
+cd ~/Downloads
+v=0.1.0
+a=linux-x86_64
+sha256sum --check --ignore-missing SHA256SUMS
+tar -xzf devtab-$v-$a.tar.gz
 mkdir -p ~/.local/share/devtab ~/.local/bin
-cp -R devtab-<version>-linux-x86_64/bin ~/.local/share/devtab/
+cp -R devtab-$v-$a/bin ~/.local/share/devtab/
 ln -sf ~/.local/share/devtab/bin/devtab ~/.local/bin/devtab
+```
+
+The check must print `devtab-0.1.0-linux-x86_64.tar.gz: OK`. `--ignore-missing` skips the lines of `SHA256SUMS` for
+the archives you did not download; without it they show as `FAILED open or read`. If your archive does not say `OK`,
+do not use it.
+
+3. Make `devtab` reachable in this terminal, then set it up:
+
+```sh
+source ~/.profile
 devtab init --extension-id {{STORE_EXTENSION_ID}}
 ```
+
+On Ubuntu and Debian, `~/.profile` adds `~/.local/bin` to `PATH` only if the folder existed when you logged in, so on
+a fresh account `devtab` is «command not found» until you run `source ~/.profile` or log in again (a new terminal
+window is not enough). Elsewhere, add `~/.local/bin` to your `PATH`, or call the command by its full path:
+`~/.local/bin/devtab init …`.
+
+![A terminal on Ubuntu: cd ~/Downloads, sha256sum prints OK for the archive, the tar, mkdir, cp and ln lines, source ~/.profile, devtab init and devtab status showing the companion started by systemd](/images/docs/linux/install-terminal.png)
 
 <!-- TODO(smpio): Linux packages (deb, rpm) and screenshots. -->
 
@@ -128,57 +174,83 @@ the same as on a Mac.
 Optional desktop integration: `devtab integrate on open-with` adds the companion to your file manager's **Open With**
 menu, and `devtab integrate on url` lets `devtab://` links open in the extension.
 
-On plain GNOME the tray icon needs the AppIndicator extension.
+On plain GNOME the tray icon needs the AppIndicator extension (Ubuntu has it on). If there is no icon, look in
+`~/.local/share/devtab/logs/devtab-menubar.stderr.log`: «libxkbcommon-x11.so.0: cannot open shared object file»
+means the library from [Before you start](#before-you-start) is missing. Until it is installed, systemd keeps
+restarting the tray program every few seconds; `devtab menubar off` stops it.
 
 ## Windows
 
 The Windows companion is a preview: a release has it as `devtab-<version>-windows-x86_64.zip`. It needs no
 administrator rights.
 
-<!-- TODO(smpio): replace the placeholder pictures in public/images/docs/windows/ with real screenshots (same names). -->
-
-### Windows shows a SmartScreen warning
-
-The Windows build is not signed yet: the companion has no code-signing certificate for Windows for now. Windows and
-your browser therefore warn about it. Check that the file is the one we published, then let it run.
-
-**Check the file.** In PowerShell, in the folder you downloaded it to:
-
-```powershell
-Get-FileHash .\devtab-<version>-windows-x86_64.zip -Algorithm SHA256
-```
-
-Compare the hash with the line for that file in `SHA256SUMS` on the
-[Releases page](https://github.com/GigLaboCom/devtab-dev-server/releases). If they differ, do not run it.
-
-**The browser's download warning.** Chrome or Edge may say the file is not commonly downloaded: open the downloads
-list and choose **Keep**.
-
-![The browser's download warning with its Keep choice](/images/docs/windows/download-keep.png)
-
-**Unblock the archive.** Right-click the zip, choose **Properties**, tick **Unblock** and press **OK**, then unpack it.
-
-**Windows protected your PC.** When a program of the companion first runs, SmartScreen shows a blue window. Press
-**More info**, check that the publisher is unknown and the name is the program you started, then press
-**Run anyway**.
-
-![SmartScreen's blue window: Windows protected your PC](/images/docs/windows/smartscreen-1.png)
-
-![SmartScreen after More info, with the Run anyway button](/images/docs/windows/smartscreen-2.png)
+The Windows build is not signed yet: the companion has no code-signing certificate for Windows for now. So check
+that the file is the one we published, and unblock it before you unpack it.
 
 ### Install from the release
 
-1. Download the archive from the [Releases page](https://github.com/GigLaboCom/devtab-dev-server/releases), check it
-   and unblock it as above, and unpack it.
-2. Copy its `bin` folder to `%LOCALAPPDATA%\DevTab.Dev\`.
-3. In PowerShell, from that `bin` folder:
+1. Download `devtab-<version>-windows-x86_64.zip` and `SHA256SUMS` from the
+   [Releases page](https://github.com/GigLaboCom/devtab-dev-server/releases). Chrome or Edge may say the file is not
+   commonly downloaded, or may not: if they do, open the downloads list and choose **Keep**.
+2. **Check the file.** Open PowerShell and run:
 
 ```powershell
+cd $env:USERPROFILE\Downloads
+$v = "0.1.0"
+$zip = "devtab-$v-windows-x86_64.zip"
+$hash = (Get-FileHash $zip -Algorithm SHA256).Hash
+$line = Select-String -SimpleMatch $zip SHA256SUMS
+if ($line -and $line.Line.Split(" ")[0] -eq $hash) { "OK" } else { "MISMATCH: do not use this file" }
+```
+
+It must print `OK`. (`-eq` ignores case: `Get-FileHash` prints the hash in capitals, `SHA256SUMS` in small letters.)
+
+3. **Unblock it.** Right-click the zip, choose **Properties**, tick **Unblock** and press **OK**. In PowerShell the
+   same is `Unblock-File $zip`.
+
+![The zip's Properties window in Explorer, with the Unblock box ticked under Security](/images/docs/windows/unblock.png)
+
+4. **Unpack it.** Right-click the zip and choose **Extract All…**, keeping the folder it proposes. Explorer puts the
+   archive's folder inside a folder of the same name, so the programs end up in
+   `Downloads\devtab-0.1.0-windows-x86_64\devtab-0.1.0-windows-x86_64\bin`.
+5. **Copy the programs and set it up**, in the same PowerShell window:
+
+```powershell
+New-Item -ItemType Directory -Force $env:LOCALAPPDATA\DevTab.Dev | Out-Null
+Copy-Item -Recurse .\devtab-$v-windows-x86_64\devtab-$v-windows-x86_64\bin $env:LOCALAPPDATA\DevTab.Dev\
+cd $env:LOCALAPPDATA\DevTab.Dev\bin
 .\devtab.exe init --extension-id {{STORE_EXTENSION_ID}}
 ```
 
+`devtab.exe` is not on your `PATH`: run it from this folder as `.\devtab.exe`, or from anywhere as
+`& $env:LOCALAPPDATA\DevTab.Dev\bin\devtab.exe`.
+
+![Windows PowerShell: Get-FileHash and the zip's line in SHA256SUMS with the same hash, the copy to LOCALAPPDATA, devtab.exe init and devtab.exe status showing the companion started by Task Scheduler](/images/docs/windows/install-powershell.png)
+
 The companion then starts at login as a scheduled task of your account, and the extension can reach it in Chrome,
 Chromium, Brave and Edge.
+
+On Windows, `devtab init` cannot take `PATH` from a login shell yet: it says «not captured», and git hooks run with the
+companion's own environment. `devtab env capture`, which `devtab doctor` suggests, fails the same way for now; you can
+ignore both. The tray icon is in the notification area (under the **^** arrow if Windows hides it).
+
+### SmartScreen: when it appears
+
+SmartScreen («Windows protected your PC») checks programs that carry the mark of a file from the internet and are
+started from Explorer.
+
+- If you unblocked the zip before unpacking it, as above, the programs carry no mark and **you will not see
+  SmartScreen**.
+- If you did not, **Extract All** copies the mark onto every program. Starting one from PowerShell still shows nothing,
+  but double-clicking it in Explorer shows the blue window. Press **More info**, check that the program is the one
+  you started and the publisher is unknown, then press **Run anyway**.
+
+![SmartScreen's blue window: Windows protected your PC, with More info and Don't run](/images/docs/windows/smartscreen-1.png)
+
+![SmartScreen after More info: Application devtab.exe, Publisher Unknown publisher, and the Run anyway button](/images/docs/windows/smartscreen-2.png)
+
+You do not need to double-click the programs at all: `devtab.exe` is a command, and started from Explorer with
+nothing to do it opens a console window that closes at once. Run it from PowerShell.
 
 ## Check the install
 
@@ -187,8 +259,18 @@ devtab status
 devtab doctor
 ```
 
+On Windows, in PowerShell:
+
+```powershell
+& $env:LOCALAPPDATA\DevTab.Dev\bin\devtab.exe status
+& $env:LOCALAPPDATA\DevTab.Dev\bin\devtab.exe doctor
+```
+
 `devtab doctor` checks the companion, the browser host files and the extension ids they allow, the programs and the
-permissions of the companion's folders. Every line that is not `ok` says what to do.
+permissions of the companion's folders. Every line that is not `ok` says what to do. In version 0.1.0 a fresh
+install also shows a few `warn` lines that need nothing from you: `relay check` and `open-with helper check`
+(«development build»), `confirmation window` («not in this version»), on Linux `deletions` (no Trash), on Windows
+`environment: not captured`, and `development extension id` when you gave `--extension-id`.
 
 Then open **Projects** in the extension and press **Connect the companion**: Chrome asks to let the extension talk
 to a program on your computer (the native messaging permission).
@@ -212,5 +294,35 @@ By hand on a Mac: `devtab menubar off`, `devtab install-host --remove`,
 `launchctl bootout gui/$(id -u)/dev.devtab.companion`, then delete `~/Library/LaunchAgents/dev.devtab.companion.plist`,
 `~/.local/bin/devtab` and `~/Library/Application Support/DevTab.Dev/`.
 
-By hand on Linux: `devtab menubar off`, `systemctl --user disable --now dev.devtab.companion.service`, delete the unit
-file, `systemctl --user daemon-reload`, `devtab install-host --remove`, `devtab integrate off all`.
+By hand on Linux, in this order (the first command needs the companion running):
+
+```sh
+devtab integrate off all
+devtab menubar off
+devtab install-host --remove
+devtab stop
+systemctl --user disable --now dev.devtab.menubar.service dev.devtab.companion.service
+rm -f ~/.config/systemd/user/dev.devtab.menubar.service ~/.config/systemd/user/dev.devtab.companion.service
+systemctl --user daemon-reload
+rm ~/.local/bin/devtab
+rm -rf ~/.local/share/devtab
+```
+
+The last line also deletes your projects list and the local history; leave it out to keep them (the programs are in
+its `bin` folder: `rm -rf ~/.local/share/devtab/bin` removes only those). If `devtab integrate off all` says the
+companion is not running, run `devtab start` first.
+
+By hand on Windows, in PowerShell (no administrator rights needed):
+
+```powershell
+cd $env:LOCALAPPDATA\DevTab.Dev\bin
+.\devtab.exe menubar off
+.\devtab.exe install-host --remove
+.\devtab.exe stop
+schtasks /delete /tn "\DevTab.Dev\dev.devtab.companion" /f
+cd $env:USERPROFILE
+Remove-Item -Recurse -Force $env:LOCALAPPDATA\DevTab.Dev
+```
+
+This removes the scheduled tasks, the browser registrations, the programs, your projects list and the local history.
+An empty **DevTab.Dev** folder may stay in Task Scheduler; you can delete it there.
