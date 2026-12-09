@@ -606,7 +606,7 @@ addresses to pages.
 
 `Dockerfile` builds the site and its server into one image (Node, port
 4321, `node dist/server/entry.mjs`). `.github/workflows/image.yml` publishes
-it as `ghcr.io/giglabocom/devtab-dev-web`, for linux/amd64 and linux/arm64,
+it as `ghcr.io/giglabocom/devtab-dev-web`, for linux/amd64 only (the cluster is amd64),
 with OCI labels, provenance and an SBOM, **only from a version tag**:
 
 ```sh
