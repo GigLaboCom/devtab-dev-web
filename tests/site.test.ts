@@ -21,7 +21,7 @@ import { docsDefaultLocale, docsPages } from '../src/lib/docs/pages.ts';
 import { toolDefaultLocale, toolIndex, toolPages } from '../src/lib/tools/pages.ts';
 import { twinPaths } from '../src/lib/twins.ts';
 import { startBuiltServer } from './built-server.ts';
-import { cspProblems } from './csp.ts';
+import { cspProblems, metaPolicy, staticHeaderPolicies } from './csp.ts';
 import { decode, tags } from './html.ts';
 
 const dist = new URL('../dist/client/', import.meta.url).pathname;
@@ -349,17 +349,23 @@ test('nothing is built in as a data: URL, which the policy blocks', () => {
   assert.deepEqual(inlined, []);
 });
 
-test('every page carries the content security policy, and nothing on it breaks the policy', () => {
-  const problems = files(dist, '.html').flatMap(file =>
-    cspProblems(readFileSync(file, 'utf8')).map(problem => `${relative(dist, file)}: ${problem}`),
-  );
+test('every page has its content security policy as a header of its own path, and nothing on it breaks the policy', () => {
+  const policies = staticHeaderPolicies(new URL('../dist/_headers.json', import.meta.url).pathname);
+  const problems = files(dist, '.html').flatMap(file => {
+    const html = readFileSync(file, 'utf8');
+    const path = `/${relative(dist, file)}`.replace(/index\.html$/, '').replace(/\.html$/, '/');
+    const policy = policies.get(path) ?? (path === '/404/' ? policies.get('/404') : undefined);
+    if (metaPolicy(html)) return [`${path}: a meta policy besides the header`];
+    return cspProblems(html, policy ?? '').map(problem => `${path}: ${problem}`);
+  });
   assert.deepEqual(problems, []);
 });
 
 test('the policy check catches a missing directive, another host, a style attribute and an unhashed script', () => {
   const page = (policy: string, body = '') =>
     `<html><head><meta http-equiv="content-security-policy" content="${policy}"></head><body>${body}</body></html>`;
-  const good = "default-src 'self';form-action 'self';object-src 'none';base-uri 'self'; style-src 'self'";
+  const good =
+    "default-src 'self';form-action 'self';object-src 'none';base-uri 'self';frame-ancestors 'self'; style-src 'self'";
   assert.deepEqual(cspProblems(page(good, '<p>x</p>')), []);
   assert.equal(cspProblems('<html></html>').length, 1);
   assert.equal(cspProblems(page(good.replace("form-action 'self';", ''))).length, 1);

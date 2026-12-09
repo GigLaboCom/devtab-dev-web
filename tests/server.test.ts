@@ -23,6 +23,7 @@ import ru from '../src/i18n/messages/ru.ts';
 import { formatPrice } from '../src/lib/price.ts';
 import { serverPages } from '../src/lib/serverPages.ts';
 import { siteUrl } from '../src/lib/site.ts';
+import { CLOUDFLARE_CSP } from '../src/lib/cloudflare.ts';
 import { cspProblems, directives, metaPolicy } from './csp.ts';
 import { STRIPE_CSP } from '../src/lib/checkout.ts';
 import { analytics, GA_HOSTS } from '../src/lib/analytics.ts';
@@ -388,6 +389,25 @@ async function get(path: string): Promise<{ status: number; headers: Headers; ht
   return { status: response.status, headers: response.headers, html: await response.text() };
 }
 
+test('the server sends the content security policy as a header with static pages, server pages and a 404', async () => {
+  for (const path of ['/', '/ru/', '/docs/', '/cookies/', '/pro/', '/sign-in/', '/no-such-page/']) {
+    const { headers, html } = await get(path);
+    const policy = headers.get('content-security-policy') ?? undefined;
+    assert.ok(policy, `${path}: no content security policy header`);
+    assert.equal(metaPolicy(html), undefined, `${path}: a meta policy besides the header`);
+    // A static page's header is its own path's: the hashes of its own inline scripts (patches/@astrojs__node*).
+    assert.deepEqual(cspProblems(html, policy), [], `${path}: content security policy`);
+    const found = directives(policy);
+    assert.deepEqual(found.get('frame-ancestors'), ["'self'"], `${path}: frame-ancestors`);
+    assert.ok(
+      found.get('script-src')?.includes('https://challenges.cloudflare.com'),
+      `${path}: Cloudflare's challenge`,
+    );
+    assert.ok(found.get('frame-src')?.includes('https://challenges.cloudflare.com'), `${path}: Cloudflare's frame`);
+    assert.ok(found.get('connect-src')?.includes('https://cloudflareinsights.com'), `${path}: Cloudflare's beacon`);
+  }
+});
+
 test('every server page exists in every locale, with its language, canonical URL, alternates, structured data and policy, and no script', async () => {
   for (const [id, page] of Object.entries(serverPages)) {
     for (const locale of locales) {
@@ -447,7 +467,6 @@ test('every server page exists in every locale, with its language, canonical URL
       );
       const noindex = tags(html, 'meta').some(meta => meta.get('name') === 'robots');
       assert.equal(noindex, !page.index, `${where}: robots`);
-      // The server sends the policy as a header; the static pages carry it in a meta tag.
       const policy = headers.get('content-security-policy') ?? undefined;
       assert.deepEqual(cspProblems(html, policy), [], `${where}: content security policy`);
       // Every page runs the theme's script in <head> (and analytics' in a build with a GA4 id); a page with `script` one more of its own.
@@ -1053,10 +1072,14 @@ test('with DEVTAB_STRIPE_CHECKOUT_UI=embedded, /pro/ and /pro/checkout/ carry th
     const found = directives(response.headers.get('content-security-policy') ?? metaPolicy(html) ?? '');
     assert.ok(found.get('script-src')?.includes("'self'"), `${path}: the site's own scripts`);
     for (const host of STRIPE_CSP.script) assert.ok(found.get('script-src')?.includes(host), `${path}: script ${host}`);
-    assert.deepEqual(found.get('frame-src'), [...STRIPE_CSP.frame], `${path}: frames`);
+    assert.deepEqual(
+      found.get('frame-src'),
+      ["'self'", ...CLOUDFLARE_CSP.frame, ...STRIPE_CSP.frame],
+      `${path}: frames`,
+    );
     assert.deepEqual(
       found.get('connect-src'),
-      ["'self'", ...(analytics() ? GA_HOSTS.connect : []), ...STRIPE_CSP.connect],
+      ["'self'", ...(analytics() ? GA_HOSTS.connect : []), ...CLOUDFLARE_CSP.connect, ...STRIPE_CSP.connect],
       `${path}: calls`,
     );
     assert.deepEqual(

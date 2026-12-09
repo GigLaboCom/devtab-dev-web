@@ -6,6 +6,7 @@ import { defaultLocale, locales } from './src/i18n/config.ts';
 import { createHash } from 'node:crypto';
 import { siteUrl } from './src/lib/site.ts';
 import { analytics, consentScript, GA_HOSTS, gtagBootstrap } from './src/lib/analytics.ts';
+import { CLOUDFLARE_CSP } from './src/lib/cloudflare.ts';
 import { themeScript } from './src/lib/themeScript.ts';
 import { copyFileSync, createReadStream, mkdirSync } from 'node:fs';
 import { dirname } from 'node:path';
@@ -66,7 +67,10 @@ export default defineConfig({
   // Pages are prerendered, as before; a page that needs the server says so
   // (`export const prerender = false`) and the Node server renders it.
   output: 'static',
-  adapter: node({ mode: 'standalone' }),
+  // The static pages' policy goes out as a header too (staticHeaders: dist/_headers.json, served by the Node server;
+  // patches/ makes it match a page's path exactly), as the server's pages' does: a header can say what a meta tag
+  // cannot (frame-ancestors), and Cloudflare reads only the header.
+  adapter: node({ mode: 'standalone', staticHeaders: true }),
   // Directory URLs end with a slash (/ru/), as the files are written (ru/index.html).
   trailingSlash: 'always',
   build: { format: 'directory' },
@@ -98,23 +102,20 @@ export default defineConfig({
         "form-action 'self'",
         "object-src 'none'",
         "base-uri 'self'",
-        // With analytics on (GA4, Tag Manager or both), Google's hosts may get its pings (and nothing else may).
+        // Only the site may frame its pages, as X-Frame-Options: SAMEORIGIN says (the cluster's middleware).
+        "frame-ancestors 'self'",
+        // Google's hosts with analytics on (GA4, Tag Manager or both); Cloudflare's always (src/lib/cloudflare.ts).
         // A container's Custom HTML tags or other vendors' tags are not allowed: they would need their hosts here.
-        ...(ga
-          ? /** @type {const} */ ([
-              `connect-src 'self' ${GA_HOSTS.connect.join(' ')}`,
-              `img-src 'self' ${GA_HOSTS.img.join(' ')}`,
-            ])
-          : []),
-        // YouTube's privacy-enhanced frame, only when some film has an id (src/lib/youtube.ts); it loads after a click.
-        ...(frameHosts.length > 0
-          ? [/** @type {`frame-src ${string}`} */ (`frame-src 'self' ${frameHosts.join(' ')}`)]
-          : []),
+        `connect-src 'self' ${[...(ga ? GA_HOSTS.connect : []), ...CLOUDFLARE_CSP.connect].join(' ')}`,
+        ...(ga ? [/** @type {`img-src ${string}`} */ (`img-src 'self' ${GA_HOSTS.img.join(' ')}`)] : []),
+        // Cloudflare's challenge frame, and YouTube's privacy-enhanced frame only when some film has an id
+        // (src/lib/youtube.ts); it loads after a click.
+        `frame-src 'self' ${[...CLOUDFLARE_CSP.frame, ...frameHosts].join(' ')}`,
       ],
       // The theme's script in <head> is inline so that it runs before the first paint; it is allowed by its hash.
       // With analytics on, so are gtag's queue and the consent script, and gtag.js may load from Google.
       scriptDirective: {
-        ...(ga ? { resources: ["'self'", ...GA_HOSTS.script] } : {}),
+        resources: ["'self'", ...(ga ? GA_HOSTS.script : []), ...CLOUDFLARE_CSP.script],
         hashes: [sha256(themeScript), ...(ga ? [sha256(gtagBootstrap(ga)), sha256(consentScript)] : [])],
       },
     },

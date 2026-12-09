@@ -9,13 +9,26 @@
  * hosts for analytics, and no other.
  */
 import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
 import { analytics, GA_HOSTS } from '../src/lib/analytics.ts';
+import { CLOUDFLARE_CSP } from '../src/lib/cloudflare.ts';
 
-/** The other hosts a policy may name: Google's for analytics, in a build with a GA4 id. */
-const analyticsHosts = new Set<string>(analytics() ? [...GA_HOSTS.script, ...GA_HOSTS.connect, ...GA_HOSTS.img] : []);
+/** The other hosts a policy may name: Cloudflare's (src/lib/cloudflare.ts), and Google's for analytics in a build with a GA4 id. */
+const analyticsHosts = new Set<string>([
+  ...CLOUDFLARE_CSP.script,
+  ...CLOUDFLARE_CSP.frame,
+  ...CLOUDFLARE_CSP.connect,
+  ...(analytics() ? [...GA_HOSTS.script, ...GA_HOSTS.connect, ...GA_HOSTS.img] : []),
+]);
 
 /** The directives every page's policy has, as astro.config.mjs states them. */
-export const requiredDirectives = ["default-src 'self'", "form-action 'self'", "object-src 'none'", "base-uri 'self'"];
+export const requiredDirectives = [
+  "default-src 'self'",
+  "form-action 'self'",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "frame-ancestors 'self'",
+];
 
 /** Every directive of a policy, by name, with its sources. */
 export function directives(policy: string): Map<string, string[]> {
@@ -71,4 +84,22 @@ export function cspProblems(html: string, policy = metaPolicy(html)): string[] {
     }
   }
   return problems;
+}
+
+/**
+ * The policies the Node server sends with the static pages, by path (dist/_headers.json, written by the adapter's
+ * `staticHeaders`): the static pages carry no meta tag, the header is their policy.
+ */
+export function staticHeaderPolicies(headersFile: string): Map<string, string> {
+  const entries = JSON.parse(readFileSync(headersFile, 'utf8')) as {
+    pathname: string;
+    headers: { key: string; value: string }[];
+  }[];
+  return new Map(
+    entries.flatMap(({ pathname, headers }) =>
+      headers
+        .filter(({ key }) => key.toLowerCase() === 'content-security-policy')
+        .map(({ value }) => [pathname, value]),
+    ),
+  );
 }

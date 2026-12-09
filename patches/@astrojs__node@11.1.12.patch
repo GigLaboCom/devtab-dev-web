@@ -1,0 +1,13 @@
+diff --git a/dist/serve-static.js b/dist/serve-static.js
+index 9efb219b3e703be2cf3657040bcb69fd883058ce..a5c8ffd8d3a7eabe604a67d670cbf77c001c912c 100644
+--- a/dist/serve-static.js
++++ b/dist/serve-static.js
+@@ -77,7 +77,7 @@ export function createStaticHandler(app, options, headersMap) {
+ 					// must strip config.base from the incoming URL before matching, just as
+ 					// we do for filesystem access above.
+ 					const baselessPathname = prependForwardSlash(app.removeBase(urlPath));
+-					const matchedRoute = headersMap.find((header) => header.pathname.includes(baselessPathname));
++					const matchedRoute = headersMap.find((header) => header.pathname === baselessPathname || header.pathname === `${baselessPathname}/` || header.pathname === `${baselessPathname}index.html`);
+ 					if (matchedRoute) {
+ 						for (const header of matchedRoute.headers) {
+ 							res.setHeader(header.key, header.value);
