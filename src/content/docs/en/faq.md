@@ -17,7 +17,7 @@ and the settings work without it.
 
 ## Is the companion available for Windows?
 
-Not yet: it runs on macOS (Apple silicon) and Linux. Windows is planned — see
+As a preview: the companion runs on macOS and Linux, and a release may carry an unsigned Windows build. See
 [Install the companion](/docs/companion/install/#windows).
 
 ## Does it work offline?

@@ -7,12 +7,14 @@ description: Install the DevTab.Dev companion on macOS, Linux or Windows, connec
 The companion is a free program that gives the extension your projects and a terminal. It runs on your computer,
 as you, and opens no network port. [What it is and what it does](/docs/companion/).
 
-<!-- PLACEHOLDER(release-assets): the companion has no release yet. The file names below are the expected ones;
-replace them with the names the release workflow publishes, and remove "(planned)". -->
+<!-- PLACEHOLDER(release-assets): the names are those of the companion's release workflow (script/package:
+devtab-<version>-<os>-<arch>.tar.gz, .zip on Windows, and SHA256SUMS). No release is tagged yet, and there is no
+installer: the steps unpack the archive where packaging/install-dev.sh puts the programs. Replace them when an
+installer exists. -->
 
-Its packages are published on the companion's
-[Releases page on GitHub](https://github.com/GigLaboCom/devtab-dev-server/releases). The first release is not out
-yet: until it is, the companion is installed from its source, as each section below says.
+The companion is published on its [Releases page on GitHub](https://github.com/GigLaboCom/devtab-dev-server/releases)
+as one archive per system, `devtab-<version>-<system>-<processor>`, with a `SHA256SUMS` file to check them. You can
+also build it from its source.
 
 The extension's id that the companion must allow is that of the Chrome Web Store build:
 
@@ -25,22 +27,35 @@ If you use another build of the extension (an unpacked one, for development), co
 
 ## macOS
 
-The companion runs on Macs with Apple silicon.
+The companion runs on Macs with Apple silicon or Intel processors.
 
-### Install the package (planned)
+### Install from the release
 
-1. Download `devtab-companion-<version>-macos-arm64.pkg` from the
-   [Releases page](https://github.com/GigLaboCom/devtab-dev-server/releases).
-2. Open it and follow the installer. It puts the `devtab` command in `/usr/local/bin`.
-3. Open Terminal and run:
+1. Download the archive for your Mac from the
+   [Releases page](https://github.com/GigLaboCom/devtab-dev-server/releases): `devtab-<version>-macos-arm64.tar.gz`
+   for Apple silicon, `devtab-<version>-macos-x86_64.tar.gz` for Intel.
+2. Unpack it and put its programs in the companion's folder, then make the `devtab` command reachable:
+
+```sh
+tar -xzf devtab-<version>-macos-arm64.tar.gz
+mkdir -p ~/Library/Application\ Support/DevTab.Dev ~/.local/bin
+cp -R devtab-<version>-macos-arm64/bin ~/Library/Application\ Support/DevTab.Dev/
+ln -sf ~/Library/Application\ Support/DevTab.Dev/bin/devtab ~/.local/bin/devtab
+```
+
+3. Set it up, in Terminal:
 
 ```sh
 devtab init --extension-id {{STORE_EXTENSION_ID}}
 ```
 
-<!-- TODO(smpio): screenshots of the macOS installer and of devtab init. -->
+Add `~/.local/bin` to your `PATH` if `devtab` is not found.
 
-### Install from source (today)
+The macOS programs are signed and notarized by Apple, so macOS opens them without a Gatekeeper warning.
+
+<!-- TODO(smpio): screenshots of the download and of devtab init on macOS; a signed installer (pkg) when there is one. -->
+
+### Install from source
 
 You need git and Rust (`cargo`, from [rustup](https://rustup.rs)). The first build fetches and builds the server the
 companion runs, which takes several minutes.
@@ -53,8 +68,7 @@ devtab init --extension-id {{STORE_EXTENSION_ID}}
 ```
 
 `install-dev.sh` copies the programs to `~/Library/Application Support/DevTab.Dev/bin/` and links
-`~/.local/bin/devtab` to the command (add `~/.local/bin` to your `PATH` if it is not there). `--dry-run` shows what
-it would do.
+`~/.local/bin/devtab` to the command. `--dry-run` shows what it would do.
 
 ### What `devtab init` does on a Mac
 
@@ -76,21 +90,24 @@ The companion runs on x86_64 and arm64, with `systemd --user`, on GNOME or KDE, 
 Brave, Edge and Vivaldi are supported when installed from deb or rpm packages. **Browsers from Flatpak or Snap
 cannot start the companion** — and Ubuntu's own Chromium is a Snap: use Google Chrome's deb package there.
 
-### Install the package (planned)
+### Install from the release
 
 1. Download the archive for your machine from the
-   [Releases page](https://github.com/GigLaboCom/devtab-dev-server/releases):
-   `devtab-companion-<version>-linux-x86_64.tar.gz` or `devtab-companion-<version>-linux-arm64.tar.gz`.
-2. Unpack it and run the install script it contains.
-3. Run:
+   [Releases page](https://github.com/GigLaboCom/devtab-dev-server/releases): `devtab-<version>-linux-x86_64.tar.gz`
+   or `devtab-<version>-linux-arm64.tar.gz`.
+2. Unpack it into the companion's folder and set it up:
 
 ```sh
+tar -xzf devtab-<version>-linux-x86_64.tar.gz
+mkdir -p ~/.local/share/devtab ~/.local/bin
+cp -R devtab-<version>-linux-x86_64/bin ~/.local/share/devtab/
+ln -sf ~/.local/share/devtab/bin/devtab ~/.local/bin/devtab
 devtab init --extension-id {{STORE_EXTENSION_ID}}
 ```
 
-<!-- TODO(smpio): Linux packaging and signing, the real asset names, and screenshots. -->
+<!-- TODO(smpio): Linux packages (deb, rpm) and screenshots. -->
 
-### Install from source (today)
+### Install from source
 
 ```sh
 git clone https://github.com/GigLaboCom/devtab-dev-server.git
@@ -115,15 +132,49 @@ On plain GNOME the tray icon needs the AppIndicator extension.
 
 ## Windows
 
-The Windows companion is not released yet. Its install will need no administrator rights.
+The Windows companion is a preview: a release has it as `devtab-<version>-windows-x86_64.zip`. It needs no
+administrator rights.
 
-<!-- TODO(smpio): Windows build, Authenticode signing, installer name (expected devtab-companion-<version>-windows-x64.msi) and screenshots. -->
+<!-- TODO(smpio): replace the placeholder pictures in public/images/docs/windows/ with real screenshots (same names). -->
 
-When it is out, the steps will be the same: download `devtab-companion-<version>-windows-x64.msi` (planned) from the
-[Releases page](https://github.com/GigLaboCom/devtab-dev-server/releases), install it, then run in PowerShell:
+### Windows shows a SmartScreen warning
+
+The Windows build is not signed yet: the companion has no code-signing certificate for Windows for now. Windows and
+your browser therefore warn about it. Check that the file is the one we published, then let it run.
+
+**Check the file.** In PowerShell, in the folder you downloaded it to:
 
 ```powershell
-devtab init --extension-id {{STORE_EXTENSION_ID}}
+Get-FileHash .\devtab-<version>-windows-x86_64.zip -Algorithm SHA256
+```
+
+Compare the hash with the line for that file in `SHA256SUMS` on the
+[Releases page](https://github.com/GigLaboCom/devtab-dev-server/releases). If they differ, do not run it.
+
+**The browser's download warning.** Chrome or Edge may say the file is not commonly downloaded: open the downloads
+list and choose **Keep**.
+
+![The browser's download warning with its Keep choice](/images/docs/windows/download-keep.png)
+
+**Unblock the archive.** Right-click the zip, choose **Properties**, tick **Unblock** and press **OK**, then unpack it.
+
+**Windows protected your PC.** When a program of the companion first runs, SmartScreen shows a blue window. Press
+**More info**, check that the publisher is unknown and the name is the program you started, then press
+**Run anyway**.
+
+![SmartScreen's blue window: Windows protected your PC](/images/docs/windows/smartscreen-1.png)
+
+![SmartScreen after More info, with the Run anyway button](/images/docs/windows/smartscreen-2.png)
+
+### Install from the release
+
+1. Download the archive from the [Releases page](https://github.com/GigLaboCom/devtab-dev-server/releases), check it
+   and unblock it as above, and unpack it.
+2. Copy its `bin` folder to `%LOCALAPPDATA%\DevTab.Dev\`.
+3. In PowerShell, from that `bin` folder:
+
+```powershell
+.\devtab.exe init --extension-id {{STORE_EXTENSION_ID}}
 ```
 
 The companion then starts at login as a scheduled task of your account, and the extension can reach it in Chrome,
@@ -144,7 +195,8 @@ to a program on your computer (the native messaging permission).
 
 ## Update
 
-Install the new package, or run `packaging/install-dev.sh` again in an updated source folder. A running companion
+Unpack the new release over the old programs (the same `cp` as above), or run `packaging/install-dev.sh` again in an
+updated source folder, then `devtab init` again. A running companion
 restarts on the new version; you do not need `devtab stop` first.
 
 ## Remove

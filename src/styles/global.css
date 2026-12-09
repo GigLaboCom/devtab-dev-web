@@ -155,6 +155,13 @@
     vertical-align: top;
     overflow-wrap: anywhere;
   }
+  .docs-prose :where(img) {
+    margin-top: 1rem;
+    max-width: 100%;
+    height: auto;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+  }
   .docs-prose :where(th) {
     font-weight: 600;
   }

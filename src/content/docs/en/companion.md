@@ -4,7 +4,7 @@ section: Companion
 description: What the DevTab.Dev companion is, what it lets the extension do, how it keeps your computer safe, and the devtab commands you will use most.
 ---
 
-The companion is a small program for macOS and Linux (Windows is planned) that runs on your computer, as you. It
+The companion is a small program for macOS and Linux (Windows as a preview) that runs on your computer, as you. It
 gives the extension what a browser cannot reach on its own: your git repositories and a terminal. It is free, and
 its source is public on [GitHub](https://github.com/GigLaboCom/devtab-dev-server) under the FCL-1.0-ALv2 licence.
 
