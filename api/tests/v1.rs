@@ -1044,6 +1044,23 @@ async fn a_wrong_method_is_405_with_allow_and_an_unknown_path_404() {
 }
 
 #[tokio::test]
+async fn the_public_routes_answer_under_api_and_at_the_old_alias() {
+    let app = offline(&config());
+    for path in [
+        "/api/v1/activate",
+        "/api/v1/plans",
+        "/api/v1/keys",
+        "/v1/activate",
+    ] {
+        let answer = send(&app, Request::put(path).body(Body::empty()).unwrap()).await;
+        assert_eq!(answer.status, StatusCode::METHOD_NOT_ALLOWED, "{path}");
+    }
+    let answer = send(&app, post("/api/v1/nothing", &json!({}))).await;
+    assert_eq!(answer.status, StatusCode::NOT_FOUND);
+    assert_eq!(answer.body["error"], "not-found");
+}
+
+#[tokio::test]
 async fn the_licence_endpoints_answer_only_on_the_licence_host() {
     let config = Config {
         licence_host: Some("licence.example.invalid".to_owned()),

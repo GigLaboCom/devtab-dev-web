@@ -14,6 +14,12 @@
 # stack serves on its own (Google needs a client: supabase/config.toml).
 # Sign-in mails link back to this server: the local Auth accepts
 # 127.0.0.1:4321 and localhost:4321 (supabase/config.toml).
+#
+# As in production, where the ingress routes /api/* to the API (D86), this
+# origin serves /api/* too: a small proxy (script/lib/api-proxy.mjs) listens on
+# PORT, sends /api/* to DEVTAB_API_DEV_URL (default http://127.0.0.1:8080,
+# script/api-dev) and the rest to the site's server on SITE_PORT (PORT + 1).
+# DEVTAB_API_PROXY=0 runs the site's server alone on PORT.
 
 set -euo pipefail
 
@@ -41,4 +47,11 @@ else
   unset DEVTAB_SUPABASE_PUBLISHABLE_KEY
 fi
 
-exec node dist/server/entry.mjs
+if [[ "${DEVTAB_API_PROXY:-1}" == 0 ]]; then
+  exec node dist/server/entry.mjs
+fi
+site_port="${SITE_PORT:-$((PORT + 1))}"
+PORT="$site_port" node dist/server/entry.mjs &
+site_pid=$!
+trap 'kill "$site_pid" 2>/dev/null' EXIT INT TERM
+SITE_PORT="$site_port" node script/lib/api-proxy.mjs

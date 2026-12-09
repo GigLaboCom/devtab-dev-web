@@ -39,6 +39,8 @@ const allowed = new Set([
   // Build switches: whether a build makes the draft tool pages, and the folder a second build goes to.
   'DEVTAB_BUILD_DRAFTS',
   'DEVTAB_OUT_DIR',
+  // The local API the development server proxies /api/* to (astro.config.mjs); never set in production.
+  'DEVTAB_API_DEV_URL',
   // Astro's own, set at build time.
   'DEV',
   'PROD',

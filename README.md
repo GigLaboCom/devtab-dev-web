@@ -504,6 +504,33 @@ script/db-up && script/api-dev      # the API, its internal listener on 127.0.0.
 pnpm build && script/site-server    # http://127.0.0.1:4321
 ```
 
+#### The API under `/api`, as in production (D86)
+
+The API serves its public routes under `/api`: `/api/healthz`, `/api/readyz`
+and the extension's `/api/v1/*` (activate, refresh, relink, deactivate,
+plans, keys). In production the ingress routes `devtab.dev/api/*` to the API
+as is, nothing stripped. The bare `/v1/*` still answers as a temporary alias
+for builds that call it; it goes when no released extension does.
+
+Locally the site's origin serves `/api/*` too, so the extension's local build
+(`licence:local`) and pages call `http://127.0.0.1:4321/api/*`, which
+`connect-src 'self'` already allows:
+
+```bash
+script/api-dev                                             # :8080
+DEVTAB_BUILD_DRAFTS=1 pnpm dev --host 127.0.0.1 --port 4321  # hot reload; /api/* → :8080
+# or the built site: pnpm build && script/site-server       # /api/* → :8080 as well
+curl http://127.0.0.1:4321/api/v1/plans
+```
+
+`pnpm dev` proxies through the `api-dev-proxy` integration in
+`astro.config.mjs` (development server only; it takes `/api/*` ahead of
+Astro's trailing slash rule). `script/site-server` puts a small proxy
+(`script/lib/api-proxy.mjs`) on the port and runs the site's server on the
+next one; `DEVTAB_API_PROXY=0` runs the site's server alone. Both send `/api/*`
+to `DEVTAB_API_DEV_URL` (default `http://127.0.0.1:8080`). The production
+server has no proxy: the ingress does it.
+
 With sign-in, the full local stack: `script/auth-up` starts Postgres, Auth,
 the gateway (http://127.0.0.1:54332) and the mail catcher, Mailpit
 (http://127.0.0.1:54334), where every sign-in mail lands; nothing leaves the

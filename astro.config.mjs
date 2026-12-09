@@ -8,6 +8,7 @@ import { siteUrl } from './src/lib/site.ts';
 import { analytics, consentScript, GA_HOSTS, gtagBootstrap } from './src/lib/analytics.ts';
 import { CLOUDFLARE_CSP } from './src/lib/cloudflare.ts';
 import { themeScript } from './src/lib/themeScript.ts';
+import { request as httpRequest } from 'node:http';
 import { copyFileSync, createReadStream, mkdirSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -59,6 +60,51 @@ const toolMediaFiles = {
         copyFileSync(copy.from, to);
       }
       if (toolMedia.copies.length > 0) logger.info(`${toolMedia.copies.length} tool media file(s) published`);
+    },
+  },
+};
+
+// Development only (`astro dev`): the API is reached through the site's own origin, as in production, where the
+// ingress routes devtab.dev/api/* to the API (D86). The API serves its public routes under /api itself, so nothing is
+// stripped; pages and the extension's local build call 127.0.0.1:4321/api/*, which `connect-src 'self'` covers.
+// DEVTAB_API_DEV_URL points it elsewhere (default: script/api-dev's public listener). The built site's local server
+// does the same (script/site-server, script/lib/api-proxy.mjs); production needs no proxy.
+/** @type {import('astro').AstroIntegration} */
+const apiDevProxy = {
+  name: 'api-dev-proxy',
+  hooks: {
+    'astro:server:setup': ({ server }) => {
+      const api = new URL(process.env.DEVTAB_API_DEV_URL || 'http://127.0.0.1:8080');
+      const httpServer = server.httpServer;
+      if (!httpServer) return;
+      // Ahead of every other listener: Astro's trailing slash rule answers 404 to /api/v1/plans before the middleware
+      // stack sees it, so the proxy takes /api/* off the server itself and hands everything else on.
+      const others = httpServer.listeners('request');
+      httpServer.removeAllListeners('request');
+      httpServer.on('request', (/** @type {import('node:http').IncomingMessage} */ incoming, outgoing) => {
+        if (!incoming.url?.startsWith('/api/')) {
+          for (const listener of others) listener.call(httpServer, incoming, outgoing);
+          return;
+        }
+        const forwarded = httpRequest(
+          {
+            hostname: api.hostname,
+            port: api.port,
+            method: incoming.method,
+            path: incoming.url,
+            headers: incoming.headers,
+          },
+          answer => {
+            outgoing.writeHead(answer.statusCode ?? 502, answer.headers);
+            answer.pipe(outgoing);
+          },
+        );
+        forwarded.on('error', () => {
+          if (!outgoing.headersSent) outgoing.writeHead(502, { 'Content-Type': 'text/plain' });
+          outgoing.end(`The API at ${api.origin} does not answer (script/api-dev).`);
+        });
+        incoming.pipe(forwarded);
+      });
     },
   },
 };
@@ -129,7 +175,7 @@ export default defineConfig({
   // No highlighting: it colours code with `style` attributes, which the policy blocks.
   markdown: { syntaxHighlight: false },
 
-  integrations: [toolMediaFiles],
+  integrations: [apiDevProxy, toolMediaFiles],
 
   vite: {
     plugins: [tailwindcss()],

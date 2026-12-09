@@ -46,14 +46,24 @@ pub const REQUEST_TIMEOUT: Duration = Duration::from_secs(8);
 
 /// Routes of the public listener, without the standard middleware: the
 /// health checks and the extension's endpoints (licence, plans, keys).
+///
+/// Everything public lives under `/api` (D86): production routes
+/// `devtab.dev/api/*` here through the ingress without stripping the prefix,
+/// and in development the site's server proxies `127.0.0.1:4321/api/*` here.
+/// The bare `/v1/*` is a temporary alias for builds that still call it:
+/// remove it once no released extension does.
 pub fn public_routes(config: &Config, state: AppState) -> Router {
+    let v1 = Router::new()
+        .merge(v1::routes(config, state.clone()))
+        .merge(plans::v1_routes(config, state.clone()))
+        .merge(keys::v1_routes(config, state.clone()));
     Router::new()
         .route("/api/healthz", get(health::healthz))
         .route("/api/readyz", get(health::readyz))
-        .with_state(state.clone())
-        .merge(v1::routes(config, state.clone()))
-        .merge(plans::v1_routes(config, state.clone()))
-        .merge(keys::v1_routes(config, state))
+        .with_state(state)
+        .nest("/api", v1.clone())
+        // Temporary alias (D86): remove with the last build that calls /v1 without /api.
+        .merge(v1)
         .fallback(|| async { AppError::NotFound })
 }
 

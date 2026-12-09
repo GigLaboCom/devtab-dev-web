@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 #
 # Runs the API in development: the public listener on :8080 (/api/healthz,
-# /api/readyz, the extension's /v1/*) and the internal one on 127.0.0.1:8081
+# /api/readyz, the extension's /api/v1/*, /v1/* as a temporary alias) and the internal one on 127.0.0.1:8081
 # (/internal/*), against the local database from script/db-up as the
 # API role, with its password from .state/, signing licence tokens with a test
 # key of this machine and serving a key list signed by a test root of this
