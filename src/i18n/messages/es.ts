@@ -674,7 +674,7 @@ export default {
       sub: 'JSON, JWT, Base64, hashes, expresiones regulares, diffs y 38 herramientas más se abren con la pestaña. Compara código en un editor de verdad y revisa los cambios que tus agentes de programación han hecho en tus repositorios locales.',
       ctaPrimary: 'Añadir a Chrome',
       ctaSecondary: 'Ver las herramientas',
-      imageAlt: 'Una pestaña nueva con las herramientas para desarrolladores',
+      imageAlt: 'La terminal en una pestaña de Chrome, con la herramienta JWT abierta encima',
       stats: [
         { value: '44', label: 'herramientas' },
         { value: '6', label: 'idiomas' },
@@ -736,7 +736,7 @@ export default {
         {
           title: 'Instala la extensión',
           body: 'Añádela desde la Chrome Web Store. No pide acceso a los sitios que visitas.',
-          imageAlt: 'Instalación de la extensión',
+          imageAlt: 'La pestaña nueva tras la instalación: busca una herramienta o pega texto',
         },
         {
           title: 'Abre una pestaña nueva',
@@ -746,7 +746,7 @@ export default {
         {
           title: 'Revisa antes de hacer commit',
           body: 'Instala la app complementaria en macOS o Linux y mira los cambios de tus repositorios locales antes de hacer commit.',
-          imageAlt: 'Revisión de los cambios',
+          imageAlt: 'Revisión de los cambios de un proyecto antes del commit',
         },
       ],
     },

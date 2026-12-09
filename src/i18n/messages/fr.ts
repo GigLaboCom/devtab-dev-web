@@ -689,7 +689,7 @@ export default {
       sub: 'JSON, JWT, Base64, hachages, expressions régulières, diffs et 38 autres outils s’ouvrent avec l’onglet. Comparez du code dans un vrai éditeur et passez en revue les modifications que vos agents de code ont faites dans vos dépôts locaux.',
       ctaPrimary: 'Ajouter à Chrome',
       ctaSecondary: 'Voir les outils',
-      imageAlt: 'Un nouvel onglet avec les outils de développeur',
+      imageAlt: 'Le terminal dans un onglet Chrome, avec l’outil JWT ouvert par-dessus',
       stats: [
         { value: '44', label: 'outils' },
         { value: '6', label: 'langues' },
@@ -751,7 +751,7 @@ export default {
         {
           title: 'Installez l’extension',
           body: 'Ajoutez-la depuis le Chrome Web Store. Elle ne demande aucun accès aux sites que vous visitez.',
-          imageAlt: 'Installation de l’extension',
+          imageAlt: 'Le nouvel onglet après l’installation : cherchez un outil ou collez du texte',
         },
         {
           title: 'Ouvrez un nouvel onglet',
@@ -761,7 +761,7 @@ export default {
         {
           title: 'Relisez avant de valider',
           body: 'Installez l’app compagnon sur macOS ou Linux et voyez les modifications de vos dépôts locaux avant de les valider.',
-          imageAlt: 'Revue des modifications',
+          imageAlt: 'Revue des modifications d’un projet avant le commit',
         },
       ],
     },

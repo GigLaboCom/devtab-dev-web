@@ -2,10 +2,10 @@
 /**
  * The home page: the product in sections (hero, the tools, features, how it
  * works, review, plans, the call to action), in the site's "Tech Forward"
- * style. Every word is a placeholder (`landing` in the catalogues), and so is
- * every picture (public/images/placeholders/, drawn by
- * script/placeholders.ts) until the owner's texts and the product's
- * screenshots arrive. No script: the entrance is CSS, the sections rise in
+ * style. Every word is a placeholder (`landing` in the catalogues) until the
+ * owner's texts arrive; the pictures are the product's own captures
+ * (public/images/screens/, made by the extension's scripts/promo/capture.mjs
+ * on its demo data: dark theme, ×2). No script: the entrance is CSS, the sections rise in
  * by a scroll-driven animation where the browser has one.
  */
 import { getRelativeLocaleUrl } from 'astro:i18n';
@@ -21,7 +21,8 @@ const pro = getRelativeLocaleUrl(locale, serverPages.pro.path);
 // The store's address once the extension is published; the call to action until then.
 const getExtension = '#get';
 
-const placeholder = (name: string) => `/images/placeholders/${name}.svg`;
+const screen = (name: string) => `/images/screens/${name}.jpg`;
+const steps = ['step-1-new-tab', 'step-2-tools', 'step-3-review'];
 const chips = ['', 'chip-green', 'chip-lime', ''];
 const featureIcons = [
   // Offline: a cloud crossed out.
@@ -81,7 +82,7 @@ const arrow =
       </dl>
       <div class="fade-up delay-5 relative mt-16 w-full max-w-5xl">
         <img
-          src={placeholder('hero-newtab')}
+          src={screen('hero-terminal-tools')}
           width="1200"
           height="750"
           alt={t.hero.imageAlt}
@@ -167,7 +168,7 @@ const arrow =
               <p class="mt-3 max-w-md leading-relaxed text-muted-foreground">{step.body}</p>
             </div>
             <img
-              src={placeholder(`step-${i + 1}`)}
+              src={screen(steps[i])}
               width="800"
               height="500"
               alt={step.imageAlt}
@@ -202,7 +203,7 @@ const arrow =
       </div>
       <div class="reveal relative">
         <img
-          src={placeholder('review-diff')}
+          src={screen('review-diff')}
           width="1200"
           height="750"
           alt={t.review.imageAlt}

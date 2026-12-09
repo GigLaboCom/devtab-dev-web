@@ -715,7 +715,7 @@ const en = {
       sub: 'JSON, JWT, Base64, hashes, regular expressions, diffs and 38 more tools open with the tab. Compare code in a real editor, and review the changes your coding agents made in your local repositories.',
       ctaPrimary: 'Add to Chrome',
       ctaSecondary: 'See the tools',
-      imageAlt: 'A new tab with the developer tools',
+      imageAlt: 'The terminal in a Chrome tab, with the JWT tool open over it',
       stats: [
         { value: '44', label: 'tools' },
         { value: '6', label: 'languages' },
@@ -777,7 +777,7 @@ const en = {
         {
           title: 'Install the extension',
           body: 'Add it from the Chrome Web Store. It asks for no access to the sites you visit.',
-          imageAlt: 'Installing the extension',
+          imageAlt: 'The new tab after installing: search a tool or paste text',
         },
         {
           title: 'Open a new tab',
@@ -787,7 +787,7 @@ const en = {
         {
           title: 'Review before you commit',
           body: 'Install the companion app on macOS or Linux, and see the changes in your local repositories before you commit.',
-          imageAlt: 'Reviewing changes',
+          imageAlt: 'Reviewing the changes of a project before the commit',
         },
       ],
     },

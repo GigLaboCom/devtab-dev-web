@@ -689,7 +689,7 @@ export default {
       sub: 'JSON, JWT, Base64, Hashes, reguläre Ausdrücke, Diffs und 38 weitere Tools öffnen sich mit dem Tab. Vergleichen Sie Code in einem echten Editor und prüfen Sie die Änderungen, die Ihre Coding-Agenten in Ihren lokalen Repositories vorgenommen haben.',
       ctaPrimary: 'Zu Chrome hinzufügen',
       ctaSecondary: 'Tools ansehen',
-      imageAlt: 'Ein neuer Tab mit den Entwickler-Tools',
+      imageAlt: 'Das Terminal in einem Chrome-Tab, darüber das geöffnete JWT-Tool',
       stats: [
         { value: '44', label: 'Tools' },
         { value: '6', label: 'Sprachen' },
@@ -751,7 +751,7 @@ export default {
         {
           title: 'Erweiterung installieren',
           body: 'Fügen Sie sie über den Chrome Web Store hinzu. Sie verlangt keinen Zugriff auf die Websites, die Sie besuchen.',
-          imageAlt: 'Die Erweiterung wird installiert',
+          imageAlt: 'Der neue Tab nach der Installation: ein Tool suchen oder Text einfügen',
         },
         {
           title: 'Neuen Tab öffnen',
@@ -761,7 +761,7 @@ export default {
         {
           title: 'Prüfen, bevor Sie committen',
           body: 'Installieren Sie die Begleit-App auf macOS oder Linux und sehen Sie die Änderungen in Ihren lokalen Repositories, bevor Sie committen.',
-          imageAlt: 'Änderungen prüfen',
+          imageAlt: 'Die Änderungen eines Projekts vor dem Commit prüfen',
         },
       ],
     },

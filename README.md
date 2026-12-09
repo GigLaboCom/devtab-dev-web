@@ -149,7 +149,6 @@ src/brand/                the owner's mark (icon-16/48/128.svg, as the extension
 script/tool-docs-sync.ts  brings the extension's tool documentation into tool-docs/ (or checks the copies)
 script/icons.ts           writes the icon set and the share cards into public/ from src/brand/
 .claude/skills/           the project's skills: structured data, llms.txt, twins, share cards, the page checklist
-script/placeholders.ts    draws the home page's placeholder pictures into public/images/placeholders/
 tests/                    node:test, from the sources and from the build (dist/client/)
 ```
 
@@ -693,8 +692,10 @@ browser has one; `prefers-reduced-motion` turns it all off.
 
 The home page's copy is placeholder English (`landing` in `en.ts`, which
 the other catalogues take as it is until the owner's texts exist), and its
-pictures are placeholders, `public/images/placeholders/*.svg`, drawn by
-`node script/placeholders.ts` at the size the screenshots should have.
+pictures are the product's captures, `public/images/screens/*.jpg` (×2 of
+the size they are shown at), made by the extension's `scripts/promo/capture.mjs`
+on its demo data; the plan of the promotion assets is `store/promo-assets.md`
+in the docs repository.
 
 ## Icons
 
