@@ -243,7 +243,13 @@ export function ldJsonProblems(html: string, expected: ExpectedPage): string[] {
   }
   const videos = byType('VideoObject');
   const film = expected.tool?.video;
-  if (!film && videos.length > 0) problems.push('a VideoObject on a page without its film');
+  if (expected.home) {
+    // The promo film (src/lib/promoVideo.ts): one VideoObject, the extension's subject, on its own file.
+    const node = one('VideoObject');
+    if (!String(node.contentUrl ?? '').includes('/media/promo/'))
+      problems.push('the home VideoObject is not the promo film');
+    if (page.video === undefined) problems.push('the home WebPage does not name its video');
+  } else if (!film && videos.length > 0) problems.push('a VideoObject on a page without its film');
   if (film) {
     const node = one('VideoObject');
     for (const field of ['name', 'contentUrl', 'uploadDate'] as const) {

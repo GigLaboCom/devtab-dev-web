@@ -52,8 +52,8 @@ export interface LdJsonInput {
   logo: { url: string; width: number; height: number };
   /** The pages from the home page down to this one, this one last: absolute URLs and titles. */
   breadcrumbs: readonly { name: string; url: string }[];
-  /** On the home page: the extension the site is about. */
-  software?: { name: string; description: string };
+  /** On the home page: the extension the site is about, and its promo film when the page shows one. */
+  software?: { name: string; description: string; video?: NonNullable<ToolLd['video']> & { inLanguage: string } };
   /** On a tool page: the tool, its film and its questions (src/lib/tools/ld.ts). */
   tool?: ToolLd;
 }
@@ -113,7 +113,7 @@ export function pageGraph(input: LdJsonInput): { '@context': string; '@graph': N
       ...(withBreadcrumbs ? { breadcrumb: { '@id': breadcrumb } } : {}),
       ...(input.software ? { about: { '@id': software } } : {}),
       ...(tool ? { about: { '@id': app } } : {}),
-      ...(tool?.video ? { video: { '@id': video } } : {}),
+      ...(tool?.video || input.software?.video ? { video: { '@id': video } } : {}),
     },
     {
       '@type': 'WebSite',
@@ -154,7 +154,34 @@ export function pageGraph(input: LdJsonInput): { '@context': string; '@graph': N
       url: input.siteUrl,
       image: input.image,
       publisher: { '@id': organization },
+      ...(input.software.video ? { subjectOf: { '@id': video } } : {}),
     });
+    const film = input.software.video;
+    if (film) {
+      graph.push({
+        '@type': 'VideoObject',
+        '@id': video,
+        name: film.name,
+        description: film.description,
+        thumbnailUrl: [film.thumbnailUrl],
+        contentUrl: film.contentUrl,
+        encodingFormat: 'video/mp4',
+        duration: isoDuration(film.seconds),
+        uploadDate: film.uploadDate,
+        inLanguage: film.inLanguage,
+        ...(film.captionUrl
+          ? {
+              caption: {
+                '@type': 'MediaObject',
+                contentUrl: film.captionUrl,
+                encodingFormat: 'text/vtt',
+                inLanguage: film.inLanguage,
+              },
+            }
+          : {}),
+        publisher: { '@id': organization },
+      });
+    }
   }
   if (tool) {
     graph.push({

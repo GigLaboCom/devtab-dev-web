@@ -15,6 +15,7 @@ import { pages, type PageId } from '../lib/pages';
 import { serverPages, type ServerPageId } from '../lib/serverPages';
 import { analytics, analyticsSrc, consentScript, gtagBootstrap } from '../lib/analytics';
 import { breadcrumbPaths, ldJsonText, pageGraph, type ToolLd } from '../lib/ldjson';
+import { promoLd } from '../lib/promoVideo';
 import { documentTitle, modifiedOf, pageAt } from '../lib/seo';
 import { LOGO, shareCard } from '../brand/icons';
 import { siteUrl } from '../lib/site';
@@ -97,7 +98,7 @@ const ldJson =
                 name: level === path && doc ? doc.title : t.pages[pageAt(level) ?? 'home'].title,
                 url: getAbsoluteLocaleUrl(locale, level),
               })),
-          software: page === 'home' ? { name: t.site.name, description } : undefined,
+          software: page === 'home' ? { name: t.site.name, description, video: promoLd(origin) } : undefined,
           tool: doc?.ld,
         }),
       );

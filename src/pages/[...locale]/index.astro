@@ -12,6 +12,7 @@ import { getRelativeLocaleUrl } from 'astro:i18n';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { localeStaticPaths, messages, type Locale } from '../../i18n';
 import { serverPages } from '../../lib/serverPages';
+import { PROMO_CLIPS, PROMO_FILM } from '../../lib/promoVideo';
 
 export const getStaticPaths = localeStaticPaths;
 
@@ -23,6 +24,8 @@ const getExtension = '#get';
 
 const screen = (name: string) => `/images/screens/${name}.jpg`;
 const steps = ['step-1-new-tab', 'step-2-tools', 'step-3-review'];
+// The steps' clips, looping without sound as VoxWrite's sections do (src/lib/promoVideo.ts); the first step keeps its picture.
+const clips: (string | undefined)[] = [undefined, PROMO_CLIPS.tools.url, PROMO_CLIPS.projects.url];
 const chips = ['', 'chip-green', 'chip-lime', ''];
 const featureIcons = [
   // Offline: a cloud crossed out.
@@ -81,13 +84,17 @@ const arrow =
         ))}
       </dl>
       <div class="fade-up delay-5 relative mt-16 w-full max-w-5xl">
-        <img
-          src={screen('hero-terminal-tools')}
-          width="1200"
-          height="750"
-          alt={t.hero.imageAlt}
-          class="relative w-full rounded-2xl border border-border-strong shadow-(--shadow-card)"
-        />
+        <!-- The promo film (src/lib/promoVideo.ts): plays only when asked, with sound; English subtitles. -->
+        <video
+          class="relative aspect-video w-full rounded-2xl border border-border-strong bg-card shadow-(--shadow-card)"
+          controls
+          playsinline
+          preload="none"
+          poster={PROMO_FILM.poster.url}
+          aria-label={t.hero.imageAlt}>
+          <source src={PROMO_FILM.mp4.url} type="video/mp4" />
+          <track kind="subtitles" srclang={PROMO_FILM.language} label="English" src={PROMO_FILM.vtt.url} />
+        </video>
       </div>
     </div>
   </section>
@@ -167,14 +174,28 @@ const arrow =
               <h3 class="text-[1.375rem] font-bold tracking-tight">{step.title}</h3>
               <p class="mt-3 max-w-md leading-relaxed text-muted-foreground">{step.body}</p>
             </div>
-            <img
-              src={screen(steps[i])}
-              width="800"
-              height="500"
-              alt={step.imageAlt}
-              loading="lazy"
-              class="col-start-2 w-full rounded-xl border border-border md:col-start-3"
-            />
+            {clips[i] ? (
+              <video
+                class="col-start-2 aspect-video w-full rounded-xl border border-border bg-card md:col-start-3"
+                autoplay
+                muted
+                loop
+                playsinline
+                preload="metadata"
+                poster={screen(steps[i])}
+                aria-label={step.imageAlt}>
+                <source src={clips[i]} type="video/mp4" />
+              </video>
+            ) : (
+              <img
+                src={screen(steps[i])}
+                width="800"
+                height="500"
+                alt={step.imageAlt}
+                loading="lazy"
+                class="col-start-2 w-full rounded-xl border border-border md:col-start-3"
+              />
+            )}
           </li>
         ))}
       </ol>

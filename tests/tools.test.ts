@@ -574,10 +574,11 @@ test('a link out of a tool page opens apart with rel="nofollow noopener"; a link
   assert.ok(out > 0, 'the pages link out');
 });
 
-test('the sitemap names no video in a build without media, and declares the video namespace', async () => {
+test("the sitemap names no tool video in a build without media (only the home page's promo film), and declares the video namespace", async () => {
   const sitemap = await (await fetch(`${base}/sitemap.xml`)).text();
   assert.match(sitemap, /xmlns:video="http:\/\/www\.google\.com\/schemas\/sitemap-video\/1\.1"/);
-  assert.doesNotMatch(sitemap, /<video:video>/);
+  assert.equal(sitemap.match(/<video:video>/g)?.length ?? 0, locales.length, 'the promo film, once per home page');
+  assert.doesNotMatch(sitemap, /<video:content_loc>[^<]*\/media\/tools\//);
 });
 
 test('every tool page has a twin in its languages, the same text at both addresses, and none in the others', async () => {

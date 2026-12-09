@@ -12,7 +12,8 @@
  * alternates among those languages only. A tool page whose film this
  * build publishes, with its poster, carries it as a video entry (Google's
  * video sitemap extension): the same title, steps, poster, file, length and
- * day as the page's VideoObject (src/lib/tools/ld.ts). The tests check it
+ * day as the page's VideoObject (src/lib/tools/ld.ts). The home page carries
+ * the promo film the same way (src/lib/promoVideo.ts). The tests check it
  * against the pages the build actually wrote and the server's pages.
  */
 import type { APIRoute } from 'astro';
@@ -20,6 +21,7 @@ import { getAbsoluteLocaleUrl } from 'astro:i18n';
 import { defaultLocale, locales } from '../i18n';
 import { docsDefaultLocale, docsPages } from '../lib/docs/pages';
 import { framingModified } from '../lib/llms';
+import { promoLd } from '../lib/promoVideo';
 import { indexedPages } from '../lib/seo';
 import { toolModel } from '../lib/tools/data';
 import { toolLd } from '../lib/tools/ld';
@@ -29,6 +31,17 @@ const escapeXml = (value: string) =>
   value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 export const GET: APIRoute = ({ site }) => {
+  const film = promoLd(new URL('/', site).href);
+  const homeVideo = [
+    '    <video:video>',
+    `      <video:thumbnail_loc>${escapeXml(film.thumbnailUrl)}</video:thumbnail_loc>`,
+    `      <video:title>${escapeXml(film.name)}</video:title>`,
+    `      <video:description>${escapeXml(film.description)}</video:description>`,
+    `      <video:content_loc>${escapeXml(film.contentUrl)}</video:content_loc>`,
+    `      <video:duration>${film.seconds}</video:duration>`,
+    `      <video:publication_date>${film.uploadDate}</video:publication_date>`,
+    '    </video:video>',
+  ];
   const entries = indexedPages.flatMap(({ path, modified }) => {
     const alternates = [
       ...locales.map(locale => [locale, getAbsoluteLocaleUrl(locale, path)]),
@@ -42,6 +55,8 @@ export const GET: APIRoute = ({ site }) => {
         `    <loc>${escapeXml(getAbsoluteLocaleUrl(locale, path))}</loc>`,
         `    <lastmod>${modified}</lastmod>`,
         alternates,
+        // The home page's promo film (src/lib/promoVideo.ts), as its VideoObject gives it.
+        ...(path === '' ? homeVideo : []),
         '  </url>',
       ].join('\n'),
     );

@@ -995,6 +995,13 @@ change, or Hugo's `lastmod` when the page gives one, never the build's) and
   DEVTAB_BUILD_DRAFTS=1 pnpm build && pnpm preview
   ```
 
+- **Promo film.** The home page's hero is the 58 s promo film (sound,
+  plays only when asked, English subtitles) and steps 2 and 3 loop silent
+  clips of the tools and Projects, as VoxWrite's pages do; the files are in
+  `public/media/promo/` (about 8 MB, budget 10 MB), the film has a
+  VideoObject and a sitemap entry. No YouTube frame: see
+  `src/lib/promoVideo.ts`.
+
 - **Media.** The videos, posters, subtitles and pictures of steps are not
   in git: they are made from the tours by the extension (its
   `media.json` lists them with their hashes). A build publishes those it
