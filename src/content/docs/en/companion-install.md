@@ -279,7 +279,11 @@ to a program on your computer (the native messaging permission).
 
 Unpack the new release over the old programs (the same `cp` as above), or run `packaging/install-dev.sh` again in an
 updated source folder, then `devtab init` again. A running companion
-restarts on the new version; you do not need `devtab stop` first.
+restarts on the new version.
+
+On Linux, stop the programs before the `cp`: choose Quit in the tray icon's menu, which stops the companion and the
+tray program, or run `devtab stop` where there is no tray icon. `cp` cannot write over a program that is running and
+stops with `Text file busy`. `install-dev.sh` needs no stop, because it replaces the files instead of writing into them.
 
 ## Remove
 
