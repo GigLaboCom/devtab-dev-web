@@ -53,7 +53,9 @@ export interface LdJsonInput {
   /** The pages from the home page down to this one, this one last: absolute URLs and titles. */
   breadcrumbs: readonly { name: string; url: string }[];
   /** On the home page: the extension the site is about, and its promo film when the page shows one. */
-  software?: { name: string; description: string; video?: NonNullable<ToolLd['video']> & { inLanguage: string } };
+  software?: { name: string; description: string; video?: FilmLd };
+  /** On a docs page: its film on YouTube (front matter `youtube:`). */
+  video?: FilmLd;
   /** On a tool page: the tool, its film and its questions (src/lib/tools/ld.ts). */
   tool?: ToolLd;
 }
@@ -84,7 +86,37 @@ export interface ToolLd {
 export const isoDuration = (seconds: number) =>
   seconds >= 60 ? `PT${Math.floor(seconds / 60)}M${seconds % 60}S` : `PT${seconds}S`;
 
+import type { FilmLd } from './promoVideo.ts';
+
 type Node = Record<string, unknown>;
+
+/** A film's VideoObject: our file and subtitles, or YouTube's frame and page. */
+function filmNode(film: FilmLd, id: string, organization: string): Node {
+  return {
+    '@type': 'VideoObject',
+    '@id': id,
+    name: film.name,
+    description: film.description,
+    thumbnailUrl: [film.thumbnailUrl],
+    ...(film.contentUrl ? { contentUrl: film.contentUrl, encodingFormat: 'video/mp4' } : {}),
+    ...(film.embedUrl ? { embedUrl: film.embedUrl } : {}),
+    ...(film.url ? { url: film.url } : {}),
+    duration: isoDuration(film.seconds),
+    uploadDate: film.uploadDate,
+    inLanguage: film.inLanguage,
+    ...(film.captionUrl
+      ? {
+          caption: {
+            '@type': 'MediaObject',
+            contentUrl: film.captionUrl,
+            encodingFormat: 'text/vtt',
+            inLanguage: film.inLanguage,
+          },
+        }
+      : {}),
+    publisher: { '@id': organization },
+  };
+}
 
 export function pageGraph(input: LdJsonInput): { '@context': string; '@graph': Node[] } {
   const website = `${input.siteUrl}#website`;
@@ -113,7 +145,7 @@ export function pageGraph(input: LdJsonInput): { '@context': string; '@graph': N
       ...(withBreadcrumbs ? { breadcrumb: { '@id': breadcrumb } } : {}),
       ...(input.software ? { about: { '@id': software } } : {}),
       ...(tool ? { about: { '@id': app } } : {}),
-      ...(tool?.video || input.software?.video ? { video: { '@id': video } } : {}),
+      ...(tool?.video || input.software?.video || input.video ? { video: { '@id': video } } : {}),
     },
     {
       '@type': 'WebSite',
@@ -156,33 +188,9 @@ export function pageGraph(input: LdJsonInput): { '@context': string; '@graph': N
       publisher: { '@id': organization },
       ...(input.software.video ? { subjectOf: { '@id': video } } : {}),
     });
-    const film = input.software.video;
-    if (film) {
-      graph.push({
-        '@type': 'VideoObject',
-        '@id': video,
-        name: film.name,
-        description: film.description,
-        thumbnailUrl: [film.thumbnailUrl],
-        contentUrl: film.contentUrl,
-        encodingFormat: 'video/mp4',
-        duration: isoDuration(film.seconds),
-        uploadDate: film.uploadDate,
-        inLanguage: film.inLanguage,
-        ...(film.captionUrl
-          ? {
-              caption: {
-                '@type': 'MediaObject',
-                contentUrl: film.captionUrl,
-                encodingFormat: 'text/vtt',
-                inLanguage: film.inLanguage,
-              },
-            }
-          : {}),
-        publisher: { '@id': organization },
-      });
-    }
+    if (input.software.video) graph.push(filmNode(input.software.video, video, organization));
   }
+  if (input.video) graph.push(filmNode(input.video, video, organization));
   if (tool) {
     graph.push({
       '@type': 'SoftwareApplication',

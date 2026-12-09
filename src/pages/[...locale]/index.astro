@@ -13,6 +13,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import { localeStaticPaths, messages, type Locale } from '../../i18n';
 import { serverPages } from '../../lib/serverPages';
 import { PROMO_CLIPS, PROMO_FILM } from '../../lib/promoVideo';
+import YouTube from '../../components/YouTube.astro';
 
 export const getStaticPaths = localeStaticPaths;
 
@@ -84,17 +85,27 @@ const arrow =
         ))}
       </dl>
       <div class="fade-up delay-5 relative mt-16 w-full max-w-5xl">
-        <!-- The promo film (src/lib/promoVideo.ts): plays only when asked, with sound; English subtitles. -->
-        <video
-          class="relative aspect-video w-full rounded-2xl border border-border-strong bg-card shadow-(--shadow-card)"
-          controls
-          playsinline
-          preload="none"
-          poster={PROMO_FILM.poster.url}
-          aria-label={t.hero.imageAlt}>
-          <source src={PROMO_FILM.mp4.url} type="video/mp4" />
-          <track kind="subtitles" srclang={PROMO_FILM.language} label="English" src={PROMO_FILM.vtt.url} />
-        </video>
+        <!-- The promo film (src/lib/promoVideo.ts): on YouTube behind a facade, or our file, plays only when asked. -->
+        {PROMO_FILM.youtube ? (
+          <YouTube
+            id={PROMO_FILM.youtube}
+            title={PROMO_FILM.name}
+            poster={PROMO_FILM.poster.url}
+            playLabel={messages(locale).tools.play}
+            class="rounded-2xl border border-border-strong shadow-(--shadow-card)"
+          />
+        ) : (
+          <video
+            class="relative aspect-video w-full rounded-2xl border border-border-strong bg-card shadow-(--shadow-card)"
+            controls
+            playsinline
+            preload="none"
+            poster={PROMO_FILM.poster.url}
+            aria-label={t.hero.imageAlt}>
+            <source src={PROMO_FILM.mp4.url} type="video/mp4" />
+            <track kind="subtitles" srclang={PROMO_FILM.language} label="English" src={PROMO_FILM.vtt.url} />
+          </video>
+        )}
       </div>
     </div>
   </section>

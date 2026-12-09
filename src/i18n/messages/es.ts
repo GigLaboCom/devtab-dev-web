@@ -900,6 +900,7 @@ export default {
     video: 'Vídeo: {title}, {seconds} s, sin sonido.',
     videoPending: 'El vídeo de esta herramienta se está preparando. Los pasos de abajo dicen lo que mostrará.',
     subtitles: 'Subtítulos',
+    play: 'Reproducir el vídeo',
     shot: 'Imagen de un paso: {title}.',
     shotPending: 'La imagen de este paso se está preparando.',
     /** The breadcrumb of a tool page and of the list of tools: its label for screen readers, the first step. */

@@ -1,0 +1,58 @@
+---
+/**
+ * A film on YouTube behind a facade (src/lib/youtube.ts): our poster and a
+ * play button; YouTube's frame (youtube-nocookie.com) replaces them only
+ * after the click, and starts playing. Before it the page sends YouTube
+ * nothing. Without script the button is a link to the film on YouTube.
+ */
+import { youtubeEmbedUrl, youtubeWatchUrl } from '../lib/youtube';
+
+interface Props {
+  id: string;
+  title: string;
+  /** Our own picture shown until the click (not YouTube's, which would be a request to Google). */
+  poster: string;
+  /** The label of the play button, in the page's language. */
+  playLabel: string;
+  class?: string;
+}
+
+const { id, title, poster, playLabel, class: className = '' } = Astro.props;
+---
+
+<div
+  class:list={['relative aspect-video w-full overflow-hidden bg-card', className]}
+  data-youtube={id}
+  data-youtube-embed={youtubeEmbedUrl(id, true)}
+  data-youtube-title={title}>
+  <a
+    href={youtubeWatchUrl(id)}
+    class="group absolute inset-0 block"
+    aria-label={`${playLabel}: ${title}`}
+    data-youtube-play>
+    <img src={poster} alt="" class="h-full w-full object-cover" loading="lazy" />
+    <span
+      class="absolute top-1/2 left-1/2 flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-black/70 text-white transition group-hover:scale-110 group-hover:bg-black/85"
+      aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor">
+        <path d="M8 5v14l11-7z"></path>
+      </svg>
+    </span>
+  </a>
+</div>
+
+<script>
+  for (const box of document.querySelectorAll<HTMLElement>('[data-youtube]')) {
+    box.querySelector('[data-youtube-play]')?.addEventListener('click', event => {
+      event.preventDefault();
+      const frame = document.createElement('iframe');
+      frame.src = box.dataset.youtubeEmbed ?? '';
+      frame.title = box.dataset.youtubeTitle ?? '';
+      frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      frame.allowFullscreen = true;
+      frame.referrerPolicy = 'strict-origin-when-cross-origin';
+      frame.className = 'absolute inset-0 h-full w-full border-0';
+      box.replaceChildren(frame);
+    });
+  }
+</script>

@@ -17,6 +17,11 @@ export interface DocsFrontmatter {
   section: string;
   /** A shorter name for the sidebar and prev/next, when the title is long. */
   nav?: string;
+  /** Its film on YouTube (src/components/YouTube.astro), shown under the heading: the id, 11 characters. */
+  youtube?: string;
+  /** The film's title, and its length in whole seconds, for the page and its VideoObject. */
+  youtubeTitle?: string;
+  youtubeSeconds?: number;
 }
 
 const compiled = import.meta.glob<MarkdownInstance<DocsFrontmatter>>('../../content/docs/*/*.md', { eager: true });

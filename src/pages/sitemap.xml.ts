@@ -37,7 +37,10 @@ export const GET: APIRoute = ({ site }) => {
     `      <video:thumbnail_loc>${escapeXml(film.thumbnailUrl)}</video:thumbnail_loc>`,
     `      <video:title>${escapeXml(film.name)}</video:title>`,
     `      <video:description>${escapeXml(film.description)}</video:description>`,
-    `      <video:content_loc>${escapeXml(film.contentUrl)}</video:content_loc>`,
+    // Our file, or YouTube's frame when the film is there.
+    film.contentUrl
+      ? `      <video:content_loc>${escapeXml(film.contentUrl)}</video:content_loc>`
+      : `      <video:player_loc>${escapeXml(film.embedUrl ?? '')}</video:player_loc>`,
     `      <video:duration>${film.seconds}</video:duration>`,
     `      <video:publication_date>${film.uploadDate}</video:publication_date>`,
     '    </video:video>',

@@ -899,6 +899,7 @@ export default {
     video: 'Видео: {title}, {seconds} с, без звука.',
     videoPending: 'Видео об этом инструменте ещё делается. Шаги ниже говорят, что оно покажет.',
     subtitles: 'Субтитры',
+    play: 'Смотреть видео',
     shot: 'Картинка шага: {title}.',
     shotPending: 'Картинка этого шага ещё делается.',
     /** The breadcrumb of a tool page and of the list of tools: its label for screen readers, the first step. */

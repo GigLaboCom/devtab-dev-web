@@ -950,6 +950,7 @@ const en = {
     video: 'Video: {title}, {seconds} s, no sound.',
     videoPending: 'The video of this tool is being made. The steps below say what it will show.',
     subtitles: 'Subtitles',
+    play: 'Play the video',
     shot: 'Picture of a step: {title}.',
     shotPending: 'The picture of this step is being made.',
     /** The breadcrumb of a tool page and of the list of tools: its label for screen readers, the first step. */

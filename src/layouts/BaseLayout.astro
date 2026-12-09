@@ -15,7 +15,7 @@ import { pages, type PageId } from '../lib/pages';
 import { serverPages, type ServerPageId } from '../lib/serverPages';
 import { analytics, analyticsSrc, consentScript, gtagBootstrap } from '../lib/analytics';
 import { breadcrumbPaths, ldJsonText, pageGraph, type ToolLd } from '../lib/ldjson';
-import { promoLd } from '../lib/promoVideo';
+import { promoLd, type FilmLd } from '../lib/promoVideo';
 import { documentTitle, modifiedOf, pageAt } from '../lib/seo';
 import { LOGO, shareCard } from '../brand/icons';
 import { siteUrl } from '../lib/site';
@@ -60,6 +60,8 @@ interface DocPage {
   ld?: ToolLd | undefined;
   /** The steps of the page's visible breadcrumb, home first, this page last: the `BreadcrumbList` says the same. */
   breadcrumbs?: readonly { name: string; path: string }[] | undefined;
+  /** A docs page's film on YouTube. */
+  video?: FilmLd | undefined;
 }
 
 const { locale, page, doc, landing = false, refresh } = Astro.props;
@@ -100,6 +102,7 @@ const ldJson =
               })),
           software: page === 'home' ? { name: t.site.name, description, video: promoLd(origin) } : undefined,
           tool: doc?.ld,
+          video: doc?.video,
         }),
       );
 ---

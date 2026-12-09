@@ -7,7 +7,9 @@
  * sitemap. Unlike VoxWrite, the film is served from this site, not embedded
  * from YouTube: no frame of another site, no cookie, nothing for the cookie
  * banner, the policy stays `default-src 'self'`. When the film is on
- * YouTube, `youtube` gets its id; the file stays the page's player.
+ * YouTube, `youtube` gets its id: the hero then shows the YouTube facade
+ * (src/components/YouTube.astro) and the structured data points at YouTube;
+ * without an id, the file is the player exactly as before.
  *
  * The files are made by the extension's scripts/promo/film-render.mjs and
  * re-encoded for the web (film: 1280×720, H.264 CRF 25, AAC 128 k; clips:
@@ -16,6 +18,7 @@
  * 10 MB in git (now about 8 MB); anything bigger goes to a file host
  * outside the site, as VoxWrite's files-1 host is.
  */
+import { isYoutubeId, youtubeEmbedUrl, youtubeThumbnailUrl, youtubeWatchUrl } from './youtube.ts';
 
 export interface PromoFile {
   readonly url: string;
@@ -45,14 +48,46 @@ export const PROMO_CLIPS = {
   tools: { url: '/media/promo/tools.en.75663d8408.mp4', bytes: 682_914 },
 } as const satisfies Record<string, PromoFile>;
 
-/** The film as the structured data and the sitemap give it: absolute addresses on `origin`. */
-export const promoLd = (origin: string) => ({
-  name: PROMO_FILM.name,
-  description: PROMO_FILM.description,
-  thumbnailUrl: new URL(PROMO_FILM.poster.url, origin).href,
-  contentUrl: new URL(PROMO_FILM.mp4.url, origin).href,
-  captionUrl: new URL(PROMO_FILM.vtt.url, origin).href,
-  seconds: PROMO_FILM.seconds,
-  uploadDate: PROMO_FILM.uploadDate,
-  inLanguage: PROMO_FILM.language,
-});
+/** A film as the structured data and the sitemap give it (src/lib/ldjson.ts). */
+export interface FilmLd {
+  name: string;
+  description: string;
+  thumbnailUrl: string;
+  /** Our own file, when the film is served from the site. */
+  contentUrl?: string;
+  /** YouTube's frame and page, when the film is there. */
+  embedUrl?: string;
+  url?: string;
+  captionUrl?: string;
+  seconds: number;
+  uploadDate: string;
+  inLanguage: string;
+}
+
+/**
+ * The promo film as the structured data and the sitemap give it: with a
+ * YouTube id, YouTube's poster, frame and page (as VoxWrite's VideoObject);
+ * without one, our poster, file and subtitles on `origin`.
+ */
+export function promoLd(origin: string, youtube: string | null = PROMO_FILM.youtube): FilmLd {
+  const common = {
+    name: PROMO_FILM.name,
+    description: PROMO_FILM.description,
+    seconds: PROMO_FILM.seconds,
+    uploadDate: PROMO_FILM.uploadDate,
+    inLanguage: PROMO_FILM.language,
+  };
+  return isYoutubeId(youtube)
+    ? {
+        ...common,
+        thumbnailUrl: youtubeThumbnailUrl(youtube),
+        embedUrl: youtubeEmbedUrl(youtube),
+        url: youtubeWatchUrl(youtube),
+      }
+    : {
+        ...common,
+        thumbnailUrl: new URL(PROMO_FILM.poster.url, origin).href,
+        contentUrl: new URL(PROMO_FILM.mp4.url, origin).href,
+        captionUrl: new URL(PROMO_FILM.vtt.url, origin).href,
+      };
+}

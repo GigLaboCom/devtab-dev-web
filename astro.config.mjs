@@ -12,11 +12,18 @@ import { dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { readToolMedia } from './src/lib/tools/media.ts';
 import { toolPagesWith } from './src/lib/tools/pages.ts';
+import { PROMO_FILM } from './src/lib/promoVideo.ts';
+import { docsYoutubeIds, youtubeFrameHosts } from './src/lib/youtube.ts';
 
 /** @returns {`sha256-${string}`} */
 const sha256 = (/** @type {string} */ text) => `sha256-${createHash('sha256').update(text).digest('base64')}`;
 // The analytics of this build (PUBLIC_GA_ID, PUBLIC_GTM_ID), or none: src/lib/analytics.ts.
 const ga = analytics();
+// The hosts of films' frames: YouTube's when the promo film or a docs page has an id (src/lib/youtube.ts), else none.
+const frameHosts = youtubeFrameHosts([
+  PROMO_FILM.youtube,
+  ...docsYoutubeIds(fileURLToPath(new URL('./src/content/docs', import.meta.url))),
+]);
 // The tool pages' videos and pictures this build publishes (src/lib/tools/media.ts): the files found in the folder
 // DEVTAB_TOOL_MEDIA names, none without it. The pages get only the public half (addresses and sizes); the files are
 // copied into the build when it is done, and the development server serves them from where they are.
@@ -98,6 +105,10 @@ export default defineConfig({
               `connect-src 'self' ${GA_HOSTS.connect.join(' ')}`,
               `img-src 'self' ${GA_HOSTS.img.join(' ')}`,
             ])
+          : []),
+        // YouTube's privacy-enhanced frame, only when some film has an id (src/lib/youtube.ts); it loads after a click.
+        ...(frameHosts.length > 0
+          ? [/** @type {`frame-src ${string}`} */ (`frame-src 'self' ${frameHosts.join(' ')}`)]
           : []),
       ],
       // The theme's script in <head> is inline so that it runs before the first paint; it is allowed by its hash.

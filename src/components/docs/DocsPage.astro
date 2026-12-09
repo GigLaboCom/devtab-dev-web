@@ -8,6 +8,11 @@
  */
 import { getRelativeLocaleUrl } from 'astro:i18n';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import YouTube from '../YouTube.astro';
+import { isYoutubeId, youtubeEmbedUrl, youtubeThumbnailUrl, youtubeWatchUrl } from '../../lib/youtube';
+
+/** The picture under a docs film's play button until the click: the product's, not YouTube's. */
+const DOCS_POSTER = '/images/screens/hero-terminal-tools.jpg';
 import ToolCrumbs from '../tools/ToolCrumbs.astro';
 import WithAside from '../WithAside.astro';
 import { messages, type Locale } from '../../i18n';
@@ -27,6 +32,20 @@ const doc = docsDocument(page, locale);
 // The text, its placeholders filled and its links to unpublished tool pages left as text (src/lib/docs/placeholders.ts).
 const html = docsHtml(await doc.compiledContent(), linkableToolPaths(toolPages));
 const front = doc.frontmatter;
+// The page's film on YouTube (front matter `youtube:`), behind the facade; its VideoObject points at YouTube.
+const film = isYoutubeId(front.youtube) ? front.youtube : undefined;
+const video = film
+  ? {
+      name: front.youtubeTitle ?? front.title,
+      description: front.description,
+      thumbnailUrl: youtubeThumbnailUrl(film),
+      embedUrl: youtubeEmbedUrl(film),
+      url: youtubeWatchUrl(film),
+      seconds: front.youtubeSeconds ?? 60,
+      uploadDate: page.modified[locale] ?? '',
+      inLanguage: locale,
+    }
+  : undefined;
 const list = docsIn(locale).map(entry => {
   const its = docsDocument(entry, locale).frontmatter;
   return { entry, name: its.nav ?? its.title, section: its.section, href: getRelativeLocaleUrl(locale, entry.path) };
@@ -58,6 +77,7 @@ const breadcrumbs = [
     locales: page.locales,
     defaultLocale: docsDefaultLocale(page),
     breadcrumbs,
+    video,
   }}>
   <ToolCrumbs
     label={t.tools.crumbs.label}
@@ -114,6 +134,15 @@ const breadcrumbs = [
         <article class="docs-prose hyphens-auto break-words">
           <p class="eyebrow">{front.section}</p>
           <h1 class="mt-4 text-4xl font-extrabold tracking-tight sm:text-5xl">{front.title}</h1>
+          {film && (
+            <YouTube
+              id={film}
+              title={front.youtubeTitle ?? front.title}
+              poster={DOCS_POSTER}
+              playLabel={t.tools.play}
+              class="mt-8 rounded-2xl border border-border"
+            />
+          )}
           <Fragment set:html={html} />
         </article>
         {(previous || next) && (

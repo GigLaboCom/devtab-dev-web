@@ -912,6 +912,7 @@ export default {
     video: 'Video: {title}, {seconds} s, ohne Ton.',
     videoPending: 'Das Video zu diesem Tool entsteht gerade. Die Schritte unten sagen, was es zeigen wird.',
     subtitles: 'Untertitel',
+    play: 'Video abspielen',
     shot: 'Bild eines Schritts: {title}.',
     shotPending: 'Das Bild zu diesem Schritt entsteht gerade.',
     /** The breadcrumb of a tool page and of the list of tools: its label for screen readers, the first step. */

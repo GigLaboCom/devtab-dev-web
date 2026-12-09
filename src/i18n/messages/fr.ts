@@ -916,6 +916,7 @@ export default {
     videoPending:
       'La vidéo de cet outil est en cours de réalisation. Les étapes ci-dessous disent ce qu’elle montrera.',
     subtitles: 'Sous-titres',
+    play: 'Lire la vidéo',
     shot: 'Image d’une étape : {title}.',
     shotPending: 'L’image de cette étape est en cours de réalisation.',
     /** The breadcrumb of a tool page and of the list of tools: its label for screen readers, the first step. */

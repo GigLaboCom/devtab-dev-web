@@ -899,6 +899,7 @@ export default {
     video: 'Vídeo: {title}, {seconds} s, sem som.',
     videoPending: 'O vídeo desta ferramenta está sendo feito. As etapas abaixo dizem o que ele vai mostrar.',
     subtitles: 'Legendas',
+    play: 'Reproduzir o vídeo',
     shot: 'Imagem de uma etapa: {title}.',
     shotPending: 'A imagem desta etapa está sendo feita.',
     /** The breadcrumb of a tool page and of the list of tools: its label for screen readers, the first step. */

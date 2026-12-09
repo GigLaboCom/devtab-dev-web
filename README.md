@@ -999,8 +999,11 @@ change, or Hugo's `lastmod` when the page gives one, never the build's) and
   plays only when asked, English subtitles) and steps 2 and 3 loop silent
   clips of the tools and Projects, as VoxWrite's pages do; the files are in
   `public/media/promo/` (about 8 MB, budget 10 MB), the film has a
-  VideoObject and a sitemap entry. No YouTube frame: see
-  `src/lib/promoVideo.ts`.
+  VideoObject and a sitemap entry. With a YouTube id
+  (`PROMO_FILM.youtube`, or `youtube:` in a docs page's front matter) the
+  film is VoxWrite's YouTube embed behind a facade: our poster and a play
+  button, the youtube-nocookie.com frame only after the click, and
+  `frame-src` allows that host only in such a build (`src/lib/youtube.ts`).
 
 - **Media.** The videos, posters, subtitles and pictures of steps are not
   in git: they are made from the tours by the extension (its
