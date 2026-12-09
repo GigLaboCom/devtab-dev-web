@@ -20,6 +20,9 @@ import { docsYoutubeIds, youtubeFrameHosts } from './src/lib/youtube.ts';
 const sha256 = (/** @type {string} */ text) => `sha256-${createHash('sha256').update(text).digest('base64')}`;
 // The analytics of this build (PUBLIC_GA_ID, PUBLIC_GTM_ID), or none: src/lib/analytics.ts.
 const ga = analytics();
+// `astro dev`: Vite injects <style> tags and its client's scripts, which a policy of hashes would block, so the
+// development server sends no policy (tests/dev.test.ts); a build and `astro preview` keep it.
+const devServer = process.argv.includes('dev');
 // The hosts of films' frames: YouTube's when the promo film or a docs page has an id (src/lib/youtube.ts), else none.
 const frameHosts = youtubeFrameHosts([
   PROMO_FILM.youtube,
@@ -96,29 +99,31 @@ export default defineConfig({
     ],
     // Astro hashes its own scripts and styles into the policy; nothing else
     // runs, nothing loads from another host, and forms post only to the site.
-    csp: {
-      directives: [
-        "default-src 'self'",
-        "form-action 'self'",
-        "object-src 'none'",
-        "base-uri 'self'",
-        // Only the site may frame its pages, as X-Frame-Options: SAMEORIGIN says (the cluster's middleware).
-        "frame-ancestors 'self'",
-        // Google's hosts with analytics on (GA4, Tag Manager or both); Cloudflare's always (src/lib/cloudflare.ts).
-        // A container's Custom HTML tags or other vendors' tags are not allowed: they would need their hosts here.
-        `connect-src 'self' ${[...(ga ? GA_HOSTS.connect : []), ...CLOUDFLARE_CSP.connect].join(' ')}`,
-        ...(ga ? [/** @type {`img-src ${string}`} */ (`img-src 'self' ${GA_HOSTS.img.join(' ')}`)] : []),
-        // Cloudflare's challenge frame, and YouTube's privacy-enhanced frame only when some film has an id
-        // (src/lib/youtube.ts); it loads after a click.
-        `frame-src 'self' ${[...CLOUDFLARE_CSP.frame, ...frameHosts].join(' ')}`,
-      ],
-      // The theme's script in <head> is inline so that it runs before the first paint; it is allowed by its hash.
-      // With analytics on, so are gtag's queue and the consent script, and gtag.js may load from Google.
-      scriptDirective: {
-        resources: ["'self'", ...(ga ? GA_HOSTS.script : []), ...CLOUDFLARE_CSP.script],
-        hashes: [sha256(themeScript), ...(ga ? [sha256(gtagBootstrap(ga)), sha256(consentScript)] : [])],
-      },
-    },
+    csp: devServer
+      ? false
+      : {
+          directives: [
+            "default-src 'self'",
+            "form-action 'self'",
+            "object-src 'none'",
+            "base-uri 'self'",
+            // Only the site may frame its pages, as X-Frame-Options: SAMEORIGIN says (the cluster's middleware).
+            "frame-ancestors 'self'",
+            // Google's hosts with analytics on (GA4, Tag Manager or both); Cloudflare's always (src/lib/cloudflare.ts).
+            // A container's Custom HTML tags or other vendors' tags are not allowed: they would need their hosts here.
+            `connect-src 'self' ${[...(ga ? GA_HOSTS.connect : []), ...CLOUDFLARE_CSP.connect].join(' ')}`,
+            ...(ga ? [/** @type {`img-src ${string}`} */ (`img-src 'self' ${GA_HOSTS.img.join(' ')}`)] : []),
+            // Cloudflare's challenge frame, and YouTube's privacy-enhanced frame only when some film has an id
+            // (src/lib/youtube.ts); it loads after a click.
+            `frame-src 'self' ${[...CLOUDFLARE_CSP.frame, ...frameHosts].join(' ')}`,
+          ],
+          // The theme's script in <head> is inline so that it runs before the first paint; it is allowed by its hash.
+          // With analytics on, so are gtag's queue and the consent script, and gtag.js may load from Google.
+          scriptDirective: {
+            resources: ["'self'", ...(ga ? GA_HOSTS.script : []), ...CLOUDFLARE_CSP.script],
+            hashes: [sha256(themeScript), ...(ga ? [sha256(gtagBootstrap(ga)), sha256(consentScript)] : [])],
+          },
+        },
   },
 
   // No highlighting: it colours code with `style` attributes, which the policy blocks.
