@@ -1,6 +1,6 @@
 ---
 /**
- * The header of every page: the brand, the home page's sections, the
+ * The header of every page: the brand, the home page's sections, the docs, the
  * language and theme switches (the slot), signing in and the main action.
  * It stays on top while the page scrolls, over a blurred backdrop. Below
  * 1024 pixels the sections and signing in move into a menu (signing in shows
@@ -14,6 +14,7 @@
  */
 import { getRelativeLocaleUrl } from 'astro:i18n';
 import { messages, type Locale } from '../i18n';
+import { docsHrefIn } from '../lib/docs/links';
 import { serverPages } from '../lib/serverPages';
 import BrandMark from './BrandMark.astro';
 
@@ -32,6 +33,7 @@ const links = [
   { href: `${home}#how`, label: nav.how },
   { href: `${home}#review`, label: nav.review },
   { href: getRelativeLocaleUrl(locale, serverPages.pro.path), label: nav.pro },
+  { href: docsHrefIn(locale), label: t.docs.nav },
 ];
 const signIn = getRelativeLocaleUrl(locale, serverPages.signIn.path);
 const licences = getRelativeLocaleUrl(locale, serverPages.manage.path);

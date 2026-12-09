@@ -1,13 +1,15 @@
 ---
 /**
  * The footer of every page: the brand with its line, the home page's
- * sections, the account's pages, and the small print.
+ * sections, the documentation and support, the account's pages, and the
+ * small print.
  */
 import { getRelativeLocaleUrl } from 'astro:i18n';
 import { messages, type Locale } from '../i18n';
 import { analytics } from '../lib/analytics';
 import { legalPages } from '../lib/legal';
 import { pages } from '../lib/pages';
+import { docsHrefIn } from '../lib/docs/links';
 import { serverPages } from '../lib/serverPages';
 import BrandMark from './BrandMark.astro';
 
@@ -27,6 +29,13 @@ const columns = [
       { href: `${home}#features`, label: nav.features },
       { href: `${home}#how`, label: nav.how },
       { href: `${home}#review`, label: nav.review },
+    ],
+  },
+  {
+    title: t.docs.help,
+    links: [
+      { href: docsHrefIn(locale), label: t.docs.label },
+      { href: docsHrefIn(locale, 'support'), label: t.docs.support },
     ],
   },
   {
