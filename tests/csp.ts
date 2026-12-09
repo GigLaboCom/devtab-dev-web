@@ -9,10 +9,10 @@
  * hosts for analytics, and no other.
  */
 import { createHash } from 'node:crypto';
-import { GA_HOSTS, gaId } from '../src/lib/analytics.ts';
+import { analytics, GA_HOSTS } from '../src/lib/analytics.ts';
 
 /** The other hosts a policy may name: Google's for analytics, in a build with a GA4 id. */
-const analyticsHosts = new Set<string>(gaId() ? [...GA_HOSTS.script, ...GA_HOSTS.connect, ...GA_HOSTS.img] : []);
+const analyticsHosts = new Set<string>(analytics() ? [...GA_HOSTS.script, ...GA_HOSTS.connect, ...GA_HOSTS.img] : []);
 
 /** The directives every page's policy has, as astro.config.mjs states them. */
 export const requiredDirectives = ["default-src 'self'", "form-action 'self'", "object-src 'none'", "base-uri 'self'"];

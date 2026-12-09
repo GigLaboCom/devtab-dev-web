@@ -19,7 +19,7 @@
 import type { APIRoute } from 'astro';
 import { getAbsoluteLocaleUrl } from 'astro:i18n';
 import { defaultLocale, localePath, locales, messages, type Locale } from '../i18n';
-import { gaId } from '../lib/analytics';
+import { analytics, gaId, gtmId } from '../lib/analytics';
 import { plans } from '../lib/api/client';
 import { operator } from '../lib/operator';
 import { indexedPages, type IndexedPage } from '../lib/seo';
@@ -71,7 +71,7 @@ const build = {
     PUBLIC_LEGAL_REPRESENTATIVE: import.meta.env.PUBLIC_LEGAL_REPRESENTATIVE,
     PUBLIC_LEGAL_EMAIL: import.meta.env.PUBLIC_LEGAL_EMAIL,
   }),
-  analytics: gaId(import.meta.env.PUBLIC_GA_ID) !== undefined,
+  analytics: analytics(gaId(import.meta.env.PUBLIC_GA_ID), gtmId(import.meta.env.PUBLIC_GTM_ID)) !== undefined,
 };
 
 export const GET: APIRoute = async ({ params, site }) => {

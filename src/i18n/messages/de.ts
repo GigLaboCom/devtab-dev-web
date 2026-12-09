@@ -493,7 +493,7 @@ export default {
         {
           heading: 'Analyse und Cookies',
           paragraphs: [
-            'Diese Website kann Google Analytics 4 verwenden, um Besuche zu zählen. Solange Sie die Analyse nicht zulassen, erhält es nur Pings ohne Cookies und ohne Kennung. Besucher in der EU werden zuerst gefragt; um zu wissen, ob Sie dazugehören, fragt die Website unseren eigenen Server, der nur mit Ja oder Nein antwortet. Die Cookie-Richtlinie listet jedes Cookie und jeden gespeicherten Wert auf, und dort können Sie Ihre Auswahl ändern.',
+            'Diese Website kann Google Analytics 4, das über Google Tag Manager geladen werden kann, verwenden, um Besuche zu zählen. Solange Sie die Analyse nicht zulassen, erhält es nur Pings ohne Cookies und ohne Kennung. Besucher in der EU werden zuerst gefragt; um zu wissen, ob Sie dazugehören, fragt die Website unseren eigenen Server, der nur mit Ja oder Nein antwortet. Die Cookie-Richtlinie listet jedes Cookie und jeden gespeicherten Wert auf, und dort können Sie Ihre Auswahl ändern.',
           ],
           items: [],
         },
@@ -512,7 +512,7 @@ export default {
           paragraphs: ['Wir nutzen diese Dienste, jeden nur für seinen Teil:'],
           items: [
             'Supabase: unsere Datenbank und die Anmeldung;',
-            'Google: die Anmeldung mit Google, wenn Sie sie wählen, und Google Analytics, wenn Sie es zulassen;',
+            'Google: die Anmeldung mit Google, wenn Sie sie wählen, und Google Analytics und Google Tag Manager, wenn Sie sie zulassen;',
             'Stripe (und Link, wo Stripe das Abonnement verkauft): Zahlungen;',
             'unser Hosting-Anbieter, unser Maildienst und verschlüsselte Backups.',
           ],
@@ -580,7 +580,7 @@ export default {
         essential:
           'Erforderlich, damit die Website funktioniert: Anmelden, Kaufen und das Merken Ihrer Auswahl hier, etwa des Designs und dieser Einwilligung. Sie lassen sich nicht abschalten und werden nur gesetzt, wenn Sie nutzen, was sie braucht.',
         analytics:
-          'Lassen uns Besuche zählen und sehen, welche Seiten gelesen werden, damit wir die Website verbessern können. Wir verwenden Google Analytics 4. Solange Sie sie nicht zulassen, erhält es nur Pings ohne Cookies und ohne Kennung.',
+          'Lassen uns Besuche zählen und sehen, welche Seiten gelesen werden, damit wir die Website verbessern können. Wir verwenden Google Analytics 4, das über Google Tag Manager geladen werden kann. Solange Sie sie nicht zulassen, erhält es nur Pings ohne Cookies und ohne Kennung.',
         marketing:
           'Würden Partnern erlauben, Ihnen passende Werbung zu zeigen. Diese Website zeigt keine Werbung und setzt derzeit keine solchen Cookies.',
         personalization:
@@ -625,7 +625,8 @@ export default {
         },
         ga: {
           name: '_ga, _ga_*',
-          purpose: 'Google Analytics 4: unterscheidet Besuche, nur wenn Sie Analyse zulassen',
+          purpose:
+            'Google Analytics 4 (auch über Google Tag Manager): unterscheidet Besuche, nur wenn Sie Analyse zulassen',
           duration: '2 Jahre',
           category: 'Analyse',
         },

@@ -602,6 +602,7 @@ them), so none is a secret:
 | ----------------------------- | -------- | ------------------------------------------------------ |
 | `SITE_URL`                    | yes      | the canonical address (pages, sitemap, robots.txt)     |
 | `PUBLIC_GA_ID`                | no       | the GA4 measurement id; unset: no analytics, no banner |
+| `PUBLIC_GTM_ID`               | no       | the Google Tag Manager container id (`GTM-…`)          |
 | `PUBLIC_LEGAL_NAME`           | no       | the provider's name on the legal pages                 |
 | `PUBLIC_LEGAL_ADDRESS`        | no       | its postal address, lines separated by `;`             |
 | `PUBLIC_LEGAL_REPRESENTATIVE` | no       | who represents the provider                            |
@@ -627,7 +628,7 @@ Every page carries a content security policy (`security.csp` in
 `default-src 'self'`, `form-action 'self'`, `object-src 'none'`,
 `base-uri 'self'`, and for scripts and styles `'self'` plus the hashes of
 Astro's own. Nothing loads from another host and forms post only to the site.
-A build given a GA4 id is the one exception: its policy adds Google's hosts
+A build given a GA4 or a Tag Manager id is the one exception: its policy adds Google's hosts
 to `script-src`, `connect-src` and `img-src`, and the hashes of the two
 analytics scripts ([Analytics and cookies](#analytics-and-cookies)).
 A `style` attribute or a page's own script in its markup would be blocked:
@@ -757,6 +758,21 @@ owner's design gallery uses (`src/lib/analytics.ts` says it all):
   ```bash
   PUBLIC_GA_ID=G-XXXXXXXXXX pnpm build     # and the tests with the same value
   ```
+
+- **Google Tag Manager**: `PUBLIC_GTM_ID` (`GTM-` and 4 to 12 letters or
+  digits; malformed fails the build), set for production as the Actions
+  variable of the same name. Either id turns analytics, the banner and
+  the policy's Google hosts on. With a container the first script, after
+  the same consent default, starts it as Google's snippet does
+  (`gtm.start`) and gtm.js loads instead of gtag.js; the consent updates
+  are unchanged, so tags in the container honour Consent Mode. Configure
+  GA4 inside the container: with both ids set, gtag also configures the
+  GA4 id itself, and a GA4 tag for the same id in the container would
+  count every page twice. The policy allows only Google's tag and analytics
+  hosts and the two scripts' hashes: Custom HTML tags, other vendors' tags
+  and GTM's preview mode are blocked, and would need their hosts and hashes
+  added to `astro.config.mjs` (and `GA_HOSTS`). No `<noscript>` iframe: it
+  would need `frame-src`.
 
 - **Before gtag.js loads**, every storage but security is `denied`
   (`gtag('consent', 'default', …)`): until the visitor chooses, GA4 gets only

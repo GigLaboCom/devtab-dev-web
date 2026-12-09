@@ -7,7 +7,17 @@
  */
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { consentScript, GA_HOSTS, gaId, gtagBootstrap, gtagSrc } from '../src/lib/analytics.ts';
+import {
+  analytics,
+  analyticsSrc,
+  consentScript,
+  GA_HOSTS,
+  gaId,
+  gtagBootstrap,
+  gtagSrc,
+  gtmId,
+  gtmSrc,
+} from '../src/lib/analytics.ts';
 
 test('the build takes a GA4 measurement id, none when it is empty, and refuses anything else', () => {
   assert.equal(gaId(''), undefined);
@@ -49,4 +59,32 @@ test('analytics names only https hosts of Google', () => {
   for (const host of [...GA_HOSTS.script, ...GA_HOSTS.connect, ...GA_HOSTS.img]) {
     assert.match(host, /^https:\/\/\*\.(googletagmanager|google-analytics|analytics\.google)\.com$/);
   }
+});
+
+test('the build takes a Tag Manager container id, none when it is empty, and refuses anything else', () => {
+  assert.equal(gtmId(''), undefined);
+  assert.equal(gtmId(' GTM-5DFCTFDH '), 'GTM-5DFCTFDH');
+  for (const wrong of ['G-ABC123XYZ9', 'gtm-5dfctfdh', 'GTM-', 'GTM-ABC', 'GTM-ABCDEFGHIJKLM', "GTM-AB'CD"]) {
+    assert.throws(() => gtmId(wrong), /PUBLIC_GTM_ID/, wrong);
+  }
+});
+
+test('either id turns analytics on; with a container, gtm.js loads and starts after the consent default', () => {
+  assert.equal(analytics('', ''), undefined);
+  assert.deepEqual(analytics('G-ABC123XYZ9', ''), { ga: 'G-ABC123XYZ9' });
+  assert.deepEqual(analytics('', 'GTM-5DFCTFDH'), { gtm: 'GTM-5DFCTFDH' });
+  assert.equal(analyticsSrc({ ga: 'G-ABC123XYZ9' }), gtagSrc('G-ABC123XYZ9'));
+  assert.equal(analyticsSrc({ gtm: 'GTM-5DFCTFDH', ga: 'G-ABC123XYZ9' }), gtmSrc('GTM-5DFCTFDH'));
+  assert.equal(gtmSrc('GTM-5DFCTFDH'), 'https://www.googletagmanager.com/gtm.js?id=GTM-5DFCTFDH');
+
+  const only = gtagBootstrap({ gtm: 'GTM-5DFCTFDH' });
+  assert.doesNotThrow(() => new Function(only));
+  assert.doesNotMatch(only, /'config'/);
+  assert.match(only, /'gtm\.start': new Date\(\)\.getTime\(\), event: 'gtm\.js'/);
+  assert.ok(only.indexOf("'consent', 'default'") < only.indexOf('gtm.start'), 'the default before the container');
+
+  const both = gtagBootstrap({ ga: 'G-ABC123XYZ9', gtm: 'GTM-5DFCTFDH' });
+  assert.doesNotThrow(() => new Function(both));
+  assert.match(both, /gtag\('config', "G-ABC123XYZ9"\);\nwindow\.dataLayer\.push\(\{ 'gtm\.start'/);
+  assert.equal(gtagBootstrap('G-ABC123XYZ9'), gtagBootstrap({ ga: 'G-ABC123XYZ9' }));
 });

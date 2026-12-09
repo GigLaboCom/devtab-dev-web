@@ -485,7 +485,7 @@ export default {
         {
           heading: 'Analíticas y cookies',
           paragraphs: [
-            'Este sitio web puede usar Google Analytics 4 para contar las visitas. Hasta que permitas las analíticas, solo recibe pings sin cookies, sin identificador. A los visitantes de la UE se les pregunta primero; para saber si lo eres, el sitio web consulta a nuestro propio servidor, que responde solo sí o no. La política de cookies enumera cada cookie y cada valor almacenado, y allí puedes cambiar tu elección.',
+            'Este sitio web puede usar Google Analytics 4, que puede cargarse mediante Google Tag Manager, para contar las visitas. Hasta que permitas las analíticas, solo recibe pings sin cookies, sin identificador. A los visitantes de la UE se les pregunta primero; para saber si lo eres, el sitio web consulta a nuestro propio servidor, que responde solo sí o no. La política de cookies enumera cada cookie y cada valor almacenado, y allí puedes cambiar tu elección.',
           ],
           items: [],
         },
@@ -504,7 +504,7 @@ export default {
           paragraphs: ['Usamos estos servicios, cada uno solo para su parte:'],
           items: [
             'Supabase: nuestra base de datos y el inicio de sesión;',
-            'Google: el inicio de sesión con Google, si lo eliges, y Google Analytics, si lo permites;',
+            'Google: el inicio de sesión con Google, si lo eliges, y Google Analytics y Google Tag Manager, si los permites;',
             'Stripe (y Link, cuando Stripe vende la suscripción): los pagos;',
             'nuestro proveedor de alojamiento, nuestro servicio de correo y las copias de seguridad cifradas.',
           ],
@@ -572,7 +572,7 @@ export default {
         essential:
           'Necesarias para que el sitio funcione: iniciar sesión, comprar y recordar las opciones que eliges aquí, como el tema y este consentimiento. No se pueden desactivar y solo se crean cuando usas lo que las necesita.',
         analytics:
-          'Nos permiten contar las visitas y ver qué páginas se leen, para poder mejorar el sitio. Usamos Google Analytics 4. Hasta que las permitas, solo recibe pings sin cookies y sin identificador.',
+          'Nos permiten contar las visitas y ver qué páginas se leen, para poder mejorar el sitio. Usamos Google Analytics 4, que puede cargarse mediante Google Tag Manager. Hasta que las permitas, solo recibe pings sin cookies y sin identificador.',
         marketing:
           'Permitirían a socios mostrarte publicidad relevante. Este sitio no muestra ninguna y ahora no crea ninguna de estas cookies.',
         personalization:
@@ -616,7 +616,8 @@ export default {
         },
         ga: {
           name: '_ga, _ga_*',
-          purpose: 'Google Analytics 4: distingue las visitas, solo cuando permites las analíticas',
+          purpose:
+            'Google Analytics 4 (también mediante Google Tag Manager): distingue las visitas, solo cuando permites las analíticas',
           duration: '2 años',
           category: 'Analíticas',
         },

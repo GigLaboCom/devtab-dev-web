@@ -133,6 +133,7 @@ jobs:
           build-args: |
             SITE_URL=${{ vars.SITE_URL }}
             PUBLIC_GA_ID=${{ vars.PUBLIC_GA_ID }}
+            PUBLIC_GTM_ID=${{ vars.PUBLIC_GTM_ID }}
             PUBLIC_LEGAL_NAME=${{ vars.PUBLIC_LEGAL_NAME }}
             PUBLIC_LEGAL_ADDRESS=${{ vars.PUBLIC_LEGAL_ADDRESS }}
             PUBLIC_LEGAL_REPRESENTATIVE=${{ vars.PUBLIC_LEGAL_REPRESENTATIVE }}

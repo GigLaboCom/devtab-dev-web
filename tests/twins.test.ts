@@ -12,7 +12,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import test from 'node:test';
 import { defaultLocale, locales } from '../src/i18n/config.ts';
-import { gaId } from '../src/lib/analytics.ts';
+import { analytics } from '../src/lib/analytics.ts';
 import { agentFileCache } from '../src/lib/llms.ts';
 import { operator } from '../src/lib/operator.ts';
 import { pages } from '../src/lib/pages.ts';
@@ -159,7 +159,7 @@ test("every twin is plain Markdown with absolute links and one heading, and carr
 
 test("the cookie policy's twin lists Google Analytics' cookies exactly when the build has analytics", async () => {
   const markdown = await twinOf(defaultLocale, 'cookies/');
-  assert.equal(markdown.includes(catalogues.en.pages.cookies.items.ga.name), gaId() !== undefined);
+  assert.equal(markdown.includes(catalogues.en.pages.cookies.items.ga.name), analytics() !== undefined);
 });
 
 test("the legal texts' twins name the provider as their pages do: the build's values, not the server's", async () => {

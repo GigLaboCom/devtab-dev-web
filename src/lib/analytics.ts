@@ -18,6 +18,16 @@
  *   applied to gtag on every page (`consentScript`). The cookie policy page
  *   (/cookies/) changes it, and so does the footer's "Cookie settings".
  *
+ * - Google Tag Manager instead of, or beside, it: `PUBLIC_GTM_ID` (GTM-…).
+ *   Either id may be set. With a container id the first script also starts
+ *   the container (`gtm.start`, as Google's snippet does) after the consent
+ *   default, and gtm.js loads; GA4 is then best configured inside the
+ *   container. With both ids gtag also configures the GA4 id directly
+ *   (two page views, if the container fires GA4 for the same id too). The
+ *   policy allows Google's tag and analytics hosts only: a container's
+ *   Custom HTML tags, or tags of other vendors, are blocked by it and would
+ *   need their hosts and hashes added here.
+ *
  * Both scripts are inline so that they run before gtag.js; the content
  * security policy allows them by their hashes, which astro.config.mjs
  * computes from these same texts, and adds Google's hosts only when the id
@@ -34,6 +44,27 @@ export function gaId(raw: string | undefined = process.env.PUBLIC_GA_ID): string
   return id;
 }
 
+/** The Google Tag Manager container id the build was given, or none; a malformed one fails the build. */
+export function gtmId(raw: string | undefined = process.env.PUBLIC_GTM_ID): string | undefined {
+  const id = raw?.trim();
+  if (!id) return undefined;
+  if (!/^GTM-[A-Z0-9]{4,12}$/.test(id)) {
+    throw new Error(`PUBLIC_GTM_ID is "${id}", not a Google Tag Manager container id (GTM-XXXXXXX)`);
+  }
+  return id;
+}
+
+/** The analytics of the build: its GA4 id and its container id, either or both; none means no analytics. */
+export interface Analytics {
+  ga?: string;
+  gtm?: string;
+}
+
+/** The build's analytics, or undefined when it has neither id. */
+export function analytics(ga: string | undefined = gaId(), gtm: string | undefined = gtmId()): Analytics | undefined {
+  return ga || gtm ? { ...(ga ? { ga } : {}), ...(gtm ? { gtm } : {}) } : undefined;
+}
+
 /** The hosts GA4 needs, by directive, as Google's CSP guide lists them for GA4. */
 export const GA_HOSTS = {
   script: ['https://*.googletagmanager.com'],
@@ -44,6 +75,14 @@ export const GA_HOSTS = {
 /** gtag.js for the id: the one script loaded from another host. */
 export const gtagSrc = (id: string) => `https://www.googletagmanager.com/gtag/js?id=${id}`;
 
+/** gtm.js for the container id. */
+export const gtmSrc = (id: string) => `https://www.googletagmanager.com/gtm.js?id=${id}`;
+
+/** The scripts the page loads from Google: gtm.js with a container, else gtag.js. */
+export function analyticsSrc(a: Analytics): string {
+  return a.gtm ? gtmSrc(a.gtm) : gtagSrc(a.ga as string);
+}
+
 /** The key the visitor's choice is kept under in localStorage. */
 export const CONSENT_KEY = 'devtab-consent';
 
@@ -53,10 +92,11 @@ export type ConsentCategory = (typeof consentCategories)[number];
 
 /**
  * The first script: gtag's queue, every storage denied until the visitor
- * chooses (`wait_for_update` gives a stored choice time to arrive), and the
- * id's configuration, which sends the page view.
+ * chooses (`wait_for_update` gives a stored choice time to arrive), the GA4
+ * id's configuration, which sends the page view, and the container's start.
  */
-export function gtagBootstrap(id: string): string {
+export function gtagBootstrap(a: Analytics | string): string {
+  const { ga, gtm } = typeof a === 'string' ? { ga: a, gtm: undefined } : a;
   return `window.dataLayer = window.dataLayer || [];
 window.gtag = function gtag() { window.dataLayer.push(arguments); };
 gtag('consent', 'default', {
@@ -70,7 +110,7 @@ gtag('consent', 'default', {
   wait_for_update: 500,
 });
 gtag('js', new Date());
-gtag('config', ${JSON.stringify(id)});`;
+${ga ? `gtag('config', ${JSON.stringify(ga)});` : ''}${gtm ? `${ga ? '\n' : ''}window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });` : ''}`;
 }
 
 /**

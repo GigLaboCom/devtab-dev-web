@@ -25,6 +25,7 @@ import { serverPages } from '../src/lib/serverPages.ts';
 import { siteUrl } from '../src/lib/site.ts';
 import { cspProblems, directives, metaPolicy } from './csp.ts';
 import { STRIPE_CSP } from '../src/lib/checkout.ts';
+import { analytics, GA_HOSTS } from '../src/lib/analytics.ts';
 import { tags, text } from './html.ts';
 import { documentTitle } from '../src/lib/seo.ts';
 import { expectedPage, headProblems, ldJsonProblems } from './seo.ts';
@@ -1053,8 +1054,16 @@ test('with DEVTAB_STRIPE_CHECKOUT_UI=embedded, /pro/ and /pro/checkout/ carry th
     assert.ok(found.get('script-src')?.includes("'self'"), `${path}: the site's own scripts`);
     for (const host of STRIPE_CSP.script) assert.ok(found.get('script-src')?.includes(host), `${path}: script ${host}`);
     assert.deepEqual(found.get('frame-src'), [...STRIPE_CSP.frame], `${path}: frames`);
-    assert.deepEqual(found.get('connect-src'), ["'self'", ...STRIPE_CSP.connect], `${path}: calls`);
-    assert.deepEqual(found.get('img-src'), ["'self'", ...STRIPE_CSP.img], `${path}: pictures`);
+    assert.deepEqual(
+      found.get('connect-src'),
+      ["'self'", ...(analytics() ? GA_HOSTS.connect : []), ...STRIPE_CSP.connect],
+      `${path}: calls`,
+    );
+    assert.deepEqual(
+      found.get('img-src'),
+      ["'self'", ...(analytics() ? GA_HOSTS.img : []), ...STRIPE_CSP.img],
+      `${path}: pictures`,
+    );
     assert.equal(found.get('default-src')?.join(' '), "'self'");
     assert.equal(found.get('form-action')?.join(' '), "'self'", `${path}: forms still post only to the site`);
   }

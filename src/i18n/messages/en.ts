@@ -506,7 +506,7 @@ const en = {
         {
           heading: 'Analytics and cookies',
           paragraphs: [
-            'This website may use Google Analytics 4 to count visits. Until you allow analytics, it receives only cookieless pings, without an identifier. Visitors in the EU are asked first; to know whether you are, the website asks our own server, which answers only yes or no. The cookie policy lists every cookie and stored value, and there you can change your choice.',
+            'This website may use Google Analytics 4, which may be loaded through Google Tag Manager, to count visits. Until you allow analytics, it receives only cookieless pings, without an identifier. Visitors in the EU are asked first; to know whether you are, the website asks our own server, which answers only yes or no. The cookie policy lists every cookie and stored value, and there you can change your choice.',
           ],
           items: [],
         },
@@ -525,7 +525,7 @@ const en = {
           paragraphs: ['We use these services, each only for its part:'],
           items: [
             'Supabase: our database and sign-in;',
-            'Google: signing in with Google if you choose it, and Google Analytics if you allow it;',
+            'Google: signing in with Google if you choose it, and Google Analytics and Google Tag Manager if you allow them;',
             'Stripe (and Link, where Stripe sells the subscription): payments;',
             'our hosting provider, our mail service, and encrypted backups.',
           ],
@@ -604,7 +604,7 @@ const en = {
         essential:
           'Needed for the site to work: signing in, buying, and remembering the choices you make here, such as your theme and this consent. They cannot be switched off and are set only when you use what needs them.',
         analytics:
-          'Let us count visits and see which pages are read, so that we can improve the site. We use Google Analytics 4. Until you allow them, it receives only cookieless pings, without an identifier.',
+          'Let us count visits and see which pages are read, so that we can improve the site. We use Google Analytics 4, which may be loaded through Google Tag Manager. Until you allow them, it receives only cookieless pings, without an identifier.',
         marketing: 'Would let partners show you relevant advertising. This site shows none and sets none of them now.',
         personalization: 'Would let the site remember more of your preferences. This site sets none of them now.',
       },
@@ -646,7 +646,8 @@ const en = {
         },
         ga: {
           name: '_ga, _ga_*',
-          purpose: 'Google Analytics 4: tells visits apart, only when you allow analytics',
+          purpose:
+            'Google Analytics 4 (also through Google Tag Manager): tells visits apart, only when you allow analytics',
           duration: '2 years',
           category: 'Analytics',
         },

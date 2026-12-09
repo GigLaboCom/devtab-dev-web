@@ -5,7 +5,7 @@ import { defineConfig } from 'astro/config';
 import { defaultLocale, locales } from './src/i18n/config.ts';
 import { createHash } from 'node:crypto';
 import { siteUrl } from './src/lib/site.ts';
-import { consentScript, GA_HOSTS, gaId, gtagBootstrap } from './src/lib/analytics.ts';
+import { analytics, consentScript, GA_HOSTS, gtagBootstrap } from './src/lib/analytics.ts';
 import { themeScript } from './src/lib/themeScript.ts';
 import { copyFileSync, createReadStream, mkdirSync } from 'node:fs';
 import { dirname } from 'node:path';
@@ -15,8 +15,8 @@ import { toolPagesWith } from './src/lib/tools/pages.ts';
 
 /** @returns {`sha256-${string}`} */
 const sha256 = (/** @type {string} */ text) => `sha256-${createHash('sha256').update(text).digest('base64')}`;
-// The GA4 measurement id of this build (PUBLIC_GA_ID), or none: src/lib/analytics.ts.
-const ga = gaId();
+// The analytics of this build (PUBLIC_GA_ID, PUBLIC_GTM_ID), or none: src/lib/analytics.ts.
+const ga = analytics();
 // The tool pages' videos and pictures this build publishes (src/lib/tools/media.ts): the files found in the folder
 // DEVTAB_TOOL_MEDIA names, none without it. The pages get only the public half (addresses and sizes); the files are
 // copied into the build when it is done, and the development server serves them from where they are.
@@ -91,7 +91,8 @@ export default defineConfig({
         "form-action 'self'",
         "object-src 'none'",
         "base-uri 'self'",
-        // With analytics on, GA4 may send its pings to Google's hosts (and nothing else may).
+        // With analytics on (GA4, Tag Manager or both), Google's hosts may get its pings (and nothing else may).
+        // A container's Custom HTML tags or other vendors' tags are not allowed: they would need their hosts here.
         ...(ga
           ? /** @type {const} */ ([
               `connect-src 'self' ${GA_HOSTS.connect.join(' ')}`,
