@@ -764,5 +764,6 @@ export default {
     heading: 'Страница не найдена',
     message: 'По этому адресу страницы нет.',
     home: 'На главную',
+    tools: 'Все инструменты',
   },
 } satisfies Messages;

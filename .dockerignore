@@ -1,0 +1,15 @@
+.git
+.github
+.claude
+.state
+.scratch
+.astro
+node_modules
+dist
+dist-drafts
+target
+supabase/.temp
+supabase/.branches
+.env
+.env.*
+*.log

@@ -1,19 +1,42 @@
 ---
+/**
+ * The site's 404, rendered by the server for every address without a page,
+ * in the language of the address's prefix (`/ru/…` in Russian), English for
+ * any other address (no prefix, or one the site lacks: `/it/…`). Never a
+ * redirect and never the browser's language: the address alone decides. Not
+ * indexed; links the home page and, where that language has one, the list of
+ * tools; its language switch offers every home page.
+ */
 import { getRelativeLocaleUrl } from 'astro:i18n';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { defaultLocale, messages } from '../i18n';
+import { defaultLocale, localeOfParam, messages } from '../i18n';
+import { toolIndex } from '../lib/tools/pages';
 
-// A static 404 cannot know the locale of the address that missed: it answers
-// in the default locale, and its language switch offers every home page.
-const t = messages(defaultLocale).notFound;
+export const prerender = false;
+
+const first = Astro.url.pathname.split('/')[1] ?? '';
+const locale = (first === '' ? null : localeOfParam(first)) ?? defaultLocale;
+const t = messages(locale).notFound;
+const tools = toolIndex?.locales.includes(locale) ?? false;
+Astro.response.status = 404;
+Astro.response.headers.set('Cache-Control', 'no-store');
 ---
 
-<BaseLayout locale={defaultLocale}>
+<BaseLayout locale={locale}>
   <h1 class="text-4xl font-semibold tracking-tight">{t.heading}</h1>
   <p class="mt-4 text-lg">{t.message}</p>
-  <p class="mt-6">
-    <a href={getRelativeLocaleUrl(defaultLocale, '')} class="underline underline-offset-4">
-      {t.home}
-    </a>
-  </p>
+  <ul class="mt-6 flex flex-wrap gap-x-6 gap-y-2">
+    <li>
+      <a href={getRelativeLocaleUrl(locale, '')} class="underline underline-offset-4">
+        {t.home}
+      </a>
+    </li>
+    {tools && (
+      <li>
+        <a href={getRelativeLocaleUrl(locale, 'tools/')} class="underline underline-offset-4">
+          {t.tools}
+        </a>
+      </li>
+    )}
+  </ul>
 </BaseLayout>

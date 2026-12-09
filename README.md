@@ -208,8 +208,14 @@ tests/                    node:test, from the sources and from the build (dist/c
   window or text wider than its box. It saves a screenshot of the page with
   the most text, in the language that makes it longest, to
   `.scratch/layout/`. Run it after adding a language or a long string.
-- The 404 answers in English, the default locale: a static host serves one
-  404 for every address. Its switch links each locale's home page.
+- **The 404** is rendered by the server (`src/pages/404.astro`,
+  `prerender = false`) with status 404 and `Cache-Control: no-store`, in the
+  language of the address's prefix (`/ru/nothing/` in Russian), in English
+  for any other address (no prefix, `/en/…`, a language the site lacks:
+  `/it/…`): the address alone decides, never the browser's language and
+  never a redirect. Not indexed; it links the home page and, where that
+  language has one, the list of tools; its switch links each locale's home
+  page.
 - **Working translations.** German, Spanish, French and Brazilian
   Portuguese are working translations of the working English texts, and
   their catalogues and mails say so: once the owner approves the English,
@@ -569,6 +575,50 @@ answers carry, unchanged:
 
 It must not add `X-Robots-Tag: noindex` to them, nor rewrite `.md`
 addresses to pages.
+
+### The site's image
+
+`Dockerfile` builds the site and its server into one image (Node, port
+4321, `node dist/server/entry.mjs`). `.github/workflows/image.yml` publishes
+it as `ghcr.io/giglabocom/devtab-dev-web`, for linux/amd64 and linux/arm64,
+with OCI labels, provenance and an SBOM, **only from a version tag**:
+
+```sh
+git tag -a v0.1.0 -m "Site v0.1.0" && git push origin v0.1.0
+```
+
+It first scans the history for secrets and runs `pnpm check`; the image is
+tagged `0.1.0`, `0.1`, `0`, `latest` and `sha-<commit>`. Branches and pull
+requests only build it, without pushing (`ci.yml`, job `image`). The
+package's visibility is set public once, in the package's settings on
+GitHub, after its first publish.
+
+The build's values are the repository's **Actions variables** (Settings →
+Secrets and variables → Actions → Variables), given to the build as build
+arguments; none is in the repository. All are public (every page carries
+them), so none is a secret:
+
+| Variable                      | Required | Becomes                                                |
+| ----------------------------- | -------- | ------------------------------------------------------ |
+| `SITE_URL`                    | yes      | the canonical address (pages, sitemap, robots.txt)     |
+| `PUBLIC_GA_ID`                | no       | the GA4 measurement id; unset: no analytics, no banner |
+| `PUBLIC_LEGAL_NAME`           | no       | the provider's name on the legal pages                 |
+| `PUBLIC_LEGAL_ADDRESS`        | no       | its postal address, lines separated by `;`             |
+| `PUBLIC_LEGAL_REPRESENTATIVE` | no       | who represents the provider                            |
+| `PUBLIC_LEGAL_EMAIL`          | no       | the legal pages' contact address                       |
+| `DEVTAB_BUILD_DRAFTS`         | no       | `1`: the draft tool pages are built too                |
+
+The server's values (["The site's configuration"](#the-sites-configuration):
+the API's address, the Supabase project and its publishable key, the
+extension ids…) are not baked in: the deployment sets them as environment
+variables, from its own configuration and sealed secrets.
+
+To try the image locally:
+
+```sh
+docker build -t devtab-web --build-arg SITE_URL=https://devtab.dev .
+docker run --rm -p 4321:4321 devtab-web
+```
 
 ## Content security policy
 

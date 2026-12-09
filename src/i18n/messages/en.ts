@@ -958,6 +958,7 @@ const en = {
     heading: 'Page not found',
     message: 'There is no page at this address.',
     home: 'Go to the home page',
+    tools: 'All tools',
   },
 };
 

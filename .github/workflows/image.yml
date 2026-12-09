@@ -1,0 +1,158 @@
+# Publishes the site's image, and only from a version tag: push `v1.2.3` and
+# this scans the history for secrets, runs the site's checks, then builds
+# ghcr.io/giglabocom/devtab-dev-web for linux/amd64 and linux/arm64 and pushes
+# it as {1.2.3, 1.2, 1, latest, sha-<commit>}, with OCI labels, provenance
+# and an SBOM. No branch, pull request or manual run publishes anything.
+#
+#   git tag -a v0.1.0 -m "Site v0.1.0" && git push origin v0.1.0
+#
+# Build-time values come only from the repository's Actions variables
+# (README.md, "The site's image"); the server's runtime values are the
+# deployment's, never baked into the image. Every action is pinned to a full
+# commit SHA, its tag in the comment.
+
+name: image
+
+on:
+  push:
+    tags: ['v*.*.*']
+
+concurrency:
+  group: image-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+env:
+  REGISTRY: ghcr.io
+  # Pinned rather than derived from github.repository: a rename would move the
+  # published image silently. Keep in sync with README.md, "The site's image".
+  IMAGE_NAME: giglabocom/devtab-dev-web
+
+jobs:
+  secrets:
+    name: secrets
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Install gitleaks
+        env:
+          GITLEAKS_VERSION: 8.30.1
+          GITLEAKS_SHA256: 551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
+        run: |
+          mkdir -p "$RUNNER_TEMP/bin"
+          curl -sSfL -o "$RUNNER_TEMP/gitleaks.tar.gz" \
+            "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          echo "${GITLEAKS_SHA256}  $RUNNER_TEMP/gitleaks.tar.gz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/gitleaks.tar.gz" -C "$RUNNER_TEMP/bin" gitleaks
+          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+      - name: Secrets in the git history
+        run: gitleaks git --config .gitleaks.toml --redact --no-banner --verbose .
+
+  site:
+    name: site
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+      - name: Enable corepack (pnpm from packageManager)
+        run: corepack enable
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm check
+
+  image:
+    name: image
+    needs: [secrets, site]
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: The tag is a version
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          [[ "$GITHUB_REF" == refs/tags/* && "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+([.-].+)?$ ]] || {
+            echo "Not a version tag: $GITHUB_REF" >&2
+            exit 1
+          }
+      - name: The build's values are set
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
+        run: |
+          [[ -n "$SITE_URL" ]] || { echo "Set the Actions variable SITE_URL (README.md, \"The site's image\")." >&2; exit 1; }
+      - uses: docker/setup-qemu-action@99012661954931238ded8c8b007157a8430204e1 # v4.4.0
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+      - name: Log in to GHCR
+        uses: docker/login-action@dbcb813823bdd20940b903addbd779551569679f # v4.6.0
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Tags and labels
+        id: meta
+        uses: docker/metadata-action@dc802804100637a589fabce1cb79ff13a1411302 # v6.2.0
+        with:
+          images: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}
+          flavor: |
+            latest=auto
+          tags: |
+            type=semver,pattern={{version}}
+            type=semver,pattern={{major}}.{{minor}}
+            type=semver,pattern={{major}}
+            type=sha
+          labels: |
+            org.opencontainers.image.title=devtab-dev-web
+            org.opencontainers.image.description=The product site of DevTab.Dev and its Node server
+            org.opencontainers.image.vendor=GigLabo
+      - name: Build and push
+        id: push
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: .
+          platforms: linux/amd64,linux/arm64
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          annotations: ${{ steps.meta.outputs.annotations }}
+          build-args: |
+            SITE_URL=${{ vars.SITE_URL }}
+            PUBLIC_GA_ID=${{ vars.PUBLIC_GA_ID }}
+            PUBLIC_LEGAL_NAME=${{ vars.PUBLIC_LEGAL_NAME }}
+            PUBLIC_LEGAL_ADDRESS=${{ vars.PUBLIC_LEGAL_ADDRESS }}
+            PUBLIC_LEGAL_REPRESENTATIVE=${{ vars.PUBLIC_LEGAL_REPRESENTATIVE }}
+            PUBLIC_LEGAL_EMAIL=${{ vars.PUBLIC_LEGAL_EMAIL }}
+            DEVTAB_BUILD_DRAFTS=${{ vars.DEVTAB_BUILD_DRAFTS }}
+          cache-from: type=gha,scope=devtab-dev-web
+          cache-to: type=gha,scope=devtab-dev-web,mode=max
+          provenance: mode=max
+          sbom: true
+      - name: Summary
+        env:
+          TAGS: ${{ steps.meta.outputs.tags }}
+          DIGEST: ${{ steps.push.outputs.digest }}
+        run: |
+          {
+            echo "### Published"
+            echo
+            echo '```'
+            echo "$TAGS"
+            echo '```'
+            echo
+            echo "Digest: \`$DIGEST\`"
+          } >> "$GITHUB_STEP_SUMMARY"

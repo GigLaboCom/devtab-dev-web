@@ -777,5 +777,6 @@ export default {
     heading: 'Page introuvable',
     message: 'Il n’y a aucune page à cette adresse.',
     home: 'Aller à la page d’accueil',
+    tools: 'Tous les outils',
   },
 } satisfies Messages;

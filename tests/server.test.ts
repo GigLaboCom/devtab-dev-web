@@ -536,10 +536,17 @@ test('/pro/ says so when no plan is offered, and when the API cannot be reached,
 
 test("a server page under no locale, or under the default locale's own prefix, is not found", async () => {
   // Italian is one of Chrome's languages the site lacks; a prefix is the tag in lower case, exactly.
-  for (const path of ['/it/pro/', '/pt-BR/pro/', '/pt_BR/pro/', '/en/pro/', '/ru/ru/pro/']) {
+  // The 404 speaks the language of an implemented prefix (/ru/ru/pro/), English otherwise.
+  for (const [path, words] of [
+    ['/it/pro/', en],
+    ['/pt-BR/pro/', en],
+    ['/pt_BR/pro/', en],
+    ['/en/pro/', en],
+    ['/ru/ru/pro/', ru],
+  ] as const) {
     const { status, html } = await get(path);
     assert.equal(status, 404, path);
-    assert.ok(text(html).includes(en.notFound.message), `${path}: the site's 404 page`);
+    assert.ok(text(html).includes(words.notFound.message), `${path}: the site's 404 page`);
   }
 });
 
@@ -969,10 +976,14 @@ test('a method that is off is not offered, and its pages and endpoints are not f
   const signIn = await page('/sign-in/', '', emailOnly);
   assert.deepEqual(actions(signIn.html), ['/auth/sign-in/']);
   assert.ok(!hrefs(signIn.html).some(href => /google|sign-up|forgot/.test(href)), 'no other method');
-  for (const path of ['/sign-up/', '/ru/forgot-password/', '/reset-password/']) {
+  for (const [path, catalogue] of [
+    ['/sign-up/', en],
+    ['/ru/forgot-password/', ru],
+    ['/reset-password/', en],
+  ] as const) {
     const { status, text: words } = await page(path, '', emailOnly);
     assert.equal(status, 404, path);
-    assert.ok(words.includes(en.notFound.message), `${path}: the site's 404 page`);
+    assert.ok(words.includes(catalogue.notFound.message), `${path}: the site's 404 page`);
   }
   const google = await fetch(`${emailOnly}/auth/google/?locale=en`, { redirect: 'manual' });
   assert.equal(google.status, 404);

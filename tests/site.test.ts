@@ -19,6 +19,7 @@ import { serverPages } from '../src/lib/serverPages.ts';
 import { siteUrl } from '../src/lib/site.ts';
 import { toolDefaultLocale, toolIndex, toolPages } from '../src/lib/tools/pages.ts';
 import { twinPaths } from '../src/lib/twins.ts';
+import { startBuiltServer } from './built-server.ts';
 import { cspProblems } from './csp.ts';
 import { decode, tags } from './html.ts';
 
@@ -114,7 +115,7 @@ test('the language switch links the same page in every locale and marks the curr
   }
 });
 
-test('every built page is a listed page, apart from the 404', () => {
+test('every built page is a listed page', () => {
   const expected = new Set([
     ...pagePaths.flatMap(path => locales.map(locale => fileOf(locale, path))),
     // A tool page, in the languages it is written in (src/lib/tools/pages.ts, from tool-docs/pages.json).
@@ -122,7 +123,7 @@ test('every built page is a listed page, apart from the 404', () => {
     // The list of tools, in the languages that have a tool page.
     ...(toolIndex?.locales ?? []).map(locale => fileOf(locale, 'tools/')),
   ]);
-  const unlisted = files(dist, '.html').filter(file => !expected.has(file) && relative(dist, file) !== '404.html');
+  const unlisted = files(dist, '.html').filter(file => !expected.has(file));
   assert.deepEqual(
     unlisted.map(file => relative(dist, file)),
     [],
@@ -231,13 +232,28 @@ test('robots.txt allows everything and points at the sitemap and /llms.txt', () 
   assert.doesNotMatch(robots, /^Disallow:/m, 'a page blocked here could never show its noindex');
 });
 
-test('the 404 page is not indexed and answers in the default locale', () => {
-  const html = readFileSync(join(dist, '404.html'), 'utf8');
-  assert.equal(tags(html, 'html')[0]?.get('lang'), defaultLocale);
-  assert.ok(
-    tags(html, 'meta').some(meta => meta.get('name') === 'robots' && /noindex/.test(meta.get('content') ?? '')),
-  );
-  assert.ok(!tags(html, 'link').some(link => link.get('rel') === 'canonical'), 'no canonical URL');
+test("the 404 answers 404 in the language of the address's prefix, English elsewhere, and is not indexed", async () => {
+  const base = await startBuiltServer();
+  const cases: [string, string][] = [
+    ['/no-such-page/', defaultLocale],
+    ['/it/no-such-page/', defaultLocale],
+    ['/en/no-such-page/', defaultLocale],
+    ...locales
+      .filter(locale => locale !== defaultLocale)
+      .map((locale): [string, string] => [`/${locale.toLowerCase()}/no-such-page/`, locale]),
+  ];
+  for (const [path, locale] of cases) {
+    const response = await fetch(`${base}${path}`, { redirect: 'manual' });
+    assert.equal(response.status, 404, path);
+    assert.equal(response.headers.get('cache-control'), 'no-store', path);
+    const html = await response.text();
+    assert.equal(tags(html, 'html')[0]?.get('lang'), locale, path);
+    assert.ok(
+      tags(html, 'meta').some(meta => meta.get('name') === 'robots' && /noindex/.test(meta.get('content') ?? '')),
+      path,
+    );
+    assert.ok(!tags(html, 'link').some(link => link.get('rel') === 'canonical'), `${path}: no canonical URL`);
+  }
 });
 
 test('internal links and references reach a file of the build', () => {

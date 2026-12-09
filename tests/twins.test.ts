@@ -177,7 +177,7 @@ test("the legal texts' twins name the provider as their pages do: the build's va
   }
 });
 
-test('every indexed static page links its twin in its head; the 404 links none', () => {
+test('every indexed static page links its twin in its head; the 404 links none', async () => {
   for (const { path } of Object.values(pages)) {
     for (const locale of locales) {
       const html = readFileSync(join(dist, pathOf(locale, path), 'index.html'), 'utf8');
@@ -191,7 +191,7 @@ test('every indexed static page links its twin in its head; the 404 links none',
       );
     }
   }
-  assert.ok(!readFileSync(join(dist, '404.html'), 'utf8').includes('text/markdown'));
+  assert.ok(!(await (await fetch(`${base}/no-such-page/`)).text()).includes('text/markdown'));
 });
 
 test('/llms.txt names every twin', async () => {

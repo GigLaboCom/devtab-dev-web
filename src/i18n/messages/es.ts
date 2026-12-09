@@ -761,5 +761,6 @@ export default {
     heading: 'Página no encontrada',
     message: 'No hay ninguna página en esta dirección.',
     home: 'Ir a la página de inicio',
+    tools: 'Todas las herramientas',
   },
 } satisfies Messages;

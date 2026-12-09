@@ -777,5 +777,6 @@ export default {
     heading: 'Seite nicht gefunden',
     message: 'Unter dieser Adresse gibt es keine Seite.',
     home: 'Zur Startseite',
+    tools: 'Alle Tools',
   },
 } satisfies Messages;

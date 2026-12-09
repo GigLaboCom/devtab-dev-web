@@ -8,6 +8,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import test from 'node:test';
+import { startBuiltServer } from './built-server.ts';
 import { LOGO, OG_IMAGE, rasterIcons } from '../src/brand/icons.ts';
 import { locales } from '../src/i18n/config.ts';
 import { breadcrumbPaths, ldJsonText, pageGraph } from '../src/lib/ldjson.ts';
@@ -113,8 +114,9 @@ test("the structured data's logo and image are files of the build", () => {
   for (const file of [LOGO.file, OG_IMAGE.file]) assert.ok(existsSync(join(dist, file)), `${file} is built`);
 });
 
-test('the 404 carries no structured data', () => {
-  assert.deepEqual(ldJsonBlocks(readFileSync(join(dist, '404.html'), 'utf8')), []);
+test('the 404 carries no structured data', async () => {
+  const base = await startBuiltServer();
+  assert.deepEqual(ldJsonBlocks(await (await fetch(`${base}/no-such-page/`)).text()), []);
 });
 
 test('the structured data check catches a price, a wrong name, a stale date and a dangling reference', () => {
