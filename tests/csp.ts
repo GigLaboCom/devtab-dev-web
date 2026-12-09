@@ -12,6 +12,10 @@ import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { analytics, GA_HOSTS } from '../src/lib/analytics.ts';
 import { CLOUDFLARE_CSP } from '../src/lib/cloudflare.ts';
+import { PROMO_HOST } from '../src/lib/promoVideo.ts';
+
+/** The promo films' file host (src/lib/promoVideo.ts): allowed for pictures and media only. */
+const promoOrigin = PROMO_HOST ? new URL(PROMO_HOST).origin : null;
 
 /** The other hosts a policy may name: Cloudflare's (src/lib/cloudflare.ts), and Google's for analytics in a build with a GA4 id. */
 const analyticsHosts = new Set<string>([
@@ -66,6 +70,7 @@ export function cspProblems(html: string, policy = metaPolicy(html)): string[] {
   for (const [name, sources] of found) {
     for (const source of sources) {
       if (analyticsHosts.has(source)) continue;
+      if (source === promoOrigin && (name === 'img-src' || name === 'media-src')) continue;
       if (!/^'(self|none|sha256-[A-Za-z0-9+/=]+)'$/.test(source)) problems.push(`${name} allows ${source}`);
     }
   }

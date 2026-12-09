@@ -22,6 +22,7 @@ import { toolDefaultLocale, toolIndex, toolPages } from '../src/lib/tools/pages.
 import { twinPaths } from '../src/lib/twins.ts';
 import { startBuiltServer } from './built-server.ts';
 import { cspProblems, metaPolicy, staticHeaderPolicies } from './csp.ts';
+import { PROMO_HOST } from '../src/lib/promoVideo.ts';
 import { decode, tags } from './html.ts';
 
 const dist = new URL('../dist/client/', import.meta.url).pathname;
@@ -304,6 +305,8 @@ test('the built pages load nothing from another host', () => {
   // A build given a GA4 or Tag Manager id loads gtag.js or gtm.js from Google, and nothing else from another host.
   const ga = analytics();
   const allowed = new Set(ga ? [analyticsSrc(ga)] : []);
+  // The home page's film, poster and clips in the other five languages come from their file host (src/lib/promoVideo.ts).
+  const promoOrigin = PROMO_HOST ? new URL(PROMO_HOST).origin : null;
   const absolute = /^(?:[a-z][a-z0-9+.-]*:)?\/\//i;
   for (const file of files(dist, '.html')) {
     const html = readFileSync(file, 'utf8');
@@ -317,7 +320,9 @@ test('the built pages load nothing from another host', () => {
         if (name === 'a' && key === 'href' && /\bnoopener\b/.test(attributes)) continue;
         for (const candidate of value.split(/,\s*/).map(part => part.trim().split(/\s+/)[0])) {
           if (!absolute.test(candidate) || (name === 'script' && allowed.has(candidate))) continue;
-          if (new URL(candidate, origin).origin !== origin) foreign.push(`${where}: <${name} ${key}="${value}">`);
+          const from = new URL(candidate, origin).origin;
+          if (from === promoOrigin && ['video', 'source'].includes(name) && ['src', 'poster'].includes(key)) continue;
+          if (from !== origin) foreign.push(`${where}: <${name} ${key}="${value}">`);
         }
       }
     }

@@ -21,8 +21,12 @@
  * Languages (docs: store/promo-assets.md §10): the film and the clips are
  * made in all six languages (~8 MB each, 48 MB in all: over the budget), so
  * the other five live on a file host, `PROMO_HOST`, under the names of
- * `PROMO_HOSTED`. Until the host exists (`PROMO_HOST` null) every page gets
- * the English files from git; `promoFor(locale)` picks.
+ * `PROMO_HOSTED`: the R2 bucket `devtab-dev-media` behind its custom domain
+ * media.devtab.dev (since 2026-12-09). Their subtitles (well under 1 KB each)
+ * stay in git, served by the site: a cross-origin `<track>` would need
+ * `crossorigin` on the video and so CORS on the host for the film too.
+ * Without a host (`PROMO_HOST` null) every page gets the English files from
+ * git; `promoFor(locale)` picks.
  */
 import type { Locale } from '../i18n';
 import { isYoutubeId, youtubeEmbedUrl, youtubeThumbnailUrl, youtubeWatchUrl } from './youtube.ts';
@@ -56,11 +60,12 @@ export const PROMO_CLIPS = {
 } as const satisfies Record<string, PromoFile>;
 
 /**
- * The file host of the other languages' films, e.g.
- * `https://files-1.devtab.dev/promo/` (a path on the cluster's file host,
- * as VoxWrite's files-1) — null until it exists: then English everywhere.
+ * The file host of the other languages' films, posters and clips: the R2
+ * bucket `devtab-dev-media` with its custom domain (not the cluster). The
+ * site's policy allows its origin in `img-src` and `media-src`
+ * (astro.config.mjs). Null would mean English everywhere.
  */
-export const PROMO_HOST: string | null = null;
+export const PROMO_HOST: string | null = 'https://media.devtab.dev/promo/';
 
 export interface HostedPromo {
   readonly film: PromoFile;
@@ -71,8 +76,9 @@ export interface HostedPromo {
 
 /**
  * The other languages' files on `PROMO_HOST` (names relative to it, hashed as
- * the English ones): made 2026-12-09, kept in the docs repository under
- * store/assets/<lang>/video/web/ until they are uploaded.
+ * the English ones), made 2026-12-09 (sources: docs repository,
+ * store/assets/<lang>/video/web/). The `vtt` names are the site's own files
+ * under /media/promo/, not the host's.
  */
 export const PROMO_HOSTED: Partial<Record<Locale, HostedPromo>> = {
   ru: {
@@ -161,7 +167,7 @@ export function promoFor(
   const at = (name: string) => new URL(name, host).href;
   return {
     mp4: at(files.film.url),
-    vtt: at(files.vtt.url),
+    vtt: `/media/promo/${files.vtt.url}`,
     poster: at(files.poster),
     clips: { projects: at(files.clips.projects.url), tools: at(files.clips.tools.url) },
     language: locale,

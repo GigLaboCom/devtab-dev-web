@@ -26,6 +26,7 @@ import { siteUrl } from '../src/lib/site.ts';
 import { CLOUDFLARE_CSP } from '../src/lib/cloudflare.ts';
 import { cspProblems, directives, metaPolicy } from './csp.ts';
 import { STRIPE_CSP } from '../src/lib/checkout.ts';
+import { PROMO_HOST } from '../src/lib/promoVideo.ts';
 import { analytics, GA_HOSTS } from '../src/lib/analytics.ts';
 import { tags, text } from './html.ts';
 import { documentTitle } from '../src/lib/seo.ts';
@@ -1084,7 +1085,7 @@ test('with DEVTAB_STRIPE_CHECKOUT_UI=embedded, /pro/ and /pro/checkout/ carry th
     );
     assert.deepEqual(
       found.get('img-src'),
-      ["'self'", ...(analytics() ? GA_HOSTS.img : []), ...STRIPE_CSP.img],
+      ["'self'", ...(analytics() ? GA_HOSTS.img : []), new URL(PROMO_HOST!).origin, ...STRIPE_CSP.img],
       `${path}: pictures`,
     );
     assert.equal(found.get('default-src')?.join(' '), "'self'");

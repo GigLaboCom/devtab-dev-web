@@ -17,10 +17,19 @@ const de: HostedPromo = {
   },
 };
 
-test('without a host every language gets the English files from git', () => {
-  assert.equal(PROMO_HOST, null);
-  for (const locale of ['en', 'ru', 'de', 'es', 'fr', 'pt-BR'] as const) {
+test('the host is media.devtab.dev and every language has its files there', () => {
+  assert.equal(PROMO_HOST, 'https://media.devtab.dev/promo/');
+  for (const locale of ['ru', 'de', 'es', 'fr', 'pt-BR'] as const) {
     const p = promoFor(locale);
+    assert.equal(p.language, locale);
+    assert.ok(p.mp4.startsWith('https://media.devtab.dev/promo/'));
+    assert.match(p.vtt, /^\/media\/promo\/promo\.[a-zA-Z-]+\.[0-9a-f]{10}\.vtt$/);
+  }
+});
+
+test('without a host every language gets the English files from git', () => {
+  for (const locale of ['en', 'ru', 'de', 'es', 'fr', 'pt-BR'] as const) {
+    const p = promoFor(locale, null);
     assert.equal(p.mp4, PROMO_FILM.mp4.url);
     assert.equal(p.language, 'en');
   }
@@ -29,7 +38,7 @@ test('without a host every language gets the English files from git', () => {
 test('with a host a language it has gets its own film, subtitles, poster and clips', () => {
   const p = promoFor('de', 'https://files.example/promo/', { de });
   assert.equal(p.mp4, 'https://files.example/promo/promo.de.0123456789.mp4');
-  assert.equal(p.vtt, 'https://files.example/promo/promo.de.0123456789.vtt');
+  assert.equal(p.vtt, '/media/promo/promo.de.0123456789.vtt');
   assert.equal(p.clips.tools, 'https://files.example/promo/tools.de.0123456789.mp4');
   assert.equal(p.language, 'de');
   assert.equal(p.trackLabel, 'Deutsch');
