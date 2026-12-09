@@ -396,7 +396,7 @@ export default {
       description:
         'O que a extensão DevTab.Dev, seu app complementar e este site coletam, por quê, onde é guardado e por quanto tempo, e como exercer seus direitos.',
       heading: 'Política de privacidade',
-      updated: 'Última atualização: 1º de dezembro de 2026',
+      updated: 'Última atualização: 9 de dezembro de 2026',
       intro:
         'O DevTab.Dev foi feito para manter seu trabalho no seu computador. Esta política explica o que a extensão, o app complementar dela e este site fazem com dados, e o pouco que recebemos.',
       sections: [
@@ -411,9 +411,32 @@ export default {
           heading: 'A extensão',
           paragraphs: [
             'As ferramentas rodam no seu navegador e nunca enviam o que você digita, cola ou abre nelas. Suas configurações, e o histórico das ferramentas enquanto você o mantém ativado, ficam no armazenamento da extensão no seu dispositivo; os segredos no histórico são guardados apenas criptografados com sua senha mestra. Você pode apagá-los a qualquer momento na extensão.',
-            'A extensão não pede acesso aos sites que você visita. Se você permitir, ela lê seus sites mais visitados e os ícones deles para mostrá-los na nova guia; isso fica no seu dispositivo.',
+            'A extensão não pede acesso aos sites que você visita, não injeta nada em páginas da web e não contém código de análise, publicidade ou rastreamento. Todo o código dela vem empacotado com ela; ela não carrega código da internet.',
             'Planos Pro. Na versão gratuita, a extensão baixa a lista de planos Pro do nosso servidor apenas quando você pressiona “Ver os planos” ou “Tentar novamente”; com o Pro, ela também atualiza a lista quando você abre as Configurações e a lista tem mais de um dia. A solicitação não contém nada sobre você nem sobre o que você faz nas ferramentas; seu navegador acrescenta apenas o que acrescenta a qualquer solicitação (seu endereço IP e o nome e a versão do navegador).',
             'Licença Pro. Quando você ativa o Pro, a extensão envia ao nosso servidor de licenças a chave de licença que você digitou e um número aleatório que ela cria para esta instalação, para confirmar a compra. Depois disso, cerca de uma vez por semana enquanto você usa a extensão, ela envia apenas o número da licença, o número dessa instalação e um segredo aleatório emitido para ela. Ela nunca envia nada do que você digita, cola ou abre nas ferramentas, suas configurações ou seu histórico. Desativar o Pro nas Configurações remove a licença deste navegador e libera a instalação no servidor.',
+            'Conexão a partir deste site. Só páginas deste site podem falar com a extensão. Quando você está conectado e conecta o Pro daqui, a página pergunta à extensão o número da instalação e se o Pro está ativo, e entrega a ela a ativação que criou para sua conta; após uma compra sem conta, entrega a chave de licença que acabou de mostrar a você.',
+          ],
+          items: [],
+        },
+        {
+          heading: 'Para que servem as permissões da extensão',
+          paragraphs: [
+            'Cada permissão é usada apenas para o recurso indicado aqui. As opcionais só são pedidas quando você ativa esse recurso e podem ser removidas de novo; o que elas leem fica no seu dispositivo e nunca é armazenado, registrado nem enviado.',
+          ],
+          items: [
+            'storage: guarda suas configurações no seu dispositivo;',
+            'search: envia uma pesquisa que você digita na nova guia ao mecanismo de busca escolhido no Chrome;',
+            'topSites e favicon (opcionais): os blocos de Mais visitados e os ícones dos sites;',
+            'history (opcional): os blocos de Abertos recentemente; a extensão nunca altera seu histórico;',
+            'sessions e tabs (opcionais): os blocos de Fechados recentemente, só deste dispositivo;',
+            'nativeMessaging (opcional): conversar com o app complementar no seu computador, pedida quando você o conecta;',
+            'substituir a página de nova guia: a extensão mostra a página inicial dela em cada nova guia.',
+          ],
+        },
+        {
+          heading: 'Chrome Web Store: Limited Use (uso limitado)',
+          paragraphs: [
+            'O uso das informações recebidas pelas permissões da extensão segue a Chrome Web Store User Data Policy, incluindo os requisitos de Limited Use. Usamos essas informações apenas para oferecer os recursos descritos acima; não as vendemos, não as transferimos a terceiros, exceto quando necessário para esses recursos, por segurança ou por exigência legal, não as usamos para publicidade nem para avaliar crédito ou para empréstimos. Nenhuma pessoa as lê.',
           ],
           items: [],
         },
@@ -492,7 +515,7 @@ export default {
         {
           heading: 'Seus direitos',
           paragraphs: [
-            'Você pode pedir a nós uma cópia dos seus dados, a correção ou exclusão deles, a restrição ou oposição ao uso e o recebimento em formato portátil; pode retirar um consentimento a qualquer momento. Para excluir sua conta, escreva para {email}. Você também pode apresentar uma reclamação a uma autoridade de proteção de dados.',
+            'Você pode pedir a nós uma cópia dos seus dados, a correção ou exclusão deles, a restrição ou oposição ao uso e o recebimento em formato portátil; pode retirar um consentimento a qualquer momento. Para excluir sua conta e os dados dela, escreva para {email} a partir do endereço da conta: nós a excluímos em até 30 dias, exceto os registros de compras que a lei nos obriga a manter. O que a extensão e o app complementar armazenam no seu computador você mesmo pode excluir, nas configurações deles ou removendo-os. Você também pode apresentar uma reclamação a uma autoridade de proteção de dados.',
           ],
           items: [],
         },
@@ -500,6 +523,13 @@ export default {
           heading: 'Segurança',
           paragraphs: [
             'Tudo o que trocamos trafega por HTTPS. Coletamos o mínimo possível, não vendemos nada e não compartilhamos dados com nenhum anunciante nem corretor de dados.',
+          ],
+          items: [],
+        },
+        {
+          heading: 'Crianças',
+          paragraphs: [
+            'O DevTab.Dev é uma ferramenta para desenvolvedores de software e não é direcionado a crianças menores de 16 anos. Não coletamos conscientemente dados delas; se você acredita que uma criança nos deu dados, escreva para {email} e nós os excluiremos.',
           ],
           items: [],
         },

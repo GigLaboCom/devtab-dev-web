@@ -421,7 +421,7 @@ const en = {
       description:
         'What the DevTab.Dev extension, its companion app and this website collect, why, where it is kept and for how long, and how to use your rights.',
       heading: 'Privacy policy',
-      updated: 'Last updated: 1 December 2026',
+      updated: 'Last updated: 9 December 2026',
       intro:
         'DevTab.Dev is built to keep your work on your computer. This policy explains what the extension, its companion app and this website do with data, and what little we receive.',
       sections: [
@@ -436,9 +436,32 @@ const en = {
           heading: 'The extension',
           paragraphs: [
             'The tools run in your browser and never send what you type, paste or open in them. Your settings, and the tools’ history while you keep it on, are stored in the extension’s storage on your device; secrets in the history are stored only encrypted with your master password. You can delete them at any time in the extension.',
-            'The extension asks for no access to the sites you visit. If you allow it, it reads your most visited sites and their icons to show them in the new tab; that stays on your device.',
+            'The extension asks for no access to the sites you visit, injects nothing into web pages, and contains no analytics, advertising or tracking code. All its code is packaged with it; it loads no code from the internet.',
             'Pro plans. In the free version the extension downloads the list of Pro plans from our server only when you press See plans or Try again; with Pro it also refreshes the list when you open Settings and the list is older than a day. The request contains nothing about you or what you do in the tools; your browser adds only what it adds to any request (your IP address and the browser’s name and version).',
             'Pro licence. When you activate Pro, the extension sends the licence key you entered and a random number it creates for this installation to our licence server, to confirm the purchase. After that, about once a week while you use the extension, it sends only the licence number, that installation number and a random secret issued for it. It never sends anything you type, paste or open in the tools, your settings or your history. Deactivating Pro in Settings removes the licence from this browser and frees the installation on the server.',
+            'Connecting from this website. Only pages of this website can talk to the extension. When you are signed in and connect Pro from here, the page asks the extension for its installation number and whether Pro is on, and hands it the activation it made for your account; after a purchase without an account, it hands over the licence key it has just shown you.',
+          ],
+          items: [],
+        },
+        {
+          heading: 'What the extension’s permissions are for',
+          paragraphs: [
+            'Each permission is used only for the feature named here. The optional ones are asked for only when you switch that feature on, and can be removed again; what they read stays on your device and is never stored, logged or sent.',
+          ],
+          items: [
+            'storage: keeps your settings on your device;',
+            'search: sends a search you type in the new tab to the search engine you chose in Chrome;',
+            'topSites and favicon (optional): the Most visited tiles and the sites’ icons;',
+            'history (optional): the Recently opened tiles; the extension never changes your history;',
+            'sessions and tabs (optional): the Recently closed tiles, from this device only;',
+            'nativeMessaging (optional): talking to the companion app on your computer, asked for when you connect it;',
+            'replacing the new tab page: the extension shows its start page in every new tab.',
+          ],
+        },
+        {
+          heading: 'Chrome Web Store: Limited Use',
+          paragraphs: [
+            'The use of information received from the extension’s permissions adheres to the Chrome Web Store User Data Policy, including its Limited Use requirements. We use such information only to provide the features described above; we do not sell it, transfer it to others except as needed for those features, for security or as the law requires, use it for advertising, or use it to determine creditworthiness or for lending. No person reads it.',
           ],
           items: [],
         },
@@ -517,7 +540,7 @@ const en = {
         {
           heading: 'Your rights',
           paragraphs: [
-            'You may ask us for a copy of your data, to correct or delete it, to restrict or object to its use, and to receive it in a portable form; you may withdraw a consent at any time. To delete your account, write to {email}. You may also complain to a data protection authority.',
+            'You may ask us for a copy of your data, to correct or delete it, to restrict or object to its use, and to receive it in a portable form; you may withdraw a consent at any time. To delete your account and its data, write to {email} from the address of the account: we delete it within 30 days, except the records of purchases the law requires us to keep. You can delete what the extension and the companion app store on your computer yourself, in their settings or by removing them. You may also complain to a data protection authority.',
           ],
           items: [],
         },
@@ -525,6 +548,13 @@ const en = {
           heading: 'Security',
           paragraphs: [
             'Everything we exchange travels over HTTPS. We collect as little as we can, sell nothing, and share data with no advertiser or data broker.',
+          ],
+          items: [],
+        },
+        {
+          heading: 'Children',
+          paragraphs: [
+            'DevTab.Dev is a tool for software developers and is not directed to children under 16. We do not knowingly collect their data; if you believe a child has given us data, write to {email} and we will delete it.',
           ],
           items: [],
         },

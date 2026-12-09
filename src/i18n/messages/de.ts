@@ -408,7 +408,7 @@ export default {
       description:
         'Was die Erweiterung DevTab.Dev, ihre Begleit-App und diese Website erfassen, warum, wo es liegt und wie lange, und wie Sie Ihre Rechte ausüben.',
       heading: 'Datenschutzerklärung',
-      updated: 'Zuletzt aktualisiert: 1. Dezember 2026',
+      updated: 'Zuletzt aktualisiert: 9. Dezember 2026',
       intro:
         'DevTab.Dev ist so gebaut, dass Ihre Arbeit auf Ihrem Computer bleibt. Diese Erklärung beschreibt, was die Erweiterung, ihre Begleit-App und diese Website mit Daten tun und welche wenigen Daten wir erhalten.',
       sections: [
@@ -423,9 +423,32 @@ export default {
           heading: 'Die Erweiterung',
           paragraphs: [
             'Die Tools laufen in Ihrem Browser und senden nie, was Sie in ihnen eingeben, einfügen oder öffnen. Ihre Einstellungen und der Verlauf der Tools, solange Sie ihn eingeschaltet lassen, liegen im Speicher der Erweiterung auf Ihrem Gerät; Geheimnisse im Verlauf werden nur mit Ihrem Master-Passwort verschlüsselt gespeichert. Sie können sie jederzeit in der Erweiterung löschen.',
-            'Die Erweiterung verlangt keinen Zugriff auf die Websites, die Sie besuchen. Wenn Sie es erlauben, liest sie Ihre meistbesuchten Websites und deren Icons, um sie im neuen Tab anzuzeigen; das bleibt auf Ihrem Gerät.',
+            'Die Erweiterung verlangt keinen Zugriff auf die Websites, die Sie besuchen, fügt nichts in Webseiten ein und enthält keinen Code für Analyse, Werbung oder Tracking. Ihr gesamter Code ist mit ihr verpackt; sie lädt keinen Code aus dem Internet.',
             'Pro-Tarife. In der kostenlosen Version lädt die Erweiterung die Liste der Pro-Tarife nur von unserem Server herunter, wenn Sie auf „Tarife ansehen“ oder „Erneut versuchen“ klicken; mit Pro aktualisiert sie die Liste außerdem, wenn Sie die Einstellungen öffnen und die Liste älter als einen Tag ist. Die Anfrage enthält nichts über Sie oder darüber, was Sie in den Tools tun; Ihr Browser fügt nur hinzu, was er jeder Anfrage hinzufügt (Ihre IP-Adresse sowie Name und Version des Browsers).',
             'Pro-Lizenz. Wenn Sie Pro aktivieren, sendet die Erweiterung den eingegebenen Lizenzschlüssel und eine Zufallszahl, die sie für diese Installation erzeugt, an unseren Lizenzserver, um den Kauf zu bestätigen. Danach sendet sie, etwa einmal pro Woche, solange Sie die Erweiterung nutzen, nur noch die Lizenznummer, diese Installationsnummer und ein dafür ausgestelltes zufälliges Geheimnis. Sie sendet nie etwas, was Sie in den Tools eingeben, einfügen oder öffnen, Ihre Einstellungen oder Ihren Verlauf. Wenn Sie Pro in den Einstellungen deaktivieren, wird die Lizenz aus diesem Browser entfernt und die Installation auf dem Server freigegeben.',
+            'Verbindung von dieser Website. Nur Seiten dieser Website können mit der Erweiterung sprechen. Wenn Sie angemeldet sind und Pro von hier aus verbinden, fragt die Seite die Erweiterung nach ihrer Installationsnummer und danach, ob Pro aktiv ist, und übergibt ihr die Aktivierung, die sie für Ihr Konto erstellt hat; nach einem Kauf ohne Konto übergibt sie den Lizenzschlüssel, den sie Ihnen gerade angezeigt hat.',
+          ],
+          items: [],
+        },
+        {
+          heading: 'Wofür die Berechtigungen der Erweiterung dienen',
+          paragraphs: [
+            'Jede Berechtigung wird nur für die hier genannte Funktion verwendet. Die optionalen werden erst angefragt, wenn Sie diese Funktion einschalten, und lassen sich wieder entfernen; was sie lesen, bleibt auf Ihrem Gerät und wird nie gespeichert, protokolliert oder gesendet.',
+          ],
+          items: [
+            'storage: speichert Ihre Einstellungen auf Ihrem Gerät;',
+            'search: sendet eine Suche, die Sie im neuen Tab eingeben, an die in Chrome gewählte Suchmaschine;',
+            'topSites und favicon (optional): die Kacheln „Meistbesucht“ und die Icons der Websites;',
+            'history (optional): die Kacheln „Zuletzt geöffnet“; die Erweiterung ändert Ihren Verlauf nie;',
+            'sessions und tabs (optional): die Kacheln „Zuletzt geschlossen“, nur von diesem Gerät;',
+            'nativeMessaging (optional): die Kommunikation mit der Begleit-App auf Ihrem Computer, angefragt, wenn Sie sie verbinden;',
+            'Ersetzen der Seite für neue Tabs: Die Erweiterung zeigt ihre Startseite in jedem neuen Tab.',
+          ],
+        },
+        {
+          heading: 'Chrome Web Store: Limited Use (eingeschränkte Nutzung)',
+          paragraphs: [
+            'Die Verwendung von Informationen, die über die Berechtigungen der Erweiterung eingehen, entspricht der Chrome Web Store User Data Policy, einschließlich ihrer Limited-Use-Anforderungen. Wir verwenden solche Informationen nur, um die oben beschriebenen Funktionen bereitzustellen; wir verkaufen sie nicht, geben sie nicht an andere weiter, außer wenn es für diese Funktionen, aus Sicherheitsgründen oder von Rechts wegen nötig ist, verwenden sie nicht für Werbung und nicht, um die Kreditwürdigkeit zu beurteilen oder für Kredite. Kein Mensch liest sie.',
           ],
           items: [],
         },
@@ -504,7 +527,7 @@ export default {
         {
           heading: 'Ihre Rechte',
           paragraphs: [
-            'Sie können von uns eine Kopie Ihrer Daten verlangen, sie berichtigen oder löschen lassen, ihre Verarbeitung einschränken oder ihr widersprechen und sie in einem übertragbaren Format erhalten; eine Einwilligung können Sie jederzeit widerrufen. Um Ihr Konto zu löschen, schreiben Sie an {email}. Sie können sich auch bei einer Datenschutzbehörde beschweren.',
+            'Sie können von uns eine Kopie Ihrer Daten verlangen, sie berichtigen oder löschen lassen, ihre Verarbeitung einschränken oder ihr widersprechen und sie in einem übertragbaren Format erhalten; eine Einwilligung können Sie jederzeit widerrufen. Um Ihr Konto und seine Daten zu löschen, schreiben Sie von der Adresse des Kontos an {email}: Wir löschen es innerhalb von 30 Tagen, mit Ausnahme der Aufzeichnungen über Käufe, die wir von Rechts wegen aufbewahren müssen. Was die Erweiterung und die Begleit-App auf Ihrem Computer speichern, können Sie selbst löschen, in deren Einstellungen oder indem Sie sie entfernen. Sie können sich auch bei einer Datenschutzbehörde beschweren.',
           ],
           items: [],
         },
@@ -512,6 +535,13 @@ export default {
           heading: 'Sicherheit',
           paragraphs: [
             'Alles, was wir austauschen, läuft über HTTPS. Wir erfassen so wenig wie möglich, verkaufen nichts und geben Daten an keinen Werbetreibenden und keinen Datenhändler weiter.',
+          ],
+          items: [],
+        },
+        {
+          heading: 'Kinder',
+          paragraphs: [
+            'DevTab.Dev ist ein Werkzeug für Softwareentwickler und richtet sich nicht an Kinder unter 16 Jahren. Wir erfassen wissentlich keine Daten von ihnen; wenn Sie glauben, dass ein Kind uns Daten gegeben hat, schreiben Sie an {email}, und wir löschen sie.',
           ],
           items: [],
         },

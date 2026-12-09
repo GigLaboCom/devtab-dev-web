@@ -408,7 +408,7 @@ export default {
       description:
         'Ce que l’extension DevTab.Dev, son application compagnon et ce site collectent, pourquoi, où et combien de temps c’est conservé, et comment exercer vos droits.',
       heading: 'Politique de confidentialité',
-      updated: 'Dernière mise à jour : 1er décembre 2026',
+      updated: 'Dernière mise à jour : 9 décembre 2026',
       intro:
         'DevTab.Dev est conçu pour garder votre travail sur votre ordinateur. Cette politique explique ce que l’extension, son application compagnon et ce site font des données, et le peu que nous recevons.',
       sections: [
@@ -423,9 +423,32 @@ export default {
           heading: 'L’extension',
           paragraphs: [
             'Les outils s’exécutent dans votre navigateur et n’envoient jamais ce que vous y saisissez, collez ou ouvrez. Vos paramètres, ainsi que l’historique des outils tant que vous le gardez activé, sont stockés dans le stockage de l’extension sur votre appareil ; les secrets de l’historique ne sont stockés que chiffrés avec votre mot de passe principal. Vous pouvez les supprimer à tout moment dans l’extension.',
-            'L’extension ne demande aucun accès aux sites que vous visitez. Si vous l’autorisez, elle lit vos sites les plus visités et leurs icônes pour les afficher dans le nouvel onglet ; cela reste sur votre appareil.',
+            'L’extension ne demande aucun accès aux sites que vous visitez, n’injecte rien dans les pages web et ne contient aucun code d’analyse, de publicité ou de suivi. Tout son code est livré avec elle ; elle ne charge aucun code depuis internet.',
             'Formules Pro. Dans la version gratuite, l’extension télécharge la liste des formules Pro depuis notre serveur uniquement lorsque vous appuyez sur Voir les formules ou Réessayer ; avec Pro, elle actualise aussi la liste lorsque vous ouvrez les Paramètres et que la liste date de plus d’un jour. La requête ne contient rien sur vous ni sur ce que vous faites dans les outils ; votre navigateur n’ajoute que ce qu’il ajoute à toute requête (votre adresse IP, ainsi que le nom et la version du navigateur).',
             'Licence Pro. Lorsque vous activez Pro, l’extension envoie à notre serveur de licences la clé de licence que vous avez saisie et un nombre aléatoire qu’elle crée pour cette installation, afin de confirmer l’achat. Ensuite, environ une fois par semaine tant que vous utilisez l’extension, elle n’envoie que le numéro de licence, ce numéro d’installation et un secret aléatoire émis pour elle. Elle n’envoie jamais rien de ce que vous saisissez, collez ou ouvrez dans les outils, ni vos paramètres, ni votre historique. Désactiver Pro dans les Paramètres retire la licence de ce navigateur et libère l’installation sur le serveur.',
+            'Connexion depuis ce site. Seules les pages de ce site peuvent parler à l’extension. Lorsque vous êtes connecté et que vous connectez Pro depuis ici, la page demande à l’extension son numéro d’installation et si Pro est actif, et lui remet l’activation qu’elle a créée pour votre compte ; après un achat sans compte, elle lui remet la clé de licence qu’elle vient de vous afficher.',
+          ],
+          items: [],
+        },
+        {
+          heading: 'À quoi servent les autorisations de l’extension',
+          paragraphs: [
+            'Chaque autorisation sert uniquement à la fonction indiquée ici. Les optionnelles ne sont demandées que lorsque vous activez cette fonction et peuvent être retirées ; ce qu’elles lisent reste sur votre appareil et n’est jamais enregistré, journalisé ni envoyé.',
+          ],
+          items: [
+            'storage : conserve vos paramètres sur votre appareil ;',
+            'search : envoie une recherche saisie dans le nouvel onglet au moteur de recherche choisi dans Chrome ;',
+            'topSites et favicon (optionnelles) : les vignettes Les plus visités et les icônes des sites ;',
+            'history (optionnelle) : les vignettes Ouverts récemment ; l’extension ne modifie jamais votre historique ;',
+            'sessions et tabs (optionnelles) : les vignettes Fermés récemment, de cet appareil uniquement ;',
+            'nativeMessaging (optionnelle) : dialoguer avec l’application compagnon sur votre ordinateur, demandée lorsque vous la connectez ;',
+            'remplacement de la page du nouvel onglet : l’extension affiche sa page de démarrage dans chaque nouvel onglet.',
+          ],
+        },
+        {
+          heading: 'Chrome Web Store : Limited Use (utilisation limitée)',
+          paragraphs: [
+            'L’utilisation des informations reçues grâce aux autorisations de l’extension respecte la Chrome Web Store User Data Policy, y compris ses exigences de Limited Use. Nous utilisons ces informations uniquement pour fournir les fonctions décrites ci-dessus ; nous ne les vendons pas, ne les transférons pas à des tiers sauf si ces fonctions, la sécurité ou la loi l’exigent, ne les utilisons pas pour la publicité ni pour évaluer la solvabilité ou accorder des prêts. Aucune personne ne les lit.',
           ],
           items: [],
         },
@@ -504,7 +527,7 @@ export default {
         {
           heading: 'Vos droits',
           paragraphs: [
-            'Vous pouvez nous demander une copie de vos données, leur rectification ou leur effacement, la limitation de leur utilisation ou vous y opposer, et les recevoir dans un format portable ; vous pouvez retirer un consentement à tout moment. Pour supprimer votre compte, écrivez à {email}. Vous pouvez aussi introduire une réclamation auprès d’une autorité de protection des données.',
+            'Vous pouvez nous demander une copie de vos données, leur rectification ou leur effacement, la limitation de leur utilisation ou vous y opposer, et les recevoir dans un format portable ; vous pouvez retirer un consentement à tout moment. Pour supprimer votre compte et ses données, écrivez à {email} depuis l’adresse du compte : nous le supprimons sous 30 jours, sauf les enregistrements d’achats que la loi nous oblige à conserver. Ce que l’extension et l’application compagnon stockent sur votre ordinateur, vous pouvez le supprimer vous-même, dans leurs paramètres ou en les désinstallant. Vous pouvez aussi introduire une réclamation auprès d’une autorité de protection des données.',
           ],
           items: [],
         },
@@ -512,6 +535,13 @@ export default {
           heading: 'Sécurité',
           paragraphs: [
             'Tout ce que nous échangeons transite par HTTPS. Nous collectons le moins possible, ne vendons rien et ne partageons de données avec aucun annonceur ni courtier en données.',
+          ],
+          items: [],
+        },
+        {
+          heading: 'Enfants',
+          paragraphs: [
+            'DevTab.Dev est un outil pour les développeurs de logiciels et ne s’adresse pas aux enfants de moins de 16 ans. Nous ne collectons pas sciemment leurs données ; si vous pensez qu’un enfant nous a transmis des données, écrivez à {email} et nous les supprimerons.',
           ],
           items: [],
         },
