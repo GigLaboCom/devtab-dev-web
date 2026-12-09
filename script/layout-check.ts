@@ -1,6 +1,6 @@
 /**
  * Whether every page fits, in every language: the built server's pages and
- * the static ones, each locale, at 320, 768 and 1280 pixels wide, with the
+ * the static ones and the documentation, each locale, at 320, 768 and 1280 pixels wide, with the
  * language menu closed and open, in a headless Chrome with a fresh profile.
  * It fails on a horizontal scroll, an element that sticks out of the
  * window, and text cut by its box. Then it saves a screenshot of the page
@@ -23,6 +23,7 @@ import type { AddressInfo } from 'node:net';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { defaultLocale, locales } from '../src/i18n/config.ts';
+import { docsPages } from '../src/lib/docs/pages.ts';
 import { pages } from '../src/lib/pages.ts';
 import { serverPages } from '../src/lib/serverPages.ts';
 
@@ -128,6 +129,10 @@ try {
     const prefix = locale === defaultLocale ? '' : `/${locale.toLowerCase()}`;
     const visits = [...paths.map(([id, path]) => [id, `${prefix}/${path}`] as const)];
     if (locale === defaultLocale) visits.push(['notFound', '/no-such-page/']);
+    // The documentation, in the languages each page is written in (src/lib/docs/pages.ts).
+    for (const page of docsPages.filter(entry => entry.locales.includes(locale))) {
+      visits.push([`docs-${page.id}`, `${prefix}/${page.path}`]);
+    }
     for (const [id, path] of visits) {
       for (const width of widths) {
         await tab('Emulation.setDeviceMetricsOverride', {
@@ -160,7 +165,7 @@ try {
   writeFileSync(file, Buffer.from(shot.data, 'base64'));
   console.log(`the longest page: ${longest.name}, ${longest.chars} characters; ${file.slice(root.length)}`);
 
-  const visited = locales.length * paths.length + 1;
+  const visited = locales.length * paths.length + 1 + docsPages.reduce((sum, page) => sum + page.locales.length, 0);
   if (problems.length > 0) {
     console.error(`\n${problems.length} problems:\n  ${problems.join('\n  ')}`);
     process.exitCode = 1;

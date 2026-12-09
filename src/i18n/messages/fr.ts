@@ -947,6 +947,20 @@ export default {
       lead: 'Chaque outil qui a sa propre page, par catégorie : ce qu’il fait, ses réglages et ses limites, lus dans son code.',
     },
   },
+  /**
+   * The documentation (/docs/, /support/; src/lib/docs/): the header's and the footer's link, the sidebar's name,
+   * the pages' crumb and their previous and next links. The pages themselves are written in English only for now.
+   */
+  docs: {
+    // Working translation of the English, awaiting the owner.
+    nav: 'Documentation',
+    label: 'Documentation',
+    menu: 'Pages de la documentation',
+    previous: 'Précédent',
+    next: 'Suivant',
+    support: 'Assistance',
+    help: 'Aide',
+  },
   notFound: {
     title: 'Page introuvable',
     description: 'Il n’y a aucune page à cette adresse.',

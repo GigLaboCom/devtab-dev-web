@@ -981,6 +981,19 @@ const en = {
       lead: 'Each tool that has its own page, by category: what it does, its settings and its limits, read from its code.',
     },
   },
+  /**
+   * The documentation (/docs/, /support/; src/lib/docs/): the header's and the footer's link, the sidebar's name,
+   * the pages' crumb and their previous and next links. The pages themselves are written in English only for now.
+   */
+  docs: {
+    nav: 'Docs',
+    label: 'Documentation',
+    menu: 'Documentation pages',
+    previous: 'Previous',
+    next: 'Next',
+    support: 'Support',
+    help: 'Help',
+  },
   notFound: {
     title: 'Page not found',
     description: 'There is no page at this address.',

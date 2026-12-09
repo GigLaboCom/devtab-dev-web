@@ -1,0 +1,90 @@
+---
+title: Projects
+section: Using DevTab.Dev
+description: Open your git repositories in DevTab.Dev — add projects, read-only and writable, the editor, changes and commits, fetch, pull, branches, log and blame.
+---
+
+The **Projects** place shows your git repositories: their files, an editor, your changes, commits and the git log.
+It needs the [companion](/docs/companion/install/). Without it, Projects shows example projects; press
+**Connect the companion** once it is installed.
+
+## Add a project
+
+Nothing appears by itself: a project shows only after you add it, from the page (**Add project**) or in a terminal:
+
+```sh
+cd ~/code/app
+devtab add            # read-only
+devtab add --write    # writable
+```
+
+A project is a git repository on a local disk. Your home folder, the folders above it and sensitive folders
+(`~/.ssh`, `~/.config`, `~/Library` and the like) cannot be projects.
+
+### Read-only and writable
+
+- **Read-only**: the tree, files, search, status, diffs and history. The default.
+- **Writable**: also saving, creating and renaming files, commits, rolling back, push, pull and branches. The
+  companion keeps a copy of a file before every write and never writes `.git` or secrets.
+
+### Trusted folders
+
+A trusted folder is a folder of your projects, such as `~/work`. A project you add inside it is writable at once,
+without being asked each time:
+
+```sh
+devtab trust ~/work --name Work
+```
+
+The page groups projects by these names. `devtab trust --list` lists them, `devtab untrust ~/work` forgets one.
+
+## Files and the editor
+
+The **Files** panel (⇧⌘1) shows the tree. **Go to file** (⌥⇧⌘O on macOS, Ctrl+Shift+Y elsewhere) opens a file by
+name, **Find in files** (⌥⇧⌘F, Ctrl+Shift+F) searches the project. Deleting a file moves it to the Trash.
+
+In **Settings → Projects & Companion**:
+
+- **Code navigation**: Off or **By name (index)** — **Go to declaration** (⌘B, Ctrl+B), **Back to where I was** and
+  **File structure** (⌘F12, Ctrl+F12).
+- **Code completion**: Off or **Words and project names**.
+- **Open files and scratches in**: the last active DevTab.Dev tab, or a new tab.
+
+The editor's own settings (font size, indentation, line wrapping, spaces and tabs, line numbers) are in
+**Settings → Editor**.
+
+## Changes and commits
+
+The **Commit** panel (⇧⌘2) lists your changes. Check the files to commit, write the message and press **Commit**
+(⌘Enter, Ctrl+Enter). A commit runs the repository's hooks with the environment the companion took from your login
+shell. **Undo last commit** takes the last commit back; rolling back a file discards its changes.
+
+**Next change** and **Previous change** move through the differences of a file.
+
+## Fetch, pull, push and branches
+
+- **Check for new commits** fetches from the remote.
+- **Pull** brings them in, as a fast-forward only.
+- **Push** sends the current branch to its remote. The first push of a project asks you to allow it.
+- The branches menu checks out another branch and shows the changes in a branch.
+
+## Git log and blame
+
+The **Git log** panel shows the history of the repository, a commit's files and their differences. **Blame** shows
+who last changed each line, and **History of these lines** follows a selection back through the commits.
+
+## Local history
+
+The **History** panel (⇧⌘9) shows the local history of a file: the copies the companion kept before each write, for
+five working days.
+
+## Scratches
+
+A scratch is a quick file that belongs to no project: **New scratch file** (⌥⇧⌘N on macOS, Ctrl+Shift+Insert
+elsewhere). Scratches are kept in your browser profile; they can also be synced to the disk through the companion or
+with Chrome sync.
+
+## Free and Pro
+
+Projects are free. [Pro](/docs/pro/) adds editing files opened from your computer outside your projects (they open
+read-only on Free), a project's `.editorconfig`, and editor profiles.

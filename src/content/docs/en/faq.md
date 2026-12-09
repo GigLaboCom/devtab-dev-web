@@ -1,0 +1,59 @@
+---
+title: Frequently asked questions
+nav: FAQ
+section: Help
+description: Answers about DevTab.Dev — browsers, offline use, whether you need the companion or an account, Windows support, the free plan and where your data goes.
+---
+
+## Which browsers does DevTab.Dev work in?
+
+Google Chrome 116 or later, from the Chrome Web Store. The companion can connect to Chrome, Chromium, Brave and
+Microsoft Edge on macOS, and also Vivaldi on Linux.
+
+## Do I need the companion?
+
+Only for [Projects](/docs/projects/) and the [Terminal](/docs/terminal/). The tools, the code comparison, the history
+and the settings work without it.
+
+## Is the companion available for Windows?
+
+Not yet: it runs on macOS (Apple silicon) and Linux. Windows is planned — see
+[Install the companion](/docs/companion/install/#windows).
+
+## Does it work offline?
+
+Yes. Every tool runs in your browser and works without a connection; Projects and the terminal talk only to the
+companion on your computer. Pro checks its licence about once a week and keeps working offline for 30 days.
+
+## Do I need an account?
+
+No, not for the free plan. An account of this site is needed for the free trial of Pro and to manage a purchase.
+
+## What is free, and what is Pro?
+
+Everything in this guide is free, without a time limit, except the features listed on [Pro](/docs/pro/). No tool is
+locked on the free plan.
+
+## How many computers can I use Pro on?
+
+Three browsers per licence at once. A Chrome profile counts as one browser. See
+[Three browsers per licence](/docs/pro/#three-browsers-per-licence).
+
+## Does DevTab.Dev see my code or what I paste?
+
+No. Tools run in your browser, your projects stay on your computer, and the extension has no analytics. See
+[Privacy and data](/docs/privacy-and-data/).
+
+## Why does the companion need my projects to be added?
+
+So that the extension sees only what you chose. It never looks for repositories by itself, and reads a project
+without changing it unless you made it writable.
+
+## Is DevTab.Dev open source?
+
+The companion's source is public on [GitHub](https://github.com/GigLaboCom/devtab-dev-server) under the
+FCL-1.0-ALv2 licence, which becomes the Apache 2.0 licence over time.
+
+## Which languages does it speak?
+
+English, Deutsch, Español, Français, Português (Brasil) and Русский. This guide is in English for now.

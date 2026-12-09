@@ -17,6 +17,7 @@ import { framingModified } from '../src/lib/llms.ts';
 import { indexedPages } from '../src/lib/seo.ts';
 import { serverPages } from '../src/lib/serverPages.ts';
 import { siteUrl } from '../src/lib/site.ts';
+import { docsDefaultLocale, docsPages } from '../src/lib/docs/pages.ts';
 import { toolDefaultLocale, toolIndex, toolPages } from '../src/lib/tools/pages.ts';
 import { twinPaths } from '../src/lib/twins.ts';
 import { startBuiltServer } from './built-server.ts';
@@ -56,7 +57,7 @@ const serverPaths = new Set([
       twinPaths(locale === defaultLocale ? '' : `${locale.toLowerCase()}/`, page.path).map(path => `/${path}`),
     ),
   ),
-  ...[...toolPages, ...(toolIndex ? [toolIndex] : [])].flatMap(page =>
+  ...[...toolPages, ...(toolIndex ? [toolIndex] : []), ...docsPages].flatMap(page =>
     page.locales.flatMap(locale =>
       twinPaths(locale === defaultLocale ? '' : `${locale.toLowerCase()}/`, page.path).map(path => `/${path}`),
     ),
@@ -122,6 +123,8 @@ test('every built page is a listed page', () => {
     ...toolPages.flatMap(page => page.locales.map(locale => fileOf(locale, page.path))),
     // The list of tools, in the languages that have a tool page.
     ...(toolIndex?.locales ?? []).map(locale => fileOf(locale, 'tools/')),
+    // The documentation, in the languages each page is written in (src/lib/docs/pages.ts).
+    ...docsPages.flatMap(page => page.locales.map(locale => fileOf(locale, page.path))),
   ]);
   const unlisted = files(dist, '.html').filter(file => !expected.has(file));
   assert.deepEqual(
@@ -195,19 +198,30 @@ test('the sitemap lists every indexed URL once, with its date and all its altern
       ],
     ],
   }));
+  const docs = docsPages.flatMap(page =>
+    page.locales.map(locale => ({
+      loc: urlOf(locale, page.path),
+      lastmod: page.modified[locale],
+      alternates: [
+        ...page.locales.map(other => [other, urlOf(other, page.path)]),
+        ['x-default', urlOf(docsDefaultLocale(page), page.path)],
+      ],
+    })),
+  );
   const llms = { loc: `${origin}/llms.txt`, lastmod: undefined as string | undefined, alternates: [] };
   llms.lastmod = [
     framingModified,
     ...indexedPages.map(page => page.modified),
     ...toolPages.flatMap(page => Object.values(page.modified)),
     ...Object.values(toolIndex?.modified ?? {}),
+    ...docsPages.flatMap(page => Object.values(page.modified)),
   ]
     .sort()
     .at(-1);
   assert.deepEqual(
     entries,
-    [...expected, ...tools, ...index, llms],
-    'the pages, the tool pages, then /llms.txt, dated by its newest page or framing',
+    [...expected, ...tools, ...index, ...docs, llms],
+    'the pages, the tool pages, the documentation, then /llms.txt, dated by its newest page or framing',
   );
 });
 
@@ -298,6 +312,9 @@ test('the built pages load nothing from another host', () => {
       for (const [, key, raw] of attributes.matchAll(/([\w:-]+)="([^"]*)"/g)) {
         const value = decode(raw);
         if (!['src', 'href', 'srcset', 'action', 'formaction', 'poster', 'data', 'content'].includes(key)) continue;
+        // A link a visitor follows loads nothing: a link out of a page (the documentation's, a tool page's) opens
+        // apart, with rel="nofollow noopener".
+        if (name === 'a' && key === 'href' && /\bnoopener\b/.test(attributes)) continue;
         for (const candidate of value.split(/,\s*/).map(part => part.trim().split(/\s+/)[0])) {
           if (!absolute.test(candidate) || (name === 'script' && allowed.has(candidate))) continue;
           if (new URL(candidate, origin).origin !== origin) foreign.push(`${where}: <${name} ${key}="${value}">`);

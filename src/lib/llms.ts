@@ -61,6 +61,8 @@ export interface LlmsInput {
    * written in only, with its title and description in each and its date.
    */
   tools?: readonly LlmsToolPage[];
+  /** The documentation pages (src/lib/docs/pages.ts), each in the languages it is written in only. */
+  docs?: readonly LlmsToolPage[];
 }
 
 export interface LlmsToolPage {
@@ -124,6 +126,15 @@ export function llmsTxt(input: LlmsInput): string {
       return `- [${oneLine(title)}](${input.url(locale, page.path)}): ${oneLine(description)} (updated ${page.modified})${twin}`;
     });
 
+  const listed = (list: readonly LlmsToolPage[] | undefined, locale: string) =>
+    (list ?? [])
+      .filter(page => page.locales.includes(locale))
+      .map(page => {
+        const { title, description } = page.text(locale);
+        const twin = input.twin ? ` Markdown: ${input.twin(locale, page.path)}` : '';
+        return `- [${oneLine(title)}](${input.url(locale, page.path)}): ${oneLine(description)} (updated ${page.modified[locale]})${twin}`;
+      });
+  const docs = (locale: string) => listed(input.docs, locale);
   const tools = (locale: string) =>
     (input.tools ?? [])
       .filter(page => page.locales.includes(locale))
@@ -135,10 +146,13 @@ export function llmsTxt(input: LlmsInput): string {
 
   lines.push(`## Pages`, '', ...section(main), '');
   if (tools(main).length > 0) lines.push(`## Tools`, '', ...tools(main), '');
+  if (docs(main).length > 0) lines.push(`## Documentation`, '', ...docs(main), '');
   for (const locale of others) {
     const { own, english } = input.languageNames[locale];
     lines.push(`## Pages in ${english} (${own}, ${locale})`, '', ...section(locale), '');
     if (tools(locale).length > 0) lines.push(`## Tools in ${english} (${own}, ${locale})`, '', ...tools(locale), '');
+    if (docs(locale).length > 0)
+      lines.push(`## Documentation in ${english} (${own}, ${locale})`, '', ...docs(locale), '');
   }
   return lines.join('\n');
 }

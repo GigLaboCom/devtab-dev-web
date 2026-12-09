@@ -943,6 +943,20 @@ export default {
       lead: 'Jedes Tool mit eigener Seite, nach Kategorie: was es tut, seine Einstellungen und seine Grenzen, aus seinem Code gelesen.',
     },
   },
+  /**
+   * The documentation (/docs/, /support/; src/lib/docs/): the header's and the footer's link, the sidebar's name,
+   * the pages' crumb and their previous and next links. The pages themselves are written in English only for now.
+   */
+  docs: {
+    // Working translation of the English, awaiting the owner.
+    nav: 'Doku',
+    label: 'Dokumentation',
+    menu: 'Seiten der Dokumentation',
+    previous: 'Zurück',
+    next: 'Weiter',
+    support: 'Support',
+    help: 'Hilfe',
+  },
   notFound: {
     title: 'Seite nicht gefunden',
     description: 'Unter dieser Adresse gibt es keine Seite.',

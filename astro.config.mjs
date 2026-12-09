@@ -109,6 +109,9 @@ export default defineConfig({
     },
   },
 
+  // No highlighting: it colours code with `style` attributes, which the policy blocks.
+  markdown: { syntaxHighlight: false },
+
   integrations: [toolMediaFiles],
 
   vite: {

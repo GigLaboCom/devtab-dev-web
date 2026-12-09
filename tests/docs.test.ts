@@ -1,0 +1,133 @@
+/**
+ * The documentation (src/lib/docs/, src/content/docs/), on its sources and
+ * on the build (after `pnpm build`): a Markdown file per page and language
+ * with a title and a description within the limits of every indexed page,
+ * each unique; every page built in its languages only, with alternates among
+ * them; every link to another page's section reaching a heading there; the
+ * placeholders filled and the editors' notes kept out of sight; and a twin
+ * for every page, answered by the server.
+ */
+import assert from 'node:assert/strict';
+import { existsSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import test from 'node:test';
+import { locales } from '../src/i18n/config.ts';
+import { docsPages } from '../src/lib/docs/pages.ts';
+import { docsFrontmatter } from '../src/lib/docs/twin.ts';
+import { DESCRIPTION_MAX_CHARS, DESCRIPTION_MIN_CHARS, TITLE_MAX_CHARS, TITLE_MAX_PIXELS } from '../src/lib/seo.ts';
+import { twinUrl } from '../src/lib/twins.ts';
+import { startBuiltServer } from './built-server.ts';
+import { tags } from './html.ts';
+import { pathOf, titlePixels, urlOf } from './seo.ts';
+
+const content = new URL('../src/content/docs/', import.meta.url).pathname;
+const dist = new URL('../dist/client/', import.meta.url).pathname;
+const sourceOf = (locale: string, id: string) => join(content, locale, `${id}.md`);
+const htmlOf = (locale: string, path: string) => readFileSync(join(dist, pathOf(locale, path), 'index.html'), 'utf8');
+
+test('the addresses the extension links stay as they are', () => {
+  for (const path of [
+    'docs/',
+    'docs/companion/install/',
+    'docs/companion/',
+    'docs/getting-started/',
+    'docs/terminal/',
+    'docs/projects/',
+    'docs/tools/',
+    'docs/pro/',
+    'docs/privacy-and-data/',
+    'docs/troubleshooting/',
+    'docs/faq/',
+    'support/',
+  ]) {
+    assert.ok(
+      docsPages.some(page => page.path === path),
+      `${path} is a documentation page`,
+    );
+  }
+  const install = htmlOf('en', 'docs/companion/install/');
+  for (const id of ['macos', 'linux', 'windows']) assert.match(install, new RegExp(`<h2 id="${id}"`), `#${id}`);
+});
+
+test('every page has its Markdown in each of its languages, a title and a description within the limits', () => {
+  for (const locale of locales) {
+    const titles = new Set<string>();
+    const descriptions = new Set<string>();
+    for (const page of docsPages.filter(entry => entry.locales.includes(locale))) {
+      const file = sourceOf(locale, page.id);
+      assert.ok(existsSync(file), `${file} is missing`);
+      const front = docsFrontmatter(readFileSync(file, 'utf8'));
+      const { title = '', description = '', section = '' } = front;
+      assert.ok(section, `${page.id}: section`);
+      assert.ok(title.length > 0 && title.length <= TITLE_MAX_CHARS, `${page.id}: title ${title}`);
+      assert.ok(titlePixels(title) <= TITLE_MAX_PIXELS, `${page.id}: title of ~${titlePixels(title)} px`);
+      assert.ok(
+        description.length >= DESCRIPTION_MIN_CHARS && description.length <= DESCRIPTION_MAX_CHARS,
+        `${page.id}: description of ${description.length} characters`,
+      );
+      assert.ok(!titles.has(title) && !descriptions.has(description), `${page.id}: unique title and description`);
+      titles.add(title);
+      descriptions.add(description);
+      assert.ok(/^\d{4}-\d{2}-\d{2}$/.test(page.modified[locale] ?? ''), `${page.id}: date`);
+    }
+  }
+});
+
+test('every page is built in its languages only, with alternates among those, filled and without notes', () => {
+  for (const page of docsPages) {
+    for (const locale of locales) {
+      const file = join(dist, pathOf(locale, page.path), 'index.html');
+      assert.equal(existsSync(file), page.locales.includes(locale), `${pathOf(locale, page.path)}`);
+    }
+    for (const locale of page.locales) {
+      const html = htmlOf(locale, page.path);
+      const alternates = tags(html, 'link')
+        .filter(link => link.get('rel') === 'alternate' && link.has('hreflang'))
+        .map(link => link.get('hreflang'));
+      assert.deepEqual(alternates, [...page.locales, 'x-default'], `${page.path}: alternates`);
+      assert.equal((html.match(/<h1[\s>]/g) ?? []).length, 1, `${page.path}: one h1`);
+      assert.doesNotMatch(html, /\{\{[A-Z_]+\}\}/, `${page.path}: a placeholder left`);
+      const main = html.replace(/^[\s\S]*<main\b/, '<main').replace(/<\/main>[\s\S]*$/, '');
+      for (const link of tags(main, 'a')) {
+        const href = link.get('href') ?? '';
+        if (/^https?:/.test(href)) assert.equal(link.get('rel'), 'nofollow noopener', `${page.path}: ${href}`);
+      }
+    }
+  }
+});
+
+test("every link to another page's section reaches a heading there", () => {
+  const broken: string[] = [];
+  for (const page of docsPages) {
+    for (const locale of page.locales) {
+      for (const link of tags(htmlOf(locale, page.path), 'a')) {
+        const href = link.get('href') ?? '';
+        const [path, id] = href.split('#');
+        if (!id || !path?.startsWith('/')) continue;
+        const target = join(dist, path, 'index.html');
+        if (!existsSync(target)) continue; // the site's link test reports it
+        const ids = tags(readFileSync(target, 'utf8'), '[a-z][a-z0-9-]*').flatMap(tag =>
+          tag.has('id') ? [tag.get('id')] : [],
+        );
+        if (!ids.includes(id)) broken.push(`${page.path} → ${href}`);
+      }
+    }
+  }
+  assert.deepEqual(broken, []);
+});
+
+test('every page has a Markdown twin the server answers, filled, without notes and with absolute links', async () => {
+  const base = await startBuiltServer();
+  for (const page of docsPages) {
+    for (const locale of page.locales) {
+      const url = twinUrl(urlOf(locale, page.path));
+      const response = await fetch(new URL(new URL(url).pathname, base));
+      assert.equal(response.status, 200, url);
+      assert.match(response.headers.get('content-type') ?? '', /^text\/markdown/);
+      const text = await response.text();
+      assert.doesNotMatch(text, /<!--|\{\{[A-Z_]+\}\}/, `${url}: a note or a placeholder`);
+      assert.doesNotMatch(text, /\]\(\//, `${url}: a relative link`);
+      assert.ok(text.includes(`canonical: ${urlOf(locale, page.path)}`), `${url}: canonical`);
+    }
+  }
+});

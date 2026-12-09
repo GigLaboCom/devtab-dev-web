@@ -1,0 +1,20 @@
+---
+/** The support page, /support/: a documentation page outside /docs/ (src/lib/docs/pages.ts). */
+import DocsPage from '../../../components/docs/DocsPage.astro';
+import { defaultLocale, localePath, type Locale } from '../../../i18n';
+import { docsPages, type DocsPageEntry } from '../../../lib/docs/pages';
+
+export const getStaticPaths = () =>
+  docsPages
+    .filter(page => page.path === 'support/')
+    .flatMap(page =>
+      page.locales.map(locale => ({
+        params: { locale: locale === defaultLocale ? undefined : localePath(locale) },
+        props: { locale, page },
+      })),
+    );
+
+const { locale, page } = Astro.props as { locale: Locale; page: DocsPageEntry };
+---
+
+<DocsPage locale={locale} page={page} />

@@ -14,6 +14,7 @@ import { agentFileCache } from '../src/lib/llms.ts';
 import { indexedPages } from '../src/lib/seo.ts';
 import { serverPages } from '../src/lib/serverPages.ts';
 import { siteUrl } from '../src/lib/site.ts';
+import { docsPages } from '../src/lib/docs/pages.ts';
 import { toolIndex, toolPages } from '../src/lib/tools/pages.ts';
 import { plansFixture, startBuiltServer, startPlansApi } from './built-server.ts';
 import { tags } from './html.ts';
@@ -98,7 +99,8 @@ test('/llms.txt lists every indexed page in every locale once, by its title and 
   }
   const links = [...text.matchAll(/\]\((https?:\/\/[^)]+)\)/g)].map(([, url]) => url);
   const tools = toolPages.reduce((sum, page) => sum + page.locales.length, 0) + (toolIndex?.locales.length ?? 0);
-  assert.equal(links.length, locales.length * indexedPages.length + tools, 'no other page is linked');
+  const docs = docsPages.reduce((sum, page) => sum + page.locales.length, 0);
+  assert.equal(links.length, locales.length * indexedPages.length + tools + docs, 'no other page is linked');
 });
 
 test('every address in /llms.txt is a page, a file of the build or a twin, and none is a page that is not indexed', async () => {

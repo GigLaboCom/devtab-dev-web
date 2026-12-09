@@ -18,6 +18,7 @@
 import type { APIRoute } from 'astro';
 import { getAbsoluteLocaleUrl } from 'astro:i18n';
 import { defaultLocale, locales } from '../i18n';
+import { docsDefaultLocale, docsPages } from '../lib/docs/pages';
 import { framingModified } from '../lib/llms';
 import { indexedPages } from '../lib/seo';
 import { toolModel } from '../lib/tools/data';
@@ -103,11 +104,32 @@ export const GET: APIRoute = ({ site }) => {
       );
     }
   }
+  // The documentation, each page in the languages it is written in, with alternates among those only.
+  for (const page of docsPages) {
+    const alternates = [
+      ...page.locales.map(locale => [locale, getAbsoluteLocaleUrl(locale, page.path)]),
+      ['x-default', getAbsoluteLocaleUrl(docsDefaultLocale(page), page.path)],
+    ]
+      .map(([hreflang, href]) => `    <xhtml:link rel="alternate" hreflang="${hreflang}" href="${escapeXml(href)}"/>`)
+      .join('\n');
+    for (const locale of page.locales) {
+      entries.push(
+        [
+          '  <url>',
+          `    <loc>${escapeXml(getAbsoluteLocaleUrl(locale, page.path))}</loc>`,
+          `    <lastmod>${page.modified[locale]}</lastmod>`,
+          alternates,
+          '  </url>',
+        ].join('\n'),
+      );
+    }
+  }
   const llmsModified = [
     framingModified,
     ...indexedPages.map(page => page.modified),
     ...toolPages.flatMap(page => Object.values(page.modified)),
     ...Object.values(toolIndex?.modified ?? {}),
+    ...docsPages.flatMap(page => Object.values(page.modified)),
   ]
     .sort()
     .at(-1);

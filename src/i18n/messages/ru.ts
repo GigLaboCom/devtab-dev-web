@@ -930,6 +930,20 @@ export default {
       lead: 'Каждый инструмент, у которого есть своя страница, по категориям: что он делает, его настройки и пределы, прочитанные из его кода.',
     },
   },
+  /**
+   * The documentation (/docs/, /support/; src/lib/docs/): the header's and the footer's link, the sidebar's name,
+   * the pages' crumb and their previous and next links. The pages themselves are written in English only for now.
+   */
+  docs: {
+    // Working translation of the English, awaiting the owner.
+    nav: 'Документация',
+    label: 'Документация',
+    menu: 'Страницы документации',
+    previous: 'Назад',
+    next: 'Далее',
+    support: 'Поддержка',
+    help: 'Помощь',
+  },
   notFound: {
     title: 'Страница не найдена',
     description: 'По этому адресу страницы нет.',

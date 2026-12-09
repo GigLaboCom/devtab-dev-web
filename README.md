@@ -880,6 +880,37 @@ The project's skills (`.claude/skills/`) say how to keep each of these:
 `seo-page-checklist` for a page added, changed or removed. On a deployed
 site, an SEO audit checks the same from outside.
 
+## Documentation
+
+The user's guide at `/docs/` and the support page `/support/`, in English
+only for now: a language gets a page only where its text is written, and
+lists only those languages as alternates (as the tool pages). The addresses
+are fixed: the extension links them.
+
+- Each page is a Markdown file, `src/content/docs/<locale>/<id>.md`, with
+  front matter: `title` (the `<title>`, the heading, the sidebar's name),
+  `description` (120 to 160 characters), `section` (the sidebar's group)
+  and an optional shorter `nav` name. Edit the text there.
+- `src/lib/docs/pages.ts` lists the pages in the sidebar's order (previous
+  and next follow it), with each page's address, languages and `modified`
+  day: bump it when the page's text changes. The sitemap, /llms.txt, the
+  Markdown twins (the file as written, with absolute links) and the tests
+  read it.
+- `{{STORE_EXTENSION_ID}}` in the text is the Chrome Web Store id of the
+  extension, set once in `src/lib/docs/placeholders.ts`
+  (`storeExtensionId`); until the store gives it, the pages show
+  `STORE_EXTENSION_ID_PENDING`.
+- A link to a tool page that this build does not publish as no draft is
+  shown as its text. A link out of the site opens apart with
+  `rel="nofollow noopener"`. HTML comments in the Markdown are notes for
+  the editors (`TODO(smpio)`, `PLACEHOLDER(...)`): they never show and the
+  twins leave them out.
+- The words around the pages (the header's and footer's link, the sidebar's
+  name, previous and next) are the catalogues' `docs` strings.
+- The English text is a working draft awaiting the owner, like the other
+  texts of the site; no code highlighting (it would need `style`
+  attributes, which the policy blocks).
+
 ## Tool pages
 
 One page per tool of the extension that has documentation, at

@@ -1,0 +1,60 @@
+/**
+ * The documentation pages, as data: the user's guide under `/docs/` and the
+ * support page `/support/`. Each page's words are a Markdown file of
+ * `src/content/docs/<locale>/<id>.md` (its front matter gives the title, the
+ * description and the sidebar's section); this list gives the order, the
+ * address, the languages and the day each language last changed.
+ *
+ * The guide is written in English only for now: a language without its own
+ * text gets no page and no alternate, never an English stand-in (as the tool
+ * pages, src/lib/tools/pages.ts). The addresses are fixed: the extension
+ * links them.
+ *
+ * Pure (no Astro): the tests read it too.
+ */
+import type { Locale } from '../../i18n/config.ts';
+
+export interface DocsPageEntry {
+  /** The Markdown file's name, without `.md`. */
+  readonly id: string;
+  /** The locale-neutral path. */
+  readonly path: string;
+  /** The languages the page is written in. */
+  readonly locales: readonly Locale[];
+  /** YYYY-MM-DD per language: the day what the page shows in it last changed. */
+  readonly modified: Readonly<Partial<Record<Locale, string>>>;
+}
+
+const en = (id: string, path: string, modified: string): DocsPageEntry => ({
+  id,
+  path,
+  locales: ['en'],
+  modified: { en: modified },
+});
+
+/** In the sidebar's order; prev and next follow it. */
+export const docsPages: readonly DocsPageEntry[] = [
+  en('index', 'docs/', '2026-12-09'),
+  en('getting-started', 'docs/getting-started/', '2026-12-09'),
+  en('companion-install', 'docs/companion/install/', '2026-12-09'),
+  en('companion', 'docs/companion/', '2026-12-09'),
+  en('terminal', 'docs/terminal/', '2026-12-09'),
+  en('projects', 'docs/projects/', '2026-12-09'),
+  en('tools', 'docs/tools/', '2026-12-09'),
+  en('pro', 'docs/pro/', '2026-12-09'),
+  en('privacy-and-data', 'docs/privacy-and-data/', '2026-12-09'),
+  en('troubleshooting', 'docs/troubleshooting/', '2026-12-09'),
+  en('faq', 'docs/faq/', '2026-12-09'),
+  en('support', 'support/', '2026-12-09'),
+];
+
+/** The language of a documentation page's `x-default` alternate. */
+export const docsDefaultLocale = (page: DocsPageEntry): Locale =>
+  page.locales.includes('en') ? 'en' : page.locales[0];
+
+/** The documentation pages written in a language, in order. */
+export const docsIn = (locale: Locale): readonly DocsPageEntry[] =>
+  docsPages.filter(page => page.locales.includes(locale));
+
+/** The guide's home, `/docs/`. */
+export const docsHome: DocsPageEntry = docsPages[0];

@@ -930,6 +930,20 @@ export default {
       lead: 'Cada ferramenta que tem página própria, por categoria: o que faz, suas configurações e seus limites, lidos do código dela.',
     },
   },
+  /**
+   * The documentation (/docs/, /support/; src/lib/docs/): the header's and the footer's link, the sidebar's name,
+   * the pages' crumb and their previous and next links. The pages themselves are written in English only for now.
+   */
+  docs: {
+    // Working translation of the English, awaiting the owner.
+    nav: 'Documentação',
+    label: 'Documentação',
+    menu: 'Páginas da documentação',
+    previous: 'Anterior',
+    next: 'Próxima',
+    support: 'Suporte',
+    help: 'Ajuda',
+  },
   notFound: {
     title: 'Página não encontrada',
     description: 'Não há página neste endereço.',

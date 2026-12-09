@@ -28,6 +28,10 @@ import { toolDocs, toolModel } from '../lib/tools/data';
 import { toolList } from '../lib/tools/list';
 import { toolIndex, toolPages, type ToolPageEntry } from '../lib/tools/pages';
 import { toolListTwin, toolTwin } from '../lib/tools/twin';
+import { docsSource } from '../lib/docs/content';
+import { linkableToolPaths } from '../lib/docs/placeholders';
+import { docsPages, type DocsPageEntry } from '../lib/docs/pages';
+import { docsTwin } from '../lib/docs/twin';
 import { liveTwinCache, twin, twinHeaders, twinNotFound, twinPaths } from '../lib/twins';
 
 export const prerender = false;
@@ -63,6 +67,17 @@ const listTwins = new Map<string, Locale>(
   ),
 );
 
+/** Every documentation page's twin's site path, to its locale and page (src/lib/docs/). */
+const docsTwins = new Map<string, { locale: Locale; page: DocsPageEntry }>(
+  docsPages.flatMap(page =>
+    page.locales.flatMap(locale =>
+      twinPaths(locale === defaultLocale ? '' : `${localePath(locale)}/`, page.path).map(
+        path => [path, { locale, page }] as const,
+      ),
+    ),
+  ),
+);
+
 /** The build's values: Vite replaces each `PUBLIC_` name of `import.meta.env` when the site is built, as the pages read them from `process.env` then. */
 const build = {
   operator: operator({
@@ -75,6 +90,22 @@ const build = {
 };
 
 export const GET: APIRoute = async ({ params, site }) => {
+  const docs = docsTwins.get(`${params.twin ?? ''}.md`);
+  if (docs && site) {
+    const { locale, page } = docs;
+    const pageUrl = getAbsoluteLocaleUrl(locale, page.path);
+    const llms = new URL('/llms.txt', site).href;
+    const text = docsTwin({
+      source: docsSource(page, locale),
+      locale,
+      pageUrl,
+      origin: new URL('/', site).href,
+      modified: page.modified[locale] ?? '',
+      llms,
+      linkable: linkableToolPaths(toolPages),
+    });
+    return new Response(text, { headers: twinHeaders(locale, pageUrl, llms) });
+  }
   const tool = toolTwins.get(`${params.twin ?? ''}.md`);
   if (tool && site) {
     const { locale, page } = tool;

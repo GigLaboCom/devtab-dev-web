@@ -1,0 +1,67 @@
+/**
+ * The Markdown twin of a documentation page (src/lib/twins.ts says what a
+ * twin is): its Markdown file as written, with the framing every twin has,
+ * its placeholders filled, its comments (notes for the editors) left out,
+ * and every link absolute; a link this build may not make is left as its
+ * text, as on the page (src/lib/docs/placeholders.ts).
+ *
+ * Pure: the route passes the source and the addresses.
+ */
+import { fillDocs } from './placeholders.ts';
+
+export interface DocsTwinInput {
+  /** The Markdown file as written, front matter included. */
+  readonly source: string;
+  readonly locale: string;
+  readonly pageUrl: string;
+  /** The site's origin with a trailing slash. */
+  readonly origin: string;
+  readonly modified: string;
+  readonly llms: string;
+  readonly linkable: (path: string) => boolean;
+}
+
+/** The front matter's plain `key: value` lines. */
+export function docsFrontmatter(source: string): Record<string, string> {
+  const head = /^---\n([\s\S]*?)\n---\n/.exec(source)?.[1] ?? '';
+  return Object.fromEntries(
+    head.split('\n').flatMap(line => {
+      const at = line.indexOf(':');
+      return at > 0 ? [[line.slice(0, at).trim(), line.slice(at + 1).trim()]] : [];
+    }),
+  );
+}
+
+export function docsTwin(input: DocsTwinInput): string {
+  const front = docsFrontmatter(input.source);
+  const body = fillDocs(input.source.replace(/^---\n[\s\S]*?\n---\n/, ''))
+    .replace(/<!--[\s\S]*?-->\n*/g, '')
+    .replace(/\[([^\]]+)\]\((\/[^)\s]*)\)/g, (_whole, text: string, href: string) =>
+      input.linkable(href.replace(/[?#].*$/, '')) ? `[${text}](${new URL(href, input.origin).href})` : text,
+    )
+    .trim();
+  return [
+    '---',
+    `title: ${JSON.stringify(front.title ?? '')}`,
+    `description: ${JSON.stringify(front.description ?? '')}`,
+    `canonical: ${input.pageUrl}`,
+    `locale: ${input.locale}`,
+    `modified: ${input.modified}`,
+    '---',
+    '',
+    `# ${front.title ?? ''}`,
+    '',
+    `> Markdown version of ${input.pageUrl}: the same page, as plain text, for agents.`,
+    `> The map of the whole site: ${input.llms}`,
+    '',
+    front.description ?? '',
+    '',
+    body,
+    '',
+    '## Related',
+    '',
+    `- This page: ${input.pageUrl}`,
+    `- The site for agents: ${input.llms}`,
+    '',
+  ].join('\n');
+}

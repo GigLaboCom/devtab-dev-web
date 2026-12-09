@@ -1,0 +1,34 @@
+---
+title: Support
+section: Help
+description: How to get help with DevTab.Dev — check the guide first, report a problem with the companion or the extension, and contact us about your Pro purchase.
+---
+
+## Check the guide first
+
+Most questions have an answer in [Troubleshooting](/docs/troubleshooting/) and the [FAQ](/docs/faq/). For the
+companion, `devtab doctor` says what is wrong and how to fix it.
+
+## Report a problem
+
+- **The companion** (installing it, `devtab` commands, projects not showing, the terminal): open an issue on
+  [GitHub](https://github.com/GigLaboCom/devtab-dev-server/issues).
+- **The extension, the tools or this site**: write to us at the address on the [legal notice](/impressum/).
+
+A good report says:
+
+- your system (macOS or Linux, and its version) and your browser with its version;
+- the version of the extension (on `chrome://extensions`) and of the companion (`devtab --version`);
+- what you did, what you expected, and what happened instead;
+- the output of `devtab doctor`, and the companion's log if you can collect it — see
+  [Collect a log for a report](/docs/troubleshooting/#collect-a-log-for-a-report).
+
+Leave out file contents, keys and passwords: the companion's log never holds them, but a screenshot might.
+
+## Purchases and licences
+
+For a payment, a refund or a lost licence key, write to us at the address on the [legal notice](/impressum/). Many
+things you can do yourself on [Manage licences and subscription](/pro/manage/): show your key again, free a browser's
+seat, change the plan or cancel.
+
+<!-- TODO(owner): a support address of its own, when there is one. -->

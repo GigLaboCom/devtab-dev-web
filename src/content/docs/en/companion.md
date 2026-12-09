@@ -1,0 +1,68 @@
+---
+title: The companion
+section: Companion
+description: What the DevTab.Dev companion is, what it lets the extension do, how it keeps your computer safe, and the devtab commands you will use most.
+---
+
+The companion is a small program for macOS and Linux (Windows is planned) that runs on your computer, as you. It
+gives the extension what a browser cannot reach on its own: your git repositories and a terminal. It is free, and
+its source is public on [GitHub](https://github.com/GigLaboCom/devtab-dev-server) under the FCL-1.0-ALv2 licence.
+
+[Install the companion](/docs/companion/install/).
+
+## What it gives the extension
+
+- **Projects**: the file tree, files, search, git status and diffs, the git log and blame, and a local history of
+  your files. In a writable project also saving, creating and renaming files, commits, push, fetch, fast-forward
+  pull and branches. See [Projects](/docs/projects/).
+- **A terminal**: your login shell in browser tabs, with sessions that live on when the tab closes. See
+  [Terminal](/docs/terminal/).
+- **Scratches on disk**: scratch files kept as files, if you choose so.
+- **Opening files**: `devtab open <file>` opens one file in the extension; clicking a path in the terminal opens it in
+  the editor or in your file manager.
+
+## How it keeps your computer safe
+
+- **Only the extension can reach it.** The browser starts the companion's relay only for the extension ids its host
+  file allows, and the relay checks the id a second time.
+- **No network port.** It talks to the browser through native messaging and to its own command over sockets only
+  your account can open. Its only traffic on the network is your git's push and fetch.
+- **Nothing shows by itself.** The extension sees only the projects you added, and only reads them unless you made
+  them writable.
+- **Never `.git`, never secrets.** It does not show or change what is inside `.git`, and never writes files that look
+  like secrets (`.env`, keys).
+- **A copy before every write.** Before it changes a file it keeps a snapshot, for five working days.
+- **The terminal is off until you allow it.** See [Terminal](/docs/terminal/#allow-the-terminal).
+
+## The menu bar icon
+
+`devtab init` puts the companion's icon in the menu bar on a Mac and in the tray on Linux. From it you see whether
+the companion runs, switch the terminal's position and quit. `devtab menubar off` takes it away;
+`devtab menubar on` brings it back.
+
+## Commands you will use
+
+| Command                      | What it does                                                       |
+| ---------------------------- | ------------------------------------------------------------------ |
+| `devtab init`                | sets the companion up once (safe to run again)                     |
+| `devtab status`              | whether it runs, and how many projects it has                      |
+| `devtab doctor`              | checks the install and says what to fix                            |
+| `devtab add` / `add --write` | adds the current folder as a read-only or writable project         |
+| `devtab list`                | lists your projects                                                |
+| `devtab remove`              | removes a project (its files stay)                                 |
+| `devtab trust <folder>`      | trusts a folder of projects: projects added inside it are writable |
+| `devtab terminal allow`      | lets the extension open shells                                     |
+| `devtab open <file>`         | opens a file in the extension                                      |
+| `devtab pause` / `resume`    | stops and restarts every write from the page                       |
+| `devtab start` / `stop`      | starts or stops the companion                                      |
+| `devtab log tail`            | follows the companion's debug log                                  |
+
+`devtab help <command>` explains each one.
+
+## Where it keeps its files
+
+| System  | Programs                                        | State (settings, logs, snapshots, scratches) |
+| ------- | ----------------------------------------------- | -------------------------------------------- |
+| macOS   | `~/Library/Application Support/DevTab.Dev/bin/` | `~/Library/Application Support/DevTab.Dev/`  |
+| Linux   | `~/.local/share/devtab/bin/`                    | `~/.local/share/devtab/`                     |
+| Windows | `%LOCALAPPDATA%\DevTab.Dev\bin\`                | `%LOCALAPPDATA%\DevTab.Dev\`                 |

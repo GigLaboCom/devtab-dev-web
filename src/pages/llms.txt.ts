@@ -14,6 +14,8 @@ import { llmsHeaders, llmsTxt } from '../lib/llms';
 import { indexedPages } from '../lib/seo';
 import { toolModel } from '../lib/tools/data';
 import { toolIndex, toolPages } from '../lib/tools/pages';
+import { docsDocument } from '../lib/docs/content';
+import { docsPages } from '../lib/docs/pages';
 import { twinUrl } from '../lib/twins';
 
 export const prerender = false;
@@ -50,6 +52,12 @@ export const GET: APIRoute = ({ site }) =>
             ]
           : []),
       ],
+      docs: docsPages.map(page => ({
+        path: page.path,
+        locales: page.locales,
+        modified: page.modified,
+        text: (locale: string) => docsDocument(page, locale as (typeof locales)[number]).frontmatter,
+      })),
     }),
     { headers: llmsHeaders },
   );

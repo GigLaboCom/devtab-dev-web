@@ -1,0 +1,26 @@
+---
+/**
+ * The guide, /docs/ and its pages (src/lib/docs/pages.ts), in the languages
+ * each is written in (English only for now).
+ */
+import DocsPage from '../../../components/docs/DocsPage.astro';
+import { defaultLocale, localePath, type Locale } from '../../../i18n';
+import { docsPages, type DocsPageEntry } from '../../../lib/docs/pages';
+
+export const getStaticPaths = () =>
+  docsPages
+    .filter(page => page.path.startsWith('docs/'))
+    .flatMap(page =>
+      page.locales.map(locale => ({
+        params: {
+          locale: locale === defaultLocale ? undefined : localePath(locale),
+          slug: page.path.slice('docs/'.length).replace(/\/$/, '') || undefined,
+        },
+        props: { locale, page },
+      })),
+    );
+
+const { locale, page } = Astro.props as { locale: Locale; page: DocsPageEntry };
+---
+
+<DocsPage locale={locale} page={page} />
