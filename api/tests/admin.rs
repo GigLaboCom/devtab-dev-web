@@ -659,7 +659,13 @@ fn a_local_test_key_and_list_are_trusted_in_dev_only() {
         &mut Vec::new(),
     )
     .unwrap_err();
-    assert!(err.to_string().contains("no root is trusted yet"), "{err}");
+    // Without the local roots file only the baked production roots are trusted (root-1, root-2 since the
+    // ceremony), and a test root is never among them.
+    let err = err.to_string();
+    assert!(
+        err.contains("(unknown-root)") && err.contains(root.kid()),
+        "{err}"
+    );
     for env in [Env::Staging, Env::Prod] {
         let err = admin::keys_check(
             env,

@@ -118,7 +118,10 @@ const address = (what: string) => `e2e-${what}-${randomBytes(4).toString('hex')}
   assert.equal(response.status, 200);
   assert.equal(response.headers.get('cache-control'), 'no-store');
   assert.match(html, /<form method="post" action="\/auth\/sign-in\/"/);
-  const scripts = (html.match(/<script\b[^>]*>/g) ?? []).filter(tag => !tag.includes('data-theme-script'));
+  // JSON-LD (type="application/ld+json", every page since c385d43) is data, not a script that runs.
+  const scripts = (html.match(/<script\b[^>]*>/g) ?? []).filter(
+    tag => !tag.includes('data-theme-script') && !tag.includes('type="application/ld+json"'),
+  );
   assert.deepEqual(scripts, [], "no script but the theme's");
   jar.take(response);
   step('GET /sign-in/', "200, the e-mail form, no script but the theme's, Cache-Control: no-store");
