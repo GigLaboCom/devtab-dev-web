@@ -4,5 +4,5 @@
 -- [{"up_to": 4, "amount_minor": 600}, {"up_to": null, "amount_minor": 500}];
 -- `amount_minor` stays the first step's, the price of the smallest team. Null
 -- for a flat price, which every personal plan has.
-alter table app.plan_prices add column tiers jsonb
-  check (tiers is null or jsonb_typeof(tiers) = 'array');
+ALTER TABLE app.plan_prices ADD COLUMN tiers jsonb
+  CHECK (tiers IS NULL OR jsonb_typeof(tiers) = 'array');

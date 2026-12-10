@@ -9,19 +9,19 @@
 --   deleting the account and signing up again with `a.b+2@gmail.com` gives no
 --   second trial.
 
-alter table app.licences drop constraint licences_kind_check;
-alter table app.licences add constraint licences_kind_check
-  check (kind in ('subscription', 'one_time', 'complimentary', 'trial'));
-alter table app.licences drop constraint licences_check1;
-alter table app.licences add constraint licences_customer_check
-  check (kind in ('complimentary', 'trial') or customer_id is not null);
-alter table app.licences add constraint licences_trial_ends
-  check (kind <> 'trial' or paid_until is not null);
+ALTER TABLE app.licences DROP CONSTRAINT licences_kind_check;
+ALTER TABLE app.licences ADD CONSTRAINT licences_kind_check
+  CHECK (kind IN ('subscription', 'one_time', 'complimentary', 'trial'));
+ALTER TABLE app.licences DROP CONSTRAINT licences_check1;
+ALTER TABLE app.licences ADD CONSTRAINT licences_customer_check
+  CHECK (kind IN ('complimentary', 'trial') OR customer_id IS NOT NULL);
+ALTER TABLE app.licences ADD CONSTRAINT licences_trial_ends
+  CHECK (kind <> 'trial' OR paid_until IS NOT NULL);
 
-create table app.trial_inboxes (
+CREATE TABLE app.trial_inboxes (
   -- SHA-256 of the canonical inbox; the address itself is not kept.
-  inbox_hash bytea primary key check (octet_length(inbox_hash) = 32),
-  licence_id uuid references app.licences (id) on delete set null,
-  started_at timestamptz not null
+  inbox_hash bytea PRIMARY KEY CHECK (octet_length(inbox_hash) = 32),
+  licence_id uuid REFERENCES app.licences(id) ON DELETE SET NULL,
+  started_at timestamptz NOT NULL
 );
-alter table app.trial_inboxes enable row level security;
+ALTER TABLE app.trial_inboxes ENABLE ROW LEVEL SECURITY;

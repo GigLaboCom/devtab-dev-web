@@ -4,14 +4,14 @@
 -- texts, a checkout's mail and a licence's mails may be in any of the six.
 -- Only widens: every row that passed the old checks passes the new ones.
 
-alter table app.plan_texts drop constraint plan_texts_locale_check;
-alter table app.plan_texts add constraint plan_texts_locale_check
-  check (locale in ('en', 'ru', 'de', 'es', 'fr', 'pt-BR'));
+ALTER TABLE app.plan_texts DROP CONSTRAINT plan_texts_locale_check;
+ALTER TABLE app.plan_texts ADD CONSTRAINT plan_texts_locale_check
+  CHECK (locale IN ('en', 'ru', 'de', 'es', 'fr', 'pt-BR'));
 
-alter table app.checkouts drop constraint checkouts_locale_check;
-alter table app.checkouts add constraint checkouts_locale_check
-  check (locale in ('en', 'ru', 'de', 'es', 'fr', 'pt-BR'));
+ALTER TABLE app.checkouts DROP CONSTRAINT checkouts_locale_check;
+ALTER TABLE app.checkouts ADD CONSTRAINT checkouts_locale_check
+  CHECK (locale IN ('en', 'ru', 'de', 'es', 'fr', 'pt-BR'));
 
-alter table app.licences drop constraint licences_locale_check;
-alter table app.licences add constraint licences_locale_check
-  check (locale in ('en', 'ru', 'de', 'es', 'fr', 'pt-BR'));
+ALTER TABLE app.licences DROP CONSTRAINT licences_locale_check;
+ALTER TABLE app.licences ADD CONSTRAINT licences_locale_check
+  CHECK (locale IN ('en', 'ru', 'de', 'es', 'fr', 'pt-BR'));

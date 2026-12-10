@@ -1,0 +1,30 @@
+# The migrations image: supabase/migrations/ with a minimal config.toml, the
+# Supabase CLI and psql, and deploy/migrate.sh as the entry point. The cluster
+# runs it as a Job before each rollout of the API (README.md, "Migrations on
+# the hosted database"); .github/workflows/migrations-image.yml publishes it
+# from the API's version tags, so an API image and its schema share a tag.
+# No secret is baked in: the Job gives both database URLs as environment.
+
+FROM postgres:17-alpine
+ARG TARGETARCH
+# The CLI release CI uses, checked against its published SHA-256.
+ARG SUPABASE_VERSION=2.54.11
+ARG SUPABASE_SHA256_AMD64=bfec944a8d98747546dca789efcbdb17ffbd967ac538c19daab47589cb2aced3
+ARG SUPABASE_SHA256_ARM64=4f683f9a13e83c54b0a45e7bef4b8b944d39de571bf15e1837103a9afcebb00e
+RUN set -eu; \
+    case "$TARGETARCH" in \
+      amd64) sha="$SUPABASE_SHA256_AMD64" ;; \
+      arm64) sha="$SUPABASE_SHA256_ARM64" ;; \
+      *) echo "no CLI for $TARGETARCH" >&2; exit 1 ;; \
+    esac; \
+    wget -q -O /tmp/supabase.tar.gz \
+      "https://github.com/supabase/cli/releases/download/v${SUPABASE_VERSION}/supabase_linux_${TARGETARCH}.tar.gz"; \
+    echo "$sha  /tmp/supabase.tar.gz" | sha256sum -c -; \
+    tar -xzf /tmp/supabase.tar.gz -C /usr/local/bin supabase; \
+    rm /tmp/supabase.tar.gz
+WORKDIR /app
+COPY deploy/migrations.config.toml supabase/config.toml
+COPY supabase/migrations supabase/migrations
+COPY deploy/migrate.sh /usr/local/bin/devtab-migrate
+USER postgres
+ENTRYPOINT ["/usr/local/bin/devtab-migrate"]

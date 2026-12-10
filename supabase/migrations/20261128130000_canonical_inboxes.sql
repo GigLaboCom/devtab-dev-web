@@ -16,12 +16,12 @@
 -- checkout finds its buyer by the exact address first, else by this; the
 -- trial-once rule will key on it too.
 
-create function app.canonical_email(p_email text) returns text
-language plpgsql
-immutable
-parallel safe
-set search_path = ''
-as $$
+CREATE FUNCTION app.canonical_email(p_email text) RETURNS text
+LANGUAGE plpgsql
+IMMUTABLE
+PARALLEL SAFE
+SET search_path = ''
+AS $$
 declare
   v_email text := lower(btrim(p_email));
   v_at integer;
@@ -50,31 +50,31 @@ begin
   return v_local || '@' || v_domain;
 end;
 $$;
-revoke execute on function app.canonical_email(text) from public, anon, authenticated, service_role;
-grant execute on function app.canonical_email(text) to devtab_api;
+REVOKE EXECUTE ON FUNCTION app.canonical_email(text) FROM public, anon, authenticated, service_role;
+GRANT EXECUTE ON FUNCTION app.canonical_email(text) TO devtab_api;
 
-alter table app.users add column email_canonical text
-  check (email_canonical = lower(email_canonical) and char_length(email_canonical) between 1 and 320);
-create index users_email_canonical_idx on app.users (email_canonical);
+ALTER TABLE app.users ADD COLUMN email_canonical text
+  CHECK (email_canonical = lower(email_canonical) AND char_length(email_canonical) BETWEEN 1 AND 320);
+CREATE INDEX users_email_canonical_idx ON app.users (email_canonical);
 
 -- The user's row with the canonical form of their address. An upsert, so
 -- that it does not depend on the order of the triggers on `auth.users`.
-create function app.on_auth_user_email() returns trigger
-language plpgsql
-security definer
-set search_path = ''
-as $$
+CREATE FUNCTION app.on_auth_user_email() RETURNS trigger
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = ''
+AS $$
 begin
   insert into app.users (id, email_canonical) values (new.id, app.canonical_email(new.email))
   on conflict (id) do update set email_canonical = excluded.email_canonical;
   return new;
 end;
 $$;
-revoke execute on function app.on_auth_user_email() from public, anon, authenticated, service_role;
+REVOKE EXECUTE ON FUNCTION app.on_auth_user_email() FROM public, anon, authenticated, service_role;
 
-create trigger app_on_auth_user_email after insert or update of email on auth.users
-  for each row execute function app.on_auth_user_email();
+CREATE TRIGGER app_on_auth_user_email AFTER INSERT OR UPDATE OF email ON auth.users
+  FOR EACH ROW EXECUTE FUNCTION app.on_auth_user_email();
 
 -- Users who exist already.
-update app.users u set email_canonical = app.canonical_email(a.email)
-  from auth.users a where a.id = u.id;
+UPDATE app.users u SET email_canonical = app.canonical_email(a.email)
+  FROM auth.users a WHERE a.id = u.id;

@@ -3,25 +3,25 @@
 -- prices are separate tables, added later. An id never changes once synced:
 -- licences and the extension's plan cards refer to it.
 
-create table app.plans (
-  id text primary key check (id ~ '^[a-z0-9-]{1,32}$'),
-  kind text not null check (kind in ('free', 'subscription', 'one_time')),
+CREATE TABLE app.plans (
+  id text PRIMARY KEY CHECK (id ~ '^[a-z0-9-]{1,32}$'),
+  kind text NOT NULL CHECK (kind IN ('free', 'subscription', 'one_time')),
   -- The billing period of a subscription; `term` on the wire.
-  "interval" text check ("interval" in ('month', 'year')),
+  "interval" text CHECK ("interval" IN ('month', 'year')),
   -- Installations per licence, copied onto a licence when it is issued.
-  seats integer check (seats between 1 and 100),
+  seats integer CHECK (seats BETWEEN 1 AND 100),
   -- The order of the plan cards.
-  sort smallint not null,
+  sort smallint NOT NULL,
   -- Whether the plan is shown and sold now.
-  available boolean not null default false,
+  available boolean NOT NULL DEFAULT FALSE,
   -- The end of a limited offer.
   until timestamptz,
-  updated_at timestamptz not null default now(),
-  check ((kind = 'subscription') = ("interval" is not null)),
-  check (kind = 'free' or seats is not null)
+  updated_at timestamptz NOT NULL DEFAULT now(),
+  CHECK ((kind = 'subscription') = ("interval" IS NOT NULL)),
+  CHECK (kind = 'free' OR seats IS NOT NULL)
 );
 
-create trigger plans_set_updated_at before update on app.plans
-  for each row execute function app.set_updated_at();
+CREATE TRIGGER plans_set_updated_at BEFORE UPDATE ON app.plans
+  FOR EACH ROW EXECUTE FUNCTION app.set_updated_at();
 
-alter table app.plans enable row level security;
+ALTER TABLE app.plans ENABLE ROW LEVEL SECURITY;

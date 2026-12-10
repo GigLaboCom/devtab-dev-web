@@ -1622,24 +1622,25 @@ writes `server-catalogs.json` again.
 
 ### Commands
 
-| Command                          | What it does                                                                                                            |
-| -------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
-| `script/db-up`                   | Starts the local Supabase Postgres alone (port 54330, database `postgres`) and prints the URLs                          |
-| `script/db-migrate`              | Applies the migrations in `supabase/migrations/` that the local database does not have yet                              |
-| `script/db-reset`                | Recreates the local database and applies every migration from zero                                                      |
-| `script/api-dev`                 | Runs the API against the local database as `devtab_api`, signing with a local test key                                  |
-| `script/auth-up`                 | Starts the local stack for sign-in: Postgres, Auth, the gateway on 54332 and the mail catcher on 54334                  |
-| `script/site-server`             | Runs the built site's server on 127.0.0.1:4321 with the API and, when the stack runs, sign-in                           |
-| `node script/e2e-sign-in.ts`     | Signs in end to end against the running stack, API and site: the code and the link of a real local mail                 |
-| `script/local-stack`             | API + site with the site at http://127.0.0.1:4321 and Stripe's sandbox: the whole purchase loop on this machine         |
-| `node script/e2e-local-loop.mjs` | That loop in Playwright with the local-licence extension build: buy, connect, manage, trial                             |
-| `script/sqlx-prepare`            | Writes the queries' offline data, `.sqlx/`, from the local database (`--check` compares)                                |
-| `script/contract-sync <path>`    | Copies the extension's side of the contracts into `contract/*-v1/` (`--check` compares)                                 |
-| `script/gen`                     | Writes `contract/internal-openapi.json` and `src/lib/api/schema.gen.ts` (`--check` compares)                            |
-| `pnpm test:contract`             | The contract tests on the extension's side: tokens and catalogues through the copied modules                            |
-| `script/api-check`               | fmt, clippy with `-D warnings`, the tests (with the database), the `.sqlx/` check, `cargo deny`                         |
-| `script/check-migrations`        | Fails when a migration of `origin/main` (or another base) was edited, renamed or deleted                                |
-| `script/check-all`               | `pnpm check`, `script/gen --check`, `pnpm test:contract`, `script/check-migrations`, `script/api-check`: what CI checks |
+| Command                             | What it does                                                                                                                               |
+| ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| `script/db-up`                      | Starts the local Supabase Postgres alone (port 54330, database `postgres`) and prints the URLs                                             |
+| `script/db-migrate`                 | Applies the migrations in `supabase/migrations/` that the local database does not have yet                                                 |
+| `script/db-reset`                   | Recreates the local database and applies every migration from zero                                                                         |
+| `script/api-dev`                    | Runs the API against the local database as `devtab_api`, signing with a local test key                                                     |
+| `script/auth-up`                    | Starts the local stack for sign-in: Postgres, Auth, the gateway on 54332 and the mail catcher on 54334                                     |
+| `script/site-server`                | Runs the built site's server on 127.0.0.1:4321 with the API and, when the stack runs, sign-in                                              |
+| `node script/e2e-sign-in.ts`        | Signs in end to end against the running stack, API and site: the code and the link of a real local mail                                    |
+| `script/local-stack`                | API + site with the site at http://127.0.0.1:4321 and Stripe's sandbox: the whole purchase loop on this machine                            |
+| `node script/e2e-local-loop.mjs`    | That loop in Playwright with the local-licence extension build: buy, connect, manage, trial                                                |
+| `script/sqlx-prepare`               | Writes the queries' offline data, `.sqlx/`, from the local database (`--check` compares)                                                   |
+| `script/contract-sync <path>`       | Copies the extension's side of the contracts into `contract/*-v1/` (`--check` compares)                                                    |
+| `script/gen`                        | Writes `contract/internal-openapi.json` and `src/lib/api/schema.gen.ts` (`--check` compares)                                               |
+| `pnpm test:contract`                | The contract tests on the extension's side: tokens and catalogues through the copied modules                                               |
+| `script/api-check`                  | fmt, clippy with `-D warnings`, the tests (with the database), the `.sqlx/` check, `cargo deny`                                            |
+| `script/check-migrations`           | Fails when a migration of `origin/main` (or another base) was edited, renamed or deleted                                                   |
+| `script/lint-sql` (`pnpm lint:sql`) | The migrations' style (sqruff) and safety on a live database (squawk); `--fix` (`pnpm format:sql`) rewrites the style                      |
+| `script/check-all`                  | `pnpm check`, `script/gen --check`, `pnpm test:contract`, `script/check-migrations`, `script/lint-sql`, `script/api-check`: what CI checks |
 
 ```bash
 script/db-up
@@ -1685,7 +1686,10 @@ committed; Auth publishes its public half in the JWKS. Run the CLI through
 the scripts, or make that file first, on a fresh clone.
 
 Nobody runs `supabase login`, `supabase link`, `supabase db push` or any
-other command that talks to a hosted project without the owner's word.
+other command that talks to a hosted project by hand. The hosted database
+gets its migrations one way only, automatically (owner, 2026-12-10): the
+cluster runs the migrations image before each rollout of the API (below,
+"Migrations on the hosted database").
 
 Dependencies come from crates.io only (`deny.toml`), at versions published at
 least two weeks before they are locked, transitive ones included: after
@@ -1758,6 +1762,38 @@ to reveal; team plans and members; guest checkouts (no user until paid, the
 browser's secret's hash, the buyer) and each user's canonical inbox; the
 mail jobs' keys, licences' languages and team members' ids; trials and the
 inboxes that had one.
+
+**Lint.** `script/lint-sql` (in `script/check-all` and CI's `sql` job) runs
+two pinned Rust binaries that `script/sql-tools` downloads into the ignored
+`.state/bin/`, checksums verified, no Python: sqruff checks the style
+(`.sqruff`: the rules of voxwrite-web's SQLFluff setup — keywords and
+literals upper case, identifiers and functions lower case, lines up to 240)
+and squawk checks every migration after the baseline for operations that lock
+or rewrite tables on a live database (`.squawk.toml`; the baseline is the 13
+files written before the first hosted apply, which build the schema from
+nothing). `script/lint-sql --fix` rewrites the style of files not yet applied
+anywhere. Those 13 files were reformatted once on 2026-12-10, before any
+hosted database had them; `script/check-migrations` lets through an edit that
+changes only letter case and whitespace outside strings, and the schema they
+build was compared byte for byte (`pg_dump -s -n app`) before and after.
+
+### Migrations on the hosted database
+
+`Dockerfile.migrations` makes `ghcr.io/giglabocom/devtab-dev-migrations`:
+`supabase/migrations/`, the Supabase CLI (the release CI uses, checksum
+verified), psql and `deploy/migrate.sh`. `.github/workflows/migrations-image.yml`
+publishes it from the API's version tags (`api-v1.2.3` → `1.2.3`), so the
+API and its schema share a tag. In the cluster it runs as a Job before the
+API's Deployment on every sync (smblob-cluster,
+`kubernetes/apps/devtab-dev/migrate-job.yaml`): `supabase db push --db-url
+… --include-all` as the owner applies what the database lacks and records it
+as the CLI does locally, then `alter role devtab_api password` with the
+password of the API's own URL, so the role and the API's secret never
+disagree and nobody sets the password by hand. Both URLs come from sealed
+secrets (`devtab-db-migrate`: `DEVTAB_MIGRATION_DATABASE_URL`, the owner
+through the session pooler, port 5432; `devtab-api-db`: the API's URL);
+neither is printed. A failing Job fails the sync and the old API keeps
+running.
 
 ### Configuration
 
