@@ -82,7 +82,7 @@ pub async fn owned(state: &AppState, user: Uuid) -> Result<Vec<OwnedLicence>, Ap
 #[serde(deny_unknown_fields)]
 pub struct PortalRequest {
     pub lid: String,
-    /// The language of the page the portal returns to.
+    /// The language of the portal and of the page it returns to.
     #[serde(default)]
     pub locale: Locale,
 }
@@ -144,7 +144,12 @@ pub async fn portal(
     );
     let url = payments
         .stripe
-        .portal_url(&customer.provider_customer_id, &return_url, Uuid::new_v4())
+        .portal_url(
+            &customer.provider_customer_id,
+            &return_url,
+            locale,
+            Uuid::new_v4(),
+        )
         .await
         .map_err(|err| {
             tracing::warn!(error = %err, "the provider did not open a portal session");

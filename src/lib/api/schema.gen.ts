@@ -428,7 +428,7 @@ export interface components {
         /** @description The licence whose portal to open. */
         PortalRequest: {
             lid: string;
-            /** @description The language of the page the portal returns to. */
+            /** @description The language of the portal and of the page it returns to. */
             locale?: components["schemas"]["Locale"];
         };
         /** @description A price: the amount in the currency's minor units, and the currency. */

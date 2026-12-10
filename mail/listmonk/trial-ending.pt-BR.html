@@ -1,10 +1,10 @@
-{{- /* DevTab.Dev, trial-ending (pt-BR). Skeleton, a working translation of the English one: the texts await the owner. Data: .Tx.Data.site_url, plans_url, connect_url, sign_in_url, plan_name, key_hint, members, ends_on, days_left (api/src/mail/compose.rs); never the subscriber's own fields, which external mode leaves empty. */ -}}
+{{- /* DevTab.Dev, trial-ending (pt-BR). Skeleton, a working translation of the English one: the texts await the owner. Data: .Tx.Data.site_url, plans_url, connect_url, manage_url, sign_in_url, plan_name, key_hint, members, ends_on, days_left (api/src/mail/compose.rs); never the subscriber's own fields, which external mode leaves empty. */ -}}
 <!doctype html>
 <html lang="pt-BR">
   <body>
-    <h1>Seu teste do DevTab.Dev termina em {{ .Tx.Data.days_left }} dia(s)</h1>
-    <p>Seu teste do {{ .Tx.Data.plan_name }} termina em {{ .Tx.Data.ends_on }}.</p>
-    <p>Para manter [aguardando o proprietário: o que o Pro mantém], escolha um plano:</p>
+    <h1>Seu teste do DevTab.Dev termina em {{ .Tx.Data.days_left }} dias</h1>
+    <p>Seu teste do Pro termina em {{ .Tx.Data.ends_on }}.</p>
+    <p>Para continuar usando o Pro depois disso, escolha um plano:</p>
     <p><a href="{{ .Tx.Data.plans_url }}">Ver os planos</a></p>
     <p><small>Você recebe este e-mail por causa da sua conta DevTab.Dev. <a href="{{ .Tx.Data.site_url }}">DevTab.Dev</a></small></p>
   </body>

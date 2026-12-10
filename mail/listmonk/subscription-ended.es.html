@@ -1,9 +1,9 @@
-{{- /* DevTab.Dev, subscription-ended (es). Skeleton, a working translation of the English one: the texts await the owner. Data: .Tx.Data.site_url, plans_url, connect_url, sign_in_url, plan_name, key_hint, members, ends_on, days_left (api/src/mail/compose.rs); never the subscriber's own fields, which external mode leaves empty. */ -}}
+{{- /* DevTab.Dev, subscription-ended (es). Skeleton, a working translation of the English one: the texts await the owner. Data: .Tx.Data.site_url, plans_url, connect_url, manage_url, sign_in_url, plan_name, key_hint, members, ends_on, days_left (api/src/mail/compose.rs); never the subscriber's own fields, which external mode leaves empty. */ -}}
 <!doctype html>
 <html lang="es">
   <body>
     <h1>Tu suscripción a DevTab.Dev ha terminado</h1>
-    <p>Tu suscripción a {{ .Tx.Data.plan_name }} ha terminado. El plan gratuito sigue funcionando.</p>
+    <p>Tu suscripción a Pro ha terminado. El plan gratuito sigue funcionando.</p>
     <p>Para suscribirte de nuevo: <a href="{{ .Tx.Data.plans_url }}">ver los planes</a>.</p>
     <p><small>Recibes este correo por tu cuenta de DevTab.Dev. <a href="{{ .Tx.Data.site_url }}">DevTab.Dev</a></small></p>
   </body>

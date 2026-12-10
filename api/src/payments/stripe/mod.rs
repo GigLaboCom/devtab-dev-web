@@ -407,16 +407,19 @@ impl StripeProvider {
     }
 
     /// A customer portal session for `customer`, which returns to
-    /// `return_url`; it expires soon, so it is made when the buyer asks.
+    /// `return_url`, in `locale` (a site language's tag, which Stripe takes as
+    /// it is); it expires soon, so it is made when the buyer asks.
     pub async fn portal_url(
         &self,
         customer: &str,
         return_url: &str,
+        locale: &str,
         request_id: Uuid,
     ) -> Result<String, ProviderError> {
         let form = vec![
             ("customer".to_owned(), customer.to_owned()),
             ("return_url".to_owned(), return_url.to_owned()),
+            ("locale".to_owned(), locale.to_owned()),
         ];
         let key = format!("portal-{request_id}");
         let session = self

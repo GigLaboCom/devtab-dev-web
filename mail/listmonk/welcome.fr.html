@@ -1,10 +1,18 @@
-{{- /* DevTab.Dev, welcome (fr). Skeleton, a working translation of the English one: the texts await the owner. Data: .Tx.Data.site_url, plans_url, connect_url, sign_in_url, plan_name, key_hint, members, ends_on, days_left (api/src/mail/compose.rs); never the subscriber's own fields, which external mode leaves empty. */ -}}
+{{- /* DevTab.Dev, welcome (fr). Skeleton, a working translation of the English one: the texts await the owner. Data: .Tx.Data.site_url, plans_url, connect_url, manage_url, sign_in_url, plan_name, key_hint, members, ends_on, days_left (api/src/mail/compose.rs); never the subscriber's own fields, which external mode leaves empty. */ -}}
 <!doctype html>
 <html lang="fr">
   <body>
-    <h1>Bienvenue dans DevTab.Dev {{ .Tx.Data.plan_name }}</h1>
-    <p>Merci de vous être abonné à {{ .Tx.Data.plan_name }}.</p>
-    <p>Ce que votre abonnement apporte : [en attente du propriétaire : les avantages de l’abonnement].</p>
+    <h1>Bienvenue dans DevTab.Dev Pro</h1>
+    <p>Merci d’avoir acheté DevTab.Dev Pro.</p>
+    <p>Vous disposez désormais de :</p>
+    <ul>
+      <li>Historique des outils : rouvrez votre travail et exportez-le.</li>
+      <li>Les outils conservent vos options, et les générateurs copient leur résultat automatiquement.</li>
+      <li>Profils d’éditeur et prise en charge de .editorconfig.</li>
+      <li>Modification des fichiers ouverts depuis votre ordinateur.</li>
+      <li>Dispositions du terminal, notifications et sessions conservées et restaurées.</li>
+      <li>Utilisation dans 3 navigateurs au maximum en même temps.</li>
+    </ul>
     <p><a href="{{ .Tx.Data.connect_url }}">Connectez l’extension</a> depuis votre compte, ou saisissez la clé qui se termine par {{ .Tx.Data.key_hint }}.</p>
     <p><small>Vous recevez cet e-mail parce que vous avez un compte DevTab.Dev. <a href="{{ .Tx.Data.site_url }}">DevTab.Dev</a></small></p>
   </body>

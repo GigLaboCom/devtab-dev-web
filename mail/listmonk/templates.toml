@@ -30,12 +30,12 @@ fr = "Votre essai DevTab.Dev est terminé"
 "pt-BR" = "Seu teste do DevTab.Dev terminou"
 
 [welcome]
-en = "Welcome to DevTab.Dev {{ .Tx.Data.plan_name }}"
-ru = "Добро пожаловать в DevTab.Dev {{ .Tx.Data.plan_name }}"
-de = "Willkommen bei DevTab.Dev {{ .Tx.Data.plan_name }}"
-es = "Te damos la bienvenida a DevTab.Dev {{ .Tx.Data.plan_name }}"
-fr = "Bienvenue dans DevTab.Dev {{ .Tx.Data.plan_name }}"
-"pt-BR" = "Boas-vindas ao DevTab.Dev {{ .Tx.Data.plan_name }}"
+en = "Welcome to DevTab.Dev Pro"
+ru = "Добро пожаловать в DevTab.Dev Pro"
+de = "Willkommen bei DevTab.Dev Pro"
+es = "Te damos la bienvenida a DevTab.Dev Pro"
+fr = "Bienvenue dans DevTab.Dev Pro"
+"pt-BR" = "Boas-vindas ao DevTab.Dev Pro"
 
 [licence-added]
 en = "A DevTab.Dev licence was added to your account"

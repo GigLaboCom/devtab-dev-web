@@ -412,6 +412,7 @@ async fn a_refusal_is_not_retried() {
         .portal_url(
             "cus_1",
             "https://web.example.invalid/pro/manage/",
+            "pt-BR",
             Uuid::from_u128(2),
         )
         .await
@@ -419,6 +420,11 @@ async fn a_refusal_is_not_retried() {
     assert!(matches!(err, ProviderError::Refused(m) if m.starts_with("403")));
     let seen = seen.lock().unwrap();
     assert_eq!(seen.requests.len(), 1);
+    assert!(
+        seen.requests[0]
+            .2
+            .contains(&("locale".to_owned(), "pt-BR".to_owned()))
+    );
     assert_eq!(
         seen.requests[0].1["idempotency-key"],
         format!("portal-{}", Uuid::from_u128(2))

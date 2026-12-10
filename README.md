@@ -1461,7 +1461,7 @@ Supabase Auth's mails (sign-in, password reset, the invite) stay Supabase's.
   purchase, no "payment failed" once paid, no renewal reminder for a moved
   period or a cancelled subscription), the address is read now, and the data
   are built (`site_url`, `plans_url`, `connect_url`, `sign_in_url`,
-  `plan_name` in the mail's language, `key_hint`, `members`, `ends_on`,
+  `manage_url`, `plan_name` in the mail's language, `key_hint`, `members`, `ends_on`,
   `days_left`). A provider's refusal gives the mail up at once; an outage
   retries it on the queue's schedule.
 - **The kinds.** `trial-started`, `trial-ending`, `trial-ended` ("The

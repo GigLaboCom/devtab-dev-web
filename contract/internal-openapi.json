@@ -1368,7 +1368,7 @@
           },
           "locale": {
             "$ref": "#/components/schemas/Locale",
-            "description": "The language of the page the portal returns to."
+            "description": "The language of the portal and of the page it returns to."
           }
         },
         "additionalProperties": false

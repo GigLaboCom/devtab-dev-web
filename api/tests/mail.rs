@@ -279,7 +279,7 @@ async fn the_templates_are_listed_dry_then_created_then_updated_and_their_ids_pr
             first["body"]
                 .as_str()
                 .unwrap()
-                .contains("{{ .Tx.Data.plan_name }}")
+                .contains("{{ .Tx.Data.ends_on }}")
         );
         assert!(!first["subject"].as_str().unwrap().is_empty());
     }

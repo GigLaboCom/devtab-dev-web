@@ -6,7 +6,7 @@
 //!
 //! The data are strings, the same for every kind where they apply, so that a
 //! template may use any of them: `site_url`, `plans_url`, `connect_url`,
-//! `sign_in_url`, `plan_name`, `key_hint`, `members`, `ends_on` (the end of
+//! `manage_url`, `sign_in_url`, `plan_name`, `key_hint`, `members`, `ends_on` (the end of
 //! the paid period or the trial, `YYYY-MM-DD`), `days_left`.
 
 use serde_json::{Map, Value, json};
@@ -225,6 +225,7 @@ async fn data_of(
     put("site_url", site_url.to_owned());
     put("plans_url", format!("{site_url}{prefix}/pro/"));
     put("connect_url", format!("{site_url}{prefix}/pro/connect/"));
+    put("manage_url", format!("{site_url}{prefix}/pro/manage/"));
     put("sign_in_url", format!("{site_url}{prefix}/sign-in/"));
     put("plan_name", plan_name);
     put("key_hint", licence.key_hint.clone());
