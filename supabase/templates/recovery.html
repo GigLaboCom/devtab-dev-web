@@ -6,64 +6,94 @@
        de, es, fr and pt-BR are working translations of the English text. The
        texts await the owner, like the site's (README.md). */ -}}
 {{- $l := print .Data.locale -}}
-{{ if eq $l "ru" -}}
-<!doctype html>
-<html lang="ru">
-  <body>
-    <h1>Новый пароль для DevTab.Dev</h1>
-    <p><a href="{{ .ConfirmationURL }}">Задать новый пароль</a></p>
-    <p>Или введите этот код на странице «Забыли пароль»: <strong>{{ .Token }}</strong></p>
-    <p>Ссылка работает в том браузере, где вы запросили письмо. Ссылка и код действуют один раз и недолго. Если вы не запрашивали новый пароль, просто удалите это письмо: старый пароль продолжает действовать.</p>
-  </body>
-</html>
+{{- $locale := "en" -}}{{- if eq $l "ru" "de" "es" "fr" "pt-BR" -}}{{- $locale = $l -}}{{- end -}}
+{{- /* The words, English first; each other language replaces them all. */ -}}
+{{- $title := "A new password for DevTab.Dev" -}}
+{{- $button := "Set a new password" -}}
+{{- $code := "Or enter this code on the “Forgot your password” page:" -}}
+{{- $foot := "The link works in the browser where you asked for this e-mail. The link and the code work once and expire soon. If you didn’t ask for a new password, delete this e-mail: your password stays as it was." -}}
+{{- if eq $l "ru" -}}
+  {{- $title = "Новый пароль для DevTab.Dev" -}}
+  {{- $button = "Задать новый пароль" -}}
+  {{- $code = "Или введите этот код на странице «Забыли пароль»:" -}}
+  {{- $foot = "Ссылка работает в том браузере, где вы запросили письмо. Ссылка и код действуют один раз и недолго. Если вы не запрашивали новый пароль, просто удалите это письмо: старый пароль продолжает действовать." -}}
 {{- else if eq $l "de" -}}
-<!doctype html>
-<html lang="de">
-  <body>
-    <h1>Ein neues Passwort für DevTab.Dev</h1>
-    <p><a href="{{ .ConfirmationURL }}">Neues Passwort festlegen</a></p>
-    <p>Oder geben Sie diesen Code auf der Seite „Passwort vergessen“ ein: <strong>{{ .Token }}</strong></p>
-    <p>Der Link funktioniert in dem Browser, in dem Sie diese E-Mail angefordert haben. Link und Code funktionieren einmal und laufen bald ab. Wenn Sie kein neues Passwort angefordert haben, löschen Sie diese E-Mail: Ihr Passwort bleibt, wie es war.</p>
-  </body>
-</html>
+  {{- $title = "Ein neues Passwort für DevTab.Dev" -}}
+  {{- $button = "Neues Passwort festlegen" -}}
+  {{- $code = "Oder geben Sie diesen Code auf der Seite „Passwort vergessen“ ein:" -}}
+  {{- $foot = "Der Link funktioniert in dem Browser, in dem Sie diese E-Mail angefordert haben. Link und Code funktionieren einmal und laufen bald ab. Wenn Sie kein neues Passwort angefordert haben, löschen Sie diese E-Mail: Ihr Passwort bleibt, wie es war." -}}
 {{- else if eq $l "es" -}}
-<!doctype html>
-<html lang="es">
-  <body>
-    <h1>Una nueva contraseña para DevTab.Dev</h1>
-    <p><a href="{{ .ConfirmationURL }}">Establecer una nueva contraseña</a></p>
-    <p>O introduce este código en la página «Olvidaste tu contraseña»: <strong>{{ .Token }}</strong></p>
-    <p>El enlace funciona en el navegador en el que pediste este correo. El enlace y el código sirven una vez y caducan pronto. Si no has pedido una nueva contraseña, borra este correo: tu contraseña sigue como estaba.</p>
-  </body>
-</html>
+  {{- $title = "Una nueva contraseña para DevTab.Dev" -}}
+  {{- $button = "Establecer una nueva contraseña" -}}
+  {{- $code = "O introduce este código en la página «Olvidaste tu contraseña»:" -}}
+  {{- $foot = "El enlace funciona en el navegador en el que pediste este correo. El enlace y el código sirven una vez y caducan pronto. Si no has pedido una nueva contraseña, borra este correo: tu contraseña sigue como estaba." -}}
 {{- else if eq $l "fr" -}}
-<!doctype html>
-<html lang="fr">
-  <body>
-    <h1>Un nouveau mot de passe pour DevTab.Dev</h1>
-    <p><a href="{{ .ConfirmationURL }}">Définir un nouveau mot de passe</a></p>
-    <p>Ou saisissez ce code sur la page « Mot de passe oublié » : <strong>{{ .Token }}</strong></p>
-    <p>Le lien fonctionne dans le navigateur où vous avez demandé cet e-mail. Le lien et le code ne servent qu’une fois et expirent rapidement. Si vous n’avez pas demandé de nouveau mot de passe, supprimez cet e-mail : votre mot de passe reste inchangé.</p>
-  </body>
-</html>
+  {{- $title = "Un nouveau mot de passe pour DevTab.Dev" -}}
+  {{- $button = "Définir un nouveau mot de passe" -}}
+  {{- $code = "Ou saisissez ce code sur la page « Mot de passe oublié » :" -}}
+  {{- $foot = "Le lien fonctionne dans le navigateur où vous avez demandé cet e-mail. Le lien et le code ne servent qu’une fois et expirent rapidement. Si vous n’avez pas demandé de nouveau mot de passe, supprimez cet e-mail : votre mot de passe reste inchangé." -}}
 {{- else if eq $l "pt-BR" -}}
+  {{- $title = "Uma nova senha para o DevTab.Dev" -}}
+  {{- $button = "Definir uma nova senha" -}}
+  {{- $code = "Ou digite este código na página “Esqueceu a senha”:" -}}
+  {{- $foot = "O link funciona no navegador em que você pediu este e-mail. O link e o código funcionam uma vez e expiram logo. Se você não pediu uma nova senha, apague este e-mail: sua senha continua a mesma." -}}
+{{- end -}}
 <!doctype html>
-<html lang="pt-BR">
-  <body>
-    <h1>Uma nova senha para o DevTab.Dev</h1>
-    <p><a href="{{ .ConfirmationURL }}">Definir uma nova senha</a></p>
-    <p>Ou digite este código na página “Esqueceu a senha”: <strong>{{ .Token }}</strong></p>
-    <p>O link funciona no navegador em que você pediu este e-mail. O link e o código funcionam uma vez e expiram logo. Se você não pediu uma nova senha, apague este e-mail: sua senha continua a mesma.</p>
+<html lang="{{ $locale }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <meta name="supported-color-schemes" content="light dark">
+    <style>
+      @media (max-width: 600px) {
+        .pad { padding-left: 22px !important; padding-right: 22px !important; }
+      }
+      @media (prefers-color-scheme: dark) {
+        .ground { background-color: #0b0f15 !important; }
+        .card { background-color: #11161d !important; border-color: #242b34 !important; }
+        .text { color: #e6edf0 !important; }
+        .quiet { color: #8a97a8 !important; }
+        .code { background-color: #18202b !important; }
+        .link { color: #00e5ff !important; }
+      }
+    </style>
+  </head>
+  <body class="ground" style="margin:0;padding:0;background-color:#f5f8f8;">
+    <table role="presentation" class="ground" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#f5f8f8" style="background-color:#f5f8f8;">
+      <tr>
+        <td align="center" style="padding:32px 12px;">
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:560px;">
+            <tr>
+              <td class="pad" style="padding:0 36px 18px;">
+                <a href="{{ .SiteURL }}" style="text-decoration:none;"><img src="https://devtab.dev/favicon-192x192.png" width="36" height="36" alt="" style="display:inline-block;vertical-align:middle;border:0;border-radius:9px;"><span class="text" style="display:inline-block;vertical-align:middle;padding-left:10px;font:700 18px/36px Inter,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;letter-spacing:-0.01em;color:#0b0f15;">DevTab.Dev</span></a>
+              </td>
+            </tr>
+            <tr>
+              <td class="card" bgcolor="#ffffff" style="background-color:#ffffff;border:1px solid #dfe5e6;border-radius:20px;overflow:hidden;">
+                <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                  <tr>
+                    <td height="5" bgcolor="#0e7490" style="height:5px;line-height:5px;font-size:0;background-color:#0e7490;background-image:linear-gradient(135deg,#00e5ff 0%,#2af598 52%,#b4ff39 100%);border-radius:19px 19px 0 0;">&nbsp;</td>
+                  </tr>
+                  <tr>
+                    <td class="pad" style="padding:32px 36px 20px;">
+                      <h1 class="text" style="margin:0 0 18px;font:700 25px/1.25 Inter,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;letter-spacing:-0.02em;color:#0b0f15;">{{ $title }}</h1>
+                      <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:26px 0 24px;"><tr><td bgcolor="#0e7490" style="border-radius:12px;background-color:#0e7490;background-image:linear-gradient(135deg,#0e7490,#047857);"><a href="{{ .ConfirmationURL }}" style="display:inline-block;padding:13px 24px;font:600 16px/1.25 Inter,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#ffffff;text-decoration:none;">{{ $button }}</a></td></tr></table>
+                      <p class="text" style="margin:0 0 16px;font:400 16px/1.6 Inter,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#0b0f15;">{{ $code }}</p>
+                      <p class="code text" style="margin:0 0 22px;padding:14px 18px;border-radius:12px;background-color:#e6eded;font:700 26px/1.2 'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;letter-spacing:0.22em;text-align:center;color:#0b0f15;"><strong>{{ .Token }}</strong></p>
+                    </td>
+                  </tr>
+                </table>
+              </td>
+            </tr>
+            <tr>
+              <td class="pad" style="padding:20px 36px 0;">
+                <p class="quiet" style="margin:0;font:400 13px/1.6 Inter,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#4f5f6b;">{{ $foot }}</p>
+              </td>
+            </tr>
+          </table>
+        </td>
+      </tr>
+    </table>
   </body>
 </html>
-{{- else -}}
-<!doctype html>
-<html lang="en">
-  <body>
-    <h1>A new password for DevTab.Dev</h1>
-    <p><a href="{{ .ConfirmationURL }}">Set a new password</a></p>
-    <p>Or enter this code on the “Forgot your password” page: <strong>{{ .Token }}</strong></p>
-    <p>The link works in the browser where you asked for this e-mail. The link and the code work once and expire soon. If you didn’t ask for a new password, delete this e-mail: your password stays as it was.</p>
-  </body>
-</html>
-{{- end }}
