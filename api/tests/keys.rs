@@ -71,7 +71,7 @@ async fn the_list_is_served_as_configured_public_and_cacheable() {
 async fn the_host_and_maintenance_guards_hold() {
     let config = Config {
         licence_host: Some("licence.example.invalid".to_owned()),
-        maintenance_until: Some(time::OffsetDateTime::now_utc() + time::Duration::minutes(10)),
+        maintenance_until: Some(devtab_api::clock::now_utc() + time::Duration::minutes(10)),
         ..Config::default()
     };
     let app = public_app(&config, support::offline_state(&config));

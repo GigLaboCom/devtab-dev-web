@@ -162,10 +162,36 @@ test('the dates of every active token obey exp = min(iat + 30 d, end), chk = min
   }
 });
 
+// What the server's table has beyond the extension's rules (scripts/mock-backend/contract.mjs): POST /v1/relink
+// (667f8f0) and its two codes, which the extension calls but its table does not list yet. Named here one by one, so
+// any other difference still fails; to drop once the extension's contract.mjs lists them and is synced.
+const SERVER_ONLY_CODES = { 'not-found': 404, 'no-licence': 404 };
+const SERVER_ONLY_ENDPOINTS = {
+  relink: [
+    'bad-request',
+    'not-found',
+    'no-licence',
+    'key-blocked',
+    'licence-inactive',
+    'seat-limit',
+    'payload-too-large',
+    'rate-limited',
+    'unavailable',
+  ],
+};
+
 test('errors.json is the reference error table for the licence and plans endpoints', () => {
   const errors = json('errors.json');
-  assert.deepEqual(errors.codes, ERRORS);
-  assert.deepEqual(Object.keys(errors.endpoints).sort(), Object.keys(ENDPOINT_ERRORS).sort());
+  assert.deepEqual(errors.codes, { ...ERRORS, ...SERVER_ONLY_CODES });
+  for (const code of Object.keys(SERVER_ONLY_CODES)) assert.ok(!(code in ERRORS), `${code}: now in the extension's table`);
+  assert.deepEqual(
+    Object.keys(errors.endpoints).sort(),
+    [...Object.keys(ENDPOINT_ERRORS), ...Object.keys(SERVER_ONLY_ENDPOINTS)].sort(),
+  );
+  for (const [endpoint, codes] of Object.entries(SERVER_ONLY_ENDPOINTS)) {
+    assert.ok(!(endpoint in ENDPOINT_ERRORS), `${endpoint}: now in the extension's table`);
+    assert.deepEqual(errors.endpoints[endpoint], codes, endpoint);
+  }
   for (const endpoint of ['activate', 'refresh', 'deactivate', 'plans', 'keys']) {
     assert.deepEqual(errors.endpoints[endpoint], ENDPOINT_ERRORS[endpoint], endpoint);
   }

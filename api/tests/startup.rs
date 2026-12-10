@@ -173,13 +173,14 @@ fn a_list_of_an_untrusted_root_stops_the_start() {
     let other = Keys::new();
     let output = serve_dev(&keys, &[("DEVTAB_DEV_ROOT_KEYS_FILE", &other.roots)], &[]);
     refused(&output, "(unknown-root)");
-    // Without the developer's roots the built-in ones, empty for now, are all there is.
+    // Without the developer's roots the built-in production ones (root-1, root-2) are all there is, and a test
+    // root is never among them.
     let output = serve(&[
         ("DEVTAB_SIGNING_KEY_FILE", &keys.pem),
         ("DEVTAB_SIGNING_KID", &keys.kid),
         ("DEVTAB_KEY_LIST_FILE", &keys.list),
     ]);
-    refused(&output, "no root is trusted yet");
+    refused(&output, "(unknown-root)");
 }
 
 #[test]

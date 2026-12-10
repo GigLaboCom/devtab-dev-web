@@ -20,6 +20,9 @@
 #   contract/plans-v1/
 #     extension/src/plans/{model,price}.ts -> reader/                     how the extension reads a catalogue
 #     extension/src/shared/plansRecord.ts -> reader/plansRecord.ts         and keeps it
+#     extension/src/i18n/locales/en/plans.json -> words/plans.en.json       the English words price.ts shows
+#   price.ts imports the extension's i18n (planTexts, format); the contract
+#   tests stand in for those two with host/ (English, the words above).
 # The extension's modules import each other without file extensions; the
 # contract tests resolve those with a hook of Node's own (node:module), so
 # the copies stay byte for byte what the extension has.
@@ -45,11 +48,12 @@ files_licence_v1=(
   "packages/licence/testdata/vectors.json:extension-vectors.json"
   "scripts/mock-backend/contract.mjs:verifier/contract.mjs"
 )
-copies_plans_v1=(reader)
+copies_plans_v1=(reader words)
 files_plans_v1=(
   "extension/src/plans/model.ts:reader/model.ts"
   "extension/src/plans/price.ts:reader/price.ts"
   "extension/src/shared/plansRecord.ts:reader/plansRecord.ts"
+  "extension/src/i18n/locales/en/plans.json:words/plans.en.json"
 )
 
 # The named list of a contract (`files` or `copies`) into the array `list`.
@@ -125,7 +129,7 @@ copy() {
   done
 }
 
-usage() { sed -n '3,25p' "$0" | sed 's/^# \{0,1\}//'; }
+usage() { sed -n '3,28p' "$0" | sed 's/^# \{0,1\}//'; }
 
 case "${1:-}" in
   --check) check ;;

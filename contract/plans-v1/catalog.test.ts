@@ -8,7 +8,8 @@
 // The extension's modules import each other without file extensions ('./model') and use TypeScript that Node's
 // type stripping alone does not take (a parameter property). Node's own hooks (node:module registerHooks) add `.ts`
 // to those specifiers inside reader/ and turn its files into JavaScript with Node's stripTypeScriptTypes in transform
-// mode; no dependency and no change to the copies.
+// mode; no dependency and no change to the copies. price.ts imports two modules of the extension's i18n
+// (app/settings/planTexts, i18n/format); the hook points those at the English stand-ins in host/.
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readdirSync, readFileSync } from 'node:fs';
@@ -20,9 +21,14 @@ import { fileURLToPath } from 'node:url';
 import { catalogCheck, ENDPOINT_ERRORS, LIMITS, PATTERNS, testCurrencies } from '../licence-v1/verifier/contract.mjs';
 
 const READER = '/plans-v1/reader/';
+const HOST: Record<string, string> = {
+  '../app/settings/planTexts': '../host/planTexts.ts',
+  '../i18n/format': '../host/format.ts',
+};
 registerHooks({
   resolve(specifier, context, nextResolve) {
     const inReader = context.parentURL?.includes(READER) ?? false;
+    if (inReader && specifier in HOST) return nextResolve(HOST[specifier], context);
     if (inReader && /^\.\.?\//.test(specifier) && !/\.[a-z]+$/.test(specifier)) {
       return nextResolve(`${specifier}.ts`, context);
     }
@@ -82,28 +88,22 @@ test('the copies match SOURCES.sha256, and every copy is recorded', () => {
         return [file, sum] as const;
       }),
   );
-  const copies = readdirSync(join(here, 'reader')).map(name => `reader/${name}`);
+  const copies = ['reader', 'words'].flatMap(dir => readdirSync(join(here, dir)).map(name => `${dir}/${name}`));
   assert.deepEqual([...recorded.keys()].sort(), copies.sort());
   for (const [file, sum] of recorded) {
     assert.equal(createHash('sha256').update(read(file)).digest('hex'), sum, `${file}: run script/contract-sync`);
   }
 });
 
-// A lifetime plan (term `lifetime`, D84) is the one plan the server sends that this reader drops: an extension that
-// knows only month and year skips its card and shows the rest.
-const isLifetime = (c: Case, index: number) => c.body.plans[index]?.term === 'lifetime';
-
-test('a test or development build reads every answer of the server whole: nothing dropped but a lifetime plan', () => {
+// A lifetime plan (term `lifetime`, D84) is read like the others: the extension shows its card.
+test('a test or development build reads every answer of the server whole, a lifetime plan too', () => {
   assert.equal(vectors.cases.length, 5);
   for (const c of vectors.cases) {
     const result = parseCatalog(c.body, testRules);
     assert.deepEqual(reading(result), c.expect.test, c.name);
     if (result.ok) {
-      for (const d of result.dropped) {
-        assert.ok(isLifetime(c, d.index) && d.why === 'term', `${c.name}: only a lifetime plan is dropped`);
-      }
-      const lifetimes = c.body.plans.filter(plan => plan.term === 'lifetime').length;
-      assert.equal(result.catalog.plans.length, c.body.plans.length - lifetimes, `${c.name}: every other plan kept`);
+      assert.deepEqual(result.dropped, [], `${c.name}: nothing dropped`);
+      assert.equal(result.catalog.plans.length, c.body.plans.length, `${c.name}: every plan kept`);
     }
   }
 });
@@ -123,9 +123,7 @@ test("the contract's catalogue rules agree: nothing the server should not have s
     const check = catalogCheck(c.body, { payHosts: vectors.payHosts, currencies: testCurrencies(), now: vectors.now });
     if (c.expect.test.ok) {
       assert.equal(check.ok, true, c.name);
-      // The rules of format 1 know month and year; a lifetime plan is their one problem.
-      const lifetimes = c.body.plans.flatMap((plan, index) => (plan.term === 'lifetime' ? [`plan ${index}: term (term lifetime)`] : []));
-      assert.deepEqual(check.problems, lifetimes, c.name);
+      assert.deepEqual(check.problems, [], c.name);
       assert.deepEqual(check.kept, c.expect.test.kept, c.name);
     } else {
       assert.deepEqual([check.ok, check.why], [false, c.expect.test.why], c.name);

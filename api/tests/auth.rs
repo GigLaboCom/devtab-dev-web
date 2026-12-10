@@ -25,7 +25,7 @@ use devtab_api::{AppState, Config, internal_app};
 use http_body_util::BodyExt as _;
 use jsonwebtoken::{Algorithm, EncodingKey, Header};
 use serde_json::{Value, json};
-use time::{Duration, OffsetDateTime};
+use time::Duration;
 use tower::ServiceExt as _;
 use uuid::Uuid;
 
@@ -63,7 +63,7 @@ fn jwks(keys: &[&Keys]) -> Value {
 }
 
 fn clock() -> ManualClock {
-    ManualClock::new(OffsetDateTime::now_utc())
+    ManualClock::new(devtab_api::clock::now_utc())
 }
 
 fn claims(sub: impl Into<Value>, clock: &ManualClock) -> Value {

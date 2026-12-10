@@ -65,7 +65,7 @@ fn vectors_now() -> OffsetDateTime {
 }
 
 fn now() -> OffsetDateTime {
-    OffsetDateTime::from_unix_timestamp(OffsetDateTime::now_utc().unix_timestamp()).unwrap()
+    OffsetDateTime::from_unix_timestamp(devtab_api::clock::now_utc().unix_timestamp()).unwrap()
 }
 
 /// The rows a sync of `path` would store, read without a database.
@@ -119,8 +119,9 @@ async fn cases() -> Vec<(
     let mut offer = three.clone();
     offer.plans[2].until = Some(at("2027-01-01T00:00:00Z"));
     let repository = rows_of(&support::repo("config/plans.toml"), "2026-11-24.1").await;
-    // The lifetime plan, paid once (D84): term `lifetime`, which an extension
-    // that knows only month and year drops by itself, keeping the rest.
+    // The lifetime plan, paid once (D84): term `lifetime`, which the extension
+    // reads like the others (its reader and the contract's rules know it since
+    // the extension's Lifetime plan in Settings → Pro).
     let mut lifetime = three.clone();
     let mut plan = lifetime.plans[2].clone();
     "pro-lifetime".clone_into(&mut plan.id);
@@ -145,8 +146,8 @@ async fn cases() -> Vec<(
     lifetime.prices.push(price);
     let lifetime_test = json!({
         "ok": true,
-        "kept": ["free", "pro-monthly", "pro-annual"],
-        "dropped": [{ "index": 3, "why": "term" }],
+        "kept": ["free", "pro-monthly", "pro-annual", "pro-lifetime"],
+        "dropped": [],
     });
     let lifetime_production = json!({
         "ok": true,
@@ -154,7 +155,7 @@ async fn cases() -> Vec<(
         "dropped": [
             { "index": 1, "why": "currency" },
             { "index": 2, "why": "currency" },
-            { "index": 3, "why": "term" },
+            { "index": 3, "why": "currency" },
         ],
     });
     let all_kept =
