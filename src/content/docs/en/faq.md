@@ -51,8 +51,9 @@ without changing it unless you made it writable.
 
 ## Is DevTab.Dev open source?
 
-The companion's source is public on [GitHub](https://github.com/GigLaboCom/devtab-dev-server) under the
-FCL-1.0-ALv2 licence, which becomes the Apache 2.0 licence over time.
+Yes, all of it is public on GitHub: the [extension](https://github.com/GigLaboCom/devtab-dev-extension), the
+[companion](https://github.com/GigLaboCom/devtab-dev-server) and this [website](https://github.com/GigLaboCom/devtab-dev-web).
+The licence is FCL-1.0-ALv2: each release becomes Apache 2.0 two years after it is published.
 
 ## Which languages does it speak?
 

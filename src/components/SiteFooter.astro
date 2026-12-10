@@ -1,8 +1,8 @@
 ---
 /**
  * The footer of every page: the brand with its line, the home page's
- * sections, the documentation and support, the account's pages, and the
- * small print.
+ * sections, the documentation and support, the account's pages, the three
+ * public repositories with their licence, and the small print.
  */
 import { getRelativeLocaleUrl } from 'astro:i18n';
 import { messages, type Locale } from '../i18n';
@@ -11,6 +11,7 @@ import { legalPages } from '../lib/legal';
 import { pages } from '../lib/pages';
 import { docsHrefIn } from '../lib/docs/links';
 import { serverPages } from '../lib/serverPages';
+import { repos } from '../lib/repos';
 import BrandMark from './BrandMark.astro';
 
 interface Props {
@@ -22,7 +23,7 @@ const t = messages(locale);
 const { nav, footer } = t.landing;
 const home = getRelativeLocaleUrl(locale, '');
 const ga = analytics();
-const columns = [
+const columns: { title: string; links: { href: string; label: string }[]; note?: string }[] = [
   {
     title: footer.product,
     links: [
@@ -44,6 +45,15 @@ const columns = [
       { href: getRelativeLocaleUrl(locale, serverPages.pro.path), label: t.pages.pro.title },
       { href: getRelativeLocaleUrl(locale, serverPages.signIn.path), label: t.pages.signIn.title },
     ],
+  },
+  {
+    title: footer.openSource,
+    links: [
+      { href: repos.extension, label: footer.repoExtension },
+      { href: repos.companion, label: footer.repoCompanion },
+      { href: repos.website, label: footer.repoWebsite },
+    ],
+    note: footer.licence,
   },
   {
     title: t.legal.label,
@@ -73,10 +83,14 @@ const columns = [
               {column.title}
             </p>
             {column.links.map(link => (
-              <a href={link.href} class="text-sm text-muted-foreground transition-colors hover:text-foreground">
+              <a
+                href={link.href}
+                rel={link.href.startsWith('https:') ? 'noopener' : undefined}
+                class="text-sm text-muted-foreground transition-colors hover:text-foreground">
                 {link.label}
               </a>
             ))}
+            {column.note && <p class="font-mono text-xs text-muted-foreground">{column.note}</p>}
           </div>
         ))}
       </div>
