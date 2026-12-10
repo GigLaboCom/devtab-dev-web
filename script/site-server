@@ -12,6 +12,9 @@
 # DEVTAB_SUPABASE_PUBLISHABLE_KEY and DEVTAB_SIGN_IN_METHODS override the
 # defaults; the sign-in methods are the e-mail and passwords, which the local
 # stack serves on its own (Google needs a client: supabase/config.toml).
+# DEVTAB_RATE_SIGN_IN_PER_IP is 1000 here, as in script/local-stack: every
+# local attempt comes from 127.0.0.1, and script/e2e-sign-in.ts alone makes
+# more than the production default of 10 an hour.
 # Sign-in mails link back to this server: the local Auth accepts
 # 127.0.0.1:4321 and localhost:4321 (supabase/config.toml).
 #
@@ -36,6 +39,7 @@ export HOST="${HOST:-127.0.0.1}"
 export PORT="${PORT:-4321}"
 export DEVTAB_API_INTERNAL_URL="${DEVTAB_API_INTERNAL_URL:-http://127.0.0.1:8081}"
 export DEVTAB_SIGN_IN_METHODS="${DEVTAB_SIGN_IN_METHODS:-email,password}"
+export DEVTAB_RATE_SIGN_IN_PER_IP="${DEVTAB_RATE_SIGN_IN_PER_IP:-1000}"
 if [[ -z "${DEVTAB_SUPABASE_PUBLISHABLE_KEY:-}" ]]; then
   DEVTAB_SUPABASE_PUBLISHABLE_KEY="$(local_status_value PUBLISHABLE_KEY || true)"
 fi
