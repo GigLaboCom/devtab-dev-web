@@ -854,7 +854,7 @@ pub async fn mail_templates(
         let id = match (&instance, apply) {
             (Some(listmonk), true) => Some(
                 listmonk
-                    .put_tx_template(found, &template.name, &template.subject, template.body)
+                    .put_tx_template(found, &template.name, &template.subject, &template.body)
                     .await?,
             ),
             _ => found,

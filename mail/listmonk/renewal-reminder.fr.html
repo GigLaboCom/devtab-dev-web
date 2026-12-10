@@ -5,6 +5,7 @@
     <h1>Votre abonnement DevTab.Dev sera renouvelé le {{ .Tx.Data.ends_on }}</h1>
     <p>Votre abonnement annuel Pro sera renouvelé le {{ .Tx.Data.ends_on }}, et le prestataire de paiement débitera la carte enregistrée.</p>
     <p>Pour le modifier ou le résilier, <a href="{{ .Tx.Data.manage_url }}">gérez votre abonnement</a>.</p>
+    <p><a href="{{ .Tx.Data.manage_url }}">Gérer l’abonnement</a></p>
     <p><small>Vous recevez cet e-mail parce que vous avez un compte DevTab.Dev. <a href="{{ .Tx.Data.site_url }}">DevTab.Dev</a></small></p>
   </body>
 </html>

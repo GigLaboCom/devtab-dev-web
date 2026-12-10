@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="%LANG%">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <meta name="supported-color-schemes" content="light dark">
+    <style>
+      @media (max-width: 600px) {
+        .pad { padding-left: 22px !important; padding-right: 22px !important; }
+      }
+      @media (prefers-color-scheme: dark) {
+        .ground { background-color: #0b0f15 !important; }
+        .card { background-color: #11161d !important; border-color: #242b34 !important; }
+        .text { color: #e6edf0 !important; }
+        .quiet { color: #8a97a8 !important; }
+        .link { color: #00e5ff !important; }
+      }
+    </style>
+  </head>
+  <body class="ground" style="margin:0;padding:0;background-color:#f5f8f8;">
+    <table role="presentation" class="ground" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#f5f8f8" style="background-color:#f5f8f8;">
+      <tr>
+        <td align="center" style="padding:32px 12px;">
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:560px;">
+            <tr>
+              <td class="pad" style="padding:0 36px 18px;">
+                <a href="{{ .Tx.Data.site_url }}" style="text-decoration:none;"><img src="https://devtab.dev/favicon-192x192.png" width="36" height="36" alt="" style="display:inline-block;vertical-align:middle;border:0;border-radius:9px;"><span class="text" style="display:inline-block;vertical-align:middle;padding-left:10px;font:700 18px/36px Inter,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;letter-spacing:-0.01em;color:#0b0f15;">DevTab.Dev</span></a>
+              </td>
+            </tr>
+            <tr>
+              <td class="card" bgcolor="#ffffff" style="background-color:#ffffff;border:1px solid #dfe5e6;border-radius:20px;overflow:hidden;">
+                <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                  <tr>
+                    <td height="5" bgcolor="#0e7490" style="height:5px;line-height:5px;font-size:0;background-color:#0e7490;background-image:linear-gradient(135deg,#00e5ff 0%,#2af598 52%,#b4ff39 100%);border-radius:19px 19px 0 0;">&nbsp;</td>
+                  </tr>
+                  <tr>
+                    <td class="pad" style="padding:32px 36px 20px;">
+%BODY%
+                    </td>
+                  </tr>
+                </table>
+              </td>
+            </tr>
+            <tr>
+              <td class="pad" style="padding:20px 36px 0;">
+                <p class="quiet" style="margin:0;font:400 13px/1.6 Inter,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#4f5f6b;">%FOOT%</p>
+              </td>
+            </tr>
+          </table>
+        </td>
+      </tr>
+    </table>
+  </body>
+</html>

@@ -5,6 +5,7 @@
     <h1>Your DevTab.Dev subscription renews on {{ .Tx.Data.ends_on }}</h1>
     <p>Your yearly Pro subscription renews on {{ .Tx.Data.ends_on }}, and the payment provider charges the card on file.</p>
     <p>To change or cancel it, <a href="{{ .Tx.Data.manage_url }}">manage your subscription</a>.</p>
+    <p><a href="{{ .Tx.Data.manage_url }}">Manage subscription</a></p>
     <p><small>You get this e-mail because of your DevTab.Dev account. <a href="{{ .Tx.Data.site_url }}">DevTab.Dev</a></small></p>
   </body>
 </html>

@@ -2,6 +2,11 @@
 //! binary so that `admin mail templates` uploads them from the server without
 //! the repository: a body for each kind and language, and the subjects in
 //! `templates.toml`. A test holds them to [`MailKind::ALL`] and [`LOCALES`].
+//!
+//! A body is plain HTML (`h1`, `p`, `ul`, `a`); [`dress`] sets it in
+//! `layout.html`, in the site's colours (`src/styles/tokens.css`), with every
+//! style inline, as mail programs need. A paragraph that is one link and
+//! nothing else is a button; the last, `<small>`, is the footer.
 
 use std::collections::BTreeMap;
 
@@ -93,6 +98,73 @@ const BODIES: [(&str, &str, &str); 61] = [
 /// The subjects, by kind and locale.
 const SUBJECTS: &str = include_str!("../../../mail/listmonk/templates.toml");
 
+/// The page every body is set in: `%LANG%`, `%BODY%`, `%FOOT%`.
+const LAYOUT: &str = include_str!("../../../mail/listmonk/layout.html");
+
+const FACE: &str = "Inter,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif";
+
+/// `body` (a file of `mail/listmonk/`) in the layout, its styles inline.
+fn dress(body: &str, locale: &str) -> anyhow::Result<String> {
+    let (note, rest) = body
+        .split_once("<!doctype html>")
+        .ok_or_else(|| anyhow!("no doctype"))?;
+    let (_, inner) = rest
+        .split_once("<body>")
+        .ok_or_else(|| anyhow!("no <body>"))?;
+    let (inner, foot) = inner
+        .split_once("<p><small>")
+        .ok_or_else(|| anyhow!("no <small> footer"))?;
+    let (foot, _) = foot
+        .split_once("</small></p>")
+        .ok_or_else(|| anyhow!("the footer has no end"))?;
+
+    let text = format!("font:400 16px/1.6 {FACE};color:#0b0f15;");
+    let anchor = "<a class=\"link\" style=\"color:#0e7490;text-decoration:underline;\" href=\"";
+    let mut styled = String::new();
+    for line in inner.lines().map(str::trim).filter(|l| !l.is_empty()) {
+        let button = line
+            .strip_prefix("<p><a href=\"")
+            .and_then(|l| l.strip_suffix("</a></p>"))
+            .filter(|l| !l.contains("<a "));
+        let line = match button.and_then(|l| l.split_once("\">")) {
+            Some((href, label)) => format!(
+                "<table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" \
+                 style=\"margin:26px 0 20px;\"><tr><td bgcolor=\"#0e7490\" \
+                 style=\"border-radius:12px;background-color:#0e7490;\
+                 background-image:linear-gradient(135deg,#0e7490,#047857);\">\
+                 <a href=\"{href}\" style=\"display:inline-block;padding:13px 24px;\
+                 font:600 16px/1.25 {FACE};color:#ffffff;text-decoration:none;\">{label}</a>\
+                 </td></tr></table>"
+            ),
+            None => line
+                .replace("<a href=\"", anchor)
+                .replace(
+                    "<h1>",
+                    &format!(
+                        "<h1 class=\"text\" style=\"margin:0 0 18px;font:700 25px/1.25 {FACE};\
+                         letter-spacing:-0.02em;color:#0b0f15;\">"
+                    ),
+                )
+                .replace(
+                    "<p>",
+                    &format!("<p class=\"text\" style=\"margin:0 0 16px;{text}\">"),
+                )
+                .replace("<ul>", "<ul style=\"margin:0 0 16px;padding:0 0 0 22px;\">")
+                .replace(
+                    "<li>",
+                    &format!("<li class=\"text\" style=\"margin:0 0 8px;{text}\">"),
+                ),
+        };
+        styled.push_str(&line);
+        styled.push('\n');
+    }
+    let page = LAYOUT
+        .replace("%LANG%", locale)
+        .replace("%BODY%", styled.trim_end())
+        .replace("%FOOT%", &foot.replace("<a href=\"", anchor));
+    Ok(format!("{note}{page}"))
+}
+
 /// One template of the instance.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Template {
@@ -101,7 +173,7 @@ pub struct Template {
     /// What the instance calls it: `DevTab.Dev: <kind> (<locale>)`.
     pub name: String,
     pub subject: String,
-    pub body: &'static str,
+    pub body: String,
 }
 
 /// The kind and language of every template: the users' kinds in every
@@ -123,8 +195,9 @@ pub fn all() -> anyhow::Result<Vec<Template>> {
         let body = BODIES
             .iter()
             .find(|(k, l, _)| *k == kind.as_str() && *l == locale)
-            .map(|(_, _, body)| *body)
-            .ok_or_else(|| anyhow!("no body for {kind}.{locale}"))?;
+            .map(|(_, _, body)| dress(body, locale))
+            .ok_or_else(|| anyhow!("no body for {kind}.{locale}"))?
+            .with_context(|| format!("mail/listmonk/{kind}.{locale}.html"))?;
         let subject = subjects
             .get(kind.as_str())
             .and_then(|by| by.get(locale))
@@ -163,6 +236,25 @@ mod tests {
                 template.name
             );
             assert!(!template.subject.is_empty());
+            // Every piece is dressed, and nothing of the layout's is left over.
+            for bare in [
+                "<h1>", "<p>", "<ul>", "<li>", "<small>", "%LANG%", "%BODY%", "%FOOT%",
+            ] {
+                assert!(
+                    !template.body.contains(bare),
+                    "{}: bare {bare}",
+                    template.name
+                );
+            }
+            assert_eq!(
+                template
+                    .body
+                    .matches("linear-gradient(135deg,#0e7490")
+                    .count(),
+                usize::from(!MailKind::OWNER.contains(&template.kind)),
+                "{}: one button, none to the operator",
+                template.name
+            );
         }
     }
 }

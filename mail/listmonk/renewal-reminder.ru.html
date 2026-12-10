@@ -5,6 +5,7 @@
     <h1>Подписка DevTab.Dev продлится {{ .Tx.Data.ends_on }}</h1>
     <p>Годовая подписка Pro продлится {{ .Tx.Data.ends_on }}: платёжный провайдер спишет оплату с сохранённой карты.</p>
     <p>Чтобы изменить или отменить её, <a href="{{ .Tx.Data.manage_url }}">управляйте подпиской</a>.</p>
+    <p><a href="{{ .Tx.Data.manage_url }}">Управление подпиской</a></p>
     <p><small>Вы получили это письмо из-за учётной записи DevTab.Dev. <a href="{{ .Tx.Data.site_url }}">DevTab.Dev</a></small></p>
   </body>
 </html>

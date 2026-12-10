@@ -5,6 +5,7 @@
     <h1>Sua assinatura DevTab.Dev será renovada em {{ .Tx.Data.ends_on }}</h1>
     <p>Sua assinatura anual do Pro será renovada em {{ .Tx.Data.ends_on }}, e o provedor de pagamento cobrará o cartão cadastrado.</p>
     <p>Para alterá-la ou cancelá-la, <a href="{{ .Tx.Data.manage_url }}">gerencie sua assinatura</a>.</p>
+    <p><a href="{{ .Tx.Data.manage_url }}">Gerenciar assinatura</a></p>
     <p><small>Você recebe este e-mail por causa da sua conta DevTab.Dev. <a href="{{ .Tx.Data.site_url }}">DevTab.Dev</a></small></p>
   </body>
 </html>
