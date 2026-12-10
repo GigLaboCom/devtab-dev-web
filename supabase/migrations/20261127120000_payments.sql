@@ -12,70 +12,70 @@
 -- clock); null while it is paid. The provider moves its period ahead while
 -- it retries, so the paid period stays where it was and this marks the
 -- start of the grace.
-alter table app.licences add column past_due_since timestamptz;
+ALTER TABLE app.licences ADD COLUMN past_due_since timestamptz;
 
-create table app.checkouts (
+CREATE TABLE app.checkouts (
   -- Also the `ref` of the return address.
-  id uuid primary key default gen_random_uuid(),
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   -- Who started it; only they see the key. Deleting the account deletes it.
-  user_id uuid not null references app.users (id) on delete cascade,
-  plan_id text not null references app.plans (id),
-  price_id uuid not null references app.plan_prices (id),
-  provider text not null check (provider ~ '^[a-z0-9-]{2,32}$'),
+  user_id uuid NOT NULL REFERENCES app.users(id) ON DELETE CASCADE,
+  plan_id text NOT NULL REFERENCES app.plans(id),
+  price_id uuid NOT NULL REFERENCES app.plan_prices(id),
+  provider text NOT NULL CHECK (provider ~ '^[a-z0-9-]{2,32}$'),
   -- Set once the provider has started its side.
-  provider_checkout_id text check (char_length(provider_checkout_id) between 1 and 255),
+  provider_checkout_id text CHECK (char_length(provider_checkout_id) BETWEEN 1 AND 255),
   -- A change of plan of this licence; null for a new purchase.
-  for_licence_id uuid references app.licences (id) on delete set null,
+  for_licence_id uuid REFERENCES app.licences(id) ON DELETE SET NULL,
   -- The licence it led to, once completed.
-  licence_id uuid references app.licences (id) on delete set null,
-  status text not null default 'open' check (status in ('open', 'completed', 'expired')),
+  licence_id uuid REFERENCES app.licences(id) ON DELETE SET NULL,
+  status text NOT NULL DEFAULT 'open' CHECK (status IN ('open', 'completed', 'expired')),
   -- The language of the mail with the key.
-  locale text not null check (locale in ('en', 'ru')),
-  created_at timestamptz not null,
+  locale text NOT NULL CHECK (locale IN ('en', 'ru')),
+  created_at timestamptz NOT NULL,
   completed_at timestamptz,
-  expires_at timestamptz not null,
-  unique (provider, provider_checkout_id),
-  check ((status = 'completed') = (completed_at is not null)),
-  check (expires_at > created_at)
+  expires_at timestamptz NOT NULL,
+  UNIQUE (provider, provider_checkout_id),
+  CHECK ((status = 'completed') = (completed_at IS NOT NULL)),
+  CHECK (expires_at > created_at)
 );
-create index checkouts_user_idx on app.checkouts (user_id, created_at);
-create index checkouts_licence_idx on app.checkouts (licence_id);
+CREATE INDEX checkouts_user_idx ON app.checkouts (user_id, created_at);
+CREATE INDEX checkouts_licence_idx ON app.checkouts (licence_id);
 
 -- Every event a provider delivered with a valid signature.
-create table app.provider_events (
-  id bigserial primary key,
-  provider text not null check (provider ~ '^[a-z0-9-]{2,32}$'),
+CREATE TABLE app.provider_events (
+  id bigserial PRIMARY KEY,
+  provider text NOT NULL CHECK (provider ~ '^[a-z0-9-]{2,32}$'),
   -- The provider's id of the event: a repeated delivery is not stored twice.
-  event_id text not null check (char_length(event_id) between 1 and 255),
-  event_type text not null check (char_length(event_type) between 1 and 100),
+  event_id text NOT NULL CHECK (char_length(event_id) BETWEEN 1 AND 255),
+  event_type text NOT NULL CHECK (char_length(event_type) BETWEEN 1 AND 100),
   -- When the provider made it; for the record only, never an order.
-  occurred_at timestamptz not null,
-  received_at timestamptz not null,
+  occurred_at timestamptz NOT NULL,
+  received_at timestamptz NOT NULL,
   processed_at timestamptz,
-  status text not null default 'received'
-    check (status in ('received', 'processed', 'ignored', 'failed')),
-  attempts integer not null default 0 check (attempts >= 0),
+  status text NOT NULL DEFAULT 'received'
+    CHECK (status IN ('received', 'processed', 'ignored', 'failed')),
+  attempts integer NOT NULL DEFAULT 0 CHECK (attempts >= 0),
   -- Never personal data.
-  last_error text check (char_length(last_error) <= 1000),
+  last_error text CHECK (char_length(last_error) <= 1000),
   -- The body as it came; personal data (the buyer's address): cleared after
   -- 90 days.
   payload jsonb,
-  unique (provider, event_id)
+  UNIQUE (provider, event_id)
 );
-create index provider_events_pending_idx on app.provider_events (status, received_at)
-  where status in ('received', 'failed');
+CREATE INDEX provider_events_pending_idx ON app.provider_events (status, received_at)
+  WHERE status IN ('received', 'failed');
 
 -- A key to show once to the buyer and to mail. Secret: never in a backup.
-create table app.key_reveals (
-  licence_id uuid primary key references app.licences (id) on delete cascade,
-  key_plain text not null,
-  created_at timestamptz not null,
-  expires_at timestamptz not null,
+CREATE TABLE app.key_reveals (
+  licence_id uuid PRIMARY KEY REFERENCES app.licences(id) ON DELETE CASCADE,
+  key_plain text NOT NULL,
+  created_at timestamptz NOT NULL,
+  expires_at timestamptz NOT NULL,
   revealed_at timestamptz,
   mailed_at timestamptz,
-  check (expires_at > created_at)
+  CHECK (expires_at > created_at)
 );
 
-alter table app.checkouts enable row level security;
-alter table app.provider_events enable row level security;
-alter table app.key_reveals enable row level security;
+ALTER TABLE app.checkouts ENABLE ROW LEVEL SECURITY;
+ALTER TABLE app.provider_events ENABLE ROW LEVEL SECURITY;
+ALTER TABLE app.key_reveals ENABLE ROW LEVEL SECURITY;

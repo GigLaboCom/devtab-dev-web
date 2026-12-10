@@ -1,0 +1,7 @@
+# supabase/config.toml for the migrations image (Dockerfile.migrations):
+# `supabase db push --db-url` needs only the database's version, and the full
+# file names local-only files (Auth's signing key, mail templates).
+project_id = "devtab-dev-web"
+
+[db]
+major_version = 17

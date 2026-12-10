@@ -9,33 +9,33 @@
 -- with it. Removing a member frees the seats of the installations they
 -- connected from their account.
 
-alter table app.plans add column min_members smallint
-  check (min_members between 1 and 1000);
-alter table app.plans add constraint plans_team_is_subscription
-  check (min_members is null or kind = 'subscription');
+ALTER TABLE app.plans ADD COLUMN min_members smallint
+  CHECK (min_members BETWEEN 1 AND 1000);
+ALTER TABLE app.plans ADD CONSTRAINT plans_team_is_subscription
+  CHECK (min_members IS NULL OR kind = 'subscription');
 
-alter table app.licences add column members integer not null default 1
-  check (members between 1 and 1000);
+ALTER TABLE app.licences ADD COLUMN members integer NOT NULL DEFAULT 1
+  CHECK (members BETWEEN 1 AND 1000);
 -- A team gets the plan's seats for each member: more than a person's hundred.
-alter table app.licences drop constraint licences_seats_check;
-alter table app.licences add constraint licences_seats_check
-  check (seats between 1 and 100000);
+ALTER TABLE app.licences DROP CONSTRAINT licences_seats_check;
+ALTER TABLE app.licences ADD CONSTRAINT licences_seats_check
+  CHECK (seats BETWEEN 1 AND 100000);
 
-create table app.licence_members (
-  licence_id uuid not null references app.licences (id) on delete cascade,
+CREATE TABLE app.licence_members (
+  licence_id uuid NOT NULL REFERENCES app.licences(id) ON DELETE CASCADE,
   -- Lower case, as the owner typed it; how the member signs in.
-  email text not null check (email = lower(email) and char_length(email) between 3 and 254),
+  email text NOT NULL CHECK (email = lower(email) AND char_length(email) BETWEEN 3 AND 254),
   -- Set when the member first connects from their account.
-  user_id uuid references app.users (id) on delete set null,
-  invited_at timestamptz not null,
-  primary key (licence_id, email)
+  user_id uuid REFERENCES app.users(id) ON DELETE SET NULL,
+  invited_at timestamptz NOT NULL,
+  PRIMARY KEY (licence_id, email)
 );
-create index licence_members_email_idx on app.licence_members (email);
-create index licence_members_user_idx on app.licence_members (user_id);
+CREATE INDEX licence_members_email_idx ON app.licence_members (email);
+CREATE INDEX licence_members_user_idx ON app.licence_members (user_id);
 
 -- Who connected the installation from their account; null for one activated
 -- with the key.
-alter table app.installations add column user_id uuid references app.users (id) on delete set null;
-create index installations_user_idx on app.installations (licence_id, user_id) where user_id is not null;
+ALTER TABLE app.installations ADD COLUMN user_id uuid REFERENCES app.users(id) ON DELETE SET NULL;
+CREATE INDEX installations_user_idx ON app.installations (licence_id, user_id) WHERE user_id IS NOT NULL;
 
-alter table app.licence_members enable row level security;
+ALTER TABLE app.licence_members ENABLE ROW LEVEL SECURITY;

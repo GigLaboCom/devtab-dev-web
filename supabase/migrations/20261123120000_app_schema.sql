@@ -5,33 +5,33 @@
 -- the browser's key is public, so every read and write goes through the API.
 -- Migrations run as the database owner (`postgres`) and only ever go forward.
 
-create schema if not exists app;
+CREATE SCHEMA IF NOT EXISTS app;
 
-revoke all on schema app from public, anon, authenticated, service_role;
-alter default privileges in schema app revoke all on tables from public, anon, authenticated, service_role;
-alter default privileges in schema app revoke all on sequences from public, anon, authenticated, service_role;
+REVOKE ALL ON SCHEMA app FROM public, anon, authenticated, service_role;
+ALTER DEFAULT PRIVILEGES IN SCHEMA app REVOKE ALL ON TABLES FROM public, anon, authenticated, service_role;
+ALTER DEFAULT PRIVILEGES IN SCHEMA app REVOKE ALL ON SEQUENCES FROM public, anon, authenticated, service_role;
 -- A per-schema default cannot take away the global EXECUTE that public has on
 -- new functions, so every function in `app` also revokes it itself.
-alter default privileges in schema app revoke all on functions from public, anon, authenticated, service_role;
+ALTER DEFAULT PRIVILEGES IN SCHEMA app REVOKE ALL ON FUNCTIONS FROM public, anon, authenticated, service_role;
 
 -- Shared trigger function for tables with an `updated_at` column.
-create function app.set_updated_at() returns trigger
-language plpgsql
-set search_path = ''
-as $$
+CREATE FUNCTION app.set_updated_at() RETURNS trigger
+LANGUAGE plpgsql
+SET search_path = ''
+AS $$
 begin
   new.updated_at := now();
   return new;
 end;
 $$;
-revoke execute on function app.set_updated_at() from public, anon, authenticated, service_role;
+REVOKE EXECUTE ON FUNCTION app.set_updated_at() FROM public, anon, authenticated, service_role;
 
 -- The role the API connects as, directly to Postgres. Created without a
 -- password: each environment sets its own outside the repository (locally
 -- script/db-up generates one into the ignored .state/).
 -- BYPASSRLS because the API is the only reader and writer and does its own
 -- authorisation; row level security on every table stays a second line.
-do $$
+DO $$
 begin
   if not exists (select 1 from pg_roles where rolname = 'devtab_api') then
     create role devtab_api login bypassrls;
@@ -43,9 +43,9 @@ begin
 end
 $$;
 
-grant usage on schema app to devtab_api;
-grant select, insert, update, delete on all tables in schema app to devtab_api;
-grant usage, select on all sequences in schema app to devtab_api;
-grant execute on function app.set_updated_at() to devtab_api;
-alter default privileges in schema app grant select, insert, update, delete on tables to devtab_api;
-alter default privileges in schema app grant usage, select on sequences to devtab_api;
+GRANT USAGE ON SCHEMA app TO devtab_api;
+GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA app TO devtab_api;
+GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA app TO devtab_api;
+GRANT EXECUTE ON FUNCTION app.set_updated_at() TO devtab_api;
+ALTER DEFAULT PRIVILEGES IN SCHEMA app GRANT SELECT, INSERT, UPDATE, DELETE ON TABLES TO devtab_api;
+ALTER DEFAULT PRIVILEGES IN SCHEMA app GRANT USAGE, SELECT ON SEQUENCES TO devtab_api;

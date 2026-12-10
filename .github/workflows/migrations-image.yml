@@ -1,0 +1,83 @@
+# Publishes the migrations image (Dockerfile.migrations) from the API's
+# version tags, the same `api-v1.2.3` that publishes the API's image, so the
+# cluster runs an API and the schema it was built against under one tag:
+# ghcr.io/giglabocom/devtab-dev-migrations:{1.2.3, sha-<commit>}, linux/arm64.
+# The cluster runs it as a Job before each rollout of the API (README.md,
+# "Migrations on the hosted database"). No branch or pull request publishes
+# anything; ci.yml lints and applies the migrations on every change.
+
+name: migrations-image
+
+on:
+  push:
+    tags: ['api-v*.*.*']
+
+concurrency:
+  group: migrations-image-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+env:
+  REGISTRY: ghcr.io
+  IMAGE_NAME: giglabocom/devtab-dev-migrations
+
+jobs:
+  image:
+    name: image
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: SQL linted
+        run: script/lint-sql
+      - name: The version from the tag
+        id: version
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          [[ "$TAG" =~ ^api-v([0-9]+\.[0-9]+\.[0-9]+([.-].+)?)$ ]] || {
+            echo "Not an API version tag: $TAG" >&2
+            exit 1
+          }
+          echo "version=${BASH_REMATCH[1]}" >> "$GITHUB_OUTPUT"
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+      - name: Log in to GHCR
+        uses: docker/login-action@dbcb813823bdd20940b903addbd779551569679f # v4.6.0
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Tags and labels
+        id: meta
+        uses: docker/metadata-action@dc802804100637a589fabce1cb79ff13a1411302 # v6.2.0
+        with:
+          images: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}
+          flavor: |
+            latest=false
+          tags: |
+            type=raw,value=${{ steps.version.outputs.version }}
+            type=sha
+          labels: |
+            org.opencontainers.image.title=devtab-dev-migrations
+            org.opencontainers.image.description=DevTab.Dev's database migrations and their runner
+            org.opencontainers.image.vendor=GigLabo
+      - name: Build and push
+        id: push
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: .
+          file: Dockerfile.migrations
+          platforms: linux/arm64
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          annotations: ${{ steps.meta.outputs.annotations }}
+          provenance: mode=max
+          sbom: true

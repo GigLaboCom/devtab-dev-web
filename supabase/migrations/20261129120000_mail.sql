@@ -8,10 +8,10 @@
 -- - A team member gets an id, so that a mail to them names the row, never
 --   the address, in the queue.
 
-alter table app.jobs add column dedupe_key text check (char_length(dedupe_key) between 1 and 300);
-create unique index jobs_dedupe_key_idx on app.jobs (dedupe_key) where dedupe_key is not null;
+ALTER TABLE app.jobs ADD COLUMN dedupe_key text CHECK (char_length(dedupe_key) BETWEEN 1 AND 300);
+CREATE UNIQUE INDEX jobs_dedupe_key_idx ON app.jobs (dedupe_key) WHERE dedupe_key IS NOT NULL;
 
-alter table app.licences add column locale text check (locale in ('en', 'ru'));
+ALTER TABLE app.licences ADD COLUMN locale text CHECK (locale IN ('en', 'ru'));
 
-alter table app.licence_members add column id uuid not null default gen_random_uuid();
-create unique index licence_members_id_idx on app.licence_members (id);
+ALTER TABLE app.licence_members ADD COLUMN id uuid NOT NULL DEFAULT gen_random_uuid();
+CREATE UNIQUE INDEX licence_members_id_idx ON app.licence_members (id);

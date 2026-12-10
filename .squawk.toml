@@ -1,0 +1,33 @@
+# squawk (script/lint-sql): operations that lock or rewrite tables on a live
+# database. Supabase's CLI applies each migration file in one transaction.
+pg_version = "17.0"
+assume_in_transaction = true
+
+# Not safety rules for this project: statements run once, recorded by version
+# (prefer-robust-stmts); key and integer types are schema choices
+# (prefer-bigint-*, prefer-identity).
+excluded_rules = [
+  "prefer-robust-stmts",
+  "prefer-bigint-over-int",
+  "prefer-bigint-over-smallint",
+  "prefer-identity",
+]
+
+# The baseline: every migration before the first one applied to a hosted
+# database (devtabdev-prod was empty on 2026-12-10). They build the schema from
+# nothing, where locks and table rewrites cost nothing. Never add a new file here.
+excluded_paths = [
+  "supabase/migrations/20261123120000_app_schema.sql",
+  "supabase/migrations/20261124120000_users.sql",
+  "supabase/migrations/20261124120100_plans.sql",
+  "supabase/migrations/20261124120200_licences.sql",
+  "supabase/migrations/20261124130000_plan_catalogue.sql",
+  "supabase/migrations/20261127120000_payments.sql",
+  "supabase/migrations/20261127130000_teams.sql",
+  "supabase/migrations/20261127140000_price_tiers.sql",
+  "supabase/migrations/20261128120000_guest_checkouts.sql",
+  "supabase/migrations/20261128130000_canonical_inboxes.sql",
+  "supabase/migrations/20261129120000_mail.sql",
+  "supabase/migrations/20261129130000_trials.sql",
+  "supabase/migrations/20261130120000_site_languages.sql",
+]

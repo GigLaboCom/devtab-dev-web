@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+#
+# Lints supabase/migrations/: style with sqruff (.sqruff), safety on a live
+# database with squawk (.squawk.toml). With --fix, sqruff rewrites the files
+# first — only ever for migrations not yet applied anywhere (script/check-migrations).
+#
+#   script/lint-sql [--fix]
+
+set -euo pipefail
+
+root="$(git -C "$(dirname "${BASH_SOURCE[0]}")" rev-parse --show-toplevel)"
+cd "$root"
+bin="$(script/sql-tools)"
+
+if [[ "${1:-}" == "--fix" ]]; then
+  "$bin/sqruff" fix supabase/migrations/ || true
+fi
+"$bin/sqruff" lint supabase/migrations/
+# squawk refuses a run whose files are all in .squawk.toml's baseline;
+# that is the one failure that is not a finding.
+if ! out="$("$bin/squawk" supabase/migrations/ 2>&1)"; then
+  if [[ "$out" == "Failed to find files for provided patterns"* ]]; then
+    echo "squawk: no migration after the baseline (.squawk.toml)"
+  else
+    printf '%s\n' "$out"
+    exit 1
+  fi
+else
+  printf '%s\n' "$out"
+fi

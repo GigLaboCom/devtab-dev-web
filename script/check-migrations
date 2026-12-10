@@ -32,7 +32,27 @@ fork="$(git merge-base "$base" HEAD)"
 status=0
 
 # Edited, deleted, renamed or retyped files the base already has.
-changed="$(git diff --name-status --no-renames --diff-filter=DMT "$fork" -- "$dir/")"
+# A file whose only changes are letter case and whitespace outside its
+# strings (script/lint-sql --fix: keywords upper case, indentation) is the
+# same SQL, and passes.
+same_sql() { # <file>: the fork's text and the working tree's, normalised
+  # Strings keep their case: the normaliser lowers everything outside them.
+  diff -q <(git show "$fork:$1" | normalise) <(normalise <"$1") >/dev/null
+}
+normalise() {
+  # Lower case outside single-quoted strings, then drop all whitespace.
+  perl -pe 's/((?:[^\x27]|\x27\x27)*)(\x27(?:[^\x27]|\x27\x27)*\x27)?/lc($1).(defined $2 ? $2 : "")/ge' | tr -d '[:space:]'
+}
+changed="$(
+  git diff --name-status --no-renames --diff-filter=DMT "$fork" -- "$dir/" |
+    while IFS=$'\t' read -r kind file; do
+      if [[ "$kind" == M ]] && same_sql "$file"; then
+        echo "check-migrations: $file: reformatted only (case and whitespace), same SQL" >&2
+      else
+        printf '%s\t%s\n' "$kind" "$file"
+      fi
+    done
+)"
 if [[ -n "$changed" ]]; then
   echo "check-migrations: applied migrations changed (only new files may be added):" >&2
   printf '  %s\n' "$changed" >&2

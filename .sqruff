@@ -1,0 +1,37 @@
+# sqruff (script/lint-sql): the style of supabase/migrations/. The rules of
+# voxwrite-web's SQLFluff setup (its pyproject.toml); the excluded rules are its
+# exclusions under their current names (LT02 indentation, LT09 select targets,
+# AL03 column aliases, RF04 keywords as identifiers).
+[sqruff]
+dialect = postgres
+exclude_rules = LT02,LT09,AL03,RF04
+max_line_length = 240
+
+[sqruff:indentation]
+tab_space_size = 4
+indented_joins = false
+indented_using_on = true
+
+[sqruff:rules:capitalisation.keywords]
+capitalisation_policy = upper
+
+[sqruff:rules:capitalisation.identifiers]
+extended_capitalisation_policy = lower
+
+[sqruff:rules:capitalisation.functions]
+extended_capitalisation_policy = lower
+
+[sqruff:rules:capitalisation.literals]
+capitalisation_policy = upper
+
+[sqruff:rules:capitalisation.types]
+extended_capitalisation_policy = lower
+
+[sqruff:rules:convention.terminator]
+require_final_semicolon = false
+
+[sqruff:rules:ambiguous.column_references]
+group_by_and_order_by_style = consistent
+
+[sqruff:rules:references.quoting]
+prefer_quoted_identifiers = false

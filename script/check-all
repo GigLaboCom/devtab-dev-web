@@ -18,4 +18,5 @@ pnpm check
 script/gen --check
 pnpm test:contract
 script/check-migrations
+script/lint-sql
 script/api-check
