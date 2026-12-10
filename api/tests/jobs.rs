@@ -19,7 +19,7 @@ use time::{Duration, OffsetDateTime};
 use uuid::Uuid;
 
 fn now() -> OffsetDateTime {
-    OffsetDateTime::from_unix_timestamp(OffsetDateTime::now_utc().unix_timestamp()).unwrap()
+    OffsetDateTime::from_unix_timestamp(devtab_api::clock::now_utc().unix_timestamp()).unwrap()
 }
 
 async fn complimentary(conn: &mut PgConnection) -> Uuid {

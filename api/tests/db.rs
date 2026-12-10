@@ -12,7 +12,7 @@ use devtab_api::store::licences::NewLicence;
 use devtab_api::store::{audit, customers, installations, jobs, licences, plans, users};
 use serde_json::json;
 use sqlx::{Connection as _, PgConnection};
-use time::{Duration, OffsetDateTime};
+use time::Duration;
 use uuid::Uuid;
 
 /// `insufficient_privilege`.
@@ -288,7 +288,7 @@ async fn the_api_role_uses_every_table_reads_no_auth_and_only_appends_to_the_aud
         "test.append",
         None,
         &json!({}),
-        OffsetDateTime::now_utc(),
+        devtab_api::clock::now_utc(),
     )
     .await
     .unwrap();
@@ -454,7 +454,7 @@ async fn subscription(tx: &mut PgConnection, user: Uuid, customer: Uuid) -> Uuid
             plan_id: "test-monthly",
             kind: "subscription",
             seats: 2,
-            paid_until: Some(OffsetDateTime::now_utc() + Duration::days(30)),
+            paid_until: Some(devtab_api::clock::now_utc() + Duration::days(30)),
             cancel_at_period_end: false,
             provider: Some("test"),
             provider_subscription_id: Some(&format!("sub_TEST_{}", Uuid::new_v4())),
@@ -520,7 +520,7 @@ async fn the_store_queries_work_as_the_api_role() {
         .execute(&mut *tx)
         .await
         .unwrap();
-    let now = OffsetDateTime::now_utc();
+    let now = devtab_api::clock::now_utc();
 
     let plan = plans::find(&mut *tx, "test-monthly")
         .await

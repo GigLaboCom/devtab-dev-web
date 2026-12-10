@@ -28,7 +28,7 @@ fn parse(args: &[&str]) -> AdminCommand {
 }
 
 fn now() -> OffsetDateTime {
-    OffsetDateTime::from_unix_timestamp(OffsetDateTime::now_utc().unix_timestamp()).unwrap()
+    OffsetDateTime::from_unix_timestamp(devtab_api::clock::now_utc().unix_timestamp()).unwrap()
 }
 
 async fn run_with(tx: &mut PgConnection, args: &[&str], confirm: bool) -> anyhow::Result<String> {
@@ -176,7 +176,7 @@ async fn comp_refuses_what_it_cannot_issue() {
         .execute(&mut *tx)
         .await
         .unwrap();
-    let yesterday = (OffsetDateTime::now_utc() - Duration::days(1)).date();
+    let yesterday = (devtab_api::clock::now_utc() - Duration::days(1)).date();
     let past = format!(
         "{:04}-{:02}-{:02}",
         yesterday.year(),

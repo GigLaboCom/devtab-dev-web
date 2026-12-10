@@ -65,7 +65,7 @@ fn vectors_now() -> OffsetDateTime {
 }
 
 fn now() -> OffsetDateTime {
-    OffsetDateTime::from_unix_timestamp(OffsetDateTime::now_utc().unix_timestamp()).unwrap()
+    OffsetDateTime::from_unix_timestamp(devtab_api::clock::now_utc().unix_timestamp()).unwrap()
 }
 
 /// The rows a sync of `path` would store, read without a database.

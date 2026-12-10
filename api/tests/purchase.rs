@@ -454,7 +454,7 @@ async fn a_checkout_and_its_invoice_at_once_issue_one_licence_to_the_buyer() {
     let Some(mut world) = World::new(false).await else {
         return;
     };
-    let now = OffsetDateTime::now_utc();
+    let now = devtab_api::clock::now_utc();
     let buyer = world.person().await;
     let checkout = world.checkout(buyer, now).await;
     let (sub, cus) = ids();
@@ -517,7 +517,7 @@ async fn renewals_overdue_payments_and_refunds_follow_the_subscription() {
     let Some(mut world) = World::new(false).await else {
         return;
     };
-    let now = OffsetDateTime::now_utc();
+    let now = devtab_api::clock::now_utc();
     let buyer = world.person().await;
     let checkout = world.checkout(buyer, now).await;
     let (sub, cus) = ids();
@@ -628,7 +628,7 @@ async fn a_customer_of_another_account_or_a_paid_subscription_without_our_checko
     let Some(mut world) = World::new(false).await else {
         return;
     };
-    let now = OffsetDateTime::now_utc();
+    let now = devtab_api::clock::now_utc();
     let (first, second) = (world.person().await, world.person().await);
     let double = Double::default();
     let (sub, cus) = ids();
@@ -712,7 +712,7 @@ async fn a_lifetime_purchase_issues_one_licence_without_an_end_and_a_refund_revo
     let Some(mut world) = World::lifetime().await else {
         return;
     };
-    let now = OffsetDateTime::now_utc();
+    let now = devtab_api::clock::now_utc();
     let buyer = world.person().await;
     let checkout = world.checkout(buyer, now).await;
     let session_id = format!("cs_{}", Uuid::new_v4().simple());
@@ -854,7 +854,7 @@ async fn the_payment_checks_repair_a_missed_event_and_raise_money_without_a_lice
     let Some(mut world) = World::new(false).await else {
         return;
     };
-    let now = OffsetDateTime::now_utc();
+    let now = devtab_api::clock::now_utc();
     let pool = support::api_pool(&world.url).await;
     let schedule = devtab_api::mail::MailSchedule::default();
     let hooks = process::Hooks {
@@ -1070,7 +1070,7 @@ async fn deliver(
 
 #[tokio::test]
 async fn webhooks_are_refused_without_a_provider_a_known_name_or_a_matching_signature() {
-    let clock = ManualClock::new(OffsetDateTime::now_utc());
+    let clock = ManualClock::new(devtab_api::clock::now_utc());
     let body = r#"{"id":"evt_x","type":"customer.updated","created":1,"livemode":false,"data":{"object":{}}}"#;
     let mut offline = support::offline_state(&Config::default());
     offline.clock = shared(&clock);
@@ -1095,7 +1095,7 @@ async fn a_webhook_is_stored_once_and_the_worker_issues_the_licence() {
     let Some(mut world) = World::new(false).await else {
         return;
     };
-    let clock = ManualClock::new(OffsetDateTime::now_utc());
+    let clock = ManualClock::new(devtab_api::clock::now_utc());
     let now = clock.now();
     let buyer = world.person().await;
     let checkout = world.checkout(buyer, now).await;
@@ -1212,7 +1212,7 @@ async fn a_signed_in_person_starts_a_checkout_and_alone_sees_its_key_once() {
     let Some(mut world) = World::new(true).await else {
         return;
     };
-    let clock = ManualClock::new(OffsetDateTime::now_utc());
+    let clock = ManualClock::new(devtab_api::clock::now_utc());
     let keys = keys();
     let (api, stand) = stand_in().await;
     let state = support::api_state(&world.url, shared(&clock), &Config::default())
@@ -1360,7 +1360,7 @@ async fn a_plan_not_on_sale_and_no_provider_are_refused() {
     let Some(mut world) = World::new(false).await else {
         return;
     };
-    let clock = ManualClock::new(OffsetDateTime::now_utc());
+    let clock = ManualClock::new(devtab_api::clock::now_utc());
     let keys = keys();
     let verifier = || {
         Verifier::fixed(
@@ -1424,7 +1424,7 @@ async fn the_site_connects_the_signed_in_person_s_extension_without_a_key() {
     let Some(mut world) = World::new(false).await else {
         return;
     };
-    let clock = ManualClock::new(OffsetDateTime::now_utc());
+    let clock = ManualClock::new(devtab_api::clock::now_utc());
     let keys = keys();
     let state = support::api_state(&world.url, shared(&clock), &Config::default())
         .await
@@ -1572,7 +1572,7 @@ async fn a_team_is_bought_per_member_and_its_owner_invites_who_connects() {
     let Some(mut world) = World::with(false, Some(2)).await else {
         return;
     };
-    let clock = ManualClock::new(OffsetDateTime::now_utc());
+    let clock = ManualClock::new(devtab_api::clock::now_utc());
     let keys = keys();
     let state = support::api_state(&world.url, shared(&clock), &Config::default())
         .await
@@ -1683,7 +1683,7 @@ async fn a_personal_licence_has_no_members() {
     let Some(mut world) = World::new(false).await else {
         return;
     };
-    let clock = ManualClock::new(OffsetDateTime::now_utc());
+    let clock = ManualClock::new(devtab_api::clock::now_utc());
     let keys = keys();
     let state = support::api_state(&world.url, shared(&clock), &Config::default())
         .await
@@ -1720,7 +1720,7 @@ async fn a_team_follows_its_size_at_stripe() {
     let Some(mut world) = World::with(false, Some(2)).await else {
         return;
     };
-    let now = OffsetDateTime::now_utc();
+    let now = devtab_api::clock::now_utc();
     let owner = world.person().await;
     let double = Double::default();
     let (lid, sub, mut snapshot) = bought(&mut world, &double, owner, 3, now).await;
@@ -1852,7 +1852,7 @@ async fn a_guest_purchase_invites_its_new_buyer_once_and_the_licence_is_theirs()
     let Some(mut world) = World::new(false).await else {
         return;
     };
-    let now = OffsetDateTime::now_utc();
+    let now = devtab_api::clock::now_utc();
     let (accounts, auth) = gotrue(&world.url).await;
     let (checkout, session) = world.guest_checkout("ru", now).await;
     let typed = World::new_email();
@@ -1952,7 +1952,7 @@ async fn a_guest_buyer_who_has_an_account_is_not_invited_and_a_licence_mail_wait
     let Some(mut world) = World::new(false).await else {
         return;
     };
-    let now = OffsetDateTime::now_utc();
+    let now = devtab_api::clock::now_utc();
     let (accounts, auth) = gotrue(&world.url).await;
     let email = format!("member-{}@example.invalid", Uuid::new_v4().simple());
     let person = support::insert_auth_user(&mut world.owner, &email).await;
@@ -2029,7 +2029,7 @@ async fn a_failed_invite_is_tried_again_without_inviting_twice() {
     let Some(mut world) = World::new(false).await else {
         return;
     };
-    let now = OffsetDateTime::now_utc();
+    let now = devtab_api::clock::now_utc();
     let (accounts, auth) = gotrue(&world.url).await;
     let (checkout, session) = world.guest_checkout("en", now).await;
     let double = Double::default();
@@ -2092,7 +2092,7 @@ async fn a_team_bought_without_an_account_belongs_to_its_buyer() {
     let Some(mut world) = World::with(false, Some(2)).await else {
         return;
     };
-    let clock = ManualClock::new(OffsetDateTime::now_utc());
+    let clock = ManualClock::new(devtab_api::clock::now_utc());
     let now = clock.now();
     let keys = keys();
     let (accounts, auth) = gotrue(&world.url).await;
@@ -2157,7 +2157,7 @@ async fn a_guest_checkout_starts_without_an_account_and_its_browser_alone_sees_t
     let Some(mut world) = World::new(true).await else {
         return;
     };
-    let clock = ManualClock::new(OffsetDateTime::now_utc());
+    let clock = ManualClock::new(devtab_api::clock::now_utc());
     let (api, stand) = stand_in().await;
     let (accounts, auth) = gotrue(&world.url).await;
     let guest = Config {
@@ -2313,7 +2313,7 @@ async fn a_guest_buyer_is_found_by_the_exact_address_else_by_the_same_inbox() {
     let Some(mut world) = World::new(false).await else {
         return;
     };
-    let now = OffsetDateTime::now_utc();
+    let now = devtab_api::clock::now_utc();
     let (accounts, auth) = gotrue(&world.url).await;
     let tag = Uuid::new_v4().simple().to_string();
     // The same inbox twice: dotted first, then plain.
@@ -2457,7 +2457,7 @@ async fn a_trial_is_once_per_inbox_never_after_a_purchase_and_ends_by_itself() {
     let Some(mut world) = World::new(false).await else {
         return;
     };
-    let clock = ManualClock::new(OffsetDateTime::now_utc());
+    let clock = ManualClock::new(devtab_api::clock::now_utc());
     let now = clock.now();
     let keys = keys();
     let verifier = || {
@@ -2590,7 +2590,7 @@ async fn buying_during_a_trial_ends_it_and_skips_its_reminders() {
     let Some(mut world) = World::new(false).await else {
         return;
     };
-    let clock = ManualClock::new(OffsetDateTime::now_utc());
+    let clock = ManualClock::new(devtab_api::clock::now_utc());
     let now = clock.now();
     let person = world.person().await;
     let recorder = Arc::new(Recorder::default());
@@ -2688,7 +2688,7 @@ async fn a_subscription_s_mails_come_once_for_each_change_and_only_while_true() 
         .execute(&mut world.owner)
         .await
         .unwrap();
-    let now = OffsetDateTime::now_utc();
+    let now = devtab_api::clock::now_utc();
     let person = world.person().await;
     let checkout = world.checkout(person, now).await;
     let (sub, cus) = ids();
@@ -2773,7 +2773,7 @@ async fn an_invited_team_member_gets_one_mail_while_still_invited() {
     let Some(mut world) = World::with(false, Some(2)).await else {
         return;
     };
-    let clock = ManualClock::new(OffsetDateTime::now_utc());
+    let clock = ManualClock::new(devtab_api::clock::now_utc());
     let keys = keys();
     let state = support::api_state(&world.url, shared(&clock), &Config::default())
         .await
@@ -2883,7 +2883,7 @@ async fn the_owner_lists_their_licences_and_opens_the_portal_of_a_subscription_o
     let Some(mut world) = World::new(false).await else {
         return;
     };
-    let clock = ManualClock::new(OffsetDateTime::now_utc());
+    let clock = ManualClock::new(devtab_api::clock::now_utc());
     let keys = keys();
     let (api, stand) = stand_in().await;
     let state = support::api_state(&world.url, shared(&clock), &Config::default())

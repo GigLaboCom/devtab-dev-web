@@ -57,7 +57,7 @@ pub fn roots_file(root: &RootSigner) -> String {
 
 /// A list payload: `keys` issued now (by the system clock) for a year.
 pub fn list_payload(keys: Vec<Value>) -> Value {
-    let now = time::OffsetDateTime::now_utc().unix_timestamp();
+    let now = devtab_api::clock::now_utc().unix_timestamp();
     json!({ "v": 1, "keys": Value::Array(keys), "issued": now, "expires": now + 365 * 86_400 })
 }
 
@@ -79,7 +79,7 @@ pub fn test_key_list() -> String {
 pub fn test_verifiers() -> Vec<(String, VerifyingKey)> {
     let roots = Roots::of(&[test_root().entry()]).unwrap();
     let list = keylist::verify(&test_key_list(), &roots).unwrap();
-    list.verifiers_at(time::OffsetDateTime::now_utc().unix_timestamp())
+    list.verifiers_at(devtab_api::clock::now_utc().unix_timestamp())
 }
 
 /// The owner's URL of the test database, or `None` (and a note) without one.
