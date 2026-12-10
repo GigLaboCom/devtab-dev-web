@@ -9,14 +9,18 @@
  * press outside or Escape). On a page that reads the session, a signed-in
  * person (`account`) gets a menu under their address in place of signing in:
  * their licences (/pro/manage/) and signing out (a form to /auth/signout/,
- * back to the sign-in page). The static pages cannot know and always offer
+ * back to the sign-in page). The GitHub mark links the extension's repository
+ * (the product's main code; the GigLaboCom organisation also holds unrelated
+ * repositories, so not the organisation); the footer lists all three. The static pages cannot know and always offer
  * signing in.
  */
 import { getRelativeLocaleUrl } from 'astro:i18n';
 import { messages, type Locale } from '../i18n';
 import { docsHrefIn } from '../lib/docs/links';
 import { serverPages } from '../lib/serverPages';
+import { repos } from '../lib/repos';
 import BrandMark from './BrandMark.astro';
+import GitHubMark from './GitHubMark.astro';
 
 interface Props {
   locale: Locale;
@@ -60,6 +64,14 @@ const accountLabel = account?.email || t.site.account;
       </ul>
     </nav>
     <div class="ml-auto flex items-center gap-1 sm:gap-1.5 lg:ml-2">
+      <a
+        href={repos.extension}
+        rel="noopener"
+        aria-label={t.site.github}
+        title={t.site.github}
+        class="flex size-9 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground">
+        <GitHubMark />
+      </a>
       <slot />
       {account ? (
         <details class="relative hidden xl:block">
