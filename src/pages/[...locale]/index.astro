@@ -1,7 +1,7 @@
 ---
 /**
  * The home page: the product in sections (hero, the tools, features, how it
- * works, review, plans, the call to action), in the site's "Tech Forward"
+ * works, review, the companion's downloads, plans, the call to action), in the site's "Tech Forward"
  * style. Every word is a placeholder (`landing` in the catalogues) until the
  * owner's texts arrive; the pictures are the product's own captures
  * (public/images/screens/, made by the extension's scripts/promo/capture.mjs
@@ -10,7 +10,9 @@
  */
 import { getRelativeLocaleUrl } from 'astro:i18n';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { localeStaticPaths, messages, type Locale } from '../../i18n';
+import { fill, localeStaticPaths, messages, type Locale } from '../../i18n';
+import { companionChecksums, companionSystems, companionVersion } from '../../lib/companion';
+import { docsHrefIn } from '../../lib/docs/links';
 import { serverPages } from '../../lib/serverPages';
 import { PROMO_FILM, promoFor } from '../../lib/promoVideo';
 import YouTube from '../../components/YouTube.astro';
@@ -20,6 +22,7 @@ export const getStaticPaths = localeStaticPaths;
 const { locale } = Astro.props as { locale: Locale };
 const t = messages(locale).landing;
 const pro = getRelativeLocaleUrl(locale, serverPages.pro.path);
+const install = docsHrefIn(locale, 'companion-install');
 // The store's address once the extension is published; the call to action until then.
 const getExtension = '#get';
 
@@ -42,6 +45,8 @@ const featureIcons = [
 ];
 const check =
   '<svg viewBox="0 0 14 14" width="14" height="14" fill="none" aria-hidden="true" class="mt-1 shrink-0 text-success"><path d="M2.5 7l3 3 6-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const down =
+  '<svg viewBox="0 0 16 16" width="16" height="16" fill="none" aria-hidden="true"><path d="M8 2.5v8M4.5 7.5L8 11l3.5-3.5M3 13.5h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const arrow =
   '<svg viewBox="0 0 16 16" width="16" height="16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 ---
@@ -61,7 +66,7 @@ const arrow =
         </span>
         <span class="text-muted-foreground">{t.hero.badgeNote}</span>
       </p>
-      <h1 class="mt-9 flex flex-col text-[clamp(2.75rem,8vw,6rem)] leading-[1.02] font-extrabold tracking-[-0.025em] text-balance">
+      <h1 class="mt-9 flex flex-col text-[clamp(2.25rem,12vw,2.75rem)] sm:text-[clamp(2.75rem,8vw,6rem)] leading-[1.02] font-extrabold tracking-[-0.025em] text-balance">
         <span class="fade-up delay-1">{t.hero.title1}</span>
         <span class="fade-up delay-2 grad-text pb-[0.06em]">{t.hero.title2}</span>
         <span class="fade-up delay-3">{t.hero.title3}</span>
@@ -244,6 +249,58 @@ const arrow =
           loading="lazy"
           class="relative w-full rounded-2xl border border-border-strong shadow-(--shadow-card)"
         />
+      </div>
+    </div>
+  </section>
+
+  <!-- The companion: its release's archives (src/lib/companion.ts) and how to install it -->
+  <section id="companion" class="scroll-mt-24 px-4 pb-24 sm:px-6 sm:pb-32">
+    <div class="mx-auto max-w-6xl">
+      <p class="eyebrow">{t.companion.eyebrow}</p>
+      <h2 class="section-title mt-4 text-[clamp(2rem,4.5vw,3.25rem)]">
+        {t.companion.title1}
+        <br />
+        <em>{t.companion.title2}</em>
+      </h2>
+      <p class="section-body mt-5">{t.companion.body}</p>
+      <div class="mt-12 grid gap-4 md:grid-cols-3">
+        {companionSystems.map(system => (
+          <article class="card reveal p-7">
+            <h3 class="flex flex-wrap items-baseline gap-x-3 text-xl font-bold tracking-tight">
+              {system.name}
+              {system.preview && (
+                <span class="font-mono text-[0.625rem] font-normal tracking-[0.12em] text-muted-foreground uppercase">
+                  {t.companion.preview}
+                </span>
+              )}
+            </h3>
+            <div class="mt-5 flex flex-wrap gap-3">
+              {system.archives.map(({ processor, href }) => (
+                <a
+                  href={href}
+                  rel="noopener"
+                  class="btn btn-sm btn-ghost"
+                  aria-label={fill(t.companion.download, { system: system.name, processor })}>
+                  <Fragment set:html={down} />
+                  {processor}
+                </a>
+              ))}
+            </div>
+          </article>
+        ))}
+      </div>
+      <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
+        <a href={install} class="btn btn-sm btn-primary">
+          {t.companion.install}
+          <Fragment set:html={arrow} />
+        </a>
+        <p class="font-mono text-xs text-muted-foreground">
+          {fill(t.companion.version, { version: companionVersion })}
+          <span aria-hidden="true"> · </span>
+          <a href={companionChecksums} rel="noopener" class="underline underline-offset-4 hover:text-foreground">
+            {t.companion.checksums}
+          </a>
+        </p>
       </div>
     </div>
   </section>

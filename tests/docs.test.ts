@@ -12,6 +12,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import test from 'node:test';
 import { locales } from '../src/i18n/config.ts';
+import { companionChecksums, companionSystems, companionVersion } from '../src/lib/companion.ts';
 import { docsPages } from '../src/lib/docs/pages.ts';
 import { docsFrontmatter } from '../src/lib/docs/twin.ts';
 import { DESCRIPTION_MAX_CHARS, DESCRIPTION_MIN_CHARS, TITLE_MAX_CHARS, TITLE_MAX_PIXELS } from '../src/lib/seo.ts';
@@ -47,6 +48,20 @@ test('the addresses the extension links stay as they are', () => {
   }
   const install = htmlOf('en', 'docs/companion/install/');
   for (const id of ['macos', 'linux', 'windows']) assert.match(install, new RegExp(`<h2 id="${id}"`), `#${id}`);
+});
+
+test("the companion's downloads: one version, the same links on the home page and the install page", () => {
+  const files = [...companionSystems.flatMap(system => system.archives.map(({ href }) => href)), companionChecksums];
+  const hrefsOf = (html: string) =>
+    [...new Set(tags(html, 'a').map(a => a.get('href') ?? ''))]
+      .filter(href => href.includes('/releases/download/'))
+      .sort();
+  const install = htmlOf('en', 'docs/companion/install/');
+  assert.deepEqual(hrefsOf(install), [...files].sort());
+  for (const locale of locales) assert.deepEqual(hrefsOf(htmlOf(locale, '')), [...files].sort(), locale);
+  const source = readFileSync(sourceOf('en', 'companion-install'), 'utf8');
+  const versions = [...source.matchAll(/^\$?v ?= ?"?([\d.]+)"?$/gm)].map(([, version]) => version);
+  assert.deepEqual(versions, [companionVersion, companionVersion, companionVersion]);
 });
 
 test('every page has its Markdown in each of its languages, a title and a description within the limits', () => {

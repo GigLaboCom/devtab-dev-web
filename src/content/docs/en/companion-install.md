@@ -10,7 +10,8 @@ as you, and opens no network port. [What it is and what it does](/docs/companion
 <!-- The release assets are those of the companion's release workflow: devtab-<version>-<os>-<arch>.tar.gz, .zip on
 Windows, and SHA256SUMS. There is no installer: the steps unpack the archive where packaging/install-dev.sh puts the
 programs. The commands were checked on Ubuntu 26.04 and Windows 10 with v0.1.0 (devtab-dev-docs,
-store/assets/docs-shots/FINDINGS.md). Update `v=0.1.0` below with each release. -->
+store/assets/docs-shots/FINDINGS.md). With each release
+update the version here and in src/lib/companion.ts; tests/docs.test.ts holds the two together. -->
 
 The companion is published on its [Releases page on GitHub](https://github.com/GigLaboCom/devtab-dev-server/releases)
 as one archive per system, `devtab-<version>-<system>-<processor>`, with a `SHA256SUMS` file to check them. The
@@ -34,9 +35,11 @@ The companion runs on Macs with Apple silicon or Intel processors.
 
 ### Install from the release
 
-1. Download the archive for your Mac from the
-   [Releases page](https://github.com/GigLaboCom/devtab-dev-server/releases): `devtab-<version>-macos-arm64.tar.gz`
-   for Apple silicon, `devtab-<version>-macos-x86_64.tar.gz` for Intel. Download `SHA256SUMS` too.
+1. Download the archive for your Mac:
+   [`devtab-0.1.0-macos-arm64.tar.gz`](https://github.com/GigLaboCom/devtab-dev-server/releases/download/v0.1.0/devtab-0.1.0-macos-arm64.tar.gz)
+   for Apple silicon,
+   [`devtab-0.1.0-macos-x86_64.tar.gz`](https://github.com/GigLaboCom/devtab-dev-server/releases/download/v0.1.0/devtab-0.1.0-macos-x86_64.tar.gz)
+   for Intel. Download [`SHA256SUMS`](https://github.com/GigLaboCom/devtab-dev-server/releases/download/v0.1.0/SHA256SUMS) too.
 2. In Terminal, go to the folder the browser saved them in, check the archive, unpack it, put its programs in the
    companion's folder and make the `devtab` command reachable (on Intel write `x86_64` instead of `arm64`):
 
@@ -116,9 +119,10 @@ sudo dnf install libxkbcommon-x11     # Fedora
 
 ### Install from the release
 
-1. Download the archive for your machine from the
-   [Releases page](https://github.com/GigLaboCom/devtab-dev-server/releases): `devtab-<version>-linux-x86_64.tar.gz`
-   or `devtab-<version>-linux-arm64.tar.gz`. Download `SHA256SUMS` too.
+1. Download the archive for your machine:
+   [`devtab-0.1.0-linux-x86_64.tar.gz`](https://github.com/GigLaboCom/devtab-dev-server/releases/download/v0.1.0/devtab-0.1.0-linux-x86_64.tar.gz)
+   or [`devtab-0.1.0-linux-arm64.tar.gz`](https://github.com/GigLaboCom/devtab-dev-server/releases/download/v0.1.0/devtab-0.1.0-linux-arm64.tar.gz).
+   Download [`SHA256SUMS`](https://github.com/GigLaboCom/devtab-dev-server/releases/download/v0.1.0/SHA256SUMS) too.
 2. In a terminal, go to the folder the browser saved them in, check the archive and unpack it into the companion's
    folder (on arm64 write `linux-arm64`):
 
@@ -189,8 +193,9 @@ that the file is the one we published, and unblock it before you unpack it.
 
 ### Install from the release
 
-1. Download `devtab-<version>-windows-x86_64.zip` and `SHA256SUMS` from the
-   [Releases page](https://github.com/GigLaboCom/devtab-dev-server/releases). Chrome or Edge may say the file is not
+1. Download
+   [`devtab-0.1.0-windows-x86_64.zip`](https://github.com/GigLaboCom/devtab-dev-server/releases/download/v0.1.0/devtab-0.1.0-windows-x86_64.zip)
+   and [`SHA256SUMS`](https://github.com/GigLaboCom/devtab-dev-server/releases/download/v0.1.0/SHA256SUMS). Chrome or Edge may say the file is not
    commonly downloaded, or may not: if they do, open the downloads list and choose **Keep**.
 2. **Check the file.** Open PowerShell and run:
 

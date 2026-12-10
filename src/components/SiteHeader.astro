@@ -69,7 +69,7 @@ const accountLabel = account?.email || t.site.account;
         rel="noopener"
         aria-label={t.site.github}
         title={t.site.github}
-        class="flex size-9 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground">
+        class="hidden size-9 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground min-[360px]:flex">
         <GitHubMark />
       </a>
       <slot />

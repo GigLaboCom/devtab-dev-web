@@ -1,0 +1,54 @@
+/**
+ * The companion's release the site offers: its version and the archives of
+ * its GitHub release (`devtab-<version>-<system>-<processor>`). One place:
+ * the home page's download section reads it, and tests/docs.test.ts holds
+ * the install page's Markdown (`v=`, the download links) to it. Change
+ * `companionVersion` when a new release is out, not before: the links must
+ * lead to files that exist.
+ *
+ * Pure (no Astro): the tests read it too.
+ */
+import { repos } from './repos.ts';
+
+export const companionVersion = '0.1.0';
+
+const release = `${repos.companion}/releases/download/v${companionVersion}`;
+
+export interface CompanionArchive {
+  /** The processor, as its maker writes it: not translated. */
+  readonly processor: string;
+  readonly href: string;
+}
+
+export interface CompanionSystem {
+  /** The id of the section of the install page (`/docs/companion/install/#macos`). */
+  readonly id: 'macos' | 'linux' | 'windows';
+  readonly name: string;
+  /** Not signed and tried less: the page says so. */
+  readonly preview: boolean;
+  readonly archives: readonly CompanionArchive[];
+}
+
+const archive = (system: string, processor: string, extension = 'tar.gz'): CompanionArchive => ({
+  processor,
+  href: `${release}/devtab-${companionVersion}-${system}.${extension}`,
+});
+
+export const companionSystems: readonly CompanionSystem[] = [
+  {
+    id: 'macos',
+    name: 'macOS',
+    preview: false,
+    archives: [archive('macos-arm64', 'Apple silicon'), archive('macos-x86_64', 'Intel')],
+  },
+  {
+    id: 'linux',
+    name: 'Linux',
+    preview: false,
+    archives: [archive('linux-x86_64', 'x86_64'), archive('linux-arm64', 'arm64')],
+  },
+  { id: 'windows', name: 'Windows', preview: true, archives: [archive('windows-x86_64', 'x86_64', 'zip')] },
+];
+
+/** The checksums of every archive. */
+export const companionChecksums = `${release}/SHA256SUMS`;
