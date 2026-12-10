@@ -15,7 +15,7 @@ update the version here and in src/lib/companion.ts; tests/docs.test.ts holds th
 
 The companion is published on its [Releases page on GitHub](https://github.com/GigLaboCom/devtab-dev-server/releases)
 as one archive per system, `devtab-<version>-<system>-<processor>`, with a `SHA256SUMS` file to check them. The
-commands below use version 0.1.0; for a later release change only the `v=` line. You can also build it from its
+commands below use version 0.1.1; for a later release change only the `v=` line. You can also build it from its
 source.
 
 The extension's id that the companion must allow is that of the Chrome Web Store build:
@@ -25,7 +25,7 @@ The extension's id that the companion must allow is that of the Chrome Web Store
 ```
 
 Until the store has given the extension its id, the line above is a placeholder, and `devtab init` refuses it
-(«is not an extension id»). Run `devtab init` without `--extension-id` for now, and run it again with the id once the
+and says so. Run `devtab init` without `--extension-id` for now, and run it again with the id once the
 extension is in the store: running it again is safe. If you use another build of the extension (an unpacked one, for
 development), copy its id from `chrome://extensions` with **Developer mode** on: 32 letters from a to p.
 
@@ -36,16 +36,16 @@ The companion runs on Macs with Apple silicon or Intel processors.
 ### Install from the release
 
 1. Download the archive for your Mac:
-   [`devtab-0.1.0-macos-arm64.tar.gz`](https://github.com/GigLaboCom/devtab-dev-server/releases/download/v0.1.0/devtab-0.1.0-macos-arm64.tar.gz)
+   [`devtab-0.1.1-macos-arm64.tar.gz`](https://github.com/GigLaboCom/devtab-dev-server/releases/download/v0.1.1/devtab-0.1.1-macos-arm64.tar.gz)
    for Apple silicon,
-   [`devtab-0.1.0-macos-x86_64.tar.gz`](https://github.com/GigLaboCom/devtab-dev-server/releases/download/v0.1.0/devtab-0.1.0-macos-x86_64.tar.gz)
-   for Intel. Download [`SHA256SUMS`](https://github.com/GigLaboCom/devtab-dev-server/releases/download/v0.1.0/SHA256SUMS) too.
+   [`devtab-0.1.1-macos-x86_64.tar.gz`](https://github.com/GigLaboCom/devtab-dev-server/releases/download/v0.1.1/devtab-0.1.1-macos-x86_64.tar.gz)
+   for Intel. Download [`SHA256SUMS`](https://github.com/GigLaboCom/devtab-dev-server/releases/download/v0.1.1/SHA256SUMS) too.
 2. In Terminal, go to the folder the browser saved them in, check the archive, unpack it, put its programs in the
    companion's folder and make the `devtab` command reachable (on Intel write `x86_64` instead of `arm64`):
 
 ```sh
 cd ~/Downloads
-v=0.1.0
+v=0.1.1
 a=macos-arm64
 shasum -a 256 --ignore-missing -c SHA256SUMS
 tar -xzf devtab-$v-$a.tar.gz
@@ -54,7 +54,7 @@ cp -R devtab-$v-$a/bin ~/Library/Application\ Support/DevTab.Dev/
 ln -sf ~/Library/Application\ Support/DevTab.Dev/bin/devtab ~/.local/bin/devtab
 ```
 
-The check must print `devtab-0.1.0-macos-arm64.tar.gz: OK`. `--ignore-missing` skips the lines of `SHA256SUMS` for
+The check must print `devtab-0.1.1-macos-arm64.tar.gz: OK`. `--ignore-missing` skips the lines of `SHA256SUMS` for
 the archives you did not download; without it they show as failed. If your archive does not say `OK`, do not use it.
 
 3. Set it up:
@@ -109,8 +109,8 @@ cannot start the companion** — and Ubuntu's own Chromium is a Snap: use Google
 - **A browser from a deb or rpm package.** Ubuntu's default Firefox, and its Chromium, are Snaps. Install
   [Google Chrome](https://www.google.com/chrome/) from its deb package and open it once before `devtab init`, so that
   `init` finds it. If you install the browser later, run `devtab init` again.
-- **The tray icon's library.** On a stock Ubuntu desktop the tray icon does not start without `libxkbcommon-x11`
-  (`init` still says the icon is in the tray). Install it first:
+- **The tray icon's library.** On a stock Ubuntu desktop the tray icon does not start without `libxkbcommon-x11`:
+  `init` then leaves the icon out and names the package. Install it first:
 
 ```sh
 sudo apt install libxkbcommon-x11-0   # Ubuntu, Debian
@@ -120,15 +120,15 @@ sudo dnf install libxkbcommon-x11     # Fedora
 ### Install from the release
 
 1. Download the archive for your machine:
-   [`devtab-0.1.0-linux-x86_64.tar.gz`](https://github.com/GigLaboCom/devtab-dev-server/releases/download/v0.1.0/devtab-0.1.0-linux-x86_64.tar.gz)
-   or [`devtab-0.1.0-linux-arm64.tar.gz`](https://github.com/GigLaboCom/devtab-dev-server/releases/download/v0.1.0/devtab-0.1.0-linux-arm64.tar.gz).
-   Download [`SHA256SUMS`](https://github.com/GigLaboCom/devtab-dev-server/releases/download/v0.1.0/SHA256SUMS) too.
+   [`devtab-0.1.1-linux-x86_64.tar.gz`](https://github.com/GigLaboCom/devtab-dev-server/releases/download/v0.1.1/devtab-0.1.1-linux-x86_64.tar.gz)
+   or [`devtab-0.1.1-linux-arm64.tar.gz`](https://github.com/GigLaboCom/devtab-dev-server/releases/download/v0.1.1/devtab-0.1.1-linux-arm64.tar.gz).
+   Download [`SHA256SUMS`](https://github.com/GigLaboCom/devtab-dev-server/releases/download/v0.1.1/SHA256SUMS) too.
 2. In a terminal, go to the folder the browser saved them in, check the archive and unpack it into the companion's
    folder (on arm64 write `linux-arm64`):
 
 ```sh
 cd ~/Downloads
-v=0.1.0
+v=0.1.1
 a=linux-x86_64
 sha256sum --check --ignore-missing SHA256SUMS
 tar -xzf devtab-$v-$a.tar.gz
@@ -137,7 +137,7 @@ cp -R devtab-$v-$a/bin ~/.local/share/devtab/
 ln -sf ~/.local/share/devtab/bin/devtab ~/.local/bin/devtab
 ```
 
-The check must print `devtab-0.1.0-linux-x86_64.tar.gz: OK`. `--ignore-missing` skips the lines of `SHA256SUMS` for
+The check must print `devtab-0.1.1-linux-x86_64.tar.gz: OK`. `--ignore-missing` skips the lines of `SHA256SUMS` for
 the archives you did not download; without it they show as `FAILED open or read`. If your archive does not say `OK`,
 do not use it.
 
@@ -170,18 +170,17 @@ The programs go to `~/.local/share/devtab/bin`. `--no-menubar` leaves out the tr
 
 ### What `devtab init` does on Linux
 
-It enables two user services, `dev.devtab.companion.service` (the companion) and `dev.devtab.menubar.service` (the
-tray icon), in `~/.config/systemd/user/`, and writes the browser host file
-`~/.config/<browser>/NativeMessagingHosts/dev.devtab.companion.json` for each browser it finds. The other steps are
-the same as on a Mac.
+It enables a user service for the companion, `~/.config/systemd/user/dev.devtab.companion.service`, starts the tray
+icon at login with `~/.config/autostart/dev.devtab.menubar.desktop` (`devtab menubar autostart off` stops that), and
+writes the browser host file `~/.config/<browser>/NativeMessagingHosts/dev.devtab.companion.json` for each browser it
+finds. The other steps are the same as on a Mac.
 
 Optional desktop integration: `devtab integrate on open-with` adds the companion to your file manager's **Open With**
 menu, and `devtab integrate on url` lets `devtab://` links open in the extension.
 
-On plain GNOME the tray icon needs the AppIndicator extension (Ubuntu has it on). If there is no icon, look in
-`~/.local/share/devtab/logs/devtab-menubar.stderr.log`: «libxkbcommon-x11.so.0: cannot open shared object file»
-means the library from [Before you start](#before-you-start) is missing. Until it is installed, systemd keeps
-restarting the tray program every few seconds; `devtab menubar off` stops it.
+On plain GNOME the tray icon needs the AppIndicator extension (Ubuntu has it on). If there is no icon,
+`devtab menubar status` says why: when it names a missing library, install it (see
+[Before you start](#before-you-start)) and run `devtab menubar on`.
 
 ## Windows
 
@@ -194,14 +193,14 @@ that the file is the one we published, and unblock it before you unpack it.
 ### Install from the release
 
 1. Download
-   [`devtab-0.1.0-windows-x86_64.zip`](https://github.com/GigLaboCom/devtab-dev-server/releases/download/v0.1.0/devtab-0.1.0-windows-x86_64.zip)
-   and [`SHA256SUMS`](https://github.com/GigLaboCom/devtab-dev-server/releases/download/v0.1.0/SHA256SUMS). Chrome or Edge may say the file is not
+   [`devtab-0.1.1-windows-x86_64.zip`](https://github.com/GigLaboCom/devtab-dev-server/releases/download/v0.1.1/devtab-0.1.1-windows-x86_64.zip)
+   and [`SHA256SUMS`](https://github.com/GigLaboCom/devtab-dev-server/releases/download/v0.1.1/SHA256SUMS). Chrome or Edge may say the file is not
    commonly downloaded, or may not: if they do, open the downloads list and choose **Keep**.
 2. **Check the file.** Open PowerShell and run:
 
 ```powershell
 cd $env:USERPROFILE\Downloads
-$v = "0.1.0"
+$v = "0.1.1"
 $zip = "devtab-$v-windows-x86_64.zip"
 $hash = (Get-FileHash $zip -Algorithm SHA256).Hash
 $line = Select-String -SimpleMatch $zip SHA256SUMS
@@ -217,7 +216,7 @@ It must print `OK`. (`-eq` ignores case: `Get-FileHash` prints the hash in capit
 
 4. **Unpack it.** Right-click the zip and choose **Extract All…**, keeping the folder it proposes. Explorer puts the
    archive's folder inside a folder of the same name, so the programs end up in
-   `Downloads\devtab-0.1.0-windows-x86_64\devtab-0.1.0-windows-x86_64\bin`.
+   `Downloads\devtab-0.1.1-windows-x86_64\devtab-0.1.1-windows-x86_64\bin`.
 5. **Copy the programs and set it up**, in the same PowerShell window:
 
 ```powershell
@@ -235,9 +234,9 @@ cd $env:LOCALAPPDATA\DevTab.Dev\bin
 The companion then starts at login as a scheduled task of your account, and the extension can reach it in Chrome,
 Chromium, Brave and Edge.
 
-On Windows, `devtab init` cannot take `PATH` from a login shell yet: it says «not captured», and git hooks run with the
-companion's own environment. `devtab env capture`, which `devtab doctor` suggests, fails the same way for now; you can
-ignore both. The tray icon is in the notification area (under the **^** arrow if Windows hides it).
+Git hooks run with the environment Windows gives your account at login. The tray icon is in the notification area (under
+the **^** arrow if Windows hides it), and starts at login too; switch that off in Task Manager's **Startup apps**, or
+with `.\devtab.exe menubar autostart off`.
 
 ### SmartScreen: when it appears
 
@@ -272,10 +271,10 @@ On Windows, in PowerShell:
 ```
 
 `devtab doctor` checks the companion, the browser host files and the extension ids they allow, the programs and the
-permissions of the companion's folders. Every line that is not `ok` says what to do. In version 0.1.0 a fresh
+permissions of the companion's folders. Every line that is not `ok` says what to do. In version 0.1.1 a fresh
 install also shows a few `warn` lines that need nothing from you: `relay check` and `open-with helper check`
-(«development build»), `confirmation window` («not in this version»), on Linux `deletions` (no Trash), on Windows
-`environment: not captured`, and `development extension id` when you gave `--extension-id`.
+(«development build»), `confirmation window` («not in this version»), on Linux `deletions` (no Trash), and
+`development extension id` when you gave `--extension-id`.
 
 Then open **Projects** in the extension and press **Connect the companion**: Chrome asks to let the extension talk
 to a program on your computer (the native messaging permission).
@@ -310,8 +309,8 @@ devtab integrate off all
 devtab menubar off
 devtab install-host --remove
 devtab stop
-systemctl --user disable --now dev.devtab.menubar.service dev.devtab.companion.service
-rm -f ~/.config/systemd/user/dev.devtab.menubar.service ~/.config/systemd/user/dev.devtab.companion.service
+systemctl --user disable --now dev.devtab.companion.service
+rm -f ~/.config/systemd/user/dev.devtab.companion.service
 systemctl --user daemon-reload
 rm ~/.local/bin/devtab
 rm -rf ~/.local/share/devtab
@@ -333,5 +332,5 @@ cd $env:USERPROFILE
 Remove-Item -Recurse -Force $env:LOCALAPPDATA\DevTab.Dev
 ```
 
-This removes the scheduled tasks, the browser registrations, the programs, your projects list and the local history.
+This removes the scheduled task, the tray icon, the browser registrations, the programs, your projects list and the local history.
 An empty **DevTab.Dev** folder may stay in Task Scheduler; you can delete it there.

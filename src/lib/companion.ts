@@ -10,7 +10,7 @@
  */
 import { repos } from './repos.ts';
 
-export const companionVersion = '0.1.0';
+export const companionVersion = '0.1.1';
 
 const release = `${repos.companion}/releases/download/v${companionVersion}`;
 

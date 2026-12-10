@@ -70,8 +70,8 @@ devtab env path-add <folder>
 
 ## No tray icon on Linux
 
-Plain GNOME needs the AppIndicator extension to show tray icons. A desktop without `graphical-session.target` does not
-start the tray program at login.
+Plain GNOME needs the AppIndicator extension to show tray icons. If the icon still does not
+appear, `devtab menubar status` says why.
 
 ## Pro does not activate
 
