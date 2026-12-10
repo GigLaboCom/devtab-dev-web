@@ -7,6 +7,15 @@ use std::sync::{Arc, Mutex, PoisonError};
 use time::format_description::well_known::Rfc3339;
 use time::{Duration, OffsetDateTime, UtcOffset};
 
+/// The system's time in UTC, to the microsecond: what Postgres keeps of a
+/// `timestamptz`. A time read back from the database then equals the one
+/// written, and `stored - now` is a whole number of days when it was meant to
+/// be (Linux's clock has nanoseconds; Postgres would drop them).
+pub fn now_utc() -> OffsetDateTime {
+    let now = OffsetDateTime::now_utc();
+    now - Duration::nanoseconds(i64::from(now.nanosecond() % 1_000))
+}
+
 /// An RFC 3339 time, in UTC.
 pub fn parse_rfc3339(text: &str) -> Result<OffsetDateTime, time::error::Parse> {
     OffsetDateTime::parse(text, &Rfc3339).map(|at| at.to_offset(UtcOffset::UTC))
@@ -39,7 +48,7 @@ pub struct SystemClock;
 
 impl Clock for SystemClock {
     fn now(&self) -> OffsetDateTime {
-        OffsetDateTime::now_utc()
+        now_utc()
     }
 }
 

@@ -351,7 +351,7 @@
             },
             {
               "index": 3,
-              "why": "term"
+              "why": "currency"
             }
           ],
           "kept": [
@@ -360,16 +360,12 @@
           "ok": true
         },
         "test": {
-          "dropped": [
-            {
-              "index": 3,
-              "why": "term"
-            }
-          ],
+          "dropped": [],
           "kept": [
             "free",
             "pro-monthly",
-            "pro-annual"
+            "pro-annual",
+            "pro-lifetime"
           ],
           "ok": true
         }

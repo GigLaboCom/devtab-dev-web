@@ -166,8 +166,9 @@ impl Fixture {
         let url = support::database_url()?;
         let mut owner = support::connect().await?;
         support::ensure_test_plans(&mut owner).await;
-        let now = OffsetDateTime::from_unix_timestamp(OffsetDateTime::now_utc().unix_timestamp())
-            .unwrap();
+        let now =
+            OffsetDateTime::from_unix_timestamp(devtab_api::clock::now_utc().unix_timestamp())
+                .unwrap();
         let clock = ManualClock::new(now);
         let state = support::api_state(&url, Arc::new(clock.clone()), &config).await;
         let app = public_app(&config, state.clone());
@@ -1095,7 +1096,7 @@ async fn the_licence_endpoints_answer_only_on_the_licence_host() {
 #[tokio::test]
 async fn maintenance_is_503_with_retry_after_until_it_ends() {
     let config = Config {
-        maintenance_until: Some(OffsetDateTime::now_utc() + Duration::minutes(10)),
+        maintenance_until: Some(devtab_api::clock::now_utc() + Duration::minutes(10)),
         ..config()
     };
     let answer = send(&offline(&config), post("/v1/refresh", &json!({}))).await;
@@ -1113,7 +1114,7 @@ async fn maintenance_is_503_with_retry_after_until_it_ends() {
     assert_eq!(answer.headers[ACCESS_CONTROL_ALLOW_ORIGIN], OUR_ORIGIN);
 
     let over = Config {
-        maintenance_until: Some(OffsetDateTime::now_utc() - Duration::minutes(1)),
+        maintenance_until: Some(devtab_api::clock::now_utc() - Duration::minutes(1)),
         ..config
     };
     let answer = send(&offline(&over), post("/v1/refresh", &json!({}))).await;

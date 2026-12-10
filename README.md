@@ -1828,6 +1828,37 @@ never a key, a secret, a token, an e-mail address or a client address. The
 client address (the last `X-Forwarded-For` entry, else the peer) lives only
 in the rate limiters' memory.
 
+### The API's image
+
+`api/Dockerfile` builds `devtab-api` (release, `SQLX_OFFLINE`, queries
+from `.sqlx/`) into `gcr.io/distroless/cc-debian12:nonroot`: no shell,
+UID/GID 65532, `ENTRYPOINT devtab-api`, `CMD serve`, ports 8080 (public)
+and 8081 (internal), working directory `/app` with `config/plans.toml` and
+`config/key-plan.json` (the defaults of `admin plans …` and `admin keys …`).
+`.github/workflows/api-image.yml` publishes it as
+`ghcr.io/giglabocom/devtab-dev-api`, linux/arm64 only, on a native arm
+runner, with OCI labels, provenance and an SBOM, **only from an API version
+tag** — its own prefix, apart from the site's `v*`:
+
+```sh
+git tag -a api-v0.1.0 -m "API v0.1.0" && git push origin api-v0.1.0
+```
+
+It first scans the history for secrets and runs `cargo fmt` and `clippy`
+(the tests with the database are `ci.yml`'s: tag a commit whose ci passed);
+the image is tagged `0.1.0`, `0.1`, `0`, `latest` and `sha-<commit>`. The
+package's visibility is set public once, after its first publish, as for the
+site. Nothing is baked in but the binary and those two files: settings are
+`DEVTAB_*` variables and secrets are files (`*_FILE`), both the
+deployment's ([Configuration](#configuration)).
+
+To try it locally:
+
+```sh
+docker build --platform linux/arm64 -f api/Dockerfile -t devtab-api .
+docker run --rm devtab-api --help
+```
+
 ### Layout
 
 ```

@@ -28,7 +28,7 @@ fn parse(args: &[&str]) -> AdminCommand {
 }
 
 fn now() -> OffsetDateTime {
-    OffsetDateTime::from_unix_timestamp(OffsetDateTime::now_utc().unix_timestamp()).unwrap()
+    OffsetDateTime::from_unix_timestamp(devtab_api::clock::now_utc().unix_timestamp()).unwrap()
 }
 
 async fn run_with(tx: &mut PgConnection, args: &[&str], confirm: bool) -> anyhow::Result<String> {
@@ -176,7 +176,7 @@ async fn comp_refuses_what_it_cannot_issue() {
         .execute(&mut *tx)
         .await
         .unwrap();
-    let yesterday = (OffsetDateTime::now_utc() - Duration::days(1)).date();
+    let yesterday = (devtab_api::clock::now_utc() - Duration::days(1)).date();
     let past = format!(
         "{:04}-{:02}-{:02}",
         yesterday.year(),
@@ -659,7 +659,13 @@ fn a_local_test_key_and_list_are_trusted_in_dev_only() {
         &mut Vec::new(),
     )
     .unwrap_err();
-    assert!(err.to_string().contains("no root is trusted yet"), "{err}");
+    // Without the local roots file only the baked production roots are trusted (root-1, root-2 since the
+    // ceremony), and a test root is never among them.
+    let err = err.to_string();
+    assert!(
+        err.contains("(unknown-root)") && err.contains(root.kid()),
+        "{err}"
+    );
     for env in [Env::Staging, Env::Prod] {
         let err = admin::keys_check(
             env,
