@@ -17,7 +17,8 @@ and the settings work without it.
 
 ## Is the companion available for Windows?
 
-As a preview: the companion runs on macOS and Linux, and a release may carry an unsigned Windows build. See
+As a preview: every release has a build for Windows, which is not signed yet. The extension itself works in Chrome on
+Windows. See
 [Install the companion](/docs/companion/install/#windows).
 
 ## Does it work offline?
@@ -27,7 +28,9 @@ companion on your computer. Pro checks its licence about once a week and keeps w
 
 ## Do I need an account?
 
-No, not for the free plan. An account of this site is needed for the free trial of Pro and to manage a purchase.
+No, not for the free plan. The free trial of Pro and managing a purchase need an account of this site. You can buy
+Pro without signing in: the licence goes to the account of the e-mail address you pay with, and if there is none yet,
+we e-mail you a link to open it.
 
 ## What is free, and what is Pro?
 

@@ -5,8 +5,8 @@ description: Open your git repositories in DevTab.Dev — add projects, read-onl
 ---
 
 The **Projects** place shows your git repositories: their files, an editor, your changes, commits and the git log.
-It needs the [companion](/docs/companion/install/). Without it, Projects shows example projects; press
-**Connect the companion** once it is installed.
+It needs the [companion](/docs/companion/install/). Without it, Projects shows no
+projects, only the way to connect it: press **Connect the companion** once it is installed.
 
 ## Add a project
 

@@ -24,7 +24,7 @@ interface ServerPage {
 }
 
 const list = {
-  pro: { path: 'pro/', index: true, session: false, signIn: false, script: false, modified: '2026-12-07' },
+  pro: { path: 'pro/', index: true, session: false, signIn: false, script: false, modified: '2026-12-11' },
   signIn: { path: 'sign-in/', index: false, session: true, signIn: false, script: false, modified: '2026-11-28' },
   // The pages of the `password` sign-in method (src/lib/auth/config.ts): 404 when it is off.
   signUp: { path: 'sign-up/', index: false, session: true, signIn: false, script: false, modified: '2026-11-27' },
@@ -58,7 +58,7 @@ const list = {
   // The trial without a card: a signed-in person starts it.
   trial: { path: 'pro/trial/', index: false, session: true, signIn: false, script: false, modified: '2026-11-30' },
   // The signed-in person's licences and the provider's portal: `manageUrl` of the plans.
-  manage: { path: 'pro/manage/', index: false, session: true, signIn: true, script: false, modified: '2026-12-07' },
+  manage: { path: 'pro/manage/', index: false, session: true, signIn: true, script: false, modified: '2026-12-11' },
 };
 
 export type ServerPageId = keyof typeof list;

@@ -256,6 +256,7 @@ const en = {
       statusEnded: 'Ended',
       statusRevoked: 'Revoked',
       renews: 'Renews on {date}.',
+      nextPlan: '{name} starts on {date}.',
       endsOn: 'Ends on {date}.',
       endedOn: 'Ended on {date}.',
       trialEnds: 'The trial ends on {date}.',
@@ -300,7 +301,7 @@ const en = {
       description:
         'The terms for using the DevTab.Dev extension, its companion app and this website: plans, trial, licences, cancelling, refunds and liability.',
       heading: 'Terms of use',
-      updated: 'Last updated: 1 December 2026',
+      updated: 'Last updated: 11 December 2026',
       intro:
         'Welcome to DevTab.Dev, provided by {operator}. By installing or using the DevTab.Dev Chrome extension, its companion app or this website, you agree to these terms. If you do not agree, please do not use them.',
       sections: [
@@ -309,15 +310,16 @@ const en = {
           paragraphs: ['DevTab.Dev is a Chrome extension with:'],
           items: [
             'developer tools in the new tab page that work offline, in your browser;',
-            'an optional companion app on your computer that shows the changes coding agents make to your repositories, for review before you commit;',
-            'Pro, a paid subscription that adds memory to the tools: their history and its archive, saved options, and copying automatically after generating.',
+            'an optional companion app on your computer that gives the extension your local repositories (files, changes, commits) and a terminal;',
+            'Pro, a paid plan that adds memory to the tools (their history, saved options) and more; the plans page lists it all.',
           ],
         },
         {
           heading: 'Plans and prices',
           paragraphs: [
-            'Every tool is free and works in full, without an account. Pro is a subscription paid monthly or annually; team plans are paid per member.',
-            'The plans page and the checkout show the current prices, the billing period and the taxes that apply. The price you see at checkout is the price you pay.',
+            'Every tool is free and works in full, without an account. Pro is a subscription paid monthly or annually, or Lifetime: paid once, with no renewal and no end date. Where team plans are offered, they are paid per member.',
+            'Prices on the plans page are without VAT. The checkout adds the VAT that applies to you and shows the total before you pay.',
+            'You can change your plan in your account. A change from monthly to annual, or to Lifetime, takes effect at once: you pay the new price less the unused part of the period you have paid for, and Lifetime ends the subscription. A change from annual to monthly takes effect when the paid year is over, with no refund.',
           ],
           items: [],
         },
@@ -331,7 +333,7 @@ const en = {
         {
           heading: 'Your account',
           paragraphs: [
-            'Buying and managing Pro needs an account on this website; the extension itself needs none. Where it is offered, you can buy without an account, and we then e-mail you a link to open one.',
+            'The extension needs no account. The free trial and managing Pro need one on this website. Where it is offered, you can buy without signing in: the licence goes to the account of the e-mail address you pay with, and if there is none, we open one and e-mail you a link to it.',
             'Keep your sign-in details to yourself: you are responsible for what is done with your account. We may suspend or close an account that breaks these terms.',
           ],
           items: [],
@@ -339,7 +341,7 @@ const en = {
         {
           heading: 'Licence keys',
           paragraphs: [
-            'A purchase gives you a licence key that turns on Pro in the extension. A licence works in a limited number of browsers at a time; you can free a browser from the extension or your account.',
+            'A purchase gives you a licence key that turns on Pro in the extension. A licence works in a limited number of browsers at a time; deactivating Pro in one of them in the extension frees its place.',
             'Do not publish or resell your key. We may revoke a key that is shared publicly, and a licence ends when its payment is refunded or disputed.',
           ],
           items: [],
@@ -356,14 +358,14 @@ const en = {
         {
           heading: 'Payments',
           paragraphs: [
-            'Payments are processed by Stripe; we never see or store your card details. The checkout shows who sells the subscription to you, and where Stripe sells it, its terms apply to the sale, the receipts and payment support.',
+            'Pro is sold through Link, a service of Stripe, as the checkout shows before you pay. Link’s terms apply to the sale, the receipts and payment support, and your bank statement may name Link. We never see or store your card details.',
           ],
           items: [],
         },
         {
           heading: 'Renewal and cancelling',
           paragraphs: [
-            'A subscription renews at the end of each period until you cancel it. You can cancel at any time from your account; Pro stays on until the end of the period you paid for.',
+            'A subscription renews at the end of each period until you cancel it. You can cancel at any time from your account; Pro stays on until the end of the period you paid for. Lifetime does not renew: there is nothing to cancel.',
             'When Pro ends, nothing you saved in the extension is deleted.',
           ],
           items: [],
@@ -371,8 +373,8 @@ const en = {
         {
           heading: 'Refunds',
           paragraphs: [
-            'Pro is digital content supplied as soon as you pay. At checkout you agree that supply begins at once and acknowledge that you then lose your right of withdrawal (Directive 2011/83/EU, Article 16(m); in Germany, § 356(5) BGB). Payments are therefore not refunded after a period has started.',
-            'This does not affect your statutory rights if Pro does not work as described. Write to us at {email} and we will put it right or refund you.',
+            'If you are a consumer in the EU, the law may give you 14 days to withdraw from a purchase; these terms do not take that right away, and you are not asked to give it up at checkout. Beyond that, a period that has started is not refunded.',
+            'If Pro does not work as described, write to us at {email} and we will put it right or refund you. You can also ask Link, which sold it, about a payment; in some cases Link refunds one itself.',
           ],
           items: [],
         },
@@ -438,7 +440,7 @@ const en = {
       description:
         'What the DevTab.Dev extension, its companion app and this website collect, why, where it is kept and for how long, and how to use your rights.',
       heading: 'Privacy policy',
-      updated: 'Last updated: 9 December 2026',
+      updated: 'Last updated: 11 December 2026',
       intro:
         'DevTab.Dev is built to keep your work on your computer. This policy explains what the extension, its companion app and this website do with data, and what little we receive.',
       sections: [
@@ -454,24 +456,25 @@ const en = {
           paragraphs: [
             'The tools run in your browser and never send what you type, paste or open in them. Your settings, and the tools’ history while you keep it on, are stored in the extension’s storage on your device; secrets in the history are stored only encrypted with your master password. You can delete them at any time in the extension.',
             'The extension asks for no access to the sites you visit, injects nothing into web pages, and contains no analytics, advertising or tracking code. All its code is packaged with it; it loads no code from the internet.',
-            'Pro plans. In the free version the extension downloads the list of Pro plans from our server only when you press See plans or Try again; with Pro it also refreshes the list when you open Settings and the list is older than a day. The request contains nothing about you or what you do in the tools; your browser adds only what it adds to any request (your IP address and the browser’s name and version).',
-            'Pro licence. When you activate Pro, the extension sends the licence key you entered and a random number it creates for this installation to our licence server, to confirm the purchase. After that, about once a week while you use the extension, it sends only the licence number, that installation number and a random secret issued for it. It never sends anything you type, paste or open in the tools, your settings or your history. Deactivating Pro in Settings removes the licence from this browser and frees the installation on the server.',
+            'Pro plans. In the free version the extension downloads the list of Pro plans from our server only when you press See plans or Try again; with Pro it also refreshes the list when you open Settings and the list is older than a day. The request names at most the language the extension is shown in, and nothing else about you or what you do in the tools; your browser adds only what it adds to any request (your IP address and the browser’s name and version).',
+            'Pro licence. When you activate Pro, the extension sends the licence key you entered and a random number it creates for this installation to our licence server, to confirm the purchase. After that, about once a week while you use the extension, it sends only the licence number, that installation number and a random secret issued for it; the answer says whether Pro is still on, or, when a licence has ended, gives the one that replaced it in your account. It also downloads the public keys it checks these answers with. It never sends anything you type, paste or open in the tools, your settings or your history. Deactivating Pro in Settings removes the licence from this browser and frees the installation on the server.',
             'Connecting from this website. Only pages of this website can talk to the extension. When you are signed in and connect Pro from here, the page asks the extension for its installation number and whether Pro is on, and hands it the activation it made for your account; after a purchase without an account, it hands over the licence key it has just shown you.',
+            'Scratches. Scratch files are kept in the extension’s storage on your device. With the companion connected they are also kept as files in its folder on your computer, unless you turn that off in Settings. If you turn on Chrome sync for them there, Chrome copies them through your Google account to your other computers; that copy is between you and Google, and we do not receive it.',
           ],
           items: [],
         },
         {
           heading: 'What the extension’s permissions are for',
           paragraphs: [
-            'Each permission is used only for the feature named here. The optional ones are asked for only when you switch that feature on, and can be removed again; what they read stays on your device and is never stored, logged or sent.',
+            'Each permission is used only for the feature named here. The optional ones are asked for only when you switch that feature on, and can be removed again; what they read is never sent to us or to anyone else.',
           ],
           items: [
-            'storage: keeps your settings on your device;',
+            'storage: keeps your settings and your work in the extension on your device; with Chrome sync only the scratches, and only if you turn that on;',
             'search: sends a search you type in the new tab to the search engine you chose in Chrome;',
             'topSites and favicon (optional): the Most visited tiles and the sites’ icons;',
             'history (optional): the Recently opened tiles; the extension never changes your history;',
             'sessions and tabs (optional): the Recently closed tiles, from this device only;',
-            'nativeMessaging (optional): talking to the companion app on your computer, asked for when you connect it;',
+            'nativeMessaging (optional): talking to the companion app on your computer, for your projects and the terminal; asked for when you connect it;',
             'replacing the new tab page: the extension shows its start page in every new tab.',
           ],
         },
@@ -485,13 +488,17 @@ const en = {
         {
           heading: 'The companion app',
           paragraphs: [
-            'The companion app runs on your computer. It reads only the repositories you register with it, keeps their local history on your computer, and talks to the extension through Chrome’s native messaging. Nothing it reads is sent to us. When you push from it, your computer talks to your own git remote, as git always does.',
+            'The companion app runs on your computer and talks only to the extension, through Chrome’s native messaging. It makes no network requests of its own and sends us nothing: when you push or fetch, your own git talks to your remote, as git always does.',
+            'It opens only the repositories you add and the files you open with it yourself, and changes files only where you allow writing. The local history of your files and the copies it makes before a change stay in its folder on your computer.',
+            'The terminal is off until you allow it. Then the extension can open shells on your computer: it passes on what you type in the terminal and shows what the programs print. The companion keeps the recent output of each session in memory so that a closed tab can show it again. None of it is sent to us.',
           ],
           items: [],
         },
         {
           heading: 'Your account on this website',
-          paragraphs: ['You need an account only to buy and manage Pro. For it we keep:'],
+          paragraphs: [
+            'You need an account only for Pro: for the free trial and to manage a purchase. If you buy without signing in, we open one for the e-mail address you pay with. For it we keep:',
+          ],
           items: [
             'your e-mail address and how you sign in; with Google, the name and address Google passes on;',
             'when the account was created and last signed in to;',
@@ -501,7 +508,7 @@ const en = {
         {
           heading: 'Purchases',
           paragraphs: [
-            'Stripe takes the payments. Your card details, billing address and country stay with Stripe, never with us. We send Stripe only a random number for the checkout, the price you chose, the language of the checkout and the addresses to return you to our website. You enter your e-mail address and name at Stripe yourself.',
+            'Pro is sold through Link, a service of Stripe, which takes the payments. Your card details, billing address and country stay with Stripe, never with us. We send Stripe only a random number for the checkout, the price you chose, the language of the checkout, the addresses to return you to our website and, if you are signed in, the e-mail address of your account. You enter anything else at Stripe yourself.',
             'From Stripe we keep the customer number that links your account to your payments, so that you can manage the subscription, and the payment events, which carry your e-mail address, for 90 days.',
           ],
           items: [],
@@ -510,13 +517,14 @@ const en = {
           heading: 'Licences',
           paragraphs: [
             'For each licence we keep its number and whose it is, the random numbers of the installations activated with it, and when each was activated and last checked. We keep nothing about how you use the tools. Licence keys are stored only as hashes. Our licence server does not store IP addresses; it holds them in memory for a few minutes to limit how often one address can call it.',
+            'For a free trial we also keep a hash of the e-mail address, from which the address cannot be read, so that each address gets one trial. It stays when the account is deleted.',
           ],
           items: [],
         },
         {
           heading: 'E-mails',
           paragraphs: [
-            'We send e-mails you need: to sign in or set a password, with your licence key after a purchase, and about your subscription. They go through our mail service.',
+            'We send e-mails you need: to sign in or set a password, after a purchase, and about your subscription or trial. They go through our mail service.',
           ],
           items: [],
         },
@@ -557,7 +565,7 @@ const en = {
         {
           heading: 'Your rights',
           paragraphs: [
-            'You may ask us for a copy of your data, to correct or delete it, to restrict or object to its use, and to receive it in a portable form; you may withdraw a consent at any time. To delete your account and its data, write to {email} from the address of the account: we delete it within 30 days, except the records of purchases the law requires us to keep. You can delete what the extension and the companion app store on your computer yourself, in their settings or by removing them. You may also complain to a data protection authority.',
+            'You may ask us for a copy of your data, to correct or delete it, to restrict or object to its use, and to receive it in a portable form; you may withdraw a consent at any time. To delete your account and its data, write to {email} from the address of the account: we delete it within 30 days, except the records of purchases the law requires us to keep and the hash a free trial leaves. You can delete what the extension and the companion app store on your computer yourself, in their settings or by removing them. You may also complain to a data protection authority.',
           ],
           items: [],
         },
@@ -723,6 +731,7 @@ const en = {
         { value: '0', label: 'servers needed' },
       ],
     },
+    soon: 'Soon in the Chrome Web Store',
     tools: {
       label: 'In the extension',
       items: [
@@ -839,6 +848,7 @@ const en = {
       titleEm: 'work',
       title2: 'for you.',
       body: 'Add DevTab.Dev to Chrome and open a new tab.',
+      soonBody: 'DevTab.Dev is on its way to the Chrome Web Store.',
       button: 'Add to Chrome',
       note: 'Free, no account needed',
     },

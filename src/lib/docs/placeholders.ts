@@ -1,23 +1,41 @@
 /**
  * The values the documentation's Markdown names by placeholder, so that a
- * value lives in one place: `{{STORE_EXTENSION_ID}}` is the id of the
- * extension's build in the Chrome Web Store, which `devtab init` is given.
- * The store has not assigned it yet: until it does, the pages show
- * `STORE_EXTENSION_ID_PENDING`, and setting `storeExtensionId` fills every page and twin.
+ * value lives in one place (src/lib/store.ts): `{{STORE_EXTENSION_ID}}` is
+ * the id of the extension's build in the Chrome Web Store, which `devtab
+ * init` is given (`STORE_EXTENSION_ID_PENDING` until the store assigns it),
+ * and `{{STORE_LISTING}}` is "Chrome Web Store", a link once the listing is
+ * public. A passage that is true only until then stands between
+ * `<!-- until-store-id -->` (the id) or `<!-- until-store -->` (the listing)
+ * and the same comment with a slash, each on a line of its own.
  *
  * Pure: the pages, the twins and the tests read it.
  */
+import { storeExtensionId, storeUrl } from '../store.ts';
 
-/** The Chrome Web Store id of the extension (32 letters a–p), once the store gives it. */
-export const storeExtensionId: string | null = null;
+/** The store's values the documentation depends on; the tests pass their own. */
+export interface StoreValues {
+  readonly url: string | null;
+  readonly id: string | null;
+}
 
-export const docsPlaceholders: Readonly<Record<string, string>> = {
-  STORE_EXTENSION_ID: storeExtensionId ?? 'STORE_EXTENSION_ID_PENDING',
+const site: StoreValues = { url: storeUrl, id: storeExtensionId };
+
+const LISTING = 'Chrome Web Store';
+
+const untilStore = (text: string, store: StoreValues): string =>
+  text.replace(
+    /<!-- (until-store(?:-id)?) -->\n*([\s\S]*?)<!-- \/\1 -->\n*/g,
+    (_whole, which: string, passage: string) => ((which === 'until-store' ? store.url : store.id) ? '' : passage),
+  );
+
+/** A Markdown text with its passages settled and its `{{NAME}}` placeholders filled. An unknown name is left as it is. */
+export const fillDocs = (text: string, store: StoreValues = site): string => {
+  const values: Readonly<Record<string, string>> = {
+    STORE_EXTENSION_ID: store.id ?? 'STORE_EXTENSION_ID_PENDING',
+    STORE_LISTING: store.url ? `[${LISTING}](${store.url})` : LISTING,
+  };
+  return untilStore(text, store).replace(/\{\{([A-Z_]+)\}\}/g, (whole, name: string) => values[name] ?? whole);
 };
-
-/** A text with its `{{NAME}}` placeholders filled. An unknown name is left as it is. */
-export const fillDocs = (text: string): string =>
-  text.replace(/\{\{([A-Z_]+)\}\}/g, (whole, name: string) => docsPlaceholders[name] ?? whole);
 
 /**
  * A page's rendered Markdown as the build shows it: its placeholders filled,
@@ -26,8 +44,9 @@ export const fillDocs = (text: string): string =>
  * its text. A link out of the site opens apart, marked `nofollow noopener`,
  * as on a tool page.
  */
-export function docsHtml(html: string, linkable: (path: string) => boolean): string {
-  return fillDocs(html)
+export function docsHtml(html: string, linkable: (path: string) => boolean, store: StoreValues = site): string {
+  const listing = store.url ? `<a href="${store.url}">${LISTING}</a>` : LISTING;
+  return fillDocs(html.replaceAll('{{STORE_LISTING}}', listing), store)
     .replace(/<a href="(https:\/\/[^"]*)">/g, '<a href="$1" rel="nofollow noopener" target="_blank">')
     .replace(/<a href="(\/[^"]*)"[^>]*>([\s\S]*?)<\/a>/g, (whole, href: string, text: string) =>
       linkable(href.replace(/[?#].*$/, '')) ? whole : text,

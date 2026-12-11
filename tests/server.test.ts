@@ -85,6 +85,7 @@ const SUBSCRIPTION = {
   term: 'month',
   paid_until: '2027-01-07T10:00:00Z',
   cancel_at_period_end: false,
+  next_plan: null,
   key_hint: 'WXYZ',
   portal: true,
 };
@@ -96,6 +97,7 @@ const LIFETIME = {
   term: null,
   paid_until: null,
   cancel_at_period_end: false,
+  next_plan: null,
   key_hint: 'LIFE',
   portal: false,
 };
@@ -1523,6 +1525,23 @@ test('a paid plan is switched and not bought on top: /pro/, /pro/manage/?plan= a
   stub.licences = [{ ...SUBSCRIPTION, plan: 'pro-annual', term: 'year' }];
   const shorter = await page('/pro/manage/?plan=pro-monthly', jar.header);
   assert.ok(shorter.text.includes(fill(t.switchLater, { name: 'Monthly', date: 'January 7, 2027' })), shorter.text);
+
+  assert.equal(actions(shorter.html).length, 2, 'the switch and the portal');
+
+  // Once it is scheduled, the page says when it starts, not that the paid plan renews, and asks for it no more.
+  stub.licences = [{ ...SUBSCRIPTION, plan: 'pro-annual', term: 'year', next_plan: 'pro-monthly' }];
+  const starts = fill(t.nextPlan, { name: 'Monthly', date: 'January 7, 2027' });
+  const scheduled = await page('/pro/manage/', jar.header);
+  assert.ok(scheduled.text.includes(starts), scheduled.text);
+  assert.ok(!scheduled.text.includes(fill(t.renews, { date: 'January 7, 2027' })), scheduled.text);
+  const again = await page('/pro/manage/?plan=pro-monthly', jar.header);
+  assert.equal(again.text.split(starts).length - 1, 2, again.text);
+  assert.ok(!again.text.includes(fill(t.switchLater, { name: 'Monthly', date: 'January 7, 2027' })), again.text);
+  assert.equal(
+    tags(again.html, 'input').filter(input => input.get('name') === 'plan').length,
+    0,
+    'no form for what is scheduled',
+  );
 
   // The lifetime plan's owner has nothing to buy.
   stub.licences = [SUBSCRIPTION, LIFETIME];

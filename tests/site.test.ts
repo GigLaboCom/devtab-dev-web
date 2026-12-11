@@ -17,6 +17,7 @@ import { framingModified } from '../src/lib/llms.ts';
 import { indexedPages } from '../src/lib/seo.ts';
 import { serverPages } from '../src/lib/serverPages.ts';
 import { siteUrl } from '../src/lib/site.ts';
+import { storeUrl } from '../src/lib/store.ts';
 import { docsDefaultLocale, docsPages } from '../src/lib/docs/pages.ts';
 import { toolDefaultLocale, toolIndex, toolPages } from '../src/lib/tools/pages.ts';
 import { twinPaths } from '../src/lib/twins.ts';
@@ -268,6 +269,17 @@ test("the 404 answers 404 in the language of the address's prefix, English elsew
       path,
     );
     assert.ok(!tags(html, 'link').some(link => link.get('rel') === 'canonical'), `${path}: no canonical URL`);
+  }
+});
+
+test('"Add to Chrome" leads to the store, or is not there at all until the store has the extension', () => {
+  for (const locale of locales) {
+    const links = tags(readFileSync(join(dist, pathOf(locale, ''), 'index.html'), 'utf8'), 'a').map(link =>
+      link.get('href'),
+    );
+    assert.ok(!links.some(href => href?.endsWith('#get')), `${locale}: a button that leads to its own section`);
+    // The hero, the free plan, the call to action, and the header's bar and menu.
+    assert.equal(links.filter(href => storeUrl !== null && href === storeUrl).length, storeUrl ? 5 : 0, locale);
   }
 });
 

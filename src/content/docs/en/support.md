@@ -17,7 +17,7 @@ companion, `devtab doctor` says what is wrong and how to fix it.
 
 A good report says:
 
-- your system (macOS or Linux, and its version) and your browser with its version;
+- your system (macOS, Linux or Windows, and its version) and your browser with its version;
 - the version of the extension (on `chrome://extensions`) and of the companion (`devtab --version`);
 - what you did, what you expected, and what happened instead;
 - the output of `devtab doctor`, and the companion's log if you can collect it — see
@@ -27,8 +27,9 @@ Leave out file contents, keys and passwords: the companion's log never holds the
 
 ## Purchases and licences
 
-For a payment, a refund or a lost licence key, write to us at the address in the [privacy policy](/privacy/). Many
-things you can do yourself on [Manage licences and subscription](/pro/manage/): show your key again, free a browser's
-seat, change the plan or cancel.
+For a payment, a refund or a lost licence key, write to us at the address in the [privacy policy](/privacy/). On
+[Manage licences and subscription](/pro/manage/) you can change the plan, update the card, get invoices and cancel
+yourself. To use Pro in another browser you do not need the key: sign in on this site there and
+[connect the extension](/pro/connect/).
 
 <!-- TODO(owner): a support address of its own, when there is one. -->

@@ -22,10 +22,10 @@ export default {
       description: 'Расширение Chrome для сравнения и ревью кода.',
     },
     pro: {
-      title: 'Планы Pro',
-      description: 'Планы Pro и их цены.',
-      heading: 'Планы Pro',
-      listLabel: 'Планы Pro',
+      title: 'Тарифы Pro',
+      description: 'Тарифы Pro и их цены.',
+      heading: 'Тарифы Pro',
+      listLabel: 'Тарифы Pro',
       perMonth: 'в месяц',
       perYear: 'в год',
       once: 'однократно',
@@ -47,8 +47,8 @@ export default {
       trialStart: 'Начать бесплатный пробный период',
       owned: 'У вас есть Pro.',
       manage: 'Управление лицензией',
-      empty: 'Планов пока нет.',
-      unavailable: 'Не удалось загрузить планы. Попробуйте позже.',
+      empty: 'Тарифов пока нет.',
+      unavailable: 'Не удалось загрузить тарифы. Попробуйте позже.',
     },
     signIn: {
       title: 'Вход',
@@ -138,12 +138,12 @@ export default {
       inactive: 'Лицензия не активна: подписка закончилась или ключ заблокирован.',
       failed: 'Не удалось подключить расширение. Попробуйте ещё раз или введите ключ лицензии в расширении.',
       keyNote: 'Вместо этого всегда можно ввести ключ лицензии в расширении.',
-      plans: 'Посмотреть планы',
+      plans: 'Посмотреть тарифы',
     },
-    /** /pro/checkout/: покупка плана с учётной записью или без неё; ждёт владельца. */
+    /** /pro/checkout/: покупка тарифа с учётной записью или без неё; ждёт владельца. */
     checkout: {
       title: 'Оформление покупки',
-      description: 'Купите план с учётной записью или без неё.',
+      description: 'Купите тариф с учётной записью или без неё.',
       heading: 'Оформление покупки',
       membersLabel: 'Участники',
       membersNote: 'Не меньше {count}. Число можно изменить на странице оплаты и потом.',
@@ -158,9 +158,9 @@ export default {
       continueHeading: 'Переходим к оплате',
       continueNote: 'Открываем страницу оплаты…',
       continue: 'Перейти к оплате',
-      notForSale: 'Этот план сейчас купить нельзя.',
-      plans: 'Посмотреть планы',
-      errorUnavailable: 'Этот план сейчас купить нельзя.',
+      notForSale: 'Этот тариф сейчас купить нельзя.',
+      plans: 'Посмотреть тарифы',
+      errorUnavailable: 'Этот тариф сейчас купить нельзя.',
       errorOwned: 'У вас уже есть платный тариф. Перейдите на другой, а не покупайте второй.',
       errorMembers: 'Выберите от {min} до 1000 участников.',
       errorSignedOut: 'Вы больше не вошли. Войдите снова, чтобы купить.',
@@ -181,7 +181,7 @@ export default {
       signInNote: 'Войдите, чтобы начать: пробный период привязан к учётной записи, один на адрес почты.',
       signIn: 'Войти и начать',
       off: 'Сейчас бесплатный пробный период не предлагается.',
-      plans: 'Посмотреть планы',
+      plans: 'Посмотреть тарифы',
       startedHeading: 'Пробный период начался',
       startedNote: 'Он действует до {date}.',
       keyLabel: 'Ключ лицензии',
@@ -223,7 +223,7 @@ export default {
       existing:
         'Лицензия в вашей учётной записи. Войдите с адресом, с которым вы платили, чтобы подключить расширение.',
       signIn: 'Войти',
-      plans: 'Посмотреть планы',
+      plans: 'Посмотреть тарифы',
     },
     /** /pro/manage/: the signed-in person's licences and the provider's portal; awaiting the owner. */
     manage: {
@@ -233,7 +233,7 @@ export default {
       signedInAs: 'Вы вошли как {email}.',
       none: 'В этой учётной записи нет лицензий.',
       noneNote: 'Покупали с другим адресом? Выйдите и войдите с ним.',
-      plans: 'Посмотреть планы',
+      plans: 'Посмотреть тарифы',
       listLabel: 'Лицензии',
       kindSubscription: 'Подписка',
       kindLifetime: 'Пожизненная',
@@ -243,6 +243,8 @@ export default {
       statusEnded: 'Закончилась',
       statusRevoked: 'Отозвана',
       renews: 'Продлится {date}.',
+      // English placeholder, to be translated.
+      nextPlan: '{name} starts on {date}.',
       endsOn: 'Закончится {date}.',
       endedOn: 'Закончилась {date}.',
       trialEnds: 'Пробный период закончится {date}.',
@@ -253,7 +255,7 @@ export default {
       key: 'Ключ лицензии, заканчивается на {hint}',
       portal: 'Управление подпиской',
       portalNote:
-        'Сменить план, отменить или возобновить подписку, обновить карту и получить счета можно на странице платёжного сервиса.',
+        'Сменить тариф, отменить или возобновить подписку, обновить карту и получить счета можно на странице платёжного сервиса.',
       checkNow:
         'Изменения попадут в расширение при следующей проверке. Чтобы увидеть их сразу, нажмите в расширении «Проверить сейчас».',
       continueHeading: 'К вашей подписке',
@@ -281,9 +283,9 @@ export default {
     terms: {
       title: 'Условия использования',
       description:
-        'Условия использования расширения DevTab.Dev, приложения-компаньона и этого сайта: планы, пробный период, лицензии, отмена, возврат и ответственность.',
+        'Условия использования расширения DevTab.Dev, приложения-компаньона и этого сайта: тарифы, пробный период, лицензии, отмена, возврат и ответственность.',
       heading: 'Условия использования',
-      updated: 'Обновлено: 1 декабря 2026',
+      updated: 'Обновлено: 11 декабря 2026',
       intro:
         'Добро пожаловать в DevTab.Dev. Сервис предоставляет {operator}. Устанавливая или используя расширение DevTab.Dev для Chrome, приложение-компаньон или этот сайт, вы соглашаетесь с этими условиями. Если вы не согласны, не пользуйтесь ими.',
       sections: [
@@ -292,29 +294,39 @@ export default {
           paragraphs: ['DevTab.Dev — это расширение для Chrome, в котором есть:'],
           items: [
             'инструменты разработчика на странице новой вкладки, которые работают офлайн, в вашем браузере;',
-            'необязательное приложение-компаньон на вашем компьютере: оно показывает изменения, которые кодинг-агенты вносят в ваши репозитории, чтобы вы проверили их до коммита;',
-            'Pro — платная подписка, которая добавляет инструментам память: их историю и её архив, сохранённые настройки и автоматическое копирование после генерации.',
+
+            // English placeholder, to be translated.
+            'an optional companion app on your computer that gives the extension your local repositories (files, changes, commits) and a terminal;',
+
+            // English placeholder, to be translated.
+            'Pro, a paid plan that adds memory to the tools (their history, saved options) and more; the plans page lists it all.',
           ],
         },
         {
-          heading: 'Планы и цены',
+          heading: 'Тарифы и цены',
           paragraphs: [
-            'Все инструменты бесплатны и работают полностью, без учётной записи. Pro — подписка с ежемесячной или ежегодной оплатой; командные планы оплачиваются за каждого участника.',
-            'Актуальные цены, расчётный период и применимые налоги показаны на странице планов и при оплате. Цена, которую вы видите при оплате, — это цена, которую вы платите.',
+            // English placeholder, to be translated.
+            'Every tool is free and works in full, without an account. Pro is a subscription paid monthly or annually, or Lifetime: paid once, with no renewal and no end date. Where team plans are offered, they are paid per member.',
+
+            // English placeholder, to be translated.
+            'Prices on the plans page are without VAT. The checkout adds the VAT that applies to you and shows the total before you pay.',
+            // English placeholder, to be translated.
+            'You can change your plan in your account. A change from monthly to annual, or to Lifetime, takes effect at once: you pay the new price less the unused part of the period you have paid for, and Lifetime ends the subscription. A change from annual to monthly takes effect when the paid year is over, with no refund.',
           ],
           items: [],
         },
         {
           heading: 'Бесплатный пробный период',
           paragraphs: [
-            'Мы можем предлагать бесплатный пробный период Pro без карты на то число дней, которое указано на странице планов. Пробный период даётся один на адрес почты и требует учётной записи; после покупки он не предлагается. Он заканчивается сам, и ничего не списывается.',
+            'Мы можем предлагать бесплатный пробный период Pro без карты на то число дней, которое указано на странице тарифов. Пробный период даётся один на адрес почты и требует учётной записи; после покупки он не предлагается. Он заканчивается сам, и ничего не списывается.',
           ],
           items: [],
         },
         {
           heading: 'Ваша учётная запись',
           paragraphs: [
-            'Чтобы купить Pro и управлять им, нужна учётная запись на этом сайте; самому расширению она не нужна. Там, где это предлагается, можно купить без учётной записи, и тогда мы отправим вам по почте ссылку, чтобы её открыть.',
+            // English placeholder, to be translated.
+            'The extension needs no account. The free trial and managing Pro need one on this website. Where it is offered, you can buy without signing in: the licence goes to the account of the e-mail address you pay with, and if there is none, we open one and e-mail you a link to it.',
             'Не сообщайте данные для входа другим: вы отвечаете за всё, что сделано с вашей учётной записью. Мы можем приостановить или закрыть учётную запись, нарушающую эти условия.',
           ],
           items: [],
@@ -322,7 +334,8 @@ export default {
         {
           heading: 'Ключи лицензии',
           paragraphs: [
-            'Покупка даёт вам ключ лицензии, который включает Pro в расширении. Лицензия действует одновременно в ограниченном числе браузеров; браузер можно освободить из расширения или из учётной записи.',
+            // English placeholder, to be translated.
+            'A purchase gives you a licence key that turns on Pro in the extension. A licence works in a limited number of browsers at a time; deactivating Pro in one of them in the extension frees its place.',
             'Не публикуйте и не перепродавайте свой ключ. Мы можем отозвать ключ, который выложен в открытый доступ, а лицензия прекращается, когда платёж за неё возвращён или оспорен.',
           ],
           items: [],
@@ -339,14 +352,16 @@ export default {
         {
           heading: 'Платежи',
           paragraphs: [
-            'Платежи обрабатывает Stripe; мы никогда не видим и не храним данные вашей карты. При оплате показано, кто продаёт вам подписку, а если подписку продаёт Stripe, к продаже, чекам и поддержке по платежам применяются его условия.',
+            // English placeholder, to be translated.
+            'Pro is sold through Link, a service of Stripe, as the checkout shows before you pay. Link’s terms apply to the sale, the receipts and payment support, and your bank statement may name Link. We never see or store your card details.',
           ],
           items: [],
         },
         {
           heading: 'Продление и отмена',
           paragraphs: [
-            'Подписка продлевается в конце каждого периода, пока вы её не отмените. Отменить её можно в любой момент в учётной записи; Pro действует до конца оплаченного периода.',
+            // English placeholder, to be translated.
+            'A subscription renews at the end of each period until you cancel it. You can cancel at any time from your account; Pro stays on until the end of the period you paid for. Lifetime does not renew: there is nothing to cancel.',
             'Когда Pro заканчивается, ничего из сохранённого вами в расширении не удаляется.',
           ],
           items: [],
@@ -354,8 +369,11 @@ export default {
         {
           heading: 'Возврат средств',
           paragraphs: [
-            'Pro — цифровой контент, который предоставляется сразу после оплаты. При оплате вы соглашаетесь, что предоставление начинается немедленно, и признаёте, что тогда теряете право на отказ от договора (Директива 2011/83/ЕС, статья 16, подпункт m; в Германии — § 356(5) BGB). Поэтому после начала периода платежи не возвращаются.',
-            'Это не влияет на ваши законные права, если Pro не работает так, как описано. Напишите нам на {email}, и мы всё исправим или вернём вам деньги.',
+            // English placeholder, to be translated.
+            'If you are a consumer in the EU, the law may give you 14 days to withdraw from a purchase; these terms do not take that right away, and you are not asked to give it up at checkout. Beyond that, a period that has started is not refunded.',
+
+            // English placeholder, to be translated.
+            'If Pro does not work as described, write to us at {email} and we will put it right or refund you. You can also ask Link, which sold it, about a payment; in some cases Link refunds one itself.',
           ],
           items: [],
         },
@@ -416,7 +434,7 @@ export default {
       description:
         'Какие данные собирают расширение DevTab.Dev, приложение-компаньон и этот сайт, зачем, где и сколько они хранятся и как воспользоваться своими правами.',
       heading: 'Политика конфиденциальности',
-      updated: 'Обновлено: 9 декабря 2026',
+      updated: 'Обновлено: 11 декабря 2026',
       intro:
         'DevTab.Dev устроен так, чтобы ваша работа оставалась на вашем компьютере. Эта политика объясняет, что расширение, приложение-компаньон и этот сайт делают с данными и что немногое мы всё же получаем.',
       sections: [
@@ -432,24 +450,34 @@ export default {
           paragraphs: [
             'Инструменты работают в вашем браузере и никогда не отправляют то, что вы в них вводите, вставляете или открываете. Ваши настройки и история инструментов, пока вы её ведёте, хранятся в хранилище расширения на вашем устройстве; секреты в истории хранятся только в зашифрованном виде, с мастер-паролем. Вы можете удалить их в любой момент в расширении.',
             'Расширение не запрашивает доступ к сайтам, которые вы посещаете, ничего не внедряет в веб-страницы и не содержит кода аналитики, рекламы или слежки. Весь его код поставляется вместе с ним; оно не загружает код из интернета.',
-            'Планы Pro. В бесплатной версии расширение загружает список планов Pro с нашего сервера, только когда вы нажимаете «Посмотреть планы» или «Повторить»; с Pro оно также обновляет список, когда вы открываете «Настройки», а список старше суток. В запросе нет ничего о вас и о том, что вы делаете в инструментах; ваш браузер добавляет только то, что он добавляет к любому запросу (ваш IP-адрес, название и версию браузера).',
-            'Лицензия Pro. Когда вы активируете Pro, расширение отправляет на наш сервер лицензий введённый вами ключ лицензии и случайное число, созданное для этой установки, чтобы подтвердить покупку. После этого примерно раз в неделю, пока вы пользуетесь расширением, оно отправляет только номер лицензии, номер этой установки и выданный для неё случайный секрет. Оно никогда не отправляет то, что вы вводите, вставляете или открываете в инструментах, ваши настройки и вашу историю. Если отключить Pro в настройках, лицензия удаляется из этого браузера, а установка освобождается на сервере.',
+
+            // English placeholder, to be translated.
+            'Pro plans. In the free version the extension downloads the list of Pro plans from our server only when you press See plans or Try again; with Pro it also refreshes the list when you open Settings and the list is older than a day. The request names at most the language the extension is shown in, and nothing else about you or what you do in the tools; your browser adds only what it adds to any request (your IP address and the browser’s name and version).',
+
+            // English placeholder, to be translated.
+            'Pro licence. When you activate Pro, the extension sends the licence key you entered and a random number it creates for this installation to our licence server, to confirm the purchase. After that, about once a week while you use the extension, it sends only the licence number, that installation number and a random secret issued for it; the answer says whether Pro is still on, or, when a licence has ended, gives the one that replaced it in your account. It also downloads the public keys it checks these answers with. It never sends anything you type, paste or open in the tools, your settings or your history. Deactivating Pro in Settings removes the licence from this browser and frees the installation on the server.',
             'Подключение с этого сайта. С расширением могут говорить только страницы этого сайта. Когда вы вошли в учётную запись и подключаете Pro отсюда, страница спрашивает у расширения номер установки и включён ли Pro и передаёт ему активацию, созданную для вашей учётной записи; после покупки без учётной записи она передаёт ключ лицензии, который только что показала вам.',
+            // English placeholder, to be translated.
+            'Scratches. Scratch files are kept in the extension’s storage on your device. With the companion connected they are also kept as files in its folder on your computer, unless you turn that off in Settings. If you turn on Chrome sync for them there, Chrome copies them through your Google account to your other computers; that copy is between you and Google, and we do not receive it.',
           ],
           items: [],
         },
         {
           heading: 'Для чего нужны разрешения расширения',
           paragraphs: [
-            'Каждое разрешение используется только для названной здесь функции. Необязательные запрашиваются, только когда вы включаете эту функцию, и их можно снова отозвать; то, что они читают, остаётся на вашем устройстве и никогда не сохраняется, не записывается в журнал и не отправляется.',
+            // English placeholder, to be translated.
+            'Each permission is used only for the feature named here. The optional ones are asked for only when you switch that feature on, and can be removed again; what they read is never sent to us or to anyone else.',
           ],
           items: [
-            'storage: хранит ваши настройки на вашем устройстве;',
+            // English placeholder, to be translated.
+            'storage: keeps your settings and your work in the extension on your device; with Chrome sync only the scratches, and only if you turn that on;',
             'search: отправляет поисковый запрос, который вы вводите на новой вкладке, в поисковую систему, выбранную в Chrome;',
             'topSites и favicon (необязательные): плитки «Самые посещаемые» и значки сайтов;',
             'history (необязательное): плитки «Недавно открытые»; расширение никогда не меняет вашу историю;',
             'sessions и tabs (необязательные): плитки «Недавно закрытые», только с этого устройства;',
-            'nativeMessaging (необязательное): связь с приложением-компаньоном на вашем компьютере; запрашивается, когда вы его подключаете;',
+
+            // English placeholder, to be translated.
+            'nativeMessaging (optional): talking to the companion app on your computer, for your projects and the terminal; asked for when you connect it;',
             'замена страницы новой вкладки: расширение показывает свою стартовую страницу на каждой новой вкладке.',
           ],
         },
@@ -463,13 +491,21 @@ export default {
         {
           heading: 'Приложение-компаньон',
           paragraphs: [
-            'Приложение-компаньон работает на вашем компьютере. Оно читает только те репозитории, которые вы в нём зарегистрировали, хранит их локальную историю на вашем компьютере и общается с расширением через встроенный обмен сообщениями Chrome (native messaging). Ничего из прочитанного нам не отправляется. Когда вы отправляете изменения (push) из приложения, ваш компьютер обращается к вашему собственному удалённому репозиторию git, как это всегда делает git.',
+            // English placeholder, to be translated.
+            'The companion app runs on your computer and talks only to the extension, through Chrome’s native messaging. It makes no network requests of its own and sends us nothing: when you push or fetch, your own git talks to your remote, as git always does.',
+            // English placeholder, to be translated.
+            'It opens only the repositories you add and the files you open with it yourself, and changes files only where you allow writing. The local history of your files and the copies it makes before a change stay in its folder on your computer.',
+            // English placeholder, to be translated.
+            'The terminal is off until you allow it. Then the extension can open shells on your computer: it passes on what you type in the terminal and shows what the programs print. The companion keeps the recent output of each session in memory so that a closed tab can show it again. None of it is sent to us.',
           ],
           items: [],
         },
         {
           heading: 'Ваша учётная запись на этом сайте',
-          paragraphs: ['Учётная запись нужна только для того, чтобы покупать Pro и управлять им. Для неё мы храним:'],
+          paragraphs: [
+            // English placeholder, to be translated.
+            'You need an account only for Pro: for the free trial and to manage a purchase. If you buy without signing in, we open one for the e-mail address you pay with. For it we keep:',
+          ],
           items: [
             'ваш адрес почты и способ входа; при входе через Google — имя и адрес, которые передаёт Google;',
             'когда учётная запись была создана и когда в неё входили в последний раз;',
@@ -479,7 +515,8 @@ export default {
         {
           heading: 'Покупки',
           paragraphs: [
-            'Платежи принимает Stripe. Данные вашей карты, платёжный адрес и страна остаются у Stripe и никогда не попадают к нам. Мы отправляем Stripe только случайное число для оплаты, выбранную вами цену, язык страницы оплаты и адреса, по которым вас вернут на наш сайт. Свой адрес почты и имя вы вводите у Stripe сами.',
+            // English placeholder, to be translated.
+            'Pro is sold through Link, a service of Stripe, which takes the payments. Your card details, billing address and country stay with Stripe, never with us. We send Stripe only a random number for the checkout, the price you chose, the language of the checkout, the addresses to return you to our website and, if you are signed in, the e-mail address of your account. You enter anything else at Stripe yourself.',
             'От Stripe мы храним номер клиента, который связывает вашу учётную запись с вашими платежами, чтобы вы могли управлять подпиской, и события платежей, содержащие ваш адрес почты, — 90 дней.',
           ],
           items: [],
@@ -488,13 +525,16 @@ export default {
           heading: 'Лицензии',
           paragraphs: [
             'По каждой лицензии мы храним её номер и то, кому она принадлежит, случайные номера установок, активированных с ней, а также когда каждая была активирована и проверена в последний раз. Мы ничего не храним о том, как вы пользуетесь инструментами. Ключи лицензий хранятся только в виде хешей. Наш сервер лицензий не хранит IP-адреса; он держит их в памяти несколько минут, чтобы ограничить, как часто один адрес может к нему обращаться.',
+            // English placeholder, to be translated.
+            'For a free trial we also keep a hash of the e-mail address, from which the address cannot be read, so that each address gets one trial. It stays when the account is deleted.',
           ],
           items: [],
         },
         {
           heading: 'Письма',
           paragraphs: [
-            'Мы отправляем письма, которые вам нужны: чтобы войти или задать пароль, с ключом лицензии после покупки и о вашей подписке. Они идут через нашу почтовую службу.',
+            // English placeholder, to be translated.
+            'We send e-mails you need: to sign in or set a password, after a purchase, and about your subscription or trial. They go through our mail service.',
           ],
           items: [],
         },
@@ -535,7 +575,8 @@ export default {
         {
           heading: 'Ваши права',
           paragraphs: [
-            'Вы можете потребовать у нас копию ваших данных, их исправление или удаление, ограничение их использования или возразить против него, а также получить их в переносимом виде; согласие можно отозвать в любой момент. Чтобы удалить учётную запись и её данные, напишите на {email} с адреса учётной записи: мы удалим её в течение 30 дней, кроме записей о покупках, которые мы по закону обязаны хранить. То, что расширение и приложение-компаньон хранят на вашем компьютере, вы можете удалить сами, в их настройках или удалив их. Вы также можете пожаловаться в орган по защите данных.',
+            // English placeholder, to be translated.
+            'You may ask us for a copy of your data, to correct or delete it, to restrict or object to its use, and to receive it in a portable form; you may withdraw a consent at any time. To delete your account and its data, write to {email} from the address of the account: we delete it within 30 days, except the records of purchases the law requires us to keep and the hash a free trial leaves. You can delete what the extension and the companion app store on your computer yourself, in their settings or by removing them. You may also complain to a data protection authority.',
           ],
           items: [],
         },
@@ -687,6 +728,8 @@ export default {
         { value: '0', label: 'серверов не нужно' },
       ],
     },
+    // English placeholder, to be translated.
+    soon: 'Soon in the Chrome Web Store',
     tools: {
       label: 'В расширении',
       items: [
@@ -803,6 +846,8 @@ export default {
       titleEm: 'работает',
       title2: 'на вас.',
       body: 'Добавьте DevTab.Dev в Chrome и откройте новую вкладку.',
+      // English placeholder, to be translated.
+      soonBody: 'DevTab.Dev is on its way to the Chrome Web Store.',
       button: 'Добавить в Chrome',
       note: 'Бесплатно, аккаунт не нужен',
     },

@@ -70,6 +70,9 @@ const groups = [
   { id: 'personal', heading: null, intro: null, plans: personalPlans },
   { id: 'teams', heading: t.teamsHeading, intro: t.teamsIntro, plans: teams },
 ].filter(group => group.plans.length > 0);
+/** One row of cards where they fit: up to four. */
+const columns = (count: number) =>
+  count === 3 ? 'md:grid-cols-3' : count === 4 ? 'sm:grid-cols-2 xl:grid-cols-4' : 'md:grid-cols-2';
 const period = (plan: (typeof cards)[number]) =>
   plan.term === 'lifetime'
     ? t.once
@@ -129,7 +132,7 @@ const steps = (plan: (typeof cards)[number]) => {
       <ul
         role="list"
         aria-label={group.id === 'personal' ? t.listLabel : (group.heading ?? undefined)}
-        class={`mt-6 grid gap-5 ${group.plans.length >= 3 ? 'md:grid-cols-3' : 'md:grid-cols-2'}`}>
+        class={`mt-6 grid gap-5 ${columns(group.plans.length)}`}>
         {group.plans.map(plan => {
           const featured = Boolean(plan.badge);
           return (

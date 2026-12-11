@@ -76,8 +76,8 @@ appear, `devtab menubar status` says why.
 ## Pro does not activate
 
 - Check the key: `DTD-` and five groups of four characters.
-- **Seat limit**: the licence is active in three browsers already. Free one in **Settings → Pro** of another browser
-  or on [Manage licences and subscription](/pro/manage/).
+- **Seat limit**: the licence is active in three browsers already. Free one with **Deactivate in this
+  browser** in **Settings → Pro** of another browser.
 - No connection: activation needs our server once; afterwards Pro works offline for 30 days.
 
 ## Collect a log for a report

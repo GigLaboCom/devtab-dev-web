@@ -629,11 +629,20 @@ them), so none is a secret:
 | `SITE_URL`                    | yes      | the canonical address (pages, sitemap, robots.txt)     |
 | `PUBLIC_GA_ID`                | no       | the GA4 measurement id; unset: no analytics, no banner |
 | `PUBLIC_GTM_ID`               | no       | the Google Tag Manager container id (`GTM-…`)          |
-| `PUBLIC_LEGAL_NAME`           | no       | the provider's name on the legal pages                 |
+| `PUBLIC_LEGAL_NAME`           | yes      | the provider's name on the legal pages                 |
 | `PUBLIC_LEGAL_ADDRESS`        | no       | its postal address, lines separated by `;`             |
 | `PUBLIC_LEGAL_REPRESENTATIVE` | no       | who represents the provider                            |
-| `PUBLIC_LEGAL_EMAIL`          | no       | the legal pages' contact address                       |
+| `PUBLIC_LEGAL_EMAIL`          | yes      | the legal pages' contact address                       |
 | `DEVTAB_BUILD_DRAFTS`         | no       | `1`: the draft tool pages are built too                |
+
+Without a required one the workflow fails before it builds: the legal pages
+would show its placeholder. (The postal address shows only in a legal notice,
+which is down for now.)
+
+The extension's listing and id in the Chrome Web Store are in the
+repository, in `src/lib/store.ts`: empty until the store gives them. While
+the listing is empty, the site says the extension is coming to the store
+and has no "Add to Chrome" button; once it is set, all five lead there.
 
 The server's values (["The site's configuration"](#the-sites-configuration):
 the API's address, the Supabase project and its publishable key, the

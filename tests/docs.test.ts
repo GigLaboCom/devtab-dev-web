@@ -14,6 +14,7 @@ import test from 'node:test';
 import { locales } from '../src/i18n/config.ts';
 import { companionChecksums, companionSystems, companionVersion } from '../src/lib/companion.ts';
 import { docsPages } from '../src/lib/docs/pages.ts';
+import { docsHtml, fillDocs } from '../src/lib/docs/placeholders.ts';
 import { docsFrontmatter } from '../src/lib/docs/twin.ts';
 import { DESCRIPTION_MAX_CHARS, DESCRIPTION_MIN_CHARS, TITLE_MAX_CHARS, TITLE_MAX_PIXELS } from '../src/lib/seo.ts';
 import { twinUrl } from '../src/lib/twins.ts';
@@ -48,6 +49,22 @@ test('the addresses the extension links stay as they are', () => {
   }
   const install = htmlOf('en', 'docs/companion/install/');
   for (const id of ['macos', 'linux', 'windows']) assert.match(install, new RegExp(`<h2 id="${id}"`), `#${id}`);
+});
+
+test("the store's listing and id: named by placeholder, and the passages true only until the store has them", () => {
+  const source = readFileSync(sourceOf('en', 'getting-started'), 'utf8');
+  const install = readFileSync(sourceOf('en', 'companion-install'), 'utf8');
+  const until = { url: null, id: null };
+  const after = { url: 'https://chromewebstore.google.com/detail/x/abc', id: 'abcdefghijklmnopabcdefghijklmnop' };
+  assert.match(fillDocs(source, until), /from the Chrome Web Store\.[\s\S]*not in the store yet/);
+  assert.doesNotMatch(fillDocs(source, after), /until-store|not in the store yet|\{\{/);
+  assert.ok(fillDocs(source, after).includes(`from the [Chrome Web Store](${after.url}).`));
+  assert.match(fillDocs(install, until), /STORE_EXTENSION_ID_PENDING[\s\S]*is a placeholder/);
+  assert.doesNotMatch(fillDocs(install, after), /PENDING|is a placeholder|until-store|\{\{/);
+  assert.equal(
+    docsHtml('<p>{{STORE_LISTING}}</p>', () => true, after),
+    `<p><a href="${after.url}" rel="nofollow noopener" target="_blank">Chrome Web Store</a></p>`,
+  );
 });
 
 test("the companion's downloads: one version, the same links on the home page and the install page", () => {

@@ -24,9 +24,15 @@ The extension's id that the companion must allow is that of the Chrome Web Store
 {{STORE_EXTENSION_ID}}
 ```
 
+<!-- until-store-id -->
+
 Until the store has given the extension its id, the line above is a placeholder, and `devtab init` refuses it
 and says so. Run `devtab init` without `--extension-id` for now, and run it again with the id once the
-extension is in the store: running it again is safe. If you use another build of the extension (an unpacked one, for
+extension is in the store: running it again is safe.
+
+<!-- /until-store-id -->
+
+If you use another build of the extension (an unpacked one, for
 development), copy its id from `chrome://extensions` with **Developer mode** on: 32 letters from a to p.
 
 ## macOS

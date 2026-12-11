@@ -92,10 +92,23 @@ jobs:
             exit 1
           }
       - name: The build's values are set
+        # The legal pages name the provider: without these values they show
+        # placeholders, so such an image is never built. The postal address
+        # and the representative show only in a legal notice (/impressum/),
+        # which is down for now: add the address here with it.
         env:
           SITE_URL: ${{ vars.SITE_URL }}
+          PUBLIC_LEGAL_NAME: ${{ vars.PUBLIC_LEGAL_NAME }}
+          PUBLIC_LEGAL_EMAIL: ${{ vars.PUBLIC_LEGAL_EMAIL }}
         run: |
-          [[ -n "$SITE_URL" ]] || { echo "Set the Actions variable SITE_URL (README.md, \"The site's image\")." >&2; exit 1; }
+          missing=0
+          for name in SITE_URL PUBLIC_LEGAL_NAME PUBLIC_LEGAL_EMAIL; do
+            if [[ -z "${!name//[[:space:]]/}" ]]; then
+              echo "Set the Actions variable $name (README.md, \"The site's image\")." >&2
+              missing=1
+            fi
+          done
+          exit "$missing"
       - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
       - name: Log in to GHCR
         uses: docker/login-action@dbcb813823bdd20940b903addbd779551569679f # v4.6.0

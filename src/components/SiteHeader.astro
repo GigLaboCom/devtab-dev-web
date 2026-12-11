@@ -1,9 +1,10 @@
 ---
 /**
  * The header of every page: the brand, the home page's sections, the docs, the
- * language and theme switches (the slot), signing in and the main action.
+ * language and theme switches (the slot), signing in and the main action,
+ * adding the extension from the store (src/lib/store.ts; absent until it is there).
  * It stays on top while the page scrolls, over a blurred backdrop. Below
- * 1024 pixels the sections and signing in move into a menu (signing in shows
+ * 1100 pixels the sections and signing in move into a menu (signing in shows
  * in the bar from 1280 up, and is in the footer on every page) (a native
  * <details>, so it works without script; the head's script closes it on a
  * press outside or Escape). On a page that reads the session, a signed-in
@@ -19,6 +20,7 @@ import { messages, type Locale } from '../i18n';
 import { docsHrefIn } from '../lib/docs/links';
 import { serverPages } from '../lib/serverPages';
 import { repos } from '../lib/repos';
+import { storeUrl } from '../lib/store';
 import BrandMark from './BrandMark.astro';
 import GitHubMark from './GitHubMark.astro';
 
@@ -45,15 +47,15 @@ const accountLabel = account?.email || t.site.account;
 ---
 
 <header class="sticky top-0 z-40 border-b border-border bg-(--header-bg) backdrop-blur-xl backdrop-saturate-150">
-  <div class="mx-auto flex h-16 w-full max-w-6xl items-center gap-2 px-4 sm:gap-6 sm:px-6">
+  <div class="mx-auto flex h-16 w-full max-w-6xl items-center gap-2 px-4 sm:gap-6 sm:px-6 min-[1100px]:gap-4">
     <a
       href={home}
       class="flex items-center gap-2 text-base font-extrabold tracking-tight sm:gap-2.5 sm:text-[1.0625rem]">
       <BrandMark size={28} />
       <span>{t.site.name}</span>
     </a>
-    <nav aria-label={nav.label} class="ml-auto hidden lg:block">
-      <ul class="flex items-center gap-7 text-[0.8125rem] font-medium tracking-wide text-muted-foreground">
+    <nav aria-label={nav.label} class="ml-auto hidden min-[1100px]:block">
+      <ul class="flex items-center gap-4 text-[0.8125rem] font-medium whitespace-nowrap text-muted-foreground">
         {links.map(link => (
           <li>
             <a href={link.href} class="transition-colors hover:text-foreground">
@@ -63,7 +65,7 @@ const accountLabel = account?.email || t.site.account;
         ))}
       </ul>
     </nav>
-    <div class="ml-auto flex items-center gap-1 sm:gap-1.5 lg:ml-2">
+    <div class="ml-auto flex items-center gap-1 sm:gap-1.5 min-[1100px]:ml-2">
       <a
         href={repos.extension}
         rel="noopener"
@@ -75,7 +77,7 @@ const accountLabel = account?.email || t.site.account;
       <slot />
       {account ? (
         <details class="relative hidden xl:block">
-          <summary class="btn btn-sm btn-ghost max-w-56 cursor-pointer list-none truncate [&::-webkit-details-marker]:hidden">
+          <summary class="btn btn-sm btn-ghost max-w-32 cursor-pointer list-none truncate [&::-webkit-details-marker]:hidden">
             {accountLabel}
           </summary>
           <ul class="absolute right-0 z-50 mt-2 w-56 rounded-xl border border-border bg-card p-1.5 text-sm shadow-(--shadow-card)">
@@ -99,18 +101,12 @@ const accountLabel = account?.email || t.site.account;
           {t.pages.signIn.title}
         </a>
       )}
-      <a href={`${home}#get`} class="btn btn-sm btn-primary hidden sm:inline-flex">
-        {nav.getExtension}
-        <svg viewBox="0 0 14 14" width="14" height="14" fill="none" aria-hidden="true">
-          <path
-            d="M2.5 7h9M8 3.5l3.5 3.5L8 10.5"
-            stroke="currentColor"
-            stroke-width="1.4"
-            stroke-linecap="round"
-            stroke-linejoin="round"></path>
-        </svg>
-      </a>
-      <details class="group relative lg:hidden">
+      {storeUrl && (
+        <a href={storeUrl} rel="noopener" class="btn btn-sm btn-primary hidden sm:inline-flex">
+          {nav.getExtension}
+        </a>
+      )}
+      <details class="group relative min-[1100px]:hidden">
         <summary
           aria-label={nav.menu}
           class="flex size-9 cursor-pointer list-none items-center justify-center rounded-full text-muted-foreground hover:bg-muted hover:text-foreground [&::-webkit-details-marker]:hidden">
@@ -160,11 +156,13 @@ const accountLabel = account?.email || t.site.account;
               </a>
             </li>
           )}
-          <li class="sm:hidden">
-            <a href={`${home}#get`} class="btn btn-sm btn-primary mt-1 w-full">
-              {nav.getExtension}
-            </a>
-          </li>
+          {storeUrl && (
+            <li class="sm:hidden">
+              <a href={storeUrl} rel="noopener" class="btn btn-sm btn-primary mt-1 w-full">
+                {nav.getExtension}
+              </a>
+            </li>
+          )}
         </ul>
       </details>
     </div>

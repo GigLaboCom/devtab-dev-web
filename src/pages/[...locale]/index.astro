@@ -14,6 +14,7 @@ import { fill, localeStaticPaths, messages, type Locale } from '../../i18n';
 import { companionChecksums, companionSystems, companionVersion } from '../../lib/companion';
 import { docsHrefIn } from '../../lib/docs/links';
 import { serverPages } from '../../lib/serverPages';
+import { storeUrl } from '../../lib/store';
 import { PROMO_FILM, promoFor } from '../../lib/promoVideo';
 import YouTube from '../../components/YouTube.astro';
 
@@ -23,8 +24,6 @@ const { locale } = Astro.props as { locale: Locale };
 const t = messages(locale).landing;
 const pro = getRelativeLocaleUrl(locale, serverPages.pro.path);
 const install = docsHrefIn(locale, 'companion-install');
-// The store's address once the extension is published; the call to action until then.
-const getExtension = '#get';
 
 const screen = (name: string) => `/images/screens/${name}.jpg`;
 const steps = ['step-1-new-tab', 'step-2-tools', 'step-3-review'];
@@ -75,11 +74,15 @@ const arrow =
         {t.hero.sub}
       </p>
       <div class="fade-up delay-5 mt-9 flex flex-wrap items-center justify-center gap-3">
-        <a href={getExtension} class="btn btn-lg btn-primary">
-          {t.hero.ctaPrimary}
-          <Fragment set:html={arrow} />
-        </a>
-        <a href="#features" class="btn btn-lg btn-ghost">
+        {storeUrl ? (
+          <a href={storeUrl} rel="noopener" class="btn btn-lg btn-primary">
+            {t.hero.ctaPrimary}
+            <Fragment set:html={arrow} />
+          </a>
+        ) : (
+          <p class="px-4 text-sm font-medium text-muted-foreground">{t.soon}</p>
+        )}
+        <a href="#features" class={`btn btn-lg ${storeUrl ? 'btn-ghost' : 'btn-primary'}`}>
           {t.hero.ctaSecondary}
         </a>
       </div>
@@ -327,9 +330,13 @@ const arrow =
               </li>
             ))}
           </ul>
-          <a href={getExtension} class="btn btn-sm btn-ghost mt-8 self-start">
-            {t.hero.ctaPrimary}
-          </a>
+          {storeUrl ? (
+            <a href={storeUrl} rel="noopener" class="btn btn-sm btn-ghost mt-8 self-start">
+              {t.hero.ctaPrimary}
+            </a>
+          ) : (
+            <p class="mt-8 text-sm text-muted-foreground">{t.soon}</p>
+          )}
         </article>
         <article class="card reveal relative flex flex-col border-hue-cyan/40 bg-linear-160 from-hue-cyan/6 to-hue-lime/6 p-8 shadow-[0_0_48px_var(--action-glow)]">
           <p class="absolute -top-3 left-8 rounded-full bg-(image:--grad-action) px-4 py-1 text-[0.6875rem] font-bold tracking-wider text-action-foreground uppercase">
@@ -365,11 +372,19 @@ const arrow =
       <h2 class="mt-6 text-[clamp(2.5rem,7vw,5rem)] leading-[1.05] font-extrabold tracking-[-0.025em] text-balance">
         {t.cta.title1} <em class="grad-text not-italic">{t.cta.titleEm}</em> {t.cta.title2}
       </h2>
-      <p class="mx-auto mt-5 max-w-lg text-lg leading-relaxed text-muted-foreground">{t.cta.body}</p>
-      <a href={getExtension} class="btn btn-lg btn-primary mt-10">
-        {t.cta.button}
-        <Fragment set:html={arrow} />
-      </a>
+      <p class="mx-auto mt-5 max-w-lg text-lg leading-relaxed text-muted-foreground">
+        {storeUrl ? t.cta.body : t.cta.soonBody}
+      </p>
+      {storeUrl ? (
+        <a href={storeUrl} rel="noopener" class="btn btn-lg btn-primary mt-10">
+          {t.cta.button}
+          <Fragment set:html={arrow} />
+        </a>
+      ) : (
+        <a href="#features" class="btn btn-lg btn-primary mt-10">
+          {t.hero.ctaSecondary}
+        </a>
+      )}
       <p class="mt-5 font-mono text-xs text-muted-foreground">{t.cta.note}</p>
     </div>
   </section>

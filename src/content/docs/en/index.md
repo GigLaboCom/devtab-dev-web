@@ -9,8 +9,6 @@ DevTab.Dev is a Chrome extension that turns every new tab into a developer's wor
 offline, a code comparison, a history of your work, and — with the free companion program on your computer —
 your projects, git and a terminal in the browser.
 
-This guide is a working draft and may change before the first release.
-
 ## Where to start
 
 - [Getting started](/docs/getting-started/) — install the extension, the start page, the sidebar and the keys.
@@ -24,7 +22,7 @@ else. Two places need the [companion](/docs/companion/), a small program that ru
 
 | Place                       | Without the companion | With the companion                                          |
 | --------------------------- | --------------------- | ----------------------------------------------------------- |
-| [Projects](/docs/projects/) | example projects only | your git repositories: files, editor, changes, commits, log |
+| [Projects](/docs/projects/) | not available         | your git repositories: files, editor, changes, commits, log |
 | [Terminal](/docs/terminal/) | not available         | shells on your computer, in browser tabs                    |
 | [Tools](/docs/tools/)       | everything            | everything                                                  |
 

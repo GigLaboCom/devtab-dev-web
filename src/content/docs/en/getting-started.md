@@ -6,9 +6,13 @@ description: Install DevTab.Dev from the Chrome Web Store, meet the start page, 
 
 ## Install the extension
 
-DevTab.Dev is installed from the Chrome Web Store. It needs Google Chrome 116 or later.
+DevTab.Dev is installed from the {{STORE_LISTING}}. It needs Google Chrome 116 or later.
 
-<!-- TODO(owner): link the Chrome Web Store listing once the store gives the extension its address. -->
+<!-- until-store -->
+
+It is not in the store yet: it will be there soon.
+
+<!-- /until-store -->
 
 After the install, every new tab opens DevTab.Dev (not in incognito windows). Chrome may ask whether to keep the
 new tab page the extension set: keep it to use DevTab.Dev.

@@ -19,7 +19,12 @@ work without paying. **Pro** adds the features listed below. Prices are on the [
 ## Plans
 
 Pro is sold as a monthly or a yearly subscription, or once as **Lifetime**, which never renews. Monthly and yearly
-are the same Pro. You pay on this site; VAT is added at checkout where it applies.
+are the same Pro. You pay on this site, with or without an account; VAT is added at checkout where it applies. The seller is Link, a
+service of Stripe.
+
+You can change the plan later on [Manage licences and subscription](/pro/manage/). Monthly to yearly, and either to
+Lifetime, happens at once and costs the new price less the part of your plan you have not used. Yearly to monthly
+happens when the paid year is over.
 
 ## Free trial
 
@@ -29,19 +34,19 @@ back to the free plan; nothing you made is deleted.
 
 ## Your licence
 
-After you pay, you get a licence key — on the thank-you page and by e-mail. It looks like
-`DTD-XXXX-XXXX-XXXX-XXXX-XXXX`.
+After you pay, the thank-you page shows your licence key, once: copy it. It looks like
+`DTD-XXXX-XXXX-XXXX-XXXX-XXXX`. The licence is also in your account: if you bought without one, we e-mail you a link
+to open it.
 
 To turn Pro on in the extension, either:
 
 - open **Settings → Pro → Licence**, paste the key and press **Activate**; or
-- use **Connect with your account**, when you bought while signed in to this site.
+- press **Connect with your account** there and sign in on this site: no key needed.
 
 ## Three browsers per licence
 
 One licence works in three browsers at once (each Chrome profile counts as one). To move it to another browser,
-free a seat: **Deactivate in this browser** in **Settings → Pro**, or from the list of your browsers on
-[Manage licences and subscription](/pro/manage/). A browser that has not checked in for 60 days frees its seat by
+free a seat: **Deactivate in this browser** in **Settings → Pro** of the browser you leave. A browser that has not checked in for 60 days frees its seat by
 itself.
 
 ## Checks and working offline
@@ -55,6 +60,6 @@ What a check sends is on [Privacy and data](/docs/privacy-and-data/#what-reaches
 
 ## Manage your subscription
 
-[Manage licences and subscription](/pro/manage/) (sign in with the address you bought with) shows your licences and
-the browsers that use them, frees seats, shows a key again, and opens the payment provider's page to change the
-plan, update the card or cancel.
+[Manage licences and subscription](/pro/manage/) (sign in with the address you bought with) shows your licences
+and when they renew or end, and opens the payment provider's page to change the plan, update the card, get invoices
+or cancel.

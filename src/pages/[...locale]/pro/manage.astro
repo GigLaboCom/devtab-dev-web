@@ -85,7 +85,11 @@ const when = (licence: OwnedLicence): string | null => {
   const on = date(licence.paid_until);
   if (licence.status === 'ended') return fill(t.endedOn, { date: on });
   if (licence.kind === 'trial') return fill(t.trialEnds, { date: on });
-  if (licence.kind === 'subscription' && !licence.cancel_at_period_end) return fill(t.renews, { date: on });
+  if (licence.kind === 'subscription' && !licence.cancel_at_period_end) {
+    // A shorter plan is scheduled: the paid one does not renew, that one starts.
+    if (licence.next_plan) return fill(t.nextPlan, { name: planName(licence.next_plan), date: on });
+    return fill(t.renews, { date: on });
+  }
   return fill(t.endsOn, { date: on });
 };
 /** Why a licence has no portal button. */
@@ -108,12 +112,15 @@ const target = catalogue?.plans.find(
 );
 const paid = person && catalogue ? paidPlan(person.licences, catalogue.plans) : null;
 const checkout = target ? `${prefix}/pro/checkout/?${new URLSearchParams({ plan: target.id })}` : '';
+/** The switch is asked for already: it happens when the paid time is over. */
+const scheduled = Boolean(target && paid?.next_plan === target.id);
 /** What switching to the target means, in words. */
 const switching = (() => {
   if (!target || !paid) return null;
   const name = target.name;
   if (paid.plan === target.id) return fill(t.switchSame, { name });
   if (paid.kind === 'one_time') return fill(t.switchNothing, { name: planName(paid.plan) });
+  if (scheduled && paid.paid_until) return fill(t.nextPlan, { name, date: date(paid.paid_until) });
   if (target.term === 'lifetime') return fill(t.switchLifetime, { name });
   // A longer period starts at once; a shorter one when the paid one is over.
   if (paid.term === 'month') return fill(t.switchNow, { name });
@@ -121,7 +128,9 @@ const switching = (() => {
     ? fill(t.switchLater, { name, date: date(paid.paid_until) })
     : fill(t.switchLaterNoDate, { name });
 })();
-const canSwitch = Boolean(target && paid?.portal && paid.kind === 'subscription' && paid.plan !== target.id);
+const canSwitch = Boolean(
+  target && !scheduled && paid?.portal && paid.kind === 'subscription' && paid.plan !== target.id,
+);
 const message = error ? errors[error] : person === null && !go ? t.errorLoad : undefined;
 ---
 

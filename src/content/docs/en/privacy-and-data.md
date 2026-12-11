@@ -15,15 +15,17 @@ you do. The only requests it makes to our server are for Pro. The legal text is 
 - Your projects, files and terminal sessions: they never leave your computer. The companion opens no network port;
   only your git talks to your remotes when you push or fetch.
 
-If you turn on Chrome sync for scratches, Chrome syncs them with your Google account like other extension data.
+With the companion connected, scratches are also kept as files on your computer, unless you turn that off. If you turn
+on Chrome sync for them, Chrome syncs them with your Google account.
 
 ## What reaches our server
 
 Only for Pro, and only these:
 
-- **Activating a licence and the weekly check**: the licence key, a random number that identifies this installation
-  of the extension, and a secret that proves it. No name, no e-mail address, nothing about your work.
-- **The list of plans** on the Pro page: nothing about you.
+- **Activating a licence**: the licence key and a random number that identifies this installation of the extension.
+- **The weekly check**: the licence's number, the installation's number and a secret that proves it. No name, no e-mail
+  address, nothing about your work. The extension also downloads the public keys it checks the answer with.
+- **The list of plans** on the Pro page: at most the language the extension is shown in.
 
 Our server sees your IP address when the extension connects, as every server does, and does not store it.
 

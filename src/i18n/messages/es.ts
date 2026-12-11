@@ -245,6 +245,8 @@ export default {
       statusEnded: 'Terminada',
       statusRevoked: 'Revocada',
       renews: 'Se renueva el {date}.',
+      // English placeholder, to be translated.
+      nextPlan: '{name} starts on {date}.',
       endsOn: 'Termina el {date}.',
       endedOn: 'Terminó el {date}.',
       trialEnds: 'La prueba termina el {date}.',
@@ -284,7 +286,7 @@ export default {
       description:
         'Condiciones de uso de la extensión DevTab.Dev, su aplicación y este sitio web: planes, prueba gratuita, licencias, cancelación, reembolsos y responsabilidad.',
       heading: 'Condiciones de uso',
-      updated: 'Última actualización: 1 de diciembre de 2026',
+      updated: 'Última actualización: 11 de diciembre de 2026',
       intro:
         'Te damos la bienvenida a DevTab.Dev, ofrecido por {operator}. Al instalar o usar la extensión DevTab.Dev para Chrome, su aplicación complementaria o este sitio web, aceptas estas condiciones. Si no estás de acuerdo, por favor no los uses.',
       sections: [
@@ -293,15 +295,24 @@ export default {
           paragraphs: ['DevTab.Dev es una extensión de Chrome con:'],
           items: [
             'herramientas para desarrolladores en la página de nueva pestaña, que funcionan sin conexión, en tu navegador;',
-            'una aplicación complementaria opcional en tu ordenador que muestra los cambios que los agentes de programación hacen en tus repositorios, para revisarlos antes de confirmarlos;',
-            'Pro, una suscripción de pago que añade memoria a las herramientas: su historial y su archivo, las opciones guardadas y la copia automática tras generar.',
+
+            // English placeholder, to be translated.
+            'an optional companion app on your computer that gives the extension your local repositories (files, changes, commits) and a terminal;',
+
+            // English placeholder, to be translated.
+            'Pro, a paid plan that adds memory to the tools (their history, saved options) and more; the plans page lists it all.',
           ],
         },
         {
           heading: 'Planes y precios',
           paragraphs: [
-            'Todas las herramientas son gratuitas y funcionan por completo, sin cuenta. Pro es una suscripción que se paga mensual o anualmente; los planes de equipo se pagan por miembro.',
-            'La página de planes y la página de pago muestran los precios vigentes, el periodo de facturación y los impuestos aplicables. El precio que ves al pagar es el que pagas.',
+            // English placeholder, to be translated.
+            'Every tool is free and works in full, without an account. Pro is a subscription paid monthly or annually, or Lifetime: paid once, with no renewal and no end date. Where team plans are offered, they are paid per member.',
+
+            // English placeholder, to be translated.
+            'Prices on the plans page are without VAT. The checkout adds the VAT that applies to you and shows the total before you pay.',
+            // English placeholder, to be translated.
+            'You can change your plan in your account. A change from monthly to annual, or to Lifetime, takes effect at once: you pay the new price less the unused part of the period you have paid for, and Lifetime ends the subscription. A change from annual to monthly takes effect when the paid year is over, with no refund.',
           ],
           items: [],
         },
@@ -315,7 +326,8 @@ export default {
         {
           heading: 'Tu cuenta',
           paragraphs: [
-            'Comprar y administrar Pro requiere una cuenta en este sitio web; la extensión en sí no necesita ninguna. Cuando se ofrece, puedes comprar sin cuenta, y entonces te enviamos por correo un enlace para abrir una.',
+            // English placeholder, to be translated.
+            'The extension needs no account. The free trial and managing Pro need one on this website. Where it is offered, you can buy without signing in: the licence goes to the account of the e-mail address you pay with, and if there is none, we open one and e-mail you a link to it.',
             'Mantén en secreto tus datos de inicio de sesión: eres responsable de lo que se haga con tu cuenta. Podemos suspender o cerrar una cuenta que incumpla estas condiciones.',
           ],
           items: [],
@@ -323,7 +335,8 @@ export default {
         {
           heading: 'Claves de licencia',
           paragraphs: [
-            'Una compra te da una clave de licencia que activa Pro en la extensión. Una licencia funciona en un número limitado de navegadores a la vez; puedes liberar un navegador desde la extensión o desde tu cuenta.',
+            // English placeholder, to be translated.
+            'A purchase gives you a licence key that turns on Pro in the extension. A licence works in a limited number of browsers at a time; deactivating Pro in one of them in the extension frees its place.',
             'No publiques ni revendas tu clave. Podemos revocar una clave que se comparta públicamente, y una licencia termina cuando se reembolsa o se disputa su pago.',
           ],
           items: [],
@@ -340,14 +353,16 @@ export default {
         {
           heading: 'Pagos',
           paragraphs: [
-            'Los pagos los procesa Stripe; nunca vemos ni guardamos los datos de tu tarjeta. La página de pago muestra quién te vende la suscripción y, cuando la vende Stripe, sus condiciones se aplican a la venta, a los recibos y a la asistencia con los pagos.',
+            // English placeholder, to be translated.
+            'Pro is sold through Link, a service of Stripe, as the checkout shows before you pay. Link’s terms apply to the sale, the receipts and payment support, and your bank statement may name Link. We never see or store your card details.',
           ],
           items: [],
         },
         {
           heading: 'Renovación y cancelación',
           paragraphs: [
-            'Una suscripción se renueva al final de cada periodo hasta que la canceles. Puedes cancelarla en cualquier momento desde tu cuenta; Pro sigue activo hasta el final del periodo que has pagado.',
+            // English placeholder, to be translated.
+            'A subscription renews at the end of each period until you cancel it. You can cancel at any time from your account; Pro stays on until the end of the period you paid for. Lifetime does not renew: there is nothing to cancel.',
             'Cuando Pro termina, no se borra nada de lo que guardaste en la extensión.',
           ],
           items: [],
@@ -355,8 +370,11 @@ export default {
         {
           heading: 'Reembolsos',
           paragraphs: [
-            'Pro es contenido digital que se suministra en cuanto pagas. Al pagar aceptas que el suministro comience de inmediato y reconoces que entonces pierdes tu derecho de desistimiento (Directiva 2011/83/UE, artículo 16, letra m; en Alemania, § 356(5) BGB). Por ello, los pagos no se reembolsan una vez iniciado un periodo.',
-            'Esto no afecta a tus derechos legales si Pro no funciona como se describe. Escríbenos a {email} y lo solucionaremos o te reembolsaremos.',
+            // English placeholder, to be translated.
+            'If you are a consumer in the EU, the law may give you 14 days to withdraw from a purchase; these terms do not take that right away, and you are not asked to give it up at checkout. Beyond that, a period that has started is not refunded.',
+
+            // English placeholder, to be translated.
+            'If Pro does not work as described, write to us at {email} and we will put it right or refund you. You can also ask Link, which sold it, about a payment; in some cases Link refunds one itself.',
           ],
           items: [],
         },
@@ -416,7 +434,7 @@ export default {
       description:
         'Qué recogen la extensión DevTab.Dev, su aplicación y este sitio web, para qué, dónde se guarda, durante cuánto tiempo y cómo ejercer tus derechos.',
       heading: 'Política de privacidad',
-      updated: 'Última actualización: 9 de diciembre de 2026',
+      updated: 'Última actualización: 11 de diciembre de 2026',
       intro:
         'DevTab.Dev está pensado para que tu trabajo se quede en tu ordenador. Esta política explica qué hacen con los datos la extensión, su aplicación complementaria y este sitio web, y lo poco que recibimos.',
       sections: [
@@ -432,24 +450,34 @@ export default {
           paragraphs: [
             'Las herramientas se ejecutan en tu navegador y nunca envían lo que escribes, pegas o abres en ellas. Tus ajustes, y el historial de las herramientas mientras lo mantengas activado, se guardan en el almacenamiento de la extensión en tu dispositivo; los secretos del historial se guardan solo cifrados con tu contraseña maestra. Puedes borrarlos en cualquier momento desde la extensión.',
             'La extensión no pide acceso a los sitios que visitas, no inyecta nada en las páginas web y no contiene código de analítica, publicidad ni seguimiento. Todo su código va empaquetado con ella; no carga código de internet.',
-            'Planes Pro. En la versión gratuita, la extensión descarga la lista de planes Pro de nuestro servidor solo cuando pulsas Ver los planes o Reintentar; con Pro, además actualiza la lista cuando abres Configuración y la lista tiene más de un día. La solicitud no contiene nada sobre ti ni sobre lo que haces en las herramientas; tu navegador añade solo lo que añade a cualquier solicitud (tu dirección IP y el nombre y la versión del navegador).',
-            'Licencia Pro. Cuando activas Pro, la extensión envía a nuestro servidor de licencias la clave de licencia que introdujiste y un número aleatorio que crea para esta instalación, para confirmar la compra. Después, aproximadamente una vez por semana mientras usas la extensión, envía solo el número de licencia, el número de esa instalación y un secreto aleatorio emitido para ella. Nunca envía nada de lo que escribes, pegas o abres en las herramientas, ni tus ajustes ni tu historial. Desactivar Pro en Configuración elimina la licencia de este navegador y libera la instalación en el servidor.',
+
+            // English placeholder, to be translated.
+            'Pro plans. In the free version the extension downloads the list of Pro plans from our server only when you press See plans or Try again; with Pro it also refreshes the list when you open Settings and the list is older than a day. The request names at most the language the extension is shown in, and nothing else about you or what you do in the tools; your browser adds only what it adds to any request (your IP address and the browser’s name and version).',
+
+            // English placeholder, to be translated.
+            'Pro licence. When you activate Pro, the extension sends the licence key you entered and a random number it creates for this installation to our licence server, to confirm the purchase. After that, about once a week while you use the extension, it sends only the licence number, that installation number and a random secret issued for it; the answer says whether Pro is still on, or, when a licence has ended, gives the one that replaced it in your account. It also downloads the public keys it checks these answers with. It never sends anything you type, paste or open in the tools, your settings or your history. Deactivating Pro in Settings removes the licence from this browser and frees the installation on the server.',
             'Conexión desde este sitio web. Solo las páginas de este sitio web pueden hablar con la extensión. Cuando has iniciado sesión y conectas Pro desde aquí, la página le pide a la extensión su número de instalación y si Pro está activo, y le entrega la activación que creó para tu cuenta; tras una compra sin cuenta, le entrega la clave de licencia que acaba de mostrarte.',
+            // English placeholder, to be translated.
+            'Scratches. Scratch files are kept in the extension’s storage on your device. With the companion connected they are also kept as files in its folder on your computer, unless you turn that off in Settings. If you turn on Chrome sync for them there, Chrome copies them through your Google account to your other computers; that copy is between you and Google, and we do not receive it.',
           ],
           items: [],
         },
         {
           heading: 'Para qué sirven los permisos de la extensión',
           paragraphs: [
-            'Cada permiso se usa solo para la función indicada aquí. Los opcionales solo se piden cuando activas esa función y se pueden quitar de nuevo; lo que leen se queda en tu dispositivo y nunca se guarda, se registra ni se envía.',
+            // English placeholder, to be translated.
+            'Each permission is used only for the feature named here. The optional ones are asked for only when you switch that feature on, and can be removed again; what they read is never sent to us or to anyone else.',
           ],
           items: [
-            'storage: guarda tus ajustes en tu dispositivo;',
+            // English placeholder, to be translated.
+            'storage: keeps your settings and your work in the extension on your device; with Chrome sync only the scratches, and only if you turn that on;',
             'search: envía una búsqueda que escribes en la nueva pestaña al buscador que elegiste en Chrome;',
             'topSites y favicon (opcionales): los mosaicos de Más visitados y los iconos de los sitios;',
             'history (opcional): los mosaicos de Abiertos recientemente; la extensión nunca modifica tu historial;',
             'sessions y tabs (opcionales): los mosaicos de Cerrados recientemente, solo de este dispositivo;',
-            'nativeMessaging (opcional): comunicarse con la aplicación complementaria de tu ordenador; se pide cuando la conectas;',
+
+            // English placeholder, to be translated.
+            'nativeMessaging (optional): talking to the companion app on your computer, for your projects and the terminal; asked for when you connect it;',
             'sustituir la página de nueva pestaña: la extensión muestra su página de inicio en cada pestaña nueva.',
           ],
         },
@@ -463,13 +491,21 @@ export default {
         {
           heading: 'La aplicación complementaria',
           paragraphs: [
-            'La aplicación complementaria se ejecuta en tu ordenador. Lee solo los repositorios que registras en ella, guarda su historial local en tu ordenador y se comunica con la extensión mediante la mensajería nativa de Chrome. Nada de lo que lee se nos envía. Cuando haces push desde ella, tu ordenador se comunica con tu propio remoto de git, como siempre hace git.',
+            // English placeholder, to be translated.
+            'The companion app runs on your computer and talks only to the extension, through Chrome’s native messaging. It makes no network requests of its own and sends us nothing: when you push or fetch, your own git talks to your remote, as git always does.',
+            // English placeholder, to be translated.
+            'It opens only the repositories you add and the files you open with it yourself, and changes files only where you allow writing. The local history of your files and the copies it makes before a change stay in its folder on your computer.',
+            // English placeholder, to be translated.
+            'The terminal is off until you allow it. Then the extension can open shells on your computer: it passes on what you type in the terminal and shows what the programs print. The companion keeps the recent output of each session in memory so that a closed tab can show it again. None of it is sent to us.',
           ],
           items: [],
         },
         {
           heading: 'Tu cuenta en este sitio web',
-          paragraphs: ['Solo necesitas una cuenta para comprar y administrar Pro. Para ella guardamos:'],
+          paragraphs: [
+            // English placeholder, to be translated.
+            'You need an account only for Pro: for the free trial and to manage a purchase. If you buy without signing in, we open one for the e-mail address you pay with. For it we keep:',
+          ],
           items: [
             'tu dirección de correo electrónico y cómo inicias sesión; con Google, el nombre y la dirección que Google transmite;',
             'cuándo se creó la cuenta y cuándo se inició sesión por última vez;',
@@ -479,7 +515,8 @@ export default {
         {
           heading: 'Compras',
           paragraphs: [
-            'Stripe se encarga de los pagos. Los datos de tu tarjeta, tu dirección de facturación y tu país se quedan con Stripe, nunca con nosotros. A Stripe solo le enviamos un número aleatorio para el pago, el precio que elegiste, el idioma de la página de pago y las direcciones a las que devolverte a nuestro sitio web. Tu dirección de correo electrónico y tu nombre los introduces tú mismo en Stripe.',
+            // English placeholder, to be translated.
+            'Pro is sold through Link, a service of Stripe, which takes the payments. Your card details, billing address and country stay with Stripe, never with us. We send Stripe only a random number for the checkout, the price you chose, the language of the checkout, the addresses to return you to our website and, if you are signed in, the e-mail address of your account. You enter anything else at Stripe yourself.',
             'De Stripe guardamos el número de cliente que vincula tu cuenta con tus pagos, para que puedas administrar la suscripción, y los eventos de pago, que incluyen tu dirección de correo electrónico, durante 90 días.',
           ],
           items: [],
@@ -488,13 +525,16 @@ export default {
           heading: 'Licencias',
           paragraphs: [
             'De cada licencia guardamos su número y de quién es, los números aleatorios de las instalaciones activadas con ella, y cuándo se activó y se comprobó por última vez cada una. No guardamos nada sobre cómo usas las herramientas. Las claves de licencia se guardan solo como hashes. Nuestro servidor de licencias no guarda direcciones IP; las mantiene en memoria unos minutos para limitar la frecuencia con la que una misma dirección puede llamarlo.',
+            // English placeholder, to be translated.
+            'For a free trial we also keep a hash of the e-mail address, from which the address cannot be read, so that each address gets one trial. It stays when the account is deleted.',
           ],
           items: [],
         },
         {
           heading: 'Correos electrónicos',
           paragraphs: [
-            'Enviamos los correos que necesitas: para iniciar sesión o establecer una contraseña, con tu clave de licencia tras una compra, y sobre tu suscripción. Pasan por nuestro servicio de correo.',
+            // English placeholder, to be translated.
+            'We send e-mails you need: to sign in or set a password, after a purchase, and about your subscription or trial. They go through our mail service.',
           ],
           items: [],
         },
@@ -535,7 +575,8 @@ export default {
         {
           heading: 'Tus derechos',
           paragraphs: [
-            'Puedes pedirnos una copia de tus datos, su rectificación o supresión, la limitación u oposición a su uso, y recibirlos en un formato portátil; puedes retirar un consentimiento en cualquier momento. Para eliminar tu cuenta y sus datos, escribe a {email} desde la dirección de la cuenta: la eliminamos en un plazo de 30 días, salvo los registros de compras que la ley nos obliga a conservar. Lo que la extensión y la aplicación complementaria guardan en tu ordenador puedes eliminarlo tú mismo, en sus ajustes o desinstalándolas. También puedes presentar una reclamación ante una autoridad de protección de datos.',
+            // English placeholder, to be translated.
+            'You may ask us for a copy of your data, to correct or delete it, to restrict or object to its use, and to receive it in a portable form; you may withdraw a consent at any time. To delete your account and its data, write to {email} from the address of the account: we delete it within 30 days, except the records of purchases the law requires us to keep and the hash a free trial leaves. You can delete what the extension and the companion app store on your computer yourself, in their settings or by removing them. You may also complain to a data protection authority.',
           ],
           items: [],
         },
@@ -686,6 +727,8 @@ export default {
         { value: '0', label: 'servidores necesarios' },
       ],
     },
+    // English placeholder, to be translated.
+    soon: 'Soon in the Chrome Web Store',
     tools: {
       label: 'En la extensión',
       items: [
@@ -806,6 +849,8 @@ export default {
       titleEm: 'trabaje',
       title2: 'para ti.',
       body: 'Añade DevTab.Dev a Chrome y abre una pestaña nueva.',
+      // English placeholder, to be translated.
+      soonBody: 'DevTab.Dev is on its way to the Chrome Web Store.',
       button: 'Añadir a Chrome',
       note: 'Gratis, sin necesidad de cuenta',
     },

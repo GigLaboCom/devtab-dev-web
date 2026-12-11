@@ -34,18 +34,18 @@ const en = (id: string, path: string, modified: string): DocsPageEntry => ({
 
 /** In the sidebar's order; prev and next follow it. */
 export const docsPages: readonly DocsPageEntry[] = [
-  en('index', 'docs/', '2026-12-09'),
-  en('getting-started', 'docs/getting-started/', '2026-12-09'),
+  en('index', 'docs/', '2026-12-11'),
+  en('getting-started', 'docs/getting-started/', '2026-12-11'),
   en('companion-install', 'docs/companion/install/', '2026-12-10'),
   en('companion', 'docs/companion/', '2026-12-09'),
   en('terminal', 'docs/terminal/', '2026-12-09'),
-  en('projects', 'docs/projects/', '2026-12-09'),
+  en('projects', 'docs/projects/', '2026-12-11'),
   en('tools', 'docs/tools/', '2026-12-09'),
-  en('pro', 'docs/pro/', '2026-12-09'),
-  en('privacy-and-data', 'docs/privacy-and-data/', '2026-12-09'),
-  en('troubleshooting', 'docs/troubleshooting/', '2026-12-10'),
-  en('faq', 'docs/faq/', '2026-12-09'),
-  en('support', 'support/', '2026-12-09'),
+  en('pro', 'docs/pro/', '2026-12-11'),
+  en('privacy-and-data', 'docs/privacy-and-data/', '2026-12-11'),
+  en('troubleshooting', 'docs/troubleshooting/', '2026-12-11'),
+  en('faq', 'docs/faq/', '2026-12-11'),
+  en('support', 'support/', '2026-12-11'),
 ];
 
 /** The language of a documentation page's `x-default` alternate. */
