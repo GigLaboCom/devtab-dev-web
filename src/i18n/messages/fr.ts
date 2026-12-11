@@ -44,11 +44,9 @@ export default {
       freeNote: 'Gratuit pour toujours',
       choose: 'Choisir « {name} »',
       soon: 'Bientôt',
-      // English placeholders, to be translated.
-      current: 'Your plan',
-      switch: 'Switch to {name}',
-      included: 'Included in your plan',
-      // End of the placeholders.
+      current: 'Votre formule',
+      switch: 'Passer à la formule « {name} »',
+      included: 'Inclus dans votre formule',
       notOpen: 'Les achats ne sont pas encore ouverts.',
       trial: 'Essayez Pro gratuitement pendant {days} jours. Aucune carte requise.',
       trialStart: 'Commencer l’essai gratuit',
@@ -169,9 +167,7 @@ export default {
       notForSale: 'Cette formule ne peut pas être achetée pour le moment.',
       plans: 'Voir les formules',
       errorUnavailable: 'Cette formule ne peut pas être achetée pour le moment.',
-      // English placeholders, to be translated.
-      errorOwned: 'You have a paid plan already. Switch it instead of buying another one.',
-      // End of the placeholders.
+      errorOwned: 'Vous avez déjà une formule payante. Changez-en au lieu d’en acheter une autre.',
       errorMembers: 'Choisissez entre {min} et 1000 membres.',
       errorSignedOut: 'Vous n’êtes plus connecté. Reconnectez-vous pour acheter.',
       errorGuestOff: 'L’achat sans compte n’est pas disponible pour le moment. Connectez-vous pour acheter.',
@@ -278,20 +274,18 @@ export default {
       errorSignedOut: 'Vous n’êtes plus connecté. Connectez-vous de nouveau pour gérer votre abonnement.',
       errorUnavailable: 'Impossible d’ouvrir la page du prestataire de paiement. Réessayez plus tard.',
       errorLoad: 'Impossible de charger vos licences. Réessayez plus tard.',
-      // English placeholders, to be translated.
-      switchHeading: 'Switch to {name}',
+      switchHeading: 'Passer à la formule « {name} »',
       switchNow:
-        'You pay the price of {name} today, less the unused part of your current plan. The next page shows the amount before you confirm.',
+        'Vous payez aujourd’hui le prix de la formule « {name} », moins la partie inutilisée de votre formule actuelle. La page suivante affiche le montant avant que vous ne confirmiez.',
       switchLater:
-        '{name} starts on {date}, when the time you’ve paid for is over. Nothing is charged today, and nothing is refunded.',
+        'La formule « {name} » commence le {date}, quand la période que vous avez payée sera terminée. Rien n’est facturé aujourd’hui et rien n’est remboursé.',
       switchLaterNoDate:
-        '{name} starts when the time you’ve paid for is over. Nothing is charged today, and nothing is refunded.',
+        'La formule « {name} » commence quand la période que vous avez payée sera terminée. Rien n’est facturé aujourd’hui et rien n’est remboursé.',
       switchLifetime:
-        'You pay the price of {name} once, less the unused part of your current plan. Your subscription then cancels by itself, with no further charges.',
-      switchSame: '{name} is the plan you have.',
-      switchNothing: 'You have {name}: there is nothing to switch.',
-      errorNotSubscription: 'This licence has no active subscription to switch.',
-      // End of the placeholders.
+        'Vous payez le prix de la formule « {name} » une seule fois, moins la partie inutilisée de votre formule actuelle. Votre abonnement s’annule ensuite de lui-même, sans autre prélèvement.',
+      switchSame: 'La formule « {name} » est celle que vous avez déjà.',
+      switchNothing: 'Vous avez la formule « {name} » : il n’y a rien à changer.',
+      errorNotSubscription: 'Cette licence n’a aucun abonnement actif à changer.',
     },
     terms: {
       title: 'Conditions d’utilisation',

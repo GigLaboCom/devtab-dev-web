@@ -44,11 +44,9 @@ export default {
       freeNote: 'Für immer kostenlos',
       choose: '{name} wählen',
       soon: 'Bald',
-      // English placeholders, to be translated.
-      current: 'Your plan',
-      switch: 'Switch to {name}',
-      included: 'Included in your plan',
-      // End of the placeholders.
+      current: 'Ihr Tarif',
+      switch: 'Zu „{name}“ wechseln',
+      included: 'In Ihrem Tarif enthalten',
       notOpen: 'Käufe sind noch nicht möglich.',
       trial: 'Testen Sie Pro {days} Tage kostenlos. Keine Karte nötig.',
       trialStart: 'Kostenlose Testphase starten',
@@ -169,9 +167,7 @@ export default {
       notForSale: 'Dieser Tarif kann jetzt nicht gekauft werden.',
       plans: 'Tarife ansehen',
       errorUnavailable: 'Dieser Tarif kann jetzt nicht gekauft werden.',
-      // English placeholders, to be translated.
-      errorOwned: 'You have a paid plan already. Switch it instead of buying another one.',
-      // End of the placeholders.
+      errorOwned: 'Sie haben bereits einen kostenpflichtigen Tarif. Wechseln Sie ihn, statt einen weiteren zu kaufen.',
       errorMembers: 'Wählen Sie {min} bis 1000 Mitglieder.',
       errorSignedOut: 'Sie sind nicht mehr angemeldet. Melden Sie sich erneut an, um zu kaufen.',
       errorGuestOff: 'Kaufen ohne Konto ist gerade nicht möglich. Melden Sie sich zum Kaufen an.',
@@ -278,20 +274,18 @@ export default {
       errorSignedOut: 'Sie sind nicht mehr angemeldet. Melden Sie sich erneut an, um Ihr Abonnement zu verwalten.',
       errorUnavailable: 'Die Seite des Zahlungsanbieters konnte nicht geöffnet werden. Versuchen Sie es später erneut.',
       errorLoad: 'Ihre Lizenzen konnten nicht geladen werden. Versuchen Sie es später erneut.',
-      // English placeholders, to be translated.
-      switchHeading: 'Switch to {name}',
+      switchHeading: 'Zu „{name}“ wechseln',
       switchNow:
-        'You pay the price of {name} today, less the unused part of your current plan. The next page shows the amount before you confirm.',
+        'Sie zahlen heute den Preis von „{name}“ abzüglich des nicht genutzten Teils Ihres aktuellen Tarifs. Der Betrag steht auf der nächsten Seite, bevor Sie bestätigen.',
       switchLater:
-        '{name} starts on {date}, when the time you’ve paid for is over. Nothing is charged today, and nothing is refunded.',
+        '„{name}“ beginnt am {date}, wenn der bezahlte Zeitraum abgelaufen ist. Heute wird nichts abgebucht und nichts erstattet.',
       switchLaterNoDate:
-        '{name} starts when the time you’ve paid for is over. Nothing is charged today, and nothing is refunded.',
+        '„{name}“ beginnt, wenn der bezahlte Zeitraum abgelaufen ist. Heute wird nichts abgebucht und nichts erstattet.',
       switchLifetime:
-        'You pay the price of {name} once, less the unused part of your current plan. Your subscription then cancels by itself, with no further charges.',
-      switchSame: '{name} is the plan you have.',
-      switchNothing: 'You have {name}: there is nothing to switch.',
-      errorNotSubscription: 'This licence has no active subscription to switch.',
-      // End of the placeholders.
+        'Sie zahlen den Preis von „{name}“ einmalig, abzüglich des nicht genutzten Teils Ihres aktuellen Tarifs. Danach endet Ihr Abonnement von selbst, es fallen keine weiteren Zahlungen an.',
+      switchSame: '„{name}“ ist der Tarif, den Sie haben.',
+      switchNothing: 'Sie haben „{name}“: Es gibt nichts zu wechseln.',
+      errorNotSubscription: 'Diese Lizenz hat kein aktives Abonnement, von dem aus gewechselt werden kann.',
     },
     terms: {
       title: 'Nutzungsbedingungen',

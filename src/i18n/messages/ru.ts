@@ -39,11 +39,9 @@ export default {
       freeNote: 'Бесплатно навсегда',
       choose: 'Выбрать тариф «{name}»',
       soon: 'Скоро',
-      // English placeholders, to be translated.
-      current: 'Your plan',
-      switch: 'Switch to {name}',
-      included: 'Included in your plan',
-      // End of the placeholders.
+      current: 'Ваш тариф',
+      switch: 'Перейти на «{name}»',
+      included: 'Входит в ваш тариф',
       notOpen: 'Покупка пока не открыта.',
       trial: 'Попробуйте Pro бесплатно {days} дн. Карта не нужна.',
       trialStart: 'Начать бесплатный пробный период',
@@ -163,9 +161,7 @@ export default {
       notForSale: 'Этот план сейчас купить нельзя.',
       plans: 'Посмотреть планы',
       errorUnavailable: 'Этот план сейчас купить нельзя.',
-      // English placeholders, to be translated.
-      errorOwned: 'You have a paid plan already. Switch it instead of buying another one.',
-      // End of the placeholders.
+      errorOwned: 'У вас уже есть платный тариф. Перейдите на другой, а не покупайте второй.',
       errorMembers: 'Выберите от {min} до 1000 участников.',
       errorSignedOut: 'Вы больше не вошли. Войдите снова, чтобы купить.',
       errorGuestOff: 'Покупка без учётной записи сейчас недоступна. Войдите, чтобы купить.',
@@ -268,20 +264,18 @@ export default {
       errorSignedOut: 'Вы больше не вошли. Войдите снова, чтобы управлять подпиской.',
       errorUnavailable: 'Не удалось открыть страницу платёжного сервиса. Попробуйте позже.',
       errorLoad: 'Не удалось загрузить лицензии. Попробуйте позже.',
-      // English placeholders, to be translated.
-      switchHeading: 'Switch to {name}',
+      switchHeading: 'Переход на «{name}»',
       switchNow:
-        'You pay the price of {name} today, less the unused part of your current plan. The next page shows the amount before you confirm.',
+        'Сегодня вы платите цену тарифа «{name}» за вычетом неиспользованной части текущего тарифа. Сумма будет показана на следующей странице, до подтверждения.',
       switchLater:
-        '{name} starts on {date}, when the time you’ve paid for is over. Nothing is charged today, and nothing is refunded.',
+        'Тариф «{name}» начнётся {date}, когда закончится оплаченный срок. Сегодня ничего не списывается и ничего не возвращается.',
       switchLaterNoDate:
-        '{name} starts when the time you’ve paid for is over. Nothing is charged today, and nothing is refunded.',
+        'Тариф «{name}» начнётся, когда закончится оплаченный срок. Сегодня ничего не списывается и ничего не возвращается.',
       switchLifetime:
-        'You pay the price of {name} once, less the unused part of your current plan. Your subscription then cancels by itself, with no further charges.',
-      switchSame: '{name} is the plan you have.',
-      switchNothing: 'You have {name}: there is nothing to switch.',
-      errorNotSubscription: 'This licence has no active subscription to switch.',
-      // End of the placeholders.
+        'Вы платите цену тарифа «{name}» один раз за вычетом неиспользованной части текущего тарифа. После этого подписка отменяется сама, и больше ничего не списывается.',
+      switchSame: 'У вас уже тариф «{name}».',
+      switchNothing: 'У вас тариф «{name}»: переходить не на что.',
+      errorNotSubscription: 'У этой лицензии нет действующей подписки, с которой можно перейти.',
     },
     /** /terms/: условия использования; рабочий текст, ждёт владельца. */
     terms: {
