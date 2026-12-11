@@ -63,7 +63,7 @@
         ],
         "v": 1
       },
-      "bytes": 1088,
+      "bytes": 1089,
       "env": "dev",
       "expect": {
         "production": {
@@ -157,7 +157,7 @@
         ],
         "v": 1
       },
-      "bytes": 1094,
+      "bytes": 1095,
       "env": "dev",
       "expect": {
         "production": {
@@ -213,7 +213,7 @@
         ],
         "v": 1
       },
-      "bytes": 350,
+      "bytes": 351,
       "env": "staging",
       "expect": {
         "production": {
@@ -336,7 +336,7 @@
         ],
         "v": 1
       },
-      "bytes": 1420,
+      "bytes": 1421,
       "env": "dev",
       "expect": {
         "production": {
