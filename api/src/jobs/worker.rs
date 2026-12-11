@@ -17,7 +17,7 @@ use tokio::sync::watch;
 use tokio::task::JoinHandle;
 
 use crate::mail::{MailError, compose};
-use crate::payments::biz;
+use crate::payments::biz::{self, BIZ_EVENT};
 use crate::payments::check::{self, Paid};
 use crate::payments::process::{self, CANCEL_SUBSCRIPTION, ProcessError};
 use crate::state::AppState;
@@ -41,7 +41,7 @@ pub use crate::mail::queue::MAIL;
 
 /// The kinds of jobs this worker runs now; a job of any other kind waits.
 pub fn runs(state: &AppState) -> Vec<&'static str> {
-    let mut kinds = vec![PROCESS_EVENT, PAYMENT_CHECK, CANCEL_SUBSCRIPTION];
+    let mut kinds = vec![PROCESS_EVENT, PAYMENT_CHECK, CANCEL_SUBSCRIPTION, BIZ_EVENT];
     if state.mailer.is_some() {
         kinds.push(MAIL);
     }
@@ -80,46 +80,49 @@ pub async fn run_due(state: &AppState) -> Result<usize, sqlx::Error> {
             tx.rollback().await?;
             break;
         };
-        let lines = run_one(state, &mut tx, &job, now).await?;
+        let line = run_one(state, &mut tx, &job, now).await?;
         tx.commit().await?;
-        // Business events only once their change is committed.
-        for line in lines {
-            tracing::info!("{line}");
+        // Only once the job is committed as done, so that none is written twice.
+        if let Some(line) = line {
+            biz::write(&line);
         }
         ran += 1;
     }
     Ok(ran)
 }
 
-/// Runs one job in a savepoint; the business event lines to write once the
+/// Runs one job in a savepoint; the business event's line to write once the
 /// caller's transaction commits.
 async fn run_one(
     state: &AppState,
     conn: &mut PgConnection,
     job: &jobs::JobRow,
     now: OffsetDateTime,
-) -> Result<Vec<String>, sqlx::Error> {
+) -> Result<Option<String>, sqlx::Error> {
     let mut savepoint = conn.begin().await?;
     let result = match job.kind.as_str() {
-        PROCESS_EVENT => process_event(state, &mut savepoint, &job.payload, now).await,
+        PROCESS_EVENT => process_event(state, &mut savepoint, &job.payload, now)
+            .await
+            .map(|()| None),
+        BIZ_EVENT => biz_event(&mut savepoint, &job.payload).await,
         PAYMENT_CHECK => payment_check(state, &mut savepoint, &job.payload, now)
             .await
-            .map(|()| Vec::new()),
+            .map(|()| None),
         CANCEL_SUBSCRIPTION => cancel_subscription(state, &mut savepoint, &job.payload)
             .await
-            .map(|()| Vec::new()),
+            .map(|()| None),
         MAIL => send_mail(state, &mut savepoint, job, now)
             .await
-            .map(|()| Vec::new()),
+            .map(|()| None),
         other => Err(ProcessError::Permanent(format!(
             "unknown job kind `{other}`"
         ))),
     };
     match result {
-        Ok(lines) => {
+        Ok(line) => {
             savepoint.commit().await?;
             jobs::complete(&mut *conn, job.id, now).await?;
-            Ok(lines)
+            Ok(line)
         }
         Err(err) => {
             savepoint.rollback().await?;
@@ -147,18 +150,18 @@ async fn run_one(
                 }
                 events::fail(&mut *conn, event, &message, retry.is_none()).await?;
             }
-            Ok(Vec::new())
+            Ok(None)
         }
     }
 }
 
-/// Processes a stored event; its business event lines (a sale, a refund).
+/// Processes a stored event.
 async fn process_event(
     state: &AppState,
     conn: &mut PgConnection,
     payload: &Value,
     now: OffsetDateTime,
-) -> Result<Vec<String>, ProcessError> {
+) -> Result<(), ProcessError> {
     let id = payload
         .get("event")
         .and_then(Value::as_i64)
@@ -197,18 +200,27 @@ async fn process_event(
         )
         .await?;
     }
-    let sales = report.changes.iter().filter_map(|change| match change {
-        process::LicenceChange::Issued(id) => Some((biz::BizEvent::Purchased, *id)),
-        _ => None,
-    });
-    let refunds = report.revoked.iter().map(|id| (biz::BizEvent::Refund, *id));
-    let mut lines = Vec::new();
-    for (event, licence) in sales.chain(refunds) {
-        if let Some(sale) = licences::sale_of(&mut *conn, licence).await? {
-            lines.push(biz::line(event, &sale));
-        }
+    Ok(())
+}
+
+/// The line of a business event, when it still holds: none when its licence
+/// is gone, or when a purchase replaced the trial that would have expired.
+async fn biz_event(
+    conn: &mut PgConnection,
+    payload: &Value,
+) -> Result<Option<String>, ProcessError> {
+    let (event, id) = biz::parse(payload)
+        .ok_or_else(|| ProcessError::Permanent("the job names no business event".to_owned()))?;
+    let Some(licence) = licences::find_for_mail(&mut *conn, id).await? else {
+        return Ok(None);
+    };
+    if !event.holds(&licence) {
+        tracing::info!(event = event.as_str(), "business event skipped");
+        return Ok(None);
     }
-    Ok(lines)
+    Ok(licences::sale_of(&mut *conn, id)
+        .await?
+        .map(|sale| biz::line(event, &sale)))
 }
 
 /// Reads a `payment_check` job's payment.

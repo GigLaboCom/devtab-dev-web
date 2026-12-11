@@ -1548,6 +1548,18 @@ templates` says what it would create or update in the instance;
 (<locale>)`) and prints `DEVTAB_MAIL_LISTMONK_TEMPLATES=…` for the deploy
   configuration.
 
+### Business events
+
+A trial that starts or runs out, a sale, a renewal, a change of plan, a
+cancellation, a failed payment and a refund each become one line on the
+standard output, `BIZEVENT {json}` (`api/src/payments/biz.rs`), which Grafana
+reads from the logs into the owner's chat and dashboard (the format and the
+names: smblob-cluster's `docs/business-events.md`). It is a job of the queue,
+`biz_event`, added in the transaction that makes it true. The line is written
+bare, beside the JSON log: inside a JSON record its quotes are escaped and
+Grafana's rule drops it. It says the plan and the licence's id, never the
+buyer.
+
 ### Connecting the extension
 
 The licence key stays the way in that always works; the usual way is the

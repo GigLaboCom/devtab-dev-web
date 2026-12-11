@@ -30,6 +30,7 @@ use devtab_api::clock::{Clock as _, ManualClock, SharedClock};
 use devtab_api::jobs::worker;
 use devtab_api::licence::signer;
 use devtab_api::mail::MailKind;
+use devtab_api::payments::biz::BizEvent;
 use devtab_api::payments::check::{self, Paid, Verdict};
 use devtab_api::payments::process::{self, ProcessError, Processed};
 use devtab_api::payments::stripe::keys::{ApiKey, WebhookSecret};
@@ -369,7 +370,27 @@ impl World {
         .unwrap()
     }
 
+    /// The business events of a licence, in their order.
+    async fn biz_events_of(&mut self, licence: Uuid) -> Vec<String> {
+        sqlx::query_scalar(
+            "select payload->>'event' from app.jobs
+             where kind = 'biz_event' and payload->>'licence' = $1::text order by run_at, id",
+        )
+        .bind(licence)
+        .fetch_all(&mut self.owner)
+        .await
+        .unwrap()
+    }
+
     async fn clean(mut self) {
+        sqlx::query(
+            "delete from app.jobs where kind = 'biz_event' and (payload->>'licence')::uuid in
+               (select id from app.licences where plan_id = $1)",
+        )
+        .bind(&self.plan)
+        .execute(&mut self.owner)
+        .await
+        .unwrap();
         sqlx::query(
             "delete from app.jobs where kind = 'payment_check' and (
                payload->>'subscription' in
@@ -616,6 +637,11 @@ async fn renewals_overdue_payments_and_refunds_follow_the_subscription() {
         row.get::<Option<String>, _>("revoke_reason").as_deref(),
         Some("refund")
     );
+    let licence: Uuid = row.get("id");
+    assert_eq!(
+        world.biz_events_of(licence).await,
+        ["purchased", "payment-failed", "payment-recovered", "refund"]
+    );
 
     // Ignored events are marked so.
     let event = world
@@ -794,6 +820,8 @@ async fn a_lifetime_purchase_issues_one_licence_without_an_end_and_a_refund_revo
     assert_eq!(licence.get::<String, _>("status"), "active");
     assert_eq!(licence.get::<Option<OffsetDateTime>, _>("paid_until"), None);
     assert_eq!(licence.get::<Option<Uuid>, _>("user_id"), Some(buyer));
+    let events = world.biz_events_of(licence.get("id")).await;
+    assert_eq!(events, ["purchased"], "said once for two events");
     let status: String = sqlx::query_scalar("select status from app.checkouts where id = $1")
         .bind(checkout)
         .fetch_one(&mut world.owner)
@@ -2582,6 +2610,10 @@ async fn a_trial_is_once_per_inbox_never_after_a_purchase_and_ends_by_itself() {
             ("trial-ended", 0)
         ]
     );
+    assert_eq!(
+        world.biz_events_of(row.id).await,
+        ["trial-started", "trial-expired"]
+    );
     let started = world.payload_of(row.id, "trial-started").await;
     let mail = composed(&world, &started, now).await.expect("sent");
     assert_eq!(mail.locale, "ru");
@@ -2685,6 +2717,16 @@ async fn buying_during_a_trial_ends_it_and_skips_its_reminders() {
             "{kind} is skipped"
         );
     }
+
+    let replaced = devtab_api::store::licences::find_for_mail(&mut world.owner, trial.id)
+        .await
+        .unwrap()
+        .unwrap();
+    assert!(BizEvent::TrialStarted.holds(&replaced));
+    assert!(
+        !BizEvent::TrialExpired.holds(&replaced),
+        "bought, not expired"
+    );
 
     // The worker sends what is due now: the trial's start (skipped: it is
     // over) and the welcome of the paid licence, to the account's address.
@@ -2803,6 +2845,16 @@ async fn a_subscription_s_mails_come_once_for_each_change_and_only_while_true() 
             "subscription-cancelled",
             "subscription-ended",
             "renewal-reminder"
+        ]
+    );
+    assert_eq!(
+        world.biz_events_of(licence).await,
+        [
+            "purchased",
+            "payment-failed",
+            "payment-recovered",
+            "cancelled",
+            "ended"
         ]
     );
     world.clean().await;
@@ -3568,6 +3620,11 @@ async fn a_subscription_becomes_the_lifetime_plan_for_less_and_ends_by_itself() 
     world.process(&double, event, now).await.unwrap();
     let after = licences_of_person(&mut world.owner, buyer).await;
     assert_eq!(after[0].get::<String, _>("status"), "revoked");
+    assert_eq!(
+        world.biz_events_of(after[0].get("id")).await,
+        ["purchased", "purchased", "refund"],
+        "the subscription, then the lifetime plan; the subscription's own end is no event"
+    );
     clean_both(world, lifetime).await;
 }
 

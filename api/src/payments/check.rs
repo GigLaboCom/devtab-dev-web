@@ -21,6 +21,7 @@ use sqlx::PgConnection;
 use time::OffsetDateTime;
 use uuid::Uuid;
 
+use super::biz;
 use super::process::{self, Hooks, LicenceChange, ProcessError};
 use super::{EventSource, SubscriptionStatus};
 use crate::store::licences;
@@ -241,8 +242,8 @@ pub async fn reconcile_daily(
     Ok(tally)
 }
 
-/// Writes the `payment_outcome` line of a check: at level error when money
-/// has no licence.
+/// Writes the `payment_outcome` line of a check: at level error, and as a
+/// business event too, when money has no licence.
 pub fn log_check(provider: &str, task: &str, paid: &Paid, verdict: Verdict) {
     let (subscription, checkout) = match paid {
         Paid::Subscription(id) => (Some(id.as_str()), None),
@@ -250,6 +251,7 @@ pub fn log_check(provider: &str, task: &str, paid: &Paid, verdict: Verdict) {
     };
     let outcome = verdict.outcome();
     if verdict == Verdict::PaidWithoutLicence {
+        biz::write(&biz::access_failed(paid));
         tracing::error!(
             provider,
             event_type = task,

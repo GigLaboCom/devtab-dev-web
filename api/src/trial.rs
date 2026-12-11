@@ -22,7 +22,8 @@
 //!   replaces it, and the trial's reminders are skipped when they come due.
 //!
 //! Starting one queues its mails: trial-started now, trial-ending
-//! `DEVTAB_MAIL_TRIAL_REMIND_DAYS` before its end, trial-ended at its end.
+//! `DEVTAB_MAIL_TRIAL_REMIND_DAYS` before its end, trial-ended at its end; and
+//! its business events (`payments::biz`), started now and expired at its end.
 
 use serde_json::json;
 use sha2::{Digest as _, Sha256};
@@ -33,6 +34,7 @@ use crate::http::error::AppError;
 use crate::licence::key;
 use crate::mail::queue::{self, To};
 use crate::mail::{MailKind, MailSchedule};
+use crate::payments::biz::{self, BizEvent};
 use crate::store::licences::{self, NewLicence};
 use crate::store::{plans, users};
 
@@ -141,6 +143,8 @@ pub async fn start(
     .await?;
 
     queue_mails(conn, schedule, user, id, locale, ends_at, now).await?;
+    biz::queue(&mut *conn, BizEvent::TrialStarted, id, now).await?;
+    biz::queue(&mut *conn, BizEvent::TrialExpired, id, ends_at).await?;
     tracing::info!(lid = %lid, plan = %plan.id, days = settings.days, "trial started");
     Ok(StartedTrial {
         lid,

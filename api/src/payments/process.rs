@@ -49,6 +49,7 @@ use sqlx::PgConnection;
 use time::{Duration, OffsetDateTime};
 use uuid::Uuid;
 
+use super::biz::{self, BizEvent};
 use super::reconcile::{Decision, LicenceState, LicenceStatus, reconcile};
 use super::{
     EventSource, PaymentSnapshot, ProviderError, Signal, SubscriptionSnapshot, SubscriptionStatus,
@@ -408,7 +409,7 @@ pub async fn sync_subscription(
                 licence.seats = seats;
                 licence.next_plan_id = next_plan;
                 licences::apply_subscription(&mut *conn, &licence).await?;
-                queue_subscription_mails(conn, hooks.schedule, Some(&was), &licence, now).await?;
+                tell_of_subscription(conn, hooks.schedule, Some(&was), &licence, now).await?;
                 LicenceChange::Updated(licence.id)
             }
         }
@@ -619,6 +620,7 @@ async fn replace_subscription(
         now,
     )
     .await?;
+    biz::queue(&mut *conn, BizEvent::Purchased, licence, now).await?;
     tracing::info!(plan = %plan.id, provider, subscription, "a subscription became the lifetime plan");
     Ok(Some(licence))
 }
@@ -703,11 +705,12 @@ async fn issue_from_checkout(
     .await?;
     let key = id.to_string();
     queue_owner_mail(conn, id, "sale", &key, second.as_deref(), now).await?;
+    biz::queue(&mut *conn, BizEvent::Purchased, id, now).await?;
     if let Some(subscription) = purchase.subscription
         && let Some(licence) =
             licences::find_by_subscription_for_update(&mut *conn, provider, subscription).await?
     {
-        queue_subscription_mails(conn, hooks.schedule, None, &licence, now).await?;
+        tell_of_subscription(conn, hooks.schedule, None, &licence, now).await?;
     }
     Ok(id)
 }
@@ -748,18 +751,24 @@ async fn next_plan(
         .map(|price| price.plan_id))
 }
 
-/// The mails a change of a subscription's licence from `was` (none: just
-/// issued) to `now_licence` calls for, each once: payment failed (it became
+/// The business events ([`biz::happened`]) and the mails a change of a
+/// subscription's licence from `was` (none: just issued) to `now_licence`
+/// calls for, each mail once: payment failed (it became
 /// overdue), cancelled (it stopped renewing), ended, and, for a yearly plan,
 /// the reminder `schedule.renewal_remind_days` before a renewal (for each new
 /// period end). Whether each is still due is checked again when it is sent.
-async fn queue_subscription_mails(
+async fn tell_of_subscription(
     conn: &mut PgConnection,
     schedule: &MailSchedule,
     was: Option<&SubscriptionLicence>,
     now_licence: &SubscriptionLicence,
     now: OffsetDateTime,
 ) -> Result<(), ProcessError> {
+    if let Some(was) = was {
+        for event in biz::happened(was, now_licence) {
+            biz::queue(&mut *conn, event, now_licence.id, now).await?;
+        }
+    }
     let (Some(user), Some(mail)) = (
         now_licence.user_id,
         licences::find_for_mail(&mut *conn, now_licence.id).await?,
@@ -1119,6 +1128,7 @@ pub async fn revoke(
         return Ok(None);
     }
     queue_owner_mail(conn, licence, "refund", &licence.to_string(), None, now).await?;
+    biz::queue(&mut *conn, BizEvent::Refund, licence, now).await?;
     tracing::info!(
         provider = source.id(),
         "licence revoked after a refund or a lost dispute"
