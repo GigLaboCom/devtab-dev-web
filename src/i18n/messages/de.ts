@@ -253,8 +253,7 @@ export default {
       statusEnded: 'Beendet',
       statusRevoked: 'Widerrufen',
       renews: 'Verlängert sich am {date}.',
-      // English placeholder, to be translated.
-      nextPlan: '{name} starts on {date}.',
+      nextPlan: '{name} beginnt am {date}.',
       endsOn: 'Endet am {date}.',
       endedOn: 'Endete am {date}.',
       trialEnds: 'Die Testphase endet am {date}.',
@@ -304,23 +303,18 @@ export default {
           items: [
             'Entwickler-Tools auf der Seite „Neuer Tab“, die offline in Ihrem Browser funktionieren;',
 
-            // English placeholder, to be translated.
-            'an optional companion app on your computer that gives the extension your local repositories (files, changes, commits) and a terminal;',
+            'einer optionalen Begleit-App auf Ihrem Computer, die der Erweiterung Ihre lokalen Repositories (Dateien, Änderungen, Commits) und ein Terminal bereitstellt;',
 
-            // English placeholder, to be translated.
-            'Pro, a paid plan that adds memory to the tools (their history, saved options) and more; the plans page lists it all.',
+            'Pro, einem kostenpflichtigen Tarif, der den Tools ein Gedächtnis gibt (ihr Verlauf, gespeicherte Optionen) und mehr; die Tarifseite listet alles auf.',
           ],
         },
         {
           heading: 'Tarife und Preise',
           paragraphs: [
-            // English placeholder, to be translated.
-            'Every tool is free and works in full, without an account. Pro is a subscription paid monthly or annually, or Lifetime: paid once, with no renewal and no end date. Where team plans are offered, they are paid per member.',
+            'Jedes Tool ist kostenlos und funktioniert vollständig, ohne Konto. Pro ist ein Abonnement, das monatlich oder jährlich bezahlt wird, oder Lifetime: einmal bezahlt, ohne Verlängerung und ohne Enddatum. Wo Team-Tarife angeboten werden, werden sie pro Mitglied bezahlt.',
 
-            // English placeholder, to be translated.
-            'Prices on the plans page are without VAT. The checkout adds the VAT that applies to you and shows the total before you pay.',
-            // English placeholder, to be translated.
-            'You can change your plan in your account. A change from monthly to annual, or to Lifetime, takes effect at once: you pay the new price less the unused part of the period you have paid for, and Lifetime ends the subscription. A change from annual to monthly takes effect when the paid year is over, with no refund.',
+            'Die Preise auf der Tarifseite verstehen sich ohne MwSt. Beim Bezahlen wird die für Sie geltende MwSt. hinzugefügt und der Gesamtbetrag vor der Zahlung angezeigt.',
+            'Sie können Ihren Tarif in Ihrem Konto wechseln. Ein Wechsel von monatlich auf jährlich oder auf Lifetime gilt sofort: Sie zahlen den neuen Preis abzüglich des nicht genutzten Teils des bereits bezahlten Zeitraums, und Lifetime beendet das Abonnement. Ein Wechsel von jährlich auf monatlich gilt, wenn das bezahlte Jahr abgelaufen ist, ohne Erstattung.',
           ],
           items: [],
         },
@@ -334,8 +328,7 @@ export default {
         {
           heading: 'Ihr Konto',
           paragraphs: [
-            // English placeholder, to be translated.
-            'The extension needs no account. The free trial and managing Pro need one on this website. Where it is offered, you can buy without signing in: the licence goes to the account of the e-mail address you pay with, and if there is none, we open one and e-mail you a link to it.',
+            'Die Erweiterung braucht kein Konto. Die kostenlose Testphase und die Verwaltung von Pro brauchen eines auf dieser Website. Wo es angeboten wird, können Sie ohne Anmeldung kaufen: Die Lizenz geht an das Konto der E-Mail-Adresse, mit der Sie bezahlen, und wenn es keines gibt, eröffnen wir eines und senden Ihnen per E-Mail einen Link dazu.',
             'Halten Sie Ihre Anmeldedaten geheim: Sie sind dafür verantwortlich, was mit Ihrem Konto geschieht. Wir können ein Konto sperren oder schließen, das gegen diese Bedingungen verstößt.',
           ],
           items: [],
@@ -343,8 +336,7 @@ export default {
         {
           heading: 'Lizenzschlüssel',
           paragraphs: [
-            // English placeholder, to be translated.
-            'A purchase gives you a licence key that turns on Pro in the extension. A licence works in a limited number of browsers at a time; deactivating Pro in one of them in the extension frees its place.',
+            'Ein Kauf gibt Ihnen einen Lizenzschlüssel, der Pro in der Erweiterung einschaltet. Eine Lizenz funktioniert in einer begrenzten Anzahl von Browsern gleichzeitig; wenn Sie Pro in einem davon in der Erweiterung deaktivieren, wird dessen Platz frei.',
             'Veröffentlichen oder verkaufen Sie Ihren Schlüssel nicht weiter. Wir können einen Schlüssel widerrufen, der öffentlich geteilt wird, und eine Lizenz endet, wenn ihre Zahlung erstattet oder angefochten wird.',
           ],
           items: [],
@@ -361,16 +353,14 @@ export default {
         {
           heading: 'Zahlungen',
           paragraphs: [
-            // English placeholder, to be translated.
-            'Pro is sold through Link, a service of Stripe, as the checkout shows before you pay. Link’s terms apply to the sale, the receipts and payment support, and your bank statement may name Link. We never see or store your card details.',
+            'Pro wird über Link verkauft, einen Dienst von Stripe, wie der Bezahlvorgang vor der Zahlung zeigt. Für den Verkauf, die Belege und den Zahlungssupport gelten die Bedingungen von Link, und auf Ihrem Kontoauszug kann Link stehen. Ihre Kartendaten sehen oder speichern wir nie.',
           ],
           items: [],
         },
         {
           heading: 'Verlängerung und Kündigung',
           paragraphs: [
-            // English placeholder, to be translated.
-            'A subscription renews at the end of each period until you cancel it. You can cancel at any time from your account; Pro stays on until the end of the period you paid for. Lifetime does not renew: there is nothing to cancel.',
+            'Ein Abonnement verlängert sich am Ende jedes Zeitraums, bis Sie es kündigen. Sie können jederzeit in Ihrem Konto kündigen; Pro bleibt bis zum Ende des bezahlten Zeitraums eingeschaltet. Lifetime verlängert sich nicht: Es gibt nichts zu kündigen.',
             'Wenn Pro endet, wird nichts gelöscht, was Sie in der Erweiterung gespeichert haben.',
           ],
           items: [],
@@ -378,11 +368,9 @@ export default {
         {
           heading: 'Erstattungen',
           paragraphs: [
-            // English placeholder, to be translated.
-            'If you are a consumer in the EU, the law may give you 14 days to withdraw from a purchase; these terms do not take that right away, and you are not asked to give it up at checkout. Beyond that, a period that has started is not refunded.',
+            'Wenn Sie Verbraucher in der EU sind, kann Ihnen das Gesetz 14 Tage geben, um vom Kauf zurückzutreten; diese Bedingungen nehmen Ihnen dieses Recht nicht, und beim Bezahlen werden Sie nicht gebeten, darauf zu verzichten. Darüber hinaus wird ein begonnener Zeitraum nicht erstattet.',
 
-            // English placeholder, to be translated.
-            'If Pro does not work as described, write to us at {email} and we will put it right or refund you. You can also ask Link, which sold it, about a payment; in some cases Link refunds one itself.',
+            'Wenn Pro nicht wie beschrieben funktioniert, schreiben Sie uns an {email}, und wir bringen es in Ordnung oder erstatten Ihnen den Betrag. Sie können auch Link, der es verkauft hat, zu einer Zahlung fragen; in manchen Fällen erstattet Link selbst.',
           ],
           items: [],
         },
@@ -459,33 +447,27 @@ export default {
             'Die Tools laufen in Ihrem Browser und senden nie, was Sie in ihnen eingeben, einfügen oder öffnen. Ihre Einstellungen und der Verlauf der Tools, solange Sie ihn eingeschaltet lassen, liegen im Speicher der Erweiterung auf Ihrem Gerät; Geheimnisse im Verlauf werden nur mit Ihrem Master-Passwort verschlüsselt gespeichert. Sie können sie jederzeit in der Erweiterung löschen.',
             'Die Erweiterung verlangt keinen Zugriff auf die Websites, die Sie besuchen, fügt nichts in Webseiten ein und enthält keinen Code für Analyse, Werbung oder Tracking. Ihr gesamter Code ist mit ihr verpackt; sie lädt keinen Code aus dem Internet.',
 
-            // English placeholder, to be translated.
-            'Pro plans. In the free version the extension downloads the list of Pro plans from our server only when you press See plans or Try again; with Pro it also refreshes the list when you open Settings and the list is older than a day. The request names at most the language the extension is shown in, and nothing else about you or what you do in the tools; your browser adds only what it adds to any request (your IP address and the browser’s name and version).',
+            'Pro-Tarife. In der kostenlosen Version lädt die Erweiterung die Liste der Pro-Tarife nur dann von unserem Server, wenn Sie auf Tarife ansehen oder Erneut versuchen klicken; mit Pro aktualisiert sie die Liste außerdem beim Öffnen der Einstellungen, wenn sie älter als einen Tag ist. Die Anfrage nennt höchstens die Sprache, in der die Erweiterung angezeigt wird, und sonst nichts über Sie oder darüber, was Sie in den Tools tun; Ihr Browser fügt nur hinzu, was er jeder Anfrage hinzufügt (Ihre IP-Adresse sowie Name und Version des Browsers).',
 
-            // English placeholder, to be translated.
-            'Pro licence. When you activate Pro, the extension sends the licence key you entered and a random number it creates for this installation to our licence server, to confirm the purchase. After that, about once a week while you use the extension, it sends only the licence number, that installation number and a random secret issued for it; the answer says whether Pro is still on, or, when a licence has ended, gives the one that replaced it in your account. It also downloads the public keys it checks these answers with. It never sends anything you type, paste or open in the tools, your settings or your history. Deactivating Pro in Settings removes the licence from this browser and frees the installation on the server.',
+            'Pro-Lizenz. Wenn Sie Pro aktivieren, sendet die Erweiterung den eingegebenen Lizenzschlüssel und eine Zufallszahl, die sie für diese Installation erzeugt, an unseren Lizenzserver, um den Kauf zu bestätigen. Danach sendet sie, etwa einmal pro Woche, solange Sie die Erweiterung nutzen, nur die Lizenznummer, diese Installationsnummer und ein dafür ausgestelltes zufälliges Geheimnis; die Antwort besagt, ob Pro noch eingeschaltet ist oder, wenn eine Lizenz abgelaufen ist, nennt die Lizenz, die sie in Ihrem Konto ersetzt hat. Sie lädt außerdem die öffentlichen Schlüssel herunter, mit denen sie diese Antworten prüft. Sie sendet nie etwas, was Sie in den Tools eingeben, einfügen oder öffnen, Ihre Einstellungen oder Ihren Verlauf. Wenn Sie Pro in den Einstellungen deaktivieren, wird die Lizenz aus diesem Browser entfernt und die Installation auf dem Server freigegeben.',
             'Verbindung von dieser Website. Nur Seiten dieser Website können mit der Erweiterung sprechen. Wenn Sie angemeldet sind und Pro von hier aus verbinden, fragt die Seite die Erweiterung nach ihrer Installationsnummer und danach, ob Pro aktiv ist, und übergibt ihr die Aktivierung, die sie für Ihr Konto erstellt hat; nach einem Kauf ohne Konto übergibt sie den Lizenzschlüssel, den sie Ihnen gerade angezeigt hat.',
-            // English placeholder, to be translated.
-            'Scratches. Scratch files are kept in the extension’s storage on your device. With the companion connected they are also kept as files in its folder on your computer, unless you turn that off in Settings. If you turn on Chrome sync for them there, Chrome copies them through your Google account to your other computers; that copy is between you and Google, and we do not receive it.',
+            'Scratches. Scratch-Dateien werden im Speicher der Erweiterung auf Ihrem Gerät aufbewahrt. Ist die Begleit-App verbunden, werden sie außerdem als Dateien in deren Ordner auf Ihrem Computer aufbewahrt, sofern Sie das nicht in den Einstellungen ausschalten. Wenn Sie dafür die Chrome-Synchronisierung einschalten, kopiert Chrome sie über Ihr Google-Konto auf Ihre anderen Computer; diese Kopie liegt zwischen Ihnen und Google, und wir erhalten sie nicht.',
           ],
           items: [],
         },
         {
           heading: 'Wofür die Berechtigungen der Erweiterung dienen',
           paragraphs: [
-            // English placeholder, to be translated.
-            'Each permission is used only for the feature named here. The optional ones are asked for only when you switch that feature on, and can be removed again; what they read is never sent to us or to anyone else.',
+            'Jede Berechtigung wird nur für die hier genannte Funktion verwendet. Um die optionalen wird erst gebeten, wenn Sie diese Funktion einschalten, und sie können wieder entzogen werden; was sie lesen, wird nie an uns oder an andere gesendet.',
           ],
           items: [
-            // English placeholder, to be translated.
-            'storage: keeps your settings and your work in the extension on your device; with Chrome sync only the scratches, and only if you turn that on;',
+            'storage: speichert Ihre Einstellungen und Ihre Arbeit in der Erweiterung auf Ihrem Gerät; mit Chrome-Synchronisierung nur die Scratches, und nur wenn Sie das einschalten;',
             'search: sendet eine Suche, die Sie im neuen Tab eingeben, an die in Chrome gewählte Suchmaschine;',
             'topSites und favicon (optional): die Kacheln „Meistbesucht“ und die Icons der Websites;',
             'history (optional): die Kacheln „Zuletzt geöffnet“; die Erweiterung ändert Ihren Verlauf nie;',
             'sessions und tabs (optional): die Kacheln „Zuletzt geschlossen“, nur von diesem Gerät;',
 
-            // English placeholder, to be translated.
-            'nativeMessaging (optional): talking to the companion app on your computer, for your projects and the terminal; asked for when you connect it;',
+            'nativeMessaging (optional): die Kommunikation mit der Begleit-App auf Ihrem Computer, für Ihre Projekte und das Terminal; wird erfragt, wenn Sie sie verbinden;',
             'Ersetzen der Seite für neue Tabs: Die Erweiterung zeigt ihre Startseite in jedem neuen Tab.',
           ],
         },
@@ -499,20 +481,16 @@ export default {
         {
           heading: 'Die Begleit-App',
           paragraphs: [
-            // English placeholder, to be translated.
-            'The companion app runs on your computer and talks only to the extension, through Chrome’s native messaging. It makes no network requests of its own and sends us nothing: when you push or fetch, your own git talks to your remote, as git always does.',
-            // English placeholder, to be translated.
-            'It opens only the repositories you add and the files you open with it yourself, and changes files only where you allow writing. The local history of your files and the copies it makes before a change stay in its folder on your computer.',
-            // English placeholder, to be translated.
-            'The terminal is off until you allow it. Then the extension can open shells on your computer: it passes on what you type in the terminal and shows what the programs print. The companion keeps the recent output of each session in memory so that a closed tab can show it again. None of it is sent to us.',
+            'Die Begleit-App läuft auf Ihrem Computer und spricht nur mit der Erweiterung, über das Native Messaging von Chrome. Sie stellt keine eigenen Netzwerkanfragen und sendet uns nichts: Wenn Sie pushen oder fetchen, spricht Ihr eigenes git mit Ihrem Remote, wie git es immer tut.',
+            'Sie öffnet nur die Repositories, die Sie hinzufügen, und die Dateien, die Sie selbst mit ihr öffnen, und ändert Dateien nur dort, wo Sie das Schreiben erlauben. Der lokale Verlauf Ihrer Dateien und die Kopien, die sie vor einer Änderung anlegt, bleiben in ihrem Ordner auf Ihrem Computer.',
+            'Das Terminal ist ausgeschaltet, bis Sie es erlauben. Dann kann die Erweiterung Shells auf Ihrem Computer öffnen: Sie gibt weiter, was Sie im Terminal eingeben, und zeigt, was die Programme ausgeben. Die Begleit-App hält die letzte Ausgabe jeder Sitzung im Arbeitsspeicher, damit ein geschlossener Tab sie wieder anzeigen kann. Nichts davon wird an uns gesendet.',
           ],
           items: [],
         },
         {
           heading: 'Ihr Konto auf dieser Website',
           paragraphs: [
-            // English placeholder, to be translated.
-            'You need an account only for Pro: for the free trial and to manage a purchase. If you buy without signing in, we open one for the e-mail address you pay with. For it we keep:',
+            'Ein Konto brauchen Sie nur für Pro: für die kostenlose Testphase und um einen Kauf zu verwalten. Wenn Sie ohne Anmeldung kaufen, eröffnen wir eines für die E-Mail-Adresse, mit der Sie bezahlen. Dafür speichern wir:',
           ],
           items: [
             'Ihre E-Mail-Adresse und die Art Ihrer Anmeldung; bei Google den Namen und die Adresse, die Google weitergibt;',
@@ -523,8 +501,7 @@ export default {
         {
           heading: 'Käufe',
           paragraphs: [
-            // English placeholder, to be translated.
-            'Pro is sold through Link, a service of Stripe, which takes the payments. Your card details, billing address and country stay with Stripe, never with us. We send Stripe only a random number for the checkout, the price you chose, the language of the checkout, the addresses to return you to our website and, if you are signed in, the e-mail address of your account. You enter anything else at Stripe yourself.',
+            'Pro wird über Link verkauft, einen Dienst von Stripe, der die Zahlungen abwickelt. Ihre Kartendaten, Rechnungsadresse und Ihr Land bleiben bei Stripe, nie bei uns. Wir senden Stripe nur eine Zufallszahl für den Bezahlvorgang, den von Ihnen gewählten Preis, die Sprache des Bezahlvorgangs, die Adressen, zu denen Sie auf unsere Website zurückgeleitet werden, und, wenn Sie angemeldet sind, die E-Mail-Adresse Ihres Kontos. Alles andere geben Sie selbst bei Stripe ein.',
             'Von Stripe speichern wir die Kundennummer, die Ihr Konto mit Ihren Zahlungen verbindet, damit Sie das Abonnement verwalten können, und die Zahlungsereignisse, die Ihre E-Mail-Adresse enthalten, 90 Tage lang.',
           ],
           items: [],
@@ -533,16 +510,14 @@ export default {
           heading: 'Lizenzen',
           paragraphs: [
             'Zu jeder Lizenz speichern wir ihre Nummer und wem sie gehört, die Zufallszahlen der damit aktivierten Installationen und wann jede aktiviert und zuletzt geprüft wurde. Wir speichern nichts darüber, wie Sie die Tools nutzen. Lizenzschlüssel werden nur als Hashes gespeichert. Unser Lizenzserver speichert keine IP-Adressen; er hält sie einige Minuten im Arbeitsspeicher, um zu begrenzen, wie oft eine Adresse ihn aufrufen kann.',
-            // English placeholder, to be translated.
-            'For a free trial we also keep a hash of the e-mail address, from which the address cannot be read, so that each address gets one trial. It stays when the account is deleted.',
+            'Für eine kostenlose Testphase speichern wir außerdem einen Hash der E-Mail-Adresse, aus dem sich die Adresse nicht auslesen lässt, damit jede Adresse nur eine Testphase bekommt. Er bleibt bestehen, wenn das Konto gelöscht wird.',
           ],
           items: [],
         },
         {
           heading: 'E-Mails',
           paragraphs: [
-            // English placeholder, to be translated.
-            'We send e-mails you need: to sign in or set a password, after a purchase, and about your subscription or trial. They go through our mail service.',
+            'Wir senden E-Mails, die Sie brauchen: zur Anmeldung oder um ein Passwort festzulegen, nach einem Kauf und zu Ihrem Abonnement oder Ihrer Testphase. Sie laufen über unseren Mail-Dienst.',
           ],
           items: [],
         },
@@ -583,8 +558,7 @@ export default {
         {
           heading: 'Ihre Rechte',
           paragraphs: [
-            // English placeholder, to be translated.
-            'You may ask us for a copy of your data, to correct or delete it, to restrict or object to its use, and to receive it in a portable form; you may withdraw a consent at any time. To delete your account and its data, write to {email} from the address of the account: we delete it within 30 days, except the records of purchases the law requires us to keep and the hash a free trial leaves. You can delete what the extension and the companion app store on your computer yourself, in their settings or by removing them. You may also complain to a data protection authority.',
+            'Sie können von uns eine Kopie Ihrer Daten verlangen, sie berichtigen oder löschen lassen, ihrer Verwendung widersprechen oder sie einschränken lassen und sie in einem übertragbaren Format erhalten; eine Einwilligung können Sie jederzeit widerrufen. Um Ihr Konto und seine Daten zu löschen, schreiben Sie von der Adresse des Kontos an {email}: Wir löschen sie innerhalb von 30 Tagen, außer den Kaufbelegen, die wir von Gesetzes wegen aufbewahren müssen, und dem Hash, den eine kostenlose Testphase hinterlässt. Was die Erweiterung und die Begleit-App auf Ihrem Computer speichern, können Sie selbst löschen, in deren Einstellungen oder indem Sie sie entfernen. Sie können sich auch bei einer Datenschutzbehörde beschweren.',
           ],
           items: [],
         },
@@ -742,8 +716,7 @@ export default {
         { value: '0', label: 'Server nötig' },
       ],
     },
-    // English placeholder, to be translated.
-    soon: 'Soon in the Chrome Web Store',
+    soon: 'Bald im Chrome Web Store',
     tools: {
       label: 'In der Erweiterung',
       items: [
@@ -860,8 +833,7 @@ export default {
       titleEm: 'für Sie',
       title2: 'arbeiten.',
       body: 'Fügen Sie DevTab.Dev zu Chrome hinzu und öffnen Sie einen neuen Tab.',
-      // English placeholder, to be translated.
-      soonBody: 'DevTab.Dev is on its way to the Chrome Web Store.',
+      soonBody: 'DevTab.Dev ist auf dem Weg in den Chrome Web Store.',
       button: 'Zu Chrome hinzufügen',
       note: 'Kostenlos, kein Konto nötig',
     },
