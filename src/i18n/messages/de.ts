@@ -570,17 +570,6 @@ export default {
         },
       ],
     },
-    impressum: {
-      title: 'Impressum',
-      description:
-        'Wer DevTab.Dev und diese Website bereitstellt und wie Sie uns erreichen: Name, Anschrift und Vertreter des Anbieters sowie die Kontaktadresse (Impressum).',
-      heading: 'Impressum',
-      provider: 'Anbieter',
-      representedBy: 'Vertreten durch',
-      contact: 'Kontakt',
-      email: 'E-Mail',
-      website: 'Website',
-    },
     cookies: {
       title: 'Cookie-Richtlinie',
       description: 'Welche Cookies und gespeicherten Daten diese Website verwendet und wie Sie auswählen können.',

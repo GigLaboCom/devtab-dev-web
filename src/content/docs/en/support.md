@@ -13,7 +13,7 @@ companion, `devtab doctor` says what is wrong and how to fix it.
 
 - **The companion** (installing it, `devtab` commands, projects not showing, the terminal): open an issue on
   [GitHub](https://github.com/GigLaboCom/devtab-dev-server/issues).
-- **The extension, the tools or this site**: write to us at the address on the [legal notice](/impressum/).
+- **The extension, the tools or this site**: write to us at the address in the [privacy policy](/privacy/).
 
 A good report says:
 
@@ -27,7 +27,7 @@ Leave out file contents, keys and passwords: the companion's log never holds the
 
 ## Purchases and licences
 
-For a payment, a refund or a lost licence key, write to us at the address on the [legal notice](/impressum/). Many
+For a payment, a refund or a lost licence key, write to us at the address in the [privacy policy](/privacy/). Many
 things you can do yourself on [Manage licences and subscription](/pro/manage/): show your key again, free a browser's
 seat, change the plan or cancel.
 

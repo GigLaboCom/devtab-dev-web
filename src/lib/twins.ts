@@ -230,21 +230,6 @@ function proBody({ locale, t, url, plans: catalogue }: TwinInput): string[] {
 export const bodies: Partial<Record<PageId | ServerPageId, Body>> = {
   terms: ({ t, operator }) => legalBody(t.pages.terms, operator),
   privacy: ({ t, operator }) => legalBody(t.pages.privacy, operator),
-  impressum: ({ t, locale, url, operator: who }) => {
-    const i = t.pages.impressum;
-    return [
-      `## ${plain(i.provider)}`,
-      '',
-      // The name and the address, one line each (a Markdown line break is two spaces at the end).
-      ...[who.name, ...who.address].map((line, n, all) => `${plain(line)}${n < all.length - 1 ? '  ' : ''}`),
-      ...(who.representative ? ['', `## ${plain(i.representedBy)}`, '', plain(who.representative)] : []),
-      '',
-      `## ${plain(i.contact)}`,
-      '',
-      `- ${plain(i.email)}: ${plain(who.email)}`,
-      `- ${plain(i.website)}: ${url(locale, '')}`,
-    ];
-  },
   // The home page's own copy is a placeholder (`landing`): the twin lists the site instead.
   home: ({ locale, t, url, pages }) => [
     "The home page's own text is a placeholder until the product's texts are written; it is not repeated here.",

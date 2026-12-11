@@ -754,8 +754,7 @@ size or no longer matches the sources.
 
 ## Legal pages
 
-`/terms/`, `/privacy/`, `/cookies/` and `/impressum/` (`src/lib/legal.ts`),
-linked from the footer's "Legal" column and from each other. Their texts
+`/terms/`, `/privacy/` and `/cookies/` (`src/lib/legal.ts`), linked from the footer's "Legal" column and from each other. Their texts
 are working ones, after the owner's other product's pages, fitted to this
 product's facts (the specifications' privacy facts, the plans from the API,
 the trial without a card, licences, Stripe), and await the owner; the

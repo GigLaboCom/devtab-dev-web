@@ -585,22 +585,6 @@ const en = {
       ],
     },
     /**
-     * The legal notice, /impressum/: who provides the site. The details are
-     * the deployment's (src/lib/operator.ts), never committed; these are
-     * only the labels.
-     */
-    impressum: {
-      title: 'Legal notice',
-      description:
-        'Who provides DevTab.Dev and this website, and how to reach us: the provider’s name, address, representative and contact address (Impressum).',
-      heading: 'Legal notice (Impressum)',
-      provider: 'Provided by',
-      representedBy: 'Represented by',
-      contact: 'Contact',
-      email: 'E-mail',
-      website: 'Website',
-    },
-    /**
      * The cookie policy, /cookies/: working text after the design
      * gallery's own policy, fitted to what this site stores; awaiting the
      * owner. The rows of `items` are shown as the build has them: `ga` only

@@ -562,17 +562,6 @@ export default {
         },
       ],
     },
-    impressum: {
-      title: 'Aviso legal',
-      description:
-        'Quién ofrece DevTab.Dev y este sitio web, y cómo contactar con nosotros: nombre, dirección, representante y dirección de contacto del proveedor (Impressum).',
-      heading: 'Aviso legal (Impressum)',
-      provider: 'Ofrecido por',
-      representedBy: 'Representado por',
-      contact: 'Contacto',
-      email: 'Correo electrónico',
-      website: 'Sitio web',
-    },
     cookies: {
       title: 'Política de cookies',
       description: 'Qué cookies y datos almacenados usa este sitio y cómo elegir.',

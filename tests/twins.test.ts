@@ -165,12 +165,6 @@ test("the cookie policy's twin lists Google Analytics' cookies exactly when the 
 test("the legal texts' twins name the provider as their pages do: the build's values, not the server's", async () => {
   const who = operator();
   for (const locale of locales) {
-    const page = text(readFileSync(join(dist, pathOf(locale, 'impressum/'), 'index.html'), 'utf8'));
-    const markdown = await twinOf(locale, 'impressum/');
-    for (const value of [who.name, who.email, ...who.address]) {
-      assert.ok(page.includes(value), `impressum (${locale}) shows ${value}`);
-      assert.ok(markdown.includes(plain(value)), `its twin (${locale}) shows ${value}`);
-    }
     for (const id of ['terms', 'privacy'] as const) {
       assert.ok((await twinOf(locale, `${id}/`)).includes(plain(who.name)), `${id} (${locale}) names the provider`);
     }
