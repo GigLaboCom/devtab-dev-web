@@ -36,7 +36,7 @@ const en = (id: string, path: string, modified: string): DocsPageEntry => ({
 export const docsPages: readonly DocsPageEntry[] = [
   en('index', 'docs/', '2026-12-11'),
   en('getting-started', 'docs/getting-started/', '2026-12-11'),
-  en('companion-install', 'docs/companion/install/', '2026-12-10'),
+  en('companion-install', 'docs/companion/install/', '2026-12-11'),
   en('companion', 'docs/companion/', '2026-12-09'),
   en('terminal', 'docs/terminal/', '2026-12-09'),
   en('projects', 'docs/projects/', '2026-12-11'),

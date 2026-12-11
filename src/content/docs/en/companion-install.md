@@ -15,25 +15,13 @@ update the version here and in src/lib/companion.ts; tests/docs.test.ts holds th
 
 The companion is published on its [Releases page on GitHub](https://github.com/GigLaboCom/devtab-dev-server/releases)
 as one archive per system, `devtab-<version>-<system>-<processor>`, with a `SHA256SUMS` file to check them. The
-commands below use version 0.1.1; for a later release change only the `v=` line. You can also build it from its
+commands below use version 0.1.2; for a later release change only the `v=` line. You can also build it from its
 source.
 
-The extension's id that the companion must allow is that of the Chrome Web Store build:
-
-```sh
-{{STORE_EXTENSION_ID}}
-```
-
-<!-- until-store-id -->
-
-Until the store has given the extension its id, the line above is a placeholder, and `devtab init` refuses it
-and says so. Run `devtab init` without `--extension-id` for now, and run it again with the id once the
-extension is in the store: running it again is safe.
-
-<!-- /until-store-id -->
-
-If you use another build of the extension (an unpacked one, for
-development), copy its id from `chrome://extensions` with **Developer mode** on: 32 letters from a to p.
+`devtab init` lets the extension from the {{STORE_LISTING}} reach the companion; its id there is
+`{{STORE_EXTENSION_ID}}`. If you use another build of the extension (an unpacked one, for development), copy its id
+from `chrome://extensions` with **Developer mode** on, 32 letters from a to p, and give it to the command:
+`devtab init --extension-id <the id>`.
 
 ## macOS
 
@@ -42,16 +30,16 @@ The companion runs on Macs with Apple silicon or Intel processors.
 ### Install from the release
 
 1. Download the archive for your Mac:
-   [`devtab-0.1.1-macos-arm64.tar.gz`](https://github.com/GigLaboCom/devtab-dev-server/releases/download/v0.1.1/devtab-0.1.1-macos-arm64.tar.gz)
+   [`devtab-0.1.2-macos-arm64.tar.gz`](https://github.com/GigLaboCom/devtab-dev-server/releases/download/v0.1.2/devtab-0.1.2-macos-arm64.tar.gz)
    for Apple silicon,
-   [`devtab-0.1.1-macos-x86_64.tar.gz`](https://github.com/GigLaboCom/devtab-dev-server/releases/download/v0.1.1/devtab-0.1.1-macos-x86_64.tar.gz)
-   for Intel. Download [`SHA256SUMS`](https://github.com/GigLaboCom/devtab-dev-server/releases/download/v0.1.1/SHA256SUMS) too.
+   [`devtab-0.1.2-macos-x86_64.tar.gz`](https://github.com/GigLaboCom/devtab-dev-server/releases/download/v0.1.2/devtab-0.1.2-macos-x86_64.tar.gz)
+   for Intel. Download [`SHA256SUMS`](https://github.com/GigLaboCom/devtab-dev-server/releases/download/v0.1.2/SHA256SUMS) too.
 2. In Terminal, go to the folder the browser saved them in, check the archive, unpack it, put its programs in the
    companion's folder and make the `devtab` command reachable (on Intel write `x86_64` instead of `arm64`):
 
 ```sh
 cd ~/Downloads
-v=0.1.1
+v=0.1.2
 a=macos-arm64
 shasum -a 256 --ignore-missing -c SHA256SUMS
 tar -xzf devtab-$v-$a.tar.gz
@@ -60,13 +48,13 @@ cp -R devtab-$v-$a/bin ~/Library/Application\ Support/DevTab.Dev/
 ln -sf ~/Library/Application\ Support/DevTab.Dev/bin/devtab ~/.local/bin/devtab
 ```
 
-The check must print `devtab-0.1.1-macos-arm64.tar.gz: OK`. `--ignore-missing` skips the lines of `SHA256SUMS` for
+The check must print `devtab-0.1.2-macos-arm64.tar.gz: OK`. `--ignore-missing` skips the lines of `SHA256SUMS` for
 the archives you did not download; without it they show as failed. If your archive does not say `OK`, do not use it.
 
 3. Set it up:
 
 ```sh
-devtab init --extension-id {{STORE_EXTENSION_ID}}
+devtab init
 ```
 
 Add `~/.local/bin` to your `PATH` if `devtab` is not found.
@@ -84,7 +72,7 @@ companion runs, which takes several minutes.
 git clone https://github.com/GigLaboCom/devtab-dev-server.git
 cd devtab-dev-server
 packaging/install-dev.sh
-devtab init --extension-id {{STORE_EXTENSION_ID}}
+devtab init
 ```
 
 `install-dev.sh` copies the programs to `~/Library/Application Support/DevTab.Dev/bin/` and links
@@ -126,15 +114,15 @@ sudo dnf install libxkbcommon-x11     # Fedora
 ### Install from the release
 
 1. Download the archive for your machine:
-   [`devtab-0.1.1-linux-x86_64.tar.gz`](https://github.com/GigLaboCom/devtab-dev-server/releases/download/v0.1.1/devtab-0.1.1-linux-x86_64.tar.gz)
-   or [`devtab-0.1.1-linux-arm64.tar.gz`](https://github.com/GigLaboCom/devtab-dev-server/releases/download/v0.1.1/devtab-0.1.1-linux-arm64.tar.gz).
-   Download [`SHA256SUMS`](https://github.com/GigLaboCom/devtab-dev-server/releases/download/v0.1.1/SHA256SUMS) too.
+   [`devtab-0.1.2-linux-x86_64.tar.gz`](https://github.com/GigLaboCom/devtab-dev-server/releases/download/v0.1.2/devtab-0.1.2-linux-x86_64.tar.gz)
+   or [`devtab-0.1.2-linux-arm64.tar.gz`](https://github.com/GigLaboCom/devtab-dev-server/releases/download/v0.1.2/devtab-0.1.2-linux-arm64.tar.gz).
+   Download [`SHA256SUMS`](https://github.com/GigLaboCom/devtab-dev-server/releases/download/v0.1.2/SHA256SUMS) too.
 2. In a terminal, go to the folder the browser saved them in, check the archive and unpack it into the companion's
    folder (on arm64 write `linux-arm64`):
 
 ```sh
 cd ~/Downloads
-v=0.1.1
+v=0.1.2
 a=linux-x86_64
 sha256sum --check --ignore-missing SHA256SUMS
 tar -xzf devtab-$v-$a.tar.gz
@@ -143,7 +131,7 @@ cp -R devtab-$v-$a/bin ~/.local/share/devtab/
 ln -sf ~/.local/share/devtab/bin/devtab ~/.local/bin/devtab
 ```
 
-The check must print `devtab-0.1.1-linux-x86_64.tar.gz: OK`. `--ignore-missing` skips the lines of `SHA256SUMS` for
+The check must print `devtab-0.1.2-linux-x86_64.tar.gz: OK`. `--ignore-missing` skips the lines of `SHA256SUMS` for
 the archives you did not download; without it they show as `FAILED open or read`. If your archive does not say `OK`,
 do not use it.
 
@@ -151,7 +139,7 @@ do not use it.
 
 ```sh
 source ~/.profile
-devtab init --extension-id {{STORE_EXTENSION_ID}}
+devtab init
 ```
 
 On Ubuntu and Debian, `~/.profile` adds `~/.local/bin` to `PATH` only if the folder existed when you logged in, so on
@@ -169,7 +157,7 @@ window is not enough). Elsewhere, add `~/.local/bin` to your `PATH`, or call the
 git clone https://github.com/GigLaboCom/devtab-dev-server.git
 cd devtab-dev-server
 packaging/install-dev.sh
-devtab init --extension-id {{STORE_EXTENSION_ID}}
+devtab init
 ```
 
 The programs go to `~/.local/share/devtab/bin`. `--no-menubar` leaves out the tray icon.
@@ -199,14 +187,14 @@ that the file is the one we published, and unblock it before you unpack it.
 ### Install from the release
 
 1. Download
-   [`devtab-0.1.1-windows-x86_64.zip`](https://github.com/GigLaboCom/devtab-dev-server/releases/download/v0.1.1/devtab-0.1.1-windows-x86_64.zip)
-   and [`SHA256SUMS`](https://github.com/GigLaboCom/devtab-dev-server/releases/download/v0.1.1/SHA256SUMS). Chrome or Edge may say the file is not
+   [`devtab-0.1.2-windows-x86_64.zip`](https://github.com/GigLaboCom/devtab-dev-server/releases/download/v0.1.2/devtab-0.1.2-windows-x86_64.zip)
+   and [`SHA256SUMS`](https://github.com/GigLaboCom/devtab-dev-server/releases/download/v0.1.2/SHA256SUMS). Chrome or Edge may say the file is not
    commonly downloaded, or may not: if they do, open the downloads list and choose **Keep**.
 2. **Check the file.** Open PowerShell and run:
 
 ```powershell
 cd $env:USERPROFILE\Downloads
-$v = "0.1.1"
+$v = "0.1.2"
 $zip = "devtab-$v-windows-x86_64.zip"
 $hash = (Get-FileHash $zip -Algorithm SHA256).Hash
 $line = Select-String -SimpleMatch $zip SHA256SUMS
@@ -222,14 +210,14 @@ It must print `OK`. (`-eq` ignores case: `Get-FileHash` prints the hash in capit
 
 4. **Unpack it.** Right-click the zip and choose **Extract All…**, keeping the folder it proposes. Explorer puts the
    archive's folder inside a folder of the same name, so the programs end up in
-   `Downloads\devtab-0.1.1-windows-x86_64\devtab-0.1.1-windows-x86_64\bin`.
+   `Downloads\devtab-0.1.2-windows-x86_64\devtab-0.1.2-windows-x86_64\bin`.
 5. **Copy the programs and set it up**, in the same PowerShell window:
 
 ```powershell
 New-Item -ItemType Directory -Force $env:LOCALAPPDATA\DevTab.Dev | Out-Null
 Copy-Item -Recurse .\devtab-$v-windows-x86_64\devtab-$v-windows-x86_64\bin $env:LOCALAPPDATA\DevTab.Dev\
 cd $env:LOCALAPPDATA\DevTab.Dev\bin
-.\devtab.exe init --extension-id {{STORE_EXTENSION_ID}}
+.\devtab.exe init
 ```
 
 `devtab.exe` is not on your `PATH`: run it from this folder as `.\devtab.exe`, or from anywhere as
@@ -277,7 +265,7 @@ On Windows, in PowerShell:
 ```
 
 `devtab doctor` checks the companion, the browser host files and the extension ids they allow, the programs and the
-permissions of the companion's folders. Every line that is not `ok` says what to do. In version 0.1.1 a fresh
+permissions of the companion's folders. Every line that is not `ok` says what to do. In version 0.1.2 a fresh
 install also shows a few `warn` lines that need nothing from you: `relay check` and `open-with helper check`
 («development build»), `confirmation window` («not in this version»), on Linux `deletions` (no Trash), and
 `development extension id` when you gave `--extension-id`.

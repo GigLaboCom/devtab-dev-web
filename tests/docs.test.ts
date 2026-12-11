@@ -59,8 +59,11 @@ test("the store's listing and id: named by placeholder, and the passages true on
   assert.match(fillDocs(source, until), /from the Chrome Web Store\.[\s\S]*not in the store yet/);
   assert.doesNotMatch(fillDocs(source, after), /until-store|not in the store yet|\{\{/);
   assert.ok(fillDocs(source, after).includes(`from the [Chrome Web Store](${after.url}).`));
-  assert.match(fillDocs(install, until), /STORE_EXTENSION_ID_PENDING[\s\S]*is a placeholder/);
-  assert.doesNotMatch(fillDocs(install, after), /PENDING|is a placeholder|until-store|\{\{/);
+  assert.match(fillDocs(install, until), /STORE_EXTENSION_ID_PENDING/);
+  assert.doesNotMatch(fillDocs(install, after), /PENDING|\{\{/);
+  const passage = 'a\n\n<!-- until-store-id -->\n\nno id yet\n\n<!-- /until-store-id -->\n\nb';
+  assert.match(fillDocs(passage, until), /no id yet/);
+  assert.equal(fillDocs(passage, after), 'a\n\nb');
   assert.equal(
     docsHtml('<p>{{STORE_LISTING}}</p>', () => true, after),
     `<p><a href="${after.url}" rel="nofollow noopener" target="_blank">Chrome Web Store</a></p>`,
