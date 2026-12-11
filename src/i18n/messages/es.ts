@@ -238,7 +238,7 @@ export default {
       plans: 'Ver los planes',
       listLabel: 'Licencias',
       kindSubscription: 'Suscripción',
-      kindLifetime: 'De por vida',
+      kindLifetime: 'Vitalicia',
       kindTrial: 'Prueba gratuita',
       kindComplimentary: 'De cortesía',
       statusActive: 'Activa',

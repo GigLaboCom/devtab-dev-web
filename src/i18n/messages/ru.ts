@@ -236,7 +236,7 @@ export default {
       plans: 'Посмотреть тарифы',
       listLabel: 'Лицензии',
       kindSubscription: 'Подписка',
-      kindLifetime: 'Пожизненная',
+      kindLifetime: 'Бессрочная',
       kindTrial: 'Бесплатный пробный период',
       kindComplimentary: 'Подарочная',
       statusActive: 'Активна',

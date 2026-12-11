@@ -246,7 +246,7 @@ export default {
       plans: 'Tarife ansehen',
       listLabel: 'Lizenzen',
       kindSubscription: 'Abonnement',
-      kindLifetime: 'Lebenslang',
+      kindLifetime: 'Lifetime',
       kindTrial: 'Kostenlose Testphase',
       kindComplimentary: 'Geschenkt',
       statusActive: 'Aktiv',
