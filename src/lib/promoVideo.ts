@@ -37,13 +37,13 @@ export interface PromoFile {
 }
 
 export const PROMO_FILM = {
-  mp4: { url: '/media/promo/promo.en.3e91654d30.mp4', bytes: 6_072_864 },
+  mp4: { url: '/media/promo/promo.en.b8362999b5.mp4', bytes: 4_749_184 },
   vtt: { url: '/media/promo/promo.en.cf439127e4.vtt', bytes: 547 },
   poster: { url: '/images/screens/hero-terminal-tools.jpg' },
   /** Its length in whole seconds. */
   seconds: 58,
   /** YYYY-MM-DD: the day it was made. */
-  uploadDate: '2026-12-09',
+  uploadDate: '2026-12-11',
   /** The language of its captions and subtitles. */
   language: 'en',
   /** Its name and description for the structured data and the sitemap (the film speaks English). */
@@ -55,8 +55,8 @@ export const PROMO_FILM = {
 } as const;
 
 export const PROMO_CLIPS = {
-  projects: { url: '/media/promo/projects.en.4d02e183cd.mp4', bytes: 1_222_925 },
-  tools: { url: '/media/promo/tools.en.75663d8408.mp4', bytes: 682_914 },
+  projects: { url: '/media/promo/projects.en.f86164ae4f.mp4', bytes: 894_813 },
+  tools: { url: '/media/promo/tools.en.270d3e42bd.mp4', bytes: 476_483 },
 } as const satisfies Record<string, PromoFile>;
 
 /**
@@ -76,54 +76,54 @@ export interface HostedPromo {
 
 /**
  * The other languages' files on `PROMO_HOST` (names relative to it, hashed as
- * the English ones), made 2026-12-09 (sources: docs repository,
+ * the English ones), made 2026-12-11 (sources: docs repository,
  * store/assets/<lang>/video/web/). The `vtt` names are the site's own files
  * under /media/promo/, not the host's.
  */
 export const PROMO_HOSTED: Partial<Record<Locale, HostedPromo>> = {
   ru: {
-    film: { url: 'promo.ru.3839c85c2b.mp4', bytes: 6469348 },
+    film: { url: 'promo.ru.747073cf9f.mp4', bytes: 5170153 },
     vtt: { url: 'promo.ru.72232c51b0.vtt', bytes: 694 },
-    poster: 'promo.ru.1d5230b751.jpg',
+    poster: 'promo.ru.fbab49be85.jpg',
     clips: {
-      projects: { url: 'projects.ru.906273db88.mp4', bytes: 1306625 },
-      tools: { url: 'tools.ru.af24c160af.mp4', bytes: 754187 },
+      projects: { url: 'projects.ru.fc41e6018e.mp4', bytes: 973994 },
+      tools: { url: 'tools.ru.facc526c8d.mp4', bytes: 513429 },
     },
   },
   de: {
-    film: { url: 'promo.de.aef97510df.mp4', bytes: 6384096 },
+    film: { url: 'promo.de.3c8ca123e3.mp4', bytes: 4926994 },
     vtt: { url: 'promo.de.d4293ae59b.vtt', bytes: 539 },
-    poster: 'promo.de.8504e612a0.jpg',
+    poster: 'promo.de.ad50a970b1.jpg',
     clips: {
-      projects: { url: 'projects.de.7ab3dcebfe.mp4', bytes: 1270669 },
-      tools: { url: 'tools.de.426d29d1d3.mp4', bytes: 719992 },
+      projects: { url: 'projects.de.dee41bcf4e.mp4', bytes: 946646 },
+      tools: { url: 'tools.de.67731ddf0a.mp4', bytes: 497629 },
     },
   },
   es: {
-    film: { url: 'promo.es.63b69aa1d3.mp4', bytes: 6449678 },
+    film: { url: 'promo.es.5d6b5dec6a.mp4', bytes: 5091584 },
     vtt: { url: 'promo.es.77fadfc147.vtt', bytes: 560 },
-    poster: 'promo.es.da829ad7ed.jpg',
+    poster: 'promo.es.0ce606722c.jpg',
     clips: {
-      projects: { url: 'projects.es.4fe8d70c97.mp4', bytes: 1298148 },
-      tools: { url: 'tools.es.58ea33c4ee.mp4', bytes: 735452 },
+      projects: { url: 'projects.es.469a8706c9.mp4', bytes: 948220 },
+      tools: { url: 'tools.es.6235eb8463.mp4', bytes: 511743 },
     },
   },
   fr: {
-    film: { url: 'promo.fr.9a0e0af6b8.mp4', bytes: 6394911 },
+    film: { url: 'promo.fr.a0076f2811.mp4', bytes: 4995909 },
     vtt: { url: 'promo.fr.393c40fdc1.vtt', bytes: 555 },
-    poster: 'promo.fr.33a490b006.jpg',
+    poster: 'promo.fr.3fe1be9b72.jpg',
     clips: {
-      projects: { url: 'projects.fr.53970f1201.mp4', bytes: 1295774 },
-      tools: { url: 'tools.fr.b304787783.mp4', bytes: 731505 },
+      projects: { url: 'projects.fr.b96ef176ca.mp4', bytes: 945393 },
+      tools: { url: 'tools.fr.8418922298.mp4', bytes: 498293 },
     },
   },
   'pt-BR': {
-    film: { url: 'promo.pt-BR.6b8339f637.mp4', bytes: 6460624 },
+    film: { url: 'promo.pt-BR.931b662c69.mp4', bytes: 5057874 },
     vtt: { url: 'promo.pt-BR.fd7f0cd52b.vtt', bytes: 555 },
-    poster: 'promo.pt-BR.573c6d4aa9.jpg',
+    poster: 'promo.pt-BR.8b08483e19.jpg',
     clips: {
-      projects: { url: 'projects.pt-BR.dd732de98f.mp4', bytes: 1286216 },
-      tools: { url: 'tools.pt-BR.15bdf483be.mp4', bytes: 734811 },
+      projects: { url: 'projects.pt-BR.a7bc7de758.mp4', bytes: 950956 },
+      tools: { url: 'tools.pt-BR.5482135029.mp4', bytes: 505304 },
     },
   },
 };
