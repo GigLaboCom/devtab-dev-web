@@ -1281,9 +1281,13 @@ What the operator creates at Stripe, once per mode (the sandbox, then live):
    Payments) and the product's eligible tax code.
 2. A product with two recurring prices, monthly and yearly, each with a lookup
    key; the plans file names those keys (`config/plans.stripe.example.toml`).
-3. The customer portal's default configuration: switching between the two
-   prices, cancelling at the period's end, updating the payment method,
-   invoice history.
+3. The customer portal's configuration of this store: `devtab-api admin
+stripe portal --file <plans file>` says what it would create or update,
+   and with `--apply` does it and prints the
+   `DEVTAB_STRIPE_PORTAL_CONFIGURATION` to set: switching between the personal
+   subscription prices ("Changing plans", below), cancelling at the period's
+   end, the payment method, invoices. The account's default configuration is
+   never touched: other stores on the account may use it.
 4. A webhook destination at `<DEVTAB_SITE_URL>/api/webhooks/stripe` with
    snapshot events of the API version above: `checkout.session.completed`,
    `checkout.session.async_payment_succeeded`,
@@ -1416,8 +1420,43 @@ events of one purchase processed at once issue one licence. A failed job is
 tried again after 1, 5 and 30 minutes, 2, 6 and 24 hours, then given up and
 logged as an error with its event marked `failed`; an error that retrying
 cannot help is given up at once. A purchase ends the buyer's running trial.
-Still to come: the daily reconciliations, changing plans and the customer
-portal.
+
+### Changing plans
+
+Someone with a paid personal plan changes it and buys no second one on top:
+`POST /internal/checkouts` answers 409 `plan-owned`, and /pro/ shows "Your
+plan" and "Switch to …" instead of "Choose …". A trial and a complimentary
+licence are no plan; team plans are apart. Amounts are without tax.
+
+| From → to                    | When                       | What is paid                            |
+| ---------------------------- | -------------------------- | --------------------------------------- |
+| monthly → annual             | at once, a new year        | the year less the unused part           |
+| annual → monthly             | when the paid year is over | nothing now, nothing refunded           |
+| monthly or annual → lifetime | at once                    | the lifetime price less the unused part |
+
+/pro/manage/?plan=<id> (the extension's "Switch to …" and /pro/'s cards)
+offers the switch and says what it means first.
+
+- **Between subscriptions:** `POST /internal/manage/switch {"lid", "plan",
+"locale"}` answers the address of Stripe's page that confirms it, in this
+  store's portal configuration (503 `payments-unavailable` without
+  `DEVTAB_STRIPE_PORTAL_CONFIGURATION`). Stripe shows the amount, takes the
+  payment with its 3-D Secure, and schedules the shorter period; asking again
+  while one is scheduled is fine. The webhook then moves the licence's plan.
+- **To the lifetime plan:** the checkout charges a price made for this
+  person: the lifetime price less the unused part of the period as of now
+  (`payments/stripe/switch.rs`), kept in `app.checkouts.amount_minor`. The
+  unused part counts what the period cost after discounts and refunds; a
+  subscription that is overdue, unpaid or disputed has none. The price holds
+  for 31 minutes, and a new checkout closes an earlier one. Once paid, the
+  same licence becomes the lifetime one (its key and browsers stay) and a
+  `cancel_subscription` job cancels the subscription, retried as any job: no
+  refund, no further charge, and no "your subscription ended" mail. Whatever
+  the old subscription's events still say changes nothing.
+- **What cannot be refused:** a guest's address is known only once they have
+  paid, and two open checkouts can both be paid. The second plan is then
+  issued too, logged as a warning, and the owner's sale mail says so (its
+  `note`).
 
 ### The trial
 
@@ -1838,6 +1877,7 @@ running.
 | `DEVTAB_STRIPE_TIMEOUT`                   | `8`                                                  | seconds per attempt of a request, 1 to 60                             |
 | `DEVTAB_STRIPE_WEBHOOK_TOLERANCE`         | `300`                                                | seconds a webhook's signature stays valid, 60 to 600                  |
 | `DEVTAB_STRIPE_STORE`                     | `devtab`                                             | `metadata.store_id` on a shared account; others' events are skipped   |
+| `DEVTAB_STRIPE_PORTAL_CONFIGURATION`      | none: no switching between subscriptions             | `bpc_…`, this store's portal (`admin stripe portal`)                  |
 | `DEVTAB_STRIPE_PROMOTION_CODES`           | `true`                                               | a promotion code field on Stripe's page; `?promo=` applies one        |
 | `DEVTAB_PLANS_MAX_AGE`                    | `86400`                                              | `maxAge` of `GET /v1/plans`, 3600 to 604800 seconds                   |
 | `DEVTAB_SUPABASE_URL`                     | none in `dev`; required otherwise                    | the project (`script/api-dev`: http://127.0.0.1:54332): JWKS          |

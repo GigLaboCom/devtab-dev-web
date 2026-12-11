@@ -4,7 +4,10 @@
  * account. A team plan asks how many members to start with (the provider's
  * page lets the buyer change it).
  *
- * - Signed in: one form; the licence goes to this account.
+ * - Signed in: one form; the licence goes to this account. With a paid
+ *   personal plan, only the lifetime plan, for a subscriber: at its price
+ *   less the unused part of the subscription, which then ends by itself; a
+ *   link to switch (/pro/manage/?plan=) stands for the others.
  * - Signed out, where the deployment sells without an account
  *   (`DEVTAB_GUEST_CHECKOUT=true`): a form that buys without one (the
  *   provider asks for the address; the licence goes to that address's
@@ -44,6 +47,7 @@ import {
   keepClaim,
   startCheckout,
 } from '../../../lib/checkout';
+import { me, paidPlan } from '../../../lib/manage';
 import { formatPrice } from '../../../lib/price';
 import { keepPromo } from '../../../lib/promo';
 
@@ -135,9 +139,14 @@ const period = !plan
       : plan.term === 'year'
         ? p.perMemberYear
         : p.perMemberMonth;
+/** The paid personal plan the person has already: this one changes it. */
+const account = person && forSale && minMembers === null ? await me(Astro.locals) : null;
+const paid = account ? paidPlan(account.licences, catalogue?.plans ?? []) : null;
+const toLifetime = paid?.kind === 'subscription' && plan?.term === 'lifetime';
 const here = `${prefix}/pro/checkout/?${new URLSearchParams({ plan: planId })}`;
 const errors: Record<string, string> = {
   unavailable: t.errorUnavailable,
+  owned: t.errorOwned,
   members: fill(t.errorMembers, { min: String(minMembers ?? 1) }),
   'signed-out': t.errorSignedOut,
   'guest-off': t.errorGuestOff,
@@ -194,7 +203,16 @@ if (asJson) {
               </button>
             </form>
           )}
-          {person && (
+          {toLifetime && <p class="mt-4 text-sm">{fill(all.manage.switchLifetime, { name: plan.name })}</p>}
+          {paid && !toLifetime && (
+            <>
+              <p class="mt-4">{t.errorOwned}</p>
+              <a href={`${prefix}/pro/manage/?${new URLSearchParams({ plan: plan.id })}`} class={ui.primary}>
+                {fill(p.switch, { name: plan.name })}
+              </a>
+            </>
+          )}
+          {person && (!paid || toLifetime) && (
             <form method="post" action={`${prefix}/pro/checkout/`} class="mt-4" data-embedded-checkout>
               <input type="hidden" name="as" value="account" />
               <input type="hidden" name="plan" value={plan.id} />

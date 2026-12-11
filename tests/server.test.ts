@@ -60,6 +60,8 @@ const stub = {
   available: [] as string[],
   asked: [] as string[],
   team: false,
+  /** The lifetime plan is sold too. */
+  lifetime: false,
   /** The days of the trial the plans offer; null: none. */
   trialDays: null as number | null,
   /** How `POST /internal/trials` answers: started, or one of its refusals. */
@@ -70,6 +72,8 @@ const stub = {
   /** How `POST /internal/manage/portal` answers: the portal, or a refusal. */
   portal: 'open' as 'open' | 'no-provider' | 'down',
   portalAsked: [] as { body: Record<string, unknown>; bearer: string }[],
+  /** What `POST /internal/manage/switch` was asked. */
+  switchAsked: [] as { body: Record<string, unknown>; bearer: string }[],
 };
 const PORTAL_URL = 'https://billing.example.invalid/p/session/test_1';
 /** A subscription that renews, and a lifetime licence: as `GET /internal/me` lists them. */
@@ -130,6 +134,16 @@ function checkoutAnswer(method: string, path: string, body: Record<string, unkno
   }
   return refuse(404, 'not-found');
 }
+
+/** The lifetime plan the stub adds to the catalogue when `stub.lifetime` is set. */
+const lifetimePlan = {
+  ...fixture.plans.find(plan => plan.id === 'pro-annual'),
+  id: 'pro-lifetime',
+  term: 'lifetime',
+  name: 'Lifetime',
+  badge: null,
+  available: true,
+};
 
 /** A team plan the stub adds to the catalogue when `stub.team` is set. */
 const teamPlan = {
@@ -320,7 +334,7 @@ before(async () => {
       });
       return;
     }
-    if (url.pathname === '/internal/me' || url.pathname === '/internal/manage/portal') {
+    if (url.pathname === '/internal/me' || url.pathname.startsWith('/internal/manage/')) {
       let body = '';
       request.on('data', chunk => (body += chunk));
       request.on('end', () => {
@@ -330,6 +344,9 @@ before(async () => {
           answer = [401, { error: 'unauthorized', message: 'no' }];
         } else if (url.pathname === '/internal/me') {
           answer = [200, { user: stubAuth.userId, email: stubAuth.email, licences: stub.licences }];
+        } else if (url.pathname === '/internal/manage/switch') {
+          stub.switchAsked.push({ body: JSON.parse(body) as Record<string, unknown>, bearer });
+          answer = [200, { url: PORTAL_URL }];
         } else {
           stub.portalAsked.push({ body: body ? (JSON.parse(body) as Record<string, unknown>) : {}, bearer });
           answer =
@@ -368,6 +385,7 @@ before(async () => {
       ? []
       : [
           ...fixture.plans.map(plan => ({ ...plan, available: stub.available.includes(plan.id) })),
+          ...(stub.lifetime ? [lifetimePlan] : []),
           ...(stub.team ? [teamPlan] : []),
         ];
     response.writeHead(200, { 'content-type': 'application/json' });
@@ -1447,6 +1465,87 @@ test('/pro/manage/ lists a signed-in person’s licences and opens the portal of
   assert.ok(none.text.includes(en.pages.manage.none), none.text);
   assert.ok(hrefs(none.html).includes('/pro/'));
   Object.assign(stub, { portal: 'open' });
+});
+
+test('a paid plan is switched and not bought on top: /pro/, /pro/manage/?plan= and /pro/checkout/', async () => {
+  const jar = await signedInJar('203.0.113.44');
+  Object.assign(stub, {
+    down: false,
+    empty: false,
+    available: ['pro-monthly', 'pro-annual'],
+    team: false,
+    lifetime: true,
+    licences: [SUBSCRIPTION],
+  });
+  const t = en.pages.manage;
+  const switchTo = (name: string) => fill(en.pages.pro.switch, { name });
+
+  // The cards: theirs, and a switch to each of the others.
+  const cards = await page('/pro/', jar.header);
+  assert.ok(cards.text.includes(en.pages.pro.current), cards.text);
+  assert.ok(cards.text.includes(switchTo('Annually')) && cards.text.includes(switchTo('Lifetime')));
+  assert.ok(!cards.text.includes(switchTo('Monthly')));
+  assert.ok(hrefs(cards.html).includes('/pro/manage/?plan=pro-annual'));
+  assert.ok(hrefs(cards.html).includes('/pro/checkout/?plan=pro-lifetime'));
+  assert.ok(!hrefs(cards.html).includes('/pro/checkout/?plan=pro-annual'));
+
+  // A longer period at once; the form names the licence and the plan.
+  const longer = await page('/pro/manage/?plan=pro-annual', jar.header);
+  assert.ok(longer.text.includes(fill(t.switchNow, { name: 'Annually' })), longer.text);
+  stub.switchAsked.length = 0;
+  const go = await fetch(`${base}/de/pro/manage/`, {
+    method: 'POST',
+    headers: { origin: base, cookie: jar.header, 'content-type': 'application/x-www-form-urlencoded' },
+    body: new URLSearchParams({ lid: SUBSCRIPTION.lid, plan: 'pro-annual' }),
+  });
+  assert.equal(refreshOf(await go.text()), PORTAL_URL);
+  assert.deepEqual(stub.switchAsked, [
+    { body: { lid: SUBSCRIPTION.lid, plan: 'pro-annual', locale: 'de' }, bearer: stubToken },
+  ]);
+
+  // The lifetime plan is bought for the difference.
+  const forLife = await page('/pro/manage/?plan=pro-lifetime', jar.header);
+  assert.ok(forLife.text.includes(fill(t.switchLifetime, { name: 'Lifetime' })), forLife.text);
+  assert.ok(hrefs(forLife.html).includes('/pro/checkout/?plan=pro-lifetime'));
+  const buy = await page('/pro/checkout/?plan=pro-lifetime', jar.header);
+  assert.ok(buy.text.includes(fill(t.switchLifetime, { name: 'Lifetime' })), buy.text);
+  assert.deepEqual(actions(buy.html), ['/auth/signout/', '/pro/checkout/']);
+
+  // Another subscription has no form at the checkout.
+  const second = await page('/pro/checkout/?plan=pro-annual', jar.header);
+  assert.ok(second.text.includes(en.pages.checkout.errorOwned), second.text);
+  assert.deepEqual(actions(second.html), ['/auth/signout/']);
+  assert.ok(hrefs(second.html).includes('/pro/manage/?plan=pro-annual'));
+  const same = await page('/pro/manage/?plan=pro-monthly', jar.header);
+  assert.ok(same.text.includes(fill(t.switchSame, { name: 'Monthly' })), same.text);
+
+  // A shorter period when the paid one is over.
+  stub.licences = [{ ...SUBSCRIPTION, plan: 'pro-annual', term: 'year' }];
+  const shorter = await page('/pro/manage/?plan=pro-monthly', jar.header);
+  assert.ok(shorter.text.includes(fill(t.switchLater, { name: 'Monthly', date: 'January 7, 2027' })), shorter.text);
+
+  // The lifetime plan's owner has nothing to buy.
+  stub.licences = [SUBSCRIPTION, LIFETIME];
+  const owner = await page('/pro/', jar.header);
+  assert.ok(owner.text.includes(en.pages.pro.current) && owner.text.includes(en.pages.pro.included));
+  assert.ok(!hrefs(owner.html).some(href => href.includes('plan=pro-')), 'no purchase and no switch');
+  const nothing = await page('/pro/manage/?plan=pro-annual', jar.header);
+  assert.ok(nothing.text.includes(fill(t.switchNothing, { name: 'Lifetime' })), nothing.text);
+
+  // A trial, a complimentary licence or an ended subscription is no plan.
+  stub.licences = [
+    { ...LIFETIME, kind: 'complimentary' },
+    { ...SUBSCRIPTION, kind: 'trial', portal: false },
+    { ...SUBSCRIPTION, status: 'ended' },
+  ];
+  const free = await page('/pro/', jar.header);
+  assert.ok(hrefs(free.html).includes('/pro/checkout/?plan=pro-annual'));
+  const choose = await page('/pro/manage/?plan=pro-annual', jar.header);
+  assert.ok(hrefs(choose.html).includes('/pro/checkout/?plan=pro-annual'));
+  // Signed out, the plan is kept through signing in.
+  const out = await fetch(`${base}/pro/manage/?plan=pro-annual`, { redirect: 'manual' });
+  assert.equal(out.headers.get('location'), `/sign-in/?next=${encodeURIComponent('/pro/manage/?plan=pro-annual')}`);
+  Object.assign(stub, { lifetime: false, licences: [] });
 });
 
 test('/pro/ offers no trial to someone who holds Pro, and is not cached for them', async () => {

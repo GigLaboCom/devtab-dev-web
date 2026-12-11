@@ -45,6 +45,11 @@ export default {
       freeNote: 'Grátis para sempre',
       choose: 'Escolher {name}',
       soon: 'Em breve',
+      // English placeholders, to be translated.
+      current: 'Your plan',
+      switch: 'Switch to {name}',
+      included: 'Included in your plan',
+      // End of the placeholders.
       notOpen: 'As compras ainda não estão abertas.',
       trial: 'Experimente o Pro grátis por {days} dias. Sem cartão.',
       trialStart: 'Começar o teste grátis',
@@ -159,6 +164,9 @@ export default {
       notForSale: 'Este plano não pode ser comprado agora.',
       plans: 'Ver os planos',
       errorUnavailable: 'Este plano não pode ser comprado agora.',
+      // English placeholders, to be translated.
+      errorOwned: 'You have a paid plan already. Switch it instead of buying another one.',
+      // End of the placeholders.
       errorMembers: 'Escolha de {min} a 1000 membros.',
       errorSignedOut: 'Você não está mais conectado. Entre novamente para comprar.',
       errorGuestOff: 'Comprar sem conta não está disponível agora. Entre para comprar.',
@@ -258,6 +266,20 @@ export default {
       errorSignedOut: 'Você não está mais conectado. Entre de novo para gerenciar sua assinatura.',
       errorUnavailable: 'Não foi possível abrir a página do provedor de pagamento. Tente novamente mais tarde.',
       errorLoad: 'Não foi possível carregar suas licenças. Tente novamente mais tarde.',
+      // English placeholders, to be translated.
+      switchHeading: 'Switch to {name}',
+      switchNow:
+        'You pay the price of {name} today, less the unused part of your current plan. The next page shows the amount before you confirm.',
+      switchLater:
+        '{name} starts on {date}, when the time you’ve paid for is over. Nothing is charged today, and nothing is refunded.',
+      switchLaterNoDate:
+        '{name} starts when the time you’ve paid for is over. Nothing is charged today, and nothing is refunded.',
+      switchLifetime:
+        'You pay the price of {name} once, less the unused part of your current plan. Your subscription then cancels by itself, with no further charges.',
+      switchSame: '{name} is the plan you have.',
+      switchNothing: 'You have {name}: there is nothing to switch.',
+      errorNotSubscription: 'This licence has no active subscription to switch.',
+      // End of the placeholders.
     },
     terms: {
       title: 'Termos de uso',

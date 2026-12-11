@@ -44,6 +44,11 @@ export default {
       freeNote: 'Für immer kostenlos',
       choose: '{name} wählen',
       soon: 'Bald',
+      // English placeholders, to be translated.
+      current: 'Your plan',
+      switch: 'Switch to {name}',
+      included: 'Included in your plan',
+      // End of the placeholders.
       notOpen: 'Käufe sind noch nicht möglich.',
       trial: 'Testen Sie Pro {days} Tage kostenlos. Keine Karte nötig.',
       trialStart: 'Kostenlose Testphase starten',
@@ -164,6 +169,9 @@ export default {
       notForSale: 'Dieser Tarif kann jetzt nicht gekauft werden.',
       plans: 'Tarife ansehen',
       errorUnavailable: 'Dieser Tarif kann jetzt nicht gekauft werden.',
+      // English placeholders, to be translated.
+      errorOwned: 'You have a paid plan already. Switch it instead of buying another one.',
+      // End of the placeholders.
       errorMembers: 'Wählen Sie {min} bis 1000 Mitglieder.',
       errorSignedOut: 'Sie sind nicht mehr angemeldet. Melden Sie sich erneut an, um zu kaufen.',
       errorGuestOff: 'Kaufen ohne Konto ist gerade nicht möglich. Melden Sie sich zum Kaufen an.',
@@ -270,6 +278,20 @@ export default {
       errorSignedOut: 'Sie sind nicht mehr angemeldet. Melden Sie sich erneut an, um Ihr Abonnement zu verwalten.',
       errorUnavailable: 'Die Seite des Zahlungsanbieters konnte nicht geöffnet werden. Versuchen Sie es später erneut.',
       errorLoad: 'Ihre Lizenzen konnten nicht geladen werden. Versuchen Sie es später erneut.',
+      // English placeholders, to be translated.
+      switchHeading: 'Switch to {name}',
+      switchNow:
+        'You pay the price of {name} today, less the unused part of your current plan. The next page shows the amount before you confirm.',
+      switchLater:
+        '{name} starts on {date}, when the time you’ve paid for is over. Nothing is charged today, and nothing is refunded.',
+      switchLaterNoDate:
+        '{name} starts when the time you’ve paid for is over. Nothing is charged today, and nothing is refunded.',
+      switchLifetime:
+        'You pay the price of {name} once, less the unused part of your current plan. Your subscription then cancels by itself, with no further charges.',
+      switchSame: '{name} is the plan you have.',
+      switchNothing: 'You have {name}: there is nothing to switch.',
+      errorNotSubscription: 'This licence has no active subscription to switch.',
+      // End of the placeholders.
     },
     terms: {
       title: 'Nutzungsbedingungen',

@@ -50,6 +50,9 @@ const en = {
       freeNote: 'Free forever',
       choose: 'Choose {name}',
       soon: 'Soon',
+      current: 'Your plan',
+      switch: 'Switch to {name}',
+      included: 'Included in your plan',
       notOpen: 'Purchases are not open yet.',
       trial: 'Try Pro free for {days} days. No card needed.',
       trialStart: 'Start the free trial',
@@ -172,6 +175,7 @@ const en = {
       notForSale: 'This plan can’t be bought now.',
       plans: 'See the plans',
       errorUnavailable: 'This plan can’t be bought now.',
+      errorOwned: 'You have a paid plan already. Switch it instead of buying another one.',
       errorMembers: 'Choose from {min} to 1000 members.',
       errorSignedOut: 'You’re not signed in any more. Sign in again to buy.',
       errorGuestOff: 'Buying without an account isn’t available right now. Sign in to buy.',
@@ -271,6 +275,18 @@ const en = {
       errorSignedOut: 'You’re not signed in any more. Sign in again to manage your subscription.',
       errorUnavailable: 'Couldn’t open the payment provider’s page. Try again later.',
       errorLoad: 'Couldn’t load your licences. Try again later.',
+      switchHeading: 'Switch to {name}',
+      switchNow:
+        'You pay the price of {name} today, less the unused part of your current plan. The next page shows the amount before you confirm.',
+      switchLater:
+        '{name} starts on {date}, when the time you’ve paid for is over. Nothing is charged today, and nothing is refunded.',
+      switchLaterNoDate:
+        '{name} starts when the time you’ve paid for is over. Nothing is charged today, and nothing is refunded.',
+      switchLifetime:
+        'You pay the price of {name} once, less the unused part of your current plan. Your subscription then cancels by itself, with no further charges.',
+      switchSame: '{name} is the plan you have.',
+      switchNothing: 'You have {name}: there is nothing to switch.',
+      errorNotSubscription: 'This licence has no active subscription to switch.',
     },
     /**
      * The terms of use, /terms/: working text after the owner's other

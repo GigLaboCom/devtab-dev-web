@@ -69,7 +69,7 @@ export type EmbeddedForm = { clientSecret: string; publishableKey: string; apiVe
 export type StartResult =
   | { ok: true; redirect: string; checkout: string; claim?: string }
   | { ok: true; embedded: EmbeddedForm; checkout: string; claim?: string }
-  | { ok: false; error: 'unavailable' | 'members' | 'signed-out' | 'guest-off' | 'payments' };
+  | { ok: false; error: 'unavailable' | 'owned' | 'members' | 'signed-out' | 'guest-off' | 'payments' };
 
 /**
  * Whether the purchase pages show Stripe's form in a modal:
@@ -137,6 +137,7 @@ export async function startCheckout(
   if (status !== 404 && status !== 409) console.error(`POST ${path} answered ${status} ${answer?.error ?? ''}`);
   if (status === 401) return { ok: false, error: 'signed-out' };
   if (status === 400) return { ok: false, error: 'members' };
+  if (answer?.error === 'plan-owned') return { ok: false, error: 'owned' };
   if (status === 404 || status === 409) return { ok: false, error: 'unavailable' };
   if (answer?.error === 'guest-checkout-off' || answer?.error === 'guest-checkout-unavailable') {
     return { ok: false, error: 'guest-off' };

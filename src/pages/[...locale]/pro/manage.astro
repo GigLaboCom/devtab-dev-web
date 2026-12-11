@@ -10,6 +10,12 @@
  * licence, a trial or a complimentary licence has no portal: the page says
  * why instead.
  *
+ * `?plan=<id>` (the extension's "Switch to …", /pro/'s cards) offers the
+ * switch to that personal plan first, with what it costs and when it
+ * happens: another subscription opens the portal's page that confirms it,
+ * the lifetime plan goes on to /pro/checkout/, and someone without a paid
+ * plan is sent there to buy it.
+ *
  * As on /pro/checkout/, the move to the provider's page is a
  * `<meta http-equiv="refresh">` and a link, not a redirect: a form's
  * redirect to another host would need that host in the policy's
@@ -22,7 +28,7 @@ import { defaultLocale, fill, localeOfParam, localePath, messages } from '../../
 import { plans } from '../../../lib/api/client';
 import { signInHref } from '../../../lib/auth/server';
 import { ui } from '../../../lib/auth/ui';
-import { me, type OwnedLicence, openPortal } from '../../../lib/manage';
+import { me, type OwnedLicence, openPortal, openSwitch, paidPlan } from '../../../lib/manage';
 
 export const prerender = false;
 
@@ -34,7 +40,12 @@ Astro.response.headers.set('Cache-Control', 'no-store');
 
 const prefix = locale === defaultLocale ? '' : `/${localePath(locale)}`;
 const here = `${prefix}/pro/manage/`;
-if (!Astro.locals.auth) return Astro.redirect(signInHref(locale, here), 303);
+/** The plan to switch to; kept through signing in. */
+const planId = Astro.url.searchParams.get('plan')?.trim() ?? '';
+if (!Astro.locals.auth) {
+  const back = planId ? `${here}?${new URLSearchParams({ plan: planId })}` : here;
+  return Astro.redirect(signInHref(locale, back), 303);
+}
 
 let error: string | undefined;
 /** The provider's portal, once its session is open. */
@@ -43,13 +54,16 @@ if (Astro.request.method === 'POST') {
   if (Astro.request.headers.get('origin') !== Astro.url.origin) return new Response(null, { status: 403 });
   const form = await Astro.request.formData().catch(() => new FormData());
   const lid = form.get('lid')?.toString().trim() ?? '';
-  const result = await openPortal(Astro.locals, lid, locale);
+  const target = form.get('plan')?.toString().trim() ?? '';
+  const result = target
+    ? await openSwitch(Astro.locals, lid, target, locale)
+    : await openPortal(Astro.locals, lid, locale);
   if (result.ok) go = result.url;
   else error = result.error;
 }
 
 const person = go ? null : await me(Astro.locals);
-const catalogue = person && person.licences.length > 0 ? await plans(locale) : null;
+const catalogue = person && (person.licences.length > 0 || planId) ? await plans(locale) : null;
 const planName = (id: string) => catalogue?.plans.find(plan => plan.id === id)?.name ?? id;
 const date = (iso: string) =>
   new Intl.DateTimeFormat(locale, { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(iso));
@@ -83,9 +97,31 @@ const why: Record<string, string> = {
 const errors: Record<string, string> = {
   'not-found': t.errorNotFound,
   'no-provider': t.errorNoProvider,
+  'same-plan': t.errorNotSubscription,
+  'not-subscription': t.errorNotSubscription,
   'signed-out': t.errorSignedOut,
   unavailable: t.errorUnavailable,
 };
+/** The switch `?plan=` asks for: a personal plan on sale, and the person's paid plan. */
+const target = catalogue?.plans.find(
+  plan => plan.id === planId && plan.kind === 'paid' && plan.available && plan.minMembers == null,
+);
+const paid = person && catalogue ? paidPlan(person.licences, catalogue.plans) : null;
+const checkout = target ? `${prefix}/pro/checkout/?${new URLSearchParams({ plan: target.id })}` : '';
+/** What switching to the target means, in words. */
+const switching = (() => {
+  if (!target || !paid) return null;
+  const name = target.name;
+  if (paid.plan === target.id) return fill(t.switchSame, { name });
+  if (paid.kind === 'one_time') return fill(t.switchNothing, { name: planName(paid.plan) });
+  if (target.term === 'lifetime') return fill(t.switchLifetime, { name });
+  // A longer period starts at once; a shorter one when the paid one is over.
+  if (paid.term === 'month') return fill(t.switchNow, { name });
+  return paid.paid_until
+    ? fill(t.switchLater, { name, date: date(paid.paid_until) })
+    : fill(t.switchLaterNoDate, { name });
+})();
+const canSwitch = Boolean(target && paid?.portal && paid.kind === 'subscription' && paid.plan !== target.id);
 const message = error ? errors[error] : person === null && !go ? t.errorLoad : undefined;
 ---
 
@@ -105,6 +141,43 @@ const message = error ? errors[error] : person === null && !go ? t.errorLoad : u
       {message && (
         <p role="alert" class="mt-6 rounded-md border border-border bg-muted px-3 py-2 text-sm">
           {message}
+        </p>
+      )}
+      {target && switching && paid && (
+        <section aria-labelledby="switch" class="mt-6 rounded-xl border border-accent bg-card p-6 shadow-sm">
+          <h2 id="switch" class="text-lg font-semibold">
+            {fill(t.switchHeading, { name: target.name })}
+          </h2>
+          <p class="mt-2 text-sm">{switching}</p>
+          {canSwitch && target.term === 'lifetime' && (
+            <p class="mt-4">
+              <a
+                href={checkout}
+                class="inline-flex rounded-md bg-accent px-4 py-2 text-sm font-medium text-accent-foreground hover:opacity-90">
+                {t.continue}
+              </a>
+            </p>
+          )}
+          {canSwitch && target.term !== 'lifetime' && (
+            <form method="post" action={here} class="mt-4">
+              <input type="hidden" name="lid" value={paid.lid} />
+              <input type="hidden" name="plan" value={target.id} />
+              <button
+                type="submit"
+                class="rounded-md bg-accent px-4 py-2 text-sm font-medium text-accent-foreground hover:opacity-90">
+                {t.continue}
+              </button>
+            </form>
+          )}
+        </section>
+      )}
+      {target && person && !paid && (
+        <p class="mt-6">
+          <a
+            href={checkout}
+            class="inline-flex rounded-md bg-accent px-4 py-2 text-sm font-medium text-accent-foreground hover:opacity-90">
+            {fill(messages(locale).pages.pro.choose, { name: target.name })}
+          </a>
         </p>
       )}
       {person && person.licences.length === 0 && (

@@ -6,16 +6,19 @@
  * on each request and kept by caches for five minutes; nothing on it depends
  * on who asks, but for the trial: a visitor who brings a session (an `sb-`
  * cookie, read and never written by `src/middleware.ts`) and holds Pro
- * already is not offered one; they get a link to /pro/manage/ instead, and
- * that answer is never cached. A paid plan that cannot be bought now says
- * "soon" instead of its button.
+ * already is not offered one; they get a link to /pro/manage/ instead. Whoever
+ * has a paid personal plan buys no second one on top: its card says it is
+ * theirs, and the others switch to it (a subscription at /pro/manage/, the
+ * lifetime plan at /pro/checkout/) or, with the lifetime plan, offer
+ * nothing. An answer to a session is never cached. A paid plan that cannot
+ * be bought now says "soon" instead of its button.
  */
 import EmbeddedCheckout from '../../../components/EmbeddedCheckout.astro';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import { defaultLocale, fill, localeOfParam, localePath, messages } from '../../../i18n';
 import { plans } from '../../../lib/api/client';
 import { embeddedCheckoutOn, guestCheckoutEnabled } from '../../../lib/checkout';
-import { holdsPro, me } from '../../../lib/manage';
+import { holdsPro, me, paidPlan } from '../../../lib/manage';
 import { formatPrice } from '../../../lib/price';
 import { keepPromo } from '../../../lib/promo';
 
@@ -41,6 +44,8 @@ if (catalogue && !personal) {
   Astro.response.headers.set('Cache-Control', 'no-store');
 }
 const cards = catalogue?.plans ?? [];
+/** The paid personal plan the visitor has: the others are a switch from it. */
+const paid = person ? paidPlan(person.licences, cards) : null;
 const open = cards.some(plan => plan.kind === 'paid' && plan.available);
 const prefix = locale === defaultLocale ? '' : `/${localePath(locale)}`;
 /**
@@ -52,6 +57,9 @@ const prefix = locale === defaultLocale ? '' : `/${localePath(locale)}`;
  */
 const buyer = person ? 'account' : guestCheckoutEnabled() ? 'guest' : null;
 const checkoutHref = (id: string) => `${prefix}/pro/checkout/?${new URLSearchParams({ plan: id })}`;
+/** Where a visitor with a subscription switches to `plan`. */
+const switchHref = (plan: (typeof cards)[number]) =>
+  plan.term === 'lifetime' ? checkoutHref(plan.id) : `${prefix}/pro/manage/?${new URLSearchParams({ plan: plan.id })}`;
 // A `?promo=CODE` is kept for the session and goes with the checkout.
 keepPromo(Astro.cookies, Astro.url);
 /** A free plan's price: zero in the paid plans' currency. */
@@ -178,7 +186,24 @@ const steps = (plan: (typeof cards)[number]) => {
                   </ul>
                 )}
                 <p class="mt-auto pt-8">
-                  {plan.kind === 'paid' ? (
+                  {paid && plan.kind === 'paid' && plan.minMembers == null ? (
+                    paid.plan === plan.id || paid.kind === 'one_time' || !plan.available ? (
+                      <span
+                        class={`flex w-full justify-center rounded-md px-4 py-2.5 text-sm ${
+                          paid.plan === plan.id ? 'bg-muted font-medium' : 'border border-border text-muted-foreground'
+                        }`}>
+                        {paid.plan === plan.id ? t.current : paid.kind === 'one_time' ? t.included : t.soon}
+                      </span>
+                    ) : (
+                      <a
+                        href={switchHref(plan)}
+                        class={`flex w-full justify-center rounded-md px-4 py-2.5 text-sm font-medium ${
+                          featured ? 'bg-accent text-accent-foreground' : 'bg-primary text-primary-foreground'
+                        } hover:opacity-90`}>
+                        {fill(t.switch, { name: plan.name })}
+                      </a>
+                    )
+                  ) : plan.kind === 'paid' ? (
                     plan.available ? (
                       <a
                         href={checkoutHref(plan.id)}
