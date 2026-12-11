@@ -19,4 +19,4 @@
  */
 export const storeUrl: string | null = null;
 
-export const storeExtensionId: string | null = null;
+export const storeExtensionId: string | null = 'mnfcfkpleneokhfpkimoogljdhighhfn';
