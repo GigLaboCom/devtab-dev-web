@@ -748,7 +748,7 @@ export default {
         {
           label: 'Review',
           title: 'Sehen, was Ihre Agenten geändert haben',
-          body: 'Mit der Begleit-App auf macOS oder Linux: die Änderungen in Ihren Repositories, Commits, Branches und der Verlauf jeder Datei.',
+          body: 'Mit der Begleit-App auf macOS, Linux oder Windows (Vorschau): die Änderungen in Ihren Repositories, Commits, Branches und der Verlauf jeder Datei.',
         },
         {
           label: 'Schnell',
@@ -781,7 +781,7 @@ export default {
         },
         {
           title: 'Prüfen, bevor Sie committen',
-          body: 'Installieren Sie die Begleit-App auf macOS oder Linux und sehen Sie die Änderungen in Ihren lokalen Repositories, bevor Sie committen.',
+          body: 'Installieren Sie die Begleit-App auf macOS, Linux oder Windows (Vorschau) und sehen Sie die Änderungen in Ihren lokalen Repositories, bevor Sie committen.',
           imageAlt: 'Die Änderungen eines Projekts vor dem Commit prüfen',
         },
       ],

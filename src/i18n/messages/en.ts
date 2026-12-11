@@ -763,7 +763,7 @@ const en = {
         {
           label: 'Review',
           title: 'See what your agents changed',
-          body: 'With the companion app on macOS or Linux: the changes in your repositories, commits, branches and the history of every file.',
+          body: 'With the companion app on macOS, Linux or Windows (preview): the changes in your repositories, commits, branches and the history of every file.',
         },
         {
           label: 'Fast',
@@ -796,7 +796,7 @@ const en = {
         },
         {
           title: 'Review before you commit',
-          body: 'Install the companion app on macOS or Linux, and see the changes in your local repositories before you commit.',
+          body: 'Install the companion app on macOS, Linux or Windows (preview), and see the changes in your local repositories before you commit.',
           imageAlt: 'Reviewing the changes of a project before the commit',
         },
       ],

@@ -748,7 +748,7 @@ export default {
         {
           label: 'Revue',
           title: 'Voyez ce que vos agents ont modifié',
-          body: 'Avec l’app compagnon sur macOS ou Linux : les modifications de vos dépôts, les commits, les branches et l’historique de chaque fichier.',
+          body: 'Avec l’app compagnon sur macOS, Linux ou Windows (préversion) : les modifications de vos dépôts, les commits, les branches et l’historique de chaque fichier.',
         },
         {
           label: 'Rapide',
@@ -781,7 +781,7 @@ export default {
         },
         {
           title: 'Relisez avant de valider',
-          body: 'Installez l’app compagnon sur macOS ou Linux et voyez les modifications de vos dépôts locaux avant de les valider.',
+          body: 'Installez l’app compagnon sur macOS, Linux ou Windows (préversion) et voyez les modifications de vos dépôts locaux avant de les valider.',
           imageAlt: 'Revue des modifications d’un projet avant le commit',
         },
       ],

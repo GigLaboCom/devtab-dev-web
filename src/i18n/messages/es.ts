@@ -733,7 +733,7 @@ export default {
         {
           label: 'Revisión',
           title: 'Ve lo que cambiaron tus agentes',
-          body: 'Con la app complementaria en macOS o Linux: los cambios en tus repositorios, los commits, las ramas y el historial de cada archivo.',
+          body: 'Con la app complementaria en macOS, Linux o Windows (versión preliminar): los cambios en tus repositorios, los commits, las ramas y el historial de cada archivo.',
         },
         {
           label: 'Rápido',
@@ -766,7 +766,7 @@ export default {
         },
         {
           title: 'Revisa antes de hacer commit',
-          body: 'Instala la app complementaria en macOS o Linux y mira los cambios de tus repositorios locales antes de hacer commit.',
+          body: 'Instala la app complementaria en macOS, Linux o Windows (versión preliminar) y mira los cambios de tus repositorios locales antes de hacer commit.',
           imageAlt: 'Revisión de los cambios de un proyecto antes del commit',
         },
       ],

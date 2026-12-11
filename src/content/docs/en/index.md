@@ -2,7 +2,7 @@
 title: DevTab.Dev documentation
 nav: Overview
 section: Start
-description: How to use DevTab.Dev, the Chrome extension for developers, and its companion for macOS and Linux — projects, terminal, tools, Pro and your data.
+description: How to use DevTab.Dev, the Chrome extension for developers, and its companion for macOS, Linux and Windows — projects, terminal, tools, Pro and your data.
 ---
 
 DevTab.Dev is a Chrome extension that turns every new tab into a developer's workspace: 40+ tools that work
