@@ -20,27 +20,27 @@ available = true
 [plan.texts.en]
 name = "Free"
 summary = "Every tool, in full, offline."
-includes = ["All 44 tools, every function in full", "Works offline", "Nothing you paste leaves this browser", "Compare code, Projects and Terminal", "Editor settings per language"]
+includes = ["All 40+ tools, every function in full", "Works offline", "Nothing you paste leaves this browser", "Compare code, Projects and Terminal", "Editor settings per language"]
 [plan.texts.ru]
 name = "Free"
 summary = "Все инструменты без ограничений, офлайн."
-includes = ["Все 44 инструмента, каждая функция полностью", "Работает офлайн", "Ничто из вставленного вами не покидает этот браузер", "Сравнение кода, Проекты и Терминал", "Настройки редактора для каждого языка"]
+includes = ["Все 40+ инструментов, каждая функция полностью", "Работает офлайн", "Ничто из вставленного вами не покидает этот браузер", "Сравнение кода, Проекты и Терминал", "Настройки редактора для каждого языка"]
 [plan.texts.de]
 name = "Free"
 summary = "Jedes Tool vollständig, offline."
-includes = ["Alle 44 Tools, jede Funktion vollständig", "Funktioniert offline", "Nichts, was Sie einfügen, verlässt diesen Browser", "Code vergleichen, Projekte und Terminal", "Editor-Einstellungen pro Sprache"]
+includes = ["Alle 40+ Tools, jede Funktion vollständig", "Funktioniert offline", "Nichts, was Sie einfügen, verlässt diesen Browser", "Code vergleichen, Projekte und Terminal", "Editor-Einstellungen pro Sprache"]
 [plan.texts.es]
 name = "Free"
 summary = "Todas las herramientas, completas y sin conexión."
-includes = ["Las 44 herramientas, todas sus funciones completas", "Funciona sin conexión", "Nada de lo que pegas sale de este navegador", "Comparar código, Proyectos y Terminal", "Configuración del editor por lenguaje"]
+includes = ["Las 40+ herramientas, todas sus funciones completas", "Funciona sin conexión", "Nada de lo que pegas sale de este navegador", "Comparar código, Proyectos y Terminal", "Configuración del editor por lenguaje"]
 [plan.texts.fr]
 name = "Free"
 summary = "Tous les outils, au complet, hors ligne."
-includes = ["Les 44 outils, chaque fonction au complet", "Fonctionne hors ligne", "Rien de ce que vous collez ne quitte ce navigateur", "Comparer du code, Projets et Terminal", "Paramètres de l’éditeur par langage"]
+includes = ["Les 40+ outils, chaque fonction au complet", "Fonctionne hors ligne", "Rien de ce que vous collez ne quitte ce navigateur", "Comparer du code, Projets et Terminal", "Paramètres de l’éditeur par langage"]
 [plan.texts.pt-BR]
 name = "Free"
 summary = "Todas as ferramentas, completas, offline."
-includes = ["Todas as 44 ferramentas, cada função completa", "Funciona offline", "Nada do que você cola sai deste navegador", "Comparar código, Projetos e Terminal", "Configurações do editor por linguagem"]
+includes = ["Todas as 40+ ferramentas, cada função completa", "Funciona offline", "Nada do que você cola sai deste navegador", "Comparar código, Projetos e Terminal", "Configurações do editor por linguagem"]
 
 [[plan]]
 id = "pro-monthly"

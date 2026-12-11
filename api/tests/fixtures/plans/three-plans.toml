@@ -12,7 +12,7 @@ available = true
 [plan.texts.en]
 name = "Free"
 summary = "Every tool, in full, offline."
-includes = ["All 44 tools", "Nothing you paste leaves this browser"]
+includes = ["All 40+ tools", "Nothing you paste leaves this browser"]
 
 [[plan]]
 id = "pro-monthly"

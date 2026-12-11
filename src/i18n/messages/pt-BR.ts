@@ -690,12 +690,12 @@ export default {
       title1: 'Ferramentas para desenvolvedores',
       title2: 'em cada nova guia,',
       title3: 'e também offline.',
-      sub: 'JSON, JWT, Base64, hashes, expressões regulares, diffs e mais 38 ferramentas abrem junto com a guia. Compare código em um editor de verdade e revise as alterações que seus agentes de programação fizeram nos seus repositórios locais.',
+      sub: 'JSON, JWT, Base64, hashes, expressões regulares, diffs e dezenas de outras ferramentas abrem junto com a guia. Compare código em um editor de verdade e revise as alterações que seus agentes de programação fizeram nos seus repositórios locais.',
       ctaPrimary: 'Adicionar ao Chrome',
       ctaSecondary: 'Ver as ferramentas',
       imageAlt: 'O terminal em uma guia do Chrome, com a ferramenta JWT aberta por cima',
       stats: [
-        { value: '44', label: 'ferramentas' },
+        { value: '40+', label: 'ferramentas' },
         { value: '6', label: 'idiomas' },
         { value: '0', label: 'servidores necessários' },
       ],
@@ -742,7 +742,7 @@ export default {
         {
           label: 'Privado',
           title: 'Sem necessidade de conta',
-          body: 'Todas as 44 ferramentas são gratuitas e completas, sem conta. O Pro adiciona histórico, opções salvas e mais.',
+          body: 'Todas as 40+ ferramentas são gratuitas e completas, sem conta. O Pro adiciona histórico, opções salvas e mais.',
         },
       ],
     },
@@ -801,7 +801,7 @@ export default {
       freeName: 'Free',
       freeNote: 'Todas as ferramentas, sem limite de tempo',
       freeFeatures: [
-        'Todas as 44 ferramentas, cada função completa',
+        'Todas as 40+ ferramentas, cada função completa',
         'Compare código lado a lado',
         'Sem necessidade de conta',
       ],

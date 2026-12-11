@@ -1,10 +1,10 @@
 ---
 title: Tools
 section: Using DevTab.Dev
-description: The 44 developer tools of DevTab.Dev — JSON, JWT, Base64, hashes, regular expressions and more — all working offline in your browser, without an account.
+description: The 40+ developer tools of DevTab.Dev — JSON, JWT, Base64, hashes, regular expressions and more — all working offline in your browser, without an account.
 ---
 
-DevTab.Dev has 44 tools for everyday work: formatters and validators, encoders and decoders, converters, generators
+DevTab.Dev has 40+ tools for everyday work: formatters and validators, encoders and decoders, converters, generators
 and checkers. Every tool runs in your browser and works offline: nothing you paste leaves it. No tool needs an
 account or the companion, and none is locked on the free plan.
 

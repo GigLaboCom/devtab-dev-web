@@ -38,7 +38,7 @@ export interface PromoFile {
 
 export const PROMO_FILM = {
   mp4: { url: '/media/promo/promo.en.3e91654d30.mp4', bytes: 6_072_864 },
-  vtt: { url: '/media/promo/promo.en.f63edc7702.vtt', bytes: 546 },
+  vtt: { url: '/media/promo/promo.en.cf439127e4.vtt', bytes: 547 },
   poster: { url: '/images/screens/hero-terminal-tools.jpg' },
   /** Its length in whole seconds. */
   seconds: 58,
@@ -83,7 +83,7 @@ export interface HostedPromo {
 export const PROMO_HOSTED: Partial<Record<Locale, HostedPromo>> = {
   ru: {
     film: { url: 'promo.ru.3839c85c2b.mp4', bytes: 6469348 },
-    vtt: { url: 'promo.ru.c18d5593e1.vtt', bytes: 691 },
+    vtt: { url: 'promo.ru.72232c51b0.vtt', bytes: 694 },
     poster: 'promo.ru.1d5230b751.jpg',
     clips: {
       projects: { url: 'projects.ru.906273db88.mp4', bytes: 1306625 },
@@ -92,7 +92,7 @@ export const PROMO_HOSTED: Partial<Record<Locale, HostedPromo>> = {
   },
   de: {
     film: { url: 'promo.de.aef97510df.mp4', bytes: 6384096 },
-    vtt: { url: 'promo.de.820b619bfa.vtt', bytes: 538 },
+    vtt: { url: 'promo.de.d4293ae59b.vtt', bytes: 539 },
     poster: 'promo.de.8504e612a0.jpg',
     clips: {
       projects: { url: 'projects.de.7ab3dcebfe.mp4', bytes: 1270669 },
@@ -101,7 +101,7 @@ export const PROMO_HOSTED: Partial<Record<Locale, HostedPromo>> = {
   },
   es: {
     film: { url: 'promo.es.63b69aa1d3.mp4', bytes: 6449678 },
-    vtt: { url: 'promo.es.bcb13c659c.vtt', bytes: 559 },
+    vtt: { url: 'promo.es.77fadfc147.vtt', bytes: 560 },
     poster: 'promo.es.da829ad7ed.jpg',
     clips: {
       projects: { url: 'projects.es.4fe8d70c97.mp4', bytes: 1298148 },
@@ -110,7 +110,7 @@ export const PROMO_HOSTED: Partial<Record<Locale, HostedPromo>> = {
   },
   fr: {
     film: { url: 'promo.fr.9a0e0af6b8.mp4', bytes: 6394911 },
-    vtt: { url: 'promo.fr.2a2358c6cb.vtt', bytes: 554 },
+    vtt: { url: 'promo.fr.393c40fdc1.vtt', bytes: 555 },
     poster: 'promo.fr.33a490b006.jpg',
     clips: {
       projects: { url: 'projects.fr.53970f1201.mp4', bytes: 1295774 },
@@ -119,7 +119,7 @@ export const PROMO_HOSTED: Partial<Record<Locale, HostedPromo>> = {
   },
   'pt-BR': {
     film: { url: 'promo.pt-BR.6b8339f637.mp4', bytes: 6460624 },
-    vtt: { url: 'promo.pt-BR.c85efaacdf.vtt', bytes: 554 },
+    vtt: { url: 'promo.pt-BR.fd7f0cd52b.vtt', bytes: 555 },
     poster: 'promo.pt-BR.573c6d4aa9.jpg',
     clips: {
       projects: { url: 'projects.pt-BR.dd732de98f.mp4', bytes: 1286216 },

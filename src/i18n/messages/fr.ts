@@ -706,12 +706,12 @@ export default {
       title1: 'Des outils de développeur',
       title2: 'dans chaque nouvel onglet,',
       title3: 'même hors ligne.',
-      sub: 'JSON, JWT, Base64, hachages, expressions régulières, diffs et 38 autres outils s’ouvrent avec l’onglet. Comparez du code dans un vrai éditeur et passez en revue les modifications que vos agents de code ont faites dans vos dépôts locaux.',
+      sub: 'JSON, JWT, Base64, hachages, expressions régulières, diffs et des dizaines d’autres outils s’ouvrent avec l’onglet. Comparez du code dans un vrai éditeur et passez en revue les modifications que vos agents de code ont faites dans vos dépôts locaux.',
       ctaPrimary: 'Ajouter à Chrome',
       ctaSecondary: 'Voir les outils',
       imageAlt: 'Le terminal dans un onglet Chrome, avec l’outil JWT ouvert par-dessus',
       stats: [
-        { value: '44', label: 'outils' },
+        { value: '40+', label: 'outils' },
         { value: '6', label: 'langues' },
         { value: '0', label: 'serveur nécessaire' },
       ],
@@ -758,7 +758,7 @@ export default {
         {
           label: 'Privé',
           title: 'Aucun compte nécessaire',
-          body: 'Les 44 outils sont gratuits et complets, sans compte. Pro ajoute l’historique, les options enregistrées et plus encore.',
+          body: 'Les 40+ outils sont gratuits et complets, sans compte. Pro ajoute l’historique, les options enregistrées et plus encore.',
         },
       ],
     },
@@ -817,7 +817,7 @@ export default {
       freeName: 'Free',
       freeNote: 'Tous les outils, sans limite de durée',
       freeFeatures: [
-        'Les 44 outils, chaque fonction en entier',
+        'Les 40+ outils, chaque fonction en entier',
         'Comparez du code côte à côte',
         'Aucun compte nécessaire',
       ],

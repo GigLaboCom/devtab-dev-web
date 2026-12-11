@@ -104,3 +104,18 @@ test('the template scan finds text between tags, in markup inside expressions an
   ].join('\n');
   assert.deepEqual(literalText(source), ['aria-label="Main"', 'Item', 'alt="Logo"', 'Hello']);
 });
+
+test('no text counts the tools exactly: it says "40+"', () => {
+  const root = new URL('../', import.meta.url).pathname;
+  const files = [
+    ...readdirSync(messagesDir).map(name => join(messagesDir, name)),
+    ...readdirSync(join(src, 'content/docs/en')).map(name => join(src, 'content/docs/en', name)),
+    join(root, 'config/plans.toml'),
+    join(root, 'config/plans.stripe.example.toml'),
+  ];
+  const exact =
+    /(?<![\d.])\d{2}(?!\d|\+)[\s-]+(?:\p{L}+[\s-]+)?(?:tools?|инструмент\p{L}*|herramientas|outils|ferramentas)/giu;
+  for (const file of files) {
+    assert.deepEqual(readFileSync(file, 'utf8').match(exact) ?? [], [], file);
+  }
+});

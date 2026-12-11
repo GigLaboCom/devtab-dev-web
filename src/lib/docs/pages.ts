@@ -40,7 +40,7 @@ export const docsPages: readonly DocsPageEntry[] = [
   en('companion', 'docs/companion/', '2026-12-09'),
   en('terminal', 'docs/terminal/', '2026-12-09'),
   en('projects', 'docs/projects/', '2026-12-11'),
-  en('tools', 'docs/tools/', '2026-12-09'),
+  en('tools', 'docs/tools/', '2026-12-11'),
   en('pro', 'docs/pro/', '2026-12-11'),
   en('privacy-and-data', 'docs/privacy-and-data/', '2026-12-11'),
   en('troubleshooting', 'docs/troubleshooting/', '2026-12-11'),
