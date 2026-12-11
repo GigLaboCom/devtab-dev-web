@@ -39,7 +39,8 @@ export interface PromoFile {
 export const PROMO_FILM = {
   mp4: { url: '/media/promo/promo.en.b8362999b5.mp4', bytes: 4_749_184 },
   vtt: { url: '/media/promo/promo.en.cf439127e4.vtt', bytes: 547 },
-  poster: { url: '/images/screens/hero-terminal-tools.jpg' },
+  /** WebP at twice the hero's 1024 CSS pixels, from the product's capture (script/poster.ts). */
+  poster: { url: '/media/promo/promo.en.bedef21840.webp' },
   /** Its length in whole seconds. */
   seconds: 58,
   /** YYYY-MM-DD: the day it was made. */

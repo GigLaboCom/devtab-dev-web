@@ -15,6 +15,7 @@ export default {
     themeLight: 'Тема: светлая. Переключить на тёмную',
     themeDark: 'Тема: тёмная. Переключить на системную',
     languageSwitch: 'Язык',
+    zoom: { open: 'Открыть в полном размере', openClip: 'Открыть крупнее', close: 'Закрыть', loading: 'Загрузка' },
   },
   pages: {
     home: {

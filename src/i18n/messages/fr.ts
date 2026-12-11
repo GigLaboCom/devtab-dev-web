@@ -19,6 +19,7 @@ export default {
     themeLight: 'Thème : clair. Passer au sombre',
     themeDark: 'Thème : sombre. Passer à celui du système',
     languageSwitch: 'Langue',
+    zoom: { open: 'Ouvrir en taille réelle', openClip: 'Ouvrir en plus grand', close: 'Fermer', loading: 'Chargement' },
   },
   pages: {
     home: {

@@ -728,10 +728,31 @@ browser has one; `prefers-reduced-motion` turns it all off.
 
 The home page's copy is placeholder English (`landing` in `en.ts`, which
 the other catalogues take as it is until the owner's texts exist), and its
-pictures are the product's captures, `public/images/screens/*.jpg` (×2 of
-the size they are shown at), made by the extension's `scripts/promo/capture.mjs`
-on its demo data; the plan of the promotion assets is `store/promo-assets.md`
-in the docs repository.
+pictures are the product's captures, `src/assets/screens/*.jpg`, made by the
+extension's `scripts/promo/capture.mjs` on its demo data; the plan of the
+promotion assets is `store/promo-assets.md` in the docs repository.
+
+### Pictures
+
+A page's pictures live in `src/assets/` (the home page's captures in
+`screens/`, the documentation's in `docs/`, which its Markdown names as
+`/images/docs/…`), never in `public/`. Astro's image service makes them
+WebP when the site is built (`image` in `astro.config.mjs`, with sharp, a
+development dependency: the server never resizes anything), at the widths
+their box needs at one and two pixels per CSS pixel, with `srcset`, `sizes`,
+`width` and `height` (`src/lib/zoom.ts`); the quality and the encoder's
+settings are `src/lib/images.ts`, and a PNG kept at its own size is
+lossless (`src/lib/imageService.ts`). A picture shown smaller than it is
+links its whole WebP, and `src/components/ZoomDialog.astro` opens it in a
+dialog: the page's picture at once, scaled up, then the whole one when it
+has loaded; the home page's looping clips open large the same way. Without
+script the link opens the file. `tests/site.test.ts` checks that every
+picture is WebP with its size and that every candidate exists.
+
+A film's poster is one file (`poster` has no `srcset`): WebP, twice the
+widest box it is shown in, named after its content's hash, made with
+`node script/poster.ts <source> <name>`; the home page's English one is in
+`public/media/promo/`, the other languages' are on the file host.
 
 ## Icons
 

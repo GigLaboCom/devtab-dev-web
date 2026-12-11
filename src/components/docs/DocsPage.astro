@@ -10,9 +10,10 @@ import { getRelativeLocaleUrl } from 'astro:i18n';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import YouTube from '../YouTube.astro';
 import { isYoutubeId, youtubeEmbedUrl, youtubeThumbnailUrl, youtubeWatchUrl } from '../../lib/youtube';
+import { PROMO_FILM } from '../../lib/promoVideo';
 
-/** The picture under a docs film's play button until the click: the product's, not YouTube's. */
-const DOCS_POSTER = '/images/screens/hero-terminal-tools.jpg';
+/** The picture under a docs film's play button until the click: the product's, not YouTube's (the promo film's poster). */
+const DOCS_POSTER = PROMO_FILM.poster.url;
 import ToolCrumbs from '../tools/ToolCrumbs.astro';
 import WithAside from '../WithAside.astro';
 import { messages, type Locale } from '../../i18n';
@@ -20,6 +21,8 @@ import { docsDocument } from '../../lib/docs/content';
 import { docsHtml, linkableToolPaths } from '../../lib/docs/placeholders';
 import { toolPages } from '../../lib/tools/pages';
 import { docsDefaultLocale, docsHome, docsIn, type DocsPageEntry } from '../../lib/docs/pages';
+import { docsPictures } from '../../lib/docs/pictures';
+import ZoomDialog from '../ZoomDialog.astro';
 
 interface Props {
   locale: Locale;
@@ -30,7 +33,9 @@ const { locale, page } = Astro.props;
 const t = messages(locale);
 const doc = docsDocument(page, locale);
 // The text, its placeholders filled and its links to unpublished tool pages left as text (src/lib/docs/placeholders.ts).
-const html = docsHtml(await doc.compiledContent(), linkableToolPaths(toolPages));
+// Its pictures (src/assets/docs/) as WebP sized for the column, the large ones opening large (src/lib/docs/pictures.ts).
+const html = await docsPictures(docsHtml(await doc.compiledContent(), linkableToolPaths(toolPages)), t.site.zoom.open);
+const zooms = html.includes('data-zoom=');
 const front = doc.frontmatter;
 // The page's film on YouTube (front matter `youtube:`), behind the facade; its VideoObject points at YouTube.
 const film = isYoutubeId(front.youtube) ? front.youtube : undefined;
@@ -172,4 +177,5 @@ const breadcrumbs = [
       </WithAside>
     </div>
   </div>
+  {zooms && <ZoomDialog locale={locale} />}
 </BaseLayout>

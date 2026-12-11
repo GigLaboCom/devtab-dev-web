@@ -1,0 +1,241 @@
+---
+/**
+ * The dialog in which a page's pictures and looping clips open large: a link
+ * marked `data-zoom` (src/lib/zoom.ts for a picture, the home page's clips)
+ * opens it instead of the file it names. Once on a page that has such links.
+ *
+ * - A picture: the dialog opens at once with the picture the page already
+ *   has, scaled up, and loads the whole picture (the link's WebP) only then,
+ *   in the background, with a small spinner; the whole picture replaces the
+ *   small one when it has loaded and decoded, and if it fails the small one
+ *   stays. It is shown no larger than its own pixels on the screen and no
+ *   larger than the window.
+ * - A clip: the dialog opens at once with the clip's current frame, then
+ *   plays the link's file (the same clip, or a larger one) from the same
+ *   moment, muted, looping, with the browser's controls, once it can play.
+ *   Closing stops it and lets its file go.
+ *
+ * Escape, a click outside the picture or the close button closes it, and
+ * the focus returns to the link that opened it. Without script the link
+ * opens the file itself. The script is a module Astro bundles: the policy
+ * allows it as one of the site's own files, and it sets sizes through the
+ * CSS object model, which the policy does not restrict (no `style`
+ * attribute in the markup).
+ */
+import { messages, type Locale } from '../i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const t = messages(Astro.props.locale).site.zoom;
+---
+
+<dialog class="zoom-dialog" data-zoom-dialog>
+  <div class="zoom-stage" data-zoom-stage></div>
+  <p class="zoom-loading" data-zoom-loading hidden>
+    <span class="zoom-spinner" aria-hidden="true"></span>
+    <span class="sr-only">{t.loading}</span>
+  </p>
+  <button type="button" class="zoom-close" data-zoom-close aria-label={t.close}>
+    <svg
+      viewBox="0 0 24 24"
+      width="20"
+      height="20"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.8"
+      stroke-linecap="round"
+      aria-hidden="true">
+      <path d="M6 6l12 12M18 6L6 18"></path>
+    </svg>
+  </button>
+</dialog>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>('[data-zoom-dialog]');
+  const stage = dialog?.querySelector<HTMLElement>('[data-zoom-stage]');
+  const loading = dialog?.querySelector<HTMLElement>('[data-zoom-loading]');
+  const close = dialog?.querySelector<HTMLButtonElement>('[data-zoom-close]');
+
+  if (dialog && stage && loading && close) {
+    /** The link that opened the dialog, the media's own size in CSS pixels, and what to undo on closing. */
+    let opener: HTMLElement | null = null;
+    let size: { width: number; height: number; grow: boolean } | null = null;
+    let undo: (() => void)[] = [];
+
+    /** Sizes the shown media to fit the stage, keeping its shape; a picture never beyond its own pixels. */
+    const fit = () => {
+      const media = stage.firstElementChild as HTMLElement | null;
+      if (!media || !size) return;
+      const box = stage.getBoundingClientRect();
+      const styles = getComputedStyle(stage);
+      const room = {
+        width: box.width - parseFloat(styles.paddingLeft) - parseFloat(styles.paddingRight),
+        height: box.height - parseFloat(styles.paddingTop) - parseFloat(styles.paddingBottom),
+      };
+      const most = size.grow ? Infinity : 1;
+      const scale = Math.min(most, room.width / size.width, room.height / size.height);
+      media.style.width = `${Math.round(size.width * scale)}px`;
+      media.style.height = `${Math.round(size.height * scale)}px`;
+    };
+
+    const show = (media: HTMLElement) => {
+      media.classList.add('zoom-media');
+      stage.replaceChildren(media);
+      fit();
+    };
+
+    const openPicture = (link: HTMLAnchorElement, thumb: HTMLImageElement) => {
+      const width = Number(link.dataset.zoomWidth) || thumb.naturalWidth;
+      const height = Number(link.dataset.zoomHeight) || thumb.naturalHeight;
+      // The whole picture's own pixels, as CSS pixels on this screen.
+      size = { width: width / devicePixelRatio, height: height / devicePixelRatio, grow: false };
+      const shown = document.createElement('img');
+      shown.alt = thumb.alt;
+      shown.src = thumb.currentSrc || thumb.src;
+      show(shown);
+      dialog.setAttribute('aria-label', thumb.alt);
+      loading.hidden = false;
+      const whole = new Image();
+      let live = true;
+      undo.push(() => {
+        live = false;
+        whole.src = '';
+      });
+      whole.src = link.href;
+      whole
+        .decode()
+        .then(() => {
+          if (live) shown.src = whole.src;
+        })
+        .catch(() => {})
+        .finally(() => {
+          if (live) loading.hidden = true;
+        });
+    };
+
+    const openClip = (link: HTMLAnchorElement, clip: HTMLVideoElement) => {
+      const label = clip.getAttribute('aria-label') ?? '';
+      const hasFrame = clip.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA && clip.videoWidth > 0;
+      const width = hasFrame ? clip.videoWidth : clip.clientWidth;
+      const height = hasFrame ? clip.videoHeight : clip.clientHeight;
+      size = { width, height, grow: true };
+      if (hasFrame) {
+        // The frame on screen now, drawn at once: the clip itself stays where it is.
+        const frame = document.createElement('canvas');
+        frame.width = width;
+        frame.height = height;
+        frame.setAttribute('role', 'img');
+        frame.setAttribute('aria-label', label);
+        frame.getContext('2d')?.drawImage(clip, 0, 0, width, height);
+        show(frame);
+      } else {
+        // No frame yet: its poster.
+        const poster = document.createElement('img');
+        poster.alt = label;
+        poster.src = clip.poster;
+        show(poster);
+      }
+      dialog.setAttribute('aria-label', label);
+      loading.hidden = false;
+
+      const wasPlaying = !clip.paused;
+      clip.pause();
+      const large = document.createElement('video');
+      large.muted = true;
+      large.loop = true;
+      large.playsInline = true;
+      large.controls = true;
+      large.preload = 'auto';
+      large.setAttribute('aria-label', label);
+      let live = true;
+      undo.push(() => {
+        live = false;
+        large.pause();
+        large.removeAttribute('src');
+        large.load();
+        if (wasPlaying) void clip.play().catch(() => {});
+      });
+      large.addEventListener(
+        'loadedmetadata',
+        () => {
+          if (!live) return;
+          size = { width: large.videoWidth, height: large.videoHeight, grow: true };
+          large.currentTime = clip.currentTime % (large.duration || Infinity);
+        },
+        { once: true },
+      );
+      large.addEventListener(
+        'seeked',
+        () => {
+          if (!live) return;
+          void large
+            .play()
+            .catch(() => {})
+            .finally(() => {
+              if (!live) return;
+              show(large);
+              loading.hidden = true;
+            });
+        },
+        { once: true },
+      );
+      large.addEventListener('error', () => {
+        if (live) loading.hidden = true;
+      });
+      large.src = link.href;
+    };
+
+    document.addEventListener('click', event => {
+      if (
+        event.defaultPrevented ||
+        event.button !== 0 ||
+        event.metaKey ||
+        event.ctrlKey ||
+        event.shiftKey ||
+        event.altKey
+      )
+        return;
+      const link = (event.target as Element | null)?.closest<HTMLAnchorElement>('a[data-zoom]');
+      if (!link) return;
+      const media = link.querySelector<HTMLImageElement | HTMLVideoElement>('img, video');
+      if (!media) return;
+      event.preventDefault();
+      opener = link;
+      undo = [];
+      if (media instanceof HTMLVideoElement) openClip(link, media);
+      else openPicture(link, media);
+      dialog.showModal();
+      fit();
+      close.focus();
+    });
+
+    // A click outside the media (on the stage around it or the backdrop), or on a picture, closes it; a clip's
+    // controls stay usable.
+    dialog.addEventListener('click', event => {
+      const target = event.target as Element;
+      if (
+        target === dialog ||
+        target === stage ||
+        target instanceof HTMLImageElement ||
+        target instanceof HTMLCanvasElement
+      )
+        dialog.close();
+    });
+    close.addEventListener('click', () => dialog.close());
+    dialog.addEventListener('close', () => {
+      for (const step of undo) step();
+      undo = [];
+      size = null;
+      stage.replaceChildren();
+      loading.hidden = true;
+      dialog.removeAttribute('aria-label');
+      opener?.focus();
+      opener = null;
+    });
+    addEventListener('resize', () => {
+      if (dialog.open) fit();
+    });
+  }
+</script>

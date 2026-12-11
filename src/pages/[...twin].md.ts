@@ -32,9 +32,16 @@ import { docsSource } from '../lib/docs/content';
 import { linkableToolPaths } from '../lib/docs/placeholders';
 import { docsPages, type DocsPageEntry } from '../lib/docs/pages';
 import { docsTwin } from '../lib/docs/twin';
+import type { ImageMetadata } from 'astro';
 import { liveTwinCache, twin, twinHeaders, twinNotFound, twinPaths } from '../lib/twins';
 
 export const prerender = false;
+
+/** The documentation's pictures (src/lib/docs/pictures.ts), published whole for the twins' links. */
+const docsPictureFiles = import.meta.glob<ImageMetadata>('../assets/docs/**/*.{png,jpg,jpeg,webp}', {
+  eager: true,
+  import: 'default',
+});
 
 /** Every twin's site path (`ru/cookies.md`, `.md`), to its locale and page. */
 const twins = new Map<string, { locale: Locale; page: IndexedPage }>(
@@ -103,6 +110,7 @@ export const GET: APIRoute = async ({ params, site }) => {
       modified: page.modified[locale] ?? '',
       llms,
       linkable: linkableToolPaths(toolPages),
+      pictures: name => docsPictureFiles[`../assets/docs/${name.slice('/images/docs/'.length)}`]?.src,
     });
     return new Response(text, { headers: twinHeaders(locale, pageUrl, llms) });
   }

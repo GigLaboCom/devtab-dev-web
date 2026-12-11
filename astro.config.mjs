@@ -13,6 +13,7 @@ import { copyFileSync, createReadStream, mkdirSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { readToolMedia } from './src/lib/tools/media.ts';
+import { WEBP } from './src/lib/images.ts';
 import { toolPagesWith } from './src/lib/tools/pages.ts';
 import { PROMO_FILM, PROMO_HOST } from './src/lib/promoVideo.ts';
 // The file host of the promo film's other languages, once it exists (src/lib/promoVideo.ts): its films and posters.
@@ -182,6 +183,11 @@ export default defineConfig({
           },
         },
   },
+
+  // The pictures of src/assets/ (the home page's captures, the documentation's): resized and encoded as WebP when
+  // the site is built, only on prerendered pages, so the server never needs sharp (src/lib/images.ts, src/lib/zoom.ts);
+  // a PNG kept at its own size losslessly (src/lib/imageService.ts).
+  image: { service: { entrypoint: './src/lib/imageService.ts', config: { webp: WEBP } } },
 
   // No highlighting: it colours code with `style` attributes, which the policy blocks.
   markdown: { syntaxHighlight: false },

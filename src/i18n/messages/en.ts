@@ -19,6 +19,8 @@ const en = {
     themeLight: 'Theme: light. Switch to dark',
     themeDark: 'Theme: dark. Switch to the system’s',
     languageSwitch: 'Language',
+    /** A picture or clip that opens large, and its dialog (src/components/ZoomDialog.astro). */
+    zoom: { open: 'Open full size', openClip: 'Open larger', close: 'Close', loading: 'Loading' },
   },
   /** One entry per page of `src/lib/pages.ts`: its title and description. */
   pages: {

@@ -19,6 +19,7 @@ export default {
     themeLight: 'Design: hell. Zu dunkel wechseln',
     themeDark: 'Design: dunkel. Zum System wechseln',
     languageSwitch: 'Sprache',
+    zoom: { open: 'In voller Größe öffnen', openClip: 'Größer öffnen', close: 'Schließen', loading: 'Wird geladen' },
   },
   pages: {
     home: {

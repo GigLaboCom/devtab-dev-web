@@ -162,6 +162,11 @@
     border: 1px solid var(--border);
     border-radius: var(--radius);
   }
+  /* A picture at its own size: its width and height are the picture's, the border goes around them. */
+  .docs-prose :where(img.docs-own-size) {
+    box-sizing: content-box;
+    max-width: calc(100% - 2px);
+  }
   .docs-prose :where(th) {
     font-weight: 600;
   }
@@ -384,6 +389,109 @@
     );
   }
 
+  /*
+   * A picture or clip that opens large (src/lib/zoom.ts) and the dialog it
+   * opens in (src/components/ZoomDialog.astro). The script sizes the media
+   * in the dialog; everything else is here.
+   */
+  .zoom-link {
+    position: relative;
+    display: block;
+    cursor: zoom-in;
+  }
+  .zoom-badge {
+    position: absolute;
+    right: 0.75rem;
+    bottom: 0.75rem;
+    display: flex;
+    height: 2.25rem;
+    width: 2.25rem;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--border-strong);
+    border-radius: 9999px;
+    background: var(--card);
+    color: var(--foreground);
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+  .zoom-link:hover .zoom-badge,
+  .zoom-link:focus-visible .zoom-badge {
+    opacity: 1;
+  }
+  html:has(.zoom-dialog[open]) {
+    overflow: hidden;
+  }
+  .zoom-dialog {
+    width: 100vw;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--foreground);
+    overflow: hidden;
+  }
+  .zoom-dialog::backdrop {
+    background: color-mix(in oklab, var(--background) 90%, transparent);
+  }
+  .zoom-stage {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4rem 1rem 1.5rem;
+    cursor: zoom-out;
+  }
+  .zoom-media {
+    display: block;
+    max-width: none;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius);
+    background: var(--card);
+    box-shadow: var(--shadow-card);
+  }
+  video.zoom-media {
+    cursor: auto;
+  }
+  .zoom-close {
+    position: absolute;
+    top: 0.75rem;
+    right: 0.75rem;
+    display: flex;
+    height: 2.5rem;
+    width: 2.5rem;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--border-strong);
+    border-radius: 9999px;
+    background: var(--card);
+    color: var(--foreground);
+    cursor: pointer;
+  }
+  .zoom-close:hover {
+    background: var(--surface-2);
+  }
+  .zoom-loading {
+    position: absolute;
+    top: 1.25rem;
+    left: 50%;
+    translate: -50% 0;
+    pointer-events: none;
+  }
+  .zoom-spinner {
+    display: block;
+    height: 1.5rem;
+    width: 1.5rem;
+    border: 2px solid var(--border-strong);
+    border-top-color: var(--accent);
+    border-radius: 9999px;
+    animation: zoom-spin 0.8s linear infinite;
+  }
+
   /* The hero's entrance, piece by piece. */
   .fade-up {
     opacity: 0;
@@ -433,6 +541,11 @@
     transform: none;
   }
 }
+@keyframes zoom-spin {
+  to {
+    rotate: 1turn;
+  }
+}
 @keyframes blink {
   0%,
   100% {
@@ -456,7 +569,11 @@
   }
   .btn,
   .card,
-  .chip {
+  .chip,
+  .zoom-badge {
     transition: none;
+  }
+  .zoom-spinner {
+    animation-duration: 2.4s;
   }
 }

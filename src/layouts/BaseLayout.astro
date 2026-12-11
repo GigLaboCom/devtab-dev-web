@@ -45,6 +45,13 @@ interface Props {
    * redirect to under the policy's `form-action 'self'`.
    */
   refresh?: string | undefined;
+  /**
+   * A picture of the site's own to fetch first on a wide window: the home
+   * page's film poster, the largest thing in its first screen there (a
+   * `poster` has no `fetchpriority` of its own). On a phone it is below the
+   * fold and loads in its turn.
+   */
+  preloadImage?: string | undefined;
 }
 
 interface DocPage {
@@ -64,7 +71,7 @@ interface DocPage {
   video?: FilmLd | undefined;
 }
 
-const { locale, page, doc, landing = false, refresh } = Astro.props;
+const { locale, page, doc, landing = false, refresh, preloadImage } = Astro.props;
 const t = messages(locale);
 const server = page !== undefined && page in serverPages ? serverPages[page as ServerPageId] : undefined;
 const path = doc ? doc.path : page === undefined ? undefined : (server?.path ?? pages[page as PageId].path);
@@ -128,6 +135,9 @@ const ldJson =
     <link rel="describedby" href="/llms.txt" type="text/plain" />
     {noindex && <meta name="robots" content="noindex" />}
     {refresh && <meta http-equiv="refresh" content={`0;url=${refresh}`} />}
+    {preloadImage?.startsWith('/') && (
+      <link rel="preload" as="image" href={preloadImage} media="(min-width: 1024px)" fetchpriority="high" />
+    )}
     {path !== undefined && (
       <>
         <link rel="canonical" href={getAbsoluteLocaleUrl(locale, path)} />

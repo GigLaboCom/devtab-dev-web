@@ -312,6 +312,39 @@ test('internal links and references reach a file of the build', () => {
   assert.deepEqual(broken, []);
 });
 
+test('pictures are WebP sized for their box, and a picture that opens large links its whole WebP', () => {
+  const problems: string[] = [];
+  for (const file of files(dist, '.html')) {
+    const html = readFileSync(file, 'utf8');
+    const where = relative(dist, file);
+    for (const img of tags(html, 'img')) {
+      const src = img.get('src') ?? '';
+      if (src.endsWith('.svg')) continue;
+      if (!/\.webp$/.test(src)) problems.push(`${where}: <img src="${src}"> is not WebP`);
+      if (!img.get('width') || !img.get('height'))
+        problems.push(`${where}: <img src="${src}"> has no width and height`);
+      for (const candidate of (img.get('srcset') ?? '').split(/,\s*/).filter(Boolean)) {
+        const [url = '', width = ''] = candidate.trim().split(/\s+/);
+        if (!/^\d+w$/.test(width) || !served(url)) problems.push(`${where}: srcset candidate "${candidate}"`);
+      }
+      if (img.get('srcset') && !img.get('sizes'))
+        problems.push(`${where}: <img src="${src}"> has a srcset but no sizes`);
+    }
+    for (const video of tags(html, 'video')) {
+      const poster = video.get('poster') ?? '';
+      if (poster.startsWith('/') && !poster.endsWith('.webp'))
+        problems.push(`${where}: poster "${poster}" is not WebP`);
+    }
+    for (const link of tags(html, 'a').filter(a => a.get('data-zoom') === 'image')) {
+      const href = link.get('href') ?? '';
+      if (!href.endsWith('.webp') || !served(href)) problems.push(`${where}: zoom link "${href}"`);
+    }
+    if (/data-zoom="/.test(html) && !/data-zoom-dialog/.test(html))
+      problems.push(`${where}: zoom links without the dialog`);
+  }
+  assert.deepEqual(problems, []);
+});
+
 test('the built pages load nothing from another host', () => {
   const foreign: string[] = [];
   // A build given a GA4 or Tag Manager id loads gtag.js or gtm.js from Google, and nothing else from another host.

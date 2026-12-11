@@ -4,9 +4,12 @@
  * works, review, the companion's downloads, plans, the call to action), in the site's "Tech Forward"
  * style. Every word is a placeholder (`landing` in the catalogues) until the
  * owner's texts arrive; the pictures are the product's own captures
- * (public/images/screens/, made by the extension's scripts/promo/capture.mjs
- * on its demo data: dark theme, ×2). No script: the entrance is CSS, the sections rise in
- * by a scroll-driven animation where the browser has one.
+ * (src/assets/screens/, made by the extension's scripts/promo/capture.mjs
+ * on its demo data: dark theme, ×2), served as WebP no wider than their box
+ * at one and two pixels per CSS pixel (src/lib/zoom.ts). The entrance is CSS,
+ * the sections rise in by a scroll-driven animation where the browser has
+ * one; the only script opens a picture or a step's clip large
+ * (src/components/ZoomDialog.astro).
  */
 import { getRelativeLocaleUrl } from 'astro:i18n';
 import BaseLayout from '../../layouts/BaseLayout.astro';
@@ -17,20 +20,57 @@ import { serverPages } from '../../lib/serverPages';
 import { storeUrl } from '../../lib/store';
 import { PROMO_FILM, promoFor } from '../../lib/promoVideo';
 import YouTube from '../../components/YouTube.astro';
+import ZoomDialog from '../../components/ZoomDialog.astro';
+import { getImage } from 'astro:assets';
+import { ZOOM_BADGE, zoomPictureHtml } from '../../lib/zoom';
+import reviewDiff from '../../assets/screens/review-diff.jpg';
+import stepNewTab from '../../assets/screens/step-1-new-tab.jpg';
+import stepTools from '../../assets/screens/step-2-tools.jpg';
+import stepReview from '../../assets/screens/step-3-review.jpg';
 
 export const getStaticPaths = localeStaticPaths;
 
 const { locale } = Astro.props as { locale: Locale };
 const t = messages(locale).landing;
+const zoom = messages(locale).site.zoom;
 const pro = getRelativeLocaleUrl(locale, serverPages.pro.path);
 const install = docsHrefIn(locale, 'companion-install');
 
-const screen = (name: string) => `/images/screens/${name}.jpg`;
-const steps = ['step-1-new-tab', 'step-2-tools', 'step-3-review'];
+// The steps' pictures sit in the third column from 768 px (496 CSS px at most, from 1200 px), and under the
+// step's text below it (615 px at most, at 767 px): the widths cover those boxes at one and two pixels per CSS pixel.
+const stepSizes =
+  '(min-width: 1200px) 496px, (min-width: 768px) calc((100vw - 208px) / 2), (min-width: 640px) calc(100vw - 152px), calc(100vw - 104px)';
+const steps = [stepNewTab, stepTools, stepReview];
+// The first step's picture opens large; the clips' posters are one file each (a `poster` has no `srcset`), twice the
+// desktop box, as wide as the clips themselves (960 px).
+const stepPicture = await zoomPictureHtml({
+  src: stepNewTab,
+  alt: t.how.steps[0]?.imageAlt ?? '',
+  widths: [500, 640, 1000, 1240],
+  sizes: stepSizes,
+  openLabel: zoom.open,
+  linkClass: 'col-start-2 rounded-xl md:col-start-3',
+  imgClass: 'w-full rounded-xl border border-border',
+});
+// The review's picture: the right column from 1024 px (598 CSS px at most, from 1200 px), the whole width below it
+// (975 px at most, at 1023 px).
+const reviewPicture = await zoomPictureHtml({
+  src: reviewDiff,
+  alt: t.review.imageAlt,
+  widths: [600, 1000, 1200, 1600, 2000],
+  sizes:
+    '(min-width: 1200px) 598px, (min-width: 1024px) calc((100vw - 104px) * 6 / 11), (min-width: 640px) calc(100vw - 48px), calc(100vw - 32px)',
+  openLabel: zoom.open,
+  linkClass: 'relative rounded-2xl',
+  imgClass: 'relative w-full rounded-2xl border border-border-strong shadow-(--shadow-card)',
+});
 // The steps' clips, looping without sound as VoxWrite's sections do (src/lib/promoVideo.ts); the first step keeps its picture.
 // The page's language when its files are on the host, else English (src/lib/promoVideo.ts).
 const promo = promoFor(locale);
 const clips: (string | undefined)[] = [undefined, promo.clips.tools, promo.clips.projects];
+const posters = await Promise.all(
+  steps.map((src, i) => (clips[i] ? getImage({ src, width: 1000, format: 'webp' }) : undefined)),
+);
 const chips = ['', 'chip-green', 'chip-lime', ''];
 const featureIcons = [
   // Offline: a cloud crossed out.
@@ -50,7 +90,7 @@ const arrow =
   '<svg viewBox="0 0 16 16" width="16" height="16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 ---
 
-<BaseLayout locale={locale} page="home" landing>
+<BaseLayout locale={locale} page="home" landing preloadImage={PROMO_FILM.youtube ? undefined : promo.poster}>
   <!-- Hero -->
   <section class="relative overflow-hidden">
     <div class="mesh pointer-events-none absolute inset-0" aria-hidden="true"></div>
@@ -196,26 +236,27 @@ const arrow =
               <p class="mt-3 max-w-md leading-relaxed text-muted-foreground">{step.body}</p>
             </div>
             {clips[i] ? (
-              <video
-                class="col-start-2 aspect-video w-full rounded-xl border border-border bg-card md:col-start-3"
-                autoplay
-                muted
-                loop
-                playsinline
-                preload="metadata"
-                poster={screen(steps[i])}
-                aria-label={step.imageAlt}>
-                <source src={clips[i]} type="video/mp4" />
-              </video>
+              <a
+                href={clips[i]}
+                class="zoom-link col-start-2 rounded-xl md:col-start-3"
+                data-zoom="clip"
+                rel={clips[i]?.startsWith('/') ? undefined : 'nofollow noopener'}>
+                <video
+                  class="aspect-video w-full rounded-xl border border-border bg-card"
+                  autoplay
+                  muted
+                  loop
+                  playsinline
+                  preload="metadata"
+                  poster={posters[i]?.src}
+                  aria-label={step.imageAlt}>
+                  <source src={clips[i]} type="video/mp4" />
+                </video>
+                <span class="sr-only">{zoom.openClip}</span>
+                <Fragment set:html={ZOOM_BADGE} />
+              </a>
             ) : (
-              <img
-                src={screen(steps[i])}
-                width="800"
-                height="500"
-                alt={step.imageAlt}
-                loading="lazy"
-                class="col-start-2 w-full rounded-xl border border-border md:col-start-3"
-              />
+              <Fragment set:html={stepPicture} />
             )}
           </li>
         ))}
@@ -244,14 +285,7 @@ const arrow =
         </ul>
       </div>
       <div class="reveal relative">
-        <img
-          src={screen('review-diff')}
-          width="1200"
-          height="750"
-          alt={t.review.imageAlt}
-          loading="lazy"
-          class="relative w-full rounded-2xl border border-border-strong shadow-(--shadow-card)"
-        />
+        <Fragment set:html={reviewPicture} />
       </div>
     </div>
   </section>
@@ -388,4 +422,5 @@ const arrow =
       <p class="mt-5 font-mono text-xs text-muted-foreground">{t.cta.note}</p>
     </div>
   </section>
+  <ZoomDialog locale={locale} />
 </BaseLayout>
