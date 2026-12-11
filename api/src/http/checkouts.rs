@@ -7,6 +7,12 @@
 //! checkout (`POST /internal/checkouts/{id}/claim`). The buyer's account comes
 //! from the payment (`payments::process`).
 //!
+//! A signed-in person who has a paid personal plan buys no second one on top
+//! (409 `plan-owned`): one subscription becomes another at
+//! `POST /internal/manage/switch`. The lifetime plan is the one a subscriber
+//! does buy here: at its price less the unused part of the paid period, and
+//! the subscription ends by itself once it is paid.
+//!
 //! Only verified provider events change anything; these routes record the
 //! checkout, ask the provider to start its side, and read. The key a
 //! completed checkout led to is answered once, and only to the person who
@@ -18,7 +24,7 @@ use axum::http::header::CACHE_CONTROL;
 use axum::http::{HeaderValue, StatusCode};
 use axum::response::{IntoResponse as _, Response};
 use serde::{Deserialize, Serialize};
-use time::Duration;
+use time::{Duration, OffsetDateTime};
 use utoipa::ToSchema;
 use uuid::Uuid;
 
@@ -27,12 +33,19 @@ use super::json::JsonBody;
 use super::plans::Locale;
 use crate::auth::CurrentUser;
 use crate::licence::{secret, wire};
-use crate::payments::stripe::{self, CheckoutRequest, CheckoutStep, CheckoutUi};
+use crate::payments::stripe::{
+    self, CheckoutRequest, CheckoutStep, CheckoutUi, ReducedPrice, StripeProvider, switch,
+};
 use crate::state::AppState;
 use crate::store::{checkouts, customers, licences, plans, reveals, users};
 
 /// How long a checkout stays open: the provider's own default.
 pub const CHECKOUT_OPEN_FOR: Duration = Duration::hours(24);
+
+/// How long a change to the lifetime plan stays open: the price it asks
+/// for is right now. The provider closes it after this (30 minutes is its
+/// least), and it is read here a little longer.
+pub const CHANGE_OPEN_FOR: Duration = Duration::minutes(31);
 
 /// A checkout to start.
 #[derive(Debug, Deserialize, ToSchema)]
@@ -100,7 +113,9 @@ pub struct StartedCheckout {
         (status = 201, description = "Started", body = StartedCheckout),
         (status = 401, description = "No access token, or one that does not pass", body = ErrorBody),
         (status = 404, description = "`plan-unknown`", body = ErrorBody),
-        (status = 409, description = "`plan-unavailable`: not sold now", body = ErrorBody),
+        (status = 409, description = "`plan-unavailable`: not sold now; `plan-owned`: the person has a \
+          paid personal plan, which is changed (`POST /internal/manage/switch`; a subscriber buys \
+          the lifetime plan here) and not bought on top", body = ErrorBody),
         (status = 503, description = "`payments-unavailable`: no provider, or it did not start", body = ErrorBody),
     ),
 )]
@@ -183,6 +198,144 @@ enum Starter<'a> {
     Guest(&'a [u8; 32]),
 }
 
+/// A subscription about to become the lifetime plan: its licence and the
+/// unused part of what it paid.
+#[derive(Debug)]
+struct Change {
+    licence: Uuid,
+    unused: Option<switch::Unused>,
+}
+
+/// What buying `plan` is for a person who may have a paid plan: new (none),
+/// a change of their subscription to the lifetime plan, or refused
+/// (`plan-owned`). A team plan is bought besides anything.
+async fn change_of(
+    state: &AppState,
+    stripe: &StripeProvider,
+    user: Uuid,
+    plan: &plans::PlanRow,
+    now: OffsetDateTime,
+) -> Result<Option<Change>, AppError> {
+    if plan.min_members.is_some() {
+        return Ok(None);
+    }
+    let Some(held) = licences::live_plan_of(state.store.pool(), user).await? else {
+        return Ok(None);
+    };
+    if held.kind != "subscription" || plan.kind != "one_time" {
+        return Err(AppError::PlanOwned);
+    }
+    let Some(subscription) = held
+        .provider_subscription_id
+        .filter(|_| held.provider.as_deref() == Some(stripe::ID))
+    else {
+        return Err(AppError::PlanOwned);
+    };
+    let unused = stripe
+        .unused_part(&subscription, now)
+        .await
+        .map_err(|err| {
+            tracing::warn!(error = %err, "the provider did not say what a subscription paid");
+            AppError::PaymentsUnavailable
+        })?;
+    Ok(Some(Change {
+        licence: held.id,
+        unused,
+    }))
+}
+
+/// What a change to the lifetime plan costs: `price` less the unused part;
+/// none when nothing is unused. Another currency than the price's cannot be
+/// taken off it.
+async fn reduced(
+    stripe: &StripeProvider,
+    price: &plans::PriceRow,
+    change: &Change,
+) -> Result<Option<ReducedPrice>, AppError> {
+    let Some(unused) = &change.unused else {
+        return Ok(None);
+    };
+    if unused.currency != price.currency {
+        tracing::error!(
+            licence = %change.licence,
+            "a subscription was paid in {}, the lifetime plan is sold in {}: its unused part \
+             cannot be taken off",
+            unused.currency,
+            price.currency
+        );
+        return Err(AppError::PaymentsUnavailable);
+    }
+    let product = stripe
+        .product_of(&price.provider_price_id)
+        .await
+        .map_err(|err| {
+            tracing::warn!(error = %err, "the provider did not name a price's product");
+            AppError::PaymentsUnavailable
+        })?;
+    Ok(Some(ReducedPrice {
+        product,
+        amount_minor: switch::reduced_price(price.amount_minor, unused.amount_minor),
+        currency: price.currency.clone(),
+    }))
+}
+
+/// Closes the changes of plan of the same licence that are still open, so
+/// that only the new one can be paid.
+async fn close_earlier_changes(
+    state: &AppState,
+    stripe: &StripeProvider,
+    change: &Change,
+    now: OffsetDateTime,
+) -> Result<(), AppError> {
+    for session in checkouts::open_changes_of(state.store.pool(), change.licence, now).await? {
+        if let Err(err) = stripe.expire_checkout(&session).await {
+            tracing::info!(error = %err, "an earlier change of plan is not open any more");
+        }
+    }
+    Ok(())
+}
+
+/// The plan `id`, when it is sold now.
+async fn plan_on_sale(
+    pool: &sqlx::PgPool,
+    id: &str,
+    now: OffsetDateTime,
+) -> Result<plans::PlanRow, AppError> {
+    let plan = plans::find(pool, id).await?.ok_or(AppError::PlanUnknown)?;
+    let on_sale = matches!(plan.kind.as_str(), "subscription" | "one_time")
+        && plan.available
+        && plan.until.is_none_or(|until| until > now);
+    if on_sale {
+        Ok(plan)
+    } else {
+        Err(AppError::PlanUnavailable)
+    }
+}
+
+/// The promotion code the buyer came with, if it may be one.
+fn promo_of(body: &NewCheckout) -> Result<Option<&str>, AppError> {
+    let promo = body
+        .promo
+        .as_deref()
+        .map(str::trim)
+        .filter(|p| !p.is_empty());
+    if promo.is_some_and(|p| !is_promo_code(p)) {
+        return Err(AppError::BadRequest(
+            "promo is [A-Za-z0-9_-]{1,64}".to_owned(),
+        ));
+    }
+    Ok(promo)
+}
+
+/// The provider's id of an active promotion code. An unknown or inactive
+/// code is not an error: the buyer may type another on the provider's page.
+async fn promotion_code(stripe: &StripeProvider, promo: Option<&str>) -> Option<String> {
+    stripe.promotion_code(promo?).await.unwrap_or_else(|err| {
+        tracing::warn!(error = %err, "the provider did not look up a promotion code");
+        None
+    })
+}
+
 /// Records a checkout of `body`'s plan and starts the provider's side.
 async fn begin(
     state: &AppState,
@@ -195,30 +348,24 @@ async fn begin(
         .ok_or(AppError::PaymentsUnavailable)?;
     let now = state.clock.now();
     let pool = state.store.pool();
-    let plan = plans::find(pool, &body.plan)
-        .await?
-        .ok_or(AppError::PlanUnknown)?;
+    let plan = plan_on_sale(pool, &body.plan, now).await?;
     let one_time = plan.kind == "one_time";
-    let on_sale = (plan.kind == "subscription" || one_time)
-        && plan.available
-        && plan.until.is_none_or(|until| until > now);
-    if !on_sale {
-        return Err(AppError::PlanUnavailable);
-    }
     let (quantity, adjustable_from) = team_quantity(plan.min_members, body.members)?;
-    let promo = body
-        .promo
-        .as_deref()
-        .map(str::trim)
-        .filter(|p| !p.is_empty());
-    if promo.is_some_and(|p| !is_promo_code(p)) {
-        return Err(AppError::BadRequest(
-            "promo is [A-Za-z0-9_-]{1,64}".to_owned(),
-        ));
-    }
+    let promo = promo_of(body)?;
     let price = plans::active_price_of_plan(pool, &plan.id, stripe::ID)
         .await?
         .ok_or(AppError::PlanUnavailable)?;
+    let change = match who {
+        Starter::Person(user) => change_of(state, &payments.stripe, user, &plan, now).await?,
+        Starter::Guest(_) => None,
+    };
+    let reduced = match &change {
+        Some(change) => {
+            close_earlier_changes(state, &payments.stripe, change, now).await?;
+            reduced(&payments.stripe, &price, change).await?
+        }
+        None => None,
+    };
     // A signed-in person's customer, so that the provider keeps one per
     // account. A guest checkout names none: the provider asks for the
     // address and makes a customer (a subscription checkout always does).
@@ -246,24 +393,20 @@ async fn begin(
             provider: stripe::ID,
             locale,
             created_at: now,
-            expires_at: now + CHECKOUT_OPEN_FOR,
+            // A change's payment made in its last minute is still read.
+            expires_at: now
+                + if change.is_some() {
+                    CHANGE_OPEN_FOR + Duration::hours(1)
+                } else {
+                    CHECKOUT_OPEN_FOR
+                },
             claim_hash,
+            for_licence_id: change.as_ref().map(|c| c.licence),
+            amount_minor: reduced.as_ref().map(|r| r.amount_minor),
         },
     )
     .await?;
-    // An unknown or inactive code is not an error: the buyer may type
-    // another on the provider's page.
-    let promotion_code = match promo {
-        Some(code) => payments
-            .stripe
-            .promotion_code(code)
-            .await
-            .unwrap_or_else(|err| {
-                tracing::warn!(error = %err, "the provider did not look up a promotion code");
-                None
-            }),
-        None => None,
-    };
+    let promotion_code = promotion_code(&payments.stripe, promo).await;
     let prefix = crate::plans::site_prefix(locale);
     let site = &state.catalogue.site_url;
     let request = CheckoutRequest {
@@ -279,6 +422,8 @@ async fn begin(
         success_url: format!("{site}{prefix}/pro/thanks/?ref={id}"),
         cancel_url: format!("{site}{prefix}/pro/"),
         ui: body.ui,
+        reduced,
+        expires_at: change.is_some().then(|| now + CHANGE_OPEN_FOR),
     };
     let started = payments
         .stripe

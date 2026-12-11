@@ -99,7 +99,9 @@ async fn check_subscription(
     }
     let covered = |licence: Option<&licences::SubscriptionLicence>| {
         licence.is_some_and(|l| {
-            l.status != "active"
+            // The lifetime plan replaced the subscription.
+            l.kind == "one_time"
+                || l.status != "active"
                 || l.paid_until
                     .is_some_and(|until| until >= snapshot.current_period_end)
         })

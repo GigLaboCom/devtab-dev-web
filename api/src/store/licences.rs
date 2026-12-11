@@ -80,8 +80,9 @@ pub async fn insert(db: impl PgExecutor<'_>, new: &NewLicence<'_>) -> Result<Uui
 }
 
 /// What a sale was, for the operator's mail and the business event: the
-/// licence's id, plan and kind, and the price its checkout paid (the
-/// catalogue's, without tax), when it came from one.
+/// licence's id, plan and kind, and what its latest checkout paid without tax
+/// (the catalogue's price, or less for a change of plan), when it came from
+/// one.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Sale {
     pub lid: String,
@@ -107,12 +108,12 @@ pub async fn sale_of(db: impl PgExecutor<'_>, id: Uuid) -> Result<Option<Sale>, 
     sqlx::query_as!(
         Sale,
         r#"select l.lid, l.plan_id, l.kind,
-                  p.amount_minor as "amount_minor?", p.currency as "currency?"
+                  coalesce(c.amount_minor, p.amount_minor) as "amount_minor?", p.currency as "currency?"
            from app.licences l
            left join app.checkouts c on c.licence_id = l.id
            left join app.plan_prices p on p.id = c.price_id
            where l.id = $1
-           order by c.created_at
+           order by (c.plan_id = l.plan_id) desc nulls last, c.completed_at desc nulls last
            limit 1"#,
         id,
     )
@@ -301,6 +302,9 @@ pub struct SubscriptionLicence {
     pub id: Uuid,
     pub user_id: Option<Uuid>,
     pub plan_id: String,
+    /// `subscription`; `one_time` once the lifetime plan replaced the
+    /// subscription, which then says nothing about the licence any more.
+    pub kind: String,
     pub status: String,
     pub revoke_reason: Option<String>,
     pub seats: i32,
@@ -320,7 +324,7 @@ pub async fn find_by_subscription_for_update(
 ) -> Result<Option<SubscriptionLicence>, sqlx::Error> {
     sqlx::query_as!(
         SubscriptionLicence,
-        "select id, user_id, plan_id, status, revoke_reason, seats, members, paid_until,
+        "select id, user_id, plan_id, kind, status, revoke_reason, seats, members, paid_until,
                 cancel_at_period_end, past_due_since, ended_at
          from app.licences
          where provider = $1 and provider_subscription_id = $2
@@ -358,6 +362,115 @@ pub async fn apply_subscription(
     .execute(db)
     .await
     .map(|_| ())
+}
+
+/// A subscription's active licence, about to become the lifetime plan's:
+/// its provider's subscription, locked for the rest of the transaction.
+/// None when it is not an active subscription licence of `user_id` (any more).
+pub async fn subscription_to_replace(
+    db: impl PgExecutor<'_>,
+    id: Uuid,
+    user_id: Uuid,
+    provider: &str,
+) -> Result<Option<String>, sqlx::Error> {
+    sqlx::query_scalar!(
+        r#"select provider_subscription_id as "id!" from app.licences
+           where id = $1 and user_id = $2 and provider = $3 and kind = 'subscription'
+             and status = 'active' and provider_subscription_id is not null
+           for update"#,
+        id,
+        user_id,
+        provider,
+    )
+    .fetch_optional(db)
+    .await
+}
+
+/// Turns a subscription's licence into the lifetime plan's, paid by `order`:
+/// the same licence id, key and installations, no end any more. The
+/// subscription's id stays, so that its later events find the licence and
+/// change nothing.
+pub async fn make_lifetime(
+    db: impl PgExecutor<'_>,
+    id: Uuid,
+    plan_id: &str,
+    seats: i32,
+    order: &str,
+) -> Result<(), sqlx::Error> {
+    sqlx::query!(
+        "update app.licences set kind = 'one_time', plan_id = $2, seats = $3, members = 1,
+           provider_order_id = $4, paid_until = null, cancel_at_period_end = false,
+           past_due_since = null, ended_at = null
+         where id = $1",
+        id,
+        plan_id,
+        seats,
+        order,
+    )
+    .execute(db)
+    .await
+    .map(|_| ())
+}
+
+/// The provider's subscription of a licence.
+pub async fn subscription_of(
+    db: impl PgExecutor<'_>,
+    id: Uuid,
+) -> Result<Option<String>, sqlx::Error> {
+    sqlx::query_scalar!(
+        "select provider_subscription_id from app.licences where id = $1",
+        id
+    )
+    .fetch_optional(db)
+    .await
+    .map(Option::flatten)
+}
+
+/// The subscription the lifetime plan replaced on this licence, at its
+/// provider.
+pub async fn replaced_subscription(
+    db: impl PgExecutor<'_>,
+    id: Uuid,
+) -> Result<Option<String>, sqlx::Error> {
+    sqlx::query_scalar!(
+        r#"select provider_subscription_id as "id!" from app.licences
+           where id = $1 and kind = 'one_time' and provider_subscription_id is not null"#,
+        id,
+    )
+    .fetch_optional(db)
+    .await
+}
+
+/// A person's paid personal plan that is active now.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct LivePlan {
+    pub id: Uuid,
+    pub plan_id: String,
+    /// `subscription` or `one_time`.
+    pub kind: String,
+    pub provider: Option<String>,
+    pub provider_subscription_id: Option<String>,
+}
+
+/// The paid personal plan `user_id` has now: the lifetime one first, else
+/// the newest subscription. A trial, a complimentary licence and a team's
+/// are not plans of theirs.
+pub async fn live_plan_of(
+    db: impl PgExecutor<'_>,
+    user_id: Uuid,
+) -> Result<Option<LivePlan>, sqlx::Error> {
+    sqlx::query_as!(
+        LivePlan,
+        "select l.id, l.plan_id, l.kind, l.provider, l.provider_subscription_id
+         from app.licences l join app.plans p on p.id = l.plan_id
+         where l.user_id = $1 and l.status = 'active'
+           and l.kind in ('subscription', 'one_time') and p.min_members is null
+         order by (l.kind = 'one_time') desc, l.created_at desc, l.lid
+         limit 1",
+        user_id,
+    )
+    .fetch_optional(db)
+    .await
 }
 
 /// The last four characters of the licence's key.

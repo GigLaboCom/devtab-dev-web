@@ -25,6 +25,9 @@ pub struct CheckoutRow {
     pub claim_hash: Option<Vec<u8>>,
     /// A guest checkout's buyer: `invited` or `existing`, once paid.
     pub buyer: Option<String>,
+    /// A change of plan of this licence (a subscription becomes the lifetime
+    /// plan); none for a new purchase.
+    pub for_licence_id: Option<Uuid>,
 }
 
 impl CheckoutRow {
@@ -46,13 +49,18 @@ pub struct NewCheckout<'a> {
     pub created_at: OffsetDateTime,
     pub expires_at: OffsetDateTime,
     pub claim_hash: Option<&'a [u8]>,
+    /// A change of plan of this licence.
+    pub for_licence_id: Option<Uuid>,
+    /// What is asked for without tax; none: the price's own amount.
+    pub amount_minor: Option<i64>,
 }
 
 pub async fn insert(db: impl PgExecutor<'_>, new: &NewCheckout<'_>) -> Result<Uuid, sqlx::Error> {
     sqlx::query_scalar!(
         "insert into app.checkouts
-           (user_id, plan_id, price_id, provider, locale, created_at, expires_at, claim_hash)
-         values ($1, $2, $3, $4, $5, $6, $7, $8)
+           (user_id, plan_id, price_id, provider, locale, created_at, expires_at, claim_hash,
+            for_licence_id, amount_minor)
+         values ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)
          returning id",
         new.user_id,
         new.plan_id,
@@ -62,6 +70,8 @@ pub async fn insert(db: impl PgExecutor<'_>, new: &NewCheckout<'_>) -> Result<Uu
         new.created_at,
         new.expires_at,
         new.claim_hash,
+        new.for_licence_id,
+        new.amount_minor,
     )
     .fetch_one(db)
     .await
@@ -92,7 +102,7 @@ pub async fn find_of_user(
     sqlx::query_as!(
         CheckoutRow,
         "select id, user_id, plan_id, price_id, provider, provider_checkout_id, licence_id, status,
-                locale, created_at, expires_at, claim_hash, buyer
+                locale, created_at, expires_at, claim_hash, buyer, for_licence_id
          from app.checkouts where id = $1 and user_id = $2",
         id,
         user_id,
@@ -110,7 +120,7 @@ pub async fn find_by_claim(
     sqlx::query_as!(
         CheckoutRow,
         "select id, user_id, plan_id, price_id, provider, provider_checkout_id, licence_id, status,
-                locale, created_at, expires_at, claim_hash, buyer
+                locale, created_at, expires_at, claim_hash, buyer, for_licence_id
          from app.checkouts where id = $1 and claim_hash = $2",
         id,
         claim_hash,
@@ -146,7 +156,7 @@ pub async fn find_for_update(
     sqlx::query_as!(
         CheckoutRow,
         "select id, user_id, plan_id, price_id, provider, provider_checkout_id, licence_id, status,
-                locale, created_at, expires_at, claim_hash, buyer
+                locale, created_at, expires_at, claim_hash, buyer, for_licence_id
          from app.checkouts where id = $1
          for update",
         id,
@@ -172,4 +182,22 @@ pub async fn complete(
     .execute(db)
     .await
     .map(|_| ())
+}
+
+/// The provider's checkouts still open that would change the plan of
+/// `licence_id`, for a new one to close.
+pub async fn open_changes_of(
+    db: impl PgExecutor<'_>,
+    licence_id: Uuid,
+    now: OffsetDateTime,
+) -> Result<Vec<String>, sqlx::Error> {
+    sqlx::query_scalar!(
+        r#"select provider_checkout_id as "id!" from app.checkouts
+           where for_licence_id = $1 and status = 'open' and expires_at > $2
+             and provider_checkout_id is not null"#,
+        licence_id,
+        now,
+    )
+    .fetch_all(db)
+    .await
 }

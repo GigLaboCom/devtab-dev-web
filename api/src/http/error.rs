@@ -59,6 +59,16 @@ pub enum AppError {
     PlanUnknown,
     #[error("this plan cannot be bought now")]
     PlanUnavailable,
+    /// The signed-in person has a paid personal plan: this one is theirs, or
+    /// is got by changing it and not by buying it too.
+    #[error("You have a paid plan already.")]
+    PlanOwned,
+    /// The licence has that plan.
+    #[error("This licence has this plan already.")]
+    SamePlan,
+    /// Only an active subscription's plan can be changed.
+    #[error("This licence has no subscription to change.")]
+    NotSubscription,
     /// The signed-in person has no licence that can be activated.
     #[error("You have no active licence to connect.")]
     NoLicence,
@@ -118,6 +128,9 @@ impl AppError {
             | Self::TrialOff => StatusCode::FORBIDDEN,
             Self::SeatLimit
             | Self::PlanUnavailable
+            | Self::PlanOwned
+            | Self::SamePlan
+            | Self::NotSubscription
             | Self::NotATeam
             | Self::NoProvider
             | Self::TeamFull
@@ -143,6 +156,9 @@ impl AppError {
             Self::Signature => "signature",
             Self::PlanUnknown => "plan-unknown",
             Self::PlanUnavailable => "plan-unavailable",
+            Self::PlanOwned => "plan-owned",
+            Self::SamePlan => "same-plan",
+            Self::NotSubscription => "not-subscription",
             Self::PaymentsUnavailable => "payments-unavailable",
             Self::GuestCheckoutOff => "guest-checkout-off",
             Self::GuestCheckoutUnavailable => "guest-checkout-unavailable",

@@ -22,6 +22,7 @@ use crate::licence::key;
 use crate::licence::keylist::{self, Roots};
 use crate::licence::signer::{self, Signer};
 use crate::payments::PaymentProvider;
+use crate::payments::stripe::switch::PortalPlans;
 use crate::payments::stripe::{self, CheckoutUi, StripeProvider, keys::WebhookSecret};
 use crate::plans::catalogue::CatalogueSettings;
 use crate::plans::{file as plans_file, sync as plans_sync};
@@ -45,7 +46,8 @@ pub enum AdminCommand {
     /// Signing keys: make a key pair, check the server's key.
     #[command(subcommand)]
     Keys(KeysCommand),
-    /// Stripe: check the settings, the secrets and the plans' prices.
+    /// Stripe: check the settings, the secrets and the plans' prices; the
+    /// customer portal's configuration.
     #[command(subcommand)]
     Stripe(StripeCommand),
     /// Mail: the templates of the mail provider.
@@ -75,6 +77,18 @@ pub enum StripeCommand {
     Check {
         #[arg(long, default_value = "config/plans.toml")]
         file: PathBuf,
+    },
+    /// Create this store's customer portal configuration at Stripe, or
+    /// update it (the one `DEVTAB_STRIPE_PORTAL_CONFIGURATION` names, else
+    /// the one made here before): a person moves between the plans file's
+    /// personal subscription plans there. Prints the setting. Without
+    /// `--apply` it only reads and says what it would do; the account's
+    /// default configuration is never touched.
+    Portal {
+        #[arg(long, default_value = "config/plans.toml")]
+        file: PathBuf,
+        #[arg(long)]
+        apply: bool,
     },
 }
 
@@ -811,6 +825,71 @@ pub async fn stripe_check(config: &Config, file: &Path, out: &mut dyn Write) -> 
             price.plan_id, price.provider_price_id, price.amount_minor, price.currency
         )?;
     }
+    Ok(())
+}
+
+/// `admin stripe portal [--apply]`: this store's customer portal
+/// configuration, made or updated with the plans file's personal
+/// subscription plans, and the setting that names it.
+pub async fn stripe_portal(
+    config: &Config,
+    file: &Path,
+    apply: bool,
+    out: &mut dyn Write,
+) -> anyhow::Result<()> {
+    let Some(settings) = &config.stripe else {
+        bail!("DEVTAB_PAYMENTS is not `stripe`: there is no portal");
+    };
+    let stripe = StripeProvider::connect(settings.clone())?;
+    // The personal subscription plans and their Stripe prices alone: what
+    // else the file sells is not for the portal.
+    let mut wanted = plans_file::read(file)?;
+    wanted
+        .plans
+        .retain(|entry| entry.plan.kind == "subscription" && entry.plan.min_members.is_none());
+    for entry in &mut wanted.plans {
+        entry.prices.retain(|price| price.provider == stripe::ID);
+    }
+    let prices: Vec<String> = plans_sync::resolve_prices(&wanted, &[&stripe])
+        .await?
+        .into_iter()
+        .map(|price| price.provider_price_id)
+        .collect();
+    let Some(first) = prices.first() else {
+        bail!(
+            "{} names no Stripe price of a personal subscription plan",
+            file.display()
+        );
+    };
+    let product = stripe.product_of(first).await?;
+    for price in &prices {
+        // Stripe moves a subscription to a shorter period at the period's
+        // end only within one product.
+        anyhow::ensure!(
+            stripe.product_of(price).await? == product,
+            "price {price} is of another product than {first}: the personal plans are one product"
+        );
+    }
+    let existing = stripe.portal_configuration().await?;
+    writeln!(out, "mode:             {}", settings.mode)?;
+    writeln!(out, "product:          {product}")?;
+    writeln!(out, "prices:           {}", prices.join(", "))?;
+    if !apply {
+        writeln!(
+            out,
+            "dry run: --apply would {}",
+            existing.map_or_else(
+                || "create the configuration".to_owned(),
+                |id| format!("update {id}")
+            )
+        )?;
+        return Ok(());
+    }
+    let plans = PortalPlans { product, prices };
+    let id = stripe
+        .put_portal_configuration(existing.as_deref(), &config.catalogue().site_url, &plans)
+        .await?;
+    writeln!(out, "DEVTAB_STRIPE_PORTAL_CONFIGURATION={id}")?;
     Ok(())
 }
 

@@ -12,6 +12,7 @@
 pub mod client;
 pub mod keys;
 pub mod subscriptions;
+pub mod switch;
 pub mod webhook;
 
 use std::fmt;
@@ -19,6 +20,7 @@ use std::path::PathBuf;
 use std::time::Duration;
 
 use serde_json::Value;
+use time::OffsetDateTime;
 use uuid::Uuid;
 
 use self::client::Client;
@@ -137,6 +139,11 @@ pub struct StripeSettings {
     /// carries it as `metadata.store_id`; events about objects of another
     /// store are skipped.
     pub store: String,
+    /// `DEVTAB_STRIPE_PORTAL_CONFIGURATION`: this store's customer portal
+    /// configuration (`bpc_…`, `admin stripe portal`), where a person moves
+    /// between the personal subscription plans. Without it no plan can be
+    /// changed, and the portal is the account's default one.
+    pub portal_configuration: Option<String>,
 }
 
 /// The store's name unless `DEVTAB_STRIPE_STORE` names another.
@@ -201,6 +208,23 @@ pub struct CheckoutRequest {
     /// without. The site asks for the page when the buyer's browser runs no
     /// script, and for the form when it shows it.
     pub ui: Option<CheckoutUi>,
+    /// The amount to pay instead of the price's own: the lifetime plan less
+    /// the unused part of the subscription it replaces.
+    pub reduced: Option<ReducedPrice>,
+    /// When the checkout closes (Stripe takes 30 minutes to 24 hours from
+    /// now); its own 24 hours without.
+    pub expires_at: Option<OffsetDateTime>,
+}
+
+/// A one-time amount for a product, instead of one of its prices.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct ReducedPrice {
+    /// The provider's product (`prod_…`), the same as the price's.
+    pub product: String,
+    /// In the currency's minor units, without tax.
+    pub amount_minor: i64,
+    /// `EUR`.
+    pub currency: String,
 }
 
 /// How the site continues a started checkout.
@@ -289,7 +313,6 @@ impl StripeProvider {
                 }
                 .into(),
             ),
-            ("line_items[0][price]".into(), request.price_id.clone()),
             (
                 "line_items[0][quantity]".into(),
                 request.quantity.to_string(),
@@ -306,6 +329,19 @@ impl StripeProvider {
             (format!("metadata[{STORE_METADATA_KEY}]"), store.clone()),
             (format!("{carrier}[metadata][{STORE_METADATA_KEY}]"), store),
         ];
+        match &request.reduced {
+            None => form.push(("line_items[0][price]".into(), request.price_id.clone())),
+            Some(reduced) => {
+                let field = |name: &str| format!("line_items[0][price_data][{name}]");
+                form.push((field("product"), reduced.product.clone()));
+                form.push((field("currency"), reduced.currency.to_ascii_lowercase()));
+                form.push((field("unit_amount"), reduced.amount_minor.to_string()));
+                form.push((field("tax_behavior"), "exclusive".into()));
+            }
+        }
+        if let Some(at) = request.expires_at {
+            form.push(("expires_at".into(), at.unix_timestamp().to_string()));
+        }
         if request.one_time && request.customer.is_none() {
             form.push(("customer_creation".into(), "always".into()));
         }
@@ -415,19 +451,24 @@ impl StripeProvider {
 
     /// A customer portal session for `customer`, which returns to
     /// `return_url`, in `locale` (a site language's tag, which Stripe takes as
-    /// it is); it expires soon, so it is made when the buyer asks.
+    /// it is); it expires soon, so it is made when the buyer asks. `personal`:
+    /// in this store's own configuration (a team's is the account's default).
     pub async fn portal_url(
         &self,
         customer: &str,
         return_url: &str,
         locale: &str,
+        personal: bool,
         request_id: Uuid,
     ) -> Result<String, ProviderError> {
-        let form = vec![
+        let mut form = vec![
             ("customer".to_owned(), customer.to_owned()),
             ("return_url".to_owned(), return_url.to_owned()),
             ("locale".to_owned(), locale.to_owned()),
         ];
+        if personal && let Some(configuration) = &self.settings.portal_configuration {
+            form.push(("configuration".to_owned(), configuration.clone()));
+        }
         let key = format!("portal-{request_id}");
         let session = self
             .client
@@ -499,7 +540,7 @@ impl PaymentProvider for StripeProvider {
 }
 
 /// A Stripe object id: letters, digits and `_`, so that it is safe in a path.
-fn is_object_id(id: &str) -> bool {
+pub fn is_object_id(id: &str) -> bool {
     (1..=255).contains(&id.len()) && id.bytes().all(|b| b.is_ascii_alphanumeric() || b == b'_')
 }
 

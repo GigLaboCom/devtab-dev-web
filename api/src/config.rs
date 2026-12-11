@@ -473,6 +473,15 @@ fn read_stripe(
             "DEVTAB_STRIPE_STORE must match [a-z0-9_-]{{1,40}}, got `{store}`"
         ));
     }
+    let portal_configuration = get("DEVTAB_STRIPE_PORTAL_CONFIGURATION");
+    if let Some(id) = &portal_configuration
+        && !(id.starts_with("bpc_") && stripe::is_object_id(id))
+    {
+        problems.push(format!(
+            "DEVTAB_STRIPE_PORTAL_CONFIGURATION must be a portal configuration's id (bpc_…, \
+             `admin stripe portal`), got `{id}`"
+        ));
+    }
     match (mode, api_key_file) {
         (Some(mode), Some(api_key_file)) if problems.len() == before => Some(StripeSettings {
             mode,
@@ -488,6 +497,7 @@ fn read_stripe(
             webhook_tolerance_s,
             promotion_codes,
             store,
+            portal_configuration,
         }),
         _ => None,
     }
@@ -1464,6 +1474,7 @@ mod tests {
             ("DEVTAB_STRIPE_TIMEOUT", "3"),
             ("DEVTAB_STRIPE_WEBHOOK_TOLERANCE", "120"),
             ("DEVTAB_STRIPE_STORE", "devtab-staging"),
+            ("DEVTAB_STRIPE_PORTAL_CONFIGURATION", "bpc_1Abc"),
             ("DEVTAB_STRIPE_PROMOTION_CODES", "false"),
         ]))
         .unwrap();
@@ -1480,6 +1491,15 @@ mod tests {
         assert_eq!(stripe.api_version, "2026-09-30.endive");
         assert_eq!((stripe.timeout_s, stripe.webhook_tolerance_s), (3, 120));
         assert_eq!(stripe.store, "devtab-staging");
+        assert_eq!(stripe.portal_configuration.as_deref(), Some("bpc_1Abc"));
+        for bad in ["pc_1", "bpc_1/..", "default"] {
+            let err =
+                load(&stripe_env(&[("DEVTAB_STRIPE_PORTAL_CONFIGURATION", bad)])).unwrap_err();
+            assert!(
+                format!("{err:#}").contains("DEVTAB_STRIPE_PORTAL_CONFIGURATION"),
+                "{err:#}"
+            );
+        }
         assert!(!stripe.promotion_codes);
         let bad = load(&stripe_env(&[("DEVTAB_STRIPE_STORE", "Dev Tab")])).unwrap_err();
         assert!(

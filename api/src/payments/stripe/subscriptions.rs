@@ -139,16 +139,7 @@ impl StripeProvider {
         &self,
         id: &str,
     ) -> Result<SubscriptionSnapshot, ProviderError> {
-        if !is_object_id(id) {
-            return Err(ProviderError::NotFound(format!("subscription `{id}`")));
-        }
-        let subscription = self
-            .client
-            .get(
-                &format!("/v1/subscriptions/{id}"),
-                &[("expand[]", "latest_invoice")],
-            )
-            .await?;
+        let subscription = self.subscription_object(id).await?;
         read_subscription(&subscription, &self.settings.store)
     }
 

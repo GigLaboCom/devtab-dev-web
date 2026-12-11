@@ -1,0 +1,76 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "select l.id, l.plan_id, l.kind, l.provider, l.provider_subscription_id\n         from app.licences l join app.plans p on p.id = l.plan_id\n         where l.user_id = $1 and l.status = 'active'\n           and l.kind in ('subscription', 'one_time') and p.min_members is null\n         order by (l.kind = 'one_time') desc, l.created_at desc, l.lid\n         limit 1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid",
+        "origin": {
+          "Table": {
+            "table": "app.licences",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "plan_id",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "app.licences",
+            "name": "plan_id"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "kind",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "app.licences",
+            "name": "kind"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "provider",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "app.licences",
+            "name": "provider"
+          }
+        }
+      },
+      {
+        "ordinal": 4,
+        "name": "provider_subscription_id",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "app.licences",
+            "name": "provider_subscription_id"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      true,
+      true
+    ]
+  },
+  "hash": "e73c3d175a874e5745285c971f3d4214484ef5ff9e3ba25cdf921b587963b63c"
+}

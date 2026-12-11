@@ -1,6 +1,6 @@
 {
   "db_name": "PostgreSQL",
-  "query": "select id, user_id, plan_id, price_id, provider, provider_checkout_id, licence_id, status,\n                locale, created_at, expires_at, claim_hash, buyer\n         from app.checkouts where id = $1 and user_id = $2",
+  "query": "select id, user_id, plan_id, kind, status, revoke_reason, seats, members, paid_until,\n                cancel_at_period_end, past_due_since, ended_at\n         from app.licences\n         where provider = $1 and provider_subscription_id = $2\n         for update",
   "describe": {
     "columns": [
       {
@@ -9,7 +9,7 @@
         "type_info": "Uuid",
         "origin": {
           "Table": {
-            "table": "app.checkouts",
+            "table": "app.licences",
             "name": "id"
           }
         }
@@ -20,7 +20,7 @@
         "type_info": "Uuid",
         "origin": {
           "Table": {
-            "table": "app.checkouts",
+            "table": "app.licences",
             "name": "user_id"
           }
         }
@@ -31,126 +31,115 @@
         "type_info": "Text",
         "origin": {
           "Table": {
-            "table": "app.checkouts",
+            "table": "app.licences",
             "name": "plan_id"
           }
         }
       },
       {
         "ordinal": 3,
-        "name": "price_id",
-        "type_info": "Uuid",
+        "name": "kind",
+        "type_info": "Text",
         "origin": {
           "Table": {
-            "table": "app.checkouts",
-            "name": "price_id"
+            "table": "app.licences",
+            "name": "kind"
           }
         }
       },
       {
         "ordinal": 4,
-        "name": "provider",
-        "type_info": "Text",
-        "origin": {
-          "Table": {
-            "table": "app.checkouts",
-            "name": "provider"
-          }
-        }
-      },
-      {
-        "ordinal": 5,
-        "name": "provider_checkout_id",
-        "type_info": "Text",
-        "origin": {
-          "Table": {
-            "table": "app.checkouts",
-            "name": "provider_checkout_id"
-          }
-        }
-      },
-      {
-        "ordinal": 6,
-        "name": "licence_id",
-        "type_info": "Uuid",
-        "origin": {
-          "Table": {
-            "table": "app.checkouts",
-            "name": "licence_id"
-          }
-        }
-      },
-      {
-        "ordinal": 7,
         "name": "status",
         "type_info": "Text",
         "origin": {
           "Table": {
-            "table": "app.checkouts",
+            "table": "app.licences",
             "name": "status"
           }
         }
       },
       {
-        "ordinal": 8,
-        "name": "locale",
+        "ordinal": 5,
+        "name": "revoke_reason",
         "type_info": "Text",
         "origin": {
           "Table": {
-            "table": "app.checkouts",
-            "name": "locale"
+            "table": "app.licences",
+            "name": "revoke_reason"
+          }
+        }
+      },
+      {
+        "ordinal": 6,
+        "name": "seats",
+        "type_info": "Int4",
+        "origin": {
+          "Table": {
+            "table": "app.licences",
+            "name": "seats"
+          }
+        }
+      },
+      {
+        "ordinal": 7,
+        "name": "members",
+        "type_info": "Int4",
+        "origin": {
+          "Table": {
+            "table": "app.licences",
+            "name": "members"
+          }
+        }
+      },
+      {
+        "ordinal": 8,
+        "name": "paid_until",
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "app.licences",
+            "name": "paid_until"
           }
         }
       },
       {
         "ordinal": 9,
-        "name": "created_at",
-        "type_info": "Timestamptz",
+        "name": "cancel_at_period_end",
+        "type_info": "Bool",
         "origin": {
           "Table": {
-            "table": "app.checkouts",
-            "name": "created_at"
+            "table": "app.licences",
+            "name": "cancel_at_period_end"
           }
         }
       },
       {
         "ordinal": 10,
-        "name": "expires_at",
+        "name": "past_due_since",
         "type_info": "Timestamptz",
         "origin": {
           "Table": {
-            "table": "app.checkouts",
-            "name": "expires_at"
+            "table": "app.licences",
+            "name": "past_due_since"
           }
         }
       },
       {
         "ordinal": 11,
-        "name": "claim_hash",
-        "type_info": "Bytea",
+        "name": "ended_at",
+        "type_info": "Timestamptz",
         "origin": {
           "Table": {
-            "table": "app.checkouts",
-            "name": "claim_hash"
-          }
-        }
-      },
-      {
-        "ordinal": 12,
-        "name": "buyer",
-        "type_info": "Text",
-        "origin": {
-          "Table": {
-            "table": "app.checkouts",
-            "name": "buyer"
+            "table": "app.licences",
+            "name": "ended_at"
           }
         }
       }
     ],
     "parameters": {
       "Left": [
-        "Uuid",
-        "Uuid"
+        "Text",
+        "Text"
       ]
     },
     "nullable": [
@@ -160,14 +149,13 @@
       false,
       false,
       true,
+      false,
+      false,
       true,
-      false,
-      false,
-      false,
       false,
       true,
       true
     ]
   },
-  "hash": "7b09c0f675f7a212b1573f7190cf48761deea0c5d040271c93f54f1d4ef720fc"
+  "hash": "787b7f14f953c5e2215fc4a9b967edc21b7a94793288ce9885a5eaa35c96164f"
 }

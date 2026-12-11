@@ -109,6 +109,7 @@ pub fn routes(_config: &Config, state: AppState) -> Router {
         .route("/internal/checkouts/{id}/claim", post(checkouts::claim))
         .route("/internal/trials", post(trials::start))
         .route("/internal/manage/portal", post(manage::portal))
+        .route("/internal/manage/switch", post(manage::switch))
         .route("/internal/licences/connect", post(connect::connect))
         .route(
             "/internal/licences/{lid}/members",
@@ -139,6 +140,7 @@ pub fn routes(_config: &Config, state: AppState) -> Router {
         checkouts::claim,
         trials::start,
         manage::portal,
+        manage::switch,
         connect::connect,
         members::list,
         members::invite,
@@ -175,6 +177,7 @@ pub fn routes(_config: &Config, state: AppState) -> Router {
         members::Invite,
         manage::OwnedLicence,
         manage::PortalRequest,
+        manage::SwitchRequest,
         manage::Portal
     ))
 )]
@@ -208,6 +211,7 @@ mod tests {
                 "/internal/licences/{lid}/members",
                 "/internal/licences/{lid}/members/{email}",
                 "/internal/manage/portal",
+                "/internal/manage/switch",
                 "/internal/me",
                 "/internal/plans",
                 "/internal/trials"

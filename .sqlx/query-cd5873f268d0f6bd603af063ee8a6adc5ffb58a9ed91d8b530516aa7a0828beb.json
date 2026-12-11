@@ -1,0 +1,29 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "select provider_checkout_id as \"id!\" from app.checkouts\n           where for_licence_id = $1 and status = 'open' and expires_at > $2\n             and provider_checkout_id is not null",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id!",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "app.checkouts",
+            "name": "provider_checkout_id"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Timestamptz"
+      ]
+    },
+    "nullable": [
+      true
+    ]
+  },
+  "hash": "cd5873f268d0f6bd603af063ee8a6adc5ffb58a9ed91d8b530516aa7a0828beb"
+}

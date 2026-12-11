@@ -55,7 +55,7 @@
             }
           },
           "409": {
-            "description": "`plan-unavailable`: not sold now",
+            "description": "`plan-unavailable`: not sold now; `plan-owned`: the person has a paid personal plan, which is changed (`POST /internal/manage/switch`; a subscriber buys the lifetime plan here) and not bought on top",
             "content": {
               "application/json": {
                 "schema": {
@@ -645,6 +645,82 @@
           },
           "503": {
             "description": "`payments-unavailable`: no provider, or it did not answer",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/internal/manage/switch": {
+      "post": {
+        "tags": [
+          "licences"
+        ],
+        "summary": "`POST /internal/manage/switch`: the provider's page that moves the\nsigned-in person's subscription to another personal plan, showing what\nit costs and asking them to confirm: a longer period at once, less the\nunused part of the paid one; a shorter one once the paid one is over.\nNothing changes until they confirm there; it returns to `/pro/manage/`.",
+        "operationId": "switch",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SwitchRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The page's address",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Portal"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No access token, or one that does not pass",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No such licence of this person, or `plan-unknown`",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "`same-plan`: the licence has it; `not-subscription`: no active personal subscription; `plan-unavailable`: not a personal subscription plan on sale",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "`payments-unavailable`: no provider, it did not answer, or this deployment has no portal configuration",
             "content": {
               "application/json": {
                 "schema": {
@@ -1605,6 +1681,28 @@
             "description": "The licence's id."
           }
         }
+      },
+      "SwitchRequest": {
+        "type": "object",
+        "description": "The subscription to move, and the plan to move it to.",
+        "required": [
+          "lid",
+          "plan"
+        ],
+        "properties": {
+          "lid": {
+            "type": "string"
+          },
+          "locale": {
+            "$ref": "#/components/schemas/Locale",
+            "description": "The language of the portal and of the page it returns to."
+          },
+          "plan": {
+            "type": "string",
+            "description": "A personal subscription plan's id, such as `pro-annual`. The lifetime\nplan is bought instead (`POST /internal/checkouts`)."
+          }
+        },
+        "additionalProperties": false
       },
       "Team": {
         "type": "object",

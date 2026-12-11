@@ -7,7 +7,7 @@ use std::sync::{Arc, Mutex};
 
 use axum::extract::{Path, Query, State};
 use axum::http::{HeaderMap, StatusCode};
-use axum::routing::{get, post};
+use axum::routing::{delete, get, post};
 use axum::{Form, Json, Router};
 use serde_json::{Value, json};
 
@@ -204,6 +204,7 @@ fn settings(api_url: &str, ui: CheckoutUi, managed: bool) -> StripeSettings {
         webhook_tolerance_s: 300,
         promotion_codes: true,
         store: "devtab".to_owned(),
+        portal_configuration: None,
     }
 }
 
@@ -228,6 +229,8 @@ fn request() -> CheckoutRequest {
         success_url: "https://web.example.invalid/pro/thanks/".to_owned(),
         cancel_url: "https://web.example.invalid/pro/".to_owned(),
         ui: None,
+        reduced: None,
+        expires_at: None,
     }
 }
 
@@ -396,6 +399,52 @@ async fn an_embedded_checkout_on_the_operator_s_own_account() {
     }
 }
 
+#[test]
+fn a_change_to_the_lifetime_plan_asks_for_the_reduced_amount_for_half_an_hour() {
+    let stripe = provider("http://127.0.0.1:9", CheckoutUi::Embedded, true);
+    let mut request = request();
+    request.one_time = true;
+    request.customer = Some("cus_1".to_owned());
+    request.reduced = Some(ReducedPrice {
+        product: "prod_1".to_owned(),
+        amount_minor: 14_600,
+        currency: "EUR".to_owned(),
+    });
+    request.expires_at = Some(OffsetDateTime::from_unix_timestamp(1_800_000_000).unwrap());
+    let form = stripe.checkout_form(&request);
+    assert_eq!(value(&form, "mode"), Some("payment"));
+    assert_eq!(value(&form, "line_items[0][price]"), None);
+    let data = |name: &str| value(&form, &format!("line_items[0][price_data][{name}]"));
+    assert_eq!(data("product"), Some("prod_1"));
+    assert_eq!(data("unit_amount"), Some("14600"));
+    assert_eq!(data("currency"), Some("eur"));
+    assert_eq!(data("tax_behavior"), Some("exclusive"));
+    assert_eq!(value(&form, "expires_at"), Some("1800000000"));
+    assert_eq!(value(&form, "line_items[0][quantity]"), Some("1"));
+}
+
+#[tokio::test]
+async fn a_subscription_cancelled_already_is_cancelled() {
+    let app = Router::new().route(
+        "/v1/subscriptions/{id}",
+        delete(|Path(id): Path<String>| async move {
+            match id.as_str() {
+                "sub_live" => (StatusCode::OK, Json(json!({"status": "canceled"}))),
+                "sub_gone" => not_found("sub_gone"),
+                _ => (StatusCode::FORBIDDEN, Json(json!({}))),
+            }
+        }),
+    );
+    let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+    let url = format!("http://{}", listener.local_addr().unwrap());
+    tokio::spawn(async move { axum::serve(listener, app).await.unwrap() });
+    let stripe = provider(&url, CheckoutUi::Hosted, true);
+    assert!(stripe.cancel_subscription("sub_live").await.unwrap());
+    assert!(!stripe.cancel_subscription("sub_gone").await.unwrap());
+    assert!(stripe.cancel_subscription("sub_other").await.is_err());
+    assert!(stripe.cancel_subscription("sub/../x").await.is_err());
+}
+
 #[tokio::test]
 async fn retries_stop_after_the_last_pause() {
     let (url, seen) = stand_in(10).await;
@@ -414,6 +463,7 @@ async fn a_refusal_is_not_retried() {
             "cus_1",
             "https://web.example.invalid/pro/manage/",
             "pt-BR",
+            true,
             Uuid::from_u128(2),
         )
         .await

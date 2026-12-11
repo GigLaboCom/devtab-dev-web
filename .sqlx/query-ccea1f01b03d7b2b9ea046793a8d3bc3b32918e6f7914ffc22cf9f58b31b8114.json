@@ -1,0 +1,30 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "select provider_subscription_id as \"id!\" from app.licences\n           where id = $1 and user_id = $2 and provider = $3 and kind = 'subscription'\n             and status = 'active' and provider_subscription_id is not null\n           for update",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id!",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "app.licences",
+            "name": "provider_subscription_id"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Text"
+      ]
+    },
+    "nullable": [
+      true
+    ]
+  },
+  "hash": "ccea1f01b03d7b2b9ea046793a8d3bc3b32918e6f7914ffc22cf9f58b31b8114"
+}

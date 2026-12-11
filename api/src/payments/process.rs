@@ -23,6 +23,12 @@
 //! revokes it. Under an advisory lock on the checkout, so that the completed
 //! checkout and its delayed payment cannot both issue.
 //!
+//! A change of plan to the lifetime one is such a checkout too, of the
+//! subscription's licence (`for_licence_id`): paid, it turns that licence
+//! into the lifetime plan's, the same key and browsers, and queues the
+//! cancellation of the subscription ([`CANCEL_SUBSCRIPTION`]), whose events
+//! change nothing from then on: no "your subscription ended" mail, no alarm.
+//!
 //! A licence is issued only from one of our checkouts, to the person who
 //! started it (never by an address in the event): the provider's customer is
 //! tied to that person, the key is kept to be shown once, and the checkout is
@@ -44,13 +50,20 @@ use time::{Duration, OffsetDateTime};
 use uuid::Uuid;
 
 use super::reconcile::{Decision, LicenceState, LicenceStatus, reconcile};
-use super::{EventSource, PaymentSnapshot, ProviderError, Signal, SubscriptionSnapshot};
+use super::{
+    EventSource, PaymentSnapshot, ProviderError, Signal, SubscriptionSnapshot, SubscriptionStatus,
+};
 use crate::accounts::{AccountError, Accounts, Invitation, canonical_email, normal_email};
 use crate::licence::key;
 use crate::mail::queue::{self, To};
 use crate::mail::{MailKind, MailSchedule};
 use crate::store::licences::{NewLicence, SubscriptionLicence};
-use crate::store::{checkouts, customers, events, licences, plans, reveals, users};
+use crate::store::{checkouts, customers, events, jobs, licences, plans, reveals, users};
+
+/// The job that cancels the subscription a licence's lifetime plan replaced:
+/// `{"licence": <uuid>}`. Tried again until the provider answers; a
+/// subscription cancelled already is done.
+pub const CANCEL_SUBSCRIPTION: &str = "cancel_subscription";
 
 /// How long a new key waits to be shown.
 pub const REVEAL_FOR: Duration = Duration::hours(24);
@@ -332,6 +345,13 @@ pub async fn sync_subscription(
     };
     let licence =
         licences::find_by_subscription_for_update(&mut *conn, provider, subscription).await?;
+    if let Some(licence) = licence.as_ref().filter(|l| l.kind == "one_time") {
+        // The lifetime plan replaced it: it decides nothing any more.
+        if snapshot.status != SubscriptionStatus::Ended {
+            queue_cancel(conn, licence.id, snapshot.current_period_end, now).await?;
+        }
+        return Ok(LicenceChange::Unchanged);
+    }
     let before = licence.as_ref().map(state_of).transpose()?;
     let change = match (reconcile(before.as_ref(), &snapshot, now), licence) {
         (Decision::Wait, _) => LicenceChange::Waiting,
@@ -392,19 +412,32 @@ pub async fn sync_subscription(
         // `Issue` only comes without a licence; `Keep` and `Update` with one.
         (_, None) => LicenceChange::Waiting,
     };
-    // A checkout whose licence exists is completed, whichever event came first.
     if let Some(checkout) = checkout_id {
-        let licence = match change {
-            LicenceChange::Issued(id) | LicenceChange::Updated(id) => Some(id),
-            _ => licences::find_by_subscription_for_update(&mut *conn, provider, subscription)
-                .await?
-                .map(|l| l.id),
-        };
-        if let Some(licence) = licence {
-            complete_open(conn, checkout, licence, now).await?;
-        }
+        complete_of_subscription(conn, checkout, change, provider, subscription, now).await?;
     }
     Ok(change)
+}
+
+/// Completes the checkout of a subscription whose licence exists, whichever
+/// event came first.
+async fn complete_of_subscription(
+    conn: &mut PgConnection,
+    checkout: Uuid,
+    change: LicenceChange,
+    provider: &str,
+    subscription: &str,
+    now: OffsetDateTime,
+) -> Result<(), sqlx::Error> {
+    let licence = match change {
+        LicenceChange::Issued(id) | LicenceChange::Updated(id) => Some(id),
+        _ => licences::find_by_subscription_for_update(&mut *conn, provider, subscription)
+            .await?
+            .map(|l| l.id),
+    };
+    if let Some(licence) = licence {
+        complete_open(conn, checkout, licence, now).await?;
+    }
+    Ok(())
 }
 
 fn state_of(licence: &SubscriptionLicence) -> Result<LicenceState, ProcessError> {
@@ -509,6 +542,10 @@ pub async fn sync_order(
             plan.id
         )));
     }
+    if let Some(id) = replace_subscription(conn, source, &checkout, &plan, order, now).await? {
+        complete_open(conn, checkout_id, id, now).await?;
+        return Ok(LicenceChange::Issued(id));
+    }
     let customer = snapshot.customer.as_deref().ok_or_else(|| {
         ProcessError::Permanent(format!("checkout {session} is paid but names no customer"))
     })?;
@@ -524,6 +561,86 @@ pub async fn sync_order(
     let id = issue_from_checkout(conn, source, hooks, &purchase, &checkout, &plan.id, now).await?;
     complete_open(conn, checkout_id, id, now).await?;
     Ok(LicenceChange::Issued(id))
+}
+
+/// A paid change of a subscription to the lifetime `plan`: its licence
+/// becomes the plan's, and the subscription's cancellation is queued. None
+/// when the checkout changes no plan, or its licence is no active
+/// subscription any more (it ended meanwhile, or a second such checkout was
+/// paid): then the payment gets a licence of its own.
+async fn replace_subscription(
+    conn: &mut PgConnection,
+    source: &dyn EventSource,
+    checkout: &checkouts::CheckoutRow,
+    plan: &plans::PlanRow,
+    order: &str,
+    now: OffsetDateTime,
+) -> Result<Option<Uuid>, ProcessError> {
+    let (Some(licence), Some(user)) = (checkout.for_licence_id, checkout.user_id) else {
+        return Ok(None);
+    };
+    let provider = source.id();
+    let Some(subscription) =
+        licences::subscription_to_replace(&mut *conn, licence, user, provider).await?
+    else {
+        tracing::warn!(
+            checkout = %checkout.id,
+            "a change to the lifetime plan was paid, but its subscription is not active any \
+             more: the buyer gets a licence of its own"
+        );
+        return Ok(None);
+    };
+    let seats = plan
+        .seats
+        .ok_or_else(|| ProcessError::Permanent(format!("plan `{}` has no seats", plan.id)))?;
+    licences::make_lifetime(&mut *conn, licence, &plan.id, seats, order).await?;
+    licences::set_locale(&mut *conn, licence, &checkout.locale).await?;
+    licences::end_trials_of(&mut *conn, user, now).await?;
+    queue_cancel(conn, licence, now, now).await?;
+    queue::queue(
+        &mut *conn,
+        MailKind::Welcome,
+        To::User(user),
+        Some(&checkout.locale),
+        serde_json::json!({ "licence": licence, "checkout": checkout.id }),
+        now,
+        &format!("{licence}:lifetime"),
+    )
+    .await?;
+    queue_owner_mail(
+        conn,
+        licence,
+        "sale",
+        &format!("{licence}:lifetime"),
+        None,
+        now,
+    )
+    .await?;
+    tracing::info!(plan = %plan.id, provider, subscription, "a subscription became the lifetime plan");
+    Ok(Some(licence))
+}
+
+/// Queues the cancellation of the subscription `licence`'s lifetime plan
+/// replaced, once for `period` (the purchase, or a period the provider still
+/// runs after it).
+async fn queue_cancel(
+    conn: &mut PgConnection,
+    licence: Uuid,
+    period: OffsetDateTime,
+    now: OffsetDateTime,
+) -> Result<(), sqlx::Error> {
+    jobs::enqueue_once(
+        &mut *conn,
+        CANCEL_SUBSCRIPTION,
+        &serde_json::json!({ "licence": licence }),
+        now,
+        &format!(
+            "{CANCEL_SUBSCRIPTION}:{licence}:{}",
+            period.unix_timestamp()
+        ),
+    )
+    .await
+    .map(|_| ())
 }
 
 /// The first licence of a paid purchase from our `checkout`: for the
@@ -547,7 +664,17 @@ async fn issue_from_checkout(
         checkouts::set_buyer(&mut *conn, checkout.id, buyer.user(), buyer.as_str()).await?;
         (buyer.user(), Some(buyer))
     };
+    let second = second_plan(conn, owner, plan_id).await?;
     let id = issue(conn, provider, purchase, checkout, owner, plan_id, now).await?;
+    if let Some(held) = &second {
+        tracing::warn!(
+            checkout = %checkout.id,
+            guest = checkout.is_guest(),
+            plan = plan_id,
+            held,
+            "a buyer who has a paid plan bought another one"
+        );
+    }
     licences::set_locale(&mut *conn, id, &checkout.locale).await?;
     // A purchase replaces a running trial.
     let trials = licences::end_trials_of(&mut *conn, owner, now).await?;
@@ -571,7 +698,8 @@ async fn issue_from_checkout(
         &id.to_string(),
     )
     .await?;
-    queue_owner_mail(conn, id, "sale", now).await?;
+    let key = id.to_string();
+    queue_owner_mail(conn, id, "sale", &key, second.as_deref(), now).await?;
     if let Some(subscription) = purchase.subscription
         && let Some(licence) =
             licences::find_by_subscription_for_update(&mut *conn, provider, subscription).await?
@@ -579,6 +707,26 @@ async fn issue_from_checkout(
         queue_subscription_mails(conn, hooks.schedule, None, &licence, now).await?;
     }
     Ok(id)
+}
+
+/// The paid personal plan `owner` has already when `plan_id` is one too. The
+/// API refuses a second one to a signed-in person; a guest's account is
+/// known only once they paid, and two checkouts may be open at once: such a
+/// sale is the operator's to settle (its mail says so).
+async fn second_plan(
+    conn: &mut PgConnection,
+    owner: Uuid,
+    plan_id: &str,
+) -> Result<Option<String>, sqlx::Error> {
+    let personal = plans::find(&mut *conn, plan_id)
+        .await?
+        .is_some_and(|plan| plan.min_members.is_none());
+    if !personal {
+        return Ok(None);
+    }
+    Ok(licences::live_plan_of(&mut *conn, owner)
+        .await?
+        .map(|held| held.plan_id))
 }
 
 /// The mails a change of a subscription's licence from `was` (none: just
@@ -895,21 +1043,29 @@ async fn find_buyer(
 }
 
 /// The operator's mail about a licence's `event` (`sale`, `refund`), once per
-/// licence and event (D84, as giglabo's stores do).
+/// event and `key` (the licence; its change to the lifetime plan is a sale of
+/// its own), as giglabo's stores do (D84). `second_plan`: the paid plan the
+/// buyer had already.
 async fn queue_owner_mail(
     conn: &mut PgConnection,
     licence: Uuid,
     event: &str,
+    key: &str,
+    second_plan: Option<&str>,
     now: OffsetDateTime,
 ) -> Result<(), sqlx::Error> {
+    let mut data = serde_json::json!({ "licence": licence, "event": event });
+    if let Some(held) = second_plan {
+        data["second_plan"] = held.into();
+    }
     queue::queue(
         &mut *conn,
         MailKind::OwnerPayment,
         To::Owner,
         None,
-        serde_json::json!({ "licence": licence, "event": event }),
+        data,
         now,
-        &format!("{event}:{licence}"),
+        &format!("{event}:{key}"),
     )
     .await
     .map(|_| ())
@@ -926,8 +1082,11 @@ pub async fn revoke(
 ) -> Result<Option<Uuid>, ProcessError> {
     let licence = if let Some(subscription) = payment.subscription.as_deref() {
         lock(conn, source.id(), subscription).await?;
+        // A subscription the lifetime plan replaced: its refund is no
+        // refund of that plan.
         licences::find_by_subscription_for_update(&mut *conn, source.id(), subscription)
             .await?
+            .filter(|l| l.kind == "subscription")
             .map(|l| l.id)
     } else if let Some(order) = payment.order.as_deref() {
         licences::find_by_order_for_update(&mut *conn, source.id(), order).await?
@@ -940,7 +1099,7 @@ pub async fn revoke(
     if !licences::revoke_for_refund(&mut *conn, licence, now).await? {
         return Ok(None);
     }
-    queue_owner_mail(conn, licence, "refund", now).await?;
+    queue_owner_mail(conn, licence, "refund", &licence.to_string(), None, now).await?;
     tracing::info!(
         provider = source.id(),
         "licence revoked after a refund or a lost dispute"

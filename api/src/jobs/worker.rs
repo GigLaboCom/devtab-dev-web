@@ -19,7 +19,7 @@ use tokio::task::JoinHandle;
 use crate::mail::{MailError, compose};
 use crate::payments::biz;
 use crate::payments::check::{self, Paid};
-use crate::payments::process::{self, ProcessError};
+use crate::payments::process::{self, CANCEL_SUBSCRIPTION, ProcessError};
 use crate::state::AppState;
 use crate::store::{events, jobs, licences};
 
@@ -41,7 +41,7 @@ pub use crate::mail::queue::MAIL;
 
 /// The kinds of jobs this worker runs now; a job of any other kind waits.
 pub fn runs(state: &AppState) -> Vec<&'static str> {
-    let mut kinds = vec![PROCESS_EVENT, PAYMENT_CHECK];
+    let mut kinds = vec![PROCESS_EVENT, PAYMENT_CHECK, CANCEL_SUBSCRIPTION];
     if state.mailer.is_some() {
         kinds.push(MAIL);
     }
@@ -103,6 +103,9 @@ async fn run_one(
     let result = match job.kind.as_str() {
         PROCESS_EVENT => process_event(state, &mut savepoint, &job.payload, now).await,
         PAYMENT_CHECK => payment_check(state, &mut savepoint, &job.payload, now)
+            .await
+            .map(|()| Vec::new()),
+        CANCEL_SUBSCRIPTION => cancel_subscription(state, &mut savepoint, &job.payload)
             .await
             .map(|()| Vec::new()),
         MAIL => send_mail(state, &mut savepoint, job, now)
@@ -240,6 +243,42 @@ async fn payment_check(
     };
     let verdict = check::check(conn, &payments.stripe, &hooks, &paid, now).await?;
     check::log_check(crate::payments::stripe::ID, PAYMENT_CHECK, &paid, verdict);
+    Ok(())
+}
+
+/// Cancels, at the provider, the subscription a licence's lifetime plan
+/// replaced. Cancelled already is done; a refusal is tried again too, since
+/// what it leaves running would charge the buyer.
+async fn cancel_subscription(
+    state: &AppState,
+    conn: &mut PgConnection,
+    payload: &Value,
+) -> Result<(), ProcessError> {
+    let licence = payload
+        .get("licence")
+        .and_then(Value::as_str)
+        .and_then(|id| uuid::Uuid::parse_str(id).ok())
+        .ok_or_else(|| ProcessError::Permanent("the job names no licence".to_owned()))?;
+    let payments = state
+        .payments
+        .as_ref()
+        .ok_or_else(|| ProcessError::Retry("no payment provider is configured".to_owned()))?;
+    let Some(subscription) = licences::replaced_subscription(&mut *conn, licence).await? else {
+        return Err(ProcessError::Permanent(format!(
+            "licence {licence} is no lifetime plan that replaced a subscription"
+        )));
+    };
+    let cancelled = payments
+        .stripe
+        .cancel_subscription(&subscription)
+        .await
+        .map_err(|err| ProcessError::Retry(err.to_string()))?;
+    tracing::info!(
+        provider = crate::payments::stripe::ID,
+        subscription,
+        cancelled,
+        "the subscription the lifetime plan replaced is cancelled"
+    );
     Ok(())
 }
 

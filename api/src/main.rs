@@ -97,6 +97,12 @@ fn main() -> ExitCode {
             admin::stripe_check(&config, &file, &mut std::io::stdout().lock()).await
         }),
         Command::Admin {
+            command: AdminCommand::Stripe(StripeCommand::Portal { file, apply }),
+        } => run(async move {
+            let config = Config::from_env()?;
+            admin::stripe_portal(&config, &file, apply, &mut std::io::stdout().lock()).await
+        }),
+        Command::Admin {
             command: AdminCommand::Mail(MailCommand::Templates { apply }),
         } => run(async move {
             let config = Config::from_env()?;

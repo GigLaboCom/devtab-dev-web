@@ -242,6 +242,8 @@ impl World {
                 created_at: now,
                 expires_at: now + Duration::hours(24),
                 claim_hash: None,
+                for_licence_id: None,
+                amount_minor: None,
             },
         )
         .await
@@ -270,6 +272,8 @@ impl World {
                 created_at: now,
                 expires_at: now + Duration::hours(24),
                 claim_hash: Some(&claim.hash),
+                for_licence_id: None,
+                amount_minor: None,
             },
         )
         .await
@@ -946,6 +950,9 @@ struct StandIn {
     portals: Mutex<Vec<Vec<(String, String)>>>,
     /// The address every checkout session says its buyer typed.
     email: Mutex<Option<String>>,
+    /// The checkout sessions closed and the subscriptions cancelled.
+    expired: Mutex<Vec<String>>,
+    cancelled: Mutex<Vec<String>>,
 }
 
 async fn stand_in() -> (String, Arc<StandIn>) {
@@ -955,6 +962,36 @@ async fn stand_in() -> (String, Arc<StandIn>) {
             "/v1/subscriptions/{id}",
             get(|State(s): State<Arc<StandIn>>, Path(_id): Path<String>| async move {
                 Json(s.subscription.lock().unwrap().clone().unwrap_or(Value::Null))
+            })
+            .delete(|State(s): State<Arc<StandIn>>, Path(id): Path<String>| async move {
+                s.cancelled.lock().unwrap().push(id.clone());
+                Json(json!({"id": id, "status": "canceled"}))
+            }),
+        )
+        .route(
+            "/v1/invoice_payments",
+            get(|| async {
+                Json(json!({"data": [{"payment": {"payment_intent": "pi_standin"}}]}))
+            }),
+        )
+        .route(
+            "/v1/charges",
+            get(|| async {
+                Json(json!({"data": [{"status": "succeeded", "amount": 714,
+                                      "amount_refunded": 0, "disputed": false}]}))
+            }),
+        )
+        .route(
+            "/v1/prices/{id}",
+            get(|Path(id): Path<String>| async move {
+                Json(json!({"id": id, "product": "prod_standin"}))
+            }),
+        )
+        .route(
+            "/v1/checkout/sessions/{id}/expire",
+            post(|State(s): State<Arc<StandIn>>, Path(id): Path<String>| async move {
+                s.expired.lock().unwrap().push(id.clone());
+                Json(json!({"id": id, "status": "expired"}))
             }),
         )
         .route(
@@ -1018,6 +1055,7 @@ fn payments(api_url: &str) -> Payments {
         webhook_tolerance_s: 300,
         promotion_codes: true,
         store: "devtab".to_owned(),
+        portal_configuration: Some("bpc_test_standin".to_owned()),
     };
     let key = ApiKey::parse("rk_test_purchase", StripeMode::Sandbox).unwrap();
     Payments {
@@ -1819,7 +1857,8 @@ async fn gotrue(db: &str) -> (Accounts, Arc<GoTrue>) {
 
 impl World {
     async fn checkout_row(&mut self, id: Uuid) -> sqlx::postgres::PgRow {
-        sqlx::query("select user_id, buyer, status, licence_id from app.checkouts where id = $1")
+        sqlx::query("select user_id, buyer, status, licence_id, for_licence_id, amount_minor, provider_checkout_id
+             from app.checkouts where id = $1")
             .bind(id)
             .fetch_one(&mut self.owner)
             .await
@@ -2999,5 +3038,502 @@ async fn the_owner_lists_their_licences_and_opens_the_portal_of_a_subscription_o
         stand.portals.lock().unwrap().is_empty(),
         "only the owner's subscription reached the provider"
     );
+    world.clean().await;
+}
+
+// ---- changing a plan ----
+
+/// The form's field `key`.
+fn field<'a>(form: &'a [(String, String)], key: &str) -> Option<&'a str> {
+    form.iter().find(|(k, _)| k == key).map(|(_, v)| v.as_str())
+}
+
+/// Two worlds' clean-up, the second's licences first: a changed licence has
+/// its plan and the first's customer.
+async fn clean_both(mut world: World, other: World) {
+    for plan in [&world.plan, &other.plan] {
+        sqlx::query(
+            "delete from app.jobs where kind = 'cancel_subscription'
+               and (payload->>'licence')::uuid in (select id from app.licences where plan_id = $1)",
+        )
+        .bind(plan)
+        .execute(&mut world.owner)
+        .await
+        .unwrap();
+    }
+    other.clean().await;
+    world.clean().await;
+}
+
+async fn licences_of_person(owner: &mut PgConnection, person: Uuid) -> Vec<sqlx::postgres::PgRow> {
+    sqlx::query(
+        "select id, kind, status, plan_id, key_hint, paid_until
+         from app.licences where user_id = $1",
+    )
+    .bind(person)
+    .fetch_all(owner)
+    .await
+    .unwrap()
+}
+
+/// Issues `buyer` a licence of the subscription `sub` of the world's plan,
+/// paid now for 30 days.
+async fn subscribed(
+    world: &mut World,
+    double: &Double,
+    buyer: Uuid,
+    now: OffsetDateTime,
+) -> (String, String) {
+    let checkout = world.checkout(buyer, now).await;
+    let (sub, cus) = ids();
+    double.set(world.snapshot(&sub, &cus, now + Duration::days(30)));
+    let event = world
+        .event(
+            "checkout.session.completed",
+            session(checkout, &cus, &sub),
+            now,
+        )
+        .await;
+    world.process(double, event, now).await.unwrap();
+    assert_eq!(world.licences_of(&sub).await.len(), 1);
+    (sub, cus)
+}
+
+#[tokio::test]
+async fn a_subscriber_changes_plan_and_buys_no_second_one_on_top() {
+    let Some(mut world) = World::new(true).await else {
+        return;
+    };
+    let annual = World::of_kind(true, None, Some("year")).await.unwrap();
+    let clock = ManualClock::new(devtab_api::clock::now_utc());
+    let now = clock.now();
+    let keys = keys();
+    let (api, stand) = stand_in().await;
+    let state = support::api_state(&world.url, shared(&clock), &Config::default())
+        .await
+        .with_auth(Verifier::fixed(
+            &json!({"keys": [keys.jwk]}),
+            ISSUER.to_owned(),
+            shared(&clock),
+        ))
+        .with_payments(payments(&api));
+    let (buyer, someone) = (world.person().await, world.person().await);
+    let (mine, theirs) = (token(&keys, buyer, &clock), token(&keys, someone, &clock));
+    let double = Double::default();
+    let (sub, cus) = subscribed(&mut world, &double, buyer, now).await;
+    *stand.subscription.lock().unwrap() =
+        Some(json!({"id": sub, "items": {"data": [{"id": "si_1"}]}}));
+    let licence: Uuid = world.licences_of(&sub).await[0].get("id");
+    let lid: String = sqlx::query_scalar("select lid from app.licences where id = $1")
+        .bind(licence)
+        .fetch_one(&mut world.owner)
+        .await
+        .unwrap();
+
+    // Neither the plan they have nor another subscription on top.
+    for plan in [&world.plan, &annual.plan] {
+        let (status, body) = call(
+            state.clone(),
+            "POST",
+            "/internal/checkouts",
+            &mine,
+            Some(json!({"plan": plan})),
+        )
+        .await;
+        assert_eq!(
+            (status, body["error"].as_str()),
+            (StatusCode::CONFLICT, Some("plan-owned"))
+        );
+    }
+    assert!(stand.checkouts.lock().unwrap().is_empty());
+    let (status, _) = call(
+        state.clone(),
+        "POST",
+        "/internal/checkouts",
+        &theirs,
+        Some(json!({"plan": annual.plan})),
+    )
+    .await;
+    assert_eq!(
+        status,
+        StatusCode::CREATED,
+        "someone without a plan buys it"
+    );
+
+    // They move the subscription instead, in this store's own portal.
+    let switch = |token: &str, plan: &str| {
+        let (state, token, body) = (
+            state.clone(),
+            token.to_owned(),
+            json!({"lid": lid, "plan": plan, "locale": "de"}),
+        );
+        async move { call(state, "POST", "/internal/manage/switch", &token, Some(body)).await }
+    };
+    let (status, body) = switch(&mine, &annual.plan).await;
+    assert_eq!(status, StatusCode::OK, "{body}");
+    assert_eq!(
+        body["url"],
+        "https://billing.stripe.com/p/session/test_standin"
+    );
+    {
+        let sent = stand.portals.lock().unwrap();
+        let form = sent.last().unwrap();
+        let confirm = |key: &str| {
+            field(
+                form,
+                &format!("flow_data[subscription_update_confirm]{key}"),
+            )
+        };
+        assert_eq!(field(form, "configuration"), Some("bpc_test_standin"));
+        assert_eq!(field(form, "customer"), Some(cus.as_str()));
+        assert_eq!(
+            field(form, "flow_data[type]"),
+            Some("subscription_update_confirm")
+        );
+        assert_eq!(confirm("[subscription]"), Some(sub.as_str()));
+        assert_eq!(confirm("[items][0][id]"), Some("si_1"));
+        assert_eq!(confirm("[items][0][price]"), Some(annual.price.as_str()));
+        let back = "https://web.example.invalid/de/pro/manage/";
+        assert_eq!(field(form, "return_url"), Some(back));
+        assert_eq!(
+            field(form, "flow_data[after_completion][redirect][return_url]"),
+            Some(back)
+        );
+    }
+    let refused = [
+        (&theirs, annual.plan.as_str(), 404, "not-found"),
+        (&mine, world.plan.as_str(), 409, "same-plan"),
+        (&mine, "no-such-plan", 404, "plan-unknown"),
+    ];
+    for (token, plan, status, code) in refused {
+        let (got, body) = switch(token, plan).await;
+        assert_eq!((got.as_u16(), body["error"].as_str()), (status, Some(code)));
+    }
+
+    // Stripe's word moves the licence: the same one, on the other plan.
+    let mut moved = world.snapshot(&sub, &cus, now + Duration::days(365));
+    moved.price_id.clone_from(&annual.price);
+    double.set(moved);
+    let event = world
+        .event("customer.subscription.updated", json!({"id": sub}), now)
+        .await;
+    world.process(&double, event, now).await.unwrap();
+    let (id, plan): (Uuid, String) =
+        sqlx::query_as("select id, plan_id from app.licences where provider_subscription_id = $1")
+            .bind(&sub)
+            .fetch_one(&mut world.owner)
+            .await
+            .unwrap();
+    assert_eq!((id, plan), (licence, annual.plan.clone()));
+
+    // An ended subscription is no plan: anything may be bought, nothing moved.
+    sqlx::query("update app.licences set status = 'ended' where id = $1")
+        .bind(licence)
+        .execute(&mut world.owner)
+        .await
+        .unwrap();
+    let (got, body) = switch(&mine, &world.plan.clone()).await;
+    assert_eq!(
+        (got.as_u16(), body["error"].as_str()),
+        (409, Some("not-subscription"))
+    );
+    let (status, _) = call(
+        state.clone(),
+        "POST",
+        "/internal/checkouts",
+        &mine,
+        Some(json!({"plan": world.plan})),
+    )
+    .await;
+    assert_eq!(status, StatusCode::CREATED);
+    clean_both(world, annual).await;
+}
+
+#[tokio::test]
+async fn a_subscription_becomes_the_lifetime_plan_for_less_and_ends_by_itself() {
+    let Some(mut world) = World::new(true).await else {
+        return;
+    };
+    let lifetime = World::of_kind(true, None, None).await.unwrap();
+    let clock = ManualClock::new(devtab_api::clock::now_utc());
+    let now = clock.now();
+    let keys = keys();
+    let (api, stand) = stand_in().await;
+    let state = support::api_state(&world.url, shared(&clock), &Config::default())
+        .await
+        .with_auth(Verifier::fixed(
+            &json!({"keys": [keys.jwk]}),
+            ISSUER.to_owned(),
+            shared(&clock),
+        ))
+        .with_payments(payments(&api));
+    let buyer = world.person().await;
+    let mine = token(&keys, buyer, &clock);
+    let double = Double::default();
+    let (sub, cus) = subscribed(&mut world, &double, buyer, now).await;
+    let licence: Uuid = world.licences_of(&sub).await[0].get("id");
+    let key_before: String = sqlx::query_scalar("select key_hint from app.licences where id = $1")
+        .bind(licence)
+        .fetch_one(&mut world.owner)
+        .await
+        .unwrap();
+
+    // Half of a 6.00 month is left: 9.00 - 3.00.
+    let (start, end) = (now - Duration::days(15), now + Duration::days(15));
+    *stand.subscription.lock().unwrap() = Some(json!({
+        "id": sub, "status": "active",
+        "items": {"data": [{"id": "si_1", "price": {"id": world.price},
+            "current_period_start": start.unix_timestamp(), "current_period_end": end.unix_timestamp()}]},
+        "latest_invoice": {"id": "in_1", "status": "paid", "currency": "eur", "lines": {"data": [{
+            "amount": 600, "discount_amounts": [], "taxes": [],
+            "period": {"start": start.unix_timestamp(), "end": end.unix_timestamp()},
+            "pricing": {"price_details": {"price": world.price}}}]}},
+    }));
+    let buy = || {
+        call(
+            state.clone(),
+            "POST",
+            "/internal/checkouts",
+            &mine,
+            Some(json!({"plan": lifetime.plan})),
+        )
+    };
+    let (status, first) = buy().await;
+    assert_eq!(status, StatusCode::CREATED, "{first}");
+    let (status, body) = buy().await;
+    assert_eq!(status, StatusCode::CREATED, "{body}");
+    assert_eq!(
+        stand.expired.lock().unwrap().len(),
+        1,
+        "the first one is closed when the second starts"
+    );
+    {
+        let sent = stand.checkouts.lock().unwrap();
+        let form = sent.last().unwrap();
+        let data = |name: &str| field(form, &format!("line_items[0][price_data][{name}]"));
+        assert_eq!(data("unit_amount"), Some("600"));
+        assert_eq!(data("product"), Some("prod_standin"));
+        assert_eq!(field(form, "customer"), Some(cus.as_str()));
+        let closes: i64 = field(form, "expires_at").unwrap().parse().unwrap();
+        assert_eq!(closes, (now + Duration::minutes(31)).unix_timestamp());
+    }
+    let checkout = Uuid::parse_str(body["checkout"].as_str().unwrap()).unwrap();
+    let row = world.checkout_row(checkout).await;
+    assert_eq!(row.get::<Option<Uuid>, _>("for_licence_id"), Some(licence));
+    assert_eq!(row.get::<Option<i64>, _>("amount_minor"), Some(600));
+    let session_id: String = row.get("provider_checkout_id");
+
+    // Paid, and said so twice: the same licence and key, without an end.
+    let order = format!("pi_{}", Uuid::new_v4().simple());
+    double.orders.lock().unwrap().insert(
+        session_id.clone(),
+        OrderSnapshot {
+            paid: true,
+            order: Some(order.clone()),
+            customer: Some(cus.clone()),
+        },
+    );
+    let completed = json!({
+        "id": session_id, "object": "checkout.session", "mode": "payment",
+        "metadata": { "store_id": "devtab" }, "client_reference_id": checkout.to_string(),
+    });
+    for _ in 0..2 {
+        let event = world
+            .event("checkout.session.completed", completed.clone(), now)
+            .await;
+        world.process(&double, event, now).await.unwrap();
+    }
+    let mine_now = |rows: Vec<sqlx::postgres::PgRow>| {
+        assert_eq!(rows.len(), 1, "one licence");
+        assert_eq!(rows[0].get::<Uuid, _>("id"), licence);
+        assert_eq!(rows[0].get::<String, _>("kind"), "one_time");
+        assert_eq!(rows[0].get::<String, _>("status"), "active");
+        assert_eq!(rows[0].get::<String, _>("plan_id"), lifetime.plan);
+        assert_eq!(rows[0].get::<String, _>("key_hint"), key_before);
+        assert_eq!(rows[0].get::<Option<OffsetDateTime>, _>("paid_until"), None);
+    };
+    mine_now(licences_of_person(&mut world.owner, buyer).await);
+
+    // The subscription's last events change nothing, nor does a refund of
+    // what it once cost, and they raise no alarm and send no mail.
+    let pool = support::api_pool(&world.url).await;
+    let schedule = devtab_api::mail::MailSchedule::default();
+    let hooks = process::Hooks {
+        accounts: None,
+        schedule: &schedule,
+    };
+    let renewed = world.snapshot(&sub, &cus, now + Duration::days(60));
+    let mut over = renewed.clone();
+    over.status = SubscriptionStatus::Ended;
+    *double.payment.lock().unwrap() = Some(PaymentSnapshot {
+        subscription: Some(sub.clone()),
+        order: Some("pi_of_the_subscription".to_owned()),
+        refunded_fully: true,
+        dispute_lost: false,
+    });
+    for (kind, object, snapshot) in [
+        ("invoice.paid", paid_invoice(&sub), renewed),
+        ("customer.subscription.deleted", json!({"id": sub}), over),
+        ("charge.refunded", json!({"id": "ch_old"}), {
+            let mut s = world.snapshot(&sub, &cus, now);
+            s.status = SubscriptionStatus::Ended;
+            s
+        }),
+    ] {
+        double.set(snapshot);
+        let event = world.event(kind, object, now).await;
+        world.process(&double, event, now).await.unwrap();
+        let mut tx = pool.begin().await.unwrap();
+        let verdict = check::check(
+            &mut tx,
+            &double,
+            &hooks,
+            &Paid::Subscription(sub.clone()),
+            now,
+        )
+        .await
+        .unwrap();
+        assert!(
+            matches!(verdict, Verdict::Covered | Verdict::NothingDue),
+            "{kind}: {verdict:?}"
+        );
+        mine_now(licences_of_person(&mut world.owner, buyer).await);
+    }
+    let kinds: Vec<String> = world
+        .mails_of(licence)
+        .await
+        .into_iter()
+        .map(|(kind, ..)| kind)
+        .collect();
+    let count = |kind: &str| kinds.iter().filter(|k| *k == kind).count();
+    assert_eq!(count("welcome"), 2, "the subscription's and the lifetime's");
+    assert_eq!(count("subscription-ended"), 0);
+    assert_eq!(count("subscription-cancelled"), 0);
+    let sale: Value =
+        sqlx::query_scalar("select payload from app.jobs where kind = 'mail' and dedupe_key = $1")
+            .bind(format!("mail:owner-payment:sale:{licence}:lifetime"))
+            .fetch_one(&mut world.owner)
+            .await
+            .unwrap();
+    let mail = composed(&world, &sale, now).await.unwrap();
+    assert_eq!(mail.data["amount"], "EUR 6.00", "what was paid");
+    assert_eq!(mail.data["plan"], lifetime.plan);
+    assert_eq!(mail.data["note"], "");
+
+    // The worker cancels the subscription at Stripe: queued at the purchase,
+    // and for the period that still renewed. The queue is shared with the
+    // tests that run now, whose workers may claim a job and fail it.
+    let mut done: Vec<bool> = Vec::new();
+    for _ in 0..50 {
+        sqlx::query(
+            "update app.jobs set run_at = $2 where kind = 'cancel_subscription'
+               and payload->>'licence' = $1::text and done_at is null",
+        )
+        .bind(licence)
+        .bind(now)
+        .execute(&mut world.owner)
+        .await
+        .unwrap();
+        worker::run_due(&state).await.unwrap();
+        done = sqlx::query_scalar(
+            "select done_at is not null from app.jobs
+             where kind = 'cancel_subscription' and payload->>'licence' = $1::text",
+        )
+        .bind(licence)
+        .fetch_all(&mut world.owner)
+        .await
+        .unwrap();
+        if done.iter().all(|done| *done) {
+            break;
+        }
+    }
+    assert_eq!(done, [true, true]);
+    let cancelled = stand.cancelled.lock().unwrap().clone();
+    assert!(cancelled.iter().all(|id| *id == sub), "{cancelled:?}");
+
+    // Whoever has the lifetime plan has nothing to buy or move.
+    for plan in [&world.plan, &lifetime.plan] {
+        let (status, body) = call(
+            state.clone(),
+            "POST",
+            "/internal/checkouts",
+            &mine,
+            Some(json!({"plan": plan})),
+        )
+        .await;
+        assert_eq!(
+            (status, body["error"].as_str()),
+            (StatusCode::CONFLICT, Some("plan-owned"))
+        );
+    }
+
+    // A refund of the lifetime plan itself revokes it.
+    *double.payment.lock().unwrap() = Some(PaymentSnapshot {
+        subscription: None,
+        order: Some(order),
+        refunded_fully: true,
+        dispute_lost: false,
+    });
+    let event = world
+        .event("charge.refunded", json!({"id": "ch_new"}), now)
+        .await;
+    world.process(&double, event, now).await.unwrap();
+    let after = licences_of_person(&mut world.owner, buyer).await;
+    assert_eq!(after[0].get::<String, _>("status"), "revoked");
+    clean_both(world, lifetime).await;
+}
+
+#[tokio::test]
+async fn a_second_plan_bought_without_signing_in_is_the_operator_s_to_settle() {
+    let Some(mut world) = World::new(true).await else {
+        return;
+    };
+    let now = devtab_api::clock::now_utc();
+    let buyer = world.person().await;
+    let double = Double::default();
+    subscribed(&mut world, &double, buyer, now).await;
+    let email: String = sqlx::query_scalar("select email from auth.users where id = $1")
+        .bind(buyer)
+        .fetch_one(&mut world.owner)
+        .await
+        .unwrap();
+    let (accounts, _auth) = gotrue(&world.url).await;
+    let (checkout, session_id) = world.guest_checkout("en", now).await;
+    double
+        .emails
+        .lock()
+        .unwrap()
+        .insert(session_id.clone(), email);
+    let (sub, cus) = ids();
+    double.set(world.snapshot(&sub, &cus, now + Duration::days(30)));
+    let event = world
+        .event(
+            "checkout.session.completed",
+            session_of(checkout, &session_id, &cus, &sub),
+            now,
+        )
+        .await;
+    world
+        .process_with(&double, Some(&accounts), event, now)
+        .await
+        .unwrap();
+    let rows = world.licences_of(&sub).await;
+    assert_eq!(rows.len(), 1, "the payment has its licence");
+    let payload = world.payload_of(rows[0].get("id"), "owner-payment").await;
+    let mail = composed(&world, &payload, now).await.unwrap();
+    assert!(
+        mail.data["note"]
+            .as_str()
+            .unwrap()
+            .contains(world.plan.as_str()),
+        "{:?}",
+        mail.data
+    );
+    // A guest's customer is another one than the account's.
+    sqlx::query("delete from app.licences where plan_id = $1")
+        .bind(&world.plan)
+        .execute(&mut world.owner)
+        .await
+        .unwrap();
     world.clean().await;
 }

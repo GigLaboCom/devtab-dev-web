@@ -1,0 +1,28 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "select provider_subscription_id as \"id!\" from app.licences\n           where id = $1 and kind = 'one_time' and provider_subscription_id is not null",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id!",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "app.licences",
+            "name": "provider_subscription_id"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      true
+    ]
+  },
+  "hash": "10633741b0b8325a8827fda4f6ba660263062850c533cf21b4768563a07fc2fe"
+}

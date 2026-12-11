@@ -111,7 +111,8 @@ pub async fn compose(
 }
 
 /// A mail to the operator about a licence's sale or refund: the plan, the
-/// licence's id and the catalogue's price; nothing about the buyer.
+/// licence's id, the price without tax, and a `note` when the buyer had a
+/// paid plan already; nothing about the buyer.
 async fn compose_owner(
     conn: &mut PgConnection,
     kind: MailKind,
@@ -147,6 +148,22 @@ async fn compose_owner(
     put("lid", sale.lid.clone());
     put("amount", sale.amount_text());
     put("site_url", site_url.to_owned());
+    // Empty when there is nothing to settle.
+    let second = payload
+        .get("data")
+        .and_then(|d| d.get("second_plan"))
+        .and_then(Value::as_str);
+    put(
+        "note",
+        second
+            .map(|held| {
+                format!(
+                    "The buyer has another paid plan already ({held}): cancel and refund one of \
+                     them."
+                )
+            })
+            .unwrap_or_default(),
+    );
     Ok(Composed::Send(Mail {
         kind,
         to: owner.to_owned(),

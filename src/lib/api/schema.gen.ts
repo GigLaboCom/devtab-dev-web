@@ -173,6 +173,29 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/internal/manage/switch": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * `POST /internal/manage/switch`: the provider's page that moves the
+         *     signed-in person's subscription to another personal plan, showing what
+         *     it costs and asking them to confirm: a longer period at once, less the
+         *     unused part of the paid one; a shorter one once the paid one is over.
+         *     Nothing changes until they confirm there; it returns to `/pro/manage/`.
+         */
+        post: operations["switch"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/internal/me": {
         parameters: {
             query?: never;
@@ -540,6 +563,17 @@ export interface components {
             /** @description The licence's id. */
             lid: string;
         };
+        /** @description The subscription to move, and the plan to move it to. */
+        SwitchRequest: {
+            lid: string;
+            /** @description The language of the portal and of the page it returns to. */
+            locale?: components["schemas"]["Locale"];
+            /**
+             * @description A personal subscription plan's id, such as `pro-annual`. The lifetime
+             *     plan is bought instead (`POST /internal/checkouts`).
+             */
+            plan: string;
+        };
         /** @description A team's members. */
         Team: {
             /** @description The invited addresses, at most `members` − 1. */
@@ -606,7 +640,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorBody"];
                 };
             };
-            /** @description `plan-unavailable`: not sold now */
+            /** @description `plan-unavailable`: not sold now; `plan-owned`: the person has a paid personal plan, which is changed (`POST /internal/manage/switch`; a subscriber buys the lifetime plan here) and not bought on top */
             409: {
                 headers: {
                     [name: string]: unknown;
@@ -1063,6 +1097,66 @@ export interface operations {
                 };
             };
             /** @description `payments-unavailable`: no provider, or it did not answer */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    switch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SwitchRequest"];
+            };
+        };
+        responses: {
+            /** @description The page's address */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Portal"];
+                };
+            };
+            /** @description No access token, or one that does not pass */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description No such licence of this person, or `plan-unknown` */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description `same-plan`: the licence has it; `not-subscription`: no active personal subscription; `plan-unavailable`: not a personal subscription plan on sale */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description `payments-unavailable`: no provider, it did not answer, or this deployment has no portal configuration */
             503: {
                 headers: {
                     [name: string]: unknown;

@@ -86,6 +86,12 @@ impl Client {
         .await
     }
 
+    /// `DELETE <path>?<query>`; repeating one that went through answers 404.
+    pub async fn delete(&self, path: &str, query: &[(&str, &str)]) -> Result<Value, ProviderError> {
+        self.send(|| self.request(reqwest::Method::DELETE, path).query(query))
+            .await
+    }
+
     fn request(&self, method: reqwest::Method, path: &str) -> RequestBuilder {
         self.http
             .request(method, format!("{}{path}", self.base))
