@@ -5,7 +5,9 @@
 # - An id never changes once synced: licences and the extension's plan cards
 #   refer to it. `seats` is how many installations a licence of the plan may
 #   have active; `sort` is the order of the cards.
-# - Texts: English is required and the only language GET /v1/plans sends.
+# - Texts: English is required, the other languages are optional; the site
+#   shows the page's language and falls back to English, while GET /v1/plans
+#   (the extension's) sends English only.
 #   Lengths in characters (Unicode code points, after trimming): name 1–32,
 #   summary 140, includes 0–8 lines of 1–100, price_note 60, badge 24; no
 #   control or text-direction characters.
@@ -35,6 +37,26 @@ available = false
 name = "Free"
 summary = "Every tool, in full, offline."
 includes = ["All 44 tools, every function in full", "Works offline", "Nothing you paste leaves this browser", "Compare code, Projects and Terminal", "Editor settings per language"]
+[plan.texts.ru]
+name = "Free"
+summary = "Все инструменты без ограничений, офлайн."
+includes = ["Все 44 инструмента, каждая функция полностью", "Работает офлайн", "Ничто из вставленного вами не покидает этот браузер", "Сравнение кода, Проекты и Терминал", "Настройки редактора для каждого языка"]
+[plan.texts.de]
+name = "Free"
+summary = "Jedes Tool vollständig, offline."
+includes = ["Alle 44 Tools, jede Funktion vollständig", "Funktioniert offline", "Nichts, was Sie einfügen, verlässt diesen Browser", "Code vergleichen, Projekte und Terminal", "Editor-Einstellungen pro Sprache"]
+[plan.texts.es]
+name = "Free"
+summary = "Todas las herramientas, completas y sin conexión."
+includes = ["Las 44 herramientas, todas sus funciones completas", "Funciona sin conexión", "Nada de lo que pegas sale de este navegador", "Comparar código, Proyectos y Terminal", "Configuración del editor por lenguaje"]
+[plan.texts.fr]
+name = "Free"
+summary = "Tous les outils, au complet, hors ligne."
+includes = ["Les 44 outils, chaque fonction au complet", "Fonctionne hors ligne", "Rien de ce que vous collez ne quitte ce navigateur", "Comparer du code, Projets et Terminal", "Paramètres de l’éditeur par langage"]
+[plan.texts.pt-BR]
+name = "Free"
+summary = "Todas as ferramentas, completas, offline."
+includes = ["Todas as 44 ferramentas, cada função completa", "Funciona offline", "Nada do que você cola sai deste navegador", "Comparar código, Projetos e Terminal", "Configurações do editor por linguagem"]
 
 [[plan]]
 id = "pro-monthly"
@@ -48,6 +70,31 @@ name = "Monthly"
 summary = "Pro, billed every month."
 includes = ["Tool history: open again and export your work", "Tools remember your options", "Generators copy their result automatically", "Editor profiles and .editorconfig support", "Edit files opened from your computer", "Terminal layouts, notifications, kept and restored sessions", "Use in up to 3 browsers at once"]
 price_note = "Excl. VAT, added at checkout."
+[plan.texts.ru]
+name = "Месячный"
+summary = "Pro с оплатой каждый месяц."
+includes = ["История инструментов: откройте снова и экспортируйте свою работу", "Инструменты помнят выбранные параметры", "Генераторы сами копируют результат", "Профили редактора и поддержка .editorconfig", "Редактирование файлов, открытых с вашего компьютера", "Раскладки терминала, уведомления, сохраняемые и восстанавливаемые сеансы", "До 3 браузеров одновременно"]
+price_note = "Без НДС, он добавляется при оплате."
+[plan.texts.de]
+name = "Monatlich"
+summary = "Pro, monatliche Abrechnung."
+includes = ["Tool-Verlauf: Ihre Arbeit wieder öffnen und exportieren", "Tools merken sich Ihre Optionen", "Generatoren kopieren ihr Ergebnis automatisch", "Editor-Profile und .editorconfig-Unterstützung", "Dateien bearbeiten, die Sie von Ihrem Computer öffnen", "Terminal-Layouts, Benachrichtigungen, gemerkte und wiederhergestellte Sitzungen", "Nutzung in bis zu 3 Browsern gleichzeitig"]
+price_note = "Zzgl. MwSt., wird an der Kasse hinzugefügt."
+[plan.texts.es]
+name = "Mensual"
+summary = "Pro, con cobro cada mes."
+includes = ["Historial de herramientas: reabre y exporta tu trabajo", "Las herramientas recuerdan tus opciones", "Los generadores copian su resultado automáticamente", "Perfiles del editor y compatibilidad con .editorconfig", "Edita los archivos que abres desde tu ordenador", "Disposiciones del terminal, notificaciones, sesiones guardadas y restauradas", "Úsalo en hasta 3 navegadores a la vez"]
+price_note = "Sin IVA; se añade al pagar."
+[plan.texts.fr]
+name = "Mensuel"
+summary = "Pro, facturé chaque mois."
+includes = ["Historique des outils : rouvrez et exportez votre travail", "Les outils retiennent vos options", "Les générateurs copient leur résultat automatiquement", "Profils d’éditeur et prise en charge de .editorconfig", "Modifiez les fichiers ouverts depuis votre ordinateur", "Dispositions du terminal, notifications, sessions conservées et restaurées", "Utilisable dans 3 navigateurs maximum à la fois"]
+price_note = "Hors TVA, ajoutée au paiement."
+[plan.texts.pt-BR]
+name = "Mensal"
+summary = "Pro, cobrado todo mês."
+includes = ["Histórico das ferramentas: reabra e exporte seu trabalho", "As ferramentas lembram suas opções", "Os geradores copiam o resultado automaticamente", "Perfis do editor e suporte a .editorconfig", "Edite arquivos abertos do seu computador", "Layouts do terminal, notificações, sessões mantidas e restauradas", "Use em até 3 navegadores ao mesmo tempo"]
+price_note = "Sem impostos; adicionados no pagamento."
 [[plan.prices]]
 provider = "fake"
 provider_price_id = "pri_TEST_0001"
@@ -67,6 +114,36 @@ summary = "Pro, billed once a year."
 includes = ["Tool history: open again and export your work", "Tools remember your options", "Generators copy their result automatically", "Editor profiles and .editorconfig support", "Edit files opened from your computer", "Terminal layouts, notifications, kept and restored sessions", "Use in up to 3 browsers at once"]
 price_note = "Excl. VAT, added at checkout."
 badge = "Save with a year"
+[plan.texts.ru]
+name = "Годовой"
+summary = "Pro с оплатой раз в год."
+includes = ["История инструментов: откройте снова и экспортируйте свою работу", "Инструменты помнят выбранные параметры", "Генераторы сами копируют результат", "Профили редактора и поддержка .editorconfig", "Редактирование файлов, открытых с вашего компьютера", "Раскладки терминала, уведомления, сохраняемые и восстанавливаемые сеансы", "До 3 браузеров одновременно"]
+price_note = "Без НДС, он добавляется при оплате."
+badge = "Выгодно на год"
+[plan.texts.de]
+name = "Jährlich"
+summary = "Pro, einmal im Jahr abgerechnet."
+includes = ["Tool-Verlauf: Ihre Arbeit wieder öffnen und exportieren", "Tools merken sich Ihre Optionen", "Generatoren kopieren ihr Ergebnis automatisch", "Editor-Profile und .editorconfig-Unterstützung", "Dateien bearbeiten, die Sie von Ihrem Computer öffnen", "Terminal-Layouts, Benachrichtigungen, gemerkte und wiederhergestellte Sitzungen", "Nutzung in bis zu 3 Browsern gleichzeitig"]
+price_note = "Zzgl. MwSt., wird an der Kasse hinzugefügt."
+badge = "Mit Jahresabo sparen"
+[plan.texts.es]
+name = "Anual"
+summary = "Pro, con cobro una vez al año."
+includes = ["Historial de herramientas: reabre y exporta tu trabajo", "Las herramientas recuerdan tus opciones", "Los generadores copian su resultado automáticamente", "Perfiles del editor y compatibilidad con .editorconfig", "Edita los archivos que abres desde tu ordenador", "Disposiciones del terminal, notificaciones, sesiones guardadas y restauradas", "Úsalo en hasta 3 navegadores a la vez"]
+price_note = "Sin IVA; se añade al pagar."
+badge = "Ahorra con un año"
+[plan.texts.fr]
+name = "Annuel"
+summary = "Pro, facturé une fois par an."
+includes = ["Historique des outils : rouvrez et exportez votre travail", "Les outils retiennent vos options", "Les générateurs copient leur résultat automatiquement", "Profils d’éditeur et prise en charge de .editorconfig", "Modifiez les fichiers ouverts depuis votre ordinateur", "Dispositions du terminal, notifications, sessions conservées et restaurées", "Utilisable dans 3 navigateurs maximum à la fois"]
+price_note = "Hors TVA, ajoutée au paiement."
+badge = "Économisez avec l’année"
+[plan.texts.pt-BR]
+name = "Anual"
+summary = "Pro, cobrado uma vez por ano."
+includes = ["Histórico das ferramentas: reabra e exporte seu trabalho", "As ferramentas lembram suas opções", "Os geradores copiam o resultado automaticamente", "Perfis do editor e suporte a .editorconfig", "Edite arquivos abertos do seu computador", "Layouts do terminal, notificações, sessões mantidas e restauradas", "Use em até 3 navegadores ao mesmo tempo"]
+price_note = "Sem impostos; adicionados no pagamento."
+badge = "Economize no ano"
 [[plan.prices]]
 provider = "fake"
 provider_price_id = "pri_TEST_0002"
@@ -87,6 +164,31 @@ name = "Lifetime"
 summary = "Pro, paid once, yours for good."
 includes = ["Tool history: open again and export your work", "Tools remember your options", "Generators copy their result automatically", "Editor profiles and .editorconfig support", "Edit files opened from your computer", "Terminal layouts, notifications, kept and restored sessions", "Use in up to 3 browsers at once", "Paid once, no renewals"]
 price_note = "Excl. VAT, added at checkout."
+[plan.texts.ru]
+name = "Бессрочный"
+summary = "Pro: платите один раз и пользуйтесь всегда."
+includes = ["История инструментов: откройте снова и экспортируйте свою работу", "Инструменты помнят выбранные параметры", "Генераторы сами копируют результат", "Профили редактора и поддержка .editorconfig", "Редактирование файлов, открытых с вашего компьютера", "Раскладки терминала, уведомления, сохраняемые и восстанавливаемые сеансы", "До 3 браузеров одновременно", "Оплата один раз, без продлений"]
+price_note = "Без НДС, он добавляется при оплате."
+[plan.texts.de]
+name = "Lifetime"
+summary = "Pro, einmal bezahlt, für immer Ihres."
+includes = ["Tool-Verlauf: Ihre Arbeit wieder öffnen und exportieren", "Tools merken sich Ihre Optionen", "Generatoren kopieren ihr Ergebnis automatisch", "Editor-Profile und .editorconfig-Unterstützung", "Dateien bearbeiten, die Sie von Ihrem Computer öffnen", "Terminal-Layouts, Benachrichtigungen, gemerkte und wiederhergestellte Sitzungen", "Nutzung in bis zu 3 Browsern gleichzeitig", "Einmal bezahlt, keine Verlängerungen"]
+price_note = "Zzgl. MwSt., wird an der Kasse hinzugefügt."
+[plan.texts.es]
+name = "Vitalicio"
+summary = "Pro, pago único y tuyo para siempre."
+includes = ["Historial de herramientas: reabre y exporta tu trabajo", "Las herramientas recuerdan tus opciones", "Los generadores copian su resultado automáticamente", "Perfiles del editor y compatibilidad con .editorconfig", "Edita los archivos que abres desde tu ordenador", "Disposiciones del terminal, notificaciones, sesiones guardadas y restauradas", "Úsalo en hasta 3 navegadores a la vez", "Pago único, sin renovaciones"]
+price_note = "Sin IVA; se añade al pagar."
+[plan.texts.fr]
+name = "À vie"
+summary = "Pro, payé une fois, à vous pour toujours."
+includes = ["Historique des outils : rouvrez et exportez votre travail", "Les outils retiennent vos options", "Les générateurs copient leur résultat automatiquement", "Profils d’éditeur et prise en charge de .editorconfig", "Modifiez les fichiers ouverts depuis votre ordinateur", "Dispositions du terminal, notifications, sessions conservées et restaurées", "Utilisable dans 3 navigateurs maximum à la fois", "Payé une fois, sans renouvellement"]
+price_note = "Hors TVA, ajoutée au paiement."
+[plan.texts.pt-BR]
+name = "Vitalício"
+summary = "Pro, pago uma vez, seu para sempre."
+includes = ["Histórico das ferramentas: reabra e exporte seu trabalho", "As ferramentas lembram suas opções", "Os geradores copiam o resultado automaticamente", "Perfis do editor e suporte a .editorconfig", "Edite arquivos abertos do seu computador", "Layouts do terminal, notificações, sessões mantidas e restauradas", "Use em até 3 navegadores ao mesmo tempo", "Pago uma vez, sem renovações"]
+price_note = "Sem impostos; adicionados no pagamento."
 [[plan.prices]]
 provider = "fake"
 provider_price_id = "pri_TEST_0003"
