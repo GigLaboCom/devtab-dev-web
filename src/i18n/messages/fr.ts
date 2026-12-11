@@ -20,6 +20,42 @@ export default {
     themeDark: 'Thème : sombre. Passer à celui du système',
     languageSwitch: 'Langue',
     zoom: { open: 'Ouvrir en taille réelle', openClip: 'Ouvrir en plus grand', close: 'Fermer', loading: 'Chargement' },
+    /** The store button that names the visitor's browser, the bands and the reminder (src/components/GetExtension.astro). */
+    get: {
+      addTo: 'Ajouter à {browser}',
+      forChrome: 'Obtenir pour Chrome',
+      notIn: 'Pas encore dans {browser}. Fonctionne dans Chrome, Edge, Brave, Opera et Vivaldi sur ordinateur.',
+      phone: 'M’envoyer le lien',
+      phoneNote: 'DevTab.Dev est pour l’ordinateur : Chrome, Edge, Brave, Opera ou Vivaldi.',
+      copied: 'Lien copié',
+      edgeNote: 'Depuis le Chrome Web Store : Edge demande une fois d’autoriser les extensions d’autres boutiques.',
+      browserToo: 'DevTab.Dev fonctionne aussi dans {browser}',
+      close: 'Fermer',
+      features: {
+        title: '40+ outils, ouverts dans chaque nouvel onglet.',
+        body: 'Gratuits et complets, sans compte, et ils fonctionnent hors ligne.',
+      },
+      review: {
+        title: 'Voyez ce que votre agent a modifié, avant de valider.',
+        body: 'Gratuit, sans compte. L’app compagnon pour macOS et Linux ouvre vos projets.',
+      },
+      toolCard: {
+        title: 'Cet outil dans chaque nouvel onglet',
+        body: 'Hors ligne, avec 40+ autres outils. Gratuit.',
+      },
+      toolBand: {
+        title: 'Cet outil, dans chaque nouvel onglet.',
+        body: 'Le même outil et 40+ autres, hors ligne, dans DevTab.Dev. Gratuit, sans compte.',
+      },
+      toast: {
+        title: 'Vous aimez ce que vous voyez ?',
+        body: 'Tous les outils dans chaque nouvel onglet, hors ligne. Gratuit, sans compte.',
+      },
+      toolToast: {
+        title: 'Vous utilisez cet outil tous les jours ?',
+        body: 'Gardez-le dans chaque nouvel onglet, hors ligne, avec 40+ autres. Gratuit, sans compte.',
+      },
+    },
   },
   pages: {
     home: {

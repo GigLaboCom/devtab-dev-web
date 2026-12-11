@@ -16,6 +16,42 @@ export default {
     themeDark: 'Тема: тёмная. Переключить на системную',
     languageSwitch: 'Язык',
     zoom: { open: 'Открыть в полном размере', openClip: 'Открыть крупнее', close: 'Закрыть', loading: 'Загрузка' },
+    /** The store button that names the visitor's browser, the bands and the reminder (src/components/GetExtension.astro). */
+    get: {
+      addTo: 'Добавить в {browser}',
+      forChrome: 'Получить для Chrome',
+      notIn: 'Пока нет в {browser}. Работает в Chrome, Edge, Brave, Opera и Vivaldi на компьютере.',
+      phone: 'Отправить мне ссылку',
+      phoneNote: 'DevTab.Dev — для компьютера: Chrome, Edge, Brave, Opera или Vivaldi.',
+      copied: 'Ссылка скопирована',
+      edgeNote: 'Из Chrome Web Store: Edge один раз спросит, разрешить ли расширения из других магазинов.',
+      browserToo: 'DevTab.Dev работает и в {browser}',
+      close: 'Закрыть',
+      features: {
+        title: '40+ инструментов, открытых в каждой новой вкладке.',
+        body: 'Бесплатно и полностью, без аккаунта, и они работают офлайн.',
+      },
+      review: {
+        title: 'Посмотрите, что изменил ваш агент, прежде чем делать коммит.',
+        body: 'Бесплатно, без аккаунта. Компаньон для macOS и Linux открывает ваши проекты.',
+      },
+      toolCard: {
+        title: 'Этот инструмент в каждой новой вкладке',
+        body: 'Офлайн, с 40+ другими инструментами. Бесплатно.',
+      },
+      toolBand: {
+        title: 'Этот инструмент — в каждой новой вкладке.',
+        body: 'Тот же инструмент и ещё 40+, офлайн, в DevTab.Dev. Бесплатно, без аккаунта.',
+      },
+      toast: {
+        title: 'Нравится то, что вы видите?',
+        body: 'Все инструменты в каждой новой вкладке, офлайн. Бесплатно, без аккаунта.',
+      },
+      toolToast: {
+        title: 'Пользуетесь этим инструментом каждый день?',
+        body: 'Пусть он будет в каждой новой вкладке, офлайн, вместе с 40+ другими. Бесплатно, без аккаунта.',
+      },
+    },
   },
   pages: {
     home: {

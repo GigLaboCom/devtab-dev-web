@@ -20,6 +20,42 @@ export default {
     themeDark: 'Tema: oscuro. Cambiar al del sistema',
     languageSwitch: 'Idioma',
     zoom: { open: 'Abrir a tamaño completo', openClip: 'Abrir más grande', close: 'Cerrar', loading: 'Cargando' },
+    /** The store button that names the visitor's browser, the bands and the reminder (src/components/GetExtension.astro). */
+    get: {
+      addTo: 'Añadir a {browser}',
+      forChrome: 'Descárgala para Chrome',
+      notIn: 'Aún no está en {browser}. Funciona en Chrome, Edge, Brave, Opera y Vivaldi en el ordenador.',
+      phone: 'Envíame el enlace',
+      phoneNote: 'DevTab.Dev es para el ordenador: Chrome, Edge, Brave, Opera o Vivaldi.',
+      copied: 'Enlace copiado',
+      edgeNote: 'Desde la Chrome Web Store: Edge te pregunta una vez si permites extensiones de otras tiendas.',
+      browserToo: 'DevTab.Dev también funciona en {browser}',
+      close: 'Cerrar',
+      features: {
+        title: '40+ herramientas, abiertas en cada pestaña nueva.',
+        body: 'Gratis y completas, sin cuenta, y funcionan sin conexión.',
+      },
+      review: {
+        title: 'Mira lo que ha cambiado tu agente, antes de hacer commit.',
+        body: 'Gratis, sin cuenta. La app complementaria para macOS y Linux abre tus proyectos.',
+      },
+      toolCard: {
+        title: 'Esta herramienta en cada pestaña nueva',
+        body: 'Sin conexión, con 40+ herramientas más. Gratis.',
+      },
+      toolBand: {
+        title: 'Esta herramienta, en cada pestaña nueva.',
+        body: 'La misma herramienta y 40+ más, sin conexión, en DevTab.Dev. Gratis, sin cuenta.',
+      },
+      toast: {
+        title: '¿Te gusta lo que ves?',
+        body: 'Todas las herramientas en cada pestaña nueva, sin conexión. Gratis, sin cuenta.',
+      },
+      toolToast: {
+        title: '¿Usas esta herramienta a diario?',
+        body: 'Tenla en cada pestaña nueva, sin conexión, con 40+ más. Gratis, sin cuenta.',
+      },
+    },
   },
   pages: {
     home: {

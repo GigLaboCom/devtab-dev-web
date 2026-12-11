@@ -7,6 +7,12 @@
  * cookie), to tell someone who holds Pro already; it then answers `no-store`. `locals.auth` is the signed-in
  * person with a verified token, or null; `locals.supabase` is the request's
  * server client of Supabase Auth.
+ *
+ * Those pages also keep `devtab-signed-in`, a readable cookie that says only
+ * whether this browser is signed in: the prerendered pages cannot read the
+ * HttpOnly session, and their reminder to install the extension is not shown
+ * to someone signed in (src/scripts/get-toast.ts). Not on `/pro/`, which
+ * never writes cookies.
  */
 import { defineMiddleware } from 'astro:middleware';
 import { localeOfParam } from './i18n';
@@ -38,12 +44,32 @@ function peeksSession(path: string, request: Request): boolean {
   return neutralPath(path) === serverPages.pro.path && hasSessionCookie(request);
 }
 
+/** The readable hint that this browser is signed in (src/scripts/get-toast.ts reads it). */
+export const SIGNED_IN_HINT = 'devtab-signed-in';
+
+/** Sets or clears the hint on the pages that read the session; `/pro/` (peek) never writes cookies. */
+function keepHint(context: Parameters<Parameters<typeof defineMiddleware>[0]>[0], peek: boolean): void {
+  if (peek) return;
+  const signingOut = context.url.pathname.startsWith('/auth/signout');
+  if (context.locals.auth && !signingOut)
+    context.cookies.set(SIGNED_IN_HINT, '1', {
+      path: '/',
+      sameSite: 'lax',
+      secure: context.url.protocol === 'https:',
+      maxAge: 60 * 60 * 24 * 30,
+    });
+  else if (context.cookies.has(SIGNED_IN_HINT)) context.cookies.delete(SIGNED_IN_HINT, { path: '/' });
+}
+
 export const onRequest = defineMiddleware(async (context, next) => {
   context.locals.auth = null;
   context.locals.supabase = null;
   const peek = !context.isPrerendered && peeksSession(context.url.pathname, context.request);
   const cfg = context.isPrerendered || !(peek || readsSession(context.url.pathname)) ? null : authConfig();
-  if (!cfg) return next();
+  if (!cfg) {
+    if (!context.isPrerendered && readsSession(context.url.pathname)) keepHint(context, peek);
+    return next();
+  }
 
   const headers = new Headers();
   const supabase = serverClient(cfg, context.request, context.cookies, headers, peek);
@@ -62,6 +88,8 @@ export const onRequest = defineMiddleware(async (context, next) => {
       };
     }
   }
+
+  keepHint(context, peek);
 
   const response = await next();
   headers.forEach((value, key) => response.headers.set(key, value));

@@ -20,6 +20,8 @@ import { serverPages } from '../../lib/serverPages';
 import { storeUrl } from '../../lib/store';
 import { PROMO_FILM, promoFor } from '../../lib/promoVideo';
 import YouTube from '../../components/YouTube.astro';
+import GetExtension from '../../components/GetExtension.astro';
+import GetToast from '../../components/GetToast.astro';
 import ZoomDialog from '../../components/ZoomDialog.astro';
 import { getImage } from 'astro:assets';
 import { ZOOM_BADGE, zoomPictureHtml } from '../../lib/zoom';
@@ -33,6 +35,7 @@ export const getStaticPaths = localeStaticPaths;
 const { locale } = Astro.props as { locale: Locale };
 const t = messages(locale).landing;
 const zoom = messages(locale).site.zoom;
+const get = messages(locale).site.get;
 const pro = getRelativeLocaleUrl(locale, serverPages.pro.path);
 const install = docsHrefIn(locale, 'companion-install');
 
@@ -113,12 +116,10 @@ const arrow =
       <p class="fade-up delay-4 mt-7 max-w-2xl text-[clamp(1rem,2vw,1.1875rem)] leading-relaxed text-muted-foreground">
         {t.hero.sub}
       </p>
-      <div class="fade-up delay-5 mt-9 flex flex-wrap items-center justify-center gap-3">
+      <div
+        class={`fade-up delay-5 mt-9 flex flex-wrap justify-center gap-3 ${storeUrl ? 'items-start' : 'items-center'}`}>
         {storeUrl ? (
-          <a href={storeUrl} rel="noopener" class="btn btn-lg btn-primary">
-            {t.hero.ctaPrimary}
-            <Fragment set:html={arrow} />
-          </a>
+          <GetExtension locale={locale} label={t.hero.ctaPrimary} class="self-start" />
         ) : (
           <p class="px-4 text-sm font-medium text-muted-foreground">{t.soon}</p>
         )}
@@ -175,7 +176,7 @@ const arrow =
   </section>
 
   <!-- Features -->
-  <section id="features" class="px-4 py-24 sm:px-6 sm:py-32">
+  <section id="features" class="px-4 pt-24 pb-14 sm:px-6 sm:pt-32 sm:pb-16">
     <div class="mx-auto max-w-6xl">
       <p class="eyebrow">{t.features.eyebrow}</p>
       <h2 class="section-title mt-4">
@@ -211,6 +212,21 @@ const arrow =
           </article>
         ))}
       </div>
+    </div>
+  </section>
+
+  <!-- The store button between sections, as appdrift.co repeats its own every screen or two (tasks/cta-sketch). -->
+  <section class="px-4 pb-24 sm:pb-32 sm:px-6">
+    <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-5 rounded-2xl border border-border-strong bg-card px-6 py-7 text-center sm:flex-row sm:px-9 sm:text-left">
+      <div>
+        <p class="text-lg font-semibold tracking-tight">{get.features.title}</p>
+        <p class="mt-1 text-sm text-muted-foreground">{get.features.body}</p>
+      </div>
+      {storeUrl ? (
+        <GetExtension locale={locale} label={t.hero.ctaPrimary} class="shrink-0" />
+      ) : (
+        <p class="shrink-0 text-sm font-medium text-muted-foreground">{t.soon}</p>
+      )}
     </div>
   </section>
 
@@ -291,7 +307,7 @@ const arrow =
   </section>
 
   <!-- The companion: its release's archives (src/lib/companion.ts) and how to install it -->
-  <section id="companion" class="scroll-mt-24 px-4 pb-24 sm:px-6 sm:pb-32">
+  <section id="companion" class="scroll-mt-24 px-4 pb-14 sm:px-6 sm:pb-16">
     <div class="mx-auto max-w-6xl">
       <p class="eyebrow">{t.companion.eyebrow}</p>
       <h2 class="section-title mt-4 text-[clamp(2rem,4.5vw,3.25rem)]">
@@ -342,6 +358,21 @@ const arrow =
     </div>
   </section>
 
+  <!-- The store button between sections, as appdrift.co repeats its own every screen or two (tasks/cta-sketch). -->
+  <section class="px-4 pb-24 sm:pb-32 sm:px-6">
+    <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-5 rounded-2xl border border-border-strong bg-card px-6 py-7 text-center sm:flex-row sm:px-9 sm:text-left">
+      <div>
+        <p class="text-lg font-semibold tracking-tight">{get.review.title}</p>
+        <p class="mt-1 text-sm text-muted-foreground">{get.review.body}</p>
+      </div>
+      {storeUrl ? (
+        <GetExtension locale={locale} label={t.hero.ctaPrimary} class="shrink-0" />
+      ) : (
+        <p class="shrink-0 text-sm font-medium text-muted-foreground">{t.soon}</p>
+      )}
+    </div>
+  </section>
+
   <!-- Plans -->
   <section id="plans" class="border-y border-border bg-card px-4 py-24 sm:px-6 sm:py-32">
     <div class="mx-auto max-w-6xl">
@@ -365,9 +396,14 @@ const arrow =
             ))}
           </ul>
           {storeUrl ? (
-            <a href={storeUrl} rel="noopener" class="btn btn-sm btn-ghost mt-8 self-start">
-              {t.hero.ctaPrimary}
-            </a>
+            <GetExtension
+              locale={locale}
+              label={t.hero.ctaPrimary}
+              size="sm"
+              variant="ghost"
+              note={false}
+              class="mt-8 self-start"
+            />
           ) : (
             <p class="mt-8 text-sm text-muted-foreground">{t.soon}</p>
           )}
@@ -410,10 +446,7 @@ const arrow =
         {storeUrl ? t.cta.body : t.cta.soonBody}
       </p>
       {storeUrl ? (
-        <a href={storeUrl} rel="noopener" class="btn btn-lg btn-primary mt-10">
-          {t.cta.button}
-          <Fragment set:html={arrow} />
-        </a>
+        <GetExtension locale={locale} label={t.cta.button} class="mt-10" />
       ) : (
         <a href="#features" class="btn btn-lg btn-primary mt-10">
           {t.hero.ctaSecondary}
@@ -423,4 +456,5 @@ const arrow =
     </div>
   </section>
   <ZoomDialog locale={locale} />
+  <GetToast locale={locale} title={get.toast.title} body={get.toast.body} />
 </BaseLayout>

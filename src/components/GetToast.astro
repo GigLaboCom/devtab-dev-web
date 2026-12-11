@@ -1,0 +1,47 @@
+---
+/**
+ * A soft reminder, not a modal: after the visitor has read 40 % of the page
+ * (or 30 s), a small card slides in at the bottom right; it covers no text,
+ * closes with × or Esc, and once closed comes back after 7 days; never to a
+ * signed-in visitor (the cookie `devtab-signed-in`, src/middleware.ts)
+ * nor on phones (Google ranks pages with intrusive pop-ups lower on mobile).
+ * Only with the store's address (src/lib/store.ts).
+ * A local look: ?toast=always shows it at once, ignoring the 7 days and the sign-in.
+ */
+import GetExtension from './GetExtension.astro';
+import { messages, type Locale } from '../i18n';
+import { storeUrl } from '../lib/store';
+interface Props {
+  locale: Locale;
+  title: string;
+  body: string;
+}
+const { locale, title, body } = Astro.props;
+const words = messages(locale);
+---
+
+{storeUrl && (
+  <aside
+    data-get-toast
+    data-browser-too={words.site.get.browserToo}
+    hidden
+    aria-label={title}
+    class="fixed right-6 bottom-6 z-40 w-[22rem] max-w-[calc(100vw-3rem)] translate-y-4 rounded-2xl border border-hue-cyan/40 bg-card p-5 opacity-0 shadow-(--shadow-card) transition duration-300 data-[shown]:translate-y-0 data-[shown]:opacity-100">
+    <button
+      type="button"
+      data-get-toast-close
+      aria-label={words.site.get.close}
+      class="absolute top-3 right-3 rounded-md px-2 text-lg leading-none text-muted-foreground hover:text-foreground">
+      ×
+    </button>
+    <p class="pr-6 font-semibold tracking-tight" data-get-toast-title>
+      {title}
+    </p>
+    <p class="mt-1.5 text-sm leading-relaxed text-muted-foreground">{body}</p>
+    <GetExtension locale={locale} label={words.landing.hero.ctaPrimary} size="sm" class="mt-4 !items-start" />
+  </aside>
+)}
+
+<script>
+  import '../scripts/get-toast.ts';
+</script>

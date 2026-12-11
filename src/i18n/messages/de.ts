@@ -20,6 +20,39 @@ export default {
     themeDark: 'Design: dunkel. Zum System wechseln',
     languageSwitch: 'Sprache',
     zoom: { open: 'In voller Größe öffnen', openClip: 'Größer öffnen', close: 'Schließen', loading: 'Wird geladen' },
+    /** The store button that names the visitor's browser, the bands and the reminder (src/components/GetExtension.astro). */
+    get: {
+      addTo: 'Zu {browser} hinzufügen',
+      forChrome: 'Für Chrome holen',
+      notIn: 'Noch nicht in {browser}. Funktioniert am Computer in Chrome, Edge, Brave, Opera und Vivaldi.',
+      phone: 'Link an mich senden',
+      phoneNote: 'DevTab.Dev ist für den Computer: Chrome, Edge, Brave, Opera oder Vivaldi.',
+      copied: 'Link kopiert',
+      edgeNote: 'Aus dem Chrome Web Store: Edge fragt einmalig, ob Erweiterungen aus anderen Stores erlaubt sind.',
+      browserToo: 'DevTab.Dev funktioniert auch in {browser}',
+      close: 'Schließen',
+      features: {
+        title: '40+ Tools, geöffnet in jedem neuen Tab.',
+        body: 'Kostenlos und vollständig, ohne Konto, und sie funktionieren offline.',
+      },
+      review: {
+        title: 'Sehen Sie, was Ihr Agent geändert hat, bevor Sie committen.',
+        body: 'Kostenlos, ohne Konto. Die Begleit-App für macOS und Linux öffnet Ihre Projekte.',
+      },
+      toolCard: { title: 'Dieses Tool in jedem neuen Tab', body: 'Offline, mit 40+ weiteren Tools. Kostenlos.' },
+      toolBand: {
+        title: 'Dieses Tool, in jedem neuen Tab.',
+        body: 'Dasselbe Tool und 40+ weitere, offline, in DevTab.Dev. Kostenlos, ohne Konto.',
+      },
+      toast: {
+        title: 'Gefällt Ihnen, was Sie sehen?',
+        body: 'Alle Tools in jedem neuen Tab, offline. Kostenlos, ohne Konto.',
+      },
+      toolToast: {
+        title: 'Nutzen Sie dieses Tool täglich?',
+        body: 'Haben Sie es in jedem neuen Tab, offline, mit 40+ weiteren. Kostenlos, ohne Konto.',
+      },
+    },
   },
   pages: {
     home: {

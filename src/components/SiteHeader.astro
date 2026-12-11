@@ -20,7 +20,8 @@ import { messages, type Locale } from '../i18n';
 import { docsHrefIn } from '../lib/docs/links';
 import { serverPages } from '../lib/serverPages';
 import { repos } from '../lib/repos';
-import { storeUrl } from '../lib/store';
+import { edgeStoreUrl, storeUrl } from '../lib/store';
+import { getWords } from '../lib/getExtension';
 import BrandMark from './BrandMark.astro';
 import GitHubMark from './GitHubMark.astro';
 
@@ -102,8 +103,15 @@ const accountLabel = account?.email || t.site.account;
         </a>
       )}
       {storeUrl && (
-        <a href={storeUrl} rel="noopener" class="btn btn-sm btn-primary hidden sm:inline-flex">
-          {nav.getExtension}
+        <a
+          href={storeUrl}
+          rel="noopener"
+          class="btn btn-sm btn-primary hidden sm:inline-flex"
+          data-get-extension
+          data-get-button
+          data-get-words={getWords(locale)}
+          data-edge-href={edgeStoreUrl ?? undefined}>
+          <span data-get-label>{nav.getExtension}</span>
         </a>
       )}
       <details class="group relative min-[1100px]:hidden">
@@ -158,8 +166,15 @@ const accountLabel = account?.email || t.site.account;
           )}
           {storeUrl && (
             <li class="sm:hidden">
-              <a href={storeUrl} rel="noopener" class="btn btn-sm btn-primary mt-1 w-full">
-                {nav.getExtension}
+              <a
+                href={storeUrl}
+                rel="noopener"
+                class="btn btn-sm btn-primary mt-1 w-full"
+                data-get-extension
+                data-get-button
+                data-get-words={getWords(locale)}
+                data-edge-href={edgeStoreUrl ?? undefined}>
+                <span data-get-label>{nav.getExtension}</span>
               </a>
             </li>
           )}

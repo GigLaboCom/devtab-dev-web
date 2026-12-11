@@ -21,6 +21,36 @@ const en = {
     languageSwitch: 'Language',
     /** A picture or clip that opens large, and its dialog (src/components/ZoomDialog.astro). */
     zoom: { open: 'Open full size', openClip: 'Open larger', close: 'Close', loading: 'Loading' },
+    /** The store button that names the visitor's browser, the bands and the reminder (src/components/GetExtension.astro). */
+    get: {
+      addTo: 'Add to {browser}',
+      forChrome: 'Get it for Chrome',
+      notIn: 'Not in {browser} yet. Works in Chrome, Edge, Brave, Opera and Vivaldi on a computer.',
+      phone: 'Send me the link',
+      phoneNote: 'DevTab.Dev is for the computer: Chrome, Edge, Brave, Opera or Vivaldi.',
+      copied: 'Link copied',
+      edgeNote: 'From the Chrome Web Store: Edge asks once to allow extensions from other stores.',
+      browserToo: 'DevTab.Dev works in {browser} too',
+      close: 'Close',
+      features: {
+        title: '40+ tools, open in every new tab.',
+        body: 'Free and complete, no account, and they work offline.',
+      },
+      review: {
+        title: 'See what your agent changed, before you commit.',
+        body: 'Free, no account. The companion app for macOS and Linux opens your projects.',
+      },
+      toolCard: { title: 'This tool in every new tab', body: 'Offline, with 40+ more tools. Free.' },
+      toolBand: {
+        title: 'This tool, in every new tab.',
+        body: 'The same tool and 40+ more, offline, in DevTab.Dev. Free, no account.',
+      },
+      toast: { title: 'Like what you see?', body: 'All the tools in every new tab, offline. Free, no account.' },
+      toolToast: {
+        title: 'Use this tool every day?',
+        body: 'Have it in every new tab, offline, with 40+ more. Free, no account.',
+      },
+    },
   },
   /** One entry per page of `src/lib/pages.ts`: its title and description. */
   pages: {

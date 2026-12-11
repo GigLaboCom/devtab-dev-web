@@ -21,6 +21,42 @@ export default {
     themeDark: 'Tema: escuro. Mudar para o do sistema',
     languageSwitch: 'Idioma',
     zoom: { open: 'Abrir em tamanho original', openClip: 'Abrir maior', close: 'Fechar', loading: 'Carregando' },
+    /** The store button that names the visitor's browser, the bands and the reminder (src/components/GetExtension.astro). */
+    get: {
+      addTo: 'Adicionar ao {browser}',
+      forChrome: 'Baixar para o Chrome',
+      notIn: 'Ainda não está no {browser}. Funciona no Chrome, Edge, Brave, Opera e Vivaldi no computador.',
+      phone: 'Enviar o link para mim',
+      phoneNote: 'O DevTab.Dev é para o computador: Chrome, Edge, Brave, Opera ou Vivaldi.',
+      copied: 'Link copiado',
+      edgeNote: 'Da Chrome Web Store: o Edge pergunta uma vez se você permite extensões de outras lojas.',
+      browserToo: 'O DevTab.Dev também funciona no {browser}',
+      close: 'Fechar',
+      features: {
+        title: '40+ ferramentas, abertas em cada nova guia.',
+        body: 'Grátis e completas, sem conta, e funcionam offline.',
+      },
+      review: {
+        title: 'Veja o que seu agente mudou, antes de fazer o commit.',
+        body: 'Grátis, sem conta. O app complementar para macOS e Linux abre seus projetos.',
+      },
+      toolCard: {
+        title: 'Esta ferramenta em cada nova guia',
+        body: 'Offline, com 40+ outras ferramentas. Grátis.',
+      },
+      toolBand: {
+        title: 'Esta ferramenta, em cada nova guia.',
+        body: 'A mesma ferramenta e 40+ outras, offline, no DevTab.Dev. Grátis, sem conta.',
+      },
+      toast: {
+        title: 'Gostou do que viu?',
+        body: 'Todas as ferramentas em cada nova guia, offline. Grátis, sem conta.',
+      },
+      toolToast: {
+        title: 'Você usa esta ferramenta todo dia?',
+        body: 'Tenha-a em cada nova guia, offline, com 40+ outras. Grátis, sem conta.',
+      },
+    },
   },
   pages: {
     home: {

@@ -16,6 +16,9 @@ import ToolBlocks from '../../../components/tools/ToolBlocks.astro';
 import ToolCrumbs from '../../../components/tools/ToolCrumbs.astro';
 import ToolInline from '../../../components/tools/ToolInline.astro';
 import WithAside from '../../../components/WithAside.astro';
+import GetExtension from '../../../components/GetExtension.astro';
+import GetToast from '../../../components/GetToast.astro';
+import { storeUrl } from '../../../lib/store';
 import { inlineText, type Block } from '../../../lib/tools/page';
 import { getRelativeLocaleUrl } from 'astro:i18n';
 import { defaultLocale, localePath, messages, type Locale } from '../../../i18n';
@@ -57,6 +60,9 @@ const category = model.blocks.filter(block => block.t === 'category');
 const sections = main.flatMap(block =>
   block.t === 'heading' && block.level === 2 && block.id ? [{ id: block.id, text: inlineText(block.content) }] : [],
 );
+// The store button beside the text, after it and in the reminder: only once the listing is public (src/lib/store.ts).
+const get = messages(locale).site.get;
+const getLabel = messages(locale).landing.hero.ctaPrimary;
 const breadcrumbs = [
   { name: t.crumbs.home, path: '' },
   ...(listLinked && toolIndex ? [{ name: t.index.crumb, path: toolIndex.path }] : []),
@@ -92,9 +98,25 @@ const breadcrumbs = [
           </p>
         )}
         <ToolBlocks locale={locale} blocks={main} />
+        {storeUrl && (
+          <div class="mt-14 flex flex-col items-center justify-between gap-5 rounded-2xl border border-border-strong bg-card px-6 py-7 text-center sm:flex-row sm:text-left">
+            <div>
+              <p class="text-lg font-semibold tracking-tight">{get.toolBand.title}</p>
+              <p class="mt-1 text-sm text-muted-foreground">{get.toolBand.body}</p>
+            </div>
+            <GetExtension locale={locale} label={getLabel} class="shrink-0" />
+          </div>
+        )}
       </article>
       {(related || category.length > 0) && (
         <div slot="aside" data-tool-aside class="hyphens-auto break-words">
+          {storeUrl && (
+            <div class="mb-8 hidden rounded-xl border border-hue-cyan/40 bg-linear-160 from-hue-cyan/6 to-hue-lime/6 p-5 lg:block">
+              <p class="font-semibold tracking-tight">{get.toolCard.title}</p>
+              <p class="mt-1.5 text-sm leading-relaxed text-muted-foreground">{get.toolCard.body}</p>
+              <GetExtension locale={locale} label={getLabel} size="sm" class="mt-4 !items-start" />
+            </div>
+          )}
           {relatedHeading?.t === 'heading' && (
             <h2 id={relatedHeading.id} class="text-lg font-semibold tracking-tight">
               <ToolInline content={relatedHeading.content} />
@@ -121,4 +143,5 @@ const breadcrumbs = [
       )}
     </WithAside>
   </div>
+  <GetToast locale={locale} title={get.toolToast.title} body={get.toolToast.body} />
 </BaseLayout>
