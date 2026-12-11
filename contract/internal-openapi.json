@@ -1269,6 +1269,7 @@
           "term",
           "paid_until",
           "cancel_at_period_end",
+          "next_plan",
           "key_hint",
           "portal"
         ],
@@ -1287,6 +1288,13 @@
           },
           "lid": {
             "type": "string"
+          },
+          "next_plan": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The plan's id the subscription changes to at `paid_until`, when a\nchange to a shorter plan is scheduled; null otherwise."
           },
           "paid_until": {
             "type": [

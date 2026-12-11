@@ -5,8 +5,8 @@
 //! is managed, and at most six plans in the order of their cards: those that
 //! are available, whose offer has not ended and that can be sold (a paid plan
 //! needs an active price of the current provider in a currency this
-//! environment may serve). English texts only; no seats, nothing about a
-//! person.
+//! environment may serve). The texts of the asked language (`?locale=`,
+//! English where a plan has none); no seats, nothing about a person.
 //!
 //! `GET /internal/plans` (the site's pages): the same, with the texts of the
 //! asked language (English where a plan has none), every plan whose offer has
@@ -260,10 +260,11 @@ fn manage_url(settings: &CatalogueSettings) -> String {
     format!("{}/pro/manage/", settings.site_url)
 }
 
-/// The answer of `GET /v1/plans` at `now`.
+/// The answer of `GET /v1/plans?locale=<locale>` at `now`.
 pub fn public(
     rows: &CatalogueRows,
     settings: &CatalogueSettings,
+    locale: &str,
     now: OffsetDateTime,
 ) -> Catalogue {
     let plans = rows
@@ -272,7 +273,7 @@ pub fn public(
         // Team plans are sold on the site only: the extension's catalogue has no
         // members in its model.
         .filter(|plan| plan.min_members.is_none())
-        .filter_map(|plan| card(rows, plan, "en", settings, now))
+        .filter_map(|plan| card(rows, plan, locale, settings, now))
         .filter(|(_, sellable, _)| *sellable)
         .map(|(plan, _, _)| plan)
         .take(MAX_PLANS)
@@ -447,7 +448,12 @@ mod tests {
 
     #[test]
     fn the_extension_gets_the_available_plans_in_order() {
-        let c = public(&rows(), &CatalogueSettings::default(), at(1_800_000_000));
+        let c = public(
+            &rows(),
+            &CatalogueSettings::default(),
+            "en",
+            at(1_800_000_000),
+        );
         assert_eq!(ids(&c), ["free", "pro-monthly", "pro-annual"]);
         assert_eq!(
             (c.v, c.catalog.as_str(), c.max_age),
@@ -482,9 +488,14 @@ mod tests {
         let mut r = rows();
         r.plans[0].available = false;
         r.plans[2].until = Some(at(1_800_000_000));
-        let c = public(&r, &CatalogueSettings::default(), at(1_800_000_000));
+        let c = public(&r, &CatalogueSettings::default(), "en", at(1_800_000_000));
         assert_eq!(ids(&c), ["pro-monthly"], "until has come: the offer ended");
-        let later = public(&rows(), &CatalogueSettings::default(), at(1_700_000_000));
+        let later = public(
+            &rows(),
+            &CatalogueSettings::default(),
+            "en",
+            at(1_700_000_000),
+        );
         assert_eq!(later.plans.len(), 3);
 
         let none = CatalogueSettings {
@@ -492,7 +503,7 @@ mod tests {
             ..CatalogueSettings::default()
         };
         assert_eq!(
-            ids(&public(&rows(), &none, at(0))),
+            ids(&public(&rows(), &none, "en", at(0))),
             ["free"],
             "no provider, no price"
         );
@@ -500,7 +511,7 @@ mod tests {
             provider: Some("other".to_owned()),
             ..CatalogueSettings::default()
         };
-        assert_eq!(ids(&public(&rows(), &other, at(0))), ["free"]);
+        assert_eq!(ids(&public(&rows(), &other, "en", at(0))), ["free"]);
     }
 
     #[test]
@@ -509,10 +520,13 @@ mod tests {
             test_currencies: false,
             ..CatalogueSettings::default()
         };
-        assert_eq!(ids(&public(&rows(), &staging, at(0))), ["free"]);
+        assert_eq!(ids(&public(&rows(), &staging, "en", at(0))), ["free"]);
         let mut real = rows();
         real.prices.push(price("pro-annual", "fake", "EUR", 1111));
-        assert_eq!(ids(&public(&real, &staging, at(0))), ["free", "pro-annual"]);
+        assert_eq!(
+            ids(&public(&real, &staging, "en", at(0))),
+            ["free", "pro-annual"]
+        );
     }
 
     #[test]
@@ -522,7 +536,7 @@ mod tests {
             .map(|i| plan(&format!("p{i}"), "free", None, i))
             .collect();
         r.texts = (0..8).map(|i| text(&format!("p{i}"), "en", "P")).collect();
-        let c = public(&r, &CatalogueSettings::default(), at(0));
+        let c = public(&r, &CatalogueSettings::default(), "en", at(0));
         assert_eq!(c.plans.len(), 6);
         let s = site(&r, &CatalogueSettings::default(), "en", at(0));
         assert_eq!(s.plans.iter().filter(|p| p.available).count(), 6);
@@ -564,7 +578,7 @@ mod tests {
 
     #[test]
     fn the_wire_names_and_order_are_the_contract_s() {
-        let c = public(&rows(), &CatalogueSettings::default(), at(0));
+        let c = public(&rows(), &CatalogueSettings::default(), "en", at(0));
         let text = serde_json::to_string(&c.plans[1]).unwrap();
         assert_eq!(
             text,
@@ -573,6 +587,7 @@ mod tests {
         let head = serde_json::to_string(&public(
             &CatalogueRows::default(),
             &CatalogueSettings::default(),
+            "en",
             at(0),
         ))
         .unwrap();

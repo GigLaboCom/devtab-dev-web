@@ -46,6 +46,10 @@ pub struct OwnedLicence {
     pub paid_until: Option<String>,
     /// The subscription ends at `paid_until` instead of renewing.
     pub cancel_at_period_end: bool,
+    /// The plan's id the subscription changes to at `paid_until`, when a
+    /// change to a shorter plan is scheduled; null otherwise.
+    #[schema(required = true)]
+    pub next_plan: Option<String>,
     /// The key's last four characters.
     pub key_hint: String,
     /// The provider's portal manages it (`POST /internal/manage/portal`).
@@ -73,6 +77,7 @@ pub async fn owned(state: &AppState, user: Uuid) -> Result<Vec<OwnedLicence>, Ap
             term: l.term,
             paid_until: l.paid_until.map(rfc3339),
             cancel_at_period_end: l.cancel_at_period_end,
+            next_plan: l.next_plan_id,
             key_hint: l.key_hint,
         })
         .collect())

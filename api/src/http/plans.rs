@@ -1,9 +1,10 @@
 //! The plans' endpoints: `GET /v1/plans` on the public listener for the
 //! extension, `GET /internal/plans` on the internal one for the site's pages.
 //!
-//! `/v1/plans` takes nothing about the person asking: no body, no parameter,
-//! no cookie. Its answer is public and the same for everyone, so any origin
-//! may read it (`Access-Control-Allow-Origin: *`, never credentials, on errors
+//! `/v1/plans` takes nothing about the person asking: no body, no cookie, and
+//! one parameter, `locale`, the language of the plans' texts (English without
+//! it, and for a language the site does not have). Its answer is public and
+//! the same for everyone who asks for that language, so any origin may read it (`Access-Control-Allow-Origin: *`, never credentials, on errors
 //! too). It carries `Cache-Control: no-cache` and an `ETag`, and answers 304 to
 //! an `If-None-Match` with that tag: a cache on the way may keep it but
 //! revalidates every time, so none adds its age to the catalogue's `maxAge`.
@@ -13,7 +14,7 @@
 
 use axum::Router;
 use axum::extract::rejection::QueryRejection;
-use axum::extract::{Query, Request, State};
+use axum::extract::{Query, RawQuery, Request, State};
 use axum::http::header::{
     ACCESS_CONTROL_ALLOW_METHODS, ACCESS_CONTROL_ALLOW_ORIGIN, ACCESS_CONTROL_MAX_AGE,
     CACHE_CONTROL, CONTENT_TYPE, ETAG, IF_NONE_MATCH,
@@ -98,12 +99,29 @@ fn answer(
     Ok(response)
 }
 
-/// `GET /v1/plans`: the catalogue for the extension.
-async fn v1_plans(State(state): State<AppState>, headers: HeaderMap) -> Result<Response, AppError> {
+/// `GET /v1/plans?locale=`: the catalogue for the extension. The tag is of the
+/// body, so each language has its own.
+async fn v1_plans(
+    State(state): State<AppState>,
+    RawQuery(query): RawQuery,
+    headers: HeaderMap,
+) -> Result<Response, AppError> {
+    let locale = asked_locale(query.as_deref().unwrap_or_default()).code();
     let rows = load(&state).await?;
-    let mut body = catalogue::public(&rows, &state.catalogue, state.clock.now());
+    let mut body = catalogue::public(&rows, &state.catalogue, locale, state.clock.now());
     body.trial_days = state.trial.as_ref().map(|trial| trial.days);
     answer(&body, &headers, Some(MAX_ANSWER_BYTES))
+}
+
+/// The language `/v1/plans` was asked for: the query's first `locale`, else
+/// English. Never an error: an extension with a language the server does not
+/// know still gets the plans.
+fn asked_locale(query: &str) -> Locale {
+    query
+        .split('&')
+        .find_map(|pair| pair.strip_prefix("locale="))
+        .and_then(Locale::of_tag)
+        .unwrap_or_default()
 }
 
 /// Any origin may read the plans and the key list, never with credentials; a preflight gets
@@ -169,6 +187,15 @@ pub enum Locale {
 }
 
 impl Locale {
+    const ALL: [Self; 6] = [Self::En, Self::Ru, Self::De, Self::Es, Self::Fr, Self::PtBr];
+
+    /// The language of a tag, in any letter case.
+    pub fn of_tag(tag: &str) -> Option<Self> {
+        Self::ALL
+            .into_iter()
+            .find(|locale| locale.code().eq_ignore_ascii_case(tag))
+    }
+
     pub fn code(self) -> &'static str {
         match self {
             Self::En => "en",

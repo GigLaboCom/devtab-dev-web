@@ -140,7 +140,37 @@ impl StripeProvider {
         id: &str,
     ) -> Result<SubscriptionSnapshot, ProviderError> {
         let subscription = self.subscription_object(id).await?;
-        read_subscription(&subscription, &self.settings.store)
+        let mut snapshot = read_subscription(&subscription, &self.settings.store)?;
+        if snapshot.ours
+            && let Some(schedule) = subscription.get("schedule").and_then(Value::as_str)
+        {
+            snapshot.next_price_id = self
+                .scheduled_price(schedule)
+                .await?
+                .filter(|price| *price != snapshot.price_id);
+        }
+        Ok(snapshot)
+    }
+
+    /// The price the subscription schedule `id` moves its subscription to
+    /// next. A refusal (the key may not read schedules) is logged and read
+    /// as none: it must not hold up the subscription's licence.
+    async fn scheduled_price(&self, id: &str) -> Result<Option<String>, ProviderError> {
+        if !is_object_id(id) {
+            return Ok(None);
+        }
+        match self
+            .client
+            .get(&format!("/v1/subscription_schedules/{id}"), &[])
+            .await
+        {
+            Ok(schedule) => Ok(next_price(&schedule)),
+            Err(err @ ProviderError::Unavailable(_)) => Err(err),
+            Err(err) => {
+                tracing::warn!(error = %err, "the subscription's schedule could not be read");
+                Ok(None)
+            }
+        }
     }
 
     /// The payment behind a refunded charge.
@@ -410,6 +440,30 @@ pub fn checkout_email(session: &Value) -> Option<String> {
         .map(str::to_owned)
 }
 
+/// The price of the phase after the current one of a Subscription Schedule
+/// object that runs; none when no phase follows. The portal's "change at
+/// the end of the period" makes such a schedule of two phases.
+pub fn next_price(schedule: &Value) -> Option<String> {
+    if schedule.get("status")?.as_str()? != "active" {
+        return None;
+    }
+    let now = schedule.get("current_phase")?.get("start_date")?.as_i64()?;
+    let starts = |phase: &Value| phase.get("start_date").and_then(Value::as_i64);
+    let next = schedule
+        .get("phases")?
+        .as_array()?
+        .iter()
+        .filter(|phase| starts(phase).is_some_and(|start| start > now))
+        .min_by_key(|phase| starts(phase))?;
+    let [item] = next.get("items")?.as_array()?.as_slice() else {
+        return None;
+    };
+    match item.get("price")? {
+        Value::String(id) => Some(id.clone()),
+        price => price.get("id").and_then(Value::as_str).map(str::to_owned),
+    }
+}
+
 /// A Subscription object with `latest_invoice` expanded, as `store` sees it.
 pub fn read_subscription(
     subscription: &Value,
@@ -492,6 +546,7 @@ pub fn read_subscription(
         quantity,
         current_period_end,
         cancel_at_period_end,
+        next_price_id: None,
         customer,
         period_paid,
         checkout,
@@ -785,5 +840,28 @@ mod tests {
             read_subscription(&two_items, STORE),
             Err(ProviderError::Refused(_))
         ));
+    }
+
+    #[test]
+    fn a_schedule_s_next_price_is_its_next_phase_s() {
+        let schedule = |status: &str, phases: Value| {
+            json!({
+                "status": status,
+                "current_phase": { "start_date": 100, "end_date": 200 },
+                "phases": phases,
+            })
+        };
+        let phase =
+            |start: i64, price: &str| json!({ "start_date": start, "items": [{ "price": price }] });
+        let two = json!([phase(100, "price_year"), phase(200, "price_month")]);
+        assert_eq!(
+            next_price(&schedule("active", two.clone())).as_deref(),
+            Some("price_month")
+        );
+        // Released or over, the last phase, and nothing readable: none.
+        assert_eq!(next_price(&schedule("released", two)), None);
+        let last = json!([phase(50, "price_year"), phase(100, "price_month")]);
+        assert_eq!(next_price(&schedule("active", last)), None);
+        assert_eq!(next_price(&json!({ "status": "active" })), None);
     }
 }

@@ -6,8 +6,8 @@
 #   refer to it. `seats` is how many installations a licence of the plan may
 #   have active; `sort` is the order of the cards.
 # - Texts: English is required, the other languages are optional; the site
-#   shows the page's language and falls back to English, while GET /v1/plans
-#   (the extension's) sends English only.
+#   and GET /v1/plans?locale= (the extension's) send the asked language and
+#   fall back to English.
 #   Lengths in characters (Unicode code points, after trimming): name 1–32,
 #   summary 140, includes 0–8 lines of 1–100, price_note 60, badge 24; no
 #   control or text-direction characters.

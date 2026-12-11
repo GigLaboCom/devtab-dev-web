@@ -299,6 +299,7 @@ impl World {
             quantity: 1,
             current_period_end: end,
             cancel_at_period_end: false,
+            next_price_id: None,
             customer: customer.to_owned(),
             period_paid: true,
             checkout: None,
@@ -2805,6 +2806,93 @@ async fn a_subscription_s_mails_come_once_for_each_change_and_only_while_true() 
         ]
     );
     world.clean().await;
+}
+
+#[tokio::test]
+async fn a_scheduled_shorter_plan_is_kept_and_holds_back_the_renewal_reminder() {
+    let (Some(mut world), Some(monthly)) = (World::new(false).await, World::new(false).await)
+    else {
+        return;
+    };
+    sqlx::query(r#"update app.plans set "interval" = 'year' where id = $1"#)
+        .bind(&world.plan)
+        .execute(&mut world.owner)
+        .await
+        .unwrap();
+    let now = devtab_api::clock::now_utc();
+    let person = world.person().await;
+    let checkout = world.checkout(person, now).await;
+    let (sub, cus) = ids();
+    let double = Double::default();
+    let mut snapshot = world.snapshot(&sub, &cus, now + Duration::days(365));
+    double.set(snapshot.clone());
+    let event = world
+        .event(
+            "checkout.session.completed",
+            session(checkout, &cus, &sub),
+            now,
+        )
+        .await;
+    world.process(&double, event, now).await.unwrap();
+    let licence: Uuid = world.licences_of(&sub).await[0].get("id");
+    let reminder = world.payload_of(licence, "renewal-reminder").await;
+    assert!(composed(&world, &reminder, now).await.is_some(), "due");
+
+    // What the site is told, and whether the reminder is still due, after
+    // the subscription's schedule names `price` next.
+    for (price, next, due) in [
+        (
+            Some(monthly.price.clone()),
+            Some(monthly.plan.clone()),
+            false,
+        ),
+        // The same again changes nothing; a price no plan has is none.
+        (
+            Some(monthly.price.clone()),
+            Some(monthly.plan.clone()),
+            false,
+        ),
+        (Some("price_nobody_has".to_owned()), None, true),
+        (
+            Some(monthly.price.clone()),
+            Some(monthly.plan.clone()),
+            false,
+        ),
+        // The change is called off.
+        (None, None, true),
+    ] {
+        snapshot.next_price_id = price;
+        double.set(snapshot.clone());
+        let event = world
+            .event("customer.subscription.updated", json!({"id": sub}), now)
+            .await;
+        world.process(&double, event, now).await.unwrap();
+        let rows = devtab_api::store::licences::of_user(&mut world.owner, person)
+            .await
+            .unwrap();
+        assert_eq!(rows[0].next_plan_id, next);
+        assert_eq!(rows[0].plan_id, world.plan, "not yet");
+        assert_eq!(composed(&world, &reminder, now).await.is_some(), due);
+    }
+
+    // The year is over: the plan is the shorter one, and nothing is next.
+    snapshot.next_price_id = Some(monthly.price.clone());
+    double.set(snapshot.clone());
+    let event = world
+        .event("customer.subscription.updated", json!({"id": sub}), now)
+        .await;
+    world.process(&double, event, now).await.unwrap();
+    snapshot.next_price_id = None;
+    snapshot.price_id.clone_from(&monthly.price);
+    double.set(snapshot.clone());
+    let event = world.event("invoice.paid", paid_invoice(&sub), now).await;
+    world.process(&double, event, now).await.unwrap();
+    let rows = devtab_api::store::licences::of_user(&mut world.owner, person)
+        .await
+        .unwrap();
+    assert_eq!(rows[0].plan_id, monthly.plan);
+    assert_eq!(rows[0].next_plan_id, None);
+    clean_both(world, monthly).await;
 }
 
 #[tokio::test]

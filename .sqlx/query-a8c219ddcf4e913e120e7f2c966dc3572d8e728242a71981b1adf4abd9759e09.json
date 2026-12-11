@@ -1,0 +1,24 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "update app.licences\n         set status = $2, revoke_reason = $3, plan_id = $4, paid_until = $5,\n             cancel_at_period_end = $6, past_due_since = $7, ended_at = $8, seats = $9,\n             members = $10, next_plan_id = $11\n         where id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Text",
+        "Text",
+        "Text",
+        "Timestamptz",
+        "Bool",
+        "Timestamptz",
+        "Timestamptz",
+        "Int4",
+        "Int4",
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "a8c219ddcf4e913e120e7f2c966dc3572d8e728242a71981b1adf4abd9759e09"
+}

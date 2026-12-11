@@ -1,0 +1,17 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "update app.licences set kind = 'one_time', plan_id = $2, seats = $3, members = 1,\n           provider_order_id = $4, paid_until = null, cancel_at_period_end = false,\n           past_due_since = null, ended_at = null, next_plan_id = null\n         where id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Text",
+        "Int4",
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "cb8db01374f06ce4bf6545b57b43a0e610480ad393bdae36ce4f1837d9b8a91c"
+}

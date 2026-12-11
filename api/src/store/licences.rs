@@ -20,6 +20,8 @@ pub struct LicenceRow {
     pub seats: i32,
     pub paid_until: Option<OffsetDateTime>,
     pub cancel_at_period_end: bool,
+    /// The plan the subscription changes to at `paid_until`.
+    pub next_plan_id: Option<String>,
     pub key_hint: String,
     pub key_version: i32,
     pub key_blocked_at: Option<OffsetDateTime>,
@@ -166,7 +168,8 @@ pub async fn find_by_key_hash_for_update(
     sqlx::query_as!(
         LicenceRow,
         r#"select l.id, l.lid, l.user_id, l.customer_id, l.plan_id, l.kind, l.status,
-                  l.revoke_reason, l.seats, l.paid_until, l.cancel_at_period_end, l.key_hint,
+                  l.revoke_reason, l.seats, l.paid_until, l.cancel_at_period_end, l.next_plan_id,
+                  l.key_hint,
                   l.key_version, l.key_blocked_at, l.note, l.created_at, p."interval" as "term?"
            from app.licences l join app.plans p on p.id = l.plan_id
            where l.key_hash = $1
@@ -184,7 +187,8 @@ pub async fn find_by_lid(
     sqlx::query_as!(
         LicenceRow,
         r#"select l.id, l.lid, l.user_id, l.customer_id, l.plan_id, l.kind, l.status,
-                  l.revoke_reason, l.seats, l.paid_until, l.cancel_at_period_end, l.key_hint,
+                  l.revoke_reason, l.seats, l.paid_until, l.cancel_at_period_end, l.next_plan_id,
+                  l.key_hint,
                   l.key_version, l.key_blocked_at, l.note, l.created_at, p."interval" as "term?"
            from app.licences l join app.plans p on p.id = l.plan_id
            where l.lid = $1"#,
@@ -202,7 +206,8 @@ pub async fn find_by_lid_for_update(
     sqlx::query_as!(
         LicenceRow,
         r#"select l.id, l.lid, l.user_id, l.customer_id, l.plan_id, l.kind, l.status,
-                  l.revoke_reason, l.seats, l.paid_until, l.cancel_at_period_end, l.key_hint,
+                  l.revoke_reason, l.seats, l.paid_until, l.cancel_at_period_end, l.next_plan_id,
+                  l.key_hint,
                   l.key_version, l.key_blocked_at, l.note, l.created_at, p."interval" as "term?"
            from app.licences l join app.plans p on p.id = l.plan_id
            where l.lid = $1
@@ -221,7 +226,8 @@ pub async fn of_user(
     sqlx::query_as!(
         LicenceRow,
         r#"select l.id, l.lid, l.user_id, l.customer_id, l.plan_id, l.kind, l.status,
-                  l.revoke_reason, l.seats, l.paid_until, l.cancel_at_period_end, l.key_hint,
+                  l.revoke_reason, l.seats, l.paid_until, l.cancel_at_period_end, l.next_plan_id,
+                  l.key_hint,
                   l.key_version, l.key_blocked_at, l.note, l.created_at, p."interval" as "term?"
            from app.licences l join app.plans p on p.id = l.plan_id
            where l.user_id = $1
@@ -313,6 +319,8 @@ pub struct SubscriptionLicence {
     pub cancel_at_period_end: bool,
     pub past_due_since: Option<OffsetDateTime>,
     pub ended_at: Option<OffsetDateTime>,
+    /// The plan it changes to at `paid_until`, when that is scheduled.
+    pub next_plan_id: Option<String>,
 }
 
 /// The licence of the provider's subscription, locked for the rest of the
@@ -325,7 +333,7 @@ pub async fn find_by_subscription_for_update(
     sqlx::query_as!(
         SubscriptionLicence,
         "select id, user_id, plan_id, kind, status, revoke_reason, seats, members, paid_until,
-                cancel_at_period_end, past_due_since, ended_at
+                cancel_at_period_end, past_due_since, ended_at, next_plan_id
          from app.licences
          where provider = $1 and provider_subscription_id = $2
          for update",
@@ -346,7 +354,7 @@ pub async fn apply_subscription(
         "update app.licences
          set status = $2, revoke_reason = $3, plan_id = $4, paid_until = $5,
              cancel_at_period_end = $6, past_due_since = $7, ended_at = $8, seats = $9,
-             members = $10
+             members = $10, next_plan_id = $11
          where id = $1",
         licence.id,
         licence.status,
@@ -358,6 +366,7 @@ pub async fn apply_subscription(
         licence.ended_at,
         licence.seats,
         licence.members,
+        licence.next_plan_id,
     )
     .execute(db)
     .await
@@ -400,7 +409,7 @@ pub async fn make_lifetime(
     sqlx::query!(
         "update app.licences set kind = 'one_time', plan_id = $2, seats = $3, members = 1,
            provider_order_id = $4, paid_until = null, cancel_at_period_end = false,
-           past_due_since = null, ended_at = null
+           past_due_since = null, ended_at = null, next_plan_id = null
          where id = $1",
         id,
         plan_id,
@@ -488,7 +497,8 @@ pub async fn of_member(
     sqlx::query_as!(
         LicenceRow,
         r#"select l.id, l.lid, l.user_id, l.customer_id, l.plan_id, l.kind, l.status,
-                  l.revoke_reason, l.seats, l.paid_until, l.cancel_at_period_end, l.key_hint,
+                  l.revoke_reason, l.seats, l.paid_until, l.cancel_at_period_end, l.next_plan_id,
+                  l.key_hint,
                   l.key_version, l.key_blocked_at, l.note, l.created_at, p."interval" as "term?"
            from app.licences l
            join app.plans p on p.id = l.plan_id
@@ -525,6 +535,8 @@ pub struct MailLicence {
     pub created_at: OffsetDateTime,
     /// The plan's billing period (`month`, `year`).
     pub term: Option<String>,
+    /// The plan the subscription changes to at `paid_until`.
+    pub next_plan_id: Option<String>,
 }
 
 pub async fn find_for_mail(
@@ -535,7 +547,7 @@ pub async fn find_for_mail(
         MailLicence,
         r#"select l.id, l.user_id, l.plan_id, l.kind, l.status, l.paid_until,
                   l.cancel_at_period_end, l.past_due_since, l.members, l.key_hint, l.locale,
-                  l.created_at, p."interval" as "term?"
+                  l.created_at, p."interval" as "term?", l.next_plan_id
            from app.licences l join app.plans p on p.id = l.plan_id
            where l.id = $1"#,
         id,

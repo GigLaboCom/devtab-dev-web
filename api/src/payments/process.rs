@@ -390,7 +390,9 @@ pub async fn sync_subscription(
             let (members, seats) = team_size(conn, &price.plan_id, snapshot.quantity).await?;
             let resized = licence.members != members || licence.seats != seats;
             let plan_moved = licence.plan_id != price.plan_id;
-            if state.is_none() && !plan_moved && !resized {
+            let next_plan = next_plan(conn, provider, &snapshot).await?;
+            let next_moved = licence.next_plan_id != next_plan;
+            if state.is_none() && !plan_moved && !resized && !next_moved {
                 LicenceChange::Unchanged
             } else {
                 let was = licence.clone();
@@ -404,6 +406,7 @@ pub async fn sync_subscription(
                 licence.plan_id.clone_from(&price.plan_id);
                 licence.members = members;
                 licence.seats = seats;
+                licence.next_plan_id = next_plan;
                 licences::apply_subscription(&mut *conn, &licence).await?;
                 queue_subscription_mails(conn, hooks.schedule, Some(&was), &licence, now).await?;
                 LicenceChange::Updated(licence.id)
@@ -727,6 +730,22 @@ async fn second_plan(
     Ok(licences::live_plan_of(&mut *conn, owner)
         .await?
         .map(|held| held.plan_id))
+}
+
+/// The plan the subscription changes to at the end of the paid period, if
+/// it does: not when it ends there, nor when no plan has the price.
+async fn next_plan(
+    conn: &mut PgConnection,
+    provider: &str,
+    snapshot: &SubscriptionSnapshot,
+) -> Result<Option<String>, sqlx::Error> {
+    let ends = snapshot.cancel_at_period_end || snapshot.status == SubscriptionStatus::Ended;
+    let Some(price) = snapshot.next_price_id.as_deref().filter(|_| !ends) else {
+        return Ok(None);
+    };
+    Ok(plans::find_price(&mut *conn, provider, price)
+        .await?
+        .map(|price| price.plan_id))
 }
 
 /// The mails a change of a subscription's licence from `was` (none: just

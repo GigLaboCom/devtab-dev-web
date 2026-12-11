@@ -209,7 +209,7 @@ async fn cases() -> Vec<(
 async fn vectors() -> Value {
     let mut list = Vec::new();
     for (name, env, rows, settings, expect) in cases().await {
-        let body = catalogue::public(&rows, &settings, vectors_now());
+        let body = catalogue::public(&rows, &settings, "en", vectors_now());
         let bytes = serde_json::to_vec(&body).unwrap();
         list.push(json!({
             "name": name,
@@ -288,7 +288,7 @@ async fn every_answer_follows_the_schema_and_its_size_limit() {
             ..rows.prices[0].clone()
         })
         .collect();
-    let body = catalogue::public(&rows, &CatalogueSettings::default(), vectors_now());
+    let body = catalogue::public(&rows, &CatalogueSettings::default(), "en", vectors_now());
     assert_eq!(body.plans.len(), 6);
     let bytes = serde_json::to_vec(&body).unwrap().len();
     assert!(bytes <= 32 * 1024, "{bytes} bytes");
@@ -409,6 +409,7 @@ async fn sync_writes_plans_texts_and_prices_and_the_answer_is_the_vector_s() {
     let answer = serde_json::to_value(catalogue::public(
         &rows,
         &CatalogueSettings::default(),
+        "en",
         vectors_now(),
     ))
     .unwrap();
@@ -607,7 +608,7 @@ async fn a_real_provider_s_amount_is_read_through_its_adapter() {
         test_currencies: false,
         ..CatalogueSettings::default()
     };
-    let answer = catalogue::public(&rows, &remote, now());
+    let answer = catalogue::public(&rows, &remote, "en", now());
     let ids: Vec<&str> = answer.plans.iter().map(|p| p.id.as_str()).collect();
     assert_eq!(ids, ["free", "pro-monthly"]);
     tx.rollback().await.unwrap();
@@ -958,6 +959,48 @@ async fn the_endpoints_answer_from_the_stored_catalogue() {
     assert_eq!(body["manageUrl"], "https://web.example.invalid/pro/manage/");
     assert_eq!(body["maxAge"], 86_400);
     assert!(body.get("trialDays").is_none(), "no trial is offered");
+
+    // In the language asked for, English where a plan has no texts in it, for
+    // an unknown language and for a parameter that says nothing. The tag is of
+    // the answer: one language's does not match another's.
+    let in_russian = send(
+        &public,
+        get("/v1/plans?locale=ru")
+            .header(IF_NONE_MATCH, &tag)
+            .body(Body::empty())
+            .unwrap(),
+    )
+    .await;
+    assert_eq!(in_russian.status, StatusCode::OK);
+    assert_ne!(in_russian.headers[ETAG], tag.as_str());
+    let russian = in_russian.json();
+    let found = problems(&support::schema::load(SCHEMA), &russian);
+    assert!(found.is_empty(), "{found:?}");
+    assert_eq!(ours(&russian["plans"]), ["test-cat-free", "test-cat-month"]);
+    assert_eq!(russian["plans"][0]["name"], body["plans"][0]["name"]);
+    assert_eq!(russian["plans"][1]["name"], "Тест месяц");
+    assert_eq!(body["plans"][1]["name"], "Test month");
+    for same in [
+        "?locale=en",
+        "?locale=it",
+        "?locale=",
+        "?locale=%72%75",
+        "?other=ru",
+        "?",
+    ] {
+        let uri = format!("/v1/plans{same}");
+        let answer = send(&public, get(&uri).body(Body::empty()).unwrap()).await;
+        assert_eq!(answer.status, StatusCode::OK, "{same}");
+        assert_eq!(answer.headers[ETAG], tag.as_str(), "{same}: English");
+    }
+    let upper = send(
+        &public,
+        get("/v1/plans?x=1&locale=RU&locale=en")
+            .body(Body::empty())
+            .unwrap(),
+    )
+    .await;
+    assert_eq!(upper.headers[ETAG], in_russian.headers[ETAG]);
 
     // With a trial offered, its days, within the schema.
     let with_trial = Config {

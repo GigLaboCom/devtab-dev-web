@@ -139,6 +139,7 @@ mod tests {
             quantity: 1,
             current_period_end: at(period_end),
             cancel_at_period_end: false,
+            next_price_id: None,
             customer: "cus_1".to_owned(),
             period_paid: paid,
             checkout: None,

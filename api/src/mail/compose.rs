@@ -2,7 +2,8 @@
 //! and with what data. The state is read now, not when the mail was queued,
 //! so that a mail whose reason has gone is skipped: no "your trial ends"
 //! after a purchase ended the trial, no "payment failed" once it was paid, no
-//! renewal reminder for a period that moved or a subscription cancelled since.
+//! renewal reminder for a period that moved, or for a subscription cancelled or
+//! about to change to another plan since.
 //!
 //! The data are strings, the same for every kind where they apply, so that a
 //! template may use any of them: `site_url`, `plans_url`, `connect_url`,
@@ -207,6 +208,7 @@ async fn gone(
             (!(active
                 && same_period
                 && !licence.cancel_at_period_end
+                && licence.next_plan_id.is_none()
                 && ends.is_some_and(|e| e > now)))
             .then_some("the period moved, or the subscription will not renew")
         }

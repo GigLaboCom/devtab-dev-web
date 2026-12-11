@@ -1187,11 +1187,13 @@ plan model, format `v` 1): the version, `maxAge` (`DEVTAB_PLANS_MAX_AGE`), the
 site's manage address, and at most six plans in the order of their cards —
 those that are available, whose offer has not ended and that can be sold now
 (a paid plan needs an active price of the provider `DEVTAB_PAYMENTS` names, in
-a currency this environment serves). English texts only; nothing about the
-person asking, no seats. Any origin may read it (`Access-Control-Allow-Origin:
+a currency this environment serves). `?locale=` names the language of the texts
+(one of the site's six tags; English without it, for an unknown one, and where
+a plan has no texts in it); nothing about the person asking, no seats. Any
+origin may read it (`Access-Control-Allow-Origin:
 *`, never credentials, errors included; a preflight gets 204); it carries
-`Cache-Control: no-cache` and an `ETag`, and answers 304 to a matching
-`If-None-Match`. It answers only on `DEVTAB_LICENCE_HOST`, closes for
+`Cache-Control: no-cache` and an `ETag` of its body, so of its language too,
+and answers 304 to a matching `If-None-Match`. It answers only on `DEVTAB_LICENCE_HOST`, closes for
 maintenance like the other `/v1/*`, and allows 60 requests a minute per client
 address (`DEVTAB_RATE_PLANS_PER_IP`). With nothing available, its list is
 empty: the extension reads that as no usable answer (`empty`) and keeps the
@@ -1442,6 +1444,10 @@ offers the switch and says what it means first.
   `DEVTAB_STRIPE_PORTAL_CONFIGURATION`). Stripe shows the amount, takes the
   payment with its 3-D Secure, and schedules the shorter period; asking again
   while one is scheduled is fine. The webhook then moves the licence's plan.
+  While a shorter period is scheduled, the subscription's schedule at Stripe
+  names its price: the licence keeps that plan in `next_plan_id`,
+  /pro/manage/ says when it starts, and the reminder of the yearly renewal is
+  not sent.
 - **To the lifetime plan:** the checkout charges a price made for this
   person: the lifetime price less the unused part of the period as of now
   (`payments/stripe/switch.rs`), kept in `app.checkouts.amount_minor`. The

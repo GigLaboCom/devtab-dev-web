@@ -35,8 +35,8 @@ pub mod limits {
     pub const BADGE: usize = 24;
 }
 
-/// The languages a plan's texts come in; English is required and the only
-/// one `GET /v1/plans` sends.
+/// The languages a plan's texts come in; English is required, and what is
+/// sent where a plan has none in the language asked for.
 pub const LOCALES: [&str; 6] = ["en", "ru", "de", "es", "fr", "pt-BR"];
 
 /// The site's address prefix for `locale`: none for English, else the tag

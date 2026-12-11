@@ -131,6 +131,9 @@ pub struct SubscriptionSnapshot {
     pub current_period_end: OffsetDateTime,
     /// It ends at the end of the period.
     pub cancel_at_period_end: bool,
+    /// The provider's id of the price it changes to at the end of the
+    /// period, when such a change is scheduled.
+    pub next_price_id: Option<String>,
     pub customer: String,
     /// The invoice of the current period is paid; until it is, the period's
     /// end is not "paid until".

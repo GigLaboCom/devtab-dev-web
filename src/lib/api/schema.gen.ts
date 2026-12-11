@@ -400,6 +400,11 @@ export interface components {
             kind: string;
             lid: string;
             /**
+             * @description The plan's id the subscription changes to at `paid_until`, when a
+             *     change to a shorter plan is scheduled; null otherwise.
+             */
+            next_plan: string | null;
+            /**
              * @description Paid until, RFC 3339: the next renewal, or the end when it does not
              *     renew; null for a licence without an end.
              */

@@ -1,6 +1,6 @@
 {
   "db_name": "PostgreSQL",
-  "query": "select l.id, l.lid, l.user_id, l.customer_id, l.plan_id, l.kind, l.status,\n                  l.revoke_reason, l.seats, l.paid_until, l.cancel_at_period_end, l.key_hint,\n                  l.key_version, l.key_blocked_at, l.note, l.created_at, p.\"interval\" as \"term?\"\n           from app.licences l join app.plans p on p.id = l.plan_id\n           where l.lid = $1\n           for update of l",
+  "query": "select l.id, l.lid, l.user_id, l.customer_id, l.plan_id, l.kind, l.status,\n                  l.revoke_reason, l.seats, l.paid_until, l.cancel_at_period_end, l.next_plan_id,\n                  l.key_hint,\n                  l.key_version, l.key_blocked_at, l.note, l.created_at, p.\"interval\" as \"term?\"\n           from app.licences l join app.plans p on p.id = l.plan_id\n           where l.key_hash = $1\n           for update of l",
   "describe": {
     "columns": [
       {
@@ -126,6 +126,17 @@
       },
       {
         "ordinal": 11,
+        "name": "next_plan_id",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "app.licences",
+            "name": "next_plan_id"
+          }
+        }
+      },
+      {
+        "ordinal": 12,
         "name": "key_hint",
         "type_info": "Text",
         "origin": {
@@ -136,7 +147,7 @@
         }
       },
       {
-        "ordinal": 12,
+        "ordinal": 13,
         "name": "key_version",
         "type_info": "Int4",
         "origin": {
@@ -147,7 +158,7 @@
         }
       },
       {
-        "ordinal": 13,
+        "ordinal": 14,
         "name": "key_blocked_at",
         "type_info": "Timestamptz",
         "origin": {
@@ -158,7 +169,7 @@
         }
       },
       {
-        "ordinal": 14,
+        "ordinal": 15,
         "name": "note",
         "type_info": "Text",
         "origin": {
@@ -169,7 +180,7 @@
         }
       },
       {
-        "ordinal": 15,
+        "ordinal": 16,
         "name": "created_at",
         "type_info": "Timestamptz",
         "origin": {
@@ -180,7 +191,7 @@
         }
       },
       {
-        "ordinal": 16,
+        "ordinal": 17,
         "name": "term?",
         "type_info": "Text",
         "origin": {
@@ -193,7 +204,7 @@
     ],
     "parameters": {
       "Left": [
-        "Text"
+        "Bytea"
       ]
     },
     "nullable": [
@@ -208,6 +219,7 @@
       false,
       true,
       false,
+      true,
       false,
       false,
       true,
@@ -216,5 +228,5 @@
       true
     ]
   },
-  "hash": "d637b78cb88cbf948dc48f7cb33354ccdd97e2a44b1e1380327811340d2bb8ed"
+  "hash": "38135b9cc0a154600ae059b4ef5157d9314f6527401f3031d8315dc4a070a991"
 }

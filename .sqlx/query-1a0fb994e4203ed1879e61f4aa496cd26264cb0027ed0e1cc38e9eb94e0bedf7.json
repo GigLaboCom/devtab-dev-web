@@ -1,6 +1,6 @@
 {
   "db_name": "PostgreSQL",
-  "query": "select l.id, l.lid, l.user_id, l.customer_id, l.plan_id, l.kind, l.status,\n                  l.revoke_reason, l.seats, l.paid_until, l.cancel_at_period_end, l.key_hint,\n                  l.key_version, l.key_blocked_at, l.note, l.created_at, p.\"interval\" as \"term?\"\n           from app.licences l\n           join app.plans p on p.id = l.plan_id\n           join app.licence_members m on m.licence_id = l.id\n           where m.email = $1\n           order by l.created_at desc, l.lid",
+  "query": "select l.id, l.lid, l.user_id, l.customer_id, l.plan_id, l.kind, l.status,\n                  l.revoke_reason, l.seats, l.paid_until, l.cancel_at_period_end, l.next_plan_id,\n                  l.key_hint,\n                  l.key_version, l.key_blocked_at, l.note, l.created_at, p.\"interval\" as \"term?\"\n           from app.licences l join app.plans p on p.id = l.plan_id\n           where l.lid = $1",
   "describe": {
     "columns": [
       {
@@ -126,6 +126,17 @@
       },
       {
         "ordinal": 11,
+        "name": "next_plan_id",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "app.licences",
+            "name": "next_plan_id"
+          }
+        }
+      },
+      {
+        "ordinal": 12,
         "name": "key_hint",
         "type_info": "Text",
         "origin": {
@@ -136,7 +147,7 @@
         }
       },
       {
-        "ordinal": 12,
+        "ordinal": 13,
         "name": "key_version",
         "type_info": "Int4",
         "origin": {
@@ -147,7 +158,7 @@
         }
       },
       {
-        "ordinal": 13,
+        "ordinal": 14,
         "name": "key_blocked_at",
         "type_info": "Timestamptz",
         "origin": {
@@ -158,7 +169,7 @@
         }
       },
       {
-        "ordinal": 14,
+        "ordinal": 15,
         "name": "note",
         "type_info": "Text",
         "origin": {
@@ -169,7 +180,7 @@
         }
       },
       {
-        "ordinal": 15,
+        "ordinal": 16,
         "name": "created_at",
         "type_info": "Timestamptz",
         "origin": {
@@ -180,7 +191,7 @@
         }
       },
       {
-        "ordinal": 16,
+        "ordinal": 17,
         "name": "term?",
         "type_info": "Text",
         "origin": {
@@ -208,6 +219,7 @@
       false,
       true,
       false,
+      true,
       false,
       false,
       true,
@@ -216,5 +228,5 @@
       true
     ]
   },
-  "hash": "f702246288d5db2094b524935ddbecdbc8b1a1b973abbf5eef67aedad5919919"
+  "hash": "1a0fb994e4203ed1879e61f4aa496cd26264cb0027ed0e1cc38e9eb94e0bedf7"
 }

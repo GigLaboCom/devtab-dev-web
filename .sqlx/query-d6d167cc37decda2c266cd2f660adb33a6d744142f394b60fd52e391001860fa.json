@@ -1,6 +1,6 @@
 {
   "db_name": "PostgreSQL",
-  "query": "select l.id, l.lid, l.user_id, l.customer_id, l.plan_id, l.kind, l.status,\n                  l.revoke_reason, l.seats, l.paid_until, l.cancel_at_period_end, l.key_hint,\n                  l.key_version, l.key_blocked_at, l.note, l.created_at, p.\"interval\" as \"term?\"\n           from app.licences l join app.plans p on p.id = l.plan_id\n           where l.key_hash = $1\n           for update of l",
+  "query": "select id, user_id, plan_id, kind, status, revoke_reason, seats, members, paid_until,\n                cancel_at_period_end, past_due_since, ended_at, next_plan_id\n         from app.licences\n         where provider = $1 and provider_subscription_id = $2\n         for update",
   "describe": {
     "columns": [
       {
@@ -16,17 +16,6 @@
       },
       {
         "ordinal": 1,
-        "name": "lid",
-        "type_info": "Text",
-        "origin": {
-          "Table": {
-            "table": "app.licences",
-            "name": "lid"
-          }
-        }
-      },
-      {
-        "ordinal": 2,
         "name": "user_id",
         "type_info": "Uuid",
         "origin": {
@@ -37,18 +26,7 @@
         }
       },
       {
-        "ordinal": 3,
-        "name": "customer_id",
-        "type_info": "Uuid",
-        "origin": {
-          "Table": {
-            "table": "app.licences",
-            "name": "customer_id"
-          }
-        }
-      },
-      {
-        "ordinal": 4,
+        "ordinal": 2,
         "name": "plan_id",
         "type_info": "Text",
         "origin": {
@@ -59,7 +37,7 @@
         }
       },
       {
-        "ordinal": 5,
+        "ordinal": 3,
         "name": "kind",
         "type_info": "Text",
         "origin": {
@@ -70,7 +48,7 @@
         }
       },
       {
-        "ordinal": 6,
+        "ordinal": 4,
         "name": "status",
         "type_info": "Text",
         "origin": {
@@ -81,7 +59,7 @@
         }
       },
       {
-        "ordinal": 7,
+        "ordinal": 5,
         "name": "revoke_reason",
         "type_info": "Text",
         "origin": {
@@ -92,7 +70,7 @@
         }
       },
       {
-        "ordinal": 8,
+        "ordinal": 6,
         "name": "seats",
         "type_info": "Int4",
         "origin": {
@@ -103,7 +81,18 @@
         }
       },
       {
-        "ordinal": 9,
+        "ordinal": 7,
+        "name": "members",
+        "type_info": "Int4",
+        "origin": {
+          "Table": {
+            "table": "app.licences",
+            "name": "members"
+          }
+        }
+      },
+      {
+        "ordinal": 8,
         "name": "paid_until",
         "type_info": "Timestamptz",
         "origin": {
@@ -114,7 +103,7 @@
         }
       },
       {
-        "ordinal": 10,
+        "ordinal": 9,
         "name": "cancel_at_period_end",
         "type_info": "Bool",
         "origin": {
@@ -125,96 +114,60 @@
         }
       },
       {
-        "ordinal": 11,
-        "name": "key_hint",
-        "type_info": "Text",
+        "ordinal": 10,
+        "name": "past_due_since",
+        "type_info": "Timestamptz",
         "origin": {
           "Table": {
             "table": "app.licences",
-            "name": "key_hint"
+            "name": "past_due_since"
+          }
+        }
+      },
+      {
+        "ordinal": 11,
+        "name": "ended_at",
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "app.licences",
+            "name": "ended_at"
           }
         }
       },
       {
         "ordinal": 12,
-        "name": "key_version",
-        "type_info": "Int4",
-        "origin": {
-          "Table": {
-            "table": "app.licences",
-            "name": "key_version"
-          }
-        }
-      },
-      {
-        "ordinal": 13,
-        "name": "key_blocked_at",
-        "type_info": "Timestamptz",
-        "origin": {
-          "Table": {
-            "table": "app.licences",
-            "name": "key_blocked_at"
-          }
-        }
-      },
-      {
-        "ordinal": 14,
-        "name": "note",
+        "name": "next_plan_id",
         "type_info": "Text",
         "origin": {
           "Table": {
             "table": "app.licences",
-            "name": "note"
-          }
-        }
-      },
-      {
-        "ordinal": 15,
-        "name": "created_at",
-        "type_info": "Timestamptz",
-        "origin": {
-          "Table": {
-            "table": "app.licences",
-            "name": "created_at"
-          }
-        }
-      },
-      {
-        "ordinal": 16,
-        "name": "term?",
-        "type_info": "Text",
-        "origin": {
-          "Table": {
-            "table": "app.plans",
-            "name": "interval"
+            "name": "next_plan_id"
           }
         }
       }
     ],
     "parameters": {
       "Left": [
-        "Bytea"
+        "Text",
+        "Text"
       ]
     },
     "nullable": [
       false,
-      false,
-      true,
       true,
       false,
       false,
       false,
       true,
       false,
-      true,
-      false,
-      false,
       false,
       true,
-      true,
       false,
+      true,
+      true,
       true
     ]
   },
-  "hash": "f9c28902c869561f17f384456703ec6ace02849f29b5ddcecbb75a048bbf9dbf"
+  "hash": "d6d167cc37decda2c266cd2f660adb33a6d744142f394b60fd52e391001860fa"
 }

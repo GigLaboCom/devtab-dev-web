@@ -439,14 +439,16 @@ fn check_after(
             test_currencies: true,
             ..settings.clone()
         };
-        let body = serde_json::to_vec(&catalogue::public(rows, &settings, now))?;
-        if body.len() > MAX_ANSWER_BYTES {
-            bail!(
-                "GET /v1/plans would answer {} bytes with the provider {}; the extension reads at \
-                 most {MAX_ANSWER_BYTES}: shorten the texts",
-                body.len(),
-                provider.as_deref().unwrap_or("none")
-            );
+        for locale in super::LOCALES {
+            let body = serde_json::to_vec(&catalogue::public(rows, &settings, locale, now))?;
+            if body.len() > MAX_ANSWER_BYTES {
+                bail!(
+                    "GET /v1/plans?locale={locale} would answer {} bytes with the provider {}; the \
+                     extension reads at most {MAX_ANSWER_BYTES}: shorten the texts",
+                    body.len(),
+                    provider.as_deref().unwrap_or("none")
+                );
+            }
         }
     }
     Ok(())
