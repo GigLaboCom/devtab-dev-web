@@ -29,7 +29,7 @@ use crate::auth::CurrentUser;
 use crate::licence::{secret, wire};
 use crate::payments::stripe::{self, CheckoutRequest, CheckoutStep, CheckoutUi};
 use crate::state::AppState;
-use crate::store::{checkouts, customers, licences, plans, reveals};
+use crate::store::{checkouts, customers, licences, plans, reveals, users};
 
 /// How long a checkout stays open: the provider's own default.
 pub const CHECKOUT_OPEN_FOR: Duration = Duration::hours(24);
@@ -230,6 +230,12 @@ async fn begin(
         ),
         Starter::Guest(hash) => (None, Some(hash.as_slice()), None),
     };
+    // A first purchase of an account: its address, so that the receipt goes
+    // where the licence does. A customer has an address already.
+    let email = match (user_id, &customer) {
+        (Some(user), None) => users::email_of(pool, user).await?,
+        _ => None,
+    };
     let locale = body.locale.code();
     let id = checkouts::insert(
         pool,
@@ -266,6 +272,7 @@ async fn begin(
         quantity,
         adjustable_from,
         customer: customer.map(|c| c.provider_customer_id),
+        email,
         one_time,
         promotion_code,
         locale: Some(locale.to_owned()),

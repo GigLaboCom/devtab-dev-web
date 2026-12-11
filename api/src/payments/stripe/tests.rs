@@ -221,6 +221,7 @@ fn request() -> CheckoutRequest {
         quantity: 1,
         adjustable_from: None,
         customer: None,
+        email: None,
         one_time: false,
         promotion_code: None,
         locale: Some("en".to_owned()),
@@ -570,6 +571,24 @@ fn a_lifetime_checkout_is_one_payment_that_makes_a_customer() {
     let form = stripe.checkout_form(&once);
     assert_eq!(value(&form, "customer_creation"), None);
     assert_eq!(value(&form, "customer"), Some("cus_1"));
+}
+
+#[test]
+fn a_checkout_names_the_account_s_address_or_its_customer_never_both() {
+    let stripe = provider("http://127.0.0.1:9", CheckoutUi::Hosted, true);
+    let mut first = request();
+    first.email = Some("buyer@example.invalid".to_owned());
+    let form = stripe.checkout_form(&first);
+    assert_eq!(
+        value(&form, "customer_email"),
+        Some("buyer@example.invalid")
+    );
+    assert_eq!(value(&form, "customer"), None);
+
+    first.customer = Some("cus_1".to_owned());
+    let form = stripe.checkout_form(&first);
+    assert_eq!(value(&form, "customer"), Some("cus_1"));
+    assert_eq!(value(&form, "customer_email"), None);
 }
 
 #[tokio::test]

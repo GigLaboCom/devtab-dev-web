@@ -180,6 +180,9 @@ pub struct CheckoutRequest {
     pub adjustable_from: Option<u32>,
     /// The buyer's Stripe customer, when the account already has one.
     pub customer: Option<String>,
+    /// The signed-in buyer's address, for an account without a customer: the
+    /// form names it. None without an account: Stripe asks.
+    pub email: Option<String>,
     /// A one-time purchase (the lifetime plan): Checkout in `payment` mode,
     /// no subscription; Stripe makes a customer when none is named.
     pub one_time: bool,
@@ -335,8 +338,12 @@ impl StripeProvider {
                 form.push(("return_url".into(), request.success_url.clone()));
             }
         }
+        // Stripe takes one of the two, and shows the buyer either address
+        // without a way to change it.
         if let Some(customer) = &request.customer {
             form.push(("customer".into(), customer.clone()));
+        } else if let Some(email) = &request.email {
+            form.push(("customer_email".into(), email.clone()));
         }
         if let Some(locale) = &request.locale {
             form.push(("locale".into(), locale.clone()));
