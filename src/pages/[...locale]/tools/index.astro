@@ -3,9 +3,10 @@
  * The list of tools, /tools/ (src/lib/tools/pages.ts, `toolIndexWith`; the
  * model is src/lib/tools/list.ts): the tool pages of a language by category,
  * each by its page's title and the tool's summary, a section per category
- * (`#<category>`, where a tool page's foot points). Built in each language
- * that has a tool page; where a language has only drafts, it lists them and
- * shows the draft's mark. Its breadcrumb: the home page, this list.
+ * (`#<category>`, where a tool page's foot points), each title a link to its
+ * page in this language. Built in each language that has a tool page; it
+ * lists every page this build makes there, and where all of them are drafts
+ * it shows the draft's mark. Its breadcrumb: the home page, this list.
  */
 import { getRelativeLocaleUrl } from 'astro:i18n';
 import BaseLayout from '../../../layouts/BaseLayout.astro';

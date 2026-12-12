@@ -263,8 +263,10 @@ are fixed: the extension links them.
   in `src/lib/tools/data.ts`, the same model as `/tools/`): a new tool is
   listed by itself, on the page and in its twin. The other pages link the
   tools they name with their own words (`[JSON](/tools/json/)`).
-- A link to a tool page that this build does not publish as no draft is
-  shown as its text. A link out of the site opens apart with
+- A link to a tool page is a link whenever this build makes that page, a
+  draft or not (`linkableToolPaths`); a tool page the build does not make
+  (a draft in a build without `DEVTAB_BUILD_DRAFTS=1`) is shown as its
+  text. A link out of the site opens apart with
   `rel="nofollow noopener"`. HTML comments in the Markdown are notes for
   the editors (`TODO(smpio)`, `PLACEHOLDER(...)`): they never show and the
   twins leave them out.
@@ -344,10 +346,16 @@ change, or Hugo's `lastmod` when the page gives one, never the build's) and
   page of a category of its own: a category is a section of the list
   (`/tools/#encoding`), so that a language with few pages gets no thin
   pages. Every tool page and the list show a breadcrumb (home › tools ›
-  page), the same steps as their `BreadcrumbList`. A page that is no
-  draft never links a draft: the list shows the pages that are no drafts,
-  and only where a language has nothing else does it list drafts and
-  carry the draft's mark itself.
+  page), the same steps as their `BreadcrumbList`. Each title on the list
+  links its page in the list's language.
+- **Links to the tool pages from the rest of the site.** A page links a tool
+  page whenever this build makes it, a draft or not (`mayLink`,
+  `linkableToolPaths` in `src/lib/tools/pages.ts` and
+  `src/lib/docs/placeholders.ts`); a build without drafts makes none of the
+  drafts, so there the same names stay text and nothing leads nowhere. The
+  list shows every page the build makes in its language and carries the
+  draft's mark only where all of them are drafts.
+  `tests/cross-links.test.ts` holds all of it in both builds.
 - **Questions and structured data.** A page's `## … {#faq}` section holds
   questions (`### …? {#faq.<id>}`) and their answers, shown as written. The
   page's JSON-LD adds the tool as a `SoftwareApplication`, its questions as
@@ -357,9 +365,12 @@ change, or Hugo's `lastmod` when the page gives one, never the build's) and
 - **Drafts.** A page with `draft: true` in its front matter is built only
   when the build is given `DEVTAB_BUILD_DRAFTS=1`, as Hugo's
   `--buildDrafts`. Without it the page is nowhere: no page (404), no twin,
-  no line in the sitemap or /llms.txt, no link from another tool page.
-  With it the page is built and listed like any other, and shows the
-  draft's mark at its top (its twin says so too). The texts are the
+  no line in the sitemap or /llms.txt, no link from any page.
+  With it the page is built, listed (sitemap, /llms.txt, `/tools/`) and
+  linked like any other, indexed too (no `noindex`), and shows the
+  draft's mark at its top (its twin says so too). The deployed site is
+  built with drafts (the image's `DEVTAB_BUILD_DRAFTS` build argument):
+  the draft texts go out as they are, by the owner's word. The texts are the
   owner's to approve. `pnpm check` builds both: `dist/` without drafts,
   `dist-drafts/` with them (`pnpm build:drafts`), and the tests read each.
   To look at the drafts:

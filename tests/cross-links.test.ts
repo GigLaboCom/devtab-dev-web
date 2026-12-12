@@ -1,11 +1,13 @@
 /**
- * The guide and the tool pages lead to each other (src/lib/tools/guide.ts):
- * a tool page's "In the guide" names one to three pages of the guide, from
- * the tool's facts; the guide's Tools lists every tool by category
- * (`{{TOOLS_BY_CATEGORY}}`), and its pages link the tools they name. A link
- * to a page the build does not make, or to a draft from a page that is no
- * draft, is left as its text. And no internal link of either build, in any
- * language, leads nowhere.
+ * The guide and the tool pages lead to each other
+ * (src/lib/tools/guide.ts): a tool page's "In the guide" names one to three
+ * pages of the guide, from the tool's facts; the guide's Tools lists every
+ * tool by category (`{{TOOLS_BY_CATEGORY}}`), and its pages link the tools
+ * they name. A tool page is
+ * linked whenever the build makes it, a draft or not; a link to a page the
+ * build does not make (a draft without `DEVTAB_BUILD_DRAFTS=1`) is left as
+ * its text. And no internal link of either build, in any language, leads
+ * nowhere.
  *
  * Needs `pnpm build` and `pnpm build:drafts` (`pnpm check` runs both).
  */
@@ -98,7 +100,7 @@ test('every tool page shows "In the guide" in each of its languages, and its twi
   assert.ok(links >= allTools.length * 2, `${links} links from the tool pages to the guide`);
 });
 
-test('the guide’s Tools lists every tool by category, linking only the pages a build makes that are no drafts', async () => {
+test('the guide’s Tools lists every tool by category, linking every page a build makes, drafts too', async () => {
   for (const [name, dist] of Object.entries(builds)) {
     for (const docs of docsPages.filter(entry => entry.id === 'tools')) {
       for (const locale of docs.locales) {
@@ -114,37 +116,40 @@ test('the guide’s Tools lists every tool by category, linking only the pages a
         const where = pathOf(locale, docs.path);
         const html = readFileSync(join(dist, where, 'index.html'), 'utf8');
         assert.ok(!html.includes('TOOLS_BY_CATEGORY'), `${name} ${where}: the placeholder is filled`);
-        const published = new Set(
+        const built = new Set(
           toolPagesWith(name === 'drafts')
-            .filter(page => page.locales.includes(locale) && !page.drafts.includes(locale))
+            .filter(page => page.locales.includes(locale))
             .map(page => page.id),
         );
         let count = 0;
+        let linked = 0;
         for (const category of list.categories) {
           assert.ok(html.includes(`id="tools-${category.id}"`), `${name} ${where}: ${category.id}`);
           for (const item of category.items) {
             count++;
             assert.ok(html.includes(item.title.replace(/&/g, '&amp;')), `${name} ${where}: ${item.id}`);
-            assert.equal(
-              html.includes(`href="${item.href}"`),
-              published.has(item.id),
-              `${name} ${where}: a link to ${item.id} only if it is published`,
-            );
+            const link = html.includes(`href="${item.href}"`);
+            assert.equal(link, built.has(item.id), `${name} ${where}: a link to ${item.id} exactly when it is built`);
+            if (link) linked++;
           }
         }
         assert.equal(count, allTools.length, `${name} ${where}: every tool once`);
+        // Every tool page is a draft today: the build with drafts links all of them, the build without none.
+        assert.equal(linked, name === 'drafts' ? allTools.length : 0, `${name} ${where}: ${linked} tools linked`);
         if (name === 'drafts') {
           const twin = await fetch(`${base}${where}index.md`).then(response => response.text());
           assert.ok(!twin.includes('TOOLS_BY_CATEGORY'), `${where}index.md: the placeholder is filled`);
           for (const category of list.categories)
             assert.ok(twin.includes(`### ${category.name}`), `${where}index.md: ${category.id}`);
+          for (const category of list.categories)
+            for (const item of category.items)
+              assert.ok(twin.includes(`](${origin}${item.href})`), `${where}index.md → ${item.href}`);
         }
       }
     }
   }
-  // With every tool page published, the same list links every tool page.
-  const published: ToolPageEntry[] = allTools.map(page => ({ ...page, drafts: [] }));
-  const entry = toolIndexWith(published);
+  // The rule itself: a page the build makes is linked, a draft or not; one it does not make is text.
+  const entry = toolIndexWith(allTools);
   assert.ok(entry);
   const categories = toolList({
     entry,
@@ -153,8 +158,50 @@ test('the guide’s Tools lists every tool by category, linking only the pages a
     docOf,
     hrefOf: page => `/${page.path}`,
   }).categories;
-  const html = docsHtml(toolsByCategoryHtml('<p>{{TOOLS_BY_CATEGORY}}</p>', categories), linkableToolPaths(published));
-  assert.equal(tags(html, 'a').length, allTools.length);
+  const html = (pages: readonly ToolPageEntry[]) =>
+    docsHtml(toolsByCategoryHtml('<p>{{TOOLS_BY_CATEGORY}}</p>', categories), linkableToolPaths(pages));
+  assert.equal(tags(html(allTools), 'a').length, allTools.length);
+  assert.equal(tags(html([]), 'a').length, 0);
+  const linkable = linkableToolPaths(allTools.filter(page => page.id === 'json'));
+  assert.equal(linkable('/tools/json/'), true);
+  assert.equal(linkable('/ru/tools/json/'), allTools.find(page => page.id === 'json')?.locales.includes('ru'));
+  assert.equal(linkable('/tools/'), true);
+  assert.equal(linkable('/tools/jwt/'), false);
+  assert.equal(linkable('/docs/tools/'), true);
+});
+
+/** The guide's own links to tool pages, from its Markdown: `[words](/tools/…)`. */
+const guideToolLinks = (locale: Locale, id: string) => {
+  const source = readFileSync(join(root, 'src/content/docs', locale, `${id}.md`), 'utf8');
+  return [...source.matchAll(/\]\((\/(?:[a-z]{2}(?:-[a-z]{2})?\/)?tools\/[^)#\s]*)\)/g)].map(match => match[1] ?? '');
+};
+/** The links to tool pages, the list of tools included, in a page's HTML. */
+const toolHrefs = (html: string) =>
+  tags(html, 'a')
+    .map(link => link.get('href') ?? '')
+    .filter(href => /^\/(?:[a-z]{2}(?:-[a-z]{2})?\/)?tools\//.test(href));
+
+test('the guide links the tool pages it names in its text whenever the build makes them, and its twin too', async () => {
+  let inText = 0;
+  for (const page of docsPages) {
+    for (const locale of page.locales) {
+      const links = guideToolLinks(locale, page.id);
+      const where = pathOf(locale, page.path);
+      const drafts = readFileSync(join(builds.drafts, where, 'index.html'), 'utf8');
+      const main = drafts.replace(/^[\s\S]*<main\b/, '<main').replace(/<\/main>[\s\S]*$/, '');
+      const shown = new Set(toolHrefs(main));
+      for (const href of links) assert.ok(shown.has(href), `drafts ${where}: a link to ${href}`);
+      inText += links.length;
+      if (links.length > 0) {
+        const twin = await fetch(`${base}${where}index.md`).then(response => response.text());
+        for (const href of links) assert.ok(twin.includes(`](${origin}${href})`), `${where}index.md → ${href}`);
+      }
+      // Without drafts every tool page is a draft and is not built: no page of the guide links one.
+      const plain = readFileSync(join(builds.plain, where, 'index.html'), 'utf8');
+      assert.deepEqual(toolHrefs(plain), [], `plain ${where}: no link to a tool page`);
+    }
+  }
+  assert.ok(inText >= 9, `${inText} links to tool pages in the guide's text`);
 });
 
 /** Every built page of a build: its site path and its HTML. */

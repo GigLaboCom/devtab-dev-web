@@ -310,7 +310,8 @@ obligations.
   The sitemap lists a published film with its page (the video extension).
   A tool page and `/tools/` show a breadcrumb (home › tools › page) whose
   steps are their `BreadcrumbList`, word for word; every step but the last
-  is a built page. A page that is no draft never links a draft.
+  is a built page. A page links a tool page whenever the build makes it,
+  a draft or not; one the build does not make stays text.
 - The sitemap lists exactly the indexed pages (the prerendered ones and
   the server's with `index: true`) in every locale, each with its
   `<lastmod>` and its alternates in every locale and `x-default`, and
@@ -350,7 +351,9 @@ obligations.
   in `public/media/tools/`, all written only by `script/tool-media-sync.ts`
   (`DEVTAB_TOOL_MEDIA` takes them from a folder instead, for development). A page with `draft: true` is built
   only with `DEVTAB_BUILD_DRAFTS=1` (Hugo's `--buildDrafts`); without it,
-  it is nowhere, and a deployment builds without it.
+  it is nowhere. Whether a deployment builds with it is the image's build
+  argument (`DEVTAB_BUILD_DRAFTS`); the site is deployed with it, the
+  drafts' texts going out as they are by the owner's word (D89).
 - Adding a page: the page list with its date, six catalogues within the
   limits, its twin's body; the sitemap, the JSON-LD, /llms.txt and the
   share card follow from data; then `pnpm check` (the

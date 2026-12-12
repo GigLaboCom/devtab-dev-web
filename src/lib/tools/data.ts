@@ -52,8 +52,7 @@ export function toolModel(page: ToolPageEntry, locale: Locale): ToolPageModel {
     const doc = toolDocs[page.id];
     if (!doc)
       throw new Error(`No tool-docs/v1/${page.id}.json for the page ${page.path}: run script/tool-docs-sync.ts`);
-    const draft = page.drafts.includes(locale);
-    const list = toolIndex && toolIndex.locales.includes(locale) && (draft || !toolIndex.drafts.includes(locale));
+    const list = toolIndex !== undefined && toolIndex.locales.includes(locale);
     model = toolPage({
       doc,
       locale,
@@ -61,7 +60,7 @@ export function toolModel(page: ToolPageEntry, locale: Locale): ToolPageModel {
       words: messages(locale).tools,
       pageOf: id => {
         const other = toolPages.find(entry => entry.id === id);
-        return other && mayLink(draft, other, locale) ? getRelativeLocaleUrl(locale, other.path) : undefined;
+        return other && mayLink(other, locale) ? getRelativeLocaleUrl(locale, other.path) : undefined;
       },
       listPath: list && toolIndex ? getRelativeLocaleUrl(locale, toolIndex.path) : undefined,
       listed: list ? toolListed(page.id, locale) : false,

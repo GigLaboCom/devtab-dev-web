@@ -60,7 +60,7 @@ The **Commit** panel (⇧⌘2) lists your changes. Check the files to commit, wr
 shell. **Undo last commit** takes the last commit back; rolling back a file discards its changes.
 
 **Next change** and **Previous change** move through the differences of a file. To compare two texts outside a
-project, use **Compare code** ([Text Diff](/tools/text-diff/)).
+project, use **Compare code** ([Text Diff](/tools/compare-code/)).
 
 ## Fetch, pull, push and branches
 

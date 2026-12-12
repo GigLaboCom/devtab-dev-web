@@ -879,7 +879,7 @@ test('every link of the breadcrumbs, the related tools and the categories leads 
   );
 });
 
-test('no page that is no draft links a draft: the rule, the list of tools, and the built pages', () => {
+test('a page links a tool page whenever the build makes it, a draft or not: the rule, the list of tools', () => {
   const page = (id: string, draft: boolean): ToolPageEntry => ({
     id,
     path: `tools/${id}/`,
@@ -889,15 +889,14 @@ test('no page that is no draft links a draft: the rule, the list of tools, and t
   });
   const published = page('json', false);
   const draft = page('jwt', true);
-  assert.equal(mayLink(false, draft, 'en'), false);
-  assert.equal(mayLink(true, draft, 'en'), true);
-  assert.equal(mayLink(false, published, 'en'), true);
-  assert.equal(mayLink(false, published, 'ru'), false);
-  // With a published page, the list shows only it and is no draft; with drafts alone, it shows them and is a draft.
+  assert.equal(mayLink(draft, 'en'), true);
+  assert.equal(mayLink(published, 'en'), true);
+  assert.equal(mayLink(published, 'ru'), false);
+  // The list shows every page the build makes; it carries the draft's mark only where all of them are drafts.
   const mixed = toolIndexWith([published, draft]);
   assert.deepEqual(
     mixed?.listed.en?.map(p => p.id),
-    ['json'],
+    ['json', 'jwt'],
   );
   assert.deepEqual(mixed?.drafts, []);
   assert.equal(mixed?.modified.en, '2026-12-05');
@@ -908,18 +907,6 @@ test('no page that is no draft links a draft: the rule, the list of tools, and t
   );
   assert.deepEqual(drafts?.drafts, ['en']);
   assert.equal(toolIndexWith([]), undefined);
-  // On the build: a page without the draft's mark links no page that has it.
-  const drafted = new Set(
-    [
-      ...toolPages.flatMap(entry => entry.drafts.map(locale => pathOf(locale, entry.path))),
-      ...(toolIndex?.drafts ?? []).map(locale => pathOf(locale, 'tools/')),
-    ].map(path => `/${path}`.replace(/\/+/g, '/')),
-  );
-  for (const { from, href } of siteLinks(dist)) {
-    const source = from.replace(/index\.html$/, '');
-    if (drafted.has(source)) continue;
-    assert.ok(!drafted.has(href.split('#')[0] ?? ''), `${from} is no draft and links the draft ${href}`);
-  }
 });
 
 test('the list of tools: every page it lists by category, by its title and summary, its head and twin', async () => {
@@ -936,6 +923,11 @@ test('the list of tools: every page it lists by category, by its title and summa
     const where = pathOf(locale, 'tools/');
     const html = readFileSync(join(dist, where, 'index.html'), 'utf8');
     const listed: readonly ToolPageEntry[] = toolIndex.listed[locale] ?? [];
+    assert.deepEqual(
+      listed.map(page => page.id),
+      toolPages.filter(page => page.locales.includes(locale)).map(page => page.id),
+      `${where}: every page the build makes in its language`,
+    );
     assert.equal(
       model.categories.reduce((sum, category) => sum + category.items.length, 0),
       listed.length,

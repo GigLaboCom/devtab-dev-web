@@ -57,11 +57,8 @@ const ld = toolLd({
   modified,
   live: live ? t.live.note : undefined,
 });
-// Home › Tools › this page; the list only where this page may link it (a page that is no draft never links a draft).
-const listLinked =
-  toolIndex !== undefined &&
-  toolIndex.locales.includes(locale) &&
-  (page.drafts.includes(locale) || !toolIndex.drafts.includes(locale));
+// Home › Tools › this page; the list is built in every language that has a tool page, so it is always there.
+const listLinked = toolIndex !== undefined && toolIndex.locales.includes(locale);
 // At `lg` and wider, two columns (src/components/WithAside.astro): the text, the video, the settings and the questions
 // in the main one; beside them, sticky, the table of contents by the page's sections, then the related tools with
 // their reasons, the category and the guide's pages about the tool. Below `lg`, they follow the text, as before.

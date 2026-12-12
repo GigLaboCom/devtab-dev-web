@@ -10,6 +10,7 @@
  *
  * Pure: the pages, the twins and the tests read it.
  */
+import { defaultLocale, localePath, type Locale } from '../../i18n/config.ts';
 import { storeExtensionId, storeUrl } from '../store.ts';
 
 /** The store's values the documentation depends on; the tests pass their own. */
@@ -39,10 +40,11 @@ export const fillDocs = (text: string, store: StoreValues = site): string => {
 
 /**
  * A page's rendered Markdown as the build shows it: its placeholders filled,
- * and a link to a site path this build may not make (a tool page that is a
- * draft or not built: a page that is no draft never links a draft) left as
- * its text. A link out of the site opens apart, marked `nofollow noopener`,
- * as on a tool page.
+ * and a link to a tool page this build does not make (a draft in a build
+ * without `DEVTAB_BUILD_DRAFTS=1`, or a page not written in that language)
+ * left as its text. A tool page the build makes is linked, a draft or not. A
+ * link out of the site opens apart, marked `nofollow noopener`, as on a tool
+ * page.
  */
 export function docsHtml(html: string, linkable: (path: string) => boolean, store: StoreValues = site): string {
   const listing = store.url ? `<a href="${store.url}">${LISTING}</a>` : LISTING;
@@ -53,15 +55,16 @@ export function docsHtml(html: string, linkable: (path: string) => boolean, stor
     );
 }
 
-/** The paths of the tool pages a build may link: those that are no drafts (src/lib/tools/pages.ts). */
-export function linkableToolPaths(
-  pages: readonly { path: string; locales: readonly string[]; drafts: readonly string[] }[],
-) {
-  const built = new Set(
-    pages.filter(page => page.locales.includes('en') && !page.drafts.includes('en')).map(page => `/${page.path}`),
-  );
-  if (built.size > 0) built.add('/tools/');
-  return (path: string) => !path.startsWith('/tools/') || built.has(path);
+/**
+ * The tool paths a build may link: every tool page it makes, a draft or not, in each language it makes it
+ * (`/tools/json/`, `/ru/tools/json/`), and `/tools/` in each language that has one (src/lib/tools/pages.ts). Any
+ * other site path is linkable; a tool path the build does not make is not.
+ */
+export function linkableToolPaths(pages: readonly { path: string; locales: readonly Locale[] }[]) {
+  const prefix = (locale: Locale) => (locale === defaultLocale ? '/' : `/${localePath(locale)}/`);
+  const built = new Set(pages.flatMap(page => page.locales.map(locale => `${prefix(locale)}${page.path}`)));
+  for (const locale of new Set(pages.flatMap(page => page.locales))) built.add(`${prefix(locale)}tools/`);
+  return (path: string) => !/^\/(?:[a-z]{2}(?:-[a-z]{2})?\/)?tools\//.test(path) || built.has(path);
 }
 
 /**

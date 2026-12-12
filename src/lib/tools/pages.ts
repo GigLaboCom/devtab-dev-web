@@ -11,7 +11,8 @@
  * A page whose front matter says `draft: true` is built only when the build
  * asks for drafts, as Hugo's `--buildDrafts`: `DEVTAB_BUILD_DRAFTS=1`.
  * Without it, it is nowhere: no page, no twin, no line in the sitemap or
- * /llms.txt, no link from another tool page.
+ * /llms.txt, no link from another page. With it, it is built, listed and
+ * linked like any other page, and carries the draft's mark.
  *
  * Pure (a JSON import, no Astro): the tests read it too. The pages' words
  * are in the export (src/lib/tools/data.ts reads it for the build).
@@ -97,24 +98,21 @@ export const toolPageIn = (id: string, locale: Locale): ToolPageEntry | undefine
   toolPages.find(page => page.id === id && page.locales.includes(locale));
 
 /**
- * Whether a page may link a tool page in a language: the target is built
- * there, and a page that is no draft never links a draft (a draft is built
- * only with `DEVTAB_BUILD_DRAFTS=1`; a page that is no draft is published
- * without it, where the link would lead nowhere).
+ * Whether a page may link a tool page in a language: whenever this build makes
+ * it there, a draft or not. A build without drafts does not make a draft, so
+ * its link stays text there; the build is what decides, never the page's mark.
  */
-export const mayLink = (fromDraft: boolean, target: ToolPageEntry, locale: Locale): boolean =>
-  target.locales.includes(locale) && (fromDraft || !target.drafts.includes(locale));
+export const mayLink = (target: ToolPageEntry, locale: Locale): boolean => target.locales.includes(locale);
 
 /** The day the list of tools' own words last changed (`tools.index` of the catalogue). */
 export const toolIndexFramingModified = '2026-12-05';
 
 /**
  * `/tools/`: the tool pages of a language, by category, in each language
- * that has a tool page. It lists the pages that are no drafts; where a
- * language has only drafts (a build with `DEVTAB_BUILD_DRAFTS=1`), it lists
- * them and is a draft itself, so that no page that is no draft links a
- * draft. Its date in a language is the newest of its own words' day and the
- * days of the pages it lists.
+ * that has a tool page. It lists every page the build makes in that
+ * language, drafts too; where it lists only drafts, it shows the draft's
+ * mark itself. Its date in a language is the newest of its own words' day
+ * and the days of the pages it lists.
  */
 export interface ToolIndexEntry {
   readonly path: string;
@@ -130,12 +128,9 @@ export function toolIndexWith(pages: readonly ToolPageEntry[]): ToolIndexEntry |
   const drafts: Locale[] = [];
   for (const locale of locales) {
     const built = pages.filter(page => page.locales.includes(locale));
-    const published = built.filter(page => !page.drafts.includes(locale));
-    if (published.length > 0) listed[locale] = published;
-    else if (built.length > 0) {
-      listed[locale] = built;
-      drafts.push(locale);
-    }
+    if (built.length === 0) continue;
+    listed[locale] = built;
+    if (built.every(page => page.drafts.includes(locale))) drafts.push(locale);
   }
   const its = locales.filter(locale => listed[locale] !== undefined);
   if (its.length === 0) return undefined;
