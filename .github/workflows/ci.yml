@@ -97,11 +97,12 @@ jobs:
       - run: pnpm check
       # A build with analytics (a Tag Manager container and a GA4 id, made up):
       # the scripts, their hashes and Google's hosts in every page's policy.
+      # Both builds, as pnpm check makes them: the tests compare the two.
       - name: Build and test with analytics
         env:
           PUBLIC_GTM_ID: GTM-TEST123
           PUBLIC_GA_ID: G-TEST123456
-        run: pnpm build && pnpm test
+        run: pnpm build && pnpm build:drafts && pnpm test
       # The licence and plans contracts with the extension: the backend's test
       # tokens and catalogues through the copied reference check and catalogue
       # reader, the copies against their checksums.
