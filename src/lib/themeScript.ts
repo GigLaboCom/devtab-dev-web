@@ -1,6 +1,7 @@
 /**
  * The script in every page's <head> (BaseLayout.astro): it sets the
- * visitor's theme on <html> before the first paint, wires the header's
+ * visitor's theme on <html> before the first paint (and a live tool's box
+ * folded on this page, src/scripts/live-fold.ts), wires the header's
  * switch (ThemeSwitch.astro), and closes an open menu (the language menu, a
  * <details>) on a press outside it or Escape. The site's content security policy allows it
  * by its hash, which astro.config.mjs computes from this same text, so the
@@ -21,6 +22,14 @@ export const themeScript = `(() => {
     else root.setAttribute('data-theme', theme);
   };
   apply();
+  // A live tool's box the visitor folded on this page in this tab (src/scripts/live-fold.ts): folded from the first
+  // paint, so nothing under it moves when the page's script comes.
+  try {
+    const folded = JSON.parse(sessionStorage.getItem('devtab-live-folded') || '[]');
+    if (Array.isArray(folded) && folded.includes(location.pathname)) root.setAttribute('data-live-folded', '');
+  } catch {
+    // No storage, or not a list: unfolded.
+  }
   const closeMenus = (except) => {
     for (const menu of document.querySelectorAll('details[open]')) {
       if (!except || !menu.contains(except)) menu.open = false;

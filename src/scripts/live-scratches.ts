@@ -6,12 +6,13 @@
  * presses the button. A visitor who keeps scratches here already — this browser has the scratches' database for the
  * site — or comes to an address of one (`#/<id>`) gets them at once, without the press. The entry draws the
  * extension's scratches into the box, their words in the page's language, in the page's mode; «Expand» lays them over
- * the whole window and back (./live-expand.ts). Should anything fail, the box says so.
+ * the whole window and back (./live-expand.ts), «Hide» folds the box down to a strip and back (./live-fold.ts). Should anything fail, the box says so.
  *
  * The page counts nothing: it has no analytics (src/lib/isolated.ts).
  */
 
 import { offerExpand, type Expandable } from './live-expand.ts';
+import { offerFold } from './live-fold.ts';
 
 /** The version of `mountScratches` and `expandable` this page calls (src/lib/tools/live.ts, SCRATCHES_CONTRACT). */
 const CONTRACT = 1;
@@ -101,6 +102,8 @@ const start = async (island: HTMLElement) => {
   const slot = part('slot');
   const stage = part('stage');
   if (!entry || !css || !open || !fallback || !slot || !stage) return;
+  // «Hide» folds the box, whatever is in it yet (./live-fold.ts); folded, the scratches still load into it.
+  const fold = offerFold(island);
   if (!(await supported())) {
     if (unsupported) unsupported.hidden = false;
     return;
@@ -127,7 +130,7 @@ const start = async (island: HTMLElement) => {
       fallback.hidden = true;
       stage.classList.remove('invisible');
       island.dataset.liveState = 'ready';
-      offerExpand(island, scratches.expandable);
+      offerExpand(island, scratches.expandable, fold);
       const follow = () => mounted.setMode(pageMode());
       new MutationObserver(follow).observe(document.documentElement, { attributeFilter: ['data-theme'] });
       dark.addEventListener('change', follow);

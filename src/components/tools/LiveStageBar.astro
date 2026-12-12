@@ -1,9 +1,11 @@
 ---
 /**
  * The slim bar of a live tool laid over the whole window
- * (src/scripts/live-expand.ts): the tool's name and «Close» (Escape and the
- * browser's Back do the same). Hidden while the tool is in its place on the
- * page.
+ * (src/scripts/live-expand.ts): the tool's name and «Collapse», which puts
+ * the tool back into its place on the page (Escape and the browser's Back do
+ * the same; the tooltip says Esc). A minimise icon
+ * and "Collapse", not a cross and "Close": nothing closes, the tool only goes
+ * back into the page as it was. Hidden while the tool is in its place.
  */
 import { messages, type Locale } from '../../i18n';
 
@@ -23,8 +25,9 @@ const t = messages(locale).tools.live;
   <p class="min-w-0 truncate text-sm font-semibold">{title}</p>
   <button
     type="button"
-    data-live-close
-    title={t.closeHint}
+    data-live-collapse
+    title={t.collapseHint}
+    aria-keyshortcuts="Escape"
     class="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-border px-2.5 py-1.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
     <svg
       viewBox="0 0 24 24"
@@ -35,8 +38,8 @@ const t = messages(locale).tools.live;
       stroke-linecap="round"
       stroke-linejoin="round"
       aria-hidden="true">
-      <path d="M18 6 6 18M6 6l12 12"></path>
+      <path d="m14 10 7-7M20 10h-6V4M3 21l7-7M4 14h6v6"></path>
     </svg>
-    <span>{t.close}</span>
+    <span>{t.collapse}</span>
   </button>
 </div>

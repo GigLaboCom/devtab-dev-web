@@ -1,0 +1,43 @@
+---
+/**
+ * «Hide» beside a live section's heading, before «Expand» (LiveCompare.astro,
+ * LiveScratches.astro): folds the section's box down to a slim strip
+ * (LiveFoldStrip.astro), the tool in it kept as it is — nothing unmounts, the
+ * editor's frame does not load again (src/scripts/live-fold.ts). Hidden
+ * without script, and while the box is folded: the strip's «Show» is the one
+ * control then, and the focus goes there and back. As «Expand»: no taller
+ * than the heading's line, only its icon on a phone.
+ */
+import { messages, type Locale } from '../../i18n';
+
+interface Props {
+  locale: Locale;
+  /** The id of the box it folds. */
+  controls: string;
+}
+
+const { locale, controls } = Astro.props;
+const t = messages(locale).tools.live;
+---
+
+<button
+  type="button"
+  data-live-fold
+  hidden
+  aria-expanded="true"
+  aria-controls={controls}
+  title={t.foldHint}
+  class="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-lg border border-border px-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:px-2.5">
+  <svg
+    viewBox="0 0 24 24"
+    class="size-4"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    aria-hidden="true">
+    <path d="m18 15-6-6-6 6"></path>
+  </svg>
+  <span class="sr-only sm:not-sr-only">{t.fold}</span>
+</button>

@@ -500,7 +500,10 @@ the table of all tools and the plan are in `docs/live-tools.md`.
   "Compare here" (the section says what that downloads), never on page
   load; a browser without WebAssembly and WebGL 2 or WebGPU is told so, and
   the store button stays. The editor runs in an `<iframe srcdoc>` under
-  the page's own policy (`'wasm-unsafe-eval'`, LIVE_NEEDS).
+  the page's own policy (`'wasm-unsafe-eval'`, LIVE_NEEDS). It opens over
+  the whole window; «Collapse» (or Esc, or Back) puts it into the page's
+  box, and «Hide» folds the box down to a strip with «Show», the
+  comparison kept as it is (`docs/live-tools.md`, «Скрыть и показать»).
 - **Caching.** The server sends every file of `/live/` but its licences
   with `Cache-Control: public, max-age=31536000, immutable` (their names
   carry their content's hash), as `/_astro/`; the build writes the wasm
@@ -530,7 +533,10 @@ The design and the second stage are in `docs/live-tools.md`, «Scratches».
   a visitor whose browser keeps scratches of the site already, or who opens
   an address of one (`#/s_…`), gets them at once. The wasm — the file of
   Text Diff's page, one cache for both — loads only when a scratch opens.
-  «Expand» lays them over the window, as every live tool.
+  «Expand» lays them over the window, as every live tool; «Collapse» (or
+  Esc, or Back) brings them back. «Hide» folds the box down to a strip
+  with «Show», as on Text Diff's page; the scratches stay as they are, and
+  the tab remembers it (`docs/live-tools.md`, «Скрыть и показать»).
 - **Isolated.** Scratches may hold secrets, so the page runs nothing of
   anyone else's: BaseLayout's `isolated` (`src/lib/isolated.ts`) leaves out
   the analytics and Tag Manager whatever the build's ids, the consent

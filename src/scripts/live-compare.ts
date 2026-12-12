@@ -6,13 +6,14 @@
  * when the visitor presses the button. The entry draws the extension's Compare page into the box — its bars, its strips
  * of buttons, its words in the page's language — with its editor in a frame of its own, the example compared, in the
  * page's mode; once the editor has drawn, the box shows it, and «Expand» lays it over the whole window and back
- * (./live-expand.ts). Should anything fail, the box says so and the store button stays.
+ * (./live-expand.ts); «Hide» folds the box down to a strip and back (./live-fold.ts). Should anything fail, the box says so and the store button stays.
  *
  * Analytics, when the build has them (as src/scripts/live-tool.ts): `live_tool_ready` once the editor is on the page,
  * `live_tool_use` at the visitor's first edit in it; the parameter `tool` is `text-diff`.
  */
 
 import { offerExpand, type Expandable } from './live-expand.ts';
+import { offerFold } from './live-fold.ts';
 
 /** The version of `mountCompare` and `expandable` this page calls (src/lib/tools/live.ts, COMPARE_CONTRACT). */
 const CONTRACT = 2;
@@ -92,6 +93,8 @@ const start = async (island: HTMLElement) => {
   const stage = part('stage');
   if (!entry || !css || !box || !open || !fallback || !slot || !stage) return;
   box.hidden = false;
+  // «Hide» folds the box, whatever is in it yet (./live-fold.ts).
+  const fold = offerFold(island);
   if (!(await supported())) {
     if (unsupported) unsupported.hidden = false;
     return;
@@ -126,8 +129,8 @@ const start = async (island: HTMLElement) => {
       stage.classList.remove('invisible');
       island.dataset.liveState = 'ready';
       // «Compare here» asked for the comparison: it opens over the whole window at once, as the extension's Compare
-      // page fills its tab; «Close», Escape or Back put it into the page's box.
-      const over = offerExpand(island, compare.expandable);
+      // page fills its tab; «Collapse», Escape or Back put it into the page's box.
+      const over = offerExpand(island, compare.expandable, fold);
       if (over) {
         // The focus comes back to «Expand» when the stage closes («Compare here» is gone by then).
         island.querySelector<HTMLButtonElement>('[data-live-expand]')?.focus({ preventScroll: true });

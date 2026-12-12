@@ -19,9 +19,13 @@
  * when the editor takes its place. Once it is there, «Expand» beside the
  * heading lays it over the whole window and back (src/scripts/live-expand.ts):
  * the editor's frame is never moved, so nothing loads again and the texts
- * stay as they are.
+ * stay as they are. «Hide» beside it folds the box down to a slim strip and
+ * its «Show» back (src/scripts/live-fold.ts), the comparison kept as it is;
+ * the tab remembers it for the page.
  */
 import LiveExpandButton from './LiveExpandButton.astro';
+import LiveFoldButton from './LiveFoldButton.astro';
+import LiveFoldStrip from './LiveFoldStrip.astro';
 import LiveStageBar from './LiveStageBar.astro';
 import GetExtension from '../GetExtension.astro';
 import { messages, type Locale } from '../../i18n';
@@ -50,6 +54,7 @@ const megabytes = new Intl.NumberFormat(`${locale}-u-nu-latn`, {
   aria-labelledby="try-heading"
   class="mt-10"
   data-live-compare
+  data-live-foldable
   data-live-locale={locale}
   data-live-entry={assets.entry}
   data-live-css={assets.css}
@@ -58,14 +63,18 @@ const megabytes = new Intl.NumberFormat(`${locale}-u-nu-latn`, {
     <h2 id="try-heading" class="text-2xl font-bold tracking-tight">
       {live.heading}
     </h2>
-    <LiveExpandButton locale={locale} />
+    <div class="flex shrink-0 items-center gap-2">
+      <LiveFoldButton locale={locale} controls="try-box" />
+      <LiveExpandButton locale={locale} />
+    </div>
   </div>
   <p class="mt-2 text-sm leading-relaxed text-muted-foreground">{live.note}</p>
   <p class="mt-2 text-sm leading-relaxed text-muted-foreground">{t.lead}</p>
   <div
+    id="try-box"
     data-live-box
     hidden
-    class="relative mt-5 h-[40rem] overflow-hidden rounded-2xl border border-border bg-card sm:h-[38rem]">
+    class="relative mt-5 h-(--live-box-height) overflow-hidden rounded-2xl border border-border bg-card [--live-box-height:40rem] sm:[--live-box-height:38rem]">
     <div data-live-fallback class="absolute inset-0 flex flex-col items-center justify-center gap-3 p-6 text-center">
       <button
         type="button"
@@ -87,6 +96,7 @@ const megabytes = new Intl.NumberFormat(`${locale}-u-nu-latn`, {
         {t.unsupported}
       </p>
     </div>
+    <LiveFoldStrip locale={locale} title={title} controls="try-box" />
     <div data-live-stage class="invisible absolute inset-0 flex flex-col">
       <LiveStageBar locale={locale} title={title} />
       <div data-live-slot class="relative min-h-0 flex-1"></div>

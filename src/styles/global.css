@@ -701,3 +701,27 @@ html[data-live-expanded] {
     padding: 1.5rem;
   }
 }
+
+/*
+ * A live box folded down to its strip (src/scripts/live-fold.ts; the theme's
+ * script in <head> marks <html> before the first paint of a page the visitor
+ * folded in this tab). Only the strip shows; the rest of the box stays in it,
+ * laid out at its full height (--live-box-height) and invisible — so the
+ * tool keeps its state and an editor's frame neither loads again nor
+ * shrinks to nothing — and takes no keyboard or screen reader (visibility).
+ * Over the window (data-live-expanded) nothing of this applies: the box is
+ * unfolded before it goes there. Unlayered: over the box's own utilities.
+ */
+html[data-live-folded] [data-live-foldable] [data-live-box] {
+  height: 3rem;
+}
+html[data-live-folded] [data-live-foldable] [data-live-box] > :not([data-live-strip], [data-live-expanded]) {
+  visibility: hidden;
+}
+html[data-live-folded] [data-live-foldable] [data-live-stage]:not([data-live-expanded]) {
+  bottom: auto;
+  height: var(--live-box-height);
+}
+html[data-live-folded] [data-live-foldable] [data-live-strip] {
+  display: flex;
+}

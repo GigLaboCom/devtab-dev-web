@@ -1091,8 +1091,10 @@ const en = {
      * The live tool on a tool page (docs/live-tools.md): its section's heading and note, the static example shown
      * until the tool is on the page (and without script), the labels of a worked example's input and result where the
      * tool's field has no name of its own, and the line with the store button under the tool; `expand` beside the
-     * heading lays the tool over the whole window (`expandHint` its tooltip), `close` on the bar over the window puts it
-     * back (`closeHint`: Escape does the same).
+     * heading lays the tool over the whole window (`expandHint` its tooltip), `collapse` on the bar over the window puts
+     * it back into the page (`collapseHint`: Escape does the same). `fold` beside the heading (Text Diff, scratches)
+     * hides the tool's box down to a strip, the tool kept as it is (`foldHint`); `unfold` on the strip shows it again
+     * (`unfoldHint`).
      */
     live: {
       heading: 'Try it here',
@@ -1105,8 +1107,12 @@ const en = {
       licences: 'Third-party licences of the tool’s code',
       expand: 'Expand',
       expandHint: 'Show the tool over the whole window',
-      close: 'Close',
-      closeHint: 'Back to the page (Esc)',
+      collapse: 'Collapse',
+      collapseHint: 'Back to the page (Esc)',
+      fold: 'Hide',
+      foldHint: 'Hide the tool down to a strip: what is in it stays',
+      unfold: 'Show',
+      unfoldHint: 'Show the tool again',
     },
     /**
      * Text Diff's page: the comparison of the extension (its Compare page's editor) in the page, under the heading and
