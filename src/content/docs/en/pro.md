@@ -4,7 +4,7 @@ section: Account
 description: DevTab.Dev Pro — what it adds to the free plan, the free trial, licence keys, three browsers per licence, the weekly check and working offline.
 ---
 
-DevTab.Dev is free, and the free plan never runs out: every tool, the code comparison, Projects and the terminal
+DevTab.Dev is free, and the free plan never runs out: every [tool](/tools/), the code comparison, Projects and the terminal
 work without paying. **Pro** adds the features listed below. Prices are on the [Pro page](/pro/).
 
 ## What Pro adds

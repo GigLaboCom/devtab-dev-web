@@ -1014,6 +1014,19 @@ export default {
       more: 'Tenla en cada pestaña nueva, sin conexión, con 40+ herramientas más. Gratis, sin cuenta.',
       licences: 'Licencias de terceros del código de la herramienta',
     },
+    /** "In the guide" on a tool page: the guide's pages about the tool (src/lib/tools/guide.ts). */
+    guide: {
+      heading: 'En la guía',
+      topics: {
+        tools: { title: 'Herramientas', reason: 'Cómo abrir una herramienta, su historial y qué es gratis.' },
+        privacy: {
+          title: 'Privacidad y datos',
+          reason: 'Qué se queda en tu ordenador y qué llega a nuestro servidor.',
+        },
+        pro: { title: 'Pro', reason: 'Opciones recordadas y el historial de tus herramientas.' },
+        projects: { title: 'Proyectos', reason: 'Tus repositorios, sus cambios y diffs, con el companion.' },
+      },
+    },
     /** /tools/: the tool pages by category. */
     index: {
       crumb: 'Herramientas',

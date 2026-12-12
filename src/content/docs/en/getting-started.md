@@ -25,7 +25,7 @@ use the feature that needs it — see [Privacy and data](/docs/privacy-and-data/
 
 The start page has one field, **Find a tool or search the web**: type a tool's name to open it, or anything else
 to search with your browser's own search engine. Paste text into it and **Open a tool for pasted text** suggests
-the tool that fits (a JSON document, a JWT, a timestamp).
+the tool that fits (a [JSON](/tools/json/) document, a [JWT](/tools/jwt/), a [Unix timestamp](/tools/unix-time/)).
 
 Below the field, rows you can turn on or off in **Settings → Start page**: My shortcuts, Tools, Most visited,
 Recently opened, Recently closed. The rows that read your browser (most visited sites, recently closed tabs) ask

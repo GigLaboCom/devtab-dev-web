@@ -18,10 +18,9 @@ account or the companion, and none is locked on the free plan.
 ## Every tool, one page each
 
 Each tool gets a page on this site with what it does, its settings with their defaults, its limits and a short film,
-listed by category on [the tools page](/tools/). For example:
+and most let you try the tool right there. All of them, by category, as on [the tools page](/tools/):
 
-- [JSON](/tools/json/) — format, validate and explore JSON.
-- [JWT](/tools/jwt/) — decode and check JSON Web Tokens.
+{{TOOLS_BY_CATEGORY}}
 
 ## History
 

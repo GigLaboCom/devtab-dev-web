@@ -1030,6 +1030,19 @@ export default {
       more: 'Dans chaque nouvel onglet, hors ligne, avec 40+ autres outils. Gratuit, sans compte.',
       licences: 'Licences tierces du code de l’outil',
     },
+    /** "In the guide" on a tool page: the guide's pages about the tool (src/lib/tools/guide.ts). */
+    guide: {
+      heading: 'Dans le guide',
+      topics: {
+        tools: { title: 'Outils', reason: 'Comment ouvrir un outil, son historique et ce qui est gratuit.' },
+        privacy: {
+          title: 'Confidentialité et données',
+          reason: 'Ce qui reste sur votre ordinateur et ce qui atteint notre serveur.',
+        },
+        pro: { title: 'Pro', reason: 'Les options mémorisées et l’historique de vos outils.' },
+        projects: { title: 'Projets', reason: 'Vos dépôts, leurs modifications et diffs, avec le companion.' },
+      },
+    },
     /** /tools/: the tool pages by category. */
     index: {
       crumb: 'Outils',

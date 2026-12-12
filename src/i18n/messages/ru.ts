@@ -1012,6 +1012,19 @@ export default {
       more: 'В каждой новой вкладке, офлайн, ещё 40+ инструментов. Бесплатно, без аккаунта.',
       licences: 'Лицензии сторонних компонентов в коде инструмента',
     },
+    /** "In the guide" on a tool page: the guide's pages about the tool (src/lib/tools/guide.ts). */
+    guide: {
+      heading: 'В руководстве',
+      topics: {
+        tools: { title: 'Инструменты', reason: 'Как открыть инструмент, его история и что бесплатно.' },
+        privacy: {
+          title: 'Конфиденциальность и данные',
+          reason: 'Что остаётся на вашем компьютере и что попадает на наш сервер.',
+        },
+        pro: { title: 'Pro', reason: 'Запоминаемые настройки и история ваших инструментов.' },
+        projects: { title: 'Проекты', reason: 'Ваши репозитории, их изменения и диффы, с компаньоном.' },
+      },
+    },
     /** /tools/: the tool pages by category. */
     index: {
       crumb: 'Инструменты',

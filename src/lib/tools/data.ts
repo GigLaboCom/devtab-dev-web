@@ -13,7 +13,10 @@ import type { ToolExport, ToolsIndex } from './docs';
 import { liveAssets, type LiveAssets, type LiveManifest } from './live';
 import type { MediaManifest } from './media';
 import { toolPage, type ToolPageModel } from './page';
-import { mayLink, toolIndex, toolListed, toolPages, type ToolPageEntry } from './pages';
+import { mayLink, toolIndex, toolIndexWith, toolListed, toolPages, toolPagesWith, type ToolPageEntry } from './pages';
+import { toolList } from './list';
+import type { DocsToolCategory } from '../docs/placeholders';
+import { docsPages } from '../docs/pages';
 
 const files = import.meta.glob<ToolExport>(['../../../tool-docs/v1/*.json', '!../../../tool-docs/v1/tools.json'], {
   eager: true,
@@ -63,8 +66,31 @@ export function toolModel(page: ToolPageEntry, locale: Locale): ToolPageModel {
       listPath: list && toolIndex ? getRelativeLocaleUrl(locale, toolIndex.path) : undefined,
       listed: list ? toolListed(page.id, locale) : false,
       media: toolMedia[page.id],
+      // The guide's pages in this language where they are written, else in theirs (English only for now).
+      guideOf: id => {
+        const doc = docsPages.find(entry => entry.id === id);
+        const its = doc && (doc.locales.includes(locale) ? locale : doc.locales[0]);
+        return doc && its ? { href: getRelativeLocaleUrl(its, doc.path) } : undefined;
+      },
     });
     models.set(key, model);
   }
   return model;
+}
+
+/**
+ * Every documented tool by category in a language, for the guide's list of tools (`{{TOOLS_BY_CATEGORY}}`,
+ * src/lib/docs/placeholders.ts): drafts too, for the guide names every tool; a link to a page this build does not
+ * make is left as its text there.
+ */
+export function toolsByCategory(locale: Locale): readonly DocsToolCategory[] {
+  const entry = toolIndexWith(toolPagesWith(true));
+  if (!entry || !entry.locales.includes(locale)) return [];
+  return toolList({
+    entry,
+    locale,
+    words: messages(locale).tools,
+    docOf: id => toolDocs[id],
+    hrefOf: page => getRelativeLocaleUrl(locale, page.path),
+  }).categories.map(category => ({ id: category.id, name: category.name, items: category.items }));
 }

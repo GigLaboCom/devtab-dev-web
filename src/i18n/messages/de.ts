@@ -1023,6 +1023,19 @@ export default {
       more: 'In jedem neuen Tab, offline, mit 40+ weiteren Tools. Kostenlos, ohne Konto.',
       licences: 'Lizenzen Dritter für den Code des Tools',
     },
+    /** "In the guide" on a tool page: the guide's pages about the tool (src/lib/tools/guide.ts). */
+    guide: {
+      heading: 'Im Handbuch',
+      topics: {
+        tools: { title: 'Tools', reason: 'Wie Sie ein Tool öffnen, sein Verlauf und was kostenlos ist.' },
+        privacy: {
+          title: 'Datenschutz und Daten',
+          reason: 'Was auf Ihrem Computer bleibt und was unseren Server erreicht.',
+        },
+        pro: { title: 'Pro', reason: 'Gemerkte Optionen und der Verlauf Ihrer Tools.' },
+        projects: { title: 'Projekte', reason: 'Ihre Repositories, ihre Änderungen und Diffs, mit dem Companion.' },
+      },
+    },
     /** /tools/: the tool pages by category. */
     index: {
       crumb: 'Tools',

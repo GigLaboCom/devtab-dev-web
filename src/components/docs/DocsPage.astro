@@ -18,7 +18,8 @@ import ToolCrumbs from '../tools/ToolCrumbs.astro';
 import WithAside from '../WithAside.astro';
 import { messages, type Locale } from '../../i18n';
 import { docsDocument } from '../../lib/docs/content';
-import { docsHtml, linkableToolPaths } from '../../lib/docs/placeholders';
+import { docsHtml, linkableToolPaths, toolsByCategoryHtml } from '../../lib/docs/placeholders';
+import { toolsByCategory } from '../../lib/tools/data';
 import { toolPages } from '../../lib/tools/pages';
 import { docsDefaultLocale, docsHome, docsIn, type DocsPageEntry } from '../../lib/docs/pages';
 import { docsPictures } from '../../lib/docs/pictures';
@@ -32,9 +33,13 @@ interface Props {
 const { locale, page } = Astro.props;
 const t = messages(locale);
 const doc = docsDocument(page, locale);
-// The text, its placeholders filled and its links to unpublished tool pages left as text (src/lib/docs/placeholders.ts).
+// The text, its placeholders filled (the tools by category in Tools) and its links to unpublished tool pages left as text
+// (src/lib/docs/placeholders.ts).
 // Its pictures (src/assets/docs/) as WebP sized for the column, the large ones opening large (src/lib/docs/pictures.ts).
-const html = await docsPictures(docsHtml(await doc.compiledContent(), linkableToolPaths(toolPages)), t.site.zoom.open);
+const html = await docsPictures(
+  docsHtml(toolsByCategoryHtml(await doc.compiledContent(), toolsByCategory(locale)), linkableToolPaths(toolPages)),
+  t.site.zoom.open,
+);
 const zooms = html.includes('data-zoom=');
 const front = doc.frontmatter;
 // The page's film on YouTube (front matter `youtube:`), behind the facade; its VideoObject points at YouTube.

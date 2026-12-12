@@ -24,7 +24,7 @@ import { plans } from '../lib/api/client';
 import { operator } from '../lib/operator';
 import { indexedPages, type IndexedPage } from '../lib/seo';
 import { getRelativeLocaleUrl } from 'astro:i18n';
-import { toolDocs, toolModel } from '../lib/tools/data';
+import { toolDocs, toolModel, toolsByCategory } from '../lib/tools/data';
 import { toolList } from '../lib/tools/list';
 import { toolIndex, toolPages, type ToolPageEntry } from '../lib/tools/pages';
 import { toolListTwin, toolTwin } from '../lib/tools/twin';
@@ -110,6 +110,7 @@ export const GET: APIRoute = async ({ params, site }) => {
       modified: page.modified[locale] ?? '',
       llms,
       linkable: linkableToolPaths(toolPages),
+      tools: toolsByCategory(locale),
       pictures: name => docsPictureFiles[`../assets/docs/${name.slice('/images/docs/'.length)}`]?.src,
     });
     return new Response(text, { headers: twinHeaders(locale, pageUrl, llms) });

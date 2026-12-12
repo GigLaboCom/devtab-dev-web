@@ -59,7 +59,8 @@ The **Commit** panel (⇧⌘2) lists your changes. Check the files to commit, wr
 (⌘Enter, Ctrl+Enter). A commit runs the repository's hooks with the environment the companion took from your login
 shell. **Undo last commit** takes the last commit back; rolling back a file discards its changes.
 
-**Next change** and **Previous change** move through the differences of a file.
+**Next change** and **Previous change** move through the differences of a file. To compare two texts outside a
+project, use **Compare code** ([Text Diff](/tools/text-diff/)).
 
 ## Fetch, pull, push and branches
 

@@ -1013,6 +1013,19 @@ export default {
       more: 'Tenha em cada nova guia, offline, com mais 40+ ferramentas. Grátis, sem conta.',
       licences: 'Licenças de terceiros do código da ferramenta',
     },
+    /** "In the guide" on a tool page: the guide's pages about the tool (src/lib/tools/guide.ts). */
+    guide: {
+      heading: 'No guia',
+      topics: {
+        tools: { title: 'Ferramentas', reason: 'Como abrir uma ferramenta, seu histórico e o que é grátis.' },
+        privacy: {
+          title: 'Privacidade e dados',
+          reason: 'O que fica no seu computador e o que chega ao nosso servidor.',
+        },
+        pro: { title: 'Pro', reason: 'Opções lembradas e o histórico das suas ferramentas.' },
+        projects: { title: 'Projetos', reason: 'Seus repositórios, as alterações e os diffs deles, com o companion.' },
+      },
+    },
     /** /tools/: the tool pages by category. */
     index: {
       crumb: 'Ferramentas',

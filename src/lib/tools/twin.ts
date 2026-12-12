@@ -96,6 +96,12 @@ export function toolTwin(input: ToolTwinInput): string {
           item =>
             `- ${item.href ? `[${plain(item.title)}](${absolute(item.href)})` : plain(item.title)}${item.reason ? `: ${plain(item.reason)}` : ''}`,
         );
+      case 'guide':
+        return [
+          `## ${plain(block.heading)}`,
+          '',
+          ...block.items.map(item => `- [${plain(item.title)}](${absolute(item.href)}): ${plain(item.reason)}`),
+        ];
       case 'video': {
         const video = block.video;
         if (!video) return [plain(block.caption), '', plain(words.videoPending)];

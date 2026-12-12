@@ -9,7 +9,7 @@
  *
  * Pure: the route passes the source and the addresses.
  */
-import { fillDocs } from './placeholders.ts';
+import { fillDocs, toolsByCategoryMarkdown, type DocsToolCategory } from './placeholders.ts';
 
 export interface DocsTwinInput {
   /** The Markdown file as written, front matter included. */
@@ -21,6 +21,8 @@ export interface DocsTwinInput {
   readonly modified: string;
   readonly llms: string;
   readonly linkable: (path: string) => boolean;
+  /** The tools by category, for `{{TOOLS_BY_CATEGORY}}` (src/lib/docs/placeholders.ts). */
+  readonly tools?: readonly DocsToolCategory[];
   /** A picture's published path (`/_astro/…`), by the name the Markdown gives it (`/images/docs/…`). */
   readonly pictures?: (name: string) => string | undefined;
 }
@@ -38,7 +40,7 @@ export function docsFrontmatter(source: string): Record<string, string> {
 
 export function docsTwin(input: DocsTwinInput): string {
   const front = docsFrontmatter(input.source);
-  const body = fillDocs(input.source.replace(/^---\n[\s\S]*?\n---\n/, ''))
+  const body = fillDocs(toolsByCategoryMarkdown(input.source.replace(/^---\n[\s\S]*?\n---\n/, ''), input.tools ?? []))
     .replace(/<!--[\s\S]*?-->\n*/g, '')
     .replace(/(!\[[^\]]*\]\()(\/images\/docs\/[^)\s]+)\)/g, (whole, start: string, name: string) => {
       const path = input.pictures?.(name);

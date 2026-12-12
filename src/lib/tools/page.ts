@@ -53,6 +53,7 @@ import {
   type ToolsIndex,
 } from './docs.ts';
 import { videoOf, type MediaFile, type ToolMedia, type ToolVideo } from './media.ts';
+import { GUIDE_PAGES, guideTopics, type GuideTopic } from './guide.ts';
 
 /** A piece of a line: text, the name of a control, emphasis, code, or a link (to a site path or another site). */
 export type Inline =
@@ -111,6 +112,18 @@ export type Block =
         /** Why to go there: the reason of the extension's links, in the page's language. */
         readonly reason: string;
         readonly href?: string;
+      }[];
+    }
+  | {
+      /** The pages of the guide the tool leads to (src/lib/tools/guide.ts). */
+      readonly t: 'guide';
+      readonly heading: string;
+      readonly items: readonly {
+        readonly topic: GuideTopic;
+        readonly title: string;
+        readonly reason: string;
+        /** In this page's language where the guide is written in it, else in English (as every link to the guide). */
+        readonly href: string;
       }[];
     }
   | {
@@ -180,6 +193,11 @@ export interface ToolWords {
     readonly loading: string;
     readonly more: string;
   };
+  /** "In the guide": the pages of the guide a tool page points to (src/lib/tools/guide.ts). */
+  readonly guide: {
+    readonly heading: string;
+    readonly topics: Readonly<Record<GuideTopic, { readonly title: string; readonly reason: string }>>;
+  };
 }
 
 export interface ToolPageInput {
@@ -194,6 +212,11 @@ export interface ToolPageInput {
   readonly listPath?: string | undefined;
   /** Whether that list shows this tool (its category's section, `#<category>`, is there). */
   readonly listed?: boolean;
+  /**
+   * A page of the guide by its id: its site path, in this language where it is written, else in the language it is;
+   * none, no "In the guide".
+   */
+  readonly guideOf?: (id: string) => { readonly href: string } | undefined;
   readonly media?: ToolMedia;
 }
 
@@ -632,6 +655,25 @@ export function toolPage(input: ToolPageInput): ToolPageModel {
     all: words.allTools,
     allHref: listPath,
   });
+  // Under the category: the guide's pages about this tool.
+  const guide = input.guideOf
+    ? guideTopics(doc).flatMap(topic => {
+        const target = input.guideOf?.(GUIDE_PAGES[topic]);
+        return target
+          ? [
+              {
+                topic,
+                ...words.guide.topics[topic],
+                href: target.href,
+              },
+            ]
+          : [];
+      })
+    : [];
+  if (guide.length > 0) {
+    const category = blocks.findIndex(block => block.t === 'category');
+    blocks.splice(category + 1, 0, { t: 'guide', heading: words.guide.heading, items: guide });
+  }
   const first = blocks[0];
   for (const field of does.keys()) {
     if (!doc.settings.some(setting => setting.field === field))

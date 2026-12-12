@@ -102,7 +102,7 @@ export function llmsTxt(input: LlmsInput): string {
     '- Every page lists its translations as `hreflang` alternates, and the sitemap repeats them.',
     ...(input.tools && input.tools.length > 0
       ? [
-          `- A tool page (${input.url(main, input.tools[0].path)}) describes one tool of the extension: what it does, its settings with their values and defaults, its limits and what stays on the computer; the settings, defaults and limits are read from the extension's code. A tool page exists only in the languages its text is written in, and lists only those as alternates; a page marked as a draft says so, and its text may change.`,
+          `- A tool page (${input.url(main, input.tools[0].path)}) describes one tool of the extension: what it does, its settings with their values and defaults, its limits and what stays on the computer; the settings, defaults and limits are read from the extension's code. A tool page exists only in the languages its text is written in, and lists only those as alternates; a page marked as a draft says so, and its text may change. Its foot links the guide's pages about the tool (Tools, and Privacy and data or Pro where they apply), and the guide's Tools page lists every tool by category.`,
         ]
       : []),
     ...(input.twin

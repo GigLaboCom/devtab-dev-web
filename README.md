@@ -963,6 +963,11 @@ are fixed: the extension links them.
   extension, set once in `src/lib/docs/placeholders.ts`
   (`storeExtensionId`); until the store gives it, the pages show
   `STORE_EXTENSION_ID_PENDING`.
+- `{{TOOLS_BY_CATEGORY}}`, a paragraph of its own (Tools has it), is the
+  list of every tool by category, from the tools' data (`toolsByCategory`
+  in `src/lib/tools/data.ts`, the same model as `/tools/`): a new tool is
+  listed by itself, on the page and in its twin. The other pages link the
+  tools they name with their own words (`[JSON](/tools/json/)`).
 - A link to a tool page that this build does not publish as no draft is
   shown as its text. A link out of the site opens apart with
   `rel="nofollow noopener"`. HTML comments in the Markdown are notes for
@@ -1019,6 +1024,17 @@ change, or Hugo's `lastmod` when the page gives one, never the build's) and
   the build. `{{logic:…}}` is a string of the tool's logic, shown as code;
   a link out (`[words](https://…)`, first sources only, which the extension
   checks) opens in a new tab with `rel="nofollow noopener"`.
+- **The tool pages and the guide lead to each other.** Under the category,
+  "In the guide" links one to three pages of the guide
+  (`src/lib/tools/guide.ts`, from the tool's facts, so a new tool needs
+  nothing): Tools always; Privacy and data where the tool handles secrets
+  (its history has secret kinds: a token, a password, a key); Pro where the tool writes
+  a history; a page named for the tool in `GUIDE_MORE` (Text Diff →
+  Projects). The words are `tools.guide`; the guide's page is in the
+  visitor's language where it is written, else in English.
+  The guide links back (above). `tests/cross-links.test.ts` holds both ways
+  and fails on any internal link of either build, in any language, that
+  leads nowhere.
 - **Links between the tools, the list and the breadcrumbs.** The extension's
   `packages/tools/docs/links.yaml` gives every tool its category and 3 to 5
   related tools, each with the reason to go there in the page's language;

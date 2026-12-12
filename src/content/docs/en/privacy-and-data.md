@@ -11,7 +11,8 @@ you do. The only requests it makes to our server are for Pro. The legal text is 
 ## What stays on your computer
 
 - The extension's settings, shortcuts, scratches and the history of your tools, in your browser profile.
-- Everything you paste into a tool: tools run in the browser and work offline.
+- Everything you paste into a tool: tools run in the browser and work offline. So do the tools on this site's
+  [tool pages](/tools/).
 - Your projects, files and terminal sessions: they never leave your computer. The companion opens no network port;
   only your git talks to your remotes when you push or fetch.
 

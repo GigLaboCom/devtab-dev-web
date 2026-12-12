@@ -1048,6 +1048,16 @@ const en = {
       more: 'Have it in every new tab, offline, with 40+ more tools. Free, no account.',
       licences: 'Third-party licences of the tool’s code',
     },
+    /** "In the guide" on a tool page: the guide's pages about the tool (src/lib/tools/guide.ts). */
+    guide: {
+      heading: 'In the guide',
+      topics: {
+        tools: { title: 'Tools', reason: 'How to open a tool, its history, and what is free.' },
+        privacy: { title: 'Privacy and data', reason: 'What stays on your computer, and what reaches our server.' },
+        pro: { title: 'Pro', reason: 'Remembered options and the history of your tools.' },
+        projects: { title: 'Projects', reason: 'Your repositories, their changes and diffs, with the companion.' },
+      },
+    },
     /** /tools/: the tool pages by category. */
     index: {
       crumb: 'Tools',

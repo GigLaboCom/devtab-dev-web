@@ -112,6 +112,25 @@ const headingClass: Record<number, string> = {
       </ul>
     );
   }
+  if (block.t === 'guide') {
+    return (
+      <nav class="mt-8" aria-labelledby={`guide-${block.items[0]?.topic ?? ''}`} data-tool-guide>
+        <h2 id={`guide-${block.items[0]?.topic ?? ''}`} class="text-lg font-semibold tracking-tight">
+          {block.heading}
+        </h2>
+        <ul class="mt-4 flex flex-col gap-4">
+          {block.items.map(item => (
+            <li>
+              <a href={item.href} class="font-semibold text-accent hover:text-foreground">
+                {item.title}
+              </a>
+              <p class="mt-1 text-sm leading-relaxed text-muted-foreground">{item.reason}</p>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    );
+  }
   if (block.t === 'video') return <ToolDemo locale={locale} block={block} />;
   if (block.t === 'category') {
     return (

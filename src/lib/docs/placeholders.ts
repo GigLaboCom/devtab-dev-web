@@ -63,3 +63,48 @@ export function linkableToolPaths(
   if (built.size > 0) built.add('/tools/');
   return (path: string) => !path.startsWith('/tools/') || built.has(path);
 }
+
+/**
+ * The tools by category, for `{{TOOLS_BY_CATEGORY}}` (a paragraph of its own in Tools, src/content/docs/<locale>/
+ * tools.md): every documented tool of the list of tools (src/lib/tools/list.ts) in the page's language, each linking
+ * its page. Built from the tools' data, so a new tool is listed by itself; a link to a page this build does not make
+ * is left as its text, as every link of the guide.
+ */
+export interface DocsToolCategory {
+  readonly id: string;
+  readonly name: string;
+  readonly items: readonly { readonly title: string; readonly summary: string; readonly href: string }[];
+}
+
+const TOOLS_BY_CATEGORY = '{{TOOLS_BY_CATEGORY}}';
+const escapeHtml = (value: string) =>
+  value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+/** The rendered page with the list in place of its paragraph. */
+export const toolsByCategoryHtml = (html: string, categories: readonly DocsToolCategory[]): string =>
+  html.replace(
+    `<p>${TOOLS_BY_CATEGORY}</p>`,
+    categories
+      .map(
+        category =>
+          `<h3 id="tools-${category.id}">${escapeHtml(category.name)}</h3>\n<ul>\n${category.items
+            .map(
+              item =>
+                `<li><a href="${escapeHtml(item.href)}">${escapeHtml(item.title)}</a> — ${escapeHtml(item.summary)}</li>`,
+            )
+            .join('\n')}\n</ul>`,
+      )
+      .join('\n'),
+  );
+
+/** The Markdown with the list in place of its paragraph (the page's twin). */
+export const toolsByCategoryMarkdown = (text: string, categories: readonly DocsToolCategory[]): string =>
+  text.replace(
+    TOOLS_BY_CATEGORY,
+    categories
+      .map(
+        category =>
+          `### ${category.name}\n\n${category.items.map(item => `- [${item.title}](${item.href}) — ${item.summary}`).join('\n')}`,
+      )
+      .join('\n\n'),
+  );

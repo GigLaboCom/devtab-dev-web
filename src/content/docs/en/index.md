@@ -5,8 +5,8 @@ section: Start
 description: How to use DevTab.Dev, the Chrome extension for developers, and its companion for macOS, Linux and Windows — projects, terminal, tools, Pro and your data.
 ---
 
-DevTab.Dev is a Chrome extension that turns every new tab into a developer's workspace: 40+ tools that work
-offline, a code comparison, a history of your work, and — with the free companion program on your computer —
+DevTab.Dev is a Chrome extension that turns every new tab into a developer's workspace: 40+ [tools](/tools/) that work
+offline, a [code comparison](/tools/text-diff/), a history of your work, and — with the free companion program on your computer —
 your projects, git and a terminal in the browser.
 
 ## Where to start
