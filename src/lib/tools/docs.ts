@@ -70,6 +70,15 @@ export interface Front {
 export interface TourStep {
   readonly id: string;
   readonly do: string;
+  /** Where the step acts (`ui:panes.input`); an object when it names a control inside another. */
+  readonly at?: unknown;
+  /** What a `paste` or `type` step puts in: a worked example's input. */
+  readonly text?: string;
+  /**
+   * What the extension's tour run checks after the step: among others a field's `value` — a worked example's
+   * result, checked on every run of the tours.
+   */
+  readonly expect?: readonly { readonly at?: unknown; readonly value?: unknown }[];
   readonly hold?: number;
   readonly silent?: boolean;
   readonly shot?: string;

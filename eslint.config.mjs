@@ -10,6 +10,8 @@ export default defineConfig(
     ignores: [
       'dist/',
       'dist-drafts/',
+      // The extension's live tools, built there (script/tool-web-sync.ts copies them with checksums).
+      'public/live/',
       '.astro/',
       'node_modules/',
       'target/',

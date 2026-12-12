@@ -997,6 +997,20 @@ export default {
     /** A tool page's foot: its category in the list of tools, and the whole list. */
     inCategory: 'Categoria: {category}',
     allTools: 'Todas as ferramentas',
+    /**
+     * The live tool on a tool page (docs/live-tools.md): its section's heading and note, the static example shown
+     * until the tool is on the page (and without script), the labels of a worked example's input and result where the
+     * tool's field has no name of its own, and the line with the store button under the tool.
+     */
+    live: {
+      heading: 'Experimente aqui',
+      note: 'A mesma ferramenta da extensão, funcionando nesta página: o que você colar fica no seu navegador.',
+      example: 'Exemplo',
+      input: 'Entrada',
+      result: 'Resultado',
+      loading: 'Carregando a ferramenta…',
+      more: 'Tenha em cada nova guia, offline, com mais 40+ ferramentas. Grátis, sem conta.',
+    },
     /** /tools/: the tool pages by category. */
     index: {
       crumb: 'Ferramentas',

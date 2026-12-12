@@ -1007,6 +1007,20 @@ export default {
     /** A tool page's foot: its category in the list of tools, and the whole list. */
     inCategory: 'Kategorie: {category}',
     allTools: 'Alle Tools',
+    /**
+     * The live tool on a tool page (docs/live-tools.md): its section's heading and note, the static example shown
+     * until the tool is on the page (and without script), the labels of a worked example's input and result where the
+     * tool's field has no name of its own, and the line with the store button under the tool.
+     */
+    live: {
+      heading: 'Hier ausprobieren',
+      note: 'Dasselbe Tool wie in der Erweiterung, direkt auf dieser Seite: Was Sie einfügen, bleibt in Ihrem Browser.',
+      example: 'Beispiel',
+      input: 'Eingabe',
+      result: 'Ergebnis',
+      loading: 'Tool wird geladen…',
+      more: 'In jedem neuen Tab, offline, mit 40+ weiteren Tools. Kostenlos, ohne Konto.',
+    },
     /** /tools/: the tool pages by category. */
     index: {
       crumb: 'Tools',

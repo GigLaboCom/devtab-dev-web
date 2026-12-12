@@ -1,5 +1,16 @@
 {
   "extends": "astro/tsconfigs/strict",
   "include": [".astro/types.d.ts", "**/*"],
-  "exclude": ["dist", "dist-drafts", "node_modules", "target", "api", "supabase", "contract", "config", ".sqlx"]
+  "exclude": [
+    "dist",
+    "dist-drafts",
+    "public/live",
+    "node_modules",
+    "target",
+    "api",
+    "supabase",
+    "contract",
+    "config",
+    ".sqlx"
+  ]
 }

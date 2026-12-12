@@ -54,7 +54,28 @@ export function toolTwin(input: ToolTwinInput): string {
       case 'paragraph':
         return [line(block.content)];
       case 'list':
-        return block.items.map((item, i) => `${block.ordered ? `${i + 1}.` : '-'} ${line(item.content)}`);
+        return block.items.flatMap((item, i) => {
+          const marker = block.ordered ? `${i + 1}.` : '-';
+          const indent = ' '.repeat(marker.length + 1);
+          // A step's worked example (src/lib/tools/page.ts): its input and its result as code under the step.
+          const parts = item.example
+            ? [item.example.input, item.example.result].filter(part => part !== undefined)
+            : [];
+          return [
+            `${marker} ${line(item.content)}`,
+            ...parts.flatMap(part => {
+              const fence = '`'.repeat(Math.max(3, ...[...part.text.matchAll(/`+/g)].map(run => run[0].length + 1)));
+              return [
+                '',
+                `${indent}${plain(part.label)}:`,
+                '',
+                `${indent}${fence}`,
+                ...part.text.split('\n').map(text => (text ? `${indent}${text}` : '')),
+                `${indent}${fence}`,
+              ];
+            }),
+          ];
+        });
       case 'settings': {
         const head = words.settingsTable;
         return [

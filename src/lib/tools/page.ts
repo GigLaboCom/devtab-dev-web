@@ -69,13 +69,36 @@ export interface SettingRow {
   readonly default: string;
 }
 
+/**
+ * A worked example of a step of the tool's tours (the extension's `tour.yaml`): what the step pastes or types, and the
+ * value a field holds after it, as the extension's tour run checks it on every run — never written by hand here. Each
+ * part is labelled with the field's name in the tool's catalogue (`ui:panes.result` → "Result"), or by the site's
+ * words where the field has none (`labelled: false`).
+ */
+export interface StepExample {
+  readonly input?: ExamplePart;
+  readonly result?: ExamplePart;
+}
+
+export interface ExamplePart {
+  readonly label: string;
+  readonly text: string;
+  /** False when the label is the site's `tools.live.input` or `result`: the field has no name in the catalogue. */
+  readonly labelled: boolean;
+}
+
 export type Block =
   | { readonly t: 'heading'; readonly level: number; readonly id?: string; readonly content: readonly Inline[] }
   | { readonly t: 'paragraph'; readonly content: readonly Inline[]; readonly lead?: boolean }
   | {
       readonly t: 'list';
       readonly ordered: boolean;
-      readonly items: readonly { readonly id?: string; readonly content: readonly Inline[] }[];
+      readonly items: readonly {
+        readonly id?: string;
+        readonly content: readonly Inline[];
+        /** A step's worked example, from the tour the extension runs (`{#step.<tour>.<step>}`). */
+        readonly example?: StepExample;
+      }[];
     }
   | { readonly t: 'settings'; readonly rows: readonly SettingRow[] }
   | { readonly t: 'limits'; readonly items: readonly string[] }
@@ -147,6 +170,16 @@ export interface ToolWords {
   readonly categories: Readonly<Record<string, string>>;
   readonly inCategory: string;
   readonly allTools: string;
+  /** The live tool on the page and the worked examples' labels where a field has no name of its own. */
+  readonly live: {
+    readonly heading: string;
+    readonly note: string;
+    readonly example: string;
+    readonly input: string;
+    readonly result: string;
+    readonly loading: string;
+    readonly more: string;
+  };
 }
 
 export interface ToolPageInput {
@@ -394,6 +427,31 @@ export function toolPage(input: ToolPageInput): ToolPageModel {
     ),
   );
   const htmlId = (id: string | undefined) => id?.replace(/\./g, '-');
+  /** A field's name from the tool's catalogue (`ui:panes.result`), or undefined for any other place. */
+  const fieldName = (at: unknown) =>
+    typeof at === 'string' && at.startsWith('ui:') ? wordText(doc.ui[code]?.[at.slice(3)]) : undefined;
+  const part = (at: unknown, text: string, fallback: string): ExamplePart => {
+    const name = fieldName(at);
+    return { label: name ?? fallback, text, labelled: name !== undefined };
+  };
+  /** Input fields: what a step pastes into is the example's input; a value checked there is not its result. */
+  const isInput = (at: unknown) => typeof at === 'string' && /(?:^|[.:])input$/.test(at);
+  /** The worked example of a list item `{#step.<tour>.<step>}`, from that step of the tour. */
+  const stepExample = (id: string | undefined): StepExample | undefined => {
+    const match = /^step\.([^.]+)\.([^.]+)$/.exec(id ?? '');
+    if (!match) return undefined;
+    const step = tours.find(tour => tour.id === match[1])?.steps.find(candidate => candidate.id === match[2]);
+    if (!step) return undefined;
+    const typed = (step.do === 'paste' || step.do === 'type') && typeof step.text === 'string' && step.text.trim();
+    const checked = step.expect?.find(
+      entry => typeof entry.value === 'string' && entry.value !== '' && !isInput(entry.at),
+    );
+    const example: StepExample = {
+      ...(typed ? { input: part(step.at, step.text as string, words.live.input) } : {}),
+      ...(checked ? { result: part(checked.at, checked.value as string, words.live.result) } : {}),
+    };
+    return example.input || example.result ? example : undefined;
+  };
   /** A tour's steps' captions, from the list items `{#step.<tour>.<step>}`, as they read. */
   const stepCaptions = (tour: string) =>
     raw.flatMap(block =>
@@ -546,7 +604,10 @@ export function toolPage(input: ToolPageInput): ToolPageModel {
         blocks.push({
           t: 'list',
           ordered: item.ordered,
-          items: item.items.map(entry => ({ id: htmlId(entry.id), content: inline(entry.text) })),
+          items: item.items.map(entry => {
+            const example = stepExample(entry.id);
+            return { id: htmlId(entry.id), content: inline(entry.text), ...(example ? { example } : {}) };
+          }),
         });
       }
     } else {

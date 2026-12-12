@@ -15,6 +15,7 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
 import ToolBlocks from '../../../components/tools/ToolBlocks.astro';
 import ToolCrumbs from '../../../components/tools/ToolCrumbs.astro';
 import ToolInline from '../../../components/tools/ToolInline.astro';
+import LiveTool from '../../../components/tools/LiveTool.astro';
 import WithAside from '../../../components/WithAside.astro';
 import GetExtension from '../../../components/GetExtension.astro';
 import GetToast from '../../../components/GetToast.astro';
@@ -22,7 +23,8 @@ import { storeUrl } from '../../../lib/store';
 import { inlineText, type Block } from '../../../lib/tools/page';
 import { getRelativeLocaleUrl } from 'astro:i18n';
 import { defaultLocale, localePath, messages, type Locale } from '../../../i18n';
-import { toolModel } from '../../../lib/tools/data';
+import { toolLive, toolModel } from '../../../lib/tools/data';
+import { firstExample } from '../../../lib/tools/live';
 import { toolLd } from '../../../lib/tools/ld';
 import { siteUrl } from '../../../lib/site';
 import { toolDefaultLocale, toolIndex, toolPages, type ToolPageEntry } from '../../../lib/tools/pages';
@@ -57,9 +59,19 @@ const main = model.blocks.filter(block => !inAside(block));
 const relatedHeading = model.blocks.find(block => block.t === 'heading' && block.id === 'related');
 const related = model.blocks.find(block => block.t === 'related');
 const category = model.blocks.filter(block => block.t === 'category');
-const sections = main.flatMap(block =>
-  block.t === 'heading' && block.level === 2 && block.id ? [{ id: block.id, text: inlineText(block.content) }] : [],
-);
+// The live tool (docs/live-tools.md), where the site's bundle carries this tool: right under the heading and the line
+// under it, before the video and the text, starting from the first worked example of the page's steps.
+const live = toolLive(page.id);
+const lead = main.findIndex(block => block.t === 'paragraph' && block.lead);
+const split = live ? (lead >= 0 ? lead + 1 : Math.min(1, main.length)) : main.length;
+const top = main.slice(0, split);
+const rest = main.slice(split);
+const sections = [
+  ...(live ? [{ id: 'try', text: t.live.heading }] : []),
+  ...main.flatMap(block =>
+    block.t === 'heading' && block.level === 2 && block.id ? [{ id: block.id, text: inlineText(block.content) }] : [],
+  ),
+];
 // The store button beside the text, after it and in the reminder: only once the listing is public (src/lib/store.ts).
 const get = messages(locale).site.get;
 const getLabel = messages(locale).landing.hero.ctaPrimary;
@@ -97,7 +109,9 @@ const breadcrumbs = [
             <span class="text-muted-foreground">{t.draftNote}</span>
           </p>
         )}
-        <ToolBlocks locale={locale} blocks={main} />
+        <ToolBlocks locale={locale} blocks={top} />
+        {live && <LiveTool locale={locale} tool={page.id} assets={live} example={firstExample(model.blocks)} />}
+        <ToolBlocks locale={locale} blocks={rest} />
         {storeUrl && (
           <div class="mt-14 flex flex-col items-center justify-between gap-5 rounded-2xl border border-border-strong bg-card px-6 py-7 text-center sm:flex-row sm:text-left">
             <div>

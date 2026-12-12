@@ -1032,6 +1032,20 @@ const en = {
     /** A tool page's foot: its category in the list of tools, and the whole list. */
     inCategory: 'Category: {category}',
     allTools: 'All tools',
+    /**
+     * The live tool on a tool page (docs/live-tools.md): its section's heading and note, the static example shown
+     * until the tool is on the page (and without script), the labels of a worked example's input and result where the
+     * tool's field has no name of its own, and the line with the store button under the tool.
+     */
+    live: {
+      heading: 'Try it here',
+      note: 'The same tool as in the extension, running in this page: what you paste stays in your browser.',
+      example: 'Example',
+      input: 'Input',
+      result: 'Result',
+      loading: 'Loading the tool…',
+      more: 'Have it in every new tab, offline, with 40+ more tools. Free, no account.',
+    },
     /** /tools/: the tool pages by category. */
     index: {
       crumb: 'Tools',

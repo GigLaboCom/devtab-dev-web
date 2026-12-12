@@ -15,3 +15,6 @@ src/lib/api/schema.gen.ts
 # Mail templates of the provider (Go templates), kept as written, like supabase/.
 mail/
 tool-docs/
+# The extension's live tools, built there and copied by script/tool-web-sync.ts with checksums.
+public/live/
+tool-web/

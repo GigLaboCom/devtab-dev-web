@@ -1,0 +1,83 @@
+---
+/**
+ * The live tool on a tool page (docs/live-tools.md): the extension's own
+ * tool, drawn into the page by src/scripts/live-tool.ts from the bundle in
+ * public/live/ (script/tool-web-sync.ts). Until it is there — and on a page
+ * read without script, by a search engine or an agent — the section shows
+ * the worked example the tool starts from: its input in a field the visitor
+ * may already edit, its result beside it, both as text in the HTML. The
+ * example is a step of the extension's tours, checked there on every run.
+ * Under it, the store button (only with the store's address,
+ * src/lib/store.ts).
+ */
+import GetExtension from '../GetExtension.astro';
+import { messages, type Locale } from '../../i18n';
+import { storeUrl } from '../../lib/store';
+import type { LiveAssets } from '../../lib/tools/live';
+import type { StepExample } from '../../lib/tools/page';
+
+interface Props {
+  locale: Locale;
+  tool: string;
+  assets: LiveAssets;
+  example?: Required<StepExample>;
+}
+
+const { locale, tool, assets, example } = Astro.props;
+const t = messages(locale).tools.live;
+const getLabel = messages(locale).landing.hero.ctaPrimary;
+const field =
+  'w-full rounded-lg border border-border bg-background px-3 py-2.5 font-mono text-[0.8125rem] leading-5 text-foreground';
+---
+
+<section
+  id="try"
+  aria-labelledby="try-heading"
+  class="mt-10"
+  data-live-tool={tool}
+  data-live-locale={locale}
+  data-live-entry={assets.entry}
+  data-live-css={assets.css}>
+  <h2 id="try-heading" class="text-2xl font-bold tracking-tight">
+    {t.heading}
+  </h2>
+  <p class="mt-2 text-sm leading-relaxed text-muted-foreground">{t.note}</p>
+  <div class="mt-5">
+    <div data-live-fallback class="rounded-2xl border border-border bg-card p-4">
+      <p class="font-mono text-[0.6875rem] font-semibold tracking-[0.18em] text-muted-foreground uppercase">
+        {t.example}
+      </p>
+      <div class="mt-3 grid gap-4 md:grid-cols-2">
+        <label class="flex min-w-0 flex-col gap-1.5">
+          <span class="text-sm font-semibold">{example?.input.label ?? t.input}</span>
+          <textarea
+            data-live-input
+            spellcheck="false"
+            rows="9"
+            class={`${field} resize-y`}>{example?.input.text ?? ''}</textarea>
+        </label>
+        {example && (
+          <div class="flex min-w-0 flex-col gap-1.5">
+            <span class="text-sm font-semibold">{example.result.label}</span>
+            <pre
+              class={`${field} m-0 min-h-[13.5rem] overflow-x-auto whitespace-pre`}><code>{example.result.text}</code></pre>
+          </div>
+        )}
+      </div>
+      <p data-live-status hidden role="status" class="mt-3 text-sm text-muted-foreground">
+        {t.loading}
+      </p>
+    </div>
+    <div data-live-slot hidden></div>
+  </div>
+  {storeUrl && (
+    <div class="mt-4 flex flex-col items-start justify-between gap-3 sm:flex-row sm:items-center">
+      <p class="text-sm text-muted-foreground">{t.more}</p>
+      <GetExtension locale={locale} label={getLabel} size="sm" note={false} class="shrink-0" />
+    </div>
+  )}
+</section>
+
+<script>
+  import '../../scripts/live-tool.ts';
+</script>

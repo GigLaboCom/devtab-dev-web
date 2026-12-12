@@ -996,6 +996,20 @@ export default {
     /** A tool page's foot: its category in the list of tools, and the whole list. */
     inCategory: 'Категория: {category}',
     allTools: 'Все инструменты',
+    /**
+     * The live tool on a tool page (docs/live-tools.md): its section's heading and note, the static example shown
+     * until the tool is on the page (and without script), the labels of a worked example's input and result where the
+     * tool's field has no name of its own, and the line with the store button under the tool.
+     */
+    live: {
+      heading: 'Попробуйте здесь',
+      note: 'Тот же инструмент, что и в расширении, работает прямо на этой странице: то, что вы вставляете, остаётся в вашем браузере.',
+      example: 'Пример',
+      input: 'Ввод',
+      result: 'Результат',
+      loading: 'Загрузка инструмента…',
+      more: 'В каждой новой вкладке, офлайн, ещё 40+ инструментов. Бесплатно, без аккаунта.',
+    },
     /** /tools/: the tool pages by category. */
     index: {
       crumb: 'Инструменты',

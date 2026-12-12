@@ -1,0 +1,117 @@
+{
+  "generator": "devtab tool-web v1 (scripts/tool-web.mjs)",
+  "version": 1,
+  "contract": 1,
+  "from": {
+    "version": "0.1.2",
+    "commit": "9126f7d6",
+    "dirty": false
+  },
+  "entry": "live-BWup_YLp.js",
+  "css": "live-db56a6c660.css",
+  "tools": [
+    "json"
+  ],
+  "files": {
+    "assets/json.worker-DGXBKPMr.js": {
+      "bytes": 8369,
+      "gzip": 3577,
+      "brotli": 3263
+    },
+    "chunks/JsonTool-DZWVW7np.js": {
+      "bytes": 166147,
+      "gzip": 55819,
+      "brotli": 49119
+    },
+    "chunks/de-CivBcYUy.js": {
+      "bytes": 3857,
+      "gzip": 1643,
+      "brotli": 1529
+    },
+    "chunks/de-Cup4n_Xb.js": {
+      "bytes": 692,
+      "gzip": 337,
+      "brotli": 317
+    },
+    "chunks/de-D4Yf96_1.js": {
+      "bytes": 534,
+      "gzip": 311,
+      "brotli": 288
+    },
+    "chunks/es-Bnuu-HUI.js": {
+      "bytes": 783,
+      "gzip": 356,
+      "brotli": 312
+    },
+    "chunks/es-CagJjaON.js": {
+      "bytes": 450,
+      "gzip": 284,
+      "brotli": 254
+    },
+    "chunks/es-ceoaFVv4.js": {
+      "bytes": 4250,
+      "gzip": 1643,
+      "brotli": 1446
+    },
+    "chunks/fr-DMSSZEwY.js": {
+      "bytes": 785,
+      "gzip": 352,
+      "brotli": 329
+    },
+    "chunks/fr-aKk_wNOy.js": {
+      "bytes": 4583,
+      "gzip": 1718,
+      "brotli": 1576
+    },
+    "chunks/fr-g48oXngR.js": {
+      "bytes": 526,
+      "gzip": 326,
+      "brotli": 290
+    },
+    "chunks/live-CBrvEVmG.js": {
+      "bytes": 246383,
+      "gzip": 78632,
+      "brotli": 67954
+    },
+    "chunks/pt_BR-67fn2oqZ.js": {
+      "bytes": 750,
+      "gzip": 341,
+      "brotli": 313
+    },
+    "chunks/pt_BR-CUnDeI2X.js": {
+      "bytes": 472,
+      "gzip": 298,
+      "brotli": 267
+    },
+    "chunks/pt_BR-Dx23GrmB.js": {
+      "bytes": 4210,
+      "gzip": 1651,
+      "brotli": 1509
+    },
+    "chunks/ru-BD1U_ufw.js": {
+      "bytes": 1155,
+      "gzip": 445,
+      "brotli": 371
+    },
+    "chunks/ru-CJ3X4l-J.js": {
+      "bytes": 6700,
+      "gzip": 2097,
+      "brotli": 1728
+    },
+    "chunks/ru-DuBz1B6H.js": {
+      "bytes": 672,
+      "gzip": 358,
+      "brotli": 275
+    },
+    "live-BWup_YLp.js": {
+      "bytes": 110,
+      "gzip": 114,
+      "brotli": 106
+    },
+    "live-db56a6c660.css": {
+      "bytes": 89410,
+      "gzip": 11889,
+      "brotli": 10043
+    }
+  }
+}

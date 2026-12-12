@@ -617,7 +617,12 @@ test('every tool page has a twin in its languages, the same text at both address
       assert.equal(headers.get('x-robots-tag'), null, where);
 
       const model = modelOf(page, locale);
-      const prose = body.replace(/^---\n[\s\S]*?\n---\n/, '').replace(/`[^`\n]*`/g, '');
+      // Prose: without the front matter, the inline code, and the fenced code of the steps' worked examples (an
+      // example of HTML Entities or of a regular expression is code, tags and braces included).
+      const prose = body
+        .replace(/^---\n[\s\S]*?\n---\n/, '')
+        .replace(/^( *)(`{3,})\n[\s\S]*?\n\1\2$/gm, '')
+        .replace(/`[^`\n]*`/g, '');
       assert.doesNotMatch(prose, /<\/?[a-z][a-z0-9-]*(?:\s[^>]*)?\/?>/i, `${where}: HTML`);
       assert.doesNotMatch(prose, /\{\{|\{#/, `${where}: an unresolved reference`);
       for (const [, target] of body.matchAll(/\]\(([^)]*)\)/g))

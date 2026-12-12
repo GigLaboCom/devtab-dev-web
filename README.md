@@ -124,6 +124,8 @@ src/lib/llms.ts           /llms.txt, the map of the site for agents
 src/lib/twins.ts          the Markdown twins of the indexed pages, and each page's body
 src/lib/tools/            the tool pages: the export's types, their list, Markdown to blocks, the twin, the media
 tool-docs/                the extension's tool documentation, copied by script/tool-docs-sync.ts with checksums
+tool-web/, public/live/    the extension's live tools (manifest, checksums; the files), by script/tool-web-sync.ts
+docs/live-tools.md        the live tools: how the tools' code reaches the site, all 44 tools, the plan
 src/lib/site.ts           the site's address
 src/lib/operator.ts       who provides the site (the legal notice), from the build's environment
 src/lib/legal.ts          the legal pages, in their order
@@ -147,6 +149,7 @@ src/styles/tokens.css     the design tokens (working values)
 src/styles/global.css     Tailwind, the token utilities and the style's shared pieces
 src/brand/                the owner's mark (icon-16/48/128.svg, as the extension's), the drawings (tile.ts), the icons and cards (icons.ts)
 script/tool-docs-sync.ts  brings the extension's tool documentation into tool-docs/ (or checks the copies)
+script/tool-web-sync.ts   brings the extension's live tools into public/live/ (or checks the copies)
 script/icons.ts           writes the icon set and the share cards into public/ from src/brand/
 .claude/skills/           the project's skills: structured data, llms.txt, twins, share cards, the page checklist
 tests/                    node:test, from the sources and from the build (dist/client/)
@@ -1079,6 +1082,48 @@ change, or Hugo's `lastmod` when the page gives one, never the build's) and
 
   The video is the browser's own player: a poster, no autoplay, no sound,
   the steps' captions as subtitles, and the same steps as text on the page.
+
+## Live tools
+
+A tool page whose tool the extension's live bundle carries shows the
+working tool itself, the extension's own code, above its text: the
+section "Try it here" (`src/components/tools/LiveTool.astro`). The design,
+the table of all tools and the plan are in `docs/live-tools.md`.
+
+- **The code** is built by the extension (`packages/tools/web`,
+  `scripts/tool-web.mjs`) and brought here with its checksums, as the tool
+  documentation is; the site imports nothing of the extension:
+
+  ```bash
+  node script/tool-web-sync.ts <clone of the extension>  # runs its scripts/tool-web.mjs into a temporary folder, takes it
+  node script/tool-web-sync.ts --from=<bundle folder>     # takes a bundle already written
+  node script/tool-web-sync.ts --check                    # the copies against tool-web/SOURCES.sha256 (pnpm test does it)
+  ```
+
+  It writes the files to `public/live/` (names carry their content's
+  hash), the manifest to `tool-web/manifest.json` (not served) and
+  `tool-web/SOURCES.sha256`. Commit them together; never edit them by hand.
+  A bundle of another contract (`LIVE_CONTRACT`, `src/lib/tools/live.ts`)
+  is refused.
+
+- **The page first.** Until the tool is there, and without script, the
+  section shows a worked example as text: its input in a field and its
+  result. `src/scripts/live-tool.ts` loads the bundle when the section
+  comes near the screen and the browser is idle, or at once when the
+  visitor touches the example; then the tool replaces the example, starting
+  from it, in the page's language and light or dark mode. If anything
+  fails, the example stays.
+- **Isolation.** The tool lives in a frame of its own (`.dt-live`); its
+  stylesheet is scoped to it by the extension's build, names no face (the
+  site's show through) and styles nothing else. The policy does not change:
+  every file comes from `/live/` on the site's own host, the JSON tool's
+  worker too.
+- **Worked examples.** Every step of a page's "step by step" whose step in
+  the extension's tour pastes a text or checks a field's value shows them as
+  code, on the page and in its twin (`src/lib/tools/page.ts`); the tours run
+  in the extension, so the examples are checked there.
+- **Analytics**, with a build that has them: `live_tool_ready`,
+  `live_tool_use` and `live_tool_copy`, each with `tool`.
 
 ## Site address
 

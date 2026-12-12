@@ -5,6 +5,9 @@
 @source not '../../{api,supabase,contract,config,.sqlx,.github}';
 @source not '../../script/{api-*,db-*,auth-up,site-server,e2e-*,check-all,check-migrations,contract-sync,gen,sqlx-prepare,lib}';
 @source not '../lib/api/schema.gen.ts';
+/* The live tools' bundle (script/tool-web-sync.ts): its own classes, scoped to its frame; none of them is the site's. */
+@source not '../../public/live';
+@source not '../../tool-web';
 @source not '../../tests/{csp.ts,html.ts,server.test.ts,no-secrets.test.ts,fixtures}';
 @source not '../../{Cargo.toml,Cargo.lock,rust-toolchain.toml,clippy.toml,deny.toml}';
 

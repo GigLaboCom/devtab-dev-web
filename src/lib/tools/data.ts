@@ -10,6 +10,7 @@ import { getRelativeLocaleUrl } from 'astro:i18n';
 import index from '../../../tool-docs/v1/tools.json' with { type: 'json' };
 import { messages, type Locale } from '../../i18n';
 import type { ToolExport, ToolsIndex } from './docs';
+import { liveAssets, type LiveAssets, type LiveManifest } from './live';
 import type { MediaManifest } from './media';
 import { toolPage, type ToolPageModel } from './page';
 import { mayLink, toolIndex, toolListed, toolPages, type ToolPageEntry } from './pages';
@@ -26,6 +27,14 @@ export const toolDocs: Readonly<Record<string, ToolExport>> = Object.fromEntries
 
 /** Every tool's order, title and summary, for the links between pages. */
 export const toolsIndex = index as ToolsIndex;
+
+/** The live tools' bundle (tool-web/manifest.json, script/tool-web-sync.ts), when the site has one. */
+const liveManifest = Object.values(
+  import.meta.glob<LiveManifest>('../../../tool-web/manifest.json', { eager: true, import: 'default' }),
+)[0];
+
+/** The bundle's addresses for a tool it carries (docs/live-tools.md); undefined: the page shows no live tool. */
+export const toolLive = (id: string): LiveAssets | undefined => liveAssets(liveManifest, id);
 
 /** What this build publishes of the media (none without `DEVTAB_TOOL_MEDIA`). */
 export const toolMedia: MediaManifest = JSON.parse(import.meta.env.DEVTAB_TOOL_MEDIA_MANIFEST || '{}') as MediaManifest;
