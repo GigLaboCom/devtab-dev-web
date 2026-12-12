@@ -18,3 +18,4 @@ tool-docs/
 # The extension's live tools, built there and copied by script/tool-web-sync.ts with checksums.
 public/live/
 tool-web/
+src/styles/live-heights.css

@@ -3,8 +3,9 @@
  * `/tools/<slug>/`, in the languages its text is written in (decision D74: a
  * language without the tool's own words gets no page, never an English
  * stand-in). `tool-docs/pages.json`, written by `script/tool-docs-sync.ts`,
- * gives each page's address, its languages and, per language, the day what
- * it shows last changed: the sitemap's `<lastmod>`, the structured data's
+ * gives each page's address, its languages and, per language, the day its
+ * text last changed; with the day of the site's own part of the pages
+ * (toolPageFramingModified), the day what it shows last changed: the sitemap's `<lastmod>`, the structured data's
  * `dateModified` and /llms.txt read it, as `modified` of `src/lib/pages.ts`.
  *
  * A page whose front matter says `draft: true` is built only when the build
@@ -45,6 +46,13 @@ interface PagesRecord {
 }
 
 /**
+ * The day what the site itself adds to every tool page last changed what the pages show: the tool working in the page
+ * ("Try it here") and the worked examples of the steps (docs/live-tools.md). A page's date is the newer of this and its
+ * text's own day.
+ */
+export const toolPageFramingModified = '2026-12-12';
+
+/**
  * The tool pages a build makes: with `drafts`, every page in every language
  * it is written in; without, a language whose page is a draft is left out,
  * and a page left with no language is no page (Hugo's `--buildDrafts`).
@@ -57,7 +65,10 @@ export function toolPagesWith(drafts: boolean): readonly ToolPageEntry[] {
       path: `tools/${page.slug}/`,
       locales: locales.filter(locale => locale in page.locales && (drafts || !page.locales[locale].draft)),
       modified: Object.fromEntries(
-        Object.entries(page.locales).map(([locale, { modified }]) => [locale, modified]),
+        Object.entries(page.locales).map(([locale, { modified }]) => [
+          locale,
+          modified > toolPageFramingModified ? modified : toolPageFramingModified,
+        ]),
       ) as Partial<Record<Locale, string>>,
       drafts: locales.filter(locale => page.locales[locale]?.draft === true),
     }))

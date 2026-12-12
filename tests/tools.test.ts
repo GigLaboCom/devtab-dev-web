@@ -68,6 +68,8 @@ const origin = new URL(siteUrl).origin;
 const prefix = (locale: string) => (locale === defaultLocale ? '' : `${locale.toLowerCase()}/`);
 const docOf = (id: string) => JSON.parse(readFileSync(join(root, 'tool-docs/v1', `${id}.json`), 'utf8')) as ToolExport;
 const index = JSON.parse(readFileSync(join(root, 'tool-docs/v1/tools.json'), 'utf8')) as ToolsIndex;
+/** The tools the live bundle carries (tool-web/manifest.json): their pages carry the tool working, and say so. */
+const liveTools = (JSON.parse(readFileSync(join(root, 'tool-web/manifest.json'), 'utf8')) as { tools: string[] }).tools;
 
 /** A page's blocks as the build makes them (src/lib/tools/data.ts), without media. */
 function modelOf(page: ToolPageEntry, locale: Locale, media?: Parameters<typeof toolPage>[0]['media']): ToolPageModel {
@@ -201,7 +203,12 @@ test('every tool page shows its head, alternates among its own languages, and it
             { name: model.title, url: urlOf(locale, page.path) },
           ],
           // The questions as the page shows them: each heading and the text under it, read from the HTML.
-          tool: { name: model.heading, description: model.summary, faq: visibleQuestions(html) },
+          tool: {
+            name: model.heading,
+            description: model.summary,
+            faq: visibleQuestions(html),
+            live: liveTools.includes(page.id) ? t.tools.live.note : undefined,
+          },
         }),
         [],
         `${where}: JSON-LD`,
@@ -229,12 +236,14 @@ test('a draft shows its mark; every reference is resolved; every setting of the 
       const html = readFileSync(join(dist, where, 'index.html'), 'utf8');
       const main = text(html.replace(/^[\s\S]*<main\b/, '<main').replace(/<\/main>[\s\S]*$/, ''));
       assert.equal(main.includes(t.draftNote), model.draft, `${where}: the draft's mark`);
-      // Code is shown as written: `{...{ '@click': 'go()' }}` on HTML to JSX is JSX, not a reference.
+      // Code is shown as written: `{...{ '@click': 'go()' }}` on HTML to JSX is JSX, not a reference; so is the
+      // example in the live tool's field (`{"city":"Paris"}}` on JSON to CSV).
       const prose = text(
         html
           .replace(/^[\s\S]*<main\b/, '<main')
           .replace(/<\/main>[\s\S]*$/, '')
-          .replace(/<code\b[^>]*>[\s\S]*?<\/code>/g, ''),
+          .replace(/<code\b[^>]*>[\s\S]*?<\/code>/g, '')
+          .replace(/<textarea\b[^>]*>[\s\S]*?<\/textarea>/g, ''),
       );
       assert.doesNotMatch(prose, /\{\{|\{#|\}\}/, `${where}: an unresolved reference`);
       const settings = model.blocks.find(block => block.t === 'settings');

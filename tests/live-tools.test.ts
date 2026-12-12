@@ -7,7 +7,9 @@
  * which the build serves; a page of a tool the bundle does not carry has
  * no such section; the steps' worked examples come from the extension's
  * tours, on the page and in its twin; the stylesheet styles nothing outside
- * the tool's frame.
+ * the tool's frame; what a tool needs of the policy is on its own pages and
+ * on no other; every tool has the room it takes kept on its page; the
+ * third-party notices are served where the pages link them.
  */
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
@@ -16,10 +18,21 @@ import { join } from 'node:path';
 import test from 'node:test';
 import { type Locale } from '../src/i18n/config.ts';
 import { type ToolExport, type ToolsIndex } from '../src/lib/tools/docs.ts';
-import { firstExample, LIVE_BASE, LIVE_CONTRACT, liveAssets, type LiveManifest } from '../src/lib/tools/live.ts';
+import { locales } from '../src/i18n/config.ts';
+import {
+  firstExample,
+  LIVE_BASE,
+  LIVE_CONTRACT,
+  LIVE_NEEDS,
+  LIVE_NOTICES,
+  liveAssets,
+  NEED_SOURCES,
+  type LiveManifest,
+} from '../src/lib/tools/live.ts';
 import { toolPage } from '../src/lib/tools/page.ts';
 import { toolPagesWith } from '../src/lib/tools/pages.ts';
 import { toolTwin } from '../src/lib/tools/twin.ts';
+import { directives, staticHeaderPolicies } from './csp.ts';
 import { text } from './html.ts';
 import { catalogues, pathOf } from './seo.ts';
 
@@ -38,20 +51,87 @@ test('the copies of the live tools agree with tool-web/SOURCES.sha256', () => {
   assert.match(out, /agree with tool-web\/SOURCES\.sha256/);
 });
 
-test('the bundle speaks this site’s contract, carries JSON, and every file it lists is served by the build', () => {
+test('the bundle speaks this site’s contract, carries every tool but Text Diff, and the build serves every file', () => {
   assert.equal(manifest.contract, LIVE_CONTRACT);
-  assert.ok(manifest.tools.includes('json'));
+  assert.deepEqual(
+    [...manifest.tools].sort(),
+    toolPages
+      .map(page => page.id)
+      .filter(id => id !== 'text-diff')
+      .sort(),
+  );
   assert.ok(manifest.files[manifest.entry] && manifest.files[manifest.css], 'the entry and the stylesheet are listed');
   for (const file of Object.keys(manifest.files)) {
     assert.ok(existsSync(join(root, 'public/live', file)), `public/live/${file}`);
     assert.ok(existsSync(join(dist, 'live', file)), `the build serves /live/${file}`);
   }
+  for (const [tool, files] of Object.entries(manifest.pages))
+    for (const file of files) assert.ok(manifest.files[file], `${tool}: ${file}`);
   assert.deepEqual(liveAssets(manifest, 'json'), {
     entry: `${LIVE_BASE}${manifest.entry}`,
     css: `${LIVE_BASE}${manifest.css}`,
+    notices: LIVE_NOTICES,
+    needs: [],
   });
+  assert.deepEqual(liveAssets(manifest, 'hash')?.needs, ['wasm']);
   assert.equal(liveAssets(manifest, 'no-such-tool'), undefined);
   assert.throws(() => liveAssets({ ...manifest, contract: LIVE_CONTRACT + 1 }, 'json'), /contract/);
+});
+
+test('the third-party notices of the bundle are served where every page’s footer and every live tool link them', () => {
+  assert.equal(`${LIVE_BASE}${manifest.notices}`, LIVE_NOTICES);
+  const notices = readFileSync(join(dist, LIVE_NOTICES), 'utf8');
+  for (const name of ['react', 'react-dom', '@radix-ui/react-select', 'hash-wasm'])
+    assert.ok(
+      notices.split('\n').some(line => line.startsWith(`* ${name} `)),
+      name,
+    );
+  assert.ok(htmlOf('en', '').includes(`href="${LIVE_NOTICES}"`), 'the footer');
+  assert.ok(htmlOf('ru', 'tools/json/').includes(`href="${LIVE_NOTICES}"`), 'the tool');
+});
+
+test('what a tool needs of the policy is on its own pages, in every language, and on no other page', () => {
+  const policies = staticHeaderPolicies(join(root, 'dist-drafts/_headers.json'));
+  const needed = new Map<string, string[]>();
+  for (const page of toolPages)
+    for (const locale of page.locales)
+      needed.set(
+        pathOf(locale, page.path),
+        (LIVE_NEEDS[page.id] ?? []).map(need => `${NEED_SOURCES[need].directive} ${NEED_SOURCES[need].source}`),
+      );
+  for (const [tool, needs] of Object.entries(LIVE_NEEDS)) {
+    const page = toolPages.find(entry => entry.id === tool);
+    assert.ok(page && manifest.tools.includes(tool), tool);
+    assert.equal(page.locales.length, locales.length, `${tool}: in every language`);
+    assert.ok(needs.length > 0);
+  }
+  let checked = 0;
+  for (const [path, policy] of policies) {
+    const found = directives(policy);
+    const has = Object.values(NEED_SOURCES)
+      .filter(({ directive, source }) => found.get(directive)?.includes(source))
+      .map(({ directive, source }) => `${directive} ${source}`);
+    assert.deepEqual(has.sort(), (needed.get(path) ?? []).sort(), path);
+    if (has.length > 0) assert.ok(found.get(has[0].split(' ')[0])?.includes("'self'"), `${path}: still 'self'`);
+    checked += 1;
+  }
+  assert.ok(checked > toolPages.length * 2, `${checked} pages`);
+  const withNeeds = [...needed.values()].filter(list => list.length > 0).length;
+  assert.equal(withNeeds, Object.keys(LIVE_NEEDS).length * locales.length);
+});
+
+test('every live tool has the room it takes kept on its page, at each width', () => {
+  const css = readFileSync(join(root, 'src/styles/live-heights.css'), 'utf8');
+  for (const tool of manifest.tools) {
+    const rules = [
+      ...css.matchAll(
+        new RegExp(`\\[data-live-tool='${tool}'\\] \\[data-live-box\\] \\{ min-height: (\\d+)px; \\}`, 'g'),
+      ),
+    ];
+    assert.equal(rules.length, 3, `${tool}: three widths`);
+    for (const [, height] of rules) assert.ok(Number(height) > 100, `${tool}: ${height}px`);
+  }
+  assert.match(css, /^@media \(scripting: enabled\) \{/m);
 });
 
 /** A selector list split at its own commas: not inside parentheses, not escaped (`.max-h-\\[min\\(a\\,b\\)\\]`). */
@@ -84,29 +164,37 @@ test('the stylesheet styles nothing outside the tool’s frame and names no face
 });
 
 test('a page whose tool the bundle carries shows it live, starting from its worked example, in every language', () => {
-  const page = toolPages.find(entry => entry.id === 'json');
-  assert.ok(page);
-  for (const locale of page.locales) {
-    const html = htmlOf(locale, page.path);
-    const island = /<section[^>]*data-live-tool="json"[^>]*>([\s\S]*?)<\/section>/.exec(html);
-    assert.ok(island, `${locale}: the live section`);
-    assert.match(island[0], new RegExp(`data-live-entry="${LIVE_BASE}${manifest.entry}"`));
-    assert.match(island[0], new RegExp(`data-live-css="${LIVE_BASE}${manifest.css}"`));
-    assert.match(island[0], new RegExp(`data-live-locale="${locale}"`));
-    const live = catalogues[locale].tools.live;
-    assert.ok(text(island[1]).includes(live.heading), `${locale}: its heading`);
-    const example = firstExample(modelOf('json', locale).blocks);
-    assert.ok(example, `${locale}: a worked example`);
-    // The example as text in the HTML: what a page read without script, a search engine or an agent sees.
-    const fallback = text(island[1]);
-    for (const part of [example.input, example.result]) {
-      assert.ok(fallback.includes(part.label), `${locale}: ${part.label}`);
-      assert.ok(fallback.includes(text(part.text)), `${locale}: the example's ${part.label}`);
+  let examples = 0;
+  for (const page of toolPages.filter(entry => manifest.tools.includes(entry.id))) {
+    for (const locale of page.locales) {
+      const where = `${page.id} (${locale})`;
+      const html = htmlOf(locale, page.path);
+      const island = new RegExp(`<section[^>]*data-live-tool="${page.id}"[^>]*>([\\s\\S]*?)</section>`).exec(html);
+      assert.ok(island, `${where}: the live section`);
+      assert.ok(island[0].includes(`data-live-entry="${LIVE_BASE}${manifest.entry}"`), where);
+      assert.ok(island[0].includes(`data-live-css="${LIVE_BASE}${manifest.css}"`), where);
+      assert.ok(island[0].includes(`data-live-locale="${locale}"`), where);
+      const live = catalogues[locale].tools.live;
+      assert.ok(text(island[1]).includes(live.heading), `${where}: its heading`);
+      // The example as text in the HTML: what a page read without script, a search engine or an agent sees.
+      const example = firstExample(modelOf(page.id, locale).blocks);
+      const fallback = text(island[1]);
+      for (const part of [example?.input, example?.result]) {
+        if (!part) continue;
+        assert.ok(fallback.includes(part.label), `${where}: ${part.label}`);
+        assert.ok(
+          fallback.includes(part.text.replace(/[ \t\n\r\f\v]+/g, ' ').trim()),
+          `${where}: the example's ${part.label}`,
+        );
+      }
+      if (example) examples += 1;
+      // In the table of contents, before the page's own sections.
+      assert.match(html, /href="#try"/, `${where}: the table of contents names it`);
+      const how = html.indexOf('id="how"');
+      assert.ok(how < 0 || html.indexOf('data-live-tool') < how, `${where}: above the text`);
     }
-    // In the table of contents, before the page's own sections.
-    assert.match(html, /href="#try"/, `${locale}: the table of contents names it`);
-    assert.ok(html.indexOf('data-live-tool') < html.indexOf('id="how"'), `${locale}: above the text`);
   }
+  assert.ok(examples > manifest.tools.length * 4, `${examples} pages start from an example`);
 });
 
 test('a page of a tool the bundle does not carry has no live section', () => {
@@ -157,7 +245,7 @@ test('the worked examples are on the page and in its twin, as code', () => {
     llms: 'https://devtab.dev/llms.txt',
   });
   const example = firstExample(model.blocks);
-  assert.ok(example);
+  assert.ok(example?.input && example.result);
   assert.ok(twin.includes(`   ${example.input.label}:\n\n   \`\`\`\n   ${example.input.text}\n   \`\`\``));
   assert.ok(twin.includes(`   ${example.result.text.split('\n').join('\n   ')}\n   \`\`\``));
 });

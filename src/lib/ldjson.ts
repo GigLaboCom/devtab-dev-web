@@ -15,6 +15,8 @@
  *   (`BrowserApplication`) application by name and description, and its
  *   listing in the Chrome Web Store as `installUrl` once there is one;
  * - on a tool page (`tool`, src/lib/tools/ld.ts): the tool as a
+ *   `WebApplication` when the page carries it working (`#try`, with a
+ *   `UseAction` there), and as a
  *   `SoftwareApplication` (`DeveloperApplication`, in Chrome) by the page's
  *   heading and the line under it, `installUrl` the same listing; its film as a `VideoObject` when the build
  *   publishes it with its poster (name, steps, poster, file, length, the
@@ -83,6 +85,11 @@ export interface ToolLd {
   };
   /** The questions and answers; an answer is the small HTML a FAQ answer may hold. */
   faq: readonly { question: string; answer: string }[];
+  /**
+   * The tool working in the page itself (docs/live-tools.md), when the page carries it: the section's line under its
+   * heading. A `WebApplication` at the section (`#try`), free, with the action of using it there.
+   */
+  live?: { description: string };
 }
 
 /** A length in seconds as ISO 8601: `PT22S`, `PT1M54S`. */
@@ -233,6 +240,22 @@ export function pageGraph(input: LdJsonInput): { '@context': string; '@graph': N
             }
           : {}),
         publisher: { '@id': organization },
+      });
+    }
+    if (tool.live) {
+      graph.push({
+        '@type': 'WebApplication',
+        '@id': `${input.url}#web-app`,
+        name: tool.name,
+        description: tool.live.description,
+        applicationCategory: 'DeveloperApplication',
+        browserRequirements: 'Requires JavaScript.',
+        url: `${input.url}#try`,
+        inLanguage: input.locale,
+        isAccessibleForFree: true,
+        isPartOf: { '@id': webpage },
+        publisher: { '@id': organization },
+        potentialAction: { '@type': 'UseAction', target: `${input.url}#try` },
       });
     }
     if (tool.faq.length > 0) {

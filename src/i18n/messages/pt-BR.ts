@@ -872,6 +872,7 @@ export default {
       companion: 'Baixar o app complementar',
       repoCompanion: 'App complementar',
       repoWebsite: 'Site',
+      thirdParty: 'Licenças de terceiros',
       licence: 'FCL-1.0-ALv2',
       rights: '© 2026 DevTab.Dev. Todos os direitos reservados.',
     },
@@ -1010,6 +1011,7 @@ export default {
       result: 'Resultado',
       loading: 'Carregando a ferramenta…',
       more: 'Tenha em cada nova guia, offline, com mais 40+ ferramentas. Grátis, sem conta.',
+      licences: 'Licenças de terceiros do código da ferramenta',
     },
     /** /tools/: the tool pages by category. */
     index: {

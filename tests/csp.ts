@@ -71,6 +71,10 @@ export function cspProblems(html: string, policy = metaPolicy(html)): string[] {
     for (const source of sources) {
       if (analyticsHosts.has(source)) continue;
       if (source === promoOrigin && (name === 'img-src' || name === 'media-src')) continue;
+      // What a live tool needs on its own page (LIVE_NEEDS, src/lib/tools/live.ts); tests/live-tools.test.ts holds
+      // these to exactly the pages of the tools that need them.
+      if ((name === 'img-src' && source === 'blob:') || (name === 'script-src' && source === "'wasm-unsafe-eval'"))
+        continue;
       if (!/^'(self|none|sha256-[A-Za-z0-9+/=]+)'$/.test(source)) problems.push(`${name} allows ${source}`);
     }
   }

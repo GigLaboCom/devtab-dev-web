@@ -9,6 +9,8 @@
  *   under it), the poster, the file, its length as the caption rounds it, and
  *   the page's date in this language as the day it was put up, and its
  *   subtitles in this language when the build publishes them;
+ * - the tool working in the page, when the page carries it: the line under
+ *   the section's heading;
  * - its questions and answers, as the `{#faq}` section writes them: the
  *   answer as the small HTML a FAQ answer may hold (paragraphs, lists, links,
  *   emphasis), the code and the names of controls as their text.
@@ -68,9 +70,11 @@ export interface ToolLdInput {
   readonly origin: string;
   /** YYYY-MM-DD: the page's date in this language. */
   readonly modified: string;
+  /** The line under "Try it here", when the page carries the tool working (src/components/tools/LiveTool.astro). */
+  readonly live?: string;
 }
 
-export function toolLd({ model, origin, modified }: ToolLdInput): ToolLd {
+export function toolLd({ model, origin, modified, live }: ToolLdInput): ToolLd {
   const absolute = (href: string) => new URL(href, origin).href;
   const demo = model.blocks.find(block => block.t === 'video');
   const film = demo?.t === 'video' ? demo : undefined;
@@ -91,6 +95,7 @@ export function toolLd({ model, origin, modified }: ToolLdInput): ToolLd {
           },
         }
       : {}),
+    ...(live ? { live: { description: live } } : {}),
     faq: model.faq.map(entry => ({
       question: inlineText(entry.question),
       answer: answerHtml(entry.answer, absolute),

@@ -87,6 +87,8 @@ export interface ExpectedPage {
     description: string;
     faq: { question: string; answer: string }[];
     video?: { name: string; thumbnailUrl: string; contentUrl: string; uploadDate: string; captionUrl?: string };
+    /** The line under "Try it here", when the page carries the tool working. */
+    live?: string;
   };
 }
 
@@ -228,6 +230,22 @@ export function ldJsonProblems(html: string, expected: ExpectedPage): string[] {
     if (app.operatingSystem !== 'Chrome') problems.push('operatingSystem is not Chrome');
   } else if (software.length > 0) {
     problems.push('a SoftwareApplication off the home page and the tool pages');
+  }
+
+  // The tool working in the page: a free WebApplication at its section, with the action of using it there.
+  const web = byType('WebApplication');
+  if (expected.tool?.live) {
+    const app = one('WebApplication');
+    const at = `${expected.url}#try`;
+    if (app.name !== expected.tool.name) problems.push(`the web application is ${String(app.name)}`);
+    if (app.description !== expected.tool.live) problems.push("the web application's description is not the section's");
+    if (app.url !== at) problems.push(`the web application is at ${String(app.url)}, not ${at}`);
+    if (app.isAccessibleForFree !== true) problems.push('the web application is not free');
+    const action = app.potentialAction as Node | undefined;
+    if (action?.['@type'] !== 'UseAction' || action.target !== at)
+      problems.push(`the web application's action is ${JSON.stringify(action)}`);
+  } else if (web.length > 0) {
+    problems.push('a WebApplication on a page without the tool working in it');
   }
 
   const faqs = byType('FAQPage');

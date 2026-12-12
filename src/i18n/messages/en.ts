@@ -894,6 +894,7 @@ const en = {
       companion: 'Download the companion',
       repoCompanion: 'Companion',
       repoWebsite: 'Website',
+      thirdParty: 'Third-party licences',
       licence: 'FCL-1.0-ALv2',
       rights: '© 2026 DevTab.Dev. All rights reserved.',
     },
@@ -1045,6 +1046,7 @@ const en = {
       result: 'Result',
       loading: 'Loading the tool…',
       more: 'Have it in every new tab, offline, with 40+ more tools. Free, no account.',
+      licences: 'Third-party licences of the tool’s code',
     },
     /** /tools/: the tool pages by category. */
     index: {

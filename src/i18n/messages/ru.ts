@@ -870,6 +870,7 @@ export default {
       companion: 'Скачать компаньон',
       repoCompanion: 'Компаньон',
       repoWebsite: 'Сайт',
+      thirdParty: 'Лицензии сторонних компонентов',
       licence: 'FCL-1.0-ALv2',
       rights: '© 2026 DevTab.Dev. Все права защищены.',
     },
@@ -1009,6 +1010,7 @@ export default {
       result: 'Результат',
       loading: 'Загрузка инструмента…',
       more: 'В каждой новой вкладке, офлайн, ещё 40+ инструментов. Бесплатно, без аккаунта.',
+      licences: 'Лицензии сторонних компонентов в коде инструмента',
     },
     /** /tools/: the tool pages by category. */
     index: {

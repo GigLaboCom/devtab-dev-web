@@ -150,6 +150,7 @@ src/styles/global.css     Tailwind, the token utilities and the style's shared p
 src/brand/                the owner's mark (icon-16/48/128.svg, as the extension's), the drawings (tile.ts), the icons and cards (icons.ts)
 script/tool-docs-sync.ts  brings the extension's tool documentation into tool-docs/ (or checks the copies)
 script/tool-web-sync.ts   brings the extension's live tools into public/live/ (or checks the copies)
+script/live-heights.ts    measures the room each live tool takes on its page (src/styles/live-heights.css)
 script/icons.ts           writes the icon set and the share cards into public/ from src/brand/
 .claude/skills/           the project's skills: structured data, llms.txt, twins, share cards, the page checklist
 tests/                    node:test, from the sources and from the build (dist/client/)
@@ -1101,10 +1102,14 @@ the table of all tools and the plan are in `docs/live-tools.md`.
   ```
 
   It writes the files to `public/live/` (names carry their content's
-  hash), the manifest to `tool-web/manifest.json` (not served) and
-  `tool-web/SOURCES.sha256`. Commit them together; never edit them by hand.
-  A bundle of another contract (`LIVE_CONTRACT`, `src/lib/tools/live.ts`)
-  is refused.
+  hash; the third-party notices at `licenses/THIRD-PARTY-NPM.txt`, linked
+  under every live tool and from every page's footer), the manifest to
+  `tool-web/manifest.json` (not served) and `tool-web/SOURCES.sha256`. The
+  files of the bundle before stay one sync longer (`tool-web/previous.json`),
+  so a page opened before a deploy still loads its tool. Commit them
+  together; never edit them by hand. A bundle of another contract
+  (`LIVE_CONTRACT`, `src/lib/tools/live.ts`) is refused. The bundle carries
+  every tool but Text Diff, which opens a page of the extension.
 
 - **The page first.** Until the tool is there, and without script, the
   section shows a worked example as text: its input in a field and its
@@ -1112,16 +1117,25 @@ the table of all tools and the plan are in `docs/live-tools.md`.
   comes near the screen and the browser is idle, or at once when the
   visitor touches the example; then the tool replaces the example, starting
   from it, in the page's language and light or dark mode. If anything
-  fails, the example stays.
+  fails, the example stays. With script, the box keeps the room the tool
+  takes, so nothing under it moves: `src/styles/live-heights.css`, measured
+  by `script/live-heights.ts` (run it on the drafts' preview after a sync or
+  a change of the page's layout).
+- **The policy.** A tool that needs more than the site's policy says so in
+  `LIVE_NEEDS` (`src/lib/tools/live.ts`): `img-src blob:` for a picture it
+  makes in the browser, `'wasm-unsafe-eval'` for WebAssembly on the page.
+  Its page adds that to its own policy (`Astro.csp`); no other page does.
 - **Isolation.** The tool lives in a frame of its own (`.dt-live`); its
   stylesheet is scoped to it by the extension's build, names no face (the
   site's show through) and styles nothing else. The policy does not change:
-  every file comes from `/live/` on the site's own host, the JSON tool's
-  worker too.
+  every file comes from `/live/` on the site's own host, the workers too,
+  which take their policy from their own response (none).
 - **Worked examples.** Every step of a page's "step by step" whose step in
   the extension's tour pastes a text or checks a field's value shows them as
   code, on the page and in its twin (`src/lib/tools/page.ts`); the tours run
   in the extension, so the examples are checked there.
+- **Structured data.** A page with the tool working in it has a
+  `WebApplication` at `#try`, with a `UseAction` there.
 - **Analytics**, with a build that has them: `live_tool_ready`,
   `live_tool_use` and `live_tool_copy`, each with `tool`.
 

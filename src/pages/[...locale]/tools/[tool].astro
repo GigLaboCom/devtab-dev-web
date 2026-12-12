@@ -44,7 +44,19 @@ const { locale, page } = Astro.props as { locale: Locale; page: ToolPageEntry };
 const t = messages(locale).tools;
 const model = toolModel(page, locale);
 const modified = page.modified[locale] ?? '';
-const ld = toolLd({ model, origin: new URL('/', Astro.site ?? siteUrl).href, modified });
+// The live tool (docs/live-tools.md), where the site's bundle carries this tool.
+const live = toolLive(page.id);
+// What the tool needs of the policy beyond the site's own, on its page alone (LIVE_NEEDS, src/lib/tools/live.ts).
+for (const need of live?.needs ?? []) {
+  if (need === 'blob-images') Astro.csp?.insertDirective("img-src 'self' blob:");
+  if (need === 'wasm') Astro.csp?.insertScriptResource("'wasm-unsafe-eval'");
+}
+const ld = toolLd({
+  model,
+  origin: new URL('/', Astro.site ?? siteUrl).href,
+  modified,
+  live: live ? t.live.note : undefined,
+});
 // Home › Tools › this page; the list only where this page may link it (a page that is no draft never links a draft).
 const listLinked =
   toolIndex !== undefined &&
@@ -59,9 +71,8 @@ const main = model.blocks.filter(block => !inAside(block));
 const relatedHeading = model.blocks.find(block => block.t === 'heading' && block.id === 'related');
 const related = model.blocks.find(block => block.t === 'related');
 const category = model.blocks.filter(block => block.t === 'category');
-// The live tool (docs/live-tools.md), where the site's bundle carries this tool: right under the heading and the line
-// under it, before the video and the text, starting from the first worked example of the page's steps.
-const live = toolLive(page.id);
+// The live tool: right under the heading and the line under it, before the video and the text, starting from the first
+// worked example of the page's steps.
 const lead = main.findIndex(block => block.t === 'paragraph' && block.lead);
 const split = live ? (lead >= 0 ? lead + 1 : Math.min(1, main.length)) : main.length;
 const top = main.slice(0, split);

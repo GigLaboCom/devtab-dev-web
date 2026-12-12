@@ -84,7 +84,10 @@ test('every indexed page has a twin in every locale, at both addresses, the same
 
 test('no twin and no /llms.txt is a file of the build: a static file would be sent without their headers', () => {
   assert.deepEqual(
-    files(dist, '.md').map(file => relative(dist, file)),
+    // A file of the live tools' bundle is no twin: prettier's notice, which Code Format's worker takes by its address.
+    files(dist, '.md')
+      .map(file => relative(dist, file))
+      .filter(file => !file.startsWith('live/')),
     [],
   );
   assert.ok(!existsSync(join(dist, 'llms.txt')), 'llms.txt');

@@ -41,3 +41,11 @@ paths = ['''^config/key-list\.jws$''']
 description = "The sample token and the private key's name in the copies of the extension's tool documentation"
 targetRules = ["jwt", "private-key"]
 paths = ['''^tool-docs/v1/[a-z0-9-]+\.json$''']
+
+# The extension's live tools, built there and copied by script/tool-web-sync.ts with checksums (docs/live-tools.md):
+# minified code whose tables of file types read as a generic key to gitleaks (`"key","","application/…"` in Base64
+# File's list of MIME types). Only this rule, only the bundle's copies.
+[[allowlists]]
+description = "Tables of file types in the minified code of the live tools' bundle"
+targetRules = ["generic-api-key"]
+paths = ['''^public/live/(assets|chunks)/[A-Za-z0-9._-]+\.js$''']

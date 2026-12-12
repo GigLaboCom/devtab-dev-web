@@ -1,0 +1,30 @@
+{
+  "from": {
+    "version": "0.1.2",
+    "commit": "9126f7d6",
+    "dirty": false
+  },
+  "entry": "live-BWup_YLp.js",
+  "files": [
+    "assets/json.worker-DGXBKPMr.js",
+    "chunks/JsonTool-DZWVW7np.js",
+    "chunks/de-CivBcYUy.js",
+    "chunks/de-Cup4n_Xb.js",
+    "chunks/de-D4Yf96_1.js",
+    "chunks/es-Bnuu-HUI.js",
+    "chunks/es-CagJjaON.js",
+    "chunks/es-ceoaFVv4.js",
+    "chunks/fr-DMSSZEwY.js",
+    "chunks/fr-aKk_wNOy.js",
+    "chunks/fr-g48oXngR.js",
+    "chunks/live-CBrvEVmG.js",
+    "chunks/pt_BR-67fn2oqZ.js",
+    "chunks/pt_BR-CUnDeI2X.js",
+    "chunks/pt_BR-Dx23GrmB.js",
+    "chunks/ru-BD1U_ufw.js",
+    "chunks/ru-CJ3X4l-J.js",
+    "chunks/ru-DuBz1B6H.js",
+    "live-BWup_YLp.js",
+    "live-db56a6c660.css"
+  ]
+}

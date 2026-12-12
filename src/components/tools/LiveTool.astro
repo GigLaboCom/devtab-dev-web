@@ -5,22 +5,28 @@
  * public/live/ (script/tool-web-sync.ts). Until it is there — and on a page
  * read without script, by a search engine or an agent — the section shows
  * the worked example the tool starts from: its input in a field the visitor
- * may already edit, its result beside it, both as text in the HTML. The
+ * may already edit, its result beside it, both as text in the HTML (a tool
+ * that makes its result from nothing typed shows the result alone). The
  * example is a step of the extension's tours, checked there on every run.
- * Under it, the store button (only with the store's address,
- * src/lib/store.ts).
+ *
+ * With script, the box keeps the height the tool will take
+ * (src/styles/live-heights.css, measured by script/live-heights.ts), so
+ * nothing under it moves when the tool replaces the example. Under it, the
+ * store button (only with the store's address, src/lib/store.ts) and the
+ * third-party notices of the tool's code.
  */
 import GetExtension from '../GetExtension.astro';
 import { messages, type Locale } from '../../i18n';
 import { storeUrl } from '../../lib/store';
 import type { LiveAssets } from '../../lib/tools/live';
 import type { StepExample } from '../../lib/tools/page';
+import '../../styles/live-heights.css';
 
 interface Props {
   locale: Locale;
   tool: string;
   assets: LiveAssets;
-  example?: Required<StepExample>;
+  example?: StepExample;
 }
 
 const { locale, tool, assets, example } = Astro.props;
@@ -28,6 +34,7 @@ const t = messages(locale).tools.live;
 const getLabel = messages(locale).landing.hero.ctaPrimary;
 const field =
   'w-full rounded-lg border border-border bg-background px-3 py-2.5 font-mono text-[0.8125rem] leading-5 text-foreground';
+const both = Boolean(example?.input && example.result);
 ---
 
 <section
@@ -42,29 +49,39 @@ const field =
     {t.heading}
   </h2>
   <p class="mt-2 text-sm leading-relaxed text-muted-foreground">{t.note}</p>
-  <div class="mt-5">
+  <div data-live-box class="mt-5">
     <div data-live-fallback class="rounded-2xl border border-border bg-card p-4">
-      <p class="font-mono text-[0.6875rem] font-semibold tracking-[0.18em] text-muted-foreground uppercase">
-        {t.example}
-      </p>
-      <div class="mt-3 grid gap-4 md:grid-cols-2">
-        <label class="flex min-w-0 flex-col gap-1.5">
-          <span class="text-sm font-semibold">{example?.input.label ?? t.input}</span>
-          <textarea
-            data-live-input
-            spellcheck="false"
-            rows="9"
-            class={`${field} resize-y`}>{example?.input.text ?? ''}</textarea>
-        </label>
-        {example && (
-          <div class="flex min-w-0 flex-col gap-1.5">
-            <span class="text-sm font-semibold">{example.result.label}</span>
-            <pre
-              class={`${field} m-0 min-h-[13.5rem] overflow-x-auto whitespace-pre`}><code>{example.result.text}</code></pre>
-          </div>
-        )}
-      </div>
-      <p data-live-status hidden role="status" class="mt-3 text-sm text-muted-foreground">
+      {example && (
+        <p class="font-mono text-[0.6875rem] font-semibold tracking-[0.18em] text-muted-foreground uppercase">
+          {t.example}
+        </p>
+      )}
+      {example && (
+        <div class:list={['mt-3 grid gap-4', both && 'md:grid-cols-2']}>
+          {example.input && (
+            <label class="flex min-w-0 flex-col gap-1.5">
+              <span class="text-sm font-semibold">{example.input.label}</span>
+              <textarea
+                data-live-input
+                spellcheck="false"
+                rows="9"
+                class={`${field} resize-y`}>{example.input.text}</textarea>
+            </label>
+          )}
+          {example.result && (
+            <div class="flex min-w-0 flex-col gap-1.5">
+              <span class="text-sm font-semibold">{example.result.label}</span>
+              <pre
+                class:list={[
+                  field,
+                  'm-0 overflow-x-auto whitespace-pre',
+                  both && 'min-h-[13.5rem]',
+                ]}><code>{example.result.text}</code></pre>
+            </div>
+          )}
+        </div>
+      )}
+      <p data-live-status hidden role="status" class:list={['text-sm text-muted-foreground', example && 'mt-3']}>
         {t.loading}
       </p>
     </div>
@@ -76,6 +93,11 @@ const field =
       <GetExtension locale={locale} label={getLabel} size="sm" note={false} class="shrink-0" />
     </div>
   )}
+  <p class="mt-3 text-xs text-muted-foreground">
+    <a href={assets.notices} class="underline decoration-border underline-offset-2 hover:text-foreground">
+      {t.licences}
+    </a>
+  </p>
 </section>
 
 <script>

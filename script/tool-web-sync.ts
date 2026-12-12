@@ -17,12 +17,17 @@
  *
  * - `public/live/`: the bundle as it was built, byte for byte — the entry
  *   (`live-<hash>.js`), the chunks of each tool and of each language of its
- *   words, the workers, the stylesheet scoped to the tool's frame. Every name
- *   carries its content's hash, so the files may be cached for good;
+ *   words, the workers, the stylesheet scoped to the tool's frame, the
+ *   third-party notices (`licenses/THIRD-PARTY-NPM.txt`). Every other name
+ *   carries its content's hash, so the files may be cached for good. The
+ *   files of the bundle before stay one sync longer: a page opened before a
+ *   deploy still loads the chunks its entry names; the one before that goes;
  * - `tool-web/manifest.json`: the bundle's manifest (the contract's number,
  *   the tools it carries, its entry and stylesheet, every file's size raw and
  *   compressed, the extension's version and commit). The site reads it
  *   (src/lib/tools/live.ts); it is not served;
+ * - `tool-web/previous.json`: which files of `public/live/` are the bundle
+ *   before's (its manifest's `from`, `entry` and file names);
  * - `tool-web/SOURCES.sha256`: the checksums of all of the above.
  */
 import { execFileSync } from 'node:child_process';
@@ -39,6 +44,13 @@ const out = join(root, 'tool-web');
 const record = join(out, 'SOURCES.sha256');
 const GENERATOR = /^devtab tool-web v1\b/;
 
+/** tool-web/previous.json: the bundle before, whose files stay one sync longer. */
+interface Previous {
+  readonly from: LiveManifest['from'];
+  readonly entry: string;
+  readonly files: readonly string[];
+}
+
 const sha256 = (bytes: Buffer | string) => createHash('sha256').update(bytes).digest('hex');
 const fail = (message: string): never => {
   console.error(`tool-web-sync: ${message}`);
@@ -53,7 +65,10 @@ const files = (dir: string): string[] =>
 
 /** Every file the record covers, relative to the repository, sorted. */
 const recorded = (): string[] =>
-  [...files(served), ...(existsSync(join(out, 'manifest.json')) ? [join(out, 'manifest.json')] : [])]
+  [
+    ...files(served),
+    ...['manifest.json', 'previous.json'].map(name => join(out, name)).filter(path => existsSync(path)),
+  ]
     .map(path => relative(root, path))
     .sort();
 
@@ -87,13 +102,24 @@ function take(from: string): void {
   if (!manifest.files[manifest.entry] || !manifest.files[manifest.css])
     fail('the manifest lists no entry or stylesheet');
 
-  rmSync(served, { recursive: true, force: true });
+  // The bundle before stays with the new one; anything older goes. It is the manifest now in tool-web/, unless that is
+  // the same bundle again (the same entry): then the one before stays the one in tool-web/previous.json.
+  const read = <T>(path: string): T | undefined =>
+    existsSync(path) ? (JSON.parse(readFileSync(path, 'utf8')) as T) : undefined;
+  const current = read<LiveManifest>(join(out, 'manifest.json'));
+  const previous: Previous | undefined =
+    current && current.entry !== manifest.entry
+      ? { from: current.from, entry: current.entry, files: Object.keys(current.files).sort() }
+      : read<Previous>(join(out, 'previous.json'));
+  const keep = new Set([...Object.keys(manifest.files), ...(previous?.files ?? [])]);
+  for (const path of files(served)) if (!keep.has(relative(served, path))) rmSync(path);
   for (const file of Object.keys(manifest.files)) {
     mkdirSync(dirname(join(served, file)), { recursive: true });
     cpSync(join(from, file), join(served, file));
   }
   mkdirSync(out, { recursive: true });
   writeFileSync(join(out, 'manifest.json'), readFileSync(manifestPath));
+  if (previous) writeFileSync(join(out, 'previous.json'), `${JSON.stringify(previous, null, 2)}\n`);
   writeFileSync(
     record,
     recorded()

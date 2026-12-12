@@ -888,6 +888,7 @@ export default {
       companion: 'Télécharger l’app compagnon',
       repoCompanion: 'Application compagnon',
       repoWebsite: 'Site web',
+      thirdParty: 'Licences tierces',
       licence: 'FCL-1.0-ALv2',
       rights: '© 2026 DevTab.Dev. Tous droits réservés.',
     },
@@ -1027,6 +1028,7 @@ export default {
       result: 'Résultat',
       loading: 'Chargement de l’outil…',
       more: 'Dans chaque nouvel onglet, hors ligne, avec 40+ autres outils. Gratuit, sans compte.',
+      licences: 'Licences tierces du code de l’outil',
     },
     /** /tools/: the tool pages by category. */
     index: {

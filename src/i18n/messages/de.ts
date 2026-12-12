@@ -881,6 +881,7 @@ export default {
       companion: 'Begleit-App herunterladen',
       repoCompanion: 'Begleit-App',
       repoWebsite: 'Website',
+      thirdParty: 'Lizenzen Dritter',
       licence: 'FCL-1.0-ALv2',
       rights: '© 2026 DevTab.Dev. Alle Rechte vorbehalten.',
     },
@@ -1020,6 +1021,7 @@ export default {
       result: 'Ergebnis',
       loading: 'Tool wird geladen…',
       more: 'In jedem neuen Tab, offline, mit 40+ weiteren Tools. Kostenlos, ohne Konto.',
+      licences: 'Lizenzen Dritter für den Code des Tools',
     },
     /** /tools/: the tool pages by category. */
     index: {
