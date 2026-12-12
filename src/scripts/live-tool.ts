@@ -58,6 +58,8 @@ const start = (island: HTMLElement) => {
   const typed = island.querySelector<HTMLTextAreaElement>('[data-live-input]');
   if (!tool || !entry || !css || !fallback || !slot) return;
 
+  // An absolute address: `astro dev` (Vite) would add `?import` to a path and refuse a file of public/; a build
+  // imports it as it is either way.
   let started = false;
   const load = async () => {
     if (started) return;
@@ -65,7 +67,10 @@ const start = (island: HTMLElement) => {
     island.dataset.liveState = 'loading';
     if (status) status.hidden = false;
     try {
-      const [live] = await Promise.all([import(/* @vite-ignore */ entry) as Promise<LiveModule>, stylesheet(css)]);
+      const [live] = await Promise.all([
+        import(/* @vite-ignore */ new URL(entry, location.href).href) as Promise<LiveModule>,
+        stylesheet(css),
+      ]);
       if (live.LIVE_CONTRACT !== CONTRACT) throw new Error(`the bundle speaks contract ${live.LIVE_CONTRACT}`);
       const mounted = await live.mount(slot, { tool, locale, mode: pageMode(), input: typed?.value });
       fallback.hidden = true;
