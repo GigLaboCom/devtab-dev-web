@@ -1,1 +1,0 @@
-import{j as i}from"./client-DbCkUQTf.js";import{b as o}from"./label-Din10HD_.js";const r=({className:n,type:e,...t})=>i.jsx("input",{type:e,"data-slot":"input",className:o("cn-input w-full min-w-0 outline-none file:inline-flex file:border-0 file:bg-transparent disabled:pointer-events-none disabled:cursor-not-allowed",n),...t});export{r as I};

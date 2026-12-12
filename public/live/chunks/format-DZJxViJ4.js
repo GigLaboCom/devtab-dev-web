@@ -1,1 +1,0 @@
-import{c as o,g as a}from"./text-7ehorvBt.js";const s=(t=a())=>`${o(t)}-u-ca-gregory-nu-latn`,r=(t,n={},c=a())=>new Intl.ListFormat(o(c),{type:"conjunction",style:"long",...n}).format(t);export{s as d,r as f};

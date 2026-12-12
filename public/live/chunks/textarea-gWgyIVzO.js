@@ -1,1 +1,0 @@
-import{j as a}from"./client-DbCkUQTf.js";import{b as o}from"./label-Din10HD_.js";const r=({className:t,...e})=>a.jsx("textarea",{"data-slot":"textarea",className:o("cn-textarea flex field-sizing-content min-h-16 w-full outline-none disabled:cursor-not-allowed",t),...e});export{r as T};
