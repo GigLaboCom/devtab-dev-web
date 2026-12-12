@@ -20,13 +20,16 @@ export type Expandable = (
   },
 ) => { readonly open: boolean; expand(): void; collapse(): void; dispose(): void };
 
-/** Shows the section's «Expand» button and wires it, the stage's «Close» and its bar to the bundle's `expandable`. */
-export const offerExpand = (island: HTMLElement, expandable: Expandable): void => {
+/**
+ * Shows the section's «Expand» button and wires it, the stage's «Close» and its bar to the bundle's `expandable`; returns
+ * the stage's control (undefined when the section lacks a part), so a caller may lay it over the window at once.
+ */
+export const offerExpand = (island: HTMLElement, expandable: Expandable): ReturnType<Expandable> | undefined => {
   const button = island.querySelector<HTMLButtonElement>('[data-live-expand]');
   const stage = island.querySelector<HTMLElement>('[data-live-stage]');
   const close = island.querySelector<HTMLButtonElement>('[data-live-close]');
   const box = island.querySelector<HTMLElement>('[data-live-box]');
-  if (!button || !stage || !close || !box) return;
+  if (!button || !stage || !close || !box) return undefined;
   const over = expandable(stage, {
     label: island.dataset.liveTitle ?? '',
     holder: box,
@@ -45,4 +48,5 @@ export const offerExpand = (island: HTMLElement, expandable: Expandable): void =
   close.addEventListener('click', () => over.collapse());
   button.setAttribute('aria-expanded', 'false');
   button.hidden = false;
+  return over;
 };

@@ -125,7 +125,14 @@ const start = async (island: HTMLElement) => {
       fallback.hidden = true;
       stage.classList.remove('invisible');
       island.dataset.liveState = 'ready';
-      offerExpand(island, compare.expandable);
+      // «Compare here» asked for the comparison: it opens over the whole window at once, as the extension's Compare
+      // page fills its tab; «Close», Escape or Back put it into the page's box.
+      const over = offerExpand(island, compare.expandable);
+      if (over) {
+        // The focus comes back to «Expand» when the stage closes («Compare here» is gone by then).
+        island.querySelector<HTMLButtonElement>('[data-live-expand]')?.focus({ preventScroll: true });
+        over.expand();
+      }
       track('live_tool_ready');
       const follow = () => mounted.setMode(pageMode());
       new MutationObserver(follow).observe(document.documentElement, { attributeFilter: ['data-theme'] });
