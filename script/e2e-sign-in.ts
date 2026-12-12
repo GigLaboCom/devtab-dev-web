@@ -118,13 +118,17 @@ const address = (what: string) => `e2e-${what}-${randomBytes(4).toString('hex')}
   assert.equal(response.status, 200);
   assert.equal(response.headers.get('cache-control'), 'no-store');
   assert.match(html, /<form method="post" action="\/auth\/sign-in\/"/);
-  // JSON-LD (type="application/ld+json", every page since c385d43) is data, not a script that runs.
+  // JSON-LD (type="application/ld+json", every page since c385d43) is data, not a script that runs; the site's own
+  // events (src/components/SiteEvents.astro) go on every page but an isolated one.
   const scripts = (html.match(/<script\b[^>]*>/g) ?? []).filter(
-    tag => !tag.includes('data-theme-script') && !tag.includes('type="application/ld+json"'),
+    tag =>
+      !tag.includes('data-theme-script') &&
+      !tag.includes('type="application/ld+json"') &&
+      !/\/SiteEvents\.astro_astro_type_script/.test(tag),
   );
-  assert.deepEqual(scripts, [], "no script but the theme's");
+  assert.deepEqual(scripts, [], "no script but the theme's and the events'");
   jar.take(response);
-  step('GET /sign-in/', "200, the e-mail form, no script but the theme's, Cache-Control: no-store");
+  step('GET /sign-in/', "200, the e-mail form, no script but the theme's and the events', Cache-Control: no-store");
 }
 
 // 2. Sign in by the code from the mail.
