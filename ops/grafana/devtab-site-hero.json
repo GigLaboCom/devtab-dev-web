@@ -1,0 +1,1762 @@
+{
+  "title": "DevTab.Dev site: hero variants and events",
+  "uid": "devtab-site-hero",
+  "description": "The site's own events (devtab-dev-web: src/lib/events.ts, docs/pages.md \"Hero experiments\"), from the site pod's logs in VictoriaLogs.",
+  "tags": ["devtab", "site", "experiments"],
+  "editable": true,
+  "graphTooltip": 1,
+  "schemaVersion": 39,
+  "refresh": "",
+  "time": {
+    "from": "now-14d",
+    "to": "now"
+  },
+  "timezone": "utc",
+  "templating": {
+    "list": [
+      {
+        "name": "ds",
+        "label": "Logs",
+        "type": "datasource",
+        "query": "victoriametrics-logs-datasource",
+        "current": {
+          "selected": true,
+          "text": "VictoriaLogs",
+          "value": "vmlogs"
+        },
+        "description": "The VictoriaLogs data source that sees the cluster's pod logs (all sources)."
+      },
+      {
+        "name": "selector",
+        "label": "Stream",
+        "type": "textbox",
+        "query": "{namespace=\"site-devtab-dev\"}",
+        "current": {
+          "text": "{namespace=\"site-devtab-dev\"}",
+          "value": "{namespace=\"site-devtab-dev\"}"
+        },
+        "description": "Which pods' logs hold the events: the site's namespace."
+      },
+      {
+        "name": "variant",
+        "label": "Variant",
+        "type": "custom",
+        "multi": true,
+        "includeAll": true,
+        "allValue": "*",
+        "description": "The hero's variant the visitor was shown; none: never assigned (other languages, no script).",
+        "query": "projects-git-terminal,projects,inside,actions,agent,none",
+        "current": {
+          "selected": true,
+          "text": ["All"],
+          "value": ["$__all"]
+        },
+        "options": [
+          {
+            "selected": true,
+            "text": "All",
+            "value": "$__all"
+          },
+          {
+            "selected": false,
+            "text": "projects-git-terminal",
+            "value": "projects-git-terminal"
+          },
+          {
+            "selected": false,
+            "text": "projects",
+            "value": "projects"
+          },
+          {
+            "selected": false,
+            "text": "inside",
+            "value": "inside"
+          },
+          {
+            "selected": false,
+            "text": "actions",
+            "value": "actions"
+          },
+          {
+            "selected": false,
+            "text": "agent",
+            "value": "agent"
+          },
+          {
+            "selected": false,
+            "text": "none",
+            "value": "none"
+          }
+        ]
+      },
+      {
+        "name": "lang",
+        "label": "Language",
+        "type": "custom",
+        "multi": true,
+        "includeAll": true,
+        "allValue": "*",
+        "description": "The page's language.",
+        "query": "en,ru,de,es,fr,pt-BR",
+        "current": {
+          "selected": true,
+          "text": ["All"],
+          "value": ["$__all"]
+        },
+        "options": [
+          {
+            "selected": true,
+            "text": "All",
+            "value": "$__all"
+          },
+          {
+            "selected": false,
+            "text": "en",
+            "value": "en"
+          },
+          {
+            "selected": false,
+            "text": "ru",
+            "value": "ru"
+          },
+          {
+            "selected": false,
+            "text": "de",
+            "value": "de"
+          },
+          {
+            "selected": false,
+            "text": "es",
+            "value": "es"
+          },
+          {
+            "selected": false,
+            "text": "fr",
+            "value": "fr"
+          },
+          {
+            "selected": false,
+            "text": "pt-BR",
+            "value": "pt-BR"
+          }
+        ]
+      },
+      {
+        "name": "device",
+        "label": "Device",
+        "type": "custom",
+        "multi": true,
+        "includeAll": true,
+        "allValue": "*",
+        "description": "The kind of device.",
+        "query": "desktop,phone,tablet",
+        "current": {
+          "selected": true,
+          "text": ["All"],
+          "value": ["$__all"]
+        },
+        "options": [
+          {
+            "selected": true,
+            "text": "All",
+            "value": "$__all"
+          },
+          {
+            "selected": false,
+            "text": "desktop",
+            "value": "desktop"
+          },
+          {
+            "selected": false,
+            "text": "phone",
+            "value": "phone"
+          },
+          {
+            "selected": false,
+            "text": "tablet",
+            "value": "tablet"
+          }
+        ]
+      },
+      {
+        "name": "exclude",
+        "label": "Leave out",
+        "type": "textbox",
+        "query": "-utm_source:=test",
+        "current": {
+          "text": "-utm_source:=test",
+          "value": "-utm_source:=test"
+        },
+        "description": "A LogsQL filter added to every panel. By default the owner's and the tests' own visits, whose links say utm_source=test. Empty it to see everything."
+      }
+    ]
+  },
+  "annotations": {
+    "list": []
+  },
+  "panels": [
+    {
+      "id": 1,
+      "type": "row",
+      "title": "Variants: which hero brings people to the store",
+      "collapsed": false,
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 0
+      },
+      "panels": []
+    },
+    {
+      "id": 2,
+      "type": "stat",
+      "title": "Home views",
+      "description": "Views of the English home page, where the experiment runs.",
+      "datasource": {
+        "type": "victoriametrics-logs-datasource",
+        "uid": "${ds}"
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 6,
+        "x": 0,
+        "y": 1
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "victoriametrics-logs-datasource",
+            "uid": "${ds}"
+          },
+          "editorMode": "code",
+          "expr": "$selector \"devtab_site\" | extract_regexp \"(?P<ev>[{].*[}])\" | unpack_json from ev | filter evt:=devtab_site v:in($variant) lang:in($lang) device:in($device) $exclude | filter e:=view path:=\"/\" | stats count() as views",
+          "queryType": "stats"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "decimals": 0,
+          "displayName": "Home views"
+        }
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": ["lastNotNull"],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "none",
+        "graphMode": "none",
+        "textMode": "value"
+      }
+    },
+    {
+      "id": 3,
+      "type": "stat",
+      "title": "Store clicks",
+      "description": "Presses on any \"Add to Chrome\" button, on any page.",
+      "datasource": {
+        "type": "victoriametrics-logs-datasource",
+        "uid": "${ds}"
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 6,
+        "x": 6,
+        "y": 1
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "victoriametrics-logs-datasource",
+            "uid": "${ds}"
+          },
+          "editorMode": "code",
+          "expr": "$selector \"devtab_site\" | extract_regexp \"(?P<ev>[{].*[}])\" | unpack_json from ev | filter evt:=devtab_site v:in($variant) lang:in($lang) device:in($device) $exclude | filter e:=cta | stats count() as clicks",
+          "queryType": "stats"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "decimals": 0,
+          "displayName": "Store clicks"
+        }
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": ["lastNotNull"],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "none",
+        "graphMode": "none",
+        "textMode": "value"
+      }
+    },
+    {
+      "id": 4,
+      "type": "stat",
+      "title": "Click-through",
+      "description": "Store clicks per 100 home views.",
+      "datasource": {
+        "type": "victoriametrics-logs-datasource",
+        "uid": "${ds}"
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 6,
+        "x": 12,
+        "y": 1
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "victoriametrics-logs-datasource",
+            "uid": "${ds}"
+          },
+          "editorMode": "code",
+          "expr": "$selector \"devtab_site\" | extract_regexp \"(?P<ev>[{].*[}])\" | unpack_json from ev | filter evt:=devtab_site v:in($variant) lang:in($lang) device:in($device) $exclude | stats count() if (e:=view path:=\"/\") as views, count() if (e:=cta) as clicks | math round(clicks / views * 100, 0.1) as ctr | fields ctr",
+          "queryType": "stats"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "decimals": 1,
+          "displayName": "Click-through"
+        }
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": ["lastNotNull"],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "none",
+        "graphMode": "none",
+        "textMode": "value"
+      }
+    },
+    {
+      "id": 5,
+      "type": "stat",
+      "title": "Events",
+      "description": "Every event in the range, after the filters.",
+      "datasource": {
+        "type": "victoriametrics-logs-datasource",
+        "uid": "${ds}"
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 6,
+        "x": 18,
+        "y": 1
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "victoriametrics-logs-datasource",
+            "uid": "${ds}"
+          },
+          "editorMode": "code",
+          "expr": "$selector \"devtab_site\" | extract_regexp \"(?P<ev>[{].*[}])\" | unpack_json from ev | filter evt:=devtab_site v:in($variant) lang:in($lang) device:in($device) $exclude | stats count() as events",
+          "queryType": "stats"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "decimals": 0,
+          "displayName": "Events"
+        }
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": ["lastNotNull"],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "none",
+        "graphMode": "none",
+        "textMode": "value"
+      }
+    },
+    {
+      "id": 6,
+      "type": "table",
+      "title": "By variant: views, store clicks, click-through",
+      "description": "The main table. views: home views with that variant; clicks: store clicks by visitors who were shown it (any page, any button); ctr: clicks per 100 views; hero_ctr: the hero's own button only. Installs come from the Chrome Web Store's report by utm_campaign (the variant): read both. With few views the difference between two variants is noise: wait for about 100 clicks per variant.",
+      "datasource": {
+        "type": "victoriametrics-logs-datasource",
+        "uid": "${ds}"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 24,
+        "x": 0,
+        "y": 5
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "victoriametrics-logs-datasource",
+            "uid": "${ds}"
+          },
+          "editorMode": "code",
+          "expr": "$selector \"devtab_site\" | extract_regexp \"(?P<ev>[{].*[}])\" | unpack_json from ev | filter evt:=devtab_site v:in($variant) lang:in($lang) device:in($device) $exclude | stats by (v) count() if (e:=view path:=\"/\") as views, count() if (e:=cta) as clicks, count() if (e:=cta place:=hero) as hero_clicks | math round(clicks / views * 100, 0.1) as ctr, round(hero_clicks / views * 100, 0.1) as hero_ctr",
+          "queryType": "stats"
+        }
+      ],
+      "transformations": [
+        {
+          "id": "labelsToFields",
+          "options": {
+            "mode": "columns",
+            "valueLabel": "__name__"
+          }
+        },
+        {
+          "id": "merge",
+          "options": {}
+        },
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Time": true
+            },
+            "indexByName": {
+              "v": 0,
+              "views": 1,
+              "clicks": 2,
+              "ctr": 3,
+              "hero_clicks": 4,
+              "hero_ctr": 5
+            }
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "auto"
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "ctr"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "percent"
+              },
+              {
+                "id": "decimals",
+                "value": 1
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "hero_ctr"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "percent"
+              },
+              {
+                "id": "decimals",
+                "value": 1
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "sortBy": [
+          {
+            "displayName": "views",
+            "desc": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 7,
+      "type": "timeseries",
+      "title": "Home views per day, by variant",
+      "description": "Daily home views: each variant should get its share.",
+      "datasource": {
+        "type": "victoriametrics-logs-datasource",
+        "uid": "${ds}"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 13
+      },
+      "interval": "1d",
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "victoriametrics-logs-datasource",
+            "uid": "${ds}"
+          },
+          "editorMode": "code",
+          "expr": "$selector \"devtab_site\" | extract_regexp \"(?P<ev>[{].*[}])\" | unpack_json from ev | filter evt:=devtab_site v:in($variant) lang:in($lang) device:in($device) $exclude | filter e:=view path:=\"/\" | stats by (v) count() as views",
+          "queryType": "statsRange",
+          "step": "1d",
+          "legendFormat": "{{v}}"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "drawStyle": "bars",
+            "fillOpacity": 60,
+            "stacking": {
+              "mode": "normal",
+              "group": "A"
+            },
+            "lineWidth": 1
+          },
+          "unit": "short"
+        }
+      },
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "right",
+          "calcs": ["sum"]
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      }
+    },
+    {
+      "id": 8,
+      "type": "timeseries",
+      "title": "Store clicks per day, by variant",
+      "description": "Daily store clicks by the variant the visitor was shown.",
+      "datasource": {
+        "type": "victoriametrics-logs-datasource",
+        "uid": "${ds}"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 13
+      },
+      "interval": "1d",
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "victoriametrics-logs-datasource",
+            "uid": "${ds}"
+          },
+          "editorMode": "code",
+          "expr": "$selector \"devtab_site\" | extract_regexp \"(?P<ev>[{].*[}])\" | unpack_json from ev | filter evt:=devtab_site v:in($variant) lang:in($lang) device:in($device) $exclude | filter e:=cta | stats by (v) count() as clicks",
+          "queryType": "statsRange",
+          "step": "1d",
+          "legendFormat": "{{v}}"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "drawStyle": "bars",
+            "fillOpacity": 60,
+            "stacking": {
+              "mode": "normal",
+              "group": "A"
+            },
+            "lineWidth": 1
+          },
+          "unit": "short"
+        }
+      },
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "right",
+          "calcs": ["sum"]
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      }
+    },
+    {
+      "id": 9,
+      "type": "table",
+      "title": "Store clicks by place and variant",
+      "description": "Which button was pressed (utm_medium on the store link): hero, band, plans, cta, header, toast, tool, docs.",
+      "datasource": {
+        "type": "victoriametrics-logs-datasource",
+        "uid": "${ds}"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 21
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "victoriametrics-logs-datasource",
+            "uid": "${ds}"
+          },
+          "editorMode": "code",
+          "expr": "$selector \"devtab_site\" | extract_regexp \"(?P<ev>[{].*[}])\" | unpack_json from ev | filter evt:=devtab_site v:in($variant) lang:in($lang) device:in($device) $exclude | filter e:=cta | stats by (place, v) count() as clicks",
+          "queryType": "stats"
+        }
+      ],
+      "transformations": [
+        {
+          "id": "labelsToFields",
+          "options": {
+            "mode": "columns",
+            "valueLabel": "__name__"
+          }
+        },
+        {
+          "id": "merge",
+          "options": {}
+        },
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Time": true
+            },
+            "indexByName": {
+              "place": 0,
+              "v": 1,
+              "clicks": 2
+            }
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "auto"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "sortBy": [
+          {
+            "displayName": "clicks",
+            "desc": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 10,
+      "type": "table",
+      "title": "Store clicks by page",
+      "description": "Where the store clicks happen: the home pages and the tool pages.",
+      "datasource": {
+        "type": "victoriametrics-logs-datasource",
+        "uid": "${ds}"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 21
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "victoriametrics-logs-datasource",
+            "uid": "${ds}"
+          },
+          "editorMode": "code",
+          "expr": "$selector \"devtab_site\" | extract_regexp \"(?P<ev>[{].*[}])\" | unpack_json from ev | filter evt:=devtab_site v:in($variant) lang:in($lang) device:in($device) $exclude | filter e:=cta | stats by (path) count() as clicks",
+          "queryType": "stats"
+        }
+      ],
+      "transformations": [
+        {
+          "id": "labelsToFields",
+          "options": {
+            "mode": "columns",
+            "valueLabel": "__name__"
+          }
+        },
+        {
+          "id": "merge",
+          "options": {}
+        },
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Time": true
+            },
+            "indexByName": {
+              "path": 0,
+              "clicks": 1
+            }
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "auto"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "sortBy": [
+          {
+            "displayName": "clicks",
+            "desc": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 11,
+      "type": "row",
+      "title": "Behaviour on the home page",
+      "collapsed": false,
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 29
+      },
+      "panels": []
+    },
+    {
+      "id": 12,
+      "type": "table",
+      "title": "Scroll depth by variant (% of home views)",
+      "description": "Share of home views that were read to 25, 50, 75 and 100 % of the page.",
+      "datasource": {
+        "type": "victoriametrics-logs-datasource",
+        "uid": "${ds}"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 30
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "victoriametrics-logs-datasource",
+            "uid": "${ds}"
+          },
+          "editorMode": "code",
+          "expr": "$selector \"devtab_site\" | extract_regexp \"(?P<ev>[{].*[}])\" | unpack_json from ev | filter evt:=devtab_site v:in($variant) lang:in($lang) device:in($device) $exclude | filter path:=\"/\" | stats by (v) count() if (e:=view) as views, count() if (e:=scroll depth:=25) as s25, count() if (e:=scroll depth:=50) as s50, count() if (e:=scroll depth:=75) as s75, count() if (e:=scroll depth:=100) as s100 | math round(s25 / views * 100, 0.1) as s25_pct, round(s50 / views * 100, 0.1) as s50_pct, round(s75 / views * 100, 0.1) as s75_pct, round(s100 / views * 100, 0.1) as s100_pct | fields v, views, s25_pct, s50_pct, s75_pct, s100_pct",
+          "queryType": "stats"
+        }
+      ],
+      "transformations": [
+        {
+          "id": "labelsToFields",
+          "options": {
+            "mode": "columns",
+            "valueLabel": "__name__"
+          }
+        },
+        {
+          "id": "merge",
+          "options": {}
+        },
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Time": true
+            },
+            "indexByName": {
+              "v": 0,
+              "views": 1,
+              "s25_pct": 2,
+              "s50_pct": 3,
+              "s75_pct": 4,
+              "s100_pct": 5
+            }
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "auto"
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "s25_pct"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "percent"
+              },
+              {
+                "id": "decimals",
+                "value": 1
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "s50_pct"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "percent"
+              },
+              {
+                "id": "decimals",
+                "value": 1
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "s75_pct"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "percent"
+              },
+              {
+                "id": "decimals",
+                "value": 1
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "s100_pct"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "percent"
+              },
+              {
+                "id": "decimals",
+                "value": 1
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "sortBy": [
+          {
+            "displayName": "views",
+            "desc": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 13,
+      "type": "table",
+      "title": "Sections reached by variant (% of home views)",
+      "description": "Share of home views in which each section came into view (30 % of it), in page order.",
+      "datasource": {
+        "type": "victoriametrics-logs-datasource",
+        "uid": "${ds}"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 30
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "victoriametrics-logs-datasource",
+            "uid": "${ds}"
+          },
+          "editorMode": "code",
+          "expr": "$selector \"devtab_site\" | extract_regexp \"(?P<ev>[{].*[}])\" | unpack_json from ev | filter evt:=devtab_site v:in($variant) lang:in($lang) device:in($device) $exclude | filter path:=\"/\" | stats by (v) count() if (e:=view) as views, count() if (e:=section section:=tools) as tools, count() if (e:=section section:=features) as features, count() if (e:=section section:=how) as how, count() if (e:=section section:=review) as review, count() if (e:=section section:=companion) as companion, count() if (e:=section section:=plans) as plans, count() if (e:=section section:=get) as get | math round(tools / views * 100, 0.1) as tools_pct, round(features / views * 100, 0.1) as features_pct, round(how / views * 100, 0.1) as how_pct, round(review / views * 100, 0.1) as review_pct, round(companion / views * 100, 0.1) as companion_pct, round(plans / views * 100, 0.1) as plans_pct, round(get / views * 100, 0.1) as get_pct | fields v, views, tools_pct, features_pct, how_pct, review_pct, companion_pct, plans_pct, get_pct",
+          "queryType": "stats"
+        }
+      ],
+      "transformations": [
+        {
+          "id": "labelsToFields",
+          "options": {
+            "mode": "columns",
+            "valueLabel": "__name__"
+          }
+        },
+        {
+          "id": "merge",
+          "options": {}
+        },
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Time": true
+            },
+            "indexByName": {
+              "v": 0,
+              "views": 1,
+              "tools_pct": 2,
+              "features_pct": 3,
+              "how_pct": 4,
+              "review_pct": 5,
+              "companion_pct": 6,
+              "plans_pct": 7,
+              "get_pct": 8
+            }
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "auto"
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "tools_pct"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "percent"
+              },
+              {
+                "id": "decimals",
+                "value": 1
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "features_pct"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "percent"
+              },
+              {
+                "id": "decimals",
+                "value": 1
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "how_pct"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "percent"
+              },
+              {
+                "id": "decimals",
+                "value": 1
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "review_pct"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "percent"
+              },
+              {
+                "id": "decimals",
+                "value": 1
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "companion_pct"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "percent"
+              },
+              {
+                "id": "decimals",
+                "value": 1
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "plans_pct"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "percent"
+              },
+              {
+                "id": "decimals",
+                "value": 1
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "get_pct"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "percent"
+              },
+              {
+                "id": "decimals",
+                "value": 1
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "sortBy": [
+          {
+            "displayName": "views",
+            "desc": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 14,
+      "type": "table",
+      "title": "The film by variant",
+      "description": "The hero's film: started, half seen, seen to the end; play_pct and end_pct per 100 home views.",
+      "datasource": {
+        "type": "victoriametrics-logs-datasource",
+        "uid": "${ds}"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 38
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "victoriametrics-logs-datasource",
+            "uid": "${ds}"
+          },
+          "editorMode": "code",
+          "expr": "$selector \"devtab_site\" | extract_regexp \"(?P<ev>[{].*[}])\" | unpack_json from ev | filter evt:=devtab_site v:in($variant) lang:in($lang) device:in($device) $exclude | filter path:=\"/\" | stats by (v) count() if (e:=view) as views, count() if (e:=film film:=play) as play, count() if (e:=film film:=half) as half, count() if (e:=film film:=end) as end | math round(play / views * 100, 0.1) as play_pct, round(end / views * 100, 0.1) as end_pct",
+          "queryType": "stats"
+        }
+      ],
+      "transformations": [
+        {
+          "id": "labelsToFields",
+          "options": {
+            "mode": "columns",
+            "valueLabel": "__name__"
+          }
+        },
+        {
+          "id": "merge",
+          "options": {}
+        },
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Time": true
+            },
+            "indexByName": {
+              "v": 0,
+              "views": 1,
+              "play": 2,
+              "half": 3,
+              "end": 4,
+              "play_pct": 5,
+              "end_pct": 6
+            }
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "auto"
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "play_pct"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "percent"
+              },
+              {
+                "id": "decimals",
+                "value": 1
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "end_pct"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "percent"
+              },
+              {
+                "id": "decimals",
+                "value": 1
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "sortBy": [
+          {
+            "displayName": "views",
+            "desc": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 15,
+      "type": "table",
+      "title": "Tool links pressed on the home page",
+      "description": "The tools' strip (and \"all\", the link to every tool).",
+      "datasource": {
+        "type": "victoriametrics-logs-datasource",
+        "uid": "${ds}"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 38
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "victoriametrics-logs-datasource",
+            "uid": "${ds}"
+          },
+          "editorMode": "code",
+          "expr": "$selector \"devtab_site\" | extract_regexp \"(?P<ev>[{].*[}])\" | unpack_json from ev | filter evt:=devtab_site v:in($variant) lang:in($lang) device:in($device) $exclude | filter e:=tool | stats by (tool) count() as clicks",
+          "queryType": "stats"
+        }
+      ],
+      "transformations": [
+        {
+          "id": "labelsToFields",
+          "options": {
+            "mode": "columns",
+            "valueLabel": "__name__"
+          }
+        },
+        {
+          "id": "merge",
+          "options": {}
+        },
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Time": true
+            },
+            "indexByName": {
+              "tool": 0,
+              "clicks": 1
+            }
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "auto"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "sortBy": [
+          {
+            "displayName": "clicks",
+            "desc": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 16,
+      "type": "row",
+      "title": "Audience",
+      "collapsed": false,
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 46
+      },
+      "panels": []
+    },
+    {
+      "id": 17,
+      "type": "table",
+      "title": "By campaign (utm_*)",
+      "description": "The link's own UTM parameters, kept for the tab's session; '-' when the link had none. utm_content may also force a variant.",
+      "datasource": {
+        "type": "victoriametrics-logs-datasource",
+        "uid": "${ds}"
+      },
+      "gridPos": {
+        "h": 9,
+        "w": 12,
+        "x": 0,
+        "y": 47
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "victoriametrics-logs-datasource",
+            "uid": "${ds}"
+          },
+          "editorMode": "code",
+          "expr": "$selector \"devtab_site\" | extract_regexp \"(?P<ev>[{].*[}])\" | unpack_json from ev | filter evt:=devtab_site v:in($variant) lang:in($lang) device:in($device) $exclude | stats by (utm_source, utm_medium, utm_campaign, utm_content) count() if (e:=view) as views, count() if (e:=cta) as clicks",
+          "queryType": "stats"
+        }
+      ],
+      "transformations": [
+        {
+          "id": "labelsToFields",
+          "options": {
+            "mode": "columns",
+            "valueLabel": "__name__"
+          }
+        },
+        {
+          "id": "merge",
+          "options": {}
+        },
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Time": true
+            },
+            "indexByName": {
+              "utm_source": 0,
+              "utm_medium": 1,
+              "utm_campaign": 2,
+              "utm_content": 3,
+              "views": 4,
+              "clicks": 5
+            }
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "auto"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "sortBy": [
+          {
+            "displayName": "views",
+            "desc": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 18,
+      "type": "table",
+      "title": "Referring sites",
+      "description": "The host of the page that linked here ('-': none, typed or hidden). Includes devtab.dev itself for moves within the site.",
+      "datasource": {
+        "type": "victoriametrics-logs-datasource",
+        "uid": "${ds}"
+      },
+      "gridPos": {
+        "h": 9,
+        "w": 12,
+        "x": 12,
+        "y": 47
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "victoriametrics-logs-datasource",
+            "uid": "${ds}"
+          },
+          "editorMode": "code",
+          "expr": "$selector \"devtab_site\" | extract_regexp \"(?P<ev>[{].*[}])\" | unpack_json from ev | filter evt:=devtab_site v:in($variant) lang:in($lang) device:in($device) $exclude | filter e:=view | stats by (ref) count() as views",
+          "queryType": "stats"
+        }
+      ],
+      "transformations": [
+        {
+          "id": "labelsToFields",
+          "options": {
+            "mode": "columns",
+            "valueLabel": "__name__"
+          }
+        },
+        {
+          "id": "merge",
+          "options": {}
+        },
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Time": true
+            },
+            "indexByName": {
+              "ref": 0,
+              "views": 1
+            }
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "auto"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "sortBy": [
+          {
+            "displayName": "views",
+            "desc": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 19,
+      "type": "table",
+      "title": "By country",
+      "description": "Cloudflare's country of the request; XX when unknown.",
+      "datasource": {
+        "type": "victoriametrics-logs-datasource",
+        "uid": "${ds}"
+      },
+      "gridPos": {
+        "h": 9,
+        "w": 8,
+        "x": 0,
+        "y": 56
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "victoriametrics-logs-datasource",
+            "uid": "${ds}"
+          },
+          "editorMode": "code",
+          "expr": "$selector \"devtab_site\" | extract_regexp \"(?P<ev>[{].*[}])\" | unpack_json from ev | filter evt:=devtab_site v:in($variant) lang:in($lang) device:in($device) $exclude | stats by (country) count() if (e:=view) as views, count() if (e:=cta) as clicks",
+          "queryType": "stats"
+        }
+      ],
+      "transformations": [
+        {
+          "id": "labelsToFields",
+          "options": {
+            "mode": "columns",
+            "valueLabel": "__name__"
+          }
+        },
+        {
+          "id": "merge",
+          "options": {}
+        },
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Time": true
+            },
+            "indexByName": {
+              "country": 0,
+              "views": 1,
+              "clicks": 2
+            }
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "auto"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "sortBy": [
+          {
+            "displayName": "views",
+            "desc": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 20,
+      "type": "table",
+      "title": "By language",
+      "description": "The page's language (all pages).",
+      "datasource": {
+        "type": "victoriametrics-logs-datasource",
+        "uid": "${ds}"
+      },
+      "gridPos": {
+        "h": 9,
+        "w": 8,
+        "x": 8,
+        "y": 56
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "victoriametrics-logs-datasource",
+            "uid": "${ds}"
+          },
+          "editorMode": "code",
+          "expr": "$selector \"devtab_site\" | extract_regexp \"(?P<ev>[{].*[}])\" | unpack_json from ev | filter evt:=devtab_site v:in($variant) lang:in($lang) device:in($device) $exclude | stats by (lang) count() if (e:=view) as views, count() if (e:=cta) as clicks",
+          "queryType": "stats"
+        }
+      ],
+      "transformations": [
+        {
+          "id": "labelsToFields",
+          "options": {
+            "mode": "columns",
+            "valueLabel": "__name__"
+          }
+        },
+        {
+          "id": "merge",
+          "options": {}
+        },
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Time": true
+            },
+            "indexByName": {
+              "lang": 0,
+              "views": 1,
+              "clicks": 2
+            }
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "auto"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "sortBy": [
+          {
+            "displayName": "views",
+            "desc": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 21,
+      "type": "table",
+      "title": "By device",
+      "description": "Phone, tablet or desktop, from the user agent (which is not kept). On a phone the store button shares the link instead.",
+      "datasource": {
+        "type": "victoriametrics-logs-datasource",
+        "uid": "${ds}"
+      },
+      "gridPos": {
+        "h": 9,
+        "w": 8,
+        "x": 16,
+        "y": 56
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "victoriametrics-logs-datasource",
+            "uid": "${ds}"
+          },
+          "editorMode": "code",
+          "expr": "$selector \"devtab_site\" | extract_regexp \"(?P<ev>[{].*[}])\" | unpack_json from ev | filter evt:=devtab_site v:in($variant) lang:in($lang) device:in($device) $exclude | stats by (device) count() if (e:=view path:=\"/\") as views, count() if (e:=cta) as clicks | math round(clicks / views * 100, 0.1) as ctr",
+          "queryType": "stats"
+        }
+      ],
+      "transformations": [
+        {
+          "id": "labelsToFields",
+          "options": {
+            "mode": "columns",
+            "valueLabel": "__name__"
+          }
+        },
+        {
+          "id": "merge",
+          "options": {}
+        },
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Time": true
+            },
+            "indexByName": {
+              "device": 0,
+              "views": 1,
+              "clicks": 2,
+              "ctr": 3
+            }
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "auto"
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "ctr"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "percent"
+              },
+              {
+                "id": "decimals",
+                "value": 1
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "sortBy": [
+          {
+            "displayName": "views",
+            "desc": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 22,
+      "type": "timeseries",
+      "title": "Events per day, by kind",
+      "description": "Daily totals of every kind of event.",
+      "datasource": {
+        "type": "victoriametrics-logs-datasource",
+        "uid": "${ds}"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 24,
+        "x": 0,
+        "y": 65
+      },
+      "interval": "1d",
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "victoriametrics-logs-datasource",
+            "uid": "${ds}"
+          },
+          "editorMode": "code",
+          "expr": "$selector \"devtab_site\" | extract_regexp \"(?P<ev>[{].*[}])\" | unpack_json from ev | filter evt:=devtab_site v:in($variant) lang:in($lang) device:in($device) $exclude | stats by (e) count() as events",
+          "queryType": "statsRange",
+          "step": "1d",
+          "legendFormat": "{{e}}"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "drawStyle": "bars",
+            "fillOpacity": 60,
+            "stacking": {
+              "mode": "normal",
+              "group": "A"
+            },
+            "lineWidth": 1
+          },
+          "unit": "short"
+        }
+      },
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "right",
+          "calcs": ["sum"]
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      }
+    },
+    {
+      "id": 23,
+      "type": "logs",
+      "title": "The events themselves",
+      "datasource": {
+        "type": "victoriametrics-logs-datasource",
+        "uid": "${ds}"
+      },
+      "description": "The latest lines, as the site wrote them.",
+      "gridPos": {
+        "h": 10,
+        "w": 24,
+        "x": 0,
+        "y": 73
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "victoriametrics-logs-datasource",
+            "uid": "${ds}"
+          },
+          "editorMode": "code",
+          "expr": "$selector \"devtab_site\" | extract_regexp \"(?P<ev>[{].*[}])\" | unpack_json from ev | filter evt:=devtab_site v:in($variant) lang:in($lang) device:in($device) $exclude",
+          "queryType": "range"
+        }
+      ],
+      "options": {
+        "showTime": true,
+        "wrapLogMessage": true,
+        "enableLogDetails": true,
+        "sortOrder": "Descending"
+      }
+    }
+  ]
+}
