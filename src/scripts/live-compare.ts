@@ -16,7 +16,7 @@ import { offerExpand, type Expandable } from './live-expand.ts';
 import { offerFold } from './live-fold.ts';
 
 /** The version of `mountCompare` and `expandable` this page calls (src/lib/tools/live.ts, COMPARE_CONTRACT). */
-const CONTRACT = 2;
+const CONTRACT = 3;
 const TOOL = 'text-diff';
 
 type Mode = 'light' | 'dark';

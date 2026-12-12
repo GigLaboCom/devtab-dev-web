@@ -15,7 +15,7 @@ import { offerExpand, type Expandable } from './live-expand.ts';
 import { offerFold } from './live-fold.ts';
 
 /** The version of `mountScratches` and `expandable` this page calls (src/lib/tools/live.ts, SCRATCHES_CONTRACT). */
-const CONTRACT = 1;
+const CONTRACT = 2;
 
 type Mode = 'light' | 'dark';
 interface ScratchesTool {

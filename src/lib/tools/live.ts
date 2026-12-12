@@ -20,7 +20,7 @@ import type { Block, StepExample } from './page.ts';
  * The version of `mount` and `expandable` this site calls (src/scripts/live-tool.ts); the sync refuses a bundle of
  * another. 3: `expandable` — the tool over the whole window and back (src/scripts/live-expand.ts).
  */
-export const LIVE_CONTRACT = 3;
+export const LIVE_CONTRACT = 4;
 
 /** Where the bundle's files are served: `public/live/`. */
 export const LIVE_BASE = '/live/';
@@ -84,7 +84,7 @@ export interface CompareManifest {
  * bundle of another. 2: the extension's Compare page around the editor (its words in the page's `locale`, its stylesheet
  * `css`), and `expandable`.
  */
-export const COMPARE_CONTRACT = 2;
+export const COMPARE_CONTRACT = 3;
 
 /**
  * The bundle's third entry (its manifest's `scratches`): `mountScratches(element, options)` draws the extension's
@@ -124,7 +124,7 @@ export interface ScratchesFacts {
  * The version of `mountScratches` and `expandable` this site calls (src/scripts/live-scratches.ts); the sync refuses a
  * bundle of another.
  */
-export const SCRATCHES_CONTRACT = 1;
+export const SCRATCHES_CONTRACT = 2;
 
 /**
  * What the scratches page grants beyond the site's own policy: compiling the editor's wasm on the page (its frame is a

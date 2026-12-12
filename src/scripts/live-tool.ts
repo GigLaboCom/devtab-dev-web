@@ -17,7 +17,7 @@
 import { offerExpand, type Expandable } from './live-expand.ts';
 
 /** The version of `mount` and `expandable` this page calls (src/lib/tools/live.ts, LIVE_CONTRACT). */
-const CONTRACT = 3;
+const CONTRACT = 4;
 
 type Mode = 'light' | 'dark';
 interface LiveTool {
