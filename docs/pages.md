@@ -55,6 +55,36 @@ widest box it is shown in, named after its content's hash, made with
 `node script/poster.ts <source> <name>`; the home page's English one is in
 `public/media/promo/`, the other languages' are on the file host.
 
+### Code font
+
+A visitor chooses the font and the size of code in the header ("Aa",
+`src/components/CodeFontSwitch.astro`, beside the theme switch; below 640
+pixels in the phone menu, the fonts in a `<select>`). Free, by the
+owner's word (D94); the visitor's computer's own fonts are for later.
+`src/lib/codeFont.ts` lists the fonts — JetBrains Mono (the default), IBM
+Plex Mono, Fira Code, Source Code Pro, Cascadia Code and Hack, each under an
+open licence and with Cyrillic, self-hosted from `@fontsource` and
+`hack-font` — and the sizes, in steps: 12, 13 (the default), 14, 16 and 18
+pixels. Every face is declared on every page; the browser downloads only
+the one in use. Their licences are `public/licenses/fonts.txt`, linked from
+the footer beside the third-party notices.
+
+- The choice is kept in `localStorage['devtab-code-font']`
+  (`{"family":"fira-code","size":14}`; no key with the defaults), never sent
+  anywhere, analytics included, and listed on the cookie policy. The theme's
+  script in `<head>` (`src/lib/themeScript.ts`, allowed by its hash) reads it
+  before the first paint and sets `data-code-font` and `data-code-size` on
+  `<html>` (none with the defaults); junk in the key reads as the defaults.
+  A change in another tab comes through the `storage` event.
+- `global.css` turns the attributes into `--code-font`, `--code-size` and
+  `--code-leading`, read through `font-code` and `text-code` (and by every
+  `code`, `pre`, `kbd` and `samp`): the documentation's code, the tool
+  pages' examples and inline code, the live tool's example, and the live
+  tools' frames, whose `--font-mono` and `--text-code` it sets. `font-mono`
+  stays the site's own face for its small labels, which are not code.
+- No layout shift: the room each live tool takes is measured for every size
+  step and the tallest of the fonts (`script/live-heights.ts`).
+
 ## Icons
 
 The favicons, the app icons (Android, iOS, Windows), the Safari pinned-tab

@@ -1,0 +1,137 @@
+---
+/**
+ * The code font and size (src/lib/codeFont.ts): «Aa» in the header beside
+ * the theme switch, from 640 pixels up, a menu on a native <details> like the
+ * language's — the fonts, each a button marked `aria-pressed` when in force,
+ * and the size in steps, smaller and larger, with «Reset» — and, below 640
+ * pixels, the same in the phone menu (`inMenu`: the fonts in a <select>, the
+ * room there being short). The theme's script in <head>
+ * (src/lib/themeScript.ts) keeps the choice in localStorage, sets it on
+ * <html> and wires every `[data-code-font-menu]`. They are there from the
+ * first paint, so the header never moves when the script comes; without
+ * script they are not shown (global.css) and code keeps the defaults. The fonts' names are their own; the
+ * menu shows them in the site's face, so that opening it downloads no font.
+ */
+import { messages, type Locale } from '../i18n';
+import { codeFonts, defaultCodeFont, defaultCodeSize } from '../lib/codeFont';
+
+interface Props {
+  locale: Locale;
+  /** In the phone menu (SiteHeader.astro), below 640 pixels. */
+  inMenu?: boolean;
+}
+
+const { locale, inMenu = false } = Astro.props;
+const t = messages(locale).site.codeFont;
+const sizeNow = t.sizeValue.replace('{size}', String(defaultCodeSize));
+const step =
+  'flex size-8 items-center justify-center rounded-full border border-border text-muted-foreground transition-colors hover:border-border-strong hover:text-foreground disabled:pointer-events-none disabled:opacity-40';
+---
+
+{inMenu ? (
+  <div data-code-font-menu class="mt-1 border-t border-border px-3 pt-2 pb-1 sm:hidden">
+    <label class="flex flex-col gap-1.5">
+      <span class="text-xs text-muted-foreground">{t.font}</span>
+      <select
+        data-code-family-select
+        class="h-9 w-full rounded-lg border border-border bg-background px-2 text-sm text-foreground">
+        {codeFonts.map(font => (
+          <option value={font.id} selected={font.id === defaultCodeFont}>
+            {font.name}
+          </option>
+        ))}
+      </select>
+    </label>
+    <div class="mt-2 flex items-center gap-2">
+      <span class="flex-1 text-xs text-muted-foreground">{t.size}</span>
+      <button type="button" data-code-size-step="-1" aria-label={t.smaller} title={t.smaller} class={step}>
+        <svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M5 12h14"></path>
+        </svg>
+      </button>
+      <output data-code-size-value data-template={t.sizeValue} class="w-12 text-center text-sm tabular-nums">
+        {sizeNow}
+      </output>
+      <button type="button" data-code-size-step="1" aria-label={t.larger} title={t.larger} class={step}>
+        <svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M5 12h14M12 5v14"></path>
+        </svg>
+      </button>
+    </div>
+    <button
+      type="button"
+      data-code-reset
+      class="mt-2 block w-full rounded-lg px-0 py-1.5 text-left text-sm text-muted-foreground hover:text-foreground disabled:opacity-40">
+      {t.reset}
+    </button>
+  </div>
+) : (
+  <details data-code-font-menu class="group relative max-sm:hidden">
+    <summary
+      aria-label={t.label}
+      title={t.label}
+      class="flex size-9 cursor-pointer list-none items-center justify-center rounded-full text-muted-foreground transition-colors select-none hover:bg-muted hover:text-foreground group-open:bg-muted group-open:text-foreground [&::-webkit-details-marker]:hidden">
+      <svg
+        viewBox="0 0 24 24"
+        class="size-4.5"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true">
+        <path d="m15 16 2.536-7.328a1.02 1.02 0 0 1 1.928 0L22 16"></path>
+        <path d="M15.697 14h5.606"></path>
+        <path d="m2 16 4.039-9.69a.5.5 0 0 1 .923 0L11 16"></path>
+        <path d="M3.304 13h6.392"></path>
+      </svg>
+    </summary>
+    <div class="absolute right-0 z-50 mt-2 w-60 rounded-xl border border-border bg-card p-1.5 text-sm shadow-(--shadow-card)">
+      <p class="px-2.5 pt-1.5 pb-1 text-xs text-muted-foreground">{t.font}</p>
+      <ul aria-label={t.font}>
+        {codeFonts.map(font => (
+          <li>
+            <button
+              type="button"
+              data-code-family={font.id}
+              aria-pressed={font.id === defaultCodeFont ? 'true' : 'false'}
+              class="group/font flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-foreground hover:bg-muted aria-pressed:bg-accent-soft aria-pressed:font-medium">
+              <span class="flex-1">{font.name}</span>
+              <svg
+                viewBox="0 0 24 24"
+                class="invisible size-4 text-accent group-aria-pressed/font:visible"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.5"
+                aria-hidden="true">
+                <path d="M5 12.5l4.5 4.5L19 7.5"></path>
+              </svg>
+            </button>
+          </li>
+        ))}
+      </ul>
+      <div class="mt-1.5 flex items-center gap-2 border-t border-border px-2.5 pt-2.5 pb-1">
+        <span class="flex-1 text-xs text-muted-foreground">{t.size}</span>
+        <button type="button" data-code-size-step="-1" aria-label={t.smaller} title={t.smaller} class={step}>
+          <svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M5 12h14"></path>
+          </svg>
+        </button>
+        <output data-code-size-value data-template={t.sizeValue} class="w-12 text-center tabular-nums">
+          {sizeNow}
+        </output>
+        <button type="button" data-code-size-step="1" aria-label={t.larger} title={t.larger} class={step}>
+          <svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M5 12h14M12 5v14"></path>
+          </svg>
+        </button>
+      </div>
+      <button
+        type="button"
+        data-code-reset
+        class="mt-1 block w-full rounded-lg px-2.5 py-2 text-left text-muted-foreground hover:bg-muted hover:text-foreground disabled:pointer-events-none disabled:opacity-40">
+        {t.reset}
+      </button>
+    </div>
+  </details>
+)}

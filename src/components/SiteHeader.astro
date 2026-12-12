@@ -2,7 +2,8 @@
 /**
  * The header of every page: the brand, the home page's sections, the docs
  * (the menu adds the list of tools where the build has it), the
- * language and theme switches (the slot), signing in and the main action,
+ * language, code font (CodeFontSwitch.astro) and theme switches (the slot; below 640
+ * pixels the code font moves into the menu), signing in and the main action,
  * adding the extension from the store (src/lib/store.ts; absent until it is there).
  * It stays on top while the page scrolls, over a blurred backdrop. Below
  * 1100 pixels the sections and signing in move into a menu (signing in shows
@@ -26,6 +27,7 @@ import { edgeStoreUrl, storeUrl } from '../lib/store';
 import { getWords } from '../lib/getExtension';
 import BrandMark from './BrandMark.astro';
 import GitHubMark from './GitHubMark.astro';
+import CodeFontSwitch from './CodeFontSwitch.astro';
 
 interface Props {
   locale: Locale;
@@ -177,6 +179,9 @@ const accountLabel = account?.email || t.site.account;
               </a>
             </li>
           )}
+          <li class="sm:hidden">
+            <CodeFontSwitch locale={locale} inMenu />
+          </li>
           {storeUrl && (
             <li class="sm:hidden">
               <a

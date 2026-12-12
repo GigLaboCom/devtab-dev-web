@@ -3,7 +3,7 @@
  * The footer of every page: the brand with its line, the home page's
  * sections, the list of tools (where the build has it) and the scratches, the
  * documentation and support, the account's pages, the three public
- * repositories with their licence, the third-party notices of the tools'
+ * repositories with their licence, the licences of the fonts, the third-party notices of the tools'
  * code the tool pages run (docs/live-tools.md), and the small print.
  */
 import { getRelativeLocaleUrl } from 'astro:i18n';
@@ -15,6 +15,7 @@ import { docsHrefIn } from '../lib/docs/links';
 import { serverPages } from '../lib/serverPages';
 import { repos } from '../lib/repos';
 import { LIVE_NOTICES } from '../lib/tools/live';
+import { FONT_NOTICES } from '../lib/codeFont';
 import { toolIndex } from '../lib/tools/pages';
 import BrandMark from './BrandMark.astro';
 
@@ -65,6 +66,7 @@ const columns: { title: string; links: { href: string; label: string }[]; note?:
       { href: repos.companion, label: footer.repoCompanion },
       { href: repos.website, label: footer.repoWebsite },
       { href: LIVE_NOTICES, label: footer.thirdParty },
+      { href: FONT_NOTICES, label: footer.fonts },
     ],
     note: footer.licence,
   },

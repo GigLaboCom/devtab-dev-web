@@ -145,7 +145,7 @@ src/env.d.ts              what the middleware gives a page (`locals.auth`)
 src/lib/api/schema.gen.ts the internal API's types, written by script/gen
 src/layouts/              <html lang>, title, canonical URL, alternates, share tags, structured data; the content in
                           the header's container (max-w-6xl), text at a measure of ~80ch (`.measure`)
-src/components/           the header, the language and theme switches; WithAside: the sticky aside with the table of
+src/components/           the header, the language, code font and theme switches; WithAside: the sticky aside with the table of
                           contents at lg (tool, legal and cookie pages); auth/: the sign-in pages' card, Google link;
                           tools/: a tool page's blocks, settings table and video
 src/pages/[...locale]/    the localised pages; pro/ and the sign-in pages are rendered by the server

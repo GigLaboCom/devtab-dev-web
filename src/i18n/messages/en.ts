@@ -19,6 +19,16 @@ const en = {
     themeLight: 'Theme: light. Switch to dark',
     themeDark: 'Theme: dark. Switch to the system’s',
     languageSwitch: 'Language',
+    /** The code font and size in the header (src/components/CodeFontSwitch.astro); `sizeValue`: {size} in CSS pixels. */
+    codeFont: {
+      label: 'Code font and size',
+      font: 'Code font',
+      size: 'Code size',
+      sizeValue: '{size} px',
+      smaller: 'Smaller code',
+      larger: 'Larger code',
+      reset: 'Reset to default',
+    },
     /** A picture or clip that opens large, and its dialog (src/components/ZoomDialog.astro). */
     zoom: { open: 'Open full size', openClip: 'Open larger', close: 'Close', loading: 'Loading' },
     /** The store button that names the visitor's browser, the bands and the reminder (src/components/GetExtension.astro). */
@@ -674,6 +684,12 @@ const en = {
           duration: 'Until you clear it',
           category: 'Essential',
         },
+        codeFont: {
+          name: 'devtab-code-font',
+          purpose: 'The code font and size you chose in the header (local storage)',
+          duration: 'Until you clear it',
+          category: 'Essential',
+        },
         session: {
           name: 'sb-…-auth-token',
           purpose: 'Keeps you signed in to your account',
@@ -949,6 +965,7 @@ const en = {
       repoCompanion: 'Companion',
       repoWebsite: 'Website',
       thirdParty: 'Third-party licences',
+      fonts: 'Font licences',
       licence: 'FCL-1.0-ALv2',
       rights: '© 2026 DevTab.Dev. All rights reserved.',
     },

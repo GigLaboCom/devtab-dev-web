@@ -45,8 +45,7 @@ interface Props {
 const { locale, tool, title, assets, example } = Astro.props;
 const t = messages(locale).tools.live;
 const getLabel = messages(locale).landing.hero.ctaPrimary;
-const field =
-  'w-full rounded-lg border border-border bg-background px-3 py-2.5 font-mono text-[0.8125rem] leading-5 text-foreground';
+const field = 'w-full rounded-lg border border-border bg-background px-3 py-2.5 font-code text-code text-foreground';
 const both = Boolean(example?.input && example.result);
 // The steps as JSON in an attribute; `<` written as \u003c, so markup in an example (HTML Preview's <h1>) reads as no tag.
 const steps = example?.live?.length ? JSON.stringify(example.live).replace(/</g, '\\u003c') : undefined;
@@ -95,7 +94,7 @@ const steps = example?.live?.length ? JSON.stringify(example.live).replace(/</g,
                 class:list={[
                   field,
                   'm-0 overflow-x-auto whitespace-pre',
-                  both && 'min-h-[13.5rem]',
+                  both && 'min-h-[calc(9*var(--code-leading)+2.25rem)]',
                 ]}><code>{example.result.text}</code></pre>
             </div>
           )}

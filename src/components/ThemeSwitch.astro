@@ -4,8 +4,9 @@
  * label says the theme in force and what a press does. The choice is kept in
  * localStorage (`devtab-theme`) and set as `data-theme` on <html> by the
  * script in <head> (BaseLayout.astro) before the page is painted, so that a
- * chosen theme never flashes the other one. Without script the button stays
- * hidden and the system's theme applies.
+ * chosen theme never flashes the other one. The button is there from the
+ * first paint, so the header never moves when the script comes; without
+ * script it is not shown (global.css) and the system's theme applies.
  */
 import { messages, type Locale } from '../i18n';
 
@@ -20,7 +21,6 @@ const t = messages(locale).site;
 <button
   type="button"
   id="theme-switch"
-  hidden
   class="inline-flex size-9 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
   data-label-system={t.themeSystem}
   data-label-light={t.themeLight}

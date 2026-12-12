@@ -1,6 +1,13 @@
 ---
 import '@fontsource-variable/inter';
 import '@fontsource-variable/jetbrains-mono';
+// The other code fonts a visitor may choose (src/lib/codeFont.ts; Hack's faces are in global.css): declared on every
+// page, downloaded only by the browser that uses one.
+import '@fontsource/ibm-plex-mono/400.css';
+import '@fontsource/ibm-plex-mono/700.css';
+import '@fontsource-variable/fira-code';
+import '@fontsource-variable/source-code-pro';
+import '@fontsource-variable/cascadia-code';
 import { getAbsoluteLocaleUrl } from 'astro:i18n';
 import AutoConnect from '../components/AutoConnect.astro';
 import ConsentBanner from '../components/consent/ConsentBanner.astro';
@@ -9,6 +16,7 @@ import LanguageSwitch from '../components/LanguageSwitch.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import ThemeSwitch from '../components/ThemeSwitch.astro';
+import CodeFontSwitch from '../components/CodeFontSwitch.astro';
 import { defaultLocale, locales, messages, type Locale } from '../i18n';
 import { extensionIds } from '../lib/extension';
 import { pages, type PageId } from '../lib/pages';
@@ -186,6 +194,7 @@ const ldJson =
     </a>
     <SiteHeader locale={locale} account={Astro.locals.auth ? { email: Astro.locals.auth.email } : null}>
       <LanguageSwitch locale={locale} path={path} available={doc?.locales} />
+      <CodeFontSwitch locale={locale} />
       <ThemeSwitch locale={locale} />
     </SiteHeader>
     {landing ? (

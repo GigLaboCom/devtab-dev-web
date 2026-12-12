@@ -39,8 +39,90 @@
   --radius-md: calc(var(--radius) - 0.25rem);
   --radius-xl: var(--radius);
   --radius-2xl: var(--radius-lg);
+  /* Code in the visitor's font and size (below): `font-code`, `text-code`, and every code, pre, kbd and samp. */
+  --font-code: var(--code-font);
+  --default-mono-font-family: var(--code-font);
+  --text-code: var(--code-size);
+  --text-code--line-height: var(--code-leading);
 }
 /* `font-sans` and `font-mono` read --font-sans and --font-mono, which tokens.css sets. */
+
+/*
+ * The code font and size the visitor chose in the header (src/lib/codeFont.ts, CodeFontSwitch.astro): the head's
+ * script sets data-code-font and data-code-size on <html> before the first paint, none with the defaults (JetBrains
+ * Mono, 13 pixels). They reach the code of every page: blocks and inline code (`font-code`, `text-code`), the live
+ * tools' frames, whose stylesheet reads --font-mono and --text-code (public/live/, the bundle), and the comparison's
+ * and the scratches' frames. `font-mono` stays the site's own face for its small labels: they are not code. Each
+ * face is self-hosted (BaseLayout.astro); the browser downloads only the one in use.
+ */
+:root {
+  --code-fallback: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --code-font: var(--font-mono);
+  --code-size: 0.8125rem;
+  --code-leading: 1.25rem;
+}
+:root[data-code-font='ibm-plex-mono'] {
+  --code-font: 'IBM Plex Mono', var(--code-fallback);
+}
+:root[data-code-font='fira-code'] {
+  --code-font: 'Fira Code Variable', var(--code-fallback);
+}
+:root[data-code-font='source-code-pro'] {
+  --code-font: 'Source Code Pro Variable', var(--code-fallback);
+}
+:root[data-code-font='cascadia-code'] {
+  --code-font: 'Cascadia Code Variable', var(--code-fallback);
+}
+:root[data-code-font='hack'] {
+  --code-font: 'Hack', var(--code-fallback);
+}
+:root[data-code-size='12'] {
+  --code-size: 0.75rem;
+  --code-leading: 1.125rem;
+}
+:root[data-code-size='14'] {
+  --code-size: 0.875rem;
+  --code-leading: 1.375rem;
+}
+:root[data-code-size='16'] {
+  --code-size: 1rem;
+  --code-leading: 1.5rem;
+}
+:root[data-code-size='18'] {
+  --code-size: 1.125rem;
+  --code-leading: 1.75rem;
+}
+/* A live tool's frame: its own --text-code is the extension's 13 pixels; this one wins (more specific, no layer). */
+:root .dt-live {
+  --font-mono: var(--code-font);
+  --text-code: var(--code-size);
+  --text-code--line-height: var(--code-leading);
+}
+/*
+ * The header's controls that work by the head's script (the theme, the code font): there from the first paint, so
+ * nothing in the header moves when the script comes; without script they do nothing, so they are not shown.
+ */
+@media (scripting: none) {
+  #theme-switch,
+  [data-code-font-menu] {
+    display: none;
+  }
+}
+/* Hack is not on @fontsource: its own woff2 files (hack-font), Regular and Bold, as the others' weights. */
+@font-face {
+  font-family: 'Hack';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../../node_modules/hack-font/build/web/fonts/hack-regular.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Hack';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('../../node_modules/hack-font/build/web/fonts/hack-bold.woff2') format('woff2');
+}
 
 @layer base {
   html {
@@ -120,7 +202,7 @@
     color: var(--foreground);
   }
   .docs-prose :where(code) {
-    font-family: var(--font-mono);
+    font-family: var(--code-font);
     font-size: 0.875em;
     /* `<version>-` stays as typed, not drawn as arrows. */
     font-variant-ligatures: none;
@@ -142,6 +224,7 @@
     hyphens: none;
   }
   .docs-prose :where(pre code) {
+    font-size: var(--code-size);
     white-space: pre-wrap;
     overflow-wrap: anywhere;
   }

@@ -22,7 +22,7 @@ const { content } = Astro.props;
   ) : piece.t === 'em' ? (
     <em>{piece.text}</em>
   ) : piece.t === 'code' ? (
-    <code class="font-mono text-[0.875em]">{piece.text}</code>
+    <code class="font-code text-[0.875em]">{piece.text}</code>
   ) : piece.t === 'link' && externalLink(piece.href) ? (
     <a
       href={piece.href}

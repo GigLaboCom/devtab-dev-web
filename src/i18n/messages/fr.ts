@@ -19,6 +19,15 @@ export default {
     themeLight: 'Thème : clair. Passer au sombre',
     themeDark: 'Thème : sombre. Passer à celui du système',
     languageSwitch: 'Langue',
+    codeFont: {
+      label: 'Police et taille du code',
+      font: 'Police du code',
+      size: 'Taille du code',
+      sizeValue: '{size} px',
+      smaller: 'Code plus petit',
+      larger: 'Code plus grand',
+      reset: 'Rétablir par défaut',
+    },
     zoom: { open: 'Ouvrir en taille réelle', openClip: 'Ouvrir en plus grand', close: 'Fermer', loading: 'Chargement' },
     /** The store button that names the visitor's browser, the bands and the reminder (src/components/GetExtension.astro). */
     get: {
@@ -667,6 +676,12 @@ export default {
           duration: 'Jusqu’à ce que vous l’effaciez',
           category: 'Essentiels',
         },
+        codeFont: {
+          name: 'devtab-code-font',
+          purpose: 'La police et la taille du code que vous avez choisies dans l’en-tête (stockage local)',
+          duration: 'Jusqu’à ce que vous l’effaciez',
+          category: 'Essentiels',
+        },
         session: {
           name: 'sb-…-auth-token',
           purpose: 'Vous garde connecté à votre compte',
@@ -942,6 +957,7 @@ export default {
       repoCompanion: 'Application compagnon',
       repoWebsite: 'Site web',
       thirdParty: 'Licences tierces',
+      fonts: 'Licences des polices',
       licence: 'FCL-1.0-ALv2',
       rights: '© 2026 DevTab.Dev. Tous droits réservés.',
     },

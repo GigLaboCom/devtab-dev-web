@@ -15,6 +15,15 @@ export default {
     themeLight: 'Тема: светлая. Переключить на тёмную',
     themeDark: 'Тема: тёмная. Переключить на системную',
     languageSwitch: 'Язык',
+    codeFont: {
+      label: 'Шрифт и размер кода',
+      font: 'Шрифт кода',
+      size: 'Размер кода',
+      sizeValue: '{size} px',
+      smaller: 'Мельче',
+      larger: 'Крупнее',
+      reset: 'Вернуть по умолчанию',
+    },
     zoom: { open: 'Открыть в полном размере', openClip: 'Открыть крупнее', close: 'Закрыть', loading: 'Загрузка' },
     /** The store button that names the visitor's browser, the bands and the reminder (src/components/GetExtension.astro). */
     get: {
@@ -659,6 +668,12 @@ export default {
           duration: 'Пока вы не очистите',
           category: 'Необходимые',
         },
+        codeFont: {
+          name: 'devtab-code-font',
+          purpose: 'Шрифт и размер кода, выбранные вами в шапке сайта (локальное хранилище)',
+          duration: 'Пока вы не очистите',
+          category: 'Необходимые',
+        },
         session: {
           name: 'sb-…-auth-token',
           purpose: 'Сохраняет ваш вход в учётную запись',
@@ -924,6 +939,7 @@ export default {
       repoCompanion: 'Компаньон',
       repoWebsite: 'Сайт',
       thirdParty: 'Лицензии сторонних компонентов',
+      fonts: 'Лицензии шрифтов',
       licence: 'FCL-1.0-ALv2',
       rights: '© 2026 DevTab.Dev. Все права защищены.',
     },
