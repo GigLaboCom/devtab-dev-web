@@ -12,10 +12,11 @@
  * - `BreadcrumbList`: the home page and every page on the way down the path,
  *   by their titles (none on the home page itself);
  * - on the home page, `SoftwareApplication`: the extension, a Chrome
- *   (`BrowserApplication`) application by name and description only;
+ *   (`BrowserApplication`) application by name and description, and its
+ *   listing in the Chrome Web Store as `installUrl` once there is one;
  * - on a tool page (`tool`, src/lib/tools/ld.ts): the tool as a
  *   `SoftwareApplication` (`DeveloperApplication`, in Chrome) by the page's
- *   heading and the line under it; its film as a `VideoObject` when the build
+ *   heading and the line under it, `installUrl` the same listing; its film as a `VideoObject` when the build
  *   publishes it with its poster (name, steps, poster, file, length, the
  *   page's date as the day it was put up, its subtitles as a `caption`
  *   when the build publishes them); its questions as a `FAQPage`, the
@@ -58,6 +59,8 @@ export interface LdJsonInput {
   video?: FilmLd;
   /** On a tool page: the tool, its film and its questions (src/lib/tools/ld.ts). */
   tool?: ToolLd;
+  /** The extension's listing in the Chrome Web Store (src/lib/store.ts), when it is public. */
+  installUrl?: string;
 }
 
 /** A tool page's structured data: only what the page shows. */
@@ -184,6 +187,7 @@ export function pageGraph(input: LdJsonInput): { '@context': string; '@graph': N
       applicationCategory: 'BrowserApplication',
       operatingSystem: 'Chrome',
       url: input.siteUrl,
+      ...(input.installUrl ? { installUrl: input.installUrl } : {}),
       image: input.image,
       publisher: { '@id': organization },
       ...(input.software.video ? { subjectOf: { '@id': video } } : {}),
@@ -200,6 +204,7 @@ export function pageGraph(input: LdJsonInput): { '@context': string; '@graph': N
       applicationCategory: 'DeveloperApplication',
       operatingSystem: 'Chrome',
       url: input.url,
+      ...(input.installUrl ? { installUrl: input.installUrl } : {}),
       inLanguage: input.locale,
       publisher: { '@id': organization },
       ...(tool.video ? { subjectOf: { '@id': video } } : {}),

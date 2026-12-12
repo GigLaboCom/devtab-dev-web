@@ -23,6 +23,7 @@ import ru from '../src/i18n/messages/ru.ts';
 import { formatPrice } from '../src/lib/price.ts';
 import { serverPages } from '../src/lib/serverPages.ts';
 import { siteUrl } from '../src/lib/site.ts';
+import { storeUrl } from '../src/lib/store.ts';
 import { CLOUDFLARE_CSP } from '../src/lib/cloudflare.ts';
 import { cspProblems, directives, metaPolicy } from './csp.ts';
 import { STRIPE_CSP } from '../src/lib/checkout.ts';
@@ -1016,7 +1017,11 @@ test('a method that is off is not offered, and its pages and endpoints are not f
   const emailOnly = await startSite();
   const signIn = await page('/sign-in/', '', emailOnly);
   assert.deepEqual(actions(signIn.html), ['/auth/sign-in/']);
-  assert.ok(!hrefs(signIn.html).some(href => /google|sign-up|forgot/.test(href)), 'no other method');
+  // The header's "Add to Chrome" leads to chromewebstore.google.com, which is no sign-in method.
+  assert.ok(
+    !hrefs(signIn.html).some(href => href !== storeUrl && /google|sign-up|forgot/.test(href)),
+    'no other method',
+  );
   for (const [path, catalogue] of [
     ['/sign-up/', en],
     ['/ru/forgot-password/', ru],

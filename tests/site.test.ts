@@ -278,8 +278,9 @@ test('"Add to Chrome" leads to the store, or is not there at all until the store
       link.get('href'),
     );
     assert.ok(!links.some(href => href?.endsWith('#get')), `${locale}: a button that leads to its own section`);
-    // The hero, the free plan, the call to action, and the header's bar and menu.
-    assert.equal(links.filter(href => storeUrl !== null && href === storeUrl).length, storeUrl ? 5 : 0, locale);
+    // The hero, the two bands between sections, the free plan, the call to action, the corner reminder, and the
+    // header's bar and menu.
+    assert.equal(links.filter(href => storeUrl !== null && href === storeUrl).length, storeUrl ? 8 : 0, locale);
   }
 });
 

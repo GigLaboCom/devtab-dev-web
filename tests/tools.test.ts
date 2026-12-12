@@ -38,6 +38,7 @@ import {
   TITLE_MAX_PIXELS,
 } from '../src/lib/seo.ts';
 import { siteUrl } from '../src/lib/site.ts';
+import { storeUrl } from '../src/lib/store.ts';
 import { exportCode, LIMIT_NAME, type Catalogue, type ToolExport, type ToolsIndex } from '../src/lib/tools/docs.ts';
 import { parseMediaName, readToolMedia } from '../src/lib/tools/media.ts';
 import { externalLink, inlineText, toolPage, type ToolPageModel } from '../src/lib/tools/page.ts';
@@ -477,6 +478,7 @@ test('with media, the structured data has the film: poster, file, length, the pa
       { name: model.title, url },
     ],
     tool: ld,
+    installUrl: storeUrl ?? undefined,
   });
   const html = `<script type="application/ld+json">${ldJsonText(graph)}</script>`;
   assert.deepEqual(
@@ -560,6 +562,8 @@ test('a link out of a tool page opens apart with rel="nofollow noopener"; a link
       const main = html.replace(/^[\s\S]*<main\b/, '<main').replace(/<\/main>[\s\S]*$/, '');
       for (const link of tags(main, 'a')) {
         const href = link.get('href') ?? '';
+        // "Add to Chrome" is the site's own button to its listing: followed, in the same tab, as on every page.
+        if (href === storeUrl) continue;
         if (/^https?:/.test(href)) {
           out++;
           assert.match(href, /^https:\/\//, `${where}: ${href}`);

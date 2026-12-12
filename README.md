@@ -640,9 +640,11 @@ would show its placeholder. (The postal address shows only in a legal notice,
 which is down for now.)
 
 The extension's listing and id in the Chrome Web Store are in the
-repository, in `src/lib/store.ts`: empty until the store gives them. While
-the listing is empty, the site says the extension is coming to the store
-and has no "Add to Chrome" button; once it is set, all five lead there.
+repository, in `src/lib/store.ts`; the listing is public since 2026-12-12.
+Every "Add to Chrome" (five on the home page) leads there, the documentation
+links it, and the home page's and the tool pages' structured data name it as
+`installUrl`. Set back to `null`, the site says the extension is coming to the
+store and has no "Add to Chrome" button.
 
 The server's values (["The site's configuration"](#the-sites-configuration):
 the API's address, the Supabase project and its publishable key, the

@@ -11,6 +11,7 @@ import { shareCard } from '../src/brand/icons.ts';
 import { breadcrumbPaths } from '../src/lib/ldjson.ts';
 import { pageAt } from '../src/lib/seo.ts';
 import { siteUrl } from '../src/lib/site.ts';
+import { storeUrl } from '../src/lib/store.ts';
 import { decode, tags } from './html.ts';
 
 export type Catalogue = typeof en;
@@ -213,6 +214,8 @@ export function ldJsonProblems(html: string, expected: ExpectedPage): string[] {
       problems.push('applicationCategory is not BrowserApplication');
     if (app.operatingSystem !== 'Chrome') problems.push('operatingSystem is not Chrome');
     if (app.description !== expected.description) problems.push("the extension's description is not the page's");
+    if (app.installUrl !== (storeUrl ?? undefined))
+      problems.push(`installUrl is ${String(app.installUrl)}, not the listing`);
   } else if (expected.tool) {
     const app = one('SoftwareApplication');
     if (app.name !== expected.tool.name) problems.push(`the tool is ${String(app.name)}, not ${expected.tool.name}`);
@@ -220,6 +223,8 @@ export function ldJsonProblems(html: string, expected: ExpectedPage): string[] {
       problems.push("the tool's description is not the page's summary");
     if (app.applicationCategory !== 'DeveloperApplication')
       problems.push('applicationCategory is not DeveloperApplication');
+    if (app.installUrl !== (storeUrl ?? undefined))
+      problems.push(`installUrl is ${String(app.installUrl)}, not the listing`);
     if (app.operatingSystem !== 'Chrome') problems.push('operatingSystem is not Chrome');
   } else if (software.length > 0) {
     problems.push('a SoftwareApplication off the home page and the tool pages');

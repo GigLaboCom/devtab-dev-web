@@ -19,6 +19,7 @@ import { promoLd, type FilmLd } from '../lib/promoVideo';
 import { documentTitle, modifiedOf, pageAt } from '../lib/seo';
 import { LOGO, shareCard } from '../brand/icons';
 import { siteUrl } from '../lib/site';
+import { storeUrl } from '../lib/store';
 import { twinUrl } from '../lib/twins';
 import { themeScript } from '../lib/themeScript';
 import '../styles/global.css';
@@ -110,6 +111,7 @@ const ldJson =
           software: page === 'home' ? { name: t.site.name, description, video: promoLd(origin) } : undefined,
           tool: doc?.ld,
           video: doc?.video,
+          installUrl: storeUrl ?? undefined,
         }),
       );
 ---
