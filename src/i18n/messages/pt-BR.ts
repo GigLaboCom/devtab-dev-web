@@ -460,7 +460,7 @@ export default {
       description:
         'O que a extensão DevTab.Dev, seu app complementar e este site coletam, por quê, onde é guardado e por quanto tempo, e como exercer seus direitos.',
       heading: 'Política de privacidade',
-      updated: 'Última atualização: 11 de dezembro de 2026',
+      updated: 'Última atualização: 12 de dezembro de 2026',
       intro:
         'O DevTab.Dev foi feito para manter seu trabalho no seu computador. Esta política explica o que a extensão, o app complementar dela e este site fazem com dados, e o pouco que recebemos.',
       sections: [
@@ -555,6 +555,7 @@ export default {
           heading: 'Análise e cookies',
           paragraphs: [
             'Este site pode usar o Google Analytics 4, que pode ser carregado pelo Google Tag Manager, para contar visitas. Até você permitir a análise, ele recebe apenas pings sem cookies, sem identificador. Visitantes da UE são consultados primeiro; para saber se você é um deles, o site pergunta ao nosso próprio servidor, que responde apenas sim ou não. A política de cookies lista cada cookie e valor armazenado, e nela você pode mudar sua escolha.',
+            'Rascunhos neste site. A página de rascunhos guarda os arquivos de rascunho que você escreve nela no armazenamento do seu navegador para este site, no seu dispositivo; eles nunca são enviados para nós nem para mais ninguém. Essa página não carrega análise nem script de outro site. Exclua-os nela ou limpando os dados deste site no navegador.',
           ],
           items: [],
         },
@@ -672,6 +673,13 @@ export default {
           duration: '1 dia',
           category: 'Essenciais',
         },
+        scratches: {
+          name: 'devtab-scratches',
+          purpose:
+            'Os rascunhos que você guarda na página de rascunhos (IndexedDB); nunca são enviados para lugar nenhum',
+          duration: 'Até você excluí-los',
+          category: 'Essenciais',
+        },
         ga: {
           name: '_ga, _ga_*',
           purpose:
@@ -687,6 +695,45 @@ export default {
       manageNoScript: 'Escolher exige JavaScript, que está desativado neste navegador.',
       contactTitle: 'Dúvidas',
       contactText: 'Se você tiver uma dúvida sobre os cookies deste site, escreva para nós.',
+    },
+    /**
+     * The scratches page, /scratches/ (src/pages/[...locale]/scratches/index.astro; docs/pages.md, "Scratches"): the
+     * extension's scratches in the page, kept in this browser only. `size`: {size} megabytes, one decimal; `facts`:
+     * {count} scratches, {chars} characters, {languages} the editor's languages (their own names). The scratches' own
+     * words are the extension's, in the page's language.
+     */
+    scratches: {
+      title: 'Bloco de notas para código no navegador',
+      description:
+        'Rascunhos rápidos para código e anotações no navegador: realce de sintaxe, salvos ao digitar, download como arquivo. Nada é enviado, sem conta.',
+      nav: 'Rascunhos',
+      heading: 'Rascunhos',
+      lead: 'Arquivos de rascunho para código e anotações, direto nesta página: os mesmos rascunhos da extensão DevTab.Dev, com o editor dela. Crie um em uma linguagem, digite, e ele é salvo conforme você escreve.',
+      privacyTitle: 'Eles ficam neste navegador.',
+      privacy:
+        'Seus rascunhos ficam guardados no armazenamento deste navegador para este site, no seu dispositivo. Eles nunca são enviados para nós nem para mais ninguém, e esta página não carrega análise nem script de outro site. Limpar os dados deste site no navegador os apaga: baixe um rascunho para guardar uma cópia.',
+      boxHeading: 'Seus rascunhos',
+      open: 'Abrir rascunhos',
+      size: 'Abrir um rascunho baixa o editor uma única vez: {size} MB. Seu navegador o guarda para a próxima visita.',
+      loading: 'Carregando os rascunhos…',
+      failed: 'Os rascunhos não carregaram. A extensão tem os mesmos rascunhos.',
+      unsupported:
+        'Este navegador não consegue executar o editor: ele precisa de WebAssembly e WebGL 2. A extensão tem os mesmos rascunhos.',
+      noScript: 'Os rascunhos precisam de JavaScript, que está desativado neste navegador.',
+      howTitle: 'Como funciona',
+      how: [
+        'Novo rascunho pergunta a linguagem; o rascunho abre na hora, com o nome dela.',
+        'Ele se salva sozinho um instante depois que você para de digitar, ao sair dele e com ⌘S ou Ctrl+S.',
+        'Na barra dele, você pode renomeá-lo, mudar a linguagem, baixá-lo como arquivo ou excluí-lo.',
+        'Abra esta página em uma segunda guia, e ela acompanha as mudanças que você faz na primeira.',
+      ],
+      factsTitle: 'O que cabe em um rascunho',
+      facts:
+        'Até {count} rascunhos, de até {chars} caracteres cada. Realce de sintaxe para {languages}; todo o resto é texto simples.',
+      extensionTitle: 'Na extensão',
+      extension:
+        'A extensão tem os mesmos rascunhos em cada nova guia, offline. Com o app complementar, eles também ficam como arquivos no seu computador, e a sincronização do Chrome pode levá-los aos seus outros computadores. Por enquanto, os rascunhos desta página e os da extensão ficam separados.',
+      licences: 'Licenças de terceiros do código do editor',
     },
   },
   legal: {

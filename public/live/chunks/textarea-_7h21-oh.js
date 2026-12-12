@@ -1,1 +1,0 @@
-import{j as a}from"./live-Bn5_Bo_y.js";import{d as o}from"./tool-page-Bsos67-O.js";const r=({className:t,...e})=>a.jsx("textarea",{"data-slot":"textarea",className:o("cn-textarea flex field-sizing-content min-h-16 w-full outline-none disabled:cursor-not-allowed",t),...e});export{r as T};

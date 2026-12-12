@@ -1,0 +1,85 @@
+---
+/**
+ * The scratches page, /scratches/ (docs/pages.md, "Scratches"; the owner's word of 2026-12-12): the extension's
+ * scratch files — quick files of code and notes in the review editor — in the page, kept in this browser only
+ * (src/components/tools/LiveScratches.astro). Nothing goes to the site's server or anyone else's; stage 2, syncing them
+ * with the installed extension, is a proposal of the developer documents, not built.
+ *
+ * Scratches may hold secrets, so the page is isolated (BaseLayout's `isolated`, src/lib/isolated.ts): no analytics, no
+ * consent banner, a second policy that allows only the site itself — and, for the editor's wasm, `'wasm-unsafe-eval'`
+ * in both policies.
+ *
+ * Its facts — how many scratches, how long each, the languages — are the extension's code's, from the bundle's
+ * manifest; without a bundle that carries the scratches the page keeps its text, and the box is not there.
+ */
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import GetExtension from '../../../components/GetExtension.astro';
+import LiveScratches from '../../../components/tools/LiveScratches.astro';
+import { localeStaticPaths, messages, type Locale } from '../../../i18n';
+import { scratches } from '../../../lib/tools/data';
+import { NEED_SOURCES, SCRATCHES_NEEDS } from '../../../lib/tools/live';
+import { storeUrl } from '../../../lib/store';
+
+export const getStaticPaths = localeStaticPaths;
+
+const { locale } = Astro.props as { locale: Locale };
+const all = messages(locale);
+const t = all.pages.scratches;
+// What the editor needs of the policy beyond the site's own, on this page alone: in the site's policy, and in the
+// second one of an isolated page.
+const scriptSources = SCRATCHES_NEEDS.flatMap(need =>
+  NEED_SOURCES[need].directive === 'script-src' ? [NEED_SOURCES[need].source] : [],
+);
+if (scratches) for (const source of scriptSources) Astro.csp?.insertScriptResource(source);
+const number = new Intl.NumberFormat(`${locale}-u-nu-latn`);
+const list = new Intl.ListFormat(locale, { style: 'long', type: 'conjunction' });
+const facts = scratches
+  ? t.facts
+      .replace('{count}', number.format(scratches.facts.maxScratches))
+      .replace('{chars}', number.format(scratches.facts.maxChars))
+      .replace('{languages}', list.format(scratches.facts.languages))
+  : undefined;
+const getLabel = all.landing.hero.ctaPrimary;
+---
+
+<BaseLayout locale={locale} page="scratches" isolated={{ scriptSources }}>
+  <article class="hyphens-auto break-words">
+    <h1 class="text-4xl font-extrabold tracking-tight sm:text-5xl">{t.heading}</h1>
+    <p class="mt-5 text-lg leading-relaxed text-muted-foreground">{t.lead}</p>
+    <p
+      class="mt-6 rounded-xl border border-border bg-accent-soft px-4 py-3 text-sm leading-relaxed"
+      data-scratches-privacy>
+      <strong class="font-semibold">{t.privacyTitle}</strong> <span class="text-muted-foreground">{t.privacy}</span>
+    </p>
+
+    {scratches && <LiveScratches locale={locale} assets={scratches} />}
+
+    <h2 id="how" class="mt-12 text-2xl font-bold tracking-tight">
+      {t.howTitle}
+    </h2>
+    <ul class="mt-4 list-disc space-y-2 pl-5 leading-relaxed text-muted-foreground">
+      {t.how.map(item => (
+        <li>{item}</li>
+      ))}
+    </ul>
+
+    {facts && (
+      <>
+        <h2 id="limits" class="mt-12 text-2xl font-bold tracking-tight">
+          {t.factsTitle}
+        </h2>
+        <p class="mt-3 leading-relaxed text-muted-foreground">{facts}</p>
+      </>
+    )}
+
+    <h2 id="extension" class="mt-12 text-2xl font-bold tracking-tight">
+      {t.extensionTitle}
+    </h2>
+    <p class="mt-3 leading-relaxed text-muted-foreground">{t.extension}</p>
+    {storeUrl && (
+      <div class="mt-5">
+        <GetExtension locale={locale} label={getLabel} size="sm" />
+      </div>
+    )}
+  </article>
+</BaseLayout>

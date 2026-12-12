@@ -49,6 +49,8 @@ export interface LiveManifest {
   readonly pages: Readonly<Record<string, readonly string[]>>;
   /** The comparison for Text Diff's page: the review editor in a frame of its own (absent from older bundles). */
   readonly compare?: CompareManifest;
+  /** The scratches for their page: the extension's scratches, kept in this browser (absent from older bundles). */
+  readonly scratches?: ScratchesManifest;
   readonly files: Readonly<Record<string, { readonly bytes: number; readonly gzip: number; readonly brotli: number }>>;
 }
 
@@ -83,6 +85,93 @@ export interface CompareManifest {
  * `css`), and `expandable`.
  */
 export const COMPARE_CONTRACT = 2;
+
+/**
+ * The bundle's third entry (its manifest's `scratches`): `mountScratches(element, options)` draws the extension's
+ * scratches — the list, a scratch open in the same review editor as the comparison's — kept in this browser's
+ * IndexedDB for the site's origin (`database`), nothing sent anywhere; its own stylesheet (`css`) the page links. Its
+ * files load only on the scratches page: the page side when the visitor asks for the scratches (or has some kept here
+ * already), the editor's wasm — the comparison's file, the same address, so one cache serves both — when a scratch opens.
+ */
+export interface ScratchesManifest {
+  /** The version of `mountScratches` (SCRATCHES_CONTRACT). */
+  readonly contract: number;
+  readonly entry: string;
+  readonly css: string;
+  /** What the editor needs of the page's policy beyond the site's own (checked against SCRATCHES_NEEDS). */
+  readonly needs: { readonly scriptSrc?: readonly string[] };
+  /** The IndexedDB database the scratches are kept in: a page that finds it shows them without a press. */
+  readonly database: string;
+  /** What the page may say of them, from their code: how many, how long each, the languages highlighted. */
+  readonly facts: ScratchesFacts;
+  /** The review module's wasm: the comparison's. */
+  readonly wasm: string;
+  /** Every file the scratches load: the entry, the page side and its words, the frame's chunk, the module, the wasm. */
+  readonly files: readonly string[];
+  /** The licences of what the wasm holds. */
+  readonly notices: readonly string[];
+}
+
+/** The scratches' limits and the editor's languages (their own names), as the extension's code has them. */
+export interface ScratchesFacts {
+  readonly maxScratches: number;
+  /** In UTF-16 units: JavaScript's characters. */
+  readonly maxChars: number;
+  readonly languages: readonly string[];
+}
+
+/**
+ * The version of `mountScratches` and `expandable` this site calls (src/scripts/live-scratches.ts); the sync refuses a
+ * bundle of another.
+ */
+export const SCRATCHES_CONTRACT = 1;
+
+/**
+ * What the scratches page grants beyond the site's own policy: compiling the editor's wasm on the page (its frame is a
+ * `srcdoc` document, under the page's policy). The page grants nothing else, and takes Google's and Cloudflare's hosts
+ * away (BaseLayout's `isolated`).
+ */
+export const SCRATCHES_NEEDS: readonly LiveNeed[] = ['wasm'];
+
+/** What the scratches page needs: the entry's and the stylesheet's addresses, the database's name, the editor's size. */
+export interface ScratchesAssets {
+  readonly entry: string;
+  readonly css: string;
+  readonly database: string;
+  /** The editor's wasm compressed with brotli as the site serves it, in bytes: what a first scratch opened downloads. */
+  readonly editorBytes: number;
+  readonly facts: ScratchesFacts;
+  /** The third-party notices of the editor's wasm (THIRD-PARTY-RUST.txt). */
+  readonly notices: string;
+}
+
+/** The addresses of the scratches for their page; undefined with no bundle, or a bundle without them. */
+export function scratchesAssets(manifest: LiveManifest | undefined): ScratchesAssets | undefined {
+  const scratches = manifest?.scratches;
+  if (!manifest || !scratches) return undefined;
+  if (scratches.contract !== SCRATCHES_CONTRACT)
+    throw new Error(
+      `tool-web/manifest.json: scratches contract ${scratches.contract}, this site speaks ${SCRATCHES_CONTRACT}`,
+    );
+  return {
+    entry: `${LIVE_BASE}${scratches.entry}`,
+    css: `${LIVE_BASE}${scratches.css}`,
+    database: scratches.database,
+    facts: scratches.facts,
+    editorBytes: manifest.files[scratches.wasm]?.brotli ?? 0,
+    notices: `${LIVE_BASE}${scratches.notices.find(file => file.endsWith('/THIRD-PARTY-RUST.txt')) ?? manifest.notices}`,
+  };
+}
+
+/** What the scratches ask of the policy that their page does not grant (SCRATCHES_NEEDS); empty when it grants all. */
+export function scratchesNeedsBeyond(scratches: ScratchesManifest): string[] {
+  const granted = SCRATCHES_NEEDS.filter(need => NEED_SOURCES[need].directive === 'script-src').map(
+    need => NEED_SOURCES[need].source,
+  );
+  return Object.entries(scratches.needs).flatMap(([key, sources]) =>
+    key === 'scriptSrc' ? (sources ?? []).filter(source => !granted.includes(source)) : [`${key}`],
+  );
+}
 
 /** The tool whose page carries the comparison instead of a mounted tool. */
 export const COMPARE_TOOL = 'text-diff';

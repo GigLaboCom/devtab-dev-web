@@ -1,0 +1,1 @@
+import{g as e,e as n}from"./text-uErJXKkN.js";const r=(t=e())=>`${n(t)}-u-ca-gregory-nu-latn`,m=(t,a,o=e())=>new Intl.DateTimeFormat(r(o),a).format(t),c=(t,a={},o=e())=>new Intl.ListFormat(n(o),{type:"conjunction",style:"long",...a}).format(t);export{m as a,r as d,c as f};

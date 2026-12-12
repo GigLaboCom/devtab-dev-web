@@ -21,7 +21,7 @@
 import type { IndexedPage } from './seo.ts';
 
 /** The day the curated framing below last changed; the sitemap dates /llms.txt from it and the pages. */
-export const framingModified = '2026-12-04';
+export const framingModified = '2026-12-12';
 
 /**
  * How long a cache may keep /llms.txt or a twin: an hour, and a day more
@@ -100,6 +100,7 @@ export function llmsTxt(input: LlmsInput): string {
     `- Plans and prices are on the plans page (${input.url(main, 'pro/')}), served from the live catalogue; this file does not repeat them, and the plans page's Markdown version gives them as the page shows them at the time of the request.`,
     "- The home page's text is a placeholder until the product's own texts are written: rely on the titles and descriptions listed here.",
     '- Every page lists its translations as `hreflang` alternates, and the sitemap repeats them.',
+    `- The scratches page (${input.url(main, 'scratches/')}) runs the extension's scratch files in the page: they are kept in the visitor's browser only, for this site, and never sent to the site or anyone else; that page loads no analytics and no script of another site.`,
     ...(input.tools && input.tools.length > 0
       ? [
           `- A tool page (${input.url(main, input.tools[0].path)}) describes one tool of the extension: what it does, its settings with their values and defaults, its limits and what stays on the computer; the settings, defaults and limits are read from the extension's code. A tool page exists only in the languages its text is written in, and lists only those as alternates; a page marked as a draft says so, and its text may change. Its foot links the guide's pages about the tool (Tools, and Privacy and data or Pro where they apply), and the guide's Tools page lists every tool by category.`,

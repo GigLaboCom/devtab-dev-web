@@ -281,6 +281,24 @@ export const bodies: Partial<Record<PageId | ServerPageId, Body>> = {
     ];
   },
   pro: input => proBody(input),
+  // The scratches page: its text; the scratches themselves are the visitor's, in their browser, and the limits the page
+  // states come from the editor's bundle, which a twin does not read.
+  scratches: ({ t }) => {
+    const s = t.pages.scratches;
+    return [
+      plain(s.lead),
+      '',
+      `**${plain(s.privacyTitle)}** ${plain(s.privacy)}`,
+      '',
+      `## ${plain(s.howTitle)}`,
+      '',
+      ...s.how.map(item => `- ${plain(item)}`),
+      '',
+      `## ${plain(s.extensionTitle)}`,
+      '',
+      plain(s.extension),
+    ];
+  },
 };
 
 export function twin(input: TwinInput): string {

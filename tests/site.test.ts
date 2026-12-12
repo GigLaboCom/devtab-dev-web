@@ -408,7 +408,10 @@ test('every page has its content security policy as a header of its own path, an
     const html = readFileSync(file, 'utf8');
     const path = `/${relative(dist, file)}`.replace(/index\.html$/, '').replace(/\.html$/, '/');
     const policy = policies.get(path) ?? (path === '/404/' ? policies.get('/404') : undefined);
-    if (metaPolicy(html)) return [`${path}: a meta policy besides the header`];
+    // An isolated page (the scratches, src/lib/isolated.ts) carries a second, stricter policy of its own; no other page
+    // has a meta policy. tests/scratches.test.ts checks that one.
+    const isolated = locales.some(locale => path === pathOf(locale, pages.scratches.path));
+    if (metaPolicy(html) && !isolated) return [`${path}: a meta policy besides the header`];
     return cspProblems(html, policy ?? '').map(problem => `${path}: ${problem}`);
   });
   assert.deepEqual(problems, []);

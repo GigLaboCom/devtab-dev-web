@@ -1,7 +1,7 @@
 ---
 /**
  * The footer of every page: the brand with its line, the home page's
- * sections and the list of tools (where the build has it), the
+ * sections, the list of tools (where the build has it) and the scratches, the
  * documentation and support, the account's pages, the three public
  * repositories with their licence, the third-party notices of the tools'
  * code the tool pages run (docs/live-tools.md), and the small print.
@@ -20,13 +20,15 @@ import BrandMark from './BrandMark.astro';
 
 interface Props {
   locale: Locale;
+  /** Whether the page offers the consent's choices ("Cookie settings"): it has analytics, and is not isolated. */
+  consent?: boolean;
 }
 
-const { locale } = Astro.props;
+const { locale, consent = true } = Astro.props;
 const t = messages(locale);
 const { nav, footer } = t.landing;
 const home = getRelativeLocaleUrl(locale, '');
-const ga = analytics();
+const ga = consent && analytics();
 const columns: { title: string; links: { href: string; label: string }[]; note?: string }[] = [
   {
     title: footer.product,
@@ -39,6 +41,7 @@ const columns: { title: string; links: { href: string; label: string }[]; note?:
       ...(toolIndex?.locales.includes(locale)
         ? [{ href: getRelativeLocaleUrl(locale, toolIndex.path), label: t.tools.index.crumb }]
         : []),
+      { href: getRelativeLocaleUrl(locale, pages.scratches.path), label: t.pages.scratches.nav },
     ],
   },
   {

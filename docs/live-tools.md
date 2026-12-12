@@ -517,3 +517,46 @@ Text Diff в расширении — только переход в «Compare c
 | 50 Мбит/с, 20 мс | 1.4 с      | 0.2 с       |
 | 10 Мбит/с, 40 мс | 4.9 с      | 0.2 с       |
 | 4 Мбит/с, 150 мс | 12.0 с     | 0.2 с       |
+
+## Scratches
+
+2026-12-12, слово владельца: «а давай сделаем еще на сайте область со scratch и также их сохранять». Отчёт —
+`tasks/site-scratches.done.md` в документах разработки (там же предложение второго этапа: синхронизация с
+установленным расширением).
+
+### Что на странице
+
+- `/scratches/` на шести языках: заголовок, строка о том, что это, выделенная строка «хранятся только в этом
+  браузере», коробка «Your scratches» (40rem, с `sm` — 38rem), «How it works», «Limits» (из манифеста), «In the
+  extension» с кнопкой магазина, ссылка на лицензии.
+- В коробке — **сама область скретчей расширения**: список (`ScratchGroup`), «New scratch» с выбором языка, Rename,
+  Delete с подтверждением (`DeleteScratchDialog`), открытый скретч (`ScratchAt` → `ScratchView`) в редакторе review.
+  Слова — каталоги `projects` и `editor` расширения на языке страницы.
+- Ничего не грузится само при первом визите: кнопка «Open scratches» и размер. Если в браузере уже есть база
+  `devtab-scratches` этого сайта (`indexedDB.databases()`) или адрес — `#/s_…`, скретчи открываются сразу. Wasm
+  редактора — только когда открыт скретч.
+- «Expand» — как у живых инструментов.
+
+### Как устроено
+
+- Расширение, `packages/tools/web`: третья точка входа `src/scratches/scratches.ts`. Экспорт: `SCRATCHES_CONTRACT = 1`,
+  `SCRATCHES_DATABASE`, `SCRATCHES_FACTS` (200 скретчей, 262 144 знака, языки), `SCRATCHES_NEEDS`
+  (`'wasm-unsafe-eval'`), `scratchesSupport`, `expandable`, `mountScratches(element, { locale, mode })`.
+- Хранилище — `extension/src/projects/scratch/webStorage.ts`: та же модель, что у копии D59 (`areaScratches`), поверх
+  области в форме `chrome.storage.local` на IndexedDB (одно хранилище `area`, запись — одна транзакция, при ошибке
+  откатывается целиком). Ревизии, ссылки, «копия при конфликте», замок Web Locks — общие с расширением. Другая
+  вкладка узнаёт об изменениях через `BroadcastChannel('devtab-scratches')` в форме событий `chrome.storage.onChanged`.
+  Проверено общим набором `scratchStoreContract` на fake-indexeddb.
+- Адреса — шов `ScratchRoutes` (`extension/src/app/projects/scratchRoutes.ts`): в расширении — адреса раздела Projects,
+  на сайте — `#/<id>` и `#/`, через `history.replaceState`, чтобы не плодить историю и не мешать «Expand».
+- Редактор — `<iframe srcdoc>` того же origin, тот же wasm, что у Text Diff (сборка проверяет, что файл один и тот
+  же), та же работа страницы редактора (`runFrame`).
+- Манифест: раздел `scratches` — `contract`, `entry`, `css`, `needs`, `database`, `facts`, `wasm`, `files`, `notices`.
+  Синхронизация сайта отказывает, если контракт другой, wasm не тот, что у сравнения, или имя базы другое.
+
+### Изоляция
+
+На странице нет аналитики и Tag Manager (при любых id сборки), баннера согласия, «Cookie settings», автоматической
+передачи лицензии расширению. Вторая политика CSP — `<meta>` перед всеми скриптами (`src/lib/isolated.ts`): только
+`'self'` и `'wasm-unsafe-eval'`. Браузер применяет обе политики, поэтому хосты Google и Cloudflare, разрешённые общей
+политикой сайта, здесь закрыты. Проверка — `tests/scratches.test.ts` и прогон в Chrome и WebKit.

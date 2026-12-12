@@ -469,7 +469,7 @@ export default {
       description:
         'Was die Erweiterung DevTab.Dev, ihre Begleit-App und diese Website erfassen, warum, wo es liegt und wie lange, und wie Sie Ihre Rechte ausüben.',
       heading: 'Datenschutzerklärung',
-      updated: 'Zuletzt aktualisiert: 11. Dezember 2026',
+      updated: 'Zuletzt aktualisiert: 12. Dezember 2026',
       intro:
         'DevTab.Dev ist so gebaut, dass Ihre Arbeit auf Ihrem Computer bleibt. Diese Erklärung beschreibt, was die Erweiterung, ihre Begleit-App und diese Website mit Daten tun und welche wenigen Daten wir erhalten.',
       sections: [
@@ -564,6 +564,7 @@ export default {
           heading: 'Analyse und Cookies',
           paragraphs: [
             'Diese Website kann Google Analytics 4, das über Google Tag Manager geladen werden kann, verwenden, um Besuche zu zählen. Solange Sie die Analyse nicht zulassen, erhält es nur Pings ohne Cookies und ohne Kennung. Besucher in der EU werden zuerst gefragt; um zu wissen, ob Sie dazugehören, fragt die Website unseren eigenen Server, der nur mit Ja oder Nein antwortet. Die Cookie-Richtlinie listet jedes Cookie und jeden gespeicherten Wert auf, und dort können Sie Ihre Auswahl ändern.',
+            'Scratch-Dateien auf dieser Website. Die Scratch-Seite speichert die Scratch-Dateien, die Sie dort schreiben, im Speicher Ihres Browsers für diese Website, auf Ihrem Gerät; sie werden weder an uns noch an jemand anderen gesendet. Diese Seite lädt weder Analyse noch Skripte einer anderen Website. Löschen Sie sie auf dieser Seite oder indem Sie die Daten dieser Website in Ihrem Browser löschen.',
           ],
           items: [],
         },
@@ -682,6 +683,13 @@ export default {
           duration: '1 Tag',
           category: 'Notwendig',
         },
+        scratches: {
+          name: 'devtab-scratches',
+          purpose:
+            'Die Scratch-Dateien, die Sie auf der Scratch-Seite behalten (IndexedDB); werden nirgendwohin gesendet',
+          duration: 'Bis Sie sie löschen',
+          category: 'Notwendig',
+        },
         ga: {
           name: '_ga, _ga_*',
           purpose:
@@ -697,6 +705,45 @@ export default {
       manageNoScript: 'Die Auswahl braucht JavaScript, das in diesem Browser ausgeschaltet ist.',
       contactTitle: 'Fragen',
       contactText: 'Wenn Sie eine Frage zu Cookies auf dieser Website haben, schreiben Sie uns.',
+    },
+    /**
+     * The scratches page, /scratches/ (src/pages/[...locale]/scratches/index.astro; docs/pages.md, "Scratches"): the
+     * extension's scratches in the page, kept in this browser only. `size`: {size} megabytes, one decimal; `facts`:
+     * {count} scratches, {chars} characters, {languages} the editor's languages (their own names). The scratches' own
+     * words are the extension's, in the page's language.
+     */
+    scratches: {
+      title: 'Notizblock für Code und Notizen im Browser',
+      description:
+        'Schnelle Scratch-Dateien für Code und Notizen im Browser: Syntaxhervorhebung, automatisch gespeichert, als Datei ladbar. Nichts wird gesendet, kein Konto.',
+      nav: 'Scratch-Dateien',
+      heading: 'Scratch-Dateien',
+      lead: 'Scratch-Dateien für Code und Notizen, direkt auf dieser Seite: dieselben Scratch-Dateien wie in der DevTab.Dev-Erweiterung, mit deren Editor. Legen Sie eine in einer Sprache an, tippen Sie, und sie wird laufend gespeichert.',
+      privacyTitle: 'Sie bleiben in diesem Browser.',
+      privacy:
+        'Ihre Scratch-Dateien liegen im Speicher dieses Browsers für diese Website, auf Ihrem Gerät. Sie werden weder an uns noch an jemand anderen gesendet, und diese Seite lädt weder Analyse noch Skripte einer anderen Website. Wenn Sie die Daten dieser Website in Ihrem Browser löschen, sind sie weg: Laden Sie eine Scratch-Datei herunter, um eine Kopie zu behalten.',
+      boxHeading: 'Ihre Scratch-Dateien',
+      open: 'Scratch-Dateien öffnen',
+      size: 'Beim Öffnen einer Scratch-Datei wird der Editor einmal heruntergeladen: {size} MB. Ihr Browser behält ihn für Ihren nächsten Besuch.',
+      loading: 'Scratch-Dateien werden geladen…',
+      failed: 'Die Scratch-Dateien konnten nicht geladen werden. Die Erweiterung hat dieselben Scratch-Dateien.',
+      unsupported:
+        'Dieser Browser kann den Editor nicht ausführen: Er braucht WebAssembly und WebGL 2. Die Erweiterung hat dieselben Scratch-Dateien.',
+      noScript: 'Scratch-Dateien brauchen JavaScript, das in diesem Browser ausgeschaltet ist.',
+      howTitle: 'So funktioniert es',
+      how: [
+        'Neue Scratch-Datei fragt nach einer Sprache; die Datei öffnet sich sofort und trägt den Namen der Sprache.',
+        'Sie speichert sich kurz nach dem Tippen, beim Verlassen und mit ⌘S oder Ctrl+S selbst.',
+        'In ihrer Leiste können Sie sie umbenennen, die Sprache ändern, als Datei herunterladen oder löschen.',
+        'Öffnen Sie diese Seite in einem zweiten Tab, und sie folgt den Änderungen, die Sie im ersten machen.',
+      ],
+      factsTitle: 'Was eine Scratch-Datei aufnehmen kann',
+      facts:
+        'Bis zu {count} Scratch-Dateien mit jeweils bis zu {chars} Zeichen. Syntaxhervorhebung für {languages}; alles andere ist Klartext.',
+      extensionTitle: 'In der Erweiterung',
+      extension:
+        'Die Erweiterung hat dieselben Scratch-Dateien in jedem neuen Tab, offline. Mit ihrer Begleit-App liegen sie außerdem als Dateien auf Ihrem Computer, und die Chrome-Synchronisierung kann sie auf Ihre anderen Computer bringen. Die Scratch-Dateien dieser Seite und die der Erweiterung werden vorerst getrennt aufbewahrt.',
+      licences: 'Lizenzen von Drittanbietern für den Code des Editors',
     },
   },
   legal: {

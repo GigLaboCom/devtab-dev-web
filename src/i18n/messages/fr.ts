@@ -472,7 +472,7 @@ export default {
       description:
         'Ce que l’extension DevTab.Dev, son application compagnon et ce site collectent, pourquoi, où et combien de temps c’est conservé, et comment exercer vos droits.',
       heading: 'Politique de confidentialité',
-      updated: 'Dernière mise à jour : 11 décembre 2026',
+      updated: 'Dernière mise à jour : 12 décembre 2026',
       intro:
         'DevTab.Dev est conçu pour garder votre travail sur votre ordinateur. Cette politique explique ce que l’extension, son application compagnon et ce site font des données, et le peu que nous recevons.',
       sections: [
@@ -567,6 +567,7 @@ export default {
           heading: 'Statistiques et cookies',
           paragraphs: [
             'Ce site peut utiliser Google Analytics 4, qui peut être chargé via Google Tag Manager, pour compter les visites. Tant que vous n’autorisez pas les statistiques, il ne reçoit que des pings sans cookie, sans identifiant. Les visiteurs de l’UE sont interrogés d’abord ; pour savoir si vous en êtes, le site interroge notre propre serveur, qui ne répond que par oui ou par non. La politique relative aux cookies énumère chaque cookie et chaque valeur stockée, et vous pouvez y modifier votre choix.',
+            'Brouillons sur ce site. La page des brouillons conserve les fichiers brouillons que vous y écrivez dans le stockage de votre navigateur pour ce site, sur votre appareil ; ils ne sont jamais envoyés ni à nous ni à personne d’autre. Cette page ne charge ni analyse ni script d’un autre site. Supprimez-les sur cette page, ou en effaçant les données de ce site dans votre navigateur.',
           ],
           items: [],
         },
@@ -685,6 +686,12 @@ export default {
           duration: '1 jour',
           category: 'Essentiels',
         },
+        scratches: {
+          name: 'devtab-scratches',
+          purpose: 'Les brouillons que vous gardez sur la page des brouillons (IndexedDB) ; jamais envoyés nulle part',
+          duration: 'Jusqu’à ce que vous les supprimiez',
+          category: 'Essentiels',
+        },
         ga: {
           name: '_ga, _ga_*',
           purpose:
@@ -700,6 +707,45 @@ export default {
       manageNoScript: 'Le choix nécessite JavaScript, qui est désactivé dans ce navigateur.',
       contactTitle: 'Questions',
       contactText: 'Si vous avez une question sur les cookies de ce site, écrivez-nous.',
+    },
+    /**
+     * The scratches page, /scratches/ (src/pages/[...locale]/scratches/index.astro; docs/pages.md, "Scratches"): the
+     * extension's scratches in the page, kept in this browser only. `size`: {size} megabytes, one decimal; `facts`:
+     * {count} scratches, {chars} characters, {languages} the editor's languages (their own names). The scratches' own
+     * words are the extension's, in the page's language.
+     */
+    scratches: {
+      title: 'Bloc-notes de code et notes dans le navigateur',
+      description:
+        'Brouillons rapides pour code et notes dans le navigateur : coloration syntaxique, enregistrement à la frappe, téléchargement. Rien n’est envoyé, sans compte.',
+      nav: 'Brouillons',
+      heading: 'Brouillons',
+      lead: 'Des fichiers brouillons pour le code et les notes, directement dans cette page : les mêmes brouillons que dans l’extension DevTab.Dev, avec son éditeur. Créez-en un dans un langage, tapez, et il s’enregistre au fur et à mesure.',
+      privacyTitle: 'Ils restent dans ce navigateur.',
+      privacy:
+        'Vos brouillons sont conservés dans le stockage de ce navigateur pour ce site, sur votre appareil. Ils ne sont jamais envoyés ni à nous ni à personne d’autre, et cette page ne charge ni analyse ni script d’un autre site. Effacer les données de ce site dans votre navigateur les supprime : téléchargez un brouillon pour en garder une copie.',
+      boxHeading: 'Vos brouillons',
+      open: 'Ouvrir les brouillons',
+      size: 'Ouvrir un brouillon télécharge l’éditeur une seule fois : {size} Mo. Votre navigateur le garde pour votre prochaine visite.',
+      loading: 'Chargement des brouillons…',
+      failed: 'Les brouillons n’ont pas pu être chargés. L’extension a les mêmes brouillons.',
+      unsupported:
+        'Ce navigateur ne peut pas exécuter l’éditeur : il lui faut WebAssembly et WebGL 2. L’extension a les mêmes brouillons.',
+      noScript: 'Les brouillons ont besoin de JavaScript, désactivé dans ce navigateur.',
+      howTitle: 'Comment ça marche',
+      how: [
+        'Nouveau brouillon demande un langage ; le brouillon s’ouvre aussitôt, nommé d’après lui.',
+        'Il s’enregistre seul peu après que vous avez cessé de taper, quand vous le quittez, et avec ⌘S ou Ctrl+S.',
+        'Depuis sa barre, renommez-le, changez son langage, téléchargez-le en fichier ou supprimez-le.',
+        'Ouvrez cette page dans un second onglet, et elle suit les modifications faites dans le premier.',
+      ],
+      factsTitle: 'Ce que peut contenir un brouillon',
+      facts:
+        'Jusqu’à {count} brouillons, de {chars} caractères au plus chacun. Coloration syntaxique pour {languages} ; tout le reste est du texte brut.',
+      extensionTitle: 'Dans l’extension',
+      extension:
+        'L’extension a les mêmes brouillons dans chaque nouvel onglet, hors ligne. Avec son application compagnon, ils sont aussi conservés en fichiers sur votre ordinateur, et la synchronisation Chrome peut les porter sur vos autres ordinateurs. Les brouillons de cette page et ceux de l’extension sont séparés pour l’instant.',
+      licences: 'Licences tierces du code de l’éditeur',
     },
   },
   legal: {

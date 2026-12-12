@@ -464,7 +464,7 @@ export default {
       description:
         'Qué recogen la extensión DevTab.Dev, su aplicación y este sitio web, para qué, dónde se guarda, durante cuánto tiempo y cómo ejercer tus derechos.',
       heading: 'Política de privacidad',
-      updated: 'Última actualización: 11 de diciembre de 2026',
+      updated: 'Última actualización: 12 de diciembre de 2026',
       intro:
         'DevTab.Dev está pensado para que tu trabajo se quede en tu ordenador. Esta política explica qué hacen con los datos la extensión, su aplicación complementaria y este sitio web, y lo poco que recibimos.',
       sections: [
@@ -559,6 +559,7 @@ export default {
           heading: 'Analíticas y cookies',
           paragraphs: [
             'Este sitio web puede usar Google Analytics 4, que puede cargarse mediante Google Tag Manager, para contar las visitas. Hasta que permitas las analíticas, solo recibe pings sin cookies, sin identificador. A los visitantes de la UE se les pregunta primero; para saber si lo eres, el sitio web consulta a nuestro propio servidor, que responde solo sí o no. La política de cookies enumera cada cookie y cada valor almacenado, y allí puedes cambiar tu elección.',
+            'Borradores en este sitio web. La página de borradores guarda los archivos de borrador que escribes allí en el almacenamiento de tu navegador para este sitio web, en tu dispositivo; nunca se envían a nosotros ni a nadie más. Esa página no carga analítica ni scripts de otro sitio web. Elimínalos en esa página o borrando los datos de este sitio web en tu navegador.',
           ],
           items: [],
         },
@@ -676,6 +677,12 @@ export default {
           duration: '1 día',
           category: 'Necesarias',
         },
+        scratches: {
+          name: 'devtab-scratches',
+          purpose: 'Los borradores que guardas en la página de borradores (IndexedDB); nunca se envían a ningún sitio',
+          duration: 'Hasta que los elimines',
+          category: 'Necesarias',
+        },
         ga: {
           name: '_ga, _ga_*',
           purpose:
@@ -691,6 +698,45 @@ export default {
       manageNoScript: 'Elegir requiere JavaScript, que está desactivado en este navegador.',
       contactTitle: 'Preguntas',
       contactText: 'Si tienes una pregunta sobre las cookies de este sitio, escríbenos.',
+    },
+    /**
+     * The scratches page, /scratches/ (src/pages/[...locale]/scratches/index.astro; docs/pages.md, "Scratches"): the
+     * extension's scratches in the page, kept in this browser only. `size`: {size} megabytes, one decimal; `facts`:
+     * {count} scratches, {chars} characters, {languages} the editor's languages (their own names). The scratches' own
+     * words are the extension's, in the page's language.
+     */
+    scratches: {
+      title: 'Bloc de notas para código en el navegador',
+      description:
+        'Borradores rápidos para código y notas en tu navegador: resaltado de sintaxis, guardado al escribir, descarga como archivo. No se envía nada, sin cuenta.',
+      nav: 'Borradores',
+      heading: 'Borradores',
+      lead: 'Archivos de borrador para código y notas, aquí mismo en esta página: los mismos borradores que en la extensión DevTab.Dev, con su editor. Crea uno en un lenguaje, escribe y se guarda sobre la marcha.',
+      privacyTitle: 'Se quedan en este navegador.',
+      privacy:
+        'Tus borradores se guardan en el almacenamiento de este navegador para este sitio, en tu dispositivo. Nunca se envían a nosotros ni a nadie más, y esta página no carga analítica ni scripts de otro sitio. Si borras los datos de este sitio en tu navegador, se eliminan: descarga un borrador para conservar una copia.',
+      boxHeading: 'Tus borradores',
+      open: 'Abrir borradores',
+      size: 'Al abrir un borrador se descarga el editor una sola vez: {size} MB. Tu navegador lo conserva para tu próxima visita.',
+      loading: 'Cargando los borradores…',
+      failed: 'No se cargaron los borradores. La extensión tiene los mismos borradores.',
+      unsupported:
+        'Este navegador no puede ejecutar el editor: necesita WebAssembly y WebGL 2. La extensión tiene los mismos borradores.',
+      noScript: 'Los borradores necesitan JavaScript, que está desactivado en este navegador.',
+      howTitle: 'Cómo funciona',
+      how: [
+        'Nuevo borrador pide un lenguaje; el borrador se abre al instante, con el nombre del lenguaje.',
+        'Se guarda solo un momento después de que dejes de escribir, al salir de él y con ⌘S o Ctrl+S.',
+        'Desde su barra puedes cambiarle el nombre, cambiar su lenguaje, descargarlo como archivo o eliminarlo.',
+        'Abre esta página en una segunda pestaña y seguirá los cambios que hagas en la primera.',
+      ],
+      factsTitle: 'Qué cabe en un borrador',
+      facts:
+        'Hasta {count} borradores, de hasta {chars} caracteres cada uno. Resaltado de sintaxis para {languages}; todo lo demás es texto sin formato.',
+      extensionTitle: 'En la extensión',
+      extension:
+        'La extensión tiene los mismos borradores en cada pestaña nueva, sin conexión. Con su app complementaria también se guardan como archivos en tu ordenador, y la sincronización de Chrome puede llevarlos a tus otros ordenadores. Los borradores de esta página y los de la extensión se guardan por separado por ahora.',
+      licences: 'Licencias de terceros del código del editor',
     },
   },
   legal: {

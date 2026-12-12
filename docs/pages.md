@@ -510,6 +510,37 @@ the table of all tools and the plan are in `docs/live-tools.md`.
   (`patches/@astrojs__node@11.1.12.patch`). A second visit takes the wasm
   from the browser's cache. `docs/live-tools.md`, «Text Diff».
 
+## Scratches
+
+`/scratches/` (`src/pages/[...locale]/scratches/index.astro`, in all six
+languages, linked from the footer's Product column) carries the extension's
+scratch files: the list, New / Rename / Delete, and a scratch open in the
+review editor, the extension's own components from the live bundle's third
+entry (`scratches` of the manifest, `SCRATCHES_CONTRACT`;
+`src/components/tools/LiveScratches.astro`, `src/scripts/live-scratches.ts`).
+The design and the second stage are in `docs/live-tools.md`, «Scratches».
+
+- **Kept in this browser only.** The scratches are in the browser's
+  IndexedDB (`devtab-scratches`) for this site; nothing goes to the site's
+  server or anyone else's. A second tab of the page follows the first
+  (BroadcastChannel). The page says so above the box; the cookie policy
+  lists the database as essential, the privacy policy has a paragraph.
+- **Loading.** The page's text first; the box has its height from the
+  start. «Open scratches» (with what the editor weighs) loads the bundle;
+  a visitor whose browser keeps scratches of the site already, or who opens
+  an address of one (`#/s_…`), gets them at once. The wasm — the file of
+  Text Diff's page, one cache for both — loads only when a scratch opens.
+  «Expand» lays them over the window, as every live tool.
+- **Isolated.** Scratches may hold secrets, so the page runs nothing of
+  anyone else's: BaseLayout's `isolated` (`src/lib/isolated.ts`) leaves out
+  the analytics and Tag Manager whatever the build's ids, the consent
+  banner, the footer's "Cookie settings" and the automatic hand-over to the
+  extension, and adds a second content security policy as a `<meta>` before
+  every script: `'self'` for every kind of resource, plus
+  `'wasm-unsafe-eval'` for the editor. The browser enforces both policies,
+  so Google's and Cloudflare's hosts, allowed by the site's policy, are
+  blocked here. `tests/scratches.test.ts` holds it.
+
 ## Site address
 
 `https://devtab.dev`, in `src/lib/site.ts`: canonical URLs, alternates,

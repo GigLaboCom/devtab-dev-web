@@ -35,8 +35,10 @@ import {
   liveAssets,
   liveReplay,
   NEED_SOURCES,
+  SCRATCHES_NEEDS,
   type LiveManifest,
 } from '../src/lib/tools/live.ts';
+import { pages } from '../src/lib/pages.ts';
 import { toolPage } from '../src/lib/tools/page.ts';
 import { toolPagesWith } from '../src/lib/tools/pages.ts';
 import { toolTwin } from '../src/lib/tools/twin.ts';
@@ -107,6 +109,12 @@ test('what a tool needs of the policy is on its own pages, in every language, an
         pathOf(locale, page.path),
         (LIVE_NEEDS[page.id] ?? []).map(need => `${NEED_SOURCES[need].directive} ${NEED_SOURCES[need].source}`),
       );
+  // The scratches page asks for what its editor needs (SCRATCHES_NEEDS), in every language.
+  for (const locale of locales)
+    needed.set(
+      pathOf(locale, pages.scratches.path),
+      SCRATCHES_NEEDS.map(need => `${NEED_SOURCES[need].directive} ${NEED_SOURCES[need].source}`),
+    );
   for (const [tool, needs] of Object.entries(LIVE_NEEDS)) {
     const page = toolPages.find(entry => entry.id === tool);
     assert.ok(page && (manifest.tools.includes(tool) || tool === COMPARE_TOOL), tool);
@@ -125,7 +133,7 @@ test('what a tool needs of the policy is on its own pages, in every language, an
   }
   assert.ok(checked > toolPages.length * 2, `${checked} pages`);
   const withNeeds = [...needed.values()].filter(list => list.length > 0).length;
-  assert.equal(withNeeds, Object.keys(LIVE_NEEDS).length * locales.length);
+  assert.equal(withNeeds, (Object.keys(LIVE_NEEDS).length + 1) * locales.length);
 });
 
 test('every live tool has the room it takes kept on its page, at each width', () => {

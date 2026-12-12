@@ -478,7 +478,7 @@ const en = {
       description:
         'What the DevTab.Dev extension, its companion app and this website collect, why, where it is kept and for how long, and how to use your rights.',
       heading: 'Privacy policy',
-      updated: 'Last updated: 11 December 2026',
+      updated: 'Last updated: 12 December 2026',
       intro:
         'DevTab.Dev is built to keep your work on your computer. This policy explains what the extension, its companion app and this website do with data, and what little we receive.',
       sections: [
@@ -570,6 +570,7 @@ const en = {
           heading: 'Analytics and cookies',
           paragraphs: [
             'This website may use Google Analytics 4, which may be loaded through Google Tag Manager, to count visits. Until you allow analytics, it receives only cookieless pings, without an identifier. Visitors in the EU are asked first; to know whether you are, the website asks our own server, which answers only yes or no. The cookie policy lists every cookie and stored value, and there you can change your choice.',
+            'Scratches on this website. The scratches page keeps the scratch files you write there in your browser’s storage for this website, on your device; they are never sent to us or to anyone else. That page loads no analytics and no script of another website. Delete them on that page, or by clearing this website’s data in your browser.',
           ],
           items: [],
         },
@@ -691,6 +692,12 @@ const en = {
           duration: '1 day',
           category: 'Essential',
         },
+        scratches: {
+          name: 'devtab-scratches',
+          purpose: 'The scratches you keep on the scratches page (IndexedDB); never sent anywhere',
+          duration: 'Until you delete them',
+          category: 'Essential',
+        },
         ga: {
           name: '_ga, _ga_*',
           purpose:
@@ -706,6 +713,45 @@ const en = {
       manageNoScript: 'Choosing needs JavaScript, which is off in this browser.',
       contactTitle: 'Questions',
       contactText: 'If you have a question about cookies on this site, write to us.',
+    },
+    /**
+     * The scratches page, /scratches/ (src/pages/[...locale]/scratches/index.astro; docs/pages.md, "Scratches"): the
+     * extension's scratches in the page, kept in this browser only. `size`: {size} megabytes, one decimal; `facts`:
+     * {count} scratches, {chars} characters, {languages} the editor's languages (their own names). The scratches' own
+     * words are the extension's, in the page's language.
+     */
+    scratches: {
+      title: 'Scratchpad for code and notes in your browser',
+      description:
+        'Quick scratch files for code and notes, kept in your browser: syntax highlighting, saved as you type, download as a file. Nothing is sent, no account.',
+      nav: 'Scratches',
+      heading: 'Scratches',
+      lead: 'Scratch files for code and notes, right in this page: the same scratches as in the DevTab.Dev extension, with its editor. Make one in a language, type, and it is saved as you go.',
+      privacyTitle: 'They stay in this browser.',
+      privacy:
+        'Your scratches are kept in this browser’s storage for this site, on your device. They are never sent to us or to anyone else, and this page loads no analytics and no script of another site. Clearing this site’s data in your browser deletes them: download a scratch to keep a copy.',
+      boxHeading: 'Your scratches',
+      open: 'Open scratches',
+      size: 'Opening a scratch downloads the editor once: {size} MB. Your browser keeps it for your next visit.',
+      loading: 'Loading the scratches…',
+      failed: 'The scratches did not load. The extension has the same scratches.',
+      unsupported:
+        'This browser cannot run the editor: it needs WebAssembly and WebGL 2. The extension has the same scratches.',
+      noScript: 'Scratches need JavaScript, which is off in this browser.',
+      howTitle: 'How it works',
+      how: [
+        'New scratch asks for a language; the scratch opens at once, named after it.',
+        'It saves itself a moment after you stop typing, when you leave it, and on ⌘S or Ctrl+S.',
+        'From its bar, rename it, change its language, download it as a file, or delete it.',
+        'Open this page in a second tab, and it follows the changes you make in the first.',
+      ],
+      factsTitle: 'What a scratch can hold',
+      facts:
+        'Up to {count} scratches, each up to {chars} characters. Syntax highlighting for {languages}; anything else is plain text.',
+      extensionTitle: 'In the extension',
+      extension:
+        'The extension has the same scratches in every new tab, offline. With its companion app they are also kept as files on your computer, and Chrome sync can carry them to your other computers. The scratches of this page and the extension’s are kept apart for now.',
+      licences: 'Third-party licences of the editor’s code',
     },
   },
   /** The links between the legal pages, under each of them and in the footer. */

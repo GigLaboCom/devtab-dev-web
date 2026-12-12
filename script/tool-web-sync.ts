@@ -22,7 +22,9 @@
  *   Text Diff's page (`compare-<hash>.js`, its frame's chunk and the review
  *   module's wasm, `assets/review_wasm_bg-<hash>.wasm`, ~21.8 MB) and the
  *   licences of what the wasm holds (`licenses/THIRD-PARTY-RUST.txt` and
- *   others). Every other name
+ *   others); the scratches of their page (`scratches-<hash>.js`, the
+ *   extension's scratches and their words, the same frame and wasm). Every
+ *   other name
  *   carries its content's hash, so the files may be cached for good. The
  *   files of the bundle before stay one sync longer: a page opened before a
  *   deploy still loads the chunks its entry names; the one before that goes;
@@ -40,7 +42,14 @@ import { cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, 
 import { tmpdir } from 'node:os';
 import { dirname, join, relative, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
-import { COMPARE_CONTRACT, compareNeedsBeyond, LIVE_CONTRACT, type LiveManifest } from '../src/lib/tools/live.ts';
+import {
+  COMPARE_CONTRACT,
+  compareNeedsBeyond,
+  LIVE_CONTRACT,
+  SCRATCHES_CONTRACT,
+  scratchesNeedsBeyond,
+  type LiveManifest,
+} from '../src/lib/tools/live.ts';
 
 const root = resolve(import.meta.dirname, '..');
 const served = join(root, 'public/live');
@@ -116,6 +125,23 @@ function take(from: string): void {
     const beyond = compareNeedsBeyond(compare);
     if (beyond.length > 0)
       fail(`the comparison needs ${beyond.join(', ')} of the policy, which LIVE_NEEDS does not grant Text Diff's page`);
+  }
+  if (manifest.scratches) {
+    const { scratches } = manifest;
+    if (scratches.contract !== SCRATCHES_CONTRACT)
+      fail(
+        `the scratches' contract is ${scratches.contract}; this site speaks ${SCRATCHES_CONTRACT} (src/lib/tools/live.ts)`,
+      );
+    for (const file of [scratches.entry, scratches.css, scratches.wasm, ...scratches.files, ...scratches.notices])
+      if (!manifest.files[file]) fail(`the scratches' ${file} is not among the bundle's files`);
+    if (manifest.compare && scratches.wasm !== manifest.compare.wasm)
+      fail(
+        `the scratches load ${scratches.wasm}, not the comparison's ${manifest.compare.wasm}: two caches of one editor`,
+      );
+    if (!/^[a-z][a-z0-9-]*$/.test(scratches.database)) fail(`the scratches' database is named "${scratches.database}"`);
+    const beyond = scratchesNeedsBeyond(scratches);
+    if (beyond.length > 0)
+      fail(`the scratches need ${beyond.join(', ')} of the policy, which SCRATCHES_NEEDS does not grant their page`);
   }
 
   // The bundle before stays with the new one; anything older goes. It is the manifest now in tool-web/, unless that is

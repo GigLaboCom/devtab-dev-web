@@ -10,7 +10,15 @@ import { getRelativeLocaleUrl } from 'astro:i18n';
 import index from '../../../tool-docs/v1/tools.json' with { type: 'json' };
 import { messages, type Locale } from '../../i18n';
 import type { ToolExport, ToolsIndex } from './docs';
-import { compareAssets, liveAssets, type CompareAssets, type LiveAssets, type LiveManifest } from './live';
+import {
+  compareAssets,
+  liveAssets,
+  scratchesAssets,
+  type CompareAssets,
+  type LiveAssets,
+  type LiveManifest,
+  type ScratchesAssets,
+} from './live';
 import type { MediaManifest } from './media';
 import { toolPage, type ToolPageModel } from './page';
 import { mayLink, toolIndex, toolIndexWith, toolListed, toolPages, toolPagesWith, type ToolPageEntry } from './pages';
@@ -40,6 +48,8 @@ const liveManifest = Object.values(
 export const toolLive = (id: string): LiveAssets | undefined => liveAssets(liveManifest, id);
 /** The comparison on Text Diff's page (docs/live-tools.md, «Text Diff»); undefined on every other page. */
 export const toolCompare = (id: string): CompareAssets | undefined => compareAssets(liveManifest, id);
+/** The scratches of the scratches page, when the bundle carries them. */
+export const scratches: ScratchesAssets | undefined = scratchesAssets(liveManifest);
 
 /** What this build publishes of the media (tool-media/manifest.json, or the folder `DEVTAB_TOOL_MEDIA` names). */
 export const toolMedia: MediaManifest = JSON.parse(import.meta.env.DEVTAB_TOOL_MEDIA_MANIFEST || '{}') as MediaManifest;
