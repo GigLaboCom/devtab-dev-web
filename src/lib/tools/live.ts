@@ -16,8 +16,11 @@
 import type { Catalogue, TourStep } from './docs.ts';
 import type { Block, StepExample } from './page.ts';
 
-/** The version of `mount` this site calls (src/scripts/live-tool.ts); the sync refuses a bundle of another. */
-export const LIVE_CONTRACT = 2;
+/**
+ * The version of `mount` and `expandable` this site calls (src/scripts/live-tool.ts); the sync refuses a bundle of
+ * another. 3: `expandable` — the tool over the whole window and back (src/scripts/live-expand.ts).
+ */
+export const LIVE_CONTRACT = 3;
 
 /** Where the bundle's files are served: `public/live/`. */
 export const LIVE_BASE = '/live/';
@@ -50,27 +53,36 @@ export interface LiveManifest {
 }
 
 /**
- * The bundle's second entry (its manifest's `compare`): `mountCompare(element, options)` draws the extension's review
- * editor — the editor of its Compare page, gpui-kit compiled to wasm — in an `<iframe>` of the page's origin, with two
- * texts compared. Its files load only when the visitor asks for the editor, and only on the page of COMPARE_TOOL.
+ * The bundle's second entry (its manifest's `compare`): `mountCompare(element, options)` draws the extension's Compare
+ * page — its bars and strips around its review editor, gpui-kit compiled to wasm, in an `<iframe>` of the page's
+ * origin — with two texts compared, its words in the page's language; its own stylesheet (`css`) the page links. Its files load only when the visitor asks for the editor, and only on the page of COMPARE_TOOL.
  */
 export interface CompareManifest {
   /** The version of `mountCompare` (COMPARE_CONTRACT). */
   readonly contract: number;
   /** The entry module, relative to the bundle. */
   readonly entry: string;
+  /** The Compare page's stylesheet, scoped to the tool's frame. */
+  readonly css: string;
   /** What the editor needs of the page's policy beyond the site's own, as the bundle says (checked against LIVE_NEEDS). */
   readonly needs: { readonly scriptSrc?: readonly string[] };
   /** The review module's wasm, by itself. */
   readonly wasm: string;
-  /** Every file the editor loads: the entry, its frame's chunk and stylesheet, the module's JS, the wasm. */
+  /**
+   * Every file the comparison loads: the entry, the Compare page's chunks (every language's words among them) and
+   * stylesheet, its frame's chunk and stylesheet, the module's JS, the wasm.
+   */
   readonly files: readonly string[];
   /** The licences of what the wasm holds (the Rust crates, gpui-kit, imara-diff, the fonts). */
   readonly notices: readonly string[];
 }
 
-/** The version of `mountCompare` this site calls (src/scripts/live-compare.ts); the sync refuses a bundle of another. */
-export const COMPARE_CONTRACT = 1;
+/**
+ * The version of `mountCompare` and `expandable` this site calls (src/scripts/live-compare.ts); the sync refuses a
+ * bundle of another. 2: the extension's Compare page around the editor (its words in the page's `locale`, its stylesheet
+ * `css`), and `expandable`.
+ */
+export const COMPARE_CONTRACT = 2;
 
 /** The tool whose page carries the comparison instead of a mounted tool. */
 export const COMPARE_TOOL = 'text-diff';
@@ -78,6 +90,8 @@ export const COMPARE_TOOL = 'text-diff';
 /** What a page needs to load the comparison. */
 export interface CompareAssets {
   readonly entry: string;
+  /** The Compare page's stylesheet. */
+  readonly css: string;
   /** What the visitor downloads when they ask for the editor, compressed with brotli as the site serves it, in bytes. */
   readonly bytes: number;
   /**
@@ -98,6 +112,7 @@ export function compareAssets(manifest: LiveManifest | undefined, tool: string):
     );
   return {
     entry: `${LIVE_BASE}${compare.entry}`,
+    css: `${LIVE_BASE}${compare.css}`,
     bytes: compare.files.reduce((sum, file) => sum + (manifest.files[file]?.brotli ?? 0), 0),
     notices: `${LIVE_BASE}${compare.notices.find(file => file.endsWith('/THIRD-PARTY-RUST.txt')) ?? manifest.notices}`,
     needs: LIVE_NEEDS[tool] ?? [],

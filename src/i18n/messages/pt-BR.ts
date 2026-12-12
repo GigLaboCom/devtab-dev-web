@@ -1019,16 +1019,19 @@ export default {
       loading: 'Carregando a ferramenta…',
       more: 'Tenha em cada nova guia, offline, com mais 40+ ferramentas. Grátis, sem conta.',
       licences: 'Licenças de terceiros do código da ferramenta',
+      expand: 'Expandir',
+      expandHint: 'Mostrar a ferramenta na janela inteira',
+      close: 'Fechar',
+      closeHint: 'Voltar à página (Esc)',
     },
     compare: {
-      lead: 'O original à esquerda, o texto alterado à direita. Edite qualquer um dos lados e a comparação acompanha enquanto você digita.',
+      lead: 'O original à esquerda, o texto alterado à direita: a mesma página de comparação da extensão. Abra ou cole seus próprios textos, ou clique no lápis acima de um lado para editá-lo, e a comparação acompanha enquanto você digita.',
       open: 'Comparar aqui',
       size: 'Baixa o editor uma única vez: {size} MB. Seu navegador o guarda para a próxima visita.',
       loading: 'Carregando o editor…',
       failed: 'O editor não carregou. A extensão tem a mesma comparação.',
       unsupported:
         'Este navegador não consegue executar o editor: ele precisa de WebGL 2. A extensão tem a mesma comparação.',
-      frame: 'Comparação de texto',
       licences: 'Licenças de terceiros do código do editor',
     },
     /** "In the guide" on a tool page: the guide's pages about the tool (src/lib/tools/guide.ts). */

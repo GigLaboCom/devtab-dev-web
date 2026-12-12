@@ -18,7 +18,14 @@
  * The tool makes the example again as the tour made it, from its defaults:
  * `data-live-steps` holds the tour's steps up to the example (liveReplay,
  * src/lib/tools/live.ts), which the bundle takes in the tool.
+ *
+ * Once the tool is there, «Expand» beside the heading lays its stage over
+ * the whole window — a slim bar with the tool's name (`title`) and «Close»
+ * above the tool — and back (src/scripts/live-expand.ts): the tool is never
+ * moved, so it keeps what the visitor typed.
  */
+import LiveExpandButton from './LiveExpandButton.astro';
+import LiveStageBar from './LiveStageBar.astro';
 import GetExtension from '../GetExtension.astro';
 import { messages, type Locale } from '../../i18n';
 import { storeUrl } from '../../lib/store';
@@ -29,11 +36,13 @@ import '../../styles/live-heights.css';
 interface Props {
   locale: Locale;
   tool: string;
+  /** The tool's name, for the bar over the window. */
+  title: string;
   assets: LiveAssets;
   example?: StepExample;
 }
 
-const { locale, tool, assets, example } = Astro.props;
+const { locale, tool, title, assets, example } = Astro.props;
 const t = messages(locale).tools.live;
 const getLabel = messages(locale).landing.hero.ctaPrimary;
 const field =
@@ -51,10 +60,14 @@ const steps = example?.live?.length ? JSON.stringify(example.live).replace(/</g,
   data-live-locale={locale}
   data-live-entry={assets.entry}
   data-live-css={assets.css}
-  data-live-steps={steps}>
-  <h2 id="try-heading" class="text-2xl font-bold tracking-tight">
-    {t.heading}
-  </h2>
+  data-live-steps={steps}
+  data-live-title={title}>
+  <div class="flex items-center justify-between gap-3">
+    <h2 id="try-heading" class="text-2xl font-bold tracking-tight">
+      {t.heading}
+    </h2>
+    <LiveExpandButton locale={locale} />
+  </div>
   <p class="mt-2 text-sm leading-relaxed text-muted-foreground">{t.note}</p>
   <div data-live-box class="mt-5">
     <div data-live-fallback class="rounded-2xl border border-border bg-card p-4">
@@ -92,7 +105,10 @@ const steps = example?.live?.length ? JSON.stringify(example.live).replace(/</g,
         {t.loading}
       </p>
     </div>
-    <div data-live-slot hidden></div>
+    <div data-live-stage>
+      <LiveStageBar locale={locale} title={title} />
+      <div data-live-slot hidden></div>
+    </div>
   </div>
   {storeUrl && (
     <div class="mt-4 flex flex-col items-start justify-between gap-3 sm:flex-row sm:items-center">

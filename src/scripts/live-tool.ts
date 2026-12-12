@@ -7,12 +7,17 @@
  * defaults, the last one typing the example's input — or what the visitor typed into it instead), and swaps it in.
  * Should anything fail, the example stays.
  *
+ * Once the tool is there, the section's «Expand» lays it over the whole window and back (./live-expand.ts, the bundle's
+ * `expandable`): nothing is moved, the tool keeps its state.
+ *
  * Analytics, when the build has them (gtag, as the consent script calls it): `live_tool_ready` once the tool is on the
  * page, `live_tool_use` at the visitor's first change in it, `live_tool_copy` on a press of its Copy button.
  */
 
-/** The version of `mount` this page calls (src/lib/tools/live.ts, LIVE_CONTRACT). */
-const CONTRACT = 2;
+import { offerExpand, type Expandable } from './live-expand.ts';
+
+/** The version of `mount` and `expandable` this page calls (src/lib/tools/live.ts, LIVE_CONTRACT). */
+const CONTRACT = 3;
 
 type Mode = 'light' | 'dark';
 interface LiveTool {
@@ -32,6 +37,7 @@ interface LiveModule {
     element: HTMLElement,
     options: { tool: string; locale: string; mode: Mode; steps?: readonly LiveStep[] },
   ): Promise<LiveTool>;
+  expandable: Expandable;
 }
 
 /** The steps of the example, the last one's text the visitor's when they changed the example's input before. */
@@ -94,6 +100,7 @@ const start = (island: HTMLElement) => {
       fallback.hidden = true;
       slot.hidden = false;
       island.dataset.liveState = 'ready';
+      offerExpand(island, live.expandable);
       track('live_tool_ready', tool);
       const follow = () => mounted.setMode(pageMode());
       new MutationObserver(follow).observe(document.documentElement, { attributeFilter: ['data-theme'] });

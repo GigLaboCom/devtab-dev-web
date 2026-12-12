@@ -213,6 +213,8 @@ test('the comparison of Text Diff\u2019s page: its contract, its files served, i
   assert.equal(compare.contract, COMPARE_CONTRACT);
   assert.ok(!manifest.tools.includes(COMPARE_TOOL), 'Text Diff is not mounted as a tool');
   assert.ok(compare.files.includes(compare.entry) && compare.files.includes(compare.wasm));
+  assert.ok(compare.files.includes(compare.css), 'the Compare page\u2019s stylesheet is one of its files');
+  assert.match(compare.css, /^compare-[\da-f]{10}\.css$/, 'the stylesheet has a hashed name');
   assert.match(compare.wasm, /^assets\/review_wasm_bg-[\w-]{8}\.wasm$/, 'the wasm has a hashed name');
   for (const file of [...compare.files, ...compare.notices]) {
     assert.ok(manifest.files[file], file);
@@ -227,6 +229,7 @@ test('the comparison of Text Diff\u2019s page: its contract, its files served, i
   const assets = compareAssets(manifest, COMPARE_TOOL);
   assert.ok(assets);
   assert.equal(assets.entry, `${LIVE_BASE}${compare.entry}`);
+  assert.equal(assets.css, `${LIVE_BASE}${compare.css}`);
   assert.equal(assets.notices, `${LIVE_BASE}licenses/THIRD-PARTY-RUST.txt`);
   assert.ok(assets.bytes > 4_000_000 && assets.bytes < 8_000_000, `${assets.bytes} bytes with brotli`);
   assert.equal(compareAssets(manifest, 'json'), undefined);
@@ -249,13 +252,15 @@ test('Text Diff\u2019s page offers the comparison in every language, and loads n
     for (const words of [t.live.heading, t.compare.open, t.compare.loading, t.compare.unsupported])
       assert.ok(text(html).includes(words), `${where}: ${words}`);
     assert.match(html, /href="#try"/, `${where}: the table of contents names it`);
-    // Nothing of the editor is linked, preloaded or imported by the page itself: only the button's script loads it.
+    // Nothing of the editor is linked, preloaded or imported by the page itself: only the button's script loads it
+    // (the entry and the Compare page's stylesheet, named for it).
     for (const file of compare.files)
       assert.equal(
         html.split(`/live/${file}"`).length - 1,
-        file === compare.entry ? 1 : 0,
-        `${where}: ${file} is in the page only as the entry the button loads`,
+        file === compare.entry || file === compare.css ? 1 : 0,
+        `${where}: ${file} is in the page only as what the button loads`,
       );
+    assert.ok(html.includes(`data-live-css="${LIVE_BASE}${compare.css}"`), `${where}: the stylesheet, for the script`);
     assert.ok(!/modulepreload[^>]*\/live\//.test(html), `${where}: nothing preloaded`);
   }
   for (const other of toolPages.filter(entry => entry.id !== COMPARE_TOOL))

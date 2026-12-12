@@ -111,7 +111,7 @@ function take(from: string): void {
       fail(
         `the comparison's contract is ${compare.contract}; this site speaks ${COMPARE_CONTRACT} (src/lib/tools/live.ts)`,
       );
-    for (const file of [compare.entry, compare.wasm, ...compare.files, ...compare.notices])
+    for (const file of [compare.entry, compare.css, compare.wasm, ...compare.files, ...compare.notices])
       if (!manifest.files[file]) fail(`the comparison's ${file} is not among the bundle's files`);
     const beyond = compareNeedsBeyond(compare);
     if (beyond.length > 0)

@@ -1044,7 +1044,9 @@ const en = {
     /**
      * The live tool on a tool page (docs/live-tools.md): its section's heading and note, the static example shown
      * until the tool is on the page (and without script), the labels of a worked example's input and result where the
-     * tool's field has no name of its own, and the line with the store button under the tool.
+     * tool's field has no name of its own, and the line with the store button under the tool; `expand` beside the
+     * heading lays the tool over the whole window (`expandHint` its tooltip), `close` on the bar over the window puts it
+     * back (`closeHint`: Escape does the same).
      */
     live: {
       heading: 'Try it here',
@@ -1055,21 +1057,24 @@ const en = {
       loading: 'Loading the tool…',
       more: 'Have it in every new tab, offline, with 40+ more tools. Free, no account.',
       licences: 'Third-party licences of the tool’s code',
+      expand: 'Expand',
+      expandHint: 'Show the tool over the whole window',
+      close: 'Close',
+      closeHint: 'Back to the page (Esc)',
     },
     /**
      * Text Diff's page: the comparison of the extension (its Compare page's editor) in the page, under the heading and
      * the note of `live` (src/components/tools/LiveCompare.astro; docs/live-tools.md, «Text Diff»). It loads only when
-     * the visitor presses `open`; `size` says what that downloads ({size}: megabytes, one decimal), `frame` names the
-     * editor's frame for screen readers.
+     * the visitor presses `open`; `size` says what that downloads ({size}: megabytes, one decimal). The Compare page's
+     * own words are the extension's, in the page's language.
      */
     compare: {
-      lead: 'The original on the left, the changed text on the right. Edit either side, and the comparison follows as you type.',
+      lead: 'The original on the left, the changed text on the right: the same Compare page as in the extension. Open or paste your own texts, or press the pencil above a side to edit it, and the comparison follows as you type.',
       open: 'Compare here',
       size: 'Downloads the editor once: {size} MB. Your browser keeps it for your next visit.',
       loading: 'Loading the editor…',
       failed: 'The editor did not load. The extension has the same comparison.',
       unsupported: 'This browser cannot run the editor: it needs WebGL 2. The extension has the same comparison.',
-      frame: 'Text comparison',
       licences: 'Third-party licences of the editor’s code',
     },
     /** "In the guide" on a tool page: the guide's pages about the tool (src/lib/tools/guide.ts). */

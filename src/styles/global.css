@@ -658,3 +658,46 @@
     animation-duration: 2.4s;
   }
 }
+
+/*
+ * A live tool laid over the whole window (src/scripts/live-expand.ts; the
+ * bundle's `expandable` marks the stage and <html>): its stage — the slim bar
+ * with the tool's name and «Close», then the tool — fixed over everything,
+ * the header included; the page behind neither scrolls nor takes the keyboard
+ * (the script makes it inert). Unlayered: over the stage's own utilities.
+ */
+html[data-live-expanded] {
+  overflow: hidden;
+}
+[data-live-stage][data-live-expanded] {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  background: var(--background);
+}
+[data-live-stage][data-live-expanded]:focus {
+  outline: none;
+}
+[data-live-stage][data-live-expanded] > [data-live-slot] {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 1rem;
+}
+[data-live-stage][data-live-expanded] .dt-live {
+  min-height: 100%;
+}
+/* Text Diff's Compare page fills the window as the extension's page does; the editor scrolls inside it. */
+[data-live-compare] [data-live-stage][data-live-expanded] > [data-live-slot] {
+  position: relative;
+  inset: auto;
+  overflow: hidden;
+  padding: 0;
+}
+@media (min-width: 40rem) {
+  [data-live-stage][data-live-expanded] > [data-live-slot] {
+    padding: 1.5rem;
+  }
+}

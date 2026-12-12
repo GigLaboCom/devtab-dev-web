@@ -1,0 +1,42 @@
+---
+/**
+ * The slim bar of a live tool laid over the whole window
+ * (src/scripts/live-expand.ts): the tool's name and «Close» (Escape and the
+ * browser's Back do the same). Hidden while the tool is in its place on the
+ * page.
+ */
+import { messages, type Locale } from '../../i18n';
+
+interface Props {
+  locale: Locale;
+  title: string;
+}
+
+const { locale, title } = Astro.props;
+const t = messages(locale).tools.live;
+---
+
+<div
+  data-live-bar
+  hidden
+  class="flex shrink-0 items-center justify-between gap-3 border-b border-border bg-background px-4 py-2 sm:px-6">
+  <p class="min-w-0 truncate text-sm font-semibold">{title}</p>
+  <button
+    type="button"
+    data-live-close
+    title={t.closeHint}
+    class="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-border px-2.5 py-1.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+    <svg
+      viewBox="0 0 24 24"
+      class="size-4"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true">
+      <path d="M18 6 6 18M6 6l12 12"></path>
+    </svg>
+    <span>{t.close}</span>
+  </button>
+</div>

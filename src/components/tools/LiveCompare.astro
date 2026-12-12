@@ -1,8 +1,8 @@
 ---
 /**
  * Text Diff's live section (docs/live-tools.md, «Text Diff»): the extension's
- * comparison — the editor of its Compare page, gpui-kit compiled to wasm —
- * in the page, from the bundle in public/live/ (`compare` of its manifest,
+ * comparison — its Compare page, the bars and the strips of buttons around
+ * its editor, gpui-kit compiled to wasm — in the page, from the bundle in public/live/ (`compare` of its manifest,
  * script/tool-web-sync.ts). Unlike the other live tools it is heavy (about
  * 5 MB with brotli), so nothing of it loads by itself: the section says what
  * it is and what it weighs, and src/scripts/live-compare.ts loads it when the
@@ -16,8 +16,13 @@
  * or WebGPU); otherwise it says so, and the store button stays.
  *
  * The box has the editor's height from the start, so nothing under it moves
- * when the editor takes its place.
+ * when the editor takes its place. Once it is there, «Expand» beside the
+ * heading lays it over the whole window and back (src/scripts/live-expand.ts):
+ * the editor's frame is never moved, so nothing loads again and the texts
+ * stay as they are.
  */
+import LiveExpandButton from './LiveExpandButton.astro';
+import LiveStageBar from './LiveStageBar.astro';
 import GetExtension from '../GetExtension.astro';
 import { messages, type Locale } from '../../i18n';
 import { storeUrl } from '../../lib/store';
@@ -25,10 +30,12 @@ import type { CompareAssets } from '../../lib/tools/live';
 
 interface Props {
   locale: Locale;
+  /** The tool's name, for the bar over the window. */
+  title: string;
   assets: CompareAssets;
 }
 
-const { locale, assets } = Astro.props;
+const { locale, title, assets } = Astro.props;
 const live = messages(locale).tools.live;
 const t = messages(locale).tools.compare;
 const getLabel = messages(locale).landing.hero.ctaPrimary;
@@ -43,17 +50,22 @@ const megabytes = new Intl.NumberFormat(`${locale}-u-nu-latn`, {
   aria-labelledby="try-heading"
   class="mt-10"
   data-live-compare
+  data-live-locale={locale}
   data-live-entry={assets.entry}
-  data-live-frame={t.frame}>
-  <h2 id="try-heading" class="text-2xl font-bold tracking-tight">
-    {live.heading}
-  </h2>
+  data-live-css={assets.css}
+  data-live-title={title}>
+  <div class="flex items-center justify-between gap-3">
+    <h2 id="try-heading" class="text-2xl font-bold tracking-tight">
+      {live.heading}
+    </h2>
+    <LiveExpandButton locale={locale} />
+  </div>
   <p class="mt-2 text-sm leading-relaxed text-muted-foreground">{live.note}</p>
   <p class="mt-2 text-sm leading-relaxed text-muted-foreground">{t.lead}</p>
   <div
     data-live-box
     hidden
-    class="relative mt-5 h-[26rem] overflow-hidden rounded-2xl border border-border bg-card sm:h-[32rem]">
+    class="relative mt-5 h-[40rem] overflow-hidden rounded-2xl border border-border bg-card sm:h-[38rem]">
     <div data-live-fallback class="absolute inset-0 flex flex-col items-center justify-center gap-3 p-6 text-center">
       <button
         type="button"
@@ -75,7 +87,10 @@ const megabytes = new Intl.NumberFormat(`${locale}-u-nu-latn`, {
         {t.unsupported}
       </p>
     </div>
-    <div data-live-slot class="invisible absolute inset-0"></div>
+    <div data-live-stage class="invisible absolute inset-0 flex flex-col">
+      <LiveStageBar locale={locale} title={title} />
+      <div data-live-slot class="relative min-h-0 flex-1"></div>
+    </div>
   </div>
   {storeUrl && (
     <div class="mt-4 flex flex-col items-start justify-between gap-3 sm:flex-row sm:items-center">

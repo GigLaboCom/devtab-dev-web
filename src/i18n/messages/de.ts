@@ -1029,16 +1029,19 @@ export default {
       loading: 'Tool wird geladen…',
       more: 'In jedem neuen Tab, offline, mit 40+ weiteren Tools. Kostenlos, ohne Konto.',
       licences: 'Lizenzen Dritter für den Code des Tools',
+      expand: 'Vergrößern',
+      expandHint: 'Das Tool im ganzen Fenster zeigen',
+      close: 'Schließen',
+      closeHint: 'Zurück zur Seite (Esc)',
     },
     compare: {
-      lead: 'Links das Original, rechts der geänderte Text. Bearbeiten Sie eine der beiden Seiten, der Vergleich folgt beim Tippen.',
+      lead: 'Links das Original, rechts der geänderte Text: dieselbe Vergleichsseite wie in der Erweiterung. Öffnen oder fügen Sie eigene Texte ein, oder klicken Sie auf den Stift über einer Seite, um sie zu bearbeiten – der Vergleich folgt beim Tippen.',
       open: 'Hier vergleichen',
       size: 'Lädt den Editor einmalig: {size} MB. Ihr Browser behält ihn für Ihren nächsten Besuch.',
       loading: 'Editor wird geladen…',
       failed: 'Der Editor wurde nicht geladen. Die Erweiterung hat denselben Vergleich.',
       unsupported:
         'Dieser Browser kann den Editor nicht ausführen: Er benötigt WebGL 2. Die Erweiterung hat denselben Vergleich.',
-      frame: 'Textvergleich',
       licences: 'Lizenzen Dritter für den Code des Editors',
     },
     /** "In the guide" on a tool page: the guide's pages about the tool (src/lib/tools/guide.ts). */
