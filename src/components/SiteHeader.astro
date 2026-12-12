@@ -1,6 +1,7 @@
 ---
 /**
- * The header of every page: the brand, the home page's sections, the docs, the
+ * The header of every page: the brand, the home page's sections, the docs
+ * (the menu adds the list of tools where the build has it), the
  * language and theme switches (the slot), signing in and the main action,
  * adding the extension from the store (src/lib/store.ts; absent until it is there).
  * It stays on top while the page scrolls, over a blurred backdrop. Below
@@ -19,6 +20,7 @@ import { getRelativeLocaleUrl } from 'astro:i18n';
 import { messages, type Locale } from '../i18n';
 import { docsHrefIn } from '../lib/docs/links';
 import { serverPages } from '../lib/serverPages';
+import { toolIndex } from '../lib/tools/pages';
 import { repos } from '../lib/repos';
 import { edgeStoreUrl, storeUrl } from '../lib/store';
 import { getWords } from '../lib/getExtension';
@@ -42,6 +44,16 @@ const links = [
   { href: getRelativeLocaleUrl(locale, serverPages.pro.path), label: nav.pro },
   { href: docsHrefIn(locale), label: t.docs.nav },
 ];
+// The menu adds the list of tools, where this build has it in this language (src/lib/tools/pages.ts), before Pro. The
+// bar has no room for it in every language (Russian and Portuguese overflow at 1100 and 1280 pixels): the footer links
+// it on every page instead.
+const menuLinks = toolIndex?.locales.includes(locale)
+  ? [
+      ...links.slice(0, 3),
+      { href: getRelativeLocaleUrl(locale, toolIndex.path), label: t.tools.index.crumb },
+      ...links.slice(3),
+    ]
+  : links;
 const signIn = getRelativeLocaleUrl(locale, serverPages.signIn.path);
 const licences = getRelativeLocaleUrl(locale, serverPages.manage.path);
 const accountLabel = account?.email || t.site.account;
@@ -131,7 +143,7 @@ const accountLabel = account?.email || t.site.account;
           </svg>
         </summary>
         <ul class="absolute right-0 z-50 mt-2 w-56 rounded-xl border border-border bg-card p-1.5 text-sm shadow-(--shadow-card)">
-          {links.map(link => (
+          {menuLinks.map(link => (
             <li>
               <a href={link.href} class="block rounded-lg px-3 py-2 hover:bg-muted">
                 {link.label}

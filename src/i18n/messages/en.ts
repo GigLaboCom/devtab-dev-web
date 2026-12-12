@@ -780,6 +780,8 @@ const en = {
         'QR Code',
         'Subnet',
       ],
+      /** The link under the strip to the list of all tools, /tools/ (never an exact count). */
+      all: 'Browse all 40+ tools',
     },
     features: {
       eyebrow: 'Features',

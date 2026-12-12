@@ -755,6 +755,8 @@ export default {
         'QR Code',
         'Subnet',
       ],
+      /** The link under the strip to the list of all tools, /tools/ (never an exact count). */
+      all: 'Ver las 40+ herramientas',
     },
     features: {
       eyebrow: 'Funciones',

@@ -2,7 +2,9 @@
 /**
  * The home page: the product in sections (hero, the tools, features, how it
  * works, review, the companion's downloads, plans, the call to action), in the site's "Tech Forward"
- * style. Every word is a placeholder (`landing` in the catalogues) until the
+ * style. The tools' strip links each tool it names to its page, and the list
+ * of all tools, where this build makes them. Every word is a placeholder
+ * (`landing` in the catalogues) until the
  * owner's texts arrive; the pictures are the product's own captures
  * (src/assets/screens/, made by the extension's scripts/promo/capture.mjs
  * on its demo data: dark theme, ×2), served as WebP no wider than their box
@@ -18,6 +20,7 @@ import { companionChecksums, companionSystems, companionVersion } from '../../li
 import { docsHrefIn } from '../../lib/docs/links';
 import { serverPages } from '../../lib/serverPages';
 import { storeUrl } from '../../lib/store';
+import { toolIndex, toolPageIn } from '../../lib/tools/pages';
 import { PROMO_FILM, promoFor } from '../../lib/promoVideo';
 import YouTube from '../../components/YouTube.astro';
 import GetExtension from '../../components/GetExtension.astro';
@@ -74,6 +77,32 @@ const clips: (string | undefined)[] = [undefined, promo.clips.tools, promo.clips
 const posters = await Promise.all(
   steps.map((src, i) => (clips[i] ? getImage({ src, width: 1000, format: 'webp' }) : undefined)),
 );
+// The tools the strip names, in its order (`landing.tools.items`), each a link to its page in this language where this
+// build makes one (a draft too; a build without drafts makes none, and the name stays text), and the list of all tools
+// under them where this build has it in this language (src/lib/tools/pages.ts).
+const stripTools = [
+  'json',
+  'jwt',
+  'base64',
+  'uuid',
+  'hash',
+  'regexp',
+  'unix-time',
+  'text-diff',
+  'cron',
+  'sql-format',
+  'qr',
+  'subnet',
+] as const;
+if (stripTools.length !== t.tools.items.length)
+  throw new Error(
+    `landing.tools.items (${locale}) names ${t.tools.items.length} tools, the page knows ${stripTools.length}`,
+  );
+const toolLinks = t.tools.items.map((name, i) => {
+  const page = toolPageIn(stripTools[i] ?? '', locale);
+  return { name, href: page ? getRelativeLocaleUrl(locale, page.path) : undefined };
+});
+const allTools = toolIndex?.locales.includes(locale) ? getRelativeLocaleUrl(locale, toolIndex.path) : undefined;
 const chips = ['', 'chip-green', 'chip-lime', ''];
 const featureIcons = [
   // Offline: a cloud crossed out.
@@ -166,12 +195,31 @@ const arrow =
     <div class="mx-auto flex max-w-6xl flex-col items-center gap-5 px-4 py-10 sm:px-6">
       <p class="eyebrow text-muted-foreground">{t.tools.label}</p>
       <ul class="flex flex-wrap justify-center gap-2.5">
-        {t.tools.items.map(name => (
-          <li class="rounded-full border border-border bg-card px-4 py-1.5 font-mono text-[0.8125rem] text-muted-foreground transition-colors hover:border-border-strong hover:text-foreground">
-            {name}
-          </li>
-        ))}
+        {toolLinks.map(({ name, href }) =>
+          href ? (
+            <li>
+              <a
+                href={href}
+                class="block rounded-full border border-border bg-card px-4 py-1.5 font-mono text-[0.8125rem] text-muted-foreground transition-colors hover:border-border-strong hover:text-foreground">
+                {name}
+              </a>
+            </li>
+          ) : (
+            <li class="rounded-full border border-border bg-card px-4 py-1.5 font-mono text-[0.8125rem] text-muted-foreground transition-colors hover:border-border-strong hover:text-foreground">
+              {name}
+            </li>
+          ),
+        )}
       </ul>
+      {allTools && (
+        <a
+          href={allTools}
+          class="inline-flex items-center gap-1.5 text-sm font-medium text-accent transition-colors hover:text-foreground"
+          data-all-tools>
+          {t.tools.all}
+          <Fragment set:html={arrow} />
+        </a>
+      )}
     </div>
   </section>
 

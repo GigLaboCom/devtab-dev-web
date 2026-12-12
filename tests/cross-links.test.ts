@@ -1,9 +1,10 @@
 /**
- * The guide and the tool pages lead to each other
+ * The guide, the home page and the tool pages lead to each other
  * (src/lib/tools/guide.ts): a tool page's "In the guide" names one to three
  * pages of the guide, from the tool's facts; the guide's Tools lists every
  * tool by category (`{{TOOLS_BY_CATEGORY}}`), and its pages link the tools
- * they name. A tool page is
+ * they name; the home page's strip links the tools it names and the list of
+ * all tools, and the header and the footer link that list. A tool page is
  * linked whenever the build makes it, a draft or not; a link to a page the
  * build does not make (a draft without `DEVTAB_BUILD_DRAFTS=1`) is left as
  * its text. And no internal link of either build, in any language, leads
@@ -202,6 +203,59 @@ test('the guide links the tool pages it names in its text whenever the build mak
     }
   }
   assert.ok(inText >= 9, `${inText} links to tool pages in the guide's text`);
+});
+
+/** The tools the home page's strip names (`landing.tools.items`), by id, in its order. */
+const STRIP_TOOLS = [
+  'json',
+  'jwt',
+  'base64',
+  'uuid',
+  'hash',
+  'regexp',
+  'unix-time',
+  'text-diff',
+  'cron',
+  'sql-format',
+  'qr',
+  'subnet',
+];
+
+test('the home page links the tools it names and the list of all tools, in its language; the header and footer the list', () => {
+  for (const locale of locales) {
+    assert.equal(catalogues[locale].landing.tools.items.length, STRIP_TOOLS.length, `${locale}: the strip's tools`);
+    const home = pathOf(locale, pages.home.path);
+    const list = pathOf(locale, 'tools/');
+    const html = readFileSync(join(builds.drafts, home, 'index.html'), 'utf8');
+    for (const id of STRIP_TOOLS) {
+      const page = allTools.find(entry => entry.id === id);
+      assert.ok(page && page.locales.includes(locale), `${id} has a page in ${locale}`);
+      assert.ok(html.includes(`href="${pathOf(locale, page.path)}"`), `${home}: a link to ${id}`);
+    }
+    const all = tags(html, 'a').find(link => link.has('data-all-tools'));
+    assert.equal(all?.get('href'), list, `${home}: the link to all tools`);
+    assert.ok(html.includes(catalogues[locale].landing.tools.all), `${home}: its words`);
+    // The header's menu and the footer link the list on every page; the strip's link adds one on the home page.
+    for (const where of [home, pathOf(locale, 'privacy/')]) {
+      const page = readFileSync(join(builds.drafts, where, 'index.html'), 'utf8');
+      const footer = page.slice(page.lastIndexOf('<footer'));
+      assert.ok(
+        tags(footer, 'a').some(link => link.get('href') === list),
+        `${where}: the footer links ${list}`,
+      );
+      const header = page.slice(page.indexOf('<header'), page.indexOf('</header>'));
+      assert.ok(
+        tags(header, 'a').some(link => link.get('href') === list),
+        `${where}: the header links ${list}`,
+      );
+    }
+    // Without drafts there is no tool page and no list: the names stay text, and nothing links them.
+    const plain = readFileSync(join(builds.plain, home, 'index.html'), 'utf8');
+    assert.deepEqual(toolHrefs(plain), [], `plain ${home}: no link to a tool page`);
+    assert.ok(!plain.includes('data-all-tools'), `plain ${home}: no link to all tools`);
+    for (const name of catalogues[locale].landing.tools.items)
+      assert.ok(plain.includes(name), `plain ${home}: ${name}`);
+  }
 });
 
 /** Every built page of a build: its site path and its HTML. */

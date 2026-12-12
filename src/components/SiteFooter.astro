@@ -1,9 +1,10 @@
 ---
 /**
  * The footer of every page: the brand with its line, the home page's
- * sections, the documentation and support, the account's pages, the three
- * public repositories with their licence, the third-party notices of the
- * tools' code the tool pages run (docs/live-tools.md), and the small print.
+ * sections and the list of tools (where the build has it), the
+ * documentation and support, the account's pages, the three public
+ * repositories with their licence, the third-party notices of the tools'
+ * code the tool pages run (docs/live-tools.md), and the small print.
  */
 import { getRelativeLocaleUrl } from 'astro:i18n';
 import { messages, type Locale } from '../i18n';
@@ -14,6 +15,7 @@ import { docsHrefIn } from '../lib/docs/links';
 import { serverPages } from '../lib/serverPages';
 import { repos } from '../lib/repos';
 import { LIVE_NOTICES } from '../lib/tools/live';
+import { toolIndex } from '../lib/tools/pages';
 import BrandMark from './BrandMark.astro';
 
 interface Props {
@@ -33,6 +35,10 @@ const columns: { title: string; links: { href: string; label: string }[]; note?:
       { href: `${home}#how`, label: nav.how },
       { href: `${home}#review`, label: nav.review },
       { href: `${home}#companion`, label: footer.companion },
+      // The list of tools, where this build has it in this language (src/lib/tools/pages.ts).
+      ...(toolIndex?.locales.includes(locale)
+        ? [{ href: getRelativeLocaleUrl(locale, toolIndex.path), label: t.tools.index.crumb }]
+        : []),
     ],
   },
   {

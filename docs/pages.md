@@ -354,7 +354,14 @@ change, or Hugo's `lastmod` when the page gives one, never the build's) and
   `src/lib/docs/placeholders.ts`); a build without drafts makes none of the
   drafts, so there the same names stay text and nothing leads nowhere. The
   list shows every page the build makes in its language and carries the
-  draft's mark only where all of them are drafts.
+  draft's mark only where all of them are drafts. The home page's strip of
+  tools (`landing.tools.items`, their ids in `stripTools` of
+  `src/pages/[...locale]/index.astro`, in the same order) links each name to
+  its page in the page's language, and "Browse all 40+ tools"
+  (`landing.tools.all`) under it links `/tools/`; the header's menu (below
+  1100 pixels) and the footer's Product column link `/tools/` as "Tools"
+  (`tools.index.crumb`) on every page of a language that has the list. The
+  header's bar has no room for it: Russian and Portuguese overflow there.
   `tests/cross-links.test.ts` holds all of it in both builds.
 - **Questions and structured data.** A page's `## … {#faq}` section holds
   questions (`### …? {#faq.<id>}`) and their answers, shown as written. The
