@@ -191,6 +191,12 @@ jobs:
       DO_NOT_TRACK: '1'
       SQLX_OFFLINE: 'true'
     steps:
+      # The stack publishes 54330-54337 (supabase/config.toml), inside Linux's
+      # range for outgoing ports (32768-60999): while the images are pulled, an
+      # outgoing connection could hold one of them and the container's port
+      # would not bind ("address already in use"). Outgoing ports from 55000.
+      - name: Keep outgoing ports off the stack's
+        run: sudo sysctl -w net.ipv4.ip_local_port_range="55000 65000"
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false

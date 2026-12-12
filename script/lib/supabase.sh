@@ -23,8 +23,26 @@ ensure_signing_keys() {
   if [[ -s "$signing_keys_file" && "$(tr -d '[:space:]' <"$signing_keys_file")" != "[]" ]]; then
     return
   fi
-  (umask 077 && mkdir -p "$(dirname "$signing_keys_file")" && printf '[]\n' >"$signing_keys_file")
-  supabase --workdir "$root" gen signing-key --algorithm ES256 --append >/dev/null
+  # The CLI (2.54) sometimes writes a P-256 coordinate one byte short (its
+  # leading zero dropped), about one key in 128; Auth then refuses the key
+  # ("invalid "x" length (31)"). Make another until every part is whole.
+  local tries
+  for tries in 1 2 3 4 5 6 7 8; do
+    (umask 077 && mkdir -p "$(dirname "$signing_keys_file")" && printf '[]\n' >"$signing_keys_file")
+    supabase --workdir "$root" gen signing-key --algorithm ES256 --append >/dev/null
+    if signing_key_whole; then return; fi
+  done
+  echo "Could not make a whole ES256 signing key in $tries tries." >&2
+  exit 1
+}
+
+# Every coordinate and the private part of the ES256 key are 32 bytes (43
+# base64url characters). Reads the file, prints nothing of it.
+signing_key_whole() {
+  node -e '
+    const keys = JSON.parse(require("fs").readFileSync(process.argv[1], "utf8"));
+    process.exit(keys.length > 0 && keys.every(k => ["x", "y", "d"].every(p => typeof k[p] === "string" && k[p].length === 43)) ? 0 : 1);
+  ' "$signing_keys_file"
 }
 
 supabase_cli() {
