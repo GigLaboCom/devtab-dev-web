@@ -808,3 +808,18 @@ html[data-live-folded] [data-live-foldable] [data-live-stage]:not([data-live-exp
 html[data-live-folded] [data-live-foldable] [data-live-strip] {
   display: flex;
 }
+
+/*
+ * The hero's variants (src/lib/heroExperiment.ts): the English home page carries every variant's title and line
+ * (`data-hero-v`), and the head's script names one on <html> (`data-hero`) before the first paint; the others are
+ * hidden. Without the script's choice (a crawler, no script) the first, `projects-git-terminal`, shows. A rule per variant:
+ * tests/hero.test.ts checks that every variant has one.
+ */
+:root:not([data-hero]) [data-hero-v]:not([data-hero-v='projects-git-terminal']),
+:root[data-hero='projects-git-terminal'] [data-hero-v]:not([data-hero-v='projects-git-terminal']),
+:root[data-hero='projects'] [data-hero-v]:not([data-hero-v='projects']),
+:root[data-hero='inside'] [data-hero-v]:not([data-hero-v='inside']),
+:root[data-hero='actions'] [data-hero-v]:not([data-hero-v='actions']),
+:root[data-hero='agent'] [data-hero-v]:not([data-hero-v='agent']) {
+  display: none;
+}

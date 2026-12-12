@@ -18,6 +18,7 @@ import { indexedPages } from '../src/lib/seo.ts';
 import { serverPages } from '../src/lib/serverPages.ts';
 import { siteUrl } from '../src/lib/site.ts';
 import { storeUrl } from '../src/lib/store.ts';
+import { NO_VARIANT, STORE_SOURCE, storePlaces } from '../src/lib/heroExperiment.ts';
 import { docsDefaultLocale, docsPages } from '../src/lib/docs/pages.ts';
 import { toolDefaultLocale, toolIndex, toolPages } from '../src/lib/tools/pages.ts';
 import { twinPaths } from '../src/lib/twins.ts';
@@ -275,14 +276,51 @@ test("the 404 answers 404 in the language of the address's prefix, English elsew
 
 test('"Add to Chrome" leads to the store, or is not there at all until the store has the extension', () => {
   for (const locale of locales) {
-    const links = tags(readFileSync(join(dist, pathOf(locale, ''), 'index.html'), 'utf8'), 'a').map(link =>
-      link.get('href'),
+    const links = tags(readFileSync(join(dist, pathOf(locale, ''), 'index.html'), 'utf8'), 'a');
+    assert.ok(
+      !links.some(link => link.get('href')?.endsWith('#get')),
+      `${locale}: a button that leads to its own section`,
     );
-    assert.ok(!links.some(href => href?.endsWith('#get')), `${locale}: a button that leads to its own section`);
     // The hero, the two bands between sections, the free plan, the call to action, the corner reminder, and the
-    // header's bar and menu.
-    assert.equal(links.filter(href => storeUrl !== null && href === storeUrl).length, storeUrl ? 8 : 0, locale);
+    // header's bar and menu: each with the site's campaign, its place as the medium (src/lib/heroExperiment.ts).
+    const store = links.filter(link => storeUrl !== null && link.get('href')?.startsWith(`${storeUrl}?`));
+    assert.equal(store.length, storeUrl ? 8 : 0, locale);
+    assert.deepEqual(
+      store.map(link => new URL(link.get('href') ?? '').searchParams.get('utm_medium')).sort(),
+      storeUrl ? ['band', 'band', 'cta', 'header', 'header', 'hero', 'plans', 'toast'] : [],
+      locale,
+    );
+    for (const link of store) {
+      const url = new URL(link.get('href') ?? '');
+      assert.equal(url.origin + url.pathname, storeUrl, locale);
+      assert.equal(url.searchParams.get('utm_source'), STORE_SOURCE, locale);
+      assert.equal(url.searchParams.get('utm_campaign'), NO_VARIANT, `${locale}: the script names the variant`);
+      assert.equal(link.get('data-place'), url.searchParams.get('utm_medium'), locale);
+      assert.equal(link.get('target'), '_blank', locale);
+      assert.equal(link.get('rel'), 'noopener', locale);
+    }
   }
+});
+
+test('every store link of every page carries the UTM parameters of its place', () => {
+  const bare: string[] = [];
+  for (const file of files(dist, '.html')) {
+    for (const link of tags(readFileSync(file, 'utf8'), 'a')) {
+      const href = link.get('href') ?? '';
+      if (!storeUrl || !href.startsWith(storeUrl)) continue;
+      const url = new URL(href);
+      const place = url.searchParams.get('utm_medium') ?? '';
+      if (
+        url.searchParams.get('utm_source') !== STORE_SOURCE ||
+        !(storePlaces as readonly string[]).includes(place) ||
+        url.searchParams.get('utm_campaign') !== NO_VARIANT ||
+        // A button names its place for the events too; the documentation's links are text.
+        (link.has('data-get-button') ? link.get('data-place') !== place : place !== 'docs')
+      )
+        bare.push(`${relative(dist, file)}: ${href}`);
+    }
+  }
+  assert.deepEqual(bare, []);
 });
 
 test('internal links and references reach a file of the build', () => {

@@ -580,6 +580,7 @@ const en = {
           heading: 'Analytics and cookies',
           paragraphs: [
             'This website may use Google Analytics 4, which may be loaded through Google Tag Manager, to count visits. Until you allow analytics, it receives only cookieless pings, without an identifier. Visitors in the EU are asked first; to know whether you are, the website asks our own server, which answers only yes or no. The cookie policy lists every cookie and stored value, and there you can change your choice.',
+            'Our own count of visits. Without cookies, this website also counts on its own server how its pages are used: which version of the home page was shown, how far a page was read, which of its parts were reached, whether the film was started, and which button to the Chrome Web Store was pressed. Each such event names only that, the page and its language, the website that linked to it (its name, not the address), the campaign named in the link, the country and whether the device is a phone, a tablet or a computer. It carries no IP address, cookie or identifier, and cannot be linked to you or to your other visits. These events are kept in our server’s logs for 30 days. To show you the same version of the home page on every visit, your browser keeps which one it was (devtab-hero, in local storage); the campaign of the link you came by is kept until you close the tab (devtab-visit, in session storage).',
             'Scratches on this website. The scratches page keeps the scratch files you write there in your browser’s storage for this website, on your device; they are never sent to us or to anyone else. That page loads no analytics and no script of another website. Delete them on that page, or by clearing this website’s data in your browser.',
           ],
           items: [],
@@ -590,7 +591,7 @@ const en = {
           items: [
             'performing our contract with you: your account, purchases, licences and the e-mails they need;',
             'your consent: analytics, which you can withdraw at any time;',
-            'our legitimate interests: keeping the services secure and limiting abuse;',
+            'our legitimate interests: keeping the services secure, limiting abuse, and counting without identifiers how this website is used;',
             'legal obligations: keeping records of purchases for as long as tax law requires.',
           ],
         },
@@ -707,6 +708,13 @@ const en = {
           purpose: 'Shows your licence key after buying without an account',
           duration: '1 day',
           category: 'Essential',
+        },
+        hero: {
+          name: 'devtab-hero, devtab-visit',
+          purpose:
+            'Which version of the home page you are shown, so that it stays the same (local storage), and the campaign of the link you came by (session storage); no identifier, never a cookie',
+          duration: 'Until you clear it; devtab-visit until you close the tab',
+          category: 'Analytics',
         },
         scratches: {
           name: 'devtab-scratches',
@@ -830,6 +838,39 @@ const en = {
         { value: '6', label: 'languages' },
         { value: '0', label: 'servers needed' },
       ],
+    },
+    /**
+     * The hero's variants on the home pages that run its experiment (src/lib/heroExperiment.ts; English only, the
+     * other languages show `hero`): two or three lines of the title, the last in the accent, and the line under it.
+     * Drafts awaiting the owner; `projects-git-terminal` is the owner's (texts-for-approval, part 33).
+     */
+    heroVariants: {
+      'projects-git-terminal': {
+        title1: 'Your local projects,',
+        title2: 'git and a terminal —',
+        title3: 'in your browser.',
+        sub: 'When your coding agent finishes, review what it changed, fix a line, run the tests and commit — on the files on your disk, without opening an IDE. Plus 40+ developer tools that work offline.',
+      },
+      projects: {
+        title1: 'Your local projects,',
+        title2: 'right in your browser.',
+        sub: 'Review what your coding agent changed, fix a line, commit, and run the tests in a real terminal — no IDE to open. Plus 40+ offline developer tools.',
+      },
+      inside: {
+        title1: 'Code, git and a terminal —',
+        title2: 'in your browser.',
+        sub: 'For the projects on your disk: diff, commit, branches, Git log and a real terminal. Opens with every new tab.',
+      },
+      actions: {
+        title1: 'Review. Commit. Run.',
+        title2: 'In your browser.',
+        sub: 'Code, git and a terminal for your local repos — no IDE to open.',
+      },
+      agent: {
+        title1: 'Your agent wrote the code.',
+        title2: 'Check it in your browser.',
+        sub: 'Diff, commit and a real terminal for the projects on your disk.',
+      },
     },
     soon: 'Soon in the Chrome Web Store',
     tools: {

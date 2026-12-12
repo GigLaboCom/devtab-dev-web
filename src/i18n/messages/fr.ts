@@ -576,6 +576,7 @@ export default {
           heading: 'Statistiques et cookies',
           paragraphs: [
             'Ce site peut utiliser Google Analytics 4, qui peut être chargé via Google Tag Manager, pour compter les visites. Tant que vous n’autorisez pas les statistiques, il ne reçoit que des pings sans cookie, sans identifiant. Les visiteurs de l’UE sont interrogés d’abord ; pour savoir si vous en êtes, le site interroge notre propre serveur, qui ne répond que par oui ou par non. La politique relative aux cookies énumère chaque cookie et chaque valeur stockée, et vous pouvez y modifier votre choix.',
+            'Notre propre comptage des visites. Sans cookie, ce site compte aussi sur son propre serveur comment ses pages sont utilisées : quelle version de la page d’accueil a été affichée, jusqu’où une page a été lue, lesquelles de ses parties ont été atteintes, si le film a été lancé et quel bouton vers le Chrome Web Store a été pressé. Chacun de ces événements ne nomme que cela, la page et sa langue, le site qui renvoyait vers elle (son nom, pas l’adresse), la campagne indiquée dans le lien, le pays et si l’appareil est un téléphone, une tablette ou un ordinateur. Il ne porte ni adresse IP, ni cookie, ni identifiant, et ne peut être relié ni à vous ni à vos autres visites. Ces événements sont conservés 30 jours dans les journaux de notre serveur. Pour vous montrer la même version de la page d’accueil à chaque visite, votre navigateur retient laquelle c’était (devtab-hero, dans le stockage local) ; la campagne du lien par lequel vous êtes venu est retenue jusqu’à la fermeture de l’onglet (devtab-visit, dans le stockage de session).',
             'Brouillons sur ce site. La page des brouillons conserve les fichiers brouillons que vous y écrivez dans le stockage de votre navigateur pour ce site, sur votre appareil ; ils ne sont jamais envoyés ni à nous ni à personne d’autre. Cette page ne charge ni analyse ni script d’un autre site. Supprimez-les sur cette page, ou en effaçant les données de ce site dans votre navigateur.',
           ],
           items: [],
@@ -586,7 +587,7 @@ export default {
           items: [
             'l’exécution de notre contrat avec vous : votre compte, vos achats, vos licences et les e-mails qu’ils nécessitent ;',
             'votre consentement : les statistiques, que vous pouvez retirer à tout moment ;',
-            'nos intérêts légitimes : assurer la sécurité des services et limiter les abus ;',
+            'nos intérêts légitimes : assurer la sécurité des services, limiter les abus et compter, sans identifiants, comment ce site est utilisé ;',
             'les obligations légales : conserver les justificatifs d’achat aussi longtemps que le droit fiscal l’exige.',
           ],
         },
@@ -700,6 +701,13 @@ export default {
           purpose: 'Affiche votre clé de licence après un achat sans compte',
           duration: '1 jour',
           category: 'Essentiels',
+        },
+        hero: {
+          name: 'devtab-hero, devtab-visit',
+          purpose:
+            'Quelle version de la page d’accueil vous est montrée, pour qu’elle reste la même (stockage local), et la campagne du lien par lequel vous êtes venu (stockage de session) ; aucun identifiant, jamais un cookie',
+          duration: 'Jusqu’à ce que vous l’effaciez ; devtab-visit jusqu’à la fermeture de l’onglet',
+          category: 'Statistiques',
         },
         scratches: {
           name: 'devtab-scratches',
@@ -818,6 +826,39 @@ export default {
         { value: '6', label: 'langues' },
         { value: '0', label: 'serveur nécessaire' },
       ],
+    },
+    /**
+     * The hero's variants on the home pages that run its experiment (src/lib/heroExperiment.ts; English only, the
+     * other languages show `hero`): two lines of the title, the second in the accent, and the line under it. Drafts
+     * awaiting the owner.
+     */
+    heroVariants: {
+      'projects-git-terminal': {
+        title1: 'Vos projets locaux,',
+        title2: 'git et un terminal :',
+        title3: 'dans votre navigateur.',
+        sub: 'Quand votre agent de code a fini, relisez ce qu’il a modifié, corrigez une ligne, lancez les tests et faites un commit, sur les fichiers de votre disque, sans ouvrir d’IDE. Et 40+ outils de développement hors ligne.',
+      },
+      projects: {
+        title1: 'Vos projets locaux,',
+        title2: 'directement dans votre navigateur.',
+        sub: 'Relisez ce que votre agent de code a modifié, corrigez une ligne, faites un commit et lancez les tests dans un vrai terminal, sans ouvrir d’IDE. Et 40+ outils de développement hors ligne.',
+      },
+      inside: {
+        title1: 'Code, git et terminal :',
+        title2: 'dans votre navigateur.',
+        sub: 'Pour les projets de votre disque : diff, commit, branches, Git log et un vrai terminal. S’ouvre avec chaque nouvel onglet.',
+      },
+      actions: {
+        title1: 'Relire. Commiter. Lancer.',
+        title2: 'Dans votre navigateur.',
+        sub: 'Code, git et terminal pour vos dépôts locaux, sans ouvrir d’IDE.',
+      },
+      agent: {
+        title1: 'Votre agent a écrit le code.',
+        title2: 'Vérifiez-le dans votre navigateur.',
+        sub: 'Diff, commit et un vrai terminal pour les projets de votre disque.',
+      },
     },
     soon: 'Bientôt dans le Chrome Web Store',
     tools: {

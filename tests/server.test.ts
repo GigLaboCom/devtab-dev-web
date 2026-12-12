@@ -532,12 +532,14 @@ test('every server page exists in every locale, with its language, canonical URL
       assert.equal(noindex, !page.index, `${where}: robots`);
       const policy = headers.get('content-security-policy') ?? undefined;
       assert.deepEqual(cspProblems(html, policy), [], `${where}: content security policy`);
-      // Every page runs the theme's script in <head> (and analytics' in a build with a GA4 id); a page with `script` one more of its own.
+      // Every page runs the theme's script in <head> (and analytics' in a build with a GA4 id) and the site's own events'
+      // (src/components/SiteEvents.astro); a page with `script` one more of its own.
       // The structured data is a data block, not a script (src/lib/ldjson.ts).
       const scripts = tags(html, 'script').filter(
         script =>
           !script.has('data-theme-script') &&
           !script.has('data-analytics') &&
+          !/\/SiteEvents\.astro_astro_type_script/.test(script.get('src') ?? '') &&
           script.get('type') !== 'application/ld+json',
       );
       if (!page.script) assert.deepEqual(scripts, [], `${where}: no client-side script but the theme's`);
@@ -1060,7 +1062,9 @@ test('a method that is off is not offered, and its pages and endpoints are not f
   assert.deepEqual(actions(signIn.html), ['/auth/sign-in/']);
   // The header's "Add to Chrome" leads to chromewebstore.google.com, which is no sign-in method.
   assert.ok(
-    !hrefs(signIn.html).some(href => href !== storeUrl && /google|sign-up|forgot/.test(href)),
+    !hrefs(signIn.html).some(
+      href => !(storeUrl && href.startsWith(`${storeUrl}?`)) && /google|sign-up|forgot/.test(href),
+    ),
     'no other method',
   );
   for (const [path, catalogue] of [

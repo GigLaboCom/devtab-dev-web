@@ -573,6 +573,7 @@ export default {
           heading: 'Analyse und Cookies',
           paragraphs: [
             'Diese Website kann Google Analytics 4, das über Google Tag Manager geladen werden kann, verwenden, um Besuche zu zählen. Solange Sie die Analyse nicht zulassen, erhält es nur Pings ohne Cookies und ohne Kennung. Besucher in der EU werden zuerst gefragt; um zu wissen, ob Sie dazugehören, fragt die Website unseren eigenen Server, der nur mit Ja oder Nein antwortet. Die Cookie-Richtlinie listet jedes Cookie und jeden gespeicherten Wert auf, und dort können Sie Ihre Auswahl ändern.',
+            'Unsere eigene Zählung der Besuche. Ohne Cookies zählt diese Website auf ihrem eigenen Server auch, wie ihre Seiten genutzt werden: welche Version der Startseite gezeigt wurde, wie weit eine Seite gelesen wurde, welche ihrer Teile erreicht wurden, ob der Film gestartet wurde und welche Schaltfläche zum Chrome Web Store gedrückt wurde. Jedes solche Ereignis nennt nur das, die Seite und ihre Sprache, die Website, von der der Link kam (ihren Namen, nicht die Adresse), die im Link genannte Kampagne, das Land und ob das Gerät ein Telefon, ein Tablet oder ein Computer ist. Es enthält keine IP-Adresse, kein Cookie und keine Kennung und lässt sich weder mit Ihnen noch mit Ihren anderen Besuchen verknüpfen. Diese Ereignisse werden 30 Tage in den Protokollen unseres Servers aufbewahrt. Damit Sie bei jedem Besuch dieselbe Version der Startseite sehen, merkt sich Ihr Browser, welche es war (devtab-hero, im lokalen Speicher); die Kampagne des Links, über den Sie gekommen sind, wird bis zum Schließen des Tabs gemerkt (devtab-visit, im Sitzungsspeicher).',
             'Scratch-Dateien auf dieser Website. Die Scratch-Seite speichert die Scratch-Dateien, die Sie dort schreiben, im Speicher Ihres Browsers für diese Website, auf Ihrem Gerät; sie werden weder an uns noch an jemand anderen gesendet. Diese Seite lädt weder Analyse noch Skripte einer anderen Website. Löschen Sie sie auf dieser Seite oder indem Sie die Daten dieser Website in Ihrem Browser löschen.',
           ],
           items: [],
@@ -583,7 +584,7 @@ export default {
           items: [
             'die Erfüllung unseres Vertrags mit Ihnen: Ihr Konto, Käufe, Lizenzen und die dafür nötigen E-Mails;',
             'Ihre Einwilligung: die Analyse, die Sie jederzeit widerrufen können;',
-            'unsere berechtigten Interessen: die Dienste sicher zu halten und Missbrauch zu begrenzen;',
+            'unsere berechtigten Interessen: die Dienste sicher zu halten, Missbrauch zu begrenzen und ohne Kennungen zu zählen, wie diese Website genutzt wird;',
             'rechtliche Pflichten: Aufzeichnungen über Käufe so lange aufzubewahren, wie das Steuerrecht es verlangt.',
           ],
         },
@@ -697,6 +698,13 @@ export default {
           purpose: 'Zeigt Ihren Lizenzschlüssel nach dem Kauf ohne Konto',
           duration: '1 Tag',
           category: 'Notwendig',
+        },
+        hero: {
+          name: 'devtab-hero, devtab-visit',
+          purpose:
+            'Welche Version der Startseite Ihnen gezeigt wird, damit sie gleich bleibt (lokaler Speicher), und die Kampagne des Links, über den Sie gekommen sind (Sitzungsspeicher); keine Kennung, niemals ein Cookie',
+          duration: 'Bis Sie ihn löschen; devtab-visit bis Sie den Tab schließen',
+          category: 'Analyse',
         },
         scratches: {
           name: 'devtab-scratches',
@@ -816,6 +824,39 @@ export default {
         { value: '6', label: 'Sprachen' },
         { value: '0', label: 'Server nötig' },
       ],
+    },
+    /**
+     * The hero's variants on the home pages that run its experiment (src/lib/heroExperiment.ts; English only, the
+     * other languages show `hero`): two lines of the title, the second in the accent, and the line under it. Drafts
+     * awaiting the owner.
+     */
+    heroVariants: {
+      'projects-git-terminal': {
+        title1: 'Ihre lokalen Projekte,',
+        title2: 'Git und ein Terminal –',
+        title3: 'in Ihrem Browser.',
+        sub: 'Wenn Ihr Coding-Agent fertig ist, prüfen Sie, was er geändert hat, korrigieren Sie eine Zeile, führen Sie die Tests aus und committen Sie – an den Dateien auf Ihrer Festplatte, ohne eine IDE zu öffnen. Dazu 40+ Offline-Entwicklertools.',
+      },
+      projects: {
+        title1: 'Ihre lokalen Projekte,',
+        title2: 'direkt in Ihrem Browser.',
+        sub: 'Prüfen Sie, was Ihr Coding-Agent geändert hat, korrigieren Sie eine Zeile, committen Sie und führen Sie die Tests in einem echten Terminal aus – ohne IDE. Dazu 40+ Offline-Entwicklertools.',
+      },
+      inside: {
+        title1: 'Code, Git und ein Terminal –',
+        title2: 'in Ihrem Browser.',
+        sub: 'Für die Projekte auf Ihrer Festplatte: Diff, Commit, Branches, Git log und ein echtes Terminal. Öffnet sich mit jedem neuen Tab.',
+      },
+      actions: {
+        title1: 'Prüfen. Committen. Ausführen.',
+        title2: 'Im Browser.',
+        sub: 'Code, Git und ein Terminal für Ihre lokalen Repos – ohne IDE.',
+      },
+      agent: {
+        title1: 'Ihr Agent hat den Code geschrieben.',
+        title2: 'Prüfen Sie ihn im Browser.',
+        sub: 'Diff, Commit und ein echtes Terminal für die Projekte auf Ihrer Festplatte.',
+      },
     },
     soon: 'Bald im Chrome Web Store',
     tools: {

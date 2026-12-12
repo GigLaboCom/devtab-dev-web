@@ -11,6 +11,7 @@
  * Pure: the pages, the twins and the tests read it.
  */
 import { defaultLocale, localePath, type Locale } from '../../i18n/config.ts';
+import { storeHref } from '../heroExperiment.ts';
 import { storeExtensionId, storeUrl } from '../store.ts';
 
 /** The store's values the documentation depends on; the tests pass their own. */
@@ -19,7 +20,8 @@ export interface StoreValues {
   readonly id: string | null;
 }
 
-const site: StoreValues = { url: storeUrl, id: storeExtensionId };
+// The listing with the site's UTM parameters, the documentation as their place (src/lib/heroExperiment.ts).
+const site: StoreValues = { url: storeUrl ? storeHref(storeUrl, 'docs') : null, id: storeExtensionId };
 
 const LISTING = 'Chrome Web Store';
 

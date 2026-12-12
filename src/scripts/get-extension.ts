@@ -1,7 +1,10 @@
 /**
  * Names the visitor's browser on every [data-get-extension] button
- * (src/components/GetExtension.astro, and the header's on the same page).
+ * (src/components/GetExtension.astro, and the header's on the same page),
+ * and the visitor's hero variant as each store link's campaign
+ * (`utm_campaign`, src/lib/heroExperiment.ts).
  */
+import { currentVariant, HERO_KEY } from '../lib/heroExperiment.ts';
 
 type Kind = 'chrome' | 'edge' | 'brave' | 'opera' | 'vivaldi' | 'firefox' | 'safari' | 'mobile';
 const KINDS: Kind[] = ['chrome', 'edge', 'brave', 'opera', 'vivaldi', 'firefox', 'safari', 'mobile'];
@@ -86,4 +89,26 @@ const apply = (kind: Kind) => {
   if (toastTitle && toastWords && chromium && name) toastTitle.textContent = fill(toastWords, name);
 };
 
-void detect().then(apply);
+/** The store links' campaign: the variant this page shows, else the one this browser keeps, else `none`. */
+const campaign = () => {
+  let kept: string | null = null;
+  try {
+    kept = localStorage.getItem(HERO_KEY);
+  } catch {
+    // No storage: the page's own variant, if it has one.
+  }
+  const variant = currentVariant(document.documentElement, kept);
+  for (const link of document.querySelectorAll<HTMLAnchorElement>('a[data-get-button]')) {
+    const url = new URL(link.href);
+    if (!url.searchParams.has('utm_campaign')) continue;
+    url.searchParams.set('utm_campaign', variant);
+    link.href = url.href;
+  }
+};
+
+campaign();
+void detect().then(kind => {
+  apply(kind);
+  // Edge's own listing, when there is one, came in with `none`.
+  campaign();
+});

@@ -24,6 +24,7 @@ import { serverPages } from '../lib/serverPages';
 import { toolIndex } from '../lib/tools/pages';
 import { repos } from '../lib/repos';
 import { edgeStoreUrl, storeUrl } from '../lib/store';
+import { storeHref } from '../lib/heroExperiment';
 import { getWords } from '../lib/getExtension';
 import BrandMark from './BrandMark.astro';
 import GitHubMark from './GitHubMark.astro';
@@ -118,14 +119,15 @@ const accountLabel = account?.email || t.site.account;
       )}
       {storeUrl && (
         <a
-          href={storeUrl}
+          href={storeHref(storeUrl, 'header')}
           target="_blank"
           rel="noopener"
           class="btn btn-sm btn-primary hidden sm:inline-flex"
           data-get-extension
           data-get-button
           data-get-words={getWords(locale)}
-          data-edge-href={edgeStoreUrl ?? undefined}>
+          data-place="header"
+          data-edge-href={edgeStoreUrl ? storeHref(edgeStoreUrl, 'header') : undefined}>
           <span data-get-label>{nav.getExtension}</span>
         </a>
       )}
@@ -185,14 +187,15 @@ const accountLabel = account?.email || t.site.account;
           {storeUrl && (
             <li class="sm:hidden">
               <a
-                href={storeUrl}
+                href={storeHref(storeUrl, 'header')}
                 target="_blank"
                 rel="noopener"
                 class="btn btn-sm btn-primary mt-1 w-full"
                 data-get-extension
                 data-get-button
                 data-get-words={getWords(locale)}
-                data-edge-href={edgeStoreUrl ?? undefined}>
+                data-place="header"
+                data-edge-href={edgeStoreUrl ? storeHref(edgeStoreUrl, 'header') : undefined}>
                 <span data-get-label>{nav.getExtension}</span>
               </a>
             </li>

@@ -30,6 +30,8 @@ import { siteUrl } from '../lib/site';
 import { storeUrl } from '../lib/store';
 import { twinUrl } from '../lib/twins';
 import { themeScript } from '../lib/themeScript';
+import { heroScript } from '../lib/heroExperiment';
+import SiteEvents from '../components/SiteEvents.astro';
 import { isolatedPolicy } from '../lib/isolated';
 import '../styles/global.css';
 
@@ -68,6 +70,11 @@ interface Props {
    * `'self'` (the scratches' `'wasm-unsafe-eval'`).
    */
   isolated?: { scriptSources: readonly string[] } | undefined;
+  /**
+   * The home page's hero experiment (src/lib/heroExperiment.ts): its script in <head>, which picks the variant before
+   * the first paint. Only a home page whose language runs the experiment.
+   */
+  heroExperiment?: boolean;
 }
 
 interface DocPage {
@@ -87,7 +94,7 @@ interface DocPage {
   video?: FilmLd | undefined;
 }
 
-const { locale, page, doc, landing = false, refresh, preloadImage, isolated } = Astro.props;
+const { locale, page, doc, landing = false, refresh, preloadImage, isolated, heroExperiment = false } = Astro.props;
 const t = messages(locale);
 const server = page !== undefined && page in serverPages ? serverPages[page as ServerPageId] : undefined;
 const path = doc ? doc.path : page === undefined ? undefined : (server?.path ?? pages[page as PageId].path);
@@ -142,6 +149,8 @@ const ldJson =
     {secondPolicy && <meta http-equiv="content-security-policy" content={secondPolicy} data-isolated />}
     <!-- The visitor's theme before the first paint, and the header's switch (ThemeSwitch.astro). -->
     <script is:inline data-theme-script set:html={themeScript} />
+    <!-- The hero's variant before the first paint (src/lib/heroExperiment.ts). -->
+    {heroExperiment && <script is:inline data-hero-script set:html={heroScript} />}
     {ga && (
       <>
         <script is:inline data-analytics set:html={gtagBootstrap(ga)} />
@@ -210,6 +219,7 @@ const ldJson =
     )}
     <SiteFooter locale={locale} consent={ga !== undefined} />
     {ga && <ConsentBanner locale={locale} />}
+    {!isolated && <SiteEvents />}
     {!isolated && Astro.locals.auth && extensionIds().length > 0 && page !== 'connect' && page !== 'thanks' && (
       <AutoConnect locale={locale} />
     )}

@@ -564,6 +564,7 @@ export default {
           heading: 'Análise e cookies',
           paragraphs: [
             'Este site pode usar o Google Analytics 4, que pode ser carregado pelo Google Tag Manager, para contar visitas. Até você permitir a análise, ele recebe apenas pings sem cookies, sem identificador. Visitantes da UE são consultados primeiro; para saber se você é um deles, o site pergunta ao nosso próprio servidor, que responde apenas sim ou não. A política de cookies lista cada cookie e valor armazenado, e nela você pode mudar sua escolha.',
+            'Nossa própria contagem de visitas. Sem cookies, este site também conta, no seu próprio servidor, como suas páginas são usadas: qual versão da página inicial foi exibida, até onde uma página foi lida, quais de suas partes foram alcançadas, se o vídeo foi iniciado e qual botão para a Chrome Web Store foi pressionado. Cada um desses eventos informa apenas isso, a página e o idioma dela, o site de onde veio o link (o nome dele, não o endereço), a campanha indicada no link, o país e se o dispositivo é um celular, um tablet ou um computador. Ele não traz endereço IP, cookie nem identificador, e não pode ser ligado a você nem às suas outras visitas. Esses eventos ficam nos registros do nosso servidor por 30 dias. Para mostrar a você a mesma versão da página inicial em cada visita, seu navegador guarda qual foi (devtab-hero, no armazenamento local); a campanha do link pelo qual você chegou é guardada até você fechar a aba (devtab-visit, no armazenamento de sessão).',
             'Rascunhos neste site. A página de rascunhos guarda os arquivos de rascunho que você escreve nela no armazenamento do seu navegador para este site, no seu dispositivo; eles nunca são enviados para nós nem para mais ninguém. Essa página não carrega análise nem script de outro site. Exclua-os nela ou limpando os dados deste site no navegador.',
           ],
           items: [],
@@ -574,7 +575,7 @@ export default {
           items: [
             'execução do nosso contrato com você: sua conta, compras, licenças e os e-mails de que elas precisam;',
             'seu consentimento: a análise, que você pode retirar a qualquer momento;',
-            'nossos interesses legítimos: manter os serviços seguros e limitar abusos;',
+            'nossos interesses legítimos: manter os serviços seguros, limitar abusos e contar, sem identificadores, como este site é usado;',
             'obrigações legais: guardar registros de compras pelo tempo que a lei tributária exigir.',
           ],
         },
@@ -687,6 +688,13 @@ export default {
           purpose: 'Mostra sua chave de licença depois de comprar sem conta',
           duration: '1 dia',
           category: 'Essenciais',
+        },
+        hero: {
+          name: 'devtab-hero, devtab-visit',
+          purpose:
+            'Qual versão da página inicial é mostrada a você, para que continue a mesma (armazenamento local), e a campanha do link pelo qual você chegou (armazenamento de sessão); sem identificador, nunca um cookie',
+          duration: 'Até você limpar; devtab-visit até você fechar a aba',
+          category: 'Análise',
         },
         scratches: {
           name: 'devtab-scratches',
@@ -803,6 +811,39 @@ export default {
         { value: '6', label: 'idiomas' },
         { value: '0', label: 'servidores necessários' },
       ],
+    },
+    /**
+     * The hero's variants on the home pages that run its experiment (src/lib/heroExperiment.ts; English only, the
+     * other languages show `hero`): two lines of the title, the second in the accent, and the line under it. Drafts
+     * awaiting the owner.
+     */
+    heroVariants: {
+      'projects-git-terminal': {
+        title1: 'Seus projetos locais,',
+        title2: 'git e um terminal:',
+        title3: 'no seu navegador.',
+        sub: 'Quando seu agente de código terminar, revise o que ele mudou, corrija uma linha, rode os testes e faça o commit, nos arquivos do seu disco, sem abrir uma IDE. Além de 40+ ferramentas de desenvolvimento offline.',
+      },
+      projects: {
+        title1: 'Seus projetos locais,',
+        title2: 'direto no navegador.',
+        sub: 'Revise o que seu agente de código mudou, corrija uma linha, faça o commit e rode os testes em um terminal de verdade, sem abrir uma IDE. Além de 40+ ferramentas de desenvolvimento offline.',
+      },
+      inside: {
+        title1: 'Código, git e um terminal:',
+        title2: 'no seu navegador.',
+        sub: 'Para os projetos do seu disco: diff, commit, branches, Git log e um terminal de verdade. Abre a cada nova aba.',
+      },
+      actions: {
+        title1: 'Revise. Faça commit. Rode.',
+        title2: 'No navegador.',
+        sub: 'Código, git e um terminal para seus repositórios locais, sem abrir uma IDE.',
+      },
+      agent: {
+        title1: 'Seu agente escreveu o código.',
+        title2: 'Confira no navegador.',
+        sub: 'Diff, commit e um terminal de verdade para os projetos do seu disco.',
+      },
     },
     soon: 'Em breve na Chrome Web Store',
     tools: {

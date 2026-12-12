@@ -148,7 +148,7 @@ const breadcrumbs = [
               </div>
               <p class="mt-1 text-sm text-muted-foreground">{get.toolBand.body}</p>
             </div>
-            <GetExtension locale={locale} label={getLabel} class="shrink-0" />
+            <GetExtension place="tool" locale={locale} label={getLabel} class="shrink-0" />
           </div>
         )}
       </article>
@@ -161,7 +161,7 @@ const breadcrumbs = [
                 <CardClip locale={locale} id="clip-card" />
               </div>
               <p class="mt-1.5 text-sm leading-relaxed text-muted-foreground">{get.toolCard.body}</p>
-              <GetExtension locale={locale} label={getLabel} size="sm" class="mt-4 !items-start" />
+              <GetExtension place="tool" locale={locale} label={getLabel} size="sm" class="mt-4 !items-start" />
             </div>
           )}
           {relatedHeading?.t === 'heading' && (

@@ -105,7 +105,7 @@ const megabytes = new Intl.NumberFormat(`${locale}-u-nu-latn`, {
   {storeUrl && (
     <div class="mt-4 flex flex-col items-start justify-between gap-3 sm:flex-row sm:items-center">
       <p class="text-sm text-muted-foreground">{live.more}</p>
-      <GetExtension locale={locale} label={getLabel} size="sm" note={false} class="shrink-0" />
+      <GetExtension place="tool" locale={locale} label={getLabel} size="sm" note={false} class="shrink-0" />
     </div>
   )}
   <p class="mt-3 text-xs text-muted-foreground">

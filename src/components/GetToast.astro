@@ -38,7 +38,13 @@ const words = messages(locale);
       {title}
     </p>
     <p class="mt-1.5 text-sm leading-relaxed text-muted-foreground">{body}</p>
-    <GetExtension locale={locale} label={words.landing.hero.ctaPrimary} size="sm" class="mt-4 !items-start" />
+    <GetExtension
+      place="toast"
+      locale={locale}
+      label={words.landing.hero.ctaPrimary}
+      size="sm"
+      class="mt-4 !items-start"
+    />
   </aside>
 )}
 

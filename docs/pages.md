@@ -188,6 +188,85 @@ consent script is valid; the build's tests (`site.test.ts`,
 `server.test.ts`) allow Google's hosts and the analytics scripts only when
 `PUBLIC_GA_ID` is set.
 
+## Hero experiments and the site's own events
+
+By the owner's word (2026-12-12): Google Analytics waits for consent and
+cannot be relied on, so the site counts on its own server what it needs to
+compare variants of the home page's hero, and the Chrome Web Store's report
+of installs by UTM parameters says which variant brings installs.
+
+- **Variants** (`src/lib/heroExperiment.ts`): the English home page carries
+  every variant's title and line (`landing.heroVariants` in the
+  catalogues; the other languages keep `landing.hero`, the list of
+  languages is `heroExperimentLocales`). A script in its `<head>`
+  (`heroScript`, allowed by its hash like the theme's) picks one before the
+  first paint and sets `data-hero` on `<html>`; `global.css` ("The hero's
+  variants") hides the others. Nothing moves, and the page stays one
+  cacheable file. `?utm_content=<id>` or `?v=<id>` forces any variant;
+  otherwise the one kept in localStorage (`devtab-hero`) if it is still in
+  `activeHeroVariants`, else one of those at random, then kept. No cookie.
+  Crawlers and browsers without script see the first variant,
+  `projects-git-terminal` (the owner's words).
+  Fewer active variants answer sooner on a small audience: two at a time is
+  the practical number.
+- **Store links** (`storeHref`): every "Add to Chrome" carries
+  `utm_source=devtab.dev`, `utm_medium=<place>` (`hero`, `band`, `plans`,
+  `cta`, `header`, `toast`, `tool`; also its `data-place`) and
+  `utm_campaign`, `none` in the HTML and the visitor's variant once
+  `src/scripts/get-extension.ts` runs: the page's own, else the kept one.
+- **Events** (`src/lib/events.ts`, `src/scripts/site-events.ts`,
+  `src/components/SiteEvents.astro`): every page but an isolated one sends
+  `navigator.sendBeacon('/e/', …)` for `view`, `cta` (a store button, with
+  its place), `scroll` (25, 50, 75, 100 %), `section` (the home page's
+  `data-section`), `tool` (a tool's link on the home page, `data-tool`) and
+  `film` (the hero's film: `play`, `half`, `end`). Each names the variant,
+  the page, its language, the referring site's host and the link's `utm_*`
+  (kept for the tab's session in sessionStorage, `devtab-visit`). An
+  automated browser (`navigator.webdriver`) sends nothing unless its link
+  says `utm_source=test`.
+- **The endpoint** (`src/pages/e.ts`, `POST /e/`): a strict schema, at most
+  2 KB, the site's own origin only, `DEVTAB_RATE_EVENTS_PER_IP` events an
+  hour by address (600; the address is held in memory, never written),
+  robots dropped (their user agent, or Cloudflare's `cf-verified-bot` and
+  `cf-bot-score` where the zone sends them). A valid event is one JSON line
+  on standard output, `"evt":"devtab_site"` first, with the country
+  (`cf-ipcountry`) and the kind of device added; no IP address, cookie,
+  user or session id, user agent or full referring address. Answer 204.
+
+  ```json
+  {
+    "evt": "devtab_site",
+    "e": "cta",
+    "v": "agent",
+    "path": "/",
+    "lang": "en",
+    "ref": "news.ycombinator.com",
+    "utm_source": "hn",
+    "utm_medium": "-",
+    "utm_campaign": "launch",
+    "utm_content": "agent",
+    "utm_term": "-",
+    "country": "DE",
+    "device": "desktop",
+    "place": "hero",
+    "depth": "-",
+    "section": "-",
+    "tool": "-",
+    "film": "-"
+  }
+  ```
+
+- **Reading them**: the cluster's log collector takes the pod's output to
+  the logs database; `ops/grafana/` has the dashboard and how to import it.
+- **Privacy**: the privacy policy ("Analytics and cookies") and the cookie
+  policy (`pages.cookies.items.hero`) say what is counted and stored, in
+  every language.
+
+`tests/hero.test.ts` runs the head's script (picks, forces, keeps, survives
+junk and no storage, a crawler's default) and checks the stylesheet and the
+pages; `tests/events.test.ts` the schema and the built server's endpoint;
+`site.test.ts` the store links' parameters on every page.
+
 ## Search engines and agents
 
 What search engines and AI agents read is built from the same data as the

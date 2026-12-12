@@ -255,7 +255,14 @@ any default attribution a tool adds:
   (`vite.build.assetsInlineLimit`).
 - No third-party scripts but gtag.js in a build with a GA4 id, no other
   analytics, no fonts or assets from other hosts; `pnpm test` checks the
-  build for references to other hosts. Analytics waits for consent: every
+  build for references to other hosts.
+- The site's own events (`POST /e/`, docs/pages.md, "Hero experiments and
+  the site's own events"), by the owner's word, are the one other count of
+  visits: first-party, without consent, so they never carry an IP address,
+  a cookie, a user or session id, a full user agent or a full referring
+  address, and nothing that tells one visitor from another. A new field or
+  event goes into `src/lib/events.ts`, its tests, and the privacy policy
+  in all six catalogues. Analytics waits for consent: every
   storage is denied until the visitor chooses, the banner asks in the EU,
   and its logic stays in `src/lib/analytics.ts` (docs/pages.md, "Analytics and
   cookies"). A new cookie or stored value is listed on the cookie policy

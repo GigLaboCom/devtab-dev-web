@@ -623,7 +623,7 @@ test('a link out of a tool page opens apart with rel="nofollow noopener"; a link
       for (const link of tags(main, 'a')) {
         const href = link.get('href') ?? '';
         // "Add to Chrome" is the site's own button to its listing: followed, in the same tab, as on every page.
-        if (href === storeUrl) continue;
+        if (storeUrl && href.startsWith(`${storeUrl}?`)) continue;
         if (/^https?:/.test(href)) {
           out++;
           assert.match(href, /^https:\/\//, `${where}: ${href}`);
