@@ -1,0 +1,21 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.000
+Convertir un número, y uno negativo en complemento a dos
+
+2
+00:00:01.000 --> 00:00:06.433
+Pega un número hex: se muestra en todas las bases.
+
+3
+00:00:06.433 --> 00:00:12.567
+Elige Complemento a dos para números negativos.
+
+4
+00:00:12.567 --> 00:00:18.200
+Un número negativo pasa a su patrón de 32 bits.
+
+5
+00:00:18.200 --> 00:00:22.933
+Cada campo tiene su propio botón de copiar.

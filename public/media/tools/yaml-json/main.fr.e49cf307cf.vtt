@@ -1,0 +1,17 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.000
+Convertir, minifier, inverser
+
+2
+00:00:01.000 --> 00:00:06.367
+Collez du YAML : il devient du JSON au fil de la frappe.
+
+3
+00:00:06.367 --> 00:00:12.833
+Minifié dans Indentation : JSON sur une seule ligne.
+
+4
+00:00:12.833 --> 00:00:17.900
+Inverser retransforme le résultat en YAML.

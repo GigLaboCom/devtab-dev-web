@@ -1,0 +1,17 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.000
+Convert a size
+
+2
+00:00:01.000 --> 00:00:08.733
+Paste a size: every unit at once, decimal and binary, exact to the last digit.
+
+3
+00:00:08.733 --> 00:00:12.867
+Below, the same size in bits.
+
+4
+00:00:12.867 --> 00:00:18.600
+Each row copies its number, without the digit groups.

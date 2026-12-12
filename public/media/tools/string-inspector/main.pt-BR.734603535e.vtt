@@ -1,0 +1,17 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.000
+Contar uma string e achar o que está escondido nela
+
+2
+00:00:01.000 --> 00:00:07.133
+Cole um texto: 10 caracteres ocupam 19 bytes em UTF-8.
+
+3
+00:00:07.133 --> 00:00:14.167
+Um caractere invisível recebe um aviso e uma marca no texto.
+
+4
+00:00:14.167 --> 00:00:21.200
+A tabela mostra cada code point: número, alfabeto e bytes.

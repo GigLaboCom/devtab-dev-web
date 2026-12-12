@@ -1,0 +1,17 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.000
+Decodificar um token e verificar a assinatura
+
+2
+00:00:01.000 --> 00:00:08.333
+Cole um token: ele é decodificado na hora. Sem chave, aparece Assinatura não verificada.
+
+3
+00:00:08.333 --> 00:00:13.967
+Cada claim tem nome, e cada horário vira data.
+
+4
+00:00:13.967 --> 00:00:18.700
+Com o segredo: Assinatura verificada.

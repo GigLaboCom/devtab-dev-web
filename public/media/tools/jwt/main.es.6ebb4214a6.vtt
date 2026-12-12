@@ -1,0 +1,17 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.000
+Decodifica un token y comprueba su firma
+
+2
+00:00:01.000 --> 00:00:08.333
+Pega un token: se decodifica al instante. Sin clave, dice Firma sin comprobar.
+
+3
+00:00:08.333 --> 00:00:13.967
+Cada claim lleva su nombre y cada hora sale como fecha.
+
+4
+00:00:13.967 --> 00:00:18.700
+Da el secreto: dice Firma comprobada.

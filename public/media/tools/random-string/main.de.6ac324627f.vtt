@@ -1,0 +1,21 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.000
+Strings, dann ein Schlüssel in Hex
+
+2
+00:00:01.000 --> 00:00:06.933
+Zehn Strings aus Buchstaben und Ziffern sind sofort da.
+
+3
+00:00:06.933 --> 00:00:12.067
+Bytes liefert stattdessen Zufallsbytes in Hex.
+
+4
+00:00:12.067 --> 00:00:16.800
+Anzahl auf 1: ein einzelner Schlüssel.
+
+5
+00:00:16.800 --> 00:00:21.133
+Kopieren legt ihn in die Zwischenablage.

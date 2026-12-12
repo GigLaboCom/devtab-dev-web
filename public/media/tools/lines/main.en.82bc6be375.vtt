@@ -1,0 +1,21 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.000
+Clean up a list of addresses
+
+2
+00:00:01.000 --> 00:00:05.533
+Paste a list, one item per line.
+
+3
+00:00:05.533 --> 00:00:10.467
+Trim takes the spaces off both ends.
+
+4
+00:00:10.467 --> 00:00:16.200
+Duplicates drops the repeats and counts them.
+
+5
+00:00:16.200 --> 00:00:21.733
+Order sorts what is left from A to Z.

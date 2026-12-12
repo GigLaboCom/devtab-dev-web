@@ -1,0 +1,21 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.000
+Parse a URL
+
+2
+00:00:01.000 --> 00:00:03.733
+Choose Parse.
+
+3
+00:00:03.733 --> 00:00:09.367
+Paste a URL: each part gets a row of its own.
+
+4
+00:00:09.367 --> 00:00:14.800
+The query is decoded: one row per parameter.
+
+5
+00:00:14.800 --> 00:00:20.133
+Copy JSON: a repeated name becomes a list.

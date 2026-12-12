@@ -1,0 +1,17 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.000
+Umwandeln, minimieren, tauschen
+
+2
+00:00:01.000 --> 00:00:06.367
+YAML einfügen: Es wird beim Tippen zu JSON.
+
+3
+00:00:06.367 --> 00:00:12.833
+In Einrückung Minimiert wählen: JSON in einer Zeile.
+
+4
+00:00:12.833 --> 00:00:17.900
+Tauschen macht das Ergebnis wieder zu YAML.

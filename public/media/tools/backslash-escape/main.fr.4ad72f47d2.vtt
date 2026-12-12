@@ -1,0 +1,17 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.000
+Échapper un texte et le retrouver
+
+2
+00:00:01.000 --> 00:00:08.133
+Collez un texte : le saut de ligne et les guillemets sont échappés pour JSON.
+
+3
+00:00:08.133 --> 00:00:12.867
+Échapper le non-ASCII écrit € sous la forme €.
+
+4
+00:00:12.867 --> 00:00:20.000
+Inverser déséchappe le résultat : c’est le texte du départ.

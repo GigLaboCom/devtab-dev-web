@@ -1,0 +1,21 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.000
+Tiempo entre dos instantes
+
+2
+00:00:01.000 --> 00:00:06.533
+Escribe el primer instante en Desde; se dice cómo se leyó.
+
+3
+00:00:06.533 --> 00:00:14.467
+Escribe el segundo en Hasta: la diferencia aparece en unidades de calendario y en tiempo exacto.
+
+4
+00:00:14.467 --> 00:00:19.300
+Los totales dan la misma distancia en una sola unidad.
+
+5
+00:00:19.300 --> 00:00:23.633
+Copia cualquier fila, aquí la duración ISO.

@@ -1,0 +1,21 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.000
+From a sample to Go structs
+
+2
+00:00:01.000 --> 00:00:07.333
+Paste JSON: its TypeScript types appear at once.
+
+3
+00:00:07.333 --> 00:00:12.800
+Root type names the top type.
+
+4
+00:00:12.800 --> 00:00:18.233
+Choose Go for structs with json tags.
+
+5
+00:00:18.233 --> 00:00:22.167
+Copy takes the result.

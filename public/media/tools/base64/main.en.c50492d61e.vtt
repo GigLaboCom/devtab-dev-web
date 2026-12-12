@@ -1,0 +1,17 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.000
+Encode, make it URL-safe, decode back
+
+2
+00:00:01.000 --> 00:00:05.333
+Paste text: it is encoded at once.
+
+3
+00:00:05.333 --> 00:00:13.167
+URL-safe writes - and _ instead of + and /, and turns Padding off.
+
+4
+00:00:13.167 --> 00:00:18.700
+Swap decodes the result: the same text comes back.

@@ -1,0 +1,21 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.000
+De JSON a CSV y de vuelta
+
+2
+00:00:01.000 --> 00:00:07.133
+Pega un array JSON: cada clave es una columna, las anidadas con puntos.
+
+3
+00:00:07.133 --> 00:00:13.067
+Elige Punto y coma para una hoja que lee comas decimales.
+
+4
+00:00:13.067 --> 00:00:17.800
+Intercambiar devuelve el CSV a JSON.
+
+5
+00:00:17.800 --> 00:00:23.833
+Anidar encabezados con puntos reconstruye el objeto anidado.

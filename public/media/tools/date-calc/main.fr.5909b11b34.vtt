@@ -1,0 +1,21 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.000
+Le temps entre deux instants
+
+2
+00:00:01.000 --> 00:00:06.533
+Saisissez le premier instant dans De. L’outil dit sa lecture.
+
+3
+00:00:06.533 --> 00:00:14.467
+Saisissez le second dans À : la différence s’affiche en unités du calendrier et en temps exact.
+
+4
+00:00:14.467 --> 00:00:19.300
+Les totaux donnent la même durée, une unité chacun.
+
+5
+00:00:19.300 --> 00:00:23.633
+Copiez une ligne, ici la durée ISO 8601.

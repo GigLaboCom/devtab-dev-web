@@ -1,0 +1,21 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.000
+Format a query
+
+2
+00:00:01.000 --> 00:00:06.667
+Paste a query: one clause per line, at once.
+
+3
+00:00:06.667 --> 00:00:11.633
+Choose lower for lowercase keywords.
+
+4
+00:00:11.633 --> 00:00:17.900
+Tabular left aligns the keywords in a column.
+
+5
+00:00:17.900 --> 00:00:22.933
+Copy puts the result on the clipboard.

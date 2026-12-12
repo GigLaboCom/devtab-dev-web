@@ -1,0 +1,17 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.000
+Pôr uma função no estilo do seu projeto
+
+2
+00:00:01.000 --> 00:00:08.600
+Cole um código. Automático reconhece JavaScript, e o código é formatado na hora.
+
+3
+00:00:08.600 --> 00:00:14.533
+Escolha aspas Simples: as strings mudam, mais nada.
+
+4
+00:00:14.533 --> 00:00:20.267
+Desative Ponto e vírgula: as instruções terminam sem eles.

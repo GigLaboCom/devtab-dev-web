@@ -1,0 +1,17 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.000
+Leer una expresión y sus próximas ejecuciones
+
+2
+00:00:01.000 --> 00:00:08.533
+Pega una expresión: la herramienta dice cómo la leyó y la describe con palabras.
+
+3
+00:00:08.533 --> 00:00:14.967
+Las próximas ejecuciones, con cuánto falta: la primera es dentro de 14 horas.
+
+4
+00:00:14.967 --> 00:00:19.700
+Copiar ejecuciones las copia como horas ISO 8601.

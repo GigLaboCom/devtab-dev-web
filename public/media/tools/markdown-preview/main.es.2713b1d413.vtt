@@ -1,0 +1,17 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.000
+Ver un README y copiar su HTML
+
+2
+00:00:01.000 --> 00:00:06.733
+Pega Markdown: la vista previa lo dibuja al instante.
+
+3
+00:00:06.733 --> 00:00:13.067
+La imagen no se carga: un marco muestra su texto.
+
+4
+00:00:13.067 --> 00:00:17.900
+Copiar HTML copia el HTML de la vista previa.

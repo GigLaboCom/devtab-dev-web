@@ -1,0 +1,25 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.000
+Find dates and reorder them
+
+2
+00:00:01.000 --> 00:00:03.733
+Paste a text.
+
+3
+00:00:03.733 --> 00:00:09.400
+Write a pattern: both dates are highlighted.
+
+4
+00:00:09.400 --> 00:00:14.733
+Choose the second match to see its groups.
+
+5
+00:00:14.733 --> 00:00:16.167
+Find dates and reorder them
+
+6
+00:00:16.167 --> 00:00:21.933
+With Replace on, $3.$2.$1 puts the day first.

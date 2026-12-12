@@ -1,0 +1,21 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.000
+Text to hex and back
+
+2
+00:00:01.000 --> 00:00:06.733
+Type text: its bytes appear in hex, with their count.
+
+3
+00:00:06.733 --> 00:00:13.367
+Format writes the bytes spaced, with colons, as a C array or as a dump.
+
+4
+00:00:13.367 --> 00:00:19.100
+Swap reads the hex back as text.
+
+5
+00:00:19.100 --> 00:00:22.833
+Copy the result.

@@ -1,0 +1,21 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.000
+Formater, trier et minifier
+
+2
+00:00:01.000 --> 00:00:06.733
+Collez du JSON : formaté aussitôt, JSON valide.
+
+3
+00:00:06.733 --> 00:00:13.267
+Activez Trier les clés : clés par ordre alphabétique, tableaux inchangés.
+
+4
+00:00:13.267 --> 00:00:17.900
+Minifier : une seule ligne, sans espaces.
+
+5
+00:00:17.900 --> 00:00:21.833
+Copier copie le résultat.

@@ -1,0 +1,21 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.000
+Convert a number, and a negative one in two's complement
+
+2
+00:00:01.000 --> 00:00:06.433
+Paste a hex number: it shows in every base.
+
+3
+00:00:06.433 --> 00:00:12.567
+Choose Two's complement for negative numbers.
+
+4
+00:00:12.567 --> 00:00:18.200
+A negative number becomes its 32-bit pattern.
+
+5
+00:00:18.200 --> 00:00:22.933
+Each field has its own copy button.

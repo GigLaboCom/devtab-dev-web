@@ -1,0 +1,17 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.000
+Convertir une couleur et vérifier son contraste
+
+2
+00:00:01.000 --> 00:00:08.533
+Collez une couleur : chaque notation est calculée aussitôt, avec le nom CSS le plus proche.
+
+3
+00:00:08.533 --> 00:00:12.867
+Chaque ligne a son propre bouton Copier.
+
+4
+00:00:12.867 --> 00:00:19.400
+Sur noir, le contraste est de 8,77:1 et tous les contrôles WCAG passent.

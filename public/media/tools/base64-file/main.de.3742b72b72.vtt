@@ -1,0 +1,17 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.000
+Eine Datei kodieren
+
+2
+00:00:01.000 --> 00:00:08.133
+Datei wählen: Das Tool erkennt den Typ an den Bytes und zeigt das Base64.
+
+3
+00:00:08.133 --> 00:00:15.367
+Wählen Sie Data URI bei Ausgabe: Dem Base64 wird der Dateityp vorangestellt.
+
+4
+00:00:15.367 --> 00:00:19.700
+Kopieren kopiert das Ergebnis.

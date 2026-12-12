@@ -1,0 +1,21 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.000
+Analizar una URL
+
+2
+00:00:01.000 --> 00:00:03.733
+Elige Analizar.
+
+3
+00:00:03.733 --> 00:00:09.367
+Pega una URL: cada parte tiene su propia fila.
+
+4
+00:00:09.367 --> 00:00:14.800
+La consulta se decodifica: una fila por parámetro.
+
+5
+00:00:14.800 --> 00:00:20.133
+Copiar JSON: un nombre repetido se convierte en lista.

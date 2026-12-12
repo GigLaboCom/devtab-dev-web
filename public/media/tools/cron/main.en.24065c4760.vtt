@@ -1,0 +1,17 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.000
+Read an expression and its next runs
+
+2
+00:00:01.000 --> 00:00:08.533
+Paste an expression: the tool says how it read it and describes it in words.
+
+3
+00:00:08.533 --> 00:00:14.967
+The next runs, with how long until each: the first is in 14 hours.
+
+4
+00:00:14.967 --> 00:00:19.700
+Copy runs copies them as ISO 8601 times.

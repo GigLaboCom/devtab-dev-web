@@ -1,0 +1,21 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.000
+Text in Hex und zurück
+
+2
+00:00:01.000 --> 00:00:06.733
+Text eingeben: Seine Bytes erscheinen als Hex, mit ihrer Anzahl.
+
+3
+00:00:06.733 --> 00:00:13.367
+Format: Bytes mit Leerzeichen, Doppelpunkten, als C-Array oder Dump.
+
+4
+00:00:13.367 --> 00:00:19.100
+„Tauschen“ liest das Hex wieder als Text.
+
+5
+00:00:19.100 --> 00:00:22.833
+Ergebnis kopieren.

@@ -1,0 +1,17 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.000
+Transformar uma requisição em código
+
+2
+00:00:01.000 --> 00:00:08.133
+Cole um comando curl: a mesma requisição aparece como código JavaScript fetch.
+
+3
+00:00:08.133 --> 00:00:14.167
+Escolha Python (requests) em Destino: a requisição em Python.
+
+4
+00:00:14.167 --> 00:00:18.500
+Copiar copia o código.

@@ -1,0 +1,21 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.000
+Explain a block and split it
+
+2
+00:00:01.000 --> 00:00:07.733
+Paste an address with its prefix: its block is explained.
+
+3
+00:00:07.733 --> 00:00:11.267
+Split keeps the block.
+
+4
+00:00:11.267 --> 00:00:17.067
+A new prefix of 24 cuts it into four subnets.
+
+5
+00:00:17.067 --> 00:00:22.300
+Copy subnets puts them on the clipboard.

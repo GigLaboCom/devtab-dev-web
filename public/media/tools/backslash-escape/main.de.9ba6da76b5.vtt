@@ -1,0 +1,17 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.000
+Text maskieren und zurückholen
+
+2
+00:00:01.000 --> 00:00:08.133
+Text einfügen: Zeilenumbruch und Anführungszeichen sind für einen JSON-String maskiert.
+
+3
+00:00:08.133 --> 00:00:12.867
+Nicht-ASCII maskieren schreibt € als €.
+
+4
+00:00:12.867 --> 00:00:20.000
+Tauschen hebt die Maskierung auf: derselbe Text wie am Anfang.

@@ -1,0 +1,25 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.000
+Busca fechas y reordénalas
+
+2
+00:00:01.000 --> 00:00:03.733
+Pega un texto.
+
+3
+00:00:03.733 --> 00:00:09.400
+Escribe un patrón: se resaltan las dos fechas.
+
+4
+00:00:09.400 --> 00:00:14.733
+Elige la segunda coincidencia para ver sus grupos.
+
+5
+00:00:14.733 --> 00:00:16.167
+Busca fechas y reordénalas
+
+6
+00:00:16.167 --> 00:00:21.933
+Con Reemplazar activado, $3.$2.$1 pone el día primero.

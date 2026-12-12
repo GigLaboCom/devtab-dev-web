@@ -1,0 +1,21 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.000
+Eine URL parsen
+
+2
+00:00:01.000 --> 00:00:03.733
+Zerlegen wählen.
+
+3
+00:00:03.733 --> 00:00:09.367
+URL einfügen: Jeder Teil erhält eine eigene Zeile.
+
+4
+00:00:09.367 --> 00:00:14.800
+Die Query ist dekodiert: eine Zeile pro Parameter.
+
+5
+00:00:14.800 --> 00:00:20.133
+JSON kopieren: Ein wiederholter Name wird zur Liste.

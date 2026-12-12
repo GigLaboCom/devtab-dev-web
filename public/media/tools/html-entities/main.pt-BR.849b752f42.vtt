@@ -1,0 +1,21 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.000
+Escapar texto para HTML
+
+2
+00:00:01.000 --> 00:00:07.733
+Cole um texto. Os caracteres de marcação HTML viram referências na hora.
+
+3
+00:00:07.733 --> 00:00:14.467
+Com Também não ASCII, todo caractere fora do ASCII também vira número.
+
+4
+00:00:14.467 --> 00:00:19.700
+Hex escreve os números em hexadecimal.
+
+5
+00:00:19.700 --> 00:00:23.633
+Copiar copia o resultado.

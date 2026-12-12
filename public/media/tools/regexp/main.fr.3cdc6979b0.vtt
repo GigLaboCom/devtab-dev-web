@@ -1,0 +1,25 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.000
+Trouver des dates et les réordonner
+
+2
+00:00:01.000 --> 00:00:03.733
+Collez un texte.
+
+3
+00:00:03.733 --> 00:00:09.400
+Écrivez un motif : les deux dates sont surlignées.
+
+4
+00:00:09.400 --> 00:00:14.733
+Choisissez la deuxième correspondance pour voir ses groupes.
+
+5
+00:00:14.733 --> 00:00:16.167
+Trouver des dates et les réordonner
+
+6
+00:00:16.167 --> 00:00:21.933
+Avec Remplacer activé, $3.$2.$1 met le jour en premier.

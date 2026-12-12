@@ -1,0 +1,25 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.000
+Encontrar datas e reordená-las
+
+2
+00:00:01.000 --> 00:00:03.733
+Cole um texto.
+
+3
+00:00:03.733 --> 00:00:09.400
+Escreva um padrão: as duas datas ficam destacadas.
+
+4
+00:00:09.400 --> 00:00:14.733
+Escolha a segunda ocorrência para ver seus grupos.
+
+5
+00:00:14.733 --> 00:00:16.167
+Encontrar datas e reordená-las
+
+6
+00:00:16.167 --> 00:00:21.933
+Com Substituir ativado, $3.$2.$1 põe o dia primeiro.

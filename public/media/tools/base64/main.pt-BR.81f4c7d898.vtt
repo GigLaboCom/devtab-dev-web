@@ -1,0 +1,17 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.000
+Codificar, tornar seguro para URL, decodificar de volta
+
+2
+00:00:01.000 --> 00:00:05.333
+Cole um texto: ele é codificado na hora.
+
+3
+00:00:05.333 --> 00:00:13.167
+Seguro para URL escreve - e _ no lugar de + e /, e desativa Preenchimento.
+
+4
+00:00:13.167 --> 00:00:18.700
+Trocar decodifica o resultado: o mesmo texto volta.

@@ -1,0 +1,21 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.000
+Text für HTML maskieren
+
+2
+00:00:01.000 --> 00:00:07.733
+Text einfügen: Markup-Zeichen werden sofort zu Referenzen.
+
+3
+00:00:07.733 --> 00:00:14.467
+Mit „Auch Nicht-ASCII“ wird auch jedes Nicht-ASCII-Zeichen zur Zahl.
+
+4
+00:00:14.467 --> 00:00:19.700
+Hex schreibt die Zahlen hexadezimal.
+
+5
+00:00:19.700 --> 00:00:23.633
+„Kopieren“ kopiert das Ergebnis.

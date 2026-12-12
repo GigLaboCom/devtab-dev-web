@@ -1,0 +1,21 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.000
+Time between two moments
+
+2
+00:00:01.000 --> 00:00:06.533
+Type the first moment in From. The tool says how it read it.
+
+3
+00:00:06.533 --> 00:00:14.467
+Type the second in To: the difference appears in calendar units and in exact time.
+
+4
+00:00:14.467 --> 00:00:19.300
+The totals give the same length in one unit each.
+
+5
+00:00:19.300 --> 00:00:23.633
+Copy any row, here the ISO 8601 duration.

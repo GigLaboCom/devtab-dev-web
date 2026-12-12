@@ -1,0 +1,17 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.000
+Codificar, hacerlo URL-safe, decodificar de vuelta
+
+2
+00:00:01.000 --> 00:00:05.333
+Pega texto: se codifica al instante.
+
+3
+00:00:05.333 --> 00:00:13.167
+Seguro para URL escribe - y _ en lugar de + y /, y desactiva Relleno.
+
+4
+00:00:13.167 --> 00:00:18.700
+Intercambiar decodifica el resultado: vuelve el mismo texto.

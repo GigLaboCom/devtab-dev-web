@@ -1,0 +1,21 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.000
+Hash a text and check it
+
+2
+00:00:01.000 --> 00:00:06.133
+Type or paste text: its five hashes appear at once.
+
+3
+00:00:06.133 --> 00:00:12.667
+A line break at the end is part of the hashed bytes, and the tool says so.
+
+4
+00:00:12.667 --> 00:00:19.000
+Paste the expected hash into Compare with: the row that matches is marked.
+
+5
+00:00:19.000 --> 00:00:22.733
+Copy the hash you need.

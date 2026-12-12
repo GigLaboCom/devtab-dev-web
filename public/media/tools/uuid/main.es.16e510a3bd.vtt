@@ -1,0 +1,21 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.000
+Un lote de UUID v7 y luego uno inspeccionado
+
+2
+00:00:01.000 --> 00:00:05.833
+Elige UUID v7 (ordenado por hora).
+
+3
+00:00:05.833 --> 00:00:11.867
+Crea cinco: se ordenan en el orden en que se crearon.
+
+4
+00:00:11.867 --> 00:00:16.600
+Copiar todo los copia, uno por línea.
+
+5
+00:00:16.600 --> 00:00:22.733
+Pega uno en Inspeccionar: muestra cuándo se creó.

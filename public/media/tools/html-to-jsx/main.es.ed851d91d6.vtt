@@ -1,0 +1,17 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.000
+Convertir un campo de formulario y envolverlo en un componente
+
+2
+00:00:01.000 --> 00:00:09.033
+Pega HTML. class, for y style pasan a JSX al instante, y una nota pide revisar el manejador.
+
+3
+00:00:09.033 --> 00:00:15.067
+Activa Envolver en un componente: el JSX va en un componente.
+
+4
+00:00:15.067 --> 00:00:19.000
+Copiar copia el resultado.

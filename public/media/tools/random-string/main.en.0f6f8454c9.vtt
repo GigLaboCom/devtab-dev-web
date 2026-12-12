@@ -1,0 +1,21 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.000
+Strings, then a key in hex
+
+2
+00:00:01.000 --> 00:00:06.933
+Ten strings of letters and digits are ready at once.
+
+3
+00:00:06.933 --> 00:00:12.067
+Bytes gives random bytes in hex instead.
+
+4
+00:00:12.067 --> 00:00:16.800
+Set How many to 1 for a single key.
+
+5
+00:00:16.800 --> 00:00:21.133
+Copy puts it on the clipboard.

@@ -1,0 +1,17 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.000
+Preview a README and copy its HTML
+
+2
+00:00:01.000 --> 00:00:06.733
+Paste Markdown: the preview draws it at once.
+
+3
+00:00:06.733 --> 00:00:13.067
+The image is not loaded: a frame shows its text instead.
+
+4
+00:00:13.067 --> 00:00:17.900
+Copy HTML copies the preview's HTML.

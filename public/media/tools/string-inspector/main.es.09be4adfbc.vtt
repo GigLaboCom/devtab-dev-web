@@ -1,0 +1,17 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.000
+Cuenta una cadena y encuentra lo que se esconde en ella
+
+2
+00:00:01.000 --> 00:00:07.133
+Pega un texto: 10 caracteres ocupan 19 bytes en UTF-8.
+
+3
+00:00:07.133 --> 00:00:14.167
+Un carácter invisible recibe un aviso y una marca en el texto.
+
+4
+00:00:14.167 --> 00:00:21.200
+La tabla muestra cada punto de código: su número, escritura y bytes.

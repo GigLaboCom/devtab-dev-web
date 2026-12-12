@@ -1,0 +1,17 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.000
+Convert a form field and wrap it in a component
+
+2
+00:00:01.000 --> 00:00:09.033
+Paste HTML. class, for and style become JSX at once, and a note asks you to check the handler.
+
+3
+00:00:09.033 --> 00:00:15.067
+Turn on Wrap in a component: the JSX goes inside a function component.
+
+4
+00:00:15.067 --> 00:00:19.000
+Copy puts the result on the clipboard.

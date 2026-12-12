@@ -1,0 +1,21 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.000
+Analyser une URL
+
+2
+00:00:01.000 --> 00:00:03.733
+Choisissez Analyser.
+
+3
+00:00:03.733 --> 00:00:09.367
+Collez une URL : chaque partie a sa propre ligne.
+
+4
+00:00:09.367 --> 00:00:14.800
+La requête est décodée : une ligne par paramètre.
+
+5
+00:00:14.800 --> 00:00:20.133
+Copier le JSON : un nom répété devient une liste.

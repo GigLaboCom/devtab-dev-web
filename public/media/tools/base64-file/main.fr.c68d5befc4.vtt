@@ -1,0 +1,17 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.000
+Encoder un fichier
+
+2
+00:00:01.000 --> 00:00:08.133
+Choisissez un fichier : son type est reconnu d’après les octets, son Base64 s’affiche.
+
+3
+00:00:08.133 --> 00:00:15.367
+Choisissez Data URI dans Sortie : le Base64 reçoit devant le type du fichier.
+
+4
+00:00:15.367 --> 00:00:19.700
+Copier copie le résultat.

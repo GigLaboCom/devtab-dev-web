@@ -1,0 +1,21 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.000
+Explicar un bloque y dividirlo
+
+2
+00:00:01.000 --> 00:00:07.733
+Pega una dirección con su prefijo: se explica su bloque.
+
+3
+00:00:07.733 --> 00:00:11.267
+Dividir conserva el bloque.
+
+4
+00:00:11.267 --> 00:00:17.067
+Un prefijo nuevo de 24 lo corta en cuatro subredes.
+
+5
+00:00:17.067 --> 00:00:22.300
+Copiar subredes las pone en el portapapeles.

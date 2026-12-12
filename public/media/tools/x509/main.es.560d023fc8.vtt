@@ -1,0 +1,17 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.000
+Leer un certificado
+
+2
+00:00:01.000 --> 00:00:08.133
+Pega un certificado: el resumen dice cuánto tiempo sigue siendo válido.
+
+3
+00:00:08.133 --> 00:00:14.267
+Cada fecha se muestra en UTC, en hora local y desde ahora.
+
+4
+00:00:14.267 --> 00:00:20.900
+Las huellas se calculan en la pestaña, listas para copiar.

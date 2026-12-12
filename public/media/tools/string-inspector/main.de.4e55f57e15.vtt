@@ -1,0 +1,17 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.000
+Einen String zählen und finden, was darin versteckt ist
+
+2
+00:00:01.000 --> 00:00:07.133
+Text einfügen: 10 Zeichen brauchen 19 Bytes in UTF-8.
+
+3
+00:00:07.133 --> 00:00:14.167
+Ein unsichtbares Zeichen erhält eine Warnung und eine Marke im Text.
+
+4
+00:00:14.167 --> 00:00:21.200
+Die Tabelle zeigt jeden Codepunkt: Nummer, Schrift und Bytes.

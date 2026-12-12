@@ -1,0 +1,17 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.000
+Converter um tamanho
+
+2
+00:00:01.000 --> 00:00:08.733
+Cole um tamanho: todas as unidades de uma vez, decimais e binárias, exatas até o último dígito.
+
+3
+00:00:08.733 --> 00:00:12.867
+Abaixo, o mesmo tamanho em bits.
+
+4
+00:00:12.867 --> 00:00:18.600
+Cada linha copia o seu número, sem a separação de dígitos.

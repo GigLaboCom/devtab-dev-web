@@ -1,0 +1,17 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.000
+Compter une chaîne et trouver ce qui s’y cache
+
+2
+00:00:01.000 --> 00:00:07.133
+Collez un texte : 10 caractères prennent 19 octets en UTF-8.
+
+3
+00:00:07.133 --> 00:00:14.167
+Un caractère invisible reçoit un avertissement et une marque dans le texte.
+
+4
+00:00:14.167 --> 00:00:21.200
+Le tableau montre chaque point de code : son numéro, son écriture, ses octets.

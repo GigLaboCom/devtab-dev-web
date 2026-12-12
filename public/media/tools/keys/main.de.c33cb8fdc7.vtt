@@ -1,0 +1,21 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.000
+Einen vorhandenen Schlüssel lesen
+
+2
+00:00:01.000 --> 00:00:05.933
+Untersuchen liest einen vorhandenen Schlüssel.
+
+3
+00:00:05.933 --> 00:00:11.667
+PEM-Schlüssel einfügen: Er erscheint als OpenSSH-Zeile.
+
+4
+00:00:11.667 --> 00:00:18.000
+Fingerabdrücke zum Vergleich mit ssh-keygen -l und einem JWKS.
+
+5
+00:00:18.000 --> 00:00:22.133
+Kopieren übernimmt die OpenSSH-Zeile.

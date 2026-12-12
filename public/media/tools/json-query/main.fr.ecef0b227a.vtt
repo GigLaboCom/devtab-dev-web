@@ -1,0 +1,21 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.000
+Sélectionner des valeurs dans un document
+
+2
+00:00:01.000 --> 00:00:05.133
+Collez un document JSON dans Document.
+
+3
+00:00:05.133 --> 00:00:11.000
+Saisissez une requête : chaque résultat, avec chemin et valeur.
+
+4
+00:00:11.000 --> 00:00:17.067
+Un filtre garde ce qui passe un test : les livres à moins de 10.
+
+5
+00:00:17.067 --> 00:00:21.800
+Copier les valeurs copie les valeurs en JSON.

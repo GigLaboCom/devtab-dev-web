@@ -1,0 +1,17 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.000
+Convertir una petición en código
+
+2
+00:00:01.000 --> 00:00:08.133
+Pega un comando curl: la misma petición aparece como código fetch de JavaScript.
+
+3
+00:00:08.133 --> 00:00:14.167
+Elige Python (requests) en Destino: la petición en Python.
+
+4
+00:00:14.167 --> 00:00:18.500
+Copiar pone el código en el portapapeles.

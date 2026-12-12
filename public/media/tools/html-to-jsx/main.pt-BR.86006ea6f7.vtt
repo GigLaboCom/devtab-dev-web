@@ -1,0 +1,17 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.000
+Converter um campo de formulário e envolvê-lo em um componente
+
+2
+00:00:01.000 --> 00:00:09.033
+Cole o HTML. class, for e style viram JSX; uma nota pede conferir o manipulador.
+
+3
+00:00:09.033 --> 00:00:15.067
+Ligue Envolver em um componente: o JSX vira um componente de função.
+
+4
+00:00:15.067 --> 00:00:19.000
+Copiar copia o resultado.

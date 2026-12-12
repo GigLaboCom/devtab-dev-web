@@ -1,0 +1,17 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.000
+Eine Anfrage in Code umwandeln
+
+2
+00:00:01.000 --> 00:00:08.133
+curl-Befehl einfügen: Dieselbe Anfrage erscheint als JavaScript-fetch-Code.
+
+3
+00:00:08.133 --> 00:00:14.167
+In Ziel Python (requests) wählen: die Anfrage in Python.
+
+4
+00:00:14.167 --> 00:00:18.500
+Kopieren legt den Code in die Zwischenablage.

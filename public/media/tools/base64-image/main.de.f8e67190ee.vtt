@@ -1,0 +1,17 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.000
+Ein Icon in CSS einbetten
+
+2
+00:00:01.000 --> 00:00:07.333
+Bild wählen: Es wird mit Typ, Größe und Data-URI angezeigt.
+
+3
+00:00:07.333 --> 00:00:13.167
+Unter Ausgabe verpackt CSS url() die Data-URI für ein Stylesheet.
+
+4
+00:00:13.167 --> 00:00:17.500
+Kopieren kopiert das Ergebnis.

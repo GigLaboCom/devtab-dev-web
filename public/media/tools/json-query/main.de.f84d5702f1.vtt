@@ -1,0 +1,21 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.000
+Werte aus einem Dokument auswählen
+
+2
+00:00:01.000 --> 00:00:05.133
+Ein JSON-Dokument in Dokument einfügen.
+
+3
+00:00:05.133 --> 00:00:11.000
+Abfrage tippen: Jeder Treffer erscheint mit Pfad und Wert.
+
+4
+00:00:11.000 --> 00:00:17.067
+Ein Filter behält, was den Test besteht: Bücher unter 10.
+
+5
+00:00:17.067 --> 00:00:21.800
+Werte kopieren kopiert alle Werte als JSON-Array.

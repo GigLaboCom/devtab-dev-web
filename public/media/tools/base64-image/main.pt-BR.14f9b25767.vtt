@@ -1,0 +1,17 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.000
+Colocar um ícone no CSS
+
+2
+00:00:01.000 --> 00:00:07.333
+Escolha uma imagem: ela é mostrada com o tipo, o tamanho e o data URI.
+
+3
+00:00:07.333 --> 00:00:13.167
+Em Saída, CSS url() envolve o data URI para uma folha de estilo.
+
+4
+00:00:13.167 --> 00:00:17.500
+Copiar copia o resultado.

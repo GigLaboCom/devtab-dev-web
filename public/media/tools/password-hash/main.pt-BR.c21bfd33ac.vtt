@@ -1,0 +1,25 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.000
+Calcular o hash de uma senha e depois conferi-la
+
+2
+00:00:01.000 --> 00:00:07.033
+Digite uma senha. O custo é o recomendado.
+
+3
+00:00:07.033 --> 00:00:12.267
+Calcular hash o cria com um salt aleatório.
+
+4
+00:00:12.267 --> 00:00:13.700
+Calcular o hash de uma senha e depois conferi-la
+
+5
+00:00:13.700 --> 00:00:18.733
+No modo Verificar a ferramenta lê o hash.
+
+6
+00:00:18.733 --> 00:00:23.267
+Verificar diz que a senha corresponde.

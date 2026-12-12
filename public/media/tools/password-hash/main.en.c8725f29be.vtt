@@ -1,0 +1,25 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.000
+Hash a password, then check it
+
+2
+00:00:01.000 --> 00:00:07.033
+Type a password. The cost is the recommended one.
+
+3
+00:00:07.033 --> 00:00:12.267
+Hash makes it with a random salt.
+
+4
+00:00:12.267 --> 00:00:13.700
+Hash a password, then check it
+
+5
+00:00:13.700 --> 00:00:18.733
+In Verify mode the tool reads the hash.
+
+6
+00:00:18.733 --> 00:00:23.267
+Verify says the password matches.

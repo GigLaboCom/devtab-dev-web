@@ -1,0 +1,21 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.000
+Find what breaks a document
+
+2
+00:00:01.000 --> 00:00:05.867
+Paste a schema. The line under it names the draft.
+
+3
+00:00:05.867 --> 00:00:12.733
+Paste the document: each violation shows where it is and what to fix.
+
+4
+00:00:12.733 --> 00:00:17.467
+Click the place to put the caret there.
+
+5
+00:00:17.467 --> 00:00:21.933
+Fix the value: the document is valid.

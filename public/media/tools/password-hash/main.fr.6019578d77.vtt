@@ -1,0 +1,25 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.000
+Hasher un mot de passe, puis le vérifier
+
+2
+00:00:01.000 --> 00:00:07.033
+Saisissez un mot de passe. Le coût est le coût recommandé.
+
+3
+00:00:07.033 --> 00:00:12.267
+Calculer le hash le crée avec un sel aléatoire.
+
+4
+00:00:12.267 --> 00:00:13.700
+Hasher un mot de passe, puis le vérifier
+
+5
+00:00:13.700 --> 00:00:18.733
+En mode Vérifier, l’outil lit le hash.
+
+6
+00:00:18.733 --> 00:00:23.267
+Vérifier dit que le mot de passe correspond.

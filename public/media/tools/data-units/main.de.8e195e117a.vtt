@@ -1,0 +1,17 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.000
+Eine Größe umrechnen
+
+2
+00:00:01.000 --> 00:00:08.733
+Größe einfügen: alle Einheiten auf einmal, dezimal und binär, exakt bis zur letzten Ziffer.
+
+3
+00:00:08.733 --> 00:00:12.867
+Darunter dieselbe Größe in Bits.
+
+4
+00:00:12.867 --> 00:00:18.600
+Jede Zeile kopiert ihre Zahl, ohne Zifferngruppen.

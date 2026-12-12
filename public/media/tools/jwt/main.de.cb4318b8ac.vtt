@@ -1,0 +1,17 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.000
+Ein Token dekodieren und seine Signatur prüfen
+
+2
+00:00:01.000 --> 00:00:08.333
+Token einfügen: sofort dekodiert. Ohne Schlüssel: Signatur nicht geprüft.
+
+3
+00:00:08.333 --> 00:00:13.967
+Registrierte Claims benannt, Zeiten als Datum.
+
+4
+00:00:13.967 --> 00:00:18.700
+Secret angeben: Signatur geprüft.

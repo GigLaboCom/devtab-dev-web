@@ -1,0 +1,17 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.000
+Escapar um texto e recuperá-lo
+
+2
+00:00:01.000 --> 00:00:08.133
+Cole um texto: a quebra de linha e as aspas recebem escape para uma string JSON.
+
+3
+00:00:08.133 --> 00:00:12.867
+Escapar não ASCII escreve € como €.
+
+4
+00:00:12.867 --> 00:00:20.000
+Trocar desfaz o escape do resultado: é o mesmo texto do início.

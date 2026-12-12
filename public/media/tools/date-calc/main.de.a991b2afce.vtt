@@ -1,0 +1,21 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.000
+Zeit zwischen zwei Zeitpunkten
+
+2
+00:00:01.000 --> 00:00:06.533
+Ersten Zeitpunkt in Von: Das Werkzeug sagt, wie es ihn las.
+
+3
+00:00:06.533 --> 00:00:14.467
+Den zweiten bei Bis: Der Unterschied erscheint in Kalendereinheiten und als exakte Zeit.
+
+4
+00:00:14.467 --> 00:00:19.300
+Die Summen geben dieselbe Länge in je einer Einheit an.
+
+5
+00:00:19.300 --> 00:00:23.633
+Zeile kopieren, hier die ISO-8601-Dauer.

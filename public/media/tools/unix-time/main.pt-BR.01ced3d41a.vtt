@@ -1,0 +1,21 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.000
+Ler um timestamp em outro fuso horário
+
+2
+00:00:01.000 --> 00:00:08.833
+Cole um timestamp: a ferramenta diz como o leu e mostra todas as formas.
+
+3
+00:00:08.833 --> 00:00:10.367
+Ler um timestamp em outro fuso horário
+
+4
+00:00:10.367 --> 00:00:16.100
+Escolha um fuso horário: uma linha mostra o momento lá.
+
+5
+00:00:16.100 --> 00:00:20.633
+Cada linha tem o seu botão de copiar.

@@ -1,0 +1,17 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.000
+Convert, minify, swap
+
+2
+00:00:01.000 --> 00:00:06.367
+Paste YAML: it becomes JSON as you type.
+
+3
+00:00:06.367 --> 00:00:12.833
+Choose Minified in Indent for JSON on one line.
+
+4
+00:00:12.833 --> 00:00:17.900
+Swap turns the result back into YAML.

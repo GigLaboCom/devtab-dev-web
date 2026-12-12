@@ -1,0 +1,21 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.000
+De JSON para CSV e de volta
+
+2
+00:00:01.000 --> 00:00:07.133
+Cole um array JSON: cada chave vira uma coluna, as aninhadas com pontos.
+
+3
+00:00:07.133 --> 00:00:13.067
+Use Ponto e vírgula para planilhas com vírgula decimal.
+
+4
+00:00:13.067 --> 00:00:17.800
+Trocar transforma o CSV de volta em JSON.
+
+5
+00:00:17.800 --> 00:00:23.833
+Aninhar cabeçalhos com pontos refaz o objeto a partir dos pontos.

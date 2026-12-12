@@ -1,0 +1,17 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.000
+Decode a token and check its signature
+
+2
+00:00:01.000 --> 00:00:08.333
+Paste a token: it is decoded at once. Without a key the tool says Signature not verified.
+
+3
+00:00:08.333 --> 00:00:13.967
+Each registered claim is named, and each time is shown as a date.
+
+4
+00:00:13.967 --> 00:00:18.700
+Give the secret: the tool says Signature verified.

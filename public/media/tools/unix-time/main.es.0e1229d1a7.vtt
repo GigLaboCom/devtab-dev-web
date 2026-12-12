@@ -1,0 +1,21 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.000
+Leer un timestamp en otra zona horaria
+
+2
+00:00:01.000 --> 00:00:08.833
+Pega un timestamp: la herramienta dice cómo lo leyó y muestra todas las formas.
+
+3
+00:00:08.833 --> 00:00:10.367
+Leer un timestamp en otra zona horaria
+
+4
+00:00:10.367 --> 00:00:16.100
+Elige una zona horaria: una fila muestra el momento allí.
+
+5
+00:00:16.100 --> 00:00:20.633
+Cada fila tiene su propio botón de copiar.

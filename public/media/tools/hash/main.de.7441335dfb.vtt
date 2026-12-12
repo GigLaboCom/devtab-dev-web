@@ -1,0 +1,21 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.000
+Einen Text hashen und prüfen
+
+2
+00:00:01.000 --> 00:00:06.133
+Text eintippen: Seine fünf Hashes erscheinen sofort.
+
+3
+00:00:06.133 --> 00:00:12.667
+Ein Zeilenumbruch am Ende gehört zu den gehashten Bytes, und das Tool sagt es.
+
+4
+00:00:12.667 --> 00:00:19.000
+Erwarteten Hash in Vergleichen mit einfügen: Treffer markiert.
+
+5
+00:00:19.000 --> 00:00:22.733
+Den gewünschten Hash kopieren.

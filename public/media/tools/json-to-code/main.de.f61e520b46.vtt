@@ -1,0 +1,21 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.000
+Vom Beispiel zu Go-Structs
+
+2
+00:00:01.000 --> 00:00:07.333
+JSON einfügen: Die TypeScript-Typen erscheinen sofort.
+
+3
+00:00:07.333 --> 00:00:12.800
+Wurzeltyp benennt den obersten Typ.
+
+4
+00:00:12.800 --> 00:00:18.233
+Go wählen, für Structs mit json-Tags.
+
+5
+00:00:18.233 --> 00:00:22.167
+Kopieren übernimmt das Ergebnis.

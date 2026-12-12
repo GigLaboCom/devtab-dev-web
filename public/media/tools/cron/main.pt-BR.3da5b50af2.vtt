@@ -1,0 +1,17 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.000
+Ler uma expressão e suas próximas execuções
+
+2
+00:00:01.000 --> 00:00:08.533
+Cole uma expressão: a ferramenta diz como a leu e a descreve em palavras.
+
+3
+00:00:08.533 --> 00:00:14.967
+As próximas execuções, com quanto falta para cada uma: a primeira é em 14 horas.
+
+4
+00:00:14.967 --> 00:00:19.700
+Copiar execuções as copia como horários ISO 8601.

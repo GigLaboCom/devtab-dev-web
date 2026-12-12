@@ -1,0 +1,21 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.000
+Ler uma chave que você tem
+
+2
+00:00:01.000 --> 00:00:05.933
+Inspecionar lê uma chave que você já tem.
+
+3
+00:00:05.933 --> 00:00:11.667
+Cole uma chave PEM: ela aparece como linha OpenSSH.
+
+4
+00:00:11.667 --> 00:00:18.000
+Impressões digitais para comparar com ssh-keygen -l e um JWKS.
+
+5
+00:00:18.000 --> 00:00:22.133
+Copiar leva a linha OpenSSH.

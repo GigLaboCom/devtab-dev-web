@@ -1,0 +1,17 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.000
+Eine README in der Vorschau ansehen und ihr HTML kopieren
+
+2
+00:00:01.000 --> 00:00:06.733
+Markdown einfügen: Die Vorschau zeichnet es sofort.
+
+3
+00:00:06.733 --> 00:00:13.067
+Das Bild wird nicht geladen: Ein Rahmen zeigt stattdessen seinen Text.
+
+4
+00:00:13.067 --> 00:00:17.900
+HTML kopieren kopiert das HTML der Vorschau.

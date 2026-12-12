@@ -1,0 +1,21 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.000
+Échapper du texte pour HTML
+
+2
+00:00:01.000 --> 00:00:07.733
+Collez un texte : le balisage devient aussitôt des références.
+
+3
+00:00:07.733 --> 00:00:14.467
+Avec Aussi non-ASCII, le hors-ASCII devient nombres.
+
+4
+00:00:14.467 --> 00:00:19.700
+Hex écrit les nombres en hexadécimal.
+
+5
+00:00:19.700 --> 00:00:23.633
+Copier copie le résultat.

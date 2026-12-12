@@ -1,0 +1,17 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.000
+Convertir un SVG pour CSS
+
+2
+00:00:01.000 --> 00:00:09.733
+Collez un SVG : le CSS est prêt aussitôt, sans l’en-tête XML ni le commentaire.
+
+3
+00:00:09.733 --> 00:00:17.067
+En Base64, cette URI est plus longue ; la ligne dessous donne les deux longueurs.
+
+4
+00:00:17.067 --> 00:00:21.800
+Copier copie le CSS.

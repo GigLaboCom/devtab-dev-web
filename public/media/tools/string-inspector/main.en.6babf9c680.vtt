@@ -1,0 +1,17 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.000
+Count a string and find what is hidden in it
+
+2
+00:00:01.000 --> 00:00:07.133
+Paste a text: 10 characters take 19 bytes in UTF-8.
+
+3
+00:00:07.133 --> 00:00:14.167
+An invisible character gets a warning and a mark in the text.
+
+4
+00:00:14.167 --> 00:00:21.200
+The table shows each code point: its number, script and bytes.

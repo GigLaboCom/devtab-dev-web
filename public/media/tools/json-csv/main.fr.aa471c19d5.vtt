@@ -1,0 +1,21 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.000
+Du JSON au CSV et retour
+
+2
+00:00:01.000 --> 00:00:07.133
+Collez un tableau JSON : chaque clé devient une colonne.
+
+3
+00:00:07.133 --> 00:00:13.067
+Point-virgule pour un tableur qui lit les virgules décimales.
+
+4
+00:00:13.067 --> 00:00:17.800
+Inverser retransforme le CSV en JSON.
+
+5
+00:00:17.800 --> 00:00:23.833
+Imbriquer les en-têtes à points reconstruit l’objet imbriqué.

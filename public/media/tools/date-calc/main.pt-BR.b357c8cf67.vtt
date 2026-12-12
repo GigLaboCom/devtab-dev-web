@@ -1,0 +1,21 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.000
+Tempo entre dois momentos
+
+2
+00:00:01.000 --> 00:00:06.533
+Digite o primeiro momento em De. A ferramenta diz como o leu.
+
+3
+00:00:06.533 --> 00:00:14.467
+Digite o segundo em Até: a diferença aparece em unidades do calendário e em tempo exato.
+
+4
+00:00:14.467 --> 00:00:19.300
+Os totais dão o mesmo intervalo em uma unidade cada.
+
+5
+00:00:19.300 --> 00:00:23.633
+Copie uma linha, aqui a duração ISO 8601.

@@ -1,0 +1,17 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.000
+Convert a colour and check its contrast
+
+2
+00:00:01.000 --> 00:00:08.533
+Paste a colour: every notation is worked out at once, with the nearest CSS name.
+
+3
+00:00:08.533 --> 00:00:12.867
+Each row has its own Copy button.
+
+4
+00:00:12.867 --> 00:00:19.400
+On black the contrast is 8.77:1, and every WCAG check passes.

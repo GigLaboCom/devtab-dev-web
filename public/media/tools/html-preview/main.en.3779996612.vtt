@@ -1,0 +1,17 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.000
+Look at an email
+
+2
+00:00:01.000 --> 00:00:08.233
+Paste HTML. The preview keeps its styles, and the line above it says what was not shown.
+
+3
+00:00:08.233 --> 00:00:13.667
+A narrower Width shows how the layout looks on a phone.
+
+4
+00:00:13.667 --> 00:00:20.700
+Copy HTML copies the checked HTML, without the script and with a frame for the image.

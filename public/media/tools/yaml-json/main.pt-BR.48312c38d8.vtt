@@ -1,0 +1,17 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.000
+Converter, minificar, trocar
+
+2
+00:00:01.000 --> 00:00:06.367
+Cole YAML: ele vira JSON enquanto você digita.
+
+3
+00:00:06.367 --> 00:00:12.833
+Escolha Minificado em Recuo para JSON em uma linha.
+
+4
+00:00:12.833 --> 00:00:17.900
+Trocar transforma o resultado de volta em YAML.

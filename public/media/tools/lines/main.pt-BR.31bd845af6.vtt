@@ -1,0 +1,21 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.000
+Limpar uma lista de endereços
+
+2
+00:00:01.000 --> 00:00:05.533
+Cole uma lista, um item por linha.
+
+3
+00:00:05.533 --> 00:00:10.467
+Aparar tira os espaços das duas pontas.
+
+4
+00:00:10.467 --> 00:00:16.200
+Duplicatas remove as repetições e as conta.
+
+5
+00:00:16.200 --> 00:00:21.733
+Ordem ordena o que sobrou de A a Z.

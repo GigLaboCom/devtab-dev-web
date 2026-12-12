@@ -1,0 +1,17 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.000
+Convertir un tamaño
+
+2
+00:00:01.000 --> 00:00:08.733
+Pega un tamaño: todas las unidades a la vez, decimales y binarias, exactas.
+
+3
+00:00:08.733 --> 00:00:12.867
+Debajo, el mismo tamaño en bits.
+
+4
+00:00:12.867 --> 00:00:18.600
+Cada fila copia su número, sin los separadores de miles.

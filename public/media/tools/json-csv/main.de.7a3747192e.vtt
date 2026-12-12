@@ -1,0 +1,21 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.000
+Von JSON zu CSV und zurück
+
+2
+00:00:01.000 --> 00:00:07.133
+JSON-Array einfügen: Jeder Schlüssel wird eine Spalte.
+
+3
+00:00:07.133 --> 00:00:13.067
+Semikolon wählen für Tabellen, die Dezimalkommas lesen.
+
+4
+00:00:13.067 --> 00:00:17.800
+Tauschen macht aus dem CSV wieder JSON.
+
+5
+00:00:17.800 --> 00:00:23.833
+Kopfzeilen mit Punkten verschachteln baut das Objekt wieder auf.

@@ -1,0 +1,21 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.000
+Convertir un nombre, et un négatif en complément à deux
+
+2
+00:00:01.000 --> 00:00:06.433
+Collez un nombre hex : il s’affiche dans chaque base.
+
+3
+00:00:06.433 --> 00:00:12.567
+Choisissez Complément à deux pour les nombres négatifs.
+
+4
+00:00:12.567 --> 00:00:18.200
+Un nombre négatif devient son motif sur 32 bits.
+
+5
+00:00:18.200 --> 00:00:22.933
+Chaque champ a son bouton de copie.

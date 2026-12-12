@@ -1,0 +1,17 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.000
+Décoder un jeton et vérifier sa signature
+
+2
+00:00:01.000 --> 00:00:08.333
+Collez un jeton : il est décodé aussitôt. Sans clé : Signature non vérifiée.
+
+3
+00:00:08.333 --> 00:00:13.967
+Chaque claim enregistré est nommé, chaque date est lisible.
+
+4
+00:00:13.967 --> 00:00:18.700
+Donnez le secret : Signature vérifiée.

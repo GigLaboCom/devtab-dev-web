@@ -1,0 +1,21 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.000
+Einen Timestamp in einer anderen Zeitzone lesen
+
+2
+00:00:01.000 --> 00:00:08.833
+Timestamp einfügen: Das Tool sagt, wie es ihn gelesen hat, und zeigt jede Form.
+
+3
+00:00:08.833 --> 00:00:10.367
+Einen Timestamp in einer anderen Zeitzone lesen
+
+4
+00:00:10.367 --> 00:00:16.100
+Eine Zeitzone wählen: Eine Zeile zeigt den Zeitpunkt dort.
+
+5
+00:00:16.100 --> 00:00:20.633
+Jede Zeile hat eine eigene Kopierschaltfläche.

@@ -1,0 +1,17 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.000
+Décompresser une valeur gzip
+
+2
+00:00:01.000 --> 00:00:09.033
+Collez du Base64. gzip est reconnu par ses premiers octets, et le texte qu’il contient s’affiche.
+
+3
+00:00:09.033 --> 00:00:15.367
+L’en-tête gzip : ni nom de fichier ni heure ici, écrit sous Unix.
+
+4
+00:00:15.367 --> 00:00:19.700
+Copier copie le texte.

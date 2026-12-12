@@ -1,0 +1,17 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.000
+Kodieren, URL-sicher machen, zurück dekodieren
+
+2
+00:00:01.000 --> 00:00:05.333
+Text einfügen: Er wird sofort kodiert.
+
+3
+00:00:05.333 --> 00:00:13.167
+URL-sicher schreibt - und _ statt + und / und schaltet Padding aus.
+
+4
+00:00:13.167 --> 00:00:18.700
+Tauschen dekodiert das Ergebnis: derselbe Text kommt zurück.

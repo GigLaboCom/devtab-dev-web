@@ -1,0 +1,21 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.000
+De un ejemplo a structs de Go
+
+2
+00:00:01.000 --> 00:00:07.333
+Pega JSON: sus tipos de TypeScript aparecen al instante.
+
+3
+00:00:07.333 --> 00:00:12.800
+Tipo raíz da nombre al tipo de arriba.
+
+4
+00:00:12.800 --> 00:00:18.233
+Elige Go para structs con etiquetas json.
+
+5
+00:00:18.233 --> 00:00:22.167
+Copiar se lleva el resultado.

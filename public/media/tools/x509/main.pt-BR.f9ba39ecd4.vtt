@@ -1,0 +1,17 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.000
+Ler um certificado
+
+2
+00:00:01.000 --> 00:00:08.133
+Cole um certificado: o resumo diz por quanto tempo ele continua válido.
+
+3
+00:00:08.133 --> 00:00:14.267
+Cada data aparece em UTC, em horário local e em relação a agora.
+
+4
+00:00:14.267 --> 00:00:20.900
+As impressões digitais são calculadas na guia, prontas para copiar.

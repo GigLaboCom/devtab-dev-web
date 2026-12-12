@@ -1,0 +1,25 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.000
+Calcular el hash de una contraseña y comprobarla
+
+2
+00:00:01.000 --> 00:00:07.033
+Escribe una contraseña. El coste es el recomendado.
+
+3
+00:00:07.033 --> 00:00:12.267
+Calcular hash lo calcula con una sal aleatoria.
+
+4
+00:00:12.267 --> 00:00:13.700
+Calcular el hash de una contraseña y comprobarla
+
+5
+00:00:13.700 --> 00:00:18.733
+En el modo Verificar la herramienta lee el hash.
+
+6
+00:00:18.733 --> 00:00:23.267
+Verificar dice que la contraseña coincide.

@@ -1,0 +1,21 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.000
+Nettoyer une liste d’adresses
+
+2
+00:00:01.000 --> 00:00:05.533
+Collez une liste, un élément par ligne.
+
+3
+00:00:05.533 --> 00:00:10.467
+Rogner retire les espaces aux deux bouts.
+
+4
+00:00:10.467 --> 00:00:16.200
+Doublons supprime les répétitions et les compte.
+
+5
+00:00:16.200 --> 00:00:21.733
+Ordre trie le reste de A à Z.

@@ -1,0 +1,17 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.000
+Descomprimir un valor gzip
+
+2
+00:00:01.000 --> 00:00:09.033
+Pega Base64. gzip se reconoce por sus primeros bytes y se muestra el texto de dentro.
+
+3
+00:00:09.033 --> 00:00:15.367
+La cabecera gzip: aquí sin nombre de archivo ni hora, escrita en Unix.
+
+4
+00:00:15.367 --> 00:00:19.700
+Copiar pone el texto en el portapapeles.

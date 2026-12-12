@@ -1,0 +1,21 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.000
+Read a timestamp in another time zone
+
+2
+00:00:01.000 --> 00:00:08.833
+Paste a timestamp: the tool says how it read it and shows every form.
+
+3
+00:00:08.833 --> 00:00:10.367
+Read a timestamp in another time zone
+
+4
+00:00:10.367 --> 00:00:16.100
+Choose a time zone: a row shows the moment there.
+
+5
+00:00:16.100 --> 00:00:20.633
+Each row has its own copy button.

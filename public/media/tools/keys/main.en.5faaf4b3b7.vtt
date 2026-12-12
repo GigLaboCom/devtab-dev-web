@@ -1,0 +1,21 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.000
+Read a key you have
+
+2
+00:00:01.000 --> 00:00:05.933
+Inspect reads a key you already have.
+
+3
+00:00:05.933 --> 00:00:11.667
+Paste a PEM key: it shows as an OpenSSH line.
+
+4
+00:00:11.667 --> 00:00:18.000
+Fingerprints to compare with ssh-keygen -l and a JWKS.
+
+5
+00:00:18.000 --> 00:00:22.133
+Copy takes the OpenSSH line.

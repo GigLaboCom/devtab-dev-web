@@ -1,0 +1,21 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.000
+Eine Adressliste bereinigen
+
+2
+00:00:01.000 --> 00:00:05.533
+Liste einfügen, ein Eintrag pro Zeile.
+
+3
+00:00:05.533 --> 00:00:10.467
+Trimmen entfernt die Leerzeichen an beiden Enden.
+
+4
+00:00:10.467 --> 00:00:16.200
+Duplikate entfernt die Wiederholungen und zählt sie.
+
+5
+00:00:16.200 --> 00:00:21.733
+Reihenfolge sortiert den Rest von A bis Z.

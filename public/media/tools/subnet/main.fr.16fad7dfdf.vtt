@@ -1,0 +1,21 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.000
+Expliquer un bloc et le diviser
+
+2
+00:00:01.000 --> 00:00:07.733
+Collez une adresse avec son préfixe : son bloc est expliqué.
+
+3
+00:00:07.733 --> 00:00:11.267
+Diviser garde le bloc.
+
+4
+00:00:11.267 --> 00:00:17.067
+Un nouveau préfixe de 24 le coupe en quatre sous-réseaux.
+
+5
+00:00:17.067 --> 00:00:22.300
+Copier les sous-réseaux les copie.

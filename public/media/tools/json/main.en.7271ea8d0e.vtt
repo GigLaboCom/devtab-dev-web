@@ -1,0 +1,21 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.000
+Format, sort and minify
+
+2
+00:00:01.000 --> 00:00:06.733
+Paste JSON. It is formatted at once, and the tool says Valid JSON.
+
+3
+00:00:06.733 --> 00:00:13.267
+Turn on Sort keys: the keys go in alphabetical order, arrays stay as they are.
+
+4
+00:00:13.267 --> 00:00:17.900
+Choose Minify for one line without spaces.
+
+5
+00:00:17.900 --> 00:00:21.833
+Copy puts the result on the clipboard.

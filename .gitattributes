@@ -1,2 +1,4 @@
 # The live tools are copied byte for byte (tool-web/SOURCES.sha256): git must not touch their line ends.
 public/live/** -text
+# The tool pages' subtitles, checked against tool-media/manifest.json by their SHA-256: their bytes as written.
+public/media/tools/** -text

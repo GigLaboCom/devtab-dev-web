@@ -1,0 +1,21 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.000
+Hacher un texte et le vérifier
+
+2
+00:00:01.000 --> 00:00:06.133
+Saisissez un texte : ses cinq hashes apparaissent.
+
+3
+00:00:06.133 --> 00:00:12.667
+Un saut de ligne final fait partie des octets hachés, et l’outil le signale.
+
+4
+00:00:12.667 --> 00:00:19.000
+Collez le hash attendu dans Comparer avec : la bonne ligne est marquée.
+
+5
+00:00:19.000 --> 00:00:22.733
+Copiez le hash voulu.

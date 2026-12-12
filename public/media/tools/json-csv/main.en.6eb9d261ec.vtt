@@ -1,0 +1,21 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.000
+From JSON to CSV and back
+
+2
+00:00:01.000 --> 00:00:07.133
+Paste a JSON array: each key becomes a column, nested ones with dots.
+
+3
+00:00:07.133 --> 00:00:13.067
+Choose Semicolon for a spreadsheet that reads decimal commas.
+
+4
+00:00:13.067 --> 00:00:17.800
+Swap turns the CSV back into JSON.
+
+5
+00:00:17.800 --> 00:00:23.833
+Nest dotted headers rebuilds the nested object from the dotted column.

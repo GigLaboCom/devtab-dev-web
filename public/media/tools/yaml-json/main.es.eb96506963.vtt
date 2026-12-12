@@ -1,0 +1,17 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.000
+Convertir, minificar, intercambiar
+
+2
+00:00:01.000 --> 00:00:06.367
+Pega YAML: se convierte en JSON mientras escribes.
+
+3
+00:00:06.367 --> 00:00:12.833
+Elige Minificado en Sangría para JSON en una línea.
+
+4
+00:00:12.833 --> 00:00:17.900
+Intercambiar devuelve el resultado a YAML.

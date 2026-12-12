@@ -1,0 +1,21 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.000
+Texto para hex e de volta
+
+2
+00:00:01.000 --> 00:00:06.733
+Digite um texto: seus bytes aparecem em hex, com a contagem.
+
+3
+00:00:06.733 --> 00:00:13.367
+Formato escreve os bytes com espaços, dois-pontos, array C ou dump.
+
+4
+00:00:13.367 --> 00:00:19.100
+Trocar lê o hex de volta como texto.
+
+5
+00:00:19.100 --> 00:00:22.833
+Copie o resultado.

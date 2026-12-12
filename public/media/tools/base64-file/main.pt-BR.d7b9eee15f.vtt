@@ -1,0 +1,17 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.000
+Codificar um arquivo
+
+2
+00:00:01.000 --> 00:00:08.133
+Escolha um arquivo: a ferramenta identifica o tipo pelos bytes e mostra o Base64.
+
+3
+00:00:08.133 --> 00:00:15.367
+Escolha Data URI em Saída: o Base64 recebe o tipo do arquivo na frente.
+
+4
+00:00:15.367 --> 00:00:19.700
+Copiar copia o resultado.

@@ -1,0 +1,17 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.000
+Escape text and get it back
+
+2
+00:00:01.000 --> 00:00:08.133
+Paste text: the line break and the quotes are escaped for a JSON string.
+
+3
+00:00:08.133 --> 00:00:12.867
+Escape non-ASCII writes € as \u20ac.
+
+4
+00:00:12.867 --> 00:00:20.000
+Swap unescapes the result back: it is the same text as at the start.

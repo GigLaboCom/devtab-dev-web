@@ -1,0 +1,17 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.000
+Put a function in your project's style
+
+2
+00:00:01.000 --> 00:00:08.600
+Paste code. Auto recognises JavaScript, and the code is formatted at once.
+
+3
+00:00:08.600 --> 00:00:14.533
+Choose Single quotes: the strings change, nothing else.
+
+4
+00:00:14.533 --> 00:00:20.267
+Turn off Semicolons: the statements end without them.

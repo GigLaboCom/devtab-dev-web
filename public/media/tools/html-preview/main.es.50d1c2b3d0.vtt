@@ -1,0 +1,17 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.000
+Mirar un correo
+
+2
+00:00:01.000 --> 00:00:08.233
+Pega HTML. La vista previa conserva sus estilos y la línea de arriba dice qué falta.
+
+3
+00:00:08.233 --> 00:00:13.667
+Un Ancho más estrecho muestra cómo se ve el diseño en un móvil.
+
+4
+00:00:13.667 --> 00:00:20.700
+Copiar HTML copia el HTML comprobado, sin el script y con un marco para la imagen.

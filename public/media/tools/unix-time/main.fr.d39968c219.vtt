@@ -1,0 +1,21 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.000
+Lire un timestamp dans un autre fuseau horaire
+
+2
+00:00:01.000 --> 00:00:08.833
+Collez un timestamp : l’outil dit comment il l’a lu et montre toutes les formes.
+
+3
+00:00:08.833 --> 00:00:10.367
+Lire un timestamp dans un autre fuseau horaire
+
+4
+00:00:10.367 --> 00:00:16.100
+Choisissez un fuseau horaire : une ligne montre le moment là-bas.
+
+5
+00:00:16.100 --> 00:00:20.633
+Chaque ligne a son propre bouton de copie.

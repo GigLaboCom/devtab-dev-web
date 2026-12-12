@@ -1,0 +1,21 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.000
+Formatear, ordenar y minificar
+
+2
+00:00:01.000 --> 00:00:06.733
+Pega JSON. Se formatea al instante: JSON válido.
+
+3
+00:00:06.733 --> 00:00:13.267
+Activa Ordenar claves: claves en orden alfabético; los arrays no cambian.
+
+4
+00:00:13.267 --> 00:00:17.900
+Elige Minificar para una línea sin espacios.
+
+5
+00:00:17.900 --> 00:00:21.833
+Copiar copia el resultado.

@@ -1,0 +1,21 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.000
+Calcular el hash de un texto y comprobarlo
+
+2
+00:00:01.000 --> 00:00:06.133
+Escribe o pega un texto: salen sus cinco hashes a la vez.
+
+3
+00:00:06.133 --> 00:00:12.667
+Un salto de línea final cuenta como bytes, y la herramienta lo avisa.
+
+4
+00:00:12.667 --> 00:00:19.000
+Pega el hash esperado en Comparar con: la fila que coincide se marca.
+
+5
+00:00:19.000 --> 00:00:22.733
+Copia el hash que necesites.

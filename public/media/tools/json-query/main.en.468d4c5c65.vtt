@@ -1,0 +1,21 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.000
+Select values from a document
+
+2
+00:00:01.000 --> 00:00:05.133
+Paste a JSON document into Document.
+
+3
+00:00:05.133 --> 00:00:11.000
+Type a query: each match appears with its path and its value.
+
+4
+00:00:11.000 --> 00:00:17.067
+A filter keeps what passes a test: the titles of books under 10.
+
+5
+00:00:17.067 --> 00:00:21.800
+Copy values copies every value as a JSON array.

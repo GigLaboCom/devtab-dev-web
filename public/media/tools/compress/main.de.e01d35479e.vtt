@@ -1,0 +1,17 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.000
+Einen gzip-Wert entpacken
+
+2
+00:00:01.000 --> 00:00:09.033
+Base64 einfügen. gzip wird an den ersten Bytes erkannt, der enthaltene Text erscheint.
+
+3
+00:00:09.033 --> 00:00:15.367
+Der gzip-Header: hier ohne Dateinamen und Zeit, geschrieben unter Unix.
+
+4
+00:00:15.367 --> 00:00:19.700
+Kopieren legt den Text in die Zwischenablage.
