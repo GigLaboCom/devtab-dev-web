@@ -41,7 +41,7 @@
 ### В расширении: `packages/tools/web`
 
 - `src/host.ts` — `webHost(locale)`, хозяин для веб-страницы.
-- `src/live.tsx` — точка входа. Экспортирует `mount(element, options)`, `tools`, `expandable` и `LIVE_CONTRACT = 3`.
+- `src/live.tsx` — точка входа. Экспортирует `mount(element, options)`, `tools`, `expandable` и `LIVE_CONTRACT = 4` (4 — шрифт кода посетителя: `codeFont`, `setCodeFont`, D94).
 - `src/expand.ts` — `expandable`: инструмент во всё окно и обратно (раздел «Во всё окно»). Его экспортируют обе точки
   входа.
 - `src/replay.ts` — повтор примера страницы в инструменте: шаги тура, как их делает прогон туров расширения.
@@ -196,6 +196,14 @@ font»). Берёт самую большую по языкам и шрифта�
 места. На ширинах больше измеренных под инструментом может остаться небольшой запас, но ничего не прыгает. Тест
 проверяет, что у каждого живого инструмента есть три высоты на каждый размер кода. Перемерять — после новой сборки инструментов или правки
 вёрстки страницы.
+
+**Шрифт кода посетителя** (D94; «Aa» в шапке, docs/pages.md, «Code font»). Живым инструментам сайт его не передаёт:
+`global.css` ставит рамке `--font-mono` и `--text-code` от атрибутов `<html>`, со своими шрифтами сайта (woff2, те же,
+что у остального кода страницы), и инструмент следует смене без вызова. Передай сайт `codeFont`, бандл взял бы свой TTF
+того же шрифта — второй файл. Редакторам Text Diff и скретчей (wasm) нужен TTF: сайт передаёт выбор при монтировании
+(`codeChoiceOn(<html>)` из `src/lib/codeFont.ts`; с умолчаниями — ничего, шрифт внутри модуля) и при каждой смене
+атрибутов — `setCodeFont`. Бандл качает файл выбранного шрифта из `/live/assets/` сам; редактор и рамка берут один и тот
+же адрес, файл приходит один раз. Политика страниц (`'self'`) его пропускает.
 
 1. Страница отдаётся статическим HTML, как раньше. В разделе «Try it here» — пример: поле ввода с примером и `<pre>`
    с результатом. Без JS это просто текст. Если у подходящего шага нет ввода, показывается только результат
@@ -455,7 +463,7 @@ Text Diff в расширении — только переход в «Compare c
 ### Как устроено
 
 - В расширении — вторая точка входа сборки `packages/tools/web`: `src/compare/compare.ts`. Экспорт:
-  `COMPARE_CONTRACT = 2`, `COMPARE_NEEDS`, `compareSupport()`, `expandable`,
+  `COMPARE_CONTRACT = 3` (3 — шрифт кода: `codeFont` при монтировании, `setCodeFont`), `COMPARE_NEEDS`, `compareSupport()`, `expandable`,
   `mountCompare(element, { locale, mode, onUse })` → `{ setMode, unmount }`. Контракт 2 (2026-12-12): вместо `title` —
   `locale`, страница Compare вместо голого редактора, своя таблица стилей (`css` в манифесте), экспорт `expandable`.
 - `mountCompare` рисует в элементе сам компонент `ComparePage` расширения (`src/compare/comparePage.tsx`) с
@@ -572,7 +580,7 @@ Text Diff в расширении — только переход в «Compare c
 
 ### Как устроено
 
-- Расширение, `packages/tools/web`: третья точка входа `src/scratches/scratches.ts`. Экспорт: `SCRATCHES_CONTRACT = 1`,
+- Расширение, `packages/tools/web`: третья точка входа `src/scratches/scratches.ts`. Экспорт: `SCRATCHES_CONTRACT = 2` (2 — шрифт кода, как у сравнения),
   `SCRATCHES_DATABASE`, `SCRATCHES_FACTS` (200 скретчей, 262 144 знака, языки), `SCRATCHES_NEEDS`
   (`'wasm-unsafe-eval'`), `scratchesSupport`, `expandable`, `mountScratches(element, { locale, mode })`.
 - Хранилище — `extension/src/projects/scratch/webStorage.ts`: та же модель, что у копии D59 (`areaScratches`), поверх

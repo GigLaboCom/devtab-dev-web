@@ -75,3 +75,21 @@ export function readCodeChoice(raw: string | null): CodeChoice {
   }
   return { family, size };
 }
+
+/**
+ * The choice in force on a page, as the head's script set it on <html> (`data-code-font`, `data-code-size`), for the
+ * editors of the live bundle (Text Diff, the scratches: their `codeFont` and `setCodeFont`). Null with the defaults:
+ * the editor keeps the font inside its module, and its frame the page's faces, so no file is fetched for nothing.
+ */
+export function codeChoiceOn(root: { getAttribute(name: string): string | null }): CodeChoice | null {
+  const family = root.getAttribute('data-code-font');
+  const size = Number(root.getAttribute('data-code-size'));
+  const choice = {
+    family: codeFonts.some(font => font.id === family) ? (family as string) : defaultCodeFont,
+    size: codeSizes.some(step => step.size === size) ? size : defaultCodeSize,
+  };
+  return choice.family === defaultCodeFont && choice.size === defaultCodeSize ? null : choice;
+}
+
+/** The attributes on <html> that carry the choice: an editor follows their changes. */
+export const CODE_FONT_ATTRIBUTES = ['data-code-font', 'data-code-size'];

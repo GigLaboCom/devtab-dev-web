@@ -18,7 +18,8 @@ import type { Block, StepExample } from './page.ts';
 
 /**
  * The version of `mount` and `expandable` this site calls (src/scripts/live-tool.ts); the sync refuses a bundle of
- * another. 3: `expandable` — the tool over the whole window and back (src/scripts/live-expand.ts).
+ * another. 3: `expandable` — the tool over the whole window and back (src/scripts/live-expand.ts). 4: the visitor's code
+ * font (`codeFont`, `setCodeFont`), which this site does not hand the tools: its stylesheet sets their frame's font.
  */
 export const LIVE_CONTRACT = 4;
 
@@ -47,6 +48,20 @@ export interface LiveManifest {
   readonly tools: readonly string[];
   /** What a page of each tool loads before its tool shows, in English (the entry, the tool's chunks, the stylesheet). */
   readonly pages: Readonly<Record<string, readonly string[]>>;
+  /**
+   * The code fonts the bundle carries (absent from older bundles): each font's TTF, which its editors fetch when the page
+   * hands the visitor's choice; the size bounds; the fonts' licences. The site's own code uses its own woff2 faces.
+   */
+  readonly codeFonts?: {
+    readonly fonts: readonly {
+      readonly id: string;
+      readonly family: string;
+      readonly ligatures: boolean;
+      readonly file: string;
+    }[];
+    readonly size: { readonly default: number; readonly min: number; readonly max: number };
+    readonly notices: readonly string[];
+  };
   /** The comparison for Text Diff's page: the review editor in a frame of its own (absent from older bundles). */
   readonly compare?: CompareManifest;
   /** The scratches for their page: the extension's scratches, kept in this browser (absent from older bundles). */
@@ -82,7 +97,8 @@ export interface CompareManifest {
 /**
  * The version of `mountCompare` and `expandable` this site calls (src/scripts/live-compare.ts); the sync refuses a
  * bundle of another. 2: the extension's Compare page around the editor (its words in the page's `locale`, its stylesheet
- * `css`), and `expandable`.
+ * `css`), and `expandable`. 3: the visitor's code font and size (`codeFont`, `setCodeFont`; src/lib/codeFont.ts), drawn
+ * by the editor.
  */
 export const COMPARE_CONTRACT = 3;
 
@@ -122,7 +138,8 @@ export interface ScratchesFacts {
 
 /**
  * The version of `mountScratches` and `expandable` this site calls (src/scripts/live-scratches.ts); the sync refuses a
- * bundle of another.
+ * bundle of another. 2: the visitor's code font and size (`codeFont`, `setCodeFont`; src/lib/codeFont.ts), drawn by the
+ * editors.
  */
 export const SCRATCHES_CONTRACT = 2;
 

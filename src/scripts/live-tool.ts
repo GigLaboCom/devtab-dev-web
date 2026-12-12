@@ -7,6 +7,11 @@
  * defaults, the last one typing the example's input — or what the visitor typed into it instead), and swaps it in.
  * Should anything fail, the example stays.
  *
+ * The visitor's code font and size (the header's «Aa», src/lib/codeFont.ts) reach the tool through the page's stylesheet:
+ * global.css sets the frame's --font-mono and --text-code from <html>'s attributes, with the site's own faces (woff2,
+ * the ones its other code uses), so the tool is not handed `codeFont` (which would fetch the bundle's TTF of the same
+ * font as well) and follows a change with no call.
+ *
  * Once the tool is there, the section's «Expand» lays it over the whole window and back (./live-expand.ts, the bundle's
  * `expandable`): nothing is moved, the tool keeps its state.
  *

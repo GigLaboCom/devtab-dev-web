@@ -5,7 +5,8 @@
  * loads the bundle's `scratches` entry and its stylesheet (public/live/, script/tool-web-sync.ts) when the visitor
  * presses the button. A visitor who keeps scratches here already — this browser has the scratches' database for the
  * site — or comes to an address of one (`#/<id>`) gets them at once, without the press. The entry draws the
- * extension's scratches into the box, their words in the page's language, in the page's mode; «Expand» lays them over
+ * extension's scratches into the box, their words in the page's language, in the page's mode and the visitor's code
+ * font and size (src/lib/codeFont.ts), which they follow when they change; «Expand» lays them over
  * the whole window and back (./live-expand.ts), «Hide» folds the box down to a strip and back (./live-fold.ts). Should anything fail, the box says so.
  *
  * The page counts nothing: it has no analytics (src/lib/isolated.ts).
@@ -13,6 +14,7 @@
 
 import { offerExpand, type Expandable } from './live-expand.ts';
 import { offerFold } from './live-fold.ts';
+import { CODE_FONT_ATTRIBUTES, codeChoiceOn, type CodeChoice } from '../lib/codeFont.ts';
 
 /** The version of `mountScratches` and `expandable` this page calls (src/lib/tools/live.ts, SCRATCHES_CONTRACT). */
 const CONTRACT = 2;
@@ -20,11 +22,15 @@ const CONTRACT = 2;
 type Mode = 'light' | 'dark';
 interface ScratchesTool {
   setMode(mode: Mode): void;
+  setCodeFont(choice: CodeChoice | null): void;
   unmount(): void;
 }
 interface ScratchesModule {
   SCRATCHES_CONTRACT: number;
-  mountScratches(element: HTMLElement, options: { locale: string; mode: Mode }): Promise<ScratchesTool>;
+  mountScratches(
+    element: HTMLElement,
+    options: { locale: string; mode: Mode; codeFont?: CodeChoice },
+  ): Promise<ScratchesTool>;
   expandable: Expandable;
 }
 
@@ -126,7 +132,11 @@ const start = async (island: HTMLElement) => {
       ]);
       if (scratches.SCRATCHES_CONTRACT !== CONTRACT)
         throw new Error(`the bundle speaks contract ${scratches.SCRATCHES_CONTRACT}`);
-      const mounted = await scratches.mountScratches(slot, { locale, mode: pageMode() });
+      const mounted = await scratches.mountScratches(slot, {
+        locale,
+        mode: pageMode(),
+        codeFont: codeChoiceOn(document.documentElement) ?? undefined,
+      });
       fallback.hidden = true;
       stage.classList.remove('invisible');
       island.dataset.liveState = 'ready';
@@ -134,6 +144,11 @@ const start = async (island: HTMLElement) => {
       const follow = () => mounted.setMode(pageMode());
       new MutationObserver(follow).observe(document.documentElement, { attributeFilter: ['data-theme'] });
       dark.addEventListener('change', follow);
+      // The visitor's code font and size (the header's «Aa»): the editors follow, as they follow the theme.
+      new MutationObserver(() => mounted.setCodeFont(codeChoiceOn(document.documentElement))).observe(
+        document.documentElement,
+        { attributeFilter: CODE_FONT_ATTRIBUTES },
+      );
     } catch (error) {
       island.dataset.liveState = 'failed';
       loading = false;

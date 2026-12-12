@@ -19,9 +19,11 @@ import {
   codeSizes,
   defaultCodeFont,
   defaultCodeSize,
+  codeChoiceOn,
   FONT_NOTICES,
   readCodeChoice,
 } from '../src/lib/codeFont.ts';
+import type { LiveManifest } from '../src/lib/tools/live.ts';
 import { pages } from '../src/lib/pages.ts';
 import { themeScript } from '../src/lib/themeScript.ts';
 import { catalogues, pathOf } from './seo.ts';
@@ -156,4 +158,23 @@ test('the fonts’ licences are served and name every font; the footer links the
   assert.match(notices, /SIL OPEN FONT LICENSE Version 1\.1/);
   assert.match(notices, /BITSTREAM VERA LICENSE/);
   for (const locale of locales) assert.ok(htmlAt(locale, '').includes(`href="${FONT_NOTICES}"`), locale);
+});
+
+test('the editors are handed the choice on <html>, none with the defaults; the bundle carries every font', () => {
+  const on = (attributes: Record<string, string>) => codeChoiceOn({ getAttribute: name => attributes[name] ?? null });
+  assert.equal(on({}), null);
+  assert.equal(on({ 'data-code-font': 'comic-sans', 'data-code-size': '15' }), null, 'junk: the defaults');
+  assert.deepEqual(on({ 'data-code-font': 'hack' }), { family: 'hack', size: defaultCodeSize });
+  assert.deepEqual(on({ 'data-code-size': '18' }), { family: defaultCodeFont, size: 18 });
+  const manifest = JSON.parse(readFileSync(join(root, 'tool-web/manifest.json'), 'utf8')) as LiveManifest;
+  const bundle = manifest.codeFonts;
+  assert.ok(bundle, 'the bundle names its code fonts');
+  assert.deepEqual(
+    bundle.fonts.map(font => font.id),
+    codeFonts.map(font => font.id),
+    'the same fonts, in the same order',
+  );
+  for (const { size } of codeSizes) assert.ok(size >= bundle.size.min && size <= bundle.size.max, `${size}`);
+  for (const font of bundle.fonts)
+    assert.ok(readFileSync(join(root, 'public/live', font.file)).length > 50_000, font.file);
 });

@@ -82,6 +82,9 @@ the footer beside the third-party notices.
   pages' examples and inline code, the live tool's example, and the live
   tools' frames, whose `--font-mono` and `--text-code` it sets. `font-mono`
   stays the site's own face for its small labels, which are not code.
+- The editors of Text Diff and the scratches (wasm, their own frame) are handed the choice when they mount and on
+  every change (`codeFont`, `setCodeFont`; `codeChoiceOn` in `src/lib/codeFont.ts`): they draw the font from the
+  bundle's own TTF, fetched only when chosen; with the defaults they keep the one inside their module.
 - No layout shift: the room each live tool takes is measured for every size
   step and the tallest of the fonts (`script/live-heights.ts`).
 

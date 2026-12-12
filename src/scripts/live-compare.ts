@@ -5,7 +5,7 @@
  * when it cannot, and loads the bundle's `compare` entry and its stylesheet (public/live/, script/tool-web-sync.ts)
  * when the visitor presses the button. The entry draws the extension's Compare page into the box — its bars, its strips
  * of buttons, its words in the page's language — with its editor in a frame of its own, the example compared, in the
- * page's mode; once the editor has drawn, the box shows it, and «Expand» lays it over the whole window and back
+ * page's mode and the visitor's code font and size (src/lib/codeFont.ts), which it follows when they change; once the editor has drawn, the box shows it, and «Expand» lays it over the whole window and back
  * (./live-expand.ts); «Hide» folds the box down to a strip and back (./live-fold.ts). Should anything fail, the box says so and the store button stays.
  *
  * Analytics, when the build has them (as src/scripts/live-tool.ts): `live_tool_ready` once the editor is on the page,
@@ -14,6 +14,7 @@
 
 import { offerExpand, type Expandable } from './live-expand.ts';
 import { offerFold } from './live-fold.ts';
+import { CODE_FONT_ATTRIBUTES, codeChoiceOn, type CodeChoice } from '../lib/codeFont.ts';
 
 /** The version of `mountCompare` and `expandable` this page calls (src/lib/tools/live.ts, COMPARE_CONTRACT). */
 const CONTRACT = 3;
@@ -22,12 +23,16 @@ const TOOL = 'text-diff';
 type Mode = 'light' | 'dark';
 interface CompareTool {
   setMode(mode: Mode): void;
+  setCodeFont(choice: CodeChoice | null): void;
   unmount(): void;
 }
 interface CompareModule {
   COMPARE_CONTRACT: number;
   compareSupport(): Promise<string | null>;
-  mountCompare(element: HTMLElement, options: { locale: string; mode: Mode; onUse?: () => void }): Promise<CompareTool>;
+  mountCompare(
+    element: HTMLElement,
+    options: { locale: string; mode: Mode; codeFont?: CodeChoice; onUse?: () => void },
+  ): Promise<CompareTool>;
   expandable: Expandable;
 }
 
@@ -119,6 +124,7 @@ const start = async (island: HTMLElement) => {
       const mounted = await compare.mountCompare(slot, {
         locale,
         mode: pageMode(),
+        codeFont: codeChoiceOn(document.documentElement) ?? undefined,
         onUse: () => {
           if (used) return;
           used = true;
@@ -140,6 +146,11 @@ const start = async (island: HTMLElement) => {
       const follow = () => mounted.setMode(pageMode());
       new MutationObserver(follow).observe(document.documentElement, { attributeFilter: ['data-theme'] });
       dark.addEventListener('change', follow);
+      // The visitor's code font and size (the header's «Aa»): the editor follows, as it follows the theme.
+      new MutationObserver(() => mounted.setCodeFont(codeChoiceOn(document.documentElement))).observe(
+        document.documentElement,
+        { attributeFilter: CODE_FONT_ATTRIBUTES },
+      );
     } catch (error) {
       island.dataset.liveState = 'failed';
       open.disabled = false;
