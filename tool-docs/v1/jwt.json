@@ -2,9 +2,9 @@
  "generator": "devtab tool-docs v1 (scripts/tool-docs.mjs)",
  "version": 1,
  "from": {
-  "version": "0.0.1",
-  "commit": "afaa67a2",
-  "dirty": true
+  "version": "0.1.2",
+  "commit": "96fb91b3",
+  "dirty": false
  },
  "tool": "jwt",
  "order": 4,
@@ -1574,7 +1574,8 @@
         }
        ],
        "shot": "decoded",
-       "hold": 6600
+       "hold": 6600,
+       "text": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c2VyLTQyIiwibmFtZSI6IkFkYSBMb3ZlbGFjZSIsImlhdCI6MTc2MzU1MzYwMCwibmJmIjoxNzYzNTUzNjAwLCJleHAiOjE3NjM1NTcyMDB9.EGtiSsrqY5aOYhAICf6R9A5yr17V9Qdvjqsg0nJLFX4"
       },
       {
        "id": "claims",
@@ -1597,7 +1598,8 @@
        ],
        "focus": "doc:signature",
        "shot": "verified",
-       "hold": 4000
+       "hold": 4000,
+       "text": "tools-test-secret-0123456789abcdef!"
       }
      ]
     },
@@ -1628,7 +1630,8 @@
         }
        ],
        "shot": "signed",
-       "hold": 5400
+       "hold": 5400,
+       "text": "tools-test-secret-0123456789abcdef!"
       }
      ]
     }

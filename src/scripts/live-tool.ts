@@ -3,7 +3,8 @@
  * The page is complete without it: its static example says what the tool does. This script loads the extension's own
  * tool code (public/live/, the bundle of script/tool-web-sync.ts) only when the visitor comes near it — the section
  * scrolls into view and the browser is idle, or the visitor touches the example first — then mounts the tool with the
- * page's language and mode, starting from the example (or from what the visitor typed into it), and swaps it in.
+ * page's language and mode, makes the example again in it by the tour's steps (`data-live-steps`: from the tool's
+ * defaults, the last one typing the example's input — or what the visitor typed into it instead), and swaps it in.
  * Should anything fail, the example stays.
  *
  * Analytics, when the build has them (gtag, as the consent script calls it): `live_tool_ready` once the tool is on the
@@ -11,18 +12,35 @@
  */
 
 /** The version of `mount` this page calls (src/lib/tools/live.ts, LIVE_CONTRACT). */
-const CONTRACT = 1;
+const CONTRACT = 2;
 
 type Mode = 'light' | 'dark';
 interface LiveTool {
   setMode(mode: Mode): void;
   unmount(): void;
 }
+/** A step of the example (src/lib/tools/live.ts, LiveStep). */
+interface LiveStep {
+  do: 'paste' | 'type' | 'clear' | 'click';
+  at: unknown;
+  text?: string;
+}
 interface LiveModule {
   LIVE_CONTRACT: number;
   tools: readonly string[];
-  mount(element: HTMLElement, options: { tool: string; locale: string; mode: Mode; input?: string }): Promise<LiveTool>;
+  mount(
+    element: HTMLElement,
+    options: { tool: string; locale: string; mode: Mode; steps?: readonly LiveStep[] },
+  ): Promise<LiveTool>;
 }
+
+/** The steps of the example, the last one's text the visitor's when they changed the example's input before. */
+const stepsOf = (island: HTMLElement, typed: HTMLTextAreaElement | null): LiveStep[] | undefined => {
+  const steps = JSON.parse(island.dataset.liveSteps ?? '[]') as LiveStep[];
+  const last = steps.at(-1);
+  if (typed && last && last.text !== undefined && typed.value !== typed.defaultValue) last.text = typed.value;
+  return steps.length > 0 ? steps : undefined;
+};
 
 const track = (name: string, tool: string) => {
   const gtag = (window as Window & { gtag?: (...args: unknown[]) => void }).gtag;
@@ -72,7 +90,7 @@ const start = (island: HTMLElement) => {
         stylesheet(css),
       ]);
       if (live.LIVE_CONTRACT !== CONTRACT) throw new Error(`the bundle speaks contract ${live.LIVE_CONTRACT}`);
-      const mounted = await live.mount(slot, { tool, locale, mode: pageMode(), input: typed?.value || undefined });
+      const mounted = await live.mount(slot, { tool, locale, mode: pageMode(), steps: stepsOf(island, typed) });
       fallback.hidden = true;
       slot.hidden = false;
       island.dataset.liveState = 'ready';

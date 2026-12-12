@@ -2,9 +2,9 @@
  "generator": "devtab tool-docs v1 (scripts/tool-docs.mjs)",
  "version": 1,
  "from": {
-  "version": "0.0.1",
-  "commit": "afaa67a2",
-  "dirty": true
+  "version": "0.1.2",
+  "commit": "96fb91b3",
+  "dirty": false
  },
  "tool": "svg-to-css",
  "order": 34,

@@ -13,10 +13,11 @@
  *
  * Pure, no Astro import: the sync script and the tests run it too.
  */
+import type { Catalogue, TourStep } from './docs.ts';
 import type { Block, StepExample } from './page.ts';
 
 /** The version of `mount` this site calls (src/scripts/live-tool.ts); the sync refuses a bundle of another. */
-export const LIVE_CONTRACT = 1;
+export const LIVE_CONTRACT = 2;
 
 /** Where the bundle's files are served: `public/live/`. */
 export const LIVE_BASE = '/live/';
@@ -97,14 +98,119 @@ export function liveAssets(manifest: LiveManifest | undefined, tool: string): Li
 }
 
 /**
- * The example the live tool starts from, and the page shows until the tool is there: the first step of the page's
- * "step by step" whose worked example has both an input and a result, else the first with a result (a tool that makes
- * its result from nothing typed: a UUID, a password) (src/lib/tools/page.ts, from the extension's tours, checked there
- * on every run).
+ * A place in the live tool that a step acts on, as the extension's tour runner finds it (scripts/e2e-tours.mjs,
+ * `locate`): an element marked `data-doc` (`doc:input`), or the one element of an accessible name — a field's label,
+ * a button's text — in the page's language, of the given role when there is one; inside another place with `in`.
+ * The bundle finds it in the tool's frame.
+ */
+export type LiveTarget =
+  | { readonly doc: string; readonly in?: LiveTarget }
+  | { readonly name: string; readonly role?: string; readonly in?: LiveTarget };
+
+/**
+ * One step of the way a worked example was made, for the live tool to take again: put `text` into a field as a paste
+ * does (`paste`), add it as typing does (`type`), empty the field (`clear`), or press a control (`click`).
+ */
+export interface LiveStep {
+  readonly do: 'paste' | 'type' | 'clear' | 'click';
+  readonly at: LiveTarget;
+  readonly text?: string;
+}
+
+/** Steps that change nothing in the tool (waiting, looking): a replay leaves them out. */
+const STILL = new Set(['hold', 'show', 'scroll', 'hover']);
+const EDITS = new Set(['paste', 'type', 'clear']);
+/** A message's parameter: `{name}` (packages/i18n's PARAMETER). */
+const PARAMETER = /\{([A-Za-z][A-Za-z0-9]*)\}/g;
+
+/** The catalogues a replay names places with: the tool's and the kit's, in the page's language. */
+export interface ReplayWords {
+  readonly ui: Catalogue | undefined;
+  readonly kit: Catalogue | undefined;
+  /** A number as the tools write it (the tour runner's `formatNumber`: Latin digits, the language's grouping). */
+  readonly number: (value: number) => string;
+}
+
+/**
+ * The steps that make a tour's step `index` from the tool as it opens — its defaults, nothing typed: every step of the
+ * tour up to it and itself, the still ones left out. Undefined when one of them cannot be taken again on a page: a
+ * choice from a list or a key press (`choose`, `press`), a file or a fixture (`file`, a paste of a fixture), a Copy
+ * button (nothing reaches the clipboard unasked), or a place this site cannot name (a plural message, a name made of
+ * parts the runner formats). The live tool then does not start from that step: it starts where the extension's run
+ * started, so it shows what the tour checked.
+ */
+export function liveReplay(
+  steps: readonly TourStep[],
+  index: number,
+  words: ReplayWords,
+): readonly LiveStep[] | undefined {
+  const out: LiveStep[] = [];
+  for (const step of steps.slice(0, index + 1)) {
+    if (STILL.has(step.do)) continue;
+    if (!EDITS.has(step.do) && step.do !== 'click') return undefined;
+    if (step.do !== 'clear' && step.do !== 'click' && typeof step.text !== 'string') return undefined;
+    if (step.do === 'click' && /copy/i.test(JSON.stringify(step.at ?? ''))) return undefined;
+    const at = target(step.at, words);
+    if (!at) return undefined;
+    out.push({
+      do: step.do as LiveStep['do'],
+      at,
+      ...(step.do === 'paste' || step.do === 'type' ? { text: step.text } : {}),
+    });
+  }
+  return out;
+}
+
+/** A message of a catalogue, filled with its parameters; undefined for a plural message or a missing word. */
+const message = (ref: string, params: unknown, words: ReplayWords): string | undefined => {
+  const m = /^(ui|kit):(.+)$/.exec(ref);
+  if (!m) return ref;
+  const word = (m[1] === 'ui' ? words.ui : words.kit)?.[m[2]!];
+  if (typeof word !== 'string') return undefined;
+  if (params === undefined) return word;
+  if (!params || typeof params !== 'object') return undefined;
+  let failed = false;
+  const filled = word.replace(PARAMETER, (all, name: string) => {
+    const value = (params as Record<string, unknown>)[name];
+    if (value === undefined) return all;
+    if (typeof value === 'number') return words.number(value);
+    const text = typeof value === 'string' ? message(value, undefined, words) : undefined;
+    if (text === undefined) failed = true;
+    return text ?? all;
+  });
+  return failed ? undefined : filled;
+};
+
+/** A step's `at` as a place the bundle finds; undefined for one this site cannot name. */
+const target = (at: unknown, words: ReplayWords): LiveTarget | undefined => {
+  if (typeof at === 'string') at = { at };
+  if (!at || typeof at !== 'object') return undefined;
+  const t = at as { at?: unknown; role?: unknown; in?: unknown; with?: unknown; name?: unknown };
+  if (typeof t.at !== 'string' || t.name !== undefined) return undefined;
+  const scope = t.in === undefined ? undefined : target(t.in, words);
+  if (t.in !== undefined && !scope) return undefined;
+  const inside = scope ? { in: scope } : {};
+  const doc = /^doc:(.+)$/.exec(t.at);
+  if (doc) return { doc: doc[1]!, ...inside };
+  const name = message(t.at, t.with, words);
+  if (name === undefined || name === t.at) return undefined;
+  return { name, ...(typeof t.role === 'string' ? { role: t.role } : {}), ...inside };
+};
+
+/**
+ * The example the live tool starts from, and the page shows until the tool is there: among the steps of the page's
+ * "step by step" whose worked example the live tool can make again from its defaults (`live`, liveReplay), the first
+ * with both an input and a result, else the first with a result (a tool that makes its result from nothing typed),
+ * else the first with an input (src/lib/tools/page.ts, from the extension's tours, checked there on every run). None:
+ * the tool starts as it opens, and the page shows no example in its place.
  */
 export function firstExample(blocks: readonly Block[]): StepExample | undefined {
   const examples = blocks.flatMap(block =>
-    block.t === 'list' ? block.items.flatMap(item => (item.example ? [item.example] : [])) : [],
+    block.t === 'list' ? block.items.flatMap(item => (item.example?.live ? [item.example] : [])) : [],
   );
-  return examples.find(example => example.input && example.result) ?? examples.find(example => example.result);
+  return (
+    examples.find(example => example.input && example.result) ??
+    examples.find(example => example.result) ??
+    examples.find(example => example.input)
+  );
 }

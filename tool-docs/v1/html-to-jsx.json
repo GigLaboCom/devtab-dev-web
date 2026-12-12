@@ -2,9 +2,9 @@
  "generator": "devtab tool-docs v1 (scripts/tool-docs.mjs)",
  "version": 1,
  "from": {
-  "version": "0.0.1",
-  "commit": "afaa67a2",
-  "dirty": true
+  "version": "0.1.2",
+  "commit": "96fb91b3",
+  "dirty": false
  },
  "tool": "html-to-jsx",
  "order": 33,
@@ -468,7 +468,8 @@
        ],
        "focus": "doc:pane.result",
        "shot": "converted",
-       "hold": 7300
+       "hold": 7300,
+       "text": "<label class=\"field\" for=\"agree\">\n  <input type=\"checkbox\" id=\"agree\" checked tabindex=\"0\" onclick=\"track(event)\">\n  I agree to the terms\n</label>\n<p style=\"color: gray; font-size: 12px\">You can change it later.</p>"
       },
       {
        "id": "component",
@@ -523,7 +524,8 @@
         }
        ],
        "shot": "document",
-       "hold": 7400
+       "hold": 7400,
+       "text": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>Sign in</title>\n</head>\n<body>\n  <h1>Sign in</h1>\n  <svg viewBox=\"0 0 24 24\" width=\"24\"><path stroke-width=\"2\" fill-rule=\"evenodd\" d=\"M4 12h16\"/></svg>\n</body>\n</html>"
       }
      ]
     }

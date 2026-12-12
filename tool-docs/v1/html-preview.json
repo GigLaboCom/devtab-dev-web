@@ -2,9 +2,9 @@
  "generator": "devtab tool-docs v1 (scripts/tool-docs.mjs)",
  "version": 1,
  "from": {
-  "version": "0.0.1",
-  "commit": "afaa67a2",
-  "dirty": true
+  "version": "0.1.2",
+  "commit": "96fb91b3",
+  "dirty": false
  },
  "tool": "html-preview",
  "order": 24,
@@ -611,7 +611,8 @@
        ],
        "focus": "doc:frame",
        "shot": "preview",
-       "hold": 6500
+       "hold": 6500,
+       "text": "<html>\n<head>\n<style>\n  body { margin: 0; font-family: Arial, sans-serif; background: #f4f4f7; }\n  .card { max-width: 480px; margin: 24px auto; padding: 24px; background: #fff; border-radius: 8px; }\n  h1 { margin: 0 0 12px; color: #1a73e8; font-size: 22px; }\n  .button { display: inline-block; padding: 10px 18px; background: #1a73e8; color: #fff; border-radius: 6px; text-decoration: none; }\n  @media (max-width: 500px) { .card { margin: 0; border-radius: 0; } h1 { font-size: 18px; } }\n</style>\n<link rel=\"stylesheet\" href=\"https://cdn.example.com/email.css\">\n<script>trackOpen()</script>\n</head>\n<body>\n<div class=\"card\">\n  <img src=\"https://cdn.example.com/logo.png\" alt=\"ACME\" width=\"120\" height=\"40\">\n  <h1>Your order has shipped</h1>\n  <p>Order <b>#1042</b> is on its way and should arrive on Friday.</p>\n  <a class=\"button\" href=\"https://example.com/orders/1042\">Track the parcel</a>\n</div>\n</body>\n</html>"
       },
       {
        "id": "width",

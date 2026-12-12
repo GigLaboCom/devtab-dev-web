@@ -14,6 +14,10 @@
  * nothing under it moves when the tool replaces the example. Under it, the
  * store button (only with the store's address, src/lib/store.ts) and the
  * third-party notices of the tool's code.
+ *
+ * The tool makes the example again as the tour made it, from its defaults:
+ * `data-live-steps` holds the tour's steps up to the example (liveReplay,
+ * src/lib/tools/live.ts), which the bundle takes in the tool.
  */
 import GetExtension from '../GetExtension.astro';
 import { messages, type Locale } from '../../i18n';
@@ -35,6 +39,8 @@ const getLabel = messages(locale).landing.hero.ctaPrimary;
 const field =
   'w-full rounded-lg border border-border bg-background px-3 py-2.5 font-mono text-[0.8125rem] leading-5 text-foreground';
 const both = Boolean(example?.input && example.result);
+// The steps as JSON in an attribute; `<` written as \u003c, so markup in an example (HTML Preview's <h1>) reads as no tag.
+const steps = example?.live?.length ? JSON.stringify(example.live).replace(/</g, '\\u003c') : undefined;
 ---
 
 <section
@@ -44,7 +50,8 @@ const both = Boolean(example?.input && example.result);
   data-live-tool={tool}
   data-live-locale={locale}
   data-live-entry={assets.entry}
-  data-live-css={assets.css}>
+  data-live-css={assets.css}
+  data-live-steps={steps}>
   <h2 id="try-heading" class="text-2xl font-bold tracking-tight">
     {t.heading}
   </h2>

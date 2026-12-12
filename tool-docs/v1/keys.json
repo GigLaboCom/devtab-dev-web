@@ -2,9 +2,9 @@
  "generator": "devtab tool-docs v1 (scripts/tool-docs.mjs)",
  "version": 1,
  "from": {
-  "version": "0.0.1",
-  "commit": "afaa67a2",
-  "dirty": true
+  "version": "0.1.2",
+  "commit": "96fb91b3",
+  "dirty": false
  },
  "tool": "keys",
  "order": 43,
@@ -1677,7 +1677,8 @@
        ],
        "focus": "ui:key.publicKey",
        "shot": "inspected",
-       "hold": 5000
+       "hold": 5000,
+       "text": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAGb9ECWmEzf6FQbrBZ9w7lshQhqowtrbLDFw4rXAxZuE=\n-----END PUBLIC KEY-----"
       },
       {
        "id": "fingerprints",

@@ -26,6 +26,7 @@ import {
   LIVE_NEEDS,
   LIVE_NOTICES,
   liveAssets,
+  liveReplay,
   NEED_SOURCES,
   type LiveManifest,
 } from '../src/lib/tools/live.ts';
@@ -187,6 +188,8 @@ test('a page whose tool the bundle carries shows it live, starting from its work
           `${where}: the example's ${part.label}`,
         );
       }
+      // The steps that make it again in the live tool (src/scripts/live-tool.ts takes them from here).
+      assert.equal(island[0].includes('data-live-steps='), Boolean(example?.live?.length), `${where}: its steps`);
       if (example) examples += 1;
       // In the table of contents, before the page's own sections.
       assert.match(html, /href="#try"/, `${where}: the table of contents names it`);
@@ -216,9 +219,12 @@ test('a step’s worked example is the extension’s tour: what it pastes, and t
     const item = model.blocks
       .flatMap(block => (block.t === 'list' ? block.items : []))
       .find(i => i.id === 'step-main-paste');
+    const label = docOf('json').ui[locale]?.['panes.input'] ?? input;
     assert.deepEqual(item?.example, {
-      input: { label: docOf('json').ui[locale]?.['panes.input'] ?? input, text: paste.text, labelled: true },
+      input: { label, text: paste.text, labelled: true },
       result: { label: docOf('json').ui[locale]?.['panes.result'] ?? result, text: checked, labelled: true },
+      // The live tool pastes it into the field of that name, as the tour did.
+      live: [{ do: 'paste', at: { name: label }, text: paste.text }],
     });
     // A step that only clicks shows its result alone.
     const sort = model.blocks
@@ -248,4 +254,44 @@ test('the worked examples are on the page and in its twin, as code', () => {
   assert.ok(example?.input && example.result);
   assert.ok(twin.includes(`   ${example.input.label}:\n\n   \`\`\`\n   ${example.input.text}\n   \`\`\``));
   assert.ok(twin.includes(`   ${example.result.text.split('\n').join('\n   ')}\n   \`\`\``));
+});
+
+test('the live tool makes an example again by the tour’s steps from its defaults, or does not start from it', () => {
+  const words = {
+    ui: { 'panes.input': 'Input', 'options.decode': 'Decode', 'table.match': 'Match {number}', plural: { one: 'x' } },
+    kit: { 'copy.copy': 'Copy' },
+    number: (value: number) => String(value),
+  };
+  const steps = [
+    { id: 'open', do: 'hold', hold: 1000 },
+    { id: 'mode', do: 'click', at: 'ui:options.decode' },
+    { id: 'match', do: 'click', at: { at: 'ui:table.match', role: 'button', with: { number: 2 } } },
+    { id: 'paste', do: 'paste', at: 'doc:input', text: 'YWRtaW4=' },
+    { id: 'copy', do: 'click', at: { at: 'kit:copy.copy', in: 'doc:pane.result' } },
+    { id: 'pick', do: 'choose', at: 'ui:options.decode' },
+  ];
+  // The still steps go; a press and a paste stay, with the names in the page's language.
+  assert.deepEqual(liveReplay(steps, 3, words), [
+    { do: 'click', at: { name: 'Decode' } },
+    { do: 'click', at: { name: 'Match 2', role: 'button' } },
+    { do: 'paste', at: { doc: 'input' }, text: 'YWRtaW4=' },
+  ]);
+  // A Copy button, a choice from a list, a place without a name: not on a page.
+  assert.equal(liveReplay(steps, 4, words), undefined);
+  assert.equal(liveReplay(steps, 5, words), undefined);
+  assert.equal(liveReplay([{ id: 'p', do: 'click', at: 'ui:plural' }], 0, words), undefined);
+  assert.equal(liveReplay([{ id: 'p', do: 'paste', at: 'ui:panes.input' }], 0, words), undefined);
+});
+
+test('the example in "Try it here" is one the live tool makes again, on every page', () => {
+  for (const page of toolPages.filter(entry => manifest.tools.includes(entry.id))) {
+    for (const locale of page.locales) {
+      const example = firstExample(modelOf(page.id, locale).blocks);
+      if (!example) continue;
+      assert.ok(example.live && example.live.length > 0, `${page.id} (${locale})`);
+      const last = example.live.at(-1);
+      if (example.input)
+        assert.equal(last?.text, example.input.text, `${page.id} (${locale}): the input is typed last`);
+    }
+  }
 });

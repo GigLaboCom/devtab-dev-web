@@ -5,33 +5,33 @@
       "order": 1,
       "locales": {
         "de": {
-          "hash": "7bdbd58c82c92f45",
-          "modified": "2026-12-08",
+          "hash": "305df09d95446680",
+          "modified": "2026-12-12",
           "draft": true
         },
         "en": {
-          "hash": "6b79326cb409bf7e",
-          "modified": "2026-12-08",
+          "hash": "7cff6d9daf5f2f74",
+          "modified": "2026-12-12",
           "draft": true
         },
         "es": {
-          "hash": "59609e8e9cfca09e",
-          "modified": "2026-12-08",
+          "hash": "7ccdc9ac4c455e06",
+          "modified": "2026-12-12",
           "draft": true
         },
         "fr": {
-          "hash": "b549e4c3008e12d3",
-          "modified": "2026-12-08",
+          "hash": "d9f1e923c7a4ed5b",
+          "modified": "2026-12-12",
           "draft": true
         },
         "pt-BR": {
-          "hash": "c8cc92f8eeabbe49",
-          "modified": "2026-12-08",
+          "hash": "a5c8e80710de5506",
+          "modified": "2026-12-12",
           "draft": true
         },
         "ru": {
-          "hash": "9ffcf187ec9ad255",
-          "modified": "2026-12-08",
+          "hash": "7b0e8b3b280c1a69",
+          "modified": "2026-12-12",
           "draft": true
         }
       }
@@ -41,33 +41,33 @@
       "order": 2,
       "locales": {
         "de": {
-          "hash": "25ef11c1a4922bf6",
-          "modified": "2026-12-08",
+          "hash": "1297d64c9640d4bc",
+          "modified": "2026-12-12",
           "draft": true
         },
         "en": {
-          "hash": "255f311d4cf03a37",
-          "modified": "2026-12-05",
+          "hash": "bdbcdeb4c7fc7460",
+          "modified": "2026-12-12",
           "draft": true
         },
         "es": {
-          "hash": "65d5dc7f2ba22439",
-          "modified": "2026-12-08",
+          "hash": "231822796d301e4e",
+          "modified": "2026-12-12",
           "draft": true
         },
         "fr": {
-          "hash": "9af235cd924c4699",
-          "modified": "2026-12-08",
+          "hash": "004d668c741e02c9",
+          "modified": "2026-12-12",
           "draft": true
         },
         "pt-BR": {
-          "hash": "3b4067fdd809f6eb",
-          "modified": "2026-12-08",
+          "hash": "cdcf404b2d754894",
+          "modified": "2026-12-12",
           "draft": true
         },
         "ru": {
-          "hash": "ef127a4092c8b501",
-          "modified": "2026-12-08",
+          "hash": "29822c75a23af84f",
+          "modified": "2026-12-12",
           "draft": true
         }
       }
@@ -77,33 +77,33 @@
       "order": 3,
       "locales": {
         "de": {
-          "hash": "b11f24ecfda1ef23",
-          "modified": "2026-12-05",
+          "hash": "a9dd86551fda3a85",
+          "modified": "2026-12-12",
           "draft": true
         },
         "en": {
-          "hash": "89136add4b267859",
-          "modified": "2026-12-05",
+          "hash": "8597d37a581132c8",
+          "modified": "2026-12-12",
           "draft": true
         },
         "es": {
-          "hash": "106d18ac5154a511",
-          "modified": "2026-12-08",
+          "hash": "3693d7bd0f0e8b34",
+          "modified": "2026-12-12",
           "draft": true
         },
         "fr": {
-          "hash": "97631464fa03ada1",
-          "modified": "2026-12-05",
+          "hash": "f2308d6aef48dd43",
+          "modified": "2026-12-12",
           "draft": true
         },
         "pt-BR": {
-          "hash": "126e4c8b02095413",
-          "modified": "2026-12-08",
+          "hash": "edf60b5aa3afac55",
+          "modified": "2026-12-12",
           "draft": true
         },
         "ru": {
-          "hash": "7ec7fd9b2dce2c70",
-          "modified": "2026-12-08",
+          "hash": "28ac6240b277d85d",
+          "modified": "2026-12-12",
           "draft": true
         }
       }
@@ -113,33 +113,33 @@
       "order": 4,
       "locales": {
         "de": {
-          "hash": "d98295aa1ada1968",
-          "modified": "2026-12-05",
+          "hash": "4d09e4af47e2899f",
+          "modified": "2026-12-12",
           "draft": true
         },
         "en": {
-          "hash": "42431565412e5ed2",
-          "modified": "2026-12-08",
+          "hash": "10dbb6f50ac0156a",
+          "modified": "2026-12-12",
           "draft": true
         },
         "es": {
-          "hash": "ab04ff244a5833c7",
-          "modified": "2026-12-05",
+          "hash": "ac2c26b33cbe1dd9",
+          "modified": "2026-12-12",
           "draft": true
         },
         "fr": {
-          "hash": "0d2c6c72281f548a",
-          "modified": "2026-12-05",
+          "hash": "73450c3417c30703",
+          "modified": "2026-12-12",
           "draft": true
         },
         "pt-BR": {
-          "hash": "4781bf40f2e06344",
-          "modified": "2026-12-05",
+          "hash": "2428525405f92707",
+          "modified": "2026-12-12",
           "draft": true
         },
         "ru": {
-          "hash": "384d365ddb29827b",
-          "modified": "2026-12-05",
+          "hash": "115419005b090f91",
+          "modified": "2026-12-12",
           "draft": true
         }
       }
@@ -149,33 +149,33 @@
       "order": 5,
       "locales": {
         "de": {
-          "hash": "b3199b5261752e9a",
-          "modified": "2026-12-08",
+          "hash": "5442ee6b03fa3557",
+          "modified": "2026-12-12",
           "draft": true
         },
         "en": {
-          "hash": "42a60dca328ce055",
-          "modified": "2026-12-08",
+          "hash": "7fd0591d326f6330",
+          "modified": "2026-12-12",
           "draft": true
         },
         "es": {
-          "hash": "1f02f8aec78e342a",
-          "modified": "2026-12-08",
+          "hash": "75c521b26c1568dc",
+          "modified": "2026-12-12",
           "draft": true
         },
         "fr": {
-          "hash": "7b85ef114f32a375",
-          "modified": "2026-12-08",
+          "hash": "a7e18703850c0a10",
+          "modified": "2026-12-12",
           "draft": true
         },
         "pt-BR": {
-          "hash": "aca4f7586868932c",
-          "modified": "2026-12-08",
+          "hash": "3a75d8651eb8f6df",
+          "modified": "2026-12-12",
           "draft": true
         },
         "ru": {
-          "hash": "1714019cdcff8a56",
-          "modified": "2026-12-08",
+          "hash": "6d4ae8b0fb47193a",
+          "modified": "2026-12-12",
           "draft": true
         }
       }
@@ -185,33 +185,33 @@
       "order": 6,
       "locales": {
         "de": {
-          "hash": "5cacdbc94a1d7195",
-          "modified": "2026-12-08",
+          "hash": "273d623ed3d48914",
+          "modified": "2026-12-12",
           "draft": true
         },
         "en": {
-          "hash": "ed881b3fefdf5e6d",
-          "modified": "2026-12-08",
+          "hash": "98cdc3e2c353a54f",
+          "modified": "2026-12-12",
           "draft": true
         },
         "es": {
-          "hash": "2ebf79b140a05803",
-          "modified": "2026-12-08",
+          "hash": "0a3bbd7d43f12655",
+          "modified": "2026-12-12",
           "draft": true
         },
         "fr": {
-          "hash": "608c046c8f634fb8",
-          "modified": "2026-12-08",
+          "hash": "f0dd3405e59c4d9d",
+          "modified": "2026-12-12",
           "draft": true
         },
         "pt-BR": {
-          "hash": "fed16478456a0477",
-          "modified": "2026-12-05",
+          "hash": "a330ad30addc842c",
+          "modified": "2026-12-12",
           "draft": true
         },
         "ru": {
-          "hash": "11b2cde178dce3a3",
-          "modified": "2026-12-05",
+          "hash": "34fe780c9b28aa06",
+          "modified": "2026-12-12",
           "draft": true
         }
       }
@@ -221,33 +221,33 @@
       "order": 7,
       "locales": {
         "de": {
-          "hash": "f4488fecfca1391a",
-          "modified": "2026-12-08",
+          "hash": "66fa6215203a86f7",
+          "modified": "2026-12-12",
           "draft": true
         },
         "en": {
-          "hash": "92dad73e347827ea",
-          "modified": "2026-12-08",
+          "hash": "4af537a86a5d2500",
+          "modified": "2026-12-12",
           "draft": true
         },
         "es": {
-          "hash": "fb987f9ec6f70849",
-          "modified": "2026-12-08",
+          "hash": "6ac54f43cce3aab0",
+          "modified": "2026-12-12",
           "draft": true
         },
         "fr": {
-          "hash": "2b1124e36ee3d6dc",
-          "modified": "2026-12-08",
+          "hash": "43b7994341ade252",
+          "modified": "2026-12-12",
           "draft": true
         },
         "pt-BR": {
-          "hash": "b95c513621f216e5",
-          "modified": "2026-12-08",
+          "hash": "72dd5f606c45b2d0",
+          "modified": "2026-12-12",
           "draft": true
         },
         "ru": {
-          "hash": "8b4cb0e21695bbad",
-          "modified": "2026-12-08",
+          "hash": "cca8e42873c18ab6",
+          "modified": "2026-12-12",
           "draft": true
         }
       }
@@ -257,33 +257,33 @@
       "order": 8,
       "locales": {
         "de": {
-          "hash": "8469862ebd6a2104",
-          "modified": "2026-12-08",
+          "hash": "f56ad8cc6443d668",
+          "modified": "2026-12-12",
           "draft": true
         },
         "en": {
-          "hash": "6731eaeff9416568",
-          "modified": "2026-12-05",
+          "hash": "ba6eee1a1b654507",
+          "modified": "2026-12-12",
           "draft": true
         },
         "es": {
-          "hash": "d83bafc21af6aa30",
-          "modified": "2026-12-08",
+          "hash": "be22fb308b3aa297",
+          "modified": "2026-12-12",
           "draft": true
         },
         "fr": {
-          "hash": "2d19bcae696a3c17",
-          "modified": "2026-12-05",
+          "hash": "8f390eed7ac3e3d1",
+          "modified": "2026-12-12",
           "draft": true
         },
         "pt-BR": {
-          "hash": "d4c765a27e0ee104",
-          "modified": "2026-12-08",
+          "hash": "cedb86b66f4d76db",
+          "modified": "2026-12-12",
           "draft": true
         },
         "ru": {
-          "hash": "7ab3f8b9cc6179d0",
-          "modified": "2026-12-08",
+          "hash": "45203c61708285fd",
+          "modified": "2026-12-12",
           "draft": true
         }
       }
@@ -293,33 +293,33 @@
       "order": 9,
       "locales": {
         "de": {
-          "hash": "3422090ece08821b",
-          "modified": "2026-12-08",
+          "hash": "7a6dd9cb1d98af5b",
+          "modified": "2026-12-12",
           "draft": true
         },
         "en": {
-          "hash": "e21aa912e7d35c2f",
-          "modified": "2026-12-08",
+          "hash": "a21fe6272d12a6fc",
+          "modified": "2026-12-12",
           "draft": true
         },
         "es": {
-          "hash": "0b509604d243ecfc",
-          "modified": "2026-12-08",
+          "hash": "eb1dd6c4c4a803c1",
+          "modified": "2026-12-12",
           "draft": true
         },
         "fr": {
-          "hash": "11a17bcf2ac74591",
-          "modified": "2026-12-08",
+          "hash": "7db61ea55d51dc84",
+          "modified": "2026-12-12",
           "draft": true
         },
         "pt-BR": {
-          "hash": "938281ccb19bf2ff",
-          "modified": "2026-12-08",
+          "hash": "109c346ebaf90848",
+          "modified": "2026-12-12",
           "draft": true
         },
         "ru": {
-          "hash": "0366d84abe30ecd1",
-          "modified": "2026-12-08",
+          "hash": "f95a64be42400b0d",
+          "modified": "2026-12-12",
           "draft": true
         }
       }
@@ -329,33 +329,33 @@
       "order": 10,
       "locales": {
         "de": {
-          "hash": "c515e65b8992d114",
-          "modified": "2026-12-08",
+          "hash": "68fdde2eece0cbbe",
+          "modified": "2026-12-12",
           "draft": true
         },
         "en": {
-          "hash": "6978025aabf3913f",
-          "modified": "2026-12-08",
+          "hash": "26dc76f798db3efd",
+          "modified": "2026-12-12",
           "draft": true
         },
         "es": {
-          "hash": "6d76e2f435c4ed58",
-          "modified": "2026-12-08",
+          "hash": "5d83e0d33d564cf5",
+          "modified": "2026-12-12",
           "draft": true
         },
         "fr": {
-          "hash": "58ef310c98fd71ee",
-          "modified": "2026-12-08",
+          "hash": "b2d15e7f4686088d",
+          "modified": "2026-12-12",
           "draft": true
         },
         "pt-BR": {
-          "hash": "df115aaca7bea5a5",
-          "modified": "2026-12-08",
+          "hash": "48c1c77d81bb643d",
+          "modified": "2026-12-12",
           "draft": true
         },
         "ru": {
-          "hash": "6db94dd19cebe3f4",
-          "modified": "2026-12-05",
+          "hash": "e9f70585b7d15491",
+          "modified": "2026-12-12",
           "draft": true
         }
       }
@@ -365,33 +365,33 @@
       "order": 11,
       "locales": {
         "de": {
-          "hash": "1d5ec93bca151ac9",
-          "modified": "2026-12-05",
+          "hash": "c7bdb1e2b6cf09e8",
+          "modified": "2026-12-12",
           "draft": true
         },
         "en": {
-          "hash": "68c6691fea5105ef",
-          "modified": "2026-12-05",
+          "hash": "276aeb9f14dc7b34",
+          "modified": "2026-12-12",
           "draft": true
         },
         "es": {
-          "hash": "529baaf85a296868",
-          "modified": "2026-12-05",
+          "hash": "143f876f41f19e74",
+          "modified": "2026-12-12",
           "draft": true
         },
         "fr": {
-          "hash": "c7831c9ef41b817b",
-          "modified": "2026-12-05",
+          "hash": "63ed7a59aa2a9c76",
+          "modified": "2026-12-12",
           "draft": true
         },
         "pt-BR": {
-          "hash": "25c48988aebf9180",
-          "modified": "2026-12-06",
+          "hash": "229b2077515cfe6c",
+          "modified": "2026-12-12",
           "draft": true
         },
         "ru": {
-          "hash": "f5ae401ae43d1a8b",
-          "modified": "2026-12-05",
+          "hash": "d74dba1b80321dcd",
+          "modified": "2026-12-12",
           "draft": true
         }
       }
@@ -401,33 +401,33 @@
       "order": 12,
       "locales": {
         "de": {
-          "hash": "d17b8d9565bcd0b7",
-          "modified": "2026-12-05",
+          "hash": "ed3062db7329c3c5",
+          "modified": "2026-12-12",
           "draft": true
         },
         "en": {
-          "hash": "df4cf2e7a77ba225",
-          "modified": "2026-12-05",
+          "hash": "3782ccdfbda5b896",
+          "modified": "2026-12-12",
           "draft": true
         },
         "es": {
-          "hash": "6da3ea646db8ddd4",
-          "modified": "2026-12-08",
+          "hash": "4f45abcf5e561e20",
+          "modified": "2026-12-12",
           "draft": true
         },
         "fr": {
-          "hash": "8d733f62eb4212a7",
-          "modified": "2026-12-08",
+          "hash": "9168cccfb4594b64",
+          "modified": "2026-12-12",
           "draft": true
         },
         "pt-BR": {
-          "hash": "b70824e414994c01",
-          "modified": "2026-12-08",
+          "hash": "8ef20817d7e3d01f",
+          "modified": "2026-12-12",
           "draft": true
         },
         "ru": {
-          "hash": "e1a9f1da73d3563b",
-          "modified": "2026-12-08",
+          "hash": "49f9cf96861c6e77",
+          "modified": "2026-12-12",
           "draft": true
         }
       }
@@ -437,33 +437,33 @@
       "order": 13,
       "locales": {
         "de": {
-          "hash": "8182c3e9218ea91d",
-          "modified": "2026-12-08",
+          "hash": "a2155c27835b5f7b",
+          "modified": "2026-12-12",
           "draft": true
         },
         "en": {
-          "hash": "377f1de1a8511a7a",
-          "modified": "2026-12-05",
+          "hash": "1751723dc814b8b7",
+          "modified": "2026-12-12",
           "draft": true
         },
         "es": {
-          "hash": "3dd885055cf24fdf",
-          "modified": "2026-12-08",
+          "hash": "63cbf03a80b639b5",
+          "modified": "2026-12-12",
           "draft": true
         },
         "fr": {
-          "hash": "39171de8eb0236ae",
-          "modified": "2026-12-08",
+          "hash": "06be3e23452da211",
+          "modified": "2026-12-12",
           "draft": true
         },
         "pt-BR": {
-          "hash": "0c5c1fe9f99bd8cc",
-          "modified": "2026-12-08",
+          "hash": "578ca3db8a9838ad",
+          "modified": "2026-12-12",
           "draft": true
         },
         "ru": {
-          "hash": "1f9473d36a35f5a1",
-          "modified": "2026-12-08",
+          "hash": "4a9df085ae526626",
+          "modified": "2026-12-12",
           "draft": true
         }
       }
@@ -473,33 +473,33 @@
       "order": 14,
       "locales": {
         "de": {
-          "hash": "b2a9fc26fad00340",
-          "modified": "2026-12-08",
+          "hash": "f331f604845fd4e4",
+          "modified": "2026-12-12",
           "draft": true
         },
         "en": {
-          "hash": "f0c8e9007accb59d",
-          "modified": "2026-12-05",
+          "hash": "8b3756146352d288",
+          "modified": "2026-12-12",
           "draft": true
         },
         "es": {
-          "hash": "8c62f2658d919d48",
-          "modified": "2026-12-08",
+          "hash": "a10fcfcf89935adc",
+          "modified": "2026-12-12",
           "draft": true
         },
         "fr": {
-          "hash": "7c8324fd3ce04680",
-          "modified": "2026-12-05",
+          "hash": "7fa31ae2491b4461",
+          "modified": "2026-12-12",
           "draft": true
         },
         "pt-BR": {
-          "hash": "3df31d8e5d457bfe",
-          "modified": "2026-12-08",
+          "hash": "810841917dfc4632",
+          "modified": "2026-12-12",
           "draft": true
         },
         "ru": {
-          "hash": "8676457b5851d00d",
-          "modified": "2026-12-08",
+          "hash": "0228e0f6253eed2b",
+          "modified": "2026-12-12",
           "draft": true
         }
       }
@@ -509,33 +509,33 @@
       "order": 15,
       "locales": {
         "de": {
-          "hash": "2084360a567961b2",
-          "modified": "2026-12-05",
+          "hash": "82950e768f62c59b",
+          "modified": "2026-12-12",
           "draft": true
         },
         "en": {
-          "hash": "a4a984d8e7dfd1e3",
-          "modified": "2026-12-05",
+          "hash": "f5ed71fdebe5bdac",
+          "modified": "2026-12-12",
           "draft": true
         },
         "es": {
-          "hash": "e1a56ae8eff32857",
-          "modified": "2026-12-08",
+          "hash": "84e10bb2d8c08880",
+          "modified": "2026-12-12",
           "draft": true
         },
         "fr": {
-          "hash": "2960f47ea1b5ea3f",
-          "modified": "2026-12-08",
+          "hash": "99bdf4d31fa4d14e",
+          "modified": "2026-12-12",
           "draft": true
         },
         "pt-BR": {
-          "hash": "ba483fe19a7ef0c5",
-          "modified": "2026-12-05",
+          "hash": "41ba5e80adbed515",
+          "modified": "2026-12-12",
           "draft": true
         },
         "ru": {
-          "hash": "5e7b0a21468c50fc",
-          "modified": "2026-12-08",
+          "hash": "bb3e5b9f268f8987",
+          "modified": "2026-12-12",
           "draft": true
         }
       }
@@ -545,33 +545,33 @@
       "order": 16,
       "locales": {
         "de": {
-          "hash": "59b46543ce619e16",
-          "modified": "2026-12-08",
+          "hash": "aba32dd8ed4ff982",
+          "modified": "2026-12-12",
           "draft": true
         },
         "en": {
-          "hash": "8a10b90e8e540c28",
-          "modified": "2026-12-05",
+          "hash": "d61ed617d148a7f6",
+          "modified": "2026-12-12",
           "draft": true
         },
         "es": {
-          "hash": "f926abac74bf8722",
-          "modified": "2026-12-08",
+          "hash": "fead1e9a47c6fa64",
+          "modified": "2026-12-12",
           "draft": true
         },
         "fr": {
-          "hash": "6125e6f815c9d8b0",
-          "modified": "2026-12-05",
+          "hash": "b7e20f526dac1956",
+          "modified": "2026-12-12",
           "draft": true
         },
         "pt-BR": {
-          "hash": "848baee1b3d9be62",
-          "modified": "2026-12-08",
+          "hash": "0fa64a7b38b9b754",
+          "modified": "2026-12-12",
           "draft": true
         },
         "ru": {
-          "hash": "ee974205ead905dd",
-          "modified": "2026-12-08",
+          "hash": "1b25ebda98cbdb90",
+          "modified": "2026-12-12",
           "draft": true
         }
       }
@@ -581,33 +581,33 @@
       "order": 17,
       "locales": {
         "de": {
-          "hash": "7962d7fac299585c",
-          "modified": "2026-12-05",
+          "hash": "74cc7fe62a92d4d8",
+          "modified": "2026-12-12",
           "draft": true
         },
         "en": {
-          "hash": "e87ef394449ef98e",
-          "modified": "2026-12-05",
+          "hash": "76421539b27640d2",
+          "modified": "2026-12-12",
           "draft": true
         },
         "es": {
-          "hash": "a826d83ac2affd81",
-          "modified": "2026-12-05",
+          "hash": "f356505681e59f94",
+          "modified": "2026-12-12",
           "draft": true
         },
         "fr": {
-          "hash": "f46a14a05aef716e",
-          "modified": "2026-12-05",
+          "hash": "bcb1962de81f59e3",
+          "modified": "2026-12-12",
           "draft": true
         },
         "pt-BR": {
-          "hash": "4eed79c7fca8c5e9",
-          "modified": "2026-12-05",
+          "hash": "b0df8eb5a76690c1",
+          "modified": "2026-12-12",
           "draft": true
         },
         "ru": {
-          "hash": "8d9aea5b7dac246a",
-          "modified": "2026-12-06",
+          "hash": "cbb3e7be7c07d493",
+          "modified": "2026-12-12",
           "draft": true
         }
       }
@@ -617,33 +617,33 @@
       "order": 18,
       "locales": {
         "de": {
-          "hash": "066b6c35fcc1ebae",
-          "modified": "2026-12-05",
+          "hash": "3066c153e5e81736",
+          "modified": "2026-12-12",
           "draft": true
         },
         "en": {
-          "hash": "6df5a04977a3960e",
-          "modified": "2026-12-05",
+          "hash": "7671be82f4ea5fe2",
+          "modified": "2026-12-12",
           "draft": true
         },
         "es": {
-          "hash": "3238357146688d46",
-          "modified": "2026-12-05",
+          "hash": "c70cda06bb200bf8",
+          "modified": "2026-12-12",
           "draft": true
         },
         "fr": {
-          "hash": "d1a40a82f0e6e99d",
-          "modified": "2026-12-05",
+          "hash": "db24e0a550ae6d84",
+          "modified": "2026-12-12",
           "draft": true
         },
         "pt-BR": {
-          "hash": "3a93a07cffb2ad7e",
-          "modified": "2026-12-05",
+          "hash": "35c9c764c7d9fbbb",
+          "modified": "2026-12-12",
           "draft": true
         },
         "ru": {
-          "hash": "6d16870e82cb595e",
-          "modified": "2026-12-05",
+          "hash": "00d2df6c3cde82ca",
+          "modified": "2026-12-12",
           "draft": true
         }
       }
@@ -653,33 +653,33 @@
       "order": 19,
       "locales": {
         "de": {
-          "hash": "7537910a1e14c414",
-          "modified": "2026-12-05",
+          "hash": "6147b175339d0142",
+          "modified": "2026-12-12",
           "draft": true
         },
         "en": {
-          "hash": "991e955632240ac9",
-          "modified": "2026-12-05",
+          "hash": "ad74c95def9f1862",
+          "modified": "2026-12-12",
           "draft": true
         },
         "es": {
-          "hash": "19c25aeaf9203512",
-          "modified": "2026-12-05",
+          "hash": "91c5f43c95e39702",
+          "modified": "2026-12-12",
           "draft": true
         },
         "fr": {
-          "hash": "66c3792af26b353a",
-          "modified": "2026-12-05",
+          "hash": "9f3b82feebd36537",
+          "modified": "2026-12-12",
           "draft": true
         },
         "pt-BR": {
-          "hash": "69f51363f9415851",
-          "modified": "2026-12-05",
+          "hash": "74c01584e700a0b4",
+          "modified": "2026-12-12",
           "draft": true
         },
         "ru": {
-          "hash": "7721af73720dca05",
-          "modified": "2026-12-05",
+          "hash": "fb7c0ae28161dcca",
+          "modified": "2026-12-12",
           "draft": true
         }
       }
@@ -689,33 +689,33 @@
       "order": 20,
       "locales": {
         "de": {
-          "hash": "d6e1996c8f9c1d31",
-          "modified": "2026-12-06",
+          "hash": "439a7e82e06e3d5e",
+          "modified": "2026-12-12",
           "draft": true
         },
         "en": {
-          "hash": "68ac24268a26b9bf",
-          "modified": "2026-12-05",
+          "hash": "24b49815762f4bb3",
+          "modified": "2026-12-12",
           "draft": true
         },
         "es": {
-          "hash": "55ab52f5679b4300",
-          "modified": "2026-12-05",
+          "hash": "1178b0b38e1cb634",
+          "modified": "2026-12-12",
           "draft": true
         },
         "fr": {
-          "hash": "a599d666fa094049",
-          "modified": "2026-12-05",
+          "hash": "568e5cb6a07c6511",
+          "modified": "2026-12-12",
           "draft": true
         },
         "pt-BR": {
-          "hash": "36a7c3e7a2e1ae51",
-          "modified": "2026-12-05",
+          "hash": "d8968d4f05da6399",
+          "modified": "2026-12-12",
           "draft": true
         },
         "ru": {
-          "hash": "398bdb67836f1ce6",
-          "modified": "2026-12-06",
+          "hash": "f84198708f32f403",
+          "modified": "2026-12-12",
           "draft": true
         }
       }
@@ -725,33 +725,33 @@
       "order": 21,
       "locales": {
         "de": {
-          "hash": "29a9913c62483363",
-          "modified": "2026-12-08",
+          "hash": "76c5f61495b57399",
+          "modified": "2026-12-12",
           "draft": true
         },
         "en": {
-          "hash": "63c7768030d1883f",
-          "modified": "2026-12-08",
+          "hash": "ea8f3e438f527e79",
+          "modified": "2026-12-12",
           "draft": true
         },
         "es": {
-          "hash": "84b38c7b8e0761c4",
-          "modified": "2026-12-08",
+          "hash": "b5d9f5dac5f97a02",
+          "modified": "2026-12-12",
           "draft": true
         },
         "fr": {
-          "hash": "0378dccc54c6ef46",
-          "modified": "2026-12-08",
+          "hash": "bb32035b6375f48e",
+          "modified": "2026-12-12",
           "draft": true
         },
         "pt-BR": {
-          "hash": "e7c78210172fe6ee",
-          "modified": "2026-12-08",
+          "hash": "d4af05c8367ed908",
+          "modified": "2026-12-12",
           "draft": true
         },
         "ru": {
-          "hash": "3197ae12436f6134",
-          "modified": "2026-12-08",
+          "hash": "4a28bc63142ecdd0",
+          "modified": "2026-12-12",
           "draft": true
         }
       }
@@ -761,33 +761,33 @@
       "order": 22,
       "locales": {
         "de": {
-          "hash": "c33a0b0db8662dbe",
-          "modified": "2026-12-05",
+          "hash": "672b01959895053d",
+          "modified": "2026-12-12",
           "draft": true
         },
         "en": {
-          "hash": "e5aa4d13d520d6d9",
-          "modified": "2026-12-05",
+          "hash": "7cc6178b75235a66",
+          "modified": "2026-12-12",
           "draft": true
         },
         "es": {
-          "hash": "84d2f6c56f7c3e45",
-          "modified": "2026-12-05",
+          "hash": "bcc8acb9f047bc03",
+          "modified": "2026-12-12",
           "draft": true
         },
         "fr": {
-          "hash": "878d9a3d7b3dfa7c",
-          "modified": "2026-12-05",
+          "hash": "d45da305f4d9d953",
+          "modified": "2026-12-12",
           "draft": true
         },
         "pt-BR": {
-          "hash": "6474f492b590c80d",
-          "modified": "2026-12-06",
+          "hash": "e49fee8db38f0be9",
+          "modified": "2026-12-12",
           "draft": true
         },
         "ru": {
-          "hash": "723b5ef851890d7f",
-          "modified": "2026-12-05",
+          "hash": "5a630e1c2095aba8",
+          "modified": "2026-12-12",
           "draft": true
         }
       }
@@ -797,33 +797,33 @@
       "order": 23,
       "locales": {
         "de": {
-          "hash": "fc3d00ed2bf9eca6",
-          "modified": "2026-12-08",
+          "hash": "ff19244236d0e9c8",
+          "modified": "2026-12-12",
           "draft": true
         },
         "en": {
-          "hash": "f3b20acad47f5147",
-          "modified": "2026-12-08",
+          "hash": "9f06e8b5dcc6a49e",
+          "modified": "2026-12-12",
           "draft": true
         },
         "es": {
-          "hash": "ca948614e185a16c",
-          "modified": "2026-12-08",
+          "hash": "51787bd688bf19fb",
+          "modified": "2026-12-12",
           "draft": true
         },
         "fr": {
-          "hash": "b3ad4374cc251326",
-          "modified": "2026-12-08",
+          "hash": "3d4b968aac80478a",
+          "modified": "2026-12-12",
           "draft": true
         },
         "pt-BR": {
-          "hash": "16855cd4e79d8dd8",
-          "modified": "2026-12-08",
+          "hash": "4954821fec2aa278",
+          "modified": "2026-12-12",
           "draft": true
         },
         "ru": {
-          "hash": "d97d38cc41d3dbc3",
-          "modified": "2026-12-08",
+          "hash": "1a8f786847741f69",
+          "modified": "2026-12-12",
           "draft": true
         }
       }
@@ -833,33 +833,33 @@
       "order": 24,
       "locales": {
         "de": {
-          "hash": "665de747b011261b",
-          "modified": "2026-12-05",
+          "hash": "44d19249056bd625",
+          "modified": "2026-12-12",
           "draft": true
         },
         "en": {
-          "hash": "d6f1b3599109b549",
-          "modified": "2026-12-05",
+          "hash": "c3be6b4aceb4b0fe",
+          "modified": "2026-12-12",
           "draft": true
         },
         "es": {
-          "hash": "9ffaa006aa1d8b97",
-          "modified": "2026-12-05",
+          "hash": "bda5feb8746d815d",
+          "modified": "2026-12-12",
           "draft": true
         },
         "fr": {
-          "hash": "73c9aefab914c59c",
-          "modified": "2026-12-05",
+          "hash": "968b4e3f40f55a34",
+          "modified": "2026-12-12",
           "draft": true
         },
         "pt-BR": {
-          "hash": "3accb24f48051980",
-          "modified": "2026-12-05",
+          "hash": "a7facab85c69e72c",
+          "modified": "2026-12-12",
           "draft": true
         },
         "ru": {
-          "hash": "1becba402bd0d57e",
-          "modified": "2026-12-05",
+          "hash": "17afb98252714582",
+          "modified": "2026-12-12",
           "draft": true
         }
       }
@@ -869,33 +869,33 @@
       "order": 25,
       "locales": {
         "de": {
-          "hash": "805a4ca187f49664",
-          "modified": "2026-12-08",
+          "hash": "47c233db0a0451fc",
+          "modified": "2026-12-12",
           "draft": true
         },
         "en": {
-          "hash": "30092a4870cb1796",
-          "modified": "2026-12-08",
+          "hash": "0e93050dab281249",
+          "modified": "2026-12-12",
           "draft": true
         },
         "es": {
-          "hash": "d39f12e03329f1d6",
-          "modified": "2026-12-08",
+          "hash": "9464a88d5bceb34c",
+          "modified": "2026-12-12",
           "draft": true
         },
         "fr": {
-          "hash": "2ccaafe5133e84de",
-          "modified": "2026-12-08",
+          "hash": "f7e8ec636a80ac79",
+          "modified": "2026-12-12",
           "draft": true
         },
         "pt-BR": {
-          "hash": "200e4da37a8a845f",
-          "modified": "2026-12-08",
+          "hash": "0067881381f36aa3",
+          "modified": "2026-12-12",
           "draft": true
         },
         "ru": {
-          "hash": "cd440bc193caf21a",
-          "modified": "2026-12-08",
+          "hash": "13b4d5b6e1bd3a69",
+          "modified": "2026-12-12",
           "draft": true
         }
       }
@@ -905,33 +905,33 @@
       "order": 26,
       "locales": {
         "de": {
-          "hash": "3344345426cfcc48",
-          "modified": "2026-12-08",
+          "hash": "dc1e732a33eeadfc",
+          "modified": "2026-12-12",
           "draft": true
         },
         "en": {
-          "hash": "dbdb1368ba1d1094",
-          "modified": "2026-12-08",
+          "hash": "7dafb47c2516d685",
+          "modified": "2026-12-12",
           "draft": true
         },
         "es": {
-          "hash": "9198a9b7e8994a5b",
-          "modified": "2026-12-08",
+          "hash": "9afc8e44f6f2ca77",
+          "modified": "2026-12-12",
           "draft": true
         },
         "fr": {
-          "hash": "d4ae7665afcb740a",
-          "modified": "2026-12-08",
+          "hash": "d208411700715d2a",
+          "modified": "2026-12-12",
           "draft": true
         },
         "pt-BR": {
-          "hash": "cef0254657f1718e",
-          "modified": "2026-12-08",
+          "hash": "fb7af4e3dfe3a7c0",
+          "modified": "2026-12-12",
           "draft": true
         },
         "ru": {
-          "hash": "18d70d3ddad3eb9f",
-          "modified": "2026-12-08",
+          "hash": "538b83a25aac5f56",
+          "modified": "2026-12-12",
           "draft": true
         }
       }
@@ -941,33 +941,33 @@
       "order": 27,
       "locales": {
         "de": {
-          "hash": "8aebd459e37b9f22",
-          "modified": "2026-12-05",
+          "hash": "f68cb01d6b2e381b",
+          "modified": "2026-12-12",
           "draft": true
         },
         "en": {
-          "hash": "f2129d043ed88c88",
-          "modified": "2026-12-05",
+          "hash": "284d63005cdf5570",
+          "modified": "2026-12-12",
           "draft": true
         },
         "es": {
-          "hash": "148314e311c5b4e4",
-          "modified": "2026-12-05",
+          "hash": "b829119d166e692f",
+          "modified": "2026-12-12",
           "draft": true
         },
         "fr": {
-          "hash": "4595d4c380895eca",
-          "modified": "2026-12-05",
+          "hash": "1020ec821ee16c2a",
+          "modified": "2026-12-12",
           "draft": true
         },
         "pt-BR": {
-          "hash": "2ba000c323ae3005",
-          "modified": "2026-12-05",
+          "hash": "81eb380acb97c740",
+          "modified": "2026-12-12",
           "draft": true
         },
         "ru": {
-          "hash": "74cbdf9b1aa546f9",
-          "modified": "2026-12-05",
+          "hash": "8a75e189cabddbde",
+          "modified": "2026-12-12",
           "draft": true
         }
       }
@@ -977,33 +977,33 @@
       "order": 28,
       "locales": {
         "de": {
-          "hash": "09c4df73c6248fd1",
-          "modified": "2026-12-05",
+          "hash": "8f74ee656d73cdb8",
+          "modified": "2026-12-12",
           "draft": true
         },
         "en": {
-          "hash": "15e9ab9b32b281db",
-          "modified": "2026-12-05",
+          "hash": "f6deb021d1fe60fe",
+          "modified": "2026-12-12",
           "draft": true
         },
         "es": {
-          "hash": "c93eefb4cfe93219",
-          "modified": "2026-12-05",
+          "hash": "fbc0ef68b1134bc1",
+          "modified": "2026-12-12",
           "draft": true
         },
         "fr": {
-          "hash": "6764e7a6c89cc63e",
-          "modified": "2026-12-05",
+          "hash": "74efdff380a2f98c",
+          "modified": "2026-12-12",
           "draft": true
         },
         "pt-BR": {
-          "hash": "c90b23c928b8f88d",
-          "modified": "2026-12-05",
+          "hash": "582962d1d2113451",
+          "modified": "2026-12-12",
           "draft": true
         },
         "ru": {
-          "hash": "a627764723188f3f",
-          "modified": "2026-12-05",
+          "hash": "54ee01adbb29d303",
+          "modified": "2026-12-12",
           "draft": true
         }
       }
@@ -1013,33 +1013,33 @@
       "order": 29,
       "locales": {
         "de": {
-          "hash": "b6db18f51cf7d825",
-          "modified": "2026-12-05",
+          "hash": "f61916ace7832bcb",
+          "modified": "2026-12-12",
           "draft": true
         },
         "en": {
-          "hash": "e7f1f463b6a25a96",
-          "modified": "2026-12-05",
+          "hash": "c26bd77e4239cbcc",
+          "modified": "2026-12-12",
           "draft": true
         },
         "es": {
-          "hash": "b644194b52a79131",
-          "modified": "2026-12-05",
+          "hash": "efd9112de70cf63a",
+          "modified": "2026-12-12",
           "draft": true
         },
         "fr": {
-          "hash": "e5073d102c969f51",
-          "modified": "2026-12-05",
+          "hash": "9af64b3467a58716",
+          "modified": "2026-12-12",
           "draft": true
         },
         "pt-BR": {
-          "hash": "bedb3a1280ce2877",
-          "modified": "2026-12-05",
+          "hash": "72869f40c6eb9824",
+          "modified": "2026-12-12",
           "draft": true
         },
         "ru": {
-          "hash": "1638f0708b289e52",
-          "modified": "2026-12-05",
+          "hash": "6511e0fc8a91402c",
+          "modified": "2026-12-12",
           "draft": true
         }
       }
@@ -1049,33 +1049,33 @@
       "order": 30,
       "locales": {
         "de": {
-          "hash": "ee7ab96f2dcbbe7c",
-          "modified": "2026-12-05",
+          "hash": "592db124aee5fa2e",
+          "modified": "2026-12-12",
           "draft": true
         },
         "en": {
-          "hash": "3b9606d74d08d0d0",
-          "modified": "2026-12-05",
+          "hash": "411b2c13311cf453",
+          "modified": "2026-12-12",
           "draft": true
         },
         "es": {
-          "hash": "6bc8e93914e1f109",
-          "modified": "2026-12-08",
+          "hash": "93468b7e753fccb8",
+          "modified": "2026-12-12",
           "draft": true
         },
         "fr": {
-          "hash": "7d450a34274dcc78",
-          "modified": "2026-12-08",
+          "hash": "94633342baadb2eb",
+          "modified": "2026-12-12",
           "draft": true
         },
         "pt-BR": {
-          "hash": "54b14e2ffbb972b8",
-          "modified": "2026-12-08",
+          "hash": "e6f2ce14d4ca65f0",
+          "modified": "2026-12-12",
           "draft": true
         },
         "ru": {
-          "hash": "8e60a93ed6fdae2e",
-          "modified": "2026-12-08",
+          "hash": "5130cf58f3088cc3",
+          "modified": "2026-12-12",
           "draft": true
         }
       }
@@ -1085,33 +1085,33 @@
       "order": 31,
       "locales": {
         "de": {
-          "hash": "7cb631272dc36718",
-          "modified": "2026-12-05",
+          "hash": "34b5bbd56e7e1d1c",
+          "modified": "2026-12-12",
           "draft": true
         },
         "en": {
-          "hash": "9a54eb7c0b35fee7",
-          "modified": "2026-12-05",
+          "hash": "56cdac4440c62b24",
+          "modified": "2026-12-12",
           "draft": true
         },
         "es": {
-          "hash": "36f9ea7751564f5d",
-          "modified": "2026-12-05",
+          "hash": "06940ece8fa11773",
+          "modified": "2026-12-12",
           "draft": true
         },
         "fr": {
-          "hash": "515458916a6bfca3",
-          "modified": "2026-12-05",
+          "hash": "b6455663d6ccfec2",
+          "modified": "2026-12-12",
           "draft": true
         },
         "pt-BR": {
-          "hash": "7a2b1b96bb3ec65b",
-          "modified": "2026-12-05",
+          "hash": "2d6d564fc5aad3f7",
+          "modified": "2026-12-12",
           "draft": true
         },
         "ru": {
-          "hash": "3d4bfacc045e6215",
-          "modified": "2026-12-05",
+          "hash": "921dbabae8002858",
+          "modified": "2026-12-12",
           "draft": true
         }
       }
@@ -1121,33 +1121,33 @@
       "order": 32,
       "locales": {
         "de": {
-          "hash": "d9280f95ab892f5d",
-          "modified": "2026-12-05",
+          "hash": "3701736f577b4ad3",
+          "modified": "2026-12-12",
           "draft": true
         },
         "en": {
-          "hash": "a2c726d47373cc48",
-          "modified": "2026-12-05",
+          "hash": "49cdcf8de624bfba",
+          "modified": "2026-12-12",
           "draft": true
         },
         "es": {
-          "hash": "248d1cd087fcb87a",
-          "modified": "2026-12-05",
+          "hash": "b49a99650eb8a2e9",
+          "modified": "2026-12-12",
           "draft": true
         },
         "fr": {
-          "hash": "7a5e78fbc097a24f",
-          "modified": "2026-12-05",
+          "hash": "4b49046f5e12fcb9",
+          "modified": "2026-12-12",
           "draft": true
         },
         "pt-BR": {
-          "hash": "ebc357ced2dba456",
-          "modified": "2026-12-05",
+          "hash": "39dec99a5c0f0c16",
+          "modified": "2026-12-12",
           "draft": true
         },
         "ru": {
-          "hash": "112cf5fac0166d5c",
-          "modified": "2026-12-05",
+          "hash": "845976a64b93e598",
+          "modified": "2026-12-12",
           "draft": true
         }
       }
@@ -1157,33 +1157,33 @@
       "order": 33,
       "locales": {
         "de": {
-          "hash": "efde6b0e3c858b42",
-          "modified": "2026-12-05",
+          "hash": "de706d190b0ad56c",
+          "modified": "2026-12-12",
           "draft": true
         },
         "en": {
-          "hash": "7e60f79f93298383",
-          "modified": "2026-12-05",
+          "hash": "a9cb2d61321b6020",
+          "modified": "2026-12-12",
           "draft": true
         },
         "es": {
-          "hash": "ea8f840e72212f64",
-          "modified": "2026-12-05",
+          "hash": "b540aff2e04ac729",
+          "modified": "2026-12-12",
           "draft": true
         },
         "fr": {
-          "hash": "7a91bbc13ed2df2f",
-          "modified": "2026-12-05",
+          "hash": "110a3c36b12ea1c1",
+          "modified": "2026-12-12",
           "draft": true
         },
         "pt-BR": {
-          "hash": "f88c84b4fc1f29d9",
-          "modified": "2026-12-05",
+          "hash": "7e1e59e931c8e70c",
+          "modified": "2026-12-12",
           "draft": true
         },
         "ru": {
-          "hash": "97ab6f621a61829c",
-          "modified": "2026-12-05",
+          "hash": "21f7b236370d027f",
+          "modified": "2026-12-12",
           "draft": true
         }
       }
@@ -1193,33 +1193,33 @@
       "order": 34,
       "locales": {
         "de": {
-          "hash": "d3388e8f01fccfc4",
-          "modified": "2026-12-05",
+          "hash": "8a2971a1245f4e54",
+          "modified": "2026-12-12",
           "draft": true
         },
         "en": {
-          "hash": "4e117946a36311be",
-          "modified": "2026-12-05",
+          "hash": "f43f052f2652b226",
+          "modified": "2026-12-12",
           "draft": true
         },
         "es": {
-          "hash": "0eaf4463b64541c7",
-          "modified": "2026-12-05",
+          "hash": "aebfd89148f5cf6c",
+          "modified": "2026-12-12",
           "draft": true
         },
         "fr": {
-          "hash": "8fcb83c3508601f5",
-          "modified": "2026-12-05",
+          "hash": "af7bf3e519f76425",
+          "modified": "2026-12-12",
           "draft": true
         },
         "pt-BR": {
-          "hash": "5a468237f355d339",
-          "modified": "2026-12-05",
+          "hash": "ba7962e30c7898bf",
+          "modified": "2026-12-12",
           "draft": true
         },
         "ru": {
-          "hash": "61fa8680f69c9943",
-          "modified": "2026-12-05",
+          "hash": "5f373a5a7c4a37dd",
+          "modified": "2026-12-12",
           "draft": true
         }
       }
@@ -1229,33 +1229,33 @@
       "order": 35,
       "locales": {
         "de": {
-          "hash": "1236ccccffee6055",
-          "modified": "2026-12-05",
+          "hash": "34917c7d218c840f",
+          "modified": "2026-12-12",
           "draft": true
         },
         "en": {
-          "hash": "e690b99e1c6fb9d8",
-          "modified": "2026-12-05",
+          "hash": "04796e22910419f5",
+          "modified": "2026-12-12",
           "draft": true
         },
         "es": {
-          "hash": "67645f39a4b2d7a9",
-          "modified": "2026-12-05",
+          "hash": "a260f5e038063413",
+          "modified": "2026-12-12",
           "draft": true
         },
         "fr": {
-          "hash": "aa93abe9fd049a5c",
-          "modified": "2026-12-05",
+          "hash": "c858bad18327285f",
+          "modified": "2026-12-12",
           "draft": true
         },
         "pt-BR": {
-          "hash": "3ab44f58bd7141c2",
-          "modified": "2026-12-05",
+          "hash": "c900c88f82ab37bf",
+          "modified": "2026-12-12",
           "draft": true
         },
         "ru": {
-          "hash": "a2f4e82a29826f51",
-          "modified": "2026-12-05",
+          "hash": "34899ab7b5b419d6",
+          "modified": "2026-12-12",
           "draft": true
         }
       }
@@ -1265,33 +1265,33 @@
       "order": 36,
       "locales": {
         "de": {
-          "hash": "85d76e9dd71509dd",
-          "modified": "2026-12-05",
+          "hash": "0c25012bd729ef30",
+          "modified": "2026-12-12",
           "draft": true
         },
         "en": {
-          "hash": "d5054a71bab63ee7",
-          "modified": "2026-12-08",
+          "hash": "840f77819afaaef5",
+          "modified": "2026-12-12",
           "draft": true
         },
         "es": {
-          "hash": "926c5ce646b39e81",
-          "modified": "2026-12-05",
+          "hash": "d1fb63ebb97a0475",
+          "modified": "2026-12-12",
           "draft": true
         },
         "fr": {
-          "hash": "8ca19995470a1bca",
-          "modified": "2026-12-05",
+          "hash": "63a8e46574ea6c25",
+          "modified": "2026-12-12",
           "draft": true
         },
         "pt-BR": {
-          "hash": "43840da11ff7aaa1",
-          "modified": "2026-12-05",
+          "hash": "fa95bbfa67abea53",
+          "modified": "2026-12-12",
           "draft": true
         },
         "ru": {
-          "hash": "f10a4918c7ebd50e",
-          "modified": "2026-12-05",
+          "hash": "c5fd1d5fa096d6a6",
+          "modified": "2026-12-12",
           "draft": true
         }
       }
@@ -1301,33 +1301,33 @@
       "order": 37,
       "locales": {
         "de": {
-          "hash": "aeb1ff5aad7c61ea",
-          "modified": "2026-12-05",
+          "hash": "1b05ffe7da311913",
+          "modified": "2026-12-12",
           "draft": true
         },
         "en": {
-          "hash": "7ef170954319596f",
-          "modified": "2026-12-05",
+          "hash": "14c06bcf302de9e7",
+          "modified": "2026-12-12",
           "draft": true
         },
         "es": {
-          "hash": "d09d31684ad88dfd",
-          "modified": "2026-12-05",
+          "hash": "fd6f5abd18ffd8b7",
+          "modified": "2026-12-12",
           "draft": true
         },
         "fr": {
-          "hash": "e71dfb630883c3b2",
-          "modified": "2026-12-05",
+          "hash": "25e3b3c7b99fdb1d",
+          "modified": "2026-12-12",
           "draft": true
         },
         "pt-BR": {
-          "hash": "91fe834adc0c7052",
-          "modified": "2026-12-05",
+          "hash": "5e245c47783366e0",
+          "modified": "2026-12-12",
           "draft": true
         },
         "ru": {
-          "hash": "6cf84fab1d9ce700",
-          "modified": "2026-12-05",
+          "hash": "0a93bf556045a11e",
+          "modified": "2026-12-12",
           "draft": true
         }
       }
@@ -1337,33 +1337,33 @@
       "order": 38,
       "locales": {
         "de": {
-          "hash": "d3c52b434f1c63e1",
-          "modified": "2026-12-05",
+          "hash": "2a73581ed592edec",
+          "modified": "2026-12-12",
           "draft": true
         },
         "en": {
-          "hash": "e0c1f6edad4d66ce",
-          "modified": "2026-12-08",
+          "hash": "d9ffe1dfe2a3e2e6",
+          "modified": "2026-12-12",
           "draft": true
         },
         "es": {
-          "hash": "6c734905ad8313f8",
-          "modified": "2026-12-05",
+          "hash": "11cd6089181d081b",
+          "modified": "2026-12-12",
           "draft": true
         },
         "fr": {
-          "hash": "21ccc81ed593d3ee",
-          "modified": "2026-12-05",
+          "hash": "928003db66b85342",
+          "modified": "2026-12-12",
           "draft": true
         },
         "pt-BR": {
-          "hash": "225b4ba9f7f5740a",
-          "modified": "2026-12-05",
+          "hash": "74f96ef8db7bd16f",
+          "modified": "2026-12-12",
           "draft": true
         },
         "ru": {
-          "hash": "1e210da4fc7c3bb1",
-          "modified": "2026-12-05",
+          "hash": "5325702098c50356",
+          "modified": "2026-12-12",
           "draft": true
         }
       }
@@ -1373,33 +1373,33 @@
       "order": 39,
       "locales": {
         "de": {
-          "hash": "023eb01d7975f2ee",
-          "modified": "2026-12-08",
+          "hash": "10595d1501188943",
+          "modified": "2026-12-12",
           "draft": true
         },
         "en": {
-          "hash": "5efa63d860864dbf",
-          "modified": "2026-12-05",
+          "hash": "59f493b9e70ee94a",
+          "modified": "2026-12-12",
           "draft": true
         },
         "es": {
-          "hash": "8563e999ee5b73f1",
-          "modified": "2026-12-05",
+          "hash": "99c6472506e7459f",
+          "modified": "2026-12-12",
           "draft": true
         },
         "fr": {
-          "hash": "45571d1282147947",
-          "modified": "2026-12-05",
+          "hash": "61787c3d73dd1916",
+          "modified": "2026-12-12",
           "draft": true
         },
         "pt-BR": {
-          "hash": "94e4cb1685d6f7eb",
-          "modified": "2026-12-05",
+          "hash": "2b5efc74f447cf6f",
+          "modified": "2026-12-12",
           "draft": true
         },
         "ru": {
-          "hash": "e0b64fbf1f390f76",
-          "modified": "2026-12-05",
+          "hash": "9a5e58263e0c43bc",
+          "modified": "2026-12-12",
           "draft": true
         }
       }
@@ -1409,33 +1409,33 @@
       "order": 40,
       "locales": {
         "de": {
-          "hash": "6bc84acc23114ecb",
-          "modified": "2026-12-05",
+          "hash": "b9eb23751f373b42",
+          "modified": "2026-12-12",
           "draft": true
         },
         "en": {
-          "hash": "5226090dbab1d863",
-          "modified": "2026-12-08",
+          "hash": "453919f230186e0b",
+          "modified": "2026-12-12",
           "draft": true
         },
         "es": {
-          "hash": "3e61fc2a0beb912d",
-          "modified": "2026-12-05",
+          "hash": "8f83043553081727",
+          "modified": "2026-12-12",
           "draft": true
         },
         "fr": {
-          "hash": "bde4eec78c67ce3b",
-          "modified": "2026-12-05",
+          "hash": "79be2b14f79f1447",
+          "modified": "2026-12-12",
           "draft": true
         },
         "pt-BR": {
-          "hash": "590e72ee256fa8bd",
-          "modified": "2026-12-05",
+          "hash": "658f45212300cca6",
+          "modified": "2026-12-12",
           "draft": true
         },
         "ru": {
-          "hash": "b7d3249875f07e22",
-          "modified": "2026-12-05",
+          "hash": "e014b857f9ac7520",
+          "modified": "2026-12-12",
           "draft": true
         }
       }
@@ -1445,33 +1445,33 @@
       "order": 41,
       "locales": {
         "de": {
-          "hash": "166b9827e221a3f9",
-          "modified": "2026-12-05",
+          "hash": "4b595182f91694ba",
+          "modified": "2026-12-12",
           "draft": true
         },
         "en": {
-          "hash": "d8835825b4b252b3",
-          "modified": "2026-12-05",
+          "hash": "a9fca4b4eca6f684",
+          "modified": "2026-12-12",
           "draft": true
         },
         "es": {
-          "hash": "b48aa2f71d023317",
-          "modified": "2026-12-05",
+          "hash": "dc46bd7fe98e06ff",
+          "modified": "2026-12-12",
           "draft": true
         },
         "fr": {
-          "hash": "383243ae2369e98b",
-          "modified": "2026-12-05",
+          "hash": "f98f73516938172d",
+          "modified": "2026-12-12",
           "draft": true
         },
         "pt-BR": {
-          "hash": "f3a532d92446681c",
-          "modified": "2026-12-05",
+          "hash": "603598a870d92e21",
+          "modified": "2026-12-12",
           "draft": true
         },
         "ru": {
-          "hash": "8ecac04c41c7e157",
-          "modified": "2026-12-05",
+          "hash": "6f21535135f15bb3",
+          "modified": "2026-12-12",
           "draft": true
         }
       }
@@ -1481,33 +1481,33 @@
       "order": 42,
       "locales": {
         "de": {
-          "hash": "f3967ef6e16b684b",
-          "modified": "2026-12-05",
+          "hash": "6993a385fbd27469",
+          "modified": "2026-12-12",
           "draft": true
         },
         "en": {
-          "hash": "00ef978d7c1eb4a3",
-          "modified": "2026-12-05",
+          "hash": "f83bd76bdfeeb2ef",
+          "modified": "2026-12-12",
           "draft": true
         },
         "es": {
-          "hash": "23f4f13ef044b8cf",
-          "modified": "2026-12-05",
+          "hash": "661edd14f39d1d91",
+          "modified": "2026-12-12",
           "draft": true
         },
         "fr": {
-          "hash": "8316f818a417c389",
-          "modified": "2026-12-05",
+          "hash": "e314d207af84c9af",
+          "modified": "2026-12-12",
           "draft": true
         },
         "pt-BR": {
-          "hash": "10e578dca0fc9086",
-          "modified": "2026-12-05",
+          "hash": "ef1a5d3c3d81e849",
+          "modified": "2026-12-12",
           "draft": true
         },
         "ru": {
-          "hash": "5106d4283127f7be",
-          "modified": "2026-12-05",
+          "hash": "8c8e18a85f367d09",
+          "modified": "2026-12-12",
           "draft": true
         }
       }
@@ -1517,33 +1517,33 @@
       "order": 43,
       "locales": {
         "de": {
-          "hash": "e7935763f0bad838",
-          "modified": "2026-12-06",
+          "hash": "7aa5ef38e666ae80",
+          "modified": "2026-12-12",
           "draft": true
         },
         "en": {
-          "hash": "26b6af188e046309",
-          "modified": "2026-12-05",
+          "hash": "82fce55d4963b13c",
+          "modified": "2026-12-12",
           "draft": true
         },
         "es": {
-          "hash": "2324632be6cf90ed",
-          "modified": "2026-12-05",
+          "hash": "01e47d33c3e86d52",
+          "modified": "2026-12-12",
           "draft": true
         },
         "fr": {
-          "hash": "0d90cb3a6b458617",
-          "modified": "2026-12-05",
+          "hash": "cd9a5b943483f8fe",
+          "modified": "2026-12-12",
           "draft": true
         },
         "pt-BR": {
-          "hash": "d23cb8936a5cebfc",
-          "modified": "2026-12-05",
+          "hash": "397d6b25db47f797",
+          "modified": "2026-12-12",
           "draft": true
         },
         "ru": {
-          "hash": "c8f87540112dab7c",
-          "modified": "2026-12-05",
+          "hash": "7f1d58c806cf2bb0",
+          "modified": "2026-12-12",
           "draft": true
         }
       }
@@ -1553,33 +1553,33 @@
       "order": 44,
       "locales": {
         "de": {
-          "hash": "f42ead0ed3115a47",
-          "modified": "2026-12-08",
+          "hash": "a1fe7a3445df0a04",
+          "modified": "2026-12-12",
           "draft": true
         },
         "en": {
-          "hash": "4242460ee591db95",
-          "modified": "2026-12-08",
+          "hash": "e850faee4771790d",
+          "modified": "2026-12-12",
           "draft": true
         },
         "es": {
-          "hash": "88d7b65b88496105",
-          "modified": "2026-12-08",
+          "hash": "635b1b4e154aa927",
+          "modified": "2026-12-12",
           "draft": true
         },
         "fr": {
-          "hash": "d858001a68db9fb8",
-          "modified": "2026-12-08",
+          "hash": "aa5f84b503bcee36",
+          "modified": "2026-12-12",
           "draft": true
         },
         "pt-BR": {
-          "hash": "2ca6fb79fd63672f",
-          "modified": "2026-12-08",
+          "hash": "bb9777e2f0bdbaa7",
+          "modified": "2026-12-12",
           "draft": true
         },
         "ru": {
-          "hash": "7efb28370aae548f",
-          "modified": "2026-12-08",
+          "hash": "8b34de7f176b48a8",
+          "modified": "2026-12-12",
           "draft": true
         }
       }

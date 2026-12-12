@@ -52,6 +52,7 @@ import {
   type ToolExport,
   type ToolsIndex,
 } from './docs.ts';
+import { liveReplay, type LiveStep, type ReplayWords } from './live.ts';
 import { videoOf, type MediaFile, type ToolMedia, type ToolVideo } from './media.ts';
 import { GUIDE_PAGES, guideTopics, type GuideTopic } from './guide.ts';
 
@@ -79,6 +80,11 @@ export interface SettingRow {
 export interface StepExample {
   readonly input?: ExamplePart;
   readonly result?: ExamplePart;
+  /**
+   * How the live tool makes this example again from its defaults: the tour's steps up to this one (liveReplay,
+   * src/lib/tools/live.ts); absent when the page cannot take one of them again.
+   */
+  readonly live?: readonly LiveStep[];
 }
 
 export interface ExamplePart {
@@ -453,6 +459,11 @@ export function toolPage(input: ToolPageInput): ToolPageModel {
   /** A field's name from the tool's catalogue (`ui:panes.result`), or undefined for any other place. */
   const fieldName = (at: unknown) =>
     typeof at === 'string' && at.startsWith('ui:') ? wordText(doc.ui[code]?.[at.slice(3)]) : undefined;
+  const replayWords: ReplayWords = {
+    ui: doc.ui[code],
+    kit: doc.kit[code],
+    number: value => new Intl.NumberFormat(`${locale}-u-nu-latn`).format(value),
+  };
   const part = (at: unknown, text: string, fallback: string): ExamplePart => {
     const name = fieldName(at);
     return { label: name ?? fallback, text, labelled: name !== undefined };
@@ -463,15 +474,25 @@ export function toolPage(input: ToolPageInput): ToolPageModel {
   const stepExample = (id: string | undefined): StepExample | undefined => {
     const match = /^step\.([^.]+)\.([^.]+)$/.exec(id ?? '');
     if (!match) return undefined;
-    const step = tours.find(tour => tour.id === match[1])?.steps.find(candidate => candidate.id === match[2]);
+    const steps = tours.find(tour => tour.id === match[1])?.steps ?? [];
+    const index = steps.findIndex(candidate => candidate.id === match[2]);
+    const step = steps[index];
     if (!step) return undefined;
     const typed = (step.do === 'paste' || step.do === 'type') && typeof step.text === 'string' && step.text.trim();
+    // A value checked in the field the step typed into is what was typed, not a result.
+    const own = JSON.stringify(step.at);
     const checked = step.expect?.find(
-      entry => typeof entry.value === 'string' && entry.value !== '' && !isInput(entry.at),
+      entry =>
+        typeof entry.value === 'string' &&
+        entry.value !== '' &&
+        !isInput(entry.at) &&
+        !(typed && JSON.stringify(entry.at) === own),
     );
+    const live = liveReplay(steps, index, replayWords);
     const example: StepExample = {
       ...(typed ? { input: part(step.at, step.text as string, words.live.input) } : {}),
       ...(checked ? { result: part(checked.at, checked.value as string, words.live.result) } : {}),
+      ...(live ? { live } : {}),
     };
     return example.input || example.result ? example : undefined;
   };
