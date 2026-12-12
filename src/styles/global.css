@@ -495,6 +495,83 @@
     animation: zoom-spin 0.8s linear infinite;
   }
 
+  /* The tool pages' "?" by the store card and its popover with the clip (src/components/tools/CardClip.astro). */
+  .clip-help {
+    display: inline-flex;
+    flex: none;
+    height: 1.5rem;
+    width: 1.5rem;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--border-strong);
+    border-radius: 9999px;
+    background: var(--card);
+    color: var(--muted-foreground);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    line-height: 1;
+    cursor: pointer;
+    transition:
+      color 0.2s,
+      border-color 0.2s;
+  }
+  .clip-help:hover,
+  .clip-help:focus-visible {
+    border-color: var(--accent);
+    color: var(--foreground);
+  }
+  /* A larger target for a finger, the same circle on screen. */
+  @media (pointer: coarse) {
+    .clip-help {
+      position: relative;
+    }
+    .clip-help::after {
+      content: '';
+      position: absolute;
+      inset: -0.625rem;
+    }
+  }
+  .clip-pop {
+    text-align: start;
+    hyphens: manual;
+    width: min(36rem, calc(100vw - 1rem));
+    max-height: calc(100dvh - 1rem);
+    overflow: auto;
+    padding: 1rem;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius);
+    background: var(--card);
+    color: var(--foreground);
+    box-shadow: var(--shadow-card);
+  }
+  .clip-video {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    margin-top: 0.75rem;
+    border: 1px solid var(--border);
+    border-radius: calc(var(--radius) - 0.25rem);
+    /* The film's own dark backdrop, until its poster comes. */
+    background: #0b1016;
+  }
+  .clip-close {
+    display: flex;
+    flex: none;
+    height: 2rem;
+    width: 2rem;
+    margin: -0.25rem -0.25rem 0 0;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9999px;
+    color: var(--muted-foreground);
+    cursor: pointer;
+  }
+  .clip-close:hover {
+    background: var(--surface-2);
+    color: var(--foreground);
+  }
+
   /* The hero's entrance, piece by piece. */
   .fade-up {
     opacity: 0;
@@ -573,7 +650,8 @@
   .btn,
   .card,
   .chip,
-  .zoom-badge {
+  .zoom-badge,
+  .clip-help {
     transition: none;
   }
   .zoom-spinner {

@@ -5,7 +5,7 @@
  */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { PROMO_FILM, PROMO_HOST, promoFor, type HostedPromo } from '../src/lib/promoVideo.ts';
+import { CARD_CLIPS, cardClipFor, PROMO_FILM, PROMO_HOST, promoFor, type HostedPromo } from '../src/lib/promoVideo.ts';
 
 const de: HostedPromo = {
   film: { url: 'promo.de.0123456789.mp4', bytes: 1 },
@@ -48,4 +48,19 @@ test('with a host a language it lacks falls back to English', () => {
   const p = promoFor('fr', 'https://files.example/promo/', { de });
   assert.equal(p.mp4, PROMO_FILM.mp4.url);
   assert.equal(p.language, 'en');
+});
+
+test('the tool pages’ card clip: every language its own file and poster on the host, none without a host', () => {
+  for (const locale of ['en', 'ru', 'de', 'es', 'fr', 'pt-BR'] as const) {
+    const clip = cardClipFor(locale);
+    assert.ok(clip);
+    assert.equal(clip.mp4, `https://media.devtab.dev/promo/${CARD_CLIPS[locale].mp4.url}`);
+    assert.match(clip.mp4, new RegExp(`/promo/card\\.${locale}\\.[0-9a-f]{10}\\.mp4$`));
+    assert.match(clip.poster, new RegExp(`/promo/card\\.${locale}\\.[0-9a-f]{10}\\.webp$`));
+    assert.equal(cardClipFor(locale, null), null);
+  }
+  assert.equal(
+    cardClipFor('de', 'https://files.example/promo/', { en: CARD_CLIPS.en })?.mp4.includes('card.en.'),
+    true,
+  );
 });

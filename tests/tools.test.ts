@@ -38,6 +38,7 @@ import {
   TITLE_MAX_CHARS,
   TITLE_MAX_PIXELS,
 } from '../src/lib/seo.ts';
+import { cardClipFor } from '../src/lib/promoVideo.ts';
 import { siteUrl } from '../src/lib/site.ts';
 import { storeUrl } from '../src/lib/store.ts';
 import { exportCode, LIMIT_NAME, type Catalogue, type ToolExport, type ToolsIndex } from '../src/lib/tools/docs.ts';
@@ -273,7 +274,17 @@ test('a draft shows its mark; every reference is resolved; every setting of the 
       // there and its subtitles from the site; a video it does not list would be a placeholder that says so.
       const demo = model.blocks.find(block => block.t === 'video');
       const video = demo?.t === 'video' ? videoOf(hostedMedia[page.id], demo.tour, locale, demo.tour) : undefined;
-      const players = tags(html, 'video');
+      // The store card's "?" (src/components/tools/CardClip.astro) has its own clips, apart from the tool's video: in
+      // the page's language, waiting (`preload="none"`, no poster until opened) and not playing by themselves.
+      const clips = tags(html, 'video').filter(tag => tag.get('class') === 'clip-video');
+      assert.ok(clips.length === 1 || clips.length === 2, `${where}: the band's clip, and the card's beside the text`);
+      for (const clip of clips) {
+        assert.equal(clip.get('src'), cardClipFor(locale)?.mp4, `${where}: the clip in the page's language`);
+        assert.equal(clip.get('preload'), 'none', `${where}: the clip waits`);
+        assert.equal(clip.get('poster'), undefined, `${where}: no poster before the clip is opened`);
+        assert.equal(clip.get('autoplay'), undefined, `${where}: the clip does not play by itself`);
+      }
+      const players = tags(html, 'video').filter(tag => tag.get('class') !== 'clip-video');
       assert.equal(players.length, video ? 1 : 0, `${where}: a player where the manifest has the video`);
       if (video) {
         assert.ok(video.mp4.url.startsWith(`${TOOL_MEDIA_HOST}tools/${page.id}/`), `${where}: the video's host`);

@@ -40,6 +40,11 @@ export default {
         body: 'Kostenlos, ohne Konto. Die Begleit-App für macOS und Linux öffnet Ihre Projekte.',
       },
       toolCard: { title: 'Dieses Tool in jedem neuen Tab', body: 'Offline, mit 40+ weiteren Tools. Kostenlos.' },
+      clip: {
+        open: 'Was ist DevTab.Dev? Ein kurzes Video',
+        caption: 'Ihre Shell, die Prüfung der Änderungen Ihres Agents und 40+ Tools, in jedem neuen Tab.',
+        label: 'DevTab.Dev bei der Arbeit, ohne Ton: das Terminal, die Prüfung von Änderungen, die Tools',
+      },
       toolBand: {
         title: 'Dieses Tool, in jedem neuen Tab.',
         body: 'Dasselbe Tool und 40+ weitere, offline, in DevTab.Dev. Kostenlos, ohne Konto.',

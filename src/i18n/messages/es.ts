@@ -43,6 +43,11 @@ export default {
         title: 'Esta herramienta en cada pestaña nueva',
         body: 'Sin conexión, con 40+ herramientas más. Gratis.',
       },
+      clip: {
+        open: '¿Qué es DevTab.Dev? Mira un vídeo corto',
+        caption: 'Tu shell, la revisión de lo que cambió tu agente y 40+ herramientas, en cada pestaña nueva.',
+        label: 'DevTab.Dev en acción, sin sonido: el terminal, la revisión de cambios, las herramientas',
+      },
       toolBand: {
         title: 'Esta herramienta, en cada pestaña nueva.',
         body: 'La misma herramienta y 40+ más, sin conexión, en DevTab.Dev. Gratis, sin cuenta.',

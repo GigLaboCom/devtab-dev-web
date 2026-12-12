@@ -41,6 +41,12 @@ const en = {
         body: 'Free, no account. The companion app for macOS and Linux opens your projects.',
       },
       toolCard: { title: 'This tool in every new tab', body: 'Offline, with 40+ more tools. Free.' },
+      /** The "?" on the tool pages' store card and its clip (src/components/tools/CardClip.astro). */
+      clip: {
+        open: 'What is DevTab.Dev? Watch a short clip',
+        caption: 'Your shell, a review of what your agent changed, and 40+ tools, in every new tab.',
+        label: 'DevTab.Dev at work, without sound: the terminal, a review of changes, the tools',
+      },
       toolBand: {
         title: 'This tool, in every new tab.',
         body: 'The same tool and 40+ more, offline, in DevTab.Dev. Free, no account.',

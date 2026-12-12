@@ -43,6 +43,11 @@ export default {
         title: 'Cet outil dans chaque nouvel onglet',
         body: 'Hors ligne, avec 40+ autres outils. Gratuit.',
       },
+      clip: {
+        open: 'Qu’est-ce que DevTab.Dev ? Une courte vidéo',
+        caption: 'Votre shell, la relecture des changements de votre agent et 40+ outils, dans chaque nouvel onglet.',
+        label: 'DevTab.Dev en action, sans son : le terminal, la relecture des changements, les outils',
+      },
       toolBand: {
         title: 'Cet outil, dans chaque nouvel onglet.',
         body: 'Le même outil et 40+ autres, hors ligne, dans DevTab.Dev. Gratuit, sans compte.',

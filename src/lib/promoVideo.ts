@@ -129,6 +129,59 @@ export const PROMO_HOSTED: Partial<Record<Locale, HostedPromo>> = {
   },
 };
 
+/**
+ * The tool pages' short clip, behind the "?" of the store card
+ * (src/components/tools/CardClip.astro): each language's film without its
+ * intro and outro, frames 92 to 1600 of the 30 fps master (3.07 s to
+ * 53.37 s: the terminal, the projects with the review of a diff, the tools),
+ * 50.3 s, 960×540, H.264 CRF 28, no sound, `+faststart`; its poster is the
+ * clip's first frame, WebP. Made 2026-12-12 from the films of 2026-12-11
+ * (docs repository: tasks/card-clip.done.md). All six on `PROMO_HOST`, none
+ * in git: about 1.9 MB each.
+ */
+export interface CardClip {
+  readonly mp4: PromoFile;
+  readonly poster: PromoFile;
+}
+
+export const CARD_CLIPS: Record<Locale, CardClip> = {
+  en: {
+    mp4: { url: 'card.en.8c9708a6e3.mp4', bytes: 1823907 },
+    poster: { url: 'card.en.4d7aca5f92.webp', bytes: 6774 },
+  },
+  ru: {
+    mp4: { url: 'card.ru.a9d7175a2e.mp4', bytes: 1953176 },
+    poster: { url: 'card.ru.84f80cd105.webp', bytes: 7694 },
+  },
+  de: {
+    mp4: { url: 'card.de.5cc0d5a2ec.mp4', bytes: 1901996 },
+    poster: { url: 'card.de.1640d05568.webp', bytes: 7164 },
+  },
+  es: {
+    mp4: { url: 'card.es.b6345d11df.mp4', bytes: 1957678 },
+    poster: { url: 'card.es.806c3995ef.webp', bytes: 7390 },
+  },
+  fr: {
+    mp4: { url: 'card.fr.ed42e8674f.mp4', bytes: 1912421 },
+    poster: { url: 'card.fr.2e7eb6543e.webp', bytes: 7526 },
+  },
+  'pt-BR': {
+    mp4: { url: 'card.pt-BR.3e426cbcad.mp4', bytes: 1968306 },
+    poster: { url: 'card.pt-BR.5a943ad7fd.webp', bytes: 7332 },
+  },
+};
+
+/** The card's clip and poster for a page's language (English if it has none), on the host; none without a host. */
+export function cardClipFor(
+  locale: Locale,
+  host: string | null = PROMO_HOST,
+  clips: Partial<Record<Locale, CardClip>> = CARD_CLIPS,
+): { readonly mp4: string; readonly poster: string } | null {
+  const clip = clips[locale] ?? clips.en;
+  if (!host || !clip) return null;
+  return { mp4: new URL(clip.mp4.url, host).href, poster: new URL(clip.poster.url, host).href };
+}
+
 /** The words of each language's subtitle track. */
 const TRACK_LABEL: Record<Locale, string> = {
   en: 'English',

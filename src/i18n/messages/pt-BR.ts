@@ -44,6 +44,11 @@ export default {
         title: 'Esta ferramenta em cada nova guia',
         body: 'Offline, com 40+ outras ferramentas. Grátis.',
       },
+      clip: {
+        open: 'O que é o DevTab.Dev? Veja um vídeo curto',
+        caption: 'Seu shell, a revisão do que seu agente mudou e 40+ ferramentas, em cada nova guia.',
+        label: 'DevTab.Dev em ação, sem som: o terminal, a revisão de mudanças, as ferramentas',
+      },
       toolBand: {
         title: 'Esta ferramenta, em cada nova guia.',
         body: 'A mesma ferramenta e 40+ outras, offline, no DevTab.Dev. Grátis, sem conta.',

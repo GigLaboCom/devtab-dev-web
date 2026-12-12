@@ -19,6 +19,7 @@ import LiveTool from '../../../components/tools/LiveTool.astro';
 import WithAside from '../../../components/WithAside.astro';
 import GetExtension from '../../../components/GetExtension.astro';
 import GetToast from '../../../components/GetToast.astro';
+import CardClip from '../../../components/tools/CardClip.astro';
 import { storeUrl } from '../../../lib/store';
 import { inlineText, type Block } from '../../../lib/tools/page';
 import { getRelativeLocaleUrl } from 'astro:i18n';
@@ -126,7 +127,10 @@ const breadcrumbs = [
         {storeUrl && (
           <div class="mt-14 flex flex-col items-center justify-between gap-5 rounded-2xl border border-border-strong bg-card px-6 py-7 text-center sm:flex-row sm:text-left">
             <div>
-              <p class="text-lg font-semibold tracking-tight">{get.toolBand.title}</p>
+              <div class="flex items-center justify-center gap-2 sm:justify-start">
+                <p class="text-lg font-semibold tracking-tight">{get.toolBand.title}</p>
+                <CardClip locale={locale} id="clip-band" class="lg:hidden" />
+              </div>
               <p class="mt-1 text-sm text-muted-foreground">{get.toolBand.body}</p>
             </div>
             <GetExtension locale={locale} label={getLabel} class="shrink-0" />
@@ -137,7 +141,10 @@ const breadcrumbs = [
         <div slot="aside" data-tool-aside class="hyphens-auto break-words">
           {storeUrl && (
             <div class="mb-8 hidden rounded-xl border border-hue-cyan/40 bg-linear-160 from-hue-cyan/6 to-hue-lime/6 p-5 lg:block">
-              <p class="font-semibold tracking-tight">{get.toolCard.title}</p>
+              <div class="flex items-start justify-between gap-3">
+                <p class="font-semibold tracking-tight">{get.toolCard.title}</p>
+                <CardClip locale={locale} id="clip-card" />
+              </div>
               <p class="mt-1.5 text-sm leading-relaxed text-muted-foreground">{get.toolCard.body}</p>
               <GetExtension locale={locale} label={getLabel} size="sm" class="mt-4 !items-start" />
             </div>
