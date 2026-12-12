@@ -1,6 +1,50 @@
 /* The room each live tool takes on its page, while the example stands in its place (src/components/tools/
-   LiveTool.astro): written by script/live-heights.ts, never by hand. Only with script: without, no tool comes. */
+   LiveTool.astro), at each width and code size (src/lib/codeFont.ts), the tallest of the languages and code fonts:
+   written by script/live-heights.ts, never by hand. Only with script: without, no tool comes. */
 @media (scripting: enabled) {
+  [data-code-size='12'] [data-live-tool='backslash-escape'] [data-live-box] { min-height: 1026px; }
+  [data-code-size='12'] [data-live-tool='base64'] [data-live-box] { min-height: 1042px; }
+  [data-code-size='12'] [data-live-tool='base64-file'] [data-live-box] { min-height: 768px; }
+  [data-code-size='12'] [data-live-tool='base64-image'] [data-live-box] { min-height: 906px; }
+  [data-code-size='12'] [data-live-tool='case'] [data-live-box] { min-height: 1280px; }
+  [data-code-size='12'] [data-live-tool='code-format'] [data-live-box] { min-height: 1154px; }
+  [data-code-size='12'] [data-live-tool='color'] [data-live-box] { min-height: 1056px; }
+  [data-code-size='12'] [data-live-tool='compress'] [data-live-box] { min-height: 620px; }
+  [data-code-size='12'] [data-live-tool='cron'] [data-live-box] { min-height: 742px; }
+  [data-code-size='12'] [data-live-tool='curl-to-code'] [data-live-box] { min-height: 986px; }
+  [data-code-size='12'] [data-live-tool='data-units'] [data-live-box] { min-height: 1818px; }
+  [data-code-size='12'] [data-live-tool='date-calc'] [data-live-box] { min-height: 972px; }
+  [data-code-size='12'] [data-live-tool='hash'] [data-live-box] { min-height: 866px; }
+  [data-code-size='12'] [data-live-tool='hex-ascii'] [data-live-box] { min-height: 1106px; }
+  [data-code-size='12'] [data-live-tool='html-entities'] [data-live-box] { min-height: 1042px; }
+  [data-code-size='12'] [data-live-tool='html-preview'] [data-live-box] { min-height: 484px; }
+  [data-code-size='12'] [data-live-tool='html-to-jsx'] [data-live-box] { min-height: 938px; }
+  [data-code-size='12'] [data-live-tool='image-convert'] [data-live-box] { min-height: 604px; }
+  [data-code-size='12'] [data-live-tool='json'] [data-live-box] { min-height: 1050px; }
+  [data-code-size='12'] [data-live-tool='json-csv'] [data-live-box] { min-height: 1266px; }
+  [data-code-size='12'] [data-live-tool='json-query'] [data-live-box] { min-height: 744px; }
+  [data-code-size='12'] [data-live-tool='json-schema'] [data-live-box] { min-height: 452px; }
+  [data-code-size='12'] [data-live-tool='json-to-code'] [data-live-box] { min-height: 1002px; }
+  [data-code-size='12'] [data-live-tool='jwt'] [data-live-box] { min-height: 816px; }
+  [data-code-size='12'] [data-live-tool='keys'] [data-live-box] { min-height: 4107px; }
+  [data-code-size='12'] [data-live-tool='lines'] [data-live-box] { min-height: 1606px; }
+  [data-code-size='12'] [data-live-tool='lorem-ipsum'] [data-live-box] { min-height: 406px; }
+  [data-code-size='12'] [data-live-tool='markdown-preview'] [data-live-box] { min-height: 846px; }
+  [data-code-size='12'] [data-live-tool='number-base'] [data-live-box] { min-height: 470px; }
+  [data-code-size='12'] [data-live-tool='password'] [data-live-box] { min-height: 678px; }
+  [data-code-size='12'] [data-live-tool='password-hash'] [data-live-box] { min-height: 774px; }
+  [data-code-size='12'] [data-live-tool='qr'] [data-live-box] { min-height: 816px; }
+  [data-code-size='12'] [data-live-tool='random-string'] [data-live-box] { min-height: 418px; }
+  [data-code-size='12'] [data-live-tool='regexp'] [data-live-box] { min-height: 1752px; }
+  [data-code-size='12'] [data-live-tool='sql-format'] [data-live-box] { min-height: 1102px; }
+  [data-code-size='12'] [data-live-tool='string-inspector'] [data-live-box] { min-height: 1389px; }
+  [data-code-size='12'] [data-live-tool='subnet'] [data-live-box] { min-height: 994px; }
+  [data-code-size='12'] [data-live-tool='svg-to-css'] [data-live-box] { min-height: 730px; }
+  [data-code-size='12'] [data-live-tool='unix-time'] [data-live-box] { min-height: 1232px; }
+  [data-code-size='12'] [data-live-tool='url'] [data-live-box] { min-height: 1002px; }
+  [data-code-size='12'] [data-live-tool='uuid'] [data-live-box] { min-height: 442px; }
+  [data-code-size='12'] [data-live-tool='x509'] [data-live-box] { min-height: 3130px; }
+  [data-code-size='12'] [data-live-tool='yaml-json'] [data-live-box] { min-height: 1082px; }
   [data-live-tool='backslash-escape'] [data-live-box] { min-height: 1026px; }
   [data-live-tool='base64'] [data-live-box] { min-height: 1042px; }
   [data-live-tool='base64-file'] [data-live-box] { min-height: 768px; }
@@ -22,7 +66,7 @@
   [data-live-tool='json'] [data-live-box] { min-height: 1050px; }
   [data-live-tool='json-csv'] [data-live-box] { min-height: 1266px; }
   [data-live-tool='json-query'] [data-live-box] { min-height: 744px; }
-  [data-live-tool='json-schema'] [data-live-box] { min-height: 412px; }
+  [data-live-tool='json-schema'] [data-live-box] { min-height: 452px; }
   [data-live-tool='json-to-code'] [data-live-box] { min-height: 1002px; }
   [data-live-tool='jwt'] [data-live-box] { min-height: 840px; }
   [data-live-tool='keys'] [data-live-box] { min-height: 4501px; }
@@ -36,15 +80,187 @@
   [data-live-tool='random-string'] [data-live-box] { min-height: 422px; }
   [data-live-tool='regexp'] [data-live-box] { min-height: 1768px; }
   [data-live-tool='sql-format'] [data-live-box] { min-height: 1102px; }
-  [data-live-tool='string-inspector'] [data-live-box] { min-height: 1400px; }
+  [data-live-tool='string-inspector'] [data-live-box] { min-height: 1405px; }
   [data-live-tool='subnet'] [data-live-box] { min-height: 994px; }
   [data-live-tool='svg-to-css'] [data-live-box] { min-height: 730px; }
   [data-live-tool='unix-time'] [data-live-box] { min-height: 1245px; }
   [data-live-tool='url'] [data-live-box] { min-height: 1002px; }
   [data-live-tool='uuid'] [data-live-box] { min-height: 444px; }
   [data-live-tool='x509'] [data-live-box] { min-height: 3312px; }
-  [data-live-tool='yaml-json'] [data-live-box] { min-height: 1042px; }
+  [data-live-tool='yaml-json'] [data-live-box] { min-height: 1082px; }
+  [data-code-size='14'] [data-live-tool='backslash-escape'] [data-live-box] { min-height: 1026px; }
+  [data-code-size='14'] [data-live-tool='base64'] [data-live-box] { min-height: 1042px; }
+  [data-code-size='14'] [data-live-tool='base64-file'] [data-live-box] { min-height: 774px; }
+  [data-code-size='14'] [data-live-tool='base64-image'] [data-live-box] { min-height: 914px; }
+  [data-code-size='14'] [data-live-tool='case'] [data-live-box] { min-height: 1358px; }
+  [data-code-size='14'] [data-live-tool='code-format'] [data-live-box] { min-height: 1154px; }
+  [data-code-size='14'] [data-live-tool='color'] [data-live-box] { min-height: 1206px; }
+  [data-code-size='14'] [data-live-tool='compress'] [data-live-box] { min-height: 628px; }
+  [data-code-size='14'] [data-live-tool='cron'] [data-live-box] { min-height: 742px; }
+  [data-code-size='14'] [data-live-tool='curl-to-code'] [data-live-box] { min-height: 986px; }
+  [data-code-size='14'] [data-live-tool='data-units'] [data-live-box] { min-height: 2090px; }
+  [data-code-size='14'] [data-live-tool='date-calc'] [data-live-box] { min-height: 992px; }
+  [data-code-size='14'] [data-live-tool='hash'] [data-live-box] { min-height: 974px; }
+  [data-code-size='14'] [data-live-tool='hex-ascii'] [data-live-box] { min-height: 1106px; }
+  [data-code-size='14'] [data-live-tool='html-entities'] [data-live-box] { min-height: 1042px; }
+  [data-code-size='14'] [data-live-tool='html-preview'] [data-live-box] { min-height: 484px; }
+  [data-code-size='14'] [data-live-tool='html-to-jsx'] [data-live-box] { min-height: 938px; }
+  [data-code-size='14'] [data-live-tool='image-convert'] [data-live-box] { min-height: 604px; }
+  [data-code-size='14'] [data-live-tool='json'] [data-live-box] { min-height: 1050px; }
+  [data-code-size='14'] [data-live-tool='json-csv'] [data-live-box] { min-height: 1266px; }
+  [data-code-size='14'] [data-live-tool='json-query'] [data-live-box] { min-height: 744px; }
+  [data-code-size='14'] [data-live-tool='json-schema'] [data-live-box] { min-height: 452px; }
+  [data-code-size='14'] [data-live-tool='json-to-code'] [data-live-box] { min-height: 1002px; }
+  [data-code-size='14'] [data-live-tool='jwt'] [data-live-box] { min-height: 886px; }
+  [data-code-size='14'] [data-live-tool='keys'] [data-live-box] { min-height: 4895px; }
+  [data-code-size='14'] [data-live-tool='lines'] [data-live-box] { min-height: 1606px; }
+  [data-code-size='14'] [data-live-tool='lorem-ipsum'] [data-live-box] { min-height: 406px; }
+  [data-code-size='14'] [data-live-tool='markdown-preview'] [data-live-box] { min-height: 846px; }
+  [data-code-size='14'] [data-live-tool='number-base'] [data-live-box] { min-height: 478px; }
+  [data-code-size='14'] [data-live-tool='password'] [data-live-box] { min-height: 678px; }
+  [data-code-size='14'] [data-live-tool='password-hash'] [data-live-box] { min-height: 774px; }
+  [data-code-size='14'] [data-live-tool='qr'] [data-live-box] { min-height: 816px; }
+  [data-code-size='14'] [data-live-tool='random-string'] [data-live-box] { min-height: 426px; }
+  [data-code-size='14'] [data-live-tool='regexp'] [data-live-box] { min-height: 1776px; }
+  [data-code-size='14'] [data-live-tool='sql-format'] [data-live-box] { min-height: 1102px; }
+  [data-code-size='14'] [data-live-tool='string-inspector'] [data-live-box] { min-height: 1421px; }
+  [data-code-size='14'] [data-live-tool='subnet'] [data-live-box] { min-height: 994px; }
+  [data-code-size='14'] [data-live-tool='svg-to-css'] [data-live-box] { min-height: 730px; }
+  [data-code-size='14'] [data-live-tool='unix-time'] [data-live-box] { min-height: 1258px; }
+  [data-code-size='14'] [data-live-tool='url'] [data-live-box] { min-height: 1002px; }
+  [data-code-size='14'] [data-live-tool='uuid'] [data-live-box] { min-height: 446px; }
+  [data-code-size='14'] [data-live-tool='x509'] [data-live-box] { min-height: 3524px; }
+  [data-code-size='14'] [data-live-tool='yaml-json'] [data-live-box] { min-height: 1082px; }
+  [data-code-size='16'] [data-live-tool='backslash-escape'] [data-live-box] { min-height: 1026px; }
+  [data-code-size='16'] [data-live-tool='base64'] [data-live-box] { min-height: 1042px; }
+  [data-code-size='16'] [data-live-tool='base64-file'] [data-live-box] { min-height: 804px; }
+  [data-code-size='16'] [data-live-tool='base64-image'] [data-live-box] { min-height: 922px; }
+  [data-code-size='16'] [data-live-tool='case'] [data-live-box] { min-height: 1412px; }
+  [data-code-size='16'] [data-live-tool='code-format'] [data-live-box] { min-height: 1154px; }
+  [data-code-size='16'] [data-live-tool='color'] [data-live-box] { min-height: 1322px; }
+  [data-code-size='16'] [data-live-tool='compress'] [data-live-box] { min-height: 636px; }
+  [data-code-size='16'] [data-live-tool='cron'] [data-live-box] { min-height: 752px; }
+  [data-code-size='16'] [data-live-tool='curl-to-code'] [data-live-box] { min-height: 986px; }
+  [data-code-size='16'] [data-live-tool='data-units'] [data-live-box] { min-height: 2356px; }
+  [data-code-size='16'] [data-live-tool='date-calc'] [data-live-box] { min-height: 996px; }
+  [data-code-size='16'] [data-live-tool='hash'] [data-live-box] { min-height: 1108px; }
+  [data-code-size='16'] [data-live-tool='hex-ascii'] [data-live-box] { min-height: 1106px; }
+  [data-code-size='16'] [data-live-tool='html-entities'] [data-live-box] { min-height: 1042px; }
+  [data-code-size='16'] [data-live-tool='html-preview'] [data-live-box] { min-height: 486px; }
+  [data-code-size='16'] [data-live-tool='html-to-jsx'] [data-live-box] { min-height: 938px; }
+  [data-code-size='16'] [data-live-tool='image-convert'] [data-live-box] { min-height: 604px; }
+  [data-code-size='16'] [data-live-tool='json'] [data-live-box] { min-height: 1050px; }
+  [data-code-size='16'] [data-live-tool='json-csv'] [data-live-box] { min-height: 1266px; }
+  [data-code-size='16'] [data-live-tool='json-query'] [data-live-box] { min-height: 744px; }
+  [data-code-size='16'] [data-live-tool='json-schema'] [data-live-box] { min-height: 456px; }
+  [data-code-size='16'] [data-live-tool='json-to-code'] [data-live-box] { min-height: 1002px; }
+  [data-code-size='16'] [data-live-tool='jwt'] [data-live-box] { min-height: 912px; }
+  [data-code-size='16'] [data-live-tool='keys'] [data-live-box] { min-height: 5337px; }
+  [data-code-size='16'] [data-live-tool='lines'] [data-live-box] { min-height: 1606px; }
+  [data-code-size='16'] [data-live-tool='lorem-ipsum'] [data-live-box] { min-height: 406px; }
+  [data-code-size='16'] [data-live-tool='markdown-preview'] [data-live-box] { min-height: 846px; }
+  [data-code-size='16'] [data-live-tool='number-base'] [data-live-box] { min-height: 486px; }
+  [data-code-size='16'] [data-live-tool='password'] [data-live-box] { min-height: 678px; }
+  [data-code-size='16'] [data-live-tool='password-hash'] [data-live-box] { min-height: 774px; }
+  [data-code-size='16'] [data-live-tool='qr'] [data-live-box] { min-height: 818px; }
+  [data-code-size='16'] [data-live-tool='random-string'] [data-live-box] { min-height: 454px; }
+  [data-code-size='16'] [data-live-tool='regexp'] [data-live-box] { min-height: 1790px; }
+  [data-code-size='16'] [data-live-tool='sql-format'] [data-live-box] { min-height: 1122px; }
+  [data-code-size='16'] [data-live-tool='string-inspector'] [data-live-box] { min-height: 1437px; }
+  [data-code-size='16'] [data-live-tool='subnet'] [data-live-box] { min-height: 994px; }
+  [data-code-size='16'] [data-live-tool='svg-to-css'] [data-live-box] { min-height: 732px; }
+  [data-code-size='16'] [data-live-tool='unix-time'] [data-live-box] { min-height: 1332px; }
+  [data-code-size='16'] [data-live-tool='url'] [data-live-box] { min-height: 1002px; }
+  [data-code-size='16'] [data-live-tool='uuid'] [data-live-box] { min-height: 448px; }
+  [data-code-size='16'] [data-live-tool='x509'] [data-live-box] { min-height: 4092px; }
+  [data-code-size='16'] [data-live-tool='yaml-json'] [data-live-box] { min-height: 1082px; }
+  [data-code-size='18'] [data-live-tool='backslash-escape'] [data-live-box] { min-height: 1026px; }
+  [data-code-size='18'] [data-live-tool='base64'] [data-live-box] { min-height: 1042px; }
+  [data-code-size='18'] [data-live-tool='base64-file'] [data-live-box] { min-height: 848px; }
+  [data-code-size='18'] [data-live-tool='base64-image'] [data-live-box] { min-height: 938px; }
+  [data-code-size='18'] [data-live-tool='case'] [data-live-box] { min-height: 1498px; }
+  [data-code-size='18'] [data-live-tool='code-format'] [data-live-box] { min-height: 1154px; }
+  [data-code-size='18'] [data-live-tool='color'] [data-live-box] { min-height: 1510px; }
+  [data-code-size='18'] [data-live-tool='compress'] [data-live-box] { min-height: 660px; }
+  [data-code-size='18'] [data-live-tool='cron'] [data-live-box] { min-height: 792px; }
+  [data-code-size='18'] [data-live-tool='curl-to-code'] [data-live-box] { min-height: 986px; }
+  [data-code-size='18'] [data-live-tool='data-units'] [data-live-box] { min-height: 2736px; }
+  [data-code-size='18'] [data-live-tool='date-calc'] [data-live-box] { min-height: 1008px; }
+  [data-code-size='18'] [data-live-tool='hash'] [data-live-box] { min-height: 1232px; }
+  [data-code-size='18'] [data-live-tool='hex-ascii'] [data-live-box] { min-height: 1106px; }
+  [data-code-size='18'] [data-live-tool='html-entities'] [data-live-box] { min-height: 1042px; }
+  [data-code-size='18'] [data-live-tool='html-preview'] [data-live-box] { min-height: 494px; }
+  [data-code-size='18'] [data-live-tool='html-to-jsx'] [data-live-box] { min-height: 938px; }
+  [data-code-size='18'] [data-live-tool='image-convert'] [data-live-box] { min-height: 604px; }
+  [data-code-size='18'] [data-live-tool='json'] [data-live-box] { min-height: 1050px; }
+  [data-code-size='18'] [data-live-tool='json-csv'] [data-live-box] { min-height: 1266px; }
+  [data-code-size='18'] [data-live-tool='json-query'] [data-live-box] { min-height: 744px; }
+  [data-code-size='18'] [data-live-tool='json-schema'] [data-live-box] { min-height: 472px; }
+  [data-code-size='18'] [data-live-tool='json-to-code'] [data-live-box] { min-height: 1002px; }
+  [data-code-size='18'] [data-live-tool='jwt'] [data-live-box] { min-height: 992px; }
+  [data-code-size='18'] [data-live-tool='keys'] [data-live-box] { min-height: 6161px; }
+  [data-code-size='18'] [data-live-tool='lines'] [data-live-box] { min-height: 1606px; }
+  [data-code-size='18'] [data-live-tool='lorem-ipsum'] [data-live-box] { min-height: 406px; }
+  [data-code-size='18'] [data-live-tool='markdown-preview'] [data-live-box] { min-height: 846px; }
+  [data-code-size='18'] [data-live-tool='number-base'] [data-live-box] { min-height: 502px; }
+  [data-code-size='18'] [data-live-tool='password'] [data-live-box] { min-height: 682px; }
+  [data-code-size='18'] [data-live-tool='password-hash'] [data-live-box] { min-height: 774px; }
+  [data-code-size='18'] [data-live-tool='qr'] [data-live-box] { min-height: 826px; }
+  [data-code-size='18'] [data-live-tool='random-string'] [data-live-box] { min-height: 466px; }
+  [data-code-size='18'] [data-live-tool='regexp'] [data-live-box] { min-height: 1852px; }
+  [data-code-size='18'] [data-live-tool='sql-format'] [data-live-box] { min-height: 1102px; }
+  [data-code-size='18'] [data-live-tool='string-inspector'] [data-live-box] { min-height: 1477px; }
+  [data-code-size='18'] [data-live-tool='subnet'] [data-live-box] { min-height: 994px; }
+  [data-code-size='18'] [data-live-tool='svg-to-css'] [data-live-box] { min-height: 740px; }
+  [data-code-size='18'] [data-live-tool='unix-time'] [data-live-box] { min-height: 1420px; }
+  [data-code-size='18'] [data-live-tool='url'] [data-live-box] { min-height: 1002px; }
+  [data-code-size='18'] [data-live-tool='uuid'] [data-live-box] { min-height: 452px; }
+  [data-code-size='18'] [data-live-tool='x509'] [data-live-box] { min-height: 4620px; }
+  [data-code-size='18'] [data-live-tool='yaml-json'] [data-live-box] { min-height: 1082px; }
   @media (width >= 48rem) {
+    [data-code-size='12'] [data-live-tool='backslash-escape'] [data-live-box] { min-height: 538px; }
+    [data-code-size='12'] [data-live-tool='base64'] [data-live-box] { min-height: 538px; }
+    [data-code-size='12'] [data-live-tool='base64-file'] [data-live-box] { min-height: 526px; }
+    [data-code-size='12'] [data-live-tool='base64-image'] [data-live-box] { min-height: 498px; }
+    [data-code-size='12'] [data-live-tool='case'] [data-live-box] { min-height: 1240px; }
+    [data-code-size='12'] [data-live-tool='code-format'] [data-live-box] { min-height: 582px; }
+    [data-code-size='12'] [data-live-tool='color'] [data-live-box] { min-height: 830px; }
+    [data-code-size='12'] [data-live-tool='compress'] [data-live-box] { min-height: 372px; }
+    [data-code-size='12'] [data-live-tool='cron'] [data-live-box] { min-height: 636px; }
+    [data-code-size='12'] [data-live-tool='curl-to-code'] [data-live-box] { min-height: 542px; }
+    [data-code-size='12'] [data-live-tool='data-units'] [data-live-box] { min-height: 1460px; }
+    [data-code-size='12'] [data-live-tool='date-calc'] [data-live-box] { min-height: 740px; }
+    [data-code-size='12'] [data-live-tool='hash'] [data-live-box] { min-height: 582px; }
+    [data-code-size='12'] [data-live-tool='hex-ascii'] [data-live-box] { min-height: 562px; }
+    [data-code-size='12'] [data-live-tool='html-entities'] [data-live-box] { min-height: 538px; }
+    [data-code-size='12'] [data-live-tool='html-preview'] [data-live-box] { min-height: 328px; }
+    [data-code-size='12'] [data-live-tool='html-to-jsx'] [data-live-box] { min-height: 514px; }
+    [data-code-size='12'] [data-live-tool='image-convert'] [data-live-box] { min-height: 384px; }
+    [data-code-size='12'] [data-live-tool='json'] [data-live-box] { min-height: 538px; }
+    [data-code-size='12'] [data-live-tool='json-csv'] [data-live-box] { min-height: 690px; }
+    [data-code-size='12'] [data-live-tool='json-query'] [data-live-box] { min-height: 598px; }
+    [data-code-size='12'] [data-live-tool='json-schema'] [data-live-box] { min-height: 266px; }
+    [data-code-size='12'] [data-live-tool='json-to-code'] [data-live-box] { min-height: 538px; }
+    [data-code-size='12'] [data-live-tool='jwt'] [data-live-box] { min-height: 496px; }
+    [data-code-size='12'] [data-live-tool='keys'] [data-live-box] { min-height: 663px; }
+    [data-code-size='12'] [data-live-tool='lines'] [data-live-box] { min-height: 848px; }
+    [data-code-size='12'] [data-live-tool='lorem-ipsum'] [data-live-box] { min-height: 282px; }
+    [data-code-size='12'] [data-live-tool='markdown-preview'] [data-live-box] { min-height: 446px; }
+    [data-code-size='12'] [data-live-tool='number-base'] [data-live-box] { min-height: 430px; }
+    [data-code-size='12'] [data-live-tool='password'] [data-live-box] { min-height: 450px; }
+    [data-code-size='12'] [data-live-tool='password-hash'] [data-live-box] { min-height: 560px; }
+    [data-code-size='12'] [data-live-tool='qr'] [data-live-box] { min-height: 631px; }
+    [data-code-size='12'] [data-live-tool='random-string'] [data-live-box] { min-height: 360px; }
+    [data-code-size='12'] [data-live-tool='regexp'] [data-live-box] { min-height: 1242px; }
+    [data-code-size='12'] [data-live-tool='sql-format'] [data-live-box] { min-height: 598px; }
+    [data-code-size='12'] [data-live-tool='string-inspector'] [data-live-box] { min-height: 1353px; }
+    [data-code-size='12'] [data-live-tool='subnet'] [data-live-box] { min-height: 566px; }
+    [data-code-size='12'] [data-live-tool='svg-to-css'] [data-live-box] { min-height: 538px; }
+    [data-code-size='12'] [data-live-tool='unix-time'] [data-live-box] { min-height: 1172px; }
+    [data-code-size='12'] [data-live-tool='url'] [data-live-box] { min-height: 498px; }
+    [data-code-size='12'] [data-live-tool='uuid'] [data-live-box] { min-height: 376px; }
+    [data-code-size='12'] [data-live-tool='x509'] [data-live-box] { min-height: 2522px; }
+    [data-code-size='12'] [data-live-tool='yaml-json'] [data-live-box] { min-height: 558px; }
     [data-live-tool='backslash-escape'] [data-live-box] { min-height: 538px; }
     [data-live-tool='base64'] [data-live-box] { min-height: 538px; }
     [data-live-tool='base64-file'] [data-live-box] { min-height: 526px; }
@@ -66,7 +282,7 @@
     [data-live-tool='json'] [data-live-box] { min-height: 538px; }
     [data-live-tool='json-csv'] [data-live-box] { min-height: 690px; }
     [data-live-tool='json-query'] [data-live-box] { min-height: 598px; }
-    [data-live-tool='json-schema'] [data-live-box] { min-height: 226px; }
+    [data-live-tool='json-schema'] [data-live-box] { min-height: 266px; }
     [data-live-tool='json-to-code'] [data-live-box] { min-height: 538px; }
     [data-live-tool='jwt'] [data-live-box] { min-height: 508px; }
     [data-live-tool='keys'] [data-live-box] { min-height: 717px; }
@@ -80,23 +296,195 @@
     [data-live-tool='random-string'] [data-live-box] { min-height: 362px; }
     [data-live-tool='regexp'] [data-live-box] { min-height: 1242px; }
     [data-live-tool='sql-format'] [data-live-box] { min-height: 598px; }
-    [data-live-tool='string-inspector'] [data-live-box] { min-height: 1364px; }
+    [data-live-tool='string-inspector'] [data-live-box] { min-height: 1369px; }
     [data-live-tool='subnet'] [data-live-box] { min-height: 566px; }
     [data-live-tool='svg-to-css'] [data-live-box] { min-height: 538px; }
     [data-live-tool='unix-time'] [data-live-box] { min-height: 1185px; }
     [data-live-tool='url'] [data-live-box] { min-height: 498px; }
     [data-live-tool='uuid'] [data-live-box] { min-height: 378px; }
     [data-live-tool='x509'] [data-live-box] { min-height: 2600px; }
-    [data-live-tool='yaml-json'] [data-live-box] { min-height: 538px; }
+    [data-live-tool='yaml-json'] [data-live-box] { min-height: 558px; }
+    [data-code-size='14'] [data-live-tool='backslash-escape'] [data-live-box] { min-height: 538px; }
+    [data-code-size='14'] [data-live-tool='base64'] [data-live-box] { min-height: 538px; }
+    [data-code-size='14'] [data-live-tool='base64-file'] [data-live-box] { min-height: 526px; }
+    [data-code-size='14'] [data-live-tool='base64-image'] [data-live-box] { min-height: 498px; }
+    [data-code-size='14'] [data-live-tool='case'] [data-live-box] { min-height: 1318px; }
+    [data-code-size='14'] [data-live-tool='code-format'] [data-live-box] { min-height: 582px; }
+    [data-code-size='14'] [data-live-tool='color'] [data-live-box] { min-height: 830px; }
+    [data-code-size='14'] [data-live-tool='compress'] [data-live-box] { min-height: 380px; }
+    [data-code-size='14'] [data-live-tool='cron'] [data-live-box] { min-height: 636px; }
+    [data-code-size='14'] [data-live-tool='curl-to-code'] [data-live-box] { min-height: 542px; }
+    [data-code-size='14'] [data-live-tool='data-units'] [data-live-box] { min-height: 1544px; }
+    [data-code-size='14'] [data-live-tool='date-calc'] [data-live-box] { min-height: 740px; }
+    [data-code-size='14'] [data-live-tool='hash'] [data-live-box] { min-height: 604px; }
+    [data-code-size='14'] [data-live-tool='hex-ascii'] [data-live-box] { min-height: 562px; }
+    [data-code-size='14'] [data-live-tool='html-entities'] [data-live-box] { min-height: 538px; }
+    [data-code-size='14'] [data-live-tool='html-preview'] [data-live-box] { min-height: 328px; }
+    [data-code-size='14'] [data-live-tool='html-to-jsx'] [data-live-box] { min-height: 514px; }
+    [data-code-size='14'] [data-live-tool='image-convert'] [data-live-box] { min-height: 384px; }
+    [data-code-size='14'] [data-live-tool='json'] [data-live-box] { min-height: 538px; }
+    [data-code-size='14'] [data-live-tool='json-csv'] [data-live-box] { min-height: 690px; }
+    [data-code-size='14'] [data-live-tool='json-query'] [data-live-box] { min-height: 598px; }
+    [data-code-size='14'] [data-live-tool='json-schema'] [data-live-box] { min-height: 266px; }
+    [data-code-size='14'] [data-live-tool='json-to-code'] [data-live-box] { min-height: 538px; }
+    [data-code-size='14'] [data-live-tool='jwt'] [data-live-box] { min-height: 520px; }
+    [data-code-size='14'] [data-live-tool='keys'] [data-live-box] { min-height: 765px; }
+    [data-code-size='14'] [data-live-tool='lines'] [data-live-box] { min-height: 848px; }
+    [data-code-size='14'] [data-live-tool='lorem-ipsum'] [data-live-box] { min-height: 282px; }
+    [data-code-size='14'] [data-live-tool='markdown-preview'] [data-live-box] { min-height: 446px; }
+    [data-code-size='14'] [data-live-tool='number-base'] [data-live-box] { min-height: 438px; }
+    [data-code-size='14'] [data-live-tool='password'] [data-live-box] { min-height: 450px; }
+    [data-code-size='14'] [data-live-tool='password-hash'] [data-live-box] { min-height: 560px; }
+    [data-code-size='14'] [data-live-tool='qr'] [data-live-box] { min-height: 631px; }
+    [data-code-size='14'] [data-live-tool='random-string'] [data-live-box] { min-height: 364px; }
+    [data-code-size='14'] [data-live-tool='regexp'] [data-live-box] { min-height: 1242px; }
+    [data-code-size='14'] [data-live-tool='sql-format'] [data-live-box] { min-height: 598px; }
+    [data-code-size='14'] [data-live-tool='string-inspector'] [data-live-box] { min-height: 1385px; }
+    [data-code-size='14'] [data-live-tool='subnet'] [data-live-box] { min-height: 566px; }
+    [data-code-size='14'] [data-live-tool='svg-to-css'] [data-live-box] { min-height: 538px; }
+    [data-code-size='14'] [data-live-tool='unix-time'] [data-live-box] { min-height: 1198px; }
+    [data-code-size='14'] [data-live-tool='url'] [data-live-box] { min-height: 498px; }
+    [data-code-size='14'] [data-live-tool='uuid'] [data-live-box] { min-height: 380px; }
+    [data-code-size='14'] [data-live-tool='x509'] [data-live-box] { min-height: 2686px; }
+    [data-code-size='14'] [data-live-tool='yaml-json'] [data-live-box] { min-height: 558px; }
+    [data-code-size='16'] [data-live-tool='backslash-escape'] [data-live-box] { min-height: 538px; }
+    [data-code-size='16'] [data-live-tool='base64'] [data-live-box] { min-height: 538px; }
+    [data-code-size='16'] [data-live-tool='base64-file'] [data-live-box] { min-height: 526px; }
+    [data-code-size='16'] [data-live-tool='base64-image'] [data-live-box] { min-height: 498px; }
+    [data-code-size='16'] [data-live-tool='case'] [data-live-box] { min-height: 1372px; }
+    [data-code-size='16'] [data-live-tool='code-format'] [data-live-box] { min-height: 582px; }
+    [data-code-size='16'] [data-live-tool='color'] [data-live-box] { min-height: 830px; }
+    [data-code-size='16'] [data-live-tool='compress'] [data-live-box] { min-height: 386px; }
+    [data-code-size='16'] [data-live-tool='cron'] [data-live-box] { min-height: 646px; }
+    [data-code-size='16'] [data-live-tool='curl-to-code'] [data-live-box] { min-height: 542px; }
+    [data-code-size='16'] [data-live-tool='data-units'] [data-live-box] { min-height: 1676px; }
+    [data-code-size='16'] [data-live-tool='date-calc'] [data-live-box] { min-height: 740px; }
+    [data-code-size='16'] [data-live-tool='hash'] [data-live-box] { min-height: 668px; }
+    [data-code-size='16'] [data-live-tool='hex-ascii'] [data-live-box] { min-height: 562px; }
+    [data-code-size='16'] [data-live-tool='html-entities'] [data-live-box] { min-height: 538px; }
+    [data-code-size='16'] [data-live-tool='html-preview'] [data-live-box] { min-height: 328px; }
+    [data-code-size='16'] [data-live-tool='html-to-jsx'] [data-live-box] { min-height: 514px; }
+    [data-code-size='16'] [data-live-tool='image-convert'] [data-live-box] { min-height: 384px; }
+    [data-code-size='16'] [data-live-tool='json'] [data-live-box] { min-height: 538px; }
+    [data-code-size='16'] [data-live-tool='json-csv'] [data-live-box] { min-height: 690px; }
+    [data-code-size='16'] [data-live-tool='json-query'] [data-live-box] { min-height: 598px; }
+    [data-code-size='16'] [data-live-tool='json-schema'] [data-live-box] { min-height: 268px; }
+    [data-code-size='16'] [data-live-tool='json-to-code'] [data-live-box] { min-height: 538px; }
+    [data-code-size='16'] [data-live-tool='jwt'] [data-live-box] { min-height: 532px; }
+    [data-code-size='16'] [data-live-tool='keys'] [data-live-box] { min-height: 841px; }
+    [data-code-size='16'] [data-live-tool='lines'] [data-live-box] { min-height: 848px; }
+    [data-code-size='16'] [data-live-tool='lorem-ipsum'] [data-live-box] { min-height: 282px; }
+    [data-code-size='16'] [data-live-tool='markdown-preview'] [data-live-box] { min-height: 446px; }
+    [data-code-size='16'] [data-live-tool='number-base'] [data-live-box] { min-height: 446px; }
+    [data-code-size='16'] [data-live-tool='password'] [data-live-box] { min-height: 450px; }
+    [data-code-size='16'] [data-live-tool='password-hash'] [data-live-box] { min-height: 560px; }
+    [data-code-size='16'] [data-live-tool='qr'] [data-live-box] { min-height: 631px; }
+    [data-code-size='16'] [data-live-tool='random-string'] [data-live-box] { min-height: 366px; }
+    [data-code-size='16'] [data-live-tool='regexp'] [data-live-box] { min-height: 1250px; }
+    [data-code-size='16'] [data-live-tool='sql-format'] [data-live-box] { min-height: 598px; }
+    [data-code-size='16'] [data-live-tool='string-inspector'] [data-live-box] { min-height: 1401px; }
+    [data-code-size='16'] [data-live-tool='subnet'] [data-live-box] { min-height: 566px; }
+    [data-code-size='16'] [data-live-tool='svg-to-css'] [data-live-box] { min-height: 538px; }
+    [data-code-size='16'] [data-live-tool='unix-time'] [data-live-box] { min-height: 1224px; }
+    [data-code-size='16'] [data-live-tool='url'] [data-live-box] { min-height: 498px; }
+    [data-code-size='16'] [data-live-tool='uuid'] [data-live-box] { min-height: 382px; }
+    [data-code-size='16'] [data-live-tool='x509'] [data-live-box] { min-height: 2852px; }
+    [data-code-size='16'] [data-live-tool='yaml-json'] [data-live-box] { min-height: 558px; }
+    [data-code-size='18'] [data-live-tool='backslash-escape'] [data-live-box] { min-height: 538px; }
+    [data-code-size='18'] [data-live-tool='base64'] [data-live-box] { min-height: 538px; }
+    [data-code-size='18'] [data-live-tool='base64-file'] [data-live-box] { min-height: 526px; }
+    [data-code-size='18'] [data-live-tool='base64-image'] [data-live-box] { min-height: 498px; }
+    [data-code-size='18'] [data-live-tool='case'] [data-live-box] { min-height: 1458px; }
+    [data-code-size='18'] [data-live-tool='code-format'] [data-live-box] { min-height: 582px; }
+    [data-code-size='18'] [data-live-tool='color'] [data-live-box] { min-height: 870px; }
+    [data-code-size='18'] [data-live-tool='compress'] [data-live-box] { min-height: 402px; }
+    [data-code-size='18'] [data-live-tool='cron'] [data-live-box] { min-height: 686px; }
+    [data-code-size='18'] [data-live-tool='curl-to-code'] [data-live-box] { min-height: 542px; }
+    [data-code-size='18'] [data-live-tool='data-units'] [data-live-box] { min-height: 1908px; }
+    [data-code-size='18'] [data-live-tool='date-calc'] [data-live-box] { min-height: 748px; }
+    [data-code-size='18'] [data-live-tool='hash'] [data-live-box] { min-height: 712px; }
+    [data-code-size='18'] [data-live-tool='hex-ascii'] [data-live-box] { min-height: 562px; }
+    [data-code-size='18'] [data-live-tool='html-entities'] [data-live-box] { min-height: 538px; }
+    [data-code-size='18'] [data-live-tool='html-preview'] [data-live-box] { min-height: 328px; }
+    [data-code-size='18'] [data-live-tool='html-to-jsx'] [data-live-box] { min-height: 514px; }
+    [data-code-size='18'] [data-live-tool='image-convert'] [data-live-box] { min-height: 384px; }
+    [data-code-size='18'] [data-live-tool='json'] [data-live-box] { min-height: 538px; }
+    [data-code-size='18'] [data-live-tool='json-csv'] [data-live-box] { min-height: 690px; }
+    [data-code-size='18'] [data-live-tool='json-query'] [data-live-box] { min-height: 598px; }
+    [data-code-size='18'] [data-live-tool='json-schema'] [data-live-box] { min-height: 276px; }
+    [data-code-size='18'] [data-live-tool='json-to-code'] [data-live-box] { min-height: 538px; }
+    [data-code-size='18'] [data-live-tool='jwt'] [data-live-box] { min-height: 584px; }
+    [data-code-size='18'] [data-live-tool='keys'] [data-live-box] { min-height: 905px; }
+    [data-code-size='18'] [data-live-tool='lines'] [data-live-box] { min-height: 848px; }
+    [data-code-size='18'] [data-live-tool='lorem-ipsum'] [data-live-box] { min-height: 282px; }
+    [data-code-size='18'] [data-live-tool='markdown-preview'] [data-live-box] { min-height: 446px; }
+    [data-code-size='18'] [data-live-tool='number-base'] [data-live-box] { min-height: 462px; }
+    [data-code-size='18'] [data-live-tool='password'] [data-live-box] { min-height: 450px; }
+    [data-code-size='18'] [data-live-tool='password-hash'] [data-live-box] { min-height: 560px; }
+    [data-code-size='18'] [data-live-tool='qr'] [data-live-box] { min-height: 631px; }
+    [data-code-size='18'] [data-live-tool='random-string'] [data-live-box] { min-height: 398px; }
+    [data-code-size='18'] [data-live-tool='regexp'] [data-live-box] { min-height: 1286px; }
+    [data-code-size='18'] [data-live-tool='sql-format'] [data-live-box] { min-height: 598px; }
+    [data-code-size='18'] [data-live-tool='string-inspector'] [data-live-box] { min-height: 1441px; }
+    [data-code-size='18'] [data-live-tool='subnet'] [data-live-box] { min-height: 566px; }
+    [data-code-size='18'] [data-live-tool='svg-to-css'] [data-live-box] { min-height: 538px; }
+    [data-code-size='18'] [data-live-tool='unix-time'] [data-live-box] { min-height: 1276px; }
+    [data-code-size='18'] [data-live-tool='url'] [data-live-box] { min-height: 498px; }
+    [data-code-size='18'] [data-live-tool='uuid'] [data-live-box] { min-height: 386px; }
+    [data-code-size='18'] [data-live-tool='x509'] [data-live-box] { min-height: 3472px; }
+    [data-code-size='18'] [data-live-tool='yaml-json'] [data-live-box] { min-height: 558px; }
   }
   @media (width >= 64rem) {
+    [data-code-size='12'] [data-live-tool='backslash-escape'] [data-live-box] { min-height: 538px; }
+    [data-code-size='12'] [data-live-tool='base64'] [data-live-box] { min-height: 538px; }
+    [data-code-size='12'] [data-live-tool='base64-file'] [data-live-box] { min-height: 526px; }
+    [data-code-size='12'] [data-live-tool='base64-image'] [data-live-box] { min-height: 498px; }
+    [data-code-size='12'] [data-live-tool='case'] [data-live-box] { min-height: 1240px; }
+    [data-code-size='12'] [data-live-tool='code-format'] [data-live-box] { min-height: 622px; }
+    [data-code-size='12'] [data-live-tool='color'] [data-live-box] { min-height: 850px; }
+    [data-code-size='12'] [data-live-tool='compress'] [data-live-box] { min-height: 412px; }
+    [data-code-size='12'] [data-live-tool='cron'] [data-live-box] { min-height: 636px; }
+    [data-code-size='12'] [data-live-tool='curl-to-code'] [data-live-box] { min-height: 542px; }
+    [data-code-size='12'] [data-live-tool='data-units'] [data-live-box] { min-height: 1460px; }
+    [data-code-size='12'] [data-live-tool='date-calc'] [data-live-box] { min-height: 740px; }
+    [data-code-size='12'] [data-live-tool='hash'] [data-live-box] { min-height: 582px; }
+    [data-code-size='12'] [data-live-tool='hex-ascii'] [data-live-box] { min-height: 602px; }
+    [data-code-size='12'] [data-live-tool='html-entities'] [data-live-box] { min-height: 538px; }
+    [data-code-size='12'] [data-live-tool='html-preview'] [data-live-box] { min-height: 356px; }
+    [data-code-size='12'] [data-live-tool='html-to-jsx'] [data-live-box] { min-height: 514px; }
+    [data-code-size='12'] [data-live-tool='image-convert'] [data-live-box] { min-height: 384px; }
+    [data-code-size='12'] [data-live-tool='json'] [data-live-box] { min-height: 538px; }
+    [data-code-size='12'] [data-live-tool='json-csv'] [data-live-box] { min-height: 714px; }
+    [data-code-size='12'] [data-live-tool='json-query'] [data-live-box] { min-height: 598px; }
+    [data-code-size='12'] [data-live-tool='json-schema'] [data-live-box] { min-height: 266px; }
+    [data-code-size='12'] [data-live-tool='json-to-code'] [data-live-box] { min-height: 538px; }
+    [data-code-size='12'] [data-live-tool='jwt'] [data-live-box] { min-height: 496px; }
+    [data-code-size='12'] [data-live-tool='keys'] [data-live-box] { min-height: 713px; }
+    [data-code-size='12'] [data-live-tool='lines'] [data-live-box] { min-height: 896px; }
+    [data-code-size='12'] [data-live-tool='lorem-ipsum'] [data-live-box] { min-height: 302px; }
+    [data-code-size='12'] [data-live-tool='markdown-preview'] [data-live-box] { min-height: 446px; }
+    [data-code-size='12'] [data-live-tool='number-base'] [data-live-box] { min-height: 430px; }
+    [data-code-size='12'] [data-live-tool='password'] [data-live-box] { min-height: 470px; }
+    [data-code-size='12'] [data-live-tool='password-hash'] [data-live-box] { min-height: 580px; }
+    [data-code-size='12'] [data-live-tool='qr'] [data-live-box] { min-height: 599px; }
+    [data-code-size='12'] [data-live-tool='random-string'] [data-live-box] { min-height: 360px; }
+    [data-code-size='12'] [data-live-tool='regexp'] [data-live-box] { min-height: 1242px; }
+    [data-code-size='12'] [data-live-tool='sql-format'] [data-live-box] { min-height: 616px; }
+    [data-code-size='12'] [data-live-tool='string-inspector'] [data-live-box] { min-height: 1353px; }
+    [data-code-size='12'] [data-live-tool='subnet'] [data-live-box] { min-height: 566px; }
+    [data-code-size='12'] [data-live-tool='svg-to-css'] [data-live-box] { min-height: 538px; }
+    [data-code-size='12'] [data-live-tool='unix-time'] [data-live-box] { min-height: 1212px; }
+    [data-code-size='12'] [data-live-tool='url'] [data-live-box] { min-height: 538px; }
+    [data-code-size='12'] [data-live-tool='uuid'] [data-live-box] { min-height: 376px; }
+    [data-code-size='12'] [data-live-tool='x509'] [data-live-box] { min-height: 2522px; }
+    [data-code-size='12'] [data-live-tool='yaml-json'] [data-live-box] { min-height: 578px; }
     [data-live-tool='backslash-escape'] [data-live-box] { min-height: 538px; }
     [data-live-tool='base64'] [data-live-box] { min-height: 538px; }
     [data-live-tool='base64-file'] [data-live-box] { min-height: 526px; }
     [data-live-tool='base64-image'] [data-live-box] { min-height: 498px; }
     [data-live-tool='case'] [data-live-box] { min-height: 1279px; }
     [data-live-tool='code-format'] [data-live-box] { min-height: 622px; }
-    [data-live-tool='color'] [data-live-box] { min-height: 830px; }
+    [data-live-tool='color'] [data-live-box] { min-height: 850px; }
     [data-live-tool='compress'] [data-live-box] { min-height: 416px; }
     [data-live-tool='cron'] [data-live-box] { min-height: 636px; }
     [data-live-tool='curl-to-code'] [data-live-box] { min-height: 542px; }
@@ -125,13 +513,142 @@
     [data-live-tool='random-string'] [data-live-box] { min-height: 362px; }
     [data-live-tool='regexp'] [data-live-box] { min-height: 1242px; }
     [data-live-tool='sql-format'] [data-live-box] { min-height: 616px; }
-    [data-live-tool='string-inspector'] [data-live-box] { min-height: 1364px; }
+    [data-live-tool='string-inspector'] [data-live-box] { min-height: 1369px; }
     [data-live-tool='subnet'] [data-live-box] { min-height: 566px; }
     [data-live-tool='svg-to-css'] [data-live-box] { min-height: 538px; }
     [data-live-tool='unix-time'] [data-live-box] { min-height: 1225px; }
     [data-live-tool='url'] [data-live-box] { min-height: 538px; }
     [data-live-tool='uuid'] [data-live-box] { min-height: 378px; }
     [data-live-tool='x509'] [data-live-box] { min-height: 2600px; }
-    [data-live-tool='yaml-json'] [data-live-box] { min-height: 558px; }
+    [data-live-tool='yaml-json'] [data-live-box] { min-height: 578px; }
+    [data-code-size='14'] [data-live-tool='backslash-escape'] [data-live-box] { min-height: 538px; }
+    [data-code-size='14'] [data-live-tool='base64'] [data-live-box] { min-height: 538px; }
+    [data-code-size='14'] [data-live-tool='base64-file'] [data-live-box] { min-height: 526px; }
+    [data-code-size='14'] [data-live-tool='base64-image'] [data-live-box] { min-height: 498px; }
+    [data-code-size='14'] [data-live-tool='case'] [data-live-box] { min-height: 1318px; }
+    [data-code-size='14'] [data-live-tool='code-format'] [data-live-box] { min-height: 622px; }
+    [data-code-size='14'] [data-live-tool='color'] [data-live-box] { min-height: 850px; }
+    [data-code-size='14'] [data-live-tool='compress'] [data-live-box] { min-height: 420px; }
+    [data-code-size='14'] [data-live-tool='cron'] [data-live-box] { min-height: 636px; }
+    [data-code-size='14'] [data-live-tool='curl-to-code'] [data-live-box] { min-height: 542px; }
+    [data-code-size='14'] [data-live-tool='data-units'] [data-live-box] { min-height: 1588px; }
+    [data-code-size='14'] [data-live-tool='date-calc'] [data-live-box] { min-height: 740px; }
+    [data-code-size='14'] [data-live-tool='hash'] [data-live-box] { min-height: 648px; }
+    [data-code-size='14'] [data-live-tool='hex-ascii'] [data-live-box] { min-height: 602px; }
+    [data-code-size='14'] [data-live-tool='html-entities'] [data-live-box] { min-height: 538px; }
+    [data-code-size='14'] [data-live-tool='html-preview'] [data-live-box] { min-height: 356px; }
+    [data-code-size='14'] [data-live-tool='html-to-jsx'] [data-live-box] { min-height: 514px; }
+    [data-code-size='14'] [data-live-tool='image-convert'] [data-live-box] { min-height: 384px; }
+    [data-code-size='14'] [data-live-tool='json'] [data-live-box] { min-height: 538px; }
+    [data-code-size='14'] [data-live-tool='json-csv'] [data-live-box] { min-height: 714px; }
+    [data-code-size='14'] [data-live-tool='json-query'] [data-live-box] { min-height: 598px; }
+    [data-code-size='14'] [data-live-tool='json-schema'] [data-live-box] { min-height: 266px; }
+    [data-code-size='14'] [data-live-tool='json-to-code'] [data-live-box] { min-height: 538px; }
+    [data-code-size='14'] [data-live-tool='jwt'] [data-live-box] { min-height: 520px; }
+    [data-code-size='14'] [data-live-tool='keys'] [data-live-box] { min-height: 809px; }
+    [data-code-size='14'] [data-live-tool='lines'] [data-live-box] { min-height: 896px; }
+    [data-code-size='14'] [data-live-tool='lorem-ipsum'] [data-live-box] { min-height: 302px; }
+    [data-code-size='14'] [data-live-tool='markdown-preview'] [data-live-box] { min-height: 446px; }
+    [data-code-size='14'] [data-live-tool='number-base'] [data-live-box] { min-height: 438px; }
+    [data-code-size='14'] [data-live-tool='password'] [data-live-box] { min-height: 470px; }
+    [data-code-size='14'] [data-live-tool='password-hash'] [data-live-box] { min-height: 580px; }
+    [data-code-size='14'] [data-live-tool='qr'] [data-live-box] { min-height: 599px; }
+    [data-code-size='14'] [data-live-tool='random-string'] [data-live-box] { min-height: 364px; }
+    [data-code-size='14'] [data-live-tool='regexp'] [data-live-box] { min-height: 1242px; }
+    [data-code-size='14'] [data-live-tool='sql-format'] [data-live-box] { min-height: 616px; }
+    [data-code-size='14'] [data-live-tool='string-inspector'] [data-live-box] { min-height: 1385px; }
+    [data-code-size='14'] [data-live-tool='subnet'] [data-live-box] { min-height: 566px; }
+    [data-code-size='14'] [data-live-tool='svg-to-css'] [data-live-box] { min-height: 538px; }
+    [data-code-size='14'] [data-live-tool='unix-time'] [data-live-box] { min-height: 1238px; }
+    [data-code-size='14'] [data-live-tool='url'] [data-live-box] { min-height: 538px; }
+    [data-code-size='14'] [data-live-tool='uuid'] [data-live-box] { min-height: 380px; }
+    [data-code-size='14'] [data-live-tool='x509'] [data-live-box] { min-height: 2752px; }
+    [data-code-size='14'] [data-live-tool='yaml-json'] [data-live-box] { min-height: 578px; }
+    [data-code-size='16'] [data-live-tool='backslash-escape'] [data-live-box] { min-height: 538px; }
+    [data-code-size='16'] [data-live-tool='base64'] [data-live-box] { min-height: 538px; }
+    [data-code-size='16'] [data-live-tool='base64-file'] [data-live-box] { min-height: 526px; }
+    [data-code-size='16'] [data-live-tool='base64-image'] [data-live-box] { min-height: 498px; }
+    [data-code-size='16'] [data-live-tool='case'] [data-live-box] { min-height: 1372px; }
+    [data-code-size='16'] [data-live-tool='code-format'] [data-live-box] { min-height: 622px; }
+    [data-code-size='16'] [data-live-tool='color'] [data-live-box] { min-height: 850px; }
+    [data-code-size='16'] [data-live-tool='compress'] [data-live-box] { min-height: 426px; }
+    [data-code-size='16'] [data-live-tool='cron'] [data-live-box] { min-height: 646px; }
+    [data-code-size='16'] [data-live-tool='curl-to-code'] [data-live-box] { min-height: 542px; }
+    [data-code-size='16'] [data-live-tool='data-units'] [data-live-box] { min-height: 1724px; }
+    [data-code-size='16'] [data-live-tool='date-calc'] [data-live-box] { min-height: 740px; }
+    [data-code-size='16'] [data-live-tool='hash'] [data-live-box] { min-height: 668px; }
+    [data-code-size='16'] [data-live-tool='hex-ascii'] [data-live-box] { min-height: 602px; }
+    [data-code-size='16'] [data-live-tool='html-entities'] [data-live-box] { min-height: 538px; }
+    [data-code-size='16'] [data-live-tool='html-preview'] [data-live-box] { min-height: 356px; }
+    [data-code-size='16'] [data-live-tool='html-to-jsx'] [data-live-box] { min-height: 514px; }
+    [data-code-size='16'] [data-live-tool='image-convert'] [data-live-box] { min-height: 384px; }
+    [data-code-size='16'] [data-live-tool='json'] [data-live-box] { min-height: 538px; }
+    [data-code-size='16'] [data-live-tool='json-csv'] [data-live-box] { min-height: 714px; }
+    [data-code-size='16'] [data-live-tool='json-query'] [data-live-box] { min-height: 598px; }
+    [data-code-size='16'] [data-live-tool='json-schema'] [data-live-box] { min-height: 268px; }
+    [data-code-size='16'] [data-live-tool='json-to-code'] [data-live-box] { min-height: 538px; }
+    [data-code-size='16'] [data-live-tool='jwt'] [data-live-box] { min-height: 556px; }
+    [data-code-size='16'] [data-live-tool='keys'] [data-live-box] { min-height: 861px; }
+    [data-code-size='16'] [data-live-tool='lines'] [data-live-box] { min-height: 896px; }
+    [data-code-size='16'] [data-live-tool='lorem-ipsum'] [data-live-box] { min-height: 302px; }
+    [data-code-size='16'] [data-live-tool='markdown-preview'] [data-live-box] { min-height: 446px; }
+    [data-code-size='16'] [data-live-tool='number-base'] [data-live-box] { min-height: 446px; }
+    [data-code-size='16'] [data-live-tool='password'] [data-live-box] { min-height: 470px; }
+    [data-code-size='16'] [data-live-tool='password-hash'] [data-live-box] { min-height: 580px; }
+    [data-code-size='16'] [data-live-tool='qr'] [data-live-box] { min-height: 599px; }
+    [data-code-size='16'] [data-live-tool='random-string'] [data-live-box] { min-height: 366px; }
+    [data-code-size='16'] [data-live-tool='regexp'] [data-live-box] { min-height: 1250px; }
+    [data-code-size='16'] [data-live-tool='sql-format'] [data-live-box] { min-height: 616px; }
+    [data-code-size='16'] [data-live-tool='string-inspector'] [data-live-box] { min-height: 1401px; }
+    [data-code-size='16'] [data-live-tool='subnet'] [data-live-box] { min-height: 566px; }
+    [data-code-size='16'] [data-live-tool='svg-to-css'] [data-live-box] { min-height: 538px; }
+    [data-code-size='16'] [data-live-tool='unix-time'] [data-live-box] { min-height: 1264px; }
+    [data-code-size='16'] [data-live-tool='url'] [data-live-box] { min-height: 538px; }
+    [data-code-size='16'] [data-live-tool='uuid'] [data-live-box] { min-height: 382px; }
+    [data-code-size='16'] [data-live-tool='x509'] [data-live-box] { min-height: 3212px; }
+    [data-code-size='16'] [data-live-tool='yaml-json'] [data-live-box] { min-height: 578px; }
+    [data-code-size='18'] [data-live-tool='backslash-escape'] [data-live-box] { min-height: 538px; }
+    [data-code-size='18'] [data-live-tool='base64'] [data-live-box] { min-height: 538px; }
+    [data-code-size='18'] [data-live-tool='base64-file'] [data-live-box] { min-height: 526px; }
+    [data-code-size='18'] [data-live-tool='base64-image'] [data-live-box] { min-height: 498px; }
+    [data-code-size='18'] [data-live-tool='case'] [data-live-box] { min-height: 1458px; }
+    [data-code-size='18'] [data-live-tool='code-format'] [data-live-box] { min-height: 622px; }
+    [data-code-size='18'] [data-live-tool='color'] [data-live-box] { min-height: 898px; }
+    [data-code-size='18'] [data-live-tool='compress'] [data-live-box] { min-height: 442px; }
+    [data-code-size='18'] [data-live-tool='cron'] [data-live-box] { min-height: 686px; }
+    [data-code-size='18'] [data-live-tool='curl-to-code'] [data-live-box] { min-height: 542px; }
+    [data-code-size='18'] [data-live-tool='data-units'] [data-live-box] { min-height: 1936px; }
+    [data-code-size='18'] [data-live-tool='date-calc'] [data-live-box] { min-height: 748px; }
+    [data-code-size='18'] [data-live-tool='hash'] [data-live-box] { min-height: 740px; }
+    [data-code-size='18'] [data-live-tool='hex-ascii'] [data-live-box] { min-height: 602px; }
+    [data-code-size='18'] [data-live-tool='html-entities'] [data-live-box] { min-height: 538px; }
+    [data-code-size='18'] [data-live-tool='html-preview'] [data-live-box] { min-height: 356px; }
+    [data-code-size='18'] [data-live-tool='html-to-jsx'] [data-live-box] { min-height: 514px; }
+    [data-code-size='18'] [data-live-tool='image-convert'] [data-live-box] { min-height: 384px; }
+    [data-code-size='18'] [data-live-tool='json'] [data-live-box] { min-height: 538px; }
+    [data-code-size='18'] [data-live-tool='json-csv'] [data-live-box] { min-height: 714px; }
+    [data-code-size='18'] [data-live-tool='json-query'] [data-live-box] { min-height: 598px; }
+    [data-code-size='18'] [data-live-tool='json-schema'] [data-live-box] { min-height: 276px; }
+    [data-code-size='18'] [data-live-tool='json-to-code'] [data-live-box] { min-height: 538px; }
+    [data-code-size='18'] [data-live-tool='jwt'] [data-live-box] { min-height: 584px; }
+    [data-code-size='18'] [data-live-tool='keys'] [data-live-box] { min-height: 961px; }
+    [data-code-size='18'] [data-live-tool='lines'] [data-live-box] { min-height: 896px; }
+    [data-code-size='18'] [data-live-tool='lorem-ipsum'] [data-live-box] { min-height: 302px; }
+    [data-code-size='18'] [data-live-tool='markdown-preview'] [data-live-box] { min-height: 446px; }
+    [data-code-size='18'] [data-live-tool='number-base'] [data-live-box] { min-height: 462px; }
+    [data-code-size='18'] [data-live-tool='password'] [data-live-box] { min-height: 470px; }
+    [data-code-size='18'] [data-live-tool='password-hash'] [data-live-box] { min-height: 580px; }
+    [data-code-size='18'] [data-live-tool='qr'] [data-live-box] { min-height: 599px; }
+    [data-code-size='18'] [data-live-tool='random-string'] [data-live-box] { min-height: 398px; }
+    [data-code-size='18'] [data-live-tool='regexp'] [data-live-box] { min-height: 1286px; }
+    [data-code-size='18'] [data-live-tool='sql-format'] [data-live-box] { min-height: 616px; }
+    [data-code-size='18'] [data-live-tool='string-inspector'] [data-live-box] { min-height: 1441px; }
+    [data-code-size='18'] [data-live-tool='subnet'] [data-live-box] { min-height: 566px; }
+    [data-code-size='18'] [data-live-tool='svg-to-css'] [data-live-box] { min-height: 538px; }
+    [data-code-size='18'] [data-live-tool='unix-time'] [data-live-box] { min-height: 1316px; }
+    [data-code-size='18'] [data-live-tool='url'] [data-live-box] { min-height: 538px; }
+    [data-code-size='18'] [data-live-tool='uuid'] [data-live-box] { min-height: 386px; }
+    [data-code-size='18'] [data-live-tool='x509'] [data-live-box] { min-height: 3556px; }
+    [data-code-size='18'] [data-live-tool='yaml-json'] [data-live-box] { min-height: 578px; }
   }
 }

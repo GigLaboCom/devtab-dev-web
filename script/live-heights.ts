@@ -2,10 +2,11 @@
  * The height each live tool takes on its page (docs/live-tools.md), so that
  * the page keeps that room for it while the example stands in its place and
  * nothing under it moves when the tool comes: src/styles/live-heights.css,
- * one `min-height` per tool and width (the narrowest of each of the site's
- * widths: 360, 768 and 1024 pixels), the tallest of its languages. Only with
- * script (`@media (scripting: enabled)`): without, there is no tool to wait
- * for.
+ * one `min-height` per tool, width (the narrowest of each of the site's
+ * widths: 360, 768 and 1024 pixels) and code size (src/lib/codeFont.ts: the
+ * default's under no attribute, each other step's under its `data-code-size`),
+ * the tallest of its languages and of the code fonts. Only with script
+ * (`@media (scripting: enabled)`): without, there is no tool to wait for.
  *
  *   pnpm build:drafts && DEVTAB_OUT_DIR=dist-drafts pnpm preview --port 4391
  *   node script/live-heights.ts [http://127.0.0.1:4391]
@@ -14,13 +15,15 @@
  * page's layout changes; tests/live-tools.test.ts checks every live tool has
  * its heights. It opens every live tool's page in every language once in a
  * headless Chrome with a fresh profile (CHROME names another binary) and
- * reads the tool's height at each width.
+ * reads the tool's height at each width, in each code font and size (set on
+ * <html> as the head's script sets them).
  */
 import { spawn } from 'node:child_process';
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { defaultLocale } from '../src/i18n/config.ts';
+import { codeFonts, codeSizes, defaultCodeFont, defaultCodeSize } from '../src/lib/codeFont.ts';
 import type { LiveManifest } from '../src/lib/tools/live.ts';
 import { toolPagesWith } from '../src/lib/tools/pages.ts';
 
@@ -57,7 +60,8 @@ const browser = spawn(
   { stdio: ['ignore', 'ignore', 'pipe'] },
 );
 
-const heights = new Map<string, number[]>();
+/** By tool: by code size (codeSizes), by width (tiers). */
+const heights = new Map<string, number[][]>();
 const problems: string[] = [];
 try {
   const endpoint = await new Promise<string>((resolve, reject) => {
@@ -76,7 +80,7 @@ try {
   await tab('Page.enable');
 
   for (const page of pages) {
-    const tallest = tiers.map(() => 0);
+    const tallest = codeSizes.map(() => tiers.map(() => 0));
     for (const locale of page.locales) {
       const prefix = locale === defaultLocale ? '' : `/${locale.toLowerCase()}`;
       const url = `${base}${prefix}/${page.path}`;
@@ -104,23 +108,53 @@ try {
         problems.push(`${url}: the tool is ${state}`);
         continue;
       }
-      for (const [index, tier] of tiers.entries()) {
+      for (const font of codeFonts) {
+        // The face first, at the narrowest width, and wait for it: a size then changes nothing but the size.
         await tab('Emulation.setDeviceMetricsOverride', {
-          width: tier.width,
+          width: tiers[0].width,
           height: 900,
           deviceScaleFactor: 1,
-          mobile: tier.width < 500,
+          mobile: true,
         });
-        const height = await evaluate<number>(
+        await evaluate<boolean>(
           tab,
-          `new Promise(r => requestAnimationFrame(() => requestAnimationFrame(() =>
-            r(Math.ceil(document.querySelector('[data-live-slot]').getBoundingClientRect().height)))))`,
+          `(async () => {
+            const root = document.documentElement;
+            if (${JSON.stringify(font.id)} === ${JSON.stringify(defaultCodeFont)}) root.removeAttribute('data-code-font');
+            else root.setAttribute('data-code-font', ${JSON.stringify(font.id)});
+            root.removeAttribute('data-code-size');
+            document.body.getBoundingClientRect();
+            await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+            await document.fonts.ready;
+            return true;
+          })()`,
         );
-        tallest[index] = Math.max(tallest[index], height);
+        for (const [index, tier] of tiers.entries()) {
+          await tab('Emulation.setDeviceMetricsOverride', {
+            width: tier.width,
+            height: 900,
+            deviceScaleFactor: 1,
+            mobile: tier.width < 500,
+          });
+          for (const [step, { size }] of codeSizes.entries()) {
+            const height = await evaluate<number>(
+              tab,
+              `(async () => {
+                const root = document.documentElement;
+                if (${size} === ${defaultCodeSize}) root.removeAttribute('data-code-size');
+                else root.setAttribute('data-code-size', '${size}');
+                await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+                await document.fonts.ready;
+                return Math.ceil(document.querySelector('[data-live-slot]').getBoundingClientRect().height);
+              })()`,
+            );
+            tallest[step][index] = Math.max(tallest[step][index], height);
+          }
+        }
       }
     }
     heights.set(page.id, tallest);
-    console.log(`${page.id}: ${tallest.join(' / ')} px`);
+    console.log(`${page.id}: ${tallest.map(row => row.join(' / ')).join(', ')} px`);
   }
   cdp.close();
 } finally {
@@ -137,14 +171,18 @@ if (problems.length > 0) {
   process.exit(1);
 }
 
-const rule = (id: string, height: number) => `[data-live-tool='${id}'] [data-live-box] { min-height: ${height}px; }`;
+const rule = (id: string, size: number, height: number) =>
+  `${size === defaultCodeSize ? '' : `[data-code-size='${size}'] `}[data-live-tool='${id}'] [data-live-box] { min-height: ${height}px; }`;
 const ids = [...heights.keys()].sort();
 const css = [
   '/* The room each live tool takes on its page, while the example stands in its place (src/components/tools/',
-  '   LiveTool.astro): written by script/live-heights.ts, never by hand. Only with script: without, no tool comes. */',
+  '   LiveTool.astro), at each width and code size (src/lib/codeFont.ts), the tallest of the languages and code fonts:',
+  '   written by script/live-heights.ts, never by hand. Only with script: without, no tool comes. */',
   '@media (scripting: enabled) {',
   ...tiers.flatMap((tier, index) => {
-    const rules = ids.map(id => rule(id, heights.get(id)?.[index] ?? 0));
+    const rules = codeSizes.flatMap(({ size }, step) =>
+      ids.map(id => rule(id, size, heights.get(id)?.[step]?.[index] ?? 0)),
+    );
     return tier.media
       ? [`  @media ${tier.media} {`, ...rules.map(line => `    ${line}`), '  }']
       : rules.map(line => `  ${line}`);

@@ -22,6 +22,7 @@ import test from 'node:test';
 import { type Locale } from '../src/i18n/config.ts';
 import { type ToolExport, type ToolsIndex } from '../src/lib/tools/docs.ts';
 import { locales } from '../src/i18n/config.ts';
+import { codeSizes, defaultCodeSize } from '../src/lib/codeFont.ts';
 import {
   COMPARE_CONTRACT,
   COMPARE_TOOL,
@@ -136,17 +137,22 @@ test('what a tool needs of the policy is on its own pages, in every language, an
   assert.equal(withNeeds, (Object.keys(LIVE_NEEDS).length + 1) * locales.length);
 });
 
-test('every live tool has the room it takes kept on its page, at each width', () => {
+test('every live tool has the room it takes kept on its page, at each width and code size', () => {
   const css = readFileSync(join(root, 'src/styles/live-heights.css'), 'utf8');
-  for (const tool of manifest.tools) {
-    const rules = [
-      ...css.matchAll(
-        new RegExp(`\\[data-live-tool='${tool}'\\] \\[data-live-box\\] \\{ min-height: (\\d+)px; \\}`, 'g'),
-      ),
-    ];
-    assert.equal(rules.length, 3, `${tool}: three widths`);
-    for (const [, height] of rules) assert.ok(Number(height) > 100, `${tool}: ${height}px`);
-  }
+  for (const tool of manifest.tools)
+    for (const { size } of codeSizes) {
+      const scope = size === defaultCodeSize ? '' : `\\[data-code-size='${size}'\\] `;
+      const rules = [
+        ...css.matchAll(
+          new RegExp(
+            `^ *${scope}\\[data-live-tool='${tool}'\\] \\[data-live-box\\] \\{ min-height: (\\d+)px; \\}$`,
+            'gm',
+          ),
+        ),
+      ];
+      assert.equal(rules.length, 3, `${tool} at ${size}px: three widths`);
+      for (const [, height] of rules) assert.ok(Number(height) > 100, `${tool} at ${size}px: ${height}px`);
+    }
   assert.match(css, /^@media \(scripting: enabled\) \{/m);
 });
 
