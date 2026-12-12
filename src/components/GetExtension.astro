@@ -34,7 +34,7 @@ const arrow =
     data-get-extension
     data-get-words={getWords(locale)}
     data-edge-href={edgeStoreUrl ?? undefined}>
-    <a href={storeUrl} rel="noopener" class={`btn btn-${size} btn-${variant}`} data-get-button>
+    <a href={storeUrl} target="_blank" rel="noopener" class={`btn btn-${size} btn-${variant}`} data-get-button>
       <span data-get-label>{label}</span>
       {variant === 'primary' && <Fragment set:html={arrow} />}
     </a>
