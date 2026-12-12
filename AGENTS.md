@@ -2,7 +2,8 @@
 
 Shared guidance for coding agents working in this repository. Keep project
 rules here; `CLAUDE.md` imports this file for Claude Code. `README.md` says
-what the repository is and how to run it.
+what the repository is; `docs/` how to run, build and deploy it
+(`docs/development.md` first).
 
 ## Commands
 
@@ -19,7 +20,7 @@ pnpm dev        # http://localhost:4321
 pnpm check      # type check, lint, format check, build, tests: run before every commit
 pnpm icons      # the icons and the share cards into public/ (sharp), after changing src/brand/; commit the output
 
-# The backend (api/, supabase/, config/, contract/): README.md, "Backend".
+# The backend (api/, supabase/, config/, contract/): docs/backend.md, "Backend".
 # Needs Docker and the Supabase CLI.
 script/db-up          # the local Supabase Postgres alone, migrations applied
 script/db-migrate     # the migrations it does not have yet
@@ -96,7 +97,7 @@ any default attribution a tool adds:
   TypeScript; the type check reads it.
 - `contract/licence-v1/server-vectors.json` and
   `contract/plans-v1/server-catalogs.json` are written by their tests with
-  `DEVTAB_WRITE_VECTORS=1` (README.md, "Backend").
+  `DEVTAB_WRITE_VECTORS=1` (docs/backend.md, "Backend").
 
 ## Dependencies
 
@@ -201,7 +202,7 @@ any default attribution a tool adds:
   `messages(locale)`; `pnpm test` fails on literal text in a template.
 - The languages are data (`src/i18n/config.ts`, D54): Chrome's supported
   ones, and the implemented six (en, ru, de, es, fr, pt-BR). Add no
-  language beyond them without the owner's word; a new one follows README,
+  language beyond them without the owner's word; a new one follows docs/localisation.md,
   "Add a locale", the API's list and the mails included.
 - The one exception is the framing for agents, in English: the prose of
   `/llms.txt` (`src/lib/llms.ts`) and the lines around a Markdown twin's
@@ -217,7 +218,7 @@ any default attribution a tool adds:
 - A page is written once, in `src/pages/[...locale]/`, and listed in
   `src/lib/pages.ts` (prerendered) or `src/lib/serverPages.ts` (rendered by
   the server); never fork a page per locale.
-- The texts of the server's pages are not the owner's yet (README,
+- The texts of the server's pages are not the owner's yet (docs/localisation.md,
   "Texts awaiting the owner"): the specifications' words, otherwise the
   shortest factual text, kept under their page's key. Never invent copy,
   claims or prices; the plans' own texts are data, from the API.
@@ -256,7 +257,7 @@ any default attribution a tool adds:
   analytics, no fonts or assets from other hosts; `pnpm test` checks the
   build for references to other hosts. Analytics waits for consent: every
   storage is denied until the visitor chooses, the banner asks in the EU,
-  and its logic stays in `src/lib/analytics.ts` (README.md, "Analytics and
+  and its logic stays in `src/lib/analytics.ts` (docs/pages.md, "Analytics and
   cookies"). A new cookie or stored value is listed on the cookie policy
   page (`pages.cookies.items`).
 - Colours, radius and type faces come only from `src/styles/tokens.css`,
@@ -277,7 +278,7 @@ any default attribution a tool adds:
 
 ## Search engines and agents
 
-README.md, "Search engines and agents", says how it works; these are the
+docs/pages.md, "Search engines and agents", says how it works; these are the
 obligations.
 
 - Every page is listed in `src/lib/pages.ts` or `src/lib/serverPages.ts`
@@ -338,7 +339,7 @@ obligations.
   with the page's title from its catalogue (one, or one per locale) and
   committed. No card from placeholder copy, and keep `og.png` unchanged
   when changing the script.
-- Tool pages (`/tools/<slug>/`, README.md, "Tool pages") take their words
+- Tool pages (`/tools/<slug>/`, docs/pages.md, "Tool pages") take their words
   and facts from the extension's export in `tool-docs/`, which only
   `script/tool-docs-sync.ts` writes, with its checksums; never edit it or
   write a tool's text into the site. A tool page exists only in the

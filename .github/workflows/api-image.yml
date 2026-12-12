@@ -28,7 +28,7 @@ permissions:
 env:
   REGISTRY: ghcr.io
   # Pinned rather than derived from github.repository: a rename would move the
-  # published image silently. Keep in sync with README.md, "The API's image".
+  # published image silently. Keep in sync with docs/backend.md, "The API's image".
   IMAGE_NAME: giglabocom/devtab-dev-api
 
 jobs:

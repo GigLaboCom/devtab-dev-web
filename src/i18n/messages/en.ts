@@ -61,7 +61,7 @@ const en = {
     /**
      * The plans page, /pro/. The owner has not given its texts yet: these
      * are the specifications' words where they have any, otherwise the
-     * shortest factual ones (README.md, "Texts awaiting the owner"). The
+     * shortest factual ones (docs/localisation.md, "Texts awaiting the owner"). The
      * plans' own texts come from the API.
      */
     pro: {

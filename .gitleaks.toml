@@ -33,7 +33,7 @@ description = "The root-signed public key list served by GET /v1/keys"
 targetRules = ["jwt"]
 paths = ['''^config/key-list\.jws$''']
 
-# The extension's tool documentation, copied by script/tool-docs-sync.ts (README, "Tool pages"): the JWT tool's
+# The extension's tool documentation, copied by script/tool-docs-sync.ts (docs/pages.md, "Tool pages"): the JWT tool's
 # export carries the published sample token of its specification (signed with the specification's test secret) that
 # its tours paste, and the tools' catalogues name the form of a private key in their hints ("-----BEGIN PRIVATE KEY-----
 # …, or a JWK with d"). Only these two rules, only the export's copies.

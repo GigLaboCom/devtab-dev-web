@@ -11,7 +11,7 @@
 #   script/licence-root verify <list.jws> --roots <roots.json> [--now <RFC 3339>] [--require-current <kid>]
 #
 # The draft comes from `devtab-api admin keys draft --plan config/key-plan.json
-# --out <draft.json>`. README.md, "Signing keys", tells the whole rotation.
+# --out <draft.json>`. docs/backend.md, "Signing keys", tells the whole rotation.
 
 set -euo pipefail
 

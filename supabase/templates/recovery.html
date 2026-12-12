@@ -4,7 +4,7 @@
        in any browser. In the language of the page the account was made on
        (user metadata `locale`, one of the site's languages), else English;
        de, es, fr and pt-BR are working translations of the English text. The
-       texts await the owner, like the site's (README.md). */ -}}
+       texts await the owner, like the site's (docs/localisation.md). */ -}}
 {{- $l := print .Data.locale -}}
 {{- $locale := "en" -}}{{- if eq $l "ru" "de" "es" "fr" "pt-BR" -}}{{- $locale = $l -}}{{- end -}}
 {{- /* The words, English first; each other language replaces them all. */ -}}

@@ -1,0 +1,458 @@
+# The pages
+
+Styling, icons, the legal pages, analytics and cookies, search engines and agents, the
+documentation and the tool pages, and the site's address. Back to [development](development.md).
+
+## Styling
+
+Tailwind CSS v4 through its Vite plugin (`src/styles/global.css`). Colours,
+radius and type faces come from one file, `src/styles/tokens.css`, under
+shadcn/ui's names; components name tokens through utilities
+(`bg-background`, `text-muted-foreground`) and never a colour value.
+
+The look is a "Tech Forward" layout in the colours of the owner's mark
+(`src/brand/icon-128.svg`): the mark's dark tile for the dark theme's
+ground and surfaces, its border's cyan → green → lime for emphasis and the
+main action, Inter for text and JetBrains Mono for the technical voice
+(labels, code). The neon hues read on dark (12:1 and more) and not on light
+(1.1 to 1.4:1), so the light theme gives each a deep shade of the same hue
+for text, links and buttons (`--hue-cyan`, `--hue-green`, `--hue-lime`, 5:1
+and more against its ground) and keeps the neon (`--brand-*`) for glows and
+the icon; buttons carry dark text on the dark theme's neon and white text
+on the light theme's deep shades (`--action-foreground`). The faces are self-hosted from `@fontsource-variable`
+(imported by `BaseLayout.astro`, so Vite bundles the files): nothing loads
+from another host. The style's shared pieces (buttons, the section's label
+and title, windows, cards, icon chips, the backgrounds, the entrance) are
+classes in `global.css`'s components layer. Motion is CSS only: the hero
+fades in, and sections rise into view by a scroll-driven animation where the
+browser has one; `prefers-reduced-motion` turns it all off.
+
+The home page's copy is placeholder English (`landing` in `en.ts`, which
+the other catalogues take as it is until the owner's texts exist), and its
+pictures are the product's captures, `src/assets/screens/*.jpg`, made by the
+extension's `scripts/promo/capture.mjs` on its demo data; the plan of the
+promotion assets is `store/promo-assets.md` in the docs repository.
+
+### Pictures
+
+A page's pictures live in `src/assets/` (the home page's captures in
+`screens/`, the documentation's in `docs/`, which its Markdown names as
+`/images/docs/…`), never in `public/`. Astro's image service makes them
+WebP when the site is built (`image` in `astro.config.mjs`, with sharp, a
+development dependency: the server never resizes anything), at the widths
+their box needs at one and two pixels per CSS pixel, with `srcset`, `sizes`,
+`width` and `height` (`src/lib/zoom.ts`); the quality and the encoder's
+settings are `src/lib/images.ts`, and a PNG kept at its own size is
+lossless (`src/lib/imageService.ts`). A picture shown smaller than it is
+links its whole WebP, and `src/components/ZoomDialog.astro` opens it in a
+dialog: the page's picture at once, scaled up, then the whole one when it
+has loaded; the home page's looping clips open large the same way. Without
+script the link opens the file. `tests/site.test.ts` checks that every
+picture is WebP with its size and that every candidate exists.
+
+A film's poster is one file (`poster` has no `srcset`): WebP, twice the
+widest box it is shown in, named after its content's hash, made with
+`node script/poster.ts <source> <name>`; the home page's English one is in
+`public/media/promo/`, the other languages' are on the file host.
+
+## Icons
+
+The favicons, the app icons (Android, iOS, Windows), the Safari pinned-tab
+mask, the web app manifest, `browserconfig.xml`, the share card
+(`og.png`, 1200 × 630) and the pages' own cards (`pageCards`, in `public/og/`) are drawn from the owner's
+DevTab.Dev mark, three drawings in `src/brand/`, byte for byte the
+extension's `extension/icons-src/`: `icon-16.svg` (16 and 32 px, the SVG
+favicon; its edges on the 16 px grid), `icon-48.svg` (48 px and the
+header's logo, `public/logo.svg`: the master without its small accents and
+its glow) and `icon-128.svg` (the master, 96 px and up). `src/brand/tile.ts`
+builds the drawings from them (the master full bleed on its dark ground for
+iOS, Windows and Android's maskable icon, the wide Windows tile, and the
+sign alone in white, `public/logo-white.svg`, and in black, Safari's mask),
+`src/brand/icons.ts` says which file is rendered from which drawing at which
+size, and
+`src/components/HeadIcons.astro` writes the head's tags for them.
+
+```bash
+pnpm icons              # into public/
+pnpm icons --out <dir>  # somewhere else, to preview a change
+```
+
+The output is committed, so the build needs no sharp; run `pnpm icons` after
+changing the art or the list, and commit what it wrote. The share card's
+wordmark is set in the fonts of the machine that runs it.
+`tests/icons.test.ts` fails when a listed file is missing, has the wrong
+size or no longer matches the sources.
+
+## Legal pages
+
+`/terms/`, `/privacy/` and `/cookies/` (`src/lib/legal.ts`), linked from the footer's "Legal" column and from each other. Their texts
+are working ones, after the owner's other product's pages, fitted to this
+product's facts (the specifications' privacy facts, the plans from the API,
+the trial without a card, licences, Stripe), and await the owner; the
+refunds are an open decision. They live in the catalogues as sections of
+paragraphs and lists (`pages.terms`, `pages.privacy`),
+`src/components/LegalDocument.astro` renders them, and the twins carry them
+too.
+
+Who provides the site is the deployment's, never committed: the build reads
+`PUBLIC_LEGAL_NAME`, `PUBLIC_LEGAL_ADDRESS` (lines separated by `;`),
+`PUBLIC_LEGAL_REPRESENTATIVE` and `PUBLIC_LEGAL_EMAIL`
+(`src/lib/operator.ts`, `deploy/web.env.example`); the texts name them as
+`{operator}`, `{email}` and `{site}`. Unset, each shows its variable in
+brackets, so a build without them is plainly not one to publish.
+
+## Analytics and cookies
+
+Google Analytics 4 with Consent Mode v2 and a cookie banner, the logic the
+owner's design gallery uses (`src/lib/analytics.ts` says it all):
+
+- **The id is a build value**, `PUBLIC_GA_ID` (a GA4 measurement id,
+  `G-…`), like `SITE_URL`: the pages are prerendered, so it is written into
+  them when the site is built, and a change needs a new build. Unset or
+  empty, the site has no analytics, no banner and no script but the
+  theme's, and its policy names no other host; a malformed id fails the
+  build.
+
+  ```bash
+  PUBLIC_GA_ID=G-XXXXXXXXXX pnpm build     # and the tests with the same value
+  ```
+
+- **Google Tag Manager**: `PUBLIC_GTM_ID` (`GTM-` and 4 to 12 letters or
+  digits; malformed fails the build), set for production as the Actions
+  variable of the same name. Either id turns analytics, the banner and
+  the policy's Google hosts on. With a container the first script, after
+  the same consent default, starts it as Google's snippet does
+  (`gtm.start`) and gtm.js loads instead of gtag.js; the consent updates
+  are unchanged, so tags in the container honour Consent Mode. Configure
+  GA4 inside the container: with both ids set, gtag also configures the
+  GA4 id itself, and a GA4 tag for the same id in the container would
+  count every page twice. The policy allows only Google's tag and analytics
+  hosts and the two scripts' hashes: Custom HTML tags, other vendors' tags
+  and GTM's preview mode are blocked, and would need their hosts and hashes
+  added to `astro.config.mjs` (and `GA_HOSTS`). No `<noscript>` iframe: it
+  would need `frame-src`.
+
+- **Before gtag.js loads**, every storage but security is `denied`
+  (`gtag('consent', 'default', …)`): until the visitor chooses, GA4 gets only
+  cookieless pings.
+- **The banner asks only in the EU.** The consent script asks
+  `/api-shared/ip` on the site's own host (the shared service the cluster's
+  ingress routes there, as for the owner's other sites; it answers
+  `{"isEu": …}`) and keeps the answer for the session. Outside the EU it
+  grants everything without asking (`auto_grant`); when the answer cannot be
+  had, as on a local run, it asks.
+- **The choice** is kept in localStorage (`devtab-consent`, with a version)
+  and applied to gtag on every page; `cookie_consent` events record it. The
+  footer's "Cookie settings" reopens the banner; the cookie policy page,
+  `/cookies/`, lists what the site stores (`pages.cookies.items`; the GA row
+  only with analytics) and carries the same choices.
+- The categories are the gallery's: essential (always), analytics,
+  marketing and personalisation, mapped to Consent Mode's storages; the site
+  sets nothing of the last two now, and the policy says so.
+
+`tests/analytics.test.ts` checks the id, the first script and that the
+consent script is valid; the build's tests (`site.test.ts`,
+`server.test.ts`) allow Google's hosts and the analytics scripts only when
+`PUBLIC_GA_ID` is set.
+
+## Search engines and agents
+
+What search engines and AI agents read is built from the same data as the
+pages, so it cannot drift from them: the page lists (`src/lib/pages.ts`,
+`src/lib/serverPages.ts`) and the catalogues. `src/lib/seo.ts` lists the
+indexed pages once: the prerendered ones and the server's with
+`index: true`; the others carry `noindex` and appear in none of this.
+
+- **Dates.** Every page has one `modified` day in its list. The sitemap's
+  `<lastmod>` and the structured data's `dateModified` both read it. It
+  moves when the page's visible text does (its markup or any catalogue
+  string of it), never with the build: a date that changes on every
+  deploy makes search engines ignore every date of the site.
+- **Titles and descriptions.** The `<title>` is the page's title and
+  ` · DevTab.Dev` (the name alone on the home page), at most 60 characters
+  and about 580 pixels of Google's Arial; the description 120 to 160
+  characters; both unique in their locale, and `og:title` and
+  `og:description` the same (`TITLE_MAX_CHARS`, `TITLE_MAX_PIXELS`,
+  `DESCRIPTION_MIN_CHARS`, `DESCRIPTION_MAX_CHARS`). Today's descriptions
+  are shorter and await the owner's texts: those pages are listed in
+  `shortDescriptionsAwaitingOwner`, not padded.
+- **Structured data** (`src/lib/ldjson.ts`): one JSON-LD `@graph` on every
+  page but the 404, in its language: the `WebPage` (the catalogue's title
+  and description, the page's date, its share card), the `WebSite` and the
+  `Organization` that publishes it (the 512-pixel icon as its logo), the
+  breadcrumb down the path, and on the home page the extension as a
+  `SoftwareApplication` (`BrowserApplication`, Chrome); on a tool page the
+  tool, its film and its questions (see [Tool pages](#tool-pages)). No price,
+  offer, rating or review: the prices come from the API and the home page's
+  copy is a placeholder. A `<script type="application/ld+json">` is data, not a
+  script: the content security policy does not apply to it.
+- **Sitemap and robots.** `/sitemap.xml` lists every indexed page in every
+  locale with its `<lastmod>` and its alternates (every locale and
+  `x-default`), then `/llms.txt`; never a `noindex` page, the 404 or a
+  twin. `/robots.txt` allows everything (a blocked page could never show
+  its `noindex`), names the sitemap, and /llms.txt in a comment.
+- **`/llms.txt`** (llmstxt.org, `src/lib/llms.ts`): the map of the site
+  for agents, in English, answered by the site's server: plain text, CORS
+  open (an agent in a browser reads it from another origin), cached for an
+  hour, never `noindex`. Its page lists are generated (every indexed page
+  in every locale, by its catalogue's title and description, its date and
+  its twin); its framing (what the site is, the facts it states, what is
+  not listed) is curated, comes before the lists (llmstxt.org v2.1: `##`
+  sections are lists of links), and is dated by `framingModified`. Every
+  page links it (`<link rel="describedby">`). There is no
+  `/llms-full.txt`: the proposal does not define one.
+- **Markdown twins** (`src/lib/twins.ts`): every indexed page in every
+  locale as plain Markdown at `<page>/index.md` and `<page>.md` (the home
+  page also at `/index.md` and `/.md`), answered by the site's server from
+  the catalogues and the build's values, as the pages are built (front
+  matter, one heading, the description, the page's body, links to its
+  page, its other languages and /llms.txt; every link absolute). Served as
+  `text/markdown; charset=utf-8`, `inline`, in the page's language, with
+  `Link: <page>; rel="canonical", </llms.txt>; rel="describedby"`,
+  `nosniff`, CORS open and the cache of /llms.txt; not `noindex` (an agent
+  that honours it would refuse the file): the canonical link keeps a twin
+  out of search results instead. Any other address ending with `.md`
+  answers a plain-text 404. The home page's twin leaves out the
+  placeholder copy and lists the site's pages. The plans page's is live:
+  it reads `GET /internal/plans` on each request, as the page does, and
+  shows what the page shows (purchases open or not, the trial, each plan
+  with its price, period, steps, texts and way to buy), cached as the page
+  (`public, max-age=300`), or 503 with `no-store` when the API cannot be
+  reached; a plan without texts in its language keeps its English ones,
+  and the twin says so. Each indexed page links its
+  twin (`<link rel="alternate" type="text/markdown">`). The page addresses
+  do not answer `Accept: text/markdown`: the server sends a prerendered
+  page before any code of the site runs.
+- **Share cards.** Every page shows `og.png` unless `pageCards`
+  (`src/brand/icons.ts`) names its own: the same card with the page's
+  title under the wordmark, in `public/og/`, drawn by `pnpm icons` in one
+  or every language. None yet: no card is drawn from placeholder copy.
+
+- **Tool pages** (below, "Tool pages") follow the same rules from their
+  own data: each is listed in the sitemap, /llms.txt (`## Tools`) and has a
+  twin only in the languages it is written in, with alternates among those
+  languages only.
+
+The project's skills (`.claude/skills/`) say how to keep each of these:
+`generate-ldjson`, `llms-txt-update`, `md-page-twins`, `og-image`, and
+`seo-page-checklist` for a page added, changed or removed. On a deployed
+site, an SEO audit checks the same from outside.
+
+## Documentation
+
+The user's guide at `/docs/` and the support page `/support/`, in English
+only for now: a language gets a page only where its text is written, and
+lists only those languages as alternates (as the tool pages). The addresses
+are fixed: the extension links them.
+
+- Each page is a Markdown file, `src/content/docs/<locale>/<id>.md`, with
+  front matter: `title` (the `<title>`, the heading, the sidebar's name),
+  `description` (120 to 160 characters), `section` (the sidebar's group)
+  and an optional shorter `nav` name. Edit the text there.
+- `src/lib/docs/pages.ts` lists the pages in the sidebar's order (previous
+  and next follow it), with each page's address, languages and `modified`
+  day: bump it when the page's text changes. The sitemap, /llms.txt, the
+  Markdown twins (the file as written, with absolute links) and the tests
+  read it.
+- `{{STORE_EXTENSION_ID}}` in the text is the Chrome Web Store id of the
+  extension, set once in `src/lib/docs/placeholders.ts`
+  (`storeExtensionId`); until the store gives it, the pages show
+  `STORE_EXTENSION_ID_PENDING`.
+- `{{TOOLS_BY_CATEGORY}}`, a paragraph of its own (Tools has it), is the
+  list of every tool by category, from the tools' data (`toolsByCategory`
+  in `src/lib/tools/data.ts`, the same model as `/tools/`): a new tool is
+  listed by itself, on the page and in its twin. The other pages link the
+  tools they name with their own words (`[JSON](/tools/json/)`).
+- A link to a tool page that this build does not publish as no draft is
+  shown as its text. A link out of the site opens apart with
+  `rel="nofollow noopener"`. HTML comments in the Markdown are notes for
+  the editors (`TODO(smpio)`, `PLACEHOLDER(...)`): they never show and the
+  twins leave them out.
+- The words around the pages (the header's and footer's link, the sidebar's
+  name, previous and next) are the catalogues' `docs` strings.
+- The English text is a working draft awaiting the owner, like the other
+  texts of the site; no code highlighting (it would need `style`
+  attributes, which the policy blocks).
+
+## Tool pages
+
+One page per tool of the extension that has documentation, at
+`/tools/<slug>/` (decision D74 of the developer documents). Its words are
+not the site's: the extension keeps them next to the tool's code
+(`packages/tools/ui/<id>/docs/page.md` and `page.<code>.md`, front matter in
+Hugo's manner and Markdown), checks them there, and exports them with the
+tool's facts (settings, defaults, limits, history, its catalogues) by
+`scripts/tool-docs.mjs`. The site takes that export and nothing else from
+the extension (it imports no code of it):
+
+```bash
+node script/tool-docs-sync.ts <clone of the extension>  # runs its export into a temporary folder, takes it
+node script/tool-docs-sync.ts --from=<export folder>    # takes an export already written (tool-docs/v1/ there)
+node script/tool-docs-sync.ts --check                   # the copies against tool-docs/SOURCES.sha256 (pnpm test does it)
+```
+
+It writes `tool-docs/v1/<id>.json` (the export of each tool that has pages,
+byte for byte), `tool-docs/v1/tools.json` (every tool's title and summary,
+for the links between pages), `tool-docs/pages.json` (each page's address
+and, per language, the hash of what it shows and the day that hash last
+changed, which is the page's `modified`: the day of the sync that brought a
+change, or Hugo's `lastmod` when the page gives one, never the build's) and
+`tool-docs/SOURCES.sha256`. Commit them together; never edit them by hand.
+
+- **Languages.** A page exists in the languages its text is written in
+  (`page.<code>.md`), and in no other: no English stand-in. Its alternates,
+  sitemap entries, twin and /llms.txt lines are those languages only; the
+  language switch sends the others to their home page.
+- **What the page shows** (`src/lib/tools/page.ts`, rendered by
+  `src/components/tools/` and, for the twin, `src/lib/tools/twin.ts`): the
+  page's Markdown, with its references resolved in its language: the names
+  of controls from the tool's catalogue, numbers from its code, the
+  settings table (names, values and defaults from the code; the line "what
+  it does" from the page), the limits, what stays on the computer, the new
+  tab, related tools (a link where that tool has a page), the version it
+  was checked with. The frame around them (the table's head, "On", a
+  limit's sentence) is the site's catalogue, `tools`; a limit a page names
+  needs its sentence in `tools.limits`, by the limit's name: a constant of
+  the tool's logic (`MAX_INPUT`) or a field of its `LIMITS` object
+  (`LIMITS.maxLines`). One name may be a limit of several tools, so its
+  sentence says what any of them measures. An unresolved reference stops
+  the build. `{{logic:…}}` is a string of the tool's logic, shown as code;
+  a link out (`[words](https://…)`, first sources only, which the extension
+  checks) opens in a new tab with `rel="nofollow noopener"`.
+- **The tool pages and the guide lead to each other.** Under the category,
+  "In the guide" links one to three pages of the guide
+  (`src/lib/tools/guide.ts`, from the tool's facts, so a new tool needs
+  nothing): Tools always; Privacy and data where the tool handles secrets
+  (its history has secret kinds: a token, a password, a key); Pro where the tool writes
+  a history; a page named for the tool in `GUIDE_MORE` (Text Diff →
+  Projects). The words are `tools.guide`; the guide's page is in the
+  visitor's language where it is written, else in English.
+  The guide links back (above). `tests/cross-links.test.ts` holds both ways
+  and fails on any internal link of either build, in any language, that
+  leads nowhere.
+- **Links between the tools, the list and the breadcrumbs.** The extension's
+  `packages/tools/docs/links.yaml` gives every tool its category and 3 to 5
+  related tools, each with the reason to go there in the page's language;
+  the export carries them (`docs.links`). A page's "Related tools" shows
+  each with its reason, and its foot names its category, a link to its
+  section of `/tools/`. `/tools/` (`src/pages/[...locale]/tools/index.astro`,
+  `src/lib/tools/list.ts`) lists the tool pages of a language by category
+  (`tools.categories` names them in six languages), by each page's title
+  and the tool's summary; it is built in each language that has a tool
+  page, with its twin, sitemap entry and /llms.txt line, and dated by the
+  newest of its own words (`toolIndexFramingModified`) and its pages. No
+  page of a category of its own: a category is a section of the list
+  (`/tools/#encoding`), so that a language with few pages gets no thin
+  pages. Every tool page and the list show a breadcrumb (home › tools ›
+  page), the same steps as their `BreadcrumbList`. A page that is no
+  draft never links a draft: the list shows the pages that are no drafts,
+  and only where a language has nothing else does it list drafts and
+  carry the draft's mark itself.
+- **Questions and structured data.** A page's `## … {#faq}` section holds
+  questions (`### …? {#faq.<id>}`) and their answers, shown as written. The
+  page's JSON-LD adds the tool as a `SoftwareApplication`, its questions as
+  a `FAQPage` and, when the build publishes the film with its poster, a
+  `VideoObject` in the page's language, with its subtitles as a `caption`
+  (`src/lib/tools/ld.ts`); the sitemap gives the same film as a video entry. No `HowTo`: Google no longer shows it.
+- **Drafts.** A page with `draft: true` in its front matter is built only
+  when the build is given `DEVTAB_BUILD_DRAFTS=1`, as Hugo's
+  `--buildDrafts`. Without it the page is nowhere: no page (404), no twin,
+  no line in the sitemap or /llms.txt, no link from another tool page.
+  With it the page is built and listed like any other, and shows the
+  draft's mark at its top (its twin says so too). The texts are the
+  owner's to approve. `pnpm check` builds both: `dist/` without drafts,
+  `dist-drafts/` with them (`pnpm build:drafts`), and the tests read each.
+  To look at the drafts:
+
+  ```bash
+  DEVTAB_BUILD_DRAFTS=1 pnpm build && pnpm preview
+  ```
+
+- **Promo film.** The home page's hero is the 58 s promo film (sound,
+  plays only when asked, English subtitles) and steps 2 and 3 loop silent
+  clips of the tools and Projects, as VoxWrite's pages do; the files are in
+  `public/media/promo/` (about 8 MB, budget 10 MB), the film has a
+  VideoObject and a sitemap entry. With a YouTube id
+  (`PROMO_FILM.youtube`, or `youtube:` in a docs page's front matter) the
+  film is VoxWrite's YouTube embed behind a facade: our poster and a play
+  button, the youtube-nocookie.com frame only after the click, and
+  `frame-src` allows that host only in such a build (`src/lib/youtube.ts`).
+
+- **Media.** The videos, posters, subtitles and pictures of steps are not
+  in git: they are made from the tours by the extension (its
+  `media.json` lists them with their hashes). A build publishes those it
+  finds in the folder `DEVTAB_TOOL_MEDIA` names, under
+  `/media/tools/<id>/`, each named after its content's hash
+  (`src/lib/tools/media.ts` says which names it reads; a file `media.json`
+  gives another hash for stops the build). A page whose video or picture
+  is missing shows a placeholder of the same size; a build without the
+  variable shows only placeholders:
+
+  ```bash
+  DEVTAB_BUILD_DRAFTS=1 DEVTAB_TOOL_MEDIA=<folder of the films> pnpm build && pnpm preview
+  ```
+
+  The video is the browser's own player: a poster, no autoplay, no sound,
+  the steps' captions as subtitles, and the same steps as text on the page.
+
+## Live tools
+
+A tool page whose tool the extension's live bundle carries shows the
+working tool itself, the extension's own code, above its text: the
+section "Try it here" (`src/components/tools/LiveTool.astro`). The design,
+the table of all tools and the plan are in `docs/live-tools.md`.
+
+- **The code** is built by the extension (`packages/tools/web`,
+  `scripts/tool-web.mjs`) and brought here with its checksums, as the tool
+  documentation is; the site imports nothing of the extension:
+
+  ```bash
+  node script/tool-web-sync.ts <clone of the extension>  # runs its scripts/tool-web.mjs into a temporary folder, takes it
+  node script/tool-web-sync.ts --from=<bundle folder>     # takes a bundle already written
+  node script/tool-web-sync.ts --check                    # the copies against tool-web/SOURCES.sha256 (pnpm test does it)
+  ```
+
+  It writes the files to `public/live/` (names carry their content's
+  hash; the third-party notices at `licenses/THIRD-PARTY-NPM.txt`, linked
+  under every live tool and from every page's footer), the manifest to
+  `tool-web/manifest.json` (not served) and `tool-web/SOURCES.sha256`. The
+  files of the bundle before stay one sync longer (`tool-web/previous.json`),
+  so a page opened before a deploy still loads its tool. Commit them
+  together; never edit them by hand. A bundle of another contract
+  (`LIVE_CONTRACT`, `src/lib/tools/live.ts`) is refused. The bundle carries
+  every tool but Text Diff, which opens a page of the extension.
+
+- **The page first.** Until the tool is there, and without script, the
+  section shows a worked example as text: its input in a field and its
+  result. `src/scripts/live-tool.ts` loads the bundle when the section
+  comes near the screen and the browser is idle, or at once when the
+  visitor touches the example; then the tool replaces the example, starting
+  from it, in the page's language and light or dark mode. If anything
+  fails, the example stays. With script, the box keeps the room the tool
+  takes, so nothing under it moves: `src/styles/live-heights.css`, measured
+  by `script/live-heights.ts` (run it on the drafts' preview after a sync or
+  a change of the page's layout).
+- **The policy.** A tool that needs more than the site's policy says so in
+  `LIVE_NEEDS` (`src/lib/tools/live.ts`): `img-src blob:` for a picture it
+  makes in the browser, `'wasm-unsafe-eval'` for WebAssembly on the page.
+  Its page adds that to its own policy (`Astro.csp`); no other page does.
+- **Isolation.** The tool lives in a frame of its own (`.dt-live`); its
+  stylesheet is scoped to it by the extension's build, names no face (the
+  site's show through) and styles nothing else. The policy does not change:
+  every file comes from `/live/` on the site's own host, the workers too,
+  which take their policy from their own response (none).
+- **Worked examples.** Every step of a page's "step by step" whose step in
+  the extension's tour pastes a text or checks a field's value shows them as
+  code, on the page and in its twin (`src/lib/tools/page.ts`); the tours run
+  in the extension, so the examples are checked there.
+- **Structured data.** A page with the tool working in it has a
+  `WebApplication` at `#try`, with a `UseAction` there.
+- **Analytics**, with a build that has them: `live_tool_ready`,
+  `live_tool_use` and `live_tool_copy`, each with `tool`.
+
+## Site address
+
+`https://devtab.dev`, in `src/lib/site.ts`: canonical URLs, alternates,
+`robots.txt`, the sitemap, the structured data, `/llms.txt` and the twins
+use it. `SITE_URL=https://… pnpm build` builds
+for another address; run the tests with the same `SITE_URL`.

@@ -1,6 +1,6 @@
 /**
  * Spanish. Keys are English's (`messages/en.ts`), the strings are Spanish.
- * A working translation of the working English texts (README.md, "Texts
+ * A working translation of the working English texts (docs/localisation.md, "Texts
  * awaiting the owner"): translated again once the owner approves them.
  */
 import { wordmark } from '../wordmark.ts';

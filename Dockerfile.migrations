@@ -1,6 +1,6 @@
 # The migrations image: supabase/migrations/ with a minimal config.toml, the
 # Supabase CLI and psql, and deploy/migrate.sh as the entry point. The cluster
-# runs it as a Job before each rollout of the API (README.md, "Migrations on
+# runs it as a Job before each rollout of the API (docs/backend.md, "Migrations on
 # the hosted database"); .github/workflows/migrations-image.yml publishes it
 # from the API's version tags, so an API image and its schema share a tag.
 # No secret is baked in: the Job gives both database URLs as environment.

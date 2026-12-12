@@ -2,7 +2,7 @@
 # version tags, the same `api-v1.2.3` that publishes the API's image, so the
 # cluster runs an API and the schema it was built against under one tag:
 # ghcr.io/giglabocom/devtab-dev-migrations:{1.2.3, sha-<commit>}, linux/arm64.
-# The cluster runs it as a Job before each rollout of the API (README.md,
+# The cluster runs it as a Job before each rollout of the API (docs/backend.md,
 # "Migrations on the hosted database"). No branch or pull request publishes
 # anything; ci.yml lints and applies the migrations on every change.
 

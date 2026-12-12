@@ -65,7 +65,7 @@ pnpm test` when it shows something only with analytics.
 
 ## Adding a locale
 
-README, "Add a locale". The sitemap, alternates, JSON-LD `inLanguage`,
+docs/localisation.md, "Add a locale". The sitemap, alternates, JSON-LD `inLanguage`,
 /llms.txt and twins follow from `locales`; the new catalogue needs every
 page's title and description within the limits above.
 

@@ -22,7 +22,7 @@ max_rows = 1000
 enabled = false
 
 [db]
-# The database the scripts and the API connect to, as in the README.
+# The database the scripts and the API connect to, as in docs/backend.md.
 port = 54330
 shadow_port = 54331
 # The major version of the hosted database this one stands in for.

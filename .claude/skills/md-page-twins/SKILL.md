@@ -39,7 +39,7 @@ never says what its page does not.
 
 ## Tool pages
 
-A tool page (`/tools/<slug>/`, README "Tool pages") has a twin only in the
+A tool page (`/tools/<slug>/`, docs/pages.md "Tool pages") has a twin only in the
 languages it is written in. Its body is not in `bodies`: it renders the
 same blocks as the page (`src/lib/tools/page.ts`) through
 `src/lib/tools/twin.ts`, so a change to what a tool page shows changes its

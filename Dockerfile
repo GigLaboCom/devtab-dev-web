@@ -2,7 +2,7 @@
 # (dist/server/entry.mjs), listening on port 4321.
 #
 # Build-time values are build arguments, given by .github/workflows/image.yml
-# from the repository's Actions variables (README.md, "The site's image");
+# from the repository's Actions variables (docs/server.md, "The site's image");
 # none is written here. They are public: every page carries them. The
 # server's runtime values (deploy/web.env.example: the API's address, the
 # Supabase project, the extension ids…) are not baked in: the deployment

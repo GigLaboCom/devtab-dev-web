@@ -24,7 +24,7 @@ export const DESCRIPTION_MAX_CHARS = 160;
 
 /**
  * The pages whose description is still shorter than the minimum because
- * their texts await the owner (README, "Texts awaiting the owner"): no
+ * their texts await the owner (docs/localisation.md, "Texts awaiting the owner"): no
  * description is lengthened with invented words. The test fails for a short
  * description of any other page, and for a page listed here whose
  * descriptions are all long enough, so that the list only ever shrinks.

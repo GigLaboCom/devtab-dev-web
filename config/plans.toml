@@ -1,6 +1,6 @@
 # The plans' catalogue: `devtab-api admin plans sync` makes the database's
 # app.plans, app.plan_texts and app.plan_prices what this file says for the
-# plans it lists (README.md, "Plans").
+# plans it lists (docs/backend.md, "Plans").
 #
 # - An id never changes once synced: licences and the extension's plan cards
 #   refer to it. `seats` is how many installations a licence of the plan may

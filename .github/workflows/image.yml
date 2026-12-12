@@ -7,7 +7,7 @@
 #   git tag -a v0.1.0 -m "Site v0.1.0" && git push origin v0.1.0
 #
 # Build-time values come only from the repository's Actions variables
-# (README.md, "The site's image"); the server's runtime values are the
+# (docs/server.md, "The site's image"); the server's runtime values are the
 # deployment's, never baked into the image. Every action is pinned to a full
 # commit SHA, its tag in the comment.
 
@@ -27,7 +27,7 @@ permissions:
 env:
   REGISTRY: ghcr.io
   # Pinned rather than derived from github.repository: a rename would move the
-  # published image silently. Keep in sync with README.md, "The site's image".
+  # published image silently. Keep in sync with docs/server.md, "The site's image".
   IMAGE_NAME: giglabocom/devtab-dev-web
 
 jobs:
@@ -104,7 +104,7 @@ jobs:
           missing=0
           for name in SITE_URL PUBLIC_LEGAL_NAME PUBLIC_LEGAL_EMAIL; do
             if [[ -z "${!name//[[:space:]]/}" ]]; then
-              echo "Set the Actions variable $name (README.md, \"The site's image\")." >&2
+              echo "Set the Actions variable $name (docs/server.md, \"The site's image\")." >&2
               missing=1
             fi
           done

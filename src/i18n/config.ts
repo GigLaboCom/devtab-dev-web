@@ -5,7 +5,7 @@
  * implemented one is the default: its pages live at the root (`/`), every
  * other locale's under its own prefix (`/ru/`, `/pt-br/`). Adding one of the
  * supported languages is one code in `locales` and one catalogue in
- * `messages/` (README, "Add a locale"); the routes, the language switch, the
+ * `messages/` (docs/localisation.md, "Add a locale"); the routes, the language switch, the
  * alternates and the sitemap follow from the list.
  *
  * Codes are BCP 47 tags, the web's form (`pt-BR`): the same string is the

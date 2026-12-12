@@ -10,7 +10,7 @@
 # the rules carried over from voxwrite-web's SQLFluff setup); squawk (Rust)
 # checks new migrations for operations unsafe on a live database (.squawk.toml).
 # A version bump changes the version and every checksum below together; pick a
-# release published at least two weeks earlier (the rule of README.md, "Backend").
+# release published at least two weeks earlier (the rule of docs/backend.md, "Backend").
 
 set -euo pipefail
 

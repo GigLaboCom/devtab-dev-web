@@ -26,7 +26,7 @@
  * - `SOURCES.sha256`: the checksums of all of the above.
  *
  * The site reads only these files (src/lib/tools/). Decision D74 of the
- * developer documents; README.md, "Tool pages".
+ * developer documents; docs/pages.md, "Tool pages".
  */
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';

@@ -13,7 +13,7 @@
        go (the purchase's page, from the metadata): the link names no
        landing, so nobody can steer it. Not {{ .ConfirmationURL }}, which
        would carry the session in the address's fragment. The texts await
-       the owner, like the site's (README.md). */ -}}
+       the owner, like the site's (docs/localisation.md). */ -}}
 {{- $l := print .Data.locale -}}
 {{- $locale := "en" -}}{{- if eq $l "ru" "de" "es" "fr" "pt-BR" -}}{{- $locale = $l -}}{{- end -}}
 {{- $plan := "Pro" -}}{{- if .Data.team -}}{{- $plan = "Team" -}}{{- end -}}

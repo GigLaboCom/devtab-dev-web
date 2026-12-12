@@ -29,7 +29,7 @@ ensure_signing_keys() {
 
 supabase_cli() {
   if ! command -v supabase >/dev/null 2>&1; then
-    echo "The Supabase CLI is not installed (README.md, \"Backend\")." >&2
+    echo "The Supabase CLI is not installed (docs/backend.md, \"Backend\")." >&2
     exit 1
   fi
   ensure_signing_keys
@@ -62,7 +62,7 @@ local_db_url() {
 set_api_password() {
   local url password
   if ! command -v psql >/dev/null 2>&1; then
-    echo "psql is not installed (README.md, \"Backend\")." >&2
+    echo "psql is not installed (docs/backend.md, \"Backend\")." >&2
     exit 1
   fi
   url="$(local_db_url)"
