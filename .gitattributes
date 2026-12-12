@@ -1,0 +1,2 @@
+# The live tools are copied byte for byte (tool-web/SOURCES.sha256): git must not touch their line ends.
+public/live/** -text
