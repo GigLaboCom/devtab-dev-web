@@ -26,16 +26,27 @@
  * site is built and the tests run it too. Only the public half
  * (`MediaManifest`: addresses, sizes) reaches the pages; where the files came
  * from stays in the build's configuration.
+ *
+ * Without the folder a build takes the media from the media host: the videos
+ * and posters are on `TOOL_MEDIA_HOST` (the R2 bucket `devtab-dev-media`
+ * behind media.devtab.dev, as the promo films), the subtitles in git under
+ * `public/media/tools/`, and `tool-media/manifest.json` lists them, all
+ * written by `script/tool-media-sync.ts` from the same folder
+ * (`hostedManifest`). A `<track>` from another host would need `crossorigin`
+ * on the video, and then the video too would need CORS on the host: the
+ * subtitles (about 100 KB in all) stay on the site, as the promo film's do.
  */
 import { createHash } from 'node:crypto';
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
 import { matchLocale } from '../../i18n/config.ts';
 
-/** A published file: its address on the site and its size in bytes. */
+/** A published file: its address (on the site, or on the media host) and its size in bytes. */
 export interface MediaFile {
   readonly url: string;
   readonly bytes: number;
+  /** Its content's SHA-256, hexadecimal: the published name carries its first ten digits. */
+  readonly sha256?: string;
 }
 
 export interface ToolVideo {
@@ -168,7 +179,7 @@ export function readToolMedia(
     }
     const to = `media/tools/${file.tool}/${stem}.${sha.slice(0, 10)}.${file.ext}`;
     copies.push({ from, to });
-    return { url: `/${to}`, bytes: statSync(from).size };
+    return { url: `/${to}`, bytes: statSync(from).size, sha256: sha };
   };
 
   const manifest: Record<
@@ -208,4 +219,52 @@ export function videoOf(
   demo: string | undefined,
 ): ToolVideo | undefined {
   return media?.videos[tour]?.[locale] ?? (tour === demo ? media?.videos['']?.[locale] : undefined);
+}
+
+/**
+ * The media host of the tool pages' videos, posters and pictures: the R2
+ * bucket `devtab-dev-media` behind its custom domain, the promo films' host
+ * too (src/lib/promoVideo.ts). A file published at `/media/tools/<id>/<name>`
+ * lives there at `tools/<id>/<name>`; nothing is ever replaced under a name.
+ */
+export const TOOL_MEDIA_HOST = 'https://media.devtab.dev/';
+
+/** `tool-media/manifest.json`: what the media host and the site hold of the tool pages' media. */
+export interface HostedMedia {
+  readonly generator: string;
+  /** The media host the addresses point at (`TOOL_MEDIA_HOST`). */
+  readonly host: string;
+  /** The films' build, as the folder's `media.json` gives it. */
+  readonly from: { readonly version: string | null; readonly commit: string | null };
+  readonly tools: MediaManifest;
+}
+
+export const HOSTED_GENERATOR = 'devtab tool-media v1 (script/tool-media-sync.ts)';
+
+/** Whether a published file stays on the site rather than going to the media host: the subtitles. */
+export const staysOnSite = (url: string): boolean => url.endsWith('.vtt');
+
+/** A manifest read from a folder, its addresses moved to the media host but for those that stay on the site. */
+export function hostedManifest(manifest: MediaManifest, host: string = TOOL_MEDIA_HOST): MediaManifest {
+  const move = (file: MediaFile): MediaFile =>
+    staysOnSite(file.url) ? file : { ...file, url: new URL(file.url.replace(/^\/media\//, ''), host).href };
+  const moveVideo = (video: ToolVideo): ToolVideo => ({
+    ...video,
+    mp4: move(video.mp4),
+    ...(video.vtt ? { vtt: move(video.vtt) } : {}),
+    ...(video.poster ? { poster: move(video.poster) } : {}),
+  });
+  const map = <T, U>(record: Readonly<Record<string, T>>, f: (value: T) => U): Record<string, U> =>
+    Object.fromEntries(Object.entries(record).map(([key, value]) => [key, f(value)]));
+  return map(manifest, media => ({
+    videos: map(media.videos, byLocale => map(byLocale, moveVideo)),
+    shots: map(media.shots, byLocale => map(byLocale, move)),
+  }));
+}
+
+/** The committed manifest's media of the given tools (none when there is no manifest). */
+export function readHostedMedia(file: string, tools: readonly string[]): MediaManifest {
+  if (!existsSync(file)) return {};
+  const hosted = JSON.parse(readFileSync(file, 'utf8')) as HostedMedia;
+  return Object.fromEntries(Object.entries(hosted.tools).filter(([id]) => tools.includes(id)));
 }

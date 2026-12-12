@@ -24,6 +24,7 @@ import { twinPaths } from '../src/lib/twins.ts';
 import { startBuiltServer } from './built-server.ts';
 import { cspProblems, metaPolicy, staticHeaderPolicies } from './csp.ts';
 import { PROMO_HOST } from '../src/lib/promoVideo.ts';
+import { TOOL_MEDIA_HOST } from '../src/lib/tools/media.ts';
 import { decode, tags } from './html.ts';
 
 const dist = new URL('../dist/client/', import.meta.url).pathname;
@@ -351,8 +352,9 @@ test('the built pages load nothing from another host', () => {
   // A build given a GA4 or Tag Manager id loads gtag.js or gtm.js from Google, and nothing else from another host.
   const ga = analytics();
   const allowed = new Set(ga ? [analyticsSrc(ga)] : []);
-  // The home page's film, poster and clips in the other five languages come from their file host (src/lib/promoVideo.ts).
-  const promoOrigin = PROMO_HOST ? new URL(PROMO_HOST).origin : null;
+  // The home page's film, poster and clips in the other five languages come from their file host (src/lib/promoVideo.ts),
+  // and so do the tool pages' videos and posters (src/lib/tools/media.ts); their subtitles are the site's.
+  const mediaOrigins = new Set([PROMO_HOST, TOOL_MEDIA_HOST].flatMap(host => (host ? [new URL(host).origin] : [])));
   const absolute = /^(?:[a-z][a-z0-9+.-]*:)?\/\//i;
   for (const file of files(dist, '.html')) {
     const html = readFileSync(file, 'utf8');
@@ -367,7 +369,7 @@ test('the built pages load nothing from another host', () => {
         for (const candidate of value.split(/,\s*/).map(part => part.trim().split(/\s+/)[0])) {
           if (!absolute.test(candidate) || (name === 'script' && allowed.has(candidate))) continue;
           const from = new URL(candidate, origin).origin;
-          if (from === promoOrigin && ['video', 'source'].includes(name) && ['src', 'poster'].includes(key)) continue;
+          if (mediaOrigins.has(from) && ['video', 'source'].includes(name) && ['src', 'poster'].includes(key)) continue;
           if (from !== origin) foreign.push(`${where}: <${name} ${key}="${value}">`);
         }
       }

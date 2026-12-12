@@ -2,8 +2,8 @@
  * The tool pages' data for the build and the server: the extension's export
  * of each documented tool (`tool-docs/v1/<id>.json`), every tool's title
  * (`tool-docs/v1/tools.json`), and the media this build publishes (the
- * public half of what `astro.config.mjs` found in `DEVTAB_TOOL_MEDIA`,
- * src/lib/tools/media.ts). `toolModel` builds a page's blocks once per tool
+ * public half of what `astro.config.mjs` read from tool-media/manifest.json
+ * or found in `DEVTAB_TOOL_MEDIA`, src/lib/tools/media.ts). `toolModel` builds a page's blocks once per tool
  * and language, for the page and its Markdown twin alike.
  */
 import { getRelativeLocaleUrl } from 'astro:i18n';
@@ -39,7 +39,7 @@ const liveManifest = Object.values(
 /** The bundle's addresses for a tool it carries (docs/live-tools.md); undefined: the page shows no live tool. */
 export const toolLive = (id: string): LiveAssets | undefined => liveAssets(liveManifest, id);
 
-/** What this build publishes of the media (none without `DEVTAB_TOOL_MEDIA`). */
+/** What this build publishes of the media (tool-media/manifest.json, or the folder `DEVTAB_TOOL_MEDIA` names). */
 export const toolMedia: MediaManifest = JSON.parse(import.meta.env.DEVTAB_TOOL_MEDIA_MANIFEST || '{}') as MediaManifest;
 
 const models = new Map<string, ToolPageModel>();

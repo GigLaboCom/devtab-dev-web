@@ -3,9 +3,9 @@
  * A tool page's video (decision D74): a poster and the play button, no
  * autoplay and no sound, the steps' captions as subtitles, and the same
  * steps as text below it on the page. No script: the browser's own player.
- * While the build has no file for it (`DEVTAB_TOOL_MEDIA`,
- * src/lib/tools/media.ts), a frame of the same size says the video is being
- * made.
+ * The file and the poster come from the media host, the subtitles from the
+ * site (tool-media/manifest.json, src/lib/tools/media.ts). While the build
+ * has no file for it, a frame of the same size says the video is being made.
  */
 import type { Locale } from '../../i18n';
 import { messages } from '../../i18n';

@@ -6,10 +6,11 @@
  * languages it is written in and in no other, with its title, description,
  * alternates among its own languages, structured data and the draft's mark;
  * every reference of its Markdown is resolved; the settings table shows every
- * setting the tool declares; the video is a placeholder in a build without
- * media and a player with one; the twin says the same as the page, and
- * /llms.txt lists the page. The media folder's reading on a folder made for
- * the test.
+ * setting the tool declares; the video is a player with the media of
+ * tool-media/manifest.json (its file and poster on the media host, its
+ * subtitles the site's), a placeholder without them; the twin says the same
+ * as the page, and /llms.txt lists the page. The media folder's reading on a
+ * folder made for the test.
  */
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
@@ -40,7 +41,14 @@ import {
 import { siteUrl } from '../src/lib/site.ts';
 import { storeUrl } from '../src/lib/store.ts';
 import { exportCode, LIMIT_NAME, type Catalogue, type ToolExport, type ToolsIndex } from '../src/lib/tools/docs.ts';
-import { parseMediaName, readToolMedia } from '../src/lib/tools/media.ts';
+import {
+  hostedManifest,
+  parseMediaName,
+  readToolMedia,
+  TOOL_MEDIA_HOST,
+  videoOf,
+  type HostedMedia,
+} from '../src/lib/tools/media.ts';
 import { externalLink, inlineText, toolPage, type ToolPageModel } from '../src/lib/tools/page.ts';
 import { htmlText, toolLd } from '../src/lib/tools/ld.ts';
 import { isoDuration, ldJsonText, pageGraph } from '../src/lib/ldjson.ts';
@@ -70,6 +78,8 @@ const docOf = (id: string) => JSON.parse(readFileSync(join(root, 'tool-docs/v1',
 const index = JSON.parse(readFileSync(join(root, 'tool-docs/v1/tools.json'), 'utf8')) as ToolsIndex;
 /** The tools the live bundle carries (tool-web/manifest.json): their pages carry the tool working, and say so. */
 const liveTools = (JSON.parse(readFileSync(join(root, 'tool-web/manifest.json'), 'utf8')) as { tools: string[] }).tools;
+/** The media the builds take (script/tool-media-sync.ts): videos and posters on the media host, subtitles the site's. */
+const hostedMedia = (JSON.parse(readFileSync(join(root, 'tool-media/manifest.json'), 'utf8')) as HostedMedia).tools;
 
 /** A page's blocks as the build makes them (src/lib/tools/data.ts), without media. */
 function modelOf(page: ToolPageEntry, locale: Locale, media?: Parameters<typeof toolPage>[0]['media']): ToolPageModel {
@@ -208,6 +218,12 @@ test('every tool page shows its head, alternates among its own languages, and it
             description: model.summary,
             faq: visibleQuestions(html),
             live: liveTools.includes(page.id) ? t.tools.live.note : undefined,
+            // The film the build publishes (tool-media/manifest.json): its file and poster on the media host.
+            video: toolLd({
+              model: modelOf(page, locale, hostedMedia[page.id]),
+              origin: `${origin}/`,
+              modified: page.modified[locale] ?? '',
+            }).video,
           },
         }),
         [],
@@ -253,11 +269,27 @@ test('a draft shows its mark; every reference is resolved; every setting of the 
         assert.ok(main.includes(row.label), `${where}: the setting ${row.label}`);
         assert.ok(main.includes(row.default), `${where}: the default of ${row.label}`);
       }
-      // Built without media: the video's place, on a page that has one, says it is being made.
-      const demo = model.blocks.some(block => block.t === 'video');
-      assert.equal(tags(html, 'video').length, 0, `${where}: no video without media`);
-      assert.equal(html.includes('data-media-placeholder="video"'), demo, `${where}: the video's placeholder`);
-      assert.equal(main.includes(t.videoPending), demo, `${where}: the placeholder's words`);
+      // Built with tool-media/manifest.json: a page that shows a video plays it from the media host, with its poster
+      // there and its subtitles from the site; a video it does not list would be a placeholder that says so.
+      const demo = model.blocks.find(block => block.t === 'video');
+      const video = demo?.t === 'video' ? videoOf(hostedMedia[page.id], demo.tour, locale, demo.tour) : undefined;
+      const players = tags(html, 'video');
+      assert.equal(players.length, video ? 1 : 0, `${where}: a player where the manifest has the video`);
+      if (video) {
+        assert.ok(video.mp4.url.startsWith(`${TOOL_MEDIA_HOST}tools/${page.id}/`), `${where}: the video's host`);
+        assert.equal(players[0].get('poster'), video.poster?.url, `${where}: the poster`);
+        assert.equal(players[0].get('autoplay'), undefined, `${where}: no autoplay`);
+        assert.equal(tags(html, 'source')[0]?.get('src'), video.mp4.url, `${where}: the video's file`);
+        const track = tags(html, 'track')[0]?.get('src') ?? '';
+        assert.equal(track, video.vtt?.url, `${where}: the subtitles`);
+        assert.ok(track.startsWith('/media/tools/') && existsSync(join(dist, track)), `${where}: ${track} is served`);
+      }
+      assert.equal(
+        html.includes('data-media-placeholder="video"'),
+        !!demo && !video,
+        `${where}: the video's placeholder`,
+      );
+      assert.equal(main.includes(t.videoPending), !!demo && !video, `${where}: the placeholder's words`);
     }
   }
 });
@@ -587,11 +619,59 @@ test('a link out of a tool page opens apart with rel="nofollow noopener"; a link
   assert.ok(out > 0, 'the pages link out');
 });
 
-test("the sitemap names no tool video in a build without media (only the home page's promo film), and declares the video namespace", async () => {
+test("the sitemap names each tool page's video on the media host, the home page's promo film, and declares the video namespace", async () => {
   const sitemap = await (await fetch(`${base}/sitemap.xml`)).text();
   assert.match(sitemap, /xmlns:video="http:\/\/www\.google\.com\/schemas\/sitemap-video\/1\.1"/);
-  assert.equal(sitemap.match(/<video:video>/g)?.length ?? 0, locales.length, 'the promo film, once per home page');
-  assert.doesNotMatch(sitemap, /<video:content_loc>[^<]*\/media\/tools\//);
+  const films = toolPages.flatMap(page =>
+    page.locales.flatMap(locale => {
+      const demo = modelOf(page, locale).blocks.find(block => block.t === 'video');
+      const video = demo?.t === 'video' ? videoOf(hostedMedia[page.id], demo.tour, locale, demo.tour) : undefined;
+      return video?.poster ? [video] : [];
+    }),
+  );
+  assert.ok(films.length > 0, 'the tool pages have videos');
+  assert.equal(
+    sitemap.match(/<video:video>/g)?.length ?? 0,
+    locales.length + films.length,
+    'the promo film and the tools',
+  );
+  for (const film of films) {
+    assert.ok(sitemap.includes(`<video:content_loc>${film.mp4.url}</video:content_loc>`), film.mp4.url);
+    assert.ok(sitemap.includes(`<video:thumbnail_loc>${film.poster?.url}</video:thumbnail_loc>`), film.mp4.url);
+  }
+  assert.doesNotMatch(sitemap, /<video:content_loc>[^<]*devtab\.dev\/media\/tools\//, 'no video from the site itself');
+});
+
+test('the tool media manifest agrees with the subtitles in git and covers every tool page that shows a video', () => {
+  const out = execFileSync(process.execPath, [join(root, 'script/tool-media-sync.ts'), '--check'], {
+    encoding: 'utf8',
+  });
+  assert.match(out, /cover every tool page with a video/);
+});
+
+test('the media host: videos, posters and pictures move there, the subtitles stay on the site', () => {
+  const file = (url: string) => ({ url, bytes: 1, sha256: '0'.repeat(64) });
+  const hosted = hostedManifest({
+    json: {
+      videos: {
+        main: {
+          en: {
+            mp4: file('/media/tools/json/main.en.0000000000.mp4'),
+            seconds: 20,
+            vtt: file('/media/tools/json/main.en.0000000000.vtt'),
+            poster: file('/media/tools/json/main.en.poster.0000000000.webp'),
+          },
+        },
+      },
+      shots: { sorted: { en: file('/media/tools/json/sorted.en.0000000000.webp') } },
+    },
+  });
+  const video = hosted.json.videos.main.en;
+  assert.equal(video.mp4.url, 'https://media.devtab.dev/tools/json/main.en.0000000000.mp4');
+  assert.equal(video.poster?.url, 'https://media.devtab.dev/tools/json/main.en.poster.0000000000.webp');
+  assert.equal(video.vtt?.url, '/media/tools/json/main.en.0000000000.vtt');
+  assert.equal(video.seconds, 20);
+  assert.equal(hosted.json.shots.sorted.en.url, 'https://media.devtab.dev/tools/json/sorted.en.0000000000.webp');
 });
 
 test('every tool page has a twin in its languages, the same text at both addresses, and none in the others', async () => {

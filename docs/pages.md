@@ -378,19 +378,43 @@ change, or Hugo's `lastmod` when the page gives one, never the build's) and
   button, the youtube-nocookie.com frame only after the click, and
   `frame-src` allows that host only in such a build (`src/lib/youtube.ts`).
 
-- **Media.** The videos, posters, subtitles and pictures of steps are not
-  in git: they are made from the tours by the extension (its
-  `media.json` lists them with their hashes). A build publishes those it
-  finds in the folder `DEVTAB_TOOL_MEDIA` names, under
-  `/media/tools/<id>/`, each named after its content's hash
+- **Media.** The videos, posters and pictures of steps are made from the
+  tours by the extension (its `media.json` lists them with their hashes)
+  and are not in git: they live on the media host, the R2 bucket
+  `devtab-dev-media` behind `https://media.devtab.dev/` (the promo films'
+  host too), under `tools/<id>/<name>`, each named after its content's
+  hash and sent with `Cache-Control: public, max-age=31536000, immutable`;
+  nothing there is ever replaced. Their subtitles (about 100 KB in all) are
+  in git, `public/media/tools/<id>/`, served by the site: a `<track>` from
+  another host would need `crossorigin` on the video, and then the host
+  would need CORS for the video too. `tool-media/manifest.json` lists
+  them all (addresses, sizes, SHA-256, the films' build), and every build
+  reads it: production builds need no folder and no key. One script
+  writes all three from the folder the films are rendered into:
+
+  ```bash
+  node script/tool-media-sync.ts --from=<folder of the films>  # uploads what the bucket lacks (aws, profile devtab-r2), checks every address, writes the subtitles and the manifest
+  node script/tool-media-sync.ts --check                       # the manifest against the subtitles and the pages (pnpm test does it)
+  node script/tool-media-sync.ts --check --remote              # and every address on the host: 200, its type, size and caching
+  ```
+
+  It needs the AWS CLI profile `devtab-r2` (the bucket's endpoint and
+  keys, outside the repository; `--profile`, `--bucket` name others).
+  Commit `tool-media/` and `public/media/tools/` together. The `--check`
+  fails when a page that shows a video has none in its language, so a new
+  tour or language needs its films synced before it is merged.
+
+  For development a build can take the films from a folder instead, which
+  it copies under `/media/tools/<id>/` with the same names
   (`src/lib/tools/media.ts` says which names it reads; a file `media.json`
-  gives another hash for stops the build). A page whose video or picture
-  is missing shows a placeholder of the same size; a build without the
-  variable shows only placeholders:
+  gives another hash for stops the build):
 
   ```bash
   DEVTAB_BUILD_DRAFTS=1 DEVTAB_TOOL_MEDIA=<folder of the films> pnpm build && pnpm preview
   ```
+
+  A page whose video or picture neither has shows a placeholder of the
+  same size.
 
   The video is the browser's own player: a poster, no autoplay, no sound,
   the steps' captions as subtitles, and the same steps as text on the page.

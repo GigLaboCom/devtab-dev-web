@@ -345,8 +345,10 @@ obligations.
   write a tool's text into the site. A tool page exists only in the
   languages its text is written in, and lists only those (alternates,
   sitemap, /llms.txt, twin). Its frame's words are `tools` of the
-  catalogues, in all six. Videos and pictures are never committed: a build
-  takes them from `DEVTAB_TOOL_MEDIA`. A page with `draft: true` is built
+  catalogues, in all six. Videos and pictures are never committed: they are on
+  media.devtab.dev, listed in `tool-media/manifest.json` with the subtitles
+  in `public/media/tools/`, all written only by `script/tool-media-sync.ts`
+  (`DEVTAB_TOOL_MEDIA` takes them from a folder instead, for development). A page with `draft: true` is built
   only with `DEVTAB_BUILD_DRAFTS=1` (Hugo's `--buildDrafts`); without it,
   it is nowhere, and a deployment builds without it.
 - Adding a page: the page list with its date, six catalogues within the

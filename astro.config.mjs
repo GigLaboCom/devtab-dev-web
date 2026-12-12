@@ -12,12 +12,13 @@ import { request as httpRequest } from 'node:http';
 import { copyFileSync, createReadStream, mkdirSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { readToolMedia } from './src/lib/tools/media.ts';
+import { readHostedMedia, readToolMedia, TOOL_MEDIA_HOST } from './src/lib/tools/media.ts';
 import { WEBP } from './src/lib/images.ts';
 import { toolPagesWith } from './src/lib/tools/pages.ts';
 import { PROMO_FILM, PROMO_HOST } from './src/lib/promoVideo.ts';
-// The file host of the promo film's other languages, once it exists (src/lib/promoVideo.ts): its films and posters.
-const promoHosts = PROMO_HOST ? [new URL(PROMO_HOST).origin] : [];
+// The media host: the promo film's other languages (src/lib/promoVideo.ts) and the tool pages' videos and posters
+// (src/lib/tools/media.ts), for `img-src` and `media-src` only.
+const mediaHosts = [...new Set([PROMO_HOST, TOOL_MEDIA_HOST].flatMap(host => (host ? [new URL(host).origin] : [])))];
 import { docsYoutubeIds, youtubeFrameHosts } from './src/lib/youtube.ts';
 
 /** @returns {`sha256-${string}`} */
@@ -33,12 +34,16 @@ const frameHosts = youtubeFrameHosts([
   ...docsYoutubeIds(fileURLToPath(new URL('./src/content/docs', import.meta.url))),
 ]);
 // The tool pages' videos and pictures this build publishes (src/lib/tools/media.ts): the files found in the folder
-// DEVTAB_TOOL_MEDIA names, none without it. The pages get only the public half (addresses and sizes); the files are
-// copied into the build when it is done, and the development server serves them from where they are.
-const toolMedia = readToolMedia(
-  process.env.DEVTAB_TOOL_MEDIA,
-  toolPagesWith(true).map(page => page.id),
-);
+// DEVTAB_TOOL_MEDIA names, copied into the build when it is done (the development server serves them from where they
+// are); without it, those of tool-media/manifest.json, on the media host (subtitles in public/media/tools/), which
+// script/tool-media-sync.ts writes. The pages get only the public half (addresses and sizes).
+const toolIds = toolPagesWith(true).map(page => page.id);
+const toolMedia = process.env.DEVTAB_TOOL_MEDIA
+  ? readToolMedia(process.env.DEVTAB_TOOL_MEDIA, toolIds)
+  : {
+      manifest: readHostedMedia(fileURLToPath(new URL('./tool-media/manifest.json', import.meta.url)), toolIds),
+      copies: [],
+    };
 
 /** @type {import('astro').AstroIntegration} */
 const toolMediaFiles = {
@@ -161,15 +166,15 @@ export default defineConfig({
             // Google's hosts with analytics on (GA4, Tag Manager or both); Cloudflare's always (src/lib/cloudflare.ts).
             // A container's Custom HTML tags or other vendors' tags are not allowed: they would need their hosts here.
             `connect-src 'self' ${[...(ga ? GA_HOSTS.connect : []), ...CLOUDFLARE_CSP.connect].join(' ')}`,
-            ...(ga || promoHosts.length
+            ...(ga || mediaHosts.length
               ? [
                   /** @type {`img-src ${string}`} */ (
-                    `img-src 'self' ${[...(ga ? GA_HOSTS.img : []), ...promoHosts].join(' ')}`
+                    `img-src 'self' ${[...(ga ? GA_HOSTS.img : []), ...mediaHosts].join(' ')}`
                   ),
                 ]
               : []),
-            ...(promoHosts.length
-              ? [/** @type {`media-src ${string}`} */ (`media-src 'self' ${promoHosts.join(' ')}`)]
+            ...(mediaHosts.length
+              ? [/** @type {`media-src ${string}`} */ (`media-src 'self' ${mediaHosts.join(' ')}`)]
               : []),
             // Cloudflare's challenge frame, and YouTube's privacy-enhanced frame only when some film has an id
             // (src/lib/youtube.ts); it loads after a click.

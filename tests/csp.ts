@@ -13,9 +13,10 @@ import { readFileSync } from 'node:fs';
 import { analytics, GA_HOSTS } from '../src/lib/analytics.ts';
 import { CLOUDFLARE_CSP } from '../src/lib/cloudflare.ts';
 import { PROMO_HOST } from '../src/lib/promoVideo.ts';
+import { TOOL_MEDIA_HOST } from '../src/lib/tools/media.ts';
 
-/** The promo films' file host (src/lib/promoVideo.ts): allowed for pictures and media only. */
-const promoOrigin = PROMO_HOST ? new URL(PROMO_HOST).origin : null;
+/** The media host of the promo films and the tool pages' videos (src/lib/promoVideo.ts, src/lib/tools/media.ts): allowed for pictures and media only. */
+const mediaOrigins = new Set([PROMO_HOST, TOOL_MEDIA_HOST].flatMap(host => (host ? [new URL(host).origin] : [])));
 
 /** The other hosts a policy may name: Cloudflare's (src/lib/cloudflare.ts), and Google's for analytics in a build with a GA4 id. */
 const analyticsHosts = new Set<string>([
@@ -70,7 +71,7 @@ export function cspProblems(html: string, policy = metaPolicy(html)): string[] {
   for (const [name, sources] of found) {
     for (const source of sources) {
       if (analyticsHosts.has(source)) continue;
-      if (source === promoOrigin && (name === 'img-src' || name === 'media-src')) continue;
+      if (mediaOrigins.has(source) && (name === 'img-src' || name === 'media-src')) continue;
       // What a live tool needs on its own page (LIVE_NEEDS, src/lib/tools/live.ts); tests/live-tools.test.ts holds
       // these to exactly the pages of the tools that need them.
       if ((name === 'img-src' && source === 'blob:') || (name === 'script-src' && source === "'wasm-unsafe-eval'"))
