@@ -16,6 +16,7 @@ import ToolBlocks from '../../../components/tools/ToolBlocks.astro';
 import ToolCrumbs from '../../../components/tools/ToolCrumbs.astro';
 import ToolInline from '../../../components/tools/ToolInline.astro';
 import LiveTool from '../../../components/tools/LiveTool.astro';
+import LiveCompare from '../../../components/tools/LiveCompare.astro';
 import WithAside from '../../../components/WithAside.astro';
 import GetExtension from '../../../components/GetExtension.astro';
 import GetToast from '../../../components/GetToast.astro';
@@ -24,7 +25,7 @@ import { storeUrl } from '../../../lib/store';
 import { inlineText, type Block } from '../../../lib/tools/page';
 import { getRelativeLocaleUrl } from 'astro:i18n';
 import { defaultLocale, localePath, messages, type Locale } from '../../../i18n';
-import { toolLive, toolModel } from '../../../lib/tools/data';
+import { toolCompare, toolLive, toolModel } from '../../../lib/tools/data';
 import { firstExample } from '../../../lib/tools/live';
 import { toolLd } from '../../../lib/tools/ld';
 import { siteUrl } from '../../../lib/site';
@@ -45,10 +46,12 @@ const { locale, page } = Astro.props as { locale: Locale; page: ToolPageEntry };
 const t = messages(locale).tools;
 const model = toolModel(page, locale);
 const modified = page.modified[locale] ?? '';
-// The live tool (docs/live-tools.md), where the site's bundle carries this tool.
+// The live tool (docs/live-tools.md), where the site's bundle carries this tool; on Text Diff's page, the comparison's
+// editor instead, loaded when the visitor asks for it («Text Diff» there).
 const live = toolLive(page.id);
+const compare = toolCompare(page.id);
 // What the tool needs of the policy beyond the site's own, on its page alone (LIVE_NEEDS, src/lib/tools/live.ts).
-for (const need of live?.needs ?? []) {
+for (const need of live?.needs ?? compare?.needs ?? []) {
   if (need === 'blob-images') Astro.csp?.insertDirective("img-src 'self' blob:");
   if (need === 'wasm') Astro.csp?.insertScriptResource("'wasm-unsafe-eval'");
 }
@@ -56,7 +59,7 @@ const ld = toolLd({
   model,
   origin: new URL('/', Astro.site ?? siteUrl).href,
   modified,
-  live: live ? t.live.note : undefined,
+  live: live || compare ? t.live.note : undefined,
 });
 // Home › Tools › this page; the list is built in every language that has a tool page, so it is always there.
 const listLinked = toolIndex !== undefined && toolIndex.locales.includes(locale);
@@ -75,11 +78,11 @@ const category = model.blocks.filter(block => block.t === 'category' || block.t 
 // The live tool: right under the heading and the line under it, before the video and the text, starting from the first
 // worked example of the page's steps.
 const lead = main.findIndex(block => block.t === 'paragraph' && block.lead);
-const split = live ? (lead >= 0 ? lead + 1 : Math.min(1, main.length)) : main.length;
+const split = live || compare ? (lead >= 0 ? lead + 1 : Math.min(1, main.length)) : main.length;
 const top = main.slice(0, split);
 const rest = main.slice(split);
 const sections = [
-  ...(live ? [{ id: 'try', text: t.live.heading }] : []),
+  ...(live || compare ? [{ id: 'try', text: t.live.heading }] : []),
   ...main.flatMap(block =>
     block.t === 'heading' && block.level === 2 && block.id ? [{ id: block.id, text: inlineText(block.content) }] : [],
   ),
@@ -123,6 +126,7 @@ const breadcrumbs = [
         )}
         <ToolBlocks locale={locale} blocks={top} />
         {live && <LiveTool locale={locale} tool={page.id} assets={live} example={firstExample(model.blocks)} />}
+        {compare && <LiveCompare locale={locale} assets={compare} />}
         <ToolBlocks locale={locale} blocks={rest} />
         {storeUrl && (
           <div class="mt-14 flex flex-col items-center justify-between gap-5 rounded-2xl border border-border-strong bg-card px-6 py-7 text-center sm:flex-row sm:text-left">

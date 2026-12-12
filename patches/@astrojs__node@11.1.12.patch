@@ -1,5 +1,5 @@
 diff --git a/dist/serve-static.js b/dist/serve-static.js
-index 9efb219b3e703be2cf3657040bcb69fd883058ce..a5c8ffd8d3a7eabe604a67d670cbf77c001c912c 100644
+index 9efb219b3e703be2cf3657040bcb69fd883058ce..f805fae1fd87b05849778b9e960b9218388c5bcd 100644
 --- a/dist/serve-static.js
 +++ b/dist/serve-static.js
 @@ -77,7 +77,7 @@ export function createStaticHandler(app, options, headersMap) {
@@ -11,3 +11,66 @@ index 9efb219b3e703be2cf3657040bcb69fd883058ce..a5c8ffd8d3a7eabe604a67d670cbf77c
  					if (matchedRoute) {
  						for (const header of matchedRoute.headers) {
  							res.setHeader(header.key, header.value);
+@@ -120,7 +120,14 @@ export function createStaticHandler(app, options, headersMap) {
+ 			// app.removeBase sometimes returns a path without a leading slash
+ 			pathname = prependForwardSlash(app.removeBase(pathname));
+ 			const normalizedPathname = path.posix.normalize(pathname);
+-			const stream = send(req, normalizedPathname, {
++			// DevTab (docs/live-tools.md, «Кеш и сжатие»): the live tools' files under /live/ carry their content's hash
++			// in their names (but the licences under /live/licenses/), so they are cached for good, as /_astro/ is; the
++			// review editor's wasm (~21.8 MB) goes out as the build precompressed it (`.br`, `.gz` beside it:
++			// astro.config.mjs), by the request's Accept-Encoding, with its own type.
++			const liveFile = isLiveHashed(normalizedPathname);
++			const encoded = liveFile && normalizedPathname.endsWith(".wasm") ? precompressed(client, normalizedPathname, req.headers["accept-encoding"]) : undefined;
++			if (liveFile && normalizedPathname.endsWith(".wasm")) res.setHeader("Vary", "Accept-Encoding");
++			const stream = send(req, encoded ? encoded.path : normalizedPathname, {
+ 				root: client,
+ 				dotfiles: normalizedPathname.startsWith("/.well-known/") ? "allow" : "deny",
+ 				// When build.format is 'file' or 'preserve', pages are output as
+@@ -154,10 +161,17 @@ export function createStaticHandler(app, options, headersMap) {
+ 			// If-Unmodified-Since have passed). Setting cache headers here instead of
+ 			// in the `headers` event ensures error responses (e.g. 412) are never
+ 			// sent with immutable cache headers, which would poison CDN caches.
++			if (encoded) {
++				// Before `send` names a type by the file's extension (it keeps one already set).
++				stream.on("headers", () => {
++					res.setHeader("Content-Type", "application/wasm");
++				});
++			}
+ 			stream.on("stream", () => {
+-				if (normalizedPathname.startsWith(`/${app.manifest.assetsDir}/`)) {
++				if (normalizedPathname.startsWith(`/${app.manifest.assetsDir}/`) || liveFile) {
+ 					res.setHeader("Cache-Control", "public, max-age=31536000, immutable");
+ 				}
++				if (encoded) res.setHeader("Content-Encoding", encoded.encoding);
+ 			});
+ 			stream.pipe(res);
+ 		} else {
+@@ -165,6 +179,27 @@ export function createStaticHandler(app, options, headersMap) {
+ 		}
+ 	};
+ }
++/** DevTab: a file of the live tools' bundle whose name carries its content's hash: all of /live/ but its licences. */
++function isLiveHashed(pathname) {
++	return pathname.startsWith("/live/") && !pathname.startsWith("/live/licenses/");
++}
++/**
++* DevTab: the precompressed copy of a file to send for the request's Accept-Encoding (brotli first, then gzip), when
++* the build wrote one beside it; undefined to send the file as it is.
++*/
++function precompressed(client, pathname, acceptEncoding) {
++	const accepted = new Map(String(acceptEncoding ?? "").split(",").map((part) => {
++		const [name = "", ...params] = part.trim().toLowerCase().split(";");
++		const q = params.map((param) => param.trim()).find((param) => param.startsWith("q="));
++		return [name.trim(), q === undefined ? 1 : Number(q.slice(2))];
++	}));
++	for (const [encoding, suffix] of [["br", ".br"], ["gzip", ".gz"]]) {
++		if (!(accepted.get(encoding) > 0)) continue;
++		const { filePath } = resolveStaticPath(client, pathname + suffix);
++		if (fs.existsSync(filePath)) return { encoding, path: pathname + suffix };
++	}
++	return undefined;
++}
+ function prependForwardSlash(pth) {
+ 	return pth.startsWith("/") ? pth : "/" + pth;
+ }

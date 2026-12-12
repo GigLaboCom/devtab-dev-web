@@ -77,8 +77,15 @@ const origin = new URL(siteUrl).origin;
 const prefix = (locale: string) => (locale === defaultLocale ? '' : `${locale.toLowerCase()}/`);
 const docOf = (id: string) => JSON.parse(readFileSync(join(root, 'tool-docs/v1', `${id}.json`), 'utf8')) as ToolExport;
 const index = JSON.parse(readFileSync(join(root, 'tool-docs/v1/tools.json'), 'utf8')) as ToolsIndex;
-/** The tools the live bundle carries (tool-web/manifest.json): their pages carry the tool working, and say so. */
-const liveTools = (JSON.parse(readFileSync(join(root, 'tool-web/manifest.json'), 'utf8')) as { tools: string[] }).tools;
+/**
+ * The tools the live bundle carries (tool-web/manifest.json), and Text Diff with its comparison (`compare`): their pages
+ * carry the tool working, and say so.
+ */
+const liveManifest = JSON.parse(readFileSync(join(root, 'tool-web/manifest.json'), 'utf8')) as {
+  tools: string[];
+  compare?: unknown;
+};
+const liveTools = [...liveManifest.tools, ...(liveManifest.compare ? ['text-diff'] : [])];
 /** The media the builds take (script/tool-media-sync.ts): videos and posters on the media host, subtitles the site's. */
 const hostedMedia = (JSON.parse(readFileSync(join(root, 'tool-media/manifest.json'), 'utf8')) as HostedMedia).tools;
 

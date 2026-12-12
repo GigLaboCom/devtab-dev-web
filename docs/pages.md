@@ -461,8 +461,9 @@ the table of all tools and the plan are in `docs/live-tools.md`.
   files of the bundle before stay one sync longer (`tool-web/previous.json`),
   so a page opened before a deploy still loads its tool. Commit them
   together; never edit them by hand. A bundle of another contract
-  (`LIVE_CONTRACT`, `src/lib/tools/live.ts`) is refused. The bundle carries
-  every tool but Text Diff, which opens a page of the extension.
+  (`LIVE_CONTRACT`, `src/lib/tools/live.ts`) is refused. The bundle mounts
+  every tool but Text Diff, whose own component only opens a page of the
+  extension; Text Diff's page gets the comparison instead (below).
 
 - **The page first.** Until the tool is there, and without script, the
   section shows a worked example as text: its input in a field and its
@@ -491,6 +492,23 @@ the table of all tools and the plan are in `docs/live-tools.md`.
   `WebApplication` at `#try`, with a `UseAction` there.
 - **Analytics**, with a build that has them: `live_tool_ready`,
   `live_tool_use` and `live_tool_copy`, each with `tool`.
+- **Text Diff** (`/tools/compare-code/`) shows the extension's comparison:
+  the editor of its Compare page (gpui-kit compiled to wasm, ~21.8 MB,
+  ~5.1 MB with brotli), the bundle's second entry (`compare` of the
+  manifest, `COMPARE_CONTRACT`; `src/components/tools/LiveCompare.astro`,
+  `src/scripts/live-compare.ts`). It loads only when the visitor presses
+  "Compare here" (the section says what that downloads), never on page
+  load; a browser without WebAssembly and WebGL 2 or WebGPU is told so, and
+  the store button stays. The editor runs in an `<iframe srcdoc>` under
+  the page's own policy (`'wasm-unsafe-eval'`, LIVE_NEEDS).
+- **Caching.** The server sends every file of `/live/` but its licences
+  with `Cache-Control: public, max-age=31536000, immutable` (their names
+  carry their content's hash), as `/_astro/`; the build writes the wasm
+  compressed beside itself (`.br`, `.gz`; `precompressWasm` in
+  `astro.config.mjs`), and the server sends the one the request accepts,
+  as `application/wasm`, with `Vary: Accept-Encoding`
+  (`patches/@astrojs__node@11.1.12.patch`). A second visit takes the wasm
+  from the browser's cache. `docs/live-tools.md`, «Text Diff».
 
 ## Site address
 

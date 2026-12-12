@@ -9,7 +9,10 @@
  * tours, on the page and in its twin; the stylesheet styles nothing outside
  * the tool's frame; what a tool needs of the policy is on its own pages and
  * on no other; every tool has the room it takes kept on its page; the
- * third-party notices are served where the pages link them.
+ * third-party notices are served where the pages link them. Text Diff's
+ * page carries the comparison instead (the bundle's `compare`): a section
+ * whose editor loads only on the visitor's press, its files served and
+ * its wasm the one the bundle names, its policy what LIVE_NEEDS grants.
  */
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
@@ -20,6 +23,10 @@ import { type Locale } from '../src/i18n/config.ts';
 import { type ToolExport, type ToolsIndex } from '../src/lib/tools/docs.ts';
 import { locales } from '../src/i18n/config.ts';
 import {
+  COMPARE_CONTRACT,
+  COMPARE_TOOL,
+  compareAssets,
+  compareNeedsBeyond,
   firstExample,
   LIVE_BASE,
   LIVE_CONTRACT,
@@ -102,7 +109,7 @@ test('what a tool needs of the policy is on its own pages, in every language, an
       );
   for (const [tool, needs] of Object.entries(LIVE_NEEDS)) {
     const page = toolPages.find(entry => entry.id === tool);
-    assert.ok(page && manifest.tools.includes(tool), tool);
+    assert.ok(page && (manifest.tools.includes(tool) || tool === COMPARE_TOOL), tool);
     assert.equal(page.locales.length, locales.length, `${tool}: in every language`);
     assert.ok(needs.length > 0);
   }
@@ -198,6 +205,61 @@ test('a page whose tool the bundle carries shows it live, starting from its work
     }
   }
   assert.ok(examples > manifest.tools.length * 4, `${examples} pages start from an example`);
+});
+
+test('the comparison of Text Diff\u2019s page: its contract, its files served, its wasm, what it asks of the policy', () => {
+  const compare = manifest.compare;
+  assert.ok(compare, 'the bundle carries the comparison');
+  assert.equal(compare.contract, COMPARE_CONTRACT);
+  assert.ok(!manifest.tools.includes(COMPARE_TOOL), 'Text Diff is not mounted as a tool');
+  assert.ok(compare.files.includes(compare.entry) && compare.files.includes(compare.wasm));
+  assert.match(compare.wasm, /^assets\/review_wasm_bg-[\w-]{8}\.wasm$/, 'the wasm has a hashed name');
+  for (const file of [...compare.files, ...compare.notices]) {
+    assert.ok(manifest.files[file], file);
+    assert.ok(existsSync(join(dist, 'live', file)), `the build serves /live/${file}`);
+  }
+  // The build writes the wasm compressed beside itself (astro.config.mjs, precompressWasm) for the server to send.
+  for (const suffix of ['.br', '.gz']) assert.ok(existsSync(join(dist, 'live', `${compare.wasm}${suffix}`)), suffix);
+  assert.ok(compare.notices.includes('licenses/THIRD-PARTY-RUST.txt'));
+  assert.deepEqual(compareNeedsBeyond(compare), []);
+  assert.deepEqual(compareNeedsBeyond({ ...compare, needs: { scriptSrc: ["'unsafe-eval'"] } }), ["'unsafe-eval'"]);
+  assert.deepEqual(compareNeedsBeyond({ ...compare, needs: { workerSrc: ['blob:'] } as never }), ['workerSrc']);
+  const assets = compareAssets(manifest, COMPARE_TOOL);
+  assert.ok(assets);
+  assert.equal(assets.entry, `${LIVE_BASE}${compare.entry}`);
+  assert.equal(assets.notices, `${LIVE_BASE}licenses/THIRD-PARTY-RUST.txt`);
+  assert.ok(assets.bytes > 4_000_000 && assets.bytes < 8_000_000, `${assets.bytes} bytes with brotli`);
+  assert.equal(compareAssets(manifest, 'json'), undefined);
+  assert.throws(() => compareAssets({ ...manifest, compare: { ...compare, contract: 99 } }, COMPARE_TOOL), /contract/);
+});
+
+test('Text Diff\u2019s page offers the comparison in every language, and loads none of it by itself', () => {
+  const page = toolPages.find(entry => entry.id === COMPARE_TOOL);
+  if (!page) throw new Error('no page of Text Diff');
+  const compare = manifest.compare!;
+  for (const locale of page.locales) {
+    const html = htmlOf(locale, page.path);
+    const where: string = `${locale} ${page.path}`;
+    assert.match(html, /<section id="try"[^>]* data-live-compare/, `${where}: the section`);
+    assert.ok(
+      html.includes(`data-live-entry="${LIVE_BASE}${compare.entry}"`),
+      `${where}: the entry, for the script to load`,
+    );
+    const t = catalogues[locale].tools;
+    for (const words of [t.live.heading, t.compare.open, t.compare.loading, t.compare.unsupported])
+      assert.ok(text(html).includes(words), `${where}: ${words}`);
+    assert.match(html, /href="#try"/, `${where}: the table of contents names it`);
+    // Nothing of the editor is linked, preloaded or imported by the page itself: only the button's script loads it.
+    for (const file of compare.files)
+      assert.equal(
+        html.split(`/live/${file}"`).length - 1,
+        file === compare.entry ? 1 : 0,
+        `${where}: ${file} is in the page only as the entry the button loads`,
+      );
+    assert.ok(!/modulepreload[^>]*\/live\//.test(html), `${where}: nothing preloaded`);
+  }
+  for (const other of toolPages.filter(entry => entry.id !== COMPARE_TOOL))
+    assert.doesNotMatch(htmlOf(other.locales[0]!, other.path), /data-live-compare|compare-[\w-]+\.js/, other.path);
 });
 
 test('a page of a tool the bundle does not carry has no live section', () => {

@@ -1,0 +1,95 @@
+---
+/**
+ * Text Diff's live section (docs/live-tools.md, «Text Diff»): the extension's
+ * comparison — the editor of its Compare page, gpui-kit compiled to wasm —
+ * in the page, from the bundle in public/live/ (`compare` of its manifest,
+ * script/tool-web-sync.ts). Unlike the other live tools it is heavy (about
+ * 5 MB with brotli), so nothing of it loads by itself: the section says what
+ * it is and what it weighs, and src/scripts/live-compare.ts loads it when the
+ * visitor presses the button, never on page load. Its wasm has a hashed name
+ * and the site serves it for good (immutable, compressed): a second visit
+ * takes it from the browser's cache.
+ *
+ * Without script (a search engine, an agent) the section is its heading, its
+ * note and its line; the button, the size and the box show only when the
+ * script finds that the browser can run the editor (WebAssembly and WebGL 2
+ * or WebGPU); otherwise it says so, and the store button stays.
+ *
+ * The box has the editor's height from the start, so nothing under it moves
+ * when the editor takes its place.
+ */
+import GetExtension from '../GetExtension.astro';
+import { messages, type Locale } from '../../i18n';
+import { storeUrl } from '../../lib/store';
+import type { CompareAssets } from '../../lib/tools/live';
+
+interface Props {
+  locale: Locale;
+  assets: CompareAssets;
+}
+
+const { locale, assets } = Astro.props;
+const live = messages(locale).tools.live;
+const t = messages(locale).tools.compare;
+const getLabel = messages(locale).landing.hero.ctaPrimary;
+const megabytes = new Intl.NumberFormat(`${locale}-u-nu-latn`, {
+  minimumFractionDigits: 1,
+  maximumFractionDigits: 1,
+}).format(assets.bytes / 1_000_000);
+---
+
+<section
+  id="try"
+  aria-labelledby="try-heading"
+  class="mt-10"
+  data-live-compare
+  data-live-entry={assets.entry}
+  data-live-frame={t.frame}>
+  <h2 id="try-heading" class="text-2xl font-bold tracking-tight">
+    {live.heading}
+  </h2>
+  <p class="mt-2 text-sm leading-relaxed text-muted-foreground">{live.note}</p>
+  <p class="mt-2 text-sm leading-relaxed text-muted-foreground">{t.lead}</p>
+  <div
+    data-live-box
+    hidden
+    class="relative mt-5 h-[26rem] overflow-hidden rounded-2xl border border-border bg-card sm:h-[32rem]">
+    <div data-live-fallback class="absolute inset-0 flex flex-col items-center justify-center gap-3 p-6 text-center">
+      <button
+        type="button"
+        data-live-open
+        hidden
+        class="rounded-lg bg-accent px-5 py-2.5 text-sm font-semibold text-accent-foreground hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+        {t.open}
+      </button>
+      <p data-live-size hidden class="max-w-md text-xs text-muted-foreground">
+        {t.size.replace('{size}', megabytes)}
+      </p>
+      <p data-live-status hidden role="status" class="text-sm text-muted-foreground">
+        {t.loading}
+      </p>
+      <p data-live-failed hidden role="status" class="max-w-md text-sm text-muted-foreground">
+        {t.failed}
+      </p>
+      <p data-live-unsupported hidden class="max-w-md text-sm text-muted-foreground">
+        {t.unsupported}
+      </p>
+    </div>
+    <div data-live-slot class="invisible absolute inset-0"></div>
+  </div>
+  {storeUrl && (
+    <div class="mt-4 flex flex-col items-start justify-between gap-3 sm:flex-row sm:items-center">
+      <p class="text-sm text-muted-foreground">{live.more}</p>
+      <GetExtension locale={locale} label={getLabel} size="sm" note={false} class="shrink-0" />
+    </div>
+  )}
+  <p class="mt-3 text-xs text-muted-foreground">
+    <a href={assets.notices} class="underline decoration-border underline-offset-2 hover:text-foreground">
+      {t.licences}
+    </a>
+  </p>
+</section>
+
+<script>
+  import '../../scripts/live-compare.ts';
+</script>

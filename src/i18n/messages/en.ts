@@ -1056,6 +1056,22 @@ const en = {
       more: 'Have it in every new tab, offline, with 40+ more tools. Free, no account.',
       licences: 'Third-party licences of the tool’s code',
     },
+    /**
+     * Text Diff's page: the comparison of the extension (its Compare page's editor) in the page, under the heading and
+     * the note of `live` (src/components/tools/LiveCompare.astro; docs/live-tools.md, «Text Diff»). It loads only when
+     * the visitor presses `open`; `size` says what that downloads ({size}: megabytes, one decimal), `frame` names the
+     * editor's frame for screen readers.
+     */
+    compare: {
+      lead: 'The original on the left, the changed text on the right. Edit either side, and the comparison follows as you type.',
+      open: 'Compare here',
+      size: 'Downloads the editor once: {size} MB. Your browser keeps it for your next visit.',
+      loading: 'Loading the editor…',
+      failed: 'The editor did not load. The extension has the same comparison.',
+      unsupported: 'This browser cannot run the editor: it needs WebGL 2. The extension has the same comparison.',
+      frame: 'Text comparison',
+      licences: 'Third-party licences of the editor’s code',
+    },
     /** "In the guide" on a tool page: the guide's pages about the tool (src/lib/tools/guide.ts). */
     guide: {
       heading: 'In the guide',

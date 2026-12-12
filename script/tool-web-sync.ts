@@ -18,7 +18,11 @@
  * - `public/live/`: the bundle as it was built, byte for byte — the entry
  *   (`live-<hash>.js`), the chunks of each tool and of each language of its
  *   words, the workers, the stylesheet scoped to the tool's frame, the
- *   third-party notices (`licenses/THIRD-PARTY-NPM.txt`). Every other name
+ *   third-party notices (`licenses/THIRD-PARTY-NPM.txt`); the comparison of
+ *   Text Diff's page (`compare-<hash>.js`, its frame's chunk and the review
+ *   module's wasm, `assets/review_wasm_bg-<hash>.wasm`, ~21.8 MB) and the
+ *   licences of what the wasm holds (`licenses/THIRD-PARTY-RUST.txt` and
+ *   others). Every other name
  *   carries its content's hash, so the files may be cached for good. The
  *   files of the bundle before stay one sync longer: a page opened before a
  *   deploy still loads the chunks its entry names; the one before that goes;
@@ -36,7 +40,7 @@ import { cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, 
 import { tmpdir } from 'node:os';
 import { dirname, join, relative, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
-import { LIVE_CONTRACT, type LiveManifest } from '../src/lib/tools/live.ts';
+import { COMPARE_CONTRACT, compareNeedsBeyond, LIVE_CONTRACT, type LiveManifest } from '../src/lib/tools/live.ts';
 
 const root = resolve(import.meta.dirname, '..');
 const served = join(root, 'public/live');
@@ -101,6 +105,18 @@ function take(from: string): void {
   }
   if (!manifest.files[manifest.entry] || !manifest.files[manifest.css])
     fail('the manifest lists no entry or stylesheet');
+  if (manifest.compare) {
+    const { compare } = manifest;
+    if (compare.contract !== COMPARE_CONTRACT)
+      fail(
+        `the comparison's contract is ${compare.contract}; this site speaks ${COMPARE_CONTRACT} (src/lib/tools/live.ts)`,
+      );
+    for (const file of [compare.entry, compare.wasm, ...compare.files, ...compare.notices])
+      if (!manifest.files[file]) fail(`the comparison's ${file} is not among the bundle's files`);
+    const beyond = compareNeedsBeyond(compare);
+    if (beyond.length > 0)
+      fail(`the comparison needs ${beyond.join(', ')} of the policy, which LIVE_NEEDS does not grant Text Diff's page`);
+  }
 
   // The bundle before stays with the new one; anything older goes. It is the manifest now in tool-web/, unless that is
   // the same bundle again (the same entry): then the one before stays the one in tool-web/previous.json.

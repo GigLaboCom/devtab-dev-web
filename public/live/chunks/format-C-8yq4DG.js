@@ -1,0 +1,1 @@
+import{O as o,P as a}from"./live-Bn5_Bo_y.js";const c=(t=a())=>`${o(t)}-u-ca-gregory-nu-latn`,r=(t,n={},e=a())=>new Intl.ListFormat(o(e),{type:"conjunction",style:"long",...n}).format(t);export{c as d,r as f};

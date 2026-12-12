@@ -26,6 +26,7 @@ import { siteUrl } from '../src/lib/site.ts';
 import { storeUrl } from '../src/lib/store.ts';
 import { CLOUDFLARE_CSP } from '../src/lib/cloudflare.ts';
 import { cspProblems, directives, metaPolicy } from './csp.ts';
+import type { LiveManifest } from '../src/lib/tools/live.ts';
 import { STRIPE_CSP } from '../src/lib/checkout.ts';
 import { PROMO_HOST } from '../src/lib/promoVideo.ts';
 import { analytics, GA_HOSTS } from '../src/lib/analytics.ts';
@@ -428,6 +429,46 @@ test('the server sends the content security policy as a header with static pages
     assert.ok(found.get('frame-src')?.includes('https://challenges.cloudflare.com'), `${path}: Cloudflare's frame`);
     assert.ok(found.get('connect-src')?.includes('https://cloudflareinsights.com'), `${path}: Cloudflare's beacon`);
   }
+});
+
+test('the live tools\u2019 files are cached for good but their licences; the wasm goes out compressed, with its type', async () => {
+  const manifest = JSON.parse(
+    readFileSync(new URL('../tool-web/manifest.json', import.meta.url), 'utf8'),
+  ) as LiveManifest;
+  const wasm = `/live/${manifest.compare!.wasm}`;
+  const ask = async (path: string, encoding?: string) => {
+    const response = await fetch(`${base}${path}`, { headers: encoding ? { 'accept-encoding': encoding } : {} });
+    // Fetch decompresses what it is sent: the bytes it reads are the wasm's own, whatever travelled.
+    const bytes = new Uint8Array(await response.arrayBuffer());
+    return { status: response.status, headers: response.headers, bytes };
+  };
+  const immutable = 'public, max-age=31536000, immutable';
+  for (const [encoding, expected] of [
+    ['br, gzip, deflate', 'br'],
+    ['gzip', 'gzip'],
+    ['gzip;q=1, br;q=0', 'gzip'],
+    ['identity', null],
+  ] as const) {
+    const { status, headers, bytes } = await ask(wasm, encoding);
+    assert.equal(status, 200, encoding);
+    assert.equal(
+      headers.get('content-type'),
+      'application/wasm',
+      `${encoding}: the type that streaming compilation needs`,
+    );
+    assert.equal(headers.get('content-encoding'), expected, encoding);
+    assert.equal(headers.get('cache-control'), immutable, encoding);
+    assert.match(headers.get('vary') ?? '', /accept-encoding/i, encoding);
+    assert.deepEqual([...bytes.slice(0, 4)], [0x00, 0x61, 0x73, 0x6d], `${encoding}: a wasm module`);
+    assert.equal(bytes.length, manifest.files[manifest.compare!.wasm]!.bytes, encoding);
+  }
+  const entry = await ask(`/live/${manifest.entry}`);
+  assert.equal(entry.headers.get('cache-control'), immutable, 'the entry');
+  assert.equal(entry.headers.get('content-encoding'), null, 'Cloudflare compresses scripts; the server does not');
+  const notices = await ask('/live/licenses/THIRD-PARTY-NPM.txt');
+  assert.equal(notices.status, 200);
+  assert.notEqual(notices.headers.get('cache-control'), immutable, 'the licences keep their names: not for good');
+  assert.equal((await ask(`${wasm}.missing`, 'br')).status, 404);
 });
 
 test('every server page exists in every locale, with its language, canonical URL, alternates, structured data and policy, and no script', async () => {

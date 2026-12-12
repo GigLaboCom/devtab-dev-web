@@ -9,8 +9,17 @@ import { analytics, consentScript, GA_HOSTS, gtagBootstrap } from './src/lib/ana
 import { CLOUDFLARE_CSP } from './src/lib/cloudflare.ts';
 import { themeScript } from './src/lib/themeScript.ts';
 import { request as httpRequest } from 'node:http';
-import { copyFileSync, createReadStream, mkdirSync } from 'node:fs';
-import { dirname } from 'node:path';
+import {
+  copyFileSync,
+  createReadStream,
+  existsSync,
+  mkdirSync,
+  readdirSync,
+  readFileSync,
+  writeFileSync,
+} from 'node:fs';
+import { dirname, join } from 'node:path';
+import { brotliCompressSync, constants as zlib, gzipSync } from 'node:zlib';
 import { fileURLToPath } from 'node:url';
 import { readHostedMedia, readToolMedia, TOOL_MEDIA_HOST } from './src/lib/tools/media.ts';
 import { WEBP } from './src/lib/images.ts';
@@ -68,6 +77,59 @@ const toolMediaFiles = {
         copyFileSync(copy.from, to);
       }
       if (toolMedia.copies.length > 0) logger.info(`${toolMedia.copies.length} tool media file(s) published`);
+    },
+  },
+};
+
+// The review editor's wasm of Text Diff's live comparison (public/live/assets/review_wasm_bg-<hash>.wasm, ~21.8 MB;
+// docs/live-tools.md, «Кеш и сжатие»): written beside itself compressed, `.br` (brotli at its best, ~5.1 MB) and `.gz`
+// (~7.6 MB), when the site is built, never committed. The server sends the one the browser accepts, with the wasm's
+// own type (patches/@astrojs__node: `precompressed`), so it travels compressed from the site itself, not only through
+// Cloudflare, which does not keep a .wasm at its edge by default. Brotli at its best takes about 40 s for this file:
+// the copies are kept by the file's SHA-256 in node_modules/.cache/, so a second build (pnpm check builds twice)
+// takes them from there.
+const PRECOMPRESS_CACHE = fileURLToPath(new URL('./node_modules/.cache/devtab-precompress/', import.meta.url));
+/** @type {import('astro').AstroIntegration} */
+const precompressWasm = {
+  name: 'precompress-wasm',
+  hooks: {
+    'astro:build:done': ({ dir, logger }) => {
+      const live = fileURLToPath(new URL('live/', dir));
+      if (!existsSync(live)) return;
+      /** @type {(folder: string) => string[]} */
+      const wasm = folder =>
+        readdirSync(folder, { withFileTypes: true }).flatMap(entry =>
+          entry.isDirectory()
+            ? wasm(join(folder, entry.name))
+            : entry.name.endsWith('.wasm')
+              ? [join(folder, entry.name)]
+              : [],
+        );
+      for (const file of wasm(live)) {
+        const bytes = readFileSync(file);
+        const digest = createHash('sha256').update(bytes).digest('hex');
+        for (const [suffix, compress] of /** @type {const} */ ([
+          [
+            '.br',
+            () =>
+              brotliCompressSync(bytes, {
+                params: {
+                  [zlib.BROTLI_PARAM_QUALITY]: zlib.BROTLI_MAX_QUALITY,
+                  [zlib.BROTLI_PARAM_SIZE_HINT]: bytes.length,
+                },
+              }),
+          ],
+          ['.gz', () => gzipSync(bytes, { level: 9 })],
+        ])) {
+          const cached = join(PRECOMPRESS_CACHE, `${digest}${suffix}`);
+          if (!existsSync(cached)) {
+            mkdirSync(PRECOMPRESS_CACHE, { recursive: true });
+            writeFileSync(cached, compress());
+          }
+          copyFileSync(cached, `${file}${suffix}`);
+        }
+        logger.info(`${file.slice(live.length)}: .br and .gz written beside it`);
+      }
     },
   },
 };
@@ -197,7 +259,7 @@ export default defineConfig({
   // No highlighting: it colours code with `style` attributes, which the policy blocks.
   markdown: { syntaxHighlight: false },
 
-  integrations: [apiDevProxy, toolMediaFiles],
+  integrations: [apiDevProxy, toolMediaFiles, precompressWasm],
 
   vite: {
     plugins: [tailwindcss()],

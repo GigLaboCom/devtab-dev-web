@@ -44,7 +44,78 @@ export interface LiveManifest {
   readonly tools: readonly string[];
   /** What a page of each tool loads before its tool shows, in English (the entry, the tool's chunks, the stylesheet). */
   readonly pages: Readonly<Record<string, readonly string[]>>;
+  /** The comparison for Text Diff's page: the review editor in a frame of its own (absent from older bundles). */
+  readonly compare?: CompareManifest;
   readonly files: Readonly<Record<string, { readonly bytes: number; readonly gzip: number; readonly brotli: number }>>;
+}
+
+/**
+ * The bundle's second entry (its manifest's `compare`): `mountCompare(element, options)` draws the extension's review
+ * editor — the editor of its Compare page, gpui-kit compiled to wasm — in an `<iframe>` of the page's origin, with two
+ * texts compared. Its files load only when the visitor asks for the editor, and only on the page of COMPARE_TOOL.
+ */
+export interface CompareManifest {
+  /** The version of `mountCompare` (COMPARE_CONTRACT). */
+  readonly contract: number;
+  /** The entry module, relative to the bundle. */
+  readonly entry: string;
+  /** What the editor needs of the page's policy beyond the site's own, as the bundle says (checked against LIVE_NEEDS). */
+  readonly needs: { readonly scriptSrc?: readonly string[] };
+  /** The review module's wasm, by itself. */
+  readonly wasm: string;
+  /** Every file the editor loads: the entry, its frame's chunk and stylesheet, the module's JS, the wasm. */
+  readonly files: readonly string[];
+  /** The licences of what the wasm holds (the Rust crates, gpui-kit, imara-diff, the fonts). */
+  readonly notices: readonly string[];
+}
+
+/** The version of `mountCompare` this site calls (src/scripts/live-compare.ts); the sync refuses a bundle of another. */
+export const COMPARE_CONTRACT = 1;
+
+/** The tool whose page carries the comparison instead of a mounted tool. */
+export const COMPARE_TOOL = 'text-diff';
+
+/** What a page needs to load the comparison. */
+export interface CompareAssets {
+  readonly entry: string;
+  /** What the visitor downloads when they ask for the editor, compressed with brotli as the site serves it, in bytes. */
+  readonly bytes: number;
+  /**
+   * The third-party notices of the editor's wasm (THIRD-PARTY-RUST.txt; the licences it names as files of their own lie
+   * beside it). The bundle's npm notices are linked from every page's footer.
+   */
+  readonly notices: string;
+  readonly needs: readonly LiveNeed[];
+}
+
+/** The addresses of the comparison for its tool's page; undefined for any other tool, or with no comparison. */
+export function compareAssets(manifest: LiveManifest | undefined, tool: string): CompareAssets | undefined {
+  const compare = manifest?.compare;
+  if (!manifest || !compare || tool !== COMPARE_TOOL) return undefined;
+  if (compare.contract !== COMPARE_CONTRACT)
+    throw new Error(
+      `tool-web/manifest.json: comparison contract ${compare.contract}, this site speaks ${COMPARE_CONTRACT}`,
+    );
+  return {
+    entry: `${LIVE_BASE}${compare.entry}`,
+    bytes: compare.files.reduce((sum, file) => sum + (manifest.files[file]?.brotli ?? 0), 0),
+    notices: `${LIVE_BASE}${compare.notices.find(file => file.endsWith('/THIRD-PARTY-RUST.txt')) ?? manifest.notices}`,
+    needs: LIVE_NEEDS[tool] ?? [],
+  };
+}
+
+/**
+ * What the comparison asks of the policy that this site does not grant (LIVE_NEEDS of COMPARE_TOOL); empty when the
+ * site grants all of it. The sync refuses a bundle whose editor would need more.
+ */
+export function compareNeedsBeyond(compare: CompareManifest): string[] {
+  const granted = (LIVE_NEEDS[COMPARE_TOOL] ?? [])
+    .filter(need => NEED_SOURCES[need].directive === 'script-src')
+    .map(need => NEED_SOURCES[need].source);
+  const asked = Object.entries(compare.needs).flatMap(([key, sources]) =>
+    key === 'scriptSrc' ? (sources ?? []).filter(source => !granted.includes(source)) : [`${key}`],
+  );
+  return asked;
 }
 
 /**
@@ -54,7 +125,7 @@ export interface LiveManifest {
  * - `blob-images`: `img-src 'self' blob:` — the tool shows a picture it made or read in the browser, by an object URL
  *   (a preview of the image, of the SVG, of the QR code);
  * - `wasm`: `'wasm-unsafe-eval'` in `script-src` — the tool compiles WebAssembly in the page itself (hash-wasm, the
- *   brotli and zstd codecs). A worker is not under the page's policy: it gets its own from its file's response, and
+ *   brotli and zstd codecs; Text Diff's review editor, in its `srcdoc` frame, which takes the page's policy). A worker is not under the page's policy: it gets its own from its file's response, and
  *   the site serves its scripts without one.
  */
 export type LiveNeed = 'blob-images' | 'wasm';
@@ -66,6 +137,9 @@ export const LIVE_NEEDS: Readonly<Record<string, readonly LiveNeed[]>> = {
   compress: ['wasm'],
   hash: ['wasm'],
   'password-hash': ['wasm'],
+  // The comparison's review editor (compareAssets), compiled on the page; its frame is a `srcdoc` document, under the
+  // page's policy.
+  'text-diff': ['wasm'],
 };
 
 /** The directive each need adds, as a policy writes it. */
