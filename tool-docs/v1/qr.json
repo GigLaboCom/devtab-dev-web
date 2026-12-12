@@ -3,7 +3,7 @@
  "version": 1,
  "from": {
   "version": "0.1.2",
-  "commit": "96fb91b3",
+  "commit": "d3553f76",
   "dirty": false
  },
  "tool": "qr",
@@ -1134,7 +1134,6 @@
      },
      "title": "QR-Code erstellen ohne Anmeldung",
      "description": "QR-Code aus Text oder WLAN-Daten erstellen, ohne Anmeldung, als SVG oder PNG speichern oder den Code in einem Bild lesen. Alles im Tab: nichts wird hochgeladen.",
-     "draft": true,
      "keywords": [
       "qr-code erstellen ohne anmeldung",
       "qr code generator",
@@ -1213,7 +1212,6 @@
      },
      "title": "QR code generator and reader, scan from image",
      "description": "Make a QR code from text or Wi-Fi details, no sign-up, and save it as SVG or PNG, or scan a QR code from an image. Also a Chrome extension; nothing is uploaded.",
-     "draft": true,
      "keywords": [
       "qr code generator",
       "qr code reader",
@@ -1291,7 +1289,6 @@
      },
      "title": "Generador y lector de códigos QR",
      "description": "Crea un código QR de texto o Wi-Fi en SVG o PNG, o usa el lector para leer código QR desde imagen. Todo en la pestaña: no se sube nada.",
-     "draft": true,
      "keywords": [
       "leer código qr desde imagen",
       "generador de códigos qr",
@@ -1370,7 +1367,6 @@
      },
      "title": "Générateur et lecteur de code QR",
      "description": "Créez un code QR à partir d’un texte ou d’un Wi-Fi en SVG ou PNG, ou utilisez le lecteur pour lire un QR code image : rien n’est envoyé.",
-     "draft": true,
      "keywords": [
       "lire qr code image",
       "générateur de code qr",
@@ -1450,7 +1446,6 @@
      },
      "title": "Gerador e leitor de QR code",
      "description": "Crie um QR code de texto ou dos dados de uma rede Wi-Fi em SVG ou PNG, ou use o leitor para ler QR code pela imagem. Tudo na guia: nada é enviado.",
-     "draft": true,
      "keywords": [
       "ler qr code pela imagem",
       "gerador de qr code",
@@ -1529,7 +1524,6 @@
      },
      "title": "Генератор и считыватель QR-кодов",
      "description": "Делайте QR-код из текста или данных Wi-Fi в SVG или PNG либо используйте считыватель, чтобы сканировать QR код с картинки. Ничего не загружается.",
-     "draft": true,
      "keywords": [
       "сканировать qr код с картинки",
       "генератор qr-кодов",
@@ -1619,7 +1613,7 @@
    },
    "pages": {
     "de": {
-     "front": "ca92fed74f9d3534",
+     "front": "2d1cfa837a11c4fc",
      "sections": {
       "_top": {
        "text": "c825ffb072c2e429",
@@ -1659,7 +1653,7 @@
      }
     },
     "en": {
-     "front": "a7cf4e4ad01c727c",
+     "front": "0896b9a09b8c051e",
      "sections": {
       "_top": {
        "text": "60e71c3d399c3b06",
@@ -1699,7 +1693,7 @@
      }
     },
     "es": {
-     "front": "1e5051c4270fdd35",
+     "front": "f28eb541d31241a6",
      "sections": {
       "_top": {
        "text": "442dd8189a78d79c",
@@ -1739,7 +1733,7 @@
      }
     },
     "fr": {
-     "front": "fd034a484f10bf11",
+     "front": "578bcc26240ca932",
      "sections": {
       "_top": {
        "text": "4dbe776052d8a3f1",
@@ -1779,7 +1773,7 @@
      }
     },
     "pt_BR": {
-     "front": "96051d139b66ba21",
+     "front": "95a9429771c0d755",
      "sections": {
       "_top": {
        "text": "5ca63887a49bde19",
@@ -1819,7 +1813,7 @@
      }
     },
     "ru": {
-     "front": "8758c712feafc8ac",
+     "front": "a2e93fd289c22013",
      "sections": {
       "_top": {
        "text": "924e5be2dc882b9b",

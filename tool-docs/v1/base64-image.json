@@ -3,7 +3,7 @@
  "version": 1,
  "from": {
   "version": "0.1.2",
-  "commit": "96fb91b3",
+  "commit": "d3553f76",
   "dirty": false
  },
  "tool": "base64-image",
@@ -872,7 +872,6 @@
      },
      "title": "Bild in Base64 und Data-URI dekodieren",
      "description": "Bild in Data-URI, Base64, img-Tag oder CSS-url() umwandeln, Data-URI zurück in ein Bild zum Ansehen und Speichern. Nichts verlässt Ihren Rechner.",
-     "draft": true,
      "keywords": [
       "bild in base64",
       "base64 in bild",
@@ -935,7 +934,6 @@
      },
      "title": "Base64 image encoder and data URI decoder",
      "description": "Turn an image into a data URI, Base64, an img tag or CSS url(), and a data URI back into an image you can see and save. Nothing leaves your computer.",
-     "draft": true,
      "keywords": [
       "image to base64",
       "base64 to image",
@@ -996,7 +994,6 @@
      },
      "title": "Base64 de imágenes y decodificador de data URI",
      "description": "Convierte una imagen en data URI, Base64, etiqueta img o url() de CSS, y un data URI de vuelta en imagen para ver y guardar. Nada sale de tu ordenador.",
-     "draft": true,
      "keywords": [
       "imagen a base64",
       "base64 a imagen",
@@ -1057,7 +1054,6 @@
      },
      "title": "Base64 d’image et décodeur d’URI de données",
      "description": "Transformez une image en URI de données, Base64, balise img ou url() CSS, et une URI de données en image à voir et enregistrer. Rien ne quitte votre ordinateur.",
-     "draft": true,
      "keywords": [
       "image en base64",
       "base64 en image",
@@ -1119,7 +1115,6 @@
      },
      "title": "Imagem em Base64 e decodificador de data URI",
      "description": "Transforme uma imagem em data URI, Base64, tag img ou url() de CSS, e um data URI de volta em imagem que você vê e salva. Nada sai do seu computador.",
-     "draft": true,
      "keywords": [
       "imagem para base64",
       "base64 para imagem",
@@ -1180,7 +1175,6 @@
      },
      "title": "Изображение в Base64 и data URI обратно",
      "description": "Превратите изображение в data URI, Base64, тег img или CSS url(), а data URI — обратно в изображение, которое можно сохранить. Ничто не покидает компьютер.",
-     "draft": true,
      "keywords": [
       "изображение в base64",
       "base64 в изображение",
@@ -1275,7 +1269,7 @@
    },
    "pages": {
     "de": {
-     "front": "ccb962d9e6340f4c",
+     "front": "e2f7c9141e94edfb",
      "sections": {
       "_top": {
        "text": "1c72c7a027b04fba",
@@ -1316,7 +1310,7 @@
      }
     },
     "en": {
-     "front": "5503bf0bdbc40967",
+     "front": "098ae0b6023856c5",
      "sections": {
       "_top": {
        "text": "87c74cabc36a7616",
@@ -1357,7 +1351,7 @@
      }
     },
     "es": {
-     "front": "b8b050c720c069bd",
+     "front": "307549f0ff0e5bb8",
      "sections": {
       "_top": {
        "text": "0cf052f4add26e4b",
@@ -1398,7 +1392,7 @@
      }
     },
     "fr": {
-     "front": "69bfb4f1bca8669d",
+     "front": "0b337f51604b63af",
      "sections": {
       "_top": {
        "text": "17fb234981592fba",
@@ -1439,7 +1433,7 @@
      }
     },
     "pt_BR": {
-     "front": "80a8b834550c587a",
+     "front": "463f6bdb038ff35f",
      "sections": {
       "_top": {
        "text": "68de1de6bc317f71",
@@ -1480,7 +1474,7 @@
      }
     },
     "ru": {
-     "front": "d7f4c65004781c79",
+     "front": "e61f18f70bb899a8",
      "sections": {
       "_top": {
        "text": "523b58aab500a5f1",

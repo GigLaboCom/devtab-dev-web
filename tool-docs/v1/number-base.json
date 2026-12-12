@@ -3,7 +3,7 @@
  "version": 1,
  "from": {
   "version": "0.1.2",
-  "commit": "96fb91b3",
+  "commit": "d3553f76",
   "dirty": false
  },
  "tool": "number-base",
@@ -908,7 +908,6 @@
      },
      "title": "Zahlensystem-Umrechner: binär, oktal, hex",
      "description": "Eine ganze Zahl zwischen Binär, Oktal, Dezimal, Hex und jeder Basis bis 36 umrechnen, mit Zweierkomplement und Bytes. Exakt bei jeder Länge, offline.",
-     "draft": true,
      "keywords": [
       "zahlensystem umrechner",
       "binär umrechner",
@@ -973,7 +972,6 @@
      },
      "title": "Number base converter: binary, octal, hex",
      "description": "Convert a whole number between binary, octal, decimal, hex and any base up to 36, with two's complement and bytes. Exact for any length, offline.",
-     "draft": true,
      "keywords": [
       "number base converter",
       "binary converter",
@@ -1038,7 +1036,6 @@
      },
      "title": "Convertir hexadecimal a decimal y binario",
      "description": "Convertir hexadecimal a decimal, binario, octal y cualquier base hasta 36, con complemento a dos y bytes. Exacto de cualquier longitud, sin conexión.",
-     "draft": true,
      "keywords": [
       "convertir hexadecimal a decimal",
       "conversor de bases numéricas",
@@ -1104,7 +1101,6 @@
      },
      "title": "Convertisseur hexadécimal, binaire, octal",
      "description": "Convertisseur hexadécimal vers décimal, binaire, octal et toute base jusqu’à 36, avec complément à deux et octets. Exact à toute longueur, hors ligne.",
-     "draft": true,
      "keywords": [
       "convertisseur hexadécimal",
       "convertisseur de bases",
@@ -1171,7 +1167,6 @@
      },
      "title": "Conversor de bases: binário, octal e hex",
      "description": "Converta um número inteiro entre binário, octal, decimal, hex e qualquer base até 36, com complemento de dois e bytes. Exato em qualquer tamanho, offline.",
-     "draft": true,
      "keywords": [
       "conversor de bases numéricas",
       "conversor binário",
@@ -1236,7 +1231,6 @@
      },
      "title": "Перевод из шестнадцатеричной в десятичную",
      "description": "Перевод из шестнадцатеричной в десятичную, двоичную, восьмеричную и любую систему до 36, с дополнительным кодом и байтами. Точно при любой длине, без сети.",
-     "draft": true,
      "keywords": [
       "перевод из шестнадцатеричной в десятичную",
       "конвертер систем счисления",
@@ -1349,7 +1343,7 @@
    },
    "pages": {
     "de": {
-     "front": "3bfa4559b185a8b2",
+     "front": "b59534553fc92ac7",
      "sections": {
       "_top": {
        "text": "9a4c26ba8f5ccbd0",
@@ -1390,7 +1384,7 @@
      }
     },
     "en": {
-     "front": "f72539e23a4a1b50",
+     "front": "cc6cc224f309e9d6",
      "sections": {
       "_top": {
        "text": "38fec32575ab3a1e",
@@ -1431,7 +1425,7 @@
      }
     },
     "es": {
-     "front": "850d30e65fb1b3cd",
+     "front": "eb432dde5cf7e17b",
      "sections": {
       "_top": {
        "text": "3de08d5043ba7edf",
@@ -1472,7 +1466,7 @@
      }
     },
     "fr": {
-     "front": "2e70f14ca21526aa",
+     "front": "9e67387ee79309a6",
      "sections": {
       "_top": {
        "text": "ec0957d7cbe86bdf",
@@ -1513,7 +1507,7 @@
      }
     },
     "pt_BR": {
-     "front": "61af563b5145faba",
+     "front": "b80f94f7374d7884",
      "sections": {
       "_top": {
        "text": "0e3d16c54155185a",
@@ -1554,7 +1548,7 @@
      }
     },
     "ru": {
-     "front": "c097b1700d45c09d",
+     "front": "1c12626e70fe7df4",
      "sections": {
       "_top": {
        "text": "0b5d38539c9b4096",

@@ -3,7 +3,7 @@
  "version": 1,
  "from": {
   "version": "0.1.2",
-  "commit": "96fb91b3",
+  "commit": "d3553f76",
   "dirty": false
  },
  "tool": "json-csv",
@@ -1364,7 +1364,6 @@
      },
      "title": "JSON in CSV und CSV in JSON umwandeln",
      "description": "Ein JSON-Array in CSV für Excel oder Google Sheets umwandeln und CSV zurück in JSON. Zahlen bleiben wie geschrieben, die Tabelle verlässt nie Ihren Computer.",
-     "draft": true,
      "keywords": [
       "json in csv",
       "csv in json",
@@ -1474,7 +1473,6 @@
      },
      "title": "JSON to CSV and CSV to JSON converter",
      "description": "Turn a JSON array into CSV for Excel or Google Sheets, and CSV back into JSON. Numbers stay as written, and the table never leaves your computer.",
-     "draft": true,
      "keywords": [
       "json to csv",
       "csv to json",
@@ -1584,7 +1582,6 @@
      },
      "title": "Conversor de JSON a CSV y de CSV a JSON",
      "description": "Convierte un array JSON en CSV para Excel o Google Sheets, y CSV de vuelta en JSON. Los números se respetan y la tabla no sale de tu ordenador.",
-     "draft": true,
      "keywords": [
       "json a csv",
       "csv a json",
@@ -1694,7 +1691,6 @@
      },
      "title": "Convertisseur JSON en CSV et CSV en JSON",
      "description": "Transformez un tableau JSON en CSV pour Excel ou Google Sheets, et du CSV en JSON. Les nombres restent tels qu’écrits, rien ne quitte votre ordinateur.",
-     "draft": true,
      "keywords": [
       "json en csv",
       "csv en json",
@@ -1805,7 +1801,6 @@
      },
      "title": "Conversor de JSON para CSV e vice-versa",
      "description": "Transforme um array JSON em CSV para Excel ou Google Sheets, e o CSV de volta em JSON. Os números ficam como escritos, e a tabela não sai do seu computador.",
-     "draft": true,
      "keywords": [
       "json para csv",
       "csv para json",
@@ -1915,7 +1910,6 @@
      },
      "title": "Конвертер JSON в CSV и CSV в JSON",
      "description": "Превращайте массив JSON в CSV для Excel или Google Таблиц, а CSV — обратно в JSON. Числа остаются как написаны, а таблица не покидает компьютер.",
-     "draft": true,
      "keywords": [
       "json в csv",
       "csv в json",
@@ -2012,7 +2006,7 @@
    },
    "pages": {
     "de": {
-     "front": "670e2aa219af182c",
+     "front": "870c18ce85fa351b",
      "sections": {
       "_top": {
        "text": "6baa76c4d87126a4",
@@ -2053,7 +2047,7 @@
      }
     },
     "en": {
-     "front": "7f02870c5a332c6f",
+     "front": "25adec72a6258138",
      "sections": {
       "_top": {
        "text": "b2f236f42c7501b5",
@@ -2094,7 +2088,7 @@
      }
     },
     "es": {
-     "front": "202f7c7ef66efe04",
+     "front": "e3521199391e7b9f",
      "sections": {
       "_top": {
        "text": "30d19f62dbc59888",
@@ -2135,7 +2129,7 @@
      }
     },
     "fr": {
-     "front": "9269d96ac66221bb",
+     "front": "a253b3875953a183",
      "sections": {
       "_top": {
        "text": "d3d1573bb689b17d",
@@ -2176,7 +2170,7 @@
      }
     },
     "pt_BR": {
-     "front": "9ab3d62600e9caaf",
+     "front": "60bf3d2b1603529f",
      "sections": {
       "_top": {
        "text": "5f0c40d815c99a9a",
@@ -2217,7 +2211,7 @@
      }
     },
     "ru": {
-     "front": "4f6436f150f22b22",
+     "front": "eb14994bb9746003",
      "sections": {
       "_top": {
        "text": "b5b28a31ede3a9c8",

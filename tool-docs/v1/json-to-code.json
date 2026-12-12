@@ -3,7 +3,7 @@
  "version": 1,
  "from": {
   "version": "0.1.2",
-  "commit": "96fb91b3",
+  "commit": "d3553f76",
   "dirty": false
  },
  "tool": "json-to-code",
@@ -638,7 +638,6 @@
      },
      "title": "JSON zu Typen: TypeScript, Go, Rust, Python",
      "description": "TypeScript-Interfaces, Go-Structs, Rust-serde-Structs oder Python-TypedDicts aus einem JSON-Beispiel im Browser-Tab erzeugen. Es verlässt Ihren Computer nie.",
-     "draft": true,
      "keywords": [
       "json to typescript",
       "json zu typescript",
@@ -695,7 +694,6 @@
      },
      "title": "JSON to TypeScript, Go, Rust and Python types",
      "description": "Generate TypeScript interfaces, Go structs, Rust serde structs or Python TypedDicts from a JSON sample in a browser tab. The sample never leaves your computer.",
-     "draft": true,
      "keywords": [
       "json to typescript",
       "json to go",
@@ -751,7 +749,6 @@
      },
      "title": "JSON a tipos de TypeScript, Go, Rust y Python",
      "description": "Genera interfaces de TypeScript, structs de Go, structs serde de Rust o TypedDict de Python a partir de un JSON de ejemplo. El ejemplo no sale de tu ordenador.",
-     "draft": true,
      "keywords": [
       "json a typescript",
       "json a go",
@@ -807,7 +804,6 @@
      },
      "title": "JSON vers types TypeScript, Go, Rust et Python",
      "description": "Générez des interfaces TypeScript, structs Go, structs Rust serde ou TypedDict Python depuis un exemple JSON. L’exemple ne quitte jamais votre ordinateur.",
-     "draft": true,
      "keywords": [
       "json vers typescript",
       "json vers go",
@@ -867,7 +863,6 @@
      },
      "title": "JSON para tipos TypeScript, Go, Rust e Python",
      "description": "Gere interfaces TypeScript, structs Go, structs Rust (serde) ou TypedDicts Python a partir de um exemplo de JSON. O exemplo nunca sai do seu computador.",
-     "draft": true,
      "keywords": [
       "json para typescript",
       "json para go",
@@ -923,7 +918,6 @@
      },
      "title": "JSON в типы TypeScript, Go, Rust и Python",
      "description": "Создайте интерфейсы TypeScript, структуры Go и Rust (serde) или TypedDict Python по образцу JSON во вкладке браузера. Образец не покидает компьютер.",
-     "draft": true,
      "keywords": [
       "json в typescript",
       "json в go",
@@ -1021,7 +1015,7 @@
    },
    "pages": {
     "de": {
-     "front": "aca19746c4c60910",
+     "front": "7934a532045ec484",
      "sections": {
       "_top": {
        "text": "35cd6620f42777be",
@@ -1058,7 +1052,7 @@
      }
     },
     "en": {
-     "front": "78b97781fb986abb",
+     "front": "8728f464c8bcb33e",
      "sections": {
       "_top": {
        "text": "313bb39e705d618e",
@@ -1095,7 +1089,7 @@
      }
     },
     "es": {
-     "front": "a733b7434b65e43e",
+     "front": "6fb9f3050886b855",
      "sections": {
       "_top": {
        "text": "7b21bc3887c48cd3",
@@ -1132,7 +1126,7 @@
      }
     },
     "fr": {
-     "front": "055572a2fbd9ce7b",
+     "front": "461fb9213ad66799",
      "sections": {
       "_top": {
        "text": "0916b79f4fde1bc7",
@@ -1169,7 +1163,7 @@
      }
     },
     "pt_BR": {
-     "front": "83e3cecf3c2052e1",
+     "front": "c0c647a8ead3a96f",
      "sections": {
       "_top": {
        "text": "8631ceee9da6d7c2",
@@ -1206,7 +1200,7 @@
      }
     },
     "ru": {
-     "front": "82b9a1ab01315bae",
+     "front": "10e3fe2c8aefef2f",
      "sections": {
       "_top": {
        "text": "549f5a64895cdd03",

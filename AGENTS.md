@@ -353,7 +353,9 @@ obligations.
   only with `DEVTAB_BUILD_DRAFTS=1` (Hugo's `--buildDrafts`); without it,
   it is nowhere. Whether a deployment builds with it is the image's build
   argument (`DEVTAB_BUILD_DRAFTS`); the site is deployed with it, the
-  drafts' texts going out as they are by the owner's word (D89).
+  drafts' texts going out as they are by the owner's word (D89). Since
+  2026-12-12 no tool page is a draft (the owner published them all): both
+  builds make the same pages, and the switch waits for a draft to come.
 - Adding a page: the page list with its date, six catalogues within the
   limits, its twin's body; the sitemap, the JSON-LD, /llms.txt and the
   share card follow from data; then `pnpm check` (the

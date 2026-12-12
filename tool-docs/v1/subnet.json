@@ -3,7 +3,7 @@
  "version": 1,
  "from": {
   "version": "0.1.2",
-  "commit": "96fb91b3",
+  "commit": "d3553f76",
   "dirty": false
  },
  "tool": "subnet",
@@ -1763,7 +1763,6 @@
      },
      "title": "Subnetz-Rechner für IPv4 und IPv6",
      "description": "Netz, Maske, Bereich und Hostanzahl eines IPv4- oder IPv6-CIDR-Blocks berechnen, ihn aufteilen, Adressen zuordnen und Listen zusammenfassen, offline im Tab.",
-     "draft": true,
      "keywords": [
       "subnetz rechner",
       "cidr rechner",
@@ -1817,7 +1816,6 @@
      },
      "title": "IPv6 and IPv4 subnet calculator (CIDR)",
      "description": "Calculate the subnet mask, network, range and host count of an IPv4 or IPv6 CIDR block online, split it, match addresses and summarize lists, offline in a tab.",
-     "draft": true,
      "keywords": [
       "subnet calculator",
       "cidr calculator",
@@ -1871,7 +1869,6 @@
      },
      "title": "Calculadora de subredes IPv4 e IPv6",
      "description": "Calcula red, máscara, rango y número de hosts de un bloque CIDR IPv4 o IPv6, divídelo, asocia direcciones y resume listas, sin conexión en una pestaña.",
-     "draft": true,
      "keywords": [
       "calculadora de subredes",
       "calculadora cidr",
@@ -1925,7 +1922,6 @@
      },
      "title": "Calculateur de sous-réseau IPv4 et IPv6",
      "description": "Calculez réseau, masque, plage et nombre d’hôtes d’un bloc CIDR IPv4 ou IPv6, divisez-le, associez des adresses et résumez des listes, hors ligne.",
-     "draft": true,
      "keywords": [
       "calculateur de sous-réseau",
       "calculateur cidr",
@@ -1980,7 +1976,6 @@
      },
      "title": "Calculadora de sub-redes IPv4 e IPv6",
      "description": "Calcule rede, máscara, faixa e número de hosts de um bloco CIDR IPv4 ou IPv6, divida-o, associe endereços e resuma listas, offline em uma aba.",
-     "draft": true,
      "keywords": [
       "calculadora de sub-rede",
       "calculadora cidr",
@@ -2034,7 +2029,6 @@
      },
      "title": "Калькулятор подсетей IPv4 и IPv6",
      "description": "Вычислите сеть, маску, диапазон и число хостов блока CIDR IPv4 или IPv6, разделите его, сопоставьте адреса и обобщите списки — без сети, во вкладке.",
-     "draft": true,
      "keywords": [
       "калькулятор подсетей",
       "калькулятор cidr",
@@ -2130,7 +2124,7 @@
    },
    "pages": {
     "de": {
-     "front": "f25d1825ef203845",
+     "front": "6dbb8d745aefe487",
      "sections": {
       "_top": {
        "text": "dfb2279c4b78597d",
@@ -2171,7 +2165,7 @@
      }
     },
     "en": {
-     "front": "67ae36a252f5080c",
+     "front": "e2d324f8b92e7451",
      "sections": {
       "_top": {
        "text": "22c2daf755bb2d92",
@@ -2212,7 +2206,7 @@
      }
     },
     "es": {
-     "front": "cd4a355ba7933951",
+     "front": "5b013968dc49aa76",
      "sections": {
       "_top": {
        "text": "9ac6369acc013ef4",
@@ -2253,7 +2247,7 @@
      }
     },
     "fr": {
-     "front": "4251c8dad2dccc24",
+     "front": "43eb4854d7e2b984",
      "sections": {
       "_top": {
        "text": "43db6d2d4f587521",
@@ -2294,7 +2288,7 @@
      }
     },
     "pt_BR": {
-     "front": "8efcf5aaa70eb666",
+     "front": "915e859e87764ab8",
      "sections": {
       "_top": {
        "text": "c08808fd74477fab",
@@ -2335,7 +2329,7 @@
      }
     },
     "ru": {
-     "front": "8191f3ae7475d899",
+     "front": "c240843584835c02",
      "sections": {
       "_top": {
        "text": "765b1a15b485170b",

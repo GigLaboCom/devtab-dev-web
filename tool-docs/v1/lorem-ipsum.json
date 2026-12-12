@@ -3,7 +3,7 @@
  "version": 1,
  "from": {
   "version": "0.1.2",
-  "commit": "96fb91b3",
+  "commit": "d3553f76",
   "dirty": false
  },
  "tool": "lorem-ipsum",
@@ -678,7 +678,6 @@
      },
      "title": "Lorem-ipsum-Generator",
      "description": "Lorem-ipsum-Platzhaltertext erzeugen: Wörter, Sätze oder Absätze, als reiner Text oder HTML. Er entsteht im Tab, offline, und wird nirgendwohin gesendet.",
-     "draft": true,
      "keywords": [
       "lorem ipsum",
       "lorem ipsum generator",
@@ -736,7 +735,6 @@
      },
      "title": "Lorem ipsum generator",
      "description": "Make Lorem ipsum placeholder text: a number of words, sentences or paragraphs, as plain text or HTML. It is made in the tab, offline, and sent nowhere.",
-     "draft": true,
      "keywords": [
       "lorem ipsum",
       "lorem ipsum generator",
@@ -793,7 +791,6 @@
      },
      "title": "Generador Lorem ipsum online",
      "description": "Generador Lorem ipsum de texto de relleno: un número de palabras, frases o párrafos, en texto plano o HTML. Se hace en la pestaña, sin conexión.",
-     "draft": true,
      "keywords": [
       "generador lorem ipsum",
       "lorem ipsum",
@@ -851,7 +848,6 @@
      },
      "title": "Générateur Lorem ipsum en ligne",
      "description": "Générateur Lorem ipsum de faux texte : un nombre de mots, de phrases ou de paragraphes, en texte brut ou en HTML. Dans l’onglet, hors ligne, rien n’est envoyé.",
-     "draft": true,
      "keywords": [
       "générateur lorem ipsum",
       "lorem ipsum",
@@ -911,7 +907,6 @@
      },
      "title": "Gerador Lorem ipsum online",
      "description": "Gerador Lorem ipsum de texto de preenchimento: um número de palavras, frases ou parágrafos, em texto simples ou HTML. Roda na guia, offline, sem enviar nada.",
-     "draft": true,
      "keywords": [
       "gerador lorem ipsum",
       "lorem ipsum",
@@ -969,7 +964,6 @@
      },
      "title": "Lorem ipsum генератор",
      "description": "Lorem ipsum генератор текста-заполнителя: нужное число слов, предложений или абзацев, простым текстом или HTML. Во вкладке, без сети, ничего не отправляется.",
-     "draft": true,
      "keywords": [
       "lorem ipsum генератор",
       "lorem ipsum",
@@ -1056,7 +1050,7 @@
    },
    "pages": {
     "de": {
-     "front": "18a8db85cbe51d39",
+     "front": "f69217781ad90bfe",
      "sections": {
       "_top": {
        "text": "d507392d2f0c0a5a",
@@ -1093,7 +1087,7 @@
      }
     },
     "en": {
-     "front": "d1a25fb763d3c9f8",
+     "front": "8557cce9d0f9925d",
      "sections": {
       "_top": {
        "text": "0c046ff5941c5a4a",
@@ -1130,7 +1124,7 @@
      }
     },
     "es": {
-     "front": "ca6224630f90b370",
+     "front": "a76f0e057a8d88ea",
      "sections": {
       "_top": {
        "text": "e7ef63fd2126b7f3",
@@ -1167,7 +1161,7 @@
      }
     },
     "fr": {
-     "front": "acc7b1648310d218",
+     "front": "8058cdfa2cbf37bd",
      "sections": {
       "_top": {
        "text": "adc13c3d70bc0e2c",
@@ -1204,7 +1198,7 @@
      }
     },
     "pt_BR": {
-     "front": "41a61593e50d3a5b",
+     "front": "2dcff73d27665e9b",
      "sections": {
       "_top": {
        "text": "6844101afe2e21ae",
@@ -1241,7 +1235,7 @@
      }
     },
     "ru": {
-     "front": "d138a5097ee41569",
+     "front": "316a599b1f7edcbf",
      "sections": {
       "_top": {
        "text": "4bc789adc39f57fe",

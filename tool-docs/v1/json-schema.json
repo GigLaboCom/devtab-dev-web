@@ -3,7 +3,7 @@
  "version": 1,
  "from": {
   "version": "0.1.2",
-  "commit": "96fb91b3",
+  "commit": "d3553f76",
   "dirty": false
  },
  "tool": "json-schema",
@@ -2046,7 +2046,6 @@
      },
      "title": "JSON-Schema-Validator und -Generator",
      "description": "JSON gegen ein JSON Schema (Draft 4 bis 2020-12) im Browser-Tab prüfen, jeden Verstoß direkt sehen oder ein Schema aus Beispielen erzeugen. Offline.",
-     "draft": true,
      "keywords": [
       "json schema validator",
       "json schema prüfen",
@@ -2125,7 +2124,6 @@
      },
      "title": "JSON Schema validator and generator",
      "description": "Validate JSON against a JSON Schema (draft 4 to 2020-12) in a browser tab, see each violation in place, or generate a schema from samples. Offline.",
-     "draft": true,
      "keywords": [
       "json schema validator",
       "validate json schema",
@@ -2204,7 +2202,6 @@
      },
      "title": "Validador y generador de JSON Schema",
      "description": "Valida JSON con un JSON Schema (borrador 4 a 2020-12), ve cada incumplimiento en su sitio o genera un esquema a partir de ejemplos. Sin conexión.",
-     "draft": true,
      "keywords": [
       "validador json schema",
       "validar json schema",
@@ -2283,7 +2280,6 @@
      },
      "title": "Validateur et générateur de JSON Schema",
      "description": "Validez du JSON avec un JSON Schema (draft 4 à 2020-12), voyez chaque violation sur place, ou générez un schéma à partir d’exemples. Dans un onglet, hors ligne.",
-     "draft": true,
      "keywords": [
       "validateur json schema",
       "valider json schema",
@@ -2364,7 +2360,6 @@
      },
      "title": "Validador e gerador de JSON Schema",
      "description": "Valide JSON com um JSON Schema (draft 4 a 2020-12) na guia do navegador, veja cada violação no lugar, ou gere um esquema a partir de exemplos. Offline.",
-     "draft": true,
      "keywords": [
       "validador de json schema",
       "validar json schema",
@@ -2443,7 +2438,6 @@
      },
      "title": "Валидатор и генератор JSON Schema",
      "description": "Проверьте JSON по схеме JSON Schema (от draft 4 до 2020-12) во вкладке браузера, увидьте каждое нарушение на месте или создайте схему по образцам. Без сети.",
-     "draft": true,
      "keywords": [
       "валидатор json schema",
       "проверка json по схеме",
@@ -2538,7 +2532,7 @@
    },
    "pages": {
     "de": {
-     "front": "d249adac024b0237",
+     "front": "881435d0bcd50680",
      "sections": {
       "_top": {
        "text": "b8be39598a096462",
@@ -2579,7 +2573,7 @@
      }
     },
     "en": {
-     "front": "cf0837bf1c047dca",
+     "front": "d89b8ed88fd0866b",
      "sections": {
       "_top": {
        "text": "bb147293b9e97a05",
@@ -2620,7 +2614,7 @@
      }
     },
     "es": {
-     "front": "dfe5eeaf31c77b8b",
+     "front": "e636511207dee377",
      "sections": {
       "_top": {
        "text": "32cebda4910d2061",
@@ -2661,7 +2655,7 @@
      }
     },
     "fr": {
-     "front": "706666401c26c240",
+     "front": "db65ca01641f7915",
      "sections": {
       "_top": {
        "text": "19b471a05faae277",
@@ -2702,7 +2696,7 @@
      }
     },
     "pt_BR": {
-     "front": "278531f7cdebcedc",
+     "front": "17fe163249c0ce5d",
      "sections": {
       "_top": {
        "text": "8b92d0e9025ef2df",
@@ -2743,7 +2737,7 @@
      }
     },
     "ru": {
-     "front": "22e29303bbfc3272",
+     "front": "e620d89d627a2571",
      "sections": {
       "_top": {
        "text": "f27444e9e8f819e6",

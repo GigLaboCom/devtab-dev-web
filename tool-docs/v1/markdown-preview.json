@@ -3,7 +3,7 @@
  "version": 1,
  "from": {
   "version": "0.1.2",
-  "commit": "96fb91b3",
+  "commit": "d3553f76",
   "dirty": false
  },
  "tool": "markdown-preview",
@@ -411,7 +411,6 @@
      },
      "title": "Markdown-Vorschau, offline und sicher",
      "description": "Sehen Sie, wie Markdown aussieht: Überschriften, Tabellen, Code, Aufgabenlisten. Nichts wird geladen oder ausgeführt, der Text bleibt auf Ihrem Computer.",
-     "draft": true,
      "keywords": [
       "markdown vorschau",
       "markdown viewer",
@@ -443,7 +442,6 @@
      },
      "title": "Markdown viewer — Chrome extension",
      "description": "A Markdown viewer in a page and a Chrome extension: headings, tables, code, task lists. Nothing in it is loaded or run, and the text never leaves your computer.",
-     "draft": true,
      "keywords": [
       "markdown preview",
       "markdown viewer",
@@ -475,7 +473,6 @@
      },
      "title": "Visor Markdown con vista previa",
      "description": "Visor Markdown para ver cómo se muestra: títulos, tablas, código, listas de tareas. No se carga ni se ejecuta nada, y el texto no sale de tu ordenador.",
-     "draft": true,
      "keywords": [
       "visor markdown",
       "vista previa de markdown",
@@ -508,7 +505,6 @@
      },
      "title": "Visualiseur Markdown et aperçu",
      "description": "Visualiseur Markdown pour voir le rendu : titres, tableaux, code, listes de tâches. Rien n’est chargé ni exécuté, et le texte ne quitte pas votre ordinateur.",
-     "draft": true,
      "keywords": [
       "visualiseur markdown",
       "aperçu markdown",
@@ -543,7 +539,6 @@
      },
      "title": "Visualizador Markdown com prévia",
      "description": "Visualizador Markdown para ver a renderização: títulos, tabelas, código, listas de tarefas. Nada é carregado nem executado, e o texto não sai do seu computador.",
-     "draft": true,
      "keywords": [
       "visualizador markdown",
       "prévia de markdown",
@@ -576,7 +571,6 @@
      },
      "title": "Предпросмотр Markdown без сети",
      "description": "Смотрите, как отображается Markdown: заголовки, таблицы, код, списки задач. Ничего не загружается и не выполняется, а текст не покидает компьютер.",
-     "draft": true,
      "keywords": [
       "предпросмотр markdown",
       "просмотр markdown",
@@ -658,7 +652,7 @@
    },
    "pages": {
     "de": {
-     "front": "229fa89688f4b5e2",
+     "front": "57d6b0b917da6d8a",
      "sections": {
       "_top": {
        "text": "bede385e69d059ad",
@@ -694,7 +688,7 @@
      }
     },
     "en": {
-     "front": "d3646e4e656fbb9c",
+     "front": "0cdca84ccfa7df81",
      "sections": {
       "_top": {
        "text": "acbdc4abdc1a143a",
@@ -730,7 +724,7 @@
      }
     },
     "es": {
-     "front": "eaf15d8cd740755b",
+     "front": "465760441db6d8cf",
      "sections": {
       "_top": {
        "text": "535c7222a34e96ba",
@@ -766,7 +760,7 @@
      }
     },
     "fr": {
-     "front": "cba6d605fe47fe0b",
+     "front": "e28e622300ddb384",
      "sections": {
       "_top": {
        "text": "519017f2fa1c51e9",
@@ -802,7 +796,7 @@
      }
     },
     "pt_BR": {
-     "front": "d1f16c5cae3d9a66",
+     "front": "5047f37c140d0a91",
      "sections": {
       "_top": {
        "text": "fe691d82be27fe4c",
@@ -838,7 +832,7 @@
      }
     },
     "ru": {
-     "front": "02e482e148d86a0c",
+     "front": "c21a2c6012fe6ae6",
      "sections": {
       "_top": {
        "text": "83655a0e6416f05b",

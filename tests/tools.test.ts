@@ -1,7 +1,8 @@
 /**
  * The tool pages (/tools/<slug>/, src/lib/tools/), on the build that makes
- * the drafts (`pnpm build:drafts`, dist-drafts/), and their absence from the
- * ordinary build (dist/) when they are drafts: the copies of the
+ * the drafts (`pnpm build:drafts`, dist-drafts/), the same pages in the
+ * ordinary build (dist/), and a draft's absence from it (none is a draft
+ * since 2026-12-12): the copies of the
  * extension's export agree with their checksums; every page is built in the
  * languages it is written in and in no other, with its title, description,
  * alternates among its own languages, structured data and the draft's mark;
@@ -1002,24 +1003,43 @@ test('a related tool shows why to go there, and the page’s foot names its cate
   }
 });
 
-test('without DEVTAB_BUILD_DRAFTS, a draft tool page is nowhere: no page, no twin, no sitemap entry, no llms.txt line', async () => {
-  const drafts = toolPages.flatMap(page => page.drafts.map(locale => ({ page, locale })));
-  assert.ok(drafts.length > 0, 'some page is a draft');
+test('without DEVTAB_BUILD_DRAFTS, a published tool page is built as with it, and a draft is nowhere', async () => {
   const sitemap = readFileSync(join(plainDist, 'sitemap.xml'), 'utf8');
   const llms = await (await fetch(`${plainBase}/llms.txt`)).text();
-  for (const { page, locale } of drafts) {
-    const where = pathOf(locale, page.path);
-    assert.ok(!existsSync(join(plainDist, where, 'index.html')), `${where}: not built`);
-    assert.equal((await fetch(`${plainBase}${where}`, { redirect: 'manual' })).status, 404, `${where}: 404`);
-    for (const twin of twinPaths(prefix(locale), page.path)) {
-      assert.equal((await fetch(`${plainBase}/${twin}`, { redirect: 'manual' })).status, 404, `/${twin}: 404`);
+  let published = 0;
+  for (const page of toolPages) {
+    for (const locale of page.locales) {
+      const where = pathOf(locale, page.path);
+      const twins = twinPaths(prefix(locale), page.path);
+      if (!page.drafts.includes(locale)) {
+        // A published page: the same page in both builds, no mark, listed and indexed.
+        published++;
+        const plain = readFileSync(join(plainDist, where, 'index.html'), 'utf8');
+        assert.equal(plain, readFileSync(join(dist, where, 'index.html'), 'utf8'), `${where}: as with drafts`);
+        assert.ok(!text(plain).includes(catalogues[locale].tools.draftNote), `${where}: no draft's mark`);
+        assert.ok(!/<meta name="robots"/.test(plain), `${where}: indexed`);
+        for (const twin of twins)
+          assert.equal((await fetch(`${plainBase}/${twin}`, { redirect: 'manual' })).status, 200, `/${twin}: 200`);
+        assert.ok(sitemap.includes(`<loc>${urlOf(locale, page.path)}</loc>`), `${where}: in the sitemap`);
+        assert.ok(llms.includes(urlOf(locale, page.path)), `${where}: in /llms.txt`);
+        continue;
+      }
+      assert.ok(!existsSync(join(plainDist, where, 'index.html')), `${where}: not built`);
+      assert.equal((await fetch(`${plainBase}${where}`, { redirect: 'manual' })).status, 404, `${where}: 404`);
+      for (const twin of twins)
+        assert.equal((await fetch(`${plainBase}/${twin}`, { redirect: 'manual' })).status, 404, `/${twin}: 404`);
+      assert.ok(!sitemap.includes(urlOf(locale, page.path)), `${where}: not in the sitemap`);
+      assert.ok(!llms.includes(urlOf(locale, page.path)), `${where}: not in /llms.txt`);
+      // With the key, the same page is there, with the draft's mark.
+      const response = await fetch(`${base}${where}`);
+      assert.equal(response.status, 200);
+      assert.ok(text(await response.text()).includes(catalogues[locale].tools.draftNote), `${where}: the mark`);
     }
-    assert.ok(!sitemap.includes(urlOf(locale, page.path)), `${where}: not in the sitemap`);
-    assert.ok(!llms.includes(urlOf(locale, page.path)), `${where}: not in /llms.txt`);
   }
-  // With the key, the same page is there, with the draft's mark.
-  const { page, locale } = drafts[0];
-  const response = await fetch(`${base}${pathOf(locale, page.path)}`);
-  assert.equal(response.status, 200);
-  assert.ok(text(await response.text()).includes(catalogues[locale].tools.draftNote));
+  // Every tool page was published on 2026-12-12 by the owner's word: none is a draft.
+  assert.equal(
+    published,
+    toolPages.reduce((sum, page) => sum + page.locales.length, 0),
+    'every page published',
+  );
 });

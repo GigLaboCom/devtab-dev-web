@@ -3,7 +3,7 @@
  "version": 1,
  "from": {
   "version": "0.1.2",
-  "commit": "96fb91b3",
+  "commit": "d3553f76",
   "dirty": false
  },
  "tool": "url",
@@ -888,7 +888,6 @@
      },
      "title": "URL-Encoder, -Decoder und -Parser",
      "description": "Text prozentkodieren und dekodieren, eine URL in ihre Teile zerlegen und ihre Query-Parameter als Tabelle oder JSON lesen. Läuft im Tab: nichts wird gesendet.",
-     "draft": true,
      "keywords": [
       "url encoder",
       "url decoder",
@@ -945,7 +944,6 @@
      },
      "title": "URL encoder, decoder and parser",
      "description": "Percent-encode and decode text, split a URL into its parts and read its query parameters as a table or JSON. Runs in the tab: nothing is sent.",
-     "draft": true,
      "keywords": [
       "url encoder",
       "url decoder",
@@ -1002,7 +1000,6 @@
      },
      "title": "Decodificar URL y codificar texto",
      "description": "Decodificar URL y codificar texto con porcentajes, dividir una URL en partes y leer sus parámetros como tabla o JSON. Funciona en la pestaña: no se envía nada.",
-     "draft": true,
      "keywords": [
       "decodificar url",
       "codificador de url",
@@ -1060,7 +1057,6 @@
      },
      "title": "Encodeur, décodeur et analyseur d’URL",
      "description": "Encodez et décodez du texte en pourcentage, découpez une URL en parties et lisez ses paramètres de requête en tableau ou en JSON. Dans l’onglet, sans envoi.",
-     "draft": true,
      "keywords": [
       "encodeur d’url",
       "décodeur d’url",
@@ -1118,7 +1114,6 @@
      },
      "title": "Decodificar URL, codificar e analisar",
      "description": "Decodificar URL e codificar texto com porcentagem, dividir uma URL em partes e ler os parâmetros da consulta como tabela ou JSON. Roda na guia: nada é enviado.",
-     "draft": true,
      "keywords": [
       "decodificar url",
       "codificador de url",
@@ -1176,7 +1171,6 @@
      },
      "title": "Декодировать URL, кодировать и разбирать",
      "description": "Декодировать URL и кодировать текст процентной записью, разбирать URL на части и читать параметры запроса таблицей или JSON. Ничего не отправляется.",
-     "draft": true,
      "keywords": [
       "декодировать url",
       "кодирование url",
@@ -1278,7 +1272,7 @@
    },
    "pages": {
     "de": {
-     "front": "05005e6ec02fde98",
+     "front": "e182790cad907655",
      "sections": {
       "_top": {
        "text": "5d98d1ba5881b15a",
@@ -1319,7 +1313,7 @@
      }
     },
     "en": {
-     "front": "fe31a447374b9e9d",
+     "front": "a5356c9121d56167",
      "sections": {
       "_top": {
        "text": "06c383c1eea86624",
@@ -1360,7 +1354,7 @@
      }
     },
     "es": {
-     "front": "9f91bef7c9b9bf51",
+     "front": "afc6a426fd3f7434",
      "sections": {
       "_top": {
        "text": "49c81097b4044710",
@@ -1401,7 +1395,7 @@
      }
     },
     "fr": {
-     "front": "30edef087908ecdf",
+     "front": "9a7845207c02da0f",
      "sections": {
       "_top": {
        "text": "6125597bbc343ccb",
@@ -1442,7 +1436,7 @@
      }
     },
     "pt_BR": {
-     "front": "38c97cc3183db4ca",
+     "front": "0f28bf3a514aa97c",
      "sections": {
       "_top": {
        "text": "1e3509a6c04b880d",
@@ -1483,7 +1477,7 @@
      }
     },
     "ru": {
-     "front": "950b7b48096271b3",
+     "front": "fe22a22c1fb3f1ba",
      "sections": {
       "_top": {
        "text": "70b10a7c8e698240",

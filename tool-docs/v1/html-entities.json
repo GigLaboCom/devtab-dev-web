@@ -3,7 +3,7 @@
  "version": 1,
  "from": {
   "version": "0.1.2",
-  "commit": "96fb91b3",
+  "commit": "d3553f76",
   "dirty": false
  },
  "tool": "html-entities",
@@ -643,7 +643,6 @@
      },
      "title": "HTML-Entitäten kodieren und dekodieren",
      "description": "Text für HTML maskieren und &amp;, &eacute; und &#233; wieder in Zeichen umwandeln, so wie ein Browser sie liest. Läuft im Browser-Tab, auch ohne Netz.",
-     "draft": true,
      "keywords": [
       "html entities",
       "html kodieren",
@@ -702,7 +701,6 @@
      },
      "title": "HTML entities encoder and decoder",
      "description": "Escape text for HTML and decode &amp;, &eacute; and &#233; back to characters, the way a browser reads them. Runs in a browser tab, offline.",
-     "draft": true,
      "keywords": [
       "html entities",
       "html encode",
@@ -760,7 +758,6 @@
      },
      "title": "Codificador y decodificador de entidades HTML",
      "description": "Escapa texto para HTML y decodifica &amp;, &eacute; y &#233; a caracteres, como los lee un navegador. Funciona en una pestaña del navegador, sin conexión.",
-     "draft": true,
      "keywords": [
       "entidades html",
       "codificar html",
@@ -817,7 +814,6 @@
      },
      "title": "Encodeur et décodeur d’entités HTML",
      "description": "Échappez du texte pour HTML et décodez &amp;, &eacute; et &#233; en caractères, comme le lit un navigateur. Dans un onglet du navigateur, hors ligne.",
-     "draft": true,
      "keywords": [
       "entités html",
       "encoder html",
@@ -876,7 +872,6 @@
      },
      "title": "Codificador e decodificador de entidades HTML",
      "description": "Escape texto para HTML e decodifique &amp;, &eacute; e &#233; de volta em caracteres, como o navegador os lê. Funciona em uma aba do navegador, offline.",
-     "draft": true,
      "keywords": [
       "entidades html",
       "codificar html",
@@ -933,7 +928,6 @@
      },
      "title": "Кодирование HTML-сущностей и обратно",
      "description": "Экранируйте текст для HTML и декодируйте &amp;, &eacute; и &#233; обратно в символы так, как их читает браузер. Работает во вкладке браузера, без сети.",
-     "draft": true,
      "keywords": [
       "html сущности",
       "html encode",
@@ -1030,7 +1024,7 @@
    },
    "pages": {
     "de": {
-     "front": "a410b804db37e323",
+     "front": "4c0918dd751c3593",
      "sections": {
       "_top": {
        "text": "0e0ae0feda79bda3",
@@ -1071,7 +1065,7 @@
      }
     },
     "en": {
-     "front": "954947e0f9566277",
+     "front": "2e43a90ef699a868",
      "sections": {
       "_top": {
        "text": "8cc939ee793d6499",
@@ -1112,7 +1106,7 @@
      }
     },
     "es": {
-     "front": "bba4d5115cced4b1",
+     "front": "f619c92e83bc3c01",
      "sections": {
       "_top": {
        "text": "88420256e59a20e0",
@@ -1153,7 +1147,7 @@
      }
     },
     "fr": {
-     "front": "fecd48cfd3875874",
+     "front": "ee14f70d2d89d3ee",
      "sections": {
       "_top": {
        "text": "ea3a6baba874f0ac",
@@ -1194,7 +1188,7 @@
      }
     },
     "pt_BR": {
-     "front": "893a559dd575d0e1",
+     "front": "e0aba85932f9e420",
      "sections": {
       "_top": {
        "text": "54567c4d421f7520",
@@ -1235,7 +1229,7 @@
      }
     },
     "ru": {
-     "front": "6a91f45950be506a",
+     "front": "4dd92cfe4b9f2f26",
      "sections": {
       "_top": {
        "text": "cefc20a591f5b993",

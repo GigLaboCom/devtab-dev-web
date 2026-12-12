@@ -3,7 +3,7 @@
  "version": 1,
  "from": {
   "version": "0.1.2",
-  "commit": "96fb91b3",
+  "commit": "d3553f76",
   "dirty": false
  },
  "tool": "html-to-jsx",
@@ -558,7 +558,6 @@
      },
      "title": "HTML in JSX umwandeln",
      "description": "HTML- oder SVG-Markup in JSX für React umwandeln: className, htmlFor, Style-Objekte, selbstschließende Tags und Handler. Läuft im Browser-Tab, offline.",
-     "draft": true,
      "keywords": [
       "html in jsx",
       "html zu react",
@@ -596,7 +595,6 @@
      },
      "title": "HTML to JSX converter",
      "description": "Convert HTML or SVG markup to JSX for React: className, htmlFor, style objects, self-closing tags and handlers. Runs in a browser tab, offline.",
-     "draft": true,
      "keywords": [
       "html to jsx",
       "html to react",
@@ -634,7 +632,6 @@
      },
      "title": "Conversor de HTML a JSX",
      "description": "Convierte HTML o SVG a JSX para React: className, htmlFor, objetos de estilo, etiquetas autocerradas y manejadores. Funciona en la pestaña, sin conexión.",
-     "draft": true,
      "keywords": [
       "html a jsx",
       "html a react",
@@ -672,7 +669,6 @@
      },
      "title": "Convertisseur de HTML en JSX",
      "description": "Convertissez du HTML ou du SVG en JSX pour React : className, htmlFor, objets de style, balises auto-fermantes et gestionnaires. Dans un onglet, hors ligne.",
-     "draft": true,
      "keywords": [
       "html en jsx",
       "html vers react",
@@ -711,7 +707,6 @@
      },
      "title": "Conversor de HTML para JSX",
      "description": "Converta HTML ou SVG em JSX para React: className, htmlFor, objetos de estilo, tags autofechadas e manipuladores. Funciona em uma aba do navegador, offline.",
-     "draft": true,
      "keywords": [
       "html para jsx",
       "html para react",
@@ -749,7 +744,6 @@
      },
      "title": "Конвертер HTML в JSX",
      "description": "Преобразуйте разметку HTML или SVG в JSX для React: className, htmlFor, объекты style, самозакрывающиеся теги и обработчики. Работает в браузере, без сети.",
-     "draft": true,
      "keywords": [
       "html в jsx",
       "html в react",
@@ -843,7 +837,7 @@
    },
    "pages": {
     "de": {
-     "front": "ccd6b04ba3f50072",
+     "front": "76e5a3585aed720c",
      "sections": {
       "_top": {
        "text": "0d6f046e4402ad90",
@@ -880,7 +874,7 @@
      }
     },
     "en": {
-     "front": "b1d945d6d5f42a38",
+     "front": "58f41ec4cb873b56",
      "sections": {
       "_top": {
        "text": "5be2e86fccc80d17",
@@ -917,7 +911,7 @@
      }
     },
     "es": {
-     "front": "98e4ba5f4f231635",
+     "front": "75d149ceed08dca8",
      "sections": {
       "_top": {
        "text": "94294880e413f25d",
@@ -954,7 +948,7 @@
      }
     },
     "fr": {
-     "front": "404e8a12fdc1501b",
+     "front": "83cb380ab8d4e050",
      "sections": {
       "_top": {
        "text": "816a46b42c864576",
@@ -991,7 +985,7 @@
      }
     },
     "pt_BR": {
-     "front": "33f44691fdfa487d",
+     "front": "7a30600889e84b51",
      "sections": {
       "_top": {
        "text": "ada856c7f8ffd324",
@@ -1028,7 +1022,7 @@
      }
     },
     "ru": {
-     "front": "f397cb10778a9e85",
+     "front": "b6f78493f3283943",
      "sections": {
       "_top": {
        "text": "7e89e787af6a3b9f",

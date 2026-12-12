@@ -6,9 +6,9 @@
  * they name; the home page's strip links the tools it names and the list of
  * all tools, and the header and the footer link that list. A tool page is
  * linked whenever the build makes it, a draft or not; a link to a page the
- * build does not make (a draft without `DEVTAB_BUILD_DRAFTS=1`) is left as
- * its text. And no internal link of either build, in any language, leads
- * nowhere.
+ * build does not make (a draft without `DEVTAB_BUILD_DRAFTS=1`; none since
+ * 2026-12-12, when every tool page was published) is left as its text. And
+ * no internal link of either build, in any language, leads nowhere.
  *
  * Needs `pnpm build` and `pnpm build:drafts` (`pnpm check` runs both).
  */
@@ -37,6 +37,14 @@ const builds = { drafts: join(root, 'dist-drafts/client'), plain: join(root, 'di
 const origin = new URL(siteUrl).origin;
 const docOf = (id: string) => JSON.parse(readFileSync(join(root, 'tool-docs/v1', `${id}.json`), 'utf8')) as ToolExport;
 const allTools = toolPagesWith(true);
+/** The tool pages and the list the build without drafts makes, by their paths in every language. */
+const plainBuilt = (() => {
+  const tools = toolPagesWith(false);
+  const index = toolIndexWith(tools);
+  return new Set(
+    [...tools, ...(index ? [index] : [])].flatMap(page => page.locales.map(locale => pathOf(locale, page.path))),
+  );
+})();
 const prefix = (locale: string) => (locale === defaultLocale ? '' : `${locale.toLowerCase()}/`);
 /** A page of the guide in a language where it is written, else in its first. */
 const docsPath = (id: string, locale: Locale) => {
@@ -135,8 +143,9 @@ test('the guide’s Tools lists every tool by category, linking every page a bui
           }
         }
         assert.equal(count, allTools.length, `${name} ${where}: every tool once`);
-        // Every tool page is a draft today: the build with drafts links all of them, the build without none.
-        assert.equal(linked, name === 'drafts' ? allTools.length : 0, `${name} ${where}: ${linked} tools linked`);
+        // The build with drafts links every tool; the build without, every tool but the drafts (none since 2026-12-12).
+        assert.equal(linked, built.size, `${name} ${where}: ${linked} tools linked`);
+        if (name === 'drafts') assert.equal(linked, allTools.length, `${where}: every tool linked`);
         if (name === 'drafts') {
           const twin = await fetch(`${base}${where}index.md`).then(response => response.text());
           assert.ok(!twin.includes('TOOLS_BY_CATEGORY'), `${where}index.md: the placeholder is filled`);
@@ -197,9 +206,16 @@ test('the guide links the tool pages it names in its text whenever the build mak
         const twin = await fetch(`${base}${where}index.md`).then(response => response.text());
         for (const href of links) assert.ok(twin.includes(`](${origin}${href})`), `${where}index.md → ${href}`);
       }
-      // Without drafts every tool page is a draft and is not built: no page of the guide links one.
+      // Without drafts a draft is not built: the guide links every tool page but the drafts, whose names stay text.
       const plain = readFileSync(join(builds.plain, where, 'index.html'), 'utf8');
-      assert.deepEqual(toolHrefs(plain), [], `plain ${where}: no link to a tool page`);
+      const plainMain = plain.replace(/^[\s\S]*<main\b/, '<main').replace(/<\/main>[\s\S]*$/, '');
+      const plainShown = new Set(toolHrefs(plainMain));
+      for (const href of links)
+        assert.equal(
+          plainShown.has(href),
+          plainBuilt.has(href),
+          `plain ${where}: a link to ${href} exactly when built`,
+        );
     }
   }
   assert.ok(inText >= 9, `${inText} links to tool pages in the guide's text`);
@@ -249,10 +265,18 @@ test('the home page links the tools it names and the list of all tools, in its l
         `${where}: the header links ${list}`,
       );
     }
-    // Without drafts there is no tool page and no list: the names stay text, and nothing links them.
+    // Without drafts a draft is not built: its name stays text, and the list is linked only when it lists a page.
     const plain = readFileSync(join(builds.plain, home, 'index.html'), 'utf8');
-    assert.deepEqual(toolHrefs(plain), [], `plain ${home}: no link to a tool page`);
-    assert.ok(!plain.includes('data-all-tools'), `plain ${home}: no link to all tools`);
+    for (const href of toolHrefs(plain)) assert.ok(plainBuilt.has(href), `plain ${home}: ${href} is built`);
+    for (const id of STRIP_TOOLS) {
+      const href = pathOf(locale, allTools.find(entry => entry.id === id)?.path ?? `tools/${id}/`);
+      assert.equal(
+        plain.includes(`href="${href}"`),
+        plainBuilt.has(href),
+        `plain ${home}: a link to ${id} exactly when built`,
+      );
+    }
+    assert.equal(plain.includes('data-all-tools'), plainBuilt.has(list), `plain ${home}: the link to all tools`);
     for (const name of catalogues[locale].landing.tools.items)
       assert.ok(plain.includes(name), `plain ${home}: ${name}`);
   }

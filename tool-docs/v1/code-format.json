@@ -3,7 +3,7 @@
  "version": 1,
  "from": {
   "version": "0.1.2",
-  "commit": "96fb91b3",
+  "commit": "d3553f76",
   "dirty": false
  },
  "tool": "code-format",
@@ -954,7 +954,6 @@
      },
      "title": "Code-Formatierer: JavaScript, CSS, HTML",
      "description": "JavaScript, TypeScript, CSS, HTML, XML, Markdown und YAML im Browser-Tab mit Prettier formatieren. Fehler nennen die Zeile; der Code wird nie gesendet.",
-     "draft": true,
      "keywords": [
       "code formatter",
       "prettier formatter",
@@ -1053,7 +1052,6 @@
      },
      "title": "Code formatter for JavaScript, CSS, HTML, XML",
      "description": "Format JavaScript, TypeScript, CSS, HTML, XML, Markdown and YAML in a browser tab with Prettier. Errors name the line; the code is never sent anywhere.",
-     "draft": true,
      "keywords": [
       "code formatter",
       "prettier formatter",
@@ -1151,7 +1149,6 @@
      },
      "title": "Formateador de código: JS, CSS, HTML, XML",
      "description": "Formatea JavaScript, TypeScript, CSS, HTML, XML, Markdown y YAML con Prettier en una pestaña del navegador. Los errores indican la línea; no se envía nada.",
-     "draft": true,
      "keywords": [
       "formateador de código",
       "formatear código",
@@ -1250,7 +1247,6 @@
      },
      "title": "Formateur de code JavaScript, CSS, HTML, XML",
      "description": "Formatez JavaScript, TypeScript, CSS, HTML, XML, Markdown et YAML dans un onglet avec Prettier. Les erreurs nomment la ligne ; le code n’est jamais envoyé.",
-     "draft": true,
      "keywords": [
       "formateur de code",
       "prettier",
@@ -1350,7 +1346,6 @@
      },
      "title": "Formatador de código: JavaScript, CSS, HTML",
      "description": "Formate JavaScript, TypeScript, CSS, HTML, XML, Markdown e YAML em uma guia do navegador com o Prettier. Os erros indicam a linha; o código nunca é enviado.",
-     "draft": true,
      "keywords": [
       "formatador de código",
       "formatador prettier",
@@ -1448,7 +1443,6 @@
      },
      "title": "Форматтер кода: JavaScript, CSS, HTML, XML",
      "description": "Форматируйте JavaScript, TypeScript, CSS, HTML, XML, Markdown и YAML в браузере через Prettier. Ошибки называют строку; код никуда не отправляется.",
-     "draft": true,
      "keywords": [
       "форматтер кода",
       "prettier онлайн",
@@ -1562,7 +1556,7 @@
    },
    "pages": {
     "de": {
-     "front": "6090e500dfd6335b",
+     "front": "903f0894a3778e8f",
      "sections": {
       "_top": {
        "text": "892de96de4e31a02",
@@ -1603,7 +1597,7 @@
      }
     },
     "en": {
-     "front": "e770945db029e670",
+     "front": "297f13c053ee1e7a",
      "sections": {
       "_top": {
        "text": "7b06f35d79102977",
@@ -1644,7 +1638,7 @@
      }
     },
     "es": {
-     "front": "99e413e967db622c",
+     "front": "6ee83eb766ac31a9",
      "sections": {
       "_top": {
        "text": "ccec43c6691832a9",
@@ -1685,7 +1679,7 @@
      }
     },
     "fr": {
-     "front": "f1ad3eb5a9a58842",
+     "front": "36d928e2fbfa2af8",
      "sections": {
       "_top": {
        "text": "82e04c703e1ca3fb",
@@ -1726,7 +1720,7 @@
      }
     },
     "pt_BR": {
-     "front": "97ee8c047e09cb89",
+     "front": "1a0229b1770130fa",
      "sections": {
       "_top": {
        "text": "811fe9f64b8363ad",
@@ -1767,7 +1761,7 @@
      }
     },
     "ru": {
-     "front": "37b712f3e88123ca",
+     "front": "e6e80f9ef9ce7679",
      "sections": {
       "_top": {
        "text": "5fac741a4c97c5d3",

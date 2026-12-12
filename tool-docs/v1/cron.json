@@ -3,7 +3,7 @@
  "version": 1,
  "from": {
   "version": "0.1.2",
-  "commit": "96fb91b3",
+  "commit": "d3553f76",
   "dirty": false
  },
  "tool": "cron",
@@ -899,7 +899,6 @@
      },
      "title": "Cron-Ausdruck erklären, nächste Ausführungen",
      "description": "Einen Cron-Ausdruck in Worten erklären und die nächsten Ausführungen in jeder Zeitzone auflisten. Unix-Cron, Cron mit Sekunden und Quartz, im Browser-Tab.",
-     "draft": true,
      "keywords": [
       "cron ausdruck",
       "crontab",
@@ -952,7 +951,6 @@
      },
      "title": "Cron expression explainer with next run times",
      "description": "Explain a cron expression in plain words and list its next runs in any time zone. Unix cron, cron with seconds and Quartz, all in the browser tab.",
-     "draft": true,
      "keywords": [
       "cron expression",
       "crontab",
@@ -1005,7 +1003,6 @@
      },
      "title": "Expresión cron: próximas ejecuciones",
      "description": "Expresión cron explicada con palabras y sus próximas ejecuciones en cualquier zona horaria. Unix cron, cron con segundos y Quartz, todo en la pestaña.",
-     "draft": true,
      "keywords": [
       "expresión cron",
       "expresión cron",
@@ -1059,7 +1056,6 @@
      },
      "title": "Expression cron : prochaines exécutions",
      "description": "Expression cron expliquée en mots simples, avec ses prochaines exécutions dans tout fuseau horaire. Cron Unix, avec secondes, Quartz : dans l’onglet.",
-     "draft": true,
      "keywords": [
       "expression cron",
       "expression cron",
@@ -1114,7 +1110,6 @@
      },
      "title": "Expressão cron e próximas execuções",
      "description": "Expressão cron explicada em palavras simples, com as próximas execuções em qualquer fuso horário. Cron Unix, com segundos e Quartz, na guia.",
-     "draft": true,
      "keywords": [
       "expressão cron",
       "expressão cron",
@@ -1168,7 +1163,6 @@
      },
      "title": "Cron выражение: разбор и запуски",
      "description": "Cron выражение простыми словами и ближайшие запуски в любом часовом поясе. Unix cron, cron с секундами и Quartz, всё во вкладке браузера.",
-     "draft": true,
      "keywords": [
       "cron выражение",
       "выражение cron",
@@ -1258,7 +1252,7 @@
    },
    "pages": {
     "de": {
-     "front": "e6341be2bb26fe03",
+     "front": "2755334a96df4027",
      "sections": {
       "_top": {
        "text": "ce9e81a9235ebc18",
@@ -1299,7 +1293,7 @@
      }
     },
     "en": {
-     "front": "27531765b9b6e54a",
+     "front": "67a4e73d3d98131c",
      "sections": {
       "_top": {
        "text": "16170e82a9e86c87",
@@ -1340,7 +1334,7 @@
      }
     },
     "es": {
-     "front": "5b3935235f535ef8",
+     "front": "1fa60eee450d97e5",
      "sections": {
       "_top": {
        "text": "cc1d82f2bc961f84",
@@ -1381,7 +1375,7 @@
      }
     },
     "fr": {
-     "front": "1e89654c60d9414b",
+     "front": "80c64f2beb81bc86",
      "sections": {
       "_top": {
        "text": "4118bd4bce8cdc4a",
@@ -1422,7 +1416,7 @@
      }
     },
     "pt_BR": {
-     "front": "4ae7d5168e4d47b9",
+     "front": "5f778f3f815df0bd",
      "sections": {
       "_top": {
        "text": "0897654fdbe40abc",
@@ -1463,7 +1457,7 @@
      }
     },
     "ru": {
-     "front": "8632b8adf40fda0a",
+     "front": "2544833686b53738",
      "sections": {
       "_top": {
        "text": "81883f87c1fda7d3",

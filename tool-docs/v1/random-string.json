@@ -3,7 +3,7 @@
  "version": 1,
  "from": {
   "version": "0.1.2",
-  "commit": "96fb91b3",
+  "commit": "d3553f76",
   "dirty": false
  },
  "tool": "random-string",
@@ -1135,7 +1135,6 @@
      },
      "title": "Zufallsstring- und Token-Generator",
      "description": "Erzeugen Sie Zufallsstrings aus einem Alphabet oder Zufallsbytes als Hex oder Base64, für Tokens, Schlüssel und Testdaten. Im Tab erzeugt, nie gesendet.",
-     "draft": true,
      "keywords": [
       "zufallsstring generator",
       "zufälliges token",
@@ -1213,7 +1212,6 @@
      },
      "title": "Random string and token generator",
      "description": "Generate random strings from a chosen alphabet, or random bytes in hex or Base64, for tokens, keys and test data. Made in the tab, never sent anywhere.",
-     "draft": true,
      "keywords": [
       "random string generator",
       "random token",
@@ -1290,7 +1288,6 @@
      },
      "title": "Generador de cadenas aleatorias y tokens",
      "description": "Genera cadenas aleatorias de un alfabeto a tu elección, o bytes en hex o Base64, para tokens, claves y datos de prueba. Todo en la pestaña.",
-     "draft": true,
      "keywords": [
       "generador de cadenas aleatorias",
       "token aleatorio",
@@ -1367,7 +1364,6 @@
      },
      "title": "Générateur de chaînes aléatoires et de jetons",
      "description": "Générez des chaînes aléatoires depuis un alphabet choisi, ou des octets aléatoires en hex ou Base64, pour jetons, clés et données de test. Rien n’est envoyé.",
-     "draft": true,
      "keywords": [
       "générateur de chaîne aléatoire",
       "random string generator",
@@ -1446,7 +1442,6 @@
      },
      "title": "Gerador de strings e tokens aleatórios",
      "description": "Gere strings aleatórias de um alfabeto escolhido, ou bytes aleatórios em hex ou Base64, para tokens, chaves e dados de teste. Feito na guia, nunca enviado.",
-     "draft": true,
      "keywords": [
       "gerador de string aleatória",
       "token aleatório",
@@ -1523,7 +1518,6 @@
      },
      "title": "Генератор случайных строк и токенов",
      "description": "Создавайте случайные строки из выбранного алфавита или случайные байты в hex и Base64 для токенов и ключей. Всё во вкладке, ничего не отправляется.",
-     "draft": true,
      "keywords": [
       "генератор случайных строк",
       "случайный токен",
@@ -1620,7 +1614,7 @@
    },
    "pages": {
     "de": {
-     "front": "37c28a798915fd7d",
+     "front": "67c01bb1980e04ef",
      "sections": {
       "_top": {
        "text": "afe2d346da1bbffc",
@@ -1657,7 +1651,7 @@
      }
     },
     "en": {
-     "front": "cab0304902616702",
+     "front": "eefb189221a762bb",
      "sections": {
       "_top": {
        "text": "a02a9ab3e45220d2",
@@ -1694,7 +1688,7 @@
      }
     },
     "es": {
-     "front": "b6a807ce72c41f9a",
+     "front": "cf77a71a5a2ffa8e",
      "sections": {
       "_top": {
        "text": "20c0c87e75d3944b",
@@ -1731,7 +1725,7 @@
      }
     },
     "fr": {
-     "front": "e59500acc967a53a",
+     "front": "bf3f54d4bed64160",
      "sections": {
       "_top": {
        "text": "6865f4a5d83b7a07",
@@ -1768,7 +1762,7 @@
      }
     },
     "pt_BR": {
-     "front": "3679f6e7fa929cc2",
+     "front": "b545fd10939ea3d8",
      "sections": {
       "_top": {
        "text": "1ff6035900ccbaf3",
@@ -1805,7 +1799,7 @@
      }
     },
     "ru": {
-     "front": "0de690a3fda2ecf1",
+     "front": "311f6c99cf5eeab3",
      "sections": {
       "_top": {
        "text": "3e204a0972e37b4a",

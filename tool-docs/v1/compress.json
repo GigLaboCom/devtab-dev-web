@@ -3,7 +3,7 @@
  "version": 1,
  "from": {
   "version": "0.1.2",
-  "commit": "96fb91b3",
+  "commit": "d3553f76",
   "dirty": false
  },
  "tool": "compress",
@@ -1519,7 +1519,6 @@
      },
      "title": "gzip, zlib, zstd und brotli offline entpacken",
      "description": "gzip, zlib, deflate, zstd oder brotli aus Base64, Hex oder einer Datei entpacken und Text für Tests komprimieren. Alles läuft im Tab: nichts wird hochgeladen.",
-     "draft": true,
      "keywords": [
       "gzip entpacken",
       "gunzip",
@@ -1665,7 +1664,6 @@
      },
      "title": "Decompress gzip, zlib, zstd and brotli offline",
      "description": "Decompress gzip, zlib, deflate, zstd or brotli from Base64, hex or a file, and compress text for tests. It all runs in your browser tab: nothing is uploaded.",
-     "draft": true,
      "keywords": [
       "gzip decompress",
       "gunzip",
@@ -1811,7 +1809,6 @@
      },
      "title": "Descomprimir gzip, zlib, zstd y brotli",
      "description": "Descomprime gzip, zlib, deflate, zstd o brotli desde Base64, hex o un archivo, y comprime texto para pruebas. Todo ocurre en la pestaña: no se sube nada.",
-     "draft": true,
      "keywords": [
       "descomprimir gzip",
       "gunzip",
@@ -1957,7 +1954,6 @@
      },
      "title": "Décompresser gzip, zlib, zstd et brotli",
      "description": "Décompressez gzip, zlib, deflate, zstd ou brotli depuis du Base64, du hex ou un fichier, et compressez du texte pour vos tests. Tout reste dans l’onglet.",
-     "draft": true,
      "keywords": [
       "décompresser gzip",
       "gunzip",
@@ -2104,7 +2100,6 @@
      },
      "title": "Descompactar gzip, zlib, zstd e brotli offline",
      "description": "Descompacte gzip, zlib, deflate, zstd ou brotli a partir de Base64, hex ou arquivo, e compacte texto para testes. Tudo roda na guia: nada é enviado.",
-     "draft": true,
      "keywords": [
       "descompactar gzip",
       "gunzip",
@@ -2250,7 +2245,6 @@
      },
      "title": "Распаковка gzip, zlib, zstd и brotli без сети",
      "description": "Распаковывайте gzip, zlib, deflate, zstd и brotli из Base64, hex или файла и сжимайте текст для тестов. Всё работает во вкладке браузера: ничего не загружается.",
-     "draft": true,
      "keywords": [
       "распаковать gzip",
       "gunzip",
@@ -2352,7 +2346,7 @@
    },
    "pages": {
     "de": {
-     "front": "256da321586397d4",
+     "front": "0e91025dfe5e1302",
      "sections": {
       "_top": {
        "text": "acb73570f6d644db",
@@ -2393,7 +2387,7 @@
      }
     },
     "en": {
-     "front": "b875103a5076fdc8",
+     "front": "38c3ef47e3c18831",
      "sections": {
       "_top": {
        "text": "773a63e9d8759f0e",
@@ -2434,7 +2428,7 @@
      }
     },
     "es": {
-     "front": "08ce75bb9591f658",
+     "front": "a0852d2462ecc3cd",
      "sections": {
       "_top": {
        "text": "babf7e4d3fb8b414",
@@ -2475,7 +2469,7 @@
      }
     },
     "fr": {
-     "front": "c37c5192a3d6d6d6",
+     "front": "72e623d5f8e564d1",
      "sections": {
       "_top": {
        "text": "f8436fab1018905f",
@@ -2516,7 +2510,7 @@
      }
     },
     "pt_BR": {
-     "front": "bfa2e2482014cf15",
+     "front": "d896057ea24916a6",
      "sections": {
       "_top": {
        "text": "4b3e9c0dcf0e9682",
@@ -2557,7 +2551,7 @@
      }
     },
     "ru": {
-     "front": "ba4e3327ed205265",
+     "front": "267eb8924f4e4f0c",
      "sections": {
       "_top": {
        "text": "cbb9a56b9a0a04ee",

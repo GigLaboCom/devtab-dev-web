@@ -3,7 +3,7 @@
  "version": 1,
  "from": {
   "version": "0.1.2",
-  "commit": "96fb91b3",
+  "commit": "d3553f76",
   "dirty": false
  },
  "tool": "string-inspector",
@@ -982,7 +982,6 @@
      },
      "title": "String-Inspektor: Bytes, unsichtbare Zeichen",
      "description": "Zeichen, Codepunkte und UTF-8-Bytes eines Strings zählen und unsichtbare Zeichen, Richtungssteuerzeichen und Doppelgänger finden. Nichts verlässt den Computer.",
-     "draft": true,
      "keywords": [
       "zeichen zähler",
       "string länge",
@@ -1017,7 +1016,6 @@
      },
      "title": "String inspector: bytes, invisible characters",
      "description": "Count characters, code points and UTF-8 bytes of a string, and find invisible characters, direction controls and look-alikes. Nothing leaves your computer.",
-     "draft": true,
      "keywords": [
       "character counter",
       "string length",
@@ -1052,7 +1050,6 @@
      },
      "title": "Inspector de cadenas: bytes e invisibles",
      "description": "Cuenta caracteres, puntos de código y bytes UTF-8 de una cadena, y encuentra caracteres invisibles, controles de dirección y homoglifos. Nada sale de tu equipo.",
-     "draft": true,
      "keywords": [
       "contador de caracteres",
       "longitud de cadena",
@@ -1087,7 +1084,6 @@
      },
      "title": "Inspecteur de chaînes : octets, invisibles",
      "description": "Comptez caractères, points de code et octets UTF-8, trouvez caractères invisibles, contrôles de direction et sosies. Rien ne quitte votre ordinateur.",
-     "draft": true,
      "keywords": [
       "compteur de caractères",
       "longueur d’une chaîne",
@@ -1123,7 +1119,6 @@
      },
      "title": "Inspetor de strings e caracteres invisíveis",
      "description": "Conte caracteres, code points e bytes UTF-8 de uma string e encontre caracteres invisíveis, controles de direção e sósias. Nada sai do seu computador.",
-     "draft": true,
      "keywords": [
       "contador de caracteres",
       "tamanho de string",
@@ -1158,7 +1153,6 @@
      },
      "title": "Инспектор строк: байты, невидимые символы",
      "description": "Считайте символы, кодовые точки и байты UTF-8 строки и находите невидимые символы, управляющие направлением и похожие знаки. Ничто не покидает компьютер.",
-     "draft": true,
      "keywords": [
       "счётчик символов",
       "длина строки",
@@ -1260,7 +1254,7 @@
    },
    "pages": {
     "de": {
-     "front": "0f25d5a85ef2b33b",
+     "front": "bc2ce6c4002db334",
      "sections": {
       "_top": {
        "text": "0f82c7d804071cff",
@@ -1297,7 +1291,7 @@
      }
     },
     "en": {
-     "front": "0943d661c6cd106d",
+     "front": "bf98ef91763ae2a4",
      "sections": {
       "_top": {
        "text": "b76ad03eb3619d46",
@@ -1334,7 +1328,7 @@
      }
     },
     "es": {
-     "front": "d2c4d85cac39d7ae",
+     "front": "599e9fb9ca963217",
      "sections": {
       "_top": {
        "text": "f2f230a3b725b959",
@@ -1371,7 +1365,7 @@
      }
     },
     "fr": {
-     "front": "f2d78b1a8001ae57",
+     "front": "d559c3644dbd09bc",
      "sections": {
       "_top": {
        "text": "04ecd8d4945b3533",
@@ -1408,7 +1402,7 @@
      }
     },
     "pt_BR": {
-     "front": "6f255c1c4b2adeab",
+     "front": "bc04eef53d2938a7",
      "sections": {
       "_top": {
        "text": "d34cc4d65bcdb8da",
@@ -1445,7 +1439,7 @@
      }
     },
     "ru": {
-     "front": "9ce1f89ac6056208",
+     "front": "728d4578ca2d8431",
      "sections": {
       "_top": {
        "text": "075051c17969d87c",

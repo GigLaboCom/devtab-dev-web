@@ -3,7 +3,7 @@
  "version": 1,
  "from": {
   "version": "0.1.2",
-  "commit": "96fb91b3",
+  "commit": "d3553f76",
   "dirty": false
  },
  "tool": "date-calc",
@@ -1615,7 +1615,6 @@
      },
      "title": "Tage zwischen zwei Daten, Zeitzonen",
      "description": "Tage zwischen zwei Daten zählen, Dauer addieren oder abziehen, einen Zeitpunkt in vielen Zeitzonen sehen. Zeitumstellungen werden berücksichtigt und genannt.",
-     "draft": true,
      "keywords": [
       "tage zwischen zwei daten",
       "datumsrechner",
@@ -1662,7 +1661,6 @@
      },
      "title": "Date calculator and time zone converter",
      "description": "Count the time between two dates, add or subtract a duration, and see one moment in many time zones. Clock changes are taken into account and named.",
-     "draft": true,
      "keywords": [
       "date calculator",
       "days between dates",
@@ -1707,7 +1705,6 @@
      },
      "title": "Calculadora de fechas y zonas horarias",
      "description": "Cuenta el tiempo entre dos fechas, suma o resta una duración y ve un instante en varias zonas horarias. Los cambios de hora se tienen en cuenta y se nombran.",
-     "draft": true,
      "keywords": [
       "calculadora de fechas",
       "días entre fechas",
@@ -1752,7 +1749,6 @@
      },
      "title": "Calculateur de dates et fuseaux horaires",
      "description": "Comptez le temps entre deux dates, ajoutez ou retranchez une durée, voyez un instant dans plusieurs fuseaux. Les changements d’heure sont pris en compte.",
-     "draft": true,
      "keywords": [
       "calculateur de dates",
       "nombre de jours entre deux dates",
@@ -1798,7 +1794,6 @@
      },
      "title": "Calculadora de datas e fusos horários",
      "description": "Calcule o tempo entre duas datas, some ou subtraia uma duração e veja um momento em vários fusos horários. As mudanças de horário entram na conta e são citadas.",
-     "draft": true,
      "keywords": [
       "calculadora de datas",
       "dias entre duas datas",
@@ -1843,7 +1838,6 @@
      },
      "title": "Калькулятор дат и конвертер часовых поясов",
      "description": "Считайте время между двумя датами, прибавляйте и вычитайте промежуток, смотрите один момент в разных часовых поясах. Переводы часов учитываются и названы.",
-     "draft": true,
      "keywords": [
       "калькулятор дат",
       "сколько дней между датами",
@@ -1932,7 +1926,7 @@
    },
    "pages": {
     "de": {
-     "front": "5bdcf0f3cdc63cd6",
+     "front": "e16e90e5b0b194ad",
      "sections": {
       "_top": {
        "text": "c7457eb4adf69bd9",
@@ -1973,7 +1967,7 @@
      }
     },
     "en": {
-     "front": "64e3cd7e038c3d21",
+     "front": "51e4e1adc1b92291",
      "sections": {
       "_top": {
        "text": "0f4f4edada1f4b0e",
@@ -2014,7 +2008,7 @@
      }
     },
     "es": {
-     "front": "65fa9e12c91028c6",
+     "front": "1bf140ec165074cd",
      "sections": {
       "_top": {
        "text": "1912f32d12786ccf",
@@ -2055,7 +2049,7 @@
      }
     },
     "fr": {
-     "front": "8a99da96dd4ccaa8",
+     "front": "dd076b78782f6d7d",
      "sections": {
       "_top": {
        "text": "010e590a9ec22c06",
@@ -2096,7 +2090,7 @@
      }
     },
     "pt_BR": {
-     "front": "33e0e50109305059",
+     "front": "c3bbc83c36082f87",
      "sections": {
       "_top": {
        "text": "a86690c412f7ede6",
@@ -2137,7 +2131,7 @@
      }
     },
     "ru": {
-     "front": "f53592ebe6ea2c60",
+     "front": "2a4123197b818fd3",
      "sections": {
       "_top": {
        "text": "badfc03ffe053918",

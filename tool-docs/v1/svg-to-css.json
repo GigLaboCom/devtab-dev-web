@@ -3,7 +3,7 @@
  "version": 1,
  "from": {
   "version": "0.1.2",
-  "commit": "96fb91b3",
+  "commit": "d3553f76",
   "dirty": false
  },
  "tool": "svg-to-css",
@@ -753,7 +753,6 @@
      },
      "title": "SVG in CSS-Data-URI umwandeln",
      "description": "Ein SVG in eine Data-URI für CSS background-image oder mask-image umwandeln, URL-kodiert oder als Base64, mit Vorschau. Alles im Tab: nichts wird gesendet.",
-     "draft": true,
      "keywords": [
       "svg in css",
       "svg in data uri",
@@ -807,7 +806,6 @@
      },
      "title": "SVG to CSS data URI converter",
      "description": "Turn an SVG into a data URI for CSS background-image or mask-image, URL-encoded or in Base64, with a preview. It all happens in the tab: nothing is sent.",
-     "draft": true,
      "keywords": [
       "svg to css",
       "svg to data uri",
@@ -861,7 +859,6 @@
      },
      "title": "Conversor de SVG a data URI para CSS",
      "description": "Convierte un SVG en un data URI para background-image o mask-image de CSS, con codificación URL o Base64 y vista previa. Todo en la pestaña: no se envía nada.",
-     "draft": true,
      "keywords": [
       "svg a css",
       "svg a data uri",
@@ -915,7 +912,6 @@
      },
      "title": "Convertisseur de SVG en URI de données CSS",
      "description": "Transformez un SVG en URI de données pour background-image ou mask-image en CSS, encodé en URL ou en Base64, avec aperçu. Tout reste dans l’onglet.",
-     "draft": true,
      "keywords": [
       "svg en css",
       "svg en uri de données",
@@ -970,7 +966,6 @@
      },
      "title": "Conversor de SVG para data URI em CSS",
      "description": "Transforme um SVG em data URI para background-image ou mask-image do CSS, codificado como URL ou em Base64, com prévia. Tudo na aba: nada é enviado.",
-     "draft": true,
      "keywords": [
       "svg para css",
       "svg para data uri",
@@ -1024,7 +1019,6 @@
      },
      "title": "Конвертер SVG в CSS data URI",
      "description": "Превратите SVG в data URI для CSS background-image или mask-image, с процентной записью или в Base64, с предпросмотром. Всё во вкладке: ничего не отправляется.",
-     "draft": true,
      "keywords": [
       "svg в css",
       "svg в data uri",
@@ -1125,7 +1119,7 @@
    },
    "pages": {
     "de": {
-     "front": "0ddd086be0c26700",
+     "front": "47dd7ab75eadf584",
      "sections": {
       "_top": {
        "text": "d05c24c717a820c5",
@@ -1166,7 +1160,7 @@
      }
     },
     "en": {
-     "front": "ff2cf9289c2d26a9",
+     "front": "2f1f4d73408af3f7",
      "sections": {
       "_top": {
        "text": "33ddd534d3f78790",
@@ -1207,7 +1201,7 @@
      }
     },
     "es": {
-     "front": "862bea7aac1eb1b8",
+     "front": "ad1cb956994f45fd",
      "sections": {
       "_top": {
        "text": "3db7954134d47814",
@@ -1248,7 +1242,7 @@
      }
     },
     "fr": {
-     "front": "c3d1b58427741808",
+     "front": "3cf79d382b30e212",
      "sections": {
       "_top": {
        "text": "125adb14346ff75d",
@@ -1289,7 +1283,7 @@
      }
     },
     "pt_BR": {
-     "front": "0e1e175c9e4328ad",
+     "front": "7a60e75252d25f21",
      "sections": {
       "_top": {
        "text": "9afd1a54b6512557",
@@ -1330,7 +1324,7 @@
      }
     },
     "ru": {
-     "front": "a4da8826945bd9ae",
+     "front": "9c1ebcbd2d16a921",
      "sections": {
       "_top": {
        "text": "6fa76d4af075afa5",

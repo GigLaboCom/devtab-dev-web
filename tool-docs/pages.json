@@ -5,34 +5,34 @@
       "order": 1,
       "locales": {
         "de": {
-          "hash": "305df09d95446680",
+          "hash": "4ff23d5bea51ceec",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "en": {
-          "hash": "7cff6d9daf5f2f74",
+          "hash": "57db0421184a9c4d",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "es": {
-          "hash": "7ccdc9ac4c455e06",
+          "hash": "0caffbad8759f32c",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "fr": {
-          "hash": "d9f1e923c7a4ed5b",
+          "hash": "136080113a270209",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "pt-BR": {
-          "hash": "a5c8e80710de5506",
+          "hash": "9f3d05684bd63bea",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "ru": {
-          "hash": "7b0e8b3b280c1a69",
+          "hash": "a47c283f61a4b0bc",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         }
       }
     },
@@ -41,34 +41,34 @@
       "order": 2,
       "locales": {
         "de": {
-          "hash": "1297d64c9640d4bc",
+          "hash": "53401921b0540bc5",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "en": {
-          "hash": "bdbcdeb4c7fc7460",
+          "hash": "ee1028efd3186054",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "es": {
-          "hash": "231822796d301e4e",
+          "hash": "62fb7dbe417dcc1e",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "fr": {
-          "hash": "004d668c741e02c9",
+          "hash": "7d9764ce65ae08fa",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "pt-BR": {
-          "hash": "cdcf404b2d754894",
+          "hash": "c58a8ccd9e647dd5",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "ru": {
-          "hash": "29822c75a23af84f",
+          "hash": "b7b45deffe0c198c",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         }
       }
     },
@@ -77,34 +77,34 @@
       "order": 3,
       "locales": {
         "de": {
-          "hash": "a9dd86551fda3a85",
+          "hash": "67542a070bf0ba20",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "en": {
-          "hash": "8597d37a581132c8",
+          "hash": "7e638054b7094697",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "es": {
-          "hash": "3693d7bd0f0e8b34",
+          "hash": "4cc6c62fdd239116",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "fr": {
-          "hash": "f2308d6aef48dd43",
+          "hash": "c6ad7dd2615bc47c",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "pt-BR": {
-          "hash": "edf60b5aa3afac55",
+          "hash": "32edf4d8c2ba8cbd",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "ru": {
-          "hash": "28ac6240b277d85d",
+          "hash": "5e772f9c01ac1d8a",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         }
       }
     },
@@ -113,34 +113,34 @@
       "order": 4,
       "locales": {
         "de": {
-          "hash": "4d09e4af47e2899f",
+          "hash": "a4a237393b84f824",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "en": {
-          "hash": "10dbb6f50ac0156a",
+          "hash": "25fcfc57e82479e4",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "es": {
-          "hash": "ac2c26b33cbe1dd9",
+          "hash": "302f6aa2b81ea0bf",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "fr": {
-          "hash": "73450c3417c30703",
+          "hash": "6f16ce4c2dfad01d",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "pt-BR": {
-          "hash": "2428525405f92707",
+          "hash": "a08b98afed16e716",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "ru": {
-          "hash": "115419005b090f91",
+          "hash": "4242d8a677ac0662",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         }
       }
     },
@@ -149,34 +149,34 @@
       "order": 5,
       "locales": {
         "de": {
-          "hash": "5442ee6b03fa3557",
+          "hash": "d9a054353563acda",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "en": {
-          "hash": "7fd0591d326f6330",
+          "hash": "2105c78d3c400541",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "es": {
-          "hash": "75c521b26c1568dc",
+          "hash": "09290cf62dba15d0",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "fr": {
-          "hash": "a7e18703850c0a10",
+          "hash": "6c2040675b950348",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "pt-BR": {
-          "hash": "3a75d8651eb8f6df",
+          "hash": "b7e4ddcf6dd37f40",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "ru": {
-          "hash": "6d4ae8b0fb47193a",
+          "hash": "50d759dab1d9eca4",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         }
       }
     },
@@ -185,34 +185,34 @@
       "order": 6,
       "locales": {
         "de": {
-          "hash": "273d623ed3d48914",
+          "hash": "4a752b9273c4c638",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "en": {
-          "hash": "98cdc3e2c353a54f",
+          "hash": "b6a84cc9c8ab5601",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "es": {
-          "hash": "0a3bbd7d43f12655",
+          "hash": "0496fa35e39a904f",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "fr": {
-          "hash": "f0dd3405e59c4d9d",
+          "hash": "3acdff3acf9057f4",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "pt-BR": {
-          "hash": "a330ad30addc842c",
+          "hash": "49ea7df6c1a91e04",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "ru": {
-          "hash": "34fe780c9b28aa06",
+          "hash": "54617ec686cd18ee",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         }
       }
     },
@@ -221,34 +221,34 @@
       "order": 7,
       "locales": {
         "de": {
-          "hash": "66fa6215203a86f7",
+          "hash": "f5e5ca4503850b3f",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "en": {
-          "hash": "4af537a86a5d2500",
+          "hash": "c3f6113b26e95685",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "es": {
-          "hash": "6ac54f43cce3aab0",
+          "hash": "73ad9bda584f4a55",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "fr": {
-          "hash": "43b7994341ade252",
+          "hash": "bd4770897474bb5e",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "pt-BR": {
-          "hash": "72dd5f606c45b2d0",
+          "hash": "c3d9671eefaa33fa",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "ru": {
-          "hash": "cca8e42873c18ab6",
+          "hash": "affdc9d263dabf29",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         }
       }
     },
@@ -257,34 +257,34 @@
       "order": 8,
       "locales": {
         "de": {
-          "hash": "f56ad8cc6443d668",
+          "hash": "400354b6f8c7ccf3",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "en": {
-          "hash": "ba6eee1a1b654507",
+          "hash": "46c7421373d37ee8",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "es": {
-          "hash": "be22fb308b3aa297",
+          "hash": "c5fba9875ba599a8",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "fr": {
-          "hash": "8f390eed7ac3e3d1",
+          "hash": "c7317b4c3ae58908",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "pt-BR": {
-          "hash": "cedb86b66f4d76db",
+          "hash": "2c7ed932cdb77044",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "ru": {
-          "hash": "45203c61708285fd",
+          "hash": "d59eba3ab485b652",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         }
       }
     },
@@ -293,34 +293,34 @@
       "order": 9,
       "locales": {
         "de": {
-          "hash": "7a6dd9cb1d98af5b",
+          "hash": "e3b4da5e594b7f1d",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "en": {
-          "hash": "a21fe6272d12a6fc",
+          "hash": "8a359de981d09006",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "es": {
-          "hash": "eb1dd6c4c4a803c1",
+          "hash": "002f88b32e47033b",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "fr": {
-          "hash": "7db61ea55d51dc84",
+          "hash": "6afcd38436059bf5",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "pt-BR": {
-          "hash": "109c346ebaf90848",
+          "hash": "fbf10f66ffd7907e",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "ru": {
-          "hash": "f95a64be42400b0d",
+          "hash": "24d1b040a2e88c28",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         }
       }
     },
@@ -329,34 +329,34 @@
       "order": 10,
       "locales": {
         "de": {
-          "hash": "68fdde2eece0cbbe",
+          "hash": "1906d0fd0073525d",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "en": {
-          "hash": "26dc76f798db3efd",
+          "hash": "0357f207c5933818",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "es": {
-          "hash": "5d83e0d33d564cf5",
+          "hash": "331a30e759a5bb4c",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "fr": {
-          "hash": "b2d15e7f4686088d",
+          "hash": "e7fd1d94a7cb485b",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "pt-BR": {
-          "hash": "48c1c77d81bb643d",
+          "hash": "5ee254962431f43b",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "ru": {
-          "hash": "e9f70585b7d15491",
+          "hash": "ab9d720822f0cb32",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         }
       }
     },
@@ -365,34 +365,34 @@
       "order": 11,
       "locales": {
         "de": {
-          "hash": "c7bdb1e2b6cf09e8",
+          "hash": "c20d55f7092128ab",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "en": {
-          "hash": "276aeb9f14dc7b34",
+          "hash": "f8a621ea6c977996",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "es": {
-          "hash": "143f876f41f19e74",
+          "hash": "4992a4a1cdcb1a93",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "fr": {
-          "hash": "63ed7a59aa2a9c76",
+          "hash": "cc3ce2ccbe8804ab",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "pt-BR": {
-          "hash": "229b2077515cfe6c",
+          "hash": "8e93f994df0d220e",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "ru": {
-          "hash": "d74dba1b80321dcd",
+          "hash": "c68f46bd9a9a19f1",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         }
       }
     },
@@ -401,34 +401,34 @@
       "order": 12,
       "locales": {
         "de": {
-          "hash": "ed3062db7329c3c5",
+          "hash": "1be857cf4c9b28d2",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "en": {
-          "hash": "3782ccdfbda5b896",
+          "hash": "4e659a620a92ccb5",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "es": {
-          "hash": "4f45abcf5e561e20",
+          "hash": "2a6bcfedeffa9d61",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "fr": {
-          "hash": "9168cccfb4594b64",
+          "hash": "e6cc3b2b4e674f1f",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "pt-BR": {
-          "hash": "8ef20817d7e3d01f",
+          "hash": "1e0a0e6443a99a55",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "ru": {
-          "hash": "49f9cf96861c6e77",
+          "hash": "e4894728461cc4f9",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         }
       }
     },
@@ -437,34 +437,34 @@
       "order": 13,
       "locales": {
         "de": {
-          "hash": "a2155c27835b5f7b",
+          "hash": "463d4a7b5650f0e9",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "en": {
-          "hash": "1751723dc814b8b7",
+          "hash": "857a80a66ce2aa3f",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "es": {
-          "hash": "63cbf03a80b639b5",
+          "hash": "0e3c34a24f0dfe6d",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "fr": {
-          "hash": "06be3e23452da211",
+          "hash": "41634263162c71cb",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "pt-BR": {
-          "hash": "578ca3db8a9838ad",
+          "hash": "2d3ff05a40d34e31",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "ru": {
-          "hash": "4a9df085ae526626",
+          "hash": "d2773d226b455e5d",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         }
       }
     },
@@ -473,34 +473,34 @@
       "order": 14,
       "locales": {
         "de": {
-          "hash": "f331f604845fd4e4",
+          "hash": "c156a3028dda8cc9",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "en": {
-          "hash": "8b3756146352d288",
+          "hash": "992611d2affe35f3",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "es": {
-          "hash": "a10fcfcf89935adc",
+          "hash": "6460945b49641b5a",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "fr": {
-          "hash": "7fa31ae2491b4461",
+          "hash": "794a1520f0c5b4be",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "pt-BR": {
-          "hash": "810841917dfc4632",
+          "hash": "a5d63696a64f4f7f",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "ru": {
-          "hash": "0228e0f6253eed2b",
+          "hash": "b868c82335e275c2",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         }
       }
     },
@@ -509,34 +509,34 @@
       "order": 15,
       "locales": {
         "de": {
-          "hash": "82950e768f62c59b",
+          "hash": "28528a52c0abd315",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "en": {
-          "hash": "f5ed71fdebe5bdac",
+          "hash": "e8d5c144ed61dff6",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "es": {
-          "hash": "84e10bb2d8c08880",
+          "hash": "0714f7479e47e10e",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "fr": {
-          "hash": "99bdf4d31fa4d14e",
+          "hash": "0f61566ec4957520",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "pt-BR": {
-          "hash": "41ba5e80adbed515",
+          "hash": "3abfe66f14ee8528",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "ru": {
-          "hash": "bb3e5b9f268f8987",
+          "hash": "df67eb7bdd363c8f",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         }
       }
     },
@@ -545,34 +545,34 @@
       "order": 16,
       "locales": {
         "de": {
-          "hash": "aba32dd8ed4ff982",
+          "hash": "3e953f87e4490208",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "en": {
-          "hash": "d61ed617d148a7f6",
+          "hash": "377233a59f6ccae6",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "es": {
-          "hash": "fead1e9a47c6fa64",
+          "hash": "cca0acc82b945cc1",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "fr": {
-          "hash": "b7e20f526dac1956",
+          "hash": "90e9f7165cad59ac",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "pt-BR": {
-          "hash": "0fa64a7b38b9b754",
+          "hash": "e14af02facb2c30f",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "ru": {
-          "hash": "1b25ebda98cbdb90",
+          "hash": "49175f17931dbe40",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         }
       }
     },
@@ -581,34 +581,34 @@
       "order": 17,
       "locales": {
         "de": {
-          "hash": "74cc7fe62a92d4d8",
+          "hash": "28a3e18b843f75b8",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "en": {
-          "hash": "76421539b27640d2",
+          "hash": "4f400d9f7a8fa8e2",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "es": {
-          "hash": "f356505681e59f94",
+          "hash": "9b858c0e4c03a4c8",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "fr": {
-          "hash": "bcb1962de81f59e3",
+          "hash": "18999ef8452d06ae",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "pt-BR": {
-          "hash": "b0df8eb5a76690c1",
+          "hash": "722f955dcfede24f",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "ru": {
-          "hash": "cbb3e7be7c07d493",
+          "hash": "1427c8cfb9f7f272",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         }
       }
     },
@@ -617,34 +617,34 @@
       "order": 18,
       "locales": {
         "de": {
-          "hash": "3066c153e5e81736",
+          "hash": "e7053a2128ab64cc",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "en": {
-          "hash": "7671be82f4ea5fe2",
+          "hash": "6fea9f570da7113b",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "es": {
-          "hash": "c70cda06bb200bf8",
+          "hash": "7ffe87ff388aa06a",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "fr": {
-          "hash": "db24e0a550ae6d84",
+          "hash": "982e9cb9fada14f9",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "pt-BR": {
-          "hash": "35c9c764c7d9fbbb",
+          "hash": "f30395e985d8a4b7",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "ru": {
-          "hash": "00d2df6c3cde82ca",
+          "hash": "5fba653e60429b29",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         }
       }
     },
@@ -653,34 +653,34 @@
       "order": 19,
       "locales": {
         "de": {
-          "hash": "6147b175339d0142",
+          "hash": "3bd1d6fe29454e69",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "en": {
-          "hash": "ad74c95def9f1862",
+          "hash": "9f40edf22834a3d7",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "es": {
-          "hash": "91c5f43c95e39702",
+          "hash": "643181f6e7558c5a",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "fr": {
-          "hash": "9f3b82feebd36537",
+          "hash": "b0a1cc81950a8a83",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "pt-BR": {
-          "hash": "74c01584e700a0b4",
+          "hash": "22cc0afe67badac3",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "ru": {
-          "hash": "fb7c0ae28161dcca",
+          "hash": "c90beba6400347a8",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         }
       }
     },
@@ -689,34 +689,34 @@
       "order": 20,
       "locales": {
         "de": {
-          "hash": "439a7e82e06e3d5e",
+          "hash": "7e2e188c619c5998",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "en": {
-          "hash": "24b49815762f4bb3",
+          "hash": "5d148e63e5d37772",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "es": {
-          "hash": "1178b0b38e1cb634",
+          "hash": "6e8acdba26b9c1be",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "fr": {
-          "hash": "568e5cb6a07c6511",
+          "hash": "493478bff336bb98",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "pt-BR": {
-          "hash": "d8968d4f05da6399",
+          "hash": "b43f231958e6728e",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "ru": {
-          "hash": "f84198708f32f403",
+          "hash": "2cc0089fb9659f3b",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         }
       }
     },
@@ -725,34 +725,34 @@
       "order": 21,
       "locales": {
         "de": {
-          "hash": "76c5f61495b57399",
+          "hash": "781a96605b90aa7c",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "en": {
-          "hash": "ea8f3e438f527e79",
+          "hash": "27e2a37482e390df",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "es": {
-          "hash": "b5d9f5dac5f97a02",
+          "hash": "ae05364d299bd014",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "fr": {
-          "hash": "bb32035b6375f48e",
+          "hash": "e3675c6a5d75125b",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "pt-BR": {
-          "hash": "d4af05c8367ed908",
+          "hash": "dea515dd15e1af44",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "ru": {
-          "hash": "4a28bc63142ecdd0",
+          "hash": "8ea0b0e37272e097",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         }
       }
     },
@@ -761,34 +761,34 @@
       "order": 22,
       "locales": {
         "de": {
-          "hash": "672b01959895053d",
+          "hash": "a67967b56ca9cb3b",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "en": {
-          "hash": "7cc6178b75235a66",
+          "hash": "a3f0632ac2e91ddb",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "es": {
-          "hash": "bcc8acb9f047bc03",
+          "hash": "3da1e0de5d770e63",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "fr": {
-          "hash": "d45da305f4d9d953",
+          "hash": "b7d057d226e0569c",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "pt-BR": {
-          "hash": "e49fee8db38f0be9",
+          "hash": "2eb12d8ee0951e22",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "ru": {
-          "hash": "5a630e1c2095aba8",
+          "hash": "4cfe7a17cd5c1aa5",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         }
       }
     },
@@ -797,34 +797,34 @@
       "order": 23,
       "locales": {
         "de": {
-          "hash": "ff19244236d0e9c8",
+          "hash": "301d51bdbdc572d4",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "en": {
-          "hash": "9f06e8b5dcc6a49e",
+          "hash": "8f32b82131aff8aa",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "es": {
-          "hash": "51787bd688bf19fb",
+          "hash": "3b3c44fabbcc084b",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "fr": {
-          "hash": "3d4b968aac80478a",
+          "hash": "4e30f1f7955e3894",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "pt-BR": {
-          "hash": "4954821fec2aa278",
+          "hash": "f8dbd429e96e435d",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "ru": {
-          "hash": "1a8f786847741f69",
+          "hash": "d0ec6c7d1e9f27fb",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         }
       }
     },
@@ -833,34 +833,34 @@
       "order": 24,
       "locales": {
         "de": {
-          "hash": "44d19249056bd625",
+          "hash": "839c3357a521d920",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "en": {
-          "hash": "c3be6b4aceb4b0fe",
+          "hash": "3917c648e559f2a3",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "es": {
-          "hash": "bda5feb8746d815d",
+          "hash": "d849b965dd61e90a",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "fr": {
-          "hash": "968b4e3f40f55a34",
+          "hash": "974863558a8aca6f",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "pt-BR": {
-          "hash": "a7facab85c69e72c",
+          "hash": "3df2271050d1fa5c",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "ru": {
-          "hash": "17afb98252714582",
+          "hash": "b68c5cd1a07de05b",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         }
       }
     },
@@ -869,34 +869,34 @@
       "order": 25,
       "locales": {
         "de": {
-          "hash": "47c233db0a0451fc",
+          "hash": "9d8412ee9d919215",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "en": {
-          "hash": "0e93050dab281249",
+          "hash": "e4aff92e0e64ba21",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "es": {
-          "hash": "9464a88d5bceb34c",
+          "hash": "98f01b56c8e2ba17",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "fr": {
-          "hash": "f7e8ec636a80ac79",
+          "hash": "9089cdf2ab2ff89f",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "pt-BR": {
-          "hash": "0067881381f36aa3",
+          "hash": "ffd7a66d4c0afb77",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "ru": {
-          "hash": "13b4d5b6e1bd3a69",
+          "hash": "b947deb6575d7834",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         }
       }
     },
@@ -905,34 +905,34 @@
       "order": 26,
       "locales": {
         "de": {
-          "hash": "dc1e732a33eeadfc",
+          "hash": "16559fc6bb2cacb9",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "en": {
-          "hash": "7dafb47c2516d685",
+          "hash": "b5159c9200f8b3f6",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "es": {
-          "hash": "9afc8e44f6f2ca77",
+          "hash": "ebb7b0633bcfe08c",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "fr": {
-          "hash": "d208411700715d2a",
+          "hash": "4f6212aeab4bc46c",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "pt-BR": {
-          "hash": "fb7af4e3dfe3a7c0",
+          "hash": "b5ed4f5b920806ca",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "ru": {
-          "hash": "538b83a25aac5f56",
+          "hash": "287b6e045fde55c1",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         }
       }
     },
@@ -941,34 +941,34 @@
       "order": 27,
       "locales": {
         "de": {
-          "hash": "f68cb01d6b2e381b",
+          "hash": "716313c7ad905df8",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "en": {
-          "hash": "284d63005cdf5570",
+          "hash": "fba100c00f546ea2",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "es": {
-          "hash": "b829119d166e692f",
+          "hash": "81a48b5e22eddf56",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "fr": {
-          "hash": "1020ec821ee16c2a",
+          "hash": "42fc11afa65f6ceb",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "pt-BR": {
-          "hash": "81eb380acb97c740",
+          "hash": "a3a8319b6a97ff50",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "ru": {
-          "hash": "8a75e189cabddbde",
+          "hash": "155b96c27cdbefdb",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         }
       }
     },
@@ -977,34 +977,34 @@
       "order": 28,
       "locales": {
         "de": {
-          "hash": "8f74ee656d73cdb8",
+          "hash": "3ac96ce6bd6f76be",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "en": {
-          "hash": "f6deb021d1fe60fe",
+          "hash": "1b5011f35d97e5d8",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "es": {
-          "hash": "fbc0ef68b1134bc1",
+          "hash": "ad82507f53ebca76",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "fr": {
-          "hash": "74efdff380a2f98c",
+          "hash": "13f95def869b94b8",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "pt-BR": {
-          "hash": "582962d1d2113451",
+          "hash": "338fcc504611a73f",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "ru": {
-          "hash": "54ee01adbb29d303",
+          "hash": "0fd3f1f4a29c4c47",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         }
       }
     },
@@ -1013,34 +1013,34 @@
       "order": 29,
       "locales": {
         "de": {
-          "hash": "f61916ace7832bcb",
+          "hash": "198a661d9d270b37",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "en": {
-          "hash": "c26bd77e4239cbcc",
+          "hash": "d3521076a6160623",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "es": {
-          "hash": "efd9112de70cf63a",
+          "hash": "1ee918d29e33505e",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "fr": {
-          "hash": "9af64b3467a58716",
+          "hash": "1764aac72b1f0529",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "pt-BR": {
-          "hash": "72869f40c6eb9824",
+          "hash": "5ff4dca2264ae41d",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "ru": {
-          "hash": "6511e0fc8a91402c",
+          "hash": "be8c18e4a1a6d60a",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         }
       }
     },
@@ -1049,34 +1049,34 @@
       "order": 30,
       "locales": {
         "de": {
-          "hash": "592db124aee5fa2e",
+          "hash": "b21f953c16c02c54",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "en": {
-          "hash": "411b2c13311cf453",
+          "hash": "df07d7a2ec351c7c",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "es": {
-          "hash": "93468b7e753fccb8",
+          "hash": "15798d8467b2498b",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "fr": {
-          "hash": "94633342baadb2eb",
+          "hash": "b83d35824552deb1",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "pt-BR": {
-          "hash": "e6f2ce14d4ca65f0",
+          "hash": "d1e2426908666e5a",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "ru": {
-          "hash": "5130cf58f3088cc3",
+          "hash": "b5fa6a578cd885c6",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         }
       }
     },
@@ -1085,34 +1085,34 @@
       "order": 31,
       "locales": {
         "de": {
-          "hash": "34b5bbd56e7e1d1c",
+          "hash": "a470566bb2070d92",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "en": {
-          "hash": "56cdac4440c62b24",
+          "hash": "cfd45566abd583b6",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "es": {
-          "hash": "06940ece8fa11773",
+          "hash": "31287d2063c993f5",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "fr": {
-          "hash": "b6455663d6ccfec2",
+          "hash": "14ed7316e48f1cfd",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "pt-BR": {
-          "hash": "2d6d564fc5aad3f7",
+          "hash": "bf8eae90df4c4eaf",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "ru": {
-          "hash": "921dbabae8002858",
+          "hash": "7a48b079088b4805",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         }
       }
     },
@@ -1121,34 +1121,34 @@
       "order": 32,
       "locales": {
         "de": {
-          "hash": "3701736f577b4ad3",
+          "hash": "2564fc7e2890c191",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "en": {
-          "hash": "49cdcf8de624bfba",
+          "hash": "3b0c953004d9e1e6",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "es": {
-          "hash": "b49a99650eb8a2e9",
+          "hash": "ec889ca10f0ac639",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "fr": {
-          "hash": "4b49046f5e12fcb9",
+          "hash": "37e4ba3082475591",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "pt-BR": {
-          "hash": "39dec99a5c0f0c16",
+          "hash": "a08e440f23152986",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "ru": {
-          "hash": "845976a64b93e598",
+          "hash": "a89374741cbc4ef4",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         }
       }
     },
@@ -1157,34 +1157,34 @@
       "order": 33,
       "locales": {
         "de": {
-          "hash": "de706d190b0ad56c",
+          "hash": "3c4c6034d2ae91bf",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "en": {
-          "hash": "a9cb2d61321b6020",
+          "hash": "5d15df790ba2703b",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "es": {
-          "hash": "b540aff2e04ac729",
+          "hash": "5eb488e3f0f1810d",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "fr": {
-          "hash": "110a3c36b12ea1c1",
+          "hash": "d2dec06773ed22a1",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "pt-BR": {
-          "hash": "7e1e59e931c8e70c",
+          "hash": "6cb5117af0b25c76",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "ru": {
-          "hash": "21f7b236370d027f",
+          "hash": "75287c61b105b935",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         }
       }
     },
@@ -1193,34 +1193,34 @@
       "order": 34,
       "locales": {
         "de": {
-          "hash": "8a2971a1245f4e54",
+          "hash": "721ee2aac6e9c261",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "en": {
-          "hash": "f43f052f2652b226",
+          "hash": "ec880aa058662922",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "es": {
-          "hash": "aebfd89148f5cf6c",
+          "hash": "8d409573b4cbf2c8",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "fr": {
-          "hash": "af7bf3e519f76425",
+          "hash": "b928e0e4842efb8e",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "pt-BR": {
-          "hash": "ba7962e30c7898bf",
+          "hash": "0358cd6f1cbd97c9",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "ru": {
-          "hash": "5f373a5a7c4a37dd",
+          "hash": "bdab4f91591596f6",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         }
       }
     },
@@ -1229,34 +1229,34 @@
       "order": 35,
       "locales": {
         "de": {
-          "hash": "34917c7d218c840f",
+          "hash": "7181c2bdaf6eaef0",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "en": {
-          "hash": "04796e22910419f5",
+          "hash": "f11978aff7500cf5",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "es": {
-          "hash": "a260f5e038063413",
+          "hash": "0e8f34c1437b09fd",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "fr": {
-          "hash": "c858bad18327285f",
+          "hash": "9456786bc5aeed91",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "pt-BR": {
-          "hash": "c900c88f82ab37bf",
+          "hash": "506c59ff16a2391e",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "ru": {
-          "hash": "34899ab7b5b419d6",
+          "hash": "429aee1f7c70c449",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         }
       }
     },
@@ -1265,34 +1265,34 @@
       "order": 36,
       "locales": {
         "de": {
-          "hash": "0c25012bd729ef30",
+          "hash": "409d694797b45d56",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "en": {
-          "hash": "840f77819afaaef5",
+          "hash": "f6d2dd87fe7177f6",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "es": {
-          "hash": "d1fb63ebb97a0475",
+          "hash": "089eded40c65662c",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "fr": {
-          "hash": "63a8e46574ea6c25",
+          "hash": "58280a2dc534d2c4",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "pt-BR": {
-          "hash": "fa95bbfa67abea53",
+          "hash": "1527e9b87eab3e20",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "ru": {
-          "hash": "c5fd1d5fa096d6a6",
+          "hash": "120060f54de4db7d",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         }
       }
     },
@@ -1301,34 +1301,34 @@
       "order": 37,
       "locales": {
         "de": {
-          "hash": "1b05ffe7da311913",
+          "hash": "9cbe844772d1ee2b",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "en": {
-          "hash": "14c06bcf302de9e7",
+          "hash": "f04005120df62f7c",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "es": {
-          "hash": "fd6f5abd18ffd8b7",
+          "hash": "66dcd22c461d638d",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "fr": {
-          "hash": "25e3b3c7b99fdb1d",
+          "hash": "b28c94cbe27ab825",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "pt-BR": {
-          "hash": "5e245c47783366e0",
+          "hash": "62c172d9b1e937fb",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "ru": {
-          "hash": "0a93bf556045a11e",
+          "hash": "d2049a0f4d9d99d2",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         }
       }
     },
@@ -1337,34 +1337,34 @@
       "order": 38,
       "locales": {
         "de": {
-          "hash": "2a73581ed592edec",
+          "hash": "f6fa051fb2576c80",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "en": {
-          "hash": "d9ffe1dfe2a3e2e6",
+          "hash": "c43b01b178bf3190",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "es": {
-          "hash": "11cd6089181d081b",
+          "hash": "d5afec9bd2475e7e",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "fr": {
-          "hash": "928003db66b85342",
+          "hash": "f0d07566773c009c",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "pt-BR": {
-          "hash": "74f96ef8db7bd16f",
+          "hash": "73820b315d942127",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "ru": {
-          "hash": "5325702098c50356",
+          "hash": "eafbf3f7aae0e8a4",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         }
       }
     },
@@ -1373,34 +1373,34 @@
       "order": 39,
       "locales": {
         "de": {
-          "hash": "10595d1501188943",
+          "hash": "d1acdede46f22aa2",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "en": {
-          "hash": "59f493b9e70ee94a",
+          "hash": "dbf2c551e88f205c",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "es": {
-          "hash": "99c6472506e7459f",
+          "hash": "3e02e6f58ddc702b",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "fr": {
-          "hash": "61787c3d73dd1916",
+          "hash": "5c3fa2459bc7b8a4",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "pt-BR": {
-          "hash": "2b5efc74f447cf6f",
+          "hash": "f791278242fe0f83",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "ru": {
-          "hash": "9a5e58263e0c43bc",
+          "hash": "b60df11f61264071",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         }
       }
     },
@@ -1409,34 +1409,34 @@
       "order": 40,
       "locales": {
         "de": {
-          "hash": "b9eb23751f373b42",
+          "hash": "4ca535127b794e99",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "en": {
-          "hash": "453919f230186e0b",
+          "hash": "e2472ab0e502f984",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "es": {
-          "hash": "8f83043553081727",
+          "hash": "e0a43f1bc11ac829",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "fr": {
-          "hash": "79be2b14f79f1447",
+          "hash": "952b65d5a144e3a5",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "pt-BR": {
-          "hash": "658f45212300cca6",
+          "hash": "949761a7750ee5e2",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "ru": {
-          "hash": "e014b857f9ac7520",
+          "hash": "9a174f814062a0f9",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         }
       }
     },
@@ -1445,34 +1445,34 @@
       "order": 41,
       "locales": {
         "de": {
-          "hash": "4b595182f91694ba",
+          "hash": "c3c481294cba812b",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "en": {
-          "hash": "a9fca4b4eca6f684",
+          "hash": "724820c9907a776f",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "es": {
-          "hash": "dc46bd7fe98e06ff",
+          "hash": "94ec8e827c401243",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "fr": {
-          "hash": "f98f73516938172d",
+          "hash": "e703804562821c68",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "pt-BR": {
-          "hash": "603598a870d92e21",
+          "hash": "ed0a4525c297533f",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "ru": {
-          "hash": "6f21535135f15bb3",
+          "hash": "843b16503cc274bd",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         }
       }
     },
@@ -1481,34 +1481,34 @@
       "order": 42,
       "locales": {
         "de": {
-          "hash": "6993a385fbd27469",
+          "hash": "b262095697dcb9ad",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "en": {
-          "hash": "f83bd76bdfeeb2ef",
+          "hash": "0aeb980f7d8cc877",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "es": {
-          "hash": "661edd14f39d1d91",
+          "hash": "907c97813d8f8be0",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "fr": {
-          "hash": "e314d207af84c9af",
+          "hash": "f8d3841e3866f25a",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "pt-BR": {
-          "hash": "ef1a5d3c3d81e849",
+          "hash": "883299a767a50440",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "ru": {
-          "hash": "8c8e18a85f367d09",
+          "hash": "460b74bd2b032de0",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         }
       }
     },
@@ -1517,34 +1517,34 @@
       "order": 43,
       "locales": {
         "de": {
-          "hash": "7aa5ef38e666ae80",
+          "hash": "f6b13bb7cac35ba0",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "en": {
-          "hash": "82fce55d4963b13c",
+          "hash": "60374175cd706ea6",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "es": {
-          "hash": "01e47d33c3e86d52",
+          "hash": "ca1181fef9b86a38",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "fr": {
-          "hash": "cd9a5b943483f8fe",
+          "hash": "4bdf2761b19dcbbc",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "pt-BR": {
-          "hash": "397d6b25db47f797",
+          "hash": "929ee32577206b91",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "ru": {
-          "hash": "7f1d58c806cf2bb0",
+          "hash": "512e68b6d293da59",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         }
       }
     },
@@ -1553,34 +1553,34 @@
       "order": 44,
       "locales": {
         "de": {
-          "hash": "a1fe7a3445df0a04",
+          "hash": "a4a5f71bb81dc90f",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "en": {
-          "hash": "e850faee4771790d",
+          "hash": "93728345bf1d719b",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "es": {
-          "hash": "635b1b4e154aa927",
+          "hash": "e8b6589c15044cd1",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "fr": {
-          "hash": "aa5f84b503bcee36",
+          "hash": "445605d9c7d35bf8",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "pt-BR": {
-          "hash": "bb9777e2f0bdbaa7",
+          "hash": "68d602541d969b6c",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         },
         "ru": {
-          "hash": "8b34de7f176b48a8",
+          "hash": "0fd77749d64fdc46",
           "modified": "2026-12-12",
-          "draft": true
+          "draft": false
         }
       }
     }

@@ -375,11 +375,17 @@ change, or Hugo's `lastmod` when the page gives one, never the build's) and
   no line in the sitemap or /llms.txt, no link from any page.
   With it the page is built, listed (sitemap, /llms.txt, `/tools/`) and
   linked like any other, indexed too (no `noindex`), and shows the
-  draft's mark at its top (its twin says so too). The deployed site is
-  built with drafts (the image's `DEVTAB_BUILD_DRAFTS` build argument):
-  the draft texts go out as they are, by the owner's word. The texts are the
-  owner's to approve. `pnpm check` builds both: `dist/` without drafts,
-  `dist-drafts/` with them (`pnpm build:drafts`), and the tests read each.
+  draft's mark at its top (its twin says so too). **No tool page is a
+  draft since 2026-12-12**: the owner took every page's text as it is ("все
+  перевел из драфта в паблишед"), and the extension's pages lost
+  `draft: true` (its commit `d3553f76`). Both builds now make the same 264
+  pages (44 tools × six languages) and the same `/tools/` in six languages,
+  none with the mark. The switch stays for a page to come: the image's
+  `DEVTAB_BUILD_DRAFTS` build argument (the repository's variable of the
+  same name in CI) still builds drafts when set, and changes nothing while
+  there is none. `pnpm check` builds both: `dist/` without drafts,
+  `dist-drafts/` with them (`pnpm build:drafts`), and the tests read each
+  (`tests/tools.test.ts` holds the published pages the same in both).
   To look at the drafts:
 
   ```bash

@@ -3,7 +3,7 @@
  "version": 1,
  "from": {
   "version": "0.1.2",
-  "commit": "96fb91b3",
+  "commit": "d3553f76",
   "dirty": false
  },
  "tool": "yaml-json",
@@ -994,7 +994,6 @@
      },
      "title": "YAML in JSON und JSON in YAML umwandeln",
      "description": "YAML in JSON und JSON in YAML im Browser-Tab umwandeln. Fehler nennen Zeile und Spalte, Anker werden aufgelöst, nichts verlässt Ihren Computer.",
-     "draft": true,
      "keywords": [
       "yaml in json",
       "json in yaml",
@@ -1060,7 +1059,6 @@
      },
      "title": "YAML to JSON converter, and JSON to YAML",
      "description": "Convert YAML to JSON and JSON to YAML in a browser tab. Errors name the line and column, anchors are expanded, and nothing you paste leaves your computer.",
-     "draft": true,
      "keywords": [
       "yaml to json",
       "json to yaml",
@@ -1126,7 +1124,6 @@
      },
      "title": "Conversor de YAML a JSON y de JSON a YAML",
      "description": "Convierte YAML a JSON y JSON a YAML en una pestaña. Los errores nombran línea y columna, los anclajes se expanden y nada de lo que pegas sale de tu ordenador.",
-     "draft": true,
      "keywords": [
       "yaml a json",
       "json a yaml",
@@ -1192,7 +1189,6 @@
      },
      "title": "Convertisseur YAML en JSON et JSON en YAML",
      "description": "Convertissez du YAML en JSON et du JSON en YAML dans un onglet. Les erreurs nomment ligne et colonne, les ancres sont développées, rien n’est envoyé.",
-     "draft": true,
      "keywords": [
       "yaml en json",
       "json en yaml",
@@ -1259,7 +1255,6 @@
      },
      "title": "Conversor de YAML para JSON e vice-versa",
      "description": "Converta YAML em JSON e JSON em YAML na guia do navegador. Os erros nomeiam linha e coluna, as âncoras são expandidas, e nada que você cola sai do computador.",
-     "draft": true,
      "keywords": [
       "yaml para json",
       "json para yaml",
@@ -1325,7 +1320,6 @@
      },
      "title": "Конвертер YAML в JSON и JSON в YAML",
      "description": "Преобразуйте YAML в JSON и JSON в YAML во вкладке браузера. Ошибки называют строку и столбец, якоря разворачиваются, а вставленное не покидает компьютер.",
-     "draft": true,
      "keywords": [
       "yaml в json",
       "json в yaml",
@@ -1426,7 +1420,7 @@
    },
    "pages": {
     "de": {
-     "front": "7fa908722e6022c6",
+     "front": "4a57e897af884163",
      "sections": {
       "_top": {
        "text": "379ef38147c18957",
@@ -1467,7 +1461,7 @@
      }
     },
     "en": {
-     "front": "c2a2addd373bad11",
+     "front": "a1de1bfb7c133459",
      "sections": {
       "_top": {
        "text": "0dc7d94a78e8f9b8",
@@ -1508,7 +1502,7 @@
      }
     },
     "es": {
-     "front": "4faf81174cd679ae",
+     "front": "eb40163f5550b6d4",
      "sections": {
       "_top": {
        "text": "554225e4e1a46a6f",
@@ -1549,7 +1543,7 @@
      }
     },
     "fr": {
-     "front": "d92adaeadcd887b0",
+     "front": "45c56da83acfb9c2",
      "sections": {
       "_top": {
        "text": "a7ab201f9a8d1514",
@@ -1590,7 +1584,7 @@
      }
     },
     "pt_BR": {
-     "front": "bea4d2bc7b6cfd5e",
+     "front": "cfb5ec7e817fb7d5",
      "sections": {
       "_top": {
        "text": "29936d3d433ff02b",
@@ -1631,7 +1625,7 @@
      }
     },
     "ru": {
-     "front": "3861f86e2545ed30",
+     "front": "e15f673468c8f759",
      "sections": {
       "_top": {
        "text": "1e95fd743b57c887",

@@ -3,7 +3,7 @@
  "version": 1,
  "from": {
   "version": "0.1.2",
-  "commit": "96fb91b3",
+  "commit": "d3553f76",
   "dirty": false
  },
  "tool": "lines",
@@ -1606,7 +1606,6 @@
      },
      "title": "Doppelte Zeilen entfernen und sortieren",
      "description": "Doppelte Zeilen entfernen, Leerzeilen löschen, Zeilen sortieren, trimmen, filtern, nummerieren und zusammenfügen, im Browser-Tab. Der Text bleibt bei Ihnen.",
-     "draft": true,
      "keywords": [
       "doppelte zeilen entfernen",
       "zeilen sortieren",
@@ -1806,7 +1805,6 @@
      },
      "title": "Sort, deduplicate and clean up lines of text",
      "description": "Sort lines, remove duplicates and blank lines, trim, filter, number and join a list in a browser tab. Nine steps, one result; the text stays on your computer.",
-     "draft": true,
      "keywords": [
       "sort lines",
       "remove duplicate lines",
@@ -2003,7 +2001,6 @@
      },
      "title": "Eliminar líneas duplicadas y ordenar",
      "description": "Eliminar líneas duplicadas y en blanco, ordenar, recortar, filtrar, numerar y unir una lista en la pestaña. Nueve pasos, un resultado; sin salir de tu PC.",
-     "draft": true,
      "keywords": [
       "eliminar líneas duplicadas",
       "ordenar líneas",
@@ -2201,7 +2198,6 @@
      },
      "title": "Trier, dédoublonner et nettoyer des lignes",
      "description": "Triez des lignes, supprimez doublons et vides, rognez, filtrez, numérotez et joignez une liste dans un onglet. Neuf étapes, un résultat ; rien n’est envoyé.",
-     "draft": true,
      "keywords": [
       "trier des lignes",
       "supprimer les doublons",
@@ -2400,7 +2396,6 @@
      },
      "title": "Remover linhas duplicadas e ordenar",
      "description": "Remover linhas duplicadas e em branco, ordenar, aparar, filtrar, numerar e unir uma lista. Nove etapas, um resultado; o texto fica no seu computador.",
-     "draft": true,
      "keywords": [
       "remover linhas duplicadas",
       "ordenar linhas",
@@ -2598,7 +2593,6 @@
      },
      "title": "Удалить повторяющиеся строки, сортировка",
      "description": "Удалить повторяющиеся строки и пустые, отсортировать, обрезать, отфильтровать, пронумеровать и склеить список во вкладке браузера. Девять шагов, один результат.",
-     "draft": true,
      "keywords": [
       "удалить повторяющиеся строки",
       "сортировка строк",
@@ -2701,7 +2695,7 @@
    },
    "pages": {
     "de": {
-     "front": "28b1be4027f00e48",
+     "front": "e58a5369d8db449e",
      "sections": {
       "_top": {
        "text": "26c071500ec7fd37",
@@ -2738,7 +2732,7 @@
      }
     },
     "en": {
-     "front": "aef6f9adb14718d9",
+     "front": "34a21edd2b6ab9c3",
      "sections": {
       "_top": {
        "text": "99609862eb06f237",
@@ -2775,7 +2769,7 @@
      }
     },
     "es": {
-     "front": "60f40a5406f801b1",
+     "front": "c946187e3e68c594",
      "sections": {
       "_top": {
        "text": "cb7c2add3f619e7a",
@@ -2812,7 +2806,7 @@
      }
     },
     "fr": {
-     "front": "753021095fb90281",
+     "front": "4c037c0c3a7d5105",
      "sections": {
       "_top": {
        "text": "2ba8791ef6722bfc",
@@ -2849,7 +2843,7 @@
      }
     },
     "pt_BR": {
-     "front": "8e773109ce93bda7",
+     "front": "02edf22feff36fca",
      "sections": {
       "_top": {
        "text": "bc47abcb635f4e69",
@@ -2886,7 +2880,7 @@
      }
     },
     "ru": {
-     "front": "f73859c45289754f",
+     "front": "6da17c60d61a4d83",
      "sections": {
       "_top": {
        "text": "9cc520cd91fefadc",

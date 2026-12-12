@@ -3,7 +3,7 @@
  "version": 1,
  "from": {
   "version": "0.1.2",
-  "commit": "96fb91b3",
+  "commit": "d3553f76",
   "dirty": false
  },
  "tool": "curl-to-code",
@@ -734,7 +734,6 @@
      },
      "title": "curl in Code für fetch, Python und Go",
      "description": "curl-Befehl in Code für fetch, axios, Python, Java, C#, PHP, Go, Rust u. a. umwandeln. Der Befehl wird nur gelesen; nichts wird gesendet oder ausgeführt.",
-     "draft": true,
      "keywords": [
       "curl in code",
       "curl konverter",
@@ -790,7 +789,6 @@
      },
      "title": "Curl to code for fetch, Python, Go and more",
      "description": "Turn a curl command into code for fetch, axios, Python, Java, C#, PHP, Go, Rust and other clients. The command is read in the tab; nothing is sent or run.",
-     "draft": true,
      "keywords": [
       "curl to code",
       "curl converter",
@@ -846,7 +844,6 @@
      },
      "title": "De curl a código: fetch, Python, Go y más",
      "description": "Convierte un comando curl en código para fetch, axios, Python, Java, C#, PHP, Go, Rust y otros clientes. El comando se lee en la pestaña; nada se envía.",
-     "draft": true,
      "keywords": [
       "curl a código",
       "conversor de curl",
@@ -902,7 +899,6 @@
      },
      "title": "De curl au code : fetch, Python, Go et plus",
      "description": "Transformez une commande curl en code pour fetch, axios, Python, Java, C#, PHP, Go, Rust et d’autres clients. Elle est lue dans l’onglet, jamais exécutée.",
-     "draft": true,
      "keywords": [
       "curl vers code",
       "convertisseur curl",
@@ -959,7 +955,6 @@
      },
      "title": "Curl para código: fetch, Python, Go e mais",
      "description": "Transforme um comando curl em código para fetch, axios, Python, Java, C#, PHP, Go, Rust e outros. O comando é lido na guia; nada é enviado ou executado.",
-     "draft": true,
      "keywords": [
       "curl para código",
       "conversor de curl",
@@ -1015,7 +1010,6 @@
      },
      "title": "Curl в код для fetch, Python, Go и других",
      "description": "Превращайте команду curl в код для fetch, axios, Python, Java, C#, PHP, Go, Rust и др. Команда только читается: ничего не отправляется и не запускается.",
-     "draft": true,
      "keywords": [
       "curl в код",
       "конвертер curl",
@@ -1126,7 +1120,7 @@
    },
    "pages": {
     "de": {
-     "front": "06053152ea81ad65",
+     "front": "aebb7a690fb26cde",
      "sections": {
       "_top": {
        "text": "91be921fd0ad80aa",
@@ -1167,7 +1161,7 @@
      }
     },
     "en": {
-     "front": "8a24e382d24852e8",
+     "front": "d4865b62f4161d82",
      "sections": {
       "_top": {
        "text": "493e3ffd0989ee9e",
@@ -1208,7 +1202,7 @@
      }
     },
     "es": {
-     "front": "459959e856e3ebd6",
+     "front": "74e406a101cc3ae9",
      "sections": {
       "_top": {
        "text": "119aaf4c804c8952",
@@ -1249,7 +1243,7 @@
      }
     },
     "fr": {
-     "front": "e64b00f34eeb867a",
+     "front": "c220a8f15cd33c00",
      "sections": {
       "_top": {
        "text": "825eaa7dd3e2cd4f",
@@ -1290,7 +1284,7 @@
      }
     },
     "pt_BR": {
-     "front": "938efcfbbdec5a02",
+     "front": "d26f027abdfa5c28",
      "sections": {
       "_top": {
        "text": "bb4154082b5ab1ed",
@@ -1331,7 +1325,7 @@
      }
     },
     "ru": {
-     "front": "9f76419b1a5c0d86",
+     "front": "d6659d78e568b06a",
      "sections": {
       "_top": {
        "text": "08893190aa4eb17e",

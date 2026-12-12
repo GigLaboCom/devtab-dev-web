@@ -3,7 +3,7 @@
  "version": 1,
  "from": {
   "version": "0.1.2",
-  "commit": "96fb91b3",
+  "commit": "d3553f76",
   "dirty": false
  },
  "tool": "image-convert",
@@ -1529,7 +1529,6 @@
      },
      "title": "PNG in WebP und WebP in PNG umwandeln",
      "description": "PNG in WebP umwandeln und WebP in PNG umwandeln, auch JPEG; skalieren, SVG zeichnen, favicon.ico erzeugen. Die Bilder bleiben auf Ihrem Computer.",
-     "draft": true,
      "keywords": [
       "png in webp umwandeln",
       "webp in png umwandeln",
@@ -1647,7 +1646,6 @@
      },
      "title": "Image converter: PNG, JPEG, WebP and favicons",
      "description": "Convert WebP to PNG, PNG to WebP and JPEG, resize, draw SVG at any size, make favicon.ico, here or as a Chrome extension. Pictures never leave your computer.",
-     "draft": true,
      "keywords": [
       "image converter",
       "png to webp",
@@ -1763,7 +1761,6 @@
      },
      "title": "Convertir PNG a WebP, JPEG y favicon",
      "description": "Convertir PNG a WebP, JPEG y WebP a PNG, cambiar el tamaño, dibujar SVG y crear favicon.ico, aquí o como extensión de Chrome. Nada sale de tu ordenador.",
-     "draft": true,
      "keywords": [
       "convertir png a webp",
       "conversor de imágenes",
@@ -1880,7 +1877,6 @@
      },
      "title": "Convertir PNG en WebP, JPEG et favicon",
      "description": "Convertir PNG en WebP et WebP en PNG ou JPEG, redimensionner, dessiner du SVG, créer favicon.ico, ici ou en extension Chrome. Rien n’est envoyé.",
-     "draft": true,
      "keywords": [
       "convertir png en webp",
       "convertisseur d’images",
@@ -1998,7 +1994,6 @@
      },
      "title": "Conversor de imagens: PNG, JPEG e WebP",
      "description": "Converta imagens entre PNG, JPEG e WebP, redimensione, desenhe SVG em qualquer tamanho e crie favicon.ico e ícones. As imagens não saem do seu computador.",
-     "draft": true,
      "keywords": [
       "conversor de imagens",
       "png para webp",
@@ -2114,7 +2109,6 @@
      },
      "title": "WebP в PNG и PNG в WebP, JPEG",
      "description": "WebP в PNG и PNG в WebP, JPEG: меняйте размер, рисуйте SVG, делайте favicon.ico, на странице или расширением Chrome. Картинки остаются на вашем компьютере.",
-     "draft": true,
      "keywords": [
       "webp в png",
       "png в webp",
@@ -2213,7 +2207,7 @@
    },
    "pages": {
     "de": {
-     "front": "5c7eba0ce5b880f8",
+     "front": "8986c0302fc278fa",
      "sections": {
       "_top": {
        "text": "950532a755a4da5d",
@@ -2253,7 +2247,7 @@
      }
     },
     "en": {
-     "front": "ddc6a46dfd06712e",
+     "front": "87ce06b4f7494257",
      "sections": {
       "_top": {
        "text": "6cf877cbd6bb2770",
@@ -2293,7 +2287,7 @@
      }
     },
     "es": {
-     "front": "1c502ce4c2cbf948",
+     "front": "32bc74d3cd50bc5b",
      "sections": {
       "_top": {
        "text": "23c8de6f8c4cb4d7",
@@ -2333,7 +2327,7 @@
      }
     },
     "fr": {
-     "front": "644357ecd9bd8131",
+     "front": "771181287d179e7e",
      "sections": {
       "_top": {
        "text": "4ea5b25e2870a618",
@@ -2373,7 +2367,7 @@
      }
     },
     "pt_BR": {
-     "front": "0daac6d81d2edfd0",
+     "front": "301b1e4aad14b378",
      "sections": {
       "_top": {
        "text": "7f3d9c5c2b984921",
@@ -2413,7 +2407,7 @@
      }
     },
     "ru": {
-     "front": "28d9a9a8c2cdd620",
+     "front": "049c63a59f32624f",
      "sections": {
       "_top": {
        "text": "4b691bb9b4852b54",

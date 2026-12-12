@@ -3,7 +3,7 @@
  "version": 1,
  "from": {
   "version": "0.1.2",
-  "commit": "96fb91b3",
+  "commit": "d3553f76",
   "dirty": false
  },
  "tool": "uuid",
@@ -1170,7 +1170,6 @@
      },
      "title": "GUID generieren, UUID- und ULID-Generator",
      "description": "GUID generieren: UUID v4, v7, v5 und v3 oder ULIDs, eine oder tausend auf einmal, und eine untersuchen: Version, Variante und die enthaltene Zeit. Läuft im Tab.",
-     "draft": true,
      "keywords": [
       "guid generieren",
       "uuid generator",
@@ -1247,7 +1246,6 @@
      },
      "title": "UUID v4 and v7 generator, UUID decoder, ULID",
      "description": "UUID and GUID generator: UUID v4, v7, v5, v3 or ULIDs, one or a thousand at a time, and a UUID decoder for version, variant and time. Runs in the tab.",
-     "draft": true,
      "keywords": [
       "uuid generator",
       "uuid v4",
@@ -1323,7 +1321,6 @@
      },
      "title": "Generador UUID y decodificador de ULID",
      "description": "Generador UUID de v4, v7, v5 y v3 o ULID, uno o mil a la vez, con decodificador: versión, variante y la hora que lleva dentro. Funciona en la pestaña.",
-     "draft": true,
      "keywords": [
       "generador uuid",
       "generador de uuid",
@@ -1400,7 +1397,6 @@
      },
      "title": "Générateur UUID et décodeur d’ULID",
      "description": "Générateur UUID v4, v7, v5 et v3 ou ULID, un ou mille à la fois, avec décodeur : version, variante et heure contenue. Dans l’onglet.",
-     "draft": true,
      "keywords": [
       "générateur uuid",
       "générateur d’uuid",
@@ -1478,7 +1474,6 @@
      },
      "title": "Gerador e decodificador de UUID e ULID",
      "description": "Gere UUID v4, v7, v5 e v3 ou ULIDs, um ou mil de uma vez, e inspecione um: versão, variante e o horário que há nele. Roda na guia do navegador.",
-     "draft": true,
      "keywords": [
       "gerador de uuid",
       "uuid v4",
@@ -1554,7 +1549,6 @@
      },
      "title": "Генератор и декодер UUID и ULID",
      "description": "Создавайте UUID v4, v7, v5 и v3 или ULID, по одному или тысячами, и разбирайте любой: версию, вариант и время внутри него. Работает во вкладке.",
-     "draft": true,
      "keywords": [
       "генератор uuid",
       "uuid v4",
@@ -1650,7 +1644,7 @@
    },
    "pages": {
     "de": {
-     "front": "c37c97c890796e31",
+     "front": "1443051dec6e0cf9",
      "sections": {
       "_top": {
        "text": "c6933371a2a75625",
@@ -1691,7 +1685,7 @@
      }
     },
     "en": {
-     "front": "50b7f8bd824abcab",
+     "front": "9da8ffc5c492a149",
      "sections": {
       "_top": {
        "text": "186568c3b334cd4d",
@@ -1732,7 +1726,7 @@
      }
     },
     "es": {
-     "front": "eb9514407c01b302",
+     "front": "b2078d02cc5adfe7",
      "sections": {
       "_top": {
        "text": "725229a5b16c7af9",
@@ -1773,7 +1767,7 @@
      }
     },
     "fr": {
-     "front": "6067937252418664",
+     "front": "2fa8b297351b1126",
      "sections": {
       "_top": {
        "text": "91150b749bfcfc40",
@@ -1814,7 +1808,7 @@
      }
     },
     "pt_BR": {
-     "front": "a8e02565679a7698",
+     "front": "b34f8a820ce00096",
      "sections": {
       "_top": {
        "text": "bca3ee57bdd399b9",
@@ -1855,7 +1849,7 @@
      }
     },
     "ru": {
-     "front": "e4c5237d46c28fa0",
+     "front": "e6fe6122da8e6692",
      "sections": {
       "_top": {
        "text": "e87e854f14e5b249",

@@ -3,7 +3,7 @@
  "version": 1,
  "from": {
   "version": "0.1.2",
-  "commit": "96fb91b3",
+  "commit": "d3553f76",
   "dirty": false
  },
  "tool": "base64-file",
@@ -1669,7 +1669,6 @@
      },
      "title": "Base64-Datei kodieren und dekodieren",
      "description": "Jede Datei in Base64 oder eine Data-URI umwandeln und Base64 zurück in eine Datei. Das Tool erkennt den Typ an den Bytes, die Datei verlässt Ihren Computer nie.",
-     "draft": true,
      "keywords": [
       "base64 datei",
       "datei in base64 umwandeln",
@@ -1738,7 +1737,6 @@
      },
      "title": "Base64 file encoder and decoder, Base64 to PDF",
      "description": "Turn any file into Base64 or a data URI, and Base64 back into a file. The tool names the type by its bytes, and the file never leaves your computer.",
-     "draft": true,
      "keywords": [
       "base64 file",
       "file to base64",
@@ -1806,7 +1804,6 @@
      },
      "title": "Codificador y decodificador Base64 de archivos",
      "description": "Convierte cualquier archivo en Base64 o data URI, y Base64 de vuelta en archivo. Nombra el tipo por sus bytes; el archivo no sale de tu ordenador.",
-     "draft": true,
      "keywords": [
       "base64 archivo",
       "archivo a base64",
@@ -1874,7 +1871,6 @@
      },
      "title": "Encodeur et décodeur Base64 de fichiers",
      "description": "Transformez un fichier en Base64 ou en URI de données, et du Base64 en fichier. Le type est reconnu d’après les octets ; le fichier reste sur votre ordinateur.",
-     "draft": true,
      "keywords": [
       "base64 fichier",
       "fichier en base64",
@@ -1943,7 +1939,6 @@
      },
      "title": "Codificador e decodificador Base64 de arquivos",
      "description": "Transforme qualquer arquivo em Base64 ou data URI, e Base64 de volta em arquivo. O tipo é identificado pelos bytes, e o arquivo nunca sai do seu computador.",
-     "draft": true,
      "keywords": [
       "base64 arquivo",
       "arquivo para base64",
@@ -2011,7 +2006,6 @@
      },
      "title": "Файл в Base64 и обратно, data URI",
      "description": "Превратите любой файл в Base64 или data URI, а Base64 — обратно в файл. Инструмент определяет тип по байтам, а файл не покидает ваш компьютер.",
-     "draft": true,
      "keywords": [
       "файл в base64",
       "base64 в файл",
@@ -2105,7 +2099,7 @@
    },
    "pages": {
     "de": {
-     "front": "a1a56c35d38ac455",
+     "front": "b9c9b58e5de419f6",
      "sections": {
       "_top": {
        "text": "b5bb736f2a485026",
@@ -2146,7 +2140,7 @@
      }
     },
     "en": {
-     "front": "b0ce931c607aefe7",
+     "front": "cffcf39304026486",
      "sections": {
       "_top": {
        "text": "23348257349d2145",
@@ -2187,7 +2181,7 @@
      }
     },
     "es": {
-     "front": "9030df9645af76dc",
+     "front": "9e6c7818a3aa2cfc",
      "sections": {
       "_top": {
        "text": "17924cfdb06c520a",
@@ -2228,7 +2222,7 @@
      }
     },
     "fr": {
-     "front": "3abce8af5085840f",
+     "front": "479ed3c14d04893c",
      "sections": {
       "_top": {
        "text": "03f4ac14203fd11c",
@@ -2269,7 +2263,7 @@
      }
     },
     "pt_BR": {
-     "front": "6d9ee8dbf6d19f34",
+     "front": "42d49aa0f4393ca6",
      "sections": {
       "_top": {
        "text": "f41a5af6338154c4",
@@ -2310,7 +2304,7 @@
      }
     },
     "ru": {
-     "front": "b46a521c75eaeee7",
+     "front": "a5f86578961158da",
      "sections": {
       "_top": {
        "text": "c79fde999cf961cd",

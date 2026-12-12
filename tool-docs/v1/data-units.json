@@ -3,7 +3,7 @@
  "version": 1,
  "from": {
   "version": "0.1.2",
-  "commit": "96fb91b3",
+  "commit": "d3553f76",
   "dirty": false
  },
  "tool": "data-units",
@@ -1583,7 +1583,6 @@
      },
      "title": "Datengrößen umrechnen: KB, KiB, Mbit/s",
      "description": "Bytes, KB und KiB, MB und MiB, Bits und Mbit/s exakt umrechnen, Übertragungsdauer berechnen. Sagt, wie KB, MB, GB gelesen wurden. Nichts wird gesendet.",
-     "draft": true,
      "keywords": [
       "datengrößen umrechnen",
       "kb in kib",
@@ -1651,7 +1650,6 @@
      },
      "title": "Data size converter, KB vs KiB, Mbps to MB/s",
      "description": "Convert bytes, KB and KiB, MB and MiB, bits and Mbps exactly, and work out how long a transfer takes. Says how KB, MB, GB were read. Nothing is sent.",
-     "draft": true,
      "keywords": [
       "data size converter",
       "kb to kib",
@@ -1719,7 +1717,6 @@
      },
      "title": "Conversor de tamaños: KB y KiB, Mbps a MB/s",
      "description": "Convierte bytes, KB y KiB, MB y MiB, bits y Mbps con exactitud, y calcula cuánto tarda una transferencia. Dice cómo se leyeron KB, MB y GB. No se envía nada.",
-     "draft": true,
      "keywords": [
       "conversor de tamaños",
       "kb a kib",
@@ -1787,7 +1784,6 @@
      },
      "title": "Convertisseur d’unités : Ko, Kio, Mbps",
      "description": "Convertissez octets, Ko et Kio, Mo et Mio, bits et Mbps exactement, et calculez la durée d’un transfert. Dit comment Ko, Mo, Go ont été lus. Rien n’est envoyé.",
-     "draft": true,
      "keywords": [
       "convertisseur d’unités de données",
       "ko en kio",
@@ -1856,7 +1852,6 @@
      },
      "title": "Conversor de KB, KiB e Mbps para MB/s",
      "description": "Converta bytes, KB e KiB, MB e MiB, bits e Mbps com exatidão e calcule quanto tempo leva uma transferência. Diz como KB, MB e GB foram lidos. Nada é enviado.",
-     "draft": true,
      "keywords": [
       "conversor de unidades de dados",
       "kb para kib",
@@ -1924,7 +1919,6 @@
      },
      "title": "Единицы данных: КБ и КиБ, Мбит/с в МБ/с",
      "description": "Точно переводите байты, КБ и КиБ, МБ и МиБ, биты и Мбит/с и считайте, сколько занимает передача. Говорит, как прочитаны КБ, МБ, ГБ. Ничего не отправляется.",
-     "draft": true,
      "keywords": [
       "конвертер объёма данных",
       "кб в кибибайты",
@@ -2015,7 +2009,7 @@
    },
    "pages": {
     "de": {
-     "front": "772c47125666554f",
+     "front": "8f5435bd892fb9d9",
      "sections": {
       "_top": {
        "text": "aae6cfa74e493b53",
@@ -2056,7 +2050,7 @@
      }
     },
     "en": {
-     "front": "d684c526e38e9b8e",
+     "front": "a46a36741e2cd982",
      "sections": {
       "_top": {
        "text": "544dd348ff8732b7",
@@ -2097,7 +2091,7 @@
      }
     },
     "es": {
-     "front": "8e3a2364d83806f3",
+     "front": "1309c80a6bbe069b",
      "sections": {
       "_top": {
        "text": "ae577532684b4039",
@@ -2138,7 +2132,7 @@
      }
     },
     "fr": {
-     "front": "08c88f0ce43619f4",
+     "front": "d440a7ab50ce3e12",
      "sections": {
       "_top": {
        "text": "7a4069b1797cbcd8",
@@ -2179,7 +2173,7 @@
      }
     },
     "pt_BR": {
-     "front": "cb4f7adeed7730c3",
+     "front": "a2862f9cd386a762",
      "sections": {
       "_top": {
        "text": "56e17d6f7c97bc1b",
@@ -2220,7 +2214,7 @@
      }
     },
     "ru": {
-     "front": "eb9937cbd69611ed",
+     "front": "d173e93bef2962cb",
      "sections": {
       "_top": {
        "text": "18e702755a6cae7e",

@@ -3,7 +3,7 @@
  "version": 1,
  "from": {
   "version": "0.1.2",
-  "commit": "96fb91b3",
+  "commit": "d3553f76",
   "dirty": false
  },
  "tool": "x509",
@@ -1061,7 +1061,6 @@
      },
      "title": "X.509-Zertifikat-Decoder für PEM und DER",
      "description": "PEM- oder DER-Zertifikat im Tab lesen: Inhaber, Aussteller, Gültigkeit, öffentlicher Schlüssel, Erweiterungen, Fingerabdrücke. Nichts verlässt den Computer.",
-     "draft": true,
      "keywords": [
       "x509 decoder",
       "zertifikat decoder",
@@ -1094,7 +1093,6 @@
      },
      "title": "PEM and X.509 certificate decoder",
      "description": "An SSL certificate decoder for PEM and DER: subject, issuer, validity, public key, extensions and fingerprints, in a browser tab. Nothing you paste is sent.",
-     "draft": true,
      "keywords": [
       "x509 decoder",
       "certificate decoder",
@@ -1127,7 +1125,6 @@
      },
      "title": "Decodificador de certificados X.509 PEM y DER",
      "description": "Lee un certificado PEM o DER en una pestaña: sujeto, emisor, validez, clave pública, extensiones y huellas. Nada de lo que pegas sale de tu ordenador.",
-     "draft": true,
      "keywords": [
       "decodificador x509",
       "decodificador de certificados",
@@ -1160,7 +1157,6 @@
      },
      "title": "Décodeur de certificat X.509 PEM et DER",
      "description": "Lisez un certificat PEM ou DER dans un onglet : sujet, émetteur, validité, clé publique, extensions et empreintes. Rien ne quitte votre ordinateur.",
-     "draft": true,
      "keywords": [
       "décodeur x509",
       "décodeur de certificat",
@@ -1194,7 +1190,6 @@
      },
      "title": "Decodificador de certificado X.509 (PEM e DER)",
      "description": "Leia um certificado PEM ou DER na guia do navegador: titular, emissor, validade, chave pública, extensões e impressões digitais. Nada sai do computador.",
-     "draft": true,
      "keywords": [
       "decodificador x509",
       "decodificador de certificado",
@@ -1227,7 +1222,6 @@
      },
      "title": "Декодер сертификатов X.509 в PEM и DER",
      "description": "Прочитайте сертификат PEM или DER во вкладке браузера: субъект, издатель, срок действия, открытый ключ, расширения и отпечатки. Вставленное остаётся у вас.",
-     "draft": true,
      "keywords": [
       "декодер x509",
       "декодер сертификатов",
@@ -1322,7 +1316,7 @@
    },
    "pages": {
     "de": {
-     "front": "e97a3ff3e4d68c61",
+     "front": "670a39b6ba99e4bf",
      "sections": {
       "_top": {
        "text": "c123e5c7311c9ac5",
@@ -1359,7 +1353,7 @@
      }
     },
     "en": {
-     "front": "4a025ad1d23b7c65",
+     "front": "7d52f5792d09ec35",
      "sections": {
       "_top": {
        "text": "040d7b25bad1f423",
@@ -1396,7 +1390,7 @@
      }
     },
     "es": {
-     "front": "0a8b472280e6a661",
+     "front": "d2fa803a1aaba9c4",
      "sections": {
       "_top": {
        "text": "543bcf1610de42e0",
@@ -1433,7 +1427,7 @@
      }
     },
     "fr": {
-     "front": "1a48803afd729f13",
+     "front": "babbd9b29f7a1401",
      "sections": {
       "_top": {
        "text": "dbc2ec172a322b43",
@@ -1470,7 +1464,7 @@
      }
     },
     "pt_BR": {
-     "front": "d5ab458505acf57e",
+     "front": "ec2730c3e3479b33",
      "sections": {
       "_top": {
        "text": "d8bf758b87972192",
@@ -1507,7 +1501,7 @@
      }
     },
     "ru": {
-     "front": "5d66325503bb0888",
+     "front": "95f6cf9f770276cb",
      "sections": {
       "_top": {
        "text": "a975c27fd0da8ee1",

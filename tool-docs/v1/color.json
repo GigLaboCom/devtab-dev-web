@@ -3,7 +3,7 @@
  "version": 1,
  "from": {
   "version": "0.1.2",
-  "commit": "96fb91b3",
+  "commit": "d3553f76",
   "dirty": false
  },
  "tool": "color",
@@ -690,7 +690,6 @@
      },
      "title": "Farben umrechnen: Hex, RGB, HSL, Kontrast",
      "description": "Farben umrechnen zwischen Hex, RGB, HSL, OKLCH, LAB und Display P3, den nächsten Namen sehen und den WCAG-Kontrast prüfen. Nichts verlässt Ihren Computer.",
-     "draft": true,
      "keywords": [
       "farben umrechnen",
       "farbkonverter",
@@ -724,7 +723,6 @@
      },
      "title": "CSS colour converter and contrast checker",
      "description": "Convert a CSS colour between hex, rgb, hsl, oklch, lab and Display P3, see its nearest name and check its WCAG contrast. Nothing leaves your computer.",
-     "draft": true,
      "keywords": [
       "color converter",
       "hex to rgb",
@@ -756,7 +754,6 @@
      },
      "title": "Convertir hex a rgb, hsl y contraste",
      "description": "Convertir hex a rgb, hsl, oklch, lab y Display P3, ver el nombre más cercano y comprobar el contraste WCAG. Nada sale de tu ordenador.",
-     "draft": true,
      "keywords": [
       "convertir hex a rgb",
       "conversor de color",
@@ -789,7 +786,6 @@
      },
      "title": "Convertir hex en rgb, hsl et contraste",
      "description": "Convertir hex en rgb, hsl, oklch, lab et Display P3, voir le nom le plus proche et le contraste WCAG. Rien ne quitte votre ordinateur.",
-     "draft": true,
      "keywords": [
       "convertir hex en rgb",
       "convertisseur de couleurs",
@@ -824,7 +820,6 @@
      },
      "title": "Converter hex para rgb, hsl e contraste",
      "description": "Converter hex para rgb, hsl, oklch, lab e Display P3, ver o nome mais próximo e conferir o contraste WCAG. Nada sai do seu computador.",
-     "draft": true,
      "keywords": [
       "converter hex para rgb",
       "conversor de cores",
@@ -857,7 +852,6 @@
      },
      "title": "Hex в RGB и контрастность цвета",
      "description": "Hex в RGB, HSL, OKLCH, LAB и Display P3: переводите цвета CSS, смотрите ближайшее имя и проверяйте контрастность по WCAG. Ничто не покидает компьютер.",
-     "draft": true,
      "keywords": [
       "hex в rgb",
       "конвертер цвета",
@@ -949,7 +943,7 @@
    },
    "pages": {
     "de": {
-     "front": "9f7ee5155d3dc899",
+     "front": "0b1b1b2b90f7f3d0",
      "sections": {
       "_top": {
        "text": "4fed1c08591b1200",
@@ -986,7 +980,7 @@
      }
     },
     "en": {
-     "front": "28a11417b7e4d4ae",
+     "front": "28a0ad9b62d80558",
      "sections": {
       "_top": {
        "text": "fbec952e61f8d33d",
@@ -1023,7 +1017,7 @@
      }
     },
     "es": {
-     "front": "46c72ae7cd8870a1",
+     "front": "442d8c9b747d6ca4",
      "sections": {
       "_top": {
        "text": "3c96c4878e1d318b",
@@ -1060,7 +1054,7 @@
      }
     },
     "fr": {
-     "front": "c696ab08d0e80888",
+     "front": "cfb4e125346813d8",
      "sections": {
       "_top": {
        "text": "0b870d0d817a64ca",
@@ -1097,7 +1091,7 @@
      }
     },
     "pt_BR": {
-     "front": "de92981118346393",
+     "front": "28ec9c46d035dde3",
      "sections": {
       "_top": {
        "text": "37ef0818dc880031",
@@ -1134,7 +1128,7 @@
      }
     },
     "ru": {
-     "front": "b38764b5a8bda088",
+     "front": "90b444e93bf81e43",
      "sections": {
       "_top": {
        "text": "d32664a5d8ca3b1e",

@@ -3,7 +3,7 @@
  "version": 1,
  "from": {
   "version": "0.1.2",
-  "commit": "96fb91b3",
+  "commit": "d3553f76",
   "dirty": false
  },
  "tool": "jwt",
@@ -1680,7 +1680,6 @@
      },
      "title": "JWT-Decoder und Signaturprüfung",
      "description": "JSON Web Token dekodieren, Claims und Zeiten lesen und die Signatur mit Ihrem Secret oder öffentlichen Schlüssel prüfen. Alles im Tab, nichts wird gesendet.",
-     "draft": true,
      "keywords": [
       "jwt decoder",
       "jwt dekodieren",
@@ -1734,7 +1733,6 @@
      },
      "title": "JWT decoder: decode JWT online, check signature",
      "description": "Decode a JSON Web Token online like a JWT debugger: read its claims and times, check its signature with your key. It all happens in the tab: nothing is sent.",
-     "draft": true,
      "keywords": [
       "jwt decoder",
       "jwt verify",
@@ -1787,7 +1785,6 @@
      },
      "title": "Decodificador de JWT y comprobación de firma",
      "description": "Decodifica un JSON Web Token, lee sus claims y fechas y comprueba su firma con tu secreto o clave pública. Todo ocurre en la pestaña: no se envía nada.",
-     "draft": true,
      "keywords": [
       "decodificador jwt",
       "verificar jwt",
@@ -1840,7 +1837,6 @@
      },
      "title": "Décodeur JWT et vérification de signature",
      "description": "Décodez un JSON Web Token, lisez ses claims et ses dates, et vérifiez sa signature avec votre secret ou clé publique. Tout reste dans l’onglet.",
-     "draft": true,
      "keywords": [
       "décodeur jwt",
       "décoder jwt",
@@ -1895,7 +1891,6 @@
      },
      "title": "Decodificador JWT e verificação de assinatura",
      "description": "Decodifique um JSON Web Token, leia seus claims e horários e verifique a assinatura com seu segredo ou chave pública. Tudo acontece na guia: nada é enviado.",
-     "draft": true,
      "keywords": [
       "decodificador jwt",
       "decodificar jwt",
@@ -1949,7 +1944,6 @@
      },
      "title": "Декодер JWT и проверка подписи",
      "description": "Расшифруйте JSON Web Token, прочитайте его утверждения и время, проверьте подпись своим секретом или открытым ключом. Всё во вкладке, ничего не отправляется.",
-     "draft": true,
      "keywords": [
       "jwt декодер",
       "декодировать jwt",
@@ -2055,7 +2049,7 @@
    },
    "pages": {
     "de": {
-     "front": "f00c68e4e0e7fb71",
+     "front": "3cbb2383e211b557",
      "sections": {
       "_top": {
        "text": "c8e8ce73d471d437",
@@ -2096,7 +2090,7 @@
      }
     },
     "en": {
-     "front": "f3cc207d42b99804",
+     "front": "f621569b25aa12ca",
      "sections": {
       "_top": {
        "text": "7515f05941249308",
@@ -2137,7 +2131,7 @@
      }
     },
     "es": {
-     "front": "88d740caa093faf8",
+     "front": "ddf0466c451df090",
      "sections": {
       "_top": {
        "text": "dbc8c8ff3163be58",
@@ -2178,7 +2172,7 @@
      }
     },
     "fr": {
-     "front": "74b8b8598b606430",
+     "front": "47d69e8c9e69d2cb",
      "sections": {
       "_top": {
        "text": "fe64fc4ae37811d3",
@@ -2219,7 +2213,7 @@
      }
     },
     "pt_BR": {
-     "front": "3eeaf95d02d38c19",
+     "front": "ec10f5d737d17e78",
      "sections": {
       "_top": {
        "text": "2cc68f840901db67",
@@ -2260,7 +2254,7 @@
      }
     },
     "ru": {
-     "front": "ccfa3a05c082b3d5",
+     "front": "63cb46d2a9dba311",
      "sections": {
       "_top": {
        "text": "53af425239501ed5",

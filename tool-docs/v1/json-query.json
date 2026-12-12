@@ -3,7 +3,7 @@
  "version": 1,
  "from": {
   "version": "0.1.2",
-  "commit": "96fb91b3",
+  "commit": "d3553f76",
   "dirty": false
  },
  "tool": "json-query",
@@ -1210,7 +1210,6 @@
      },
      "title": "JSONPath-Tester (RFC 9535)",
      "description": "JSONPath-Abfrage (RFC 9535) auf ein JSON-Dokument im Browser-Tab anwenden: jeder Treffer mit Pfad und Wert wie geschrieben. Nichts verlässt Ihren Computer.",
-     "draft": true,
      "keywords": [
       "jsonpath",
       "jsonpath tester",
@@ -1248,7 +1247,6 @@
      },
      "title": "JSONPath tester (RFC 9535)",
      "description": "Run a JSONPath query (RFC 9535) on a JSON document in a browser tab: every match with its path and its value as written. Nothing leaves your computer.",
-     "draft": true,
      "keywords": [
       "jsonpath",
       "jsonpath tester",
@@ -1286,7 +1284,6 @@
      },
      "title": "Probador de JSONPath (RFC 9535)",
      "description": "Ejecuta una consulta JSONPath (RFC 9535) sobre un documento JSON en una pestaña: cada coincidencia con su ruta y su valor tal cual. Nada sale de tu equipo.",
-     "draft": true,
      "keywords": [
       "jsonpath",
       "probador de jsonpath",
@@ -1324,7 +1321,6 @@
      },
      "title": "Testeur de JSONPath (RFC 9535)",
      "description": "Exécutez une requête JSONPath (RFC 9535) sur un document JSON : chaque résultat avec son chemin et sa valeur telle qu’écrite. Rien ne quitte votre ordinateur.",
-     "draft": true,
      "keywords": [
       "jsonpath",
       "testeur jsonpath",
@@ -1363,7 +1359,6 @@
      },
      "title": "Testador de JSONPath (RFC 9535)",
      "description": "Execute uma consulta JSONPath (RFC 9535) em um documento JSON na guia do navegador: cada resultado com caminho e valor como escritos. Nada sai do computador.",
-     "draft": true,
      "keywords": [
       "jsonpath",
       "testador de jsonpath",
@@ -1401,7 +1396,6 @@
      },
      "title": "Проверка JSONPath (RFC 9535)",
      "description": "Выполните запрос JSONPath (RFC 9535) над документом JSON во вкладке браузера: каждое совпадение с путём и значением как написано. Ничто не покидает компьютер.",
-     "draft": true,
      "keywords": [
       "jsonpath",
       "проверка jsonpath",
@@ -1496,7 +1490,7 @@
    },
    "pages": {
     "de": {
-     "front": "4e2a969f73e21718",
+     "front": "3913bf17655fb239",
      "sections": {
       "_top": {
        "text": "19cb92a2df875499",
@@ -1533,7 +1527,7 @@
      }
     },
     "en": {
-     "front": "cda4b0d2325bfd37",
+     "front": "fef87c8a944193ed",
      "sections": {
       "_top": {
        "text": "65991dad6a92ec04",
@@ -1570,7 +1564,7 @@
      }
     },
     "es": {
-     "front": "49be5dab069f8a19",
+     "front": "a1ba47cb84e87461",
      "sections": {
       "_top": {
        "text": "5baf1c77dcfc4b29",
@@ -1607,7 +1601,7 @@
      }
     },
     "fr": {
-     "front": "b5349dd230bc7ce1",
+     "front": "6a372f1ae4335d2e",
      "sections": {
       "_top": {
        "text": "df953332b8994859",
@@ -1644,7 +1638,7 @@
      }
     },
     "pt_BR": {
-     "front": "4016645546b906cb",
+     "front": "27bea8e37609ff6f",
      "sections": {
       "_top": {
        "text": "85575dd4cd6f1a04",
@@ -1681,7 +1675,7 @@
      }
     },
     "ru": {
-     "front": "4847222b9df135fc",
+     "front": "7f03a037ee8c585b",
      "sections": {
       "_top": {
        "text": "c0c61bed170c2070",

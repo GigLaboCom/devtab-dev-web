@@ -3,7 +3,7 @@
  "version": 1,
  "from": {
   "version": "0.1.2",
-  "commit": "96fb91b3",
+  "commit": "d3553f76",
   "dirty": false
  },
  "tool": "sql-format",
@@ -921,7 +921,6 @@
      },
      "title": "SQL formatieren für 14 Dialekte",
      "description": "SQL formatieren und Abfragen lesbar machen: eine Klausel pro Zeile, Schreibweise der Schlüsselwörter, Einrückung, 14 Dialekte. Nichts wird gesendet.",
-     "draft": true,
      "keywords": [
       "sql formatieren",
       "sql formatter",
@@ -1002,7 +1001,6 @@
      },
      "title": "SQL formatter: format SQL online, 14 dialects",
      "description": "SQL beautifier and SQL query formatter: one clause per line, keyword case and indentation, 14 dialects. It runs in the browser tab: your query is never sent.",
-     "draft": true,
      "keywords": [
       "sql formatter",
       "format sql",
@@ -1082,7 +1080,6 @@
      },
      "title": "Formatear SQL para 14 dialectos",
      "description": "Formatear SQL para leerlo: una cláusula por línea, palabras clave en mayúsculas e indentación, 14 dialectos. Todo en la pestaña: no se envía nada.",
-     "draft": true,
      "keywords": [
       "formatear sql",
       "formateador sql",
@@ -1163,7 +1160,6 @@
      },
      "title": "Formater SQL pour 14 dialectes",
      "description": "Formater SQL pour la lecture : une clause par ligne, casse des mots-clés, indentation, 14 dialectes. Dans l’onglet, sans envoi de la requête.",
-     "draft": true,
      "keywords": [
       "formater sql",
       "formateur sql",
@@ -1245,7 +1241,6 @@
      },
      "title": "Formatar SQL para 14 dialetos",
      "description": "Formatar SQL para leitura: uma cláusula por linha, caixa das palavras-chave e recuo, em 14 dialetos. Roda na aba: sua consulta nunca é enviada.",
-     "draft": true,
      "keywords": [
       "formatar sql",
       "formatador de sql",
@@ -1326,7 +1321,6 @@
      },
      "title": "Форматирование SQL для 14 диалектов",
      "description": "Форматирование SQL для чтения: предложение в строке, регистр ключевых слов и отступы, 14 диалектов. Работает в браузере: запрос не отправляется.",
-     "draft": true,
      "keywords": [
       "форматирование sql",
       "форматтер sql",
@@ -1418,7 +1412,7 @@
    },
    "pages": {
     "de": {
-     "front": "2db0f59d9848f7e7",
+     "front": "59ae4174eddce9e5",
      "sections": {
       "_top": {
        "text": "339ef73795447798",
@@ -1459,7 +1453,7 @@
      }
     },
     "en": {
-     "front": "3ae116f130887d26",
+     "front": "8362b3e1544ffaaf",
      "sections": {
       "_top": {
        "text": "bd41f2af77c20bb5",
@@ -1500,7 +1494,7 @@
      }
     },
     "es": {
-     "front": "78cfa2eb75444ea6",
+     "front": "09164d72099283f7",
      "sections": {
       "_top": {
        "text": "40b1b139d3bf5a9b",
@@ -1541,7 +1535,7 @@
      }
     },
     "fr": {
-     "front": "0fb02dd452517852",
+     "front": "fb2a8b411c0c5db5",
      "sections": {
       "_top": {
        "text": "1af9349644f19bf7",
@@ -1582,7 +1576,7 @@
      }
     },
     "pt_BR": {
-     "front": "47bc354c748b6015",
+     "front": "5c4bec140b5a25d7",
      "sections": {
       "_top": {
        "text": "2bd33eaaf586334e",
@@ -1623,7 +1617,7 @@
      }
     },
     "ru": {
-     "front": "bea0d18cb3df6463",
+     "front": "8e996a9bcea316a9",
      "sections": {
       "_top": {
        "text": "755ef1af5498ea2e",

@@ -3,7 +3,7 @@
  "version": 1,
  "from": {
   "version": "0.1.2",
-  "commit": "96fb91b3",
+  "commit": "d3553f76",
   "dirty": false
  },
  "tool": "hex-ascii",
@@ -905,7 +905,6 @@
      },
      "title": "Hex in Text und Text in Hex umwandeln",
      "description": "Text in Hex-Bytes und Hex zurück in Text umwandeln, in UTF-8, UTF-16 oder ISO-8859-1. Auch als C-Array oder Dump, mit Bytezahl. Nichts wird gesendet.",
-     "draft": true,
      "keywords": [
       "hex in text",
       "text in hex",
@@ -983,7 +982,6 @@
      },
      "title": "Hex to text and text to hex converter",
      "description": "Turn text into hex bytes and hex back into text, in UTF-8, UTF-16 or ISO-8859-1. Spaced, C array or dump formats, a byte count, and nothing is sent.",
-     "draft": true,
      "keywords": [
       "hex to text",
       "text to hex",
@@ -1060,7 +1058,6 @@
      },
      "title": "Conversor de hex a texto y de texto a hex",
      "description": "Convierte texto en bytes hex y hex en texto, en UTF-8, UTF-16 o ISO-8859-1. Formatos con espacios, array de C o volcado, recuento de bytes; no se envía nada.",
-     "draft": true,
      "keywords": [
       "hex a texto",
       "texto a hex",
@@ -1137,7 +1134,6 @@
      },
      "title": "Convertisseur hex vers texte et texte vers hex",
      "description": "Transformez un texte en octets hex et un hex en texte, en UTF-8, UTF-16 ou ISO-8859-1. Formats espacé, tableau C ou dump, nombre d’octets, rien n’est envoyé.",
-     "draft": true,
      "keywords": [
       "hex vers texte",
       "texte vers hex",
@@ -1216,7 +1212,6 @@
      },
      "title": "Conversor de hex para texto e texto para hex",
      "description": "Transforme texto em bytes hex e hex de volta em texto, em UTF-8, UTF-16 ou ISO-8859-1. Formatos com espaços, array C ou dump, contagem de bytes. Sem envio.",
-     "draft": true,
      "keywords": [
       "hex para texto",
       "texto para hex",
@@ -1293,7 +1288,6 @@
      },
      "title": "Конвертер hex в текст и текста в hex",
      "description": "Превращайте текст в байты hex и hex обратно в текст в UTF-8, UTF-16 или ISO-8859-1. Форматы с пробелами, массив C или дамп, счёт байт, ничего не отправляется.",
-     "draft": true,
      "keywords": [
       "hex в текст",
       "текст в hex",
@@ -1390,7 +1384,7 @@
    },
    "pages": {
     "de": {
-     "front": "ef4527d5797c11e6",
+     "front": "295590e48197015e",
      "sections": {
       "_top": {
        "text": "8a7cfcf5f2c843b6",
@@ -1431,7 +1425,7 @@
      }
     },
     "en": {
-     "front": "1162008171895041",
+     "front": "565f4c86f416a399",
      "sections": {
       "_top": {
        "text": "eb283cd8cd01bdb2",
@@ -1472,7 +1466,7 @@
      }
     },
     "es": {
-     "front": "b432947ff0852e1d",
+     "front": "0ccd8e023a8c1510",
      "sections": {
       "_top": {
        "text": "7fa1351c46f4616d",
@@ -1513,7 +1507,7 @@
      }
     },
     "fr": {
-     "front": "dbb996365ebaefe9",
+     "front": "650c37a1366a2c67",
      "sections": {
       "_top": {
        "text": "54e0f295b57132fb",
@@ -1554,7 +1548,7 @@
      }
     },
     "pt_BR": {
-     "front": "39953ea2d9ac0b0b",
+     "front": "94435d6f1931f1d0",
      "sections": {
       "_top": {
        "text": "1582e4f1bce1f471",
@@ -1595,7 +1589,7 @@
      }
     },
     "ru": {
-     "front": "a50b2df3765d3202",
+     "front": "528f74542232fc61",
      "sections": {
       "_top": {
        "text": "73e22f9a53b2a887",

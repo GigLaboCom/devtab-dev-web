@@ -3,7 +3,7 @@
  "version": 1,
  "from": {
   "version": "0.1.2",
-  "commit": "96fb91b3",
+  "commit": "d3553f76",
   "dirty": false
  },
  "tool": "text-diff",
@@ -227,7 +227,6 @@
      },
      "title": "Texte vergleichen online, nebeneinander",
      "description": "Texte vergleichen online: zwei Dateien oder eingefügte Texte nebeneinander, mit Syntaxhervorhebung und Live-Bearbeitung. Läuft im Tab; nichts wird gesendet.",
-     "draft": true,
      "keywords": [
       "texte vergleichen online",
       "textvergleich",
@@ -257,7 +256,6 @@
      },
      "title": "Diff checker: compare two texts side by side",
      "description": "An online diff tool to compare text or code: two files or two pasted texts side by side, with syntax highlighting and live editing. Nothing is sent anywhere.",
-     "draft": true,
      "keywords": [
       "text diff",
       "diff checker",
@@ -286,7 +284,6 @@
      },
      "title": "Comparar dos textos o código en paralelo",
      "description": "Comparar dos textos o dos archivos en paralelo, con resaltado de sintaxis y edición en vivo. La comparación se hace en tu pestaña; no se envía nada.",
-     "draft": true,
      "keywords": [
       "comparar dos textos",
       "diff de texto",
@@ -316,7 +313,6 @@
      },
      "title": "Comparer deux textes, comparateur de texte",
      "description": "Comparateur de texte pour deux textes ou fichiers côte à côte, avec coloration syntaxique et édition en direct. Comparaison dans l’onglet ; rien n’est envoyé.",
-     "draft": true,
      "keywords": [
       "comparateur de texte",
       "comparer deux textes",
@@ -348,7 +344,6 @@
      },
      "title": "Comparar dois textos ou código lado a lado",
      "description": "Comparar dois textos ou dois arquivos lado a lado, com destaque de sintaxe e edição ao vivo. A comparação roda na guia do navegador; nada é enviado.",
-     "draft": true,
      "keywords": [
       "comparar dois textos",
       "diff de texto",
@@ -378,7 +373,6 @@
      },
      "title": "Сравнение кода — diff двух текстов рядом",
      "description": "Сравнивайте два файла или два вставленных текста рядом, с подсветкой синтаксиса и правкой на месте. Сравнение идёт во вкладке браузера; ничего не отправляется.",
-     "draft": true,
      "keywords": [
       "сравнение текстов",
       "diff онлайн",
@@ -459,7 +453,7 @@
    "tours": {},
    "pages": {
     "de": {
-     "front": "8a81399d8ba3da68",
+     "front": "70049e60fa68fdc4",
      "sections": {
       "_top": {
        "text": "941ae6fa49db763e",
@@ -483,7 +477,7 @@
      }
     },
     "en": {
-     "front": "cffc7eea6c2da89c",
+     "front": "b586ea96b0db1474",
      "sections": {
       "_top": {
        "text": "0c619293b494af6e",
@@ -507,7 +501,7 @@
      }
     },
     "es": {
-     "front": "78adf0cf78dd0bca",
+     "front": "86750675bf4b9489",
      "sections": {
       "_top": {
        "text": "03e30940ea3a9422",
@@ -531,7 +525,7 @@
      }
     },
     "fr": {
-     "front": "c3a68b60cf56fd6e",
+     "front": "1ab449c5078cbeeb",
      "sections": {
       "_top": {
        "text": "a5052d5c06a7f26c",
@@ -555,7 +549,7 @@
      }
     },
     "pt_BR": {
-     "front": "9d132f3fd778cd59",
+     "front": "f8e90ce9c2561dfa",
      "sections": {
       "_top": {
        "text": "af18d880d474200d",
@@ -579,7 +573,7 @@
      }
     },
     "ru": {
-     "front": "607b0d24b7c6fe3c",
+     "front": "f9ea53cbff445601",
      "sections": {
       "_top": {
        "text": "4f9808c77ab0da02",

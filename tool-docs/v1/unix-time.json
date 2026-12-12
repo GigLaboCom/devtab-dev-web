@@ -3,7 +3,7 @@
  "version": 1,
  "from": {
   "version": "0.1.2",
-  "commit": "96fb91b3",
+  "commit": "d3553f76",
   "dirty": false
  },
  "tool": "unix-time",
@@ -1068,7 +1068,6 @@
      },
      "title": "Timestamp umrechnen, Unix-Zeitstempel",
      "description": "Timestamp umrechnen: Unix-Zeitstempel in Sekunden, Millisekunden oder Nanosekunden in ein Datum und zurück, in jeder Zeitzone. Nichts verlässt den Tab.",
-     "draft": true,
      "keywords": [
       "timestamp umrechnen",
       "unix-zeitstempel umrechnen",
@@ -1117,7 +1116,6 @@
      },
      "title": "Unix timestamp converter (epoch to date)",
      "description": "Epoch converter: convert Unix time online in seconds, milliseconds or nanoseconds, to a date, or a date to a timestamp, any time zone. Nothing leaves the tab.",
-     "draft": true,
      "keywords": [
       "unix timestamp converter",
       "epoch converter",
@@ -1164,7 +1162,6 @@
      },
      "title": "Convertir timestamp a fecha y a Unix",
      "description": "Convertir timestamp a fecha: un timestamp Unix (segundos, milisegundos o nanosegundos) en fecha, o una fecha en timestamp, en cualquier zona horaria.",
-     "draft": true,
      "keywords": [
       "convertir timestamp a fecha",
       "conversor de timestamp unix",
@@ -1212,7 +1209,6 @@
      },
      "title": "Convertir timestamp en date, Unix",
      "description": "Convertir timestamp en date ou une date en timestamp Unix, en secondes, millisecondes ou nanosecondes, dans tout fuseau. Rien ne quitte l’onglet.",
-     "draft": true,
      "keywords": [
       "convertir timestamp en date",
       "convertisseur de timestamp unix",
@@ -1261,7 +1257,6 @@
      },
      "title": "Converter timestamp para data, Unix",
      "description": "Converter timestamp para data ou uma data em timestamp Unix, em segundos, milissegundos ou nanossegundos, em qualquer fuso horário. Nada sai da guia.",
-     "draft": true,
      "keywords": [
       "converter timestamp para data",
       "conversor de timestamp unix",
@@ -1309,7 +1304,6 @@
      },
      "title": "Timestamp в дату, Unix время конвертер",
      "description": "Timestamp в дату и обратно: Unix время конвертер для секунд, миллисекунд и наносекунд, в любом часовом поясе. Ничто не покидает вкладку.",
-     "draft": true,
      "keywords": [
       "timestamp в дату",
       "unix время конвертер",
@@ -1422,7 +1416,7 @@
    },
    "pages": {
     "de": {
-     "front": "1b71f8bf97f8fa47",
+     "front": "c2d379553019dbf7",
      "sections": {
       "_top": {
        "text": "dfa5b65b34ee2c42",
@@ -1463,7 +1457,7 @@
      }
     },
     "en": {
-     "front": "d09afdd9ea924cea",
+     "front": "fc05bff647b11876",
      "sections": {
       "_top": {
        "text": "9d78cb06e9408bbf",
@@ -1504,7 +1498,7 @@
      }
     },
     "es": {
-     "front": "edb01417b1f7e996",
+     "front": "f85dfce6a1d5a99e",
      "sections": {
       "_top": {
        "text": "0ad87d01ffd76e08",
@@ -1545,7 +1539,7 @@
      }
     },
     "fr": {
-     "front": "805b2fc07405c9c8",
+     "front": "471ebe076497d953",
      "sections": {
       "_top": {
        "text": "70df5c2ca4f951ee",
@@ -1586,7 +1580,7 @@
      }
     },
     "pt_BR": {
-     "front": "1232f7d69a9d17ac",
+     "front": "3974012009738a5a",
      "sections": {
       "_top": {
        "text": "605ebc16b582eeb1",
@@ -1627,7 +1621,7 @@
      }
     },
     "ru": {
-     "front": "e11c907bb3202a4c",
+     "front": "aebf409315e02021",
      "sections": {
       "_top": {
        "text": "7cfea87cbd46671a",

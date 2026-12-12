@@ -3,7 +3,7 @@
  "version": 1,
  "from": {
   "version": "0.1.2",
-  "commit": "96fb91b3",
+  "commit": "d3553f76",
   "dirty": false
  },
  "tool": "backslash-escape",
@@ -818,7 +818,6 @@
      },
      "title": "String maskieren: JSON, JS, Python, C",
      "description": "Text für ein String-Literal maskieren oder \\n, \\\" und \\u wieder in Text umwandeln, nach den Regeln von JSON, JavaScript, Python oder C. Nichts verlässt den Tab.",
-     "draft": true,
      "keywords": [
       "string escapen",
       "string unescape",
@@ -885,7 +884,6 @@
      },
      "title": "String escape and unescape: JSON, JS, Python, C",
      "description": "Escape text for a string literal or turn \\n, \\\" and \\u escapes back into text, in the rules of JSON, JavaScript, Python or C. Nothing leaves the tab.",
-     "draft": true,
      "keywords": [
       "escape string",
       "unescape string",
@@ -951,7 +949,6 @@
      },
      "title": "Escapar cadenas: JSON, JS, Python y C",
      "description": "Escapa texto para un literal de cadena o revierte \\n, \\\" y \\u a texto, con las reglas de JSON, JavaScript, Python o C. Nada sale de la pestaña.",
-     "draft": true,
      "keywords": [
       "escapar cadena",
       "revertir escape de cadena",
@@ -1017,7 +1014,6 @@
      },
      "title": "Échappement de chaînes : JSON, JS, Python, C",
      "description": "Échappez du texte pour un littéral de chaîne, ou retransformez \\n, \\\" et \\u en texte, selon JSON, JavaScript, Python ou C. Rien ne quitte l’onglet.",
-     "draft": true,
      "keywords": [
       "échapper une chaîne",
       "déséchapper une chaîne",
@@ -1086,7 +1082,6 @@
      },
      "title": "Escape de strings: JSON, JS, Python, C",
      "description": "Faça o escape de texto para um literal de string ou desfaça escapes como \\n, \\\" e \\u, com as regras de JSON, JavaScript, Python ou C. Nada sai da guia.",
-     "draft": true,
      "keywords": [
       "escape de string",
       "unescape de string",
@@ -1153,7 +1148,6 @@
      },
      "title": "Экранирование строк: JSON, JS, Python, C",
      "description": "Экранируйте текст для строкового литерала или читайте \\n, \\\" и \\u обратно в текст по правилам JSON, JavaScript, Python или C. Текст не покидает вкладку.",
-     "draft": true,
      "keywords": [
       "экранирование строк",
       "экранировать строку",
@@ -1262,7 +1256,7 @@
    },
    "pages": {
     "de": {
-     "front": "92498e67db11849c",
+     "front": "e19c74e167a7e11a",
      "sections": {
       "_top": {
        "text": "37b9381360e39d49",
@@ -1303,7 +1297,7 @@
      }
     },
     "en": {
-     "front": "e50117cc17b8ea60",
+     "front": "2ef534e902bb928b",
      "sections": {
       "_top": {
        "text": "399b851b6e2c95da",
@@ -1344,7 +1338,7 @@
      }
     },
     "es": {
-     "front": "3613f771833c8532",
+     "front": "5df66def7f525854",
      "sections": {
       "_top": {
        "text": "537bb4fcf569122e",
@@ -1385,7 +1379,7 @@
      }
     },
     "fr": {
-     "front": "37a29a431d612072",
+     "front": "974921758a2d67d1",
      "sections": {
       "_top": {
        "text": "706ad71b768b26e0",
@@ -1426,7 +1420,7 @@
      }
     },
     "pt_BR": {
-     "front": "22899d3cdc482a39",
+     "front": "133c8e1bf9a6fb21",
      "sections": {
       "_top": {
        "text": "9b4513e7a6b3b14a",
@@ -1467,7 +1461,7 @@
      }
     },
     "ru": {
-     "front": "1eea88e36477bc26",
+     "front": "822a7e31948d699c",
      "sections": {
       "_top": {
        "text": "e9c9be82e2199e5c",

@@ -3,7 +3,7 @@
  "version": 1,
  "from": {
   "version": "0.1.2",
-  "commit": "96fb91b3",
+  "commit": "d3553f76",
   "dirty": false
  },
  "tool": "keys",
@@ -1844,7 +1844,6 @@
      },
      "title": "SSH- und JWK-Schlüssel erzeugen und prüfen",
      "description": "Ed25519-, ECDSA- und RSA-Schlüsselpaare erzeugen, zwischen PEM, JWK und OpenSSH umwandeln, Fingerprints vergleichen. Private Schlüssel werden nie gespeichert.",
-     "draft": true,
      "keywords": [
       "ssh key generator",
       "ssh schlüssel erzeugen",
@@ -1938,7 +1937,6 @@
      },
      "title": "SSH and JWK key pair generator and inspector",
      "description": "Generate Ed25519, ECDSA and RSA key pairs, convert keys between PEM, JWK and OpenSSH, and compare fingerprints in a browser tab. Private keys are never kept.",
-     "draft": true,
      "keywords": [
       "ssh key generator",
       "ed25519 key generator",
@@ -2031,7 +2029,6 @@
      },
      "title": "Generador e inspector de claves SSH y JWK",
      "description": "Genera pares de claves Ed25519, ECDSA y RSA, convierte claves entre PEM, JWK y OpenSSH y compara huellas en una pestaña. Las claves privadas nunca se guardan.",
-     "draft": true,
      "keywords": [
       "generador de claves ssh",
       "generador de claves ed25519",
@@ -2124,7 +2121,6 @@
      },
      "title": "Paires de clés SSH et JWK : générer, inspecter",
      "description": "Générez des clés Ed25519, ECDSA et RSA, convertissez-les entre PEM, JWK et OpenSSH, et comparez les empreintes dans un onglet. Clés privées jamais conservées.",
-     "draft": true,
      "keywords": [
       "générateur de clé ssh",
       "générateur de clé ed25519",
@@ -2219,7 +2215,6 @@
      },
      "title": "Gerador e leitor de chaves SSH e JWK",
      "description": "Gere pares de chaves Ed25519, ECDSA e RSA, converta chaves entre PEM, JWK e OpenSSH e compare fingerprints. Chaves privadas nunca são guardadas.",
-     "draft": true,
      "keywords": [
       "gerador de chave ssh",
       "gerador de chave ed25519",
@@ -2312,7 +2307,6 @@
      },
      "title": "Генератор и просмотр пар ключей SSH и JWK",
      "description": "Создавайте пары ключей Ed25519, ECDSA и RSA, преобразуйте ключи между PEM, JWK и OpenSSH и сравнивайте отпечатки в браузере. Закрытые ключи не хранятся.",
-     "draft": true,
      "keywords": [
       "генератор ssh ключей",
       "генератор ed25519",
@@ -2395,7 +2389,7 @@
    },
    "pages": {
     "de": {
-     "front": "69c4aeee82ca884a",
+     "front": "31a62c63d99bb2c7",
      "sections": {
       "_top": {
        "text": "24dd109fe0040cfe",
@@ -2436,7 +2430,7 @@
      }
     },
     "en": {
-     "front": "d684b73515fe58a8",
+     "front": "83eeec7120ebd4d7",
      "sections": {
       "_top": {
        "text": "d1cbe6afc5914a83",
@@ -2477,7 +2471,7 @@
      }
     },
     "es": {
-     "front": "3e5be751de674247",
+     "front": "45929540ea24cfa6",
      "sections": {
       "_top": {
        "text": "4e848270b9a3e8fa",
@@ -2518,7 +2512,7 @@
      }
     },
     "fr": {
-     "front": "7e43cf1bc41924bf",
+     "front": "df80bc2038bc854a",
      "sections": {
       "_top": {
        "text": "dbb3665b0c1ab321",
@@ -2559,7 +2553,7 @@
      }
     },
     "pt_BR": {
-     "front": "4a5aaff1ceb39f54",
+     "front": "37aab13b1f6ff52a",
      "sections": {
       "_top": {
        "text": "20e7adb4300fd2aa",
@@ -2600,7 +2594,7 @@
      }
     },
     "ru": {
-     "front": "fdd1efe7e041a8ca",
+     "front": "c016bf20ed3d318a",
      "sections": {
       "_top": {
        "text": "f077dc6c6fcafecc",

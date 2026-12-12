@@ -3,7 +3,7 @@
  "version": 1,
  "from": {
   "version": "0.1.2",
-  "commit": "96fb91b3",
+  "commit": "d3553f76",
   "dirty": false
  },
  "tool": "case",
@@ -495,7 +495,6 @@
      },
      "title": "Groß- und Kleinschreibung umwandeln",
      "description": "Groß- und Kleinschreibung umwandeln: Namen und Text zeilenweise in camelCase, PascalCase, snake_case, kebab-case, Title Case und mehr, im Browser-Tab.",
-     "draft": true,
      "keywords": [
       "groß- und kleinschreibung umwandeln",
       "case converter",
@@ -530,7 +529,6 @@
      },
      "title": "Case converter for camelCase and snake_case",
      "description": "Convert names and text to camelCase, PascalCase, snake_case, kebab-case, Title Case and eight other cases at once, line by line, in a browser tab.",
-     "draft": true,
      "keywords": [
       "case converter",
       "camelcase converter",
@@ -563,7 +561,6 @@
      },
      "title": "Convertir mayúsculas a minúsculas, camelCase",
      "description": "Convertir mayúsculas a minúsculas y al revés, o nombres y texto a camelCase, PascalCase, snake_case, kebab-case y Title Case, línea por línea, en una pestaña.",
-     "draft": true,
      "keywords": [
       "convertir mayúsculas a minúsculas",
       "conversor de mayúsculas",
@@ -597,7 +594,6 @@
      },
      "title": "Convertisseur de casse camelCase et snake_case",
      "description": "Convertissez des noms et du texte en camelCase, PascalCase, snake_case, kebab-case, Title Case et huit autres casses, ligne par ligne, dans un onglet.",
-     "draft": true,
      "keywords": [
       "convertisseur de casse",
       "convertir camelcase",
@@ -631,7 +627,6 @@
      },
      "title": "Converter maiúsculas em minúsculas",
      "description": "Converter maiúsculas em minúsculas e vice-versa, ou nomes e textos para camelCase, PascalCase, snake_case, kebab-case e Title Case, linha por linha.",
-     "draft": true,
      "keywords": [
       "converter maiúsculas em minúsculas",
       "conversor de caixa",
@@ -665,7 +660,6 @@
      },
      "title": "Перевести текст в верхний регистр",
      "description": "Перевести текст в верхний или нижний регистр, а имена — в camelCase, PascalCase, snake_case, kebab-case и Title Case, строка за строкой, во вкладке браузера.",
-     "draft": true,
      "keywords": [
       "перевести текст в верхний регистр",
       "конвертер регистра",
@@ -750,7 +744,7 @@
    },
    "pages": {
     "de": {
-     "front": "c2ef9b6818e4ff8f",
+     "front": "16b5d53cd24d9291",
      "sections": {
       "_top": {
        "text": "67d05cd88f7fe118",
@@ -783,7 +777,7 @@
      }
     },
     "en": {
-     "front": "6b89c67865c851dd",
+     "front": "d8c2ece15f5307c6",
      "sections": {
       "_top": {
        "text": "7353da8821dd2b55",
@@ -816,7 +810,7 @@
      }
     },
     "es": {
-     "front": "4ed93527f1ee823f",
+     "front": "5f1a0f87696b33c4",
      "sections": {
       "_top": {
        "text": "bfdf85a72e282fa9",
@@ -849,7 +843,7 @@
      }
     },
     "fr": {
-     "front": "45d4864f571f38d0",
+     "front": "8d440f4f319e1cfe",
      "sections": {
       "_top": {
        "text": "4fcfff5d1687c49b",
@@ -882,7 +876,7 @@
      }
     },
     "pt_BR": {
-     "front": "888b1aa951d3be6b",
+     "front": "031d902be334125b",
      "sections": {
       "_top": {
        "text": "052122c126f57372",
@@ -915,7 +909,7 @@
      }
     },
     "ru": {
-     "front": "fbc1db5855a43d9e",
+     "front": "508a0a3448671157",
      "sections": {
       "_top": {
        "text": "9d5ab24c6fade3e3",

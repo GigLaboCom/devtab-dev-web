@@ -3,7 +3,7 @@
  "version": 1,
  "from": {
   "version": "0.1.2",
-  "commit": "96fb91b3",
+  "commit": "d3553f76",
   "dirty": false
  },
  "tool": "hash",
@@ -852,7 +852,6 @@
      },
      "title": "SHA256 Generator, MD5 Hash erzeugen",
      "description": "SHA256 Generator und MD5 Hash erzeugen, auch SHA-1, SHA-384, SHA-512 und HMAC mit Schlüssel, aus Text oder Datei. Nichts wird gesendet.",
-     "draft": true,
      "keywords": [
       "sha256 generator",
       "md5 hash erzeugen",
@@ -918,7 +917,6 @@
      },
      "title": "Hash generator for MD5, SHA-256 and HMAC",
      "description": "MD5, SHA-1, SHA-256, SHA-384 and SHA-512 of text, hex, Base64 or a file, and their HMAC with your key. Compare with an expected hash. Nothing is sent.",
-     "draft": true,
      "keywords": [
       "hash generator",
       "sha256 hash",
@@ -982,7 +980,6 @@
      },
      "title": "Generador SHA256 y generar hash MD5",
      "description": "Generador SHA256 y MD5, SHA-1, SHA-384, SHA-512 y HMAC con tu clave: generar hash md5 de un texto o archivo y compararlo. No se envía nada.",
-     "draft": true,
      "keywords": [
       "generador sha256",
       "generar hash md5",
@@ -1048,7 +1045,6 @@
      },
      "title": "Générateur de hash MD5, SHA-256 et HMAC",
      "description": "MD5, SHA-1, SHA-256, SHA-384 et SHA-512 d’un texte, d’un hex, d’un Base64 ou d’un fichier, et leur HMAC avec votre clé. Rien n’est envoyé.",
-     "draft": true,
      "keywords": [
       "générateur de hash",
       "hash sha256",
@@ -1114,7 +1110,6 @@
      },
      "title": "Gerar hash MD5 e gerador SHA256",
      "description": "Gerar hash MD5, SHA-1, SHA-256, SHA-384 e SHA-512 de texto ou arquivo, com HMAC e a sua chave. Compare com o hash esperado. Nada é enviado.",
-     "draft": true,
      "keywords": [
       "gerar hash md5",
       "gerador sha256",
@@ -1180,7 +1175,6 @@
      },
      "title": "SHA256 онлайн и MD5 хеш онлайн",
      "description": "SHA256 онлайн и MD5 хеш онлайн: SHA-1, SHA-384, SHA-512 и HMAC с вашим ключом для текста или файла. Сравнение с ожидаемым хешем. Ничего не отправляется.",
-     "draft": true,
      "keywords": [
       "sha256 онлайн",
       "md5 хеш онлайн",
@@ -1279,7 +1273,7 @@
    },
    "pages": {
     "de": {
-     "front": "dfe983f5479e9208",
+     "front": "94034c2143ca96a8",
      "sections": {
       "_top": {
        "text": "991b17002e4191dc",
@@ -1316,7 +1310,7 @@
      }
     },
     "en": {
-     "front": "542b4a7b9ee83a00",
+     "front": "8fd2959e9eb67d3a",
      "sections": {
       "_top": {
        "text": "ff6d15958ff77c3c",
@@ -1353,7 +1347,7 @@
      }
     },
     "es": {
-     "front": "24d52857094c2c59",
+     "front": "306ee29b46f66ec8",
      "sections": {
       "_top": {
        "text": "e405646f1a7bdad4",
@@ -1390,7 +1384,7 @@
      }
     },
     "fr": {
-     "front": "2886da6390e8140f",
+     "front": "82dd9b7454aabcae",
      "sections": {
       "_top": {
        "text": "edcf81220aa2f2a1",
@@ -1427,7 +1421,7 @@
      }
     },
     "pt_BR": {
-     "front": "cdeacc3eff71e8c9",
+     "front": "7f8c0938e3317e1c",
      "sections": {
       "_top": {
        "text": "adba2f90f703160a",
@@ -1464,7 +1458,7 @@
      }
     },
     "ru": {
-     "front": "c4141416fad1ea74",
+     "front": "c3f25b19265c0354",
      "sections": {
       "_top": {
        "text": "8487ee7d8d365f1a",
