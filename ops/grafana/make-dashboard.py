@@ -93,7 +93,7 @@ table("Scroll depth by variant (% of home views)",
       f' | math {pct(["s25", "s50", "s75", "s100"])} | fields v, views, s25_pct, s50_pct, s75_pct, s100_pct',
       0, 12, 8, "Share of home views that were read to 25, 50, 75 and 100 % of the page.",
       order=["v", "views", "s25_pct", "s50_pct", "s75_pct", "s100_pct"], sort="views", percent=("s25_pct", "s50_pct", "s75_pct", "s100_pct"))
-SECTIONS = ['tools', 'features', 'how', 'review', 'companion', 'plans', 'get']
+SECTIONS = ['tools', 'features', 'how', 'review', 'compare', 'companion', 'plans', 'get']
 table("Sections reached by variant (% of home views)",
       f'filter {HOME} | stats by (v) count() if (e:=view) as views, '
       + ", ".join(f"count() if (e:=section section:={s}) as {s}" for s in SECTIONS)
@@ -107,7 +107,7 @@ table("The film by variant",
       0, 12, 8, "The hero's film: started, half seen, seen to the end; play_pct and end_pct per 100 home views.",
       order=["v", "views", "play", "half", "end", "play_pct", "end_pct"], sort="views", percent=("play_pct", "end_pct"))
 table("Tool links pressed on the home page", 'filter e:=tool | stats by (tool) count() as clicks', 12, 12, 8,
-      "The tools' strip (and \"all\", the link to every tool).", order=["tool", "clicks"], sort="clicks")
+      "The tools' strip (and \"all\", the link to every tool; \"text-diff-card\", the Text Diff card).", order=["tool", "clicks"], sort="clicks")
 y += 8
 
 # ── Who comes ──────────────────────────────────────────────────────────────

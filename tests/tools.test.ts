@@ -918,7 +918,7 @@ test('a page links a tool page whenever the build makes it, a draft or not: the 
     ['json', 'jwt'],
   );
   assert.deepEqual(mixed?.drafts, []);
-  assert.equal(mixed?.modified.en, '2026-12-05');
+  assert.equal(mixed?.modified.en, '2026-12-13');
   const drafts = toolIndexWith([draft]);
   assert.deepEqual(
     drafts?.listed.en?.map(p => p.id),
@@ -976,6 +976,28 @@ test('the list of tools: every page it lists by category, by its title and summa
     assert.equal(twin.status, 200, `${where}index.md`);
     for (const category of model.categories)
       assert.ok(twin.body.includes(`## ${category.name}`), `${where}: twin ${category.id}`);
+  }
+});
+
+test('the list names Text Diff by the site’s words, first in its category; its page keeps its search title', () => {
+  assert.ok(toolIndex);
+  const page = toolPages.find(entry => entry.id === 'text-diff');
+  assert.ok(page);
+  for (const locale of toolIndex.locales) {
+    const t = catalogues[locale].tools;
+    const name = t.index.names['text-diff'];
+    assert.ok(name?.startsWith('Text Diff'), `${locale}: «Text Diff» stays in the list's name`);
+    const model = toolList({ entry: toolIndex, locale, words: t, docOf, hrefOf: entry => pathOf(locale, entry.path) });
+    const category = model.categories.find(each => each.id === 'text');
+    assert.equal(category?.items[0]?.id, 'text-diff', `${locale}: first in Text`);
+    assert.equal(category?.items[0]?.title, name, locale);
+    const list = readFileSync(join(dist, pathOf(locale, 'tools/'), 'index.html'), 'utf8');
+    assert.ok(list.includes(`>${name}</a>`), `${locale}: /tools/ shows the list's name`);
+    // The page itself keeps the title and heading chosen from search demand.
+    const front = docOf('text-diff').docs?.pages[exportCode(locale)]?.front;
+    assert.ok(front && front.title !== name, locale);
+    const own = readFileSync(join(dist, pathOf(locale, page.path), 'index.html'), 'utf8');
+    assert.ok(own.includes(front.title.replace(/&/g, '&amp;')), `${locale}: the page keeps its title`);
   }
 });
 

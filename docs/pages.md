@@ -459,7 +459,11 @@ change, or Hugo's `lastmod` when the page gives one, never the build's) and
   (`/tools/#encoding`), so that a language with few pages gets no thin
   pages. Every tool page and the list show a breadcrumb (home › tools ›
   page), the same steps as their `BreadcrumbList`. Each title on the list
-  links its page in the list's language.
+  links its page in the list's language. A tool whose page title is a
+  search phrase may have the list's own name (`tools.index.names`, by tool
+  id) and stand first in its category (`LISTED_FIRST`): Text Diff is
+  "Text Diff — compare code" there, first in Text, while its page keeps
+  "Diff checker: compare two texts side by side" as title and heading.
 - **Links to the tool pages from the rest of the site.** A page links a tool
   page whenever this build makes it, a draft or not (`mayLink`,
   `linkableToolPaths` in `src/lib/tools/pages.ts` and
@@ -470,7 +474,9 @@ change, or Hugo's `lastmod` when the page gives one, never the build's) and
   tools (`landing.tools.items`, their ids in `stripTools` of
   `src/pages/[...locale]/index.astro`, in the same order) links each name to
   its page in the page's language, and "Browse all 40+ tools"
-  (`landing.tools.all`) under it links `/tools/`; the header's menu (below
+  (`landing.tools.all`) under it links `/tools/`; the card "Compare code in
+  your browser" under the review (`landing.compare`, section `compare`)
+  links Text Diff's page at its comparison (`#try`); the header's menu (below
   1100 pixels) and the footer's Product column link `/tools/` as "Tools"
   (`tools.index.crumb`) on every page of a language that has the list. The
   header's bar has no room for it: Russian and Portuguese overflow there.

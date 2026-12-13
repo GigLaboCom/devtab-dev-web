@@ -34,7 +34,7 @@ export type EventName = (typeof eventNames)[number];
 /** How far down the page the visitor has scrolled, in per cent of its height. */
 export const scrollDepths = ['25', '50', '75', '100'] as const;
 /** The home page's sections, as `data-section` names them. */
-export const sections = ['tools', 'features', 'how', 'review', 'companion', 'plans', 'get'] as const;
+export const sections = ['tools', 'features', 'how', 'review', 'compare', 'companion', 'plans', 'get'] as const;
 /** The hero's film: started, half seen, seen to the end. */
 export const filmSteps = ['play', 'half', 'end'] as const;
 export const utmKeys = ['source', 'medium', 'campaign', 'content', 'term'] as const;

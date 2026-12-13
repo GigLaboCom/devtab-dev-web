@@ -19,6 +19,7 @@ import { serverPages } from '../src/lib/serverPages.ts';
 import { siteUrl } from '../src/lib/site.ts';
 import { storeUrl } from '../src/lib/store.ts';
 import { NO_VARIANT, STORE_SOURCE, storePlaces } from '../src/lib/heroExperiment.ts';
+import { sections } from '../src/lib/events.ts';
 import { docsDefaultLocale, docsPages } from '../src/lib/docs/pages.ts';
 import { toolDefaultLocale, toolIndex, toolPages } from '../src/lib/tools/pages.ts';
 import { twinPaths } from '../src/lib/twins.ts';
@@ -321,6 +322,19 @@ test('every store link of every page carries the UTM parameters of its place', (
     }
   }
   assert.deepEqual(bare, []);
+});
+
+test('the home page’s sections are the events’ sections, in page order; the Text Diff card leads to its comparison', () => {
+  const textDiff = toolPages.find(page => page.id === 'text-diff');
+  for (const locale of locales) {
+    const html = readFileSync(fileOf(locale, ''), 'utf8');
+    const named = [...html.matchAll(/data-section="([^"]+)"/g)].map(match => match[1]);
+    // The dashboard (ops/grafana/make-dashboard.py) counts these, and the endpoint takes no other.
+    assert.deepEqual(named, [...sections], locale);
+    const card = tags(html, 'a').filter(link => link.get('data-tool') === 'text-diff-card');
+    assert.equal(card.length, textDiff?.locales.includes(locale) ? 1 : 0, locale);
+    if (textDiff && card[0]) assert.equal(card[0].get('href'), `${pathOf(locale, textDiff.path)}#try`, locale);
+  }
 });
 
 test('internal links and references reach a file of the build', () => {

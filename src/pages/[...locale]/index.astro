@@ -1,7 +1,7 @@
 ---
 /**
  * The home page: the product in sections (hero, the tools, features, how it
- * works, review, the companion's downloads, plans, the call to action), in the site's "Tech Forward"
+ * works, review, the Text Diff card, the companion's downloads, plans, the call to action), in the site's "Tech Forward"
  * style. The tools' strip links each tool it names to its page, and the list
  * of all tools, where this build makes them. Every word is a placeholder
  * (`landing` in the catalogues) until the
@@ -107,6 +107,31 @@ const toolLinks = t.tools.items.map((name, i) => {
   return { name, id: stripTools[i], href: page ? getRelativeLocaleUrl(locale, page.path) : undefined };
 });
 const allTools = toolIndex?.locales.includes(locale) ? getRelativeLocaleUrl(locale, toolIndex.path) : undefined;
+// The card under the review: Text Diff's page, at its comparison (`#try`, src/components/tools/LiveCompare.astro), where
+// this build makes it in this language. Beside it a comparison drawn in HTML, code and no words: no picture to wait for.
+const comparePage = toolPageIn('text-diff', locale);
+const compareHref = comparePage ? `${getRelativeLocaleUrl(locale, comparePage.path)}#try` : undefined;
+const diffLine = (text: string, mark: '' | '-' | '+' = '') => ({ text, mark });
+const diffSides = [
+  {
+    file: 'cart.js',
+    lines: [
+      diffLine('const total = cart'),
+      diffLine('  .filter(i => i.inStock)'),
+      diffLine('  .map(i => i.price)', '-'),
+      diffLine('  .reduce(add, 0);'),
+    ],
+  },
+  {
+    file: 'cart.js',
+    lines: [
+      diffLine('const total = cart'),
+      diffLine('  .filter(i => i.inStock)'),
+      diffLine('  .map(i => i.price * i.qty)', '+'),
+      diffLine('  .reduce(add, 0);'),
+    ],
+  },
+];
 const chips = ['', 'chip-green', 'chip-lime', ''];
 const featureIcons = [
   // Offline: a cloud crossed out.
@@ -393,6 +418,67 @@ const arrow =
       </div>
     </div>
   </section>
+
+  <!-- Text Diff: the extension's comparison on its own page, under the review it belongs with -->
+  {compareHref && (
+    <section id="compare" data-section="compare" class="px-4 pb-24 sm:px-6 sm:pb-32">
+      <div class="mx-auto max-w-6xl">
+        <article class="card reveal grid items-center gap-10 border-hue-cyan/40 bg-linear-160 from-hue-cyan/6 to-hue-lime/6 p-7 shadow-[0_0_48px_var(--action-glow)] sm:p-10 lg:grid-cols-[5fr_6fr] lg:gap-14 lg:p-12">
+          <div>
+            <p class="eyebrow">{t.compare.eyebrow}</p>
+            <h2 class="section-title mt-4 text-[clamp(2rem,4.5vw,3.25rem)]">
+              {t.compare.title1}
+              <br />
+              <em>{t.compare.title2}</em>
+            </h2>
+            <p class="section-body mt-5">{t.compare.body}</p>
+            <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
+              <a href={compareHref} class="btn btn-lg btn-primary" data-tool="text-diff-card">
+                {t.compare.button}
+                <Fragment set:html={arrow} />
+              </a>
+              <p class="font-mono text-xs text-muted-foreground">{t.compare.note}</p>
+            </div>
+          </div>
+          <div
+            class="overflow-hidden rounded-xl border border-border-strong bg-background font-mono text-[0.75rem] leading-7 shadow-(--shadow-card)"
+            aria-hidden="true">
+            <div class="flex items-center gap-1.5 border-b border-border px-4 py-2.5">
+              <span class="size-2.5 rounded-full bg-border-strong" />
+              <span class="size-2.5 rounded-full bg-border-strong" />
+              <span class="size-2.5 rounded-full bg-border-strong" />
+            </div>
+            <div class="grid sm:grid-cols-2">
+              {diffSides.map((side, s) => (
+                <div class:list={['min-w-0 py-3', s === 1 && 'border-t border-border sm:border-t-0 sm:border-l']}>
+                  <p class="truncate px-4 pb-2 text-muted-foreground">{side.file}</p>
+                  {side.lines.map((line, i) => (
+                    <div
+                      class:list={[
+                        'flex gap-2 pr-3 whitespace-pre',
+                        line.mark === '-' && 'bg-red-500/12',
+                        line.mark === '+' && 'bg-success/15',
+                      ]}>
+                      <span class="w-6 shrink-0 text-right text-muted-foreground/60 tabular-nums">{i + 1}</span>
+                      <span
+                        class:list={[
+                          'w-2 shrink-0',
+                          line.mark === '-' && 'text-red-500',
+                          line.mark === '+' && 'text-success',
+                        ]}>
+                        {line.mark}
+                      </span>
+                      <span class="min-w-0 overflow-hidden text-ellipsis">{line.text}</span>
+                    </div>
+                  ))}
+                </div>
+              ))}
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  )}
 
   <!-- The companion: its release's archives (src/lib/companion.ts) and how to install it -->
   <section id="companion" data-section="companion" class="scroll-mt-24 px-4 pb-14 sm:px-6 sm:pb-16">

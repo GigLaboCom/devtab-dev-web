@@ -927,7 +927,7 @@
             "uid": "${ds}"
           },
           "editorMode": "code",
-          "expr": "$selector \"devtab_site\" | extract_regexp \"(?P<ev>[{].*[}])\" | unpack_json from ev | filter evt:=devtab_site v:in($variant) lang:in($lang) device:in($device) $exclude | filter path:=\"/\" | stats by (v) count() if (e:=view) as views, count() if (e:=section section:=tools) as tools, count() if (e:=section section:=features) as features, count() if (e:=section section:=how) as how, count() if (e:=section section:=review) as review, count() if (e:=section section:=companion) as companion, count() if (e:=section section:=plans) as plans, count() if (e:=section section:=get) as get | math round(tools / views * 100, 0.1) as tools_pct, round(features / views * 100, 0.1) as features_pct, round(how / views * 100, 0.1) as how_pct, round(review / views * 100, 0.1) as review_pct, round(companion / views * 100, 0.1) as companion_pct, round(plans / views * 100, 0.1) as plans_pct, round(get / views * 100, 0.1) as get_pct | fields v, views, tools_pct, features_pct, how_pct, review_pct, companion_pct, plans_pct, get_pct",
+          "expr": "$selector \"devtab_site\" | extract_regexp \"(?P<ev>[{].*[}])\" | unpack_json from ev | filter evt:=devtab_site v:in($variant) lang:in($lang) device:in($device) $exclude | filter path:=\"/\" | stats by (v) count() if (e:=view) as views, count() if (e:=section section:=tools) as tools, count() if (e:=section section:=features) as features, count() if (e:=section section:=how) as how, count() if (e:=section section:=review) as review, count() if (e:=section section:=compare) as compare, count() if (e:=section section:=companion) as companion, count() if (e:=section section:=plans) as plans, count() if (e:=section section:=get) as get | math round(tools / views * 100, 0.1) as tools_pct, round(features / views * 100, 0.1) as features_pct, round(how / views * 100, 0.1) as how_pct, round(review / views * 100, 0.1) as review_pct, round(compare / views * 100, 0.1) as compare_pct, round(companion / views * 100, 0.1) as companion_pct, round(plans / views * 100, 0.1) as plans_pct, round(get / views * 100, 0.1) as get_pct | fields v, views, tools_pct, features_pct, how_pct, review_pct, compare_pct, companion_pct, plans_pct, get_pct",
           "queryType": "stats"
         }
       ],
@@ -956,9 +956,10 @@
               "features_pct": 3,
               "how_pct": 4,
               "review_pct": 5,
-              "companion_pct": 6,
-              "plans_pct": 7,
-              "get_pct": 8
+              "compare_pct": 6,
+              "companion_pct": 7,
+              "plans_pct": 8,
+              "get_pct": 9
             }
           }
         }
@@ -1022,6 +1023,22 @@
             "matcher": {
               "id": "byName",
               "options": "review_pct"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "percent"
+              },
+              {
+                "id": "decimals",
+                "value": 1
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "compare_pct"
             },
             "properties": [
               {
@@ -1208,7 +1225,7 @@
       "id": 15,
       "type": "table",
       "title": "Tool links pressed on the home page",
-      "description": "The tools' strip (and \"all\", the link to every tool).",
+      "description": "The tools' strip (and \"all\", the link to every tool; \"text-diff-card\", the Text Diff card).",
       "datasource": {
         "type": "victoriametrics-logs-datasource",
         "uid": "${ds}"

@@ -929,6 +929,14 @@ export default {
       ],
       imageAlt: 'Dos versiones de un archivo, una junto a otra',
     },
+    compare: {
+      eyebrow: 'Text Diff',
+      title1: 'Compara código',
+      title2: 'en tu navegador.',
+      body: 'El editor de la extensión, en su propia página: pega dos versiones, mira cada cambio lado a lado y ábrelo en toda la ventana. Sin instalar nada; lo que pegas se queda en tu navegador.',
+      button: 'Abrir Text Diff',
+      note: 'Gratis · sin instalar · sin cuenta',
+    },
     companion: {
       eyebrow: 'App complementaria',
       title1: 'Tus proyectos y una terminal,',
@@ -1157,6 +1165,7 @@ export default {
     },
     /** /tools/: the tool pages by category. */
     index: {
+      names: { 'text-diff': 'Text Diff — comparar código' },
       crumb: 'Herramientas',
       title: 'Herramientas para desarrolladores',
       description:

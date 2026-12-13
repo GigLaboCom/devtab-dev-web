@@ -267,7 +267,9 @@ test('the home page links the tools it names and the list of all tools, in its l
     }
     // Without drafts a draft is not built: its name stays text, and the list is linked only when it lists a page.
     const plain = readFileSync(join(builds.plain, home, 'index.html'), 'utf8');
-    for (const href of toolHrefs(plain)) assert.ok(plainBuilt.has(href), `plain ${home}: ${href} is built`);
+    // A link may lead to a section of its page (the Text Diff card: `#try`).
+    for (const href of toolHrefs(plain))
+      assert.ok(plainBuilt.has(href.replace(/#.*$/, '')), `plain ${home}: ${href} is built`);
     for (const id of STRIP_TOOLS) {
       const href = pathOf(locale, allTools.find(entry => entry.id === id)?.path ?? `tools/${id}/`);
       assert.equal(

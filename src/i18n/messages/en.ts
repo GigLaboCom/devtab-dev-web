@@ -956,6 +956,18 @@ const en = {
       ],
       imageAlt: 'Two versions of a file side by side',
     },
+    /**
+     * The card under the review: Text Diff's page, where the extension's comparison runs (/tools/compare-code/,
+     * src/components/tools/LiveCompare.astro). «Text Diff» stays in every language.
+     */
+    compare: {
+      eyebrow: 'Text Diff',
+      title1: 'Compare code',
+      title2: 'in your browser.',
+      body: 'The extension’s own editor, right on its page: paste two versions, see every change side by side, and open it over the whole window. Nothing to install; what you paste stays in your browser.',
+      button: 'Open Text Diff',
+      note: 'Free · no install · no account',
+    },
     companion: {
       eyebrow: 'Companion',
       title1: 'Your projects and a terminal,',
@@ -1199,6 +1211,11 @@ const en = {
     },
     /** /tools/: the tool pages by category. */
     index: {
+      /**
+       * A tool's name in the list in place of its page's title, by tool id (src/lib/tools/list.ts): Text Diff's
+       * title is a search phrase, under which visitors did not find it. «Text Diff» stays in every language.
+       */
+      names: { 'text-diff': 'Text Diff — compare code' },
       crumb: 'Tools',
       title: 'Developer tools by category',
       description:
