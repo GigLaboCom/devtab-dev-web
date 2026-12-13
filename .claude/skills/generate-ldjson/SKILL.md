@@ -16,7 +16,7 @@ every build. Nothing is written by hand per page: the graph follows from
 | The builder (pure, no Astro import)          | `src/lib/ldjson.ts` (`pageGraph`, `ldJsonText`, `breadcrumbPaths`)             |
 | Where it is rendered, with the page's inputs | `src/layouts/BaseLayout.astro`                                                 |
 | The page's date (`dateModified`)             | `modified` in `src/lib/pages.ts` / `src/lib/serverPages.ts`                    |
-| The logo, the share card                     | `LOGO`, `shareCard()` in `src/brand/icons.ts`                                  |
+| The logo, the share card                     | `LOGO` in `src/brand/icons.ts`, `pageCard()` in `src/lib/og/cards.ts`          |
 | The checks                                   | `tests/seo.ts` (`ldJsonProblems`), `tests/seo.test.ts`, `tests/server.test.ts` |
 
 ## The graph

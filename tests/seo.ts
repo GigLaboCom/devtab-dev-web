@@ -7,8 +7,8 @@
  */
 import { defaultLocale, locales, type Locale } from '../src/i18n/config.ts';
 import type en from '../src/i18n/messages/en.ts';
-import { shareCard } from '../src/brand/icons.ts';
 import { breadcrumbPaths } from '../src/lib/ldjson.ts';
+import { CARD_SIZE, CARD_TYPE, cardFile } from '../src/lib/og/files.ts';
 import { pageAt } from '../src/lib/seo.ts';
 import { siteUrl } from '../src/lib/site.ts';
 import { storeUrl } from '../src/lib/store.ts';
@@ -157,7 +157,7 @@ export function expectedPage(locale: Locale, id: string, path: string, modified:
     description,
     modified,
     home: id === 'home',
-    image: new URL(`/${shareCard(id as keyof typeof t, locale).file}`, origin).href,
+    image: new URL(`/${cardFile(path, locale)}`, origin).href,
     breadcrumbs:
       path === ''
         ? []
@@ -332,7 +332,13 @@ export function headOf(html: string) {
     ogTitle: content('property', 'og:title'),
     ogDescription: content('property', 'og:description'),
     ogImage: content('property', 'og:image'),
+    ogImageType: content('property', 'og:image:type'),
+    ogImageWidth: content('property', 'og:image:width'),
+    ogImageHeight: content('property', 'og:image:height'),
+    ogImageAlt: content('property', 'og:image:alt'),
     twitterCard: content('name', 'twitter:card'),
+    twitterImage: content('name', 'twitter:image'),
+    twitterImageAlt: content('name', 'twitter:image:alt'),
   };
 }
 
@@ -385,6 +391,12 @@ export function headProblems(html: string, title: string, description: string, i
   if (head.ogTitle !== title) problems.push('og:title is not the <title>');
   if (head.ogDescription !== description) problems.push('og:description is not the description');
   if (head.ogImage !== image) problems.push(`og:image is ${String(head.ogImage)}, not the page's card ${image}`);
+  if (head.ogImageType !== CARD_TYPE) problems.push(`og:image:type is ${String(head.ogImageType)}`);
+  if (head.ogImageWidth !== String(CARD_SIZE.width) || head.ogImageHeight !== String(CARD_SIZE.height))
+    problems.push(`og:image is said to be ${String(head.ogImageWidth)} × ${String(head.ogImageHeight)}`);
+  if (!head.ogImageAlt?.trim()) problems.push('no og:image:alt');
   if (head.twitterCard !== 'summary_large_image') problems.push('twitter:card is not summary_large_image');
+  if (head.twitterImage !== head.ogImage) problems.push(`twitter:image is ${String(head.twitterImage)}, not og:image`);
+  if (head.twitterImageAlt !== head.ogImageAlt) problems.push('twitter:image:alt is not og:image:alt');
   return problems;
 }

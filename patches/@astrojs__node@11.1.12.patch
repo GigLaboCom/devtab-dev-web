@@ -27,7 +27,7 @@ index 9efb219b3e703be2cf3657040bcb69fd883058ce..f805fae1fd87b05849778b9e960b9218
  				root: client,
  				dotfiles: normalizedPathname.startsWith("/.well-known/") ? "allow" : "deny",
  				// When build.format is 'file' or 'preserve', pages are output as
-@@ -154,10 +161,17 @@ export function createStaticHandler(app, options, headersMap) {
+@@ -154,10 +161,19 @@ export function createStaticHandler(app, options, headersMap) {
  			// If-Unmodified-Since have passed). Setting cache headers here instead of
  			// in the `headers` event ensures error responses (e.g. 412) are never
  			// sent with immutable cache headers, which would poison CDN caches.
@@ -42,14 +42,20 @@ index 9efb219b3e703be2cf3657040bcb69fd883058ce..f805fae1fd87b05849778b9e960b9218
 +				if (normalizedPathname.startsWith(`/${app.manifest.assetsDir}/`) || liveFile) {
  					res.setHeader("Cache-Control", "public, max-age=31536000, immutable");
  				}
++				// DevTab (src/lib/og/): the share cards keep their names when their words change: a day, not for good.
++				else if (isShareCard(normalizedPathname)) res.setHeader("Cache-Control", "public, max-age=86400, stale-while-revalidate=604800");
 +				if (encoded) res.setHeader("Content-Encoding", encoded.encoding);
  			});
  			stream.pipe(res);
  		} else {
-@@ -165,6 +179,27 @@ export function createStaticHandler(app, options, headersMap) {
+@@ -165,6 +181,31 @@ export function createStaticHandler(app, options, headersMap) {
  		}
  	};
  }
++/** DevTab: a share card the build drew (src/lib/og/): /og.png and /og/. */
++function isShareCard(pathname) {
++	return pathname === "/og.png" || pathname.startsWith("/og/");
++}
 +/** DevTab: a file of the live tools' bundle whose name carries its content's hash: all of /live/ but its licences. */
 +function isLiveHashed(pathname) {
 +	return pathname.startsWith("/live/") && !pathname.startsWith("/live/licenses/");

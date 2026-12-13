@@ -18,7 +18,7 @@ script/install-hooks
 pnpm install --frozen-lockfile
 pnpm dev        # http://localhost:4321
 pnpm check      # type check, lint, format check, build, tests: run before every commit
-pnpm icons      # the icons and the share cards into public/ (sharp), after changing src/brand/; commit the output
+pnpm icons      # the icons into public/ (sharp), after changing src/brand/; commit the output
 
 # The backend (api/, supabase/, config/, contract/): docs/backend.md, "Backend".
 # Needs Docker and the Supabase CLI.
@@ -342,11 +342,14 @@ obligations.
   that every indexed page in every locale is listed once and has a twin,
   that every address in /llms.txt is a built page or a twin, that twins
   are plain Markdown with absolute links, and the headers of both.
-- Every page shows the site's share card, `public/og.png`, unless
-  `pageCards` in `src/brand/icons.ts` names its own, drawn by `pnpm icons`
-  with the page's title from its catalogue (one, or one per locale) and
-  committed. No card from placeholder copy, and keep `og.png` unchanged
-  when changing the script.
+- Share cards (Open Graph, X; docs/pages.md, "Share cards") are drawn by
+  the build (`src/lib/og/`, Satori and sharp, the site's fonts): the home
+  page, the list of tools, each tool page, the guide, Pro and the
+  scratches have their own in each language, any other page shows its
+  language's home card, the 404 `og.png`. Their words are the pages' own
+  (catalogues, the tools' export): never words written for a card. The
+  product's pictures on them are `src/assets/og/`, cut from the store's
+  captures by `script/og-pictures.ts`.
 - Tool pages (`/tools/<slug>/`, docs/pages.md, "Tool pages") take their words
   and facts from the extension's export in `tool-docs/`, which only
   `script/tool-docs-sync.ts` writes, with its checksums; never edit it or

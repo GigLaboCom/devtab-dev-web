@@ -1,29 +1,21 @@
 ---
 /**
- * The <head> tags for the icon set and the share card: every file is in
+ * The <head> tags for the icon set and the share card. The icons are in
  * public/, written by `pnpm icons` from src/brand/ (what goes where:
- * src/brand/icons.ts). The share card is the page's (`shareCard`), the
- * site's by default; its address is absolute, on the site's own host, as
- * Open Graph asks.
+ * src/brand/icons.ts). The share card is the page's (src/lib/og/), drawn by
+ * the build; Open Graph and X each get its address, absolute on the site's
+ * own host as Open Graph asks, its size, type and alternative text.
  */
-import {
-  BROWSERCONFIG,
-  iconLinks,
-  MANIFEST,
-  MASK_ICON_COLOR,
-  OG_IMAGE,
-  SAFARI_PINNED_TAB,
-  type ShareCard,
-  THEME_COLOR,
-} from '../brand/icons.ts';
+import { BROWSERCONFIG, iconLinks, MANIFEST, MASK_ICON_COLOR, SAFARI_PINNED_TAB, THEME_COLOR } from '../brand/icons.ts';
+import type { PageCardInfo } from '../lib/og/cards';
 import { siteUrl } from '../lib/site.ts';
 
 interface Props {
-  /** The page's share card; the site's when none. */
-  card?: ShareCard;
+  /** The page's share card (`pageCard`). */
+  card: PageCardInfo;
 }
 
-const { card = OG_IMAGE } = Astro.props;
+const { card } = Astro.props;
 const ogImage = new URL(`/${card.file}`, Astro.site ?? siteUrl).href;
 ---
 
@@ -36,7 +28,10 @@ const ogImage = new URL(`/${card.file}`, Astro.site ?? siteUrl).href;
 <meta name="msapplication-TileColor" content={THEME_COLOR} />
 <meta name="theme-color" content={THEME_COLOR} />
 <meta property="og:image" content={ogImage} />
-<meta property="og:image:type" content="image/png" />
+<meta property="og:image:type" content={card.type} />
 <meta property="og:image:width" content={String(card.width)} />
 <meta property="og:image:height" content={String(card.height)} />
+<meta property="og:image:alt" content={card.alt} />
 <meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content={ogImage} />
+<meta name="twitter:image:alt" content={card.alt} />

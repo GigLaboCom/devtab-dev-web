@@ -9,7 +9,8 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import test from 'node:test';
 import { startBuiltServer } from './built-server.ts';
-import { LOGO, OG_IMAGE, rasterIcons } from '../src/brand/icons.ts';
+import { LOGO, rasterIcons } from '../src/brand/icons.ts';
+import { SITE_CARD_FILE } from '../src/lib/og/files.ts';
 import { locales } from '../src/i18n/config.ts';
 import { breadcrumbPaths, ldJsonText, pageGraph } from '../src/lib/ldjson.ts';
 import { pages } from '../src/lib/pages.ts';
@@ -111,7 +112,7 @@ test("the structured data's logo and image are files of the build", () => {
     rasterIcons.some(icon => icon.file === LOGO.file && icon.width === LOGO.width && icon.height === LOGO.height),
     'LOGO is one of the icons, at its size',
   );
-  for (const file of [LOGO.file, OG_IMAGE.file]) assert.ok(existsSync(join(dist, file)), `${file} is built`);
+  for (const file of [LOGO.file, SITE_CARD_FILE]) assert.ok(existsSync(join(dist, file)), `${file} is built`);
 });
 
 test('the 404 carries no structured data', async () => {

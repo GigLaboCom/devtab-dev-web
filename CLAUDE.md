@@ -12,7 +12,7 @@ AGENTS.md, "Search engines and agents"; use them for that work:
 - `generate-ldjson`: the structured data (`src/lib/ldjson.ts`);
 - `llms-txt-update`: the accuracy pass over `/llms.txt`;
 - `md-page-twins`: the Markdown twins (`src/lib/twins.ts`);
-- `og-image`: a page's own share card.
+- `og-image`: the share cards (Open Graph, X), drawn by the build.
 
 On a deployed site, the global `site-seo-audit` and `seo-change-monitor`
 skills check the same from outside.

@@ -40,6 +40,7 @@ import {
   TITLE_MAX_PIXELS,
 } from '../src/lib/seo.ts';
 import { cardClipFor } from '../src/lib/promoVideo.ts';
+import { ownCardFile } from '../src/lib/og/files.ts';
 import { siteUrl } from '../src/lib/site.ts';
 import { storeUrl } from '../src/lib/store.ts';
 import { exportCode, LIMIT_NAME, type Catalogue, type ToolExport, type ToolsIndex } from '../src/lib/tools/docs.ts';
@@ -179,7 +180,7 @@ test('every tool page shows its head, alternates among its own languages, and it
       const html = readFileSync(join(dist, where, 'index.html'), 'utf8');
       assert.equal(tags(html, 'html')[0]?.get('lang'), locale, `${where}: <html lang>`);
       assert.equal((html.match(/<h1[\s>]/g) ?? []).length, 1, `${where}: one h1`);
-      const image = `${origin}/og.png`;
+      const image = `${origin}/${ownCardFile(page.path, locale)}`;
       assert.deepEqual(
         headProblems(html, documentTitle(model.title, t.site.name), model.description, image),
         [],
@@ -961,7 +962,7 @@ test('the list of tools: every page it lists by category, by its title and summa
         html,
         documentTitle(t.index.title, catalogues[locale].site.name),
         t.index.description,
-        `${origin}/og.png`,
+        `${origin}/${ownCardFile('tools/', locale)}`,
       ),
       [],
       where,

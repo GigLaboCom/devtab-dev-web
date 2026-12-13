@@ -54,13 +54,13 @@ pnpm test` when it shows something only with analytics.
 - Bump its `modified` to the day the visible text changed, in the same
   commit (markup or any catalogue). Not for typos or style alone.
 - Change its twin's body if a section came or went.
-- If it has its own share card and its title changed: `pnpm icons`.
+- Its share card follows from its words at the next build (src/lib/og/).
 
 ## Removing a page or hiding it
 
 - Take it out of `pages.ts` / set `index: false`: the sitemap, /llms.txt and
-  the twin follow. Remove its body from `bodies` and its card from
-  `pageCards`, and say in "Not listed" of /llms.txt why a kind of page is
+  the twin follow. Remove its body from `bodies` (its share card
+  goes with the page: src/lib/og/files.ts), and say in "Not listed" of /llms.txt why a kind of page is
   hidden.
 
 ## Adding a locale

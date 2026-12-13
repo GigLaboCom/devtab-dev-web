@@ -91,8 +91,7 @@ the footer beside the third-party notices.
 ## Icons
 
 The favicons, the app icons (Android, iOS, Windows), the Safari pinned-tab
-mask, the web app manifest, `browserconfig.xml`, the share card
-(`og.png`, 1200 × 630) and the pages' own cards (`pageCards`, in `public/og/`) are drawn from the owner's
+mask, the web app manifest and `browserconfig.xml` are drawn from the owner's
 DevTab.Dev mark, three drawings in `src/brand/`, byte for byte the
 extension's `extension/icons-src/`: `icon-16.svg` (16 and 32 px, the SVG
 favicon; its edges on the 16 px grid), `icon-48.svg` (48 px and the
@@ -110,9 +109,9 @@ pnpm icons              # into public/
 pnpm icons --out <dir>  # somewhere else, to preview a change
 ```
 
-The output is committed, so the build needs no sharp; run `pnpm icons` after
-changing the art or the list, and commit what it wrote. The share card's
-wordmark is set in the fonts of the machine that runs it.
+The output is committed, so the build needs no sharp for them; run `pnpm icons`
+after changing the art or the list, and commit what it wrote. The share
+cards are drawn by the build instead ("Share cards", below).
 `tests/icons.test.ts` fails when a listed file is missing, has the wrong
 size or no longer matches the sources.
 
@@ -335,10 +334,42 @@ indexed pages once: the prerendered ones and the server's with
   twin (`<link rel="alternate" type="text/markdown">`). The page addresses
   do not answer `Accept: text/markdown`: the server sends a prerendered
   page before any code of the site runs.
-- **Share cards.** Every page shows `og.png` unless `pageCards`
-  (`src/brand/icons.ts`) names its own: the same card with the page's
-  title under the wordmark, in `public/og/`, drawn by `pnpm icons` in one
-  or every language. None yet: no card is drawn from placeholder copy.
+- **Share cards.** The picture a link shows in a post or a chat (Open
+  Graph, X), 1200 × 630 PNG, drawn when the site is built
+  (`src/lib/og/`): Satori lays a card out and sets its text in the site's
+  Inter and JetBrains Mono (`@fontsource/*`, as shapes, so every machine
+  draws the same), sharp rasterises it; nothing is fetched. Three
+  templates on the dark theme's ground with the mark's glow, the tile and
+  the wordmark:
+  - **home**: the hero's default line (`landing.heroVariants`, the
+    default of `src/lib/heroExperiment.ts`) and its badge, beside the
+    product: the Projects window with a diff and the Commit panel, the
+    terminal over it, in the card's language (`src/assets/og/product.<locale>.jpg`);
+  - **feature**: Text Diff's page, the tool's name and the page's heading
+    beside the side-by-side diff (`review.<locale>.jpg`);
+  - **page**: a tool page (its category, the tool's name, its summary),
+    the list of tools, the guide and support (the section, title and
+    description of the page), Pro and the scratches.
+
+  Which page shows which: `src/lib/og/files.ts`. A page with a card of its
+  own shows `/og/<path>.<locale>.png` (`/og/tools/json.ru.png`), any other
+  page its language's home card (`/og/home.<locale>.png`), the 404
+  `/og.png` (the English home card). The head carries `og:image` (absolute),
+  its type, size and alternative text (the card's words), and
+  `twitter:card` `summary_large_image`, `twitter:image`,
+  `twitter:image:alt`; the structured data names the same image. The
+  server sends the cards with `Cache-Control: public, max-age=86400,
+stale-while-revalidate=604800` (`patches/`): their names stay when
+  their words change. The cards' words are the pages' own, never written
+  for a card. The product's pictures are cut from the store's captures in
+  the developer documents (`store/assets/<lang>/site/hero-1600x1000.png`,
+  `store/assets/<lang>/store/02-projects-review-1280x800.png`) and
+  committed: `node script/og-pictures.ts --from <documents>/store/assets`
+  after the captures change. The build draws about 300 cards in some 12
+  seconds (all at once, a few at a time); `tests/og.test.ts` checks every
+  page's tags and every card's size, and keeps one card of each template
+  as a picture in `tests/fixtures/og/` (`UPDATE_OG_SNAPSHOTS=1` after a
+  change of the drawing, once you have looked at it).
 
 - **Tool pages** (below, "Tool pages") follow the same rules from their
   own data: each is listed in the sitemap, /llms.txt (`## Tools`) and has a

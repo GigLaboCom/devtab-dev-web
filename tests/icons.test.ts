@@ -18,16 +18,12 @@ import {
   ICO_SIZES,
   iconLinks,
   MANIFEST,
-  OG_IMAGE,
-  pageCards,
   rasterIcons,
   SAFARI_PINNED_TAB,
-  shareCard,
   vectorIcons,
   webManifest,
 } from '../src/brand/icons.ts';
 import { iconSvg, loadBrand, parseDrawing, signOf } from '../src/brand/tile.ts';
-import { defaultLocale, locales } from '../src/i18n/config.ts';
 import { literalText } from './astro-text.ts';
 
 const publicFile = (path: string) => new URL(`../public/${path.replace(/^\//, '')}`, import.meta.url);
@@ -41,21 +37,10 @@ function pngSize(data: Buffer): [number, number] {
 }
 
 test('every raster icon is in public/ at its size', () => {
-  for (const icon of [...rasterIcons, { file: OG_IMAGE.file, width: OG_IMAGE.width, height: OG_IMAGE.height }]) {
+  for (const icon of rasterIcons) {
     assert.ok(existsSync(publicFile(icon.file)), `public/${icon.file} is missing`);
     assert.deepEqual(pngSize(readFileSync(publicFile(icon.file))), [icon.width, icon.height], icon.file);
   }
-});
-
-test("every page's own share card is in public/ at the card's size, in every locale it has", () => {
-  for (const [page, card] of Object.entries(pageCards) as [keyof typeof pageCards, { localised: boolean }][]) {
-    for (const locale of card.localised ? locales : [defaultLocale]) {
-      const { file, width, height } = shareCard(page, locale);
-      assert.ok(existsSync(publicFile(file)), `public/${file} is missing`);
-      assert.deepEqual(pngSize(readFileSync(publicFile(file))), [width, height], file);
-    }
-  }
-  assert.deepEqual(shareCard(undefined, defaultLocale), OG_IMAGE, 'the 404 shows the site card');
 });
 
 test('an alias is a byte copy of its original', () => {
@@ -106,7 +91,7 @@ test('the manifest and browserconfig.xml name only files in public/', () => {
 test('the head names only files in public/, the SVG favicon first', () => {
   assert.deepEqual(iconLinks[0], { rel: 'icon', href: '/favicon.svg', type: 'image/svg+xml' });
   for (const link of iconLinks) assert.ok(existsSync(publicFile(link.href)), `${link.href} is missing`);
-  for (const file of [MANIFEST, BROWSERCONFIG, SAFARI_PINNED_TAB, OG_IMAGE.file]) {
+  for (const file of [MANIFEST, BROWSERCONFIG, SAFARI_PINNED_TAB]) {
     assert.ok(existsSync(publicFile(file)), `${file} is missing`);
   }
   // Any path the component writes out itself, rather than taking from icons.ts.
