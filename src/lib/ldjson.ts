@@ -20,7 +20,7 @@
  *   `SoftwareApplication` (`DeveloperApplication`, in Chrome) by the page's
  *   heading and the line under it, `installUrl` the same listing; its film as a `VideoObject` when the build
  *   publishes it with its poster (name, steps, poster, file, length, the
- *   page's date as the day it was put up, its subtitles as a `caption`
+ *   page's date as the day it was put up (`isoDateTime`), its subtitles as a `caption`
  *   when the build publishes them); its questions as a `FAQPage`, the
  *   same words the page shows. Google shows neither an FAQ nor a how-to rich
  *   result any more (FAQ since 2026-05-07, how-to since 2023-09-13): the
@@ -78,7 +78,7 @@ export interface ToolLd {
     contentUrl: string;
     /** Its length in whole seconds, as the page's caption says it. */
     seconds: number;
-    /** YYYY-MM-DD. */
+    /** ISO 8601 with a time and its zone (`isoDateTime`): `2026-12-12T00:00:00+00:00`. */
     uploadDate: string;
     /** Its subtitles (WebVTT, the steps' captions in the page's language), when the build publishes them. */
     captionUrl?: string;
@@ -95,6 +95,25 @@ export interface ToolLd {
 /** A length in seconds as ISO 8601: `PT22S`, `PT1M54S`. */
 export const isoDuration = (seconds: number) =>
   seconds >= 60 ? `PT${Math.floor(seconds / 60)}M${seconds % 60}S` : `PT${seconds}S`;
+
+/**
+ * A film's date as Google wants it in `uploadDate` and in the video sitemap's `<video:publication_date>`: ISO 8601
+ * with a time and its zone. A day (YYYY-MM-DD) becomes its midnight in UTC, `2026-12-11T00:00:00+00:00`, the same
+ * whatever the build machine's zone; a date and time with its zone stays as it is. Anything else (empty, a time
+ * without a zone, a day that is no day) is `undefined`, and the film is left out: a VideoObject needs its date. The
+ * page dates (`dateModified`, `<lastmod>`) stay days: Google takes a day there.
+ */
+export function isoDateTime(value: string | undefined): string | undefined {
+  const match =
+    /^(\d{4})-(\d{2})-(\d{2})(T([01]\d|2[0-3]):[0-5]\d(:[0-5]\d(\.\d+)?)?(Z|[+-]([01]\d|2[0-3]):[0-5]\d))?$/.exec(
+      value ?? '',
+    );
+  if (!match) return undefined;
+  const [year, month, day] = [Number(match[1]), Number(match[2]), Number(match[3])];
+  const date = new Date(Date.UTC(year, month - 1, day));
+  if (date.getUTCFullYear() !== year || date.getUTCMonth() !== month - 1 || date.getUTCDate() !== day) return undefined;
+  return match[4] ? value : `${match[1]}-${match[2]}-${match[3]}T00:00:00+00:00`;
+}
 
 import type { FilmLd } from './promoVideo.ts';
 

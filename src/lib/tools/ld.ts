@@ -7,8 +7,9 @@
  * - its video, when this build publishes the film and its poster: the tour's
  *   title (the video's caption), its steps' captions (the list "step by step"
  *   under it), the poster, the file, its length as the caption rounds it, and
- *   the page's date in this language as the day it was put up, and its
- *   subtitles in this language when the build publishes them;
+ *   the page's date in this language as the day it was put up (midnight
+ *   UTC, `isoDateTime`; no film without a date), and its subtitles in this
+ *   language when the build publishes them;
  * - the tool working in the page, when the page carries it: the line under
  *   the section's heading;
  * - its questions and answers, as the `{#faq}` section writes them: the
@@ -17,7 +18,7 @@
  *
  * Pure, no Astro import: the tests run it too.
  */
-import type { ToolLd } from '../ldjson.ts';
+import { isoDateTime, type ToolLd } from '../ldjson.ts';
 import { inlineText, type Block, type Inline, type ToolPageModel } from './page.ts';
 
 const escapeHtml = (value: string) =>
@@ -79,10 +80,11 @@ export function toolLd({ model, origin, modified, live }: ToolLdInput): ToolLd {
   const demo = model.blocks.find(block => block.t === 'video');
   const film = demo?.t === 'video' ? demo : undefined;
   const poster = film?.video?.poster;
+  const uploadDate = isoDateTime(modified);
   return {
     name: model.heading,
     description: model.summary,
-    ...(film?.video && poster
+    ...(film?.video && poster && uploadDate
       ? {
           video: {
             name: film.title,
@@ -90,7 +92,7 @@ export function toolLd({ model, origin, modified, live }: ToolLdInput): ToolLd {
             thumbnailUrl: absolute(poster.url),
             contentUrl: absolute(film.video.mp4.url),
             seconds: film.seconds,
-            uploadDate: modified,
+            uploadDate,
             ...(film.video.vtt ? { captionUrl: absolute(film.video.vtt.url) } : {}),
           },
         }

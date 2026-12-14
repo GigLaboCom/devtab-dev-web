@@ -92,6 +92,9 @@ export interface ExpectedPage {
   };
 }
 
+/** A film's date as Google takes it in `uploadDate` and `<video:publication_date>`: ISO 8601, a time and its zone. */
+export const VIDEO_DATE = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d+)?)?(Z|[+-]\d{2}:\d{2})$/;
+
 /** The words of an answer's HTML (src/lib/tools/ld.ts writes it), as a reader sees them. */
 const answerWords = (html: string) =>
   html
@@ -125,7 +128,8 @@ function nodeProblems(node: Node): string[] {
     need('contentUrl', absolute);
     need(
       'uploadDate',
-      value => typeof value === 'string' && /^\d{4}-\d{2}-\d{2}(T[\d:]+(Z|[+-]\d{2}:\d{2}))?$/.test(value),
+      // Google: a date and time with its zone (src/lib/ldjson.ts, `isoDateTime`); a bare day is "missing a timezone".
+      value => typeof value === 'string' && VIDEO_DATE.test(value),
     );
     need('duration', value => typeof value === 'string' && /^PT(\d+M)?\d+S$/.test(value));
   }

@@ -21,16 +21,16 @@ every build. Nothing is written by hand per page: the graph follows from
 
 ## The graph
 
-| Node                  | On           | Fields and their source                                                                                                                                                                                                                         |
-| --------------------- | ------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `WebPage` (first)     | every page   | `url` canonical, `name` = `pages.<id>.title`, `description` = `pages.<id>.description`, `inLanguage`, `dateModified` = `modified`, `primaryImageOfPage` = the page's share card                                                                 |
-| `WebSite`             | every page   | the site's origin, the wordmark, `inLanguage` = every locale                                                                                                                                                                                    |
-| `Organization`        | every page   | the publisher: the wordmark, the origin, `logo` = `LOGO` (512 px icon)                                                                                                                                                                          |
-| `BreadcrumbList`      | not the home | home → each level of the path that is a page → this page, by titles                                                                                                                                                                             |
-| `SoftwareApplication` | home only    | the extension: wordmark, the home description, `BrowserApplication`, `operatingSystem: Chrome`                                                                                                                                                  |
-| `SoftwareApplication` | tool pages   | the tool (`src/lib/tools/ld.ts`): the page's `#` heading, its summary, `DeveloperApplication`, `operatingSystem: Chrome`; no price                                                                                                              |
-| `VideoObject`         | tool pages   | only when the build publishes the film and its poster: the tour's title, its steps' captions, poster, mp4, `duration` as the caption rounds it, `uploadDate` = `modified`, `caption` (the WebVTT as a `MediaObject`, `text/vtt`) when published |
-| `FAQPage`             | tool pages   | the page's `{#faq}` questions and answers, the words it shows (an answer as small HTML: paragraphs, lists, links, emphasis)                                                                                                                     |
+| Node                  | On           | Fields and their source                                                                                                                                                                                                                                                          |
+| --------------------- | ------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `WebPage` (first)     | every page   | `url` canonical, `name` = `pages.<id>.title`, `description` = `pages.<id>.description`, `inLanguage`, `dateModified` = `modified`, `primaryImageOfPage` = the page's share card                                                                                                  |
+| `WebSite`             | every page   | the site's origin, the wordmark, `inLanguage` = every locale                                                                                                                                                                                                                     |
+| `Organization`        | every page   | the publisher: the wordmark, the origin, `logo` = `LOGO` (512 px icon)                                                                                                                                                                                                           |
+| `BreadcrumbList`      | not the home | home → each level of the path that is a page → this page, by titles                                                                                                                                                                                                              |
+| `SoftwareApplication` | home only    | the extension: wordmark, the home description, `BrowserApplication`, `operatingSystem: Chrome`                                                                                                                                                                                   |
+| `SoftwareApplication` | tool pages   | the tool (`src/lib/tools/ld.ts`): the page's `#` heading, its summary, `DeveloperApplication`, `operatingSystem: Chrome`; no price                                                                                                                                               |
+| `VideoObject`         | tool pages   | only when the build publishes the film and its poster: the tour's title, its steps' captions, poster, mp4, `duration` as the caption rounds it, `uploadDate` = `modified` as a date and time with its zone, `caption` (the WebVTT as a `MediaObject`, `text/vtt`) when published |
+| `FAQPage`             | tool pages   | the page's `{#faq}` questions and answers, the words it shows (an answer as small HTML: paragraphs, lists, links, emphasis)                                                                                                                                                      |
 
 The `WebPage` is first because an audit takes the first node whose `url` is
 the page as the page's own (its dates and name).
@@ -47,7 +47,11 @@ the page as the page's own (its dates and name).
    the other readers of schema.org; the test checks it says the page's words.
 3. **One date.** `dateModified` is the page's `modified`, the same value as
    the sitemap's `<lastmod>`. Never the build time. Bump `modified` when the
-   page's visible text changes (markup or catalogue, any locale).
+   page's visible text changes (markup or catalogue, any locale). A film's
+   `uploadDate` (and the sitemap's `<video:publication_date>`) is the one
+   exception to "a day": Google wants a time and its zone there, so
+   `isoDateTime()` makes the day its midnight in UTC
+   (`2026-12-12T00:00:00+00:00`); a film without a date gets no VideoObject.
 4. **Absolute URLs from the site's address** (`Astro.site`, `SITE_URL`);
    never a hard-coded host.
 5. A new type is added in `pageGraph` from data (a field of the page's entry

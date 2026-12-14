@@ -9,6 +9,7 @@
 import { getRelativeLocaleUrl } from 'astro:i18n';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import YouTube from '../YouTube.astro';
+import { isoDateTime } from '../../lib/ldjson';
 import { isYoutubeId, youtubeEmbedUrl, youtubeThumbnailUrl, youtubeWatchUrl } from '../../lib/youtube';
 import { PROMO_FILM } from '../../lib/promoVideo';
 
@@ -42,20 +43,23 @@ const html = await docsPictures(
 );
 const zooms = html.includes('data-zoom=');
 const front = doc.frontmatter;
-// The page's film on YouTube (front matter `youtube:`), behind the facade; its VideoObject points at YouTube.
+// The page's film on YouTube (front matter `youtube:`), behind the facade; its VideoObject points at YouTube, dated by
+// the page's date as a date and time (src/lib/ldjson.ts, `isoDateTime`): without a date, no VideoObject.
 const film = isYoutubeId(front.youtube) ? front.youtube : undefined;
-const video = film
-  ? {
-      name: front.youtubeTitle ?? front.title,
-      description: front.description,
-      thumbnailUrl: youtubeThumbnailUrl(film),
-      embedUrl: youtubeEmbedUrl(film),
-      url: youtubeWatchUrl(film),
-      seconds: front.youtubeSeconds ?? 60,
-      uploadDate: page.modified[locale] ?? '',
-      inLanguage: locale,
-    }
-  : undefined;
+const uploadDate = isoDateTime(page.modified[locale]);
+const video =
+  film && uploadDate
+    ? {
+        name: front.youtubeTitle ?? front.title,
+        description: front.description,
+        thumbnailUrl: youtubeThumbnailUrl(film),
+        embedUrl: youtubeEmbedUrl(film),
+        url: youtubeWatchUrl(film),
+        seconds: front.youtubeSeconds ?? 60,
+        uploadDate,
+        inLanguage: locale,
+      }
+    : undefined;
 const list = docsIn(locale).map(entry => {
   const its = docsDocument(entry, locale).frontmatter;
   return { entry, name: its.nav ?? its.title, section: its.section, href: getRelativeLocaleUrl(locale, entry.path) };

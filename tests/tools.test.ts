@@ -510,7 +510,7 @@ test('with media, the structured data has the film: poster, file, length, the pa
     thumbnailUrl: `${origin}${video.poster.url}`,
     contentUrl: `${origin}${video.mp4.url}`,
     seconds: 22,
-    uploadDate: '2026-12-05',
+    uploadDate: '2026-12-05T00:00:00+00:00',
     captionUrl: `${origin}${video.vtt.url}`,
   });
   // The steps the description reads are the captions of the tour's steps on the page.
@@ -563,13 +563,15 @@ test('with media, the structured data has the film: poster, file, length, the pa
           name: demo.title,
           thumbnailUrl: `${origin}${video.poster.url}`,
           contentUrl: `${origin}${video.mp4.url}`,
-          uploadDate: '2026-12-05',
+          uploadDate: '2026-12-05T00:00:00+00:00',
           captionUrl: `${origin}${video.vtt.url}`,
         },
       },
     }),
     [],
   );
+  // No date, no VideoObject: Google needs its uploadDate (src/lib/ldjson.ts, `isoDateTime`).
+  assert.equal(toolLd({ model, origin: `${origin}/`, modified: '' }).video, undefined);
   const withoutPoster = { mp4: video.mp4, seconds: video.seconds };
   assert.equal(
     toolLd({ model: modelOf(json, 'en', { videos: { main: { en: withoutPoster } }, shots: {} }), origin, modified: '' })

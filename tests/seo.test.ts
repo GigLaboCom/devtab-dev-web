@@ -5,14 +5,14 @@
  * the same checks on the running server, in server.test.ts.
  */
 import assert from 'node:assert/strict';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import test from 'node:test';
 import { startBuiltServer } from './built-server.ts';
 import { LOGO, rasterIcons } from '../src/brand/icons.ts';
 import { SITE_CARD_FILE } from '../src/lib/og/files.ts';
 import { locales } from '../src/i18n/config.ts';
-import { breadcrumbPaths, ldJsonText, pageGraph } from '../src/lib/ldjson.ts';
+import { breadcrumbPaths, isoDateTime, ldJsonText, pageGraph } from '../src/lib/ldjson.ts';
 import { pages } from '../src/lib/pages.ts';
 import {
   DESCRIPTION_MAX_CHARS,
@@ -31,6 +31,7 @@ import {
   ldJsonProblems,
   pathOf,
   titlePixels,
+  VIDEO_DATE,
   type ExpectedPage,
 } from './seo.ts';
 
@@ -174,4 +175,49 @@ test('the structured data cannot close its element, and the breadcrumb skips lev
     breadcrumbPaths('', () => true),
     [''],
   );
+});
+
+test("a film's date is a date and time with its zone: a day becomes its midnight in UTC, nothing else passes", () => {
+  assert.equal(isoDateTime('2026-12-12'), '2026-12-12T00:00:00+00:00');
+  assert.equal(isoDateTime('2026-12-11T09:30:00+01:00'), '2026-12-11T09:30:00+01:00');
+  assert.equal(isoDateTime('2026-12-11T09:30Z'), '2026-12-11T09:30Z');
+  assert.equal(isoDateTime('2026-12-11T09:30:00.250-05:00'), '2026-12-11T09:30:00.250-05:00');
+  for (const wrong of ['', undefined, '2026-12-11T09:30:00', '2026-02-30', '2026-13-01', '12/11/2026', ' 2026-12-11'])
+    assert.equal(isoDateTime(wrong), undefined, String(wrong));
+  for (const day of ['2026-12-12', '2024-02-29']) assert.match(String(isoDateTime(day)), VIDEO_DATE);
+});
+
+/** Every page of a build: its file under the build and its HTML. */
+function builtHtml(root: string): { file: string; html: string }[] {
+  const walk = (dir: string): string[] =>
+    readdirSync(dir, { withFileTypes: true }).flatMap(entry =>
+      entry.isDirectory() ? walk(join(dir, entry.name)) : entry.name.endsWith('.html') ? [join(dir, entry.name)] : [],
+    );
+  return walk(root).map(file => ({ file: file.slice(root.length), html: readFileSync(file, 'utf8') }));
+}
+
+test('every film of both builds is dated with a time and its zone, in its VideoObject and in the sitemap', () => {
+  const builds = { plain: dist, drafts: new URL('../dist-drafts/client/', import.meta.url).pathname };
+  for (const [name, root] of Object.entries(builds)) {
+    let films = 0;
+    for (const { file, html } of builtHtml(root)) {
+      const nodes = ldJsonBlocks(html).flatMap(
+        block =>
+          ((block as { '@graph'?: unknown[] })['@graph'] ?? []) as {
+            '@type'?: string;
+            uploadDate?: unknown;
+          }[],
+      );
+      for (const node of nodes.filter(node => node['@type'] === 'VideoObject')) {
+        films += 1;
+        assert.match(String(node.uploadDate), VIDEO_DATE, `${name} ${file}: uploadDate`);
+      }
+    }
+    assert.ok(films > 0, `${name}: the build has films`);
+    const sitemap = readFileSync(join(root, 'sitemap.xml'), 'utf8');
+    const dates = [...sitemap.matchAll(/<video:publication_date>([^<]*)<\/video:publication_date>/g)].map(m => m[1]);
+    assert.equal(dates.length, sitemap.match(/<video:video>/g)?.length ?? 0, `${name}: every video entry is dated`);
+    assert.ok(dates.length > 0, `${name}: the sitemap has films`);
+    for (const date of dates) assert.match(date, VIDEO_DATE, `${name} sitemap: ${date}`);
+  }
 });

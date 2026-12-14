@@ -12,7 +12,8 @@
  * alternates among those languages only. A tool page whose film this
  * build publishes, with its poster, carries it as a video entry (Google's
  * video sitemap extension): the same title, steps, poster, file, length and
- * day as the page's VideoObject (src/lib/tools/ld.ts). The home page carries
+ * date as the page's VideoObject (src/lib/tools/ld.ts), a W3C date and time
+ * with its zone (`isoDateTime`, src/lib/ldjson.ts). The home page carries
  * the promo film the same way (src/lib/promoVideo.ts). The tests check it
  * against the pages the build actually wrote and the server's pages.
  */

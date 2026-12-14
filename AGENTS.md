@@ -310,7 +310,9 @@ obligations.
   shows none since 2023). A tool page alone adds its own nodes
   (`src/lib/tools/ld.ts`, by the owner's word): the tool as a
   `SoftwareApplication` (its heading and summary, no price), its film as a
-  `VideoObject` only when the build publishes the file and its poster, and
+  `VideoObject` only when the build publishes the file and its poster (its
+  `uploadDate`, as every film's and the sitemap's `<video:publication_date>`,
+  a date and time with its zone: `isoDateTime` in `src/lib/ldjson.ts`), and
   its `{#faq}` questions as a `FAQPage` in the words the page shows (Google
   no longer shows FAQ results; it is there for other readers). A link out
   of a tool page carries `rel="nofollow noopener"` and opens in a new tab.

@@ -29,6 +29,7 @@
  * git; `promoFor(locale)` picks.
  */
 import type { Locale } from '../i18n';
+import { isoDateTime } from './ldjson.ts';
 import { isYoutubeId, youtubeEmbedUrl, youtubeThumbnailUrl, youtubeWatchUrl } from './youtube.ts';
 
 export interface PromoFile {
@@ -43,7 +44,7 @@ export const PROMO_FILM = {
   poster: { url: '/media/promo/promo.en.bedef21840.webp' },
   /** Its length in whole seconds. */
   seconds: 58,
-  /** YYYY-MM-DD: the day it was made. */
+  /** YYYY-MM-DD: the day it was made (`promoLd` gives it as a date and time in UTC). */
   uploadDate: '2026-12-11',
   /** The language of its captions and subtitles. */
   language: 'en',
@@ -241,6 +242,7 @@ export interface FilmLd {
   url?: string;
   captionUrl?: string;
   seconds: number;
+  /** ISO 8601 with a time and its zone (`isoDateTime`, src/lib/ldjson.ts): `2026-12-11T00:00:00+00:00`. */
   uploadDate: string;
   inLanguage: string;
 }
@@ -251,11 +253,14 @@ export interface FilmLd {
  * without one, our poster, file and subtitles on `origin`.
  */
 export function promoLd(origin: string, youtube: string | null = PROMO_FILM.youtube): FilmLd {
+  const uploadDate = isoDateTime(PROMO_FILM.uploadDate);
+  // Our own constant: a wrong one stops the build rather than leave the home page's film undated.
+  if (!uploadDate) throw new Error(`PROMO_FILM.uploadDate is no date: ${PROMO_FILM.uploadDate}`);
   const common = {
     name: PROMO_FILM.name,
     description: PROMO_FILM.description,
     seconds: PROMO_FILM.seconds,
-    uploadDate: PROMO_FILM.uploadDate,
+    uploadDate,
     inLanguage: PROMO_FILM.language,
   };
   return isYoutubeId(youtube)
