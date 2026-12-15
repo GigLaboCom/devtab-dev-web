@@ -153,6 +153,21 @@ window is not enough). Elsewhere, add `~/.local/bin` to your `PATH`, or call the
 
 ### Install from source
 
+You need Rust ([rustup](https://rustup.rs/) picks the version the repository asks for), a C compiler and `git`. The
+tray icon is a desktop program and needs the desktop's development packages too:
+
+```sh
+# Ubuntu, Debian
+sudo apt install build-essential git pkg-config libfontconfig-dev libxcb1-dev libxkbcommon-dev libxkbcommon-x11-dev
+# Fedora
+sudo dnf install gcc gcc-c++ git pkgconf-pkg-config fontconfig-devel libxcb-devel libxkbcommon-devel libxkbcommon-x11-devel
+# Arch
+sudo pacman -S --needed base-devel git pkgconf fontconfig libxcb libxkbcommon libxkbcommon-x11
+```
+
+The Ubuntu line is the one that builds on a bare Ubuntu 24.04. If a package is missing, `install-dev.sh` says which
+before it builds anything. Without the tray icon only the compiler and `git` are needed: add `--no-menubar`.
+
 ```sh
 git clone https://github.com/GigLaboCom/devtab-dev-server.git
 cd devtab-dev-server
