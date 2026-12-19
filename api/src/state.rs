@@ -17,6 +17,7 @@ use crate::payments::Payments;
 use crate::plans::catalogue::CatalogueSettings;
 use crate::store::Store;
 use crate::trial::TrialSettings;
+use crate::turnstile::Turnstile;
 
 #[derive(Debug, Clone)]
 pub struct AppState {
@@ -51,6 +52,9 @@ pub struct AppState {
     pub mail_schedule: Arc<MailSchedule>,
     /// The trial without a card; none: not offered.
     pub trial: Option<Arc<TrialSettings>>,
+    /// Cloudflare Turnstile, which the forms check; none without its secret
+    /// (`DEVTAB_TURNSTILE_SECRET_FILE`), and then they answer 503.
+    pub turnstile: Option<Arc<Turnstile>>,
 }
 
 impl AppState {
@@ -72,6 +76,7 @@ impl AppState {
             mailer: None,
             mail_schedule: Arc::new(config.mail_schedule.clone()),
             trial: config.trial.clone().map(Arc::new),
+            turnstile: None,
         }
     }
 
@@ -100,6 +105,13 @@ impl AppState {
     #[must_use]
     pub fn with_payments(mut self, payments: Payments) -> Self {
         self.payments = Some(Arc::new(payments));
+        self
+    }
+
+    /// The same state, checking the forms' Turnstile tokens with `turnstile`.
+    #[must_use]
+    pub fn with_turnstile(mut self, turnstile: Turnstile) -> Self {
+        self.turnstile = Some(Arc::new(turnstile));
         self
     }
 

@@ -20,7 +20,8 @@
 //!
 //! Either way a template reads only `{{ .Tx.Data.* }}`, never
 //! `{{ .Subscriber.* }}` (empty in `external` mode): everything it needs is
-//! in the data.
+//! in the data. A mail with a `Reply-To` (an admin's mail about a person who
+//! left an address) carries it in the request's `headers`.
 //!
 //! A refusal (4xx other than 408 and 429) is permanent; the network, 408, 429
 //! and 5xx are worth trying again. The log names the status, never an
@@ -252,6 +253,10 @@ impl ListmonkMailer {
         }
         if let Some(from) = &self.from {
             body["from_email"] = json!(from);
+        }
+        // listmonk takes headers as a list of one-key maps.
+        if let Some(reply_to) = &mail.reply_to {
+            body["headers"] = json!([{ "Reply-To": reply_to }]);
         }
         body
     }

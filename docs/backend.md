@@ -9,6 +9,8 @@ its commands, migrations, configuration and image. Back to [development](develop
 two listeners. The public one (`:8080`) answers `/api/healthz`,
 `/api/readyz` and the extension's endpoints: the licence's `POST /v1/activate`,
 `/v1/refresh` and `/v1/deactivate`, and the plans' catalogue, `GET /v1/plans`;
+and the site's form after the extension is removed,
+`POST /api/v1/forms/uninstall-feedback` ("The feedback after removal");
 the internal one (`127.0.0.1:8081` in development) answers `/internal/healthz`,
 `/internal/plans` and `/internal/me` and is meant only for the site's own
 pages, never published. It reads its configuration from `DEVTAB_*` variables
@@ -486,6 +488,68 @@ templates` says what it would create or update in the instance;
   `--apply` creates or updates them by name (`DevTab.Dev: <kind>
 (<locale>)`) and prints `DEVTAB_MAIL_LISTMONK_TEMPLATES=…` for the deploy
   configuration.
+- **To the operator and the admins**, in English only: `owner-payment` on
+  each sale and refund (queued, to `DEVTAB_MAIL_OWNER`), and
+  `admin-uninstall-feedback`, the one kind that is not queued (next section).
+
+### The feedback after removal
+
+The page Chrome opens after the extension is removed, `/uninstalled/`, has a
+form (docs/server.md, "The form after removal"); the browser posts it to
+`POST /api/v1/forms/uninstall-feedback` (`api/src/http/forms.rs`), on the
+public listener without the licence host's guard and without CORS: the site's
+own origin, which the ingress routes to the API.
+
+- **The questions** are data, `config/uninstall-feedback.json`, read by the
+  API (`api/src/feedback.rs`) and the site: each question's id, whether it
+  takes several answers, its English words and its answers' ids and English
+  words, the comment's limit (5000 characters) and the address's (320). The
+  body has `reasons` and `comeback` (lists), `stage` and `usage` (one id
+  each), `comment`, `email`, `version`, `locale` and `turnstile_token`, and
+  no other field. Every question is optional; at least one choice or the
+  comment must be given (an address or a version alone is no answer). An
+  address must be one. A `version` that is not one to four numbers with dots
+  is dropped, and so is a `locale` that is not one of the site's.
+- **In order:** the client address's limit, `DEVTAB_RATE_FEEDBACK_PER_IP` (5)
+  a minute, before the body is read (429 `rate-limited` with `Retry-After`);
+  the body (400 `bad-request`); an answer (400 `no-answer`); Cloudflare
+  Turnstile (`api/src/turnstile.rs`): no secret
+  (`DEVTAB_TURNSTILE_SECRET_FILE`) or Cloudflare unreachable, 503
+  `verification-unavailable`; no token, a refused one or one used in the last
+  five minutes, 400 `verification-failed`; then the mails: no provider, no
+  admin or none of their mails accepted, 502 `mail-unavailable`; else 204.
+  The answers are checked before the token, so that a form without an answer
+  keeps its token for the second try.
+- **Turnstile** is checked on the server: `siteverify` with the token, the
+  secret and the client address, two attempts of five seconds with one
+  idempotency key (the second after an outage or a 5xx). A token is used
+  once: those seen in the last five minutes are kept by their SHA-256 in the
+  API's memory, like the rate limits (one instance; Cloudflare refuses a spent
+  token itself, `timeout-or-duplicate`, so a second instance would lose only
+  the shortcut); a token whose check could not be made is forgotten. A secret
+  Cloudflare does not know (`invalid-input-secret`) is logged as an error and
+  answered 503, the deployment's fault rather than the visitor's.
+- **The admins' mail**, `admin-uninstall-feedback` (`api/src/mail/admins.rs`):
+  one per admin (`DEVTAB_MAIL_ADMINS`, else `DEVTAB_MAIL_OWNER`), all sent at
+  once through the configured provider, in English. It is not queued: the
+  queue keeps ids, never an address or a text, and the form must say whether
+  it went. Subject `Uninstalled: <first reason> (+N more)`, or
+  `Uninstalled: no reason given`; the body asks every question with its
+  answers (`not given` when none), then the comment, the address, the
+  version, the page's language, the request id, the client address, the
+  browser (`User-Agent`) and the time. When the person left an address it is the mail's `Reply-To`
+  (listmonk's `headers`); nothing is mailed to the person and they join no
+  list. One admin's mail accepted is enough; a refusal is logged with the
+  kind and the provider's reason.
+- **Nothing is stored.** No table holds a feedback; the comment is in the
+  mail only. The log has the request id (the request's span), how many admins
+  were asked and how many mails accepted; never an answer, an address or the
+  client address. The mail stays in the admins' mailboxes and in listmonk's
+  own logs as long as they keep them (not set here).
+- **The admins are configured addresses**, not a listmonk list: the
+  interface is the provider's, and reading a list's members would need an API
+  user that reads subscribers, one more call and one more way to fail. A list
+  can be read later if the admins change often.
 
 ### Business events
 
@@ -828,6 +892,7 @@ running.
 | `DEVTAB_RATE_REFRESH_PER_INSTALLATION`    | `6`                                                  | requests an hour, by licence and installation                         |
 | `DEVTAB_RATE_DEACTIVATE_PER_INSTALLATION` | `10`                                                 | requests an hour, by licence and installation                         |
 | `DEVTAB_RATE_PLANS_PER_IP`                | `60`                                                 | `GET /v1/plans`: requests a minute, by client address                 |
+| `DEVTAB_RATE_FEEDBACK_PER_IP`             | `5`                                                  | the form after removal: requests a minute, by client address          |
 | `DEVTAB_SITE_URL`                         | `https://web.example.invalid` in `dev`               | `https://<host>`; `http://127.0.0.1:<port>` only in a sandbox         |
 | `DEVTAB_PAYMENTS`                         | `fake` in `dev`; none otherwise                      | `fake` or `stripe`: whose prices are served; `fake` refused in `prod` |
 | `DEVTAB_PAYMENTS_ENV`                     | none: required with `stripe`                         | `sandbox` or `live`; `prod` takes `live` only                         |
@@ -862,6 +927,9 @@ running.
 | `DEVTAB_MAIL_TRIAL_REMIND_DAYS`           | `3,1`                                                | days before a trial's end, each fewer than the trial's days           |
 | `DEVTAB_MAIL_RENEWAL_REMIND_DAYS`         | `7`                                                  | days before a yearly renewal, 1 to 60                                 |
 | `DEVTAB_MAIL_OWNER`                       | none: no mails about sales                           | the operator's address: a mail on each sale and refund (English)      |
+| `DEVTAB_MAIL_ADMINS`                      | `DEVTAB_MAIL_OWNER`; neither: the form answers 502   | the admins, comma-separated: the form after removal (English)         |
+| `DEVTAB_TURNSTILE_SECRET_FILE`            | none: the form after removal answers 503             | the file of Cloudflare Turnstile's secret key                         |
+| `DEVTAB_TURNSTILE_API_URL`                | `https://challenges.cloudflare.com`                  | `https://<host>[:port]`; `http` to the loopback address in `dev` only |
 
 Logs are compact lines in `dev` and JSON lines in `staging` and `prod`. They
 carry a licence id and the first four characters of an installation id;
@@ -916,7 +984,10 @@ api/src/plans/            the plans file, its sync, currencies, the catalogue th
 api/src/auth/             signed-in people: access tokens against the JWKS, the CurrentUser extractor
 api/src/accounts.rs       Supabase Auth's admin API (inviting a guest purchase's buyer), the canonical inbox
 api/src/trial.rs          the trial without a card
-api/src/mail/             the mails: kinds, the queue, composing a due mail, the providers (listmonk, log), templates
+api/src/mail/             the mails: kinds, the queue, composing a due mail, the admins' mails sent at once, the
+                          providers (listmonk, log), templates
+api/src/feedback.rs       the form after the extension is removed: its questions, a body's check, the admins' mail
+api/src/turnstile.rs      Cloudflare Turnstile checked on the server, the tokens seen
 api/src/payments/         the payment provider's interface, the fake provider and Stripe (settings' secrets, REST
                           client, prices, checkout, portal, webhook signatures)
 api/src/store/            the Postgres pool and the queries, a module for each of the tables
@@ -928,7 +999,8 @@ api/tests/                HTTP, database, /v1/*, plans, sign-in, admin, schedule
 .sqlx/                    the queries' offline data (script/sqlx-prepare)
 config/                   root-keys.json (the trusted root public keys), key-plan.json (the next key list's plan),
                           plans.toml (the plans' catalogue),
-                          plans.stripe.example.toml (the shape of a deployment's plans file with Stripe prices)
+                          plans.stripe.example.toml (the shape of a deployment's plans file with Stripe prices),
+                          uninstall-feedback.json (the form after removal: its questions and answers)
 deploy/                   api.env.example and web.env.example: every setting, the defaults commented out
 contract/licence-v1/      the licence contract: schemas, errors, vectors, the copied verifier, its test
 contract/plans-v1/        the plans contract: the answer's schema, server catalogues, the copied reader, its test

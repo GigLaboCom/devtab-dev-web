@@ -56,6 +56,9 @@ pub struct RateLimits {
     pub deactivate_per_installation: NonZeroU32,
     /// `GET /v1/plans`: requests a minute, by client address.
     pub plans_per_ip: NonZeroU32,
+    /// `POST /api/v1/forms/uninstall-feedback`: requests a minute, by client
+    /// address (every accepted one sends mail).
+    pub feedback_per_ip: NonZeroU32,
 }
 
 impl Default for RateLimits {
@@ -69,6 +72,7 @@ impl Default for RateLimits {
             refresh_per_installation: n(6),
             deactivate_per_installation: n(10),
             plans_per_ip: n(60),
+            feedback_per_ip: n(5),
         }
     }
 }
@@ -136,6 +140,13 @@ pub struct Config {
     /// The trial without a card (`DEVTAB_TRIAL_DAYS`, `DEVTAB_TRIAL_PLAN`);
     /// none: no trial is offered.
     pub trial: Option<TrialSettings>,
+    /// The file of Cloudflare Turnstile's secret key
+    /// (`DEVTAB_TURNSTILE_SECRET_FILE`), which `serve` reads; none: the forms
+    /// that need the check answer 503.
+    pub turnstile_secret_file: Option<PathBuf>,
+    /// Where Turnstile's `siteverify` is (`DEVTAB_TURNSTILE_API_URL`):
+    /// Cloudflare, or a stand-in on the loopback address in `dev`.
+    pub turnstile_api_url: String,
 }
 
 /// Where the access tokens of signed-in people are checked.
@@ -177,6 +188,8 @@ impl fmt::Debug for Config {
             .field("mail", &self.mail)
             .field("mail_schedule", &self.mail_schedule)
             .field("trial", &self.trial)
+            .field("turnstile_secret_file", &self.turnstile_secret_file)
+            .field("turnstile_api_url", &self.turnstile_api_url)
             .finish()
     }
 }
@@ -227,6 +240,8 @@ impl Default for Config {
             mail: MailSettings::Off,
             mail_schedule: MailSchedule::default(),
             trial: None,
+            turnstile_secret_file: None,
+            turnstile_api_url: crate::turnstile::DEFAULT_API_URL.to_owned(),
         }
     }
 }
@@ -697,6 +712,7 @@ impl Config {
         config.read_accounts(&get, &mut problems);
         config.read_mail(&get, &mut problems);
         config.read_trial(&get, &mut problems);
+        config.read_turnstile(&get, &mut problems);
 
         if let Some(filter) = get("DEVTAB_LOG") {
             match EnvFilter::try_new(&filter) {
@@ -904,6 +920,43 @@ impl Config {
                 config.mail_schedule.owner_address = Some(owner);
             }
         }
+        if let Some(text) = get("DEVTAB_MAIL_ADMINS") {
+            let admins: Vec<String> = text
+                .split(',')
+                .map(str::trim)
+                .filter(|a| !a.is_empty())
+                .map(str::to_owned)
+                .collect();
+            if admins.iter().any(|a| {
+                a.len() > 200
+                    || a.chars().any(char::is_control)
+                    || crate::accounts::normal_email(a).is_none()
+            }) {
+                problems.push("DEVTAB_MAIL_ADMINS must be addresses, comma-separated".to_owned());
+            } else {
+                config.mail_schedule.admin_addresses = admins;
+            }
+        }
+    }
+
+    /// Cloudflare Turnstile, which the forms check on the server: the file of
+    /// its secret key (`serve` reads it) and where `siteverify` is.
+    fn read_turnstile(
+        &mut self,
+        get: &impl Fn(&str) -> Option<String>,
+        problems: &mut Vec<String>,
+    ) {
+        let config = self;
+        config.turnstile_secret_file = get("DEVTAB_TURNSTILE_SECRET_FILE").map(PathBuf::from);
+        if let Some(text) = get("DEVTAB_TURNSTILE_API_URL") {
+            match stripe_api_url(&text, config.env) {
+                Some(url) => config.turnstile_api_url = url,
+                None => problems.push(format!(
+                    "DEVTAB_TURNSTILE_API_URL must be https://<host>[:port] with no path (http to the \
+                     loopback address in dev only), got `{text}`"
+                )),
+            }
+        }
     }
 
     /// The trial without a card: its length, 7 to 14 days, and its plan.
@@ -1056,6 +1109,7 @@ impl Config {
                 defaults.deactivate_per_installation,
             ),
             plans_per_ip: quota("DEVTAB_RATE_PLANS_PER_IP", defaults.plans_per_ip),
+            feedback_per_ip: quota("DEVTAB_RATE_FEEDBACK_PER_IP", defaults.feedback_per_ip),
         };
         // An active token needs iat < chk ≤ warn ≤ exp.
         if check_days > window_days || warn_days > window_days - check_days.min(window_days) {
@@ -1244,6 +1298,64 @@ mod tests {
             .unwrap_err();
             assert_eq!(err.0.len(), 4, "{env}: {err}");
         }
+    }
+
+    #[test]
+    fn the_feedback_form_s_settings_turnstile_the_admins_and_the_limit() {
+        let config = load(&[("DEVTAB_DATABASE_URL", "postgres://u@h/db")]).unwrap();
+        assert_eq!(config.turnstile_secret_file, None);
+        assert_eq!(
+            config.turnstile_api_url,
+            "https://challenges.cloudflare.com"
+        );
+        assert!(config.mail_schedule.admin_addresses.is_empty());
+        assert_eq!(config.rate_limits.feedback_per_ip.get(), 5);
+
+        let config = load(&[
+            ("DEVTAB_DATABASE_URL", "postgres://u@h/db"),
+            (
+                "DEVTAB_TURNSTILE_SECRET_FILE",
+                "/run/secrets/turnstile-secret",
+            ),
+            ("DEVTAB_TURNSTILE_API_URL", "http://127.0.0.1:9999"),
+            ("DEVTAB_MAIL_ADMINS", " ann@example.com, bob@example.com ,"),
+            ("DEVTAB_MAIL_OWNER", "owner@example.com"),
+            ("DEVTAB_RATE_FEEDBACK_PER_IP", "2"),
+        ])
+        .unwrap();
+        assert_eq!(
+            config.turnstile_secret_file.as_deref(),
+            Some(std::path::Path::new("/run/secrets/turnstile-secret"))
+        );
+        assert_eq!(config.turnstile_api_url, "http://127.0.0.1:9999");
+        assert_eq!(
+            config.mail_schedule.admins(),
+            ["ann@example.com", "bob@example.com"]
+        );
+        assert_eq!(config.rate_limits.feedback_per_ip.get(), 2);
+
+        let err = load(&[
+            ("DEVTAB_ENV", "staging"),
+            ("DEVTAB_DATABASE_URL", "postgres://u@h/db"),
+            ("DEVTAB_SITE_URL", "https://site.example.invalid"),
+            ("DEVTAB_SUPABASE_URL", "https://project.example.invalid"),
+            ("DEVTAB_LICENCE_HOST", "licence.example.invalid"),
+            (
+                "DEVTAB_EXTENSION_ORIGINS",
+                "chrome-extension://abcdefghijklmnopabcdefghijklmnop",
+            ),
+            ("DEVTAB_TURNSTILE_API_URL", "http://127.0.0.1:9999"),
+            ("DEVTAB_MAIL_ADMINS", "ann@example.com, not an address"),
+        ])
+        .unwrap_err();
+        assert!(
+            err.0.iter().any(|p| p.contains("DEVTAB_TURNSTILE_API_URL")),
+            "{err}"
+        );
+        assert!(
+            err.0.iter().any(|p| p.contains("DEVTAB_MAIL_ADMINS")),
+            "{err}"
+        );
     }
 
     #[test]

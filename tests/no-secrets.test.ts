@@ -25,6 +25,8 @@ const allowed = new Set([
   'DEVTAB_GUEST_CHECKOUT',
   // Stripe's page or its form in a modal; not a secret.
   'DEVTAB_STRIPE_CHECKOUT_UI',
+  // Cloudflare Turnstile's site key for the form on /uninstalled/: public, every visitor's page carries it.
+  'DEVTAB_TURNSTILE_SITE_KEY',
   'SITE_URL',
   // The GA4 measurement id, a build value that every visitor's page carries anyway.
   'PUBLIC_GA_ID',

@@ -25,7 +25,8 @@ import { repos } from '../src/lib/repos.ts';
 import { serverPages } from '../src/lib/serverPages.ts';
 import { siteUrl } from '../src/lib/site.ts';
 import { storeUrl } from '../src/lib/store.ts';
-import { CLOUDFLARE_CSP } from '../src/lib/cloudflare.ts';
+import { CLOUDFLARE_CSP, TURNSTILE_SCRIPT } from '../src/lib/cloudflare.ts';
+import { commentMax, emailMax, FEEDBACK_PATH, feedbackQuestions } from '../src/lib/uninstallFeedback.ts';
 import { cspProblems, directives, metaPolicy } from './csp.ts';
 import type { LiveManifest } from '../src/lib/tools/live.ts';
 import { STRIPE_CSP } from '../src/lib/checkout.ts';
@@ -548,13 +549,14 @@ test('every server page exists in every locale, with its language, canonical URL
   }
 });
 
-test('/uninstalled/ thanks, links the extension’s Issues and the store, has no form and is the same for everyone', async () => {
+test('/uninstalled/ thanks, links the extension’s Issues and the store, is the same for everyone and, without a Turnstile site key, has no form', async () => {
   for (const locale of locales) {
     const t = catalogues[locale].pages.uninstalled;
     const { status, headers, html } = await get(pathOf(locale, 'uninstalled/'));
     assert.equal(status, 200, locale);
     assert.equal(headers.get('cache-control'), 'public, max-age=300', locale);
     assert.equal(tags(html, 'form').length, 0, `${locale}: no form`);
+    assert.ok(!html.includes(TURNSTILE_SCRIPT), `${locale}: no Turnstile`);
     const page = text(html);
     assert.ok(page.includes(t.thanks), `${locale}: the thanks`);
     const links = tags(html, 'a').map(a => [a.get('href'), a.get('rel')]);
@@ -580,6 +582,87 @@ test('/uninstalled/ thanks, links the extension’s Issues and the store, has no
       links.some(([href]) => href === '/docs/companion/install/#remove'),
       `${locale}: the guide's Remove section`,
     );
+  }
+});
+
+test('/uninstalled/ with a Turnstile site key has the form: every question of the file, a comment, an address, the widget, and why it cannot send without JavaScript', async () => {
+  const siteKey = '1x00000000000000000000AA';
+  const site = await startSite(undefined, { DEVTAB_TURNSTILE_SITE_KEY: siteKey });
+  for (const locale of locales) {
+    const t = catalogues[locale].pages.uninstalled;
+    const words = t.form.questions as Record<string, { question: string; answers: Record<string, string> }>;
+    const response = await fetch(`${site}${pathOf(locale, 'uninstalled/')}?v=0.2.0`);
+    const html = await response.text();
+    assert.equal(response.status, 200, locale);
+    // The version is read by the page's script from the address: the page stays the same for everyone.
+    assert.equal(response.headers.get('cache-control'), 'public, max-age=300', locale);
+    assert.equal(response.headers.get('set-cookie'), null, `${locale}: no cookie`);
+    assert.ok(!html.includes('0.2.0'), `${locale}: the version is not in the markup`);
+    // The thanks and the links stay.
+    assert.ok(text(html).includes(t.thanks), `${locale}: the thanks`);
+    assert.ok(
+      tags(html, 'a').some(a => a.get('href') === `${repos.extension}/issues`),
+      `${locale}: the extension's Issues`,
+    );
+
+    const [form] = tags(html, 'form');
+    assert.ok(form, `${locale}: a form`);
+    assert.equal(form.get('id'), 'uninstall-feedback', locale);
+    assert.equal(form.get('data-path'), FEEDBACK_PATH, locale);
+    assert.equal(form.get('data-sitekey'), siteKey, locale);
+    assert.equal(form.get('data-language'), locale.toLowerCase(), locale);
+    assert.equal(form.get('data-locale'), locale, locale);
+    assert.equal(form.get('action'), undefined, `${locale}: the script posts it, the form itself goes nowhere`);
+    const inputs = tags(html, 'input');
+    for (const question of feedbackQuestions) {
+      assert.ok(text(html).includes(words[question.id].question), `${locale}: ${question.id}`);
+      if (question.multiple) {
+        assert.deepEqual(
+          inputs
+            .filter(input => input.get('name') === question.id)
+            .map(input => [input.get('type'), input.get('value')]),
+          question.answers.map(answer => ['checkbox', answer.id]),
+          `${locale}: the answers to ${question.id}`,
+        );
+      } else {
+        const options =
+          new RegExp(`<select[^>]*name="${question.id}"[^>]*>([\\s\\S]*?)</select>`).exec(html)?.[1] ?? '';
+        assert.deepEqual(
+          tags(options, 'option').map(option => option.get('value')),
+          ['', ...question.answers.map(answer => answer.id)],
+          `${locale}: the answers to ${question.id}, none chosen first`,
+        );
+      }
+      for (const answer of question.answers) {
+        assert.ok(text(html).includes(words[question.id].answers[answer.id]), `${locale}: ${answer.id}`);
+      }
+    }
+    const [comment] = tags(html, 'textarea');
+    assert.equal(comment?.get('name'), 'comment', locale);
+    assert.equal(comment?.get('maxlength'), String(commentMax), locale);
+    const email = inputs.find(input => input.get('name') === 'email');
+    assert.deepEqual([email?.get('type'), email?.get('maxlength')], ['email', String(emailMax)], locale);
+    assert.equal(
+      tags(html, 'button')
+        .find(b => b.get('type') === 'submit')
+        ?.has('disabled'),
+      true,
+      `${locale}: disabled`,
+    );
+    assert.ok(html.includes(`<noscript>`), `${locale}: a line without JavaScript`);
+    assert.ok(text(html).includes(t.form.noScript), `${locale}: why it cannot send`);
+    assert.ok(
+      tags(html, 'a').some(a => a.get('href') === `${pathOf(locale, 'privacy/')}`),
+      `${locale}: the privacy policy`,
+    );
+    // Turnstile's script from the host the policy already allows, rendered by the page's own.
+    const scripts = tags(html, 'script').map(script => script.get('src'));
+    assert.ok(scripts.includes(TURNSTILE_SCRIPT), `${locale}: Turnstile's script`);
+    const policy = response.headers.get('content-security-policy') ?? undefined;
+    assert.deepEqual(cspProblems(html, policy), [], `${locale}: content security policy`);
+    const found = directives(policy ?? metaPolicy(html) ?? '');
+    assert.ok(found.get('script-src')?.includes('https://challenges.cloudflare.com'), `${locale}: script-src`);
+    assert.ok(found.get('frame-src')?.includes('https://challenges.cloudflare.com'), `${locale}: frame-src`);
   }
 });
 

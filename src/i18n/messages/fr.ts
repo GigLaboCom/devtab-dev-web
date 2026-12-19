@@ -357,6 +357,88 @@ export default {
       backLink: 'Ajouter de nouveau DevTab.Dev depuis le Chrome Web Store',
       companion: 'Vous aviez aussi installé l’app compagnon ? Elle reste sur votre ordinateur : {link}.',
       companionLink: 'comment la supprimer',
+      /**
+       * The form after removal (src/components/UninstallFeedback.astro), shown when the deployment has a Turnstile
+       * site key: each question and answer by its id in config/uninstall-feedback.json, whose English words the
+       * English ones equal (tests/uninstall-feedback.test.ts). Draft texts, awaiting the owner.
+       */
+      form: {
+        heading: 'Dites-nous pourquoi vous l’avez supprimée',
+        intro:
+          'Toutes les questions sont facultatives : répondez à au moins une, ou écrivez un commentaire. Cela nous aide à corriger ce qui n’a pas fonctionné.',
+        several: 'Plusieurs choix possibles.',
+        notChosen: 'Non choisi',
+        questions: {
+          reasons: {
+            question: 'Pourquoi avez-vous supprimé DevTab.Dev ?',
+            answers: {
+              not_working: 'Elle ne fonctionnait pas',
+              companion: 'Configurer l’app compagnon était trop compliqué',
+              terminal: 'Le terminal ne fonctionnait pas chez moi',
+              projects: 'Les projets ne fonctionnaient pas chez moi',
+              missing_feature: 'Il manque une fonctionnalité dont j’ai besoin',
+              other_tool: 'J’utilise un autre outil',
+              not_needed: 'Je n’en ai plus besoin',
+              other: 'Autre chose',
+            },
+          },
+          stage: {
+            question: 'À quel moment a-t-elle cessé de fonctionner pour vous ?',
+            answers: {
+              install: 'L’installation de l’extension',
+              start_page: 'La page du nouvel onglet',
+              tools: 'Les outils',
+              companion: 'L’installation ou la connexion de l’app compagnon',
+              projects: 'L’ouverture de mes projets',
+              terminal: 'Le terminal',
+              pro: 'L’achat ou l’activation de Pro',
+              none: 'Elle n’a pas cessé de fonctionner',
+            },
+          },
+          usage: {
+            question: 'Combien de temps l’avez-vous utilisée ?',
+            answers: {
+              under_day: 'Moins d’un jour',
+              days: 'Quelques jours',
+              weeks: 'Quelques semaines',
+              months: 'Des mois',
+            },
+          },
+          comeback: {
+            question: 'Qu’est-ce qui vous ferait revenir ?',
+            answers: {
+              easier_setup: 'Une configuration plus simple',
+              fixes: 'Une correction de ce qui n’a pas fonctionné',
+              missing_feature: 'La fonctionnalité qui me manque',
+              lower_price: 'Un prix plus bas pour Pro',
+              better_docs: 'Une documentation plus claire',
+              nothing: 'Rien, j’en ai fini avec elle',
+            },
+          },
+        },
+        comment: 'Autre chose à nous dire ?',
+        commentNote: 'Jusqu’à {max} caractères.',
+        email: 'Adresse e-mail (seulement si vous voulez une réponse)',
+        emailNote: 'Uniquement pour vous répondre : elle n’est ajoutée à aucune liste de diffusion.',
+        privacy:
+          'Vos réponses, la langue de la page, la version de l’extension, votre navigateur et votre adresse IP sont envoyés par e-mail aux personnes qui font DevTab.Dev, et Cloudflare Turnstile vérifie que vous n’êtes pas un robot. {link}.',
+        privacyLink: 'Politique de confidentialité',
+        noScript:
+          'L’envoi de ce formulaire nécessite JavaScript, désactivé dans ce navigateur : il vérifie que vous n’êtes pas un robot. Vous pouvez toujours signaler un problème sur GitHub.',
+        send: 'Envoyer',
+        sending: 'Envoi…',
+        sent: 'Merci : vos réponses ont été envoyées.',
+        errorNoAnswer: 'Répondez à au moins une question ou écrivez un commentaire.',
+        errorWait: 'Attendez la fin de la vérification anti-robot, puis envoyez de nouveau.',
+        errorWidget:
+          'La vérification anti-robot ne s’est pas chargée : le formulaire ne peut pas être envoyé. Vous pouvez toujours signaler un problème sur GitHub.',
+        errorInvalid: 'Quelque chose ne va pas dans le formulaire : vérifiez l’adresse e-mail.',
+        errorVerification: 'La vérification anti-robot a échoué. Réessayez.',
+        errorRate: 'Trop de tentatives. Attendez une minute et réessayez.',
+        errorUnavailable: 'L’envoi n’est pas disponible pour le moment. Réessayez plus tard.',
+        errorMail: 'Vos réponses n’ont pas pu être envoyées pour le moment. Réessayez dans quelques minutes.',
+        errorNetwork: 'Le serveur est injoignable. Vérifiez votre connexion et réessayez.',
+      },
     },
     terms: {
       title: 'Conditions d’utilisation',
@@ -500,7 +582,7 @@ export default {
       description:
         'Ce que l’extension DevTab.Dev, son application compagnon et ce site collectent, pourquoi, où et combien de temps c’est conservé, et comment exercer vos droits.',
       heading: 'Politique de confidentialité',
-      updated: 'Dernière mise à jour : 12 décembre 2026',
+      updated: 'Dernière mise à jour : 19 décembre 2026',
       intro:
         'DevTab.Dev est conçu pour garder votre travail sur votre ordinateur. Cette politique explique ce que l’extension, son application compagnon et ce site font des données, et le peu que nous recevons.',
       sections: [
@@ -592,6 +674,16 @@ export default {
           items: [],
         },
         {
+          heading: 'Avis après la suppression de l’extension',
+          paragraphs: [
+            'Lorsque vous supprimez l’extension, Chrome ouvre une page de ce site. Son adresse contient le numéro de version de l’extension et rien d’autre sur vous ou votre installation.',
+            'Sur cette page, vous pouvez répondre à quelques questions sur la raison de la suppression ; toutes sont facultatives. Si vous envoyez le formulaire, vos réponses, votre commentaire, l’adresse e-mail que vous pouvez laisser, la langue de la page, la version de l’extension, le nom et la version de votre navigateur, votre adresse IP et l’heure sont envoyés par e-mail, via notre service de messagerie, aux personnes qui font DevTab.Dev. Nous les utilisons uniquement pour comprendre ce qui n’a pas fonctionné et, si vous avez laissé une adresse, pour vous répondre ; l’adresse n’est ajoutée à aucune liste de diffusion.',
+            'Avant l’envoi du formulaire, Cloudflare Turnstile vérifie que vous n’êtes pas un robot. Il s’exécute dans un cadre de Cloudflare sur cette page, et notre serveur confirme sa réponse auprès de Cloudflare en lui transmettant votre adresse IP.',
+            'Nous ne conservons pas les réponses dans notre base de données : elles n’existent que sous la forme des e-mails que reçoit l’équipe. Le journal de notre serveur ne garde qu’un numéro de requête et le nombre d’e-mails envoyés. Aucune durée de conservation n’est encore fixée pour ces e-mails ; pour faire supprimer le vôtre, écrivez à {email}.',
+          ],
+          items: [],
+        },
+        {
           heading: 'Statistiques et cookies',
           paragraphs: [
             'Ce site peut utiliser Google Analytics 4, qui peut être chargé via Google Tag Manager, pour compter les visites. Tant que vous n’autorisez pas les statistiques, il ne reçoit que des pings sans cookie, sans identifiant. Les visiteurs de l’UE sont interrogés d’abord ; pour savoir si vous en êtes, le site interroge notre propre serveur, qui ne répond que par oui ou par non. La politique relative aux cookies énumère chaque cookie et chaque valeur stockée, et vous pouvez y modifier votre choix.',
@@ -617,13 +709,14 @@ export default {
             'Supabase : notre base de données et la connexion ;',
             'Google : la connexion avec Google si vous la choisissez, et Google Analytics et Google Tag Manager si vous les autorisez ;',
             'Stripe (et Link, lorsque Stripe vend l’abonnement) : les paiements ;',
+            'Cloudflare : la vérification anti-robot (Turnstile) du formulaire après la suppression de l’extension ;',
             'notre hébergeur, notre service de messagerie et des sauvegardes chiffrées.',
           ],
         },
         {
           heading: 'Combien de temps nous les conservons',
           paragraphs: [
-            'Votre compte et vos licences, tant que vous gardez le compte ; les événements de paiement, 90 jours ; les justificatifs d’achat, aussi longtemps que la loi l’exige. Ce que l’extension et l’application compagnon stockent reste sur votre ordinateur jusqu’à ce que vous le supprimiez.',
+            'Votre compte et vos licences, tant que vous gardez le compte ; les événements de paiement, 90 jours ; les justificatifs d’achat, aussi longtemps que la loi l’exige ; les e-mails d’avis après la suppression de l’extension, sans durée fixée pour l’instant. Ce que l’extension et l’application compagnon stockent reste sur votre ordinateur jusqu’à ce que vous le supprimiez.',
           ],
           items: [],
         },
@@ -732,6 +825,13 @@ export default {
           name: 'devtab-scratches',
           purpose: 'Les brouillons que vous gardez sur la page des brouillons (IndexedDB) ; jamais envoyés nulle part',
           duration: 'Jusqu’à ce que vous les supprimiez',
+          category: 'Essentiels',
+        },
+        turnstile: {
+          name: 'Cloudflare Turnstile',
+          purpose:
+            'Vérifie que vous n’êtes pas un robot avant l’envoi du formulaire après la suppression de l’extension ; il s’exécute dans un cadre de challenges.cloudflare.com, et ce site ne dépose aucun cookie pour lui. Ce que Cloudflare conserve dans ce cadre relève de la politique de confidentialité de Cloudflare',
+          duration: 'Fixée par Cloudflare',
           category: 'Essentiels',
         },
         ga: {

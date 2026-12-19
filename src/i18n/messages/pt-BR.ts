@@ -345,6 +345,88 @@ export default {
       backLink: 'Adicione o DevTab.Dev de volta pela Chrome Web Store',
       companion: 'Instalou também o app complementar? Ele continua no seu computador: {link}.',
       companionLink: 'veja como removê-lo',
+      /**
+       * The form after removal (src/components/UninstallFeedback.astro), shown when the deployment has a Turnstile
+       * site key: each question and answer by its id in config/uninstall-feedback.json, whose English words the
+       * English ones equal (tests/uninstall-feedback.test.ts). Draft texts, awaiting the owner.
+       */
+      form: {
+        heading: 'Conte por que você o removeu',
+        intro:
+          'Todas as perguntas são opcionais: responda pelo menos uma ou escreva um comentário. Isso nos ajuda a corrigir o que não funcionou.',
+        several: 'Você pode escolher mais de uma.',
+        notChosen: 'Não escolhido',
+        questions: {
+          reasons: {
+            question: 'Por que você removeu o DevTab.Dev?',
+            answers: {
+              not_working: 'Não funcionou',
+              companion: 'Configurar o app complementar foi difícil demais',
+              terminal: 'O terminal não funcionou para mim',
+              projects: 'Os projetos não funcionaram para mim',
+              missing_feature: 'Falta um recurso de que preciso',
+              other_tool: 'Uso outra ferramenta',
+              not_needed: 'Não preciso mais dele',
+              other: 'Outro motivo',
+            },
+          },
+          stage: {
+            question: 'Em que ponto parou de funcionar para você?',
+            answers: {
+              install: 'Na instalação da extensão',
+              start_page: 'Na página de nova guia',
+              tools: 'Nas ferramentas',
+              companion: 'Na instalação ou conexão do app complementar',
+              projects: 'Ao abrir meus projetos',
+              terminal: 'No terminal',
+              pro: 'Na compra ou ativação do Pro',
+              none: 'Não parou de funcionar',
+            },
+          },
+          usage: {
+            question: 'Por quanto tempo você o usou?',
+            answers: {
+              under_day: 'Menos de um dia',
+              days: 'Alguns dias',
+              weeks: 'Algumas semanas',
+              months: 'Meses',
+            },
+          },
+          comeback: {
+            question: 'O que faria você voltar?',
+            answers: {
+              easier_setup: 'Uma configuração mais fácil',
+              fixes: 'Uma correção do que não funcionou',
+              missing_feature: 'O recurso que me falta',
+              lower_price: 'Um preço menor para o Pro',
+              better_docs: 'Uma documentação mais clara',
+              nothing: 'Nada, já terminei com ele',
+            },
+          },
+        },
+        comment: 'Quer nos contar mais alguma coisa?',
+        commentNote: 'Até {max} caracteres.',
+        email: 'Endereço de e-mail (só se você quiser resposta)',
+        emailNote: 'Só para responder a você: ele não entra em nenhuma lista de e-mails.',
+        privacy:
+          'Suas respostas, o idioma da página, a versão da extensão, seu navegador e seu endereço IP vão por e-mail para as pessoas que fazem o DevTab.Dev, e o Cloudflare Turnstile verifica que você não é um robô. {link}.',
+        privacyLink: 'Política de privacidade',
+        noScript:
+          'Enviar este formulário requer JavaScript, que está desativado neste navegador: ele verifica que você não é um robô. Você ainda pode relatar um problema no GitHub.',
+        send: 'Enviar',
+        sending: 'Enviando…',
+        sent: 'Obrigado: suas respostas foram enviadas.',
+        errorNoAnswer: 'Responda pelo menos uma pergunta ou escreva um comentário.',
+        errorWait: 'Aguarde o fim da verificação de que você não é um robô e envie de novo.',
+        errorWidget:
+          'A verificação de que você não é um robô não carregou, então o formulário não pode ser enviado. Você ainda pode relatar um problema no GitHub.',
+        errorInvalid: 'Algo no formulário não está certo: confira o endereço de e-mail.',
+        errorVerification: 'A verificação de que você não é um robô falhou. Tente de novo.',
+        errorRate: 'Tentativas demais. Aguarde um minuto e tente de novo.',
+        errorUnavailable: 'O envio não está disponível agora. Tente mais tarde.',
+        errorMail: 'Não foi possível enviar suas respostas agora. Tente de novo em alguns minutos.',
+        errorNetwork: 'Não foi possível contatar o servidor. Verifique sua conexão e tente de novo.',
+      },
     },
     terms: {
       title: 'Termos de uso',
@@ -488,7 +570,7 @@ export default {
       description:
         'O que a extensão DevTab.Dev, seu app complementar e este site coletam, por quê, onde é guardado e por quanto tempo, e como exercer seus direitos.',
       heading: 'Política de privacidade',
-      updated: 'Última atualização: 12 de dezembro de 2026',
+      updated: 'Última atualização: 19 de dezembro de 2026',
       intro:
         'O DevTab.Dev foi feito para manter seu trabalho no seu computador. Esta política explica o que a extensão, o app complementar dela e este site fazem com dados, e o pouco que recebemos.',
       sections: [
@@ -580,6 +662,16 @@ export default {
           items: [],
         },
         {
+          heading: 'Opinião após remover a extensão',
+          paragraphs: [
+            'Quando você remove a extensão, o Chrome abre uma página deste site. O endereço dela traz o número da versão da extensão e nada mais sobre você ou sua instalação.',
+            'Nessa página você pode responder a algumas perguntas sobre por que a removeu; todas são opcionais. Se você enviar o formulário, suas respostas, seu comentário, o endereço de e-mail que você pode deixar, o idioma da página, a versão da extensão, o nome e a versão do seu navegador, seu endereço IP e o horário vão por e-mail, pelo nosso serviço de e-mail, para as pessoas que fazem o DevTab.Dev. Nós os usamos apenas para entender o que não funcionou e, se você deixou um endereço, para responder a você; o endereço não entra em nenhuma lista de e-mails.',
+            'Antes de o formulário ser enviado, o Cloudflare Turnstile verifica que você não é um robô. Ele roda em um quadro da Cloudflare nessa página, e nosso servidor confirma a resposta dele com a Cloudflare, repassando seu endereço IP.',
+            'Não guardamos as respostas no nosso banco de dados: elas existem apenas como os e-mails que a equipe recebe. O registro do nosso servidor guarda apenas um número da solicitação e quantos e-mails foram enviados. Ainda não há prazo definido para guardar esses e-mails; para que o seu seja excluído, escreva para {email}.',
+          ],
+          items: [],
+        },
+        {
           heading: 'Análise e cookies',
           paragraphs: [
             'Este site pode usar o Google Analytics 4, que pode ser carregado pelo Google Tag Manager, para contar visitas. Até você permitir a análise, ele recebe apenas pings sem cookies, sem identificador. Visitantes da UE são consultados primeiro; para saber se você é um deles, o site pergunta ao nosso próprio servidor, que responde apenas sim ou não. A política de cookies lista cada cookie e valor armazenado, e nela você pode mudar sua escolha.',
@@ -605,13 +697,14 @@ export default {
             'Supabase: nosso banco de dados e login;',
             'Google: entrar com o Google, se você escolher, e o Google Analytics e o Google Tag Manager, se você permitir;',
             'Stripe (e Link, onde o Stripe vende a assinatura): pagamentos;',
+            'Cloudflare: a verificação de que você não é um robô (Turnstile) no formulário após remover a extensão;',
             'nosso provedor de hospedagem, nosso serviço de e-mail e backups criptografados.',
           ],
         },
         {
           heading: 'Por quanto tempo guardamos',
           paragraphs: [
-            'Sua conta e licenças, enquanto você mantiver a conta; eventos de pagamento, 90 dias; registros de compras, pelo tempo que a lei exigir. O que a extensão e o app complementar armazenam fica no seu computador até você apagar.',
+            'Sua conta e licenças, enquanto você mantiver a conta; eventos de pagamento, 90 dias; registros de compras, pelo tempo que a lei exigir; os e-mails de opinião após remover a extensão, sem prazo definido por enquanto. O que a extensão e o app complementar armazenam fica no seu computador até você apagar.',
           ],
           items: [],
         },
@@ -720,6 +813,13 @@ export default {
           purpose:
             'Os rascunhos que você guarda na página de rascunhos (IndexedDB); nunca são enviados para lugar nenhum',
           duration: 'Até você excluí-los',
+          category: 'Essenciais',
+        },
+        turnstile: {
+          name: 'Cloudflare Turnstile',
+          purpose:
+            'Verifica que você não é um robô antes do envio do formulário após remover a extensão; roda em um quadro de challenges.cloudflare.com, e este site não define nenhum cookie para ele. O que a Cloudflare guarda nesse quadro segue a política de privacidade da Cloudflare',
+          duration: 'Definida pela Cloudflare',
           category: 'Essenciais',
         },
         ga: {

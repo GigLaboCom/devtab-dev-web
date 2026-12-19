@@ -349,6 +349,88 @@ export default {
       backLink: 'Vuelve a añadir DevTab.Dev desde la Chrome Web Store',
       companion: '¿También has instalado la app complementaria? Sigue en tu ordenador: {link}.',
       companionLink: 'cómo eliminarla',
+      /**
+       * The form after removal (src/components/UninstallFeedback.astro), shown when the deployment has a Turnstile
+       * site key: each question and answer by its id in config/uninstall-feedback.json, whose English words the
+       * English ones equal (tests/uninstall-feedback.test.ts). Draft texts, awaiting the owner.
+       */
+      form: {
+        heading: 'Cuéntanos por qué lo eliminaste',
+        intro:
+          'Todas las preguntas son opcionales: responde al menos una o escribe un comentario. Nos ayuda a arreglar lo que no funcionó.',
+        several: 'Puedes elegir varias.',
+        notChosen: 'Sin elegir',
+        questions: {
+          reasons: {
+            question: '¿Por qué eliminaste DevTab.Dev?',
+            answers: {
+              not_working: 'No funcionaba',
+              companion: 'Configurar la app complementaria era demasiado difícil',
+              terminal: 'El terminal no me funcionó',
+              projects: 'Los proyectos no me funcionaron',
+              missing_feature: 'Falta una función que necesito',
+              other_tool: 'Uso otra herramienta',
+              not_needed: 'Ya no lo necesito',
+              other: 'Otra cosa',
+            },
+          },
+          stage: {
+            question: '¿En qué punto dejó de funcionarte?',
+            answers: {
+              install: 'Al instalar la extensión',
+              start_page: 'En la página de nueva pestaña',
+              tools: 'En las herramientas',
+              companion: 'Al instalar o conectar la app complementaria',
+              projects: 'Al abrir mis proyectos',
+              terminal: 'En el terminal',
+              pro: 'Al comprar o activar Pro',
+              none: 'No dejó de funcionar',
+            },
+          },
+          usage: {
+            question: '¿Cuánto tiempo lo usaste?',
+            answers: {
+              under_day: 'Menos de un día',
+              days: 'Unos días',
+              weeks: 'Unas semanas',
+              months: 'Meses',
+            },
+          },
+          comeback: {
+            question: '¿Qué te haría volver?',
+            answers: {
+              easier_setup: 'Una configuración más sencilla',
+              fixes: 'Que se arregle lo que no funcionó',
+              missing_feature: 'La función que echo en falta',
+              lower_price: 'Un precio más bajo para Pro',
+              better_docs: 'Una documentación más clara',
+              nothing: 'Nada, ya terminé con él',
+            },
+          },
+        },
+        comment: '¿Algo más que quieras contarnos?',
+        commentNote: 'Hasta {max} caracteres.',
+        email: 'Correo electrónico (solo si quieres respuesta)',
+        emailNote: 'Solo para responderte: no se añade a ninguna lista de correo.',
+        privacy:
+          'Tus respuestas, el idioma de la página, la versión de la extensión, tu navegador y tu dirección IP llegan por correo a las personas que hacen DevTab.Dev, y Cloudflare Turnstile comprueba que no eres un bot. {link}.',
+        privacyLink: 'Política de privacidad',
+        noScript:
+          'Para enviar este formulario hace falta JavaScript, que está desactivado en este navegador: comprueba que no eres un bot. Aun así puedes informar de un problema en GitHub.',
+        send: 'Enviar',
+        sending: 'Enviando…',
+        sent: 'Gracias: tus respuestas se han enviado.',
+        errorNoAnswer: 'Responde al menos una pregunta o escribe un comentario.',
+        errorWait: 'Espera a que termine la comprobación de que no eres un bot y vuelve a enviar.',
+        errorWidget:
+          'La comprobación de que no eres un bot no se cargó, así que el formulario no se puede enviar. Aun así puedes informar de un problema en GitHub.',
+        errorInvalid: 'Algo no está bien en el formulario: revisa el correo electrónico.',
+        errorVerification: 'La comprobación de que no eres un bot no se superó. Inténtalo de nuevo.',
+        errorRate: 'Demasiados intentos. Espera un minuto y vuelve a intentarlo.',
+        errorUnavailable: 'El envío no está disponible ahora mismo. Inténtalo más tarde.',
+        errorMail: 'No se pudieron enviar tus respuestas ahora mismo. Inténtalo dentro de unos minutos.',
+        errorNetwork: 'No se pudo contactar con el servidor. Revisa tu conexión y vuelve a intentarlo.',
+      },
     },
     terms: {
       title: 'Condiciones de uso',
@@ -492,7 +574,7 @@ export default {
       description:
         'Qué recogen la extensión DevTab.Dev, su aplicación y este sitio web, para qué, dónde se guarda, durante cuánto tiempo y cómo ejercer tus derechos.',
       heading: 'Política de privacidad',
-      updated: 'Última actualización: 12 de diciembre de 2026',
+      updated: 'Última actualización: 19 de diciembre de 2026',
       intro:
         'DevTab.Dev está pensado para que tu trabajo se quede en tu ordenador. Esta política explica qué hacen con los datos la extensión, su aplicación complementaria y este sitio web, y lo poco que recibimos.',
       sections: [
@@ -584,6 +666,16 @@ export default {
           items: [],
         },
         {
+          heading: 'Opinión tras eliminar la extensión',
+          paragraphs: [
+            'Cuando eliminas la extensión, Chrome abre una página de este sitio web. Su dirección lleva el número de versión de la extensión y nada más sobre ti o tu instalación.',
+            'En esa página puedes responder a unas preguntas sobre por qué la eliminaste; todas son opcionales. Si envías el formulario, tus respuestas, tu comentario, la dirección de correo que puedes dejar, el idioma de la página, la versión de la extensión, el nombre y la versión de tu navegador, tu dirección IP y la hora llegan por correo, a través de nuestro servicio de correo, a las personas que hacen DevTab.Dev. Solo los usamos para saber qué no funcionó y, si dejaste una dirección, para responderte; la dirección no se añade a ninguna lista de correo.',
+            'Antes de enviar el formulario, Cloudflare Turnstile comprueba que no eres un bot. Funciona en un marco de Cloudflare en esa página, y nuestro servidor confirma su respuesta con Cloudflare, al que pasa tu dirección IP.',
+            'No guardamos las respuestas en nuestra base de datos: solo existen como los correos que recibe el equipo. El registro de nuestro servidor guarda solo un número de la solicitud y cuántos correos se enviaron. Aún no hay un plazo fijado para conservar esos correos; para que borremos el tuyo, escribe a {email}.',
+          ],
+          items: [],
+        },
+        {
           heading: 'Analíticas y cookies',
           paragraphs: [
             'Este sitio web puede usar Google Analytics 4, que puede cargarse mediante Google Tag Manager, para contar las visitas. Hasta que permitas las analíticas, solo recibe pings sin cookies, sin identificador. A los visitantes de la UE se les pregunta primero; para saber si lo eres, el sitio web consulta a nuestro propio servidor, que responde solo sí o no. La política de cookies enumera cada cookie y cada valor almacenado, y allí puedes cambiar tu elección.',
@@ -609,13 +701,14 @@ export default {
             'Supabase: nuestra base de datos y el inicio de sesión;',
             'Google: el inicio de sesión con Google, si lo eliges, y Google Analytics y Google Tag Manager, si los permites;',
             'Stripe (y Link, cuando Stripe vende la suscripción): los pagos;',
+            'Cloudflare: la comprobación de que no eres un bot (Turnstile) en el formulario tras eliminar la extensión;',
             'nuestro proveedor de alojamiento, nuestro servicio de correo y las copias de seguridad cifradas.',
           ],
         },
         {
           heading: 'Cuánto tiempo los conservamos',
           paragraphs: [
-            'Tu cuenta y tus licencias, mientras conserves la cuenta; los eventos de pago, 90 días; los registros de compras, durante el tiempo que exija la ley. Lo que guardan la extensión y la aplicación complementaria se queda en tu ordenador hasta que lo borres.',
+            'Tu cuenta y tus licencias, mientras conserves la cuenta; los eventos de pago, 90 días; los registros de compras, durante el tiempo que exija la ley; los correos de opinión tras eliminar la extensión, sin plazo fijado por ahora. Lo que guardan la extensión y la aplicación complementaria se queda en tu ordenador hasta que lo borres.',
           ],
           items: [],
         },
@@ -723,6 +816,13 @@ export default {
           name: 'devtab-scratches',
           purpose: 'Los borradores que guardas en la página de borradores (IndexedDB); nunca se envían a ningún sitio',
           duration: 'Hasta que los elimines',
+          category: 'Necesarias',
+        },
+        turnstile: {
+          name: 'Cloudflare Turnstile',
+          purpose:
+            'Comprueba que no eres un bot antes de enviar el formulario tras eliminar la extensión; funciona en un marco de challenges.cloudflare.com y este sitio no pone ninguna cookie para él. Lo que Cloudflare guarda en ese marco se rige por la política de privacidad de Cloudflare',
+          duration: 'La fija Cloudflare',
           category: 'Necesarias',
         },
         ga: {

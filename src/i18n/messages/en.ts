@@ -354,6 +354,88 @@ const en = {
       backLink: 'Add DevTab.Dev back from the Chrome Web Store',
       companion: 'Installed the companion app too? It stays on your computer: {link}.',
       companionLink: 'how to remove it',
+      /**
+       * The form after removal (src/components/UninstallFeedback.astro), shown when the deployment has a Turnstile
+       * site key: each question and answer by its id in config/uninstall-feedback.json, whose English words the
+       * English ones equal (tests/uninstall-feedback.test.ts). Draft texts, awaiting the owner.
+       */
+      form: {
+        heading: 'Tell us why you removed it',
+        intro:
+          'Every question is optional: answer at least one, or write a comment. It helps us fix what did not work.',
+        several: 'Choose any that apply.',
+        notChosen: 'Not chosen',
+        questions: {
+          reasons: {
+            question: 'Why did you remove DevTab.Dev?',
+            answers: {
+              not_working: 'It did not work',
+              companion: 'Setting up the companion app was too hard',
+              terminal: 'The terminal did not work for me',
+              projects: 'Projects did not work for me',
+              missing_feature: 'A feature I need is missing',
+              other_tool: 'I use another tool',
+              not_needed: 'I do not need it any more',
+              other: 'Something else',
+            },
+          },
+          stage: {
+            question: 'Where did it stop working for you?',
+            answers: {
+              install: 'Installing the extension',
+              start_page: 'The new tab page',
+              tools: 'The tools',
+              companion: 'Installing or connecting the companion app',
+              projects: 'Opening my projects',
+              terminal: 'The terminal',
+              pro: 'Buying or activating Pro',
+              none: 'It did not stop working',
+            },
+          },
+          usage: {
+            question: 'How long did you use it?',
+            answers: {
+              under_day: 'Less than a day',
+              days: 'A few days',
+              weeks: 'A few weeks',
+              months: 'Months',
+            },
+          },
+          comeback: {
+            question: 'What would bring you back?',
+            answers: {
+              easier_setup: 'An easier setup',
+              fixes: 'A fix for what did not work',
+              missing_feature: 'The feature I am missing',
+              lower_price: 'A lower price for Pro',
+              better_docs: 'Clearer documentation',
+              nothing: 'Nothing, I am done with it',
+            },
+          },
+        },
+        comment: 'Anything else you want to tell us?',
+        commentNote: 'Up to {max} characters.',
+        email: 'E-mail address (only if you want a reply)',
+        emailNote: 'Only to answer you: it joins no mailing list.',
+        privacy:
+          'Your answers, the page’s language, the extension’s version, your browser and your IP address go by e-mail to the people who make DevTab.Dev, and Cloudflare Turnstile checks that you are not a bot. {link}.',
+        privacyLink: 'Privacy policy',
+        noScript:
+          'Sending this form needs JavaScript, which is off in this browser: it checks that you are not a bot. You can still report a problem on GitHub.',
+        send: 'Send',
+        sending: 'Sending…',
+        sent: 'Thank you: your answers were sent.',
+        errorNoAnswer: 'Answer at least one question or write a comment.',
+        errorWait: 'Wait until the check that you are not a bot is done, then send again.',
+        errorWidget:
+          'The check that you are not a bot did not load, so the form cannot be sent. You can still report a problem on GitHub.',
+        errorInvalid: 'Something in the form is not right: check the e-mail address.',
+        errorVerification: 'The check that you are not a bot did not pass. Try again.',
+        errorRate: 'Too many attempts. Wait a minute and try again.',
+        errorUnavailable: 'Sending is not available right now. Try again later.',
+        errorMail: 'Your answers could not be sent right now. Try again in a few minutes.',
+        errorNetwork: 'The server could not be reached. Check your connection and try again.',
+      },
     },
     /**
      * The terms of use, /terms/: working text after the owner's other
@@ -506,7 +588,7 @@ const en = {
       description:
         'What the DevTab.Dev extension, its companion app and this website collect, why, where it is kept and for how long, and how to use your rights.',
       heading: 'Privacy policy',
-      updated: 'Last updated: 12 December 2026',
+      updated: 'Last updated: 19 December 2026',
       intro:
         'DevTab.Dev is built to keep your work on your computer. This policy explains what the extension, its companion app and this website do with data, and what little we receive.',
       sections: [
@@ -595,6 +677,16 @@ const en = {
           items: [],
         },
         {
+          heading: 'Feedback after removing the extension',
+          paragraphs: [
+            'When you remove the extension, Chrome opens a page of this website. Its address carries the extension’s version number and nothing else about you or your installation.',
+            'On that page you may answer a few questions about why you removed it; every one is optional. If you send the form, your answers, your comment, the e-mail address you may leave, the page’s language, the extension’s version, your browser’s name and version, your IP address and the time go by e-mail, through our mail service, to the people who make DevTab.Dev. We use them only to learn what did not work and, if you left an address, to answer you; the address is added to no mailing list.',
+            'Before the form is sent, Cloudflare Turnstile checks that you are not a bot. It runs in a frame of Cloudflare on that page, and our server confirms its answer with Cloudflare, passing on your IP address.',
+            'We do not keep the answers in our database: they exist only as the e-mails the team receives. Our server’s log keeps only a number for the request and how many e-mails were sent. No period is set yet for keeping those e-mails; to have yours deleted, write to {email}.',
+          ],
+          items: [],
+        },
+        {
           heading: 'Analytics and cookies',
           paragraphs: [
             'This website may use Google Analytics 4, which may be loaded through Google Tag Manager, to count visits. Until you allow analytics, it receives only cookieless pings, without an identifier. Visitors in the EU are asked first; to know whether you are, the website asks our own server, which answers only yes or no. The cookie policy lists every cookie and stored value, and there you can change your choice.',
@@ -620,13 +712,14 @@ const en = {
             'Supabase: our database and sign-in;',
             'Google: signing in with Google if you choose it, and Google Analytics and Google Tag Manager if you allow them;',
             'Stripe (and Link, where Stripe sells the subscription): payments;',
+            'Cloudflare: the check that you are not a bot (Turnstile) on the form after removing the extension;',
             'our hosting provider, our mail service, and encrypted backups.',
           ],
         },
         {
           heading: 'How long we keep it',
           paragraphs: [
-            'Your account and licences, for as long as you keep the account; payment events, 90 days; records of purchases, for as long as the law requires. What the extension and the companion app store stays on your computer until you delete it.',
+            'Your account and licences, for as long as you keep the account; payment events, 90 days; records of purchases, for as long as the law requires; the e-mails of the feedback after removing the extension, no period set yet. What the extension and the companion app store stays on your computer until you delete it.',
           ],
           items: [],
         },
@@ -738,6 +831,13 @@ const en = {
           name: 'devtab-scratches',
           purpose: 'The scratches you keep on the scratches page (IndexedDB); never sent anywhere',
           duration: 'Until you delete them',
+          category: 'Essential',
+        },
+        turnstile: {
+          name: 'Cloudflare Turnstile',
+          purpose:
+            'Checks that you are not a bot before the form after removing the extension is sent; it runs in a frame of challenges.cloudflare.com, and this site sets no cookie for it. What Cloudflare keeps in that frame is covered by Cloudflare’s privacy policy',
+          duration: 'Set by Cloudflare',
           category: 'Essential',
         },
         ga: {

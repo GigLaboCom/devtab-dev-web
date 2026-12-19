@@ -1,0 +1,23 @@
+{{- /* DevTab.Dev, admin-uninstall-feedback (en): to each admin (DEVTAB_MAIL_ADMINS, else DEVTAB_MAIL_OWNER) when someone sends the form on /uninstalled/ after removing the extension; sent at once, never queued, and nothing goes to the person. Data (api/src/feedback.rs, Feedback::mail_data): .Tx.Data.reasons, stage, usage, comeback (the English answers, "; " between them, "not given" when none), first_reason and more_reasons (for the subject), comment and email ("not given" when empty), reply ("yes" when the person left an address, which is then the mail's Reply-To), version, locale (the page's language), request_id, ip, user_agent, submitted_at, site_url. The questions are those of config/uninstall-feedback.json. */ -}}
+<!doctype html>
+<html lang="en">
+  <body>
+    <h1>Feedback after removing DevTab.Dev</h1>
+    <p>Why did you remove DevTab.Dev? <strong>{{ .Tx.Data.reasons }}</strong></p>
+    <p>Where did it stop working for you? <strong>{{ .Tx.Data.stage }}</strong></p>
+    <p>How long did you use it? <strong>{{ .Tx.Data.usage }}</strong></p>
+    <p>What would bring you back? <strong>{{ .Tx.Data.comeback }}</strong></p>
+    <p>Anything else you want to tell us?</p>
+    <pre class="text" style="margin:0 0 16px;padding:12px 14px;white-space:pre-wrap;word-break:break-word;font:400 15px/1.6 Inter,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#0b0f15;border:1px solid #dfe5e6;border-radius:10px;">{{ .Tx.Data.comment }}</pre>
+    <p>E-mail address (only if you want a reply): <strong>{{ .Tx.Data.email }}</strong></p>
+    <ul>
+      <li>Version: {{ .Tx.Data.version }}</li>
+      <li>Page language: {{ .Tx.Data.locale }}</li>
+      <li>Request id: {{ .Tx.Data.request_id }}</li>
+      <li>IP address: {{ .Tx.Data.ip }}</li>
+      <li>Browser: {{ .Tx.Data.user_agent }}</li>
+      <li>Sent: {{ .Tx.Data.submitted_at }}</li>
+    </ul>
+    <p><small>From the form on /uninstalled/, through the DevTab.Dev API. {{ if .Tx.Data.reply }}Reply to answer the sender: Reply-To is their address.{{ else }}No address was left: there is no one to reply to.{{ end }} <a href="{{ .Tx.Data.site_url }}">DevTab.Dev</a></small></p>
+  </body>
+</html>
