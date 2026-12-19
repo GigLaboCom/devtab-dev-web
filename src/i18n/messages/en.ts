@@ -338,6 +338,22 @@ const en = {
       errorNotSubscription: 'This licence has no active subscription to switch.',
     },
     /**
+     * After the extension is removed, /uninstalled/: the page Chrome opens
+     * then (the extension's `runtime.setUninstallURL`, nothing in the
+     * address). A short thanks, where to report a problem, the way back to
+     * the store. No form; not indexed. Working text.
+     */
+    uninstalled: {
+      title: 'DevTab.Dev was removed',
+      description: 'DevTab.Dev was removed from your browser. Report what did not work, or add it back from the store.',
+      heading: 'DevTab.Dev was removed',
+      thanks: 'Thank you for trying it.',
+      problem: 'Something did not work? {link}.',
+      problemLink: 'Report a problem on GitHub',
+      back: 'Changed your mind? {link}.',
+      backLink: 'Add DevTab.Dev back from the Chrome Web Store',
+    },
+    /**
      * The terms of use, /terms/: working text after the owner's other
      * product's terms, fitted to this product's facts (plans from the API,
      * the trial without a card, licences, Stripe); awaiting the owner, the

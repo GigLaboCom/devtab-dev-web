@@ -329,6 +329,23 @@ export default {
       switchNothing: 'У вас тариф «{name}»: переходить не на что.',
       errorNotSubscription: 'У этой лицензии нет действующей подписки, с которой можно перейти.',
     },
+    /**
+     * After the extension is removed, /uninstalled/: the page Chrome opens
+     * then (the extension's `runtime.setUninstallURL`, nothing in the
+     * address). A short thanks, where to report a problem, the way back to
+     * the store. No form; not indexed. Working text.
+     */
+    uninstalled: {
+      title: 'Расширение DevTab.Dev удалено',
+      description:
+        'Расширение DevTab.Dev удалено из вашего браузера. Расскажите, что не сработало, или добавьте его снова из магазина.',
+      heading: 'Расширение DevTab.Dev удалено',
+      thanks: 'Спасибо, что попробовали.',
+      problem: 'Что-то не сработало? {link}.',
+      problemLink: 'Сообщите о проблеме на GitHub',
+      back: 'Передумали? {link}.',
+      backLink: 'Добавьте DevTab.Dev снова из Интернет-магазина Chrome',
+    },
     /** /terms/: условия использования; рабочий текст, ждёт владельца. */
     terms: {
       title: 'Условия использования',
