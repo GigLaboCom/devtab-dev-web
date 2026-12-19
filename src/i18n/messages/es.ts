@@ -959,7 +959,7 @@ export default {
       title1: 'Tus proyectos y una terminal,',
       title2: 'desde tu ordenador.',
       body: 'La app complementaria es un programa gratuito que da a la extensión tus repositorios locales y una terminal. Se ejecuta en tu ordenador y no abre ningún puerto de red.',
-      command: 'En macOS y Linux, un solo comando la instala y la deja configurada:',
+      command: 'En macOS y Linux, un solo comando la instala y la configura:',
       preview: 'versión preliminar',
       download: 'Descargar para {system}, {processor}',
       install: 'Cómo instalarla',

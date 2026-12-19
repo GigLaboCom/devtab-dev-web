@@ -959,7 +959,7 @@ export default {
       title1: 'Seus projetos e um terminal,',
       title2: 'do seu computador.',
       body: 'O app complementar é um programa gratuito que dá à extensão seus repositórios locais e um terminal. Ele roda no seu computador e não abre nenhuma porta de rede.',
-      command: 'No macOS e no Linux, um único comando instala e configura o app:',
+      command: 'No macOS e no Linux, um único comando instala e configura o app complementar:',
       preview: 'prévia',
       download: 'Baixar para {system}, {processor}',
       install: 'Como instalar',
