@@ -355,6 +355,8 @@ export default {
       problemLink: 'Signaler un problème sur GitHub',
       back: 'Vous avez changé d’avis ? {link}.',
       backLink: 'Ajouter de nouveau DevTab.Dev depuis le Chrome Web Store',
+      companion: 'Vous aviez aussi installé l’app compagnon ? Elle reste sur votre ordinateur : {link}.',
+      companionLink: 'comment la supprimer',
     },
     terms: {
       title: 'Conditions d’utilisation',

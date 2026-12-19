@@ -352,6 +352,8 @@ export default {
       problemLink: 'Problem auf GitHub melden',
       back: 'Sie haben es sich anders überlegt? {link}.',
       backLink: 'DevTab.Dev wieder aus dem Chrome Web Store hinzufügen',
+      companion: 'Haben Sie auch die Begleit-App installiert? Sie bleibt auf Ihrem Computer: {link}.',
+      companionLink: 'so entfernen Sie sie',
     },
     terms: {
       title: 'Nutzungsbedingungen',

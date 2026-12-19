@@ -3,13 +3,15 @@
  * /uninstalled/: the page Chrome opens after the extension is removed (the
  * extension's `runtime.setUninstallURL`, with nothing of the person or the
  * installation in the address). A short thanks, where to report a problem
- * (the extension's Issues on GitHub, src/lib/repos.ts) and the way back to
- * the store (src/lib/store.ts; without a listing, that line is not there).
+ * (the extension's Issues on GitHub, src/lib/repos.ts), the way back to
+ * the store (src/lib/store.ts; without a listing, that line is not there)
+ * and that the companion stays, with the guide's Remove section.
  * No form and no script; the same for everyone, so caches keep it for five
  * minutes; not indexed (src/lib/serverPages.ts).
  */
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { localeOfParam, messages } from '../../i18n';
+import { docsHrefIn } from '../../lib/docs/links';
 import { repos } from '../../lib/repos';
 import { storeUrl } from '../../lib/store';
 
@@ -27,8 +29,11 @@ const around = (sentence: string): [string, string] => {
   return [before, after];
 };
 const issues = `${repos.extension}/issues`;
+// The companion is a program of its own: removing the extension leaves it. The guide's Remove section, in English.
+const removeCompanion = `${docsHrefIn(locale, 'companion-install')}#remove`;
 const [problemBefore, problemAfter] = around(t.problem);
 const [backBefore, backAfter] = around(t.back);
+const [companionBefore, companionAfter] = around(t.companion);
 ---
 
 <BaseLayout locale={locale} page="uninstalled">
@@ -51,5 +56,12 @@ const [backBefore, backAfter] = around(t.back);
         {backAfter}
       </li>
     )}
+    <li data-uninstalled="companion">
+      {companionBefore}
+      <a href={removeCompanion} class="underline underline-offset-4">
+        {t.companionLink}
+      </a>
+      {companionAfter}
+    </li>
   </ul>
 </BaseLayout>

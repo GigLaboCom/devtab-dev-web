@@ -345,6 +345,8 @@ export default {
       problemLink: 'Сообщите о проблеме на GitHub',
       back: 'Передумали? {link}.',
       backLink: 'Добавьте DevTab.Dev снова из Интернет-магазина Chrome',
+      companion: 'Ставили и компаньон? Он остаётся на компьютере: {link}.',
+      companionLink: 'как его удалить',
     },
     /** /terms/: условия использования; рабочий текст, ждёт владельца. */
     terms: {
