@@ -574,7 +574,7 @@ export default {
       description:
         'Qué recogen la extensión DevTab.Dev, su aplicación y este sitio web, para qué, dónde se guarda, durante cuánto tiempo y cómo ejercer tus derechos.',
       heading: 'Política de privacidad',
-      updated: 'Última actualización: 12 de diciembre de 2026',
+      updated: 'Última actualización: 19 de diciembre de 2026',
       intro:
         'DevTab.Dev está pensado para que tu trabajo se quede en tu ordenador. Esta política explica qué hacen con los datos la extensión, su aplicación complementaria y este sitio web, y lo poco que recibimos.',
       sections: [
@@ -666,6 +666,16 @@ export default {
           items: [],
         },
         {
+          heading: 'Opinión tras eliminar la extensión',
+          paragraphs: [
+            'Cuando eliminas la extensión, Chrome abre una página de este sitio web. Su dirección lleva el número de versión de la extensión y nada más sobre ti o tu instalación.',
+            'En esa página puedes responder a unas preguntas sobre por qué la eliminaste; todas son opcionales. Si envías el formulario, tus respuestas, tu comentario, la dirección de correo que puedes dejar, el idioma de la página, la versión de la extensión, el nombre y la versión de tu navegador, tu dirección IP y la hora llegan por correo, a través de nuestro servicio de correo, a las personas que hacen DevTab.Dev. Solo los usamos para saber qué no funcionó y, si dejaste una dirección, para responderte; la dirección no se añade a ninguna lista de correo.',
+            'Antes de enviar el formulario, Cloudflare Turnstile comprueba que no eres un bot. Funciona en un marco de Cloudflare en esa página, y nuestro servidor confirma su respuesta con Cloudflare, al que pasa tu dirección IP.',
+            'No guardamos las respuestas en nuestra base de datos: solo existen como los correos que recibe el equipo. El registro de nuestro servidor guarda solo un número de la solicitud y cuántos correos se enviaron. Aún no hay un plazo fijado para conservar esos correos; para que borremos el tuyo, escribe a {email}.',
+          ],
+          items: [],
+        },
+        {
           heading: 'Analíticas y cookies',
           paragraphs: [
             'Este sitio web puede usar Google Analytics 4, que puede cargarse mediante Google Tag Manager, para contar las visitas. Hasta que permitas las analíticas, solo recibe pings sin cookies, sin identificador. A los visitantes de la UE se les pregunta primero; para saber si lo eres, el sitio web consulta a nuestro propio servidor, que responde solo sí o no. La política de cookies enumera cada cookie y cada valor almacenado, y allí puedes cambiar tu elección.',
@@ -691,13 +701,14 @@ export default {
             'Supabase: nuestra base de datos y el inicio de sesión;',
             'Google: el inicio de sesión con Google, si lo eliges, y Google Analytics y Google Tag Manager, si los permites;',
             'Stripe (y Link, cuando Stripe vende la suscripción): los pagos;',
+            'Cloudflare: la comprobación de que no eres un bot (Turnstile) en el formulario tras eliminar la extensión;',
             'nuestro proveedor de alojamiento, nuestro servicio de correo y las copias de seguridad cifradas.',
           ],
         },
         {
           heading: 'Cuánto tiempo los conservamos',
           paragraphs: [
-            'Tu cuenta y tus licencias, mientras conserves la cuenta; los eventos de pago, 90 días; los registros de compras, durante el tiempo que exija la ley. Lo que guardan la extensión y la aplicación complementaria se queda en tu ordenador hasta que lo borres.',
+            'Tu cuenta y tus licencias, mientras conserves la cuenta; los eventos de pago, 90 días; los registros de compras, durante el tiempo que exija la ley; los correos de opinión tras eliminar la extensión, sin plazo fijado por ahora. Lo que guardan la extensión y la aplicación complementaria se queda en tu ordenador hasta que lo borres.',
           ],
           items: [],
         },
@@ -805,6 +816,13 @@ export default {
           name: 'devtab-scratches',
           purpose: 'Los borradores que guardas en la página de borradores (IndexedDB); nunca se envían a ningún sitio',
           duration: 'Hasta que los elimines',
+          category: 'Necesarias',
+        },
+        turnstile: {
+          name: 'Cloudflare Turnstile',
+          purpose:
+            'Comprueba que no eres un bot antes de enviar el formulario tras eliminar la extensión; funciona en un marco de challenges.cloudflare.com y este sitio no pone ninguna cookie para él. Lo que Cloudflare guarda en ese marco se rige por la política de privacidad de Cloudflare',
+          duration: 'La fija Cloudflare',
           category: 'Necesarias',
         },
         ga: {

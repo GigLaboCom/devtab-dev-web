@@ -570,7 +570,7 @@ export default {
       description:
         'O que a extensão DevTab.Dev, seu app complementar e este site coletam, por quê, onde é guardado e por quanto tempo, e como exercer seus direitos.',
       heading: 'Política de privacidade',
-      updated: 'Última atualização: 12 de dezembro de 2026',
+      updated: 'Última atualização: 19 de dezembro de 2026',
       intro:
         'O DevTab.Dev foi feito para manter seu trabalho no seu computador. Esta política explica o que a extensão, o app complementar dela e este site fazem com dados, e o pouco que recebemos.',
       sections: [
@@ -662,6 +662,16 @@ export default {
           items: [],
         },
         {
+          heading: 'Opinião após remover a extensão',
+          paragraphs: [
+            'Quando você remove a extensão, o Chrome abre uma página deste site. O endereço dela traz o número da versão da extensão e nada mais sobre você ou sua instalação.',
+            'Nessa página você pode responder a algumas perguntas sobre por que a removeu; todas são opcionais. Se você enviar o formulário, suas respostas, seu comentário, o endereço de e-mail que você pode deixar, o idioma da página, a versão da extensão, o nome e a versão do seu navegador, seu endereço IP e o horário vão por e-mail, pelo nosso serviço de e-mail, para as pessoas que fazem o DevTab.Dev. Nós os usamos apenas para entender o que não funcionou e, se você deixou um endereço, para responder a você; o endereço não entra em nenhuma lista de e-mails.',
+            'Antes de o formulário ser enviado, o Cloudflare Turnstile verifica que você não é um robô. Ele roda em um quadro da Cloudflare nessa página, e nosso servidor confirma a resposta dele com a Cloudflare, repassando seu endereço IP.',
+            'Não guardamos as respostas no nosso banco de dados: elas existem apenas como os e-mails que a equipe recebe. O registro do nosso servidor guarda apenas um número da solicitação e quantos e-mails foram enviados. Ainda não há prazo definido para guardar esses e-mails; para que o seu seja excluído, escreva para {email}.',
+          ],
+          items: [],
+        },
+        {
           heading: 'Análise e cookies',
           paragraphs: [
             'Este site pode usar o Google Analytics 4, que pode ser carregado pelo Google Tag Manager, para contar visitas. Até você permitir a análise, ele recebe apenas pings sem cookies, sem identificador. Visitantes da UE são consultados primeiro; para saber se você é um deles, o site pergunta ao nosso próprio servidor, que responde apenas sim ou não. A política de cookies lista cada cookie e valor armazenado, e nela você pode mudar sua escolha.',
@@ -687,13 +697,14 @@ export default {
             'Supabase: nosso banco de dados e login;',
             'Google: entrar com o Google, se você escolher, e o Google Analytics e o Google Tag Manager, se você permitir;',
             'Stripe (e Link, onde o Stripe vende a assinatura): pagamentos;',
+            'Cloudflare: a verificação de que você não é um robô (Turnstile) no formulário após remover a extensão;',
             'nosso provedor de hospedagem, nosso serviço de e-mail e backups criptografados.',
           ],
         },
         {
           heading: 'Por quanto tempo guardamos',
           paragraphs: [
-            'Sua conta e licenças, enquanto você mantiver a conta; eventos de pagamento, 90 dias; registros de compras, pelo tempo que a lei exigir. O que a extensão e o app complementar armazenam fica no seu computador até você apagar.',
+            'Sua conta e licenças, enquanto você mantiver a conta; eventos de pagamento, 90 dias; registros de compras, pelo tempo que a lei exigir; os e-mails de opinião após remover a extensão, sem prazo definido por enquanto. O que a extensão e o app complementar armazenam fica no seu computador até você apagar.',
           ],
           items: [],
         },
@@ -802,6 +813,13 @@ export default {
           purpose:
             'Os rascunhos que você guarda na página de rascunhos (IndexedDB); nunca são enviados para lugar nenhum',
           duration: 'Até você excluí-los',
+          category: 'Essenciais',
+        },
+        turnstile: {
+          name: 'Cloudflare Turnstile',
+          purpose:
+            'Verifica que você não é um robô antes do envio do formulário após remover a extensão; roda em um quadro de challenges.cloudflare.com, e este site não define nenhum cookie para ele. O que a Cloudflare guarda nesse quadro segue a política de privacidade da Cloudflare',
+          duration: 'Definida pela Cloudflare',
           category: 'Essenciais',
         },
         ga: {

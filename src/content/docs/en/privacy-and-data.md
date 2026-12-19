@@ -32,6 +32,21 @@ Our server sees your IP address when the extension connects, as every server doe
 
 Buying Pro, signing in and the free trial happen on this site; what they keep is in the [privacy policy](/privacy/).
 
+## When you remove the extension
+
+Chrome opens a page of this site. Its address carries the extension's version number (`?v=0.2.0`) and nothing else.
+The page may ask why you removed it; every question is optional, and nothing is sent unless you press **Send**.
+
+- **What the form sends**: your answers, your comment, the e-mail address if you leave one, the page's language, the
+  extension's version, your browser's name and version, your IP address and the time.
+- **To whom**: an e-mail to the people who make DevTab.Dev, through our mail service. Your address is used only to
+  answer you: it becomes the mail's reply address and joins no mailing list. Nothing is mailed to you.
+- **The check that you are not a bot**: Cloudflare Turnstile, in a frame of Cloudflare on the page. Our server
+  confirms its answer with Cloudflare and passes on your IP address.
+- **What is kept**: no database holds the answers; they exist only as those e-mails, for which no period is set yet.
+  Our server's log keeps a number for the request and how many e-mails were sent, never your answers, address or IP
+  address.
+
 ## Permissions
 
 At install the extension asks for two permissions:

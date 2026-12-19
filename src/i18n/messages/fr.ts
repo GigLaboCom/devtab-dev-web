@@ -582,7 +582,7 @@ export default {
       description:
         'Ce que l’extension DevTab.Dev, son application compagnon et ce site collectent, pourquoi, où et combien de temps c’est conservé, et comment exercer vos droits.',
       heading: 'Politique de confidentialité',
-      updated: 'Dernière mise à jour : 12 décembre 2026',
+      updated: 'Dernière mise à jour : 19 décembre 2026',
       intro:
         'DevTab.Dev est conçu pour garder votre travail sur votre ordinateur. Cette politique explique ce que l’extension, son application compagnon et ce site font des données, et le peu que nous recevons.',
       sections: [
@@ -674,6 +674,16 @@ export default {
           items: [],
         },
         {
+          heading: 'Avis après la suppression de l’extension',
+          paragraphs: [
+            'Lorsque vous supprimez l’extension, Chrome ouvre une page de ce site. Son adresse contient le numéro de version de l’extension et rien d’autre sur vous ou votre installation.',
+            'Sur cette page, vous pouvez répondre à quelques questions sur la raison de la suppression ; toutes sont facultatives. Si vous envoyez le formulaire, vos réponses, votre commentaire, l’adresse e-mail que vous pouvez laisser, la langue de la page, la version de l’extension, le nom et la version de votre navigateur, votre adresse IP et l’heure sont envoyés par e-mail, via notre service de messagerie, aux personnes qui font DevTab.Dev. Nous les utilisons uniquement pour comprendre ce qui n’a pas fonctionné et, si vous avez laissé une adresse, pour vous répondre ; l’adresse n’est ajoutée à aucune liste de diffusion.',
+            'Avant l’envoi du formulaire, Cloudflare Turnstile vérifie que vous n’êtes pas un robot. Il s’exécute dans un cadre de Cloudflare sur cette page, et notre serveur confirme sa réponse auprès de Cloudflare en lui transmettant votre adresse IP.',
+            'Nous ne conservons pas les réponses dans notre base de données : elles n’existent que sous la forme des e-mails que reçoit l’équipe. Le journal de notre serveur ne garde qu’un numéro de requête et le nombre d’e-mails envoyés. Aucune durée de conservation n’est encore fixée pour ces e-mails ; pour faire supprimer le vôtre, écrivez à {email}.',
+          ],
+          items: [],
+        },
+        {
           heading: 'Statistiques et cookies',
           paragraphs: [
             'Ce site peut utiliser Google Analytics 4, qui peut être chargé via Google Tag Manager, pour compter les visites. Tant que vous n’autorisez pas les statistiques, il ne reçoit que des pings sans cookie, sans identifiant. Les visiteurs de l’UE sont interrogés d’abord ; pour savoir si vous en êtes, le site interroge notre propre serveur, qui ne répond que par oui ou par non. La politique relative aux cookies énumère chaque cookie et chaque valeur stockée, et vous pouvez y modifier votre choix.',
@@ -699,13 +709,14 @@ export default {
             'Supabase : notre base de données et la connexion ;',
             'Google : la connexion avec Google si vous la choisissez, et Google Analytics et Google Tag Manager si vous les autorisez ;',
             'Stripe (et Link, lorsque Stripe vend l’abonnement) : les paiements ;',
+            'Cloudflare : la vérification anti-robot (Turnstile) du formulaire après la suppression de l’extension ;',
             'notre hébergeur, notre service de messagerie et des sauvegardes chiffrées.',
           ],
         },
         {
           heading: 'Combien de temps nous les conservons',
           paragraphs: [
-            'Votre compte et vos licences, tant que vous gardez le compte ; les événements de paiement, 90 jours ; les justificatifs d’achat, aussi longtemps que la loi l’exige. Ce que l’extension et l’application compagnon stockent reste sur votre ordinateur jusqu’à ce que vous le supprimiez.',
+            'Votre compte et vos licences, tant que vous gardez le compte ; les événements de paiement, 90 jours ; les justificatifs d’achat, aussi longtemps que la loi l’exige ; les e-mails d’avis après la suppression de l’extension, sans durée fixée pour l’instant. Ce que l’extension et l’application compagnon stockent reste sur votre ordinateur jusqu’à ce que vous le supprimiez.',
           ],
           items: [],
         },
@@ -814,6 +825,13 @@ export default {
           name: 'devtab-scratches',
           purpose: 'Les brouillons que vous gardez sur la page des brouillons (IndexedDB) ; jamais envoyés nulle part',
           duration: 'Jusqu’à ce que vous les supprimiez',
+          category: 'Essentiels',
+        },
+        turnstile: {
+          name: 'Cloudflare Turnstile',
+          purpose:
+            'Vérifie que vous n’êtes pas un robot avant l’envoi du formulaire après la suppression de l’extension ; il s’exécute dans un cadre de challenges.cloudflare.com, et ce site ne dépose aucun cookie pour lui. Ce que Cloudflare conserve dans ce cadre relève de la politique de confidentialité de Cloudflare',
+          duration: 'Fixée par Cloudflare',
           category: 'Essentiels',
         },
         ga: {

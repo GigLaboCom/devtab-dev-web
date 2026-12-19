@@ -579,7 +579,7 @@ export default {
       description:
         'Was die Erweiterung DevTab.Dev, ihre Begleit-App und diese Website erfassen, warum, wo es liegt und wie lange, und wie Sie Ihre Rechte ausüben.',
       heading: 'Datenschutzerklärung',
-      updated: 'Zuletzt aktualisiert: 12. Dezember 2026',
+      updated: 'Zuletzt aktualisiert: 19. Dezember 2026',
       intro:
         'DevTab.Dev ist so gebaut, dass Ihre Arbeit auf Ihrem Computer bleibt. Diese Erklärung beschreibt, was die Erweiterung, ihre Begleit-App und diese Website mit Daten tun und welche wenigen Daten wir erhalten.',
       sections: [
@@ -671,6 +671,16 @@ export default {
           items: [],
         },
         {
+          heading: 'Rückmeldung nach dem Entfernen der Erweiterung',
+          paragraphs: [
+            'Wenn Sie die Erweiterung entfernen, öffnet Chrome eine Seite dieser Website. Ihre Adresse enthält die Versionsnummer der Erweiterung und sonst nichts über Sie oder Ihre Installation.',
+            'Auf dieser Seite können Sie einige Fragen dazu beantworten, warum Sie sie entfernt haben; alle sind freiwillig. Wenn Sie das Formular senden, gehen Ihre Antworten, Ihr Kommentar, die E-Mail-Adresse, die Sie angeben können, die Sprache der Seite, die Version der Erweiterung, Name und Version Ihres Browsers, Ihre IP-Adresse und der Zeitpunkt per E-Mail über unseren Maildienst an die Menschen, die DevTab.Dev machen. Wir verwenden sie nur, um zu erfahren, was nicht funktioniert hat, und, wenn Sie eine Adresse angegeben haben, um Ihnen zu antworten; die Adresse kommt in keine Mailingliste.',
+            'Bevor das Formular gesendet wird, prüft Cloudflare Turnstile, dass Sie kein Bot sind. Es läuft in einem Frame von Cloudflare auf dieser Seite, und unser Server bestätigt seine Antwort bei Cloudflare und übermittelt dabei Ihre IP-Adresse.',
+            'Wir speichern die Antworten nicht in unserer Datenbank: Es gibt sie nur als die E-Mails, die das Team erhält. Das Protokoll unseres Servers behält nur eine Nummer der Anfrage und wie viele E-Mails gesendet wurden. Für diese E-Mails ist noch keine Aufbewahrungsfrist festgelegt; um Ihre löschen zu lassen, schreiben Sie an {email}.',
+          ],
+          items: [],
+        },
+        {
           heading: 'Analyse und Cookies',
           paragraphs: [
             'Diese Website kann Google Analytics 4, das über Google Tag Manager geladen werden kann, verwenden, um Besuche zu zählen. Solange Sie die Analyse nicht zulassen, erhält es nur Pings ohne Cookies und ohne Kennung. Besucher in der EU werden zuerst gefragt; um zu wissen, ob Sie dazugehören, fragt die Website unseren eigenen Server, der nur mit Ja oder Nein antwortet. Die Cookie-Richtlinie listet jedes Cookie und jeden gespeicherten Wert auf, und dort können Sie Ihre Auswahl ändern.',
@@ -696,13 +706,14 @@ export default {
             'Supabase: unsere Datenbank und die Anmeldung;',
             'Google: die Anmeldung mit Google, wenn Sie sie wählen, und Google Analytics und Google Tag Manager, wenn Sie sie zulassen;',
             'Stripe (und Link, wo Stripe das Abonnement verkauft): Zahlungen;',
+            'Cloudflare: die Prüfung, dass Sie kein Bot sind (Turnstile), im Formular nach dem Entfernen der Erweiterung;',
             'unser Hosting-Anbieter, unser Maildienst und verschlüsselte Backups.',
           ],
         },
         {
           heading: 'Wie lange wir sie speichern',
           paragraphs: [
-            'Ihr Konto und Ihre Lizenzen, solange Sie das Konto behalten; Zahlungsereignisse, 90 Tage; Aufzeichnungen über Käufe, so lange, wie das Gesetz es verlangt. Was die Erweiterung und die Begleit-App speichern, bleibt auf Ihrem Computer, bis Sie es löschen.',
+            'Ihr Konto und Ihre Lizenzen, solange Sie das Konto behalten; Zahlungsereignisse, 90 Tage; Aufzeichnungen über Käufe, so lange, wie das Gesetz es verlangt; die E-Mails mit Rückmeldungen nach dem Entfernen der Erweiterung, noch ohne festgelegte Frist. Was die Erweiterung und die Begleit-App speichern, bleibt auf Ihrem Computer, bis Sie es löschen.',
           ],
           items: [],
         },
@@ -812,6 +823,13 @@ export default {
           purpose:
             'Die Scratch-Dateien, die Sie auf der Scratch-Seite behalten (IndexedDB); werden nirgendwohin gesendet',
           duration: 'Bis Sie sie löschen',
+          category: 'Notwendig',
+        },
+        turnstile: {
+          name: 'Cloudflare Turnstile',
+          purpose:
+            'Prüft vor dem Senden des Formulars nach dem Entfernen der Erweiterung, dass Sie kein Bot sind; läuft in einem Frame von challenges.cloudflare.com, und diese Website setzt dafür kein Cookie. Was Cloudflare in diesem Frame speichert, regelt die Datenschutzerklärung von Cloudflare',
+          duration: 'Von Cloudflare festgelegt',
           category: 'Notwendig',
         },
         ga: {
