@@ -52,3 +52,12 @@ export const companionSystems: readonly CompanionSystem[] = [
 
 /** The checksums of every archive. */
 export const companionChecksums = `${release}/SHA256SUMS`;
+
+/**
+ * The script of the companion's latest release, where the site's
+ * `/install.sh` sends `curl` (src/pages/install.sh.ts). The companion's
+ * release workflow writes it into every release, its version and its
+ * archives' SHA-256 built in, and moves `latest` only once every file of the
+ * release is there; so the site never changes with a release.
+ */
+export const companionLatestScript = `${repos.companion}/releases/latest/download/install.sh`;
