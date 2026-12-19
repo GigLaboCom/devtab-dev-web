@@ -344,7 +344,7 @@ export default {
       problem: 'Что-то не сработало? {link}.',
       problemLink: 'Сообщите о проблеме на GitHub',
       back: 'Передумали? {link}.',
-      backLink: 'Добавьте DevTab.Dev снова из Chrome Web Store',
+      backLink: 'Добавьте DevTab.Dev снова из Интернет-магазина Chrome',
     },
     /** /terms/: условия использования; рабочий текст, ждёт владельца. */
     terms: {
