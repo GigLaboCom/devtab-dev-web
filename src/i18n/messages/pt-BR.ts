@@ -343,6 +343,8 @@ export default {
       problemLink: 'Relate um problema no GitHub',
       back: 'Mudou de ideia? {link}.',
       backLink: 'Adicione o DevTab.Dev de volta pela Chrome Web Store',
+      companion: 'Instalou também o app complementar? Ele continua no seu computador: {link}.',
+      companionLink: 'veja como removê-lo',
     },
     terms: {
       title: 'Termos de uso',

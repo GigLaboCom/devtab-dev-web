@@ -574,6 +574,12 @@ test('/uninstalled/ thanks, links the extension’s Issues and the store, has no
       );
     assert.equal(sentence('problem'), fill(t.problem, { link: t.problemLink }), locale);
     if (storeUrl) assert.equal(sentence('back'), fill(t.back, { link: t.backLink }), locale);
+    // The companion stays when the extension goes: the guide (English only) says how to remove it.
+    assert.equal(sentence('companion'), fill(t.companion, { link: t.companionLink }), locale);
+    assert.ok(
+      links.some(([href]) => href === '/docs/companion/install/#remove'),
+      `${locale}: the guide's Remove section`,
+    );
   }
 });
 

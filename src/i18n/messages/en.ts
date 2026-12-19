@@ -352,6 +352,8 @@ const en = {
       problemLink: 'Report a problem on GitHub',
       back: 'Changed your mind? {link}.',
       backLink: 'Add DevTab.Dev back from the Chrome Web Store',
+      companion: 'Installed the companion app too? It stays on your computer: {link}.',
+      companionLink: 'how to remove it',
     },
     /**
      * The terms of use, /terms/: working text after the owner's other
