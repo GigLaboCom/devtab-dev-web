@@ -972,6 +972,7 @@ export default {
       title1: 'Ihre Projekte und ein Terminal,',
       title2: 'von Ihrem Computer.',
       body: 'Die Begleit-App ist ein kostenloses Programm, das der Erweiterung Ihre lokalen Repositories und ein Terminal gibt. Sie läuft auf Ihrem Computer und öffnet keinen Netzwerkport.',
+      command: 'Unter macOS und Linux installiert ein einziger Befehl die Begleit-App und richtet sie ein:',
       preview: 'Vorschau',
       download: 'Herunterladen für {system}, {processor}',
       install: 'So wird sie installiert',

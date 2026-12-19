@@ -974,6 +974,7 @@ export default {
       title1: 'Vos projets et un terminal,',
       title2: 'depuis votre ordinateur.',
       body: 'L’app compagnon est un programme gratuit qui donne à l’extension vos dépôts locaux et un terminal. Elle tourne sur votre ordinateur et n’ouvre aucun port réseau.',
+      command: 'Sous macOS et Linux, une seule commande l’installe et la configure :',
       preview: 'préversion',
       download: 'Télécharger pour {system}, {processor}',
       install: 'Comment l’installer',

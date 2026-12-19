@@ -107,6 +107,14 @@ test('the install page leads with the one command on macOS and Linux, the steps 
   assert.ok(install.includes('<code>devtab uninstall'), 'how to remove it');
 });
 
+test("the home page's Companion section shows the same one command in every locale", () => {
+  for (const locale of locales) {
+    const home = htmlOf(locale, '');
+    const block = /<pre\b[^>]*\bdata-install-command\b[^>]*>([\s\S]*?)<\/pre>/.exec(home)?.[1] ?? '';
+    assert.equal(block.replace(/<[^>]+>/g, ''), installCommand, locale);
+  }
+});
+
 test('every page has its Markdown in each of its languages, a title and a description within the limits', () => {
   for (const locale of locales) {
     const titles = new Set<string>();
