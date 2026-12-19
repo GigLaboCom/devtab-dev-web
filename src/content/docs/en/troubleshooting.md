@@ -25,8 +25,11 @@ shows no projects, a page does not answer — start it again:
 
 If it still does not work, quit Chrome and start it again.
 
-Your settings, projects, history and scratches stay: they are stored, and the companion keeps running. Chrome closes
-the extension's open pages, so save open files first. Once it is on again, a new tab opens DevTab.Dev.
+Your settings, projects, history and scratches stay: they are stored, and so do the permissions you allowed; the
+companion keeps running. Chrome closes the extension's open pages, so save open files first. Once it is on again, a
+new tab opens DevTab.Dev. What it forgets: the master password of the tools' history, if you set one (enter it
+again), and which of your tab groups belong to projects (the groups stay). The terminal comes back as after closing
+its tab: the same sessions in Pro, new shells in the free edition.
 
 ## Projects says the companion is not connected
 
