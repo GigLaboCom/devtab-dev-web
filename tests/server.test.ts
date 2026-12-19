@@ -583,6 +583,27 @@ test('/uninstalled/ thanks, links the extension’s Issues and the store, has no
   }
 });
 
+test('/install.sh sends curl to the script of the companion’s latest release: a bare 302, cached a few minutes', async () => {
+  const latest = `${repos.companion}/releases/latest/download/install.sh`;
+  assert.match(latest, /^https:\/\/github\.com\/[^/]+\/devtab-dev-server\/releases\/latest\/download\/install\.sh$/);
+  for (const method of ['GET', 'HEAD']) {
+    // As `curl -fsSL` asks; `redirect: 'manual'` reads the hop itself instead of following it to GitHub.
+    const response = await fetch(`${base}/install.sh`, {
+      method,
+      redirect: 'manual',
+      headers: { 'user-agent': 'curl/8.7.1', accept: '*/*' },
+    });
+    assert.equal(response.status, 302, method);
+    assert.equal(response.headers.get('location'), latest, method);
+    assert.equal(response.headers.get('cache-control'), 'public, max-age=300', method);
+    assert.equal(response.headers.get('set-cookie'), null, `${method}: no cookie`);
+    assert.doesNotMatch(response.headers.get('content-type') ?? '', /html/, `${method}: no page`);
+    assert.equal(await response.text(), '', `${method}: nothing for the shell to run`);
+  }
+  assert.equal((await get('/install.sh/')).status, 404, 'one address, without a slash');
+  assert.equal((await fetch(`${base}/install.sh`, { method: 'POST', redirect: 'manual' })).status, 404, 'POST');
+});
+
 test('/pro/ shows every plan with its price, and "soon" where a plan cannot be bought yet', async () => {
   Object.assign(stub, { down: false, empty: false, available: [], asked: [] });
   for (const locale of locales) {

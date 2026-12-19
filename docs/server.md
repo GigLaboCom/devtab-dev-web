@@ -12,7 +12,48 @@ the server says `export const prerender = false`. `dist/server/entry.mjs` is
 the server: it serves `dist/client/` and renders those pages. It also
 answers `/llms.txt` and the Markdown twins (see
 [Search engines and agents](pages.md#search-engines-and-agents)), for the headers
-they need, which the adapter cannot give a static file.
+they need, which the adapter cannot give a static file, and `/install.sh`
+(below).
+
+### The companion in one command
+
+`curl -fsSL https://devtab.dev/install.sh | sh` installs the companion on
+macOS and Linux. The script is not the site's: the companion's release
+workflow writes an `install.sh` into every release, its version and its
+archives' SHA-256 built in, and publishes the release, which moves GitHub's
+`latest`, only once every file is there. The site's `/install.sh`
+(`src/pages/install.sh.ts`) answers a plain `302` to
+`<the companion's repository>/releases/latest/download/install.sh`
+(`companionLatestScript` in `src/lib/companion.ts`, built on
+`src/lib/repos.ts`), with no body and `Cache-Control: public, max-age=300`:
+the address it names is the same for every release, so nothing on the site
+changes with one. HEAD gets the same; any other method, or `/install.sh/`,
+is not found. The shell runs GitHub's file as the release published it, and
+`curl -f` stops on an error answer instead of piping a page into the shell.
+A version of its own is the release's file,
+`…/releases/download/v<version>/install.sh`, which the install page shows.
+
+Cloudflare in front must let `curl` through on this path: a challenge
+answers 403, which `curl -f` refuses, so the command fails rather than run
+anything; `curl -sSI https://devtab.dev/install.sh` after a deployment shows
+the 302.
+
+### The companion's version
+
+The steps by hand and the downloads name one release of the companion:
+`companionVersion` in `src/lib/companion.ts`, the one place its number is
+written. The home page's download section reads it, and the install page's
+Markdown names it `{{COMPANION_VERSION}}` (its downloads' addresses
+`{{COMPANION_RELEASES}}`, `src/lib/docs/placeholders.ts`), which the build
+fills in on the page and the server in its twin; `tests/docs.test.ts`
+fails on a version written into the page. **Releasing the companion means
+changing that one line**, once the release is out (the links must lead to
+files that exist), and checking the `warn` lines the install page lists
+under "Check the install". The one command needs nothing: `/install.sh`
+always leads to the latest release. A constant, not a build input: the
+version is the same for every deployment, as the store's listing and the
+repositories' addresses (`src/lib/store.ts`, `src/lib/repos.ts`), and the
+build's inputs are what differs between deployments.
 
 ```bash
 pnpm build
@@ -297,7 +338,7 @@ answers `/llms.txt` and every Markdown twin (`<page>/index.md`,
 `<page>.md`), which are not files of the build, and the plans page's twin
 reads the API like the page. A static host in front may serve
 `dist/client/` itself and pass the rest to the server, but then it must
-pass every address ending in `.md` and `/llms.txt` too.
+pass every address ending in `.md`, `/llms.txt` and `/install.sh` too.
 
 A reverse proxy or CDN in front of the server must keep the headers these
 answers carry, unchanged:
@@ -308,9 +349,10 @@ answers carry, unchanged:
   in a browser reads them from another origin);
 - `Cache-Control` as the server sends it (an hour and
   `stale-while-revalidate` for `/llms.txt` and the twins, five minutes for
-  `/pro/` and its twin, `no-store` for the personal pages and for an
-  answer without the API), and `Content-Type`, `Content-Language`,
-  `Content-Disposition` and `X-Content-Type-Options`.
+  `/pro/` and its twin and for `/install.sh`, `no-store` for the personal
+  pages and for an answer without the API), and `Content-Type`,
+  `Content-Language`, `Content-Disposition` and `X-Content-Type-Options`;
+- the `Location` of `/install.sh`, as a plain `302` with no page of its own.
 
 It must not add `X-Robots-Tag: noindex` to them, nor rewrite `.md`
 addresses to pages.

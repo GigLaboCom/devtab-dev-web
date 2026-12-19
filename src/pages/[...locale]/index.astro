@@ -1,7 +1,7 @@
 ---
 /**
  * The home page: the product in sections (hero, the tools, features, how it
- * works, review, the Text Diff card, the companion's downloads, plans, the call to action), in the site's "Tech Forward"
+ * works, review, the Text Diff card, the companion's one command and downloads, plans, the call to action), in the site's "Tech Forward"
  * style. The tools' strip links each tool it names to its page, and the list
  * of all tools, where this build makes them. Every word is a placeholder
  * (`landing` in the catalogues) until the
@@ -16,7 +16,7 @@
 import { getRelativeLocaleUrl } from 'astro:i18n';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { fill, localeStaticPaths, messages, type Locale } from '../../i18n';
-import { companionChecksums, companionSystems, companionVersion } from '../../lib/companion';
+import { companionChecksums, companionSystems, companionVersion, installCommand } from '../../lib/companion';
 import { docsHrefIn } from '../../lib/docs/links';
 import { serverPages } from '../../lib/serverPages';
 import { storeUrl } from '../../lib/store';
@@ -490,6 +490,11 @@ const arrow =
         <em>{t.companion.title2}</em>
       </h2>
       <p class="section-body mt-5">{t.companion.body}</p>
+      <!-- The one command (src/pages/install.sh.ts); a click selects it whole, without a script. -->
+      <p class="mt-8 text-sm text-muted-foreground">{t.companion.command}</p>
+      <pre
+        class="mt-3 w-fit max-w-full rounded-xl border border-border bg-surface-2 px-5 py-3.5 font-code text-code whitespace-pre-wrap text-foreground"
+        data-install-command><code class="select-all [overflow-wrap:anywhere]">{installCommand}</code></pre>
       <div class="mt-12 grid gap-4 md:grid-cols-3">
         {companionSystems.map(system => (
           <article class="card reveal p-7">

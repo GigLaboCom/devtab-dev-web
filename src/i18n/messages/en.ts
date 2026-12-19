@@ -991,6 +991,7 @@ const en = {
       title1: 'Your projects and a terminal,',
       title2: 'from your computer.',
       body: 'The companion is a free program that gives the extension your local repositories and a terminal. It runs on your computer and opens no network port.',
+      command: 'On macOS and Linux, one command installs it and sets it up:',
       preview: 'preview',
       download: 'Download for {system}, {processor}',
       install: 'How to install it',

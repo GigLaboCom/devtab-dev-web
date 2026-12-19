@@ -12,14 +12,15 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import test from 'node:test';
 import { locales } from '../src/i18n/config.ts';
-import { companionChecksums, companionSystems, companionVersion } from '../src/lib/companion.ts';
+import { companionChecksums, companionSystems, companionVersion, installCommand } from '../src/lib/companion.ts';
 import { docsPages } from '../src/lib/docs/pages.ts';
 import { docsHtml, fillDocs } from '../src/lib/docs/placeholders.ts';
 import { docsFrontmatter } from '../src/lib/docs/twin.ts';
+import { repos } from '../src/lib/repos.ts';
 import { DESCRIPTION_MAX_CHARS, DESCRIPTION_MIN_CHARS, TITLE_MAX_CHARS, TITLE_MAX_PIXELS } from '../src/lib/seo.ts';
 import { twinUrl } from '../src/lib/twins.ts';
 import { startBuiltServer } from './built-server.ts';
-import { tags } from './html.ts';
+import { decode, tags } from './html.ts';
 import { pathOf, titlePixels, urlOf } from './seo.ts';
 
 const content = new URL('../src/content/docs/', import.meta.url).pathname;
@@ -79,9 +80,67 @@ test("the companion's downloads: one version, the same links on the home page an
   const install = htmlOf('en', 'docs/companion/install/');
   assert.deepEqual(hrefsOf(install), [...files].sort());
   for (const locale of locales) assert.deepEqual(hrefsOf(htmlOf(locale, '')), [...files].sort(), locale);
-  const source = readFileSync(sourceOf('en', 'companion-install'), 'utf8');
-  const versions = [...source.matchAll(/^\$?v ?= ?"?([\d.]+)"?$/gm)].map(([, version]) => version);
+});
+
+test("the install page names the companion's version, and the build writes companionVersion in its place", () => {
+  // The editors' notes may name a version something was checked with; the page itself names none.
+  const notes = /<!--[\s\S]*?-->/g;
+  const page = readFileSync(sourceOf('en', 'companion-install'), 'utf8').replace(notes, '');
+  assert.deepEqual(page.match(/\d+\.\d+\.\d+/g), null, 'a version written in the page: {{COMPANION_VERSION}} instead');
+  const named = page.split('{{COMPANION_VERSION}}').length - 1;
+  assert.ok(named > 0, 'the page names the version');
+  // Each placeholder becomes the version, in a link's address as in the text, and nothing else does.
+  const main = htmlOf('en', 'docs/companion/install/')
+    .replace(/^[\s\S]*<main\b/, '<main')
+    .replace(/<\/main>[\s\S]*$/, '')
+    .replace(notes, '');
+  assert.doesNotMatch(main, /COMPANION_VERSION/);
+  assert.equal(main.split(companionVersion).length - 1, named, 'the version where the page names it');
+  // The commands' `v=` lines, as a terminal gets them.
+  const versions = [...decode(main).matchAll(/^\$?v ?= ?"?([\d.]+)"?$/gm)].map(([, version]) => version);
   assert.deepEqual(versions, [companionVersion, companionVersion, companionVersion]);
+});
+
+test('the install page leads with the one command on macOS and Linux, the steps by hand below it', () => {
+  const source = readFileSync(sourceOf('en', 'companion-install'), 'utf8');
+  const headings = [...source.matchAll(/^## (.+)$/gm)].map(([, heading]) => heading);
+  assert.deepEqual(headings.slice(0, 5), ['One command', 'By hand', 'macOS', 'Linux', 'Windows']);
+  // The command as src/lib/companion.ts has it (the home page shows that one), read first, and for another build.
+  const commands = [...source.matchAll(/^curl .*$/gm)].map(([line]) => line);
+  assert.deepEqual(commands, [
+    installCommand,
+    'curl -fsSL https://devtab.dev/install.sh -o install.sh',
+    `${installCommand} -s -- --extension-id <the id>`,
+  ]);
+  assert.equal(fillDocs('{{COMPANION_RELEASES}}'), `${repos.companion}/releases`);
+  const install = htmlOf('en', 'docs/companion/install/');
+  const at = (id: string) => install.indexOf(`<h2 id="${id}"`);
+  assert.ok(at('one-command') > 0, 'One command');
+  assert.ok(at('one-command') < at('by-hand') && at('by-hand') < at('macos'), 'One command first, then By hand');
+  assert.ok(install.includes(installCommand), 'the command');
+  // A given release's script, shown as text: not a link, so the downloads stay those of companionVersion.
+  assert.ok(install.includes(`<code>${repos.companion}/releases/download/v&lt;version&gt;/install.sh</code>`));
+  assert.ok(install.includes('<code>devtab uninstall'), 'how to remove it');
+});
+
+test('troubleshooting starts with reloading the extension, and the other steps lead there', () => {
+  const source = readFileSync(sourceOf('en', 'troubleshooting'), 'utf8');
+  const headings = [...source.matchAll(/^## (.+)$/gm)].map(([, heading]) => heading);
+  assert.equal(headings[0], 'First: reload the extension');
+  const page = htmlOf('en', 'docs/troubleshooting/');
+  assert.ok(page.includes('<h2 id="first-reload-the-extension"'), 'its anchor');
+  // A permission allowed to a running worker reaches it only after a restart: the connection case says so.
+  const connection = /<h2 id="projects-says-the-companion-is-not-connected"[\s\S]*?(?=<h2 )/.exec(page)?.[0] ?? '';
+  assert.ok(connection.includes('href="#first-reload-the-extension"'), 'the not connected case');
+  assert.ok(htmlOf('en', 'support/').includes('href="/docs/troubleshooting/#first-reload-the-extension"'), 'support');
+});
+
+test("the home page's Companion section shows the same one command in every locale", () => {
+  for (const locale of locales) {
+    const home = htmlOf(locale, '');
+    const block = /<pre\b[^>]*\bdata-install-command\b[^>]*>([\s\S]*?)<\/pre>/.exec(home)?.[1] ?? '';
+    assert.equal(block.replace(/<[^>]+>/g, ''), installCommand, locale);
+  }
 });
 
 test('every page has its Markdown in each of its languages, a title and a description within the limits', () => {

@@ -7,11 +7,18 @@
  * public. A passage that is true only until then stands between
  * `<!-- until-store-id -->` (the id) or `<!-- until-store -->` (the listing)
  * and the same comment with a slash, each on a line of its own.
+ * `{{COMPANION_RELEASES}}` is the companion's releases on GitHub
+ * (src/lib/repos.ts) and `{{COMPANION_VERSION}}` the release the site
+ * offers (src/lib/companion.ts), in a link's address as in the text:
+ * the install page names its downloads with both, so that a release of
+ * the companion changes one line.
  *
  * Pure: the pages, the twins and the tests read it.
  */
 import { defaultLocale, localePath, type Locale } from '../../i18n/config.ts';
+import { companionVersion } from '../companion.ts';
 import { storeHref } from '../heroExperiment.ts';
+import { repos } from '../repos.ts';
 import { storeExtensionId, storeUrl } from '../store.ts';
 
 /** The store's values the documentation depends on; the tests pass their own. */
@@ -36,8 +43,14 @@ export const fillDocs = (text: string, store: StoreValues = site): string => {
   const values: Readonly<Record<string, string>> = {
     STORE_EXTENSION_ID: store.id ?? 'STORE_EXTENSION_ID_PENDING',
     STORE_LISTING: store.url ? `[${LISTING}](${store.url})` : LISTING,
+    COMPANION_RELEASES: `${repos.companion}/releases`,
+    COMPANION_VERSION: companionVersion,
   };
-  return untilStore(text, store).replace(/\{\{([A-Z_]+)\}\}/g, (whole, name: string) => values[name] ?? whole);
+  // In a link's address the rendered Markdown carries a placeholder percent-encoded (`%7B%7BNAME%7D%7D`).
+  return untilStore(text, store).replace(
+    /\{\{([A-Z_]+)\}\}|%7B%7B([A-Z_]+)%7D%7D/g,
+    (whole, name: string | undefined, encoded: string | undefined) => values[name ?? encoded ?? ''] ?? whole,
+  );
 };
 
 /**

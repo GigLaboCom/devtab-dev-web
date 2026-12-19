@@ -1,10 +1,11 @@
 /**
  * The companion's release the site offers: its version and the archives of
  * its GitHub release (`devtab-<version>-<system>-<processor>`). One place:
- * the home page's download section reads it, and tests/docs.test.ts holds
- * the install page's Markdown (`v=`, the download links) to it. Change
- * `companionVersion` when a new release is out, not before: the links must
- * lead to files that exist.
+ * the home page's download section reads it, and the install page's
+ * Markdown names it `{{COMPANION_VERSION}}` (src/lib/docs/placeholders.ts),
+ * never by its number (tests/docs.test.ts). A release of the companion
+ * changes `companionVersion` and nothing else, once the release is out, not
+ * before: the links must lead to files that exist.
  *
  * Pure (no Astro): the tests read it too.
  */
@@ -52,3 +53,19 @@ export const companionSystems: readonly CompanionSystem[] = [
 
 /** The checksums of every archive. */
 export const companionChecksums = `${release}/SHA256SUMS`;
+
+/**
+ * The script of the companion's latest release, where the site's
+ * `/install.sh` sends `curl` (src/pages/install.sh.ts). The companion's
+ * release workflow writes it into every release, its version and its
+ * archives' SHA-256 built in, and moves `latest` only once every file of the
+ * release is there; so the site never changes with a release.
+ */
+export const companionLatestScript = `${repos.companion}/releases/latest/download/install.sh`;
+
+/**
+ * The one command on macOS and Linux, at the product's address, the same in
+ * every build (as the extension's `CEB_LINK_INSTALL_SCRIPT`): the home page
+ * shows it, and tests/docs.test.ts holds the install page's to it.
+ */
+export const installCommand = 'curl -fsSL https://devtab.dev/install.sh | sh';

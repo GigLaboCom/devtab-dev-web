@@ -150,7 +150,8 @@ src/components/           the header, the language, code font and theme switches
                           tools/: a tool page's blocks, settings table and video
 src/pages/[...locale]/    the localised pages; pro/ and the sign-in pages are rendered by the server
 src/pages/auth/           the sign-in endpoints: sign-in (mail), password, google, callback, signout
-src/pages/                404, robots.txt, sitemap.xml, llms.txt, [...twin].md (the Markdown twins)
+src/pages/                404, robots.txt, sitemap.xml, llms.txt, [...twin].md (the Markdown twins),
+                          install.sh (the companion in one command: a 302 to its latest release's script)
 src/styles/tokens.css     the design tokens (working values)
 src/styles/global.css     Tailwind, the token utilities and the style's shared pieces
 src/brand/                the owner's mark (icon-16/48/128.svg, as the extension's), the drawings (tile.ts), the icons and cards (icons.ts)

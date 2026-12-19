@@ -1,22 +1,75 @@
 ---
 title: Install the companion
 section: Companion
-description: Install the DevTab.Dev companion on macOS, Linux or Windows, connect it to the extension with devtab init, check it, update it and remove it.
+description: Install the DevTab.Dev companion with one command on macOS and Linux, or by hand on any system; connect it with devtab init, check, update and remove it.
 ---
 
 The companion is a free program that gives the extension your projects and a terminal. It runs on your computer,
 as you, and opens no network port. [What it is and what it does](/docs/companion/).
 
+<!-- The one command: /install.sh is the site's 302 to the install.sh of the companion's latest release
+(src/pages/install.sh.ts), which the companion's release workflow writes from packaging/install.sh.in with the
+version and the archives' SHA-256 built in. tests/docs.test.ts holds the command here to src/lib/companion.ts. -->
+
+## One command
+
+On macOS and Linux, run this in a terminal:
+
+```sh
+curl -fsSL https://devtab.dev/install.sh | sh
+```
+
+It installs the companion for your account, without `sudo`, checks the download's SHA-256 checksum and runs
+`devtab init --yes`, which lets the extension reach it and asks nothing. The programs go where the steps
+[by hand](#by-hand) put them; if `~/.local/bin` is not on your `PATH`, the script adds it in your shell's startup file,
+in one line marked `# DevTab.Dev`, and the command `devtab` works in a new terminal. Then go back to the extension:
+[Check the install](#check-the-install). To make a folder of projects writable, run `devtab trust <folder>` later
+(see [Projects](/docs/projects/#add-a-project)).
+
+On Linux the script needs glibc 2.39 or newer (Ubuntu 24.04, Debian 13, Fedora 40 or later) and stops with a message
+on an older system. Read [Before you start](#before-you-start) first: the browser must come from a deb or rpm package,
+and the tray icon needs one library.
+
+To read the script before you run it:
+
+```sh
+curl -fsSL https://devtab.dev/install.sh -o install.sh
+less install.sh
+sh install.sh
+```
+
+`sh install.sh --help` lists its options. If you use another build of the extension (an unpacked one, for
+development), give the script that build's id, from `chrome://extensions` with **Developer mode** on:
+
+```sh
+curl -fsSL https://devtab.dev/install.sh | sh -s -- --extension-id <the id>
+```
+
+`https://devtab.dev/install.sh` always gives the script of the latest release. To install a given version, take that
+release's own script: `{{COMPANION_RELEASES}}/download/v<version>/install.sh`.
+
+To remove the companion:
+
+```sh
+devtab uninstall
+```
+
+On Windows the companion is a preview, with no one command yet: install it [by hand](#windows).
+
+## By hand
+
 <!-- The release assets are those of the companion's release workflow: devtab-<version>-<os>-<arch>.tar.gz, .zip on
-Windows, and SHA256SUMS. There is no installer: the steps unpack the archive where packaging/install-dev.sh puts the
-programs. The commands were checked on Ubuntu 26.04 and Windows 10 with v0.1.0 (devtab-dev-docs,
-store/assets/docs-shots/FINDINGS.md). With each release
-update the version here and in src/lib/companion.ts; tests/docs.test.ts holds the two together. -->
+Windows, and SHA256SUMS. The steps unpack the archive where the one command's script and packaging/install-dev.sh put
+the programs. The commands were checked on Ubuntu 26.04 and Windows 10 with v0.1.0 (devtab-dev-docs,
+store/assets/docs-shots/FINDINGS.md). The version is {{COMPANION_VERSION}}, companionVersion of src/lib/companion.ts,
+and the releases' address {{COMPANION_RELEASES}} (src/lib/docs/placeholders.ts): a release changes that one line, and
+tests/docs.test.ts fails on a version written here. With each release, check the `warn` lines of "Check the install"
+too. -->
 
 The companion is published on its [Releases page on GitHub](https://github.com/GigLaboCom/devtab-dev-server/releases)
 as one archive per system, `devtab-<version>-<system>-<processor>`, with a `SHA256SUMS` file to check them. The
-commands below use version 0.1.2; for a later release change only the `v=` line. You can also build it from its
-source.
+commands below use version {{COMPANION_VERSION}}; for a later release change only the `v=` line. You can also build it
+from its source.
 
 `devtab init` lets the extension from the {{STORE_LISTING}} reach the companion; its id there is
 `{{STORE_EXTENSION_ID}}`. If you use another build of the extension (an unpacked one, for development), copy its id
@@ -30,16 +83,16 @@ The companion runs on Macs with Apple silicon or Intel processors.
 ### Install from the release
 
 1. Download the archive for your Mac:
-   [`devtab-0.1.2-macos-arm64.tar.gz`](https://github.com/GigLaboCom/devtab-dev-server/releases/download/v0.1.2/devtab-0.1.2-macos-arm64.tar.gz)
+   [`devtab-{{COMPANION_VERSION}}-macos-arm64.tar.gz`]({{COMPANION_RELEASES}}/download/v{{COMPANION_VERSION}}/devtab-{{COMPANION_VERSION}}-macos-arm64.tar.gz)
    for Apple silicon,
-   [`devtab-0.1.2-macos-x86_64.tar.gz`](https://github.com/GigLaboCom/devtab-dev-server/releases/download/v0.1.2/devtab-0.1.2-macos-x86_64.tar.gz)
-   for Intel. Download [`SHA256SUMS`](https://github.com/GigLaboCom/devtab-dev-server/releases/download/v0.1.2/SHA256SUMS) too.
+   [`devtab-{{COMPANION_VERSION}}-macos-x86_64.tar.gz`]({{COMPANION_RELEASES}}/download/v{{COMPANION_VERSION}}/devtab-{{COMPANION_VERSION}}-macos-x86_64.tar.gz)
+   for Intel. Download [`SHA256SUMS`]({{COMPANION_RELEASES}}/download/v{{COMPANION_VERSION}}/SHA256SUMS) too.
 2. In Terminal, go to the folder the browser saved them in, check the archive, unpack it, put its programs in the
    companion's folder and make the `devtab` command reachable (on Intel write `x86_64` instead of `arm64`):
 
 ```sh
 cd ~/Downloads
-v=0.1.2
+v={{COMPANION_VERSION}}
 a=macos-arm64
 shasum -a 256 --ignore-missing -c SHA256SUMS
 tar -xzf devtab-$v-$a.tar.gz
@@ -48,7 +101,7 @@ cp -R devtab-$v-$a/bin ~/Library/Application\ Support/DevTab.Dev/
 ln -sf ~/Library/Application\ Support/DevTab.Dev/bin/devtab ~/.local/bin/devtab
 ```
 
-The check must print `devtab-0.1.2-macos-arm64.tar.gz: OK`. `--ignore-missing` skips the lines of `SHA256SUMS` for
+The check must print `devtab-{{COMPANION_VERSION}}-macos-arm64.tar.gz: OK`. `--ignore-missing` skips the lines of `SHA256SUMS` for
 the archives you did not download; without it they show as failed. If your archive does not say `OK`, do not use it.
 
 3. Set it up:
@@ -114,15 +167,15 @@ sudo dnf install libxkbcommon-x11     # Fedora
 ### Install from the release
 
 1. Download the archive for your machine:
-   [`devtab-0.1.2-linux-x86_64.tar.gz`](https://github.com/GigLaboCom/devtab-dev-server/releases/download/v0.1.2/devtab-0.1.2-linux-x86_64.tar.gz)
-   or [`devtab-0.1.2-linux-arm64.tar.gz`](https://github.com/GigLaboCom/devtab-dev-server/releases/download/v0.1.2/devtab-0.1.2-linux-arm64.tar.gz).
-   Download [`SHA256SUMS`](https://github.com/GigLaboCom/devtab-dev-server/releases/download/v0.1.2/SHA256SUMS) too.
+   [`devtab-{{COMPANION_VERSION}}-linux-x86_64.tar.gz`]({{COMPANION_RELEASES}}/download/v{{COMPANION_VERSION}}/devtab-{{COMPANION_VERSION}}-linux-x86_64.tar.gz)
+   or [`devtab-{{COMPANION_VERSION}}-linux-arm64.tar.gz`]({{COMPANION_RELEASES}}/download/v{{COMPANION_VERSION}}/devtab-{{COMPANION_VERSION}}-linux-arm64.tar.gz).
+   Download [`SHA256SUMS`]({{COMPANION_RELEASES}}/download/v{{COMPANION_VERSION}}/SHA256SUMS) too.
 2. In a terminal, go to the folder the browser saved them in, check the archive and unpack it into the companion's
    folder (on arm64 write `linux-arm64`):
 
 ```sh
 cd ~/Downloads
-v=0.1.2
+v={{COMPANION_VERSION}}
 a=linux-x86_64
 sha256sum --check --ignore-missing SHA256SUMS
 tar -xzf devtab-$v-$a.tar.gz
@@ -131,7 +184,7 @@ cp -R devtab-$v-$a/bin ~/.local/share/devtab/
 ln -sf ~/.local/share/devtab/bin/devtab ~/.local/bin/devtab
 ```
 
-The check must print `devtab-0.1.2-linux-x86_64.tar.gz: OK`. `--ignore-missing` skips the lines of `SHA256SUMS` for
+The check must print `devtab-{{COMPANION_VERSION}}-linux-x86_64.tar.gz: OK`. `--ignore-missing` skips the lines of `SHA256SUMS` for
 the archives you did not download; without it they show as `FAILED open or read`. If your archive does not say `OK`,
 do not use it.
 
@@ -202,14 +255,14 @@ that the file is the one we published, and unblock it before you unpack it.
 ### Install from the release
 
 1. Download
-   [`devtab-0.1.2-windows-x86_64.zip`](https://github.com/GigLaboCom/devtab-dev-server/releases/download/v0.1.2/devtab-0.1.2-windows-x86_64.zip)
-   and [`SHA256SUMS`](https://github.com/GigLaboCom/devtab-dev-server/releases/download/v0.1.2/SHA256SUMS). Chrome or Edge may say the file is not
+   [`devtab-{{COMPANION_VERSION}}-windows-x86_64.zip`]({{COMPANION_RELEASES}}/download/v{{COMPANION_VERSION}}/devtab-{{COMPANION_VERSION}}-windows-x86_64.zip)
+   and [`SHA256SUMS`]({{COMPANION_RELEASES}}/download/v{{COMPANION_VERSION}}/SHA256SUMS). Chrome or Edge may say the file is not
    commonly downloaded, or may not: if they do, open the downloads list and choose **Keep**.
 2. **Check the file.** Open PowerShell and run:
 
 ```powershell
 cd $env:USERPROFILE\Downloads
-$v = "0.1.2"
+$v = "{{COMPANION_VERSION}}"
 $zip = "devtab-$v-windows-x86_64.zip"
 $hash = (Get-FileHash $zip -Algorithm SHA256).Hash
 $line = Select-String -SimpleMatch $zip SHA256SUMS
@@ -225,7 +278,7 @@ It must print `OK`. (`-eq` ignores case: `Get-FileHash` prints the hash in capit
 
 4. **Unpack it.** Right-click the zip and choose **Extract All…**, keeping the folder it proposes. Explorer puts the
    archive's folder inside a folder of the same name, so the programs end up in
-   `Downloads\devtab-0.1.2-windows-x86_64\devtab-0.1.2-windows-x86_64\bin`.
+   `Downloads\devtab-{{COMPANION_VERSION}}-windows-x86_64\devtab-{{COMPANION_VERSION}}-windows-x86_64\bin`.
 5. **Copy the programs and set it up**, in the same PowerShell window:
 
 ```powershell
@@ -280,7 +333,7 @@ On Windows, in PowerShell:
 ```
 
 `devtab doctor` checks the companion, the browser host files and the extension ids they allow, the programs and the
-permissions of the companion's folders. Every line that is not `ok` says what to do. In version 0.1.2 a fresh
+permissions of the companion's folders. Every line that is not `ok` says what to do. In version {{COMPANION_VERSION}} a fresh
 install also shows a few `warn` lines that need nothing from you: `relay check` and `open-with helper check`
 («development build»), `confirmation window` («not in this version»), on Linux `deletions` (no Trash), and
 `development extension id` when you gave `--extension-id`.
@@ -290,7 +343,10 @@ to a program on your computer (the native messaging permission).
 
 ## Update
 
-Unpack the new release over the old programs (the same `cp` as above), or run `packaging/install-dev.sh` again in an
+If you installed the companion with the [one command](#one-command), it updates itself: `devtab update status` shows
+how that is set, and running the command again installs the latest version at once.
+
+Otherwise, unpack the new release over the old programs (the same `cp` as above), or run `packaging/install-dev.sh` again in an
 updated source folder, then `devtab init` again. A running companion
 restarts on the new version.
 
@@ -300,18 +356,29 @@ stops with `Text file busy`. `install-dev.sh` needs no stop, because it replaces
 
 ## Remove
 
-From a source install:
+On macOS and Linux, `devtab uninstall` removes the companion however you installed it: with the
+[one command](#one-command), by hand or from source.
+
+```sh
+devtab uninstall          # keeps your projects list and local history
+devtab uninstall --purge  # removes the companion's state folder too
+```
+
+It also takes out the line marked `# DevTab.Dev` that the script added to your shell's startup file. `--dry-run`
+shows what it would remove. Your projects' own files are never touched.
+
+A version that has no `devtab uninstall` yet, from a source install:
 
 ```sh
 packaging/uninstall-dev.sh  # keeps your projects list and local history
 packaging/uninstall-dev.sh --purge  # removes the companion's state folder too
 ```
 
-By hand on a Mac: `devtab menubar off`, `devtab install-host --remove`,
+By hand on a Mac, for such a version: `devtab menubar off`, `devtab install-host --remove`,
 `launchctl bootout gui/$(id -u)/dev.devtab.companion`, then delete `~/Library/LaunchAgents/dev.devtab.companion.plist`,
 `~/.local/bin/devtab` and `~/Library/Application Support/DevTab.Dev/`.
 
-By hand on Linux, in this order (the first command needs the companion running):
+By hand on Linux, for such a version, in this order (the first command needs the companion running):
 
 ```sh
 devtab integrate off all
