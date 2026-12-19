@@ -61,3 +61,10 @@ export const companionChecksums = `${release}/SHA256SUMS`;
  * release is there; so the site never changes with a release.
  */
 export const companionLatestScript = `${repos.companion}/releases/latest/download/install.sh`;
+
+/**
+ * The one command on macOS and Linux, at the product's address, the same in
+ * every build (as the extension's `CEB_LINK_INSTALL_SCRIPT`): the home page
+ * shows it, and tests/docs.test.ts holds the install page's to it.
+ */
+export const installCommand = 'curl -fsSL https://devtab.dev/install.sh | sh';

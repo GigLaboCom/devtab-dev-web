@@ -1,11 +1,55 @@
 ---
 title: Install the companion
 section: Companion
-description: Install the DevTab.Dev companion on macOS, Linux or Windows, connect it to the extension with devtab init, check it, update it and remove it.
+description: Install the DevTab.Dev companion with one command on macOS and Linux, or by hand on any system; connect it with devtab init, check, update and remove it.
 ---
 
 The companion is a free program that gives the extension your projects and a terminal. It runs on your computer,
 as you, and opens no network port. [What it is and what it does](/docs/companion/).
+
+<!-- The one command: /install.sh is the site's 302 to the install.sh of the companion's latest release
+(src/pages/install.sh.ts), which the companion's release workflow writes from packaging/install.sh.in with the
+version and the archives' SHA-256 built in. tests/docs.test.ts holds the command here to src/lib/companion.ts. -->
+
+## One command
+
+On macOS and Linux, run this in a terminal:
+
+```sh
+curl -fsSL https://devtab.dev/install.sh | sh
+```
+
+It installs the companion for your account, without `sudo`, checks the download's SHA-256 checksum and runs
+`devtab init`, which lets the extension reach it. The programs go where the steps [by hand](#by-hand) put them; if
+`~/.local/bin` is not on your `PATH`, the script adds it in your shell's startup file.
+
+To read the script before you run it:
+
+```sh
+curl -fsSL https://devtab.dev/install.sh -o install.sh
+less install.sh
+sh install.sh
+```
+
+`sh install.sh --help` lists its options. If you use another build of the extension (an unpacked one, for
+development), give the script that build's id, from `chrome://extensions` with **Developer mode** on:
+
+```sh
+curl -fsSL https://devtab.dev/install.sh | sh -s -- --extension-id <the id>
+```
+
+`https://devtab.dev/install.sh` always gives the script of the latest release. To install a given version, take that
+release's own script: `{{COMPANION_RELEASES}}/download/v<version>/install.sh`.
+
+To remove the companion:
+
+```sh
+devtab uninstall
+```
+
+On Windows the companion is a preview, with no one command yet: install it [by hand](#windows).
+
+## By hand
 
 <!-- The release assets are those of the companion's release workflow: devtab-<version>-<os>-<arch>.tar.gz, .zip on
 Windows, and SHA256SUMS. There is no installer: the steps unpack the archive where packaging/install-dev.sh puts the
@@ -275,7 +319,9 @@ to a program on your computer (the native messaging permission).
 
 ## Update
 
-Unpack the new release over the old programs (the same `cp` as above), or run `packaging/install-dev.sh` again in an
+If you installed the companion with the [one command](#one-command), run it again.
+
+Otherwise, unpack the new release over the old programs (the same `cp` as above), or run `packaging/install-dev.sh` again in an
 updated source folder, then `devtab init` again. A running companion
 restarts on the new version.
 
@@ -284,6 +330,8 @@ tray program, or run `devtab stop` where there is no tray icon. `cp` cannot writ
 stops with `Text file busy`. `install-dev.sh` needs no stop, because it replaces the files instead of writing into them.
 
 ## Remove
+
+If you installed the companion with the [one command](#one-command), `devtab uninstall` removes it.
 
 From a source install:
 

@@ -7,11 +7,15 @@
  * public. A passage that is true only until then stands between
  * `<!-- until-store-id -->` (the id) or `<!-- until-store -->` (the listing)
  * and the same comment with a slash, each on a line of its own.
+ * `{{COMPANION_RELEASES}}` is the companion's releases on GitHub
+ * (src/lib/repos.ts), for an address the page shows as text, such as the
+ * install script of a given release.
  *
  * Pure: the pages, the twins and the tests read it.
  */
 import { defaultLocale, localePath, type Locale } from '../../i18n/config.ts';
 import { storeHref } from '../heroExperiment.ts';
+import { repos } from '../repos.ts';
 import { storeExtensionId, storeUrl } from '../store.ts';
 
 /** The store's values the documentation depends on; the tests pass their own. */
@@ -36,6 +40,7 @@ export const fillDocs = (text: string, store: StoreValues = site): string => {
   const values: Readonly<Record<string, string>> = {
     STORE_EXTENSION_ID: store.id ?? 'STORE_EXTENSION_ID_PENDING',
     STORE_LISTING: store.url ? `[${LISTING}](${store.url})` : LISTING,
+    COMPANION_RELEASES: `${repos.companion}/releases`,
   };
   return untilStore(text, store).replace(/\{\{([A-Z_]+)\}\}/g, (whole, name: string) => values[name] ?? whole);
 };
