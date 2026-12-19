@@ -14,11 +14,16 @@
 //!   one is a deployment's setting (`DEVTAB_MAIL`); without one, `mail` jobs
 //!   wait in the queue and nothing else changes.
 //!
+//! One kind is not queued: the feedback after the extension is removed goes
+//! to the admins at once ([`admins`]), since the form answers whether it was
+//! accepted and its free text is kept nowhere, the queue included.
+//!
 //! The texts are templates of the provider, not code: `mail/listmonk/` holds
 //! a skeleton of every kind in every language ([`templates`]), which `admin
 //! mail templates` uploads. Supabase Auth's own mails (sign-in, reset,
 //! invite) stay Supabase's.
 
+pub mod admins;
 pub mod compose;
 pub mod listmonk;
 pub mod queue;
@@ -57,6 +62,10 @@ pub enum MailKind {
     /// To the operator, not a user: a sale or a refund (`DEVTAB_MAIL_OWNER`),
     /// in English only.
     OwnerPayment,
+    /// To each admin (`DEVTAB_MAIL_ADMINS`, else `DEVTAB_MAIL_OWNER`), not a
+    /// user: the answers of the form after the extension is removed
+    /// (`crate::feedback`), in English only, sent at once and never queued.
+    AdminUninstallFeedback,
 }
 
 impl MailKind {
@@ -86,6 +95,7 @@ impl MailKind {
             Self::SubscriptionEnded => "subscription-ended",
             Self::TeamInvite => "team-invite",
             Self::OwnerPayment => "owner-payment",
+            Self::AdminUninstallFeedback => "admin-uninstall-feedback",
         }
     }
 
@@ -96,9 +106,9 @@ impl MailKind {
             .find(|kind| kind.as_str() == text)
     }
 
-    /// The kinds to the operator, in English only (not in [`Self::ALL`],
-    /// whose kinds go to users in every language).
-    pub const OWNER: [Self; 1] = [Self::OwnerPayment];
+    /// The kinds to the operator and the admins, in English only (not in
+    /// [`Self::ALL`], whose kinds go to users in every language).
+    pub const OWNER: [Self; 2] = [Self::OwnerPayment, Self::AdminUninstallFeedback];
 }
 
 impl fmt::Display for MailKind {
@@ -121,15 +131,19 @@ pub struct Mail {
     /// What the template reads (`{{ .Tx.Data.<key> }}` in listmonk): strings,
     /// so that every provider takes them.
     pub data: Map<String, Value>,
+    /// `Reply-To`: the address a reply goes to (the person who wrote, in an
+    /// admin's mail); none: the sender's. Never logged.
+    pub reply_to: Option<String>,
 }
 
-// The address must never reach a log through `{:?}`.
+// Neither the addresses nor the data's values (a feedback's comment, address
+// and client address) may reach a log through `{:?}`: the data's keys only.
 impl fmt::Debug for Mail {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         f.debug_struct("Mail")
             .field("kind", &self.kind)
             .field("locale", &self.locale)
-            .field("data", &self.data)
+            .field("data", &self.data.keys().collect::<Vec<_>>())
             .finish_non_exhaustive()
     }
 }
@@ -188,6 +202,21 @@ pub struct MailSchedule {
     /// `DEVTAB_MAIL_OWNER`: where the mails about sales and refunds go; none:
     /// they are skipped when due.
     pub owner_address: Option<String>,
+    /// `DEVTAB_MAIL_ADMINS`: who gets the admins' mails (the feedback after
+    /// the extension is removed); none: the owner's address.
+    pub admin_addresses: Vec<String>,
+}
+
+impl MailSchedule {
+    /// The admins' addresses: `DEVTAB_MAIL_ADMINS`, else `DEVTAB_MAIL_OWNER`,
+    /// else none.
+    pub fn admins(&self) -> Vec<String> {
+        if self.admin_addresses.is_empty() {
+            self.owner_address.iter().cloned().collect()
+        } else {
+            self.admin_addresses.clone()
+        }
+    }
 }
 
 impl Default for MailSchedule {
@@ -196,6 +225,7 @@ impl Default for MailSchedule {
             trial_remind_days: vec![3, 1],
             renewal_remind_days: 7,
             owner_address: None,
+            admin_addresses: Vec::new(),
         }
     }
 }
@@ -237,8 +267,25 @@ mod tests {
             kind: MailKind::Welcome,
             to: "person@example.invalid".to_owned(),
             locale: "en".to_owned(),
-            data: Map::new(),
+            data: [("comment".to_owned(), "a secret word".into())]
+                .into_iter()
+                .collect(),
+            reply_to: Some("writer@example.invalid".to_owned()),
         };
-        assert!(!format!("{mail:?}").contains("person@"));
+        let printed = format!("{mail:?}");
+        assert!(!printed.contains("person@"));
+        assert!(!printed.contains("writer@"));
+        assert!(!printed.contains("secret word"));
+        assert!(printed.contains("comment"));
+    }
+
+    #[test]
+    fn the_admins_are_their_list_or_else_the_owner() {
+        let mut schedule = MailSchedule::default();
+        assert!(schedule.admins().is_empty());
+        schedule.owner_address = Some("owner@example.invalid".to_owned());
+        assert_eq!(schedule.admins(), ["owner@example.invalid"]);
+        schedule.admin_addresses = vec!["ann@example.com".to_owned(), "bob@example.com".to_owned()];
+        assert_eq!(schedule.admins(), ["ann@example.com", "bob@example.com"]);
     }
 }

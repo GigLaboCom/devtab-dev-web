@@ -225,7 +225,7 @@ pub(super) async fn maintenance(
     Ok(next.run(request).await)
 }
 
-async fn no_store(request: Request, next: Next) -> Response {
+pub(super) async fn no_store(request: Request, next: Next) -> Response {
     let mut response = next.run(request).await;
     response
         .headers_mut()

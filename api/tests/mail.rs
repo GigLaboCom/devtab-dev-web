@@ -135,6 +135,7 @@ fn welcome(locale: &str) -> Mail {
         to: "buyer@example.invalid".to_owned(),
         locale: locale.to_owned(),
         data,
+        reply_to: None,
     }
 }
 
@@ -161,6 +162,34 @@ async fn without_a_list_a_mail_goes_in_external_mode_with_its_template_and_data(
             "from_email": "DevTab.Dev <no-reply@example.invalid>",
         })
     );
+}
+
+#[tokio::test]
+async fn a_reply_to_goes_as_the_request_s_header_and_only_when_given() {
+    let (url, stand) = stand_in().await;
+    let mut settings = settings(&url, None);
+    settings
+        .templates
+        .insert("admin-uninstall-feedback.en".to_owned(), 9);
+    let mailer = ListmonkMailer::with_token(&settings, ApiToken::parse("tok3n").unwrap()).unwrap();
+    let mut mail = welcome("en");
+    mail.kind = MailKind::AdminUninstallFeedback;
+    mail.to = "admin@example.invalid".to_owned();
+    mail.reply_to = Some("ann@example.com".to_owned());
+    mailer.send(&mail).await.unwrap();
+    mail.reply_to = None;
+    mailer.send(&mail).await.unwrap();
+    let asked = stand.asked.lock().unwrap().clone();
+    assert_eq!(asked[0].1["template_id"], 9);
+    assert_eq!(
+        asked[0].1["subscriber_emails"],
+        json!(["admin@example.invalid"])
+    );
+    assert_eq!(
+        asked[0].1["headers"],
+        json!([{ "Reply-To": "ann@example.com" }])
+    );
+    assert!(asked[1].1.get("headers").is_none());
 }
 
 #[tokio::test]

@@ -1,0 +1,63 @@
+{
+  "$comment": "The questions of the form on /uninstalled/ and the ids of their answers: what the site shows (its words in each language are the catalogues', src/i18n/messages/<locale>.ts, pages.uninstalled.form) and the only answers the API takes (api/src/feedback.rs). The English words here are those of the admins' mail and equal the English catalogue's (tests/uninstall-feedback.test.ts). Draft texts, awaiting the owner.",
+  "commentMax": 5000,
+  "emailMax": 320,
+  "questions": [
+    {
+      "id": "reasons",
+      "multiple": true,
+      "question": "Why did you remove DevTab.Dev?",
+      "answers": [
+        { "id": "not_working", "label": "It did not work" },
+        { "id": "companion", "label": "Setting up the companion app was too hard" },
+        { "id": "terminal", "label": "The terminal did not work for me" },
+        { "id": "projects", "label": "Projects did not work for me" },
+        { "id": "missing_feature", "label": "A feature I need is missing" },
+        { "id": "other_tool", "label": "I use another tool" },
+        { "id": "not_needed", "label": "I do not need it any more" },
+        { "id": "other", "label": "Something else" }
+      ]
+    },
+    {
+      "id": "stage",
+      "multiple": false,
+      "question": "Where did it stop working for you?",
+      "answers": [
+        { "id": "install", "label": "Installing the extension" },
+        { "id": "start_page", "label": "The new tab page" },
+        { "id": "tools", "label": "The tools" },
+        { "id": "companion", "label": "Installing or connecting the companion app" },
+        { "id": "projects", "label": "Opening my projects" },
+        { "id": "terminal", "label": "The terminal" },
+        { "id": "pro", "label": "Buying or activating Pro" },
+        { "id": "none", "label": "It did not stop working" }
+      ]
+    },
+    {
+      "id": "usage",
+      "multiple": false,
+      "question": "How long did you use it?",
+      "answers": [
+        { "id": "under_day", "label": "Less than a day" },
+        { "id": "days", "label": "A few days" },
+        { "id": "weeks", "label": "A few weeks" },
+        { "id": "months", "label": "Months" }
+      ]
+    },
+    {
+      "id": "comeback",
+      "multiple": true,
+      "question": "What would bring you back?",
+      "answers": [
+        { "id": "easier_setup", "label": "An easier setup" },
+        { "id": "fixes", "label": "A fix for what did not work" },
+        { "id": "missing_feature", "label": "The feature I am missing" },
+        { "id": "lower_price", "label": "A lower price for Pro" },
+        { "id": "better_docs", "label": "Clearer documentation" },
+        { "id": "nothing", "label": "Nothing, I am done with it" }
+      ]
+    }
+  ],
+  "comment": "Anything else you want to tell us?",
+  "email": "E-mail address (only if you want a reply)"
+}

@@ -5,6 +5,7 @@ pub mod client_ip;
 pub mod connect;
 pub mod cors;
 pub mod error;
+pub mod forms;
 pub mod health;
 pub mod internal;
 pub mod json;
@@ -81,6 +82,12 @@ pub fn with_layers(router: Router) -> Router {
 
 /// [`with_layers`] with another body limit (the webhooks take larger bodies).
 pub fn with_layers_limited(router: Router, body_limit: usize) -> Router {
+    with_layers_timed(router, body_limit, REQUEST_TIMEOUT)
+}
+
+/// [`with_layers`] with another body limit and timeout (a form waits for
+/// Cloudflare and the mail provider).
+pub fn with_layers_timed(router: Router, body_limit: usize, timeout: Duration) -> Router {
     let trace = TraceLayer::new_for_http()
         .make_span_with(|req: &Request<Body>| {
             let request_id = req
@@ -106,7 +113,7 @@ pub fn with_layers_limited(router: Router, body_limit: usize) -> Router {
             .layer(RequestBodyLimitLayer::new(body_limit))
             .layer(TimeoutLayer::with_status_code(
                 StatusCode::SERVICE_UNAVAILABLE,
-                REQUEST_TIMEOUT,
+                timeout,
             ))
             .layer(CatchPanicLayer::custom(panic_response)),
     )

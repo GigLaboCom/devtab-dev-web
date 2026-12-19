@@ -34,6 +34,8 @@ pub struct Limits {
     pub deactivate_per_installation: Limiter<InstallationKey>,
     /// `GET /v1/plans`, a minute.
     pub plans_per_ip: Arc<Limiter<IpAddr>>,
+    /// `POST /api/v1/forms/uninstall-feedback`, a minute.
+    pub feedback_per_ip: Arc<Limiter<IpAddr>>,
 }
 
 fn per_hour<K: Hash + Eq + Clone>(n: NonZeroU32) -> Limiter<K> {
@@ -51,6 +53,9 @@ impl Limits {
             plans_per_ip: Arc::new(DefaultKeyedRateLimiter::keyed(Quota::per_minute(
                 quotas.plans_per_ip,
             ))),
+            feedback_per_ip: Arc::new(DefaultKeyedRateLimiter::keyed(Quota::per_minute(
+                quotas.feedback_per_ip,
+            ))),
         }
     }
 
@@ -63,6 +68,7 @@ impl Limits {
         self.refresh_per_installation.retain_recent();
         self.deactivate_per_installation.retain_recent();
         self.plans_per_ip.retain_recent();
+        self.feedback_per_ip.retain_recent();
     }
 }
 

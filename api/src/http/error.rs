@@ -102,6 +102,18 @@ pub enum AppError {
     /// The account had a paid licence, or has no address.
     #[error("A trial is for those who have not bought a licence.")]
     TrialNotEligible,
+    /// A form with nothing answered.
+    #[error("Answer at least one question.")]
+    NoAnswer,
+    /// Cloudflare Turnstile's token is missing, refused or used already.
+    #[error("The check that you are not a bot did not pass: try again.")]
+    VerificationFailed,
+    /// The Turnstile secret is not set, or Cloudflare cannot be asked.
+    #[error("The check that you are not a bot is unavailable now: try again later.")]
+    VerificationUnavailable,
+    /// No mail provider, no admin, or no admin's mail accepted.
+    #[error("The message could not be sent now: try again in a few minutes.")]
+    MailUnavailable,
     /// Details are logged, never sent to the client.
     #[error(transparent)]
     Internal(#[from] anyhow::Error),
@@ -110,7 +122,9 @@ pub enum AppError {
 impl AppError {
     pub fn status(&self) -> StatusCode {
         match self {
-            Self::BadRequest(_) | Self::Signature => StatusCode::BAD_REQUEST,
+            Self::BadRequest(_) | Self::Signature | Self::NoAnswer | Self::VerificationFailed => {
+                StatusCode::BAD_REQUEST
+            }
             Self::NotFound | Self::KeyUnknown | Self::PlanUnknown | Self::NoLicence => {
                 StatusCode::NOT_FOUND
             }
@@ -120,7 +134,9 @@ impl AppError {
             Self::Unavailable
             | Self::UnavailableFor { .. }
             | Self::PaymentsUnavailable
-            | Self::GuestCheckoutUnavailable => StatusCode::SERVICE_UNAVAILABLE,
+            | Self::GuestCheckoutUnavailable
+            | Self::VerificationUnavailable => StatusCode::SERVICE_UNAVAILABLE,
+            Self::MailUnavailable => StatusCode::BAD_GATEWAY,
             Self::Forbidden(_)
             | Self::KeyBlocked
             | Self::LicenceInactive
@@ -169,6 +185,10 @@ impl AppError {
             Self::NotATeam => "not-a-team",
             Self::TeamFull => "team-full",
             Self::NoProvider => "no-provider",
+            Self::NoAnswer => "no-answer",
+            Self::VerificationFailed => "verification-failed",
+            Self::VerificationUnavailable => "verification-unavailable",
+            Self::MailUnavailable => "mail-unavailable",
             Self::Internal(_) => "internal",
         }
     }

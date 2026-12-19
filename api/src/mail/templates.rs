@@ -31,8 +31,9 @@ macro_rules! body {
 }
 
 /// Every body: kind, locale, HTML.
-const BODIES: [(&str, &str, &str); 61] = [
+const BODIES: [(&str, &str, &str); 62] = [
     body!("owner-payment", "en"),
+    body!("admin-uninstall-feedback", "en"),
     body!("trial-started", "en"),
     body!("trial-started", "ru"),
     body!("trial-started", "de"),

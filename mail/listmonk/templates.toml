@@ -88,3 +88,9 @@ fr = "Vous êtes invité dans une équipe DevTab.Dev"
 # To the operator (DEVTAB_MAIL_OWNER), English only: a sale or a refund.
 [owner-payment]
 en = "DevTab.Dev {{ .Tx.Data.event }}: {{ .Tx.Data.plan_name }} {{ .Tx.Data.amount }}"
+
+# To each admin (DEVTAB_MAIL_ADMINS, else DEVTAB_MAIL_OWNER), English only: the
+# form after the extension is removed. "Uninstalled: <first reason> (+N more)",
+# or "Uninstalled: no reason given".
+[admin-uninstall-feedback]
+en = "Uninstalled: {{ if .Tx.Data.first_reason }}{{ .Tx.Data.first_reason }}{{ if .Tx.Data.more_reasons }} (+{{ .Tx.Data.more_reasons }} more){{ end }}{{ else }}no reason given{{ end }}"

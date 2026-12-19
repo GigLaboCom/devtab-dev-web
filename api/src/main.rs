@@ -264,6 +264,22 @@ fn mailer(config: &Config) -> anyhow::Result<Option<Arc<dyn devtab_api::mail::Ma
     Ok(mailer)
 }
 
+/// Cloudflare Turnstile with its secret read before `serve` starts; none
+/// without `DEVTAB_TURNSTILE_SECRET_FILE`, and then the form after the
+/// extension is removed answers 503.
+fn turnstile(config: &Config) -> anyhow::Result<Option<devtab_api::turnstile::Turnstile>> {
+    use devtab_api::turnstile::{Turnstile, TurnstileSecret};
+    let Some(file) = &config.turnstile_secret_file else {
+        tracing::warn!(
+            "DEVTAB_TURNSTILE_SECRET_FILE is not set: the form after the extension is removed \
+             answers 503"
+        );
+        return Ok(None);
+    };
+    let secret = TurnstileSecret::read(file)?;
+    Ok(Some(Turnstile::new(&config.turnstile_api_url, secret)?))
+}
+
 /// The signing key from `DEVTAB_SIGNING_KEY_FILE` and the signed key list
 /// from `DEVTAB_KEY_LIST_FILE`, checked against the trusted roots: `serve`
 /// does not start with a list it cannot serve or a key it may not sign with.
@@ -309,6 +325,21 @@ fn run(fut: impl Future<Output = anyhow::Result<()>>) -> ExitCode {
     }
 }
 
+/// `state` with the services whose settings the deployment gave: the
+/// accounts' admin client, the mail provider and Cloudflare Turnstile.
+fn with_services(mut state: AppState, config: &Config) -> anyhow::Result<AppState> {
+    if let Some(accounts) = accounts(config)? {
+        state = state.with_accounts(accounts);
+    }
+    if let Some(mailer) = mailer(config)? {
+        state = state.with_mailer(mailer);
+    }
+    if let Some(turnstile) = turnstile(config)? {
+        state = state.with_turnstile(turnstile);
+    }
+    Ok(state)
+}
+
 async fn serve(emergency_key: bool) -> anyhow::Result<()> {
     let config = Config::from_env()?;
     telemetry::init(&config);
@@ -346,12 +377,7 @@ async fn serve(emergency_key: bool) -> anyhow::Result<()> {
     if let Some(payments) = payments {
         state = state.with_payments(payments);
     }
-    if let Some(accounts) = accounts(&config)? {
-        state = state.with_accounts(accounts);
-    }
-    if let Some(mailer) = mailer(&config)? {
-        state = state.with_mailer(mailer);
-    }
+    state = with_services(state, &config)?;
     if let Some(auth) = config.auth() {
         let verifier = devtab_api::auth::Verifier::remote(auth.jwks_url, auth.issuer, clock)
             .context("building the JWKS client")?;

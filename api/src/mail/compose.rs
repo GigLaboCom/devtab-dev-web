@@ -108,6 +108,7 @@ pub async fn compose(
         to,
         locale,
         data,
+        reply_to: None,
     }))
 }
 
@@ -170,6 +171,7 @@ async fn compose_owner(
         to: owner.to_owned(),
         locale: LOCALES[0].to_owned(),
         data,
+        reply_to: None,
     }))
 }
 
