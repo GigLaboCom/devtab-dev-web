@@ -7,7 +7,9 @@
  * not may be (`src/middleware.ts` reads the session only for those that do).
  * A page that needs a signed-in person sends anyone else to the sign-in page
  * and back (`signIn`); a page with `script` runs one script of its own, built
- * and hashed into the policy by Astro (the others run none).
+ * and hashed into the policy by Astro (the others run none); /uninstalled/
+ * runs it, and Cloudflare Turnstile's, only with its form (a deployment's
+ * Turnstile site key, src/lib/uninstallFeedback.ts).
  * Like the pages of `src/lib/pages.ts`, each has `pages.<id>` (title and
  * description) in every catalogue and `modified`, the day its content last
  * changed (the rule is in `src/lib/pages.ts`), and tests/server.test.ts checks
@@ -65,7 +67,7 @@ const list = {
     index: false,
     session: false,
     signIn: false,
-    script: false,
+    script: true,
     modified: '2026-12-19',
   },
 };

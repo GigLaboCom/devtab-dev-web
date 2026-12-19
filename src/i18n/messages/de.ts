@@ -354,6 +354,88 @@ export default {
       backLink: 'DevTab.Dev wieder aus dem Chrome Web Store hinzufügen',
       companion: 'Haben Sie auch die Begleit-App installiert? Sie bleibt auf Ihrem Computer: {link}.',
       companionLink: 'so entfernen Sie sie',
+      /**
+       * The form after removal (src/components/UninstallFeedback.astro), shown when the deployment has a Turnstile
+       * site key: each question and answer by its id in config/uninstall-feedback.json, whose English words the
+       * English ones equal (tests/uninstall-feedback.test.ts). Draft texts, awaiting the owner.
+       */
+      form: {
+        heading: 'Sagen Sie uns, warum Sie es entfernt haben',
+        intro:
+          'Alle Fragen sind freiwillig: Beantworten Sie mindestens eine oder schreiben Sie einen Kommentar. Das hilft uns zu beheben, was nicht funktioniert hat.',
+        several: 'Mehrere Antworten möglich.',
+        notChosen: 'Nicht gewählt',
+        questions: {
+          reasons: {
+            question: 'Warum haben Sie DevTab.Dev entfernt?',
+            answers: {
+              not_working: 'Es hat nicht funktioniert',
+              companion: 'Die Begleit-App einzurichten war zu schwierig',
+              terminal: 'Das Terminal hat bei mir nicht funktioniert',
+              projects: 'Die Projekte haben bei mir nicht funktioniert',
+              missing_feature: 'Eine Funktion, die ich brauche, fehlt',
+              other_tool: 'Ich nutze ein anderes Tool',
+              not_needed: 'Ich brauche es nicht mehr',
+              other: 'Etwas anderes',
+            },
+          },
+          stage: {
+            question: 'Wo hat es für Sie aufgehört zu funktionieren?',
+            answers: {
+              install: 'Beim Installieren der Erweiterung',
+              start_page: 'Auf der Seite im neuen Tab',
+              tools: 'Bei den Tools',
+              companion: 'Beim Installieren oder Verbinden der Begleit-App',
+              projects: 'Beim Öffnen meiner Projekte',
+              terminal: 'Im Terminal',
+              pro: 'Beim Kaufen oder Aktivieren von Pro',
+              none: 'Es hat nicht aufgehört zu funktionieren',
+            },
+          },
+          usage: {
+            question: 'Wie lange haben Sie es genutzt?',
+            answers: {
+              under_day: 'Weniger als einen Tag',
+              days: 'Ein paar Tage',
+              weeks: 'Ein paar Wochen',
+              months: 'Monate',
+            },
+          },
+          comeback: {
+            question: 'Was würde Sie zurückbringen?',
+            answers: {
+              easier_setup: 'Eine einfachere Einrichtung',
+              fixes: 'Eine Lösung für das, was nicht funktioniert hat',
+              missing_feature: 'Die Funktion, die mir fehlt',
+              lower_price: 'Ein niedrigerer Preis für Pro',
+              better_docs: 'Eine verständlichere Dokumentation',
+              nothing: 'Nichts, ich bin damit fertig',
+            },
+          },
+        },
+        comment: 'Möchten Sie uns noch etwas sagen?',
+        commentNote: 'Bis zu {max} Zeichen.',
+        email: 'E-Mail-Adresse (nur wenn Sie eine Antwort möchten)',
+        emailNote: 'Nur, um Ihnen zu antworten: Sie kommt in keine Mailingliste.',
+        privacy:
+          'Ihre Antworten, die Sprache der Seite, die Version der Erweiterung, Ihr Browser und Ihre IP-Adresse gehen per E-Mail an die Menschen, die DevTab.Dev machen, und Cloudflare Turnstile prüft, dass Sie kein Bot sind. {link}.',
+        privacyLink: 'Datenschutzerklärung',
+        noScript:
+          'Zum Senden dieses Formulars wird JavaScript gebraucht, das in diesem Browser ausgeschaltet ist: Damit wird geprüft, dass Sie kein Bot sind. Ein Problem auf GitHub melden können Sie trotzdem.',
+        send: 'Senden',
+        sending: 'Wird gesendet …',
+        sent: 'Danke: Ihre Antworten wurden gesendet.',
+        errorNoAnswer: 'Beantworten Sie mindestens eine Frage oder schreiben Sie einen Kommentar.',
+        errorWait: 'Warten Sie, bis die Prüfung, dass Sie kein Bot sind, fertig ist, und senden Sie dann erneut.',
+        errorWidget:
+          'Die Prüfung, dass Sie kein Bot sind, wurde nicht geladen, deshalb kann das Formular nicht gesendet werden. Ein Problem auf GitHub melden können Sie trotzdem.',
+        errorInvalid: 'Im Formular stimmt etwas nicht: Prüfen Sie die E-Mail-Adresse.',
+        errorVerification: 'Die Prüfung, dass Sie kein Bot sind, ist fehlgeschlagen. Versuchen Sie es erneut.',
+        errorRate: 'Zu viele Versuche. Warten Sie eine Minute und versuchen Sie es erneut.',
+        errorUnavailable: 'Das Senden ist gerade nicht möglich. Versuchen Sie es später erneut.',
+        errorMail: 'Ihre Antworten konnten gerade nicht gesendet werden. Versuchen Sie es in ein paar Minuten erneut.',
+        errorNetwork: 'Der Server ist nicht erreichbar. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.',
+      },
     },
     terms: {
       title: 'Nutzungsbedingungen',

@@ -345,6 +345,88 @@ export default {
       backLink: 'Adicione o DevTab.Dev de volta pela Chrome Web Store',
       companion: 'Instalou também o app complementar? Ele continua no seu computador: {link}.',
       companionLink: 'veja como removê-lo',
+      /**
+       * The form after removal (src/components/UninstallFeedback.astro), shown when the deployment has a Turnstile
+       * site key: each question and answer by its id in config/uninstall-feedback.json, whose English words the
+       * English ones equal (tests/uninstall-feedback.test.ts). Draft texts, awaiting the owner.
+       */
+      form: {
+        heading: 'Conte por que você o removeu',
+        intro:
+          'Todas as perguntas são opcionais: responda pelo menos uma ou escreva um comentário. Isso nos ajuda a corrigir o que não funcionou.',
+        several: 'Você pode escolher mais de uma.',
+        notChosen: 'Não escolhido',
+        questions: {
+          reasons: {
+            question: 'Por que você removeu o DevTab.Dev?',
+            answers: {
+              not_working: 'Não funcionou',
+              companion: 'Configurar o app complementar foi difícil demais',
+              terminal: 'O terminal não funcionou para mim',
+              projects: 'Os projetos não funcionaram para mim',
+              missing_feature: 'Falta um recurso de que preciso',
+              other_tool: 'Uso outra ferramenta',
+              not_needed: 'Não preciso mais dele',
+              other: 'Outro motivo',
+            },
+          },
+          stage: {
+            question: 'Em que ponto parou de funcionar para você?',
+            answers: {
+              install: 'Na instalação da extensão',
+              start_page: 'Na página de nova guia',
+              tools: 'Nas ferramentas',
+              companion: 'Na instalação ou conexão do app complementar',
+              projects: 'Ao abrir meus projetos',
+              terminal: 'No terminal',
+              pro: 'Na compra ou ativação do Pro',
+              none: 'Não parou de funcionar',
+            },
+          },
+          usage: {
+            question: 'Por quanto tempo você o usou?',
+            answers: {
+              under_day: 'Menos de um dia',
+              days: 'Alguns dias',
+              weeks: 'Algumas semanas',
+              months: 'Meses',
+            },
+          },
+          comeback: {
+            question: 'O que faria você voltar?',
+            answers: {
+              easier_setup: 'Uma configuração mais fácil',
+              fixes: 'Uma correção do que não funcionou',
+              missing_feature: 'O recurso que me falta',
+              lower_price: 'Um preço menor para o Pro',
+              better_docs: 'Uma documentação mais clara',
+              nothing: 'Nada, já terminei com ele',
+            },
+          },
+        },
+        comment: 'Quer nos contar mais alguma coisa?',
+        commentNote: 'Até {max} caracteres.',
+        email: 'Endereço de e-mail (só se você quiser resposta)',
+        emailNote: 'Só para responder a você: ele não entra em nenhuma lista de e-mails.',
+        privacy:
+          'Suas respostas, o idioma da página, a versão da extensão, seu navegador e seu endereço IP vão por e-mail para as pessoas que fazem o DevTab.Dev, e o Cloudflare Turnstile verifica que você não é um robô. {link}.',
+        privacyLink: 'Política de privacidade',
+        noScript:
+          'Enviar este formulário requer JavaScript, que está desativado neste navegador: ele verifica que você não é um robô. Você ainda pode relatar um problema no GitHub.',
+        send: 'Enviar',
+        sending: 'Enviando…',
+        sent: 'Obrigado: suas respostas foram enviadas.',
+        errorNoAnswer: 'Responda pelo menos uma pergunta ou escreva um comentário.',
+        errorWait: 'Aguarde o fim da verificação de que você não é um robô e envie de novo.',
+        errorWidget:
+          'A verificação de que você não é um robô não carregou, então o formulário não pode ser enviado. Você ainda pode relatar um problema no GitHub.',
+        errorInvalid: 'Algo no formulário não está certo: confira o endereço de e-mail.',
+        errorVerification: 'A verificação de que você não é um robô falhou. Tente de novo.',
+        errorRate: 'Tentativas demais. Aguarde um minuto e tente de novo.',
+        errorUnavailable: 'O envio não está disponível agora. Tente mais tarde.',
+        errorMail: 'Não foi possível enviar suas respostas agora. Tente de novo em alguns minutos.',
+        errorNetwork: 'Não foi possível contatar o servidor. Verifique sua conexão e tente de novo.',
+      },
     },
     terms: {
       title: 'Termos de uso',

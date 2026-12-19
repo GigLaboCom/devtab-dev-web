@@ -357,6 +357,88 @@ export default {
       backLink: 'Ajouter de nouveau DevTab.Dev depuis le Chrome Web Store',
       companion: 'Vous aviez aussi installé l’app compagnon ? Elle reste sur votre ordinateur : {link}.',
       companionLink: 'comment la supprimer',
+      /**
+       * The form after removal (src/components/UninstallFeedback.astro), shown when the deployment has a Turnstile
+       * site key: each question and answer by its id in config/uninstall-feedback.json, whose English words the
+       * English ones equal (tests/uninstall-feedback.test.ts). Draft texts, awaiting the owner.
+       */
+      form: {
+        heading: 'Dites-nous pourquoi vous l’avez supprimée',
+        intro:
+          'Toutes les questions sont facultatives : répondez à au moins une, ou écrivez un commentaire. Cela nous aide à corriger ce qui n’a pas fonctionné.',
+        several: 'Plusieurs choix possibles.',
+        notChosen: 'Non choisi',
+        questions: {
+          reasons: {
+            question: 'Pourquoi avez-vous supprimé DevTab.Dev ?',
+            answers: {
+              not_working: 'Elle ne fonctionnait pas',
+              companion: 'Configurer l’app compagnon était trop compliqué',
+              terminal: 'Le terminal ne fonctionnait pas chez moi',
+              projects: 'Les projets ne fonctionnaient pas chez moi',
+              missing_feature: 'Il manque une fonctionnalité dont j’ai besoin',
+              other_tool: 'J’utilise un autre outil',
+              not_needed: 'Je n’en ai plus besoin',
+              other: 'Autre chose',
+            },
+          },
+          stage: {
+            question: 'À quel moment a-t-elle cessé de fonctionner pour vous ?',
+            answers: {
+              install: 'L’installation de l’extension',
+              start_page: 'La page du nouvel onglet',
+              tools: 'Les outils',
+              companion: 'L’installation ou la connexion de l’app compagnon',
+              projects: 'L’ouverture de mes projets',
+              terminal: 'Le terminal',
+              pro: 'L’achat ou l’activation de Pro',
+              none: 'Elle n’a pas cessé de fonctionner',
+            },
+          },
+          usage: {
+            question: 'Combien de temps l’avez-vous utilisée ?',
+            answers: {
+              under_day: 'Moins d’un jour',
+              days: 'Quelques jours',
+              weeks: 'Quelques semaines',
+              months: 'Des mois',
+            },
+          },
+          comeback: {
+            question: 'Qu’est-ce qui vous ferait revenir ?',
+            answers: {
+              easier_setup: 'Une configuration plus simple',
+              fixes: 'Une correction de ce qui n’a pas fonctionné',
+              missing_feature: 'La fonctionnalité qui me manque',
+              lower_price: 'Un prix plus bas pour Pro',
+              better_docs: 'Une documentation plus claire',
+              nothing: 'Rien, j’en ai fini avec elle',
+            },
+          },
+        },
+        comment: 'Autre chose à nous dire ?',
+        commentNote: 'Jusqu’à {max} caractères.',
+        email: 'Adresse e-mail (seulement si vous voulez une réponse)',
+        emailNote: 'Uniquement pour vous répondre : elle n’est ajoutée à aucune liste de diffusion.',
+        privacy:
+          'Vos réponses, la langue de la page, la version de l’extension, votre navigateur et votre adresse IP sont envoyés par e-mail aux personnes qui font DevTab.Dev, et Cloudflare Turnstile vérifie que vous n’êtes pas un robot. {link}.',
+        privacyLink: 'Politique de confidentialité',
+        noScript:
+          'L’envoi de ce formulaire nécessite JavaScript, désactivé dans ce navigateur : il vérifie que vous n’êtes pas un robot. Vous pouvez toujours signaler un problème sur GitHub.',
+        send: 'Envoyer',
+        sending: 'Envoi…',
+        sent: 'Merci : vos réponses ont été envoyées.',
+        errorNoAnswer: 'Répondez à au moins une question ou écrivez un commentaire.',
+        errorWait: 'Attendez la fin de la vérification anti-robot, puis envoyez de nouveau.',
+        errorWidget:
+          'La vérification anti-robot ne s’est pas chargée : le formulaire ne peut pas être envoyé. Vous pouvez toujours signaler un problème sur GitHub.',
+        errorInvalid: 'Quelque chose ne va pas dans le formulaire : vérifiez l’adresse e-mail.',
+        errorVerification: 'La vérification anti-robot a échoué. Réessayez.',
+        errorRate: 'Trop de tentatives. Attendez une minute et réessayez.',
+        errorUnavailable: 'L’envoi n’est pas disponible pour le moment. Réessayez plus tard.',
+        errorMail: 'Vos réponses n’ont pas pu être envoyées pour le moment. Réessayez dans quelques minutes.',
+        errorNetwork: 'Le serveur est injoignable. Vérifiez votre connexion et réessayez.',
+      },
     },
     terms: {
       title: 'Conditions d’utilisation',

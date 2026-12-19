@@ -354,6 +354,88 @@ const en = {
       backLink: 'Add DevTab.Dev back from the Chrome Web Store',
       companion: 'Installed the companion app too? It stays on your computer: {link}.',
       companionLink: 'how to remove it',
+      /**
+       * The form after removal (src/components/UninstallFeedback.astro), shown when the deployment has a Turnstile
+       * site key: each question and answer by its id in config/uninstall-feedback.json, whose English words the
+       * English ones equal (tests/uninstall-feedback.test.ts). Draft texts, awaiting the owner.
+       */
+      form: {
+        heading: 'Tell us why you removed it',
+        intro:
+          'Every question is optional: answer at least one, or write a comment. It helps us fix what did not work.',
+        several: 'Choose any that apply.',
+        notChosen: 'Not chosen',
+        questions: {
+          reasons: {
+            question: 'Why did you remove DevTab.Dev?',
+            answers: {
+              not_working: 'It did not work',
+              companion: 'Setting up the companion app was too hard',
+              terminal: 'The terminal did not work for me',
+              projects: 'Projects did not work for me',
+              missing_feature: 'A feature I need is missing',
+              other_tool: 'I use another tool',
+              not_needed: 'I do not need it any more',
+              other: 'Something else',
+            },
+          },
+          stage: {
+            question: 'Where did it stop working for you?',
+            answers: {
+              install: 'Installing the extension',
+              start_page: 'The new tab page',
+              tools: 'The tools',
+              companion: 'Installing or connecting the companion app',
+              projects: 'Opening my projects',
+              terminal: 'The terminal',
+              pro: 'Buying or activating Pro',
+              none: 'It did not stop working',
+            },
+          },
+          usage: {
+            question: 'How long did you use it?',
+            answers: {
+              under_day: 'Less than a day',
+              days: 'A few days',
+              weeks: 'A few weeks',
+              months: 'Months',
+            },
+          },
+          comeback: {
+            question: 'What would bring you back?',
+            answers: {
+              easier_setup: 'An easier setup',
+              fixes: 'A fix for what did not work',
+              missing_feature: 'The feature I am missing',
+              lower_price: 'A lower price for Pro',
+              better_docs: 'Clearer documentation',
+              nothing: 'Nothing, I am done with it',
+            },
+          },
+        },
+        comment: 'Anything else you want to tell us?',
+        commentNote: 'Up to {max} characters.',
+        email: 'E-mail address (only if you want a reply)',
+        emailNote: 'Only to answer you: it joins no mailing list.',
+        privacy:
+          'Your answers, the page’s language, the extension’s version, your browser and your IP address go by e-mail to the people who make DevTab.Dev, and Cloudflare Turnstile checks that you are not a bot. {link}.',
+        privacyLink: 'Privacy policy',
+        noScript:
+          'Sending this form needs JavaScript, which is off in this browser: it checks that you are not a bot. You can still report a problem on GitHub.',
+        send: 'Send',
+        sending: 'Sending…',
+        sent: 'Thank you: your answers were sent.',
+        errorNoAnswer: 'Answer at least one question or write a comment.',
+        errorWait: 'Wait until the check that you are not a bot is done, then send again.',
+        errorWidget:
+          'The check that you are not a bot did not load, so the form cannot be sent. You can still report a problem on GitHub.',
+        errorInvalid: 'Something in the form is not right: check the e-mail address.',
+        errorVerification: 'The check that you are not a bot did not pass. Try again.',
+        errorRate: 'Too many attempts. Wait a minute and try again.',
+        errorUnavailable: 'Sending is not available right now. Try again later.',
+        errorMail: 'Your answers could not be sent right now. Try again in a few minutes.',
+        errorNetwork: 'The server could not be reached. Check your connection and try again.',
+      },
     },
     /**
      * The terms of use, /terms/: working text after the owner's other

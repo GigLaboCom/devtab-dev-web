@@ -100,6 +100,40 @@ it, posting to the page itself (origin checked, counted with the sign-in
 attempts), and the answer shows its end, its key once and the step to
 connect the extension. Without a trial the page says none is offered.
 
+### The form after removal
+
+`/uninstalled/` is the page Chrome opens after the extension is removed. It
+thanks, links the extension's Issues, the store and the companion's Remove
+section, and, when the deployment sets Turnstile's site key
+(`DEVTAB_TURNSTILE_SITE_KEY`), asks why: the questions and the ids of their
+answers are `config/uninstall-feedback.json`, which the API checks a body
+against; their words in each language are the catalogues'
+(`pages.uninstalled.form`), the English ones the admins' mail's
+(`tests/uninstall-feedback.test.ts`). Every question is optional; at least
+one choice or the comment must be given. Without the site key the page has
+no form and no script, as before.
+
+The page's script (`src/components/UninstallFeedback.astro`) renders
+Cloudflare Turnstile in the page's language and theme, reads the extension's
+version from the address (`?v=`, which the extension adds; a value that is
+not a version is dropped), and posts the answers as JSON to the API on the
+site's own origin, `POST /api/v1/forms/uninstall-feedback` (docs/backend.md,
+"The feedback after removal"); the status line says what the API answered
+(no answer, the check failed, too many attempts, unavailable, not sent, no
+network) and the thanks replaces the form once it was accepted. Without
+JavaScript the button stays disabled and a line says why; the Issues link
+above still works. The page stays the same for everyone (cached five
+minutes, not indexed, no cookie): the version is read in the browser only.
+
+What a deployment sets: the site key on the site, the secret key on the API
+(`DEVTAB_TURNSTILE_SECRET_FILE`), both of one Turnstile widget for the site's
+host; the admins (`DEVTAB_MAIL_ADMINS`, else `DEVTAB_MAIL_OWNER`); listmonk
+with the `admin-uninstall-feedback` template (`devtab-api admin mail
+templates --apply`). Locally, Cloudflare's test keys pass every check
+(site `1x00000000000000000000AA`, secret
+`1x0000000000000000000000000000000AA`), and the API's `log` provider logs
+the mail instead of sending it.
+
 ### Buying
 
 `/pro/checkout/?plan=<id>` buys a plan that is on sale, with or without an
@@ -327,6 +361,7 @@ The server reads it when it runs; every value is public.
 | `DEVTAB_EXTENSION_IDS`            | none                    | the extension builds `/pro/connect/` talks to, comma-separated |
 | `DEVTAB_GUEST_CHECKOUT`           | none (off)              | `true`: anyone may buy without an account (the API's too)      |
 | `DEVTAB_STRIPE_CHECKOUT_UI`       | none (Stripe's page)    | `embedded`: Stripe's form in a modal on /pro/, /pro/checkout/  |
+| `DEVTAB_TURNSTILE_SITE_KEY`       | none (no form)          | Turnstile's site key: the form on `/uninstalled/`              |
 
 ### Deploying the site
 
@@ -429,6 +464,14 @@ font, picture or other file as one (`vite.build.assetsInlineLimit` in
 `astro.config.mjs`; small scripts and stylesheets may still go into the page,
 allowed by their hashes), and the policy does not allow `data:`. `pnpm test`
 checks every page's policy and that the build has no `data:` URL.
+
+**Cloudflare Turnstile** on `/uninstalled/` adds no host: the policy names
+`https://challenges.cloudflare.com` in `script-src` and `frame-src` on every
+page already (`CLOUDFLARE_CSP` in `src/lib/cloudflare.ts`, Cloudflare's
+challenges), which is what Turnstile needs. The page loads its script
+(`api.js?render=explicit`) only with the form, and posts the answers to the
+site's own `/api`, which `connect-src 'self'` allows. Turnstile's script is the
+one third-party script besides analytics, by the owner's word (2026-12-19).
 
 **Stripe's embedded checkout** is the other exception, and only on /pro/ and
 /pro/checkout/ of a server run with `DEVTAB_STRIPE_CHECKOUT_UI=embedded`

@@ -1,0 +1,239 @@
+---
+/**
+ * The form on /uninstalled/ (src/lib/uninstallFeedback.ts), shown when the
+ * deployment has a Turnstile site key: why the extension was removed, where
+ * it stopped working, how long it was used, what would bring the person back
+ * (each answer optional, ids from config/uninstall-feedback.json), a comment
+ * and an address for a reply. Its script renders Cloudflare Turnstile in the
+ * page's language and theme, checks that something is answered, reads the
+ * extension's version from the address (`?v=`, which the extension adds; the
+ * page itself stays the same for everyone and cacheable) and posts the
+ * answers as JSON to the API; it says what happened in the status line and
+ * shows the thanks when the API accepted them.
+ *
+ * Without JavaScript the form cannot send (Turnstile is a script): its button
+ * stays disabled and a line says why, with the way to GitHub's Issues the
+ * page keeps above.
+ */
+import { getRelativeLocaleUrl } from 'astro:i18n';
+import { fill, messages, type Locale } from '../i18n';
+import { ui } from '../lib/auth/ui';
+import { TURNSTILE_SCRIPT } from '../lib/cloudflare';
+import { pages } from '../lib/pages';
+import { commentMax, emailMax, FEEDBACK_PATH, feedbackQuestions, turnstileLanguage } from '../lib/uninstallFeedback';
+
+interface Props {
+  locale: Locale;
+  siteKey: string;
+}
+
+const { locale, siteKey } = Astro.props;
+const t = messages(locale).pages.uninstalled.form;
+type Words = { question: string; answers: Record<string, string> };
+const words = t.questions as Record<string, Words>;
+const [privacyBefore = '', privacyAfter = ''] = t.privacy.split('{link}');
+const privacyHref = getRelativeLocaleUrl(locale, pages.privacy.path);
+// What the script says, by the API's answer (api/src/http/forms.rs) or its own check.
+const states = {
+  sending: t.sending,
+  sent: t.sent,
+  'no-answer': t.errorNoAnswer,
+  wait: t.errorWait,
+  widget: t.errorWidget,
+  'bad-request': t.errorInvalid,
+  'verification-failed': t.errorVerification,
+  'rate-limited': t.errorRate,
+  'verification-unavailable': t.errorUnavailable,
+  'mail-unavailable': t.errorMail,
+  network: t.errorNetwork,
+};
+const choice = 'flex items-start gap-2.5 text-sm';
+---
+
+<section aria-labelledby="feedback-heading" class="mt-12 border-t border-border pt-10">
+  <h2 id="feedback-heading" class="text-2xl font-bold tracking-tight">
+    {t.heading}
+  </h2>
+  <p class="mt-3 text-muted-foreground">{t.intro}</p>
+  <form
+    id="uninstall-feedback"
+    class="mt-8 flex max-w-2xl flex-col gap-7"
+    data-path={FEEDBACK_PATH}
+    data-sitekey={siteKey}
+    data-language={turnstileLanguage(locale)}
+    data-locale={locale}
+    data-states={JSON.stringify(states)}>
+    {feedbackQuestions.map(question =>
+      question.multiple ? (
+        <fieldset data-question={question.id}>
+          <legend class={ui.label}>{words[question.id].question}</legend>
+          <p class={`mt-1 ${ui.note}`}>{t.several}</p>
+          <div class="mt-3 flex flex-col gap-2">
+            {question.answers.map(answer => (
+              <label class={choice}>
+                <input type="checkbox" name={question.id} value={answer.id} class="mt-0.5" />
+                <span>{words[question.id].answers[answer.id]}</span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+      ) : (
+        <div data-question={question.id}>
+          <label for={`feedback-${question.id}`} class={ui.label}>
+            {words[question.id].question}
+          </label>
+          <select id={`feedback-${question.id}`} name={question.id} class={ui.field}>
+            <option value="">{t.notChosen}</option>
+            {question.answers.map(answer => (
+              <option value={answer.id}>{words[question.id].answers[answer.id]}</option>
+            ))}
+          </select>
+        </div>
+      ),
+    )}
+    <div>
+      <label for="feedback-comment" class={ui.label}>
+        {t.comment}
+      </label>
+      <textarea id="feedback-comment" name="comment" rows="5" maxlength={commentMax} class={ui.field}></textarea>
+      <p class={`mt-1 ${ui.note}`}>{fill(t.commentNote, { max: String(commentMax) })}</p>
+    </div>
+    <div>
+      <label for="feedback-email" class={ui.label}>
+        {t.email}
+      </label>
+      <input id="feedback-email" name="email" type="email" autocomplete="email" maxlength={emailMax} class={ui.field} />
+      <p class={`mt-1 ${ui.note}`}>{t.emailNote}</p>
+    </div>
+    <div id="feedback-turnstile" class="min-h-16"></div>
+    <p class={ui.note}>
+      {privacyBefore}
+      <a href={privacyHref} class={ui.link}>
+        {t.privacyLink}
+      </a>
+      {privacyAfter}
+    </p>
+    <noscript>
+      <p class="rounded-md border border-border bg-muted px-3 py-2 text-sm">{t.noScript}</p>
+    </noscript>
+    <p id="feedback-status" role="status" aria-live="polite" class="text-sm empty:hidden"></p>
+    <button type="submit" disabled class={`${ui.primary} disabled:cursor-not-allowed disabled:opacity-60`}>
+      {t.send}
+    </button>
+  </form>
+</section>
+<script is:inline src={TURNSTILE_SCRIPT} async defer></script>
+
+<script>
+  import { isVersion } from '../lib/extensionVersion';
+
+  interface Turnstile {
+    render(element: HTMLElement, options: Record<string, unknown>): string;
+    getResponse(widget: string): string | undefined;
+    reset(widget: string): void;
+  }
+
+  const form = document.getElementById('uninstall-feedback') as HTMLFormElement | null;
+  const status = document.getElementById('feedback-status');
+  const box = document.getElementById('feedback-turnstile');
+  const button = form?.querySelector<HTMLButtonElement>('button[type="submit"]') ?? null;
+
+  if (form && status && box && button) {
+    const states = JSON.parse(form.dataset.states ?? '{}') as Record<string, string>;
+    const say = (state: string): void => {
+      status.textContent = states[state] ?? states.network ?? '';
+    };
+    let widget: string | undefined;
+    let turnstile: Turnstile | undefined;
+
+    // The page is cached for everyone; the version is the extension's, in this visit's address only.
+    const given = new URLSearchParams(location.search).get('v')?.trim() ?? '';
+    const version = isVersion(given) ? given : undefined;
+
+    const render = (found: Turnstile): void => {
+      turnstile = found;
+      const theme = document.documentElement.dataset.theme;
+      widget = found.render(box, {
+        sitekey: form.dataset.sitekey,
+        language: form.dataset.language,
+        theme: theme === 'light' || theme === 'dark' ? theme : 'auto',
+        size: 'flexible',
+        action: 'uninstall-feedback',
+        // The token is read with getResponse, not from a hidden field the form would send as an answer.
+        'response-field': false,
+        'error-callback': () => {
+          say('widget');
+        },
+      });
+      button.disabled = false;
+    };
+
+    // api.js loads on its own (async): wait for it a little, then say that the form cannot send.
+    const started = Date.now();
+    const wait = (): void => {
+      const found = (window as Window & { turnstile?: Turnstile }).turnstile;
+      if (found) render(found);
+      else if (Date.now() - started < 15_000) setTimeout(wait, 200);
+      else say('widget');
+    };
+    wait();
+
+    const answered = (data: FormData): boolean =>
+      [...data.entries()].some(([name, value]) => name !== 'email' && typeof value === 'string' && value.trim() !== '');
+
+    const problem = (data: FormData): string | undefined => {
+      if (!turnstile || widget === undefined) return 'widget';
+      if (!answered(data)) return 'no-answer';
+      if (!turnstile.getResponse(widget)) return 'wait';
+      return undefined;
+    };
+
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      const data = new FormData(form);
+      const refused = problem(data);
+      if (refused) {
+        say(refused);
+        return;
+      }
+      const text = (name: string) => {
+        const value = data.get(name);
+        return typeof value === 'string' && value.trim() ? value.trim() : undefined;
+      };
+      const body = {
+        reasons: data.getAll('reasons'),
+        stage: text('stage'),
+        usage: text('usage'),
+        comeback: data.getAll('comeback'),
+        comment: text('comment'),
+        email: text('email'),
+        version,
+        locale: form.dataset.locale,
+        turnstile_token: turnstile?.getResponse(widget ?? '') ?? '',
+      };
+      button.disabled = true;
+      say('sending');
+      void fetch(form.dataset.path ?? '', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify(body),
+      })
+        .then(async response => {
+          if (response.ok) {
+            form.replaceChildren(status);
+            say('sent');
+            return;
+          }
+          const answer = (await response.json().catch(() => null)) as { error?: string } | null;
+          say(answer?.error && Object.hasOwn(states, answer.error) ? answer.error : 'network');
+          turnstile?.reset(widget ?? '');
+          button.disabled = false;
+        })
+        .catch(() => {
+          say('network');
+          turnstile?.reset(widget ?? '');
+          button.disabled = false;
+        });
+    });
+  }
+</script>

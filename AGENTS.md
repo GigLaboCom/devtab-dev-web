@@ -259,7 +259,10 @@ any default attribution a tool adds:
   (`vite.build.assetsInlineLimit`).
 - No third-party scripts but gtag.js in a build with a GA4 id, no other
   analytics, no fonts or assets from other hosts; `pnpm test` checks the
-  build for references to other hosts.
+  build for references to other hosts. The one other script, by the owner's
+  word (2026-12-19), is Cloudflare Turnstile's on `/uninstalled/`, only when
+  the deployment sets `DEVTAB_TURNSTILE_SITE_KEY` (its host is already in
+  `CLOUDFLARE_CSP`; docs/server.md, "The form after removal").
 - The site's own events (`POST /e/`, docs/pages.md, "Hero experiments and
   the site's own events"), by the owner's word, are the one other count of
   visits: first-party, without consent, so they never carry an IP address,
