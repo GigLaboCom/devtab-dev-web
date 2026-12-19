@@ -21,6 +21,7 @@ import { defaultLocale, locales, type Locale } from '../src/i18n/config.ts';
 import en from '../src/i18n/messages/en.ts';
 import ru from '../src/i18n/messages/ru.ts';
 import { formatPrice } from '../src/lib/price.ts';
+import { repos } from '../src/lib/repos.ts';
 import { serverPages } from '../src/lib/serverPages.ts';
 import { siteUrl } from '../src/lib/site.ts';
 import { storeUrl } from '../src/lib/store.ts';
@@ -30,7 +31,7 @@ import type { LiveManifest } from '../src/lib/tools/live.ts';
 import { STRIPE_CSP } from '../src/lib/checkout.ts';
 import { PROMO_HOST } from '../src/lib/promoVideo.ts';
 import { analytics, GA_HOSTS } from '../src/lib/analytics.ts';
-import { tags, text } from './html.ts';
+import { decode, tags, text } from './html.ts';
 import { documentTitle } from '../src/lib/seo.ts';
 import { expectedPage, headProblems, ldJsonProblems } from './seo.ts';
 
@@ -544,6 +545,35 @@ test('every server page exists in every locale, with its language, canonical URL
       );
       if (!page.script) assert.deepEqual(scripts, [], `${where}: no client-side script but the theme's`);
     }
+  }
+});
+
+test('/uninstalled/ thanks, links the extension’s Issues and the store, has no form and is the same for everyone', async () => {
+  for (const locale of locales) {
+    const t = catalogues[locale].pages.uninstalled;
+    const { status, headers, html } = await get(pathOf(locale, 'uninstalled/'));
+    assert.equal(status, 200, locale);
+    assert.equal(headers.get('cache-control'), 'public, max-age=300', locale);
+    assert.equal(tags(html, 'form').length, 0, `${locale}: no form`);
+    const page = text(html);
+    assert.ok(page.includes(t.thanks), `${locale}: the thanks`);
+    const links = tags(html, 'a').map(a => [a.get('href'), a.get('rel')]);
+    assert.ok(
+      links.some(([href, rel]) => href === `${repos.extension}/issues` && rel === 'noopener'),
+      `${locale}: the extension's Issues`,
+    );
+    if (storeUrl)
+      assert.ok(
+        links.some(([href]) => href === storeUrl),
+        `${locale}: the store`,
+      );
+    // Each sentence reads as written around its link: no space the markup adds before or after the link.
+    const sentence = (id: string) =>
+      decode(
+        new RegExp(`<li data-uninstalled="${id}">([\\s\\S]*?)</li>`).exec(html)?.[1].replace(/<[^>]+>/g, '') ?? '',
+      );
+    assert.equal(sentence('problem'), fill(t.problem, { link: t.problemLink }), locale);
+    if (storeUrl) assert.equal(sentence('back'), fill(t.back, { link: t.backLink }), locale);
   }
 });
 

@@ -331,6 +331,23 @@ export default {
       switchNothing: 'Tienes {name}: no hay nada a lo que cambiar.',
       errorNotSubscription: 'Esta licencia no tiene una suscripción activa desde la que cambiar.',
     },
+    /**
+     * After the extension is removed, /uninstalled/: the page Chrome opens
+     * then (the extension's `runtime.setUninstallURL`, nothing in the
+     * address). A short thanks, where to report a problem, the way back to
+     * the store. No form; not indexed. Working text.
+     */
+    uninstalled: {
+      title: 'DevTab.Dev se ha eliminado',
+      description:
+        'DevTab.Dev se ha eliminado de tu navegador. Informa de lo que no funcionó o vuelve a añadir la extensión desde la tienda.',
+      heading: 'DevTab.Dev se ha eliminado',
+      thanks: 'Gracias por probarlo.',
+      problem: '¿Algo no funcionó? {link}.',
+      problemLink: 'Informa de un problema en GitHub',
+      back: '¿Has cambiado de opinión? {link}.',
+      backLink: 'Vuelve a añadir DevTab.Dev desde la Chrome Web Store',
+    },
     terms: {
       title: 'Condiciones de uso',
       description:
