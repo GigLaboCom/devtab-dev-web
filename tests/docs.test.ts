@@ -20,7 +20,7 @@ import { repos } from '../src/lib/repos.ts';
 import { DESCRIPTION_MAX_CHARS, DESCRIPTION_MIN_CHARS, TITLE_MAX_CHARS, TITLE_MAX_PIXELS } from '../src/lib/seo.ts';
 import { twinUrl } from '../src/lib/twins.ts';
 import { startBuiltServer } from './built-server.ts';
-import { tags } from './html.ts';
+import { decode, tags } from './html.ts';
 import { pathOf, titlePixels, urlOf } from './seo.ts';
 
 const content = new URL('../src/content/docs/', import.meta.url).pathname;
@@ -80,8 +80,24 @@ test("the companion's downloads: one version, the same links on the home page an
   const install = htmlOf('en', 'docs/companion/install/');
   assert.deepEqual(hrefsOf(install), [...files].sort());
   for (const locale of locales) assert.deepEqual(hrefsOf(htmlOf(locale, '')), [...files].sort(), locale);
-  const source = readFileSync(sourceOf('en', 'companion-install'), 'utf8');
-  const versions = [...source.matchAll(/^\$?v ?= ?"?([\d.]+)"?$/gm)].map(([, version]) => version);
+});
+
+test("the install page names the companion's version, and the build writes companionVersion in its place", () => {
+  // The editors' notes may name a version something was checked with; the page itself names none.
+  const notes = /<!--[\s\S]*?-->/g;
+  const page = readFileSync(sourceOf('en', 'companion-install'), 'utf8').replace(notes, '');
+  assert.deepEqual(page.match(/\d+\.\d+\.\d+/g), null, 'a version written in the page: {{COMPANION_VERSION}} instead');
+  const named = page.split('{{COMPANION_VERSION}}').length - 1;
+  assert.ok(named > 0, 'the page names the version');
+  // Each placeholder becomes the version, in a link's address as in the text, and nothing else does.
+  const main = htmlOf('en', 'docs/companion/install/')
+    .replace(/^[\s\S]*<main\b/, '<main')
+    .replace(/<\/main>[\s\S]*$/, '')
+    .replace(notes, '');
+  assert.doesNotMatch(main, /COMPANION_VERSION/);
+  assert.equal(main.split(companionVersion).length - 1, named, 'the version where the page names it');
+  // The commands' `v=` lines, as a terminal gets them.
+  const versions = [...decode(main).matchAll(/^\$?v ?= ?"?([\d.]+)"?$/gm)].map(([, version]) => version);
   assert.deepEqual(versions, [companionVersion, companionVersion, companionVersion]);
 });
 

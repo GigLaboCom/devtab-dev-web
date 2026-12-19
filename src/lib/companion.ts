@@ -1,10 +1,11 @@
 /**
  * The companion's release the site offers: its version and the archives of
  * its GitHub release (`devtab-<version>-<system>-<processor>`). One place:
- * the home page's download section reads it, and tests/docs.test.ts holds
- * the install page's Markdown (`v=`, the download links) to it. Change
- * `companionVersion` when a new release is out, not before: the links must
- * lead to files that exist.
+ * the home page's download section reads it, and the install page's
+ * Markdown names it `{{COMPANION_VERSION}}` (src/lib/docs/placeholders.ts),
+ * never by its number (tests/docs.test.ts). A release of the companion
+ * changes `companionVersion` and nothing else, once the release is out, not
+ * before: the links must lead to files that exist.
  *
  * Pure (no Astro): the tests read it too.
  */

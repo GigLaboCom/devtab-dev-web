@@ -38,6 +38,23 @@ answers 403, which `curl -f` refuses, so the command fails rather than run
 anything; `curl -sSI https://devtab.dev/install.sh` after a deployment shows
 the 302.
 
+### The companion's version
+
+The steps by hand and the downloads name one release of the companion:
+`companionVersion` in `src/lib/companion.ts`, the one place its number is
+written. The home page's download section reads it, and the install page's
+Markdown names it `{{COMPANION_VERSION}}` (its downloads' addresses
+`{{COMPANION_RELEASES}}`, `src/lib/docs/placeholders.ts`), which the build
+fills in on the page and the server in its twin; `tests/docs.test.ts`
+fails on a version written into the page. **Releasing the companion means
+changing that one line**, once the release is out (the links must lead to
+files that exist), and checking the `warn` lines the install page lists
+under "Check the install". The one command needs nothing: `/install.sh`
+always leads to the latest release. A constant, not a build input: the
+version is the same for every deployment, as the store's listing and the
+repositories' addresses (`src/lib/store.ts`, `src/lib/repos.ts`), and the
+build's inputs are what differs between deployments.
+
 ```bash
 pnpm build
 HOST=127.0.0.1 PORT=4321 pnpm start   # http://127.0.0.1:4321
