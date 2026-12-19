@@ -20,8 +20,15 @@ curl -fsSL https://devtab.dev/install.sh | sh
 ```
 
 It installs the companion for your account, without `sudo`, checks the download's SHA-256 checksum and runs
-`devtab init`, which lets the extension reach it. The programs go where the steps [by hand](#by-hand) put them; if
-`~/.local/bin` is not on your `PATH`, the script adds it in your shell's startup file.
+`devtab init --yes`, which lets the extension reach it and asks nothing. The programs go where the steps
+[by hand](#by-hand) put them; if `~/.local/bin` is not on your `PATH`, the script adds it in your shell's startup file,
+in one line marked `# DevTab.Dev`, and the command `devtab` works in a new terminal. Then go back to the extension:
+[Check the install](#check-the-install). To make a folder of projects writable, run `devtab trust <folder>` later
+(see [Projects](/docs/projects/#add-a-project)).
+
+On Linux the script needs glibc 2.39 or newer (Ubuntu 24.04, Debian 13, Fedora 40 or later) and stops with a message
+on an older system. Read [Before you start](#before-you-start) first: the browser must come from a deb or rpm package,
+and the tray icon needs one library.
 
 To read the script before you run it:
 
@@ -52,8 +59,8 @@ On Windows the companion is a preview, with no one command yet: install it [by h
 ## By hand
 
 <!-- The release assets are those of the companion's release workflow: devtab-<version>-<os>-<arch>.tar.gz, .zip on
-Windows, and SHA256SUMS. There is no installer: the steps unpack the archive where packaging/install-dev.sh puts the
-programs. The commands were checked on Ubuntu 26.04 and Windows 10 with v0.1.0 (devtab-dev-docs,
+Windows, and SHA256SUMS. The steps unpack the archive where the one command's script and packaging/install-dev.sh put
+the programs. The commands were checked on Ubuntu 26.04 and Windows 10 with v0.1.0 (devtab-dev-docs,
 store/assets/docs-shots/FINDINGS.md). The version is {{COMPANION_VERSION}}, companionVersion of src/lib/companion.ts,
 and the releases' address {{COMPANION_RELEASES}} (src/lib/docs/placeholders.ts): a release changes that one line, and
 tests/docs.test.ts fails on a version written here. With each release, check the `warn` lines of "Check the install"
@@ -321,7 +328,8 @@ to a program on your computer (the native messaging permission).
 
 ## Update
 
-If you installed the companion with the [one command](#one-command), run it again.
+If you installed the companion with the [one command](#one-command), it updates itself: `devtab update status` shows
+how that is set, and running the command again installs the latest version at once.
 
 Otherwise, unpack the new release over the old programs (the same `cp` as above), or run `packaging/install-dev.sh` again in an
 updated source folder, then `devtab init` again. A running companion
@@ -333,20 +341,29 @@ stops with `Text file busy`. `install-dev.sh` needs no stop, because it replaces
 
 ## Remove
 
-If you installed the companion with the [one command](#one-command), `devtab uninstall` removes it.
+On macOS and Linux, `devtab uninstall` removes the companion however you installed it: with the
+[one command](#one-command), by hand or from source.
 
-From a source install:
+```sh
+devtab uninstall          # keeps your projects list and local history
+devtab uninstall --purge  # removes the companion's state folder too
+```
+
+It also takes out the line marked `# DevTab.Dev` that the script added to your shell's startup file. `--dry-run`
+shows what it would remove. Your projects' own files are never touched.
+
+A version that has no `devtab uninstall` yet, from a source install:
 
 ```sh
 packaging/uninstall-dev.sh  # keeps your projects list and local history
 packaging/uninstall-dev.sh --purge  # removes the companion's state folder too
 ```
 
-By hand on a Mac: `devtab menubar off`, `devtab install-host --remove`,
+By hand on a Mac, for such a version: `devtab menubar off`, `devtab install-host --remove`,
 `launchctl bootout gui/$(id -u)/dev.devtab.companion`, then delete `~/Library/LaunchAgents/dev.devtab.companion.plist`,
 `~/.local/bin/devtab` and `~/Library/Application Support/DevTab.Dev/`.
 
-By hand on Linux, in this order (the first command needs the companion running):
+By hand on Linux, for such a version, in this order (the first command needs the companion running):
 
 ```sh
 devtab integrate off all

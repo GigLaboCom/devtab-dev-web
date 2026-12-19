@@ -123,6 +123,18 @@ test('the install page leads with the one command on macOS and Linux, the steps 
   assert.ok(install.includes('<code>devtab uninstall'), 'how to remove it');
 });
 
+test('troubleshooting starts with reloading the extension, and the other steps lead there', () => {
+  const source = readFileSync(sourceOf('en', 'troubleshooting'), 'utf8');
+  const headings = [...source.matchAll(/^## (.+)$/gm)].map(([, heading]) => heading);
+  assert.equal(headings[0], 'First: reload the extension');
+  const page = htmlOf('en', 'docs/troubleshooting/');
+  assert.ok(page.includes('<h2 id="first-reload-the-extension"'), 'its anchor');
+  // A permission allowed to a running worker reaches it only after a restart: the connection case says so.
+  const connection = /<h2 id="projects-says-the-companion-is-not-connected"[\s\S]*?(?=<h2 )/.exec(page)?.[0] ?? '';
+  assert.ok(connection.includes('href="#first-reload-the-extension"'), 'the not connected case');
+  assert.ok(htmlOf('en', 'support/').includes('href="/docs/troubleshooting/#first-reload-the-extension"'), 'support');
+});
+
 test("the home page's Companion section shows the same one command in every locale", () => {
   for (const locale of locales) {
     const home = htmlOf(locale, '');

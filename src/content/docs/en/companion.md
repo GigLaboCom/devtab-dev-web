@@ -8,7 +8,8 @@ The companion is a small program for macOS and Linux (Windows as a preview) that
 gives the extension what a browser cannot reach on its own: your git repositories and a terminal. It is free, and
 its source is public on [GitHub](https://github.com/GigLaboCom/devtab-dev-server) under the FCL-1.0-ALv2 licence.
 
-[Install the companion](/docs/companion/install/).
+[Install the companion](/docs/companion/install/): on macOS and Linux with
+[one command](/docs/companion/install/#one-command), on Windows by hand.
 
 ## What it gives the extension
 
@@ -56,6 +57,7 @@ the companion runs, switch the terminal's position and quit. `devtab menubar off
 | `devtab pause` / `resume`    | stops and restarts every write from the page                       |
 | `devtab start` / `stop`      | starts or stops the companion                                      |
 | `devtab log tail`            | follows the companion's debug log                                  |
+| `devtab uninstall`           | removes the companion (macOS, Linux; your projects list stays)     |
 
 `devtab help <command>` explains each one.
 

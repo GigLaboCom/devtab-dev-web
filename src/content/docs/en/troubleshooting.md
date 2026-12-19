@@ -4,13 +4,29 @@ section: Help
 description: Fix common DevTab.Dev problems — the companion not found or not running, projects missing, the terminal off, git hooks failing, Pro not activating.
 ---
 
-Start with the companion's own check, in a terminal:
+When the extension does not do what you expect, [reload it](#first-reload-the-extension) first. For the companion,
+start with its own check, in a terminal:
 
 ```sh
 devtab doctor
 ```
 
 Every line that is not `ok` says what to do. The cases below are the common ones.
+
+## First: reload the extension
+
+If something in the extension is unclear or looks stuck — **Connect the companion** changed nothing, the toolbar menu
+shows no projects, a page does not answer — start it again:
+
+1. Open `chrome://extensions` and find DevTab.Dev.
+2. Switch it off, then on again. A build you loaded unpacked, in **Developer mode**, also has a reload button ↻ that
+   does the same.
+3. Open a new tab, or Projects again.
+
+If it still does not work, quit Chrome and start it again.
+
+Your settings, projects, history and scratches stay: they are stored, and the companion keeps running. Chrome closes
+the extension's open pages, so save open files first. Once it is on again, a new tab opens DevTab.Dev.
 
 ## Projects says the companion is not connected
 
@@ -25,6 +41,21 @@ devtab init --extension-id <the id>
 ```
 
 3. Press **Connect the companion** in Projects and allow Chrome's native messaging permission.
+4. **You allowed it, and it still says not connected** (or that this browser has not allowed the extension to talk
+   to the companion): [reload the extension](#first-reload-the-extension). Chrome gives the new permission to the
+   extension's background part only when that part starts again. From version 0.2.0 the extension restarts itself
+   after you allow it.
+
+## The one command stops, or `devtab` is not found
+
+- **`devtab: command not found`** right after the [one command](/docs/companion/install/#one-command): it added
+  `~/.local/bin` to your `PATH` for new terminals. Open a new terminal, or run
+  `export PATH="$HOME/.local/bin:$PATH"` in this one.
+- **It stops and says this release needs glibc 2.39**: the release's programs need Ubuntu 24.04, Debian 13,
+  Fedora 40 or a newer system. On an older one, build the companion from source:
+  [Install the companion](/docs/companion/install/#linux).
+- **It stops on Windows**: there is no one command there yet. Install the companion
+  [by hand](/docs/companion/install/#windows).
 
 ## On Linux the browser cannot start the companion
 
@@ -36,7 +67,8 @@ writes the host file for that browser.
 
 Projects show only after you add them: `devtab add` in the project's folder, or **Add project** on the page. A
 project must be a git repository on a local disk, outside your home folder itself and sensitive folders such as
-`~/.ssh` or `~/Library`. `devtab list` shows what the companion has.
+`~/.ssh` or `~/Library`. `devtab list` shows what the companion has. A project that `devtab list` shows but the page
+or the toolbar menu does not: [reload the extension](#first-reload-the-extension).
 
 ## I cannot save or commit
 

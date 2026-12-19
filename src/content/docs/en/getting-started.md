@@ -73,5 +73,5 @@ browser's language; **Settings → General** changes it.
 
 ## Next
 
-[Install the companion](/docs/companion/install/) to open your projects and a terminal, or go straight to the
-[tools](/docs/tools/).
+[Install the companion](/docs/companion/install/) to open your projects and a terminal (on macOS and Linux it is
+[one command](/docs/companion/install/#one-command)), or go straight to the [tools](/docs/tools/).

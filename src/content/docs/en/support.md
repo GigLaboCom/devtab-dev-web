@@ -6,8 +6,9 @@ description: How to get help with DevTab.Dev — check the guide first, report a
 
 ## Check the guide first
 
-Most questions have an answer in [Troubleshooting](/docs/troubleshooting/) and the [FAQ](/docs/faq/). For the
-companion, `devtab doctor` says what is wrong and how to fix it.
+Most questions have an answer in [Troubleshooting](/docs/troubleshooting/) and the [FAQ](/docs/faq/). When the
+extension looks stuck, [reload it](/docs/troubleshooting/#first-reload-the-extension) first. For the companion,
+`devtab doctor` says what is wrong and how to fix it.
 
 ## Report a problem
 
