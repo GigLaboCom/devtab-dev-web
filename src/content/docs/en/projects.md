@@ -76,8 +76,12 @@ who last changed each line, and **History of these lines** follows a selection b
 
 ## Local history
 
-The **History** panel (⇧⌘9) shows the local history of a file: the copies the companion kept before each write, for
-five working days.
+The **History** panel (⇧⌘9) shows the local history of a file: its versions as the companion kept them, for five working
+days unless you choose another term with `devtab history keep`. Open a version to read it, compare it with the one before
+or with the file as it is now, and copy its text.
+
+With [Pro](/docs/pro/) you can also restore a version in one action, put a label on a moment of the project's history and
+see what changed since, and follow a file's history across a rename or a move made on the page.
 
 ## Scratches
 
@@ -87,5 +91,6 @@ with Chrome sync.
 
 ## Free and Pro
 
-Projects are free. [Pro](/docs/pro/) adds editing files opened from your computer outside your projects (they open
-read-only on Free), a project's `.editorconfig`, and editor profiles.
+Projects are free. [Pro](/docs/pro/) adds restoring a file from its local history in one action (on Free, copy the
+version's text and paste it), labels in that history, editing files opened from your computer outside your projects (they
+open read-only on Free), a project's `.editorconfig`, and editor profiles.

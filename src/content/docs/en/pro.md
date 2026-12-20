@@ -13,6 +13,7 @@ work without paying. **Pro** adds the features listed below. Prices are on the [
 - A history of your tools, with export and import.
 - Editor profiles and a project's `.editorconfig`.
 - Editing files opened from your computer outside your projects.
+- In a project's local history: restoring a version in one action, labels, and a file's history across renames.
 - In the terminal: allowing it from its page, layouts, keeping sessions, restoring them after a closed tab, and
   notifications.
 
