@@ -119,6 +119,10 @@ jobs:
       # The queries build from the committed .sqlx/; one step checks it against the database.
       SQLX_OFFLINE: 'true'
     steps:
+      # Postgres publishes 54330 (supabase/config.toml), inside Linux's range for
+      # outgoing ports: the same guard as in sign-in below.
+      - name: Keep outgoing ports off the stack's
+        run: sudo sysctl -w net.ipv4.ip_local_port_range="55000 65000"
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
