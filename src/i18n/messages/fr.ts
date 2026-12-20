@@ -582,7 +582,7 @@ export default {
       description:
         'Ce que l’extension DevTab.Dev, son application compagnon et ce site collectent, pourquoi, où et combien de temps c’est conservé, et comment exercer vos droits.',
       heading: 'Politique de confidentialité',
-      updated: 'Dernière mise à jour : 19 décembre 2026',
+      updated: 'Dernière mise à jour : 20 décembre 2026',
       intro:
         'DevTab.Dev est conçu pour garder votre travail sur votre ordinateur. Cette politique explique ce que l’extension, son application compagnon et ce site font des données, et le peu que nous recevons.',
       sections: [
@@ -633,7 +633,8 @@ export default {
         {
           heading: 'L’application compagnon',
           paragraphs: [
-            'L’application compagnon s’exécute sur votre ordinateur et ne parle qu’à l’extension, via la messagerie native de Chrome. Elle ne fait aucune requête réseau de son côté et ne nous envoie rien : quand vous faites un push ou un fetch, c’est votre propre git qui parle à votre dépôt distant, comme toujours.',
+            'L’application compagnon s’exécute sur votre ordinateur et ne parle qu’à l’extension, via la messagerie native de Chrome. Elle ne nous envoie rien sur vous ni sur vos projets : quand vous faites un push ou un fetch, c’est votre propre git qui parle à votre dépôt distant, comme toujours.',
+            'Une fois par jour, l’application compagnon demande à releases.giglabo.com, ou à GitHub en l’absence de réponse, s’il existe une version plus récente de l’application, et la télécharge le cas échéant. La requête ne contient aucune information sur vous, vos projets ou votre ordinateur : ni version, ni système, ni numéro d’installation, ni cookie, ni jeton ; ces services voient l’adresse IP de votre ordinateur et l’heure de la requête. Vous pouvez désactiver cela avec devtab update mode off. Les versions antérieures à la 0.2.0 ne demandent rien.',
             'Elle n’ouvre que les dépôts que vous ajoutez et les fichiers que vous ouvrez vous-même avec elle, et ne modifie les fichiers que là où vous autorisez l’écriture. L’historique local de vos fichiers et les copies qu’elle fait avant une modification restent dans son dossier sur votre ordinateur.',
             'Le terminal est désactivé tant que vous ne l’autorisez pas. L’extension peut alors ouvrir des shells sur votre ordinateur : elle transmet ce que vous tapez dans le terminal et affiche ce que les programmes impriment. L’application compagnon garde en mémoire la sortie récente de chaque session afin qu’un onglet fermé puisse la réafficher. Rien de cela ne nous est envoyé.',
           ],

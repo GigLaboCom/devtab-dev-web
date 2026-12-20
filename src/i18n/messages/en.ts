@@ -588,7 +588,7 @@ const en = {
       description:
         'What the DevTab.Dev extension, its companion app and this website collect, why, where it is kept and for how long, and how to use your rights.',
       heading: 'Privacy policy',
-      updated: 'Last updated: 19 December 2026',
+      updated: 'Last updated: 20 December 2026',
       intro:
         'DevTab.Dev is built to keep your work on your computer. This policy explains what the extension, its companion app and this website do with data, and what little we receive.',
       sections: [
@@ -636,7 +636,8 @@ const en = {
         {
           heading: 'The companion app',
           paragraphs: [
-            'The companion app runs on your computer and talks only to the extension, through Chrome’s native messaging. It makes no network requests of its own and sends us nothing: when you push or fetch, your own git talks to your remote, as git always does.',
+            'The companion app runs on your computer and talks only to the extension, through Chrome’s native messaging. It sends us nothing about you or your projects: when you push or fetch, your own git talks to your remote, as git always does.',
+            'Once a day the companion asks releases.giglabo.com, or GitHub if that does not answer, whether a newer version of the companion exists, and downloads it when there is one. The request carries no information about you, your projects or your computer — no version, system, install number, cookie or token; those services see your computer’s IP address and when it asks. You can turn this off with devtab update mode off. Versions before 0.2.0 do not ask.',
             'It opens only the repositories you add and the files you open with it yourself, and changes files only where you allow writing. The local history of your files and the copies it makes before a change stay in its folder on your computer.',
             'The terminal is off until you allow it. Then the extension can open shells on your computer: it passes on what you type in the terminal and shows what the programs print. The companion keeps the recent output of each session in memory so that a closed tab can show it again. None of it is sent to us.',
           ],

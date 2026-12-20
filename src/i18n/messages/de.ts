@@ -579,7 +579,7 @@ export default {
       description:
         'Was die Erweiterung DevTab.Dev, ihre Begleit-App und diese Website erfassen, warum, wo es liegt und wie lange, und wie Sie Ihre Rechte ausüben.',
       heading: 'Datenschutzerklärung',
-      updated: 'Zuletzt aktualisiert: 19. Dezember 2026',
+      updated: 'Zuletzt aktualisiert: 20. Dezember 2026',
       intro:
         'DevTab.Dev ist so gebaut, dass Ihre Arbeit auf Ihrem Computer bleibt. Diese Erklärung beschreibt, was die Erweiterung, ihre Begleit-App und diese Website mit Daten tun und welche wenigen Daten wir erhalten.',
       sections: [
@@ -630,7 +630,8 @@ export default {
         {
           heading: 'Die Begleit-App',
           paragraphs: [
-            'Die Begleit-App läuft auf Ihrem Computer und spricht nur mit der Erweiterung, über das Native Messaging von Chrome. Sie stellt keine eigenen Netzwerkanfragen und sendet uns nichts: Wenn Sie pushen oder fetchen, spricht Ihr eigenes git mit Ihrem Remote, wie git es immer tut.',
+            'Die Begleit-App läuft auf Ihrem Computer und spricht nur mit der Erweiterung, über das Native Messaging von Chrome. Sie sendet uns nichts über Sie oder Ihre Projekte: Wenn Sie pushen oder fetchen, spricht Ihr eigenes git mit Ihrem Remote, wie git es immer tut.',
+            'Einmal am Tag fragt die Begleit-App bei releases.giglabo.com nach, oder bei GitHub, wenn von dort keine Antwort kommt, ob es eine neuere Version der Begleit-App gibt, und lädt sie gegebenenfalls herunter. Die Anfrage enthält keine Angaben über Sie, Ihre Projekte oder Ihren Computer: weder Version noch System, Installationsnummer, Cookie oder Token; diese Dienste sehen die IP-Adresse Ihres Computers und den Zeitpunkt der Anfrage. Mit devtab update mode off schalten Sie das aus. Versionen vor 0.2.0 fragen nicht nach.',
             'Sie öffnet nur die Repositories, die Sie hinzufügen, und die Dateien, die Sie selbst mit ihr öffnen, und ändert Dateien nur dort, wo Sie das Schreiben erlauben. Der lokale Verlauf Ihrer Dateien und die Kopien, die sie vor einer Änderung anlegt, bleiben in ihrem Ordner auf Ihrem Computer.',
             'Das Terminal ist ausgeschaltet, bis Sie es erlauben. Dann kann die Erweiterung Shells auf Ihrem Computer öffnen: Sie gibt weiter, was Sie im Terminal eingeben, und zeigt, was die Programme ausgeben. Die Begleit-App hält die letzte Ausgabe jeder Sitzung im Arbeitsspeicher, damit ein geschlossener Tab sie wieder anzeigen kann. Nichts davon wird an uns gesendet.',
           ],

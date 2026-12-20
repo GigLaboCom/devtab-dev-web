@@ -27,7 +27,8 @@ its source is public on [GitHub](https://github.com/GigLaboCom/devtab-dev-server
 - **Only the extension can reach it.** The browser starts the companion's relay only for the extension ids its host
   file allows, and the relay checks the id a second time.
 - **No network port.** It talks to the browser through native messaging and to its own command over sockets only
-  your account can open. Its only traffic on the network is your git's push and fetch.
+  your account can open. On the network there are only your git's push and fetch and, from 0.2.0, a daily
+  check for a newer companion ([what it sends](/privacy/)), which `devtab update mode off` stops.
 - **Nothing shows by itself.** The extension sees only the projects you added, and only reads them unless you made
   them writable.
 - **Never `.git`, never secrets.** It does not show or change what is inside `.git`, and never writes files that look
