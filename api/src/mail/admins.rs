@@ -4,8 +4,11 @@
 //! no admin, or no provider) is for the caller to answer as a failure, so
 //! that the person may try again instead of believing it went.
 //!
-//! The admins are `DEVTAB_MAIL_ADMINS`, else `DEVTAB_MAIL_OWNER`
-//! ([`super::MailSchedule::admins`]). Each refusal is logged with the kind
+//! The admins ([`of`]) are the members of the provider's own list, where the
+//! deployment names one (`DEVTAB_MAIL_LISTMONK_ADMIN_LIST_ID`), else
+//! `DEVTAB_MAIL_ADMINS`, else `DEVTAB_MAIL_OWNER`
+//! ([`super::MailSchedule::admins`]). A list that cannot be read, or is
+//! empty, is logged and loses no mail: the settings' addresses get it. Each refusal is logged with the kind
 //! and the provider's reason, never an address or the data.
 
 use std::sync::Arc;
@@ -13,7 +16,7 @@ use std::sync::Arc;
 use serde_json::{Map, Value};
 use tokio::task::JoinSet;
 
-use super::{LOCALES, Mail, MailKind, Mailer};
+use super::{LOCALES, Mail, MailKind, MailSchedule, Mailer};
 
 /// How a mail to the admins went.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -22,6 +25,28 @@ pub struct Delivery {
     pub asked: usize,
     /// The mails the provider accepted.
     pub accepted: usize,
+}
+
+/// The admins' addresses now: the provider's list, else `schedule`'s.
+pub async fn of(mailer: &Arc<dyn Mailer>, schedule: &MailSchedule) -> Vec<String> {
+    match mailer.admins().await {
+        Ok(None) => {}
+        Ok(Some(list)) if !list.is_empty() => return list,
+        Ok(Some(_)) => {
+            tracing::warn!(
+                provider = mailer.name(),
+                "the admins' list is empty: the settings' addresses get the mail"
+            );
+        }
+        Err(err) => {
+            tracing::warn!(
+                provider = mailer.name(),
+                error = %err,
+                "the admins' list could not be read: the settings' addresses get the mail"
+            );
+        }
+    }
+    schedule.admins()
 }
 
 /// Sends `kind` with `data` to each of `admins` through `mailer`, in
