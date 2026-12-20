@@ -570,7 +570,7 @@ export default {
       description:
         'O que a extensão DevTab.Dev, seu app complementar e este site coletam, por quê, onde é guardado e por quanto tempo, e como exercer seus direitos.',
       heading: 'Política de privacidade',
-      updated: 'Última atualização: 19 de dezembro de 2026',
+      updated: 'Última atualização: 20 de dezembro de 2026',
       intro:
         'O DevTab.Dev foi feito para manter seu trabalho no seu computador. Esta política explica o que a extensão, o app complementar dela e este site fazem com dados, e o pouco que recebemos.',
       sections: [
@@ -621,7 +621,8 @@ export default {
         {
           heading: 'O app complementar',
           paragraphs: [
-            'O app complementar roda no seu computador e conversa apenas com a extensão, pela mensagem nativa do Chrome. Ele não faz requisições de rede próprias e não nos envia nada: quando você faz push ou fetch, é o seu próprio git que conversa com o seu remoto, como o git sempre faz.',
+            'O app complementar roda no seu computador e conversa apenas com a extensão, pela mensagem nativa do Chrome. Ele não nos envia nada sobre você nem sobre seus projetos: quando você faz push ou fetch, é o seu próprio git que conversa com o seu remoto, como o git sempre faz.',
+            'Uma vez por dia, o app complementar pergunta a releases.giglabo.com, ou ao GitHub se aquele não responder, se existe uma versão mais nova do app e, se houver, baixa essa versão. A requisição não leva informações sobre você, seus projetos ou seu computador: nem versão, nem sistema, nem número de instalação, nem cookie, nem token; esses serviços veem o endereço IP do seu computador e o momento da requisição. Você pode desativar isso com devtab update mode off. As versões anteriores à 0.2.0 não perguntam.',
             'Ele abre apenas os repositórios que você adiciona e os arquivos que você mesmo abre com ele, e só altera arquivos onde você permite a gravação. O histórico local dos seus arquivos e as cópias que ele faz antes de uma alteração ficam na pasta dele no seu computador.',
             'O terminal fica desligado até você permitir. Então a extensão pode abrir shells no seu computador: ela repassa o que você digita no terminal e mostra o que os programas imprimem. O app complementar guarda na memória a saída recente de cada sessão para que uma guia fechada possa mostrá-la de novo. Nada disso é enviado a nós.',
           ],

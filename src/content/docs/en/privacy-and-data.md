@@ -14,7 +14,8 @@ you do. The only requests it makes to our server are for Pro. The legal text is 
 - Everything you paste into a tool: tools run in the browser and work offline. So do the tools on this site's
   [tool pages](/tools/).
 - Your projects, files and terminal sessions: they never leave your computer. The companion opens no network port;
-  only your git talks to your remotes when you push or fetch.
+  only your git talks to your remotes when you push or fetch. From 0.2.0 the companion also asks once a day whether a
+  newer version of itself exists; the request says nothing about you, your projects or your computer.
 
 With the companion connected, scratches are also kept as files on your computer, unless you turn that off. If you turn
 on Chrome sync for them, Chrome syncs them with your Google account.
