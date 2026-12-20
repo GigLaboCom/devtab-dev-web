@@ -455,7 +455,7 @@ const arrow =
                   {side.lines.map((line, i) => (
                     <div
                       class:list={[
-                        'flex gap-2 pr-3 whitespace-pre',
+                        'flex gap-2 pr-3 whitespace-pre-wrap',
                         line.mark === '-' && 'bg-red-500/12',
                         line.mark === '+' && 'bg-success/15',
                       ]}>
@@ -468,7 +468,7 @@ const arrow =
                         ]}>
                         {line.mark}
                       </span>
-                      <span class="min-w-0 overflow-hidden text-ellipsis">{line.text}</span>
+                      <span class="min-w-0">{line.text}</span>
                     </div>
                   ))}
                 </div>

@@ -926,7 +926,7 @@ export default {
       label: 'Principal',
       menu: 'Menu',
       features: 'Fonctionnalités',
-      how: 'Comment ça marche',
+      how: 'Fonctionnement',
       review: 'Revue',
       pro: 'Pro',
       getExtension: 'Ajouter à Chrome',
