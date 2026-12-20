@@ -618,6 +618,9 @@ export default {
             'topSites et favicon (optionnelles) : les vignettes Les plus visités et les icônes des sites ;',
             'history (optionnelle) : les vignettes Ouverts récemment ; l’extension ne modifie jamais votre historique ;',
             'sessions et tabs (optionnelles) : les vignettes Fermés récemment, de cet appareil uniquement ;',
+            'tabs (optionnelle) affiche aussi les titres et les adresses de vos onglets ouverts quand vous créez un projet à partir d’eux et cliquez sur le bouton qui les affiche ; seuls ceux que vous choisissez sont conservés, sur votre appareil ;',
+            'tabGroups (optionnelle) : garde les onglets de chaque projet dans un groupe d’onglets à son nom et à sa couleur, et crée un projet à partir d’un groupe ; pour cela, l’extension lit les noms et les couleurs des groupes ;',
+            'activeTab (optionnelle) : enregistre dans un projet l’onglet où vous êtes ; l’extension lit l’adresse et le titre du seul onglet sur lequel vous avez cliqué sur son bouton de la barre d’outils, et ne les conserve que si vous choisissez ou créez un projet ;',
 
             'nativeMessaging (facultatif) : dialoguer avec l’application compagnon sur votre ordinateur, pour vos projets et le terminal ; demandé quand vous la connectez ;',
             'remplacement de la page du nouvel onglet : l’extension affiche sa page de démarrage dans chaque nouvel onglet.',
