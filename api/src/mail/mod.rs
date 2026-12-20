@@ -162,6 +162,11 @@ pub enum MailError {
 /// What [`Mailer::send`] returns.
 pub type MailFuture<'a> = Pin<Box<dyn Future<Output = Result<(), MailError>> + Send + 'a>>;
 
+/// What [`Mailer::admins`] returns: the admins of the provider's own list;
+/// `None`: it keeps none.
+pub type AdminsFuture<'a> =
+    Pin<Box<dyn Future<Output = Result<Option<Vec<String>>, MailError>> + Send + 'a>>;
+
 /// A provider that sends mails.
 pub trait Mailer: Send + Sync + fmt::Debug {
     /// The provider's name, for the log.
@@ -169,6 +174,12 @@ pub trait Mailer: Send + Sync + fmt::Debug {
 
     /// Sends `mail` once.
     fn send<'a>(&'a self, mail: &'a Mail) -> MailFuture<'a>;
+
+    /// The admins, where the provider keeps their list (listmonk with
+    /// `DEVTAB_MAIL_LISTMONK_ADMIN_LIST_ID`).
+    fn admins(&self) -> AdminsFuture<'_> {
+        Box::pin(async { Ok(None) })
+    }
 }
 
 /// The `log` provider: each mail is logged (its kind and language, never the
@@ -208,8 +219,9 @@ pub struct MailSchedule {
 }
 
 impl MailSchedule {
-    /// The admins' addresses: `DEVTAB_MAIL_ADMINS`, else `DEVTAB_MAIL_OWNER`,
-    /// else none.
+    /// The admins' addresses of the settings: `DEVTAB_MAIL_ADMINS`, else
+    /// `DEVTAB_MAIL_OWNER`, else none. The provider's own list, where there is
+    /// one, comes before them ([`admins::of`]).
     pub fn admins(&self) -> Vec<String> {
         if self.admin_addresses.is_empty() {
             self.owner_address.iter().cloned().collect()

@@ -23,6 +23,11 @@
 //! in the data. A mail with a `Reply-To` (an admin's mail about a person who
 //! left an address) carries it in the request's `headers`.
 //!
+//! With `DEVTAB_MAIL_LISTMONK_ADMIN_LIST_ID` the admins are the members of
+//! that list of the instance, one list for all the owner's products, read
+//! when a mail to them goes (`GET /api/subscribers`, which asks the API
+//! user's role for `subscribers:get`): those enabled and not unsubscribed.
+//!
 //! A refusal (4xx other than 408 and 429) is permanent; the network, 408, 429
 //! and 5xx are worth trying again. The log names the status, never an
 //! address.
@@ -36,7 +41,7 @@ use anyhow::{Context as _, anyhow, bail};
 use reqwest::StatusCode;
 use serde_json::{Value, json};
 
-use super::{LOCALES, Mail, MailError, MailFuture, MailKind, Mailer};
+use super::{AdminsFuture, LOCALES, Mail, MailError, MailFuture, MailKind, Mailer};
 
 /// listmonk's settings, from the environment (`config.rs`).
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -53,6 +58,9 @@ pub struct ListmonkSettings {
     /// `DEVTAB_MAIL_LISTMONK_LIST_ID`: the list recipients join before a
     /// mail; none: `external` mode.
     pub list_id: Option<i64>,
+    /// `DEVTAB_MAIL_LISTMONK_ADMIN_LIST_ID`: the list whose members are the
+    /// admins; none: the settings' addresses.
+    pub admin_list_id: Option<i64>,
     /// `DEVTAB_MAIL_FROM`: `Name <address>`, else the instance's default.
     pub from: Option<String>,
 }
@@ -219,6 +227,7 @@ pub struct ListmonkMailer {
     client: Listmonk,
     templates: BTreeMap<String, i64>,
     list_id: Option<i64>,
+    admin_list_id: Option<i64>,
     from: Option<String>,
 }
 
@@ -234,6 +243,7 @@ impl ListmonkMailer {
             client: Listmonk::new(&settings.url, &settings.api_user, token)?,
             templates: settings.templates.clone(),
             list_id: settings.list_id,
+            admin_list_id: settings.admin_list_id,
             from: settings.from.clone(),
         })
     }
@@ -283,6 +293,30 @@ impl ListmonkMailer {
     }
 }
 
+/// The most admins read from their list: one mail goes to each.
+const ADMINS_MAX: usize = 100;
+
+/// The addresses of a list's members who take its mails: enabled, and not
+/// unsubscribed from list `list`.
+fn members(data: &Value, list: i64) -> Vec<String> {
+    let unsubscribed = |member: &Value| {
+        member["lists"].as_array().into_iter().flatten().any(|l| {
+            l["id"].as_i64() == Some(list)
+                && l["subscription_status"].as_str() == Some("unsubscribed")
+        })
+    };
+    data["results"]
+        .as_array()
+        .into_iter()
+        .flatten()
+        .filter(|member| member["status"].as_str() == Some("enabled") && !unsubscribed(member))
+        .filter_map(|member| member["email"].as_str())
+        .filter(|email| crate::accounts::normal_email(email).is_some())
+        .take(ADMINS_MAX)
+        .map(str::to_owned)
+        .collect()
+}
+
 /// A failed answer: permanent unless trying again may help.
 fn classify(what: &str, status: StatusCode) -> MailError {
     let message = format!("listmonk {what} answered {status}");
@@ -325,6 +359,21 @@ impl Mailer for ListmonkMailer {
             }
         })
     }
+
+    fn admins(&self) -> AdminsFuture<'_> {
+        Box::pin(async move {
+            let Some(list) = self.admin_list_id else {
+                return Ok(None);
+            };
+            let path = format!("/api/subscribers?list_id={list}&per_page={ADMINS_MAX}");
+            let (status, data) = self.client.call(reqwest::Method::GET, &path, None).await?;
+            if status.is_success() {
+                Ok(Some(members(&data, list)))
+            } else {
+                Err(classify("GET /api/subscribers", status))
+            }
+        })
+    }
 }
 
 #[cfg(test)]
@@ -352,6 +401,7 @@ mod tests {
             token_file: "unused".into(),
             templates: map,
             list_id: None,
+            admin_list_id: None,
             from: None,
         };
         let missing = settings.missing_templates();

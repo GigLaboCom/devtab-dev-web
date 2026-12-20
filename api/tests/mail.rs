@@ -6,12 +6,14 @@ use std::collections::BTreeMap;
 use std::sync::{Arc, Mutex};
 
 use axum::extract::{Path, State};
-use axum::http::{HeaderMap, StatusCode};
+use axum::http::{HeaderMap, StatusCode, Uri};
 use axum::routing::{get, post, put};
 use axum::{Json, Router};
 use devtab_api::Config;
 use devtab_api::mail::listmonk::{ApiToken, ListmonkMailer, ListmonkSettings};
-use devtab_api::mail::{LOCALES, Mail, MailError, MailKind, MailSettings, Mailer};
+use devtab_api::mail::{
+    LOCALES, Mail, MailError, MailKind, MailSchedule, MailSettings, Mailer, admins,
+};
 use serde_json::{Map, Value, json};
 
 /// What the stand-in was asked, and how it answers.
@@ -20,9 +22,36 @@ struct StandIn {
     asked: Mutex<Vec<(String, Value, String)>>,
     /// The status of the next `POST /api/tx` answers, in order (200 after).
     tx_status: Mutex<Vec<u16>>,
+    /// The members `GET /api/subscribers` answers; none: 403.
+    members: Mutex<Option<Value>>,
     /// Subscribers that exist (a second create answers 409).
     subscribers: Mutex<Vec<String>>,
     templates: Mutex<Vec<Value>>,
+}
+
+/// `GET /api/subscribers`: the list's members, or 403 as for an API user whose role may not read them.
+async fn members(
+    State(s): State<Arc<StandIn>>,
+    headers: HeaderMap,
+    uri: Uri,
+) -> (StatusCode, Json<Value>) {
+    let auth = headers
+        .get("authorization")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("")
+        .to_owned();
+    let query = json!(uri.query().unwrap_or_default());
+    s.asked
+        .lock()
+        .unwrap()
+        .push(("members".to_owned(), query, auth));
+    match s.members.lock().unwrap().clone() {
+        Some(results) => (StatusCode::OK, Json(json!({"data": {"results": results}}))),
+        None => (
+            StatusCode::FORBIDDEN,
+            Json(json!({"message": "Permission denied."})),
+        ),
+    }
 }
 
 async fn stand_in() -> (String, Arc<StandIn>) {
@@ -74,7 +103,8 @@ async fn stand_in() -> (String, Arc<StandIn>) {
                     known.push(email);
                     (StatusCode::OK, Json(json!({"data": {"id": known.len()}})))
                 },
-            ),
+            )
+            .get(members),
         )
         .route(
             "/api/templates",
@@ -119,6 +149,7 @@ fn settings(url: &str, list_id: Option<i64>) -> ListmonkSettings {
         token_file: "unused".into(),
         templates: BTreeMap::from([("welcome.ru".to_owned(), 7)]),
         list_id,
+        admin_list_id: None,
         from: Some("DevTab.Dev <no-reply@example.invalid>".to_owned()),
     }
 }
@@ -190,6 +221,56 @@ async fn a_reply_to_goes_as_the_request_s_header_and_only_when_given() {
         json!([{ "Reply-To": "ann@example.com" }])
     );
     assert!(asked[1].1.get("headers").is_none());
+}
+
+#[tokio::test]
+async fn the_admins_are_their_list_s_members_and_without_it_the_settings_addresses() {
+    let schedule = MailSchedule {
+        owner_address: Some("owner@example.com".to_owned()),
+        ..MailSchedule::default()
+    };
+    let (url, stand) = stand_in().await;
+    let of = async |list: Option<i64>| {
+        let settings = ListmonkSettings {
+            admin_list_id: list,
+            ..settings(&url, None)
+        };
+        let mailer: Arc<dyn Mailer> = Arc::new(
+            ListmonkMailer::with_token(&settings, ApiToken::parse("tok3n").unwrap()).unwrap(),
+        );
+        admins::of(&mailer, &schedule).await
+    };
+    assert_eq!(of(None).await, ["owner@example.com"]);
+    assert!(stand.asked.lock().unwrap().is_empty(), "no list: not asked");
+
+    let member = |email: &str, status: &str, subscription: &str| {
+        json!({"email": email, "status": status, "lists": [
+            {"id": 9, "subscription_status": "unsubscribed"},
+            {"id": 3, "subscription_status": subscription},
+        ]})
+    };
+    *stand.members.lock().unwrap() = Some(json!([
+        member("ann@example.com", "enabled", "confirmed"),
+        member("bob@example.com", "enabled", "unconfirmed"),
+        member("gone@example.com", "enabled", "unsubscribed"),
+        member("blocked@example.com", "blocklisted", "confirmed"),
+        member("not an address", "enabled", "confirmed"),
+    ]));
+    assert_eq!(of(Some(3)).await, ["ann@example.com", "bob@example.com"]);
+    assert_eq!(
+        stand.asked.lock().unwrap().clone(),
+        [(
+            "members".to_owned(),
+            json!("list_id=3&per_page=100"),
+            BASIC.to_owned()
+        )]
+    );
+
+    // An empty list, or one the API user may not read, loses no mail.
+    *stand.members.lock().unwrap() = Some(json!([]));
+    assert_eq!(of(Some(3)).await, ["owner@example.com"]);
+    *stand.members.lock().unwrap() = None;
+    assert_eq!(of(Some(3)).await, ["owner@example.com"]);
 }
 
 #[tokio::test]

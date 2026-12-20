@@ -88,9 +88,12 @@ async fn uninstall_feedback(
         tracing::error!("uninstall feedback: no mail provider (DEVTAB_MAIL)");
         return Err(AppError::MailUnavailable);
     };
-    let admins = state.mail_schedule.admins();
+    let admins = admins::of(mailer, &state.mail_schedule).await;
     if admins.is_empty() {
-        tracing::error!("uninstall feedback: no admin (DEVTAB_MAIL_ADMINS, DEVTAB_MAIL_OWNER)");
+        tracing::error!(
+            "uninstall feedback: no admin (DEVTAB_MAIL_LISTMONK_ADMIN_LIST_ID, DEVTAB_MAIL_ADMINS, \
+             DEVTAB_MAIL_OWNER)"
+        );
         return Err(AppError::MailUnavailable);
     }
     let header = |name: &str| headers.get(name).and_then(|value| value.to_str().ok());

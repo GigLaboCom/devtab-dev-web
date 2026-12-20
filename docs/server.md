@@ -127,7 +127,8 @@ minutes, not indexed, no cookie): the version is read in the browser only.
 
 What a deployment sets: the site key on the site, the secret key on the API
 (`DEVTAB_TURNSTILE_SECRET_FILE`), both of one Turnstile widget for the site's
-host; the admins (`DEVTAB_MAIL_ADMINS`, else `DEVTAB_MAIL_OWNER`); listmonk
+host; the admins (listmonk's list `DEVTAB_MAIL_LISTMONK_ADMIN_LIST_ID`, else
+`DEVTAB_MAIL_ADMINS`, else `DEVTAB_MAIL_OWNER`); listmonk
 with the `admin-uninstall-feedback` template (`devtab-api admin mail
 templates --apply`). Locally, Cloudflare's test keys pass every check
 (site `1x00000000000000000000AA`, secret

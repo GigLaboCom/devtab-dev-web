@@ -406,15 +406,17 @@ fn read_listmonk(
             BTreeMap::default()
         }
     };
-    let list_id = get("DEVTAB_MAIL_LISTMONK_LIST_ID").and_then(|text| {
-        let id = text.parse::<i64>().ok().filter(|id| *id > 0);
-        if id.is_none() {
-            problems.push(format!(
-                "DEVTAB_MAIL_LISTMONK_LIST_ID must be a list id, got `{text}`"
-            ));
-        }
-        id
-    });
+    let mut list = |name: &str| {
+        get(name).and_then(|text| {
+            let id = text.parse::<i64>().ok().filter(|id| *id > 0);
+            if id.is_none() {
+                problems.push(format!("{name} must be a list id, got `{text}`"));
+            }
+            id
+        })
+    };
+    let list_id = list("DEVTAB_MAIL_LISTMONK_LIST_ID");
+    let admin_list_id = list("DEVTAB_MAIL_LISTMONK_ADMIN_LIST_ID");
     let from = get("DEVTAB_MAIL_FROM");
     if from
         .as_ref()
@@ -431,6 +433,7 @@ fn read_listmonk(
         token_file: token_file?,
         templates,
         list_id,
+        admin_list_id,
         from,
     })
 }
@@ -1804,6 +1807,7 @@ mod tests {
                 "welcome.en=3,welcome.ru=4",
             ),
             ("DEVTAB_MAIL_LISTMONK_LIST_ID", "9"),
+            ("DEVTAB_MAIL_LISTMONK_ADMIN_LIST_ID", "3"),
             ("DEVTAB_MAIL_FROM", "DevTab.Dev <no-reply@example.invalid>"),
             ("DEVTAB_MAIL_TRIAL_REMIND_DAYS", "1, 5,3"),
             ("DEVTAB_MAIL_RENEWAL_REMIND_DAYS", "14"),
@@ -1816,6 +1820,7 @@ mod tests {
         assert_eq!(listmonk.url, "https://lm.example.invalid");
         assert_eq!(listmonk.templates.len(), 2);
         assert_eq!(listmonk.list_id, Some(9));
+        assert_eq!(listmonk.admin_list_id, Some(3));
         assert_eq!(config.mail_schedule.trial_remind_days, [5, 3, 1]);
         assert_eq!(config.mail_schedule.renewal_remind_days, 14);
         assert_eq!(

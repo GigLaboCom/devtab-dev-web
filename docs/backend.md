@@ -530,7 +530,9 @@ own origin, which the ingress routes to the API.
   Cloudflare does not know (`invalid-input-secret`) is logged as an error and
   answered 503, the deployment's fault rather than the visitor's.
 - **The admins' mail**, `admin-uninstall-feedback` (`api/src/mail/admins.rs`):
-  one per admin (`DEVTAB_MAIL_ADMINS`, else `DEVTAB_MAIL_OWNER`), all sent at
+  one per admin (the members of listmonk's list
+  `DEVTAB_MAIL_LISTMONK_ADMIN_LIST_ID`, read when the mail goes; not set, not
+  readable or empty: `DEVTAB_MAIL_ADMINS`, else `DEVTAB_MAIL_OWNER`), all sent at
   once through the configured provider, in English. It is not queued: the
   queue keeps ids, never an address or a text, and the form must say whether
   it went. Subject `Uninstalled: <first reason> (+N more)`, or
@@ -924,6 +926,7 @@ running.
 | `DEVTAB_MAIL_LISTMONK_API_TOKEN_FILE`     | none: required with `listmonk`                       | the file of its token                                                 |
 | `DEVTAB_MAIL_LISTMONK_TEMPLATES`          | none: every mail refused                             | `<kind>.<locale>=<id>,…`, as `admin mail templates --apply` prints    |
 | `DEVTAB_MAIL_LISTMONK_LIST_ID`            | none: `external` mode                                | the list recipients join first                                        |
+| `DEVTAB_MAIL_LISTMONK_ADMIN_LIST_ID`      | none: `DEVTAB_MAIL_ADMINS`, `DEVTAB_MAIL_OWNER`      | the list whose members are the admins (role `subscribers:get`)        |
 | `DEVTAB_MAIL_TRIAL_REMIND_DAYS`           | `3,1`                                                | days before a trial's end, each fewer than the trial's days           |
 | `DEVTAB_MAIL_RENEWAL_REMIND_DAYS`         | `7`                                                  | days before a yearly renewal, 1 to 60                                 |
 | `DEVTAB_MAIL_OWNER`                       | none: no mails about sales                           | the operator's address: a mail on each sale and refund (English)      |
