@@ -59,12 +59,18 @@ At install the extension asks for two permissions:
 
 Others are asked for only when you turn on what needs them, and you can refuse:
 
-| Permission        | Asked when you turn on                               |
-| ----------------- | ---------------------------------------------------- |
-| top sites         | the start page's Most visited row                    |
-| history, sessions | the Recently opened and Recently closed rows         |
-| tabs, favicon     | the rows that show tabs and site icons               |
-| native messaging  | Connect the companion, for Projects and the terminal |
+| Permission        | Asked when you turn on                                                 |
+| ----------------- | ---------------------------------------------------------------------- |
+| top sites         | the start page's Most visited row                                      |
+| history, sessions | the Recently opened and Recently closed rows                           |
+| tabs              | the Recently closed row, or a list of your open tabs for a new project |
+| favicon           | site icons on the start page                                           |
+| tab groups        | a tab group for each project's tabs                                    |
+| active tab        | saving the tab you are on to a project from the toolbar menu           |
+| native messaging  | Connect the companion, for Projects and the terminal                   |
+
+Of your tabs the extension reads titles and addresses only: of the tab you pressed its toolbar button on, or of the tabs
+you asked it to list. It keeps the ones you choose, in your browser.
 
 The extension asks for no access to the websites you visit, injects nothing into them and loads no code from the
 network.
