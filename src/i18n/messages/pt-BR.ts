@@ -606,6 +606,9 @@ export default {
             'topSites e favicon (opcionais): os blocos de Mais visitados e os ícones dos sites;',
             'history (opcional): os blocos de Abertos recentemente; a extensão nunca altera seu histórico;',
             'sessions e tabs (opcionais): os blocos de Fechados recentemente, só deste dispositivo;',
+            'tabs (opcional) também mostra os títulos e os endereços das suas guias abertas quando você cria um projeto a partir delas e clica no botão que as mostra; só as que você escolhe são guardadas, no seu dispositivo;',
+            'tabGroups (opcional): mantém as guias de cada projeto em um grupo de guias com o nome e a cor dele, e cria um projeto a partir de um grupo; para isso a extensão lê os nomes e as cores dos grupos;',
+            'activeTab (opcional): salva em um projeto a guia em que você está; a extensão lê o endereço e o título apenas da guia em que você clicou no botão dela na barra de ferramentas, e os guarda só se você escolher ou criar um projeto;',
 
             'nativeMessaging (opcional): conversar com o app complementar no seu computador, para seus projetos e o terminal; pedida quando você o conecta;',
             'substituir a página de nova guia: a extensão mostra a página inicial dela em cada nova guia.',

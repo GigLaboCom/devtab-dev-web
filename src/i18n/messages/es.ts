@@ -610,6 +610,9 @@ export default {
             'topSites y favicon (opcionales): los mosaicos de Más visitados y los iconos de los sitios;',
             'history (opcional): los mosaicos de Abiertos recientemente; la extensión nunca modifica tu historial;',
             'sessions y tabs (opcionales): los mosaicos de Cerrados recientemente, solo de este dispositivo;',
+            'tabs (opcional) también muestra los títulos y las direcciones de tus pestañas abiertas cuando creas un proyecto a partir de ellas y pulsas el botón que las muestra; solo se guardan las que eliges, en tu dispositivo;',
+            'tabGroups (opcional): mantiene las pestañas de cada proyecto en un grupo de pestañas con su nombre y su color, y crea un proyecto a partir de un grupo; para ello la extensión lee los nombres y los colores de los grupos;',
+            'activeTab (opcional): guarda en un proyecto la pestaña en la que estás; la extensión lee la dirección y el título solo de la pestaña en la que pulsaste su botón de la barra de herramientas, y los guarda solo si eliges o creas un proyecto;',
 
             'nativeMessaging (opcional): hablar con la app complementaria de tu ordenador, para tus proyectos y la terminal; se pide cuando la conectas;',
             'sustituir la página de nueva pestaña: la extensión muestra su página de inicio en cada pestaña nueva.',

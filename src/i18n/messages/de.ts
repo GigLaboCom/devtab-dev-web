@@ -615,6 +615,9 @@ export default {
             'topSites und favicon (optional): die Kacheln „Meistbesucht“ und die Icons der Websites;',
             'history (optional): die Kacheln „Zuletzt geöffnet“; die Erweiterung ändert Ihren Verlauf nie;',
             'sessions und tabs (optional): die Kacheln „Zuletzt geschlossen“, nur von diesem Gerät;',
+            'tabs (optional) zeigt außerdem Titel und Adressen Ihrer offenen Tabs, wenn Sie daraus ein Projekt erstellen und auf die Schaltfläche klicken, die sie anzeigt; gespeichert werden nur die von Ihnen gewählten, auf Ihrem Gerät;',
+            'tabGroups (optional): hält die Tabs jedes Projekts in einer Tabgruppe mit seinem Namen und seiner Farbe zusammen und erstellt ein Projekt aus einer Gruppe; dafür liest die Erweiterung Namen und Farben der Gruppen;',
+            'activeTab (optional): speichert den Tab, auf dem Sie sind, in einem Projekt; die Erweiterung liest Adresse und Titel nur des Tabs, auf dem Sie auf ihre Schaltfläche in der Symbolleiste geklickt haben, und speichert sie nur, wenn Sie ein Projekt wählen oder erstellen;',
 
             'nativeMessaging (optional): die Kommunikation mit der Begleit-App auf Ihrem Computer, für Ihre Projekte und das Terminal; wird erfragt, wenn Sie sie verbinden;',
             'Ersetzen der Seite für neue Tabs: Die Erweiterung zeigt ihre Startseite in jedem neuen Tab.',
