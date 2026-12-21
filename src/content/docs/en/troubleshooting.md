@@ -73,6 +73,12 @@ project must be a git repository on a local disk, outside your home folder itsel
 `~/.ssh` or `~/Library`. `devtab list` shows what the companion has. A project that `devtab list` shows but the page
 or the toolbar menu does not: [reload the extension](#first-reload-the-extension).
 
+**Companion not connected** in the toolbar menu or in Projects, in place of projects: the companion is not
+connected, so the projects that are only its folder are hidden until it is (from version 0.2.1). Connect it as in
+[Projects says the companion is not connected](#projects-says-the-companion-is-not-connected); they come back as
+they were. A project whose folder the companion no longer lists leaves the list: in Projects, **Undo** brings it back,
+without the folder.
+
 ## I cannot save or commit
 
 The project is read-only. Make it writable in its folder:

@@ -8,6 +8,11 @@ The **Projects** place shows your git repositories: their files, an editor, your
 It needs the [companion](/docs/companion/install/). Without it, Projects shows no
 projects, only the way to connect it: press **Connect the companion** once it is installed.
 
+While the companion is not connected — stopped, not installed, its permission taken back, or reconnecting for more
+than a few seconds — the projects that are only its folder are hidden, here and in the toolbar menu, and one line says
+**Companion not connected** in their place, with the way to connect it. They come back as they were when it connects.
+A project with links or settings of its own stays, its folder marked as needing the companion. (From version 0.2.1.)
+
 ## Add a project
 
 Nothing appears by itself: a project shows only after you add it, from the page (**Add project**) or in a terminal:
