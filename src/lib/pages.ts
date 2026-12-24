@@ -22,7 +22,7 @@ export const pages = {
   home: { path: '', modified: '2026-12-19' },
   cookies: { path: 'cookies/', modified: '2026-12-19' },
   terms: { path: 'terms/', modified: '2026-12-11' },
-  privacy: { path: 'privacy/', modified: '2026-12-19' },
+  privacy: { path: 'privacy/', modified: '2026-12-24' },
   scratches: { path: 'scratches/', modified: '2026-12-12' },
 } as const satisfies Record<string, Page>;
 

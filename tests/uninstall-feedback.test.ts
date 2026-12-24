@@ -2,17 +2,19 @@
  * The form on /uninstalled/ (src/lib/uninstallFeedback.ts): its questions and
  * answers are config/uninstall-feedback.json, which the API checks a body
  * against; every catalogue names exactly those, the English one in the words
- * the admins' mail uses; the site key, the version and the widget's language
- * are read as the page and the API expect; Turnstile loads only from the host
+ * the admins' mail uses; the site key, the version, the system and the widget's
+ * language are read as the page and the API expect; Turnstile loads only from the host
  * the policy already allows. The form on the built server is tested in
  * server.test.ts.
  */
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import data from '../config/uninstall-feedback.json' with { type: 'json' };
 import { locales, type Locale } from '../src/i18n/config.ts';
 import type en from '../src/i18n/messages/en.ts';
 import { CLOUDFLARE_CSP, TURNSTILE_SCRIPT } from '../src/lib/cloudflare.ts';
 import { isVersion } from '../src/lib/extensionVersion.ts';
+import { systemIn, systems } from '../src/lib/systems.ts';
 import {
   commentMax,
   emailMax,
@@ -98,6 +100,16 @@ test('a version is one to four numbers with dots, as Chrome writes it and the AP
   for (const bad of ['', 'v1', '1.', '.1', '1..2', '1.2.3.4.5', '1.2-beta', '1 2', `1.${'0'.repeat(40)}`]) {
     assert.ok(!isVersion(bad), bad);
   }
+});
+
+test('the systems the address may name are the file’s, and anything else is no system', () => {
+  assert.deepEqual(
+    [...systems],
+    data.systems.map(system => system.id),
+  );
+  for (const system of systems) assert.equal(systemIn(`?v=0.2.0&os=${system}`), system);
+  for (const search of ['', '?v=0.2.0', '?os=', '?os=macOS', '?os=openbsd', '?os=%3Cscript%3E'])
+    assert.equal(systemIn(search), undefined, search);
 });
 
 test('the widget speaks the page’s language, and Turnstile loads only from the host the policy allows', () => {

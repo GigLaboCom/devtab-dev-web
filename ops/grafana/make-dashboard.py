@@ -110,6 +110,16 @@ table("Tool links pressed on the home page", 'filter e:=tool | stats by (tool) c
       "The tools' strip (and \"all\", the link to every tool; \"text-diff-card\", the Text Diff card).", order=["tool", "clicks"], sort="clicks")
 y += 8
 
+# ── Who leaves ─────────────────────────────────────────────────────────────
+row("Removals: the page Chrome opens after the extension is removed")
+REMOVED = 'filter e:=view path:~"/uninstalled/$"'
+table("Removals by operating system", f'{REMOVED} | stats by (os) count() as removals', 0, 8, 8,
+      "Views of /uninstalled/ in every language, by the system the extension put in its address; '-': a version that does not name it yet, "
+      "or the page opened by hand.", order=["os", "removals"], sort="removals")
+daily("Removals per day, by operating system", f'{REMOVED} | stats by (os) count() as removals', 8, 16, 8,
+      "Daily views of /uninstalled/. Not every removal: the page may be closed before it loads.", "{{os}}")
+y += 8
+
 # ── Who comes ──────────────────────────────────────────────────────────────
 row("Audience")
 table("By campaign (utm_*)",

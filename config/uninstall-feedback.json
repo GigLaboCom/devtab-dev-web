@@ -1,7 +1,13 @@
 {
-  "$comment": "The questions of the form on /uninstalled/ and the ids of their answers: what the site shows (its words in each language are the catalogues', src/i18n/messages/<locale>.ts, pages.uninstalled.form) and the only answers the API takes (api/src/feedback.rs). The English words here are those of the admins' mail and equal the English catalogue's (tests/uninstall-feedback.test.ts). Draft texts, awaiting the owner.",
+  "$comment": "The questions of the form on /uninstalled/ and the ids of their answers: what the site shows (its words in each language are the catalogues', src/i18n/messages/<locale>.ts, pages.uninstalled.form) and the only answers the API takes (api/src/feedback.rs). The English words here are those of the admins' mail and equal the English catalogue's (tests/uninstall-feedback.test.ts). `systems`: the operating systems the page's address may name (`?os=`), as the mail writes them. Draft texts, awaiting the owner.",
   "commentMax": 5000,
   "emailMax": 320,
+  "systems": [
+    { "id": "mac", "label": "macOS" },
+    { "id": "win", "label": "Windows" },
+    { "id": "linux", "label": "Linux" },
+    { "id": "cros", "label": "ChromeOS" }
+  ],
   "questions": [
     {
       "id": "reasons",

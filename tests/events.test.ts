@@ -20,6 +20,7 @@ import {
   isBot,
   type EventLine,
 } from '../src/lib/events.ts';
+import { systems } from '../src/lib/systems.ts';
 
 const CHROME =
   'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
@@ -59,6 +60,7 @@ test('a valid event becomes a line with every field, and nothing of the request 
     section: '-',
     tool: '-',
     film: '-',
+    os: '-',
   } satisfies EventLine);
   assert.doesNotMatch(JSON.stringify(result.line), /203\.0\.113|Mozilla|Chrome\//);
 });
@@ -73,6 +75,25 @@ test('each kind of event names what it must', () => {
   assert.ok(ok({ v: 'none' }));
   for (const body of [{ e: 'cta' }, { e: 'scroll' }, { e: 'section' }, { e: 'tool' }, { e: 'film' }])
     assert.ok(!ok(body), JSON.stringify(body));
+});
+
+test('only the view of the page after removal names a system, one of the list', () => {
+  const line = (body: object) => eventLine({ e: 'view', ...body }, headers(), locales);
+  for (const path of ['/uninstalled/', '/ru/uninstalled/']) {
+    for (const os of systems) {
+      const result = line({ path, os });
+      assert.ok('line' in result, `${path} ${os}`);
+      assert.equal(result.line.os, os);
+    }
+    const none = line({ path });
+    assert.ok('line' in none);
+    assert.equal(none.line.os, '-');
+    assert.ok('error' in line({ path, os: 'openbsd' }));
+    assert.ok('error' in line({ path, os: 'macOS' }));
+    assert.ok('error' in line({ e: 'scroll', depth: '25', path, os: 'mac' }));
+  }
+  assert.ok('error' in line({ path: '/', os: 'mac' }));
+  assert.ok('error' in line({ os: 'mac' }));
 });
 
 test('anything outside the schema is refused', () => {

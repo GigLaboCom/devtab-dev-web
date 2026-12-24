@@ -220,7 +220,10 @@ of installs by UTM parameters says which variant brings installs.
   `data-section`), `tool` (a tool's link on the home page, `data-tool`) and
   `film` (the hero's film: `play`, `half`, `end`). Each names the variant,
   the page, its language, the referring site's host and the link's `utm_*`
-  (kept for the tab's session in sessionStorage, `devtab-visit`). An
+  (kept for the tab's session in sessionStorage, `devtab-visit`). The `view`
+  of `/uninstalled/` alone also names the operating system the extension put
+  in the address (`os`: `mac`, `win`, `linux`, `cros`; `src/lib/systems.ts`),
+  so that removals are counted by system without the form. An
   automated browser (`navigator.webdriver`) sends nothing unless its link
   says `utm_source=test`.
 - **The endpoint** (`src/pages/e.ts`, `POST /e/`): a strict schema, at most
@@ -251,7 +254,8 @@ of installs by UTM parameters says which variant brings installs.
     "depth": "-",
     "section": "-",
     "tool": "-",
-    "film": "-"
+    "film": "-",
+    "os": "-"
   }
   ```
 

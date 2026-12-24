@@ -35,11 +35,14 @@ Buying Pro, signing in and the free trial happen on this site; what they keep is
 
 ## When you remove the extension
 
-Chrome opens a page of this site. Its address carries the extension's version number (`?v=0.2.0`) and nothing else.
-The page may ask why you removed it; every question is optional, and nothing is sent unless you press **Send**.
+Chrome opens a page of this site. Its address carries the extension's version number and your operating system
+(`?v=0.2.0&os=mac`), and nothing else. The page may ask why you removed it; every question is optional, and no answer is
+sent unless you press **Send**.
 
+- **What is counted without the form**: that the page was opened, in which language and country, and your operating
+  system, with no IP address, cookie or identifier.
 - **What the form sends**: your answers, your comment, the e-mail address if you leave one, the page's language, the
-  extension's version, your browser's name and version, your IP address and the time.
+  extension's version, your operating system, your browser's name and version, your IP address and the time.
 - **To whom**: an e-mail to the people who make DevTab.Dev, through our mail service. Your address is used only to
   answer you: it becomes the mail's reply address and joins no mailing list. Nothing is mailed to you.
 - **The check that you are not a bot**: Cloudflare Turnstile, in a frame of Cloudflare on the page. Our server

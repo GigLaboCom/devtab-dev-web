@@ -7,11 +7,13 @@
 //!
 //! Every question is optional, but at least one must be answered: a choice or
 //! the comment. An address or a version alone is no answer. A version that
-//! does not look like one (digits and dots) is dropped, not refused.
+//! does not look like one (digits and dots) and a system the file does not
+//! name are dropped, not refused.
 //!
 //! Nothing of it is stored. The mail carries the answers, the comment, the
 //! address the person may leave (its `Reply-To` too), the page's language,
-//! the version, the request id, the client address and the browser; the
+//! the version, the system, the request id, the client address and the
+//! browser; the
 //! server log, only the request id and how many mails were accepted.
 
 use std::net::IpAddr;
@@ -41,6 +43,8 @@ pub struct Questions {
     pub comment_max: usize,
     /// The longest address, in bytes.
     pub email_max: usize,
+    /// The operating systems the page's address may name (`?os=`).
+    pub systems: Vec<Answer>,
     pub questions: Vec<Question>,
 }
 
@@ -93,6 +97,9 @@ pub struct FeedbackBody {
     /// The extension's version, from the page's address (`?v=`).
     #[serde(default)]
     pub version: Option<String>,
+    /// The operating system, from the page's address (`?os=`).
+    #[serde(default)]
+    pub os: Option<String>,
     /// The page's language.
     #[serde(default)]
     pub locale: Option<String>,
@@ -118,6 +125,7 @@ pub struct Feedback {
     comment: String,
     email: Option<String>,
     version: Option<String>,
+    system: Option<&'static str>,
     locale: Option<&'static str>,
 }
 
@@ -208,6 +216,11 @@ impl Feedback {
             .map(str::trim)
             .filter(|v| is_version(v))
             .map(str::to_owned);
+        let system = body
+            .os
+            .as_deref()
+            .and_then(|os| all.systems.iter().find(|known| known.id == os.trim()))
+            .map(|known| known.label.as_str());
         let locale = body
             .locale
             .as_deref()
@@ -218,6 +231,7 @@ impl Feedback {
             comment,
             email,
             version,
+            system,
             locale,
         };
         if feedback.answered() {
@@ -227,7 +241,8 @@ impl Feedback {
         }
     }
 
-    /// A choice or the comment: the address and the version are no answer.
+    /// A choice or the comment: the address, the version and the system are no
+    /// answer.
     fn answered(&self) -> bool {
         !self.comment.is_empty() || self.answers.iter().any(|(_, chosen)| !chosen.is_empty())
     }
@@ -249,8 +264,8 @@ impl Feedback {
     /// The admins' mail's data (`mail/listmonk/admin-uninstall-feedback.en.html`):
     /// each question's answers by the question's id (`not given` when none),
     /// `first_reason` and `more_reasons` for the subject, the comment, the
-    /// address and `reply` (`yes` when there is one), `version`, `locale`,
-    /// `request_id`, `ip`, `user_agent`, `submitted_at` and `site_url`.
+    /// address and `reply` (`yes` when there is one), `version`, `system`,
+    /// `locale`, `request_id`, `ip`, `user_agent`, `submitted_at` and `site_url`.
     pub fn mail_data(
         &self,
         origin: &Origin<'_>,
@@ -295,6 +310,7 @@ impl Feedback {
             if self.email.is_some() { "yes" } else { "" }.to_owned(),
         );
         put("version", given(self.version.as_deref()));
+        put("system", given(self.system));
         put("locale", given(self.locale));
         put(
             "request_id",
@@ -410,6 +426,7 @@ mod tests {
                 "turnstile_token": token,
                 "email": "ann@example.com",
                 "version": "0.2.0",
+                "os": "mac",
                 "locale": "en",
                 "comment": "   ",
                 "reasons": [],
@@ -463,6 +480,21 @@ mod tests {
             serde_json::from_value::<FeedbackBody>(json!({ "usage": "days" })).is_err(),
             "the token is required"
         );
+    }
+
+    #[test]
+    fn a_system_the_file_names_is_written_out_and_another_is_dropped() {
+        let system = |os: Value| {
+            let body = json!({ "turnstile_token": "t", "usage": "days", "os": os });
+            Feedback::check(&body_of(body)).unwrap().system
+        };
+        assert_eq!(system(json!("mac")), Some("macOS"));
+        assert_eq!(system(json!(" win ")), Some("Windows"));
+        assert_eq!(system(json!("linux")), Some("Linux"));
+        assert_eq!(system(json!("cros")), Some("ChromeOS"));
+        for dropped in [json!("Windows"), json!("openbsd"), json!(""), Value::Null] {
+            assert_eq!(system(dropped.clone()), None, "{dropped}");
+        }
     }
 
     #[test]
