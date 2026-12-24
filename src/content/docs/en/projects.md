@@ -23,6 +23,8 @@ devtab add            # read-only
 devtab add --write    # writable
 ```
 
+Each browser profile has its own projects: see [Browser profiles](/docs/browser-profiles/).
+
 A project is a git repository on a local disk. Your home folder, the folders above it and sensitive folders
 (`~/.ssh`, `~/.config`, `~/Library` and the like) cannot be projects.
 
@@ -92,7 +94,7 @@ see what changed since, and follow a file's history across a rename or a move ma
 
 A scratch is a quick file that belongs to no project: **New scratch file** (⌥⇧⌘N on macOS, Ctrl+Shift+Insert
 elsewhere). Scratches are kept in your browser profile; they can also be synced to the disk through the companion or
-with Chrome sync.
+with Chrome sync. On the disk, too, each [browser profile](/docs/browser-profiles/) has its own.
 
 ## Free and Pro
 

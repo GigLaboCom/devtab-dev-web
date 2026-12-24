@@ -73,6 +73,10 @@ project must be a git repository on a local disk, outside your home folder itsel
 `~/.ssh` or `~/Library`. `devtab list` shows what the companion has. A project that `devtab list` shows but the page
 or the toolbar menu does not: [reload the extension](#first-reload-the-extension).
 
+With a companion newer than 0.2.0 each browser profile has its own projects. `devtab list` names the profiles that have a
+project; `devtab add --profile <name>` in its folder adds it to another. See
+[Browser profiles](/docs/browser-profiles/).
+
 **Companion not connected** in the toolbar menu or in Projects, in place of projects: the companion is not
 connected, so the projects that are only its folder are hidden until it is (from version 0.2.1). Connect it as in
 [Projects says the companion is not connected](#projects-says-the-companion-is-not-connected); they come back as

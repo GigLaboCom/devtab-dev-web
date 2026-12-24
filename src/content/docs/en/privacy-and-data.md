@@ -78,6 +78,8 @@ network.
 ## The companion
 
 The companion answers only the extension ids its host file allows, keeps its settings, logs and snapshots in its
-own folder on your computer, and keeps no paths or file contents in its journal. Its debug log is off unless you
+own folder on your computer, and keeps no paths or file contents in its journal. To tell your
+[browser profiles](/docs/browser-profiles/) apart it uses a random number the extension made in each; it does not know
+your browser account or what the browser calls the profile. Its debug log is off unless you
 turn it on (the **Diagnostics** setting in the extension, or `devtab log`). More on
 [the companion](/docs/companion/#how-it-keeps-your-computer-safe).

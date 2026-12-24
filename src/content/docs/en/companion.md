@@ -44,21 +44,22 @@ the companion runs, switch the terminal's position and quit. `devtab menubar off
 
 ## Commands you will use
 
-| Command                      | What it does                                                       |
-| ---------------------------- | ------------------------------------------------------------------ |
-| `devtab init`                | sets the companion up once (safe to run again)                     |
-| `devtab status`              | whether it runs, and how many projects it has                      |
-| `devtab doctor`              | checks the install and says what to fix                            |
-| `devtab add` / `add --write` | adds the current folder as a read-only or writable project         |
-| `devtab list`                | lists your projects                                                |
-| `devtab remove`              | removes a project (its files stay)                                 |
-| `devtab trust <folder>`      | trusts a folder of projects: projects added inside it are writable |
-| `devtab terminal allow`      | lets the extension open shells                                     |
-| `devtab open <file>`         | opens a file in the extension                                      |
-| `devtab pause` / `resume`    | stops and restarts every write from the page                       |
-| `devtab start` / `stop`      | starts or stops the companion                                      |
-| `devtab log tail`            | follows the companion's debug log                                  |
-| `devtab uninstall`           | removes the companion (macOS, Linux; your projects list stays)     |
+| Command                      | What it does                                                             |
+| ---------------------------- | ------------------------------------------------------------------------ |
+| `devtab init`                | sets the companion up once (safe to run again)                           |
+| `devtab status`              | whether it runs, and how many projects it has                            |
+| `devtab doctor`              | checks the install and says what to fix                                  |
+| `devtab add` / `add --write` | adds the current folder as a read-only or writable project               |
+| `devtab list`                | lists your projects                                                      |
+| `devtab remove`              | removes a project (its files stay)                                       |
+| `devtab profile list`        | lists your [browser profiles](/docs/browser-profiles/) and what each has |
+| `devtab trust <folder>`      | trusts a folder of projects: projects added inside it are writable       |
+| `devtab terminal allow`      | lets the extension open shells                                           |
+| `devtab open <file>`         | opens a file in the extension                                            |
+| `devtab pause` / `resume`    | stops and restarts every write from the page                             |
+| `devtab start` / `stop`      | starts or stops the companion                                            |
+| `devtab log tail`            | follows the companion's debug log                                        |
+| `devtab uninstall`           | removes the companion (macOS, Linux; your projects list stays)           |
 
 `devtab help <command>` explains each one.
 

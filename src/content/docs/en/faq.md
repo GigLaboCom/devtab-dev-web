@@ -52,6 +52,11 @@ No. Tools run in your browser, your projects stay on your computer, and the exte
 So that the extension sees only what you chose. It never looks for repositories by itself, and reads a project
 without changing it unless you made it writable.
 
+## Do my browser profiles share projects?
+
+Not with a companion newer than 0.2.0: each browser profile has its own projects and scratches, and one companion serves
+them all. See [Browser profiles](/docs/browser-profiles/).
+
 ## Is DevTab.Dev open source?
 
 Yes, all of it is public on GitHub: the [extension](https://github.com/GigLaboCom/devtab-dev-extension), the
