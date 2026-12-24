@@ -22,6 +22,7 @@
 import type { Locale } from '../i18n/config.ts';
 import type { Messages } from '../i18n/messages/en.ts';
 import type { SiteCatalogue, SitePlan } from './api/client.ts';
+import { defaultHeroVariant, heroExperimentLocales, heroLines, type HeroCopy } from './heroExperiment.ts';
 import { agentFileCache } from './llms.ts';
 import { legalValues, type Operator } from './operator.ts';
 import type { PageId } from './pages.ts';
@@ -224,15 +225,76 @@ function proBody({ locale, t, url, plans: catalogue }: TwinInput): string[] {
 }
 
 /**
+ * The home page's body: the sections of src/pages/[...locale]/index.astro in
+ * their order, from `landing`. The hero is the one in the page's HTML: the
+ * experiment's default variant in its languages, `landing.hero` elsewhere.
+ * The buttons, the pictures, the companion's downloads and the card that
+ * leads to Text Diff's page stay on the page.
+ */
+function homeBody(locale: Locale, t: Messages): string[] {
+  const l = t.landing;
+  const experiment = heroExperimentLocales.includes(locale);
+  const hero: HeroCopy = experiment ? l.heroVariants[defaultHeroVariant] : l.hero;
+  const heading = (...parts: string[]) => `## ${plain(parts.join(' '))}`;
+  return [
+    `**${plain(
+      heroLines(hero)
+        .map(line => line.text)
+        .join(' '),
+    )}**`,
+    '',
+    plain(hero.sub),
+    '',
+    `${plain(l.tools.label)}: ${l.tools.items.map(plain).join(', ')}.`,
+    '',
+    heading(l.features.title1, l.features.title2),
+    '',
+    plain(l.features.body),
+    ...l.features.items.flatMap(item => ['', `### ${plain(item.title)}`, '', plain(item.body)]),
+    '',
+    heading(l.how.title1, l.how.titleEm, l.how.title2),
+    '',
+    plain(l.how.body),
+    '',
+    ...l.how.steps.map((step, i) => `${i + 1}. **${plain(step.title)}.** ${plain(step.body)}`),
+    '',
+    heading(l.review.title1, l.review.title2),
+    '',
+    plain(l.review.body),
+    '',
+    ...l.review.points.map(point => `- ${plain(point)}`),
+    '',
+    heading(l.companion.title1, l.companion.title2),
+    '',
+    plain(l.companion.body),
+    '',
+    heading(l.plans.title1, l.plans.title2),
+    '',
+    plain(l.plans.body),
+    '',
+    `### ${plain(l.plans.freeName)}`,
+    '',
+    plain(l.plans.freeNote),
+    '',
+    ...l.plans.freeFeatures.map(feature => `- ${plain(feature)}`),
+    '',
+    `### ${plain(l.plans.proName)}`,
+    '',
+    plain(l.plans.proNote),
+    '',
+    ...l.plans.proFeatures.map(feature => `- ${plain(feature)}`),
+  ];
+}
+
+/**
  * The body of each indexed page's twin, from its catalogue: the page's
  * sections in its order. A page without one fails the tests.
  */
 export const bodies: Partial<Record<PageId | ServerPageId, Body>> = {
   terms: ({ t, operator }) => legalBody(t.pages.terms, operator),
   privacy: ({ t, operator }) => legalBody(t.pages.privacy, operator),
-  // The home page's own copy is a placeholder (`landing`): the twin lists the site instead.
   home: ({ locale, t, url, pages }) => [
-    "The home page's own text is a placeholder until the product's texts are written; it is not repeated here.",
+    ...homeBody(locale, t),
     '',
     '## On this site',
     '',
