@@ -29,7 +29,7 @@ export const DESCRIPTION_MAX_CHARS = 160;
  * description of any other page, and for a page listed here whose
  * descriptions are all long enough, so that the list only ever shrinks.
  */
-export const shortDescriptionsAwaitingOwner: readonly (PageId | ServerPageId)[] = ['home', 'cookies', 'pro'];
+export const shortDescriptionsAwaitingOwner: readonly (PageId | ServerPageId)[] = ['cookies', 'pro'];
 
 /** The `<title>` of a page: its title and the site's name, or the name alone when the title is the name. */
 export function documentTitle(title: string, siteName: string): string {
