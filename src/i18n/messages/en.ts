@@ -71,8 +71,9 @@ const en = {
   /** One entry per page of `src/lib/pages.ts`: its title and description. */
   pages: {
     home: {
-      title: wordmark,
-      description: 'A Chrome extension for comparing and reviewing code.',
+      title: 'Projects, git and a terminal in your browser',
+      description:
+        'A terminal, your git projects and 40+ offline developer tools in a browser tab. Terminal and projects need the free companion app.',
     },
     /**
      * The plans page, /pro/. The owner has not given its texts yet: these
