@@ -3,7 +3,8 @@
  * `navigator.sendBeacon`, on every page but an isolated one
  * (src/components/SiteEvents.astro):
  *
- * - `view`, once a page is shown;
+ * - `view`, once a page is shown; on /uninstalled/, with the operating system
+ *   the extension put in its address (src/lib/systems.ts);
  * - `cta`, a press on a store button (`data-place` names where it sits);
  * - `scroll`, the first time the page is read to 25, 50, 75 and 100 %;
  * - `section`, the first time a home page's section (`data-section`) shows;
@@ -19,6 +20,7 @@
  */
 import { currentVariant, HERO_KEY } from '../lib/heroExperiment.ts';
 import { EVENT_PATH, utmKeys, type EventBody } from '../lib/events.ts';
+import { REMOVED_PATH, systemIn } from '../lib/systems.ts';
 
 const VISIT_KEY = 'devtab-visit';
 
@@ -85,7 +87,7 @@ function send(event: Pick<EventBody, 'e'> & Partial<EventBody>): void {
   }
 }
 
-send({ e: 'view' });
+send({ e: 'view', os: location.pathname.endsWith(REMOVED_PATH) ? systemIn(location.search) : undefined });
 
 // A store button: the press itself, before the store's tab opens.
 document.addEventListener(

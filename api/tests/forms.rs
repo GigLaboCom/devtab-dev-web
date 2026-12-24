@@ -178,6 +178,7 @@ fn answered(token: &str) -> Value {
         "comment": "The companion did not start.",
         "email": "ann@example.com",
         "version": "0.2.0",
+        "os": "win",
         "locale": "ru",
         "turnstile_token": token
     })
@@ -228,6 +229,7 @@ async fn sent_to_each_admin_with_the_answers_the_reply_to_and_where_it_came_from
         assert_eq!(data["comment"], "The companion did not start.");
         assert_eq!(data["email"], "ann@example.com");
         assert_eq!(data["version"], "0.2.0");
+        assert_eq!(data["system"], "Windows");
         assert_eq!(data["locale"], "ru");
         assert_eq!(data["ip"], "203.0.113.2");
         assert_eq!(data["user_agent"], "Mozilla/5.0 (test)");

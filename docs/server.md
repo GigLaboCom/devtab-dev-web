@@ -115,8 +115,9 @@ no form and no script, as before.
 
 The page's script (`src/components/UninstallFeedback.astro`) renders
 Cloudflare Turnstile in the page's language and theme, reads the extension's
-version from the address (`?v=`, which the extension adds; a value that is
-not a version is dropped), and posts the answers as JSON to the API on the
+version and the operating system from the address (`?v=` and `?os=`, which
+the extension adds; a value that is not a version, or a system the file does
+not name, is dropped), and posts the answers as JSON to the API on the
 site's own origin, `POST /api/v1/forms/uninstall-feedback` (docs/backend.md,
 "The feedback after removal"); the status line says what the API answered
 (no answer, the check failed, too many attempts, unavailable, not sent, no

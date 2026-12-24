@@ -6,8 +6,9 @@
  * (each answer optional, ids from config/uninstall-feedback.json), a comment
  * and an address for a reply. Its script renders Cloudflare Turnstile in the
  * page's language and theme, checks that something is answered, reads the
- * extension's version from the address (`?v=`, which the extension adds; the
- * page itself stays the same for everyone and cacheable) and posts the
+ * extension's version and the operating system from the address (`?v=` and
+ * `?os=`, which the extension adds; the page itself stays the same for
+ * everyone and cacheable) and posts the
  * answers as JSON to the API; it says what happened in the status line and
  * shows the thanks when the API accepted them.
  *
@@ -126,6 +127,7 @@ const choice = 'flex items-start gap-2.5 text-sm';
 
 <script>
   import { isVersion } from '../lib/extensionVersion';
+  import { systemIn } from '../lib/systems';
 
   interface Turnstile {
     render(element: HTMLElement, options: Record<string, unknown>): string;
@@ -146,9 +148,10 @@ const choice = 'flex items-start gap-2.5 text-sm';
     let widget: string | undefined;
     let turnstile: Turnstile | undefined;
 
-    // The page is cached for everyone; the version is the extension's, in this visit's address only.
+    // The page is cached for everyone; the version and the system are the extension's, in this visit's address only.
     const given = new URLSearchParams(location.search).get('v')?.trim() ?? '';
     const version = isVersion(given) ? given : undefined;
+    const os = systemIn(location.search);
 
     const render = (found: Turnstile): void => {
       turnstile = found;
@@ -208,6 +211,7 @@ const choice = 'flex items-start gap-2.5 text-sm';
         comment: text('comment'),
         email: text('email'),
         version,
+        os,
         locale: form.dataset.locale,
         turnstile_token: turnstile?.getResponse(widget ?? '') ?? '',
       };
