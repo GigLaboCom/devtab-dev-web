@@ -1,10 +1,13 @@
 /**
  * The home page's hero experiment (docs/pages.md, "Hero experiments"): the
- * English home page carries every variant of its hero's title and line under
- * it, and a script in its <head> (`heroScript`, allowed by its hash) picks one
- * before the first paint, so nothing moves and the page stays one cacheable
- * file. The pick goes on <html> as `data-hero`; CSS (src/styles/global.css,
- * "The hero's variants") shows that variant's lines and hides the others.
+ * English home page's hero has the default variant's title and line under it,
+ * and nothing else: a reader of the HTML (a search engine, an agent) finds one
+ * heading, not five in a row. The other variants' words are data beside it
+ * (`heroWords`, a JSON <script>). A script in the <head> (`heroScript`) picks
+ * a variant and puts it on <html> as `data-hero`; one right after the hero
+ * (`heroSwapScript`) puts that variant's words in as the page is parsed, so
+ * nothing moves and the page stays one cacheable file. Both are allowed by
+ * their hashes.
  *
  * - A link may force a variant: `?utm_content=<id>` (a post's own link) or
  *   `?v=<id>` (a look at one), any variant of `heroVariants`, active or not.
@@ -89,6 +92,57 @@ export const heroScript = `(() => {
     }
   }
   document.documentElement.setAttribute('data-hero', hero);
+})();`;
+
+/** A variant's words in the catalogue: two or three lines of the title, and the line under it. */
+export interface HeroCopy {
+  readonly title1: string;
+  readonly title2: string;
+  readonly title3?: string;
+  readonly sub: string;
+}
+
+/** The title's lines with their classes, the last in the accent: the page and `heroSwapScript` draw them alike. */
+export function heroLines(copy: HeroCopy): { text: string; class: string }[] {
+  const lines = [copy.title1, copy.title2, ...(copy.title3 ? [copy.title3] : [])];
+  return lines.map((text, i) => ({
+    text,
+    class: `fade-up delay-${i + 1}${i === lines.length - 1 ? ' grad-text pb-[0.06em]' : ''}`,
+  }));
+}
+
+/** Every variant's words but the default's, which the page has already: the data `heroSwapScript` reads. */
+export function heroWords(copies: Readonly<Record<HeroVariant, HeroCopy>>) {
+  return Object.fromEntries(
+    heroVariants
+      .filter(id => id !== defaultHeroVariant)
+      .map(id => [id, { lines: heroLines(copies[id]), sub: copies[id].sub }]),
+  );
+}
+
+/**
+ * The script right after the English home page's hero: puts the words of the
+ * variant `heroScript` picked in place of the default's. It does nothing for
+ * the default, or without a pick. Valid script on its own (tests/hero.test.ts
+ * runs it); astro.config.mjs allows it by its hash.
+ */
+export const heroSwapScript = `(() => {
+  const title = document.querySelector('[data-hero-title]');
+  const sub = document.querySelector('[data-hero-sub]');
+  const data = document.querySelector('[data-hero-words]');
+  const hero = document.documentElement.getAttribute('data-hero');
+  if (!title || !sub || !data || !hero) return;
+  const words = JSON.parse(data.textContent)[hero];
+  if (!words) return;
+  title.replaceChildren(
+    ...words.lines.map(line => {
+      const span = document.createElement('span');
+      span.className = line.class;
+      span.textContent = line.text;
+      return span;
+    }),
+  );
+  sub.textContent = words.sub;
 })();`;
 
 /**

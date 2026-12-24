@@ -8,7 +8,7 @@ import { siteUrl } from './src/lib/site.ts';
 import { analytics, consentScript, GA_HOSTS, gtagBootstrap } from './src/lib/analytics.ts';
 import { CLOUDFLARE_CSP } from './src/lib/cloudflare.ts';
 import { themeScript } from './src/lib/themeScript.ts';
-import { heroScript } from './src/lib/heroExperiment.ts';
+import { heroScript, heroSwapScript } from './src/lib/heroExperiment.ts';
 import { request as httpRequest } from 'node:http';
 import {
   copyFileSync,
@@ -244,13 +244,14 @@ export default defineConfig({
             `frame-src 'self' ${[...CLOUDFLARE_CSP.frame, ...frameHosts].join(' ')}`,
           ],
           // The theme's script in <head> is inline so that it runs before the first paint; it is allowed by its hash, and
-          // so is the English home page's, which picks the hero's variant (src/lib/heroExperiment.ts).
+          // so are the English home page's two, which pick the hero's variant and put its words in (src/lib/heroExperiment.ts).
           // With analytics on, so are gtag's queue and the consent script, and gtag.js may load from Google.
           scriptDirective: {
             resources: ["'self'", ...(ga ? GA_HOSTS.script : []), ...CLOUDFLARE_CSP.script],
             hashes: [
               sha256(themeScript),
               sha256(heroScript),
+              sha256(heroSwapScript),
               ...(ga ? [sha256(gtagBootstrap(ga)), sha256(consentScript)] : []),
             ],
           },
