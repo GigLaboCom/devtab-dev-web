@@ -22,7 +22,14 @@ import { serverPages } from '../../lib/serverPages';
 import { storeUrl } from '../../lib/store';
 import { toolIndex, toolPageIn } from '../../lib/tools/pages';
 import { PROMO_FILM, promoFor } from '../../lib/promoVideo';
-import { heroExperimentLocales, heroVariants } from '../../lib/heroExperiment';
+import {
+  defaultHeroVariant,
+  heroExperimentLocales,
+  heroLines,
+  heroSwapScript,
+  heroWords,
+} from '../../lib/heroExperiment';
+import { ldJsonText } from '../../lib/ldjson';
 import YouTube from '../../components/YouTube.astro';
 import GetExtension from '../../components/GetExtension.astro';
 import GetToast from '../../components/GetToast.astro';
@@ -42,8 +49,8 @@ const zoom = messages(locale).site.zoom;
 const get = messages(locale).site.get;
 const pro = getRelativeLocaleUrl(locale, serverPages.pro.path);
 const install = docsHrefIn(locale, 'companion-install');
-// The hero's experiment (src/lib/heroExperiment.ts): in its languages the page carries every variant's title and line,
-// and the head's script shows one; elsewhere the hero of `landing.hero`.
+// The hero's experiment (src/lib/heroExperiment.ts): in its languages the page has the default variant's title and line,
+// and a script after them puts in the one the head's script picked; elsewhere the hero of `landing.hero`.
 const experiment = heroExperimentLocales.includes(locale);
 
 // The steps' pictures sit in the third column from 768 px (496 CSS px at most, from 1200 px), and under the
@@ -173,33 +180,30 @@ const arrow =
       </p>
       {experiment ? (
         <>
-          <h1 class="mt-9 flex flex-col text-[clamp(2.25rem,11vw,2.75rem)] sm:text-[clamp(2.75rem,6.4vw,5rem)] leading-[1.04] font-extrabold tracking-[-0.025em] text-balance">
-            {heroVariants.map(id => {
-              // Two or three lines, the last in the accent.
-              const words: { title1: string; title2: string; title3?: string } = t.heroVariants[id];
-              const lines = [words.title1, words.title2, ...(words.title3 ? [words.title3] : [])];
-              return (
-                <span class="contents" data-hero-v={id}>
-                  {lines.map((line, i) => (
-                    <span class:list={['fade-up', `delay-${i + 1}`, i === lines.length - 1 && 'grad-text pb-[0.06em]']}>
-                      {line}
-                    </span>
-                  ))}
-                </span>
-              );
-            })}
-          </h1>
-          <p class="fade-up delay-4 mt-7 max-w-2xl text-[clamp(1rem,2vw,1.1875rem)] leading-relaxed text-muted-foreground">
-            {heroVariants.map(id => (
-              <span data-hero-v={id}>{t.heroVariants[id].sub}</span>
+          <h1
+            data-hero-title
+            class="mt-9 flex flex-col text-[clamp(2.25rem,11vw,2.75rem)] sm:text-[clamp(2.75rem,6.4vw,5rem)] leading-[1.04] font-extrabold tracking-[-0.025em] text-balance">
+            {/* The space between two lines is for a reader of the text; a flex box draws none. */}
+            {heroLines(t.heroVariants[defaultHeroVariant]).map((line, i) => (
+              <>
+                {i > 0 && ' '}
+                <span class={line.class}>{line.text}</span>
+              </>
             ))}
+          </h1>
+          <p
+            data-hero-sub
+            class="fade-up delay-4 mt-7 max-w-2xl text-[clamp(1rem,2vw,1.1875rem)] leading-relaxed text-muted-foreground">
+            {t.heroVariants[defaultHeroVariant].sub}
           </p>
+          <script is:inline type="application/json" data-hero-words set:html={ldJsonText(heroWords(t.heroVariants))} />
+          <script is:inline data-hero-swap set:html={heroSwapScript} />
         </>
       ) : (
         <>
           <h1 class="mt-9 flex flex-col text-[clamp(2.25rem,12vw,2.75rem)] sm:text-[clamp(2.75rem,8vw,6rem)] leading-[1.02] font-extrabold tracking-[-0.025em] text-balance">
-            <span class="fade-up delay-1">{t.hero.title1}</span>
-            <span class="fade-up delay-2 grad-text pb-[0.06em]">{t.hero.title2}</span>
+            <span class="fade-up delay-1">{t.hero.title1}</span>{' '}
+            <span class="fade-up delay-2 grad-text pb-[0.06em]">{t.hero.title2}</span>{' '}
             <span class="fade-up delay-3">{t.hero.title3}</span>
           </h1>
           <p class="fade-up delay-4 mt-7 max-w-2xl text-[clamp(1rem,2vw,1.1875rem)] leading-relaxed text-muted-foreground">

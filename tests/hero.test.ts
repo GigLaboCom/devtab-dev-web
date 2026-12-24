@@ -1,9 +1,9 @@
 /**
  * The home page's hero experiment (src/lib/heroExperiment.ts): the head's
  * script picks a variant, keeps it, takes one a link forces, and survives
- * junk in storage and in the address; the stylesheet has a rule for every
- * variant; the English home page carries them all and the script, the other
- * languages neither.
+ * junk in storage and in the address; the script after the hero puts the
+ * picked variant's words in; the English home page has the default's words in
+ * its HTML, the others' as data, and both scripts, the other languages none.
  */
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -17,13 +17,17 @@ import {
   defaultHeroVariant,
   HERO_KEY,
   heroExperimentLocales,
+  heroLines,
   heroScript,
+  heroSwapScript,
   heroVariants,
+  heroWords,
   isHeroVariant,
   NO_VARIANT,
   storeHref,
 } from '../src/lib/heroExperiment.ts';
 import { tags } from './html.ts';
+import { catalogues } from './seo.ts';
 
 const dist = new URL('../dist/client/', import.meta.url).pathname;
 const CHROME =
@@ -117,32 +121,68 @@ test('a store link names the site, the place and the campaign, and keeps its own
   });
 });
 
-test('the stylesheet shows one variant for each choice, and the default without one', () => {
-  const css = readFileSync(new URL('../src/styles/global.css', import.meta.url), 'utf8');
-  assert.ok(css.includes(`:root:not([data-hero]) [data-hero-v]:not([data-hero-v='${defaultHeroVariant}'])`));
+const copies = catalogues.en.landing.heroVariants;
+
+/** Runs the script after the hero in a page whose <html> has `hero`; the title's lines and the line under it, as drawn. */
+function swap(hero: string | null, words: string | null = JSON.stringify(heroWords(copies))) {
+  interface Line {
+    className: string;
+    textContent: string;
+  }
+  const page = { lines: null as Line[] | null, sub: { textContent: 'the default' } };
+  const elements: Record<string, unknown> = {
+    '[data-hero-title]': { replaceChildren: (...lines: Line[]) => (page.lines = lines) },
+    '[data-hero-sub]': page.sub,
+    '[data-hero-words]': words === null ? null : { textContent: words },
+  };
+  runInNewContext(heroSwapScript, {
+    document: {
+      documentElement: { getAttribute: () => hero },
+      querySelector: (selector: string) => elements[selector] ?? null,
+      createElement: (): Line => ({ className: '', textContent: '' }),
+    },
+  });
+  return {
+    lines: page.lines?.map(line => ({ text: line.textContent, class: line.className })) ?? null,
+    sub: page.sub.textContent,
+  };
+}
+
+test("the script after the hero puts the picked variant's words in, and leaves the default's alone", () => {
+  const untouched = { lines: null, sub: 'the default' };
   for (const variant of heroVariants)
-    assert.ok(
-      css.includes(`:root[data-hero='${variant}'] [data-hero-v]:not([data-hero-v='${variant}'])`),
-      `no rule for ${variant}`,
+    assert.deepEqual(
+      swap(variant),
+      variant === defaultHeroVariant ? untouched : { lines: heroLines(copies[variant]), sub: copies[variant].sub },
+      variant,
     );
+  assert.deepEqual(swap(null), untouched, 'no pick: a crawler');
+  assert.deepEqual(swap('agent', null), untouched, 'no words in the page');
 });
 
-test('the English home page carries every variant and the script; the other languages keep their hero', () => {
+test('the English home page has one hero in its HTML and the other variants as data; the other languages keep theirs', () => {
   for (const locale of locales) {
     const prefix = locale === 'en' ? '' : `${locale.toLowerCase()}/`;
     const html = readFileSync(join(dist, prefix, 'index.html'), 'utf8');
     const runs = heroExperimentLocales.includes(locale);
-    const variants = tags(html, 'span').flatMap(span => (span.has('data-hero-v') ? [span.get('data-hero-v')] : []));
-    const script = tags(html, 'script').some(tag => tag.has('data-hero-script'));
-    assert.equal(script, runs, `${locale}: the head's script`);
-    if (runs) {
-      // Each variant in the title and in the line under it.
-      for (const variant of heroVariants)
-        assert.equal(variants.filter(id => id === variant).length, 2, `${locale}: ${variant}`);
-      // Without the script's choice, the first variant shows: the default is first.
-      assert.equal(defaultHeroVariant, 'projects-git-terminal');
-      assert.ok(html.includes(heroScript), `${locale}: the script as hashed`);
-    } else assert.deepEqual(variants, [], locale);
-    assert.equal((html.match(/<h1[\s>]/g) ?? []).length, 1, `${locale}: one h1`);
+    const scripts = tags(html, 'script');
+    for (const name of ['data-hero-script', 'data-hero-words', 'data-hero-swap'])
+      assert.equal(scripts.filter(tag => tag.has(name)).length, runs ? 1 : 0, `${locale}: ${name}`);
+    const titles = [...html.matchAll(/<h1[\s>][\s\S]*?<\/h1>/g)].map(([title]) => title);
+    assert.equal(titles.length, 1, `${locale}: one h1`);
+    // Without a pick, or without script, the first variant shows: the owner's.
+    const { hero, heroVariants: copies } = catalogues[locale].landing;
+    const expected = heroLines(runs ? copies[defaultHeroVariant] : hero).map(line => line.text);
+    const text = titles[0]
+      .replace(/<[^>]+>/g, '')
+      .replace(/\s+/g, ' ')
+      .trim();
+    assert.equal(text, expected.join(' '), `${locale}: the title's text`);
+    if (!runs) continue;
+    assert.equal(defaultHeroVariant, 'projects-git-terminal');
+    assert.ok(html.includes(heroScript), `${locale}: the head's script as hashed`);
+    assert.ok(html.includes(heroSwapScript), `${locale}: the hero's script as hashed`);
+    const data = /<script\b[^>]*\bdata-hero-words\b[^>]*>([\s\S]*?)<\/script>/.exec(html)?.[1] ?? '';
+    assert.deepEqual(JSON.parse(data), heroWords(catalogues[locale].landing.heroVariants), `${locale}: the words`);
   }
 });

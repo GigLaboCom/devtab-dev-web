@@ -195,13 +195,15 @@ compare variants of the home page's hero, and the Chrome Web Store's report
 of installs by UTM parameters says which variant brings installs.
 
 - **Variants** (`src/lib/heroExperiment.ts`): the English home page carries
-  every variant's title and line (`landing.heroVariants` in the
-  catalogues; the other languages keep `landing.hero`, the list of
-  languages is `heroExperimentLocales`). A script in its `<head>`
-  (`heroScript`, allowed by its hash like the theme's) picks one before the
-  first paint and sets `data-hero` on `<html>`; `global.css` ("The hero's
-  variants") hides the others. Nothing moves, and the page stays one
-  cacheable file. `?utm_content=<id>` or `?v=<id>` forces any variant;
+  the default variant's title and line in its HTML, one heading for whoever
+  reads the text, and the other variants' as data beside them
+  (`landing.heroVariants` in the catalogues; the other languages keep
+  `landing.hero`, the list of languages is `heroExperimentLocales`). A
+  script in its `<head>` (`heroScript`) picks one before the first paint
+  and sets `data-hero` on `<html>`; a second right after the hero
+  (`heroSwapScript`) puts that variant's words in while the page is parsed.
+  Both are allowed by their hashes like the theme's. Nothing moves, and the
+  page stays one cacheable file. `?utm_content=<id>` or `?v=<id>` forces any variant;
   otherwise the one kept in localStorage (`devtab-hero`) if it is still in
   `activeHeroVariants`, else one of those at random, then kept. No cookie.
   Crawlers and browsers without script see the first variant,
