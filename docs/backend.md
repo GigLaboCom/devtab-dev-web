@@ -503,13 +503,15 @@ own origin, which the ingress routes to the API.
 - **The questions** are data, `config/uninstall-feedback.json`, read by the
   API (`api/src/feedback.rs`) and the site: each question's id, whether it
   takes several answers, its English words and its answers' ids and English
-  words, the comment's limit (5000 characters) and the address's (320). The
+  words, the comment's limit (5000 characters) and the address's (320), and
+  the operating systems the page's address may name. The
   body has `reasons` and `comeback` (lists), `stage` and `usage` (one id
-  each), `comment`, `email`, `version`, `locale` and `turnstile_token`, and
+  each), `comment`, `email`, `version`, `os`, `locale` and `turnstile_token`, and
   no other field. Every question is optional; at least one choice or the
   comment must be given (an address or a version alone is no answer). An
   address must be one. A `version` that is not one to four numbers with dots
-  is dropped, and so is a `locale` that is not one of the site's.
+  is dropped, and so are an `os` the file does not name and a `locale` that is
+  not one of the site's.
 - **In order:** the client address's limit, `DEVTAB_RATE_FEEDBACK_PER_IP` (5)
   a minute, before the body is read (429 `rate-limited` with `Retry-After`);
   the body (400 `bad-request`); an answer (400 `no-answer`); Cloudflare

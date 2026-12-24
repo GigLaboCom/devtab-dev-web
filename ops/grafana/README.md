@@ -59,6 +59,10 @@ line (`<time> stdout F <json>`), so the JSON is cut out first:
 - **Behaviour on the home page**: scroll depth (25/50/75/100 %), sections
   reached, the film (play, half, end), tool links pressed, each per 100 home
   views by variant.
+- **Removals**: how often the page after removal was opened, by operating
+  system and per day. Not every removal: the person may close the page before
+  it loads, or have no network. `-`: an extension that does not name the
+  system yet.
 - **Audience**: by campaign (`utm_source`, `utm_medium`, `utm_campaign`,
   `utm_content`), referring sites, country, language, device; events per
   day by kind; the raw lines.

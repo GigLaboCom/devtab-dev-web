@@ -1295,7 +1295,7 @@
     {
       "id": 16,
       "type": "row",
-      "title": "Audience",
+      "title": "Removals: the page Chrome opens after the extension is removed",
       "collapsed": false,
       "gridPos": {
         "h": 1,
@@ -1308,6 +1308,146 @@
     {
       "id": 17,
       "type": "table",
+      "title": "Removals by operating system",
+      "description": "Views of /uninstalled/ in every language, by the system the extension put in its address; '-': a version that does not name it yet, or the page opened by hand.",
+      "datasource": {
+        "type": "victoriametrics-logs-datasource",
+        "uid": "${ds}"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 8,
+        "x": 0,
+        "y": 47
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "victoriametrics-logs-datasource",
+            "uid": "${ds}"
+          },
+          "editorMode": "code",
+          "expr": "$selector \"devtab_site\" | extract_regexp \"(?P<ev>[{].*[}])\" | unpack_json from ev | filter evt:=devtab_site v:in($variant) lang:in($lang) device:in($device) $exclude | filter e:=view path:~\"/uninstalled/$\" | stats by (os) count() as removals",
+          "queryType": "stats"
+        }
+      ],
+      "transformations": [
+        {
+          "id": "labelsToFields",
+          "options": {
+            "mode": "columns",
+            "valueLabel": "__name__"
+          }
+        },
+        {
+          "id": "merge",
+          "options": {}
+        },
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Time": true
+            },
+            "indexByName": {
+              "os": 0,
+              "removals": 1
+            }
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "auto"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "sortBy": [
+          {
+            "displayName": "removals",
+            "desc": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 18,
+      "type": "timeseries",
+      "title": "Removals per day, by operating system",
+      "description": "Daily views of /uninstalled/. Not every removal: the page may be closed before it loads.",
+      "datasource": {
+        "type": "victoriametrics-logs-datasource",
+        "uid": "${ds}"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 16,
+        "x": 8,
+        "y": 47
+      },
+      "interval": "1d",
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "victoriametrics-logs-datasource",
+            "uid": "${ds}"
+          },
+          "editorMode": "code",
+          "expr": "$selector \"devtab_site\" | extract_regexp \"(?P<ev>[{].*[}])\" | unpack_json from ev | filter evt:=devtab_site v:in($variant) lang:in($lang) device:in($device) $exclude | filter e:=view path:~\"/uninstalled/$\" | stats by (os) count() as removals",
+          "queryType": "statsRange",
+          "step": "1d",
+          "legendFormat": "{{os}}"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "drawStyle": "bars",
+            "fillOpacity": 60,
+            "stacking": {
+              "mode": "normal",
+              "group": "A"
+            },
+            "lineWidth": 1
+          },
+          "unit": "short"
+        }
+      },
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "right",
+          "calcs": ["sum"]
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      }
+    },
+    {
+      "id": 19,
+      "type": "row",
+      "title": "Audience",
+      "collapsed": false,
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 55
+      },
+      "panels": []
+    },
+    {
+      "id": 20,
+      "type": "table",
       "title": "By campaign (utm_*)",
       "description": "The link's own UTM parameters, kept for the tab's session; '-' when the link had none. utm_content may also force a variant.",
       "datasource": {
@@ -1318,7 +1458,7 @@
         "h": 9,
         "w": 12,
         "x": 0,
-        "y": 47
+        "y": 56
       },
       "targets": [
         {
@@ -1381,7 +1521,7 @@
       }
     },
     {
-      "id": 18,
+      "id": 21,
       "type": "table",
       "title": "Referring sites",
       "description": "The host of the page that linked here ('-': none, typed or hidden). Includes devtab.dev itself for moves within the site.",
@@ -1393,7 +1533,7 @@
         "h": 9,
         "w": 12,
         "x": 12,
-        "y": 47
+        "y": 56
       },
       "targets": [
         {
@@ -1452,7 +1592,7 @@
       }
     },
     {
-      "id": 19,
+      "id": 22,
       "type": "table",
       "title": "By country",
       "description": "Cloudflare's country of the request; XX when unknown.",
@@ -1464,7 +1604,7 @@
         "h": 9,
         "w": 8,
         "x": 0,
-        "y": 56
+        "y": 65
       },
       "targets": [
         {
@@ -1524,7 +1664,7 @@
       }
     },
     {
-      "id": 20,
+      "id": 23,
       "type": "table",
       "title": "By language",
       "description": "The page's language (all pages).",
@@ -1536,7 +1676,7 @@
         "h": 9,
         "w": 8,
         "x": 8,
-        "y": 56
+        "y": 65
       },
       "targets": [
         {
@@ -1596,7 +1736,7 @@
       }
     },
     {
-      "id": 21,
+      "id": 24,
       "type": "table",
       "title": "By device",
       "description": "Phone, tablet or desktop, from the user agent (which is not kept). On a phone the store button shares the link instead.",
@@ -1608,7 +1748,7 @@
         "h": 9,
         "w": 8,
         "x": 16,
-        "y": 56
+        "y": 65
       },
       "targets": [
         {
@@ -1686,7 +1826,7 @@
       }
     },
     {
-      "id": 22,
+      "id": 25,
       "type": "timeseries",
       "title": "Events per day, by kind",
       "description": "Daily totals of every kind of event.",
@@ -1698,7 +1838,7 @@
         "h": 8,
         "w": 24,
         "x": 0,
-        "y": 65
+        "y": 74
       },
       "interval": "1d",
       "targets": [
@@ -1742,7 +1882,7 @@
       }
     },
     {
-      "id": 23,
+      "id": 26,
       "type": "logs",
       "title": "The events themselves",
       "datasource": {
@@ -1754,7 +1894,7 @@
         "h": 10,
         "w": 24,
         "x": 0,
-        "y": 73
+        "y": 82
       },
       "targets": [
         {

@@ -68,7 +68,7 @@ const list = {
     session: false,
     signIn: false,
     script: true,
-    modified: '2026-12-19',
+    modified: '2026-12-24',
   },
 };
 

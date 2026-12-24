@@ -8,13 +8,16 @@
  * An event says what happened on which page, under which variant of the home
  * page's hero, from which campaign and referring site (its host only), in
  * which language; the server adds the country (Cloudflare's `cf-ipcountry`)
- * and the kind of device (phone, tablet, desktop, from the user agent). It
+ * and the kind of device (phone, tablet, desktop, from the user agent). The
+ * view of the page after the extension is removed (/uninstalled/), and no
+ * other event, also names the operating system its address carries. It
  * carries no IP address, cookie, user or session id, full user agent or full
  * referring address, and nothing in it tells one visitor from another.
  *
  * Pure: the endpoint (src/pages/e.ts) and the tests read it.
  */
 import { heroVariants, NO_VARIANT, storePlaces } from './heroExperiment.ts';
+import { REMOVED_PATH, systems } from './systems.ts';
 
 /** The marker on every line, for the logs database's filter. */
 export const EVENT_MARKER = 'devtab_site';
@@ -52,6 +55,7 @@ export interface EventBody {
   section?: string;
   tool?: string;
   film?: string;
+  os?: string;
 }
 
 /** The line the server writes, every field always there (`-` when the event has none), in this order. */
@@ -74,6 +78,7 @@ export interface EventLine {
   section: string;
   tool: string;
   film: string;
+  os: string;
 }
 
 const PATH = /^\/[A-Za-z0-9/._~-]{0,200}$/;
@@ -135,7 +140,7 @@ export function eventLine(
 ): { line: EventLine } | { error: string } {
   if (typeof body !== 'object' || body === null || Array.isArray(body)) return { error: 'not an object' };
   const event = body as Record<string, unknown>;
-  const known = new Set(['e', 'v', 'path', 'lang', 'ref', 'utm', 'place', 'depth', 'section', 'tool', 'film']);
+  const known = new Set(['e', 'v', 'path', 'lang', 'ref', 'utm', 'place', 'depth', 'section', 'tool', 'film', 'os']);
   const unknown = Object.keys(event).filter(key => !known.has(key));
   if (unknown.length > 0) return { error: `unknown fields: ${unknown.join(', ')}` };
   if (!oneOf(eventNames, event.e)) return { error: 'e' };
@@ -154,7 +159,8 @@ export function eventLine(
   const section = optional('section', value => oneOf(sections, value));
   const tool = optional('tool', value => typeof value === 'string' && TOOL.test(value));
   const film = optional('film', value => oneOf(filmSteps, value));
-  const fields = { v, path, lang, ref, place, depth, section, tool, film };
+  const os = optional('os', value => oneOf(systems, value));
+  const fields = { v, path, lang, ref, place, depth, section, tool, film, os };
   const bad = Object.entries(fields).filter(([, value]) => value === null);
   if (bad.length > 0) return { error: bad.map(([key]) => key).join(', ') };
   // What each event must name.
@@ -167,6 +173,8 @@ export function eventLine(
   };
   const need = needs[e];
   if (need && fields[need] === NONE) return { error: `${e} without ${need}` };
+  // The system belongs to the page after removal alone: no other visit names one.
+  if (os !== NONE && !(e === 'view' && path?.endsWith(REMOVED_PATH))) return { error: 'os' };
   const utm = event.utm;
   if (utm !== undefined && (typeof utm !== 'object' || utm === null || Array.isArray(utm))) return { error: 'utm' };
   const utmFields = (utm ?? {}) as Record<string, unknown>;
@@ -192,6 +200,7 @@ export function eventLine(
       section: section as string,
       tool: tool as string,
       film: film as string,
+      os: os as string,
     },
   };
 }

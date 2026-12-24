@@ -8,8 +8,10 @@
  * and that the companion stays, with the guide's Remove section. Then, when
  * the deployment has a Turnstile site key (DEVTAB_TURNSTILE_SITE_KEY), the form
  * whose answers the API mails to the admins (src/components/UninstallFeedback.astro);
- * without one, no form and no script. The extension adds its version to the
- * address (`?v=`), which only the form's script reads: the page is the same
+ * without one, no form and no script. The extension adds its version and the
+ * operating system to the address (`?v=`, `?os=`), which only the form's
+ * script and the count of the page's views (src/scripts/site-events.ts: the
+ * system alone) read: the page is the same
  * for everyone, so caches keep it for five minutes; not indexed
  * (src/lib/serverPages.ts).
  */
