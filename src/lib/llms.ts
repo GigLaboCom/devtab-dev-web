@@ -11,9 +11,9 @@
  *   site is and how its addresses work. It comes before the page lists, as
  *   llmstxt.org (v2.1) wants: `##` sections are lists of links only, notes
  *   go above them, under `###` at most. Every claim must be true and
- *   shown on the site: no price, no feature the pages do not state, nothing
- *   from the home page's placeholder copy. Move `framingModified` when it
- *   changes.
+ *   shown on the site: no price, no feature the pages do not state. What
+ *   the product does is said as the home page says it (`landing`). Move
+ *   `framingModified` when it changes.
  *
  * Pure, no Astro import: `src/pages/llms.txt.ts` passes the addresses and
  * the catalogues, and the tests run it too.
@@ -21,7 +21,7 @@
 import type { IndexedPage } from './seo.ts';
 
 /** The day the curated framing below last changed; the sitemap dates /llms.txt from it and the pages. */
-export const framingModified = '2026-12-12';
+export const framingModified = '2026-12-24';
 
 /**
  * How long a cache may keep /llms.txt or a twin: an hour, and a day more
@@ -91,14 +91,15 @@ export function llmsTxt(input: LlmsInput): string {
     '',
     'Facts this site states:',
     '',
-    `- ${input.siteName} is an extension for Google Chrome.`,
+    `- ${input.siteName} is an extension for Google Chrome. It replaces the new tab page with a developer workspace: offline tools, an editor to compare code, your local git projects and a terminal.`,
+    '- The 40+ tools run in the browser and work without a network; nothing typed, pasted or opened in them is sent anywhere. All of them are free and complete, with no account; Pro adds history, saved options and more.',
+    "- Local projects and the terminal need the companion app: a free program for macOS, Linux and Windows (preview) that runs on the user's computer and opens no network port. With it the extension shows the changes in local git repositories, commits, branches and the history of every file.",
     `- The site is in ${input.locales.length} languages: ${input.locales
       .map(locale => `${input.languageNames[locale].english} (${input.url(locale, '')})`)
       .join(
         ', ',
       )}. English is the default, at the root; every other language is under its own prefix, with the same paths.`,
     `- Plans and prices are on the plans page (${input.url(main, 'pro/')}), served from the live catalogue; this file does not repeat them, and the plans page's Markdown version gives them as the page shows them at the time of the request.`,
-    "- The home page's text is a placeholder until the product's own texts are written: rely on the titles and descriptions listed here.",
     '- Every page lists its translations as `hreflang` alternates, and the sitemap repeats them.',
     `- The scratches page (${input.url(main, 'scratches/')}) runs the extension's scratch files in the page: they are kept in the visitor's browser only, for this site, and never sent to the site or anyone else; that page loads no analytics and no script of another site.`,
     ...(input.tools && input.tools.length > 0

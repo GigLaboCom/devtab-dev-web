@@ -28,9 +28,8 @@
  *   with no `HowTo`.
  *
  * Only what is true and shown: no price, offer, rating or review (the plans'
- * prices come from the API, the home page's copy is a placeholder, and no
- * page shows a price), no how-to. Pure, no Astro import, so that the tests
- * run it too.
+ * prices come from the API, and no static page shows one), no how-to. Pure,
+ * no Astro import, so that the tests run it too.
  */
 
 export interface LdJsonInput {

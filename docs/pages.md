@@ -27,11 +27,11 @@ classes in `global.css`'s components layer. Motion is CSS only: the hero
 fades in, and sections rise into view by a scroll-driven animation where the
 browser has one; `prefers-reduced-motion` turns it all off.
 
-The home page's copy is placeholder English (`landing` in `en.ts`, which
-the other catalogues take as it is until the owner's texts exist), and its
-pictures are the product's captures, `src/assets/screens/*.jpg`, made by the
-extension's `scripts/promo/capture.mjs` on its demo data; the plan of the
-promotion assets is `store/promo-assets.md` in the docs repository.
+The home page's copy is `landing` in the catalogues; its Markdown twin says
+the same sections, and /llms.txt its facts. Its pictures are the product's
+captures, `src/assets/screens/*.jpg`, made by the extension's
+`scripts/promo/capture.mjs` on its demo data; the plan of the promotion
+assets is `store/promo-assets.md` in the docs repository.
 
 ### Pictures
 
@@ -301,8 +301,8 @@ indexed pages once: the prerendered ones and the server's with
   breadcrumb down the path, and on the home page the extension as a
   `SoftwareApplication` (`BrowserApplication`, Chrome); on a tool page the
   tool, its film and its questions (see [Tool pages](#tool-pages)). No price,
-  offer, rating or review: the prices come from the API and the home page's
-  copy is a placeholder. A `<script type="application/ld+json">` is data, not a
+  offer, rating or review: the prices come from the API and no static
+  page shows one. A `<script type="application/ld+json">` is data, not a
   script: the content security policy does not apply to it.
 - **Sitemap and robots.** `/sitemap.xml` lists every indexed page in every
   locale with its `<lastmod>` and its alternates (every locale and
@@ -330,8 +330,8 @@ indexed pages once: the prerendered ones and the server's with
   `nosniff`, CORS open and the cache of /llms.txt; not `noindex` (an agent
   that honours it would refuse the file): the canonical link keeps a twin
   out of search results instead. Any other address ending with `.md`
-  answers a plain-text 404. The home page's twin leaves out the
-  placeholder copy and lists the site's pages. The plans page's is live:
+  answers a plain-text 404. The home page's twin has the page's sections
+  and then lists the site's pages. The plans page's is live:
   it reads `GET /internal/plans` on each request, as the page does, and
   shows what the page shows (purchases open or not, the trial, each plan
   with its price, period, steps, texts and way to buy), cached as the page

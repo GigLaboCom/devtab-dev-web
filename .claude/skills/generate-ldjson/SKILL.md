@@ -40,7 +40,7 @@ the page as the page's own (its dates and name).
 1. **Only what the page shows and what is true.** Names and descriptions are
    the catalogue's strings, never reworded. No `offers`, `price`,
    `aggregateRating`, `review`: the prices come from the API at request time
-   and the home page's copy is a placeholder. The test refuses these keys.
+   and no static page shows one. The test refuses these keys.
 2. **No `HowTo`**: Google shows none since 2023-09-13. `FAQPage` only on a
    tool page, from its own `{#faq}` section (the owner's word), though
    Google no longer shows FAQ results either (since 2026-05-07): it is for
