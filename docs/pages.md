@@ -282,13 +282,14 @@ indexed pages once: the prerendered ones and the server's with
   string of it), never with the build: a date that changes on every
   deploy makes search engines ignore every date of the site.
 - **Titles and descriptions.** The `<title>` is the page's title and
-  ` · DevTab.Dev` (the name alone on the home page), at most 60 characters
-  and about 580 pixels of Google's Arial; the description 120 to 160
+  ` · DevTab.Dev`, at most 60 characters and about 580 pixels of Google's Arial; the description 120 to 160
   characters; both unique in their locale, and `og:title` and
   `og:description` the same (`TITLE_MAX_CHARS`, `TITLE_MAX_PIXELS`,
-  `DESCRIPTION_MIN_CHARS`, `DESCRIPTION_MAX_CHARS`). Today's descriptions
+  `DESCRIPTION_MIN_CHARS`, `DESCRIPTION_MAX_CHARS`). A few descriptions
   are shorter and await the owner's texts: those pages are listed in
-  `shortDescriptionsAwaitingOwner`, not padded.
+  `shortDescriptionsAwaitingOwner`, not padded. The home page's description
+  is the extension's own from the Chrome Web Store in every language (a word
+  or two longer in Spanish and Portuguese, for the 120 characters).
 - **Structured data** (`src/lib/ldjson.ts`): one JSON-LD `@graph` on every
   page but the 404, in its language: the `WebPage` (the catalogue's title
   and description, the page's date, its share card), the `WebSite` and the

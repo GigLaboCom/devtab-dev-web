@@ -74,8 +74,9 @@ export default {
   },
   pages: {
     home: {
-      title: wordmark,
-      description: 'Uma extensão do Chrome para comparar e revisar código.',
+      title: 'Projetos, Git e um terminal no navegador',
+      description:
+        'Um terminal, projetos Git e 40+ ferramentas offline numa guia do navegador. O terminal e os projetos usam o app complementar gratuito.',
     },
     pro: {
       title: 'Planos Pro',

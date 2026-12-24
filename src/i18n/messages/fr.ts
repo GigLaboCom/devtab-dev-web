@@ -73,8 +73,9 @@ export default {
   },
   pages: {
     home: {
-      title: wordmark,
-      description: 'Une extension Chrome pour comparer du code et en faire la revue.',
+      title: 'Projets, Git et un terminal dans le navigateur',
+      description:
+        'Terminal, projets Git et 40+ outils hors ligne dans un onglet. Le terminal et les projets passent par l’app compagnon gratuite.',
     },
     pro: {
       title: 'Formules Pro',

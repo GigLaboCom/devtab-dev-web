@@ -70,8 +70,9 @@ export default {
   },
   pages: {
     home: {
-      title: wordmark,
-      description: 'Eine Chrome-Erweiterung zum Vergleichen und Prüfen von Code.',
+      title: 'Projekte, Git und ein Terminal im Browser',
+      description:
+        'Terminal, Git-Projekte und 40+ Offline-Tools für Entwickler im Browser-Tab. Terminal und Projekte nutzen die kostenlose Begleit-App.',
     },
     pro: {
       title: 'Pro-Tarife',
