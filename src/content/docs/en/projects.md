@@ -15,13 +15,22 @@ A project with links or settings of its own stays, its folder marked as needing 
 
 ## Add a project
 
-Nothing appears by itself: a project shows only after you add it, from the page (**Add project**) or in a terminal:
+Nothing appears by itself: a project shows only after you add it. There are three ways:
 
-```sh
-cd ~/code/app
-devtab add            # read-only
-devtab add --write    # writable
-```
+- **On the page**: **Add a folder…**, then **Choose a folder…**. The companion shows your system's window to choose one;
+  if you do not see it, look behind the browser. This needs the companion's menu bar icon to be running. **Add a folder
+  by its path…** does without the window.
+- **From the companion's icon** in the menu bar: **Add Project…**.
+- **In a terminal**:
+
+  ```sh
+  cd ~/code/app
+  devtab add            # read-only
+  devtab add --write    # writable
+  ```
+
+Choosing a folder in the window needs a companion newer than 0.2.0. A folder chosen there is read-only, unless it lies in
+a [trusted folder](#trusted-folders).
 
 Each browser profile has its own projects: see [Browser profiles](/docs/browser-profiles/).
 

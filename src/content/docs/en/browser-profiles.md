@@ -31,12 +31,22 @@ Nothing disappears. Every browser profile the companion knew keeps everything it
 one stays there. To empty a profile of what it does not need, see
 [Take something out of a profile](#take-something-out-of-a-profile).
 
-<!-- TODO(extension): when the extension with browser profiles is released, say here that a new profile's page asks
-whether it is new or continues as one of the others, and in "Name your profiles" where the name is in Settings. -->
+## A new profile
+
+When DevTab.Dev first connects to the companion in another browser profile, Projects asks **Which browser profile is
+this?**
+
+- **New profile** starts with no projects. The scratches already in that browser stay.
+- **Continue as Work · 3 projects** takes over a profile the companion knows: choose it after you installed DevTab.Dev
+  again or moved to another browser. Both then show the same projects and scratches.
+
+Until you answer, that page shows no projects.
 
 ## Name your profiles
 
-The companion names a profile `DevTabDev-` and four characters until you give it a name:
+The companion names a profile `DevTabDev-` and four characters until you give it a name. In that browser profile, open
+**Settings → Projects & Companion → Browser profile** and type it in **Name of this profile**. The other profiles are
+listed below it. Or, for any of them, in a terminal:
 
 ```sh
 devtab profile list
@@ -48,7 +58,9 @@ connected now. To find out which one is yours, open DevTab.Dev in one browser pr
 
 ## Choose where a folder goes
 
-A folder you add on the page goes to that page's profile. In a terminal you can name the profile, or several:
+A folder you add on the page goes to that page's profile. **Add a folder…** also lists the **Folders of other
+profiles**: one click adds such a folder here too. From the companion's menu bar icon, **Add Project To** names the
+profiles to choose from. In a terminal you can name the profile, or several:
 
 ```sh
 cd ~/code/app

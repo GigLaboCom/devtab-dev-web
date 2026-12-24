@@ -68,7 +68,7 @@ writes the host file for that browser.
 
 ## A project does not show
 
-Projects show only after you add them: `devtab add` in the project's folder, or **Add project** on the page. A
+Projects show only after you add them: `devtab add` in the project's folder, or **Add a folder…** on the page. A
 project must be a git repository on a local disk, outside your home folder itself and sensitive folders such as
 `~/.ssh` or `~/Library`. `devtab list` shows what the companion has. A project that `devtab list` shows but the page
 or the toolbar menu does not: [reload the extension](#first-reload-the-extension).
