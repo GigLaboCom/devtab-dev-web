@@ -417,7 +417,7 @@ export default {
         email: 'Endereço de e-mail (só se você quiser resposta)',
         emailNote: 'Só para responder a você: ele não entra em nenhuma lista de e-mails.',
         privacy:
-          'Suas respostas, o idioma da página, a versão da extensão, seu sistema operacional, seu navegador e seu endereço IP vão por e-mail para as pessoas que fazem o DevTab.Dev, e o Cloudflare Turnstile verifica que você não é um robô. {link}.',
+          'Suas respostas, o idioma da página, a versão da extensão<!-- until-firefox -->, <!-- /until-firefox --><!-- firefox --> e <!-- /firefox -->seu sistema operacional<!-- firefox --> (não no Firefox)<!-- /firefox -->, seu navegador e seu endereço IP vão por e-mail para as pessoas que fazem o DevTab.Dev, e o Cloudflare Turnstile verifica que você não é um robô. {link}.',
         privacyLink: 'Política de privacidade',
         noScript:
           'Enviar este formulário requer JavaScript, que está desativado neste navegador: ele verifica que você não é um robô. Você ainda pode relatar um problema no GitHub.',
@@ -441,13 +441,16 @@ export default {
       description:
         'Os termos de uso da extensão DevTab.Dev, do seu app complementar e deste site: planos, teste, licenças, cancelamento, reembolsos e responsabilidade.',
       heading: 'Termos de uso',
-      updated: 'Última atualização: 11 de dezembro de 2026',
+      updated:
+        'Última atualização: <!-- until-firefox -->11 de dezembro de 2026<!-- /until-firefox --><!-- firefox -->{since}<!-- /firefox -->',
       intro:
-        'Boas-vindas ao DevTab.Dev, fornecido por {operator}. Ao instalar ou usar a extensão DevTab.Dev para Chrome, o app complementar dela ou este site, você concorda com estes termos. Se não concordar, não os use.',
+        'Boas-vindas ao DevTab.Dev, fornecido por {operator}. Ao instalar ou usar a extensão DevTab.Dev <!-- until-firefox -->para Chrome<!-- /until-firefox --><!-- firefox -->para Chrome ou Firefox<!-- /firefox -->, o app complementar dela ou este site, você concorda com estes termos. Se não concordar, não os use.',
       sections: [
         {
           heading: 'O que é o DevTab.Dev',
-          paragraphs: ['O DevTab.Dev é uma extensão do Chrome com:'],
+          paragraphs: [
+            'O DevTab.Dev é <!-- until-firefox -->uma extensão do Chrome<!-- /until-firefox --><!-- firefox -->uma extensão para Chrome e Firefox<!-- /firefox --> com:',
+          ],
           items: [
             'ferramentas para desenvolvedores na página de nova guia, que funcionam offline, no seu navegador;',
 
@@ -578,7 +581,8 @@ export default {
       description:
         'O que a extensão DevTab.Dev, seu app complementar e este site coletam, por quê, onde é guardado e por quanto tempo, e como exercer seus direitos.',
       heading: 'Política de privacidade',
-      updated: 'Última atualização: 20 de dezembro de 2026',
+      updated:
+        'Última atualização: <!-- until-firefox -->20 de dezembro de 2026<!-- /until-firefox --><!-- firefox -->{since}<!-- /firefox -->',
       intro:
         'O DevTab.Dev foi feito para manter seu trabalho no seu computador. Esta política explica o que a extensão, o app complementar dela e este site fazem com dados, e o pouco que recebemos.',
       sections: [
@@ -597,9 +601,9 @@ export default {
 
             'Planos Pro. Na versão gratuita, a extensão baixa a lista de planos Pro do nosso servidor apenas quando você clica em Ver os planos ou Tentar novamente; com o Pro, ela também atualiza a lista ao abrir as Configurações, se a lista tiver mais de um dia. A requisição cita no máximo o idioma em que a extensão é exibida, e nada mais sobre você ou sobre o que você faz nas ferramentas; seu navegador acrescenta só o que acrescenta a qualquer requisição (seu endereço IP e o nome e a versão do navegador).',
 
-            'Licença do Pro. Ao ativar o Pro, a extensão envia ao nosso servidor de licenças a chave de licença que você inseriu e um número aleatório que ela cria para esta instalação, para confirmar a compra. Depois disso, cerca de uma vez por semana enquanto você usa a extensão, ela envia apenas o número da licença, o número dessa instalação e um segredo aleatório emitido para ela; a resposta diz se o Pro ainda está ativo ou, quando uma licença terminou, indica a que a substituiu na sua conta. Ela também baixa as chaves públicas com que confere essas respostas. Nunca envia nada do que você digita, cola ou abre nas ferramentas, nem suas configurações ou seu histórico. Desativar o Pro nas Configurações remove a licença deste navegador e libera a instalação no servidor.',
-            'Conexão a partir deste site. Só páginas deste site podem falar com a extensão. Quando você está conectado e conecta o Pro daqui, a página pergunta à extensão o número da instalação e se o Pro está ativo, e entrega a ela a ativação que criou para sua conta; após uma compra sem conta, entrega a chave de licença que acabou de mostrar a você.',
-            'Rascunhos. Os arquivos de rascunho ficam no armazenamento da extensão, no seu dispositivo. Com o app complementar conectado, também ficam como arquivos na pasta dele no seu computador, a menos que você desative isso nas Configurações. Se você ativar neles a sincronização do Chrome, o Chrome os copia pela sua conta do Google para os seus outros computadores; essa cópia é entre você e o Google, e nós não a recebemos.',
+            'Licença do Pro. Ao ativar o Pro, a extensão envia ao nosso servidor de licenças a chave de licença que você inseriu e um número aleatório que ela cria para esta instalação, para confirmar a compra.<!-- firefox --> O Firefox pergunta a você antes que a extensão possa enviá-los.<!-- /firefox --> Depois disso, cerca de uma vez por semana enquanto você usa a extensão, ela envia apenas o número da licença, o número dessa instalação e um segredo aleatório emitido para ela; a resposta diz se o Pro ainda está ativo ou, quando uma licença terminou, indica a que a substituiu na sua conta. Ela também baixa as chaves públicas com que confere essas respostas. Nunca envia nada do que você digita, cola ou abre nas ferramentas, nem suas configurações ou seu histórico. Desativar o Pro nas Configurações remove a licença deste navegador e libera a instalação no servidor.',
+            'Conexão a partir deste site. Só páginas deste site podem falar com a extensão<!-- firefox -->, e não no Firefox: lá você mesmo digita a chave de licença na extensão. Nos outros navegadores, quando<!-- /firefox --><!-- until-firefox -->. Quando<!-- /until-firefox --> você está conectado e conecta o Pro daqui, a página pergunta à extensão o número da instalação e se o Pro está ativo, e entrega a ela a ativação que criou para sua conta; após uma compra sem conta, entrega a chave de licença que acabou de mostrar a você.',
+            'Rascunhos. Os arquivos de rascunho ficam no armazenamento da extensão, no seu dispositivo. Com o app complementar conectado, também ficam como arquivos na pasta dele no seu computador, a menos que você desative isso nas Configurações. Se você ativar neles a sincronização do Chrome, o Chrome os copia pela sua conta do Google para os seus outros computadores; essa cópia é entre você e o Google, e nós não a recebemos.<!-- firefox --> No Firefox, quem os copia é a sincronização do Firefox, pela sua conta Mozilla; essa cópia é entre você e a Mozilla.<!-- /firefox -->',
           ],
           items: [],
         },
@@ -609,9 +613,9 @@ export default {
             'Cada permissão é usada apenas para o recurso citado aqui. As opcionais só são pedidas quando você ativa esse recurso e podem ser removidas depois; o que elas leem nunca é enviado a nós nem a ninguém.',
           ],
           items: [
-            'storage: guarda suas configurações e seu trabalho na extensão, no seu dispositivo; com a sincronização do Chrome, apenas os rascunhos, e só se você ativar;',
-            'search: envia uma pesquisa que você digita na nova guia ao mecanismo de busca escolhido no Chrome;',
-            'topSites e favicon (opcionais): os blocos de Mais visitados e os ícones dos sites;',
+            'storage: guarda suas configurações e seu trabalho na extensão, no seu dispositivo; com a sincronização do Chrome<!-- firefox --> ou a do Firefox<!-- /firefox -->, apenas os rascunhos, e só se você ativar;',
+            'search: envia uma pesquisa que você digita na nova guia ao mecanismo de busca escolhido no <!-- until-firefox -->Chrome<!-- /until-firefox --><!-- firefox -->seu navegador<!-- /firefox -->;',
+            'topSites e favicon (opcionais): os blocos de Mais visitados e os ícones dos sites<!-- firefox -->; o Firefox não tem a permissão favicon, e lá os blocos mostram letras<!-- /firefox -->;',
             'history (opcional): os blocos de Abertos recentemente; a extensão nunca altera seu histórico;',
             'sessions e tabs (opcionais): os blocos de Fechados recentemente, só deste dispositivo;',
             'tabs (opcional) também mostra os títulos e os endereços das suas guias abertas quando você cria um projeto a partir delas e clica no botão que as mostra; só as que você escolhe são guardadas, no seu dispositivo;',
@@ -619,20 +623,23 @@ export default {
             'activeTab (opcional): salva em um projeto a guia em que você está; a extensão lê o endereço e o título apenas da guia em que você clicou no botão dela na barra de ferramentas, e os guarda só se você escolher ou criar um projeto;',
 
             'nativeMessaging (opcional): conversar com o app complementar no seu computador, para seus projetos e o terminal; pedida quando você o conecta;',
+            '<!-- firefox -->acesso a devtab.dev (opcional, no Firefox): enviar sua licença ao nosso servidor de licenças quando você ativa o Pro;<!-- /firefox -->',
             'substituir a página de nova guia: a extensão mostra a página inicial dela em cada nova guia.',
           ],
         },
         {
-          heading: 'Chrome Web Store: Limited Use (uso limitado)',
+          heading:
+            'Chrome Web Store: Limited Use (uso limitado)<!-- firefox -->. Firefox Add-ons: coleta de dados<!-- /firefox -->',
           paragraphs: [
             'O uso das informações recebidas pelas permissões da extensão segue a Chrome Web Store User Data Policy, incluindo os requisitos de Limited Use. Usamos essas informações apenas para oferecer os recursos descritos acima; não as vendemos, não as transferimos a terceiros, exceto quando necessário para esses recursos, por segurança ou por exigência legal, não as usamos para publicidade nem para avaliar crédito ou para empréstimos. Nenhuma pessoa as lê.',
+            '<!-- firefox -->A versão para Firefox declara à Mozilla que não exige nenhum dado sobre você. O único tipo que ela pode enviar é o que a Mozilla chama de informações de autenticação: sua licença do Pro, e somente se você ativar o Pro e permitir quando o Firefox perguntar.<!-- /firefox -->',
           ],
           items: [],
         },
         {
           heading: 'O app complementar',
           paragraphs: [
-            'O app complementar roda no seu computador e conversa apenas com a extensão, pela mensagem nativa do Chrome. Ele não nos envia nada sobre você nem sobre seus projetos: quando você faz push ou fetch, é o seu próprio git que conversa com o seu remoto, como o git sempre faz.',
+            'O app complementar roda no seu computador e conversa apenas com a extensão, pela mensagem nativa <!-- until-firefox -->do Chrome<!-- /until-firefox --><!-- firefox -->do navegador<!-- /firefox -->. Ele não nos envia nada sobre você nem sobre seus projetos: quando você faz push ou fetch, é o seu próprio git que conversa com o seu remoto, como o git sempre faz.',
             'Uma vez por dia, o app complementar pergunta a releases.giglabo.com, ou ao GitHub se aquele não responder, se existe uma versão mais nova do app e, se houver, baixa essa versão. A requisição não leva informações sobre você, seus projetos ou seu computador: nem versão, nem sistema, nem número de instalação, nem cookie, nem token; esses serviços veem o endereço IP do seu computador e o momento da requisição. Você pode desativar isso com devtab update mode off. As versões anteriores à 0.2.0 não perguntam.',
             'Ele abre apenas os repositórios que você adiciona e os arquivos que você mesmo abre com ele, e só altera arquivos onde você permite a gravação. O histórico local dos seus arquivos e as cópias que ele faz antes de uma alteração ficam na pasta dele no seu computador.',
             'O terminal fica desligado até você permitir. Então a extensão pode abrir shells no seu computador: ela repassa o que você digita no terminal e mostra o que os programas imprimem. O app complementar guarda na memória a saída recente de cada sessão para que uma guia fechada possa mostrá-la de novo. Nada disso é enviado a nós.',
@@ -676,7 +683,7 @@ export default {
         {
           heading: 'Opinião após remover a extensão',
           paragraphs: [
-            'Quando você remove a extensão, o Chrome abre uma página deste site. O endereço dela traz o número da versão da extensão e seu sistema operacional (macOS, Windows, Linux ou ChromeOS), e nada mais sobre você ou sua instalação.',
+            'Quando você remove a extensão, <!-- until-firefox -->o Chrome<!-- /until-firefox --><!-- firefox -->o navegador<!-- /firefox --> abre uma página deste site. O endereço dela traz o número da versão da extensão e seu sistema operacional (macOS, Windows, Linux ou ChromeOS), e nada mais sobre você ou sua instalação.<!-- firefox --> Vindo do Firefox, ele não traz nenhum dos dois, por isso o formulário dessa página não os envia.<!-- /firefox -->',
             'Nessa página você pode responder a algumas perguntas sobre por que a removeu; todas são opcionais. Se você enviar o formulário, suas respostas, seu comentário, o endereço de e-mail que você pode deixar, o idioma da página, a versão da extensão, seu sistema operacional, o nome e a versão do seu navegador, seu endereço IP e o horário vão por e-mail, pelo nosso serviço de e-mail, para as pessoas que fazem o DevTab.Dev. Nós os usamos apenas para entender o que não funcionou e, se você deixou um endereço, para responder a você; o endereço não entra em nenhuma lista de e-mails.',
             'Antes de o formulário ser enviado, o Cloudflare Turnstile verifica que você não é um robô. Ele roda em um quadro da Cloudflare nessa página, e nosso servidor confirma a resposta dele com a Cloudflare, repassando seu endereço IP.',
             'Não guardamos as respostas no nosso banco de dados: elas existem apenas como os e-mails que a equipe recebe. O registro do nosso servidor guarda apenas um número da solicitação e quantos e-mails foram enviados. Ainda não há prazo definido para guardar esses e-mails; para que o seu seja excluído, escreva para {email}.',
@@ -687,7 +694,7 @@ export default {
           heading: 'Análise e cookies',
           paragraphs: [
             'Este site pode usar o Google Analytics 4, que pode ser carregado pelo Google Tag Manager, para contar visitas. Até você permitir a análise, ele recebe apenas pings sem cookies, sem identificador. Visitantes da UE são consultados primeiro; para saber se você é um deles, o site pergunta ao nosso próprio servidor, que responde apenas sim ou não. A política de cookies lista cada cookie e valor armazenado, e nela você pode mudar sua escolha.',
-            'Nossa própria contagem de visitas. Sem cookies, este site também conta, no seu próprio servidor, como suas páginas são usadas: qual versão da página inicial foi exibida, até onde uma página foi lida, quais de suas partes foram alcançadas, se o vídeo foi iniciado e qual botão para a Chrome Web Store foi pressionado. Cada um desses eventos informa apenas isso, a página e o idioma dela, o site de onde veio o link (o nome dele, não o endereço), a campanha indicada no link, o país e se o dispositivo é um celular, um tablet ou um computador. Só a visita à página que se abre depois que você remove a extensão informa também seu sistema operacional, tirado do endereço dessa página. Um evento não traz endereço IP, cookie nem identificador, e não pode ser ligado a você nem às suas outras visitas. Esses eventos ficam nos registros do nosso servidor por 30 dias. Para mostrar a você a mesma versão da página inicial em cada visita, seu navegador guarda qual foi (devtab-hero, no armazenamento local); a campanha do link pelo qual você chegou é guardada até você fechar a aba (devtab-visit, no armazenamento de sessão).',
+            'Nossa própria contagem de visitas. Sem cookies, este site também conta, no seu próprio servidor, como suas páginas são usadas: qual versão da página inicial foi exibida, até onde uma página foi lida, quais de suas partes foram alcançadas, se o vídeo foi iniciado e qual botão para <!-- until-firefox -->a Chrome Web Store<!-- /until-firefox --><!-- firefox -->uma loja de extensões<!-- /firefox --> foi pressionado. Cada um desses eventos informa apenas isso, a página e o idioma dela, o site de onde veio o link (o nome dele, não o endereço), a campanha indicada no link, o país e se o dispositivo é um celular, um tablet ou um computador. Só a visita à página que se abre depois que você remove a extensão informa também seu sistema operacional, tirado do endereço dessa página<!-- firefox -->, exceto quando você vem do Firefox<!-- /firefox -->. Um evento não traz endereço IP, cookie nem identificador, e não pode ser ligado a você nem às suas outras visitas. Esses eventos ficam nos registros do nosso servidor por 30 dias. Para mostrar a você a mesma versão da página inicial em cada visita, seu navegador guarda qual foi (devtab-hero, no armazenamento local); a campanha do link pelo qual você chegou é guardada até você fechar a aba (devtab-visit, no armazenamento de sessão).',
             'Rascunhos neste site. A página de rascunhos guarda os arquivos de rascunho que você escreve nela no armazenamento do seu navegador para este site, no seu dispositivo; eles nunca são enviados para nós nem para mais ninguém. Essa página não carrega análise nem script de outro site. Exclua-os nela ou limpando os dados deste site no navegador.',
           ],
           items: [],

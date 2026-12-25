@@ -425,7 +425,7 @@ export default {
         email: 'E-Mail-Adresse (nur wenn Sie eine Antwort möchten)',
         emailNote: 'Nur, um Ihnen zu antworten: Sie kommt in keine Mailingliste.',
         privacy:
-          'Ihre Antworten, die Sprache der Seite, die Version der Erweiterung, Ihr Betriebssystem, Ihr Browser und Ihre IP-Adresse gehen per E-Mail an die Menschen, die DevTab.Dev machen, und Cloudflare Turnstile prüft, dass Sie kein Bot sind. {link}.',
+          'Ihre Antworten, die Sprache der Seite, die Version der Erweiterung<!-- until-firefox -->, <!-- /until-firefox --><!-- firefox --> und <!-- /firefox -->Ihr Betriebssystem<!-- firefox --> (nicht bei Firefox)<!-- /firefox -->, Ihr Browser und Ihre IP-Adresse gehen per E-Mail an die Menschen, die DevTab.Dev machen, und Cloudflare Turnstile prüft, dass Sie kein Bot sind. {link}.',
         privacyLink: 'Datenschutzerklärung',
         noScript:
           'Zum Senden dieses Formulars wird JavaScript gebraucht, das in diesem Browser ausgeschaltet ist: Damit wird geprüft, dass Sie kein Bot sind. Ein Problem auf GitHub melden können Sie trotzdem.',
@@ -449,13 +449,16 @@ export default {
       description:
         'Die Bedingungen für die Nutzung der Erweiterung DevTab.Dev, ihrer Begleit-App und dieser Website: Tarife, Testphase, Lizenzen, Kündigung, Erstattung, Haftung.',
       heading: 'Nutzungsbedingungen',
-      updated: 'Zuletzt aktualisiert: 11. Dezember 2026',
+      updated:
+        'Zuletzt aktualisiert: <!-- until-firefox -->11. Dezember 2026<!-- /until-firefox --><!-- firefox -->{since}<!-- /firefox -->',
       intro:
-        'Willkommen bei DevTab.Dev, bereitgestellt von {operator}. Mit der Installation oder Nutzung der Chrome-Erweiterung DevTab.Dev, ihrer Begleit-App oder dieser Website erklären Sie sich mit diesen Bedingungen einverstanden. Wenn Sie nicht einverstanden sind, nutzen Sie sie bitte nicht.',
+        'Willkommen bei DevTab.Dev, bereitgestellt von {operator}. Mit der Installation oder Nutzung der <!-- until-firefox -->Chrome-<!-- /until-firefox -->Erweiterung DevTab.Dev<!-- firefox --> für Chrome oder Firefox<!-- /firefox -->, ihrer Begleit-App oder dieser Website erklären Sie sich mit diesen Bedingungen einverstanden. Wenn Sie nicht einverstanden sind, nutzen Sie sie bitte nicht.',
       sections: [
         {
           heading: 'Was DevTab.Dev ist',
-          paragraphs: ['DevTab.Dev ist eine Chrome-Erweiterung mit:'],
+          paragraphs: [
+            'DevTab.Dev ist <!-- until-firefox -->eine Chrome-Erweiterung<!-- /until-firefox --><!-- firefox -->eine Erweiterung für Chrome und Firefox<!-- /firefox --> mit:',
+          ],
           items: [
             'Entwickler-Tools auf der Seite „Neuer Tab“, die offline in Ihrem Browser funktionieren;',
 
@@ -586,7 +589,8 @@ export default {
       description:
         'Was die Erweiterung DevTab.Dev, ihre Begleit-App und diese Website erfassen, warum, wo es liegt und wie lange, und wie Sie Ihre Rechte ausüben.',
       heading: 'Datenschutzerklärung',
-      updated: 'Zuletzt aktualisiert: 20. Dezember 2026',
+      updated:
+        'Zuletzt aktualisiert: <!-- until-firefox -->20. Dezember 2026<!-- /until-firefox --><!-- firefox -->{since}<!-- /firefox -->',
       intro:
         'DevTab.Dev ist so gebaut, dass Ihre Arbeit auf Ihrem Computer bleibt. Diese Erklärung beschreibt, was die Erweiterung, ihre Begleit-App und diese Website mit Daten tun und welche wenigen Daten wir erhalten.',
       sections: [
@@ -605,9 +609,9 @@ export default {
 
             'Pro-Tarife. In der kostenlosen Version lädt die Erweiterung die Liste der Pro-Tarife nur dann von unserem Server, wenn Sie auf Tarife ansehen oder Erneut versuchen klicken; mit Pro aktualisiert sie die Liste außerdem beim Öffnen der Einstellungen, wenn sie älter als einen Tag ist. Die Anfrage nennt höchstens die Sprache, in der die Erweiterung angezeigt wird, und sonst nichts über Sie oder darüber, was Sie in den Tools tun; Ihr Browser fügt nur hinzu, was er jeder Anfrage hinzufügt (Ihre IP-Adresse sowie Name und Version des Browsers).',
 
-            'Pro-Lizenz. Wenn Sie Pro aktivieren, sendet die Erweiterung den eingegebenen Lizenzschlüssel und eine Zufallszahl, die sie für diese Installation erzeugt, an unseren Lizenzserver, um den Kauf zu bestätigen. Danach sendet sie, etwa einmal pro Woche, solange Sie die Erweiterung nutzen, nur die Lizenznummer, diese Installationsnummer und ein dafür ausgestelltes zufälliges Geheimnis; die Antwort besagt, ob Pro noch eingeschaltet ist oder, wenn eine Lizenz abgelaufen ist, nennt die Lizenz, die sie in Ihrem Konto ersetzt hat. Sie lädt außerdem die öffentlichen Schlüssel herunter, mit denen sie diese Antworten prüft. Sie sendet nie etwas, was Sie in den Tools eingeben, einfügen oder öffnen, Ihre Einstellungen oder Ihren Verlauf. Wenn Sie Pro in den Einstellungen deaktivieren, wird die Lizenz aus diesem Browser entfernt und die Installation auf dem Server freigegeben.',
-            'Verbindung von dieser Website. Nur Seiten dieser Website können mit der Erweiterung sprechen. Wenn Sie angemeldet sind und Pro von hier aus verbinden, fragt die Seite die Erweiterung nach ihrer Installationsnummer und danach, ob Pro aktiv ist, und übergibt ihr die Aktivierung, die sie für Ihr Konto erstellt hat; nach einem Kauf ohne Konto übergibt sie den Lizenzschlüssel, den sie Ihnen gerade angezeigt hat.',
-            'Scratches. Scratch-Dateien werden im Speicher der Erweiterung auf Ihrem Gerät aufbewahrt. Ist die Begleit-App verbunden, werden sie außerdem als Dateien in deren Ordner auf Ihrem Computer aufbewahrt, sofern Sie das nicht in den Einstellungen ausschalten. Wenn Sie dafür die Chrome-Synchronisierung einschalten, kopiert Chrome sie über Ihr Google-Konto auf Ihre anderen Computer; diese Kopie liegt zwischen Ihnen und Google, und wir erhalten sie nicht.',
+            'Pro-Lizenz. Wenn Sie Pro aktivieren, sendet die Erweiterung den eingegebenen Lizenzschlüssel und eine Zufallszahl, die sie für diese Installation erzeugt, an unseren Lizenzserver, um den Kauf zu bestätigen.<!-- firefox --> Firefox fragt Sie, bevor die Erweiterung sie senden darf.<!-- /firefox --> Danach sendet sie, etwa einmal pro Woche, solange Sie die Erweiterung nutzen, nur die Lizenznummer, diese Installationsnummer und ein dafür ausgestelltes zufälliges Geheimnis; die Antwort besagt, ob Pro noch eingeschaltet ist oder, wenn eine Lizenz abgelaufen ist, nennt die Lizenz, die sie in Ihrem Konto ersetzt hat. Sie lädt außerdem die öffentlichen Schlüssel herunter, mit denen sie diese Antworten prüft. Sie sendet nie etwas, was Sie in den Tools eingeben, einfügen oder öffnen, Ihre Einstellungen oder Ihren Verlauf. Wenn Sie Pro in den Einstellungen deaktivieren, wird die Lizenz aus diesem Browser entfernt und die Installation auf dem Server freigegeben.',
+            'Verbindung von dieser Website. Nur Seiten dieser Website können mit der Erweiterung sprechen<!-- firefox -->, in Firefox allerdings auch sie nicht: Dort geben Sie den Lizenzschlüssel selbst in der Erweiterung ein. In den anderen Browsern gilt: Wenn<!-- /firefox --><!-- until-firefox -->. Wenn<!-- /until-firefox --> Sie angemeldet sind und Pro von hier aus verbinden, fragt die Seite die Erweiterung nach ihrer Installationsnummer und danach, ob Pro aktiv ist, und übergibt ihr die Aktivierung, die sie für Ihr Konto erstellt hat; nach einem Kauf ohne Konto übergibt sie den Lizenzschlüssel, den sie Ihnen gerade angezeigt hat.',
+            'Scratches. Scratch-Dateien werden im Speicher der Erweiterung auf Ihrem Gerät aufbewahrt. Ist die Begleit-App verbunden, werden sie außerdem als Dateien in deren Ordner auf Ihrem Computer aufbewahrt, sofern Sie das nicht in den Einstellungen ausschalten. Wenn Sie dafür die Chrome-Synchronisierung einschalten, kopiert Chrome sie über Ihr Google-Konto auf Ihre anderen Computer; diese Kopie liegt zwischen Ihnen und Google, und wir erhalten sie nicht.<!-- firefox --> In Firefox kopiert sie die Firefox-Synchronisierung über Ihr Mozilla-Konto; diese Kopie liegt zwischen Ihnen und Mozilla.<!-- /firefox -->',
           ],
           items: [],
         },
@@ -617,9 +621,9 @@ export default {
             'Jede Berechtigung wird nur für die hier genannte Funktion verwendet. Um die optionalen wird erst gebeten, wenn Sie diese Funktion einschalten, und sie können wieder entzogen werden; was sie lesen, wird nie an uns oder an andere gesendet.',
           ],
           items: [
-            'storage: speichert Ihre Einstellungen und Ihre Arbeit in der Erweiterung auf Ihrem Gerät; mit Chrome-Synchronisierung nur die Scratches, und nur wenn Sie das einschalten;',
-            'search: sendet eine Suche, die Sie im neuen Tab eingeben, an die in Chrome gewählte Suchmaschine;',
-            'topSites und favicon (optional): die Kacheln „Meistbesucht“ und die Icons der Websites;',
+            'storage: speichert Ihre Einstellungen und Ihre Arbeit in der Erweiterung auf Ihrem Gerät; mit Chrome-Synchronisierung<!-- firefox --> oder Firefox-Synchronisierung<!-- /firefox --> nur die Scratches, und nur wenn Sie das einschalten;',
+            'search: sendet eine Suche, die Sie im neuen Tab eingeben, an die in <!-- until-firefox -->Chrome<!-- /until-firefox --><!-- firefox -->Ihrem Browser<!-- /firefox --> gewählte Suchmaschine;',
+            'topSites und favicon (optional): die Kacheln „Meistbesucht“ und die Icons der Websites<!-- firefox -->; Firefox hat keine Berechtigung favicon, dort zeigen die Kacheln Buchstaben<!-- /firefox -->;',
             'history (optional): die Kacheln „Zuletzt geöffnet“; die Erweiterung ändert Ihren Verlauf nie;',
             'sessions und tabs (optional): die Kacheln „Zuletzt geschlossen“, nur von diesem Gerät;',
             'tabs (optional) zeigt außerdem Titel und Adressen Ihrer offenen Tabs, wenn Sie daraus ein Projekt erstellen und auf die Schaltfläche klicken, die sie anzeigt; gespeichert werden nur die von Ihnen gewählten, auf Ihrem Gerät;',
@@ -627,20 +631,23 @@ export default {
             'activeTab (optional): speichert den Tab, auf dem Sie sind, in einem Projekt; die Erweiterung liest Adresse und Titel nur des Tabs, auf dem Sie auf ihre Schaltfläche in der Symbolleiste geklickt haben, und speichert sie nur, wenn Sie ein Projekt wählen oder erstellen;',
 
             'nativeMessaging (optional): die Kommunikation mit der Begleit-App auf Ihrem Computer, für Ihre Projekte und das Terminal; wird erfragt, wenn Sie sie verbinden;',
+            '<!-- firefox -->Zugriff auf devtab.dev (optional, in Firefox): das Senden Ihrer Lizenz an unseren Lizenzserver, wenn Sie Pro einschalten;<!-- /firefox -->',
             'Ersetzen der Seite für neue Tabs: Die Erweiterung zeigt ihre Startseite in jedem neuen Tab.',
           ],
         },
         {
-          heading: 'Chrome Web Store: Limited Use (eingeschränkte Nutzung)',
+          heading:
+            'Chrome Web Store: Limited Use (eingeschränkte Nutzung)<!-- firefox -->. Firefox Add-ons: Datenerhebung<!-- /firefox -->',
           paragraphs: [
             'Die Verwendung von Informationen, die über die Berechtigungen der Erweiterung eingehen, entspricht der Chrome Web Store User Data Policy, einschließlich ihrer Limited-Use-Anforderungen. Wir verwenden solche Informationen nur, um die oben beschriebenen Funktionen bereitzustellen; wir verkaufen sie nicht, geben sie nicht an andere weiter, außer wenn es für diese Funktionen, aus Sicherheitsgründen oder von Rechts wegen nötig ist, verwenden sie nicht für Werbung und nicht, um die Kreditwürdigkeit zu beurteilen oder für Kredite. Kein Mensch liest sie.',
+            '<!-- firefox -->Die Version für Firefox erklärt gegenüber Mozilla, dass sie keine Daten über Sie benötigt. Die einzige Art, die sie senden kann, nennt Mozilla Authentifizierungsinformationen: Ihre Pro-Lizenz, und nur, wenn Sie Pro einschalten und es erlauben, sobald Firefox fragt.<!-- /firefox -->',
           ],
           items: [],
         },
         {
           heading: 'Die Begleit-App',
           paragraphs: [
-            'Die Begleit-App läuft auf Ihrem Computer und spricht nur mit der Erweiterung, über das Native Messaging von Chrome. Sie sendet uns nichts über Sie oder Ihre Projekte: Wenn Sie pushen oder fetchen, spricht Ihr eigenes git mit Ihrem Remote, wie git es immer tut.',
+            'Die Begleit-App läuft auf Ihrem Computer und spricht nur mit der Erweiterung, über das Native Messaging <!-- until-firefox -->von Chrome<!-- /until-firefox --><!-- firefox -->des Browsers<!-- /firefox -->. Sie sendet uns nichts über Sie oder Ihre Projekte: Wenn Sie pushen oder fetchen, spricht Ihr eigenes git mit Ihrem Remote, wie git es immer tut.',
             'Einmal am Tag fragt die Begleit-App bei releases.giglabo.com nach, oder bei GitHub, wenn von dort keine Antwort kommt, ob es eine neuere Version der Begleit-App gibt, und lädt sie gegebenenfalls herunter. Die Anfrage enthält keine Angaben über Sie, Ihre Projekte oder Ihren Computer: weder Version noch System, Installationsnummer, Cookie oder Token; diese Dienste sehen die IP-Adresse Ihres Computers und den Zeitpunkt der Anfrage. Mit devtab update mode off schalten Sie das aus. Versionen vor 0.2.0 fragen nicht nach.',
             'Sie öffnet nur die Repositories, die Sie hinzufügen, und die Dateien, die Sie selbst mit ihr öffnen, und ändert Dateien nur dort, wo Sie das Schreiben erlauben. Der lokale Verlauf Ihrer Dateien und die Kopien, die sie vor einer Änderung anlegt, bleiben in ihrem Ordner auf Ihrem Computer.',
             'Das Terminal ist ausgeschaltet, bis Sie es erlauben. Dann kann die Erweiterung Shells auf Ihrem Computer öffnen: Sie gibt weiter, was Sie im Terminal eingeben, und zeigt, was die Programme ausgeben. Die Begleit-App hält die letzte Ausgabe jeder Sitzung im Arbeitsspeicher, damit ein geschlossener Tab sie wieder anzeigen kann. Nichts davon wird an uns gesendet.',
@@ -684,7 +691,7 @@ export default {
         {
           heading: 'Rückmeldung nach dem Entfernen der Erweiterung',
           paragraphs: [
-            'Wenn Sie die Erweiterung entfernen, öffnet Chrome eine Seite dieser Website. Ihre Adresse enthält die Versionsnummer der Erweiterung und Ihr Betriebssystem (macOS, Windows, Linux oder ChromeOS) und sonst nichts über Sie oder Ihre Installation.',
+            'Wenn Sie die Erweiterung entfernen, öffnet <!-- until-firefox -->Chrome<!-- /until-firefox --><!-- firefox -->der Browser<!-- /firefox --> eine Seite dieser Website. Ihre Adresse enthält die Versionsnummer der Erweiterung und Ihr Betriebssystem (macOS, Windows, Linux oder ChromeOS) und sonst nichts über Sie oder Ihre Installation.<!-- firefox --> Aus Firefox enthält sie keines von beiden, deshalb sendet das Formular auf dieser Seite sie nicht mit.<!-- /firefox -->',
             'Auf dieser Seite können Sie einige Fragen dazu beantworten, warum Sie sie entfernt haben; alle sind freiwillig. Wenn Sie das Formular senden, gehen Ihre Antworten, Ihr Kommentar, die E-Mail-Adresse, die Sie angeben können, die Sprache der Seite, die Version der Erweiterung, Ihr Betriebssystem, Name und Version Ihres Browsers, Ihre IP-Adresse und der Zeitpunkt per E-Mail über unseren Maildienst an die Menschen, die DevTab.Dev machen. Wir verwenden sie nur, um zu erfahren, was nicht funktioniert hat, und, wenn Sie eine Adresse angegeben haben, um Ihnen zu antworten; die Adresse kommt in keine Mailingliste.',
             'Bevor das Formular gesendet wird, prüft Cloudflare Turnstile, dass Sie kein Bot sind. Es läuft in einem Frame von Cloudflare auf dieser Seite, und unser Server bestätigt seine Antwort bei Cloudflare und übermittelt dabei Ihre IP-Adresse.',
             'Wir speichern die Antworten nicht in unserer Datenbank: Es gibt sie nur als die E-Mails, die das Team erhält. Das Protokoll unseres Servers behält nur eine Nummer der Anfrage und wie viele E-Mails gesendet wurden. Für diese E-Mails ist noch keine Aufbewahrungsfrist festgelegt; um Ihre löschen zu lassen, schreiben Sie an {email}.',
@@ -695,7 +702,7 @@ export default {
           heading: 'Analyse und Cookies',
           paragraphs: [
             'Diese Website kann Google Analytics 4, das über Google Tag Manager geladen werden kann, verwenden, um Besuche zu zählen. Solange Sie die Analyse nicht zulassen, erhält es nur Pings ohne Cookies und ohne Kennung. Besucher in der EU werden zuerst gefragt; um zu wissen, ob Sie dazugehören, fragt die Website unseren eigenen Server, der nur mit Ja oder Nein antwortet. Die Cookie-Richtlinie listet jedes Cookie und jeden gespeicherten Wert auf, und dort können Sie Ihre Auswahl ändern.',
-            'Unsere eigene Zählung der Besuche. Ohne Cookies zählt diese Website auf ihrem eigenen Server auch, wie ihre Seiten genutzt werden: welche Version der Startseite gezeigt wurde, wie weit eine Seite gelesen wurde, welche ihrer Teile erreicht wurden, ob der Film gestartet wurde und welche Schaltfläche zum Chrome Web Store gedrückt wurde. Jedes solche Ereignis nennt nur das, die Seite und ihre Sprache, die Website, von der der Link kam (ihren Namen, nicht die Adresse), die im Link genannte Kampagne, das Land und ob das Gerät ein Telefon, ein Tablet oder ein Computer ist. Nur der Aufruf der Seite, die sich nach dem Entfernen der Erweiterung öffnet, nennt auch Ihr Betriebssystem, aus der Adresse dieser Seite. Ein Ereignis enthält keine IP-Adresse, kein Cookie und keine Kennung und lässt sich weder mit Ihnen noch mit Ihren anderen Besuchen verknüpfen. Diese Ereignisse werden 30 Tage in den Protokollen unseres Servers aufbewahrt. Damit Sie bei jedem Besuch dieselbe Version der Startseite sehen, merkt sich Ihr Browser, welche es war (devtab-hero, im lokalen Speicher); die Kampagne des Links, über den Sie gekommen sind, wird bis zum Schließen des Tabs gemerkt (devtab-visit, im Sitzungsspeicher).',
+            'Unsere eigene Zählung der Besuche. Ohne Cookies zählt diese Website auf ihrem eigenen Server auch, wie ihre Seiten genutzt werden: welche Version der Startseite gezeigt wurde, wie weit eine Seite gelesen wurde, welche ihrer Teile erreicht wurden, ob der Film gestartet wurde und welche Schaltfläche <!-- until-firefox -->zum Chrome Web Store<!-- /until-firefox --><!-- firefox -->zu einem Store für Erweiterungen<!-- /firefox --> gedrückt wurde. Jedes solche Ereignis nennt nur das, die Seite und ihre Sprache, die Website, von der der Link kam (ihren Namen, nicht die Adresse), die im Link genannte Kampagne, das Land und ob das Gerät ein Telefon, ein Tablet oder ein Computer ist. Nur der Aufruf der Seite, die sich nach dem Entfernen der Erweiterung öffnet, nennt auch Ihr Betriebssystem, aus der Adresse dieser Seite<!-- firefox -->, und nicht, wenn Sie von Firefox kommen<!-- /firefox -->. Ein Ereignis enthält keine IP-Adresse, kein Cookie und keine Kennung und lässt sich weder mit Ihnen noch mit Ihren anderen Besuchen verknüpfen. Diese Ereignisse werden 30 Tage in den Protokollen unseres Servers aufbewahrt. Damit Sie bei jedem Besuch dieselbe Version der Startseite sehen, merkt sich Ihr Browser, welche es war (devtab-hero, im lokalen Speicher); die Kampagne des Links, über den Sie gekommen sind, wird bis zum Schließen des Tabs gemerkt (devtab-visit, im Sitzungsspeicher).',
             'Scratch-Dateien auf dieser Website. Die Scratch-Seite speichert die Scratch-Dateien, die Sie dort schreiben, im Speicher Ihres Browsers für diese Website, auf Ihrem Gerät; sie werden weder an uns noch an jemand anderen gesendet. Diese Seite lädt weder Analyse noch Skripte einer anderen Website. Löschen Sie sie auf dieser Seite oder indem Sie die Daten dieser Website in Ihrem Browser löschen.',
           ],
           items: [],

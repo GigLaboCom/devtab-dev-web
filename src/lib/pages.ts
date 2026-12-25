@@ -38,8 +38,8 @@ export type PageId = keyof Pages;
 export const pagesWith = (since: string | null): Pages => ({
   home: { path: '', modified: datedWithFirefox('2026-12-24', since) },
   cookies: { path: 'cookies/', modified: '2026-12-19' },
-  terms: { path: 'terms/', modified: '2026-12-11' },
-  privacy: { path: 'privacy/', modified: '2026-12-24' },
+  terms: { path: 'terms/', modified: datedWithFirefox('2026-12-11', since) },
+  privacy: { path: 'privacy/', modified: datedWithFirefox('2026-12-24', since) },
   scratches: { path: 'scratches/', modified: datedWithFirefox('2026-12-12', since) },
   ...(since === null ? {} : { firefox: { path: 'firefox/', modified: datedWithFirefox('2026-12-26', since) } }),
 });

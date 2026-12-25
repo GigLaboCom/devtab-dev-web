@@ -428,7 +428,7 @@ const en = {
         email: 'E-mail address (only if you want a reply)',
         emailNote: 'Only to answer you: it joins no mailing list.',
         privacy:
-          'Your answers, the page’s language, the extension’s version, your operating system, your browser and your IP address go by e-mail to the people who make DevTab.Dev, and Cloudflare Turnstile checks that you are not a bot. {link}.',
+          'Your answers, the page’s language, the extension’s version<!-- until-firefox -->, <!-- /until-firefox --><!-- firefox --> and <!-- /firefox -->your operating system<!-- firefox --> (not from Firefox)<!-- /firefox -->, your browser and your IP address go by e-mail to the people who make DevTab.Dev, and Cloudflare Turnstile checks that you are not a bot. {link}.',
         privacyLink: 'Privacy policy',
         noScript:
           'Sending this form needs JavaScript, which is off in this browser: it checks that you are not a bot. You can still report a problem on GitHub.',
@@ -459,13 +459,16 @@ const en = {
       description:
         'The terms for using the DevTab.Dev extension, its companion app and this website: plans, trial, licences, cancelling, refunds and liability.',
       heading: 'Terms of use',
-      updated: 'Last updated: 11 December 2026',
+      updated:
+        'Last updated: <!-- until-firefox -->11 December 2026<!-- /until-firefox --><!-- firefox -->{since}<!-- /firefox -->',
       intro:
-        'Welcome to DevTab.Dev, provided by {operator}. By installing or using the DevTab.Dev Chrome extension, its companion app or this website, you agree to these terms. If you do not agree, please do not use them.',
+        'Welcome to DevTab.Dev, provided by {operator}. By installing or using the DevTab.Dev <!-- until-firefox -->Chrome <!-- /until-firefox -->extension<!-- firefox --> for Chrome or Firefox<!-- /firefox -->, its companion app or this website, you agree to these terms. If you do not agree, please do not use them.',
       sections: [
         {
           heading: 'What DevTab.Dev is',
-          paragraphs: ['DevTab.Dev is a Chrome extension with:'],
+          paragraphs: [
+            'DevTab.Dev is <!-- until-firefox -->a Chrome extension<!-- /until-firefox --><!-- firefox -->an extension for Chrome and Firefox<!-- /firefox --> with:',
+          ],
           items: [
             'developer tools in the new tab page that work offline, in your browser;',
             'an optional companion app on your computer that gives the extension your local repositories (files, changes, commits) and a terminal;',
@@ -598,7 +601,8 @@ const en = {
       description:
         'What the DevTab.Dev extension, its companion app and this website collect, why, where it is kept and for how long, and how to use your rights.',
       heading: 'Privacy policy',
-      updated: 'Last updated: 20 December 2026',
+      updated:
+        'Last updated: <!-- until-firefox -->20 December 2026<!-- /until-firefox --><!-- firefox -->{since}<!-- /firefox -->',
       intro:
         'DevTab.Dev is built to keep your work on your computer. This policy explains what the extension, its companion app and this website do with data, and what little we receive.',
       sections: [
@@ -615,9 +619,9 @@ const en = {
             'The tools run in your browser and never send what you type, paste or open in them. Your settings, and the tools’ history while you keep it on, are stored in the extension’s storage on your device; secrets in the history are stored only encrypted with your master password. You can delete them at any time in the extension.',
             'The extension asks for no access to the sites you visit, injects nothing into web pages, and contains no analytics, advertising or tracking code. All its code is packaged with it; it loads no code from the internet.',
             'Pro plans. In the free version the extension downloads the list of Pro plans from our server only when you press See plans or Try again; with Pro it also refreshes the list when you open Settings and the list is older than a day. The request names at most the language the extension is shown in, and nothing else about you or what you do in the tools; your browser adds only what it adds to any request (your IP address and the browser’s name and version).',
-            'Pro licence. When you activate Pro, the extension sends the licence key you entered and a random number it creates for this installation to our licence server, to confirm the purchase. After that, about once a week while you use the extension, it sends only the licence number, that installation number and a random secret issued for it; the answer says whether Pro is still on, or, when a licence has ended, gives the one that replaced it in your account. It also downloads the public keys it checks these answers with. It never sends anything you type, paste or open in the tools, your settings or your history. Deactivating Pro in Settings removes the licence from this browser and frees the installation on the server.',
-            'Connecting from this website. Only pages of this website can talk to the extension. When you are signed in and connect Pro from here, the page asks the extension for its installation number and whether Pro is on, and hands it the activation it made for your account; after a purchase without an account, it hands over the licence key it has just shown you.',
-            'Scratches. Scratch files are kept in the extension’s storage on your device. With the companion connected they are also kept as files in its folder on your computer, unless you turn that off in Settings. If you turn on Chrome sync for them there, Chrome copies them through your Google account to your other computers; that copy is between you and Google, and we do not receive it.',
+            'Pro licence. When you activate Pro, the extension sends the licence key you entered and a random number it creates for this installation to our licence server, to confirm the purchase.<!-- firefox --> Firefox asks you before the extension may send them.<!-- /firefox --> After that, about once a week while you use the extension, it sends only the licence number, that installation number and a random secret issued for it; the answer says whether Pro is still on, or, when a licence has ended, gives the one that replaced it in your account. It also downloads the public keys it checks these answers with. It never sends anything you type, paste or open in the tools, your settings or your history. Deactivating Pro in Settings removes the licence from this browser and frees the installation on the server.',
+            'Connecting from this website. Only pages of this website can talk to the extension<!-- firefox -->, and not in Firefox: there you enter the licence key in the extension yourself. In the other browsers, when<!-- /firefox --><!-- until-firefox -->. When<!-- /until-firefox --> you are signed in and connect Pro from here, the page asks the extension for its installation number and whether Pro is on, and hands it the activation it made for your account; after a purchase without an account, it hands over the licence key it has just shown you.',
+            'Scratches. Scratch files are kept in the extension’s storage on your device. With the companion connected they are also kept as files in its folder on your computer, unless you turn that off in Settings. If you turn on Chrome sync for them there, Chrome copies them through your Google account to your other computers; that copy is between you and Google, and we do not receive it.<!-- firefox --> In Firefox it is Firefox Sync that copies them, through your Mozilla account; that copy is between you and Mozilla.<!-- /firefox -->',
           ],
           items: [],
         },
@@ -627,29 +631,31 @@ const en = {
             'Each permission is used only for the feature named here. The optional ones are asked for only when you switch that feature on, and can be removed again; what they read is never sent to us or to anyone else.',
           ],
           items: [
-            'storage: keeps your settings and your work in the extension on your device; with Chrome sync only the scratches, and only if you turn that on;',
-            'search: sends a search you type in the new tab to the search engine you chose in Chrome;',
-            'topSites and favicon (optional): the Most visited tiles and the sites’ icons;',
+            'storage: keeps your settings and your work in the extension on your device; with Chrome sync<!-- firefox --> or Firefox Sync<!-- /firefox --> only the scratches, and only if you turn that on;',
+            'search: sends a search you type in the new tab to the search engine you chose in <!-- until-firefox -->Chrome<!-- /until-firefox --><!-- firefox -->your browser<!-- /firefox -->;',
+            'topSites and favicon (optional): the Most visited tiles and the sites’ icons<!-- firefox -->; Firefox has no favicon permission, and the tiles show letters there<!-- /firefox -->;',
             'history (optional): the Recently opened tiles; the extension never changes your history;',
             'sessions and tabs (optional): the Recently closed tiles, from this device only;',
             'tabs (optional) also shows your open tabs’ titles and addresses when you make a project from them, after you press the button that lists them; only the ones you choose are kept, on your device;',
             'tabGroups (optional): keeps each project’s tabs in a tab group of its name and colour, and makes a project from a group; for this the extension reads the groups’ names and colours;',
             'activeTab (optional): saves the tab you are on to a project; the extension reads the address and title of only the tab on which you pressed its toolbar button, and keeps them only if you choose or create a project;',
             'nativeMessaging (optional): talking to the companion app on your computer, for your projects and the terminal; asked for when you connect it;',
+            '<!-- firefox -->access to devtab.dev (optional, in Firefox): sending your licence to our licence server when you turn Pro on;<!-- /firefox -->',
             'replacing the new tab page: the extension shows its start page in every new tab.',
           ],
         },
         {
-          heading: 'Chrome Web Store: Limited Use',
+          heading: 'Chrome Web Store: Limited Use<!-- firefox -->. Firefox Add-ons: data collection<!-- /firefox -->',
           paragraphs: [
             'The use of information received from the extension’s permissions adheres to the Chrome Web Store User Data Policy, including its Limited Use requirements. We use such information only to provide the features described above; we do not sell it, transfer it to others except as needed for those features, for security or as the law requires, use it for advertising, or use it to determine creditworthiness or for lending. No person reads it.',
+            '<!-- firefox -->The version for Firefox declares to Mozilla that it requires no data about you. The one kind it may send is what Mozilla calls authentication information: your Pro licence, and only if you turn Pro on and allow it when Firefox asks.<!-- /firefox -->',
           ],
           items: [],
         },
         {
           heading: 'The companion app',
           paragraphs: [
-            'The companion app runs on your computer and talks only to the extension, through Chrome’s native messaging. It sends us nothing about you or your projects: when you push or fetch, your own git talks to your remote, as git always does.',
+            'The companion app runs on your computer and talks only to the extension, through <!-- until-firefox -->Chrome’s<!-- /until-firefox --><!-- firefox -->the browser’s<!-- /firefox --> native messaging. It sends us nothing about you or your projects: when you push or fetch, your own git talks to your remote, as git always does.',
             'Once a day the companion asks releases.giglabo.com, or GitHub if that does not answer, whether a newer version of the companion exists, and downloads it when there is one. The request carries no information about you, your projects or your computer — no version, system, install number, cookie or token; those services see your computer’s IP address and when it asks. You can turn this off with devtab update mode off. Versions before 0.2.0 do not ask.',
             'It opens only the repositories you add and the files you open with it yourself, and changes files only where you allow writing. The local history of your files and the copies it makes before a change stay in its folder on your computer.',
             'The terminal is off until you allow it. Then the extension can open shells on your computer: it passes on what you type in the terminal and shows what the programs print. The companion keeps the recent output of each session in memory so that a closed tab can show it again. None of it is sent to us.',
@@ -693,7 +699,7 @@ const en = {
         {
           heading: 'Feedback after removing the extension',
           paragraphs: [
-            'When you remove the extension, Chrome opens a page of this website. Its address carries the extension’s version number and your operating system (macOS, Windows, Linux or ChromeOS), and nothing else about you or your installation.',
+            'When you remove the extension, <!-- until-firefox -->Chrome<!-- /until-firefox --><!-- firefox -->the browser<!-- /firefox --> opens a page of this website. Its address carries the extension’s version number and your operating system (macOS, Windows, Linux or ChromeOS), and nothing else about you or your installation.<!-- firefox --> From Firefox it carries neither, so the form on that page does not send them.<!-- /firefox -->',
             'On that page you may answer a few questions about why you removed it; every one is optional. If you send the form, your answers, your comment, the e-mail address you may leave, the page’s language, the extension’s version, your operating system, your browser’s name and version, your IP address and the time go by e-mail, through our mail service, to the people who make DevTab.Dev. We use them only to learn what did not work and, if you left an address, to answer you; the address is added to no mailing list.',
             'Before the form is sent, Cloudflare Turnstile checks that you are not a bot. It runs in a frame of Cloudflare on that page, and our server confirms its answer with Cloudflare, passing on your IP address.',
             'We do not keep the answers in our database: they exist only as the e-mails the team receives. Our server’s log keeps only a number for the request and how many e-mails were sent. No period is set yet for keeping those e-mails; to have yours deleted, write to {email}.',
@@ -704,7 +710,7 @@ const en = {
           heading: 'Analytics and cookies',
           paragraphs: [
             'This website may use Google Analytics 4, which may be loaded through Google Tag Manager, to count visits. Until you allow analytics, it receives only cookieless pings, without an identifier. Visitors in the EU are asked first; to know whether you are, the website asks our own server, which answers only yes or no. The cookie policy lists every cookie and stored value, and there you can change your choice.',
-            'Our own count of visits. Without cookies, this website also counts on its own server how its pages are used: which version of the home page was shown, how far a page was read, which of its parts were reached, whether the film was started, and which button to the Chrome Web Store was pressed. Each such event names only that, the page and its language, the website that linked to it (its name, not the address), the campaign named in the link, the country and whether the device is a phone, a tablet or a computer. Only the view of the page that opens after you remove the extension also names your operating system, from that page’s address. An event carries no IP address, cookie or identifier, and cannot be linked to you or to your other visits. These events are kept in our server’s logs for 30 days. To show you the same version of the home page on every visit, your browser keeps which one it was (devtab-hero, in local storage); the campaign of the link you came by is kept until you close the tab (devtab-visit, in session storage).',
+            'Our own count of visits. Without cookies, this website also counts on its own server how its pages are used: which version of the home page was shown, how far a page was read, which of its parts were reached, whether the film was started, and which button to <!-- until-firefox -->the Chrome Web Store<!-- /until-firefox --><!-- firefox -->an extension store<!-- /firefox --> was pressed. Each such event names only that, the page and its language, the website that linked to it (its name, not the address), the campaign named in the link, the country and whether the device is a phone, a tablet or a computer. Only the view of the page that opens after you remove the extension also names your operating system, from that page’s address<!-- firefox -->, and not when you come from Firefox<!-- /firefox -->. An event carries no IP address, cookie or identifier, and cannot be linked to you or to your other visits. These events are kept in our server’s logs for 30 days. To show you the same version of the home page on every visit, your browser keeps which one it was (devtab-hero, in local storage); the campaign of the link you came by is kept until you close the tab (devtab-visit, in session storage).',
             'Scratches on this website. The scratches page keeps the scratch files you write there in your browser’s storage for this website, on your device; they are never sent to us or to anyone else. That page loads no analytics and no script of another website. Delete them on that page, or by clearing this website’s data in your browser.',
           ],
           items: [],
