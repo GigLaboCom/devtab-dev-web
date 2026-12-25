@@ -1026,8 +1026,14 @@ git tag -a api-v0.1.0 -m "API v0.1.0" && git push origin api-v0.1.0
 ```
 
 It first scans the history for secrets and runs `cargo fmt` and `clippy`
-(the tests with the database are `ci.yml`'s: tag a commit whose ci passed);
-the image is tagged `0.1.0`, `0.1`, `0`, `latest` and `sha-<commit>`, and the
+(the tests with the database are `ci.yml`'s: tag a commit whose ci passed).
+Every pull request and every push to `main` builds the same image, for the
+same platform, without publishing it, and starts its binary (`ci.yml`, job
+`api-image`): a file `api/Dockerfile` does not copy shows there. That job
+keeps the layer of the compiled crates in GitHub's cache; the published image
+does not use it.
+
+The image is tagged `0.1.0`, `0.1`, `0`, `latest` and `sha-<commit>`, and the
 binary is told the same number and commit (build arguments
 `DEVTAB_BUILD_VERSION` and `DEVTAB_BUILD_SHA`; `devtab-api version`, the
 `api started` line, the letters; `dev` in any other build): the tag is the one
@@ -1094,7 +1100,7 @@ script/                   db-up, db-migrate, db-reset, auth-up, api-dev, licence
                           lib/supabase.sh
 .github/workflows/ci.yml  CI: secret scan, the site and the contract tests, the contracts' copies against the
                           extension's release, the migrations check, the API and the generated files, sign-in end to
-                          end
+                          end, the images (built, not published)
 .github/workflows/released.yml  once a day: the companion's latest release against config/versions.json, the
                           contracts' copies against the extension's newest release
 ```
