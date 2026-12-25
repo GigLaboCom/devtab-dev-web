@@ -66,6 +66,17 @@ the version is the same for every deployment, as the store's listing and the
 repositories' addresses (`src/lib/store.ts`, `src/lib/repos.ts`), and the
 build's inputs are what differs between deployments.
 
+**Whether it is the latest one is asked every day**
+(`.github/workflows/released.yml`) and before the site's image is built
+(`image.yml`), by `node script/companion-release.ts`: it reads the
+companion's latest release on GitHub, asks for each file the site links to,
+and says what to change in `config/versions.json`. A link that leads nowhere
+fails at once, in a pull request that changes the version too: such a change
+waits until the release is out. A newer release fails from its second day on;
+on its first the run only warns, so that a site's release of something else
+goes out. The check reads `main`, not the running site: after the change the
+site still has to be released.
+
 A documentation page that says since when something is there ("from version
 0.2.1", "needs companion" and a number) writes the number: that stays true
 when a newer version comes out, and must not follow the current one. The
@@ -422,7 +433,8 @@ with OCI labels, provenance and an SBOM, **only from a version tag**:
 git tag -a v0.1.0 -m "Site v0.1.0" && git push origin v0.1.0
 ```
 
-It first scans the history for secrets and runs `pnpm check`; the image is
+It first scans the history for secrets, runs `pnpm check` and asks whether the
+companion's downloads the site names are there ("The versions"); the image is
 tagged `0.1.0`, `0.1`, `0`, `latest` and `sha-<commit>`. Branches and pull
 requests only build it, without pushing (`ci.yml`, job `image`). The
 package's visibility is set public once, in the package's settings on

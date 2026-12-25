@@ -1083,4 +1083,5 @@ script/                   db-up, db-migrate, db-reset, auth-up, api-dev, licence
                           lib/supabase.sh
 .github/workflows/ci.yml  CI: secret scan, the site and the contract tests, the migrations check, the API and the
                           generated files, sign-in end to end
+.github/workflows/released.yml  once a day: the companion's latest release against config/versions.json
 ```
