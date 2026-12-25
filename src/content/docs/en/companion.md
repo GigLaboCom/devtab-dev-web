@@ -42,7 +42,7 @@ its source is public on [GitHub](https://github.com/GigLaboCom/devtab-dev-server
 the companion runs, switch the terminal's position and quit. `devtab menubar off` takes it away;
 `devtab menubar on` brings it back.
 
-With a companion newer than 0.2.0 the icon also adds a project without a terminal: **Add Project…** opens your system's
+From version 0.3.0 the icon also adds a project without a terminal: **Add Project…** opens your system's
 window to choose the folder. With several [browser profiles](/docs/browser-profiles/) it is **Add Project To**, with
 their names. The window that **Choose a folder…** on the page asks for is shown by this program too, so it must be
 running.

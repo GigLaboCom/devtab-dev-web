@@ -29,7 +29,7 @@ Nothing appears by itself: a project shows only after you add it. There are thre
   devtab add --write    # writable
   ```
 
-Choosing a folder in the window needs a companion newer than 0.2.0. A folder chosen there is read-only, unless it lies in
+Choosing a folder in the window needs companion 0.3.0. A folder chosen there is read-only, unless it lies in
 a [trusted folder](#trusted-folders).
 
 Each browser profile has its own projects: see [Browser profiles](/docs/browser-profiles/).

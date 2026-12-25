@@ -73,7 +73,7 @@ project must be a git repository on a local disk, outside your home folder itsel
 `~/.ssh` or `~/Library`. `devtab list` shows what the companion has. A project that `devtab list` shows but the page
 or the toolbar menu does not: [reload the extension](#first-reload-the-extension).
 
-With a companion newer than 0.2.0 each browser profile has its own projects. `devtab list` names the profiles that have a
+From companion 0.3.0 each browser profile has its own projects. `devtab list` names the profiles that have a
 project; `devtab add --profile <name>` in its folder adds it to another. See
 [Browser profiles](/docs/browser-profiles/).
 

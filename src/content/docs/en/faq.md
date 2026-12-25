@@ -54,7 +54,7 @@ without changing it unless you made it writable.
 
 ## Do my browser profiles share projects?
 
-Not with a companion newer than 0.2.0: each browser profile has its own projects and scratches, and one companion serves
+Not since companion 0.3.0: each browser profile has its own projects and scratches, and one companion serves
 them all. See [Browser profiles](/docs/browser-profiles/).
 
 ## What is new in my version?

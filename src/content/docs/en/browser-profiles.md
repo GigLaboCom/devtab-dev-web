@@ -8,7 +8,7 @@ If you use DevTab.Dev in two browser profiles, such as "Work" and "Home", or in 
 projects and scratches**. A folder you add in one does not appear in the other. You install the
 [companion](/docs/companion/) once: it serves them all.
 
-This needs a companion newer than 0.2.0. With 0.2.0 every browser profile shows the same projects, and the same scratches
+This needs companion 0.3.0. With 0.2.0 every browser profile shows the same projects, and the same scratches
 from the disk.
 
 ## What is separate and what is shared
