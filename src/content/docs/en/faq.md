@@ -57,6 +57,12 @@ without changing it unless you made it writable.
 Not with a companion newer than 0.2.0: each browser profile has its own projects and scratches, and one companion serves
 them all. See [Browser profiles](/docs/browser-profiles/).
 
+## What is new in my version?
+
+**Settings → About → What's new** opens the notes of your version on GitHub. After an update one line on the start page
+leads there too, until you close it. The companion's notes are with its
+[releases](https://github.com/GigLaboCom/devtab-dev-server/releases); `devtab --version` prints the version you have.
+
 ## Is DevTab.Dev open source?
 
 Yes, all of it is public on GitHub: the [extension](https://github.com/GigLaboCom/devtab-dev-extension), the
