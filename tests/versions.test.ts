@@ -24,10 +24,13 @@ const filesOf = (path: string): string[] =>
     : [path];
 
 /**
- * A documentation page may say since which version something is there: that stays true when a newer one comes out, so
- * the number is written, and always after one of these words. Anything else about a version is about the current one.
+ * A documentation page or a text of the site may say since which version something is there: that stays true when a
+ * newer one comes out, so the number is written, after one of these words or before "or later" (in any of the site's
+ * languages). Anything else about a version is about the current one.
  */
-const SINCE = /\b(?:from|since|needs|before|with)(?: companion| version)? \d+\.\d+\.\d+/gi;
+const SINCE =
+  /\b(?:from|since|needs|before|with)(?: companion| version)? \d+\.\d+\.\d+|\d+\.\d+\.\d+ (?:or|oder|o|ou|или) /gi;
+const MAY_SAY_SINCE = ['src/content/docs/', 'src/i18n/messages/'];
 
 /** The places in `text` where `version` stands as a number of its own. */
 const places = (text: string, version: string) =>
@@ -45,7 +48,8 @@ test("the companion's version is written nowhere else", () => {
     .filter(path => path !== 'config/versions.json' && /\.(?:astro|html|json|md|rs|toml|ts)$/.test(path))
     .filter(path => {
       const text = read(path);
-      return places(path.startsWith('src/content/docs/') ? text.replace(SINCE, '') : text, companionVersion).length > 0;
+      const facts = MAY_SAY_SINCE.some(folder => path.startsWith(folder));
+      return places(facts ? text.replace(SINCE, '') : text, companionVersion).length > 0;
     });
   assert.deepEqual(written, [], 'read config/versions.json, or name it by its placeholder, instead');
   // What the rule lets through, and what it does not.
@@ -54,6 +58,7 @@ test("the companion's version is written nowhere else", () => {
     left('Needs companion 1.2.3. From version 1.2.3 it does; not since companion 1.2.3; with 1.2.3 too.'),
     0,
   );
+  assert.equal(left('It must be version 1.2.3 or later. Нужна версия 1.2.3 или новее. Ab 1.2.3 oder neuer.'), 0);
   assert.equal(left('The latest is 1.2.3: devtab-1.2.3-macos-arm64.tar.gz.'), 2);
   assert.equal(left('11.2.3, 1.2.34 and 1.2.3.4 are other numbers.'), 0);
 });
