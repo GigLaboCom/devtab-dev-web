@@ -1,0 +1,4 @@
+{
+  "$comment": "The versions the site and its API both name, each written here and nowhere else (docs/server.md, \"The versions\"; tests/versions.test.ts). `companion`: the companion's release that the download links, the install page and the letters name; changed once that release is out, not before: the links must lead to files that exist. The releases of the site and of the API are their tags (v…, api-v…) and stand in no file.",
+  "companion": "0.3.0"
+}

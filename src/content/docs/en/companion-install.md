@@ -61,7 +61,7 @@ On Windows the companion is a preview, with no one command yet: install it [by h
 <!-- The release assets are those of the companion's release workflow: devtab-<version>-<os>-<arch>.tar.gz, .zip on
 Windows, and SHA256SUMS. The steps unpack the archive where the one command's script and packaging/install-dev.sh put
 the programs. The commands were checked on Ubuntu 26.04 and Windows 10 with v0.1.0 (devtab-dev-docs,
-store/assets/docs-shots/FINDINGS.md). The version is {{COMPANION_VERSION}}, companionVersion of src/lib/companion.ts,
+store/assets/docs-shots/FINDINGS.md). The version is {{COMPANION_VERSION}}, `companion` of config/versions.json,
 and the releases' address {{COMPANION_RELEASES}} (src/lib/docs/placeholders.ts): a release changes that one line, and
 tests/docs.test.ts fails on a version written here. With each release, check the `warn` lines of "Check the install"
 too. -->

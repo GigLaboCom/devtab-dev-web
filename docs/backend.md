@@ -960,11 +960,14 @@ git tag -a api-v0.1.0 -m "API v0.1.0" && git push origin api-v0.1.0
 
 It first scans the history for secrets and runs `cargo fmt` and `clippy`
 (the tests with the database are `ci.yml`'s: tag a commit whose ci passed);
-the image is tagged `0.1.0`, `0.1`, `0`, `latest` and `sha-<commit>`. The
-package's visibility is set public once, after its first publish, as for the
-site. Nothing is baked in but the binary and those two files: settings are
-`DEVTAB_*` variables and secrets are files (`*_FILE`), both the
-deployment's ([Configuration](#configuration)).
+the image is tagged `0.1.0`, `0.1`, `0`, `latest` and `sha-<commit>`, and the
+binary is told the same number and commit (build arguments
+`DEVTAB_BUILD_VERSION` and `DEVTAB_BUILD_SHA`; `devtab-api version`, the
+`api started` line, the letters; `dev` in any other build): the tag is the one
+place of the release's number. The package's visibility is set public once,
+after its first publish, as for the site. Nothing is baked in but the binary
+and those two files: settings are `DEVTAB_*` variables and secrets are files
+(`*_FILE`), both the deployment's ([Configuration](#configuration)).
 
 To try it locally:
 
@@ -981,6 +984,7 @@ rust-toolchain.toml       the pinned Rust toolchain
 clippy.toml, deny.toml    clippy thresholds; licences, advisories and sources of dependencies
 api/src/main.rs           the binary: serve, admin, healthcheck, version
 api/src/config.rs         DEVTAB_* configuration, every problem reported at once
+api/src/versions.rs       the versions the API names: its release (the tag), the companion's (config/versions.json)
 api/src/clock.rs          the time decisions depend on, movable in tests
 api/src/http/             routers, middleware, the error shape, /v1/*, the plans, the internal listener and its
                           OpenAPI description, CORS, rate limits, health checks
@@ -1005,7 +1009,8 @@ api/tests/                HTTP, database, /v1/*, plans, sign-in, admin, schedule
 config/                   root-keys.json (the trusted root public keys), key-plan.json (the next key list's plan),
                           plans.toml (the plans' catalogue),
                           plans.stripe.example.toml (the shape of a deployment's plans file with Stripe prices),
-                          uninstall-feedback.json (the form after removal: its questions and answers)
+                          uninstall-feedback.json (the form after removal: its questions and answers),
+                          versions.json (the companion's release, shared with the site)
 deploy/                   api.env.example and web.env.example: every setting, the defaults commented out
 contract/licence-v1/      the licence contract: schemas, errors, vectors, the copied verifier, its test
 contract/plans-v1/        the plans contract: the answer's schema, server catalogues, the copied reader, its test

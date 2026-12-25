@@ -17,7 +17,7 @@ use devtab_api::config::Env;
 use devtab_api::licence::keylist;
 use devtab_api::licence::signer::Signer;
 use devtab_api::store::audit;
-use devtab_api::{AppState, Config, Store, jobs, telemetry};
+use devtab_api::{AppState, Config, Store, jobs, telemetry, versions};
 use serde_json::json;
 use time::OffsetDateTime;
 use tokio::io::{AsyncReadExt as _, AsyncWriteExt as _};
@@ -62,11 +62,7 @@ fn main() -> ExitCode {
     let cli = Cli::parse();
     match cli.command {
         Command::Version => {
-            println!(
-                "devtab-api {} ({})",
-                env!("CARGO_PKG_VERSION"),
-                option_env!("DEVTAB_BUILD_SHA").unwrap_or("dev")
-            );
+            println!("devtab-api {} ({})", versions::RELEASE, versions::COMMIT);
             ExitCode::SUCCESS
         }
         Command::Openapi => match devtab_api::http::internal::openapi().to_pretty_json() {
@@ -399,7 +395,7 @@ async fn serve(emergency_key: bool) -> anyhow::Result<()> {
         env = ?config.env,
         kid = state.signer.kid(),
         sign_in = state.auth.is_some(),
-        version = env!("CARGO_PKG_VERSION"),
+        version = versions::RELEASE,
         "api started"
     );
 

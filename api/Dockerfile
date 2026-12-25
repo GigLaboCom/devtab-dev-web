@@ -8,6 +8,11 @@
 # files (*_FILE), both the deployment's: nothing secret is baked in. The
 # image carries config/plans.toml and config/key-plan.json, the defaults of
 # `devtab-api admin plans …` and `admin keys …`, run from /app.
+#
+# The release and its commit are build arguments, from the tag
+# (api/src/versions.rs); a build without them says `dev`:
+#
+#   --build-arg DEVTAB_BUILD_VERSION=0.1.0 --build-arg DEVTAB_BUILD_SHA=<sha>
 
 ARG RUST_VERSION=1.94.1
 
@@ -21,6 +26,8 @@ COPY api ./api
 COPY config ./config
 COPY mail/listmonk ./mail/listmonk
 COPY contract ./contract
+ARG DEVTAB_BUILD_VERSION=dev
+ARG DEVTAB_BUILD_SHA=dev
 RUN --mount=type=cache,target=/usr/local/cargo/registry,sharing=locked \
     --mount=type=cache,target=/src/target,sharing=locked \
     cargo build --locked --release -p devtab-api --bin devtab-api \

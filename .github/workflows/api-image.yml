@@ -130,6 +130,11 @@ jobs:
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
           annotations: ${{ steps.meta.outputs.annotations }}
+          # The one place of the release's number is the tag: the binary, its
+          # letters and their headers say it (api/src/versions.rs).
+          build-args: |
+            DEVTAB_BUILD_VERSION=${{ steps.version.outputs.version }}
+            DEVTAB_BUILD_SHA=${{ github.sha }}
           cache-from: type=gha,scope=devtab-dev-api
           cache-to: type=gha,scope=devtab-dev-api,mode=max
           provenance: mode=max

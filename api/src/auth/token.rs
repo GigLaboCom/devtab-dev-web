@@ -120,7 +120,7 @@ impl Verifier {
     ) -> Result<Self, reqwest::Error> {
         let http = reqwest::Client::builder()
             .timeout(FETCH_TIMEOUT)
-            .user_agent(concat!("devtab-api/", env!("CARGO_PKG_VERSION")))
+            .user_agent(crate::versions::user_agent())
             .build()?;
         Ok(Self::new(
             Source::Remote {

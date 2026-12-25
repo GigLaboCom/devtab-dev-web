@@ -146,7 +146,7 @@ impl Listmonk {
     pub fn new(url: &str, api_user: &str, token: ApiToken) -> anyhow::Result<Self> {
         let http = reqwest::Client::builder()
             .timeout(TIMEOUT)
-            .user_agent(concat!("devtab-api/", env!("CARGO_PKG_VERSION")))
+            .user_agent(crate::versions::user_agent())
             .build()
             .context("building the HTTP client")?;
         Ok(Self {

@@ -38,22 +38,39 @@ answers 403, which `curl -f` refuses, so the command fails rather than run
 anything; `curl -sSI https://devtab.dev/install.sh` after a deployment shows
 the 302.
 
-### The companion's version
+### The versions
 
-The steps by hand and the downloads name one release of the companion:
-`companionVersion` in `src/lib/companion.ts`, the one place its number is
-written. The home page's download section reads it, and the install page's
-Markdown names it `{{COMPANION_VERSION}}` (its downloads' addresses
-`{{COMPANION_RELEASES}}`, `src/lib/docs/placeholders.ts`), which the build
-fills in on the page and the server in its twin; `tests/docs.test.ts`
-fails on a version written into the page. **Releasing the companion means
-changing that one line**, once the release is out (the links must lead to
-files that exist), and checking the `warn` lines the install page lists
-under "Check the install". The one command needs nothing: `/install.sh`
-always leads to the latest release. A constant, not a build input: the
-version is the same for every deployment, as the store's listing and the
+Each version is written in one place, and everything else reads it there:
+
+| Version                 | Its one place                         | Who reads it                                                                                                                 |
+| ----------------------- | ------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| The companion's release | `companion` in `config/versions.json` | the download links, the home page, the install page (`src/lib/companion.ts`); a letter that names it (`api/src/versions.rs`) |
+| The site's release      | its tag, `v…`                         | the image's tags                                                                                                             |
+| The API's release       | its tag, `api-v…`                     | the image's tags; the binary (`DEVTAB_BUILD_VERSION`), and from it the letters' marks and headers (docs/backend.md, "Mail")  |
+
+`package.json` and `api/Cargo.toml` say `0.0.0`: a number there would be a
+second place. `tests/versions.test.ts` fails when the companion's version
+is written anywhere else, when a letter writes a version by hand, or when
+the API's image is not told its tag.
+
+**The companion's.** The steps by hand and the downloads name one release
+of it. The install page's Markdown names it `{{COMPANION_VERSION}}` (its
+downloads' addresses `{{COMPANION_RELEASES}}`, `src/lib/docs/placeholders.ts`),
+which the build fills in on the page and the server in its twin; a letter
+would name it `%COMPANION_VERSION%`. **Releasing the companion means
+changing that one line of `config/versions.json`**, once the release is out
+(the links must lead to files that exist), and checking the `warn` lines the
+install page lists under "Check the install". The one command needs nothing:
+`/install.sh` always leads to the latest release. A file, not a build input:
+the version is the same for every deployment, as the store's listing and the
 repositories' addresses (`src/lib/store.ts`, `src/lib/repos.ts`), and the
 build's inputs are what differs between deployments.
+
+A documentation page that says since when something is there ("from version
+0.2.1", "needs companion" and a number) writes the number: that stays true
+when a newer version comes out, and must not follow the current one. The
+test knows such a phrase by the word before the number: from, since, needs,
+before, with.
 
 ```bash
 pnpm build
@@ -131,10 +148,10 @@ What a deployment sets: the site key on the site, the secret key on the API
 host; the admins (listmonk's list `DEVTAB_MAIL_LISTMONK_ADMIN_LIST_ID`, else
 `DEVTAB_MAIL_ADMINS`, else `DEVTAB_MAIL_OWNER`); listmonk
 with the `admin-uninstall-feedback` template (`devtab-api admin mail
-templates --apply`). Locally, Cloudflare's test keys pass every check
-(site `1x00000000000000000000AA`, secret
-`1x0000000000000000000000000000000AA`), and the API's `log` provider logs
-the mail instead of sending it.
+templates --apply`). Locally,
+Cloudflare's test keys pass every check (site `1x00000000000000000000AA`,
+secret `1x0000000000000000000000000000000AA`), and the API's `log` provider
+logs the mail instead of sending it.
 
 ### Buying
 

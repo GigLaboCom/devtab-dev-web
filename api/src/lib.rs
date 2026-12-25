@@ -20,6 +20,7 @@ pub mod store;
 pub mod telemetry;
 pub mod trial;
 pub mod turnstile;
+pub mod versions;
 
 use axum::Router;
 pub use config::Config;
