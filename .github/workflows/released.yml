@@ -5,7 +5,10 @@
 #
 # - companion: config/versions.json names the companion's latest release, and
 #   the files the site links to are there (script/companion-release.ts; also
-#   for a pull request that changes the version, and in image.yml).
+#   for a pull request that changes the version, and in image.yml);
+# - contracts: the copies in contract/ are the same as in the extension's
+#   newest release (script/contract-sync --check-latest; ci.yml holds them to
+#   the release they are from).
 #
 # It only reads public repositories, with the token of the run. GitHub writes
 # to whoever last changed the schedule below when a run fails, and turns the
@@ -45,3 +48,16 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: node script/companion-release.ts
+
+  contracts:
+    name: contracts
+    # A pull request answers for its own change, not for the extension's day.
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: The contracts' copies are those of the extension's newest release
+        run: script/contract-sync --check-latest

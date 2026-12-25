@@ -56,6 +56,21 @@ jobs:
           if [[ "$BASE" =~ ^0+$ ]]; then BASE=HEAD; fi
           script/check-migrations "$BASE"
 
+  # The copies of the extension's side of the contracts are what the extension
+  # has at the release they are from (contract/extension-release), a tag that
+  # does not move: what the extension does later turns nothing red here
+  # (released.yml asks about its newest release, daily).
+  contracts:
+    name: contracts
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: The contracts' copies are the extension's
+        run: script/contract-sync --check-release
+
   # The migrations' style (sqruff, .sqruff) and safety on a live database
   # (squawk, .squawk.toml): pinned release binaries, checksums verified.
   sql:
