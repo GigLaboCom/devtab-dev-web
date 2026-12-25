@@ -290,7 +290,9 @@ environment:
   6, and the four mail templates of `supabase/templates/` (magic link and
   confirmation: `sign_in.html`; reset password: `recovery.html`; invite user:
   `invite.html`) with their subjects. The Site URL is the site's address: the
-  invite mail's button is built on it.
+  invite mail's button is built on it. After a change of a template or a
+  subject, paste it into the dashboard, and see that the project has it
+  ("Whether the project sends our mails", below).
 - **Buying without an account** (`DEVTAB_GUEST_CHECKOUT=true`): the API holds
   the project's secret key (`sb_secret_…`, or the legacy `service_role` key)
   in a file (`DEVTAB_SUPABASE_SECRET_KEY_FILE`), with which it invites the
@@ -311,6 +313,23 @@ environment:
   `SUPABASE_AUTH_EXTERNAL_GOOGLE_SECRET` are in the environment of
   `script/auth-up`; hosted, Authentication, Providers. The client id and
   secret are never in this repository or the site's environment.
+
+**Whether the project sends our mails.** The templates and the subjects are
+pasted into the dashboard by hand, and anybody with access can edit them
+there. This compares the project's four with the repository's and shows the
+lines that differ (`-` the project's, `+` ours):
+
+```sh
+read -rs SUPABASE_ACCESS_TOKEN && export SUPABASE_ACCESS_TOKEN   # pasted, so not in the shell's history
+node script/auth-mails.ts <project ref>                          # exit 0: ours; 1: some differ; 2: not compared
+unset SUPABASE_ACCESS_TOKEN
+```
+
+It sends one `GET` to Supabase's Management API and changes nothing. The
+token is a personal access token (Dashboard, Account, Access Tokens); it goes
+into no file of the repository, and the script never prints it, nor any
+other setting of the project, which the same answer carries. No workflow
+runs this: it would need the token.
 
 ### Run it locally
 

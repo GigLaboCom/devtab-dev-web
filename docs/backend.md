@@ -1096,7 +1096,8 @@ supabase/templates/       Auth's mails: sign-in or confirmation, password reset 
                           purchase (the site's six languages)
 supabase/migrations/      SQL migrations, forward only
 script/                   db-up, db-migrate, db-reset, auth-up, api-dev, licence-root, site-server, api-check, check-all,
-                          check-migrations, sqlx-prepare, contract-sync, gen, e2e-sign-in.ts, layout-check.ts;
+                          check-migrations, sqlx-prepare, contract-sync, gen, e2e-sign-in.ts, layout-check.ts,
+                          auth-mails.ts (a hosted project's Auth mails against ours);
                           lib/supabase.sh
 .github/workflows/ci.yml  CI: secret scan, the site and the contract tests, the contracts' copies against the
                           extension's release, the migrations check, the API and the generated files, sign-in end to
