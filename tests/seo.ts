@@ -152,7 +152,7 @@ function nodeProblems(node: Node): string[] {
 
 /** What a page's structured data must say: its catalogue's title and description, its date, its way down. */
 export function expectedPage(locale: Locale, id: string, path: string, modified: string): ExpectedPage {
-  const t = catalogues[locale].pages;
+  const { pages: t, site } = catalogues[locale];
   const { title, description } = t[id as keyof typeof t];
   return {
     locale,
@@ -166,7 +166,7 @@ export function expectedPage(locale: Locale, id: string, path: string, modified:
       path === ''
         ? []
         : breadcrumbPaths(path, level => pageAt(level) !== undefined).map(level => ({
-            name: t[pageAt(level) ?? 'home'].title,
+            name: level === '' ? site.name : t[pageAt(level) ?? 'home'].title,
             url: urlOf(locale, level),
           })),
   };

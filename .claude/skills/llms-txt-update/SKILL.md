@@ -25,9 +25,9 @@ links it (`<link rel="describedby">`).
    `curl -s http://127.0.0.1:4321/llms.txt`.
 2. **Facts**: read every line of the framing against the site. Each claim
    must be on a page or in the data (`src/i18n/config.ts` for the
-   languages, `pages.home.description` for what the product is). No price,
-   no feature the pages do not state, nothing from `landing` (placeholder
-   copy). If a claim cannot be sourced, drop it.
+   languages, `pages.home.description` and `landing` for what the product
+   is and does). No price, no feature the pages do not state. If a claim
+   cannot be sourced, drop it.
 3. **Not listed**: every kind of page that exists but is not indexed
    (`index: false` in `src/lib/serverPages.ts`) is explained there by kind,
    never linked. It is a `###` note above the lists: llmstxt.org (v2.1)

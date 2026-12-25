@@ -131,7 +131,13 @@ const ldJson =
           breadcrumbs: doc?.breadcrumbs
             ? doc.breadcrumbs.map(crumb => ({ name: crumb.name, url: getAbsoluteLocaleUrl(locale, crumb.path) }))
             : breadcrumbPaths(path, level => level === path || pageAt(level) !== undefined).map(level => ({
-                name: level === path && doc ? doc.title : t.pages[pageAt(level) ?? 'home'].title,
+                // The first step is the site itself, by its name: the home page's title says what the product is.
+                name:
+                  level === path && doc
+                    ? doc.title
+                    : level === ''
+                      ? t.site.name
+                      : t.pages[pageAt(level) ?? 'home'].title,
                 url: getAbsoluteLocaleUrl(locale, level),
               })),
           software: page === 'home' ? { name: t.site.name, description, video: promoLd(origin) } : undefined,

@@ -27,11 +27,11 @@ classes in `global.css`'s components layer. Motion is CSS only: the hero
 fades in, and sections rise into view by a scroll-driven animation where the
 browser has one; `prefers-reduced-motion` turns it all off.
 
-The home page's copy is placeholder English (`landing` in `en.ts`, which
-the other catalogues take as it is until the owner's texts exist), and its
-pictures are the product's captures, `src/assets/screens/*.jpg`, made by the
-extension's `scripts/promo/capture.mjs` on its demo data; the plan of the
-promotion assets is `store/promo-assets.md` in the docs repository.
+The home page's copy is `landing` in the catalogues; its Markdown twin says
+the same sections, and /llms.txt its facts. Its pictures are the product's
+captures, `src/assets/screens/*.jpg`, made by the extension's
+`scripts/promo/capture.mjs` on its demo data; the plan of the promotion
+assets is `store/promo-assets.md` in the docs repository.
 
 ### Pictures
 
@@ -195,13 +195,15 @@ compare variants of the home page's hero, and the Chrome Web Store's report
 of installs by UTM parameters says which variant brings installs.
 
 - **Variants** (`src/lib/heroExperiment.ts`): the English home page carries
-  every variant's title and line (`landing.heroVariants` in the
-  catalogues; the other languages keep `landing.hero`, the list of
-  languages is `heroExperimentLocales`). A script in its `<head>`
-  (`heroScript`, allowed by its hash like the theme's) picks one before the
-  first paint and sets `data-hero` on `<html>`; `global.css` ("The hero's
-  variants") hides the others. Nothing moves, and the page stays one
-  cacheable file. `?utm_content=<id>` or `?v=<id>` forces any variant;
+  the default variant's title and line in its HTML, one heading for whoever
+  reads the text, and the other variants' as data beside them
+  (`landing.heroVariants` in the catalogues; the other languages keep
+  `landing.hero`, the list of languages is `heroExperimentLocales`). A
+  script in its `<head>` (`heroScript`) picks one before the first paint
+  and sets `data-hero` on `<html>`; a second right after the hero
+  (`heroSwapScript`) puts that variant's words in while the page is parsed.
+  Both are allowed by their hashes like the theme's. Nothing moves, and the
+  page stays one cacheable file. `?utm_content=<id>` or `?v=<id>` forces any variant;
   otherwise the one kept in localStorage (`devtab-hero`) if it is still in
   `activeHeroVariants`, else one of those at random, then kept. No cookie.
   Crawlers and browsers without script see the first variant,
@@ -284,13 +286,14 @@ indexed pages once: the prerendered ones and the server's with
   string of it), never with the build: a date that changes on every
   deploy makes search engines ignore every date of the site.
 - **Titles and descriptions.** The `<title>` is the page's title and
-  ` · DevTab.Dev` (the name alone on the home page), at most 60 characters
-  and about 580 pixels of Google's Arial; the description 120 to 160
+  ` · DevTab.Dev`, at most 60 characters and about 580 pixels of Google's Arial; the description 120 to 160
   characters; both unique in their locale, and `og:title` and
   `og:description` the same (`TITLE_MAX_CHARS`, `TITLE_MAX_PIXELS`,
-  `DESCRIPTION_MIN_CHARS`, `DESCRIPTION_MAX_CHARS`). Today's descriptions
+  `DESCRIPTION_MIN_CHARS`, `DESCRIPTION_MAX_CHARS`). A few descriptions
   are shorter and await the owner's texts: those pages are listed in
-  `shortDescriptionsAwaitingOwner`, not padded.
+  `shortDescriptionsAwaitingOwner`, not padded. The home page's description
+  is the extension's own from the Chrome Web Store in every language (a word
+  or two longer in Spanish and Portuguese, for the 120 characters).
 - **Structured data** (`src/lib/ldjson.ts`): one JSON-LD `@graph` on every
   page but the 404, in its language: the `WebPage` (the catalogue's title
   and description, the page's date, its share card), the `WebSite` and the
@@ -298,8 +301,8 @@ indexed pages once: the prerendered ones and the server's with
   breadcrumb down the path, and on the home page the extension as a
   `SoftwareApplication` (`BrowserApplication`, Chrome); on a tool page the
   tool, its film and its questions (see [Tool pages](#tool-pages)). No price,
-  offer, rating or review: the prices come from the API and the home page's
-  copy is a placeholder. A `<script type="application/ld+json">` is data, not a
+  offer, rating or review: the prices come from the API and no static
+  page shows one. A `<script type="application/ld+json">` is data, not a
   script: the content security policy does not apply to it.
 - **Sitemap and robots.** `/sitemap.xml` lists every indexed page in every
   locale with its `<lastmod>` and its alternates (every locale and
@@ -327,8 +330,8 @@ indexed pages once: the prerendered ones and the server's with
   `nosniff`, CORS open and the cache of /llms.txt; not `noindex` (an agent
   that honours it would refuse the file): the canonical link keeps a twin
   out of search results instead. Any other address ending with `.md`
-  answers a plain-text 404. The home page's twin leaves out the
-  placeholder copy and lists the site's pages. The plans page's is live:
+  answers a plain-text 404. The home page's twin has the page's sections
+  and then lists the site's pages. The plans page's is live:
   it reads `GET /internal/plans` on each request, as the page does, and
   shows what the page shows (purchases open or not, the trial, each plan
   with its price, period, steps, texts and way to buy), cached as the page
