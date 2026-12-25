@@ -23,6 +23,13 @@
 //! in the data. A mail with a `Reply-To` (an admin's mail about a person who
 //! left an address) carries it in the request's `headers`.
 //!
+//! Every mail also says in its headers which letter it is and which release
+//! sent it: `X-DevTab-Mail` (`welcome.en`), `X-DevTab-Mail-Version` (the
+//! API's release) and `X-DevTab-Mail-Text` (the fingerprint of the text that
+//! release has). The text listmonk made it of has its own mark in its head
+//! ([`super::mark`]): where the two fingerprints differ, the letters were not
+//! loaded after a release. None of it is about the recipient.
+//!
 //! With `DEVTAB_MAIL_LISTMONK_ADMIN_LIST_ID` the admins are the members of
 //! that list of the instance, one list for all the owner's products, read
 //! when a mail to them goes (`GET /api/subscribers`, which asks the API
@@ -41,7 +48,9 @@ use anyhow::{Context as _, anyhow, bail};
 use reqwest::StatusCode;
 use serde_json::{Value, json};
 
-use super::{AdminsFuture, LOCALES, Mail, MailError, MailFuture, MailKind, Mailer};
+use super::panel::Stored;
+use super::{AdminsFuture, LOCALES, Mail, MailError, MailFuture, MailKind, Mailer, templates};
+use crate::versions;
 
 /// listmonk's settings, from the environment (`config.rs`).
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -68,7 +77,7 @@ pub struct ListmonkSettings {
 impl ListmonkSettings {
     /// The `<kind>.<locale>` pairs without a template id.
     pub fn missing_templates(&self) -> Vec<String> {
-        super::templates::keys()
+        templates::keys()
             .into_iter()
             .map(|(kind, locale)| format!("{kind}.{locale}"))
             .filter(|key| !self.templates.contains_key(key))
@@ -146,7 +155,7 @@ impl Listmonk {
     pub fn new(url: &str, api_user: &str, token: ApiToken) -> anyhow::Result<Self> {
         let http = reqwest::Client::builder()
             .timeout(TIMEOUT)
-            .user_agent(crate::versions::user_agent())
+            .user_agent(versions::user_agent())
             .build()
             .context("building the HTTP client")?;
         Ok(Self {
@@ -155,6 +164,12 @@ impl Listmonk {
             api_user: api_user.to_owned(),
             token,
         })
+    }
+
+    /// The instance `settings` name, the API user's token read from its file.
+    pub fn connect(settings: &ListmonkSettings) -> anyhow::Result<Self> {
+        let token = ApiToken::read(&settings.token_file)?;
+        Self::new(&settings.url, &settings.api_user, token)
     }
 
     fn request(&self, method: reqwest::Method, path: &str) -> reqwest::RequestBuilder {
@@ -182,21 +197,43 @@ impl Listmonk {
         Ok((status, answer.get("data").cloned().unwrap_or(Value::Null)))
     }
 
-    /// The instance's transactional templates, by name: their ids.
-    pub async fn tx_templates(&self) -> anyhow::Result<BTreeMap<String, i64>> {
+    /// Our transactional templates in the instance, by name, as it keeps them
+    /// (v6.2.0 gives a body back byte for byte); other products' are left out.
+    pub async fn tx_templates(&self) -> anyhow::Result<BTreeMap<String, Stored>> {
         let (status, data) = self
-            .call(reqwest::Method::GET, "/api/templates?no_body=true", None)
+            .call(reqwest::Method::GET, "/api/templates", None)
             .await?;
         if !status.is_success() {
             bail!("listmonk GET /api/templates answered {status}");
         }
-        Ok(data
-            .as_array()
-            .into_iter()
-            .flatten()
+        let text = |template: &Value, field: &str| {
+            template
+                .get(field)
+                .and_then(Value::as_str)
+                .map(str::to_owned)
+        };
+        data.as_array()
+            .context("listmonk GET /api/templates: no list in the answer")?
+            .iter()
             .filter(|t| t.get("type").and_then(Value::as_str) == Some("tx"))
-            .filter_map(|t| Some((t.get("name")?.as_str()?.to_owned(), t.get("id")?.as_i64()?)))
-            .collect())
+            .filter_map(|t| Some((text(t, "name")?, t)))
+            .filter(|(name, _)| name.starts_with(templates::NAME_PREFIX))
+            .map(|(name, t)| {
+                let stored = || {
+                    Some(Stored {
+                        id: t.get("id")?.as_i64()?,
+                        subject: text(t, "subject")?,
+                        body: text(t, "body")?,
+                    })
+                };
+                // Without its text a copy cannot be compared, and must not be
+                // taken for one that is not there.
+                let stored = stored().with_context(|| {
+                    format!("listmonk GET /api/templates: {name} without its id, subject or body")
+                })?;
+                Ok((name, stored))
+            })
+            .collect()
     }
 
     /// Creates a transactional template, or replaces template `id`: its id.
@@ -226,6 +263,8 @@ impl Listmonk {
 pub struct ListmonkMailer {
     client: Listmonk,
     templates: BTreeMap<String, i64>,
+    /// The fingerprint of each letter's text in this release, by its key.
+    texts: BTreeMap<String, String>,
     list_id: Option<i64>,
     admin_list_id: Option<i64>,
     from: Option<String>,
@@ -242,6 +281,10 @@ impl ListmonkMailer {
         Ok(Self {
             client: Listmonk::new(&settings.url, &settings.api_user, token)?,
             templates: settings.templates.clone(),
+            texts: templates::all()?
+                .into_iter()
+                .map(|template| (template.key(), template.text))
+                .collect(),
             list_id: settings.list_id,
             admin_list_id: settings.admin_list_id,
             from: settings.from.clone(),
@@ -265,9 +308,18 @@ impl ListmonkMailer {
             body["from_email"] = json!(from);
         }
         // listmonk takes headers as a list of one-key maps.
-        if let Some(reply_to) = &mail.reply_to {
-            body["headers"] = json!([{ "Reply-To": reply_to }]);
+        let key = format!("{}.{}", mail.kind, mail.locale);
+        let mut headers = vec![
+            json!({ "X-DevTab-Mail": key }),
+            json!({ "X-DevTab-Mail-Version": versions::RELEASE }),
+        ];
+        if let Some(text) = self.texts.get(&key) {
+            headers.push(json!({ "X-DevTab-Mail-Text": text }));
         }
+        if let Some(reply_to) = &mail.reply_to {
+            headers.push(json!({ "Reply-To": reply_to }));
+        }
+        body["headers"] = json!(headers);
         body
     }
 

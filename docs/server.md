@@ -148,7 +148,7 @@ What a deployment sets: the site key on the site, the secret key on the API
 host; the admins (listmonk's list `DEVTAB_MAIL_LISTMONK_ADMIN_LIST_ID`, else
 `DEVTAB_MAIL_ADMINS`, else `DEVTAB_MAIL_OWNER`); listmonk
 with the `admin-uninstall-feedback` template (`devtab-api admin mail
-templates --apply`). Locally,
+templates --apply`, docs/backend.md, "The letters in the panel"). Locally,
 Cloudflare's test keys pass every check (site `1x00000000000000000000AA`,
 secret `1x0000000000000000000000000000000AA`), and the API's `log` provider
 logs the mail instead of sending it.

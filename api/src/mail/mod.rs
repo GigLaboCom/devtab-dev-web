@@ -20,12 +20,15 @@
 //!
 //! The texts are templates of the provider, not code: `mail/listmonk/` holds
 //! a skeleton of every kind in every language ([`templates`]), which `admin
-//! mail templates` uploads. Supabase Auth's own mails (sign-in, reset,
+//! mail templates` uploads, each with its mark ([`mark`]), after comparing
+//! them with the panel's ([`panel`]). Supabase Auth's own mails (sign-in, reset,
 //! invite) stay Supabase's.
 
 pub mod admins;
 pub mod compose;
 pub mod listmonk;
+pub mod mark;
+pub mod panel;
 pub mod queue;
 pub mod templates;
 

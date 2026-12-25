@@ -99,10 +99,10 @@ fn main() -> ExitCode {
             admin::stripe_portal(&config, &file, apply, &mut std::io::stdout().lock()).await
         }),
         Command::Admin {
-            command: AdminCommand::Mail(MailCommand::Templates { apply }),
+            command: AdminCommand::Mail(MailCommand::Templates(args)),
         } => run(async move {
             let config = Config::from_env()?;
-            admin::mail_templates(&config, apply, &mut std::io::stdout().lock()).await
+            admin::mail_templates(&config, &args, &mut std::io::stdout().lock()).await
         }),
         Command::Admin { command } => run(admin_db(command)),
     }
@@ -398,6 +398,10 @@ async fn serve(emergency_key: bool) -> anyhow::Result<()> {
         version = versions::RELEASE,
         "api started"
     );
+    // The letters are loaded into listmonk by hand after a release: the log says when they were not.
+    if let devtab_api::mail::MailSettings::Listmonk(settings) = &config.mail {
+        tokio::spawn(devtab_api::mail::panel::log_standing(settings.clone()));
+    }
 
     let (stop_tx, stop_rx) = watch::channel(());
     let scheduler = jobs::scheduler::spawn(state.clone(), stop_rx.clone());
