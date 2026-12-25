@@ -59,8 +59,8 @@ them all. See [Browser profiles](/docs/browser-profiles/).
 
 ## What is new in my version?
 
-**Settings → About → What's new** opens the notes of your version on GitHub. After an update one line on the start page
-leads there too, until you close it. The companion's notes are with its
+**Settings → About → What’s new in this version** opens the notes of your version on GitHub. After an update one line
+on the start page leads there too, until you close it. The companion's notes are with its
 [releases](https://github.com/GigLaboCom/devtab-dev-server/releases); `devtab --version` prints the version you have.
 
 ## Is DevTab.Dev open source?
