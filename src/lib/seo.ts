@@ -5,8 +5,9 @@
  * then the server's pages of `serverPages.ts` that are indexed; a page the
  * server renders with `index: false` is `noindex` and listed nowhere.
  */
-import { pages, type PageId } from './pages.ts';
+import { pages, pagesWith, type PageId } from './pages.ts';
 import { serverPages, type ServerPageId } from './serverPages.ts';
+import { firefoxSince } from './store.ts';
 
 /**
  * The limits of an indexed page's title and description, in every locale
@@ -45,8 +46,9 @@ export interface IndexedPage {
   readonly server: boolean;
 }
 
-export const indexedPages: readonly IndexedPage[] = [
-  ...Object.entries(pages).map(([id, page]) => ({
+/** The indexed pages of a build with the listing in Firefox Add-ons since a day, or without one (`null`). */
+export const indexedPagesWith = (since: string | null): readonly IndexedPage[] => [
+  ...Object.entries(pagesWith(since)).map(([id, page]) => ({
     id: id as PageId,
     path: page.path,
     modified: page.modified,
@@ -57,9 +59,13 @@ export const indexedPages: readonly IndexedPage[] = [
     .map(([id, page]) => ({ id: id as ServerPageId, path: page.path, modified: page.modified, server: true })),
 ];
 
-/** The day a page's content last changed, for any page of either list. */
-export function modifiedOf(id: PageId | ServerPageId): string {
-  return id in pages ? pages[id as PageId].modified : serverPages[id as ServerPageId].modified;
+export const indexedPages: readonly IndexedPage[] = indexedPagesWith(firefoxSince);
+
+/** A page of either list, by its id. */
+export function pageOf(id: PageId | ServerPageId): { readonly path: string; readonly modified: string } {
+  const page = id in serverPages ? serverPages[id as ServerPageId] : pages[id as PageId];
+  if (!page) throw new Error(`This build has no page ${id} (src/lib/pages.ts)`);
+  return page;
 }
 
 /** The page at a locale-neutral path, of either list, if there is one. */

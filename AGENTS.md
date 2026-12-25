@@ -219,6 +219,10 @@ any default attribution a tool adds:
 - While the English texts await the owner, the other languages are working
   translations of them, marked so; product and plan names (DevTab.Dev, Pro,
   Team) stay as they are.
+- A text that names Chrome says what holds in Firefox too, and what will
+  hold once Firefox Add-ons has the extension stands beside it as a passage
+  (`<!-- firefox -->…<!-- /firefox -->`), shown by one switch
+  (docs/pages.md, "Firefox").
 - A page is written once, in `src/pages/[...locale]/`, and listed in
   `src/lib/pages.ts` (prerendered) or `src/lib/serverPages.ts` (rendered by
   the server); never fork a page per locale.

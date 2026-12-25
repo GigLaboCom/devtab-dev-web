@@ -18,10 +18,15 @@
  * Pure, no Astro import: `src/pages/llms.txt.ts` passes the addresses and
  * the catalogues, and the tests run it too.
  */
+import { datedWithFirefox } from './firefox.ts';
 import type { IndexedPage } from './seo.ts';
+import { firefoxStoreUrl } from './store.ts';
 
-/** The day the curated framing below last changed; the sitemap dates /llms.txt from it and the pages. */
-export const framingModified = '2026-12-24';
+/**
+ * The day the curated framing below last changed; the sitemap dates /llms.txt from it and the pages. The listing in
+ * Firefox Add-ons changes it too: the framing names the browsers.
+ */
+export const framingModified = datedWithFirefox('2026-12-24');
 
 /**
  * How long a cache may keep /llms.txt or a twin: an hour, and a day more
@@ -91,7 +96,7 @@ export function llmsTxt(input: LlmsInput): string {
     '',
     'Facts this site states:',
     '',
-    `- ${input.siteName} is an extension for Google Chrome. It replaces the new tab page with a developer workspace: offline tools, an editor to compare code, your local git projects and a terminal.`,
+    `- ${input.siteName} is an extension for Google Chrome${firefoxStoreUrl ? ' and Firefox' : ''}. It replaces the new tab page with a developer workspace: offline tools, an editor to compare code, your local git projects and a terminal.`,
     '- The 40+ tools run in the browser and work without a network; nothing typed, pasted or opened in them is sent anywhere. All of them are free and complete, with no account; Pro adds history, saved options and more.',
     "- Local projects and the terminal need the companion app: a free program for macOS, Linux and Windows (preview) that runs on the user's computer and opens no network port. With it the extension shows the changes in local git repositories, commits, branches and the history of every file.",
     `- The site is in ${input.locales.length} languages: ${input.locales

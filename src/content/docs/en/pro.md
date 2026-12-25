@@ -44,9 +44,17 @@ To turn Pro on in the extension, either:
 - open **Settings → Pro → Licence**, paste the key and press **Activate**; or
 - press **Connect with your account** there and sign in on this site: no key needed.
 
+<!-- firefox -->
+
+In Firefox the key is the way: this site cannot talk to the extension there. Firefox asks before the key is sent to our
+server; without that Pro does not turn on. A key you have in Chrome works in Firefox too, and Firefox counts as one of the
+three browsers below.
+
+<!-- /firefox -->
+
 ## Three browsers per licence
 
-One licence works in three browsers at once (each Chrome profile counts as one). To move it to another browser,
+One licence works in three browsers at once (each <!-- until-firefox -->Chrome<!-- /until-firefox --><!-- firefox -->browser<!-- /firefox --> profile counts as one). To move it to another browser,
 free a seat: **Deactivate in this browser** in **Settings → Pro** of the browser you leave. A browser that has not checked in for 60 days frees its seat by
 itself.
 

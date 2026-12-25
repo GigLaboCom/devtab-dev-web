@@ -103,7 +103,7 @@ see what changed since, and follow a file's history across a rename or a move ma
 
 A scratch is a quick file that belongs to no project: **New scratch file** (⌥⇧⌘N on macOS, Ctrl+Shift+Insert
 elsewhere). Scratches are kept in your browser profile; they can also be synced to the disk through the companion or
-with Chrome sync. On the disk, too, each [browser profile](/docs/browser-profiles/) has its own.
+with Chrome sync<!-- firefox --> (Firefox Sync in Firefox)<!-- /firefox -->. On the disk, too, each [browser profile](/docs/browser-profiles/) has its own.
 
 ## Free and Pro
 

@@ -17,14 +17,14 @@ import { readFileSync } from 'node:fs';
 import { createServer, type Server } from 'node:http';
 import type { AddressInfo } from 'node:net';
 import { after, before, test } from 'node:test';
-import { defaultLocale, locales, type Locale } from '../src/i18n/config.ts';
+import { defaultLocale, locales } from '../src/i18n/config.ts';
 import en from '../src/i18n/messages/en.ts';
 import ru from '../src/i18n/messages/ru.ts';
 import { formatPrice } from '../src/lib/price.ts';
 import { repos } from '../src/lib/repos.ts';
 import { serverPages } from '../src/lib/serverPages.ts';
 import { siteUrl } from '../src/lib/site.ts';
-import { storeUrl } from '../src/lib/store.ts';
+import { firefoxStoreUrl, storeUrl } from '../src/lib/store.ts';
 import { CLOUDFLARE_CSP, TURNSTILE_SCRIPT } from '../src/lib/cloudflare.ts';
 import { commentMax, emailMax, FEEDBACK_PATH, feedbackQuestions } from '../src/lib/uninstallFeedback.ts';
 import { cspProblems, directives, metaPolicy } from './csp.ts';
@@ -34,16 +34,8 @@ import { PROMO_HOST } from '../src/lib/promoVideo.ts';
 import { analytics, GA_HOSTS } from '../src/lib/analytics.ts';
 import { decode, tags, text } from './html.ts';
 import { documentTitle } from '../src/lib/seo.ts';
-import { expectedPage, headProblems, ldJsonProblems } from './seo.ts';
+import { catalogues, expectedPage, headProblems, ldJsonProblems } from './seo.ts';
 
-const catalogues = Object.fromEntries(
-  await Promise.all(
-    locales.map(async locale => [
-      locale,
-      ((await import(`../src/i18n/messages/${locale}.ts`)) as { default: typeof en }).default,
-    ]),
-  ),
-) as Record<Locale, typeof en>;
 /** A catalogue string with its `{placeholders}` filled in, as the pages fill it. */
 const fill = (template: string, values: Record<string, string>) =>
   template.replace(/\{(\w+)\}/g, (whole, name: string) => values[name] ?? whole);
@@ -542,6 +534,8 @@ test('every server page exists in every locale, with its language, canonical URL
           !script.has('data-theme-script') &&
           !script.has('data-analytics') &&
           !/\/SiteEvents\.astro_astro_type_script/.test(script.get('src') ?? '') &&
+          // With a listing in Firefox Add-ons the header names the visitor's browser on every page (SiteHeader.astro).
+          !(firefoxStoreUrl && /\/SiteHeader\.astro_astro_type_script/.test(script.get('src') ?? '')) &&
           script.get('type') !== 'application/ld+json',
       );
       if (!page.script) assert.deepEqual(scripts, [], `${where}: no client-side script but the theme's`);
@@ -575,7 +569,7 @@ test('/uninstalled/ thanks, links the extension’s Issues and the store, is the
         new RegExp(`<li data-uninstalled="${id}">([\\s\\S]*?)</li>`).exec(html)?.[1].replace(/<[^>]+>/g, '') ?? '',
       );
     assert.equal(sentence('problem'), fill(t.problem, { link: t.problemLink }), locale);
-    if (storeUrl) assert.equal(sentence('back'), fill(t.back, { link: t.backLink }), locale);
+    if (storeUrl) assert.equal(sentence('back'), fill(t.back, { link: t.backLink, firefox: t.backFirefox }), locale);
     // The companion stays when the extension goes: the guide (English only) says how to remove it.
     assert.equal(sentence('companion'), fill(t.companion, { link: t.companionLink }), locale);
     assert.ok(

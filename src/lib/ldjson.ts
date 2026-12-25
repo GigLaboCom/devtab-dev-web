@@ -13,12 +13,16 @@
  *   by their titles (none on the home page itself);
  * - on the home page, `SoftwareApplication`: the extension, a Chrome
  *   (`BrowserApplication`) application by name and description, and its
- *   listing in the Chrome Web Store as `installUrl` once there is one;
+ *   listing in the Chrome Web Store as `installUrl` once there is one; with
+ *   a listing in Firefox Add-ons too, an application for both browsers with
+ *   both listings (`installs`);
+ * - on the page about Firefox (`firefox`), `SoftwareApplication`: the
+ *   extension's build for Firefox, the version it needs, and its listing;
  * - on a tool page (`tool`, src/lib/tools/ld.ts): the tool as a
  *   `WebApplication` when the page carries it working (`#try`, with a
  *   `UseAction` there), and as a
  *   `SoftwareApplication` (`DeveloperApplication`, in Chrome) by the page's
- *   heading and the line under it, `installUrl` the same listing; its film as a `VideoObject` when the build
+ *   heading and the line under it, the same listings; its film as a `VideoObject` when the build
  *   publishes it with its poster (name, steps, poster, file, length, the
  *   page's date as the day it was put up (`isoDateTime`), its subtitles as a `caption`
  *   when the build publishes them); its questions as a `FAQPage`, the
@@ -60,9 +64,25 @@ export interface LdJsonInput {
   video?: FilmLd;
   /** On a tool page: the tool, its film and its questions (src/lib/tools/ld.ts). */
   tool?: ToolLd;
+  /** On the page about Firefox: the extension there, by the page's own words. */
+  firefox?: { name: string; description: string };
   /** The extension's listing in the Chrome Web Store (src/lib/store.ts), when it is public. */
   installUrl?: string;
+  /** Its listing in Firefox Add-ons, when that is public. */
+  firefoxInstallUrl?: string;
 }
+
+/** The oldest Firefox the extension's build takes, as its manifest says; the page about Firefox says the same. */
+export const FIREFOX_REQUIRED = 'Firefox 153 or later';
+
+/** The browsers the extension runs in: Chrome alone, or Chrome and Firefox. */
+const browsers = (input: LdJsonInput): string => (input.firefoxInstallUrl ? 'Chrome, Firefox' : 'Chrome');
+
+/** Where each of them installs it from. */
+const installs = (input: LdJsonInput): Node =>
+  input.installUrl
+    ? { installUrl: input.firefoxInstallUrl ? [input.installUrl, input.firefoxInstallUrl] : input.installUrl }
+    : {};
 
 /** A tool page's structured data: only what the page shows. */
 export interface ToolLd {
@@ -172,7 +192,7 @@ export function pageGraph(input: LdJsonInput): { '@context': string; '@graph': N
       primaryImageOfPage: { '@type': 'ImageObject', url: input.image },
       ...(withBreadcrumbs ? { breadcrumb: { '@id': breadcrumb } } : {}),
       ...(input.software ? { about: { '@id': software } } : {}),
-      ...(tool ? { about: { '@id': app } } : {}),
+      ...((tool ?? input.firefox) ? { about: { '@id': app } } : {}),
       ...(tool?.video || input.software?.video || input.video ? { video: { '@id': video } } : {}),
     },
     {
@@ -210,14 +230,29 @@ export function pageGraph(input: LdJsonInput): { '@context': string; '@graph': N
       name: input.software.name,
       description: input.software.description,
       applicationCategory: 'BrowserApplication',
-      operatingSystem: 'Chrome',
+      operatingSystem: browsers(input),
       url: input.siteUrl,
-      ...(input.installUrl ? { installUrl: input.installUrl } : {}),
+      ...installs(input),
       image: input.image,
       publisher: { '@id': organization },
       ...(input.software.video ? { subjectOf: { '@id': video } } : {}),
     });
     if (input.software.video) graph.push(filmNode(input.software.video, video, organization));
+  }
+  if (input.firefox) {
+    graph.push({
+      '@type': 'SoftwareApplication',
+      '@id': app,
+      name: input.firefox.name,
+      description: input.firefox.description,
+      applicationCategory: 'BrowserApplication',
+      operatingSystem: 'Firefox',
+      softwareRequirements: FIREFOX_REQUIRED,
+      url: input.url,
+      ...(input.firefoxInstallUrl ? { installUrl: input.firefoxInstallUrl } : {}),
+      inLanguage: input.locale,
+      publisher: { '@id': organization },
+    });
   }
   if (input.video) graph.push(filmNode(input.video, video, organization));
   if (tool) {
@@ -227,9 +262,9 @@ export function pageGraph(input: LdJsonInput): { '@context': string; '@graph': N
       name: tool.name,
       description: tool.description,
       applicationCategory: 'DeveloperApplication',
-      operatingSystem: 'Chrome',
+      operatingSystem: browsers(input),
       url: input.url,
-      ...(input.installUrl ? { installUrl: input.installUrl } : {}),
+      ...installs(input),
       inLanguage: input.locale,
       publisher: { '@id': organization },
       ...(tool.video ? { subjectOf: { '@id': video } } : {}),

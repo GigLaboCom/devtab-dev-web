@@ -7,8 +7,9 @@ description: Answers about DevTab.Dev — browsers, offline use, whether you nee
 
 ## Which browsers does DevTab.Dev work in?
 
-Google Chrome 116 or later, from the Chrome Web Store. The companion can connect to Chrome, Chromium, Brave and
-Microsoft Edge on macOS, and also Vivaldi on Linux.
+Google Chrome 116 or later, from the Chrome Web Store<!-- firefox -->, and Firefox 153 or later, from {{FIREFOX_LISTING}}<!-- /firefox -->. The companion can
+connect to Chrome, Chromium, Brave and Microsoft Edge on macOS, and also Vivaldi on Linux.<!-- firefox --> In Firefox it depends on where
+your Firefox comes from: [DevTab.Dev for Firefox](/firefox/#companion).<!-- /firefox -->
 
 ## Do I need the companion?
 
@@ -18,7 +19,7 @@ and the settings work without it.
 ## Is the companion available for Windows?
 
 As a preview: every release has a build for Windows, which is not signed yet. There is no one command for Windows yet:
-you install it by hand. The extension itself works in Chrome on Windows. See
+you install it by hand. The extension itself works in Chrome <!-- firefox -->and Firefox <!-- /firefox -->on Windows. See
 [Install the companion](/docs/companion/install/#windows).
 
 ## Does it work offline?
@@ -39,7 +40,7 @@ locked on the free plan.
 
 ## How many computers can I use Pro on?
 
-Three browsers per licence at once. A Chrome profile counts as one browser. See
+Three browsers per licence at once. <!-- until-firefox -->A Chrome profile<!-- /until-firefox --><!-- firefox -->Each profile of a browser<!-- /firefox --> counts as one browser. See
 [Three browsers per licence](/docs/pro/#three-browsers-per-licence).
 
 ## Does DevTab.Dev see my code or what I paste?

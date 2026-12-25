@@ -6,7 +6,8 @@ description: Install DevTab.Dev from the Chrome Web Store, meet the start page, 
 
 ## Install the extension
 
-DevTab.Dev is installed from the {{STORE_LISTING}}. It needs Google Chrome 116 or later.
+DevTab.Dev is installed from the {{STORE_LISTING}}<!-- firefox -->, or in Firefox from {{FIREFOX_LISTING}}<!-- /firefox -->. It needs Google Chrome 116 or
+later<!-- firefox -->, or Firefox 153 or later<!-- /firefox -->.
 
 <!-- until-store -->
 
@@ -14,8 +15,14 @@ It is not in the store yet: it will be there soon.
 
 <!-- /until-store -->
 
-After the install, every new tab opens DevTab.Dev (not in incognito windows). Chrome may ask whether to keep the
-new tab page the extension set: keep it to use DevTab.Dev.
+After the install, every new tab opens DevTab.Dev (not in incognito <!-- firefox -->or private <!-- /firefox -->windows). <!-- until-firefox -->Chrome<!-- /until-firefox --><!-- firefox -->The browser<!-- /firefox --> may ask
+whether to keep the new tab page the extension set: keep it to use DevTab.Dev.
+
+<!-- firefox -->
+
+What else is different in Firefox, and which Firefox reaches the companion: [DevTab.Dev for Firefox](/firefox/).
+
+<!-- /firefox -->
 
 The extension asks for only two permissions at install: storage for its own settings and search, to send what
 you type in the start page's field to your browser's search engine. Everything else is asked for when you first
@@ -28,8 +35,8 @@ to search with your browser's own search engine. Paste text into it and **Open a
 the tool that fits (a [JSON](/tools/json/) document, a [JWT](/tools/jwt/), a [Unix timestamp](/tools/unix-time/)).
 
 Below the field, rows you can turn on or off in **Settings → Start page**: My shortcuts, Tools, Most visited,
-Recently opened, Recently closed. The rows that read your browser (most visited sites, recently closed tabs) ask
-Chrome for permission the first time.
+Recently opened, Recently closed. The rows that read your browser (most visited sites, recently closed tabs)
+ask <!-- until-firefox -->Chrome<!-- /until-firefox --><!-- firefox -->it<!-- /firefox --> for permission the first time.
 
 **Settings → General → A new tab opens** chooses between the start page and the last tool you opened.
 

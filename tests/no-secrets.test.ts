@@ -39,8 +39,10 @@ const allowed = new Set([
   // Where the tool pages' videos are, read when the site is built, and the public list of them it gives the pages.
   'DEVTAB_TOOL_MEDIA',
   'DEVTAB_TOOL_MEDIA_MANIFEST',
-  // Build switches: whether a build makes the draft tool pages, and the folder a second build goes to.
+  // Build switches: whether a build makes the draft tool pages, whether it previews the pages with the listing in
+  // Firefox Add-ons, and the folder a second build goes to.
   'DEVTAB_BUILD_DRAFTS',
+  'DEVTAB_FIREFOX_PREVIEW',
   'DEVTAB_OUT_DIR',
   // The local API the development server proxies /api/* to (astro.config.mjs); never set in production.
   'DEVTAB_API_DEV_URL',

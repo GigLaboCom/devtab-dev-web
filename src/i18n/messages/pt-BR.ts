@@ -34,12 +34,15 @@ export default {
     get: {
       addTo: 'Adicionar ao {browser}',
       forChrome: 'Baixar para o Chrome',
-      notIn: 'Ainda não está no {browser}. Funciona no Chrome, Edge, Brave, Opera e Vivaldi no computador.',
+      notIn:
+        'Ainda não está no {browser}. Funciona no Chrome, <!-- firefox -->Firefox, <!-- /firefox -->Edge, Brave, Opera e Vivaldi no computador.',
       phone: 'Enviar o link para mim',
-      phoneNote: 'O DevTab.Dev é para o computador: Chrome, Edge, Brave, Opera ou Vivaldi.',
+      phoneNote:
+        'O DevTab.Dev é para o computador: Chrome, <!-- firefox -->Firefox, <!-- /firefox -->Edge, Brave, Opera ou Vivaldi.',
       copied: 'Link copiado',
       edgeNote: 'Da Chrome Web Store: o Edge pergunta uma vez se você permite extensões de outras lojas.',
       browserToo: 'O DevTab.Dev também funciona no {browser}',
+      firefoxLink: 'Usa o Firefox? Como o DevTab.Dev funciona nele',
       close: 'Fechar',
       features: {
         title: '40+ ferramentas, abertas em cada nova guia.',
@@ -191,7 +194,8 @@ export default {
       seats: 'Sua licença já está ativa em todos os navegadores que ela permite. Desconecte um primeiro.',
       inactive: 'Sua licença não está ativa: a assinatura terminou ou a chave foi bloqueada.',
       failed: 'Não foi possível conectar a extensão. Tente novamente ou digite sua chave de licença na extensão.',
-      keyNote: 'Você sempre pode digitar sua chave de licença na extensão.',
+      keyNote:
+        'Você sempre pode digitar sua chave de licença na extensão.<!-- firefox --> No Firefox, esse é o único jeito: lá este site não consegue se comunicar com a extensão.<!-- /firefox -->',
       plans: 'Ver os planos',
     },
     checkout: {
@@ -266,7 +270,8 @@ export default {
       keyNote: 'Copie agora: ela é mostrada só uma vez. Você pode digitá-la na extensão em vez de conectar.',
       keyHint: 'Sua chave de licença termina em {hint}.',
       connect: 'Conectar a extensão',
-      connectNote: 'Conecte a extensão deste navegador à sua conta; assim ela não precisa de chave.',
+      connectNote:
+        'Conecte a extensão deste navegador à sua conta; assim ela não precisa de chave.<!-- firefox --> No Firefox, em vez disso, digite a chave na extensão.<!-- /firefox -->',
       setPassword: 'Definir uma senha',
       passwordNote: 'Opcional: para entrar com senha da próxima vez. Você sempre pode entrar por e-mail.',
       invited:
@@ -342,8 +347,10 @@ export default {
       thanks: 'Obrigado por ter testado.',
       problem: 'Algo não funcionou? {link}.',
       problemLink: 'Relate um problema no GitHub',
-      back: 'Mudou de ideia? {link}.',
-      backLink: 'Adicione o DevTab.Dev de volta pela Chrome Web Store',
+      back: 'Mudou de ideia? <!-- until-firefox -->{link}<!-- /until-firefox --><!-- firefox -->Adicione o DevTab.Dev de volta pela {link} ou pelo {firefox}<!-- /firefox -->.',
+      backLink:
+        '<!-- until-firefox -->Adicione o DevTab.Dev de volta pela Chrome Web Store<!-- /until-firefox --><!-- firefox -->Chrome Web Store<!-- /firefox -->',
+      backFirefox: 'Firefox Add-ons',
       companion: 'Instalou também o app complementar? Ele continua no seu computador: {link}.',
       companionLink: 'veja como removê-lo',
       /**
@@ -879,8 +886,120 @@ export default {
         'Até {count} rascunhos, de até {chars} caracteres cada. Realce de sintaxe para {languages}; todo o resto é texto simples.',
       extensionTitle: 'Na extensão',
       extension:
-        'A extensão tem os mesmos rascunhos em cada nova guia, offline. Com o app complementar, eles também ficam como arquivos no seu computador, e a sincronização do Chrome pode levá-los aos seus outros computadores. Por enquanto, os rascunhos desta página e os da extensão ficam separados.',
+        'A extensão tem os mesmos rascunhos em cada nova guia, offline. Com o app complementar, eles também ficam como arquivos no seu computador, e a sincronização do Chrome<!-- firefox --> ou a do Firefox<!-- /firefox --> pode levá-los aos seus outros computadores. Por enquanto, os rascunhos desta página e os da extensão ficam separados.',
       licences: 'Licenças de terceiros do código do editor',
+    },
+    firefox: {
+      title: 'Nova guia no Firefox com terminal e git',
+      description:
+        'DevTab.Dev para Firefox: terminal, seus projetos git e 40+ ferramentas offline em cada nova guia. Veja como configurar e o que muda do Chrome.',
+      nav: 'DevTab.Dev para Firefox',
+      heading: 'Uma nova guia para o Firefox com terminal, git e 40+ ferramentas',
+      lead: 'O DevTab.Dev transforma a nova guia do Firefox em um espaço de trabalho para desenvolvedores: seu próprio shell, as alterações nos seus projetos git e ferramentas que funcionam offline. Os recursos são os mesmos do Chrome, fora as poucas diferenças abaixo.',
+      button: 'Adicionar ao Firefox',
+      needs: 'Grátis. Firefox 153 ou mais recente no macOS, Linux ou Windows.',
+      setUpTitle: 'Como configurar',
+      setUp: [
+        {
+          title: 'Adicione a extensão',
+          body: 'Adicione-a pelo Firefox Add-ons e abra uma nova guia. O Firefox pergunta uma vez se você quer manter a página de nova guia: mantenha. As ferramentas funcionam na hora.',
+        },
+        {
+          title: 'Instale o app complementar para o terminal e os projetos',
+          body: 'É um programa gratuito para macOS e Linux, e uma prévia para Windows. Abra o Firefox uma vez antes de instalá-lo. Para o Firefox, precisa ser a versão 0.3.0 ou mais recente: se você tem uma anterior, atualize-a e execute devtab init.',
+          link: 'Instalar o app complementar',
+        },
+        {
+          title: 'Conecte-o',
+          body: 'Abra Projetos e clique em Conectar o app complementar. O Firefox pergunta uma vez se o DevTab.Dev pode se comunicar com ele.',
+          link: 'Primeiros passos',
+        },
+      ],
+      haveTitle: 'O que você tem no Firefox',
+      have: {
+        terminal: {
+          title: 'Um terminal',
+          body: 'Seu próprio shell em uma guia do Firefox: rode git, npm ou ssh e clique em um caminho na saída para abrir o arquivo.',
+          link: 'Como o terminal funciona',
+        },
+        projects: {
+          title: 'Seus projetos git',
+          body: 'Abra um repositório do seu computador: leia o diff, faça commit das partes que quiser e veja as branches, o log e o blame.',
+          link: 'Como os projetos funcionam',
+        },
+        compare: {
+          title: 'Dois textos lado a lado',
+          body: 'Compare dois arquivos ou dois textos em um editor de verdade, com realce de sintaxe, e edite qualquer um dos lados.',
+          link: 'Experimentar a comparação aqui',
+        },
+        tools: {
+          title: '40+ ferramentas, offline',
+          body: 'Elas rodam dentro do Firefox, então o que você cola fica no seu computador. Entre elas:',
+          link: 'Todas as ferramentas',
+        },
+      },
+      differsTitle: 'O que é diferente do Chrome',
+      differs: [
+        'O Pro é ativado com sua chave de licença. Este site não consegue se comunicar com uma extensão no Firefox, por isso a conexão pela sua conta não é oferecida lá. O Firefox pergunta a você antes que a chave vá para o nosso servidor.',
+        'Os rascunhos podem ir para os seus outros computadores com a sincronização do Firefox, se você a ativar: é preciso uma conta Mozilla que sincronize as extensões.',
+        'O DevTab.Dev não funciona em janelas privativas.',
+        'Quando você cola por um menu ou um botão, o Firefox mostra primeiro o próprio botão “Colar”. O atalho de colar funciona sem ele.',
+        'Um arquivo que você abriu do disco em Comparar código é salvo como download. Os arquivos dos seus projetos são salvos no lugar, pelo app complementar.',
+        'Os blocos da página inicial mostram letras em vez dos ícones dos sites, e a ferramenta de cores não tem conta-gotas: o Firefox não oferece nenhum dos dois às extensões.',
+      ],
+      reachTitle: 'Qual Firefox alcança o app complementar',
+      reach:
+        'As ferramentas, a comparação e os rascunhos funcionam em qualquer Firefox. O terminal e os projetos dependem de onde vem o seu Firefox:',
+      reachFrom: 'Seu Firefox',
+      reachWorks: 'Terminal e projetos',
+      reachRows: [
+        {
+          from: 'Instalador da Mozilla, no macOS e no Windows',
+          works: 'Sim',
+        },
+        {
+          from: 'Um pacote deb ou rpm, no Linux',
+          works: 'Sim',
+        },
+        {
+          from: 'O Snap que vem com o Ubuntu',
+          works: 'Sim. O Ubuntu pergunta uma vez se o Firefox pode iniciá-lo: escolha Permitir',
+        },
+        {
+          from: 'Flatpak',
+          works: 'Não',
+        },
+        {
+          from: 'Microsoft Store',
+          works: 'Não. Use o instalador da Mozilla',
+        },
+      ],
+      reachLink: 'Se o Firefox não encontrar o app complementar',
+      privacyTitle: 'O que sai do Firefox',
+      privacy:
+        'Nada do que você digita, cola ou abre nas ferramentas, e a extensão não tem análise de uso. Ela só acessa devtab.dev: para a lista de planos Pro e, com a sua licença, se você ativar o Pro. Com o app complementar, ela conversa dentro do seu computador, não pela rede.',
+      privacyLink: 'O que fica no seu computador, por completo',
+      questionsTitle: 'Perguntas',
+      questions: [
+        {
+          q: 'Como volto à página de nova guia do próprio Firefox?',
+          a: 'Abra about:addons e desative o DevTab.Dev, ou remova-o. O Firefox volta a mostrar a própria página.',
+        },
+        {
+          q: 'Posso usá-lo no Chrome e no Firefox lado a lado?',
+          a: 'Sim. Cada navegador tem seus próprios projetos, rascunhos e configurações, e um só app complementar atende os dois.',
+        },
+        {
+          q: 'Preciso de uma segunda licença do Pro para o Firefox?',
+          a: 'Não. Uma licença funciona em três navegadores ao mesmo tempo, e o Firefox conta como um deles. Digite a mesma chave em Configurações → Pro.',
+        },
+        {
+          q: 'Funciona no Firefox para Android?',
+          a: 'Não. O DevTab.Dev é para o Firefox no computador.',
+        },
+      ],
+      endTitle: 'Abra uma nova guia e experimente',
+      endBody: 'Grátis, sem precisar de conta.',
     },
   },
   legal: {
@@ -922,6 +1041,7 @@ export default {
     },
     hero: {
       badge: 'Extensão do Chrome',
+      badgeFirefox: 'Para Chrome e Firefox',
       badgeNote: 'prévia inicial',
       title1: 'Ferramentas para desenvolvedores',
       title2: 'em cada nova guia,',
@@ -1026,7 +1146,7 @@ export default {
       steps: [
         {
           title: 'Instale a extensão',
-          body: 'Adicione-a pela Chrome Web Store. Ela não pede acesso aos sites que você visita.',
+          body: 'Adicione-a pela Chrome Web Store<!-- firefox --> ou pelo Firefox Add-ons<!-- /firefox -->. Ela não pede acesso aos sites que você visita.',
           imageAlt: 'A nova guia após a instalação: busque uma ferramenta ou cole um texto',
         },
         {
@@ -1100,7 +1220,7 @@ export default {
       title1: 'Faça a nova guia',
       titleEm: 'trabalhar',
       title2: 'para você.',
-      body: 'Adicione o DevTab.Dev ao Chrome e abra uma nova guia.',
+      body: 'Adicione o DevTab.Dev ao Chrome<!-- firefox --> ou ao Firefox<!-- /firefox --> e abra uma nova guia.',
       soonBody: 'O DevTab.Dev está a caminho da Chrome Web Store.',
       button: 'Adicionar ao Chrome',
       note: 'Grátis, sem necessidade de conta',

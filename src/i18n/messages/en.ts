@@ -35,12 +35,16 @@ const en = {
     get: {
       addTo: 'Add to {browser}',
       forChrome: 'Get it for Chrome',
-      notIn: 'Not in {browser} yet. Works in Chrome, Edge, Brave, Opera and Vivaldi on a computer.',
+      notIn:
+        'Not in {browser} yet. Works in Chrome, <!-- firefox -->Firefox, <!-- /firefox -->Edge, Brave, Opera and Vivaldi on a computer.',
       phone: 'Send me the link',
-      phoneNote: 'DevTab.Dev is for the computer: Chrome, Edge, Brave, Opera or Vivaldi.',
+      phoneNote:
+        'DevTab.Dev is for the computer: Chrome, <!-- firefox -->Firefox, <!-- /firefox -->Edge, Brave, Opera or Vivaldi.',
       copied: 'Link copied',
       edgeNote: 'From the Chrome Web Store: Edge asks once to allow extensions from other stores.',
       browserToo: 'DevTab.Dev works in {browser} too',
+      /** To /firefox/, from the home page and the tool pages (src/components/FirefoxLink.astro). */
+      firefoxLink: 'Using Firefox? How DevTab.Dev works there',
       close: 'Close',
       features: {
         title: '40+ tools, open in every new tab.',
@@ -200,7 +204,8 @@ const en = {
       seats: 'Your licence is active in as many browsers as it allows. Disconnect one first.',
       inactive: 'Your licence isn’t active: the subscription ended or the key was blocked.',
       failed: 'Couldn’t connect the extension. Try again, or enter your licence key in the extension.',
-      keyNote: 'You can always enter your licence key in the extension instead.',
+      keyNote:
+        'You can always enter your licence key in the extension instead.<!-- firefox --> In Firefox that is the way: this website cannot reach the extension there.<!-- /firefox -->',
       plans: 'See the plans',
     },
     /** /pro/checkout/: buying a plan, with or without an account; awaiting the owner. */
@@ -278,7 +283,8 @@ const en = {
       keyNote: 'Copy it now: it is shown only once. You can enter it in the extension instead of connecting.',
       keyHint: 'Your licence key ends in {hint}.',
       connect: 'Connect the extension',
-      connectNote: 'Connect the extension in this browser to your account; then it needs no key.',
+      connectNote:
+        'Connect the extension in this browser to your account; then it needs no key.<!-- firefox --> In Firefox, enter the key in the extension instead.<!-- /firefox -->',
       setPassword: 'Set a password',
       passwordNote: 'Optional: to sign in with a password next time. You can always sign in by e-mail.',
       invited:
@@ -339,7 +345,7 @@ const en = {
       errorNotSubscription: 'This licence has no active subscription to switch.',
     },
     /**
-     * After the extension is removed, /uninstalled/: the page Chrome opens
+     * After the extension is removed, /uninstalled/: the page the browser opens
      * then (the extension's `runtime.setUninstallURL`, nothing in the
      * address). A short thanks, where to report a problem, the way back to
      * the store. No form; not indexed. Working text.
@@ -351,8 +357,11 @@ const en = {
       thanks: 'Thank you for trying it.',
       problem: 'Something did not work? {link}.',
       problemLink: 'Report a problem on GitHub',
-      back: 'Changed your mind? {link}.',
-      backLink: 'Add DevTab.Dev back from the Chrome Web Store',
+      back: 'Changed your mind? <!-- until-firefox -->{link}<!-- /until-firefox --><!-- firefox -->Add DevTab.Dev back from the {link} or {firefox}<!-- /firefox -->.',
+      backLink:
+        '<!-- until-firefox -->Add DevTab.Dev back from the Chrome Web Store<!-- /until-firefox --><!-- firefox -->Chrome Web Store<!-- /firefox -->',
+      /** Firefox's store by its name, in place of `{firefox}`. */
+      backFirefox: 'Firefox Add-ons',
       companion: 'Installed the companion app too? It stays on your computer: {link}.',
       companionLink: 'how to remove it',
       /**
@@ -897,8 +906,114 @@ const en = {
         'Up to {count} scratches, each up to {chars} characters. Syntax highlighting for {languages}; anything else is plain text.',
       extensionTitle: 'In the extension',
       extension:
-        'The extension has the same scratches in every new tab, offline. With its companion app they are also kept as files on your computer, and Chrome sync can carry them to your other computers. The scratches of this page and the extension’s are kept apart for now.',
+        'The extension has the same scratches in every new tab, offline. With its companion app they are also kept as files on your computer, and Chrome sync<!-- firefox --> or Firefox Sync<!-- /firefox --> can carry them to your other computers. The scratches of this page and the extension’s are kept apart for now.',
       licences: 'Third-party licences of the editor’s code',
+    },
+    /**
+     * The page about Firefox, /firefox/ (docs/pages.md, "Firefox"): built, listed and linked only once Firefox Add-ons
+     * has the extension (src/lib/store.ts). Draft texts, awaiting the owner; its facts are the extension's build for
+     * Firefox and the companion's. The browser's name stands for compatibility only, as Mozilla's trademark policy
+     * allows: no logo, no word of Mozilla's approval.
+     */
+    firefox: {
+      title: 'Firefox new tab page with a terminal and git',
+      description:
+        'DevTab.Dev for Firefox: a terminal, your git projects and 40+ offline developer tools in every new tab. How to set it up, and what differs from Chrome.',
+      nav: 'DevTab.Dev for Firefox',
+      heading: 'A new tab page for Firefox with a terminal, git and 40+ tools',
+      lead: 'DevTab.Dev turns the new tab in Firefox into a workspace for developers: your own shell, the changes in your git projects, and tools that work offline. It has the same features as in Chrome, but for the few differences below.',
+      button: 'Add to Firefox',
+      needs: 'Free. Firefox 153 or later on macOS, Linux or Windows.',
+      setUpTitle: 'Set it up',
+      setUp: [
+        {
+          title: 'Add the extension',
+          body: 'Add it from Firefox Add-ons and open a new tab. Firefox asks once whether to keep the new tab page: keep it. The tools work at once.',
+        },
+        {
+          title: 'Install the companion for the terminal and projects',
+          body: 'It is a free program for macOS and Linux, and a preview for Windows. Start Firefox once before you install it. For Firefox it must be version 0.3.0 or later: if you have an older one, update it and run devtab init.',
+          link: 'Install the companion',
+        },
+        {
+          title: 'Connect it',
+          body: 'Open Projects and press Connect the companion. Firefox asks once whether DevTab.Dev may talk to it.',
+          link: 'Getting started',
+        },
+      ],
+      haveTitle: 'What you get in Firefox',
+      have: {
+        terminal: {
+          title: 'A terminal',
+          body: 'Your own shell in a Firefox tab: run git, npm or ssh, and click a path in the output to open the file.',
+          link: 'How the terminal works',
+        },
+        projects: {
+          title: 'Your git projects',
+          body: 'Open a repository from your computer: read the diff, commit the parts you want, and look through branches, the log and blame.',
+          link: 'How projects work',
+        },
+        compare: {
+          title: 'Two texts side by side',
+          body: 'Compare two files or two texts in a real editor, with syntax highlighting, and edit either side.',
+          link: 'Try the comparison here',
+        },
+        tools: {
+          title: '40+ tools, offline',
+          body: 'They run inside Firefox, so what you paste stays on your computer. Among them:',
+          link: 'All the tools',
+        },
+      },
+      differsTitle: 'What is different from Chrome',
+      differs: [
+        'Pro turns on with your licence key. This website cannot talk to an extension in Firefox, so connecting with your account is not offered there. Firefox asks you before the key goes to our server.',
+        'Scratch files can travel to your other computers with Firefox Sync, if you turn that on: it takes a Mozilla account that syncs add-ons.',
+        'DevTab.Dev does not run in private windows.',
+        'When you paste from a menu or a button, Firefox shows its own Paste button first. The paste shortcut works without it.',
+        'A file you opened from the disk in Compare code is saved as a download. Files of your projects are saved in place, through the companion.',
+        'The start page’s tiles show letters instead of site icons, and the colour tool has no eyedropper: Firefox offers neither to extensions.',
+      ],
+      reachTitle: 'Which Firefox reaches the companion',
+      reach:
+        'The tools, the comparison and scratch files work in every Firefox. The terminal and projects depend on where your Firefox comes from:',
+      reachFrom: 'Your Firefox',
+      reachWorks: 'Terminal and projects',
+      reachRows: [
+        { from: 'Mozilla’s installer, on macOS and Windows', works: 'Yes' },
+        { from: 'A deb or rpm package, on Linux', works: 'Yes' },
+        {
+          from: 'The Snap that comes with Ubuntu',
+          works: 'Yes. Ubuntu asks once whether Firefox may start it: choose Allow',
+        },
+        { from: 'Flatpak', works: 'No' },
+        { from: 'Microsoft Store', works: 'No. Use Mozilla’s installer' },
+      ],
+      reachLink: 'If Firefox does not find the companion',
+      privacyTitle: 'What leaves Firefox',
+      privacy:
+        'Nothing you type, paste or open in the tools, and there is no analytics in the extension. It contacts only devtab.dev: for the list of Pro plans, and with your licence if you turn Pro on. With the companion it talks on your computer, not over the network.',
+      privacyLink: 'What stays on your computer, in full',
+      questionsTitle: 'Questions',
+      questions: [
+        {
+          q: 'How do I get Firefox’s own new tab page back?',
+          a: 'Open about:addons and switch DevTab.Dev off, or remove it. Firefox shows its own page again.',
+        },
+        {
+          q: 'Can I use it in Chrome and Firefox side by side?',
+          a: 'Yes. Each browser has its own projects, scratch files and settings, and one companion serves both.',
+        },
+        {
+          q: 'Do I need a second Pro licence for Firefox?',
+          a: 'No. One licence works in three browsers at once, and Firefox counts as one of them. Enter the same key in Settings → Pro.',
+        },
+        {
+          q: 'Does it work in Firefox for Android?',
+          a: 'No. DevTab.Dev is for Firefox on a computer.',
+        },
+      ],
+      endTitle: 'Open a new tab and try it',
+      endBody: 'Free, no account needed.',
     },
   },
   /** The links between the legal pages, under each of them and in the footer. */
@@ -948,6 +1063,8 @@ const en = {
     },
     hero: {
       badge: 'Chrome extension',
+      /** The page's own badge once Firefox Add-ons has the extension; the share cards keep `badge`. */
+      badgeFirefox: 'For Chrome and Firefox',
       badgeNote: 'early preview',
       title1: 'Developer tools',
       title2: 'in every new tab,',
@@ -1052,7 +1169,7 @@ const en = {
       steps: [
         {
           title: 'Install the extension',
-          body: 'Add it from the Chrome Web Store. It asks for no access to the sites you visit.',
+          body: 'Add it from the Chrome Web Store<!-- firefox --> or Firefox Add-ons<!-- /firefox -->. It asks for no access to the sites you visit.',
           imageAlt: 'The new tab after installing: search a tool or paste text',
         },
         {
@@ -1126,7 +1243,7 @@ const en = {
       title1: 'Make the new tab',
       titleEm: 'work',
       title2: 'for you.',
-      body: 'Add DevTab.Dev to Chrome and open a new tab.',
+      body: 'Add DevTab.Dev to Chrome<!-- firefox --> or Firefox<!-- /firefox --> and open a new tab.',
       soonBody: 'DevTab.Dev is on its way to the Chrome Web Store.',
       button: 'Add to Chrome',
       note: 'Free, no account needed',

@@ -18,15 +18,15 @@ Every line that is not `ok` says what to do. The cases below are the common ones
 If something in the extension is unclear or looks stuck — **Connect the companion** changed nothing, the toolbar menu
 shows no projects, a page does not answer — start it again:
 
-1. Open `chrome://extensions` and find DevTab.Dev.
+1. Open `chrome://extensions`<!-- firefox -->, or `about:addons` in Firefox,<!-- /firefox --> and find DevTab.Dev.
 2. Switch it off, then on again. A build you loaded unpacked, in **Developer mode**, also has a reload button ↻ that
    does the same.
 3. Open a new tab, or Projects again.
 
-If it still does not work, quit Chrome and start it again.
+If it still does not work, quit <!-- until-firefox -->Chrome<!-- /until-firefox --><!-- firefox -->the browser<!-- /firefox --> and start it again.
 
 Your settings, projects, history and scratches stay: they are stored, and so do the permissions you allowed; the
-companion keeps running. Chrome closes the extension's open pages, so save open files first. Once it is on again, a
+companion keeps running. <!-- until-firefox -->Chrome<!-- /until-firefox --><!-- firefox -->The browser<!-- /firefox --> closes the extension's open pages, so save open files first. Once it is on again, a
 new tab opens DevTab.Dev. What it forgets: the master password of the tools' history, if you set one (enter it
 again), and which of your tab groups belong to projects (the groups stay). The terminal comes back as after closing
 its tab: the same sessions in Pro, new shells in the free edition.
@@ -37,17 +37,24 @@ its tab: the same sessions in Pro, new shells in the free edition.
    `the companion is not running`, run `devtab start` (or `devtab init` if you never ran it).
 2. Check that the extension may reach it: `devtab doctor` lists the browser host files and the extension ids they
    allow. The id must be the one of your extension build — the store build's is `{{STORE_EXTENSION_ID}}`; an unpacked
-   build has its own, shown on `chrome://extensions`. To fix it:
+   build has its own, shown on `chrome://extensions`. To fix it<!-- firefox --> (in Firefox `devtab init` alone)<!-- /firefox -->:
 
 ```sh
 devtab init --extension-id <the id>
 ```
 
-3. Press **Connect the companion** in Projects and allow Chrome's native messaging permission.
+3. Press **Connect the companion** in Projects and allow <!-- until-firefox -->Chrome's native messaging permission<!-- /until-firefox --><!-- firefox -->what the browser asks<!-- /firefox -->.
 4. **You allowed it, and it still says not connected** (or that this browser has not allowed the extension to talk
    to the companion): [reload the extension](#first-reload-the-extension). Chrome gives the new permission to the
    extension's background part only when that part starts again. From version 0.2.0 the extension restarts itself
    after you allow it.
+
+<!-- firefox -->
+
+In Firefox the companion must be version 0.3.0 or later (`devtab --version`), and Firefox must not come from a Flatpak or
+the Microsoft Store: [which Firefox reaches it](/firefox/#companion).
+
+<!-- /firefox -->
 
 ## The one command stops, or `devtab` is not found
 
@@ -62,9 +69,18 @@ devtab init --extension-id <the id>
 
 ## On Linux the browser cannot start the companion
 
-Browsers installed from Flatpak or Snap cannot start programs on your computer; Ubuntu's own Chromium is a Snap.
-Install Chrome, Chromium, Brave, Edge or Vivaldi from its deb or rpm package, then run `devtab init` again so that it
-writes the host file for that browser.
+Chrome, Chromium, Brave, Edge and Vivaldi installed from Flatpak or Snap cannot start programs on your computer;
+Ubuntu's own Chromium is a Snap. Install one of them from its deb or rpm package, then run `devtab init` again so that
+it writes the host file for that browser.
+
+<!-- firefox -->
+
+Firefox from Ubuntu's Snap can: your system asks once, "Allow Firefox to start WebExtension backend?". If you answered no,
+or Ubuntu 24.04 closed the question after 25 seconds, the page says that the companion did not start. Run `devtab doctor`: it
+prints the command that makes the system ask again. Run that, press **Check again** on the page and choose Allow. Firefox from
+a Flatpak cannot start it: use the Snap, or Mozilla's deb or rpm package.
+
+<!-- /firefox -->
 
 ## A project does not show
 

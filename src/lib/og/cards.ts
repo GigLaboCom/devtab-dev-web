@@ -13,8 +13,8 @@
  *   under the page's heading); Text Diff's page: its name in the list of
  *   tools (`tools.index.names`) and the page's heading beside the
  *   side-by-side diff;
- * - the list of tools, Pro, the scratches: the page's heading or title and
- *   its description;
+ * - the list of tools, Pro, the scratches, the page about Firefox: the
+ *   page's heading or title and its description;
  * - the guide's pages and support: the page's section, title and
  *   description.
  *
@@ -26,6 +26,7 @@ import { wordmark } from '../../i18n/wordmark';
 import { docsDocument } from '../docs/content';
 import { docsPages } from '../docs/pages';
 import { defaultHeroVariant } from '../heroExperiment';
+import { pages } from '../pages';
 import { toolModel, toolsIndex } from '../tools/data';
 import { toolIndex, toolPages } from '../tools/pages';
 import { CARD_SIZE, CARD_TYPE, cardFile, hasOwnCard, ownCardFile, SITE_CARD_FILE } from './files';
@@ -86,6 +87,15 @@ function specOf(path: string, locale: Locale): CardSpec {
       text: t.pages.scratches.description,
       address: address(locale, path),
     };
+  if (path === pages.firefox?.path)
+    return {
+      template: 'page',
+      locale,
+      chip: 'Firefox',
+      title: t.pages.firefox.title,
+      text: t.pages.firefox.description,
+      address: address(locale, path),
+    };
   if (toolIndex && path === toolIndex.path)
     return {
       template: 'page',
@@ -131,16 +141,17 @@ function specOf(path: string, locale: Locale): CardSpec {
 
 /** Every card the build draws: the pages' own, in each language each is written in, then the site's (`og.png`). */
 export function shareCards(): CardEntry[] {
-  const pages: { path: string; locales: readonly Locale[] }[] = [
+  const own: { path: string; locales: readonly Locale[] }[] = [
     { path: '', locales },
     { path: 'pro/', locales },
     { path: 'scratches/', locales },
+    ...(pages.firefox ? [{ path: pages.firefox.path, locales }] : []),
     ...(toolIndex ? [toolIndex] : []),
     ...toolPages,
     ...docsPages,
   ];
   return [
-    ...pages.flatMap(page =>
+    ...own.flatMap(page =>
       page.locales.map(locale => entry(ownCardFile(page.path, locale), specOf(page.path, locale))),
     ),
     entry(SITE_CARD_FILE, homeCard(defaultLocale)),

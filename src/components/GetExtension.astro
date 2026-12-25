@@ -2,10 +2,14 @@
 /**
  * "Add to Chrome", naming the visitor's browser (src/scripts/get-extension.ts):
  * the Chromium browsers that install from the Chrome Web Store get "Add to
- * Edge / Brave / Opera / Vivaldi"; Firefox and Safari an honest note of where
- * it works, without a pop-up; phones "Send me the link", since there is
- * nothing to install there. Rendered only with the store's address
- * (src/lib/store.ts); the callers say "Soon" until then.
+ * Edge / Brave / Opera / Vivaldi"; Firefox "Add to Firefox" from its own
+ * store, once the extension is there; until then Firefox, and Safari always,
+ * an honest note of where it works, without a pop-up; phones "Send me the
+ * link", since there is nothing to install there. Rendered only with the
+ * store's address (src/lib/store.ts); the callers say "Soon" until then.
+ *
+ * With `store="firefox"` (the page about Firefox) the button is Firefox's
+ * whatever the browser, but on a phone.
  *
  * Its link carries the site's UTM parameters (src/lib/heroExperiment.ts,
  * `storeHref`): the source, the button's place, and the campaign, which the
@@ -17,7 +21,7 @@
 import type { Locale } from '../i18n';
 import { getWords } from '../lib/getExtension';
 import { storeHref, type StorePlace } from '../lib/heroExperiment';
-import { edgeStoreUrl, storeUrl } from '../lib/store';
+import { edgeStoreUrl, firefoxStoreUrl, storeUrl } from '../lib/store';
 
 interface Props {
   locale: Locale;
@@ -28,21 +32,26 @@ interface Props {
   variant?: 'primary' | 'ghost';
   /** Show the note under the button (Edge, Firefox, Safari, phones). */
   note?: boolean;
+  /** The one store the button leads to; without it, the visitor's browser's. */
+  store?: 'firefox';
   class?: string;
 }
-const { locale, label, place, size = 'lg', variant = 'primary', note = true, class: extra = '' } = Astro.props;
+const { locale, label, place, size = 'lg', variant = 'primary', note = true, store, class: extra = '' } = Astro.props;
+const listing = store === 'firefox' ? firefoxStoreUrl : storeUrl;
 const arrow =
   '<svg viewBox="0 0 16 16" width="16" height="16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 ---
 
-{storeUrl && (
+{listing && (
   <span
     class={`inline-flex flex-col items-center gap-2 ${extra}`}
     data-get-extension
     data-get-words={getWords(locale)}
-    data-edge-href={edgeStoreUrl ? storeHref(edgeStoreUrl, place) : undefined}>
+    data-get-store={store}
+    data-edge-href={!store && edgeStoreUrl ? storeHref(edgeStoreUrl, place) : undefined}
+    data-firefox-href={!store && firefoxStoreUrl ? storeHref(firefoxStoreUrl, place) : undefined}>
     <a
-      href={storeHref(storeUrl, place)}
+      href={storeHref(listing, place)}
       target="_blank"
       rel="noopener"
       class={`btn btn-${size} btn-${variant}`}

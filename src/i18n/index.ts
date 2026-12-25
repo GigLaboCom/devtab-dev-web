@@ -1,5 +1,6 @@
 import { defaultLocale, localePath, locales, supportedLocales, type Locale } from './config.ts';
 import type { Messages } from './messages/en.ts';
+import { firefoxCatalogue } from '../lib/firefox.ts';
 import { catalogueProblems, localeProblems } from './validate.ts';
 
 export { defaultLocale, localePath, locales, type Locale, type Messages };
@@ -18,9 +19,14 @@ if (problems.length > 0) {
   throw new Error(`The translation catalogues are incomplete:\n  ${problems.join('\n  ')}`);
 }
 
+/** The catalogues as this build shows them: the passages for Firefox settled (src/lib/firefox.ts). */
+const settled = Object.fromEntries(
+  locales.map(locale => [locale, firefoxCatalogue(catalogues[locale], locale)]),
+) as Record<Locale, Messages>;
+
 /** The strings of one locale. */
 export function messages(locale: Locale): Messages {
-  return catalogues[locale];
+  return settled[locale];
 }
 
 /** `getStaticPaths` of a localised page: the default locale at the root, the others under their prefix. */

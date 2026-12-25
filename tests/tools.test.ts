@@ -42,7 +42,7 @@ import {
 import { cardClipFor } from '../src/lib/promoVideo.ts';
 import { ownCardFile } from '../src/lib/og/files.ts';
 import { siteUrl } from '../src/lib/site.ts';
-import { storeUrl } from '../src/lib/store.ts';
+import { firefoxSince, storeUrl } from '../src/lib/store.ts';
 import { exportCode, LIMIT_NAME, type Catalogue, type ToolExport, type ToolsIndex } from '../src/lib/tools/docs.ts';
 import {
   hostedManifest,
@@ -67,7 +67,7 @@ import { toolTwin } from '../src/lib/tools/twin.ts';
 import { cell, twinPaths } from '../src/lib/twins.ts';
 import { startBuiltServer } from './built-server.ts';
 import { tags, text } from './html.ts';
-import { catalogues, headProblems, ldJsonProblems, pathOf, titlePixels, urlOf } from './seo.ts';
+import { catalogues, draftsSince, headProblems, ldJsonProblems, pathOf, titlePixels, urlOf } from './seo.ts';
 
 const root = new URL('../', import.meta.url).pathname;
 // Every page, drafts included, as the drafts' build makes them.
@@ -216,6 +216,7 @@ test('every tool page shows its head, alternates among its own languages, and it
           description: model.description,
           modified: page.modified[locale] ?? '',
           home: false,
+          since: draftsSince,
           image,
           breadcrumbs: [
             { name: t.tools.crumbs.home, url: urlOf(locale, '') },
@@ -550,6 +551,7 @@ test('with media, the structured data has the film: poster, file, length, the pa
       description: model.description,
       modified: '2026-12-05',
       home: false,
+      since: null,
       image: `${origin}/og.png`,
       breadcrumbs: [
         { name: catalogues.en.pages.home.title, url: urlOf('en', '') },
@@ -1028,6 +1030,20 @@ test('a related tool shows why to go there, and the page’s foot names its cate
   }
 });
 
+/**
+ * A page as it is without the listing in Firefox Add-ons (docs/pages.md, "Firefox"). Until there is one the drafts' build
+ * alone previews it, and a tool page's two builds differ in exactly this: the buttons' second address and words, the
+ * header's script, the two links to /firefox/, and the browsers and listings of the structured data.
+ */
+const withoutListing = (html: string) =>
+  html
+    .replace(/ data-(?:firefox-href|get-words)="[^"]*"/g, '')
+    .replace(/<script type="module" src="[^"]*\/SiteHeader\.[^"]*"><\/script>/g, '')
+    .replace(/<a href="[^"]*\/firefox\/"[^>]*>[^<]*<\/a>/g, '')
+    .replaceAll('"operatingSystem":"Chrome, Firefox"', '"operatingSystem":"Chrome"')
+    .replace(/"installUrl":\["([^"]*)","[^"]*"\]/g, '"installUrl":"$1"')
+    .replace(/>\s+</g, '><');
+
 test('without DEVTAB_BUILD_DRAFTS, a published tool page is built as with it, and a draft is nowhere', async () => {
   const sitemap = readFileSync(join(plainDist, 'sitemap.xml'), 'utf8');
   const llms = await (await fetch(`${plainBase}/llms.txt`)).text();
@@ -1040,7 +1056,10 @@ test('without DEVTAB_BUILD_DRAFTS, a published tool page is built as with it, an
         // A published page: the same page in both builds, no mark, listed and indexed.
         published++;
         const plain = readFileSync(join(plainDist, where, 'index.html'), 'utf8');
-        assert.equal(plain, readFileSync(join(dist, where, 'index.html'), 'utf8'), `${where}: as with drafts`);
+        const other = readFileSync(join(dist, where, 'index.html'), 'utf8');
+        if (firefoxSince === draftsSince) assert.equal(plain, other, `${where}: as with drafts`);
+        else
+          assert.equal(withoutListing(plain), withoutListing(other), `${where}: as with drafts, but for the listing`);
         assert.ok(!text(plain).includes(catalogues[locale].tools.draftNote), `${where}: no draft's mark`);
         assert.ok(!/<meta name="robots"/.test(plain), `${where}: indexed`);
         for (const twin of twins)

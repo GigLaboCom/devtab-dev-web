@@ -18,6 +18,7 @@ import ToolInline from '../../../components/tools/ToolInline.astro';
 import LiveTool from '../../../components/tools/LiveTool.astro';
 import LiveCompare from '../../../components/tools/LiveCompare.astro';
 import WithAside from '../../../components/WithAside.astro';
+import FirefoxLink from '../../../components/FirefoxLink.astro';
 import GetExtension from '../../../components/GetExtension.astro';
 import GetToast from '../../../components/GetToast.astro';
 import CardClip from '../../../components/tools/CardClip.astro';
@@ -147,6 +148,7 @@ const breadcrumbs = [
                 <CardClip locale={locale} id="clip-band" class="lg:hidden" />
               </div>
               <p class="mt-1 text-sm text-muted-foreground">{get.toolBand.body}</p>
+              <FirefoxLink locale={locale} class="mt-2 inline-block" />
             </div>
             <GetExtension place="tool" locale={locale} label={getLabel} class="shrink-0" />
           </div>

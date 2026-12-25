@@ -1,10 +1,12 @@
 ---
 /**
- * /uninstalled/: the page Chrome opens after the extension is removed (the
+ * /uninstalled/: the page the browser opens after the extension is removed (the
  * extension's `runtime.setUninstallURL`, with nothing of the person or the
  * installation in the address). A short thanks, where to report a problem
  * (the extension's Issues on GitHub, src/lib/repos.ts), the way back to
- * the store (src/lib/store.ts; without a listing, that line is not there)
+ * the store (src/lib/store.ts; without a listing, that line is not there;
+ * with one in Firefox Add-ons too it names both, since the page is the same
+ * for everyone and Firefox's address says nothing of the browser)
  * and that the companion stays, with the guide's Remove section. Then, when
  * the deployment has a Turnstile site key (DEVTAB_TURNSTILE_SITE_KEY), the form
  * whose answers the API mails to the admins (src/components/UninstallFeedback.astro);
@@ -20,7 +22,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import { localeOfParam, messages } from '../../i18n';
 import { docsHrefIn } from '../../lib/docs/links';
 import { repos } from '../../lib/repos';
-import { storeUrl } from '../../lib/store';
+import { firefoxStoreUrl, storeUrl } from '../../lib/store';
 import { turnstileSiteKey } from '../../lib/uninstallFeedback';
 
 export const prerender = false;
@@ -40,7 +42,8 @@ const issues = `${repos.extension}/issues`;
 // The companion is a program of its own: removing the extension leaves it. The guide's Remove section, in English.
 const removeCompanion = `${docsHrefIn(locale, 'companion-install')}#remove`;
 const [problemBefore, problemAfter] = around(t.problem);
-const [backBefore, backAfter] = around(t.back);
+const [backBefore, backRest] = around(t.back);
+const [backAfter, backEnd] = backRest.split('{firefox}');
 const [companionBefore, companionAfter] = around(t.companion);
 const siteKey = turnstileSiteKey();
 ---
@@ -63,6 +66,12 @@ const siteKey = turnstileSiteKey();
           {t.backLink}
         </a>
         {backAfter}
+        {firefoxStoreUrl && backEnd !== undefined && (
+          <a href={firefoxStoreUrl} rel="noopener" class="underline underline-offset-4">
+            {t.backFirefox}
+          </a>
+        )}
+        {backEnd}
       </li>
     )}
     <li data-uninstalled="companion">

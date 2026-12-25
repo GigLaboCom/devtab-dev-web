@@ -18,6 +18,9 @@ export function flatten(tree: Tree, prefix = ''): Map<string, string> {
   return leaves;
 }
 
+/** The marks of a text's passages for Firefox (src/lib/firefox.ts), in any order: a language may turn a sentence round. */
+const marks = (text: string) => [...text.matchAll(/<!-- .*? -->/g)].map(match => match[0]).sort();
+
 const placeholders = (text: string) => [...text.matchAll(/\{(\w+)\}/g)].map(match => match[1]).sort();
 
 /**
@@ -25,7 +28,7 @@ const placeholders = (text: string) => [...text.matchAll(/\{(\w+)\}/g)].map(matc
  * names of other products. A translation keeps each one its source string
  * has (`Pro plans` → `Planes Pro`).
  */
-export const keptTerms = ['DevTab.Dev', 'Pro', 'Team', 'Chrome', 'Google'] as const;
+export const keptTerms = ['DevTab.Dev', 'Pro', 'Team', 'Chrome', 'Google', 'Firefox', 'Mozilla'] as const;
 
 /** The kept terms a string has, each as a word of its own. */
 const termsOf = (text: string) =>
@@ -50,8 +53,9 @@ export function localeProblems(locales: readonly string[], supported: readonly s
  * What is wrong with the catalogues, one line per problem: a locale without
  * a catalogue or a catalogue without a locale, a key the source has and a
  * translation lacks (or the other way round), an empty string, a
- * `{placeholder}` that differs from the source's, and a kept term
- * (`keptTerms`) the source has and the translation lost.
+ * `{placeholder}` that differs from the source's, a mark of a passage for
+ * Firefox that differs (`marks`), and a kept term (`keptTerms`) the source
+ * has and the translation lost.
  */
 export function catalogueProblems(
   catalogues: Record<string, object>,
@@ -76,6 +80,10 @@ export function catalogueProblems(
       else if (placeholders(translated).join() !== placeholders(text).join()) {
         problems.push(
           `${locale}: ${key} has placeholders {${placeholders(translated)}}, ${source} has {${placeholders(text)}}`,
+        );
+      } else if (marks(translated).join() !== marks(text).join()) {
+        problems.push(
+          `${locale}: ${key} marks its passages ${marks(translated).join(' ') || 'nowhere'}, not as ${source} does (src/lib/firefox.ts)`,
         );
       } else {
         const lost = termsOf(text).filter(term => !termsOf(translated).includes(term));

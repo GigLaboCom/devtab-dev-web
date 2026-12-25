@@ -33,12 +33,15 @@ export default {
     get: {
       addTo: 'Zu {browser} hinzufügen',
       forChrome: 'Für Chrome holen',
-      notIn: 'Noch nicht in {browser}. Funktioniert am Computer in Chrome, Edge, Brave, Opera und Vivaldi.',
+      notIn:
+        'Noch nicht in {browser}. Funktioniert am Computer in Chrome, <!-- firefox -->Firefox, <!-- /firefox -->Edge, Brave, Opera und Vivaldi.',
       phone: 'Link an mich senden',
-      phoneNote: 'DevTab.Dev ist für den Computer: Chrome, Edge, Brave, Opera oder Vivaldi.',
+      phoneNote:
+        'DevTab.Dev ist für den Computer: Chrome, <!-- firefox -->Firefox, <!-- /firefox -->Edge, Brave, Opera oder Vivaldi.',
       copied: 'Link kopiert',
       edgeNote: 'Aus dem Chrome Web Store: Edge fragt einmalig, ob Erweiterungen aus anderen Stores erlaubt sind.',
       browserToo: 'DevTab.Dev funktioniert auch in {browser}',
+      firefoxLink: 'Sie nutzen Firefox? So funktioniert DevTab.Dev dort',
       close: 'Schließen',
       features: {
         title: '40+ Tools, geöffnet in jedem neuen Tab.',
@@ -193,7 +196,8 @@ export default {
       inactive: 'Ihre Lizenz ist nicht aktiv: Das Abonnement ist beendet oder der Schlüssel wurde gesperrt.',
       failed:
         'Die Erweiterung konnte nicht verbunden werden. Versuchen Sie es erneut oder geben Sie Ihren Lizenzschlüssel in der Erweiterung ein.',
-      keyNote: 'Sie können stattdessen jederzeit Ihren Lizenzschlüssel in der Erweiterung eingeben.',
+      keyNote:
+        'Sie können stattdessen jederzeit Ihren Lizenzschlüssel in der Erweiterung eingeben.<!-- firefox --> In Firefox geht es nur so: Dort erreicht diese Website die Erweiterung nicht.<!-- /firefox -->',
       plans: 'Tarife ansehen',
     },
     checkout: {
@@ -273,7 +277,7 @@ export default {
       keyHint: 'Ihr Lizenzschlüssel endet auf {hint}.',
       connect: 'Erweiterung verbinden',
       connectNote:
-        'Verbinden Sie die Erweiterung in diesem Browser mit Ihrem Konto; dann braucht sie keinen Schlüssel.',
+        'Verbinden Sie die Erweiterung in diesem Browser mit Ihrem Konto; dann braucht sie keinen Schlüssel.<!-- firefox --> Geben Sie in Firefox stattdessen den Schlüssel in der Erweiterung ein.<!-- /firefox -->',
       setPassword: 'Passwort festlegen',
       passwordNote:
         'Optional: um sich beim nächsten Mal mit einem Passwort anzumelden. Sie können sich jederzeit per E-Mail anmelden.',
@@ -351,8 +355,10 @@ export default {
       thanks: 'Danke, dass Sie es ausprobiert haben.',
       problem: 'Hat etwas nicht funktioniert? {link}.',
       problemLink: 'Problem auf GitHub melden',
-      back: 'Sie haben es sich anders überlegt? {link}.',
-      backLink: 'DevTab.Dev wieder aus dem Chrome Web Store hinzufügen',
+      back: 'Sie haben es sich anders überlegt? <!-- until-firefox -->{link}<!-- /until-firefox --><!-- firefox -->Fügen Sie DevTab.Dev wieder über den {link} oder über {firefox} hinzu<!-- /firefox -->.',
+      backLink:
+        '<!-- until-firefox -->DevTab.Dev wieder aus dem Chrome Web Store hinzufügen<!-- /until-firefox --><!-- firefox -->Chrome Web Store<!-- /firefox -->',
+      backFirefox: 'Firefox Add-ons',
       companion: 'Haben Sie auch die Begleit-App installiert? Sie bleibt auf Ihrem Computer: {link}.',
       companionLink: 'so entfernen Sie sie',
       /**
@@ -889,8 +895,120 @@ export default {
         'Bis zu {count} Scratch-Dateien mit jeweils bis zu {chars} Zeichen. Syntaxhervorhebung für {languages}; alles andere ist Klartext.',
       extensionTitle: 'In der Erweiterung',
       extension:
-        'Die Erweiterung hat dieselben Scratch-Dateien in jedem neuen Tab, offline. Mit ihrer Begleit-App liegen sie außerdem als Dateien auf Ihrem Computer, und die Chrome-Synchronisierung kann sie auf Ihre anderen Computer bringen. Die Scratch-Dateien dieser Seite und die der Erweiterung werden vorerst getrennt aufbewahrt.',
+        'Die Erweiterung hat dieselben Scratch-Dateien in jedem neuen Tab, offline. Mit ihrer Begleit-App liegen sie außerdem als Dateien auf Ihrem Computer, und die Chrome-Synchronisierung<!-- firefox --> oder die Firefox-Synchronisierung<!-- /firefox --> kann sie auf Ihre anderen Computer bringen. Die Scratch-Dateien dieser Seite und die der Erweiterung werden vorerst getrennt aufbewahrt.',
       licences: 'Lizenzen von Drittanbietern für den Code des Editors',
+    },
+    firefox: {
+      title: 'Neuer Tab für Firefox mit Terminal und Git',
+      description:
+        'DevTab.Dev für Firefox: Terminal, Ihre Git-Projekte und 40+ Offline-Entwicklertools in jedem neuen Tab. So richten Sie es ein, das ist anders als in Chrome.',
+      nav: 'DevTab.Dev für Firefox',
+      heading: 'Ein neuer Tab für Firefox mit Terminal, Git und 40+ Tools',
+      lead: 'DevTab.Dev macht aus dem neuen Tab in Firefox einen Arbeitsplatz für Entwickler: Ihre eigene Shell, die Änderungen in Ihren Git-Projekten und Tools, die offline funktionieren. Die Funktionen sind dieselben wie in Chrome, bis auf die wenigen Unterschiede unten.',
+      button: 'Zu Firefox hinzufügen',
+      needs: 'Kostenlos. Firefox 153 oder neuer unter macOS, Linux oder Windows.',
+      setUpTitle: 'Einrichten',
+      setUp: [
+        {
+          title: 'Erweiterung hinzufügen',
+          body: 'Fügen Sie sie über Firefox Add-ons hinzu und öffnen Sie einen neuen Tab. Firefox fragt einmal, ob die Seite für neue Tabs beibehalten werden soll: Behalten Sie sie. Die Tools funktionieren sofort.',
+        },
+        {
+          title: 'Begleit-App für Terminal und Projekte installieren',
+          body: 'Sie ist ein kostenloses Programm für macOS und Linux und eine Vorschau für Windows. Starten Sie Firefox einmal, bevor Sie sie installieren. Für Firefox muss es Version 0.3.0 oder neuer sein: Wenn Sie eine ältere haben, aktualisieren Sie sie und führen Sie devtab init aus.',
+          link: 'Begleit-App installieren',
+        },
+        {
+          title: 'Verbinden',
+          body: 'Öffnen Sie Projekte und klicken Sie auf Begleit-App verbinden. Firefox fragt einmal, ob DevTab.Dev mit ihr kommunizieren darf.',
+          link: 'Erste Schritte',
+        },
+      ],
+      haveTitle: 'Das bekommen Sie in Firefox',
+      have: {
+        terminal: {
+          title: 'Ein Terminal',
+          body: 'Ihre eigene Shell in einem Firefox-Tab: Führen Sie git, npm oder ssh aus und klicken Sie auf einen Pfad in der Ausgabe, um die Datei zu öffnen.',
+          link: 'So funktioniert das Terminal',
+        },
+        projects: {
+          title: 'Ihre Git-Projekte',
+          body: 'Öffnen Sie ein Repository von Ihrem Computer: Lesen Sie den Diff, committen Sie die gewünschten Teile und sehen Sie sich Branches, Log und Blame an.',
+          link: 'So funktionieren Projekte',
+        },
+        compare: {
+          title: 'Zwei Texte nebeneinander',
+          body: 'Vergleichen Sie zwei Dateien oder zwei Texte in einem richtigen Editor mit Syntaxhervorhebung und bearbeiten Sie beide Seiten.',
+          link: 'Den Vergleich hier ausprobieren',
+        },
+        tools: {
+          title: '40+ Tools, offline',
+          body: 'Sie laufen in Firefox, was Sie einfügen, bleibt also auf Ihrem Computer. Darunter:',
+          link: 'Alle Tools',
+        },
+      },
+      differsTitle: 'Was anders ist als in Chrome',
+      differs: [
+        'Pro schalten Sie mit Ihrem Lizenzschlüssel ein. Diese Website kann in Firefox nicht mit einer Erweiterung sprechen, deshalb gibt es dort keine Verbindung über Ihr Konto. Firefox fragt Sie, bevor der Schlüssel an unseren Server geht.',
+        'Scratch-Dateien können mit der Firefox-Synchronisierung auf Ihre anderen Computer gelangen, wenn Sie das einschalten: Dafür braucht es ein Mozilla-Konto, das Add-ons synchronisiert.',
+        'DevTab.Dev läuft nicht in privaten Fenstern.',
+        'Wenn Sie über ein Menü oder eine Schaltfläche einfügen, zeigt Firefox zuerst seine eigene Schaltfläche „Einfügen“. Das Tastenkürzel zum Einfügen funktioniert ohne sie.',
+        'Eine Datei, die Sie in Code vergleichen von der Festplatte geöffnet haben, wird als Download gespeichert. Dateien Ihrer Projekte werden über die Begleit-App an Ort und Stelle gespeichert.',
+        'Die Kacheln der Startseite zeigen Buchstaben statt Website-Icons, und das Farbtool hat keine Pipette: Firefox bietet Erweiterungen beides nicht.',
+      ],
+      reachTitle: 'Welches Firefox die Begleit-App erreicht',
+      reach:
+        'Die Tools, der Vergleich und die Scratch-Dateien funktionieren in jedem Firefox. Terminal und Projekte hängen davon ab, woher Ihr Firefox stammt:',
+      reachFrom: 'Ihr Firefox',
+      reachWorks: 'Terminal und Projekte',
+      reachRows: [
+        {
+          from: 'Installationsprogramm von Mozilla, unter macOS und Windows',
+          works: 'Ja',
+        },
+        {
+          from: 'Ein deb- oder rpm-Paket unter Linux',
+          works: 'Ja',
+        },
+        {
+          from: 'Das Snap, das mit Ubuntu kommt',
+          works: 'Ja. Ubuntu fragt einmal, ob Firefox sie starten darf: Wählen Sie Erlauben',
+        },
+        {
+          from: 'Flatpak',
+          works: 'Nein',
+        },
+        {
+          from: 'Microsoft Store',
+          works: 'Nein. Verwenden Sie das Installationsprogramm von Mozilla',
+        },
+      ],
+      reachLink: 'Wenn Firefox die Begleit-App nicht findet',
+      privacyTitle: 'Was Firefox verlässt',
+      privacy:
+        'Nichts, was Sie in den Tools eingeben, einfügen oder öffnen, und die Erweiterung enthält keine Analyse. Sie kontaktiert nur devtab.dev: für die Liste der Pro-Tarife und mit Ihrer Lizenz, wenn Sie Pro einschalten. Mit der Begleit-App spricht sie auf Ihrem Computer, nicht über das Netzwerk.',
+      privacyLink: 'Was auf Ihrem Computer bleibt, vollständig',
+      questionsTitle: 'Fragen',
+      questions: [
+        {
+          q: 'Wie bekomme ich die eigene Neuer-Tab-Seite von Firefox zurück?',
+          a: 'Öffnen Sie about:addons und deaktivieren oder entfernen Sie DevTab.Dev. Firefox zeigt dann wieder seine eigene Seite.',
+        },
+        {
+          q: 'Kann ich es in Chrome und Firefox nebeneinander nutzen?',
+          a: 'Ja. Jeder Browser hat seine eigenen Projekte, Scratch-Dateien und Einstellungen, und eine Begleit-App bedient beide.',
+        },
+        {
+          q: 'Brauche ich eine zweite Pro-Lizenz für Firefox?',
+          a: 'Nein. Eine Lizenz gilt in drei Browsern gleichzeitig, und Firefox zählt als einer davon. Geben Sie denselben Schlüssel unter Einstellungen → Pro ein.',
+        },
+        {
+          q: 'Funktioniert es in Firefox für Android?',
+          a: 'Nein. DevTab.Dev ist für Firefox auf dem Computer.',
+        },
+      ],
+      endTitle: 'Öffnen Sie einen neuen Tab und probieren Sie es aus',
+      endBody: 'Kostenlos, kein Konto nötig.',
     },
   },
   legal: {
@@ -935,6 +1053,7 @@ export default {
     },
     hero: {
       badge: 'Chrome-Erweiterung',
+      badgeFirefox: 'Für Chrome und Firefox',
       badgeNote: 'frühe Vorschau',
       title1: 'Entwickler-Tools',
       title2: 'in jedem neuen Tab,',
@@ -1039,7 +1158,7 @@ export default {
       steps: [
         {
           title: 'Erweiterung installieren',
-          body: 'Fügen Sie sie über den Chrome Web Store hinzu. Sie verlangt keinen Zugriff auf die Websites, die Sie besuchen.',
+          body: 'Fügen Sie sie über den Chrome Web Store<!-- firefox --> oder Firefox Add-ons<!-- /firefox --> hinzu. Sie verlangt keinen Zugriff auf die Websites, die Sie besuchen.',
           imageAlt: 'Der neue Tab nach der Installation: ein Tool suchen oder Text einfügen',
         },
         {
@@ -1109,7 +1228,7 @@ export default {
       title1: 'Lassen Sie den neuen Tab',
       titleEm: 'für Sie',
       title2: 'arbeiten.',
-      body: 'Fügen Sie DevTab.Dev zu Chrome hinzu und öffnen Sie einen neuen Tab.',
+      body: 'Fügen Sie DevTab.Dev zu Chrome<!-- firefox --> oder Firefox<!-- /firefox --> hinzu und öffnen Sie einen neuen Tab.',
       soonBody: 'DevTab.Dev ist auf dem Weg in den Chrome Web Store.',
       button: 'Zu Chrome hinzufügen',
       note: 'Kostenlos, kein Konto nötig',

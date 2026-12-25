@@ -31,6 +31,7 @@ import { toolListTwin, toolTwin } from '../lib/tools/twin';
 import { docsSource } from '../lib/docs/content';
 import { linkableToolPaths } from '../lib/docs/placeholders';
 import { docsPages, type DocsPageEntry } from '../lib/docs/pages';
+import { firefoxDocs } from '../lib/firefox';
 import { docsTwin } from '../lib/docs/twin';
 import type { ImageMetadata } from 'astro';
 import { liveTwinCache, twin, twinHeaders, twinNotFound, twinPaths } from '../lib/twins';
@@ -103,7 +104,7 @@ export const GET: APIRoute = async ({ params, site }) => {
     const pageUrl = getAbsoluteLocaleUrl(locale, page.path);
     const llms = new URL('/llms.txt', site).href;
     const text = docsTwin({
-      source: docsSource(page, locale),
+      source: firefoxDocs(docsSource(page, locale)),
       locale,
       pageUrl,
       origin: new URL('/', site).href,

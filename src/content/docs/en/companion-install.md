@@ -27,8 +27,8 @@ in one line marked `# DevTab.Dev`, and the command `devtab` works in a new termi
 (see [Projects](/docs/projects/#add-a-project)).
 
 On Linux the script needs glibc 2.39 or newer (Ubuntu 24.04, Debian 13, Fedora 40 or later) and stops with a message
-on an older system. Read [Before you start](#before-you-start) first: the browser must come from a deb or rpm package,
-and the tray icon needs one library.
+on an older system. Read [Before you start](#before-you-start) first: the browser must come from a deb or rpm package<!-- firefox -->
+(Firefox may come from Ubuntu's Snap too)<!-- /firefox -->, and the tray icon needs one library.
 
 To read the script before you run it:
 
@@ -75,6 +75,13 @@ from its source.
 `{{STORE_EXTENSION_ID}}`. If you use another build of the extension (an unpacked one, for development), copy its id
 from `chrome://extensions` with **Developer mode** on, 32 letters from a to p, and give it to the command:
 `devtab init --extension-id <the id>`.
+
+<!-- firefox -->
+
+In Firefox there is no id to give: `devtab init` lets the extension from {{FIREFOX_LISTING}} in when it finds Firefox. Install
+Firefox and start it once before that, or run `devtab init` again after.
+
+<!-- /firefox -->
 
 ## macOS
 
@@ -135,8 +142,9 @@ devtab init
 
 1. Starts the companion now and at every login (`~/Library/LaunchAgents/dev.devtab.companion.plist`).
 2. Puts its icon in the menu bar (`--no-menubar` skips it).
-3. Lets the extension reach it in each browser it finds: Google Chrome, Chrome Beta and Canary, Chromium, Brave and
-   Microsoft Edge.
+3. Lets the extension reach it in each browser it finds: Google Chrome, Chrome Beta and Canary, Chromium, Brave<!-- until-firefox --> and
+   Microsoft Edge<!-- /until-firefox --><!-- firefox -->, Microsoft
+   Edge and Firefox<!-- /firefox -->.
 4. Takes `PATH` and your language from your login shell, so that git hooks run as in your terminal.
 5. Asks whether to trust a folder of projects, such as `~/work` (Enter skips) — see
    [Projects](/docs/projects/#add-a-project).
@@ -148,14 +156,23 @@ Running it again is safe: it loads nothing twice. `devtab init --yes` asks nothi
 ## Linux
 
 The companion runs on x86_64 and arm64, with `systemd --user`, on GNOME or KDE, X11 or Wayland. Chrome, Chromium,
-Brave, Edge and Vivaldi are supported when installed from deb or rpm packages. **Browsers from Flatpak or Snap
-cannot start the companion** — and Ubuntu's own Chromium is a Snap: use Google Chrome's deb package there.
+Brave, Edge and Vivaldi are supported when installed from deb or rpm packages. **From Flatpak or Snap they cannot
+start the companion** — and Ubuntu's own Chromium is a Snap: use Google Chrome's deb package there.
+
+<!-- firefox -->
+
+Firefox works from Mozilla's deb or rpm package and from the Snap that Ubuntu comes with. From the Snap your system asks
+once, the first time: "Allow Firefox to start WebExtension backend?" with the name "DevTab.Dev companion". Choose Allow.
+Ubuntu 24.04 waits 25 seconds and then keeps a no; after a no `devtab doctor` prints the command that makes the system
+ask again. Firefox from a Flatpak cannot start the companion.
+
+<!-- /firefox -->
 
 ### Before you start
 
-- **A browser from a deb or rpm package.** Ubuntu's default Firefox, and its Chromium, are Snaps. Install
-  [Google Chrome](https://www.google.com/chrome/) from its deb package and open it once before `devtab init`, so that
-  `init` finds it. If you install the browser later, run `devtab init` again.
+- **A browser from a deb or rpm package.** Ubuntu's own Chromium is a Snap. Install
+  [Google Chrome](https://www.google.com/chrome/) from its deb package<!-- firefox -->, or take the Firefox that Ubuntu has,<!-- /firefox --> and open
+  it once before `devtab init`, so that `init` finds it. If you install the browser later, run `devtab init` again.
 - **The tray icon's library.** On a stock Ubuntu desktop the tray icon does not start without `libxkbcommon-x11`:
   `init` then leaves the icon out and names the package. Install it first:
 
@@ -294,7 +311,8 @@ cd $env:LOCALAPPDATA\DevTab.Dev\bin
 ![Windows PowerShell: Get-FileHash and the zip's line in SHA256SUMS with the same hash, the copy to LOCALAPPDATA, devtab.exe init and devtab.exe status showing the companion started by Task Scheduler](/images/docs/windows/install-powershell.png)
 
 The companion then starts at login as a scheduled task of your account, and the extension can reach it in Chrome,
-Chromium, Brave and Edge.
+Chromium, Brave<!-- until-firefox --> and Edge<!-- /until-firefox --><!-- firefox -->, Edge and Firefox. A Firefox from the Microsoft Store does not reach it: use Mozilla's own
+installer<!-- /firefox -->.
 
 Git hooks run with the environment Windows gives your account at login. The tray icon is in the notification area (under
 the **^** arrow if Windows hides it), and starts at login too; switch that off in Task Manager's **Startup apps**, or
@@ -338,8 +356,8 @@ install also shows a few `warn` lines that need nothing from you: `relay check` 
 («development build»), `confirmation window` («not in this version»), on Linux `deletions` (no Trash), and
 `development extension id` when you gave `--extension-id`.
 
-Then open **Projects** in the extension and press **Connect the companion**: Chrome asks to let the extension talk
-to a program on your computer (the native messaging permission).
+Then open **Projects** in the extension and press **Connect the companion**: <!-- until-firefox -->Chrome<!-- /until-firefox --><!-- firefox -->the browser<!-- /firefox --> asks to let the extension
+talk to a program on your computer (the native messaging permission).
 
 ## Update
 

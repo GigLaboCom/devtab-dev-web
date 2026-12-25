@@ -13,6 +13,7 @@
  * Pure (no Astro): the tests read it too.
  */
 import type { Locale } from '../../i18n/config.ts';
+import { datedWithFirefox } from '../firefox.ts';
 
 export interface DocsPageEntry {
   /** The Markdown file's name, without `.md`. */
@@ -25,18 +26,35 @@ export interface DocsPageEntry {
   readonly modified: Readonly<Partial<Record<Locale, string>>>;
 }
 
+/**
+ * The pages with passages for Firefox (src/lib/firefox.ts): the listing in
+ * Firefox Add-ons changes them, so it dates them too.
+ */
+export const docsWithFirefox: readonly string[] = [
+  'index',
+  'getting-started',
+  'companion-install',
+  'terminal',
+  'projects',
+  'pro',
+  'privacy-and-data',
+  'troubleshooting',
+  'faq',
+  'support',
+];
+
 const en = (id: string, path: string, modified: string): DocsPageEntry => ({
   id,
   path,
   locales: ['en'],
-  modified: { en: modified },
+  modified: { en: docsWithFirefox.includes(id) ? datedWithFirefox(modified) : modified },
 });
 
 /** In the sidebar's order; prev and next follow it. */
 export const docsPages: readonly DocsPageEntry[] = [
   en('index', 'docs/', '2026-12-19'),
   en('getting-started', 'docs/getting-started/', '2026-12-19'),
-  en('companion-install', 'docs/companion/install/', '2026-12-19'),
+  en('companion-install', 'docs/companion/install/', '2026-12-26'),
   en('companion', 'docs/companion/', '2026-12-24'),
   en('terminal', 'docs/terminal/', '2026-12-09'),
   en('projects', 'docs/projects/', '2026-12-24'),
@@ -44,7 +62,7 @@ export const docsPages: readonly DocsPageEntry[] = [
   en('tools', 'docs/tools/', '2026-12-12'),
   en('pro', 'docs/pro/', '2026-12-12'),
   en('privacy-and-data', 'docs/privacy-and-data/', '2026-12-24'),
-  en('troubleshooting', 'docs/troubleshooting/', '2026-12-24'),
+  en('troubleshooting', 'docs/troubleshooting/', '2026-12-26'),
   en('faq', 'docs/faq/', '2026-12-24'),
   en('support', 'support/', '2026-12-19'),
 ];

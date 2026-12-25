@@ -33,12 +33,15 @@ export default {
     get: {
       addTo: 'Ajouter à {browser}',
       forChrome: 'Obtenir pour Chrome',
-      notIn: 'Pas encore dans {browser}. Fonctionne dans Chrome, Edge, Brave, Opera et Vivaldi sur ordinateur.',
+      notIn:
+        'Pas encore dans {browser}. Fonctionne dans Chrome, <!-- firefox -->Firefox, <!-- /firefox -->Edge, Brave, Opera et Vivaldi sur ordinateur.',
       phone: 'M’envoyer le lien',
-      phoneNote: 'DevTab.Dev est pour l’ordinateur : Chrome, Edge, Brave, Opera ou Vivaldi.',
+      phoneNote:
+        'DevTab.Dev est pour l’ordinateur : Chrome, <!-- firefox -->Firefox, <!-- /firefox -->Edge, Brave, Opera ou Vivaldi.',
       copied: 'Lien copié',
       edgeNote: 'Depuis le Chrome Web Store : Edge demande une fois d’autoriser les extensions d’autres boutiques.',
       browserToo: 'DevTab.Dev fonctionne aussi dans {browser}',
+      firefoxLink: 'Vous utilisez Firefox ? Comment DevTab.Dev y fonctionne',
       close: 'Fermer',
       features: {
         title: '40+ outils, ouverts dans chaque nouvel onglet.',
@@ -195,7 +198,8 @@ export default {
       seats: 'Votre licence est active dans autant de navigateurs qu’elle le permet. Déconnectez-en d’abord un.',
       inactive: 'Votre licence n’est pas active : l’abonnement a pris fin ou la clé a été bloquée.',
       failed: 'Impossible de connecter l’extension. Réessayez, ou saisissez votre clé de licence dans l’extension.',
-      keyNote: 'Vous pouvez toujours saisir plutôt votre clé de licence dans l’extension.',
+      keyNote:
+        'Vous pouvez toujours saisir plutôt votre clé de licence dans l’extension.<!-- firefox --> Dans Firefox, c’est la seule façon : ce site ne peut pas y joindre l’extension.<!-- /firefox -->',
       plans: 'Voir les formules',
     },
     /** /pro/checkout/: buying a plan, with or without an account; awaiting the owner. */
@@ -276,7 +280,8 @@ export default {
         'Copiez-la maintenant : elle n’est affichée qu’une fois. Vous pouvez la saisir dans l’extension au lieu de connecter celle-ci.',
       keyHint: 'Votre clé de licence se termine par {hint}.',
       connect: 'Connecter l’extension',
-      connectNote: 'Connectez l’extension de ce navigateur à votre compte ; elle n’aura alors besoin d’aucune clé.',
+      connectNote:
+        'Connectez l’extension de ce navigateur à votre compte ; elle n’aura alors besoin d’aucune clé.<!-- firefox --> Dans Firefox, saisissez plutôt la clé dans l’extension.<!-- /firefox -->',
       setPassword: 'Définir un mot de passe',
       passwordNote:
         'Facultatif : pour vous connecter avec un mot de passe la prochaine fois. Vous pouvez toujours vous connecter par e-mail.',
@@ -354,8 +359,10 @@ export default {
       thanks: 'Merci de l’avoir essayée.',
       problem: 'Quelque chose n’a pas fonctionné ? {link}.',
       problemLink: 'Signaler un problème sur GitHub',
-      back: 'Vous avez changé d’avis ? {link}.',
-      backLink: 'Ajouter de nouveau DevTab.Dev depuis le Chrome Web Store',
+      back: 'Vous avez changé d’avis ? <!-- until-firefox -->{link}<!-- /until-firefox --><!-- firefox -->Ajoutez de nouveau DevTab.Dev depuis le {link} ou depuis {firefox}<!-- /firefox -->.',
+      backLink:
+        '<!-- until-firefox -->Ajouter de nouveau DevTab.Dev depuis le Chrome Web Store<!-- /until-firefox --><!-- firefox -->Chrome Web Store<!-- /firefox -->',
+      backFirefox: 'Firefox Add-ons',
       companion: 'Vous aviez aussi installé l’app compagnon ? Elle reste sur votre ordinateur : {link}.',
       companionLink: 'comment la supprimer',
       /**
@@ -891,8 +898,120 @@ export default {
         'Jusqu’à {count} brouillons, de {chars} caractères au plus chacun. Coloration syntaxique pour {languages} ; tout le reste est du texte brut.',
       extensionTitle: 'Dans l’extension',
       extension:
-        'L’extension a les mêmes brouillons dans chaque nouvel onglet, hors ligne. Avec son application compagnon, ils sont aussi conservés en fichiers sur votre ordinateur, et la synchronisation Chrome peut les porter sur vos autres ordinateurs. Les brouillons de cette page et ceux de l’extension sont séparés pour l’instant.',
+        'L’extension a les mêmes brouillons dans chaque nouvel onglet, hors ligne. Avec son application compagnon, ils sont aussi conservés en fichiers sur votre ordinateur, et la synchronisation Chrome<!-- firefox --> ou la synchronisation Firefox<!-- /firefox --> peut les porter sur vos autres ordinateurs. Les brouillons de cette page et ceux de l’extension sont séparés pour l’instant.',
       licences: 'Licences tierces du code de l’éditeur',
+    },
+    firefox: {
+      title: 'Nouvel onglet Firefox avec terminal et git',
+      description:
+        'DevTab.Dev pour Firefox : terminal, vos projets git et 40+ outils hors ligne dans chaque nouvel onglet. Installation et différences avec Chrome.',
+      nav: 'DevTab.Dev pour Firefox',
+      heading: 'Un nouvel onglet pour Firefox avec un terminal, git et 40+ outils',
+      lead: 'DevTab.Dev transforme le nouvel onglet de Firefox en espace de travail pour les développeurs : votre propre shell, les modifications de vos projets git et des outils qui fonctionnent hors ligne. Les fonctions sont les mêmes que dans Chrome, aux quelques différences ci-dessous près.',
+      button: 'Ajouter à Firefox',
+      needs: 'Gratuit. Firefox 153 ou version ultérieure sur macOS, Linux ou Windows.',
+      setUpTitle: 'Mise en place',
+      setUp: [
+        {
+          title: 'Ajoutez l’extension',
+          body: 'Ajoutez-la depuis Firefox Add-ons et ouvrez un nouvel onglet. Firefox demande une fois s’il faut conserver la page de nouvel onglet : conservez-la. Les outils fonctionnent aussitôt.',
+        },
+        {
+          title: 'Installez l’app compagnon pour le terminal et les projets',
+          body: 'C’est un programme gratuit pour macOS et Linux, et une préversion pour Windows. Lancez Firefox une fois avant de l’installer. Pour Firefox, il faut la version 0.3.0 ou ultérieure : si vous en avez une plus ancienne, mettez-la à jour et exécutez devtab init.',
+          link: 'Installer l’app compagnon',
+        },
+        {
+          title: 'Connectez-la',
+          body: 'Ouvrez Projets et cliquez sur Connecter l’app compagnon. Firefox demande une fois si DevTab.Dev peut communiquer avec elle.',
+          link: 'Premiers pas',
+        },
+      ],
+      haveTitle: 'Ce que vous avez dans Firefox',
+      have: {
+        terminal: {
+          title: 'Un terminal',
+          body: 'Votre propre shell dans un onglet Firefox : lancez git, npm ou ssh, et cliquez sur un chemin dans la sortie pour ouvrir le fichier.',
+          link: 'Comment fonctionne le terminal',
+        },
+        projects: {
+          title: 'Vos projets git',
+          body: 'Ouvrez un dépôt de votre ordinateur : lisez le diff, validez les parties voulues et parcourez les branches, le log et blame.',
+          link: 'Comment fonctionnent les projets',
+        },
+        compare: {
+          title: 'Deux textes côte à côte',
+          body: 'Comparez deux fichiers ou deux textes dans un véritable éditeur, avec coloration syntaxique, et modifiez l’un ou l’autre côté.',
+          link: 'Essayer la comparaison ici',
+        },
+        tools: {
+          title: '40+ outils, hors ligne',
+          body: 'Ils s’exécutent dans Firefox : ce que vous collez reste donc sur votre ordinateur. Parmi eux :',
+          link: 'Tous les outils',
+        },
+      },
+      differsTitle: 'Ce qui diffère de Chrome',
+      differs: [
+        'Pro s’active avec votre clé de licence. Ce site ne peut pas parler à une extension dans Firefox, la connexion avec votre compte n’y est donc pas proposée. Firefox vous demande votre accord avant que la clé parte vers notre serveur.',
+        'Les fichiers brouillons peuvent suivre sur vos autres ordinateurs avec la synchronisation Firefox, si vous l’activez : il faut un compte Mozilla qui synchronise les modules complémentaires.',
+        'DevTab.Dev ne fonctionne pas dans les fenêtres de navigation privée.',
+        'Quand vous collez depuis un menu ou un bouton, Firefox affiche d’abord son propre bouton « Coller ». Le raccourci pour coller fonctionne sans lui.',
+        'Un fichier ouvert depuis le disque dans Comparer du code est enregistré comme un téléchargement. Les fichiers de vos projets sont enregistrés à leur place, par l’app compagnon.',
+        'Les vignettes de la page de démarrage affichent des lettres au lieu des icônes des sites, et l’outil couleur n’a pas de pipette : Firefox n’offre ni l’un ni l’autre aux extensions.',
+      ],
+      reachTitle: 'Quel Firefox atteint l’app compagnon',
+      reach:
+        'Les outils, la comparaison et les brouillons fonctionnent dans tous les Firefox. Le terminal et les projets dépendent de la provenance de votre Firefox :',
+      reachFrom: 'Votre Firefox',
+      reachWorks: 'Terminal et projets',
+      reachRows: [
+        {
+          from: 'Programme d’installation de Mozilla, sur macOS et Windows',
+          works: 'Oui',
+        },
+        {
+          from: 'Un paquet deb ou rpm, sous Linux',
+          works: 'Oui',
+        },
+        {
+          from: 'Le Snap fourni avec Ubuntu',
+          works: 'Oui. Ubuntu demande une fois si Firefox peut la lancer : choisissez Autoriser',
+        },
+        {
+          from: 'Flatpak',
+          works: 'Non',
+        },
+        {
+          from: 'Microsoft Store',
+          works: 'Non. Utilisez le programme d’installation de Mozilla',
+        },
+      ],
+      reachLink: 'Si Firefox ne trouve pas l’app compagnon',
+      privacyTitle: 'Ce qui sort de Firefox',
+      privacy:
+        'Rien de ce que vous saisissez, collez ou ouvrez dans les outils, et l’extension ne contient aucune mesure d’audience. Elle ne contacte que devtab.dev : pour la liste des formules Pro, et avec votre licence si vous activez Pro. Avec l’app compagnon, elle communique sur votre ordinateur, pas par le réseau.',
+      privacyLink: 'Ce qui reste sur votre ordinateur, en détail',
+      questionsTitle: 'Questions',
+      questions: [
+        {
+          q: 'Comment retrouver la page de nouvel onglet de Firefox ?',
+          a: 'Ouvrez about:addons et désactivez DevTab.Dev, ou supprimez-le. Firefox affiche de nouveau sa propre page.',
+        },
+        {
+          q: 'Puis-je l’utiliser à la fois dans Chrome et dans Firefox ?',
+          a: 'Oui. Chaque navigateur a ses projets, ses brouillons et ses réglages, et une seule app compagnon sert les deux.',
+        },
+        {
+          q: 'Me faut-il une deuxième licence Pro pour Firefox ?',
+          a: 'Non. Une licence fonctionne dans trois navigateurs à la fois, et Firefox compte pour l’un d’eux. Saisissez la même clé dans Paramètres → Pro.',
+        },
+        {
+          q: 'Fonctionne-t-il dans Firefox pour Android ?',
+          a: 'Non. DevTab.Dev est destiné à Firefox sur ordinateur.',
+        },
+      ],
+      endTitle: 'Ouvrez un nouvel onglet et essayez',
+      endBody: 'Gratuit, aucun compte nécessaire.',
     },
   },
   legal: {
@@ -937,6 +1056,7 @@ export default {
     },
     hero: {
       badge: 'Extension Chrome',
+      badgeFirefox: 'Pour Chrome et Firefox',
       badgeNote: 'préversion',
       title1: 'Des outils de développeur',
       title2: 'dans chaque nouvel onglet,',
@@ -1041,7 +1161,7 @@ export default {
       steps: [
         {
           title: 'Installez l’extension',
-          body: 'Ajoutez-la depuis le Chrome Web Store. Elle ne demande aucun accès aux sites que vous visitez.',
+          body: 'Ajoutez-la depuis le Chrome Web Store<!-- firefox --> ou Firefox Add-ons<!-- /firefox -->. Elle ne demande aucun accès aux sites que vous visitez.',
           imageAlt: 'Le nouvel onglet après l’installation : cherchez un outil ou collez du texte',
         },
         {
@@ -1115,7 +1235,7 @@ export default {
       title1: 'Faites travailler',
       titleEm: 'le nouvel onglet',
       title2: 'pour vous.',
-      body: 'Ajoutez DevTab.Dev à Chrome et ouvrez un nouvel onglet.',
+      body: 'Ajoutez DevTab.Dev à Chrome<!-- firefox --> ou Firefox<!-- /firefox --> et ouvrez un nouvel onglet.',
       soonBody: 'DevTab.Dev est en route vers le Chrome Web Store.',
       button: 'Ajouter à Chrome',
       note: 'Gratuit, aucun compte nécessaire',

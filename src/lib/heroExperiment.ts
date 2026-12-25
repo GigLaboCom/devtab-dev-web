@@ -148,10 +148,10 @@ export const heroSwapScript = `(() => {
 /**
  * Where a store button sits, its link's `utm_medium`: the home page's hero,
  * its bands between sections, the free plan's card, its last call to action,
- * the header's bar and menu, the corner reminder, a tool page (and the scratches page), and the documentation's links
- * to the listing.
+ * the header's bar and menu, the corner reminder, a tool page (and the scratches page), the documentation's links
+ * to the listing, and the page about Firefox.
  */
-export const storePlaces = ['hero', 'band', 'plans', 'cta', 'header', 'toast', 'tool', 'docs'] as const;
+export const storePlaces = ['hero', 'band', 'plans', 'cta', 'header', 'toast', 'tool', 'docs', 'firefox'] as const;
 export type StorePlace = (typeof storePlaces)[number];
 
 /** The source every store link names, for the store's own report of installs by source. */

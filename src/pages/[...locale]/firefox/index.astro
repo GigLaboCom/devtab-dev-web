@@ -1,0 +1,188 @@
+---
+/**
+ * The page about Firefox, /firefox/ (docs/pages.md, "Firefox"): how to set the
+ * extension up there, what it does, what differs from Chrome, which Firefox
+ * the companion can talk to, and the questions people ask. Not a second home
+ * page: what the product is in full stays there, in the guide and on the tool
+ * pages, which it links.
+ *
+ * Built only once Firefox Add-ons has the extension (src/lib/store.ts): until
+ * then `pages` has no such page (src/lib/pages.ts), and there is no path here,
+ * so no list, link or card of the site names it either.
+ */
+import { getRelativeLocaleUrl } from 'astro:i18n';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import GetExtension from '../../../components/GetExtension.astro';
+import { localeStaticPaths, messages, type Locale } from '../../../i18n';
+import { docsHrefIn } from '../../../lib/docs/links';
+import { pages } from '../../../lib/pages';
+import { toolsIndex } from '../../../lib/tools/data';
+import { toolIndex, toolPageIn } from '../../../lib/tools/pages';
+
+export const getStaticPaths = () => (pages.firefox ? localeStaticPaths() : []);
+
+const { locale } = Astro.props as { locale: Locale };
+const t = messages(locale).pages.firefox;
+const has = t.have;
+const compare = toolPageIn('text-diff', locale);
+const list = toolIndex?.locales.includes(locale) ? getRelativeLocaleUrl(locale, toolIndex.path) : undefined;
+// Tools people look for together with Firefox's name, by their names in the list of tools, each with its page where this
+// build has it.
+const tools = ['json', 'markdown-preview', 'qr', 'jwt', 'regexp', 'base64'].flatMap(id => {
+  const page = toolPageIn(id, locale);
+  const names = toolsIndex.tools[id]?.title;
+  const name = names?.[locale.replace('-', '_')] ?? names?.en;
+  return page && name ? [{ name, href: getRelativeLocaleUrl(locale, page.path) }] : [];
+});
+const cards = [
+  { ...has.terminal, href: docsHrefIn(locale, 'terminal') },
+  { ...has.projects, href: docsHrefIn(locale, 'projects') },
+  { ...has.compare, href: compare ? `${getRelativeLocaleUrl(locale, compare.path)}#try` : undefined },
+  { ...has.tools, href: list, tools },
+];
+const setUpLinks = [undefined, docsHrefIn(locale, 'companion-install'), docsHrefIn(locale, 'getting-started')];
+const link = 'text-accent underline underline-offset-4 hover:no-underline';
+const heading = 'mt-16 scroll-mt-24 text-2xl font-bold tracking-tight sm:text-3xl';
+---
+
+<BaseLayout locale={locale} page="firefox">
+  <article class="hyphens-auto break-words [hyphenate-limit-chars:8]">
+    <h1 class="max-w-4xl text-4xl font-extrabold tracking-tight text-balance sm:text-5xl sm:hyphens-none">
+      {t.heading}
+    </h1>
+    <p class="mt-5 max-w-3xl text-lg leading-relaxed text-muted-foreground">{t.lead}</p>
+    <div class="mt-8 flex flex-col items-start gap-3">
+      <GetExtension place="firefox" store="firefox" locale={locale} label={t.button} class="!items-start" />
+      <p class="text-sm text-muted-foreground" data-firefox-needs>
+        {t.needs}
+      </p>
+    </div>
+
+    <h2 id="set-up" class={heading}>
+      {t.setUpTitle}
+    </h2>
+    <ol class="mt-6 grid gap-4 lg:grid-cols-3">
+      {t.setUp.map((step, i) => (
+        <li class="rounded-2xl border border-border bg-card p-6">
+          <p class="font-mono text-sm text-accent" aria-hidden="true">
+            {String(i + 1).padStart(2, '0')}
+          </p>
+          <h3 class="mt-2 text-lg font-semibold tracking-tight">{step.title}</h3>
+          <p class="mt-2 leading-relaxed text-muted-foreground">{step.body}</p>
+          {'link' in step && setUpLinks[i] && (
+            <p class="mt-3">
+              <a href={setUpLinks[i]} class={link}>
+                {step.link}
+              </a>
+            </p>
+          )}
+        </li>
+      ))}
+    </ol>
+
+    <h2 id="features" class={heading}>
+      {t.haveTitle}
+    </h2>
+    <div class="mt-6 grid gap-4 sm:grid-cols-2">
+      {cards.map(card => (
+        <section class="rounded-2xl border border-border bg-card p-6">
+          <h3 class="text-lg font-semibold tracking-tight">{card.title}</h3>
+          <p class="mt-2 leading-relaxed text-muted-foreground">{card.body}</p>
+          {'tools' in card && card.tools.length > 0 && (
+            <ul class="mt-3 flex flex-wrap gap-2 text-sm">
+              {card.tools.map(tool => (
+                <li>
+                  <a
+                    href={tool.href}
+                    class="inline-block rounded-full border border-border px-3 py-1 hover:border-border-strong">
+                    {tool.name}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )}
+          {card.href && (
+            <p class="mt-3">
+              <a href={card.href} class={link}>
+                {card.link}
+              </a>
+            </p>
+          )}
+        </section>
+      ))}
+    </div>
+
+    <h2 id="differences" class={heading}>
+      {t.differsTitle}
+    </h2>
+    <ul class="mt-5 max-w-3xl list-disc space-y-3 pl-5 leading-relaxed text-muted-foreground marker:text-accent">
+      {t.differs.map(item => (
+        <li>{item}</li>
+      ))}
+    </ul>
+
+    <h2 id="companion" class={heading}>
+      {t.reachTitle}
+    </h2>
+    <p class="mt-4 max-w-3xl leading-relaxed text-muted-foreground">{t.reach}</p>
+    <div class="mt-5 max-w-3xl overflow-x-auto rounded-2xl border border-border bg-card">
+      <table class="w-full border-collapse text-left text-sm">
+        <thead class="bg-surface-2 text-muted-foreground">
+          <tr>
+            <th scope="col" class="px-4 py-3 font-medium">
+              {t.reachFrom}
+            </th>
+            <th scope="col" class="px-4 py-3 font-medium">
+              {t.reachWorks}
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          {t.reachRows.map(row => (
+            <tr class="border-t border-border align-top">
+              <th scope="row" class="px-4 py-3 font-semibold">
+                {row.from}
+              </th>
+              <td class="px-4 py-3 leading-relaxed text-muted-foreground">{row.works}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="mt-4">
+      <a href={`${docsHrefIn(locale, 'troubleshooting')}#on-linux-the-browser-cannot-start-the-companion`} class={link}>
+        {t.reachLink}
+      </a>
+    </p>
+
+    <h2 id="privacy" class={heading}>
+      {t.privacyTitle}
+    </h2>
+    <p class="mt-4 max-w-3xl leading-relaxed text-muted-foreground">{t.privacy}</p>
+    <p class="mt-3">
+      <a href={docsHrefIn(locale, 'privacy-and-data')} class={link}>
+        {t.privacyLink}
+      </a>
+    </p>
+
+    <h2 id="questions" class={heading}>
+      {t.questionsTitle}
+    </h2>
+    <div class="mt-6 max-w-3xl space-y-6">
+      {t.questions.map(item => (
+        <div>
+          <h3 class="font-semibold">{item.q}</h3>
+          <p class="mt-1.5 leading-relaxed text-muted-foreground">{item.a}</p>
+        </div>
+      ))}
+    </div>
+
+    <div class="mt-16 flex flex-col items-center justify-between gap-5 rounded-2xl border border-border-strong bg-card px-6 py-7 text-center sm:flex-row sm:text-left">
+      <div>
+        <p class="text-lg font-semibold tracking-tight">{t.endTitle}</p>
+        <p class="mt-1 text-sm text-muted-foreground">{t.endBody}</p>
+      </div>
+      <GetExtension place="firefox" store="firefox" locale={locale} label={t.button} note={false} class="shrink-0" />
+    </div>
+  </article>
+</BaseLayout>

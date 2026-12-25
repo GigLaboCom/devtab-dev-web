@@ -1,0 +1,25 @@
+---
+/**
+ * The line that leads a page to the one about Firefox, /firefox/: in the
+ * home page's last call to action and in a tool page's store card. Only in a
+ * build with the listing in Firefox Add-ons (src/lib/store.ts), which alone
+ * has that page.
+ */
+import { getRelativeLocaleUrl } from 'astro:i18n';
+import { messages, type Locale } from '../i18n';
+import { pages } from '../lib/pages';
+
+interface Props {
+  locale: Locale;
+  class?: string;
+}
+const { locale, class: extra = '' } = Astro.props;
+---
+
+{pages.firefox && (
+  <a
+    href={getRelativeLocaleUrl(locale, pages.firefox.path)}
+    class={`text-sm text-muted-foreground underline decoration-border underline-offset-4 hover:text-foreground ${extra}`}>
+    {messages(locale).site.get.firefoxLink}
+  </a>
+)}

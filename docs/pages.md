@@ -212,9 +212,12 @@ of installs by UTM parameters says which variant brings installs.
   the practical number.
 - **Store links** (`storeHref`): every "Add to Chrome" carries
   `utm_source=devtab.dev`, `utm_medium=<place>` (`hero`, `band`, `plans`,
-  `cta`, `header`, `toast`, `tool`; also its `data-place`) and
-  `utm_campaign`, `none` in the HTML and the visitor's variant once
-  `src/scripts/get-extension.ts` runs: the page's own, else the kept one.
+  `cta`, `header`, `toast`, `tool`, `firefox`, `docs`; also its
+  `data-place`) and `utm_campaign`, `none` in the HTML and the visitor's
+  variant once `src/scripts/get-extension.ts` runs: the page's own, else the
+  kept one. Links to Firefox Add-ons carry the same three
+  ([Firefox](#firefox)); the `cta` event names the place, not the store:
+  each store's own report counts its visits.
 - **Events** (`src/lib/events.ts`, `src/scripts/site-events.ts`,
   `src/components/SiteEvents.astro`): every page but an isolated one sends
   `navigator.sendBeacon('/e/', …)` for `view`, `cta` (a store button, with
@@ -299,7 +302,8 @@ indexed pages once: the prerendered ones and the server's with
   and description, the page's date, its share card), the `WebSite` and the
   `Organization` that publishes it (the 512-pixel icon as its logo), the
   breadcrumb down the path, and on the home page the extension as a
-  `SoftwareApplication` (`BrowserApplication`, Chrome); on a tool page the
+  `SoftwareApplication` (`BrowserApplication`, Chrome, and Firefox once it is
+  in Firefox Add-ons); on a tool page the
   tool, its film and its questions (see [Tool pages](#tool-pages)). No price,
   offer, rating or review: the prices come from the API and no static
   page shows one. A `<script type="application/ld+json">` is data, not a
@@ -356,7 +360,7 @@ indexed pages once: the prerendered ones and the server's with
     beside the side-by-side diff (`review.<locale>.jpg`);
   - **page**: a tool page (its category, the tool's name, its summary),
     the list of tools, the guide and support (the section, title and
-    description of the page), Pro and the scratches.
+    description of the page), Pro, the scratches and `/firefox/`.
 
   Which page shows which: `src/lib/og/files.ts`. A page with a card of its
   own shows `/og/<path>.<locale>.png` (`/og/tools/json.ru.png`), any other
@@ -674,6 +678,89 @@ the table of all tools and the plan are in `docs/live-tools.md`.
   as `application/wasm`, with `Vary: Accept-Encoding`
   (`patches/@astrojs__node@11.1.12.patch`). A second visit takes the wasm
   from the browser's cache. `docs/live-tools.md`, «Text Diff».
+
+## Firefox
+
+The extension's build for Firefox is in review at Mozilla. Everything the
+site says and does about it is written, in six languages, and switched off:
+one value in `src/lib/store.ts` turns it on.
+
+```ts
+const FIREFOX_SINCE: string | null = null;
+```
+
+**To turn it on**, once the listing at
+<https://addons.mozilla.org/firefox/addon/devtab-dev/> is public: put the day
+of the release there (`'2027-01-15'`: `YYYY-MM-DD`, not a future day), run
+`pnpm check` and `pnpm test:layout`, release. Nothing else changes by hand.
+Before that day compare the listing's name, its lowest Firefox version and
+its data declaration with `/firefox/` and the privacy policy. To take it
+back, `null` again.
+
+What the day turns on:
+
+- **The buttons.** Firefox on a computer gets "Add to Firefox" and the
+  listing's address wherever Chrome gets "Add to Chrome": the hero, the
+  header, the bands, the closing section, the toast, the tool pages, Text
+  Diff and the scratches (`GetExtension.astro`, `SiteHeader.astro`,
+  `GetToast.astro` carry the address as `data-firefox-href`,
+  `src/scripts/get-extension.ts` puts it in). The HTML stays Chrome's for
+  everyone, so a page is one cacheable file. The header has its button on
+  every page, therefore every page then loads that script. While the switch
+  is off, Firefox keeps the note that the extension is not there yet. Phones
+  keep "Send me the link": the build is for computers. `?browser=firefox`
+  shows Firefox's view in any browser.
+- **`/firefox/`** (`src/pages/[...locale]/firefox/index.astro`), in all six
+  languages: how to set it up, what works, what differs from Chrome, which
+  Firefox reaches the companion. Its buttons are Firefox's for everyone
+  (`store="firefox"`). It gets its card, its twin, its lines in the sitemap
+  and /llms.txt, and its `SoftwareApplication` by the page list, as any page.
+- **The links to it**: the home page's closing section and the store band of
+  every tool page (`FirefoxLink.astro`), the footer's Product column, and the
+  guide (Introduction, Getting started, Troubleshooting, Questions).
+- **The words** that name one browser and then two: the passages below.
+- **The structured data**: `operatingSystem` and `installUrl` name both
+  browsers on the home page and the tool pages.
+- **The dates** of the pages whose text it changes (`datedWithFirefox`):
+  that day, unless a later edit is newer. A tool page keeps its own: a link
+  under its text is no change of it.
+
+**Passages.** A text that says something else once Firefox has the extension
+holds both forms side by side, in a catalogue's string as in the guide's
+Markdown (`src/lib/firefox.ts`):
+
+```md
+in the Chrome<!-- firefox --> or Firefox<!-- /firefox --> toolbar
+<!-- until-firefox -->only now<!-- /until-firefox -->
+```
+
+- In a catalogue `{since}` inside a passage is that day, written in the
+  language; a list's item that is one whole passage leaves the list while it
+  is off. The check of the catalogues compares the marks of a translation
+  with English's, so a language cannot lose one.
+- In the guide `{{FIREFOX_LISTING}}` is a link to the listing. A paragraph,
+  a list item or a table's row may be a passage of its own; a line never
+  begins with a mark and goes on with words (Markdown takes it for HTML), a
+  passage holds no heading, and the front matter has none.
+- A page of the guide with a passage is listed in `docsWithFirefox`
+  (`src/lib/docs/pages.ts`), which dates it.
+- What is true of Firefox today as well is written plainly, without a
+  passage.
+
+**Both states are tested.** `pnpm build` is the site as released. The
+drafts' build previews the listing (`DEVTAB_FIREFOX_PREVIEW=1`, set by
+`pnpm build:drafts` alone; a test keeps it out of the image, the workflows
+and the servers' settings), so `tests/firefox.test.ts` reads both on every run. To look at it:
+`pnpm build:drafts && DEVTAB_OUT_DIR=dist-drafts pnpm preview`, then
+`/firefox/` and `/?browser=firefox`.
+
+**Mozilla's name.** Plain words only: "Add to Firefox", "for Firefox",
+"Firefox Add-ons". No logo, no badge, never "Firefox DevTab.Dev", nothing
+that reads as Mozilla's recommendation.
+
+**After it is on**, by hand elsewhere: the "Add to Chrome" lines of this
+repository's README, and the tool pages' words about "the Chrome extension",
+which are the extension repository's (`packages/tools/ui/<id>/docs/`).
 
 ## Scratches
 
