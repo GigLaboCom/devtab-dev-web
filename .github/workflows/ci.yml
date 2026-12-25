@@ -280,8 +280,10 @@ jobs:
   # api-v* tag alone. A file the Dockerfile does not copy shows here and not at
   # the tag. This is the API's release build too: the api job has none.
   #
-  # The crates' layer comes from GitHub's cache, in a scope of its own: the
-  # published image is built without what CI leaves behind.
+  # The crates' layer comes from GitHub's cache, which a push to main writes
+  # and every pull request may read; writing takes longer than compiling them,
+  # so a pull request does not. The scope is its own: the published image is
+  # built without what CI leaves behind.
   api-image:
     name: api-image
     runs-on: ubuntu-24.04-arm
@@ -304,7 +306,7 @@ jobs:
             DEVTAB_BUILD_VERSION=0.0.0-ci
             DEVTAB_BUILD_SHA=${{ github.sha }}
           cache-from: type=gha,scope=devtab-dev-api-ci
-          cache-to: type=gha,scope=devtab-dev-api-ci,mode=max
+          cache-to: ${{ github.ref == 'refs/heads/main' && 'type=gha,scope=devtab-dev-api-ci,mode=max' || '' }}
       - name: The binary starts and says its release
         run: |
           said="$(docker run --rm devtab-api:ci version)"
