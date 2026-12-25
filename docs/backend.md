@@ -483,14 +483,71 @@ Supabase Auth's mails (sign-in, password reset, the invite) stay Supabase's.
   the site's six languages (`<kind>.<locale>.html`, subjects in
   `templates.toml`; de, es, fr and pt-BR working translations of the English
   ones), whose texts await the owner, built into the binary. A link in a mail
-  goes to the page in the mail's language (`plans::site_prefix`: `/pt-br/…`). `devtab-api admin mail
-templates` says what it would create or update in the instance;
-  `--apply` creates or updates them by name (`DevTab.Dev: <kind>
-(<locale>)`) and prints `DEVTAB_MAIL_LISTMONK_TEMPLATES=…` for the deploy
-  configuration.
+  goes to the page in the mail's language (`plans::site_prefix`: `/pt-br/…`).
+  `devtab-api admin mail templates` loads them into the instance ("The
+  letters in the panel", below). A letter that names the companion's release
+  writes `%COMPANION_VERSION%`, filled from `config/versions.json`
+  (docs/server.md, "The versions"), never the number.
+- **What a mail says of itself.** Three headers, the same for every
+  recipient: `X-DevTab-Mail` (`welcome.en`), `X-DevTab-Mail-Version` (the
+  release of the API that sent it) and `X-DevTab-Mail-Text` (the fingerprint
+  of that letter's text in that release). And in its HTML's `<head>`, where no
+  mail program shows it, the mark of the copy it was made of, with that
+  copy's own release and fingerprint. The two fingerprints are the same when
+  the letters were loaded after the release that changed them; when they
+  differ, trust the mark for what the person read.
 - **To the operator and the admins**, in English only: `owner-payment` on
   each sale and refund (queued, to `DEVTAB_MAIL_OWNER`), and
   `admin-uninstall-feedback`, the one kind that is not queued (next section).
+
+#### The letters in the panel
+
+The texts live twice: in `mail/listmonk/`, and in the listmonk instance that
+sends them, where anybody with access can edit one. `devtab-api admin mail
+templates` compares the two, by name (`DevTab.Dev: <kind> (<locale>)`), and
+says of every letter (`api/src/mail/panel.rs`):
+
+| The command says           | What it means                                                                   | `--apply`                      |
+| -------------------------- | ------------------------------------------------------------------------------- | ------------------------------ |
+| `up to date`               | our text, with its mark                                                         | nothing                        |
+| `would update` / `updated` | nobody touched the copy, and our text has changed since                         | writes ours                    |
+| `would mark` / `marked`    | our text, without its mark (loaded before there were marks)                     | writes the same text, marked   |
+| `would create` / `created` | the panel has no such letter                                                    | creates it                     |
+| `edited, kept`             | the copy is not the text we wrote: somebody edited it in the panel              | keeps it, unless `--overwrite` |
+| `differs, kept`            | not our text, and no mark to say whether somebody edited it or ours has changed | keeps it, unless `--overwrite` |
+
+Under a letter whose text differs stand the lines that do: `-` the panel's,
+`+` ours. `--only <kind>.<locale>` (several: comma-separated) looks at and
+writes these letters alone; `--overwrite` writes over the kept ones too, and
+prints what it replaces. An edit worth keeping is copied into
+`mail/listmonk/` first. When the panel has every letter, the command prints
+`DEVTAB_MAIL_LISTMONK_TEMPLATES=…` for the deploy configuration, and names the
+letters that setting sends with another template than the one of their name.
+
+The mark is one line of the letter's `<head>`, made by the command and never
+written by hand (`api/src/mail/mark.rs`):
+
+```
+<meta name="devtab-mail" content="welcome.en; version=0.1.0; text=1f2e3d4c5b6a7988">
+```
+
+`text` is the first 16 hexadecimal digits of the SHA-256 of the letter's key,
+subject and body without the mark. The version is not in it: a new release
+leaves an unchanged letter up to date, and its mark goes on naming the release
+that wrote it. listmonk v6.2.0 keeps a template's body byte for byte and
+passes the headers on (tried locally).
+
+After an API release that changed a letter:
+
+```sh
+devtab-api admin mail templates           # what differs; changes nothing
+devtab-api admin mail templates --apply
+```
+
+Whoever forgets is told: `serve` compares the letters once at its start and
+warns in the log of those `--apply` would write (`stale`), those whose text in
+the panel is not the one we wrote (`edited`), and those sent with another
+template (`sent_with_another`).
 
 ### The feedback after removal
 
@@ -775,22 +832,22 @@ admin …` with `DEVTAB_DATABASE_URL` set, or the built binary). Every change is
 recorded in `app.admin_audit` with the machine's user name, in the same
 transaction; keys are printed once and never stored.
 
-| Command                                                                        | What it does                                                                                                                       |
-| ------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------- |
-| `licence comp --plan <id> [--user <e-mail>] [--until <date>] [--note "…"]`     | Issues a licence free of charge (to an account or to nobody); prints its key                                                       |
-| `licence show <lid \| e-mail>`                                                 | A licence, or an account's licences: installations, recent admin actions                                                           |
-| `licence block <lid> --reason "…"`                                             | Blocks the key; installations get `revoked: key-blocked` at their next check                                                       |
-| `licence revoke <lid> --refund`                                                | Records a refund the provider did not report: `revoked: refund`                                                                    |
-| `licence rotate-key <lid>`                                                     | A new key, printed once; installations activated with the old one keep working                                                     |
-| `user block <e-mail>`, `user unblock <e-mail>`                                 | `app.users.status`; licences are not touched                                                                                       |
-| `installation release <id>`                                                    | Frees a seat; that installation's next check gets `revoked: deactivated`                                                           |
-| `plans sync [--file config/plans.toml] [--yes]`                                | Makes the catalogue the file's: plans, texts, prices read from the provider; prints the changes, asks first                        |
-| `keys generate --kid <p1, p2, …> --out <file>`, `keys generate --test --out …` | An ES256 key pair: the private key into a new file, the public entry `{kid, jwk}` printed (`--entry-out <file>`: also into a file) |
-| `keys check`                                                                   | The server's key and key list against the trusted roots, as `serve` checks them                                                    |
-| `keys draft [--plan config/key-plan.json] [--days 365] --out <file>`           | The payload of a new key list from a plan, issued now, checked by every rule, for `script/licence-root sign`                       |
-| `keys show [<list file>]`                                                      | A key list (default `DEVTAB_KEY_LIST_FILE`) verified against the trusted roots: kids, status, `notAfter`, issued, expires          |
-| `stripe check [--file config/plans.toml]`                                      | Stripe's settings and secrets as `serve` checks them; every Stripe price of the file found at Stripe; changes nothing              |
-| `mail templates [--apply]`                                                     | The listmonk templates of every mail: what it would do; `--apply` creates or updates them and prints their ids                     |
+| Command                                                                        | What it does                                                                                                                            |
+| ------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------- |
+| `licence comp --plan <id> [--user <e-mail>] [--until <date>] [--note "…"]`     | Issues a licence free of charge (to an account or to nobody); prints its key                                                            |
+| `licence show <lid \| e-mail>`                                                 | A licence, or an account's licences: installations, recent admin actions                                                                |
+| `licence block <lid> --reason "…"`                                             | Blocks the key; installations get `revoked: key-blocked` at their next check                                                            |
+| `licence revoke <lid> --refund`                                                | Records a refund the provider did not report: `revoked: refund`                                                                         |
+| `licence rotate-key <lid>`                                                     | A new key, printed once; installations activated with the old one keep working                                                          |
+| `user block <e-mail>`, `user unblock <e-mail>`                                 | `app.users.status`; licences are not touched                                                                                            |
+| `installation release <id>`                                                    | Frees a seat; that installation's next check gets `revoked: deactivated`                                                                |
+| `plans sync [--file config/plans.toml] [--yes]`                                | Makes the catalogue the file's: plans, texts, prices read from the provider; prints the changes, asks first                             |
+| `keys generate --kid <p1, p2, …> --out <file>`, `keys generate --test --out …` | An ES256 key pair: the private key into a new file, the public entry `{kid, jwk}` printed (`--entry-out <file>`: also into a file)      |
+| `keys check`                                                                   | The server's key and key list against the trusted roots, as `serve` checks them                                                         |
+| `keys draft [--plan config/key-plan.json] [--days 365] --out <file>`           | The payload of a new key list from a plan, issued now, checked by every rule, for `script/licence-root sign`                            |
+| `keys show [<list file>]`                                                      | A key list (default `DEVTAB_KEY_LIST_FILE`) verified against the trusted roots: kids, status, `notAfter`, issued, expires               |
+| `stripe check [--file config/plans.toml]`                                      | Stripe's settings and secrets as `serve` checks them; every Stripe price of the file found at Stripe; changes nothing                   |
+| `mail templates [--apply] [--overwrite] [--only <kind>.<locale>,…]`            | How each letter in listmonk stands to ours; `--apply` writes what needs it and keeps what was edited there ("The letters in the panel") |
 
 `devtab-api openapi` prints the internal listener's OpenAPI document (what
 `script/gen` writes); it needs neither the database nor any setting.
@@ -960,11 +1017,15 @@ git tag -a api-v0.1.0 -m "API v0.1.0" && git push origin api-v0.1.0
 
 It first scans the history for secrets and runs `cargo fmt` and `clippy`
 (the tests with the database are `ci.yml`'s: tag a commit whose ci passed);
-the image is tagged `0.1.0`, `0.1`, `0`, `latest` and `sha-<commit>`. The
-package's visibility is set public once, after its first publish, as for the
-site. Nothing is baked in but the binary and those two files: settings are
-`DEVTAB_*` variables and secrets are files (`*_FILE`), both the
-deployment's ([Configuration](#configuration)).
+the image is tagged `0.1.0`, `0.1`, `0`, `latest` and `sha-<commit>`, and the
+binary is told the same number and commit (build arguments
+`DEVTAB_BUILD_VERSION` and `DEVTAB_BUILD_SHA`; `devtab-api version`, the
+`api started` line, the letters; `dev` in any other build): the tag is the one
+place of the release's number. When the release changed a letter, load it
+("The letters in the panel"). The package's visibility is set public once,
+after its first publish, as for the site. Nothing is baked in but the binary
+and those two files: settings are `DEVTAB_*` variables and secrets are files
+(`*_FILE`), both the deployment's ([Configuration](#configuration)).
 
 To try it locally:
 
@@ -981,6 +1042,7 @@ rust-toolchain.toml       the pinned Rust toolchain
 clippy.toml, deny.toml    clippy thresholds; licences, advisories and sources of dependencies
 api/src/main.rs           the binary: serve, admin, healthcheck, version
 api/src/config.rs         DEVTAB_* configuration, every problem reported at once
+api/src/versions.rs       the versions the API names: its release (the tag), the companion's (config/versions.json)
 api/src/clock.rs          the time decisions depend on, movable in tests
 api/src/http/             routers, middleware, the error shape, /v1/*, the plans, the internal listener and its
                           OpenAPI description, CORS, rate limits, health checks
@@ -990,7 +1052,7 @@ api/src/auth/             signed-in people: access tokens against the JWKS, the 
 api/src/accounts.rs       Supabase Auth's admin API (inviting a guest purchase's buyer), the canonical inbox
 api/src/trial.rs          the trial without a card
 api/src/mail/             the mails: kinds, the queue, composing a due mail, the admins' mails sent at once, the
-                          providers (listmonk, log), templates
+                          providers (listmonk, log), templates, their marks and how the panel's copies stand to them
 api/src/feedback.rs       the form after the extension is removed: its questions, a body's check, the admins' mail
 api/src/turnstile.rs      Cloudflare Turnstile checked on the server, the tokens seen
 api/src/payments/         the payment provider's interface, the fake provider and Stripe (settings' secrets, REST
@@ -1005,7 +1067,8 @@ api/tests/                HTTP, database, /v1/*, plans, sign-in, admin, schedule
 config/                   root-keys.json (the trusted root public keys), key-plan.json (the next key list's plan),
                           plans.toml (the plans' catalogue),
                           plans.stripe.example.toml (the shape of a deployment's plans file with Stripe prices),
-                          uninstall-feedback.json (the form after removal: its questions and answers)
+                          uninstall-feedback.json (the form after removal: its questions and answers),
+                          versions.json (the companion's release, shared with the site)
 deploy/                   api.env.example and web.env.example: every setting, the defaults commented out
 contract/licence-v1/      the licence contract: schemas, errors, vectors, the copied verifier, its test
 contract/plans-v1/        the plans contract: the answer's schema, server catalogues, the copied reader, its test

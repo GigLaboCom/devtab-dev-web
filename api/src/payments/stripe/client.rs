@@ -41,7 +41,7 @@ impl Client {
     pub fn new(base: &str, key: ApiKey, version: &str, timeout: Duration) -> anyhow::Result<Self> {
         let http = reqwest::Client::builder()
             .timeout(timeout)
-            .user_agent(concat!("devtab-api/", env!("CARGO_PKG_VERSION")))
+            .user_agent(crate::versions::user_agent())
             .build()
             .context("building the HTTP client")?;
         Ok(Self {

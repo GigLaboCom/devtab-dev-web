@@ -9,9 +9,9 @@
  * and the same comment with a slash, each on a line of its own.
  * `{{COMPANION_RELEASES}}` is the companion's releases on GitHub
  * (src/lib/repos.ts) and `{{COMPANION_VERSION}}` the release the site
- * offers (src/lib/companion.ts), in a link's address as in the text:
- * the install page names its downloads with both, so that a release of
- * the companion changes one line.
+ * offers (src/lib/companion.ts, from config/versions.json), in a link's
+ * address as in the text: the install page names its downloads with both, so
+ * that a release of the companion changes one line.
  *
  * Pure: the pages, the twins and the tests read it.
  */

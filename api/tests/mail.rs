@@ -9,11 +9,12 @@ use axum::extract::{Path, State};
 use axum::http::{HeaderMap, StatusCode, Uri};
 use axum::routing::{get, post, put};
 use axum::{Json, Router};
-use devtab_api::Config;
+use devtab_api::admin::TemplatesArgs;
 use devtab_api::mail::listmonk::{ApiToken, ListmonkMailer, ListmonkSettings};
 use devtab_api::mail::{
-    LOCALES, Mail, MailError, MailKind, MailSchedule, MailSettings, Mailer, admins,
+    LOCALES, Mail, MailError, MailKind, MailSchedule, MailSettings, Mailer, admins, mark, templates,
 };
+use devtab_api::{Config, versions};
 use serde_json::{Map, Value, json};
 
 /// What the stand-in was asked, and how it answers.
@@ -118,7 +119,9 @@ async fn stand_in() -> (String, Arc<StandIn>) {
                     record(&s, "create-template", body.clone(), &headers);
                     let mut all = s.templates.lock().unwrap();
                     let id = 100 + all.len();
-                    all.push(json!({"id": id, "name": body["name"], "type": body["type"]}));
+                    let mut template = body;
+                    template["id"] = json!(id);
+                    all.push(template);
                     Json(json!({"data": {"id": id}}))
                 },
             ),
@@ -130,7 +133,11 @@ async fn stand_in() -> (String, Arc<StandIn>) {
                       Path(id): Path<i64>,
                       headers: HeaderMap,
                       Json(body): Json<Value>| async move {
-                    record(&s, &format!("update-template {id}"), body, &headers);
+                    record(&s, &format!("update-template {id}"), body.clone(), &headers);
+                    let mut all = s.templates.lock().unwrap();
+                    let template = all.iter_mut().find(|t| t["id"] == id).expect("a template");
+                    *template = body;
+                    template["id"] = json!(id);
                     Json(json!({"data": {"id": id}}))
                 },
             ),
@@ -191,8 +198,42 @@ async fn without_a_list_a_mail_goes_in_external_mode_with_its_template_and_data(
             "data": {"plan_name": "Pro"},
             "content_type": "html",
             "from_email": "DevTab.Dev <no-reply@example.invalid>",
+            "headers": [
+                {"X-DevTab-Mail": "welcome.ru"},
+                {"X-DevTab-Mail-Version": versions::RELEASE},
+                {"X-DevTab-Mail-Text": text_of("welcome.ru")},
+            ],
         })
     );
+}
+
+/// The fingerprint of letter `key` in this release.
+fn text_of(key: &str) -> String {
+    let all = templates::all().unwrap();
+    all.into_iter().find(|t| t.key() == key).unwrap().text
+}
+
+#[tokio::test]
+async fn a_mail_s_headers_say_which_letter_it_is_and_nothing_of_who_gets_it() {
+    let (url, stand) = stand_in().await;
+    let mut settings = settings(&url, None);
+    for (id, template) in (1..).zip(templates::all().unwrap()) {
+        settings.templates.insert(template.key(), id);
+    }
+    let mailer = ListmonkMailer::with_token(&settings, ApiToken::parse("tok3n").unwrap()).unwrap();
+    for (kind, locale) in templates::keys() {
+        let mut mail = welcome(locale);
+        mail.kind = kind;
+        mailer.send(&mail).await.unwrap();
+        let (_, body, _) = stand.asked.lock().unwrap().pop().unwrap();
+        let headers = body["headers"].as_array().unwrap();
+        let key = format!("{kind}.{locale}");
+        assert_eq!(headers.len(), 3, "{key}");
+        assert_eq!(headers[0], json!({ "X-DevTab-Mail": key }));
+        assert_eq!(headers[2], json!({ "X-DevTab-Mail-Text": text_of(&key) }));
+        let text = body["headers"].to_string();
+        assert!(!text.contains("example.invalid") && !text.contains("Pro"));
+    }
 }
 
 #[tokio::test]
@@ -217,10 +258,10 @@ async fn a_reply_to_goes_as_the_request_s_header_and_only_when_given() {
         json!(["admin@example.invalid"])
     );
     assert_eq!(
-        asked[0].1["headers"],
-        json!([{ "Reply-To": "ann@example.com" }])
+        asked[0].1["headers"][3],
+        json!({ "Reply-To": "ann@example.com" })
     );
-    assert!(asked[1].1.get("headers").is_none());
+    assert_eq!(asked[1].1["headers"].as_array().unwrap().len(), 3);
 }
 
 #[tokio::test]
@@ -329,85 +370,262 @@ async fn a_kind_without_a_template_or_a_refusal_is_permanent_and_an_outage_is_re
     assert!(matches!(err, MailError::Retry(_)), "unreachable: {err}");
 }
 
-#[tokio::test]
-async fn the_templates_are_listed_dry_then_created_then_updated_and_their_ids_printed() {
-    // Offline: nothing to ask, nothing changed.
+/// What `admin mail templates` with `args` prints.
+async fn templates_command(config: &Config, args: TemplatesArgs) -> anyhow::Result<String> {
     let mut out = Vec::new();
-    devtab_api::admin::mail_templates(&Config::default(), false, &mut out)
+    devtab_api::admin::mail_templates(config, &args, &mut out).await?;
+    Ok(String::from_utf8(out).unwrap())
+}
+
+fn apply() -> TemplatesArgs {
+    TemplatesArgs {
+        apply: true,
+        ..TemplatesArgs::default()
+    }
+}
+
+/// The configuration of an instance at `url`, its token in a file of its own
+/// (removed with the folder it gives).
+fn instance(url: &str) -> (Config, std::path::PathBuf) {
+    let dir = std::env::temp_dir().join(format!("devtab-mail-{}", uuid::Uuid::new_v4()));
+    std::fs::create_dir_all(&dir).unwrap();
+    let mut listmonk = settings(url, None);
+    listmonk.token_file = dir.join("token");
+    listmonk.templates.clear();
+    std::fs::write(&listmonk.token_file, "tok3n\n").unwrap();
+    let config = Config {
+        mail: MailSettings::Listmonk(listmonk),
+        ..Config::default()
+    };
+    (config, dir)
+}
+
+/// How many letters there are.
+fn count() -> usize {
+    MailKind::ALL.len() * LOCALES.len() + MailKind::OWNER.len()
+}
+
+/// The template of letter `key` in the stand-in's panel, changed by `edit`.
+fn in_panel(stand: &StandIn, key: &str, edit: impl FnOnce(&mut Value)) {
+    let all = templates::all().unwrap();
+    let name = all.into_iter().find(|t| t.key() == key).unwrap().name;
+    let mut panel = stand.templates.lock().unwrap();
+    edit(panel.iter_mut().find(|t| t["name"] == name).unwrap());
+}
+
+fn replace(template: &mut Value, field: &str, from: &str, to: &str) {
+    let text = template[field].as_str().unwrap();
+    assert!(text.contains(from), "{field} has no {from}");
+    template[field] = json!(text.replacen(from, to, 1));
+}
+
+/// The names of the requests that changed the panel, which are then forgotten.
+fn writes(stand: &StandIn) -> Vec<String> {
+    stand
+        .asked
+        .lock()
+        .unwrap()
+        .drain(..)
+        .map(|(what, _, _)| what)
+        .collect()
+}
+
+#[tokio::test]
+async fn the_letters_are_listed_dry_then_created_marked_and_then_up_to_date() {
+    // Offline: nothing to ask, nothing changed.
+    let text = templates_command(&Config::default(), TemplatesArgs::default())
         .await
         .unwrap();
-    let text = String::from_utf8(out).unwrap();
-    let count = MailKind::ALL.len() * LOCALES.len() + MailKind::OWNER.len();
-    assert_eq!(
-        text.matches("would create DevTab.Dev: ").count(),
-        count,
-        "{text}"
-    );
-    assert!(text.contains("dry run"));
+    let made = |text: &str, verb: &str| text.matches(&format!("{verb} DevTab.Dev: ")).count();
+    assert_eq!(made(&text, "would create   "), count(), "{text}");
+    assert!(text.contains("dry run") && text.contains("nothing to compare"));
     assert!(
-        devtab_api::admin::mail_templates(&Config::default(), true, &mut Vec::new())
+        templates_command(&Config::default(), apply())
             .await
             .is_err(),
         "--apply needs an instance"
     );
 
     let (url, stand) = stand_in().await;
-    let dir = std::env::temp_dir().join(format!("devtab-mail-{}", std::process::id()));
-    std::fs::create_dir_all(&dir).unwrap();
-    let token = dir.join("token");
-    std::fs::write(&token, "tok3n\n").unwrap();
-    let mut listmonk = settings(&url, None);
-    listmonk.token_file = token;
-    let config = Config {
-        mail: MailSettings::Listmonk(listmonk),
-        ..Config::default()
-    };
-    let mut out = Vec::new();
-    devtab_api::admin::mail_templates(&config, true, &mut out)
-        .await
-        .unwrap();
-    let text = String::from_utf8(out).unwrap();
-    assert_eq!(
-        text.matches("created  DevTab.Dev: ").count(),
-        count,
-        "{text}"
-    );
+    let (config, dir) = instance(&url);
+    let text = templates_command(&config, apply()).await.unwrap();
+    assert_eq!(made(&text, "created        "), count(), "{text}");
     let line = text
         .lines()
         .find(|l| l.starts_with("DEVTAB_MAIL_LISTMONK_TEMPLATES="))
         .expect("the mapping");
     let mapping =
         devtab_api::mail::listmonk::parse_templates(line.split_once('=').unwrap().1).unwrap();
-    assert_eq!(mapping.len(), count);
+    assert_eq!(mapping.len(), count());
     assert_eq!(mapping.get("trial-started.en"), Some(&100));
     {
         let asked = stand.asked.lock().unwrap();
         let first = &asked[0].1;
         assert_eq!(first["type"], "tx");
         assert_eq!(first["name"], "DevTab.Dev: trial-started (en)");
-        assert!(
-            first["body"]
-                .as_str()
-                .unwrap()
-                .contains("{{ .Tx.Data.ends_on }}")
-        );
+        let body = first["body"].as_str().unwrap();
+        assert!(body.contains("{{ .Tx.Data.ends_on }}"));
+        assert!(body.contains(&format!(
+            "<meta name=\"devtab-mail\" content=\"trial-started.en; version={}; text={}\">",
+            versions::RELEASE,
+            text_of("trial-started.en")
+        )));
         assert!(!first["subject"].as_str().unwrap().is_empty());
     }
 
-    let mut out = Vec::new();
-    devtab_api::admin::mail_templates(&config, true, &mut out)
-        .await
-        .unwrap();
-    let text = String::from_utf8(out).unwrap();
-    assert_eq!(
-        text.matches("updated  DevTab.Dev: ").count(),
-        count,
-        "{text}"
-    );
+    // Again, dry or not: all up to date, and nothing is written.
+    writes(&stand);
+    for args in [TemplatesArgs::default(), apply()] {
+        let text = templates_command(&config, args).await.unwrap();
+        assert_eq!(made(&text, "up to date     "), count(), "{text}");
+        assert!(text.contains("DEVTAB_MAIL_LISTMONK_TEMPLATES=trial-started.en=100,"));
+        assert!(writes(&stand).is_empty());
+    }
     assert_eq!(
         stand.templates.lock().unwrap().len(),
-        count,
+        count(),
         "matched by name, none twice"
+    );
+    std::fs::remove_dir_all(&dir).unwrap();
+}
+
+#[tokio::test]
+async fn an_edit_in_the_panel_is_named_shown_and_kept_until_told_otherwise() {
+    let (url, stand) = stand_in().await;
+    let (config, dir) = instance(&url);
+    templates_command(&config, apply()).await.unwrap();
+    writes(&stand);
+    // One edited by hand, one gone, one from an earlier release: its text was other, its mark right.
+    in_panel(&stand, "welcome.de", |t| {
+        replace(t, "body", "</h1>", ", servus</h1>");
+    });
+    in_panel(&stand, "welcome.fr", |t| {
+        t["name"] = json!("Something else");
+    });
+    let all = templates::all().unwrap();
+    let mut earlier = all.into_iter().find(|t| t.key() == "welcome.es").unwrap();
+    earlier.subject = "Hola".to_owned();
+    earlier.text = mark::fingerprint(&earlier.key(), &earlier.subject, &earlier.body);
+    in_panel(&stand, "welcome.es", |t| {
+        t["subject"] = json!(earlier.subject);
+        t["body"] = json!(earlier.marked_as("0.0.1"));
+    });
+
+    let text = templates_command(&config, TemplatesArgs::default())
+        .await
+        .unwrap();
+    assert!(writes(&stand).is_empty(), "dry: only read");
+    let line = |text: &str, letter: &str| {
+        let name = format!("DevTab.Dev: welcome ({letter})");
+        text.lines().find(|l| l.contains(&name)).unwrap().to_owned()
+    };
+    assert!(line(&text, "de").starts_with("edited, kept"), "{text}");
+    assert!(line(&text, "fr").starts_with("would create"), "{text}");
+    assert!(line(&text, "es").starts_with("would update"), "{text}");
+    assert!(line(&text, "es").contains("since 0.0.1 wrote it"), "{text}");
+    assert!(text.contains(", servus</h1>"), "the edit is shown");
+    assert!(text.contains("    - Subject: Hola\n"), "and what changes");
+    assert!(text.contains(&format!("{} up to date", count() - 3)));
+    assert!(text.contains("--apply --overwrite --only welcome.de"));
+    assert!(
+        !text.contains("DEVTAB_MAIL_LISTMONK_TEMPLATES="),
+        "one is missing"
+    );
+
+    // Writes what needs it and leaves the edit.
+    let text = templates_command(&config, apply()).await.unwrap();
+    assert_eq!(writes(&stand).len(), 2, "{text}");
+    assert!(line(&text, "de").starts_with("edited, kept"), "{text}");
+    in_panel(&stand, "welcome.de", |t| {
+        assert!(t["body"].as_str().unwrap().contains(", servus</h1>"));
+    });
+
+    // One letter only, over its edit: the edit is shown once more, then gone.
+    let only = TemplatesArgs {
+        overwrite: true,
+        only: vec!["welcome.de".to_owned()],
+        ..apply()
+    };
+    let text = templates_command(&config, only).await.unwrap();
+    assert!(line(&text, "de").starts_with("overwrote"), "{text}");
+    assert!(text.contains(", servus</h1>"));
+    assert_eq!(text.matches("DevTab.Dev: ").count(), 1, "that one alone");
+    assert_eq!(writes(&stand).len(), 1);
+    let text = templates_command(&config, TemplatesArgs::default())
+        .await
+        .unwrap();
+    assert!(text.contains(&format!("{} up to date", count())), "{text}");
+
+    let unknown = TemplatesArgs {
+        only: vec!["welcome.it".to_owned()],
+        ..apply()
+    };
+    let err = templates_command(&config, unknown).await.unwrap_err();
+    assert!(err.to_string().contains("welcome.it: no such letter"));
+    std::fs::remove_dir_all(&dir).unwrap();
+}
+
+#[tokio::test]
+async fn a_panel_from_before_the_marks_gets_them_and_what_differs_is_kept() {
+    let (url, stand) = stand_in().await;
+    let (mut config, dir) = instance(&url);
+    // As the letters were loaded before: the text alone, one of them not ours any more.
+    for (id, template) in (1..).zip(templates::all().unwrap()) {
+        let body = match template.key().as_str() {
+            "admin-uninstall-feedback.en" => template
+                .body
+                .lines()
+                .filter(|line| !line.contains("System:"))
+                .fold(String::new(), |page, line| page + line + "\n"),
+            _ => template.body,
+        };
+        stand.templates.lock().unwrap().push(json!({
+            "id": id, "name": template.name, "type": "tx", "subject": template.subject,
+            "body": body,
+        }));
+    }
+    let text = templates_command(&config, TemplatesArgs::default())
+        .await
+        .unwrap();
+    assert!(
+        text.contains(&format!("1 differs, kept; {} would mark", count() - 1)),
+        "{text}"
+    );
+    let shown: Vec<&str> = text.lines().filter(|l| l.starts_with("    ")).collect();
+    assert_eq!(shown.len(), 1, "{shown:?}");
+    assert!(shown[0].starts_with("    + <li") && shown[0].contains("System:"));
+
+    // Another product's template is none of ours, whatever it holds.
+    stand.templates.lock().unwrap().push(json!({
+        "id": 900, "name": "Another product: hello", "type": "tx", "body": null,
+    }));
+
+    // One letter first, then the rest: the one that differs stays as it is.
+    let one = TemplatesArgs {
+        only: vec!["welcome.en".to_owned()],
+        ..apply()
+    };
+    templates_command(&config, one).await.unwrap();
+    assert_eq!(writes(&stand).len(), 1);
+    templates_command(&config, apply()).await.unwrap();
+    assert_eq!(writes(&stand).len(), count() - 2);
+    in_panel(&stand, "admin-uninstall-feedback.en", |t| {
+        assert!(!t["body"].as_str().unwrap().contains("devtab-mail"));
+    });
+
+    // A letter the settings send with another template is named.
+    if let MailSettings::Listmonk(settings) = &mut config.mail {
+        settings.templates = BTreeMap::from([
+            ("trial-started.en".to_owned(), 1),
+            ("trial-started.ru".to_owned(), 400),
+        ]);
+    }
+    let text = templates_command(&config, TemplatesArgs::default())
+        .await
+        .unwrap();
+    assert!(
+        text.contains("another template than the one of their name: trial-started.ru\n"),
+        "{text}"
     );
     std::fs::remove_dir_all(&dir).unwrap();
 }

@@ -17,7 +17,7 @@ use devtab_api::config::Env;
 use devtab_api::licence::keylist;
 use devtab_api::licence::signer::Signer;
 use devtab_api::store::audit;
-use devtab_api::{AppState, Config, Store, jobs, telemetry};
+use devtab_api::{AppState, Config, Store, jobs, telemetry, versions};
 use serde_json::json;
 use time::OffsetDateTime;
 use tokio::io::{AsyncReadExt as _, AsyncWriteExt as _};
@@ -62,11 +62,7 @@ fn main() -> ExitCode {
     let cli = Cli::parse();
     match cli.command {
         Command::Version => {
-            println!(
-                "devtab-api {} ({})",
-                env!("CARGO_PKG_VERSION"),
-                option_env!("DEVTAB_BUILD_SHA").unwrap_or("dev")
-            );
+            println!("devtab-api {} ({})", versions::RELEASE, versions::COMMIT);
             ExitCode::SUCCESS
         }
         Command::Openapi => match devtab_api::http::internal::openapi().to_pretty_json() {
@@ -103,10 +99,10 @@ fn main() -> ExitCode {
             admin::stripe_portal(&config, &file, apply, &mut std::io::stdout().lock()).await
         }),
         Command::Admin {
-            command: AdminCommand::Mail(MailCommand::Templates { apply }),
+            command: AdminCommand::Mail(MailCommand::Templates(args)),
         } => run(async move {
             let config = Config::from_env()?;
-            admin::mail_templates(&config, apply, &mut std::io::stdout().lock()).await
+            admin::mail_templates(&config, &args, &mut std::io::stdout().lock()).await
         }),
         Command::Admin { command } => run(admin_db(command)),
     }
@@ -399,9 +395,13 @@ async fn serve(emergency_key: bool) -> anyhow::Result<()> {
         env = ?config.env,
         kid = state.signer.kid(),
         sign_in = state.auth.is_some(),
-        version = env!("CARGO_PKG_VERSION"),
+        version = versions::RELEASE,
         "api started"
     );
+    // The letters are loaded into listmonk by hand after a release: the log says when they were not.
+    if let devtab_api::mail::MailSettings::Listmonk(settings) = &config.mail {
+        tokio::spawn(devtab_api::mail::panel::log_standing(settings.clone()));
+    }
 
     let (stop_tx, stop_rx) = watch::channel(());
     let scheduler = jobs::scheduler::spawn(state.clone(), stop_rx.clone());

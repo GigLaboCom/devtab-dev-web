@@ -21,6 +21,10 @@ use crate::config::{Config, Env};
 use crate::licence::key;
 use crate::licence::keylist::{self, Roots};
 use crate::licence::signer::{self, Signer};
+use crate::mail::MailSettings;
+use crate::mail::listmonk::{Listmonk, ListmonkSettings};
+use crate::mail::panel::{self, Letter};
+use crate::mail::templates::{self, Template};
 use crate::payments::PaymentProvider;
 use crate::payments::stripe::switch::PortalPlans;
 use crate::payments::stripe::{self, CheckoutUi, StripeProvider, keys::WebhookSecret};
@@ -28,6 +32,7 @@ use crate::plans::catalogue::CatalogueSettings;
 use crate::plans::{file as plans_file, sync as plans_sync};
 use crate::store::licences::{LicenceRow, NewLicence};
 use crate::store::{audit, installations, licences, plans, users};
+use crate::versions;
 
 #[derive(Debug, Subcommand)]
 pub enum AdminCommand {
@@ -57,16 +62,32 @@ pub enum AdminCommand {
 
 #[derive(Debug, Subcommand)]
 pub enum MailCommand {
-    /// Create or update the listmonk transactional templates of every kind
-    /// and language (built into the binary from mail/listmonk/), matched by
-    /// name, and print `DEVTAB_MAIL_LISTMONK_TEMPLATES` for the deploy
-    /// configuration. Without `--apply` it only reads (the instance, when
-    /// `DEVTAB_MAIL=listmonk` names one) and says what it would do. It changes
-    /// listmonk alone, nothing in the database.
-    Templates {
-        #[arg(long)]
-        apply: bool,
-    },
+    /// Compare the listmonk transactional templates of every kind and
+    /// language, matched by name, with the letters built into the binary
+    /// (mail/listmonk/), and print `DEVTAB_MAIL_LISTMONK_TEMPLATES` for the
+    /// deploy configuration. For each letter: up to date, ours has changed,
+    /// edited in the panel by hand, without a mark, or missing, and the lines
+    /// that differ. Without `--apply` it only reads (the instance, when
+    /// `DEVTAB_MAIL=listmonk` names one). It changes listmonk alone, nothing
+    /// in the database.
+    Templates(TemplatesArgs),
+}
+
+#[derive(Debug, Clone, Default, clap::Args)]
+pub struct TemplatesArgs {
+    /// Create the missing letters, update those whose text we changed, and
+    /// mark those without a mark. A letter whose text in the panel is not
+    /// the one we wrote is kept and named.
+    #[arg(long)]
+    pub apply: bool,
+    /// Write also over the letters edited in the panel, and over those that
+    /// differ without a mark to say who changed them.
+    #[arg(long)]
+    pub overwrite: bool,
+    /// These letters only, `<kind>.<locale>`, comma-separated
+    /// (`welcome.en,welcome.ru`).
+    #[arg(long, value_name = "LETTER", value_delimiter = ',')]
+    pub only: Vec<String>,
 }
 
 #[derive(Debug, Subcommand)]
@@ -893,69 +914,123 @@ pub async fn stripe_portal(
     Ok(())
 }
 
-/// `admin mail templates [--apply]`: the listmonk templates of every kind and
-/// language, created or updated by name, and the mapping for
-/// `DEVTAB_MAIL_LISTMONK_TEMPLATES`. Without `apply`, reads only.
+/// `admin mail templates [--apply] [--overwrite] [--only …]`: how each of
+/// the panel's letters stands to ours (`mail::panel`), the writes that
+/// `apply` allows, and the mapping for `DEVTAB_MAIL_LISTMONK_TEMPLATES`.
+/// Without `apply`, reads only.
 pub async fn mail_templates(
     config: &Config,
-    apply: bool,
+    args: &TemplatesArgs,
     out: &mut dyn Write,
 ) -> anyhow::Result<()> {
-    use crate::mail::listmonk::{ApiToken, Listmonk};
-    use crate::mail::{MailSettings, templates};
-
-    let wanted = templates::all()?;
-    let instance = match &config.mail {
-        MailSettings::Listmonk(settings) => Some(Listmonk::new(
-            &settings.url,
-            &settings.api_user,
-            ApiToken::read(&settings.token_file)?,
-        )?),
-        _ if apply => bail!(
+    let keys: Vec<String> = templates::keys()
+        .into_iter()
+        .map(|(kind, locale)| format!("{kind}.{locale}"))
+        .collect();
+    if let Some(unknown) = args.only.iter().find(|key| !keys.contains(key)) {
+        bail!(
+            "--only {unknown}: no such letter; the letters are {}",
+            keys.join(", ")
+        );
+    }
+    let settings = match &config.mail {
+        MailSettings::Listmonk(settings) => Some(settings),
+        _ if args.apply => bail!(
             "--apply needs DEVTAB_MAIL=listmonk with DEVTAB_MAIL_LISTMONK_URL, _API_USER and \
              _API_TOKEN_FILE"
         ),
         _ => None,
     };
-    let existing = match &instance {
-        Some(listmonk) => listmonk.tx_templates().await?,
-        None => BTreeMap::default(),
-    };
-    let mut mapping = Vec::new();
-    for template in &wanted {
-        let found = existing.get(&template.name).copied();
-        let verb = match (found, apply) {
-            (Some(_), true) => "updated ",
-            (None, true) => "created ",
-            (Some(_), false) => "would update",
-            (None, false) => "would create",
-        };
-        let id = match (&instance, apply) {
-            (Some(listmonk), true) => Some(
-                listmonk
-                    .put_tx_template(found, &template.name, &template.subject, &template.body)
-                    .await?,
-            ),
-            _ => found,
-        };
+    let instance = settings.map(Listmonk::connect).transpose()?;
+    let stored = if let Some(listmonk) = &instance {
+        listmonk.tx_templates().await?
+    } else {
         writeln!(
             out,
-            "{verb} {} ({} chars){}",
-            template.name,
-            template.body.len(),
-            id.map(|id| format!(" #{id}")).unwrap_or_default()
+            "DEVTAB_MAIL names no listmonk: nothing to compare the letters with"
         )?;
-        if let Some(id) = id {
-            mapping.push(format!("{}.{}={id}", template.kind, template.locale));
+        BTreeMap::default()
+    };
+
+    let mut letters = panel::compare(stored)?;
+    let mut counts: BTreeMap<&str, usize> = BTreeMap::new();
+    let mut kept = Vec::new();
+    for letter in &mut letters {
+        let key = letter.template.key();
+        if !args.only.is_empty() && !args.only.contains(&key) {
+            continue;
+        }
+        let written = letter.standing.is_written(args.overwrite);
+        if let (Some(listmonk), true, true) = (&instance, args.apply, written) {
+            let Template { name, subject, .. } = &letter.template;
+            let body = letter.template.marked();
+            letter.id = Some(
+                listmonk
+                    .put_tx_template(letter.id, name, subject, &body)
+                    .await?,
+            );
+        }
+        let verb = letter.standing.verb(args.apply, args.overwrite);
+        *counts.entry(verb).or_default() += 1;
+        if verb.ends_with("kept") {
+            kept.push(key);
+        }
+        writeln!(
+            out,
+            "{verb:<15} {}{}: {}",
+            letter.template.name,
+            letter.id.map(|id| format!(" #{id}")).unwrap_or_default(),
+            letter.why()
+        )?;
+        for line in letter.difference() {
+            writeln!(out, "    {line}")?;
         }
     }
-    if mapping.len() == wanted.len() {
-        writeln!(out, "DEVTAB_MAIL_LISTMONK_TEMPLATES={}", mapping.join(","))?;
-    } else if !apply {
+
+    let counts: Vec<String> = counts
+        .iter()
+        .map(|(verb, n)| format!("{n} {verb}"))
+        .collect();
+    writeln!(out, "release {}: {}", versions::RELEASE, counts.join("; "))?;
+    if !kept.is_empty() {
         writeln!(
             out,
-            "dry run: nothing changed; --apply creates and updates them"
+            "kept: {0}. `-` is the panel's line, `+` ours. To keep an edit, copy it into \
+             mail/listmonk/; to write ours over it: --apply --overwrite --only {0}",
+            kept.join(",")
         )?;
+    }
+    if let Some(settings) = settings {
+        mail_mapping(settings, &letters, out)?;
+    }
+    if !args.apply {
+        writeln!(out, "dry run: nothing changed; --apply writes")?;
+    }
+    Ok(())
+}
+
+/// The setting that sends each letter with the template of its name, once
+/// the panel has them all, and the letters sent with another one now.
+fn mail_mapping(
+    settings: &ListmonkSettings,
+    letters: &[Letter],
+    out: &mut dyn Write,
+) -> anyhow::Result<()> {
+    let another = panel::sent_with_another(settings, letters);
+    if !another.is_empty() {
+        writeln!(
+            out,
+            "DEVTAB_MAIL_LISTMONK_TEMPLATES sends these with another template than the one of \
+             their name: {}",
+            another.join(",")
+        )?;
+    }
+    let mapping: Option<Vec<String>> = letters
+        .iter()
+        .map(|letter| Some(format!("{}={}", letter.template.key(), letter.id?)))
+        .collect();
+    if let Some(mapping) = mapping {
+        writeln!(out, "DEVTAB_MAIL_LISTMONK_TEMPLATES={}", mapping.join(","))?;
     }
     Ok(())
 }

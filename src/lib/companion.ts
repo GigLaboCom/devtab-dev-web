@@ -1,17 +1,20 @@
 /**
  * The companion's release the site offers: its version and the archives of
- * its GitHub release (`devtab-<version>-<system>-<processor>`). One place:
- * the home page's download section reads it, and the install page's
- * Markdown names it `{{COMPANION_VERSION}}` (src/lib/docs/placeholders.ts),
- * never by its number (tests/docs.test.ts). A release of the companion
- * changes `companionVersion` and nothing else, once the release is out, not
- * before: the links must lead to files that exist.
+ * its GitHub release (`devtab-<version>-<system>-<processor>`). The number is
+ * written once, `companion` in config/versions.json, which the API's letters
+ * read too (api/src/versions.rs): the home page's download section takes it
+ * from here, and the install page's Markdown names it
+ * `{{COMPANION_VERSION}}` (src/lib/docs/placeholders.ts), never by its number
+ * (tests/versions.test.ts). A release of the companion changes that file and
+ * nothing else, once the release is out, not before: the links must lead to
+ * files that exist.
  *
  * Pure (no Astro): the tests read it too.
  */
+import versions from '../../config/versions.json' with { type: 'json' };
 import { repos } from './repos.ts';
 
-export const companionVersion = '0.3.0';
+export const companionVersion: string = versions.companion;
 
 const release = `${repos.companion}/releases/download/v${companionVersion}`;
 

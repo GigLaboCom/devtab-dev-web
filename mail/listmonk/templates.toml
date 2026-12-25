@@ -1,8 +1,8 @@
 # The transactional templates of listmonk, one per kind of mail and language
 # (api/src/mail/): the subject of each; the body is <kind>.<locale>.html next to
-# this file. `devtab-api admin mail templates` creates or updates them in an
-# instance (named "DevTab.Dev: <kind> (<locale>)") and prints the ids for
-# DEVTAB_MAIL_LISTMONK_TEMPLATES. Skeletons: the texts await the owner; de, es, fr
+# this file. `devtab-api admin mail templates` compares them with an instance's
+# (named "DevTab.Dev: <kind> (<locale>)"), loads those that changed and prints
+# the ids for DEVTAB_MAIL_LISTMONK_TEMPLATES. Skeletons: the texts await the owner; de, es, fr
 # and pt-BR are working translations of the English ones.
 
 [trial-started]

@@ -103,7 +103,7 @@ impl Turnstile {
     pub fn new(api_url: &str, secret: TurnstileSecret) -> anyhow::Result<Self> {
         let http = reqwest::Client::builder()
             .timeout(ATTEMPT_TIMEOUT)
-            .user_agent(concat!("devtab-api/", env!("CARGO_PKG_VERSION")))
+            .user_agent(crate::versions::user_agent())
             .build()
             .context("building the HTTP client")?;
         Ok(Self {

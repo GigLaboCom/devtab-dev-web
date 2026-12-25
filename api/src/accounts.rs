@@ -159,7 +159,7 @@ impl Accounts {
     pub fn with_key(auth_url: &str, key: SecretKey, site_url: &str) -> anyhow::Result<Self> {
         let http = reqwest::Client::builder()
             .timeout(TIMEOUT)
-            .user_agent(concat!("devtab-api/", env!("CARGO_PKG_VERSION")))
+            .user_agent(crate::versions::user_agent())
             .build()
             .context("building the HTTP client")?;
         Ok(Self {
