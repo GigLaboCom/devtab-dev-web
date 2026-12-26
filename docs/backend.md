@@ -699,21 +699,31 @@ them through the Rust list check.
 
 `contract/licence-v1/verifier/` and `extension-vectors.json` are byte copies
 of the extension's side: its token check and state function
-(`packages/licence/lib/{verify,state,base64url,types}.ts`), its test vectors,
-and the contract's rules as code (`scripts/mock-backend/contract.mjs`).
+(`packages/licence/lib/{verify,state,base64url,types}.ts`), its test
+vectors, and the contract's rules as code
+(`scripts/mock-backend/contract.mjs`).
 `script/contract-sync <path to a clone of the extension>` (or
-`DEVTAB_EXTENSION_DIR=<path>`) refreshes them and records their checksums in
-`SOURCES.sha256`; nothing is imported from that repository otherwise.
+`DEVTAB_EXTENSION_DIR=<path>`) refreshes them from the extension's newest
+release (a tag `v1.2.3`; another one can be named after the path), records
+it in `contract/extension-release` and their checksums in `SOURCES.sha256`;
+nothing is imported from that repository otherwise. Only a release is
+copied: what people run is what the server must keep to.
 `pnpm test:contract` runs the backend's tokens and the extension's own
 vectors through the copied check and state function, holds the issued claims
 to the contract's issuing rules case by case, and the copies to their
-checksums (`script/contract-sync --check` checks only the last). The
-extension's modules import each other without file extensions; the test
-resolves those with Node's own resolve hook (`node:module`), so the copies
-stay as they are and no dependency is added. `cargo test --test contract`
-runs the extension's vectors through the server's check. The token's `term`
-and `renews` (a subscription's billing period and whether it renews) are among
-the issued claims the vectors cover.
+checksums (`script/contract-sync --check` checks only the last). A checksum
+says that nobody edited a copy, not that the extension still has the same
+file, so the copies are also compared with the extension's repository on
+GitHub: in `ci.yml` with the recorded release (`--check-release`), which
+does not move, so that nothing the extension does later turns a pull request
+here red; and once a day, in `released.yml`, with its newest release
+(`--check-latest`), which fails when that one changed any of these files and
+says what to run. The extension's modules import each other without file
+extensions; the test resolves those with Node's own resolve hook
+(`node:module`), so the copies stay as they are and no dependency is added.
+`cargo test --test contract` runs the extension's vectors through the
+server's check. The token's `term` and `renews` (a subscription's billing
+period and whether it renews) are among the issued claims the vectors cover.
 
 `contract/plans-v1/` is the contract of `GET /v1/plans`: the JSON Schema of
 its answer, `server-catalogs.json` (answers this server builds from the
@@ -763,7 +773,7 @@ writes `server-catalogs.json` again.
 | `script/local-stack`                | API + site with the site at http://127.0.0.1:4321 and Stripe's sandbox: the whole purchase loop on this machine                            |
 | `node script/e2e-local-loop.mjs`    | That loop in Playwright with the local-licence extension build: buy, connect, manage, trial                                                |
 | `script/sqlx-prepare`               | Writes the queries' offline data, `.sqlx/`, from the local database (`--check` compares)                                                   |
-| `script/contract-sync <path>`       | Copies the extension's side of the contracts into `contract/*-v1/` (`--check` compares)                                                    |
+| `script/contract-sync <path>`       | Copies the extension's side of the contracts from its newest release (`--check`, `--check-release`, `--check-latest` compare)              |
 | `script/gen`                        | Writes `contract/internal-openapi.json` and `src/lib/api/schema.gen.ts` (`--check` compares)                                               |
 | `pnpm test:contract`                | The contract tests on the extension's side: tokens and catalogues through the copied modules                                               |
 | `script/api-check`                  | fmt, clippy with `-D warnings`, the tests (with the database), the `.sqlx/` check, `cargo deny`                                            |
@@ -1016,8 +1026,14 @@ git tag -a api-v0.1.0 -m "API v0.1.0" && git push origin api-v0.1.0
 ```
 
 It first scans the history for secrets and runs `cargo fmt` and `clippy`
-(the tests with the database are `ci.yml`'s: tag a commit whose ci passed);
-the image is tagged `0.1.0`, `0.1`, `0`, `latest` and `sha-<commit>`, and the
+(the tests with the database are `ci.yml`'s: tag a commit whose ci passed).
+Every pull request and every push to `main` builds the same image, for the
+same platform, without publishing it, and starts its binary (`ci.yml`, job
+`api-image`): a file `api/Dockerfile` does not copy shows there. That job
+keeps the layer of the compiled crates in GitHub's cache; the published image
+does not use it.
+
+The image is tagged `0.1.0`, `0.1`, `0`, `latest` and `sha-<commit>`, and the
 binary is told the same number and commit (build arguments
 `DEVTAB_BUILD_VERSION` and `DEVTAB_BUILD_SHA`; `devtab-api version`, the
 `api started` line, the letters; `dev` in any other build): the tag is the one
@@ -1072,6 +1088,7 @@ config/                   root-keys.json (the trusted root public keys), key-pla
 deploy/                   api.env.example and web.env.example: every setting, the defaults commented out
 contract/licence-v1/      the licence contract: schemas, errors, vectors, the copied verifier, its test
 contract/plans-v1/        the plans contract: the answer's schema, server catalogues, the copied reader, its test
+contract/extension-release  the extension's release the two contracts' copies are from
 contract/internal-openapi.json  the internal listener's OpenAPI document (script/gen)
 supabase/config.toml      the local Supabase stack: ports, the Data API, Auth
 mail/listmonk/            the API's mail templates for listmonk, a skeleton of every kind in the site's six languages
@@ -1079,8 +1096,12 @@ supabase/templates/       Auth's mails: sign-in or confirmation, password reset 
                           purchase (the site's six languages)
 supabase/migrations/      SQL migrations, forward only
 script/                   db-up, db-migrate, db-reset, auth-up, api-dev, licence-root, site-server, api-check, check-all,
-                          check-migrations, sqlx-prepare, contract-sync, gen, e2e-sign-in.ts, layout-check.ts;
+                          check-migrations, sqlx-prepare, contract-sync, gen, e2e-sign-in.ts, layout-check.ts,
+                          auth-mails.ts (a hosted project's Auth mails against ours);
                           lib/supabase.sh
-.github/workflows/ci.yml  CI: secret scan, the site and the contract tests, the migrations check, the API and the
-                          generated files, sign-in end to end
+.github/workflows/ci.yml  CI: secret scan, the site and the contract tests, the contracts' copies against the
+                          extension's release, the migrations check, the API and the generated files, sign-in end to
+                          end, the images (built, not published)
+.github/workflows/released.yml  once a day: the companion's latest release against config/versions.json, the
+                          contracts' copies against the extension's newest release
 ```

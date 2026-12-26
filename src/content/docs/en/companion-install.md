@@ -333,7 +333,7 @@ On Windows, in PowerShell:
 ```
 
 `devtab doctor` checks the companion, the browser host files and the extension ids they allow, the programs and the
-permissions of the companion's folders. Every line that is not `ok` says what to do. In version {{COMPANION_VERSION}} a fresh
+permissions of the companion's folders. Every line that is not `ok` says what to do. A fresh
 install also shows a few `warn` lines that need nothing from you: `relay check` and `open-with helper check`
 («development build»), `confirmation window` («not in this version»), on Linux `deletions` (no Trash), and
 `development extension id` when you gave `--extension-id`.

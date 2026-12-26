@@ -1,5 +1,6 @@
 # Publishes the site's image, and only from a version tag: push `v1.2.3` and
-# this scans the history for secrets, runs the site's checks, then builds
+# this scans the history for secrets, runs the site's checks, asks GitHub
+# whether the companion's downloads the site names are there, then builds
 # ghcr.io/giglabocom/devtab-dev-web for linux/arm64 (the cluster is arm64), natively and pushes
 # it as {1.2.3, 1.2, 1, latest, sha-<commit>}, with OCI labels, provenance
 # and an SBOM. No branch, pull request or manual run publishes anything.
@@ -71,9 +72,28 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm check
 
+  # An image is not built with links that lead nowhere, or with a companion
+  # more than a day behind its latest release.
+  companion:
+    name: companion
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+      - name: The site names the companion's latest release
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node script/companion-release.ts
+
   image:
     name: image
-    needs: [secrets, site]
+    needs: [secrets, site, companion]
     runs-on: ubuntu-24.04-arm
     timeout-minutes: 45
     permissions:

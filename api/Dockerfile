@@ -16,11 +16,26 @@
 
 ARG RUST_VERSION=1.94.1
 
-FROM rust:${RUST_VERSION}-slim-bookworm AS build
+# The crates the API is built on, compiled with an empty API in its place: a
+# layer that changes only with Cargo.lock, the manifests or the toolchain, so
+# that a build whose cache has it (.github/workflows/ci.yml) compiles the API
+# alone. The empty API's own output goes: Cargo tells what is new by the
+# files' times, and a checkout's may be older than it.
+FROM rust:${RUST_VERSION}-slim-bookworm AS crates
 WORKDIR /src
+ENV CARGO_TERM_COLOR=never
+COPY rust-toolchain.toml Cargo.toml Cargo.lock ./
+COPY api/Cargo.toml ./api/
+RUN --mount=type=cache,target=/usr/local/cargo/registry,sharing=locked \
+    mkdir api/src && touch api/src/lib.rs && echo 'fn main() {}' > api/src/main.rs \
+    && cargo build --locked --release -p devtab-api --bin devtab-api \
+    && cargo clean --release -p devtab-api \
+    && rm -r api/src
+
+FROM crates AS build
 # Queries are checked against .sqlx/, not a live database.
-ENV SQLX_OFFLINE=true CARGO_TERM_COLOR=never
-COPY rust-toolchain.toml Cargo.toml Cargo.lock clippy.toml LICENSE.md ./
+ENV SQLX_OFFLINE=true
+COPY clippy.toml LICENSE.md ./
 COPY .sqlx ./.sqlx
 COPY api ./api
 COPY config ./config
@@ -29,9 +44,9 @@ COPY contract ./contract
 ARG DEVTAB_BUILD_VERSION=dev
 ARG DEVTAB_BUILD_SHA=dev
 RUN --mount=type=cache,target=/usr/local/cargo/registry,sharing=locked \
-    --mount=type=cache,target=/src/target,sharing=locked \
     cargo build --locked --release -p devtab-api --bin devtab-api \
-    && cp target/release/devtab-api /devtab-api
+    && cp target/release/devtab-api /devtab-api \
+    && rm -r target
 
 # glibc and CA roots, no shell; runs as UID/GID 65532.
 FROM gcr.io/distroless/cc-debian12:nonroot

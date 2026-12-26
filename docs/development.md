@@ -158,6 +158,7 @@ src/brand/                the owner's mark (icon-16/48/128.svg, as the extension
 script/tool-docs-sync.ts  brings the extension's tool documentation into tool-docs/ (or checks the copies)
 script/tool-web-sync.ts   brings the extension's live tools into public/live/ (or checks the copies)
 script/live-heights.ts    measures the room each live tool takes on its page (src/styles/live-heights.css)
+script/companion-release.ts  asks GitHub whether the site names the companion's latest release
 script/icons.ts           writes the icon set and the share cards into public/ from src/brand/
 .claude/skills/           the project's skills: structured data, llms.txt, twins, share cards, the page checklist
 tests/                    node:test, from the sources and from the build (dist/client/)

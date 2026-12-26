@@ -1,13 +1,22 @@
 #!/usr/bin/env bash
 #
-# The extension's side of the contracts, copied byte for byte, with the
-# checksums of the copies in each contract's SOURCES.sha256. Nothing is
-# imported from the extension's repository at build or test time: these
-# copies are all there is, refreshed by hand with this script.
+# The extension's side of the contracts, copied byte for byte from a release
+# of the extension, which contract/extension-release names, with the checksums
+# of the copies in each contract's SOURCES.sha256. Nothing is imported from the
+# extension's repository at build or test time: these copies are all there is,
+# refreshed by hand with this script.
 #
-#   script/contract-sync <path to a clone of the extension>   copy and record
-#   DEVTAB_EXTENSION_DIR=<path> script/contract-sync          the same
-#   script/contract-sync --check                              compare the copies with the records
+#   script/contract-sync <extension> [<release>]   copy and record: from a clone's path or a git address,
+#                                                  its newest release (tag v1.2.3) or the one named
+#   DEVTAB_EXTENSION_DIR=<path> script/contract-sync   the same
+#   script/contract-sync --check                   compare the copies with their checksums; no network
+#   script/contract-sync --check-release           with the extension's files at the recorded release (ci.yml)
+#   script/contract-sync --check-latest            with those of its newest release (released.yml, daily)
+#
+# Only a release is ever copied or compared with, never the extension's main:
+# what people run is what the server must keep to, and a tag does not move. So
+# a change over there turns nothing red here until it is released, and then
+# only the daily check, and only when it changed one of these files.
 #
 # What is copied:
 #   contract/licence-v1/
@@ -38,6 +47,9 @@ sha256() {
 # Each contract: its folder, the folders and files of copies in it, and
 # "source in the extension's clone:copy in the folder" pairs.
 contracts=(licence-v1 plans-v1)
+# The release of the extension the copies are from, `v1.2.3`.
+release_file="$root/contract/extension-release"
+extension_url="${DEVTAB_EXTENSION_URL:-https://github.com/GigLaboCom/devtab-dev-extension}"
 copies_licence_v1=(verifier extension-vectors.json)
 files_licence_v1=(
   "packages/licence/lib/verify.ts:verifier/verify.ts"
@@ -99,17 +111,102 @@ check() {
   echo "contract-sync: the copies match SOURCES.sha256"
 }
 
-copy() {
-  local clone="$1" contract dir entry source target copied list
+# The extension's newest release at `$1`, by number: its other tags are not releases of the extension.
+newest_release() {
+  local newest
+  newest="$(git ls-remote --tags --refs --sort=v:refname "$1" 'v*' | sed -n 's|.*refs/tags/\(v[0-9]*\.[0-9]*\.[0-9]*\)$|\1|p' | tail -1)"
+  if [[ -z "$newest" ]]; then
+    echo "contract-sync: no release (a tag v1.2.3) at $1; is it the extension's repository?" >&2
+    exit 1
+  fi
+  printf '%s\n' "$newest"
+}
+
+# The files of the contracts at release `$2` of the extension at `$1`, into the folder `$3`, as `<contract>/<copy>`.
+fetch() {
+  local from="$1" release="$2" into="$3" contract entry source target list sources=()
+  if [[ ! "$release" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+    echo "contract-sync: $release is not a release of the extension (v1.2.3): only a release is copied" >&2
+    exit 1
+  fi
+  # A clone on this machine as an address, so that its history is not copied. From GitHub only the files asked for come,
+  # all at once.
+  if [[ -d "$from" ]]; then from="file://$(cd "$from" && pwd)"; fi
+  if ! git clone --quiet --no-checkout --depth 1 --filter=blob:none --branch "$release" "$from" "$into/clone" 2>"$into/log"; then
+    cat "$into/log" >&2
+    echo "contract-sync: could not read $release from $from" >&2
+    exit 1
+  fi
+  for contract in "${contracts[@]}"; do
+    list_of files "$contract"
+    for entry in "${list[@]}"; do sources+=("${entry%%:*}"); done
+  done
+  if ! git -C "$into/clone" checkout --quiet "$release" -- "${sources[@]}" 2>"$into/log"; then
+    cat "$into/log" >&2
+    echo "contract-sync: the extension $release lacks a file of the contracts; if it moved, name its new place in script/contract-sync" >&2
+    exit 1
+  fi
   for contract in "${contracts[@]}"; do
     list_of files "$contract"
     for entry in "${list[@]}"; do
-      if [[ ! -f "$clone/${entry%%:*}" ]]; then
-        echo "contract-sync: ${entry%%:*} is missing in $clone; is it a clone of the extension?" >&2
-        exit 1
+      IFS=: read -r source target <<<"$entry"
+      mkdir -p "$(dirname "$into/$contract/$target")"
+      cp "$into/clone/$source" "$into/$contract/$target"
+    done
+  done
+}
+
+# The recorded release, `v1.2.3`.
+recorded_release() {
+  if [[ ! -s "$release_file" ]]; then
+    echo "contract-sync: contract/extension-release is missing; run script/contract-sync <extension clone>" >&2
+    exit 1
+  fi
+  cat "$release_file"
+}
+
+# The copies against the extension's files at release `$1`; every one that differs is named, with its lines.
+compare() {
+  local release="$1" contract entry target list status=0
+  fetch "$extension_url" "$release" "$tmp"
+  for contract in "${contracts[@]}"; do
+    list_of files "$contract"
+    for entry in "${list[@]}"; do
+      target="${entry#*:}"
+      if ! diff -u --label "extension $release: ${entry%%:*}" --label "contract/$contract/$target" \
+        "$tmp/$contract/$target" "$root/contract/$contract/$target"; then
+        status=1
       fi
     done
   done
+  return $status
+}
+
+check_release() {
+  local release
+  release="$(recorded_release)"
+  if ! compare "$release"; then
+    echo "contract-sync: the copies above are not the extension's at $release, which contract/extension-release names; never edit them by hand: run script/contract-sync $extension_url $release" >&2
+    exit 1
+  fi
+  echo "contract-sync: the copies are the extension's at $release"
+}
+
+check_latest() {
+  local release recorded
+  recorded="$(recorded_release)"
+  release="$(newest_release "$extension_url")"
+  if ! compare "$release"; then
+    echo "contract-sync: the extension $release changed its side of the contracts, and the copies are of $recorded: run script/contract-sync $extension_url, then pnpm test:contract, and commit" >&2
+    exit 1
+  fi
+  echo "contract-sync: the copies (of $recorded) are the same as in the extension's newest release, $release"
+}
+
+copy() {
+  local from="$1" release="${2:-}" contract dir entry target copied list
+  if [[ -z "$release" ]]; then release="$(newest_release "$from")"; fi
+  fetch "$from" "$release" "$tmp"
   for contract in "${contracts[@]}"; do
     dir="$root/contract/$contract"
     list_of copies "$contract"
@@ -117,22 +214,29 @@ copy() {
     copied=()
     list_of files "$contract"
     for entry in "${list[@]}"; do
-      IFS=: read -r source target <<<"$entry"
+      target="${entry#*:}"
       mkdir -p "$(dirname "$dir/$target")"
-      cp "$clone/$source" "$dir/$target"
+      cp "$tmp/$contract/$target" "$dir/$target"
       chmod 644 "$dir/$target"
       copied+=("$target")
-      echo "copied $source -> contract/$contract/$target"
+      echo "copied ${entry%%:*} -> contract/$contract/$target"
     done
     (cd "$dir" && sha256 "${copied[@]}" | LC_ALL=C sort -k2 >SOURCES.sha256)
     echo "wrote contract/$contract/SOURCES.sha256"
   done
+  printf '%s\n' "$release" >"$release_file"
+  echo "the copies are of the extension $release (contract/extension-release)"
 }
 
-usage() { sed -n '3,28p' "$0" | sed 's/^# \{0,1\}//'; }
+tmp="$(mktemp -d)"
+trap 'rm -rf "$tmp"' EXIT
+
+usage() { sed -n '3,37p' "$0" | sed 's/^# \{0,1\}//'; }
 
 case "${1:-}" in
   --check) check ;;
+  --check-release) check_release ;;
+  --check-latest) check_latest ;;
   -h | --help) usage ;;
   "")
     if [[ -n "${DEVTAB_EXTENSION_DIR:-}" ]]; then
@@ -142,5 +246,9 @@ case "${1:-}" in
       exit 1
     fi
     ;;
-  *) copy "$1" ;;
+  -*)
+    echo "contract-sync: no option $1" >&2
+    exit 1
+    ;;
+  *) copy "$1" "${2:-}" ;;
 esac
