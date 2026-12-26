@@ -82,6 +82,17 @@ test('the catalogue check reports a name every language keeps, dropped or transl
   ]);
 });
 
+test('the catalogue check reports a translation whose passages for Firefox are not the source’s', () => {
+  const en = {
+    a: 'Chrome<!-- firefox --> or Firefox<!-- /firefox -->',
+    b: '<!-- firefox -->Two<!-- /firefox --> words',
+  };
+  const xx = { a: 'Chrome oder Firefox', b: 'Worte<!-- firefox -->, zwei<!-- /firefox -->' };
+  assert.deepEqual(catalogueProblems({ en, xx }, ['en', 'xx'], 'en'), [
+    'xx: a marks its passages nowhere, not as en does (src/lib/firefox.ts)',
+  ]);
+});
+
 test('templates carry no user-visible text of their own', () => {
   const offenders = astroFiles(src).flatMap(file =>
     literalText(readFileSync(file, 'utf8')).map(text => `${file.slice(src.length)}: ${text}`),

@@ -19,7 +19,7 @@ import { fill, localeStaticPaths, messages, type Locale } from '../../i18n';
 import { companionChecksums, companionSystems, companionVersion, installCommand } from '../../lib/companion';
 import { docsHrefIn } from '../../lib/docs/links';
 import { serverPages } from '../../lib/serverPages';
-import { storeUrl } from '../../lib/store';
+import { firefoxStoreUrl, storeUrl } from '../../lib/store';
 import { toolIndex, toolPageIn } from '../../lib/tools/pages';
 import { PROMO_FILM, promoFor } from '../../lib/promoVideo';
 import {
@@ -31,6 +31,7 @@ import {
 } from '../../lib/heroExperiment';
 import { ldJsonText } from '../../lib/ldjson';
 import YouTube from '../../components/YouTube.astro';
+import FirefoxLink from '../../components/FirefoxLink.astro';
 import GetExtension from '../../components/GetExtension.astro';
 import GetToast from '../../components/GetToast.astro';
 import ZoomDialog from '../../components/ZoomDialog.astro';
@@ -172,7 +173,8 @@ const arrow =
     <div class="relative mx-auto flex max-w-6xl flex-col items-center px-4 pt-20 pb-20 text-center sm:px-6 sm:pt-28">
       <p class="fade-up inline-flex items-center gap-2 rounded-full border border-hue-cyan/30 bg-hue-cyan/8 px-4 py-1.5 font-mono text-xs text-accent">
         <span class="live-dot"></span>
-        <span>{t.hero.badge}</span>
+        {/* The share cards print `badge` (src/lib/og/cards.ts): the page's own words for both browsers are apart. */}
+        <span>{firefoxStoreUrl ? t.hero.badgeFirefox : t.hero.badge}</span>
         <span class="text-muted-foreground/60" aria-hidden="true">
           ·
         </span>
@@ -637,6 +639,7 @@ const arrow =
         </a>
       )}
       <p class="mt-5 font-mono text-xs text-muted-foreground">{t.cta.note}</p>
+      <FirefoxLink locale={locale} class="mt-4 inline-block" />
     </div>
   </section>
   <ZoomDialog locale={locale} />

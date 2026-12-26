@@ -18,13 +18,15 @@ you do. The only requests it makes to our server are for Pro. The legal text is 
   newer version of itself exists; the request says nothing about you, your projects or your computer.
 
 With the companion connected, scratches are also kept as files on your computer, unless you turn that off. If you turn
-on Chrome sync for them, Chrome syncs them with your Google account.
+on Chrome sync for them, Chrome syncs them with your Google account.<!-- firefox --> In Firefox it is Firefox Sync, with your Mozilla
+account.<!-- /firefox -->
 
 ## What reaches our server
 
 Only for Pro, and only these:
 
-- **Activating a licence**: the licence key and a random number that identifies this installation of the extension.
+- **Activating a licence**: the licence key and a random number that identifies this installation of the extension.<!-- firefox -->
+  Firefox asks you before it lets the extension send them.<!-- /firefox -->
 - **The weekly check**: the licence's number, the installation's number and a secret that proves it. No name, no e-mail
   address, nothing about your work. The extension also downloads the public keys it checks the answer with.
 - **The list of plans** on the Pro page: at most the language the extension is shown in.
@@ -35,8 +37,8 @@ Buying Pro, signing in and the free trial happen on this site; what they keep is
 
 ## When you remove the extension
 
-Chrome opens a page of this site. Its address carries the extension's version number and your operating system
-(`?v=0.2.0&os=mac`), and nothing else. The page may ask why you removed it; every question is optional, and no answer is
+Chrome<!-- firefox --> or Firefox<!-- /firefox --> opens a page of this site. Its address carries the extension's version number and your operating system
+(`?v=0.2.0&os=mac`), and nothing else<!-- firefox -->; from Firefox it carries neither<!-- /firefox -->. The page may ask why you removed it; every question is optional, and no answer is
 sent unless you press **Send**.
 
 - **What is counted without the form**: that the page was opened, in which language and country, and your operating
@@ -71,6 +73,13 @@ Others are asked for only when you turn on what needs them, and you can refuse:
 | tab groups        | a tab group for each project's tabs                                    |
 | active tab        | saving the tab you are on to a project from the toolbar menu           |
 | native messaging  | Connect the companion, for Projects and the terminal                   |
+
+<!-- firefox -->
+
+Firefox has no permission for site icons: the tiles show letters there. Its search sends what you type to the search engine
+of Firefox.
+
+<!-- /firefox -->
 
 Of your tabs the extension reads titles and addresses only: of the tab you pressed its toolbar button on, or of the tabs
 you asked it to list. It keeps the ones you choose, in your browser.

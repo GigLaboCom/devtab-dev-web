@@ -50,20 +50,20 @@ or transitive, published less than two weeks ago.
 
 ## Commands
 
-| Command             | What it does                                                            |
-| ------------------- | ----------------------------------------------------------------------- |
-| `pnpm dev`          | Development server at http://localhost:4321                             |
-| `pnpm build`        | Build: static pages to `dist/client/`, the server to `dist/server/`     |
-| `pnpm build:drafts` | The same with the draft tool pages, to `dist-drafts/` (part of `check`) |
-| `pnpm preview`      | Serves the build                                                        |
-| `pnpm start`        | Runs the built server, `dist/server/entry.mjs` (`HOST`, `PORT`)         |
-| `pnpm check`        | Everything below, in order: the one command to run before a commit      |
-| `pnpm typecheck`    | `astro check`: TypeScript and the templates                             |
-| `pnpm lint`         | ESLint                                                                  |
-| `pnpm format:check` | Prettier (`pnpm format` writes)                                         |
-| `pnpm test`         | `node --test`: the catalogues and templates, then the build in `dist/`  |
-| `pnpm test:server`  | The server's pages alone, on the built server (part of `pnpm test`)     |
-| `pnpm test:layout`  | Every page in every language fits (headless Chrome; not in `check`)     |
+| Command             | What it does                                                                                                        |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| `pnpm dev`          | Development server at http://localhost:4321                                                                         |
+| `pnpm build`        | Build: static pages to `dist/client/`, the server to `dist/server/`                                                 |
+| `pnpm build:drafts` | The same with the draft tool pages and the [Firefox](pages.md#firefox) preview, to `dist-drafts/` (part of `check`) |
+| `pnpm preview`      | Serves the build                                                                                                    |
+| `pnpm start`        | Runs the built server, `dist/server/entry.mjs` (`HOST`, `PORT`)                                                     |
+| `pnpm check`        | Everything below, in order: the one command to run before a commit                                                  |
+| `pnpm typecheck`    | `astro check`: TypeScript and the templates                                                                         |
+| `pnpm lint`         | ESLint                                                                                                              |
+| `pnpm format:check` | Prettier (`pnpm format` writes)                                                                                     |
+| `pnpm test`         | `node --test`: the catalogues and templates, then the build in `dist/`                                              |
+| `pnpm test:server`  | The server's pages alone, on the built server (part of `pnpm test`)                                                 |
+| `pnpm test:layout`  | Every page in every language fits (headless Chrome; not in `check`)                                                 |
 
 `pnpm test` checks the build, so it runs after `pnpm build` (as `pnpm check`
 does). It proves that:
@@ -73,7 +73,7 @@ does). It proves that:
   or English;
 - every locale has every string of the English catalogue, none empty, with
   the same `{placeholders}` and the names every language keeps
-  (`keptTerms`: DevTab.Dev, Pro, Team, Chrome, Google);
+  (`keptTerms`: DevTab.Dev, Pro, Team, Chrome, Google, Firefox, Mozilla);
 - no `.astro` template carries user-visible text of its own;
 - every page exists in every locale, with the right `<html lang>`, canonical
   URL, `hreflang` alternates and `x-default`;

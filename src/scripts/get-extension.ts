@@ -56,13 +56,18 @@ const apply = (kind: Kind) => {
       note.textContent = text;
       note.classList.remove('hidden');
     };
-    if (chromium && name) label.textContent = fill(words.addTo, name);
+    // The one button of a page about one browser keeps its name and its store; a phone still sends itself the link.
+    if (root.dataset.getStore && kind !== 'mobile') continue;
+    // Firefox's own listing, once there is one (src/lib/store.ts).
+    const firefox = kind === 'firefox' ? root.dataset.firefoxHref : undefined;
+    if ((chromium || firefox) && name) label.textContent = fill(words.addTo, name);
+    if (firefox && button instanceof HTMLAnchorElement) button.href = firefox;
     if (kind === 'edge') {
       const edge = root.dataset.edgeHref;
       if (edge && button instanceof HTMLAnchorElement) button.href = edge;
       else show(words.edgeNote);
     }
-    if ((kind === 'firefox' || kind === 'safari') && name) {
+    if (((kind === 'firefox' && !firefox) || kind === 'safari') && name) {
       label.textContent = words.forChrome;
       show(fill(words.notIn, name));
     }
@@ -85,8 +90,10 @@ const apply = (kind: Kind) => {
     }
   }
   const toastTitle = document.querySelector<HTMLElement>('[data-get-toast-title]');
-  const toastWords = toastTitle?.closest<HTMLElement>('[data-get-toast]')?.dataset.browserToo;
-  if (toastTitle && toastWords && chromium && name) toastTitle.textContent = fill(toastWords, name);
+  const toast = toastTitle?.closest<HTMLElement>('[data-get-toast]');
+  const toastWords = toast?.dataset.browserToo;
+  const works = chromium || (kind === 'firefox' && toast?.querySelector('[data-firefox-href]'));
+  if (toastTitle && toastWords && works && name) toastTitle.textContent = fill(toastWords, name);
 };
 
 /** The store links' campaign: the variant this page shows, else the one this browser keeps, else `none`. */
@@ -109,6 +116,6 @@ const campaign = () => {
 campaign();
 void detect().then(kind => {
   apply(kind);
-  // Edge's own listing, when there is one, came in with `none`.
+  // A listing of the browser's own, when there is one, came in with `none`.
   campaign();
 });

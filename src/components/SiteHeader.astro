@@ -5,6 +5,10 @@
  * language, code font (CodeFontSwitch.astro) and theme switches (the slot; below 640
  * pixels the code font moves into the menu), signing in and the main action,
  * adding the extension from the store (src/lib/store.ts; absent until it is there).
+ * The script that names the visitor's browser on it comes with the page's other
+ * store buttons (GetExtension.astro); with a listing in Firefox Add-ons the header
+ * brings it to every page, or Firefox's visitors would be sent to Chrome's store
+ * from the pages that have no other button.
  * It stays on top while the page scrolls, over a blurred backdrop. Below
  * 1100 pixels the sections and signing in move into a menu (signing in shows
  * in the bar from 1280 up, and is in the footer on every page) (a native
@@ -23,7 +27,7 @@ import { docsHrefIn } from '../lib/docs/links';
 import { serverPages } from '../lib/serverPages';
 import { toolIndex } from '../lib/tools/pages';
 import { repos } from '../lib/repos';
-import { edgeStoreUrl, storeUrl } from '../lib/store';
+import { edgeStoreUrl, firefoxStoreUrl, storeUrl } from '../lib/store';
 import { storeHref } from '../lib/heroExperiment';
 import { getWords } from '../lib/getExtension';
 import BrandMark from './BrandMark.astro';
@@ -127,7 +131,8 @@ const accountLabel = account?.email || t.site.account;
           data-get-button
           data-get-words={getWords(locale)}
           data-place="header"
-          data-edge-href={edgeStoreUrl ? storeHref(edgeStoreUrl, 'header') : undefined}>
+          data-edge-href={edgeStoreUrl ? storeHref(edgeStoreUrl, 'header') : undefined}
+          data-firefox-href={firefoxStoreUrl ? storeHref(firefoxStoreUrl, 'header') : undefined}>
           <span data-get-label>{nav.getExtension}</span>
         </a>
       )}
@@ -195,7 +200,8 @@ const accountLabel = account?.email || t.site.account;
                 data-get-button
                 data-get-words={getWords(locale)}
                 data-place="header"
-                data-edge-href={edgeStoreUrl ? storeHref(edgeStoreUrl, 'header') : undefined}>
+                data-edge-href={edgeStoreUrl ? storeHref(edgeStoreUrl, 'header') : undefined}
+                data-firefox-href={firefoxStoreUrl ? storeHref(firefoxStoreUrl, 'header') : undefined}>
                 <span data-get-label>{nav.getExtension}</span>
               </a>
             </li>
@@ -205,3 +211,7 @@ const accountLabel = account?.email || t.site.account;
     </div>
   </div>
 </header>
+
+{firefoxStoreUrl && <script>
+  import '../scripts/get-extension.ts';
+</script>}

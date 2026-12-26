@@ -7,17 +7,18 @@
  */
 import { defaultLocale, locales, type Locale } from '../src/i18n/config.ts';
 import type en from '../src/i18n/messages/en.ts';
-import { breadcrumbPaths } from '../src/lib/ldjson.ts';
+import { firefoxCatalogue } from '../src/lib/firefox.ts';
+import { breadcrumbPaths, FIREFOX_REQUIRED } from '../src/lib/ldjson.ts';
 import { CARD_SIZE, CARD_TYPE, cardFile } from '../src/lib/og/files.ts';
 import { pageAt } from '../src/lib/seo.ts';
 import { siteUrl } from '../src/lib/site.ts';
-import { storeUrl } from '../src/lib/store.ts';
+import { FIREFOX_LISTING, FIREFOX_PREVIEW_DAY, firefoxSince, storeUrl } from '../src/lib/store.ts';
 import { decode, tags } from './html.ts';
 
 export type Catalogue = typeof en;
 
-/** Every locale's catalogue. */
-export const catalogues = Object.fromEntries(
+/** Every locale's catalogue as it is written, with the passages for Firefox and their marks. */
+const written = Object.fromEntries(
   await Promise.all(
     locales.map(async locale => [
       locale,
@@ -25,6 +26,19 @@ export const catalogues = Object.fromEntries(
     ]),
   ),
 ) as Record<Locale, Catalogue>;
+
+/** The catalogues as a build shows them, with the listing in Firefox Add-ons since a day or without it (`null`). */
+export const cataloguesWith = (since: string | null): Record<Locale, Catalogue> =>
+  Object.fromEntries(locales.map(locale => [locale, firefoxCatalogue(written[locale], locale, since)])) as Record<
+    Locale,
+    Catalogue
+  >;
+
+/** The catalogues as `pnpm build` shows them. */
+export const catalogues = cataloguesWith(firefoxSince);
+
+/** Since when the drafts' build (`pnpm build:drafts`) has the listing: it previews it until there is one. */
+export const draftsSince: string = firefoxSince ?? FIREFOX_PREVIEW_DAY;
 
 const origin = new URL(siteUrl).origin;
 /** The address a page is served at: the default locale at the root, the others under their prefix. */
@@ -73,6 +87,10 @@ export interface ExpectedPage {
   modified: string;
   /** The home page's extra node, the extension. */
   home: boolean;
+  /** The page about Firefox: its extra node is the extension there. */
+  firefox?: boolean;
+  /** Since when the page's build has the listing in Firefox Add-ons; without the field, as `pnpm build` has it. */
+  since?: string | null;
   /** The absolute URL of the page's share card, which og:image and the structured data name. */
   image: string;
   /** Names and URLs of the breadcrumb, home first; none on the home page. */
@@ -151,8 +169,14 @@ function nodeProblems(node: Node): string[] {
 }
 
 /** What a page's structured data must say: its catalogue's title and description, its date, its way down. */
-export function expectedPage(locale: Locale, id: string, path: string, modified: string): ExpectedPage {
-  const { pages: t, site } = catalogues[locale];
+export function expectedPage(
+  locale: Locale,
+  id: string,
+  path: string,
+  modified: string,
+  since: string | null = firefoxSince,
+): ExpectedPage {
+  const { pages: t, site } = cataloguesWith(since)[locale];
   const { title, description } = t[id as keyof typeof t];
   return {
     locale,
@@ -161,12 +185,14 @@ export function expectedPage(locale: Locale, id: string, path: string, modified:
     description,
     modified,
     home: id === 'home',
+    firefox: id === 'firefox',
+    since,
     image: new URL(`/${cardFile(path, locale)}`, origin).href,
     breadcrumbs:
       path === ''
         ? []
-        : breadcrumbPaths(path, level => pageAt(level) !== undefined).map(level => ({
-            name: level === '' ? site.name : t[pageAt(level) ?? 'home'].title,
+        : breadcrumbPaths(path, level => level === path || pageAt(level) !== undefined).map(level => ({
+            name: level === '' ? site.name : level === path ? title : t[pageAt(level) ?? 'home'].title,
             url: urlOf(locale, level),
           })),
   };
@@ -213,15 +239,31 @@ export function ldJsonProblems(html: string, expected: ExpectedPage): string[] {
   const logo = organization.logo as Node | undefined;
   if (!logo?.url) problems.push('the Organization has no logo');
 
+  // Where the extension runs and is installed from: Chrome, and Firefox once it is in Firefox Add-ons.
+  const since = expected.since === undefined ? firefoxSince : expected.since;
+  const listings = [storeUrl, since === null ? null : FIREFOX_LISTING].filter(url => url !== null);
+  const installs = (app: Node) => {
+    const browsers = since === null ? 'Chrome' : 'Chrome, Firefox';
+    if (app.operatingSystem !== browsers) problems.push(`operatingSystem is ${String(app.operatingSystem)}`);
+    if (JSON.stringify([app.installUrl ?? []].flat()) !== JSON.stringify(listings))
+      problems.push(`installUrl is ${JSON.stringify(app.installUrl)}, not the listings`);
+  };
   const software = byType('SoftwareApplication');
   if (expected.home) {
     const app = one('SoftwareApplication');
     if (app.applicationCategory !== 'BrowserApplication')
       problems.push('applicationCategory is not BrowserApplication');
-    if (app.operatingSystem !== 'Chrome') problems.push('operatingSystem is not Chrome');
     if (app.description !== expected.description) problems.push("the extension's description is not the page's");
-    if (app.installUrl !== (storeUrl ?? undefined))
-      problems.push(`installUrl is ${String(app.installUrl)}, not the listing`);
+    installs(app);
+  } else if (expected.firefox) {
+    const app = one('SoftwareApplication');
+    if (app.applicationCategory !== 'BrowserApplication')
+      problems.push('applicationCategory is not BrowserApplication');
+    if (app.description !== expected.description) problems.push("the extension's description is not the page's");
+    if (app.operatingSystem !== 'Firefox') problems.push('operatingSystem is not Firefox');
+    if (app.softwareRequirements !== FIREFOX_REQUIRED)
+      problems.push(`softwareRequirements is ${String(app.softwareRequirements)}`);
+    if (app.installUrl !== FIREFOX_LISTING) problems.push(`installUrl is ${String(app.installUrl)}, not the listing`);
   } else if (expected.tool) {
     const app = one('SoftwareApplication');
     if (app.name !== expected.tool.name) problems.push(`the tool is ${String(app.name)}, not ${expected.tool.name}`);
@@ -229,9 +271,7 @@ export function ldJsonProblems(html: string, expected: ExpectedPage): string[] {
       problems.push("the tool's description is not the page's summary");
     if (app.applicationCategory !== 'DeveloperApplication')
       problems.push('applicationCategory is not DeveloperApplication');
-    if (app.installUrl !== (storeUrl ?? undefined))
-      problems.push(`installUrl is ${String(app.installUrl)}, not the listing`);
-    if (app.operatingSystem !== 'Chrome') problems.push('operatingSystem is not Chrome');
+    installs(app);
   } else if (software.length > 0) {
     problems.push('a SoftwareApplication off the home page and the tool pages');
   }

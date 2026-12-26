@@ -48,7 +48,8 @@ Back to [development](development.md).
   string, a `{placeholder}` that differs from English's, a key English does
   not have, a catalogue without a locale or a locale without a catalogue, a
   translation that drops one of the names every language keeps
-  (`keptTerms`), and a list of locales with an unsupported or repeated code
+  (`keptTerms`), a translation whose [passages for Firefox](pages.md#firefox)
+  are not English's, and a list of locales with an unsupported or repeated code
   or a default other than English.
 - **Whether it fits.** `pnpm build && pnpm test:layout`
   (`script/layout-check.ts`) opens every page, the server's included, in

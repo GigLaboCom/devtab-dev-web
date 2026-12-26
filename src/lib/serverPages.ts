@@ -15,6 +15,8 @@
  * changed (the rule is in `src/lib/pages.ts`), and tests/server.test.ts checks
  * every one in every locale on the built server.
  */
+import { datedWithFirefox } from './firefox.ts';
+
 interface ServerPage {
   readonly path: string;
   readonly index: boolean;
@@ -46,7 +48,14 @@ const list = {
     script: false,
     modified: '2026-11-27',
   },
-  connect: { path: 'pro/connect/', index: false, session: true, signIn: true, script: true, modified: '2026-12-08' },
+  connect: {
+    path: 'pro/connect/',
+    index: false,
+    session: true,
+    signIn: true,
+    script: true,
+    modified: datedWithFirefox('2026-12-08'),
+  },
   // Buying, with or without an account, and the return from the payment page.
   checkout: {
     path: 'pro/checkout/',
@@ -56,7 +65,14 @@ const list = {
     script: false,
     modified: '2026-11-30',
   },
-  thanks: { path: 'pro/thanks/', index: false, session: true, signIn: false, script: true, modified: '2026-12-08' },
+  thanks: {
+    path: 'pro/thanks/',
+    index: false,
+    session: true,
+    signIn: false,
+    script: true,
+    modified: datedWithFirefox('2026-12-08'),
+  },
   // The trial without a card: a signed-in person starts it.
   trial: { path: 'pro/trial/', index: false, session: true, signIn: false, script: false, modified: '2026-11-30' },
   // The signed-in person's licences and the provider's portal: `manageUrl` of the plans.
@@ -68,7 +84,7 @@ const list = {
     session: false,
     signIn: false,
     script: true,
-    modified: '2026-12-24',
+    modified: datedWithFirefox('2026-12-24'),
   },
 };
 

@@ -44,11 +44,11 @@ output opens it:
 - another file opens read-only; secrets and files that run by themselves (such as `~/.zshrc`) never open;
 - a folder opens in Finder or your file manager;
 - an image opens in a tab of the extension (PNG, JPEG, GIF, WebP, AVIF, BMP, ICO, up to 5 MiB);
-- a web address opens in a new Chrome tab, or in your system's default browser.
+- a web address opens in a new <!-- until-firefox -->Chrome<!-- /until-firefox --><!-- firefox -->browser<!-- /firefox --> tab, or in your system's default browser.
 
 **Settings → Terminal → Clicking a file path** chooses what the click does: **Open it in the editor**, **Show it in
 Finder** (your file manager on Linux) or **Open it with the default app**. **Open web addresses in** chooses between
-a new Chrome tab and the system's default browser. With the terminal on **Watch only**, only web addresses open.
+a new <!-- until-firefox -->Chrome<!-- /until-firefox --><!-- firefox -->browser<!-- /firefox --> tab and the system's default browser. With the terminal on **Watch only**, only web addresses open.
 
 ## Settings
 

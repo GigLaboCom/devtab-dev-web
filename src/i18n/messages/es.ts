@@ -33,12 +33,15 @@ export default {
     get: {
       addTo: 'Añadir a {browser}',
       forChrome: 'Descárgala para Chrome',
-      notIn: 'Aún no está en {browser}. Funciona en Chrome, Edge, Brave, Opera y Vivaldi en el ordenador.',
+      notIn:
+        'Aún no está en {browser}. Funciona en Chrome, <!-- firefox -->Firefox, <!-- /firefox -->Edge, Brave, Opera y Vivaldi en el ordenador.',
       phone: 'Envíame el enlace',
-      phoneNote: 'DevTab.Dev es para el ordenador: Chrome, Edge, Brave, Opera o Vivaldi.',
+      phoneNote:
+        'DevTab.Dev es para el ordenador: Chrome, <!-- firefox -->Firefox, <!-- /firefox -->Edge, Brave, Opera o Vivaldi.',
       copied: 'Enlace copiado',
       edgeNote: 'Desde la Chrome Web Store: Edge te pregunta una vez si permites extensiones de otras tiendas.',
       browserToo: 'DevTab.Dev también funciona en {browser}',
+      firefoxLink: '¿Usas Firefox? Así funciona DevTab.Dev en él',
       close: 'Cerrar',
       features: {
         title: '40+ herramientas, abiertas en cada pestaña nueva.',
@@ -191,7 +194,8 @@ export default {
       seats: 'Tu licencia ya está activa en todos los navegadores que permite. Desconecta uno primero.',
       inactive: 'Tu licencia no está activa: la suscripción terminó o la clave se bloqueó.',
       failed: 'No se pudo conectar la extensión. Inténtalo de nuevo o introduce tu clave de licencia en la extensión.',
-      keyNote: 'Siempre puedes introducir tu clave de licencia en la extensión.',
+      keyNote:
+        'Siempre puedes introducir tu clave de licencia en la extensión.<!-- firefox --> En Firefox es la única forma: allí este sitio web no puede comunicarse con la extensión.<!-- /firefox -->',
       plans: 'Ver los planes',
     },
     checkout: {
@@ -268,7 +272,8 @@ export default {
       keyNote: 'Cópiala ahora: solo se muestra una vez. Puedes introducirla en la extensión en lugar de conectarla.',
       keyHint: 'Tu clave de licencia termina en {hint}.',
       connect: 'Conectar la extensión',
-      connectNote: 'Conecta la extensión de este navegador a tu cuenta; así no necesitará clave.',
+      connectNote:
+        'Conecta la extensión de este navegador a tu cuenta; así no necesitará clave.<!-- firefox --> En Firefox, introduce la clave en la extensión.<!-- /firefox -->',
       setPassword: 'Establecer una contraseña',
       passwordNote:
         'Opcional: para iniciar sesión con contraseña la próxima vez. Siempre puedes iniciar sesión por correo.',
@@ -346,8 +351,10 @@ export default {
       thanks: 'Gracias por probarlo.',
       problem: '¿Algo no funcionó? {link}.',
       problemLink: 'Informa de un problema en GitHub',
-      back: '¿Has cambiado de opinión? {link}.',
-      backLink: 'Vuelve a añadir DevTab.Dev desde la Chrome Web Store',
+      back: '¿Has cambiado de opinión? <!-- until-firefox -->{link}<!-- /until-firefox --><!-- firefox -->Vuelve a añadir DevTab.Dev desde la {link} o desde {firefox}<!-- /firefox -->.',
+      backLink:
+        '<!-- until-firefox -->Vuelve a añadir DevTab.Dev desde la Chrome Web Store<!-- /until-firefox --><!-- firefox -->Chrome Web Store<!-- /firefox -->',
+      backFirefox: 'Firefox Add-ons',
       companion: '¿También has instalado la app complementaria? Sigue en tu ordenador: {link}.',
       companionLink: 'cómo eliminarla',
       /**
@@ -414,7 +421,7 @@ export default {
         email: 'Correo electrónico (solo si quieres respuesta)',
         emailNote: 'Solo para responderte: no se añade a ninguna lista de correo.',
         privacy:
-          'Tus respuestas, el idioma de la página, la versión de la extensión, tu sistema operativo, tu navegador y tu dirección IP llegan por correo a las personas que hacen DevTab.Dev, y Cloudflare Turnstile comprueba que no eres un bot. {link}.',
+          'Tus respuestas, el idioma de la página, la versión de la extensión<!-- until-firefox -->, <!-- /until-firefox --><!-- firefox --> y <!-- /firefox -->tu sistema operativo<!-- firefox --> (no desde Firefox)<!-- /firefox -->, tu navegador y tu dirección IP llegan por correo a las personas que hacen DevTab.Dev, y Cloudflare Turnstile comprueba que no eres un bot. {link}.',
         privacyLink: 'Política de privacidad',
         noScript:
           'Para enviar este formulario hace falta JavaScript, que está desactivado en este navegador: comprueba que no eres un bot. Aun así puedes informar de un problema en GitHub.',
@@ -438,13 +445,16 @@ export default {
       description:
         'Condiciones de uso de la extensión DevTab.Dev, su aplicación y este sitio web: planes, prueba gratuita, licencias, cancelación, reembolsos y responsabilidad.',
       heading: 'Condiciones de uso',
-      updated: 'Última actualización: 11 de diciembre de 2026',
+      updated:
+        'Última actualización: <!-- until-firefox -->11 de diciembre de 2026<!-- /until-firefox --><!-- firefox -->{since}<!-- /firefox -->',
       intro:
-        'Te damos la bienvenida a DevTab.Dev, ofrecido por {operator}. Al instalar o usar la extensión DevTab.Dev para Chrome, su aplicación complementaria o este sitio web, aceptas estas condiciones. Si no estás de acuerdo, por favor no los uses.',
+        'Te damos la bienvenida a DevTab.Dev, ofrecido por {operator}. Al instalar o usar la extensión DevTab.Dev <!-- until-firefox -->para Chrome<!-- /until-firefox --><!-- firefox -->para Chrome o Firefox<!-- /firefox -->, su aplicación complementaria o este sitio web, aceptas estas condiciones. Si no estás de acuerdo, por favor no los uses.',
       sections: [
         {
           heading: 'Qué es DevTab.Dev',
-          paragraphs: ['DevTab.Dev es una extensión de Chrome con:'],
+          paragraphs: [
+            'DevTab.Dev es <!-- until-firefox -->una extensión de Chrome<!-- /until-firefox --><!-- firefox -->una extensión para Chrome y Firefox<!-- /firefox --> con:',
+          ],
           items: [
             'herramientas para desarrolladores en la página de nueva pestaña, que funcionan sin conexión, en tu navegador;',
 
@@ -575,7 +585,8 @@ export default {
       description:
         'Qué recogen la extensión DevTab.Dev, su aplicación y este sitio web, para qué, dónde se guarda, durante cuánto tiempo y cómo ejercer tus derechos.',
       heading: 'Política de privacidad',
-      updated: 'Última actualización: 20 de diciembre de 2026',
+      updated:
+        'Última actualización: <!-- until-firefox -->20 de diciembre de 2026<!-- /until-firefox --><!-- firefox -->{since}<!-- /firefox -->',
       intro:
         'DevTab.Dev está pensado para que tu trabajo se quede en tu ordenador. Esta política explica qué hacen con los datos la extensión, su aplicación complementaria y este sitio web, y lo poco que recibimos.',
       sections: [
@@ -594,9 +605,9 @@ export default {
 
             'Planes Pro. En la versión gratuita, la extensión descarga la lista de planes Pro de nuestro servidor solo cuando pulsas Ver los planes o Reintentar; con Pro además actualiza la lista al abrir Ajustes si tiene más de un día. La petición nombra como máximo el idioma en que se muestra la extensión, y nada más sobre ti ni sobre lo que haces en las herramientas; tu navegador añade solo lo que añade a cualquier petición (tu dirección IP y el nombre y la versión del navegador).',
 
-            'Licencia de Pro. Al activar Pro, la extensión envía a nuestro servidor de licencias la clave de licencia que escribiste y un número aleatorio que crea para esta instalación, para confirmar la compra. Después, más o menos una vez por semana mientras usas la extensión, envía solo el número de licencia, el número de esa instalación y un secreto aleatorio emitido para ella; la respuesta dice si Pro sigue activo o, cuando una licencia ha terminado, indica la que la sustituyó en tu cuenta. También descarga las claves públicas con las que comprueba esas respuestas. Nunca envía nada de lo que escribes, pegas o abres en las herramientas, ni tus ajustes ni tu historial. Al desactivar Pro en Ajustes se elimina la licencia de este navegador y se libera la instalación en el servidor.',
-            'Conexión desde este sitio web. Solo las páginas de este sitio web pueden hablar con la extensión. Cuando has iniciado sesión y conectas Pro desde aquí, la página le pide a la extensión su número de instalación y si Pro está activo, y le entrega la activación que creó para tu cuenta; tras una compra sin cuenta, le entrega la clave de licencia que acaba de mostrarte.',
-            'Borradores. Los archivos de borrador se guardan en el almacenamiento de la extensión en tu dispositivo. Con la app complementaria conectada, también se guardan como archivos en su carpeta de tu ordenador, salvo que lo desactives en Ajustes. Si activas para ellos la sincronización de Chrome, Chrome los copia a tus otros ordenadores a través de tu cuenta de Google; esa copia es entre tú y Google, y nosotros no la recibimos.',
+            'Licencia de Pro. Al activar Pro, la extensión envía a nuestro servidor de licencias la clave de licencia que escribiste y un número aleatorio que crea para esta instalación, para confirmar la compra.<!-- firefox --> Firefox te pregunta antes de que la extensión pueda enviarlos.<!-- /firefox --> Después, más o menos una vez por semana mientras usas la extensión, envía solo el número de licencia, el número de esa instalación y un secreto aleatorio emitido para ella; la respuesta dice si Pro sigue activo o, cuando una licencia ha terminado, indica la que la sustituyó en tu cuenta. También descarga las claves públicas con las que comprueba esas respuestas. Nunca envía nada de lo que escribes, pegas o abres en las herramientas, ni tus ajustes ni tu historial. Al desactivar Pro en Ajustes se elimina la licencia de este navegador y se libera la instalación en el servidor.',
+            'Conexión desde este sitio web. Solo las páginas de este sitio web pueden hablar con la extensión<!-- firefox -->, y en Firefox ni siquiera ellas: allí introduces tú la clave de licencia en la extensión. En los demás navegadores, cuando<!-- /firefox --><!-- until-firefox -->. Cuando<!-- /until-firefox --> has iniciado sesión y conectas Pro desde aquí, la página le pide a la extensión su número de instalación y si Pro está activo, y le entrega la activación que creó para tu cuenta; tras una compra sin cuenta, le entrega la clave de licencia que acaba de mostrarte.',
+            'Borradores. Los archivos de borrador se guardan en el almacenamiento de la extensión en tu dispositivo. Con la app complementaria conectada, también se guardan como archivos en su carpeta de tu ordenador, salvo que lo desactives en Ajustes. Si activas para ellos la sincronización de Chrome, Chrome los copia a tus otros ordenadores a través de tu cuenta de Google; esa copia es entre tú y Google, y nosotros no la recibimos.<!-- firefox --> En Firefox es la sincronización de Firefox la que los copia, a través de tu cuenta de Mozilla; esa copia es entre tú y Mozilla.<!-- /firefox -->',
           ],
           items: [],
         },
@@ -606,9 +617,9 @@ export default {
             'Cada permiso se usa solo para la función que se nombra aquí. Los opcionales se piden únicamente cuando activas esa función y se pueden retirar de nuevo; lo que leen nunca se envía a nosotros ni a nadie más.',
           ],
           items: [
-            'storage: guarda tus ajustes y tu trabajo en la extensión, en tu dispositivo; con la sincronización de Chrome, solo los borradores, y solo si la activas;',
-            'search: envía una búsqueda que escribes en la nueva pestaña al buscador que elegiste en Chrome;',
-            'topSites y favicon (opcionales): los mosaicos de Más visitados y los iconos de los sitios;',
+            'storage: guarda tus ajustes y tu trabajo en la extensión, en tu dispositivo; con la sincronización de Chrome<!-- firefox --> o la de Firefox<!-- /firefox -->, solo los borradores, y solo si la activas;',
+            'search: envía una búsqueda que escribes en la nueva pestaña al buscador que elegiste en <!-- until-firefox -->Chrome<!-- /until-firefox --><!-- firefox -->tu navegador<!-- /firefox -->;',
+            'topSites y favicon (opcionales): los mosaicos de Más visitados y los iconos de los sitios<!-- firefox -->; Firefox no tiene el permiso favicon, y allí los mosaicos muestran letras<!-- /firefox -->;',
             'history (opcional): los mosaicos de Abiertos recientemente; la extensión nunca modifica tu historial;',
             'sessions y tabs (opcionales): los mosaicos de Cerrados recientemente, solo de este dispositivo;',
             'tabs (opcional) también muestra los títulos y las direcciones de tus pestañas abiertas cuando creas un proyecto a partir de ellas y pulsas el botón que las muestra; solo se guardan las que eliges, en tu dispositivo;',
@@ -616,20 +627,23 @@ export default {
             'activeTab (opcional): guarda en un proyecto la pestaña en la que estás; la extensión lee la dirección y el título solo de la pestaña en la que pulsaste su botón de la barra de herramientas, y los guarda solo si eliges o creas un proyecto;',
 
             'nativeMessaging (opcional): hablar con la app complementaria de tu ordenador, para tus proyectos y la terminal; se pide cuando la conectas;',
+            '<!-- firefox -->acceso a devtab.dev (opcional, en Firefox): enviar tu licencia a nuestro servidor de licencias cuando activas Pro;<!-- /firefox -->',
             'sustituir la página de nueva pestaña: la extensión muestra su página de inicio en cada pestaña nueva.',
           ],
         },
         {
-          heading: 'Chrome Web Store: Limited Use (uso limitado)',
+          heading:
+            'Chrome Web Store: Limited Use (uso limitado)<!-- firefox -->. Firefox Add-ons: recopilación de datos<!-- /firefox -->',
           paragraphs: [
             'El uso de la información recibida a través de los permisos de la extensión cumple la Chrome Web Store User Data Policy, incluidos sus requisitos de Limited Use. Usamos esa información solo para ofrecer las funciones descritas arriba; no la vendemos, no la transferimos a terceros salvo lo necesario para esas funciones, por seguridad o por exigencia legal, no la usamos para publicidad ni para determinar la solvencia o para préstamos. Ninguna persona la lee.',
+            '<!-- firefox -->La versión para Firefox declara a Mozilla que no requiere ningún dato sobre ti. El único tipo que puede enviar es el que Mozilla llama información de autenticación: tu licencia Pro, y solo si activas Pro y lo permites cuando Firefox te pregunta.<!-- /firefox -->',
           ],
           items: [],
         },
         {
           heading: 'La aplicación complementaria',
           paragraphs: [
-            'La app complementaria se ejecuta en tu ordenador y solo habla con la extensión, mediante la mensajería nativa de Chrome. No nos envía nada sobre ti ni sobre tus proyectos: cuando haces push o fetch, tu propio git habla con tu remoto, como siempre hace git.',
+            'La app complementaria se ejecuta en tu ordenador y solo habla con la extensión, mediante la mensajería nativa <!-- until-firefox -->de Chrome<!-- /until-firefox --><!-- firefox -->del navegador<!-- /firefox -->. No nos envía nada sobre ti ni sobre tus proyectos: cuando haces push o fetch, tu propio git habla con tu remoto, como siempre hace git.',
             'Una vez al día, la app complementaria pregunta a releases.giglabo.com, o a GitHub si aquel no responde, si existe una versión más reciente de la app y, si la hay, la descarga. La petición no lleva información sobre ti, tus proyectos ni tu ordenador: ni versión, ni sistema, ni número de instalación, ni cookies, ni tokens; esos servicios ven la dirección IP de tu ordenador y el momento de la petición. Puedes desactivarlo con devtab update mode off. Las versiones anteriores a la 0.2.0 no preguntan.',
             'Abre solo los repositorios que añades y los archivos que abres tú mismo con ella, y cambia archivos solo donde permites escribir. El historial local de tus archivos y las copias que hace antes de un cambio se quedan en su carpeta de tu ordenador.',
             'La terminal está desactivada hasta que la permites. Entonces la extensión puede abrir shells en tu ordenador: transmite lo que escribes en la terminal y muestra lo que imprimen los programas. La app complementaria guarda en memoria la salida reciente de cada sesión para que una pestaña cerrada pueda mostrarla de nuevo. Nada de eso se nos envía.',
@@ -673,7 +687,7 @@ export default {
         {
           heading: 'Opinión tras eliminar la extensión',
           paragraphs: [
-            'Cuando eliminas la extensión, Chrome abre una página de este sitio web. Su dirección lleva el número de versión de la extensión y tu sistema operativo (macOS, Windows, Linux o ChromeOS), y nada más sobre ti o tu instalación.',
+            'Cuando eliminas la extensión, <!-- until-firefox -->Chrome<!-- /until-firefox --><!-- firefox -->el navegador<!-- /firefox --> abre una página de este sitio web. Su dirección lleva el número de versión de la extensión y tu sistema operativo (macOS, Windows, Linux o ChromeOS), y nada más sobre ti o tu instalación.<!-- firefox --> Desde Firefox no lleva ninguno de los dos, así que el formulario de esa página no los envía.<!-- /firefox -->',
             'En esa página puedes responder a unas preguntas sobre por qué la eliminaste; todas son opcionales. Si envías el formulario, tus respuestas, tu comentario, la dirección de correo que puedes dejar, el idioma de la página, la versión de la extensión, tu sistema operativo, el nombre y la versión de tu navegador, tu dirección IP y la hora llegan por correo, a través de nuestro servicio de correo, a las personas que hacen DevTab.Dev. Solo los usamos para saber qué no funcionó y, si dejaste una dirección, para responderte; la dirección no se añade a ninguna lista de correo.',
             'Antes de enviar el formulario, Cloudflare Turnstile comprueba que no eres un bot. Funciona en un marco de Cloudflare en esa página, y nuestro servidor confirma su respuesta con Cloudflare, al que pasa tu dirección IP.',
             'No guardamos las respuestas en nuestra base de datos: solo existen como los correos que recibe el equipo. El registro de nuestro servidor guarda solo un número de la solicitud y cuántos correos se enviaron. Aún no hay un plazo fijado para conservar esos correos; para que borremos el tuyo, escribe a {email}.',
@@ -684,7 +698,7 @@ export default {
           heading: 'Analíticas y cookies',
           paragraphs: [
             'Este sitio web puede usar Google Analytics 4, que puede cargarse mediante Google Tag Manager, para contar las visitas. Hasta que permitas las analíticas, solo recibe pings sin cookies, sin identificador. A los visitantes de la UE se les pregunta primero; para saber si lo eres, el sitio web consulta a nuestro propio servidor, que responde solo sí o no. La política de cookies enumera cada cookie y cada valor almacenado, y allí puedes cambiar tu elección.',
-            'Nuestro propio recuento de visitas. Sin cookies, este sitio web también cuenta en su propio servidor cómo se usan sus páginas: qué versión de la página de inicio se mostró, hasta dónde se leyó una página, cuáles de sus partes se alcanzaron, si se inició el vídeo y qué botón hacia Chrome Web Store se pulsó. Cada uno de estos eventos nombra solo eso, la página y su idioma, el sitio web desde el que llegó el enlace (su nombre, no la dirección), la campaña indicada en el enlace, el país y si el dispositivo es un teléfono, una tableta o un ordenador. Solo la visita a la página que se abre después de eliminar la extensión nombra también tu sistema operativo, tomado de la dirección de esa página. Un evento no lleva dirección IP, cookie ni identificador, y no puede vincularse contigo ni con tus otras visitas. Estos eventos se conservan en los registros de nuestro servidor durante 30 días. Para mostrarte la misma versión de la página de inicio en cada visita, tu navegador guarda cuál fue (devtab-hero, en el almacenamiento local); la campaña del enlace por el que llegaste se guarda hasta que cierres la pestaña (devtab-visit, en el almacenamiento de sesión).',
+            'Nuestro propio recuento de visitas. Sin cookies, este sitio web también cuenta en su propio servidor cómo se usan sus páginas: qué versión de la página de inicio se mostró, hasta dónde se leyó una página, cuáles de sus partes se alcanzaron, si se inició el vídeo y qué botón hacia <!-- until-firefox -->Chrome Web Store<!-- /until-firefox --><!-- firefox -->una tienda de extensiones<!-- /firefox --> se pulsó. Cada uno de estos eventos nombra solo eso, la página y su idioma, el sitio web desde el que llegó el enlace (su nombre, no la dirección), la campaña indicada en el enlace, el país y si el dispositivo es un teléfono, una tableta o un ordenador. Solo la visita a la página que se abre después de eliminar la extensión nombra también tu sistema operativo, tomado de la dirección de esa página<!-- firefox -->, salvo cuando llegas desde Firefox<!-- /firefox -->. Un evento no lleva dirección IP, cookie ni identificador, y no puede vincularse contigo ni con tus otras visitas. Estos eventos se conservan en los registros de nuestro servidor durante 30 días. Para mostrarte la misma versión de la página de inicio en cada visita, tu navegador guarda cuál fue (devtab-hero, en el almacenamiento local); la campaña del enlace por el que llegaste se guarda hasta que cierres la pestaña (devtab-visit, en el almacenamiento de sesión).',
             'Borradores en este sitio web. La página de borradores guarda los archivos de borrador que escribes allí en el almacenamiento de tu navegador para este sitio web, en tu dispositivo; nunca se envían a nosotros ni a nadie más. Esa página no carga analítica ni scripts de otro sitio web. Elimínalos en esa página o borrando los datos de este sitio web en tu navegador.',
           ],
           items: [],
@@ -882,8 +896,120 @@ export default {
         'Hasta {count} borradores, de hasta {chars} caracteres cada uno. Resaltado de sintaxis para {languages}; todo lo demás es texto sin formato.',
       extensionTitle: 'En la extensión',
       extension:
-        'La extensión tiene los mismos borradores en cada pestaña nueva, sin conexión. Con su app complementaria también se guardan como archivos en tu ordenador, y la sincronización de Chrome puede llevarlos a tus otros ordenadores. Los borradores de esta página y los de la extensión se guardan por separado por ahora.',
+        'La extensión tiene los mismos borradores en cada pestaña nueva, sin conexión. Con su app complementaria también se guardan como archivos en tu ordenador, y la sincronización de Chrome<!-- firefox --> o la de Firefox<!-- /firefox --> puede llevarlos a tus otros ordenadores. Los borradores de esta página y los de la extensión se guardan por separado por ahora.',
       licences: 'Licencias de terceros del código del editor',
+    },
+    firefox: {
+      title: 'Nueva pestaña para Firefox con terminal y git',
+      description:
+        'DevTab.Dev para Firefox: terminal, tus proyectos git y 40+ herramientas sin conexión en cada pestaña nueva. Cómo configurarlo y en qué cambia de Chrome.',
+      nav: 'DevTab.Dev para Firefox',
+      heading: 'Una nueva pestaña para Firefox con terminal, git y 40+ herramientas',
+      lead: 'DevTab.Dev convierte la pestaña nueva de Firefox en un espacio de trabajo para desarrolladores: tu propio shell, los cambios de tus proyectos git y herramientas que funcionan sin conexión. Tiene las mismas funciones que en Chrome, salvo las pocas diferencias de abajo.',
+      button: 'Añadir a Firefox',
+      needs: 'Gratis. Firefox 153 o posterior en macOS, Linux o Windows.',
+      setUpTitle: 'Cómo configurarlo',
+      setUp: [
+        {
+          title: 'Añade la extensión',
+          body: 'Añádela desde Firefox Add-ons y abre una pestaña nueva. Firefox pregunta una vez si quieres conservar la página de nueva pestaña: consérvala. Las herramientas funcionan enseguida.',
+        },
+        {
+          title: 'Instala la app complementaria para la terminal y los proyectos',
+          body: 'Es un programa gratuito para macOS y Linux, y una versión preliminar para Windows. Abre Firefox una vez antes de instalarla. Para Firefox debe ser la versión 0.3.0 o posterior: si tienes una anterior, actualízala y ejecuta devtab init.',
+          link: 'Instalar la app complementaria',
+        },
+        {
+          title: 'Conéctala',
+          body: 'Abre Proyectos y pulsa Conectar la app complementaria. Firefox pregunta una vez si DevTab.Dev puede comunicarse con ella.',
+          link: 'Primeros pasos',
+        },
+      ],
+      haveTitle: 'Qué tienes en Firefox',
+      have: {
+        terminal: {
+          title: 'Una terminal',
+          body: 'Tu propio shell en una pestaña de Firefox: ejecuta git, npm o ssh, y haz clic en una ruta de la salida para abrir el archivo.',
+          link: 'Cómo funciona la terminal',
+        },
+        projects: {
+          title: 'Tus proyectos git',
+          body: 'Abre un repositorio de tu ordenador: lee el diff, haz commit de las partes que quieras y revisa las ramas, el log y blame.',
+          link: 'Cómo funcionan los proyectos',
+        },
+        compare: {
+          title: 'Dos textos lado a lado',
+          body: 'Compara dos archivos o dos textos en un editor de verdad, con resaltado de sintaxis, y edita cualquiera de los dos lados.',
+          link: 'Probar la comparación aquí',
+        },
+        tools: {
+          title: '40+ herramientas, sin conexión',
+          body: 'Se ejecutan dentro de Firefox, así que lo que pegas se queda en tu ordenador. Entre ellas:',
+          link: 'Todas las herramientas',
+        },
+      },
+      differsTitle: 'Qué cambia respecto a Chrome',
+      differs: [
+        'Pro se activa con tu clave de licencia. Este sitio web no puede comunicarse con una extensión en Firefox, así que allí no se ofrece conectar con tu cuenta. Firefox te pregunta antes de que la clave vaya a nuestro servidor.',
+        'Los borradores pueden llegar a tus otros ordenadores con la sincronización de Firefox, si la activas: hace falta una cuenta de Mozilla que sincronice los complementos.',
+        'DevTab.Dev no funciona en ventanas privadas.',
+        'Cuando pegas desde un menú o un botón, Firefox muestra primero su propio botón Pegar. El atajo de pegar funciona sin él.',
+        'Un archivo que abriste desde el disco en Comparar código se guarda como descarga. Los archivos de tus proyectos se guardan en su sitio, mediante la app complementaria.',
+        'Los mosaicos de la página de inicio muestran letras en lugar de los iconos de los sitios, y la herramienta de color no tiene cuentagotas: Firefox no ofrece ninguna de las dos cosas a las extensiones.',
+      ],
+      reachTitle: 'Qué Firefox llega a la app complementaria',
+      reach:
+        'Las herramientas, la comparación y los borradores funcionan en cualquier Firefox. La terminal y los proyectos dependen de dónde venga tu Firefox:',
+      reachFrom: 'Tu Firefox',
+      reachWorks: 'Terminal y proyectos',
+      reachRows: [
+        {
+          from: 'El instalador de Mozilla, en macOS y Windows',
+          works: 'Sí',
+        },
+        {
+          from: 'Un paquete deb o rpm, en Linux',
+          works: 'Sí',
+        },
+        {
+          from: 'El Snap que viene con Ubuntu',
+          works: 'Sí. Ubuntu pregunta una vez si Firefox puede iniciarla: elige Permitir',
+        },
+        {
+          from: 'Flatpak',
+          works: 'No',
+        },
+        {
+          from: 'Microsoft Store',
+          works: 'No. Usa el instalador de Mozilla',
+        },
+      ],
+      reachLink: 'Si Firefox no encuentra la app complementaria',
+      privacyTitle: 'Qué sale de Firefox',
+      privacy:
+        'Nada de lo que escribes, pegas o abres en las herramientas, y la extensión no tiene analíticas. Solo contacta con devtab.dev: para la lista de planes Pro, y con tu licencia si activas Pro. Con la app complementaria habla dentro de tu ordenador, no por la red.',
+      privacyLink: 'Qué se queda en tu ordenador, al detalle',
+      questionsTitle: 'Preguntas',
+      questions: [
+        {
+          q: '¿Cómo recupero la página de nueva pestaña propia de Firefox?',
+          a: 'Abre about:addons y desactiva DevTab.Dev, o elimínalo. Firefox vuelve a mostrar su propia página.',
+        },
+        {
+          q: '¿Puedo usarlo en Chrome y Firefox a la vez?',
+          a: 'Sí. Cada navegador tiene sus propios proyectos, borradores y ajustes, y una sola app complementaria sirve a los dos.',
+        },
+        {
+          q: '¿Necesito una segunda licencia Pro para Firefox?',
+          a: 'No. Una licencia funciona en tres navegadores a la vez, y Firefox cuenta como uno de ellos. Introduce la misma clave en Configuración → Pro.',
+        },
+        {
+          q: '¿Funciona en Firefox para Android?',
+          a: 'No. DevTab.Dev es para Firefox en un ordenador.',
+        },
+      ],
+      endTitle: 'Abre una pestaña nueva y pruébalo',
+      endBody: 'Gratis, sin necesidad de cuenta.',
     },
   },
   legal: {
@@ -922,6 +1048,7 @@ export default {
     },
     hero: {
       badge: 'Extensión de Chrome',
+      badgeFirefox: 'Para Chrome y Firefox',
       badgeNote: 'versión preliminar',
       title1: 'Herramientas para desarrolladores',
       title2: 'en cada pestaña nueva,',
@@ -1026,7 +1153,7 @@ export default {
       steps: [
         {
           title: 'Instala la extensión',
-          body: 'Añádela desde la Chrome Web Store. No pide acceso a los sitios que visitas.',
+          body: 'Añádela desde la Chrome Web Store<!-- firefox --> o Firefox Add-ons<!-- /firefox -->. No pide acceso a los sitios que visitas.',
           imageAlt: 'La pestaña nueva tras la instalación: busca una herramienta o pega texto',
         },
         {
@@ -1100,7 +1227,7 @@ export default {
       title1: 'Haz que la pestaña nueva',
       titleEm: 'trabaje',
       title2: 'para ti.',
-      body: 'Añade DevTab.Dev a Chrome y abre una pestaña nueva.',
+      body: 'Añade DevTab.Dev a Chrome<!-- firefox --> o Firefox<!-- /firefox --> y abre una pestaña nueva.',
       soonBody: 'DevTab.Dev está de camino a la Chrome Web Store.',
       button: 'Añadir a Chrome',
       note: 'Gratis, sin necesidad de cuenta',

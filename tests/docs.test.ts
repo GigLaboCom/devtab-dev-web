@@ -16,6 +16,7 @@ import { companionChecksums, companionSystems, companionVersion, installCommand 
 import { docsPages } from '../src/lib/docs/pages.ts';
 import { docsHtml, fillDocs } from '../src/lib/docs/placeholders.ts';
 import { docsFrontmatter } from '../src/lib/docs/twin.ts';
+import { firefoxDocs } from '../src/lib/firefox.ts';
 import { repos } from '../src/lib/repos.ts';
 import { DESCRIPTION_MAX_CHARS, DESCRIPTION_MIN_CHARS, TITLE_MAX_CHARS, TITLE_MAX_PIXELS } from '../src/lib/seo.ts';
 import { twinUrl } from '../src/lib/twins.ts';
@@ -53,8 +54,8 @@ test('the addresses the extension links stay as they are', () => {
 });
 
 test("the store's listing and id: named by placeholder, and the passages true only until the store has them", () => {
-  const source = readFileSync(sourceOf('en', 'getting-started'), 'utf8');
-  const install = readFileSync(sourceOf('en', 'companion-install'), 'utf8');
+  const source = firefoxDocs(readFileSync(sourceOf('en', 'getting-started'), 'utf8'), null);
+  const install = firefoxDocs(readFileSync(sourceOf('en', 'companion-install'), 'utf8'), null);
   const until = { url: null, id: null };
   const after = { url: 'https://chromewebstore.google.com/detail/x/abc', id: 'abcdefghijklmnopabcdefghijklmnop' };
   assert.match(fillDocs(source, until), /from the Chrome Web Store\.[\s\S]*not in the store yet/);

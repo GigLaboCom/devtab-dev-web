@@ -281,6 +281,8 @@ export default defineConfig({
       'import.meta.env.DEVTAB_TOOL_MEDIA_MANIFEST': JSON.stringify(JSON.stringify(toolMedia.manifest)),
       // Whether this build makes the tool pages that are drafts (src/lib/tools/pages.ts), as Hugo's --buildDrafts.
       'import.meta.env.DEVTAB_BUILD_DRAFTS': JSON.stringify(process.env.DEVTAB_BUILD_DRAFTS ?? ''),
+      // Whether this build previews what the site says once Firefox Add-ons has the extension (src/lib/store.ts).
+      'import.meta.env.DEVTAB_FIREFOX_PREVIEW': JSON.stringify(process.env.DEVTAB_FIREFOX_PREVIEW ?? ''),
     },
   },
 });

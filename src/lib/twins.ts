@@ -29,6 +29,7 @@ import type { PageId } from './pages.ts';
 import { formatPrice } from './price.ts';
 import type { IndexedPage } from './seo.ts';
 import type { ServerPageId } from './serverPages.ts';
+import { firefoxStoreUrl } from './store.ts';
 
 /** A page's twin's address, from the page's own (which ends with `/`). */
 export const twinUrl = (pageUrl: string) => `${pageUrl}index.md`;
@@ -287,12 +288,65 @@ function homeBody(locale: Locale, t: Messages): string[] {
 }
 
 /**
+ * The page about Firefox (src/pages/[...locale]/firefox/index.astro), in its order. The guide it links is written in
+ * English only for now, so its links name the English pages, as the page's own do.
+ */
+function firefoxBody({ locale, t, url }: TwinInput): string[] {
+  const f = t.pages.firefox;
+  const guide = (words: string, path: string) => `[${plain(words)}](${url('en', path)})`;
+  const { terminal, projects, compare, tools } = f.have;
+  return [
+    `**${plain(f.heading)}**`,
+    '',
+    plain(f.lead),
+    '',
+    plain(f.needs),
+    '',
+    ...(firefoxStoreUrl ? [`[${plain(f.button)}](${firefoxStoreUrl})`, ''] : []),
+    `## ${plain(f.setUpTitle)}`,
+    '',
+    ...f.setUp.map((step, i) => {
+      const at = [undefined, 'docs/companion/install/', 'docs/getting-started/'][i];
+      const more = step.link && at ? ` ${guide(step.link, at)}` : '';
+      return `${i + 1}. **${plain(step.title)}.** ${plain(step.body)}${more}`;
+    }),
+    '',
+    `## ${plain(f.haveTitle)}`,
+    '',
+    `- **${plain(terminal.title)}.** ${plain(terminal.body)} ${guide(terminal.link, 'docs/terminal/')}`,
+    `- **${plain(projects.title)}.** ${plain(projects.body)} ${guide(projects.link, 'docs/projects/')}`,
+    `- **${plain(compare.title)}.** ${plain(compare.body)}`,
+    `- **${plain(tools.title)}.** ${plain(tools.body)} [${plain(tools.link)}](${url(locale, 'tools/')})`,
+    '',
+    `## ${plain(f.differsTitle)}`,
+    '',
+    ...f.differs.map(item => `- ${plain(item)}`),
+    '',
+    `## ${plain(f.reachTitle)}`,
+    '',
+    plain(f.reach),
+    '',
+    `| ${cell(f.reachFrom)} | ${cell(f.reachWorks)} |`,
+    '| --- | --- |',
+    ...f.reachRows.map(row => `| ${cell(row.from)} | ${cell(row.works)} |`),
+    '',
+    `## ${plain(f.privacyTitle)}`,
+    '',
+    `${plain(f.privacy)} ${guide(f.privacyLink, 'docs/privacy-and-data/')}`,
+    '',
+    `## ${plain(f.questionsTitle)}`,
+    ...f.questions.flatMap(({ q, a }) => ['', `### ${plain(q)}`, '', plain(a)]),
+  ];
+}
+
+/**
  * The body of each indexed page's twin, from its catalogue: the page's
  * sections in its order. A page without one fails the tests.
  */
 export const bodies: Partial<Record<PageId | ServerPageId, Body>> = {
   terms: ({ t, operator }) => legalBody(t.pages.terms, operator),
   privacy: ({ t, operator }) => legalBody(t.pages.privacy, operator),
+  firefox: input => firefoxBody(input),
   home: ({ locale, t, url, pages }) => [
     ...homeBody(locale, t),
     '',

@@ -20,7 +20,8 @@ import { defaultLocale, locales, type Locale } from '../src/i18n/config.ts';
 import { docsHtml, linkableToolPaths, toolsByCategoryHtml } from '../src/lib/docs/placeholders.ts';
 import { docsPages } from '../src/lib/docs/pages.ts';
 import { pages } from '../src/lib/pages.ts';
-import { indexedPages } from '../src/lib/seo.ts';
+import { indexedPagesWith } from '../src/lib/seo.ts';
+import { firefoxSince } from '../src/lib/store.ts';
 import { serverPages } from '../src/lib/serverPages.ts';
 import { siteUrl } from '../src/lib/site.ts';
 import type { ToolExport } from '../src/lib/tools/docs.ts';
@@ -30,7 +31,7 @@ import { toolIndexWith, toolPagesWith, type ToolPageEntry } from '../src/lib/too
 import { twinPaths } from '../src/lib/twins.ts';
 import { startBuiltServer } from './built-server.ts';
 import { tags } from './html.ts';
-import { catalogues, pathOf } from './seo.ts';
+import { catalogues, draftsSince, pathOf } from './seo.ts';
 
 const root = new URL('../', import.meta.url).pathname;
 const builds = { drafts: join(root, 'dist-drafts/client'), plain: join(root, 'dist/client') } as const;
@@ -297,10 +298,11 @@ test('no internal link of either build leads nowhere, in any language, its #sect
   for (const [name, dist] of Object.entries(builds)) {
     const tools = toolPagesWith(name === 'drafts');
     const index = toolIndexWith(tools);
+    const indexed = indexedPagesWith(name === 'drafts' ? draftsSince : firefoxSince);
     const server = new Set([
       ...Object.values(serverPages).flatMap(page => locales.map(locale => pathOf(locale, page.path))),
       '/llms.txt',
-      ...[...indexedPages, ...tools, ...(index ? [index] : []), ...docsPages].flatMap(page =>
+      ...[...indexed, ...tools, ...(index ? [index] : []), ...docsPages].flatMap(page =>
         ((page as { locales?: readonly Locale[] }).locales ?? locales).flatMap(locale =>
           twinPaths(prefix(locale), page.path).map(path => `/${path}`),
         ),

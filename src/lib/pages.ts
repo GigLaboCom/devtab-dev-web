@@ -11,19 +11,37 @@
  * cannot disagree. Set it to the day the page's visible content changes (its
  * markup or its catalogue strings, in any locale); a typo or a change of
  * style alone does not move it. Never the build's time: a date that moves on
- * every build makes search engines ignore every date of the site.
+ * every build makes search engines ignore every date of the site. A page
+ * with passages for Firefox (src/lib/firefox.ts) is dated by the listing in
+ * Firefox Add-ons once there is one (`datedWithFirefox`).
  */
+import { datedWithFirefox } from './firefox.ts';
+import { firefoxSince } from './store.ts';
+
 export interface Page {
   readonly path: string;
   readonly modified: string;
 }
 
-export const pages = {
-  home: { path: '', modified: '2026-12-24' },
-  cookies: { path: 'cookies/', modified: '2026-12-19' },
-  terms: { path: 'terms/', modified: '2026-12-11' },
-  privacy: { path: 'privacy/', modified: '2026-12-24' },
-  scratches: { path: 'scratches/', modified: '2026-12-12' },
-} as const satisfies Record<string, Page>;
+/** The pages of every build, and the one the listing in Firefox Add-ons adds. */
+type Pages = Readonly<Record<'home' | 'cookies' | 'terms' | 'privacy' | 'scratches', Page>> & {
+  readonly firefox?: Page;
+};
 
-export type PageId = keyof typeof pages;
+export type PageId = keyof Pages;
+
+/**
+ * The pages of a build whose listing in Firefox Add-ons is public since a
+ * day (`null`: not yet, and no page about Firefox is built, listed or
+ * linked). For the build's own list, `pages`, and for the tests of both.
+ */
+export const pagesWith = (since: string | null): Pages => ({
+  home: { path: '', modified: datedWithFirefox('2026-12-24', since) },
+  cookies: { path: 'cookies/', modified: '2026-12-19' },
+  terms: { path: 'terms/', modified: datedWithFirefox('2026-12-11', since) },
+  privacy: { path: 'privacy/', modified: datedWithFirefox('2026-12-24', since) },
+  scratches: { path: 'scratches/', modified: datedWithFirefox('2026-12-12', since) },
+  ...(since === null ? {} : { firefox: { path: 'firefox/', modified: datedWithFirefox('2026-12-26', since) } }),
+});
+
+export const pages = pagesWith(firefoxSince);

@@ -29,4 +29,6 @@ interface ImportMetaEnv {
   readonly DEVTAB_TOOL_MEDIA_MANIFEST?: string;
   /** `1` when the build makes the tool pages that are drafts (src/lib/tools/pages.ts). */
   readonly DEVTAB_BUILD_DRAFTS?: string;
+  /** `1` when the build previews the pages with the listing in Firefox Add-ons (src/lib/store.ts). */
+  readonly DEVTAB_FIREFOX_PREVIEW?: string;
 }

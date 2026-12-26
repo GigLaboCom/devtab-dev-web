@@ -5,8 +5,8 @@
  * it.
  *
  * - A page with a card of its own: the home page, the list of tools and
- *   each tool page, the guide's pages and support, Pro, the scratches; one
- *   per language it is written in, `og/<path>.<locale>.png`
+ *   each tool page, the guide's pages and support, Pro, the scratches, the
+ *   page about Firefox; one per language it is written in, `og/<path>.<locale>.png`
  *   (`og/tools/json.ru.png`).
  * - Any other page of a language: that language's home card, the product
  *   with the positioning line.
@@ -24,6 +24,7 @@ export function hasOwnCard(path: string): boolean {
   return (
     path === '' ||
     path === 'scratches/' ||
+    path === 'firefox/' ||
     path === 'pro/' ||
     path === 'support/' ||
     path.startsWith('tools/') ||
