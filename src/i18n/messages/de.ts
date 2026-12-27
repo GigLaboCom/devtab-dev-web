@@ -927,7 +927,7 @@ export default {
         },
         {
           title: 'Verbinden',
-          body: 'Öffnen Sie Projekte und klicken Sie auf Begleit-App verbinden. Firefox fragt einmal, ob DevTab.Dev mit ihr kommunizieren darf.',
+          body: 'Öffnen Sie Projekte und klicken Sie auf Begleit-App verbinden. Firefox fragt einmal, ob DevTab.Dev mit ihr kommunizieren darf. Wenn Sie DevTab.Dev auch in einem anderen Browser nutzen, wählen Sie, ob Firefox eigene Projekte oder dieselben hat.',
           link: 'Erste Schritte',
         },
       ],

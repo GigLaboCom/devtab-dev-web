@@ -930,7 +930,7 @@ export default {
         },
         {
           title: 'Connectez-la',
-          body: 'Ouvrez Projets et cliquez sur Connecter l’app compagnon. Firefox demande une fois si DevTab.Dev peut communiquer avec elle.',
+          body: 'Ouvrez Projets et cliquez sur Connecter l’app compagnon. Firefox demande une fois si DevTab.Dev peut communiquer avec elle. Si vous utilisez aussi DevTab.Dev dans un autre navigateur, choisissez si Firefox a ses propres projets ou les mêmes.',
           link: 'Premiers pas',
         },
       ],

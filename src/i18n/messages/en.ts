@@ -943,7 +943,7 @@ const en = {
         },
         {
           title: 'Connect it',
-          body: 'Open Projects and press Connect the companion. Firefox asks once whether DevTab.Dev may talk to it.',
+          body: 'Open Projects and press Connect the companion. Firefox asks once whether DevTab.Dev may talk to it. If you use DevTab.Dev in another browser too, choose whether Firefox has its own projects or the same ones.',
           link: 'Getting started',
         },
       ],

@@ -918,7 +918,7 @@ export default {
         },
         {
           title: 'Conecte-o',
-          body: 'Abra Projetos e clique em Conectar o app complementar. O Firefox pergunta uma vez se o DevTab.Dev pode se comunicar com ele.',
+          body: 'Abra Projetos e clique em Conectar o app complementar. O Firefox pergunta uma vez se o DevTab.Dev pode se comunicar com ele. Se você também usa o DevTab.Dev em outro navegador, escolha se o Firefox terá projetos próprios ou os mesmos.',
           link: 'Primeiros passos',
         },
       ],
