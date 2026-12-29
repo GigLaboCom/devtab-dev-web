@@ -17,6 +17,8 @@ work without paying. **Pro** adds the features listed below. Prices are on the [
 - In the terminal: allowing it from its page, layouts, keeping sessions, restoring them after a closed tab, and
   notifications.
 
+{{FILM:see-what-pro-adds}}
+
 ## Plans
 
 Pro is sold as a monthly or a yearly subscription, or once as **Lifetime**, which never renews. Monthly and yearly
@@ -52,11 +54,15 @@ three browsers below.
 
 <!-- /firefox -->
 
+{{FILM:turn-pro-on}}
+
 ### Turn Pro off in a browser
 
 **Deactivate in this browser** on the extension's **Pro** page asks once and turns Pro off there: your history and saved
 options stay, and the browser's seat is free for another one. The same key turns it on again. This does not cancel a
 subscription: see [Manage your subscription](#manage-your-subscription).
+
+{{FILM:turn-pro-off}}
 
 ## Three browsers per licence
 

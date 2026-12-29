@@ -1,0 +1,10 @@
+{
+  "generator": "devtab manual-media v1 (script/manual-media-sync.ts)",
+  "host": "https://media.devtab.dev/",
+  "from": {
+    "extension": null,
+    "companion": null,
+    "commit": null
+  },
+  "films": []
+}

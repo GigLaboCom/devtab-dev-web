@@ -19,5 +19,6 @@ tool-docs/
 public/live/
 tool-web/
 src/styles/live-heights.css
-# Written by script/tool-media-sync.ts.
+# Written by script/tool-media-sync.ts and script/manual-media-sync.ts.
 tool-media/
+manual-media/

@@ -14,6 +14,8 @@ the sessions of a closed tab end when you next open the terminal.
 Open **Terminal** in the sidebar (⌥⇧⌘T on macOS, Ctrl+Shift+\` elsewhere). Until you [allow it](#allow-the-terminal), the
 page opens no shell and shows how to allow one.
 
+{{FILM:open-a-terminal}}
+
 ## Allow the terminal
 
 The companion keeps one setting for the terminal, **Terminal on this computer**:
@@ -34,11 +36,15 @@ or from the companion's menu bar icon. With [Pro](/docs/pro/) you can also allow
 
 A shell the extension opens is your login shell, started in your home folder or in the folder of a project.
 
+{{FILM:allow-the-terminal}}
+
 ## Turn the terminal off again
 
 You can take the permission back at any time, on Free too: **Turn the terminal off** in **Settings → Terminal → Access**.
 It says first how many sessions will end. The companion's menu bar icon and `devtab terminal off` do the same without the
 question. No page can open a shell after that, until you allow it again.
+
+{{FILM:take-the-terminal-permission-back}}
 
 ## Tabs and panes
 

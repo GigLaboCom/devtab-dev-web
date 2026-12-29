@@ -31,6 +31,11 @@
  *   FAQPage is for the other readers of schema.org, and the steps stay text,
  *   with no `HowTo`.
  *
+ * - on a page of the guide with films (`films`, src/lib/docs/films.ts): each
+ *   film as a `VideoObject` at its place (`#film-<id>`), its steps as its key
+ *   moments (`hasPart` of `Clip`s, which Google's documentation still takes:
+ *   checked 2026-12-29) when it is long enough for them.
+ *
  * Only what is true and shown: no price, offer, rating or review (the plans'
  * prices come from the API, and no static page shows one), no how-to. Pure,
  * no Astro import, so that the tests run it too.
@@ -62,6 +67,8 @@ export interface LdJsonInput {
   software?: { name: string; description: string; video?: FilmLd };
   /** On a docs page: its film on YouTube (front matter `youtube:`). */
   video?: FilmLd;
+  /** On a docs page: the films that stand on it (src/lib/docs/films.ts), each with the anchor of its place. */
+  films?: readonly (FilmLd & { anchor: string })[];
   /** On a tool page: the tool, its film and its questions (src/lib/tools/ld.ts). */
   tool?: ToolLd;
   /** On the page about Firefox: the extension there, by the page's own words. */
@@ -162,6 +169,17 @@ function filmNode(film: FilmLd, id: string, organization: string): Node {
           },
         }
       : {}),
+    ...(film.clips?.length
+      ? {
+          hasPart: film.clips.map(clip => ({
+            '@type': 'Clip',
+            name: clip.name,
+            startOffset: clip.start,
+            endOffset: clip.end,
+            url: clip.url,
+          })),
+        }
+      : {}),
     publisher: { '@id': organization },
   };
 }
@@ -176,6 +194,7 @@ export function pageGraph(input: LdJsonInput): { '@context': string; '@graph': N
   const tool = input.tool;
   const app = `${input.url}#app`;
   const video = `${input.url}#video`;
+  const films = (input.films ?? []).map(film => ({ film, id: `${input.url}#${film.anchor}` }));
 
   const graph: Node[] = [
     // The page first: an audit takes the first node whose `url` is the page as the page's own.
@@ -194,6 +213,7 @@ export function pageGraph(input: LdJsonInput): { '@context': string; '@graph': N
       ...(input.software ? { about: { '@id': software } } : {}),
       ...((tool ?? input.firefox) ? { about: { '@id': app } } : {}),
       ...(tool?.video || input.software?.video || input.video ? { video: { '@id': video } } : {}),
+      ...(films.length > 0 ? { video: films.map(({ id }) => ({ '@id': id })) } : {}),
     },
     {
       '@type': 'WebSite',
@@ -255,6 +275,7 @@ export function pageGraph(input: LdJsonInput): { '@context': string; '@graph': N
     });
   }
   if (input.video) graph.push(filmNode(input.video, video, organization));
+  for (const { film, id } of films) graph.push(filmNode(film, id, organization));
   if (tool) {
     graph.push({
       '@type': 'SoftwareApplication',

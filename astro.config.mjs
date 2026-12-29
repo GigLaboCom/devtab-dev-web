@@ -25,6 +25,7 @@ import { fileURLToPath } from 'node:url';
 import { readHostedMedia, readToolMedia, TOOL_MEDIA_HOST } from './src/lib/tools/media.ts';
 import { WEBP } from './src/lib/images.ts';
 import { toolPagesWith } from './src/lib/tools/pages.ts';
+import { filmPlaces, placedFilms, readFilmFolder } from './src/lib/docs/filmMedia.ts';
 import { PROMO_FILM, PROMO_HOST } from './src/lib/promoVideo.ts';
 // The media host: the promo film's other languages (src/lib/promoVideo.ts) and the tool pages' videos and posters
 // (src/lib/tools/media.ts), for `img-src` and `media-src` only.
@@ -55,13 +56,22 @@ const toolMedia = process.env.DEVTAB_TOOL_MEDIA
       copies: [],
     };
 
+// The guide's films (src/lib/docs/films.ts): those of manual-media/manifest.json, on the media host, which
+// script/manual-media-sync.ts writes; or, to look at them before they are there, those of the folder
+// DEVTAB_MANUAL_MEDIA names, copied into the build as the tools' are.
+const manualMedia = process.env.DEVTAB_MANUAL_MEDIA
+  ? readFilmFolder(process.env.DEVTAB_MANUAL_MEDIA, new Date().toISOString().slice(0, 10))
+  : { films: undefined, copies: [] };
+const manualFilms = manualMedia.films && placedFilms(manualMedia.films, filmPlaces(import.meta.dirname));
+const mediaCopies = [...toolMedia.copies, ...manualMedia.copies];
+
 /** @type {import('astro').AstroIntegration} */
-const toolMediaFiles = {
-  name: 'tool-media',
+const mediaFiles = {
+  name: 'media-folders',
   hooks: {
     'astro:server:setup': ({ server }) => {
       server.middlewares.use((request, response, next) => {
-        const copy = toolMedia.copies.find(file => request.url === `/${file.to}`);
+        const copy = mediaCopies.find(file => request.url === `/${file.to}`);
         if (!copy) return next();
         const types = { mp4: 'video/mp4', vtt: 'text/vtt', webp: 'image/webp', png: 'image/png', jpg: 'image/jpeg' };
         response.setHeader(
@@ -72,12 +82,12 @@ const toolMediaFiles = {
       });
     },
     'astro:build:done': ({ dir, logger }) => {
-      for (const copy of toolMedia.copies) {
+      for (const copy of mediaCopies) {
         const to = fileURLToPath(new URL(copy.to, dir));
         mkdirSync(dirname(to), { recursive: true });
         copyFileSync(copy.from, to);
       }
-      if (toolMedia.copies.length > 0) logger.info(`${toolMedia.copies.length} tool media file(s) published`);
+      if (mediaCopies.length > 0) logger.info(`${mediaCopies.length} media file(s) published`);
     },
   },
 };
@@ -266,7 +276,7 @@ export default defineConfig({
   // No highlighting: it colours code with `style` attributes, which the policy blocks.
   markdown: { syntaxHighlight: false },
 
-  integrations: [apiDevProxy, toolMediaFiles, precompressWasm],
+  integrations: [apiDevProxy, mediaFiles, precompressWasm],
 
   vite: {
     plugins: [tailwindcss()],
@@ -279,6 +289,7 @@ export default defineConfig({
     },
     define: {
       'import.meta.env.DEVTAB_TOOL_MEDIA_MANIFEST': JSON.stringify(JSON.stringify(toolMedia.manifest)),
+      'import.meta.env.DEVTAB_MANUAL_MEDIA_MANIFEST': JSON.stringify(manualFilms ? JSON.stringify(manualFilms) : ''),
       // Whether this build makes the tool pages that are drafts (src/lib/tools/pages.ts), as Hugo's --buildDrafts.
       'import.meta.env.DEVTAB_BUILD_DRAFTS': JSON.stringify(process.env.DEVTAB_BUILD_DRAFTS ?? ''),
       // Whether this build previews what the site says once Firefox Add-ons has the extension (src/lib/store.ts).

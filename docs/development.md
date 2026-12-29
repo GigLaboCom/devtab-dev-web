@@ -130,6 +130,7 @@ src/lib/llms.ts           /llms.txt, the map of the site for agents
 src/lib/twins.ts          the Markdown twins of the indexed pages, and each page's body
 src/lib/tools/            the tool pages: the export's types, their list, Markdown to blocks, the twin, the media
 tool-docs/                the extension's tool documentation, copied by script/tool-docs-sync.ts with checksums
+manual-media/             the list of the guide's films on the media host, written by script/manual-media-sync.ts
 tool-web/, public/live/    the extension's live tools (manifest, checksums; the files), by script/tool-web-sync.ts
 docs/live-tools.md        the live tools: how the tools' code reaches the site, all 44 tools, the plan
 src/lib/site.ts           the site's address
@@ -156,6 +157,7 @@ src/styles/tokens.css     the design tokens (working values)
 src/styles/global.css     Tailwind, the token utilities and the style's shared pieces
 src/brand/                the owner's mark (icon-16/48/128.svg, as the extension's), the drawings (tile.ts), the icons and cards (icons.ts)
 script/tool-docs-sync.ts  brings the extension's tool documentation into tool-docs/ (or checks the copies)
+script/manual-media-sync.ts  puts the guide's films on the media host and writes manual-media/ (or checks it)
 script/tool-web-sync.ts   brings the extension's live tools into public/live/ (or checks the copies)
 script/live-heights.ts    measures the room each live tool takes on its page (src/styles/live-heights.css)
 script/companion-release.ts  asks GitHub whether the site names the companion's latest release

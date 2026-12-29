@@ -26,6 +26,8 @@ in one line marked `# DevTab.Dev`, and the command `devtab` works in a new termi
 [Connect the extension](#connect-the-extension). To make a folder of projects writable, run `devtab trust <folder>` later
 (see [Projects](/docs/projects/#add-a-project)).
 
+{{FILM:install-the-companion}}
+
 On Linux the script needs glibc 2.39 or newer (Ubuntu 24.04, Debian 13, Fedora 40 or later) and stops with a message
 on an older system. Read [Before you start](#before-you-start) first: the browser must come from a deb or rpm package<!-- firefox -->
 (Firefox may come from Ubuntu's Snap too)<!-- /firefox -->, and the tray icon needs one library.
@@ -360,6 +362,8 @@ install also shows a few `warn` lines that need nothing from you: `relay check` 
 
 Open **Projects** in the extension and press **Connect the companion**: <!-- until-firefox -->Chrome<!-- /until-firefox --><!-- firefox -->the browser<!-- /firefox --> asks to let the extension
 talk to a program on your computer (the native messaging permission).
+
+{{FILM:connect-the-companion}}
 
 To take that permission back later, see [Disconnect the companion](/docs/companion/#disconnect-the-companion).
 

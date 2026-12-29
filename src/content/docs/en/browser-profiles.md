@@ -75,6 +75,8 @@ devtab add --profile Work
 devtab add --profile Work --profile Home
 ```
 
+{{FILM:open-a-project-in-another-profile}}
+
 Without `--profile` it goes to the profile whose page was active last, and the command says which one that is. To always
 use the same one:
 

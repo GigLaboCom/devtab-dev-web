@@ -21,6 +21,8 @@ account or the companion, and none is locked on the free plan.
 paste one on the left and one on the right. It works offline too, and stands on this site as
 [Text Diff](/tools/compare-code/).
 
+{{FILM:compare-two-texts}}
+
 ## Every tool, one page each
 
 Each tool gets a page on this site with what it does, its settings with their defaults, its limits and a short film,

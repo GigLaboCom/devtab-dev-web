@@ -654,10 +654,12 @@ test("the sitemap names each tool page's video on the media host, the home page'
     }),
   );
   assert.ok(films.length > 0, 'the tool pages have videos');
+  // The drafts' build has the guide's stand-ins too (tests/films.test.ts).
+  const guide = sitemap.match(/<video:content_loc>[^<]*\/media\/manual\//g)?.length ?? 0;
   assert.equal(
     sitemap.match(/<video:video>/g)?.length ?? 0,
-    locales.length + films.length,
-    'the promo film and the tools',
+    locales.length + films.length + guide,
+    'the promo film, the tools and the guide',
   );
   for (const film of films) {
     assert.ok(sitemap.includes(`<video:content_loc>${film.mp4.url}</video:content_loc>`), film.mp4.url);

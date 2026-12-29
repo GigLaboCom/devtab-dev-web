@@ -372,7 +372,11 @@ obligations.
   catalogues, in all six. Videos and pictures are never committed: they are on
   media.devtab.dev, listed in `tool-media/manifest.json` with the subtitles
   in `public/media/tools/`, all written only by `script/tool-media-sync.ts`
-  (`DEVTAB_TOOL_MEDIA` takes them from a folder instead, for development). A page with `draft: true` is built
+  (`DEVTAB_TOOL_MEDIA` takes them from a folder instead, for development).
+  The guide's films are the same: `manual-media/manifest.json` and
+  `public/media/manual/`, written only by `script/manual-media-sync.ts`; a page
+  names a film by `{{FILM:<id>}}`, once in the whole guide (docs/pages.md, "The
+  guide's films"). A page with `draft: true` is built
   only with `DEVTAB_BUILD_DRAFTS=1` (Hugo's `--buildDrafts`); without it,
   it is nowhere. Whether a deployment builds with it is the image's build
   argument (`DEVTAB_BUILD_DRAFTS`); the site is deployed with it, the

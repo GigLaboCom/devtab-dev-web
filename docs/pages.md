@@ -405,7 +405,7 @@ are fixed: the extension links them.
   and an optional shorter `nav` name. Edit the text there.
 - `src/lib/docs/pages.ts` lists the pages in the sidebar's order (previous
   and next follow it), with each page's address, languages and `modified`
-  day: bump it when the page's text changes. The sitemap, /llms.txt, the
+  day: bump it when the page's text changes (a film moves it by itself). The sitemap, /llms.txt, the
   Markdown twins (the file as written, with absolute links) and the tests
   read it.
 - `{{STORE_EXTENSION_ID}}` in the text is the Chrome Web Store id of the
@@ -429,6 +429,58 @@ are fixed: the extension links them.
 - The English text is a working draft awaiting the owner, like the other
   texts of the site; no code highlighting (it would need `style`
   attributes, which the policy blocks).
+
+### The guide's films
+
+Short screen films, one job each ("Add a project"), stand inside the pages
+of the guide, and `/docs/videos/`, the Video guide, lists them all in order
+(`src/lib/docs/films.ts`).
+
+- **Putting one on a page.** A paragraph of its own under the heading of the
+  job, with some of the page's own words before it:
+
+  ```markdown
+  {{FILM:add-a-project}}
+  ```
+
+  The page shows the browser's player there (`src/components/docs/DocsFilm.astro`:
+  poster, no autoplay, `preload="none"`, subtitles), the title, the length,
+  the steps in words, and links to the films that come next and that take the
+  job back. The twin has the title, the length and the steps as Markdown.
+
+- **What is shown is what there is.** A film shows once
+  `manual-media/manifest.json` has it. The mark of one that is not there
+  yet leaves nothing on the page, and `pnpm test` names it; without any film
+  there is no Video guide, and what stands between `<!-- films -->` and
+  `<!-- /films -->` (the links to it) is left out.
+- **One film, one address.** A mark stands once in the whole guide. That page
+  has the player, the film's VideoObject (with its steps as `Clip`s when it
+  lasts 30 seconds or more: `?film=<id>&t=<second>` opens the page at that
+  moment) and its entry in the sitemap; the Video guide has pictures and links
+  only, so the two do not compete for the film in a search.
+- **Dates.** A film moves the date of its page and of the Video guide to the
+  day it was put up, by itself.
+- **The files** are on the media host under `manual/<id>/`, the subtitles in
+  `public/media/manual/`. One script writes them and the manifest, from a
+  folder with a `media.json` (its fields and every check are in
+  `src/lib/docs/filmMedia.ts`):
+
+  ```bash
+  node script/manual-media-sync.ts --from=<folder> --dry-run  # checks the folder and says what would be sent; touches nothing
+  node script/manual-media-sync.ts --from=<folder>            # sends what the bucket lacks (aws, profile devtab-r2), checks every address, writes the subtitles and the manifest
+  node script/manual-media-sync.ts --from=<folder> --only=<id>  # one film of the folder (repeat for more)
+  node script/manual-media-sync.ts --remove=<id>              # takes a film off the site; its files stay on the host
+  node script/manual-media-sync.ts --places                   # after a mark moved to another page
+  node script/manual-media-sync.ts --check [--remote]         # the manifest against the subtitles and the marks (pnpm test); and every address on the host
+  ```
+
+  The films already out and not in the folder stay, so a folder may hold one
+  wave. Commit `manual-media/` and `public/media/manual/` together.
+
+- **Looking at films before they are out**: `DEVTAB_MANUAL_MEDIA=<folder>`
+  makes a build (or `pnpm dev`) take them from the folder instead of the
+  manifest. The drafts' build takes the stand-ins of
+  `tests/fixtures/manual-media/`, whose "videos" are a line of text.
 
 ## Tool pages
 

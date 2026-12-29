@@ -245,6 +245,16 @@ export interface FilmLd {
   /** ISO 8601 with a time and its zone (`isoDateTime`, src/lib/ldjson.ts): `2026-12-11T00:00:00+00:00`. */
   uploadDate: string;
   inLanguage: string;
+  /** Its moments, when it has any to name (a film of the guide: its steps). */
+  clips?: readonly FilmClip[];
+}
+
+/** A moment of a film (`hasPart`, Google's `Clip`): its name, its seconds, and the page's address that opens it there. */
+export interface FilmClip {
+  name: string;
+  start: number;
+  end: number;
+  url: string;
 }
 
 /**

@@ -27,6 +27,12 @@ interface ImportMetaEnv {
    * `DEVTAB_TOOL_MEDIA` names, else from tool-media/manifest.json.
    */
   readonly DEVTAB_TOOL_MEDIA_MANIFEST?: string;
+  /**
+   * The guide's films, as JSON (src/lib/docs/films.ts), when a build takes
+   * them from the folder `DEVTAB_MANUAL_MEDIA` names; otherwise empty, and
+   * they are those of manual-media/manifest.json.
+   */
+  readonly DEVTAB_MANUAL_MEDIA_MANIFEST?: string;
   /** `1` when the build makes the tool pages that are drafts (src/lib/tools/pages.ts). */
   readonly DEVTAB_BUILD_DRAFTS?: string;
   /** `1` when the build previews the pages with the listing in Firefox Add-ons (src/lib/store.ts). */

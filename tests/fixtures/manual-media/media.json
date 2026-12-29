@@ -1,0 +1,189 @@
+{
+  "version": 1,
+  "build": {
+    "extension": "0.3.2",
+    "companion": "0.3.1",
+    "commit": "0000000"
+  },
+  "films": [
+    {
+      "id": "add-a-project",
+      "script": "P-02",
+      "section": "projects",
+      "order": 202,
+      "languages": {
+        "en": {
+          "title": "Add a project",
+          "summary": "Choose a folder with your code in your system’s window, and it opens in the browser as a read-only project.",
+          "seconds": 41.2,
+          "width": 1280,
+          "height": 800,
+          "video": {
+            "file": "add-a-project.en.d1dc5154.mp4",
+            "sha256": "d1dc515481a79201e74e92521cfca8c19d00e1f38eeee368368caa44e326abd4",
+            "bytes": 57
+          },
+          "poster": {
+            "file": "add-a-project.en.797ad307.webp",
+            "sha256": "797ad307b01a63d770d6600aefcf595bab49c38418c8f45a7f67514f3cf51a4d",
+            "bytes": 114,
+            "width": 160,
+            "height": 100
+          },
+          "captions": {
+            "file": "add-a-project.en.vtt"
+          },
+          "steps": [
+            {
+              "at": 2,
+              "text": "A folder with git can be a project here."
+            },
+            {
+              "at": 6.4,
+              "text": "Press “Add a folder…”.",
+              "button": "Add a folder…"
+            },
+            {
+              "at": 6.9,
+              "text": "“Choose a folder…” opens your system’s window.",
+              "button": "Choose a folder…"
+            },
+            {
+              "at": 33.5,
+              "text": "It is in the list now."
+            }
+          ]
+        }
+      },
+      "pro": false,
+      "next": "make-a-project-writable",
+      "undo": "remove-a-project"
+    },
+    {
+      "id": "make-a-project-writable",
+      "script": "P-03",
+      "section": "projects",
+      "order": 203,
+      "languages": {
+        "en": {
+          "title": "Make a project writable",
+          "summary": "Allow the page to change a project’s files with one command, then take that back with one press.",
+          "seconds": 36,
+          "width": 1280,
+          "height": 800,
+          "video": {
+            "file": "make-a-project-writable.en.ae6e9d8c.mp4",
+            "sha256": "ae6e9d8c403bca0f63317adcad2b38d83e865c2c31526d3697c4827f27bf71cd",
+            "bytes": 67
+          },
+          "poster": {
+            "file": "make-a-project-writable.en.48d1e061.webp",
+            "sha256": "48d1e06121e2c041f4fe47fcd7ed7c0d54dbe05085c445ece0d1c84e1bcaa05b",
+            "bytes": 114,
+            "width": 160,
+            "height": 100
+          },
+          "captions": {
+            "file": "make-a-project-writable.en.vtt"
+          },
+          "steps": [
+            {
+              "at": 0.5,
+              "text": "This project is read only."
+            },
+            {
+              "at": 20,
+              "text": "“Make read only” takes it back at once.",
+              "button": "Make read only"
+            }
+          ]
+        }
+      },
+      "pro": false
+    },
+    {
+      "id": "commit-changes",
+      "script": "G-02",
+      "section": "git",
+      "order": 602,
+      "languages": {
+        "en": {
+          "title": "Commit your changes",
+          "summary": "Check the files, write the message and commit, without leaving the browser.",
+          "seconds": 12.4,
+          "width": 1280,
+          "height": 800,
+          "video": {
+            "file": "commit-changes.en.c82c78d9.mp4",
+            "sha256": "c82c78d96f51e8e39f7ea8fbb37ddd8ee7baa8716baa7055ad44df3aa8da6ed0",
+            "bytes": 58
+          },
+          "poster": {
+            "file": "commit-changes.en.7a507543.webp",
+            "sha256": "7a5075438a6b58607ef2b324a39685f4b33ec51702504db55d21498244a70109",
+            "bytes": 110,
+            "width": 160,
+            "height": 100
+          },
+          "captions": {
+            "file": "commit-changes.en.vtt"
+          },
+          "steps": [
+            {
+              "at": 1,
+              "text": "Check the files to commit."
+            },
+            {
+              "at": 7,
+              "text": "Press “Commit”.",
+              "button": "Commit"
+            }
+          ]
+        }
+      },
+      "pro": false
+    },
+    {
+      "id": "turn-pro-on",
+      "script": "M-02",
+      "section": "pro",
+      "order": 902,
+      "languages": {
+        "en": {
+          "title": "Turn Pro on with your licence key",
+          "summary": "Paste the key from the thank-you page, press Activate, and see what is new in the extension.",
+          "seconds": 65,
+          "width": 1280,
+          "height": 800,
+          "video": {
+            "file": "turn-pro-on.en.32bc367b.mp4",
+            "sha256": "32bc367b20d5581374bf8d863c1d63c5e03c2a96778c4f18b521503e94e3e4f6",
+            "bytes": 55
+          },
+          "poster": {
+            "file": "turn-pro-on.en.0dbf0eb4.webp",
+            "sha256": "0dbf0eb4b893490d0a2b547871a47b73192c62af5f4ba273d821e9b30bc2996e",
+            "bytes": 126,
+            "width": 160,
+            "height": 100
+          },
+          "captions": {
+            "file": "turn-pro-on.en.vtt"
+          },
+          "steps": [
+            {
+              "at": 1,
+              "text": "Paste the key."
+            },
+            {
+              "at": 40,
+              "text": "Press “Activate”.",
+              "button": "Activate"
+            }
+          ]
+        }
+      },
+      "pro": true
+    }
+  ]
+}

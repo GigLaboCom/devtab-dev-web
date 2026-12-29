@@ -1,0 +1,67 @@
+---
+/**
+ * The Video guide's list (`{{VIDEO_GUIDE}}`, /docs/videos/): every film the
+ * build has, numbered in the guide's order, by section, each with its
+ * picture, its title, its length and what it shows, leading to its place in
+ * the guide. No player and no video here: the pictures are small and load as
+ * they come near, and the film itself is one step away, beside the text that
+ * says more. So a film has one address (src/lib/docs/films.ts).
+ */
+import { messages, type Locale } from '../../i18n';
+import { filmLength, filmSections, sectionAnchor, type FilmView } from '../../lib/docs/films';
+import { isoDuration } from '../../lib/ldjson';
+
+interface Props {
+  locale: Locale;
+  films: readonly FilmView[];
+}
+
+const { locale, films } = Astro.props;
+const t = messages(locale).docs.film;
+---
+
+{filmSections(films).map(({ section, films: its }) => (
+  <>
+    <h2 id={sectionAnchor(section)}>{t.sections[section]}</h2>
+    <ol start={its[0]?.number} class="list-none pl-0" data-video-guide={section}>
+      {its.map(film => {
+        const picture = film.thumb ?? film.poster;
+        return (
+          <li class="relative mt-0 grid grid-cols-[7.5rem_minmax(0,1fr)] items-start gap-4 border-b border-border py-4 sm:grid-cols-[13rem_minmax(0,1fr)] sm:gap-5">
+            <img
+              src={picture.url}
+              alt=""
+              width={picture.width}
+              height={picture.height}
+              loading="lazy"
+              decoding="async"
+              class="mt-0 w-full rounded-md"
+            />
+            <div class="min-w-0">
+              <p class="mt-0 leading-snug">
+                <a
+                  href={film.href}
+                  class="font-semibold text-foreground no-underline after:absolute after:inset-0 hover:text-accent">
+                  {film.number}. {film.title}
+                </a>
+              </p>
+              <p class="mt-1 text-sm">{film.summary}</p>
+              <p class="mt-1 flex flex-wrap items-baseline gap-x-2.5 text-sm">
+                <span>
+                  <span class="sr-only">{t.length}: </span>
+                  <time datetime={isoDuration(Math.round(film.seconds))}>{filmLength(film.seconds)}</time>
+                </span>
+                {film.pro && (
+                  <span class="rounded-md border border-border-strong px-1.5 text-xs font-semibold text-foreground">
+                    {t.pro}
+                  </span>
+                )}
+                <span>{film.page.name}</span>
+              </p>
+            </div>
+          </li>
+        );
+      })}
+    </ol>
+  </>
+))}

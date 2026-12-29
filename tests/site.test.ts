@@ -405,7 +405,8 @@ test('the built pages load nothing from another host', () => {
   const ga = analytics();
   const allowed = new Set(ga ? [analyticsSrc(ga)] : []);
   // The home page's film, poster and clips in the other five languages come from their file host (src/lib/promoVideo.ts),
-  // and so do the tool pages' videos and posters (src/lib/tools/media.ts); their subtitles are the site's.
+  // and so do the tool pages' videos and posters (src/lib/tools/media.ts); their subtitles are the site's. The guide's
+  // films are there too (src/lib/docs/films.ts), with the small posters the Video guide shows as pictures.
   const mediaOrigins = new Set([PROMO_HOST, TOOL_MEDIA_HOST].flatMap(host => (host ? [new URL(host).origin] : [])));
   const absolute = /^(?:[a-z][a-z0-9+.-]*:)?\/\//i;
   for (const file of files(dist, '.html')) {
@@ -422,6 +423,7 @@ test('the built pages load nothing from another host', () => {
           if (!absolute.test(candidate) || (name === 'script' && allowed.has(candidate))) continue;
           const from = new URL(candidate, origin).origin;
           if (mediaOrigins.has(from) && ['video', 'source'].includes(name) && ['src', 'poster'].includes(key)) continue;
+          if (name === 'img' && key === 'src' && candidate.startsWith(`${TOOL_MEDIA_HOST}manual/`)) continue;
           if (from !== origin) foreign.push(`${where}: <${name} ${key}="${value}">`);
         }
       }

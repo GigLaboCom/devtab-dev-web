@@ -28,7 +28,7 @@ import { toolDocs, toolModel, toolsByCategory } from '../lib/tools/data';
 import { toolList } from '../lib/tools/list';
 import { toolIndex, toolPages, type ToolPageEntry } from '../lib/tools/pages';
 import { toolListTwin, toolTwin } from '../lib/tools/twin';
-import { docsSource } from '../lib/docs/content';
+import { docsFilms, docsSource } from '../lib/docs/content';
 import { linkableToolPaths } from '../lib/docs/placeholders';
 import { docsPages, type DocsPageEntry } from '../lib/docs/pages';
 import { firefoxDocs } from '../lib/firefox';
@@ -113,6 +113,7 @@ export const GET: APIRoute = async ({ params, site }) => {
       linkable: linkableToolPaths(toolPages),
       tools: toolsByCategory(locale),
       pictures: name => docsPictureFiles[`../assets/docs/${name.slice('/images/docs/'.length)}`]?.src,
+      films: { views: docsFilms(locale), words: messages(locale).docs.film },
     });
     return new Response(text, { headers: twinHeaders(locale, pageUrl, llms) });
   }

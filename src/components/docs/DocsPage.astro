@@ -4,9 +4,11 @@
  * sidebar, the page's Markdown (src/content/docs/<locale>/<id>.md) with its
  * table of contents beside it (WithAside), and the previous and next pages.
  * Below `lg` the sidebar folds into a menu above the text. Built only in the
- * languages the page is written in; its alternates name those only.
+ * languages the page is written in; its alternates name those only. Where the
+ * text has a film's mark, the film stands (DocsFilm), and in the Video guide
+ * the list of them all (DocsFilmList; src/lib/docs/films.ts).
  */
-import { getRelativeLocaleUrl } from 'astro:i18n';
+import { getAbsoluteLocaleUrl, getRelativeLocaleUrl } from 'astro:i18n';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import YouTube from '../YouTube.astro';
 import { isoDateTime } from '../../lib/ldjson';
@@ -17,8 +19,11 @@ import { PROMO_FILM } from '../../lib/promoVideo';
 const DOCS_POSTER = PROMO_FILM.poster.url;
 import ToolCrumbs from '../tools/ToolCrumbs.astro';
 import WithAside from '../WithAside.astro';
+import DocsFilm from './DocsFilm.astro';
+import DocsFilmList from './DocsFilmList.astro';
 import { messages, type Locale } from '../../i18n';
-import { docsDocument } from '../../lib/docs/content';
+import { docsDocument, docsFilms } from '../../lib/docs/content';
+import { docsPieces, filmLd, filmPassages, filmSections, sectionAnchor } from '../../lib/docs/films';
 import { firefoxDocsHtml } from '../../lib/firefox';
 import { docsHtml, linkableToolPaths, toolsByCategoryHtml } from '../../lib/docs/placeholders';
 import { toolsByCategory } from '../../lib/tools/data';
@@ -38,12 +43,22 @@ const doc = docsDocument(page, locale);
 // The text, its passages for Firefox settled (src/lib/firefox.ts), its placeholders filled (the tools by category in
 // Tools) and its links to unpublished tool pages left as text (src/lib/docs/placeholders.ts).
 // Its pictures (src/assets/docs/) as WebP sized for the column, the large ones opening large (src/lib/docs/pictures.ts).
+const films = docsFilms(locale);
 const html = await docsPictures(
   docsHtml(
-    toolsByCategoryHtml(firefoxDocsHtml(await doc.compiledContent()), toolsByCategory(locale)),
+    toolsByCategoryHtml(filmPassages(firefoxDocsHtml(await doc.compiledContent()), films), toolsByCategory(locale)),
     linkableToolPaths(toolPages),
   ),
   t.site.zoom.open,
+);
+// The text cut where its films stand; the page says so in its structured data. The Video guide only links to them.
+const pieces = docsPieces(html, films);
+const pageUrl = getAbsoluteLocaleUrl(locale, page.path);
+const filmsHere = films.flatMap(
+  view =>
+    (view.page.id === page.id &&
+      filmLd(view, { origin: new URL('/', pageUrl).href, pageUrl, siteName: t.site.name, locale })) ||
+    [],
 );
 const zooms = html.includes('data-zoom=');
 const front = doc.frontmatter;
@@ -73,9 +88,13 @@ const groups = sectionNames.map(name => ({ name, items: list.filter(item => item
 const at = list.findIndex(item => item.entry.id === page.id);
 const previous = at > 0 ? list[at - 1] : undefined;
 const next = at >= 0 && at < list.length - 1 ? list[at + 1] : undefined;
-const sections = doc
-  .getHeadings()
-  .flatMap(heading => (heading.depth === 2 ? [{ id: heading.slug, text: heading.text }] : []));
+const sections = [
+  ...doc.getHeadings().flatMap(heading => (heading.depth === 2 ? [{ id: heading.slug, text: heading.text }] : [])),
+  // The Video guide's sections are the films' own.
+  ...(pieces.some(piece => 'videoGuide' in piece)
+    ? filmSections(films).map(({ section }) => ({ id: sectionAnchor(section), text: t.docs.film.sections[section] }))
+    : []),
+];
 const breadcrumbs = [
   { name: t.tools.crumbs.home, path: '' },
   ...(page.id === docsHome.id || page.path.startsWith(docsHome.path)
@@ -96,6 +115,7 @@ const breadcrumbs = [
     defaultLocale: docsDefaultLocale(page),
     breadcrumbs,
     video,
+    films: filmsHere,
   }}>
   <ToolCrumbs
     label={t.tools.crumbs.label}
@@ -161,7 +181,15 @@ const breadcrumbs = [
               class="mt-8 rounded-2xl border border-border"
             />
           )}
-          <Fragment set:html={html} />
+          {pieces.map(piece =>
+            'html' in piece ? (
+              <Fragment set:html={piece.html} />
+            ) : 'film' in piece ? (
+              <DocsFilm locale={locale} film={piece.film} />
+            ) : (
+              <DocsFilmList locale={locale} films={films} />
+            ),
+          )}
         </article>
         {(previous || next) && (
           <nav aria-label={t.docs.label} class="mt-14 grid gap-3 border-t border-border pt-6 sm:grid-cols-2">

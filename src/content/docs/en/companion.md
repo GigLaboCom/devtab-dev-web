@@ -43,6 +43,8 @@ The browser's permission to talk to the companion can be taken back at any time:
 Connection → Take the permission back**. It takes effect at once, without a question. The projects are hidden from the
 page; nothing on your disk changes, and the companion itself keeps running, with what runs in its terminals.
 
+{{FILM:disconnect-the-companion}}
+
 **Connect the companion** in **Projects** asks for the permission again, and the same projects are back.
 
 ## The menu bar icon

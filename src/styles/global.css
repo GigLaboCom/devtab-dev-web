@@ -256,6 +256,17 @@
   .docs-prose :where(th) {
     font-weight: 600;
   }
+  /* A film's step: its time, which plays the film from there (src/scripts/docs-films.ts). */
+  .film-at {
+    cursor: pointer;
+    color: var(--accent);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+  .film-at:hover {
+    color: var(--foreground);
+  }
 
   /*
    * The reading measure: a page's content sits in the header's and the

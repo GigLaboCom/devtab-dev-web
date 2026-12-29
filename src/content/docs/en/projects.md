@@ -32,6 +32,8 @@ Nothing appears by itself: a project shows only after you add it. There are thre
 Choosing a folder in the window needs companion 0.3.0. A folder chosen there is read-only, unless it lies in
 a [trusted folder](#trusted-folders).
 
+{{FILM:add-a-project}}
+
 Each browser profile has its own projects: see [Browser profiles](/docs/browser-profiles/).
 
 A project is a git repository on a local disk. Your home folder, the folders above it and sensitive folders
@@ -47,6 +49,8 @@ The page can only ask to make a project writable; you allow it outside the brows
 bar gives the command to run in a terminal, `devtab add --write` in the project's folder, and the page changes by itself
 once it has run. **Make read only** in the same bar, or `devtab read-only`, takes it back at once.
 
+{{FILM:make-a-project-writable}}
+
 ### Trusted folders
 
 A trusted folder is a folder of your projects, such as `~/work`. A project you add inside it is writable at once,
@@ -58,6 +62,8 @@ devtab trust ~/work --name Work
 
 The page groups projects by these names. `devtab trust --list` lists them, `devtab untrust ~/work` forgets one.
 
+{{FILM:trust-a-folder}}
+
 ### Remove a project
 
 **Remove…** at the end of the project's bar takes the project off the page, with its mark, links and settings. While
@@ -65,15 +71,21 @@ The page groups projects by these names. `devtab trust --list` lists them, `devt
 files on your disk are not touched, and a profile that has the same folder keeps it. To bring the project back, add its
 folder again.
 
+{{FILM:remove-a-project}}
+
 ## Files and the editor
 
 The **Files** panel (⇧⌘1) shows the tree. **Go to file** (⌥⇧⌘O on macOS, Ctrl+Shift+Y elsewhere) opens a file by
 name, **Find in files** (⌥⇧⌘F, Ctrl+Shift+F) searches the project.
 
+{{FILM:browse-the-files}}
+
 ### Edit a file
 
 In a [writable](#read-only-and-writable) project, type in the open file: it is saved a second after you stop, or at once
 with **Save now** (⌘S, Ctrl+S). **Undo** and **Redo** are above the text.
+
+{{FILM:edit-a-file}}
 
 On Windows a file deleted on the page goes to the Recycle Bin. On macOS and Linux the page cannot delete files yet: delete
 them in Finder, in your file manager or in a terminal.
@@ -97,10 +109,14 @@ file. **Discard changes…** puts the checked files, or one file from its own me
 macOS and Linux a new file stays on your disk. To compare two texts outside a project, use **Compare code**
 ([Text Diff](/tools/compare-code/)).
 
+{{FILM:see-what-changed}}
+
 ### Commit
 
 Check the files to commit, write the message and press **Commit** (⌘Enter, Ctrl+Enter). A commit runs the repository's
 hooks with the environment the companion took from your login shell.
+
+{{FILM:commit-changes}}
 
 ### Undo a commit
 
@@ -108,6 +124,8 @@ hooks with the environment the companion took from your login shell.
 files stay as they are. **Undo** stands beside the commit you just made; later it is **Undo last commit…** in the menu of
 the arrow beside **Commit**. A commit that is already pushed, a merge and the repository's first commit cannot be undone
 this way.
+
+{{FILM:undo-a-commit}}
 
 ## Fetch, pull, push and branches
 
@@ -129,11 +147,15 @@ The **History** panel (⇧⌘9) shows the local history of a file: its versions 
 days unless you choose another term with `devtab history keep`. Open a version to read it, compare it with the one before
 or with the file as it is now, and copy its text.
 
+{{FILM:see-earlier-versions-of-a-file}}
+
 ### Restore a version
 
 With [Pro](/docs/pro/), **Restore…** beside a version puts the file back as it was then, in one action: it shows the
 difference first, and the version it replaces stays in the history. **Undo restore** takes it back. On Free, copy the
 version's text and paste it.
+
+{{FILM:restore-an-earlier-version}}
 
 Pro also puts a label on a moment of the project's history and shows what changed since, and follows a file's history
 across a rename or a move made on the page.
@@ -143,6 +165,8 @@ across a rename or a move made on the page.
 A scratch is a quick file that belongs to no project: **New scratch file** (⌥⇧⌘N on macOS, Ctrl+Shift+Insert
 elsewhere). Scratches are kept in your browser profile; they can also be synced to the disk through the companion or
 with Chrome sync<!-- firefox --> (Firefox Sync in Firefox)<!-- /firefox -->. On the disk, too, each [browser profile](/docs/browser-profiles/) has its own.
+
+{{FILM:start-a-scratch}}
 
 ## Free and Pro
 
