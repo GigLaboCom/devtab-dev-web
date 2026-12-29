@@ -6,11 +6,13 @@
 
 <p align="center">
   <b>Developer tools in every new tab, and offline.</b><br>
-  The website of the DevTab.Dev Chrome extension, <a href="https://devtab.dev">devtab.dev</a>, and its backend.
+  The website of the DevTab.Dev extension for Chrome and Firefox, <a href="https://devtab.dev">devtab.dev</a>, and its backend.
 </p>
 
 <p align="center">
   <a href="https://chromewebstore.google.com/detail/devtabdev/mnfcfkpleneokhfpkimoogljdhighhfn"><b>Add to Chrome</b></a>
+  &nbsp;·&nbsp;
+  <a href="https://addons.mozilla.org/firefox/addon/devtab-dev/"><b>Add to Firefox</b></a>
   &nbsp;·&nbsp;
   <a href="https://devtab.dev">Website</a>
   &nbsp;·&nbsp;

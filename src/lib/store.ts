@@ -27,7 +27,7 @@
  * passages for Firefox show in the documentation and the catalogues
  * (src/lib/firefox.ts), and the pages they change are dated by that day.
  */
-const FIREFOX_SINCE: string | null = null;
+const FIREFOX_SINCE: string | null = '2026-12-29';
 
 /** The day a preview of that build stands for: the day the texts were written. */
 export const FIREFOX_PREVIEW_DAY = '2026-12-26';
