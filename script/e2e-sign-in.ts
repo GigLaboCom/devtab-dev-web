@@ -22,6 +22,7 @@
  */
 import assert from 'node:assert/strict';
 import { randomBytes } from 'node:crypto';
+import { firefoxStoreUrl } from '../src/lib/store.ts';
 
 const site = process.env.SITE ?? 'http://127.0.0.1:4321';
 const api = process.env.API ?? 'http://127.0.0.1:8081';
@@ -119,16 +120,18 @@ const address = (what: string) => `e2e-${what}-${randomBytes(4).toString('hex')}
   assert.equal(response.headers.get('cache-control'), 'no-store');
   assert.match(html, /<form method="post" action="\/auth\/sign-in\/"/);
   // JSON-LD (type="application/ld+json", every page since c385d43) is data, not a script that runs; the site's own
-  // events (src/components/SiteEvents.astro) go on every page but an isolated one.
+  // events (src/components/SiteEvents.astro) go on every page but an isolated one. With a listing in Firefox Add-ons
+  // the header names the visitor's browser on every page (SiteHeader.astro), as tests/server.test.ts has it.
   const scripts = (html.match(/<script\b[^>]*>/g) ?? []).filter(
     tag =>
       !tag.includes('data-theme-script') &&
       !tag.includes('type="application/ld+json"') &&
-      !/\/SiteEvents\.astro_astro_type_script/.test(tag),
+      !/\/SiteEvents\.astro_astro_type_script/.test(tag) &&
+      !(firefoxStoreUrl && /\/SiteHeader\.astro_astro_type_script/.test(tag)),
   );
-  assert.deepEqual(scripts, [], "no script but the theme's and the events'");
+  assert.deepEqual(scripts, [], "no script but the theme's, the events' and the header's");
   jar.take(response);
-  step('GET /sign-in/', "200, the e-mail form, no script but the theme's and the events', Cache-Control: no-store");
+  step('GET /sign-in/', "200, the e-mail form, no script but the site's own, Cache-Control: no-store");
 }
 
 // 2. Sign in by the code from the mail.
