@@ -1011,7 +1011,7 @@ const en = {
         },
         {
           q: 'Do I need a second Pro licence for Firefox?',
-          a: 'No. One licence works in three browsers at once, and Firefox counts as one of them. Enter the same key in Settings → Pro.',
+          a: 'No. One licence works in three browsers at once, and Firefox counts as one of them. Enter the same key on the extension’s Pro page.',
         },
         {
           q: 'Does it work in Firefox for Android?',

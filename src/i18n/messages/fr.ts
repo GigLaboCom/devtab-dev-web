@@ -1010,7 +1010,7 @@ export default {
         },
         {
           q: 'Me faut-il une deuxième licence Pro pour Firefox ?',
-          a: 'Non. Une licence fonctionne dans trois navigateurs à la fois, et Firefox compte pour l’un d’eux. Saisissez la même clé dans Paramètres → Pro.',
+          a: 'Non. Une licence fonctionne dans trois navigateurs à la fois, et Firefox compte pour l’un d’eux. Saisissez la même clé sur la page Pro de l’extension.',
         },
         {
           q: 'Fonctionne-t-il dans Firefox pour Android ?',

@@ -1007,7 +1007,7 @@ export default {
         },
         {
           q: 'Brauche ich eine zweite Pro-Lizenz für Firefox?',
-          a: 'Nein. Eine Lizenz gilt in drei Browsern gleichzeitig, und Firefox zählt als einer davon. Geben Sie denselben Schlüssel unter Einstellungen → Pro ein.',
+          a: 'Nein. Eine Lizenz gilt in drei Browsern gleichzeitig, und Firefox zählt als einer davon. Geben Sie denselben Schlüssel in der Erweiterung auf der Seite Pro ein.',
         },
         {
           q: 'Funktioniert es in Firefox für Android?',

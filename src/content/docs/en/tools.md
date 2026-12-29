@@ -12,8 +12,14 @@ account or the companion, and none is locked on the free plan.
 
 - From the start page's field: type the tool's name.
 - With **Find a tool or section** (⌘K, Ctrl+K) on any page of the extension.
-- From **Tools** in the sidebar, which lists them by category.
-- Paste text into the start page's field: **Open a tool for pasted text** suggests the tool for it.
+- From **Tools** in the sidebar, which shows them all, with a line on what each one does.
+- Paste text into the start page's empty field: the tool that recognises it opens with the text in it.
+
+## Compare two texts
+
+**Compare code** in the sidebar puts two texts side by side and marks what differs, with the number of changes above them:
+paste one on the left and one on the right. It works offline too, and stands on this site as
+[Text Diff](/tools/compare-code/).
 
 ## Every tool, one page each
 

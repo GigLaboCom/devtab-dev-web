@@ -998,7 +998,7 @@ export default {
         },
         {
           q: 'Preciso de uma segunda licença do Pro para o Firefox?',
-          a: 'Não. Uma licença funciona em três navegadores ao mesmo tempo, e o Firefox conta como um deles. Digite a mesma chave em Configurações → Pro.',
+          a: 'Não. Uma licença funciona em três navegadores ao mesmo tempo, e o Firefox conta como um deles. Digite a mesma chave na página Pro da extensão.',
         },
         {
           q: 'Funciona no Firefox para Android?',

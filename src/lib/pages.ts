@@ -41,7 +41,7 @@ export const pagesWith = (since: string | null): Pages => ({
   terms: { path: 'terms/', modified: datedWithFirefox('2026-12-11', since) },
   privacy: { path: 'privacy/', modified: datedWithFirefox('2026-12-24', since) },
   scratches: { path: 'scratches/', modified: datedWithFirefox('2026-12-12', since) },
-  ...(since === null ? {} : { firefox: { path: 'firefox/', modified: datedWithFirefox('2026-12-26', since) } }),
+  ...(since === null ? {} : { firefox: { path: 'firefox/', modified: datedWithFirefox('2026-12-29', since) } }),
 });
 
 export const pages = pagesWith(firefoxSince);

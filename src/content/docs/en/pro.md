@@ -41,7 +41,7 @@ to open it.
 
 To turn Pro on in the extension, either:
 
-- open **Settings → Pro → Licence**, paste the key and press **Activate**; or
+- open **Pro** in the extension's sidebar, paste the key under **Licence** and press **Activate**; or
 - press **Connect with your account** there and sign in on this site: no key needed.
 
 <!-- firefox -->
@@ -52,11 +52,17 @@ three browsers below.
 
 <!-- /firefox -->
 
+### Turn Pro off in a browser
+
+**Deactivate in this browser** on the extension's **Pro** page asks once and turns Pro off there: your history and saved
+options stay, and the browser's seat is free for another one. The same key turns it on again. This does not cancel a
+subscription: see [Manage your subscription](#manage-your-subscription).
+
 ## Three browsers per licence
 
 One licence works in three browsers at once (each <!-- until-firefox -->Chrome<!-- /until-firefox --><!-- firefox -->browser<!-- /firefox --> profile counts as one). To move it to another browser,
-free a seat: **Deactivate in this browser** in **Settings → Pro** of the browser you leave. A browser that has not checked in for 60 days frees its seat by
-itself.
+free a seat: press **Deactivate in this browser** on the extension's **Pro** page in the browser you leave. A browser that
+has not checked in for 60 days frees its seat by itself.
 
 ## Checks and working offline
 
