@@ -921,7 +921,7 @@ export default {
         },
         {
           title: 'Conéctala',
-          body: 'Abre Proyectos y pulsa Conectar la app complementaria. Firefox pregunta una vez si DevTab.Dev puede comunicarse con ella.',
+          body: 'Abre Proyectos y pulsa Conectar la app complementaria. Firefox pregunta una vez si DevTab.Dev puede comunicarse con ella. Si también usas DevTab.Dev en otro navegador, elige si Firefox tiene sus propios proyectos o los mismos.',
           link: 'Primeros pasos',
         },
       ],

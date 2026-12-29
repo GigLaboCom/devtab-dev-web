@@ -33,28 +33,35 @@ one stays there. To empty a profile of what it does not need, see
 
 ## A new profile
 
-When DevTab.Dev first connects to the companion in another browser profile, Projects asks **Which browser profile is
-this?**
+When DevTab.Dev first connects to the companion in another browser, or in another profile of the same one, Projects asks
+**Should this browser have its own projects?** The name this browser is going to have, such as "Firefox", stands above the
+answers, and you can type another.
 
-- **New profile** starts with no projects. The scratches already in that browser stay.
-- **Continue as Work · 3 projects** takes over a profile the companion knows: choose it after you installed DevTab.Dev
-  again or moved to another browser. Both then show the same projects and scratches.
+- **New profile** gives it its own projects, none to begin with. The scratches already in that browser stay. Not sure?
+  Choose this one: a folder from another browser is added later with one click.
+- **Continue**, beside another browser, takes over what that one has: choose it after you installed DevTab.Dev again or
+  moved to another browser. Both then show the same projects and scratches, under the same name. Each browser in the list
+  shows its projects and when it was last open.
 
-Until you answer, that page shows no projects.
+Until you answer, that page shows no projects. You are asked once, and the answer cannot be changed later; the name can.
+
+The list says which browser each one is, such as "Chrome · Work", from companion 0.3.1 and extension 0.3.2 on. Older
+versions ask **Which browser profile is this?** and show the names alone.
 
 ## Name your profiles
 
-The companion names a profile `DevTabDev-` and four characters until you give it a name. In that browser profile, open
-**Settings → Projects & Companion → Browser profile** and type it in **Name of this profile**. The other profiles are
-listed below it. Or, for any of them, in a terminal:
+Until you give it a name, a profile is called as its browser: `Chrome`, or `Chrome-3f2a` when there is a `Chrome` already.
+One made before companion 0.3.1 keeps its name, `DevTabDev-` and four characters. On the Projects page the name stands
+beside the companion's version, with **Rename**; it is also in **Settings → Projects & Companion → Browser profile**, with
+your other browsers listed below it. Or, for any of them, in a terminal:
 
 ```sh
 devtab profile list
-devtab profile rename DevTabDev-3f2a Work
+devtab profile rename Chrome-3f2a Work
 ```
 
-`devtab profile list` shows each profile with the number of its projects and scratches, and whether its page is
-connected now. To find out which one is yours, open DevTab.Dev in one browser profile only and look for `connected`.
+`devtab profile list` shows each profile with its browser, the number of its projects and scratches, and whether its page
+is connected now.
 
 ## Choose where a folder goes
 
