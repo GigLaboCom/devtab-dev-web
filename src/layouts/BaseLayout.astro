@@ -22,7 +22,7 @@ import { extensionIds } from '../lib/extension';
 import type { PageId } from '../lib/pages';
 import { serverPages, type ServerPageId } from '../lib/serverPages';
 import { analytics, analyticsSrc, consentScript, gtagBootstrap } from '../lib/analytics';
-import { breadcrumbPaths, ldJsonText, pageGraph, type ToolLd } from '../lib/ldjson';
+import { breadcrumbPaths, ldJsonText, pageGraph, type LdJsonInput, type ToolLd } from '../lib/ldjson';
 import { promoLd, type FilmLd } from '../lib/promoVideo';
 import { documentTitle, pageAt, pageOf } from '../lib/seo';
 import { LOGO } from '../brand/icons';
@@ -93,6 +93,8 @@ interface DocPage {
   breadcrumbs?: readonly { name: string; path: string }[] | undefined;
   /** A docs page's film on YouTube. */
   video?: FilmLd | undefined;
+  /** The films that stand on a docs page (src/lib/docs/films.ts). */
+  films?: LdJsonInput['films'] | undefined;
 }
 
 const { locale, page, doc, landing = false, refresh, preloadImage, isolated, heroExperiment = false } = Astro.props;
@@ -143,6 +145,7 @@ const ldJson =
           software: page === 'home' ? { name: t.site.name, description, video: promoLd(origin) } : undefined,
           tool: doc?.ld,
           video: doc?.video,
+          films: doc?.films,
           firefox: page === 'firefox' ? { name: t.pages.firefox.nav, description } : undefined,
           installUrl: storeUrl ?? undefined,
           firefoxInstallUrl: firefoxStoreUrl ?? undefined,

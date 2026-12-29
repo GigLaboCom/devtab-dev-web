@@ -2,11 +2,15 @@
  * The documentation's Markdown files (src/content/docs/<locale>/<id>.md),
  * compiled by Astro: each page's front matter, its rendered text and its
  * headings; and the same files as written, for their Markdown twins. Vite
- * bundles both, so the server answers the twins without reading files.
+ * bundles both, so the server answers the twins without reading files. The
+ * films of the guide in a language (`docsFilms`) come from the marks in those
+ * files (src/lib/docs/films.ts).
  */
 import type { MarkdownInstance } from 'astro';
+import { getRelativeLocaleUrl } from 'astro:i18n';
 import type { Locale } from '../../i18n/config.ts';
-import type { DocsPageEntry } from './pages.ts';
+import { filmViews, manualFilms, type FilmView } from './films.ts';
+import { docsIn, type DocsPageEntry } from './pages.ts';
 
 export interface DocsFrontmatter {
   /** The page's title: its `<title>`, its heading and its name in the sidebar. */
@@ -41,4 +45,28 @@ export function docsSource(page: DocsPageEntry, locale: Locale): string {
   const text = raw[key(page, locale)];
   if (text === undefined) throw new Error(`No ${key(page, locale)} for ${page.path}`);
   return text;
+}
+
+const films = new Map<Locale, readonly FilmView[]>();
+
+/** This build's films in a language, in the guide's order, each at the place its mark gives it. */
+export function docsFilms(locale: Locale): readonly FilmView[] {
+  let its = films.get(locale);
+  if (!its) {
+    its = filmViews(
+      manualFilms,
+      docsIn(locale).map(entry => {
+        const front = docsDocument(entry, locale).frontmatter;
+        return {
+          entry,
+          name: front.nav ?? front.title,
+          markdown: docsSource(entry, locale),
+          href: getRelativeLocaleUrl(locale, entry.path),
+        };
+      }),
+      locale,
+    );
+    films.set(locale, its);
+  }
+  return its;
 }

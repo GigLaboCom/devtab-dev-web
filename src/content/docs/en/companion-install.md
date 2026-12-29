@@ -23,8 +23,10 @@ It installs the companion for your account, without `sudo`, checks the download'
 `devtab init --yes`, which lets the extension reach it and asks nothing. The programs go where the steps
 [by hand](#by-hand) put them; if `~/.local/bin` is not on your `PATH`, the script adds it in your shell's startup file,
 in one line marked `# DevTab.Dev`, and the command `devtab` works in a new terminal. Then go back to the extension:
-[Check the install](#check-the-install). To make a folder of projects writable, run `devtab trust <folder>` later
+[Connect the extension](#connect-the-extension). To make a folder of projects writable, run `devtab trust <folder>` later
 (see [Projects](/docs/projects/#add-a-project)).
+
+{{FILM:install-the-companion}}
 
 On Linux the script needs glibc 2.39 or newer (Ubuntu 24.04, Debian 13, Fedora 40 or later) and stops with a message
 on an older system. Read [Before you start](#before-you-start) first: the browser must come from a deb or rpm package<!-- firefox -->
@@ -356,8 +358,14 @@ install also shows a few `warn` lines that need nothing from you: `relay check` 
 («development build»), `confirmation window` («not in this version»), on Linux `deletions` (no Trash), and
 `development extension id` when you gave `--extension-id`.
 
-Then open **Projects** in the extension and press **Connect the companion**: <!-- until-firefox -->Chrome<!-- /until-firefox --><!-- firefox -->the browser<!-- /firefox --> asks to let the extension
+## Connect the extension
+
+Open **Projects** in the extension and press **Connect the companion**: <!-- until-firefox -->Chrome<!-- /until-firefox --><!-- firefox -->the browser<!-- /firefox --> asks to let the extension
 talk to a program on your computer (the native messaging permission).
+
+{{FILM:connect-the-companion}}
+
+To take that permission back later, see [Disconnect the companion](/docs/companion/#disconnect-the-companion).
 
 ## Update
 

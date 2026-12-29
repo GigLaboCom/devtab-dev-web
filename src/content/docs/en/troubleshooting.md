@@ -138,7 +138,7 @@ appear, `devtab menubar status` says why.
 
 - Check the key: `DTD-` and five groups of four characters.
 - **Seat limit**: the licence is active in three browsers already. Free one with **Deactivate in this
-  browser** in **Settings → Pro** of another browser.
+  browser** on the extension's **Pro** page in another browser.
 - No connection: activation needs our server once; afterwards Pro works offline for 30 days.
 
 ## Collect a log for a report

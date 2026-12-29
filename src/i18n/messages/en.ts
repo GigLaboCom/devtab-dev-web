@@ -1011,7 +1011,7 @@ const en = {
         },
         {
           q: 'Do I need a second Pro licence for Firefox?',
-          a: 'No. One licence works in three browsers at once, and Firefox counts as one of them. Enter the same key in Settings → Pro.',
+          a: 'No. One licence works in three browsers at once, and Firefox counts as one of them. Enter the same key on the extension’s Pro page.',
         },
         {
           q: 'Does it work in Firefox for Android?',
@@ -1483,6 +1483,31 @@ const en = {
     next: 'Next',
     support: 'Support',
     help: 'Help',
+    /** A film of the guide on its page, and the Video guide (src/lib/docs/films.ts): `steps` folds its captions as text. */
+    film: {
+      film: 'Video',
+      next: 'Next',
+      undo: 'How to undo it',
+      steps: 'Steps in words',
+      playFrom: 'Play from {time}',
+      length: 'Length',
+      pro: 'Pro',
+      sections: {
+        install: 'Install',
+        start: 'The start page',
+        tools: 'Tools',
+        projects: 'Projects',
+        files: 'Files and the editor',
+        scratches: 'Scratches',
+        compare: 'Compare code',
+        git: 'Changes and commits',
+        log: 'Git log and branches',
+        history: 'Local history',
+        terminal: 'Terminal',
+        settings: 'Settings',
+        pro: 'Pro',
+      },
+    },
   },
   notFound: {
     title: 'Page not found',

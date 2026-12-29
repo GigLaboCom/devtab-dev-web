@@ -5,10 +5,12 @@
  * and every link absolute; a link this build may not make is left as its
  * text, as on the page (src/lib/docs/placeholders.ts). A picture, which the
  * Markdown names under `/images/docs/`, points at its file as the build
- * publishes it (`pictures`), whole.
+ * publishes it (`pictures`), whole. A film stands there by its title, its
+ * length and its steps in words, the Video guide as its list (`films`).
  *
  * Pure: the route passes the source and the addresses.
  */
+import { filmPassages, filmsInMarkdown, type FilmView, type FilmWords } from './films.ts';
 import { fillDocs, toolsByCategoryMarkdown, type DocsToolCategory } from './placeholders.ts';
 
 export interface DocsTwinInput {
@@ -25,6 +27,8 @@ export interface DocsTwinInput {
   readonly tools?: readonly DocsToolCategory[];
   /** A picture's published path (`/_astro/…`), by the name the Markdown gives it (`/images/docs/…`). */
   readonly pictures?: (name: string) => string | undefined;
+  /** The films of the language, for the marks (src/lib/docs/films.ts), and the words around them. */
+  readonly films?: { readonly views: readonly FilmView[]; readonly words: FilmWords };
 }
 
 /** The front matter's plain `key: value` lines. */
@@ -40,7 +44,9 @@ export function docsFrontmatter(source: string): Record<string, string> {
 
 export function docsTwin(input: DocsTwinInput): string {
   const front = docsFrontmatter(input.source);
-  const body = fillDocs(toolsByCategoryMarkdown(input.source.replace(/^---\n[\s\S]*?\n---\n/, ''), input.tools ?? []))
+  const own = toolsByCategoryMarkdown(input.source.replace(/^---\n[\s\S]*?\n---\n/, ''), input.tools ?? []);
+  const settled = filmPassages(own, input.films?.views ?? []);
+  const body = fillDocs(input.films ? filmsInMarkdown(settled, input.films.views, input.films.words) : settled)
     .replace(/<!--[\s\S]*?-->\n*/g, '')
     .replace(/(!\[[^\]]*\]\()(\/images\/docs\/[^)\s]+)\)/g, (whole, start: string, name: string) => {
       const path = input.pictures?.(name);

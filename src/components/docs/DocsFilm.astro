@@ -1,0 +1,105 @@
+---
+/**
+ * A film of the guide where its page shows the job (src/lib/docs/films.ts):
+ * the browser's own player with its poster, silent, no autoplay, and nothing
+ * of the video loaded before it is asked for; the captions as subtitles;
+ * under it the title, the length and what it shows, the steps as text, and
+ * the films it leads to. The box has the film's proportions from the start,
+ * so nothing moves when the poster comes.
+ *
+ * The steps are folded: the page's own text says the same job around the
+ * film, and a page may have several films, one after another. Folded, they are
+ * in the page all the same, for a search in it, a screen reader and a reader
+ * without video, and `<details>` opens without script. The script
+ * (src/scripts/docs-films.ts) only adds to it: a step's time plays the film
+ * from there, and an address with a moment in it opens the film at it.
+ */
+import { fill, messages, type Locale } from '../../i18n';
+import { filmAnchor, filmLength, stepPieces, type FilmView } from '../../lib/docs/films';
+import { isoDuration } from '../../lib/ldjson';
+
+interface Props {
+  locale: Locale;
+  film: FilmView;
+}
+
+const { locale, film } = Astro.props;
+const t = messages(locale).docs.film;
+const subtitles = messages(locale).tools.subtitles;
+const anchor = filmAnchor(film.id);
+// The poster waits until the film comes near where the browser knows it (HTML's `loading` on <video>; not in the types).
+const lazy = { loading: 'lazy' };
+---
+
+<section id={anchor} data-film={film.id} aria-labelledby={`${anchor}-title`} class="mt-6">
+  <figure>
+    <video
+      class="h-auto w-full rounded-2xl border border-border bg-card shadow-(--shadow-card)"
+      controls
+      muted
+      playsinline
+      preload="none"
+      {...lazy}
+      width={film.width}
+      height={film.height}
+      poster={film.poster.url}
+      aria-labelledby={`${anchor}-title`}>
+      <source src={film.video.url} type="video/mp4" />
+      <track kind="subtitles" srclang={locale} label={subtitles} src={film.captions.url} default />
+    </video>
+    <figcaption class="mt-3 text-sm text-muted-foreground">
+      <span class="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
+        <strong id={`${anchor}-title`} class="text-base font-semibold text-foreground">
+          {film.title}
+        </strong>
+        <span>
+          <span class="sr-only">{t.length}: </span>
+          <time datetime={isoDuration(Math.round(film.seconds))}>{filmLength(film.seconds)}</time>
+        </span>
+        {film.pro && (
+          <span class="rounded-md border border-border-strong px-1.5 text-xs font-semibold text-foreground">
+            {t.pro}
+          </span>
+        )}
+      </span>
+      <span class="mt-1 block">{film.summary}</span>
+    </figcaption>
+  </figure>
+  <details class="mt-2 text-sm">
+    <summary class="w-fit cursor-pointer py-1.5 font-medium text-foreground hover:text-accent">{t.steps}</summary>
+    <ol class="mt-1 list-none pl-0" data-play-from={fill(t.playFrom, { time: '{time}' })}>
+      {film.steps.map(step => {
+        const { before, button, after } = stepPieces(step);
+        return (
+          <li class="flex items-baseline gap-3">
+            <span class="w-9 shrink-0 text-right font-mono text-xs tabular-nums" data-film-at={step.at}>
+              {filmLength(Math.floor(step.at))}
+            </span>
+            <span class="min-w-0">
+              {before}
+              {button && <strong>{button}</strong>}
+              {after}
+            </span>
+          </li>
+        );
+      })}
+    </ol>
+  </details>
+  {(film.next || film.undo) && (
+    <ul class="mt-1 flex list-none flex-wrap gap-x-6 pl-0 text-sm">
+      {film.next && (
+        <li>
+          {t.next}: <a href={film.next.href}>{film.next.title}</a>
+        </li>
+      )}
+      {film.undo && (
+        <li>
+          {t.undo}: <a href={film.undo.href}>{film.undo.title}</a>
+        </li>
+      )}
+    </ul>
+  )}
+</section>
+<script>
+  import '../../scripts/docs-films';
+</script>

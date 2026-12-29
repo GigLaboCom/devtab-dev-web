@@ -29,20 +29,7 @@
  * - `tool-media/manifest.json`: the addresses, sizes and SHA-256 of all of
  *   them by tool, tour and language, and the films' build.
  */
-import { execFileSync } from 'node:child_process';
-import { createHash } from 'node:crypto';
-import {
-  copyFileSync,
-  existsSync,
-  mkdirSync,
-  mkdtempSync,
-  readdirSync,
-  readFileSync,
-  rmSync,
-  symlinkSync,
-  writeFileSync,
-} from 'node:fs';
-import { tmpdir } from 'node:os';
+import { copyFileSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
 import { exportCode, type ToolExport } from '../src/lib/tools/docs.ts';
@@ -58,36 +45,16 @@ import {
   type MediaManifest,
 } from '../src/lib/tools/media.ts';
 import { toolPagesWith } from '../src/lib/tools/pages.ts';
+import { extOf, files, hostProblems, send, sha256, TYPES } from './lib/media-host.ts';
 
 const root = resolve(import.meta.dirname, '..');
 const manifestFile = join(root, 'tool-media/manifest.json');
 const served = join(root, 'public/media/tools');
-const TYPES: Readonly<Record<string, string>> = {
-  mp4: 'video/mp4',
-  webp: 'image/webp',
-  png: 'image/png',
-  jpg: 'image/jpeg',
-  jpeg: 'image/jpeg',
-  vtt: 'text/vtt',
-};
-const CACHE = 'public, max-age=31536000, immutable';
 
 const fail = (message: string): never => {
   console.error(`tool-media-sync: ${message}`);
   process.exit(1);
 };
-const sha256 = (bytes: Buffer) => createHash('sha256').update(bytes).digest('hex');
-const extOf = (url: string) => url.split('.').pop()?.toLowerCase() ?? '';
-const files = (dir: string): string[] =>
-  existsSync(dir)
-    ? readdirSync(dir, { withFileTypes: true }).flatMap(entry =>
-        entry.isDirectory()
-          ? files(join(dir, entry.name)).map(inner => `${entry.name}/${inner}`)
-          : entry.isFile()
-            ? [entry.name]
-            : [],
-      )
-    : [];
 
 /** Every file of a manifest, with its tool and what it is (for the messages). */
 function listed(tools: MediaManifest): { tool: string; what: string; file: MediaFile }[] {
@@ -160,26 +127,10 @@ function problems(hosted: HostedMedia): string[] {
   return found;
 }
 
-/** What the media host answers for each of its files that is not as listed; `ask` limits how many at once. */
-async function remoteProblems(hosted: HostedMedia, ask = 8): Promise<{ checked: number; found: string[] }> {
+/** What the media host answers for each of its files that is not as listed. */
+async function remoteProblems(hosted: HostedMedia): Promise<{ checked: number; found: string[] }> {
   const remote = listed(hosted.tools).filter(({ file }) => !staysOnSite(file.url));
-  const found: string[] = [];
-  let next = 0;
-  const worker = async () => {
-    while (next < remote.length) {
-      const { what, file } = remote[next++];
-      const response = await fetch(file.url, { method: 'HEAD' });
-      const type = response.headers.get('content-type');
-      const length = Number(response.headers.get('content-length'));
-      if (response.status !== 200) found.push(`${what}: ${file.url} answers ${response.status}`);
-      else if (type !== TYPES[extOf(file.url)]) found.push(`${what}: ${file.url} is ${type}`);
-      else if (length !== file.bytes) found.push(`${what}: ${file.url} has ${length} bytes, not ${file.bytes}`);
-      else if (response.headers.get('cache-control') !== CACHE)
-        found.push(`${what}: ${file.url} is cached as ${response.headers.get('cache-control')}`);
-    }
-  };
-  await Promise.all(Array.from({ length: ask }, worker));
-  return { checked: remote.length, found };
+  return { checked: remote.length, found: await hostProblems(remote) };
 }
 
 const { values } = parseArgs({
@@ -229,72 +180,11 @@ const hosted: HostedMedia = {
   tools: hostedManifest(manifest),
 };
 
-// What the bucket holds already under tools/: a name carries its content's hash, so one of the same size is the same.
-const aws = (...args: string[]) =>
-  execFileSync('aws', ['--profile', values.profile as string, ...args], {
-    encoding: 'utf8',
-    maxBuffer: 64 * 1024 * 1024,
-  });
-const held = new Map<string, number>(
-  (
-    JSON.parse(
-      aws(
-        's3api',
-        'list-objects-v2',
-        '--bucket',
-        values.bucket as string,
-        '--prefix',
-        'tools/',
-        '--query',
-        'Contents[].[Key,Size]',
-        '--output',
-        'json',
-      ) || 'null',
-    ) as [string, number][] | null
-  )?.map(([key, size]) => [key, size]) ?? [],
+const { sent, bytes: sentBytes } = send(
+  copies.filter(copy => !staysOnSite(copy.to)).map(copy => ({ from: copy.from, key: copy.to.replace(/^media\//, '') })),
+  { profile: values.profile as string, bucket: values.bucket as string, prefix: 'tools/' },
+  message => console.log(`tool-media-sync: ${message}`),
 );
-const stage = mkdtempSync(join(tmpdir(), 'tool-media-'));
-let sent = 0;
-let sentBytes = 0;
-try {
-  const types = new Set<string>();
-  for (const copy of copies) {
-    if (staysOnSite(copy.to)) continue;
-    const key = copy.to.replace(/^media\//, '');
-    const size = readFileSync(copy.from).length;
-    if (held.has(key)) {
-      if (held.get(key) !== size) fail(`${key}: the bucket holds ${held.get(key)} bytes, the folder ${size}`);
-      continue;
-    }
-    mkdirSync(dirname(join(stage, key)), { recursive: true });
-    symlinkSync(copy.from, join(stage, key));
-    types.add(extOf(key));
-    sent++;
-    sentBytes += size;
-  }
-  for (const ext of types) {
-    const type = TYPES[ext] ?? fail(`no type for .${ext}`);
-    console.log(`tool-media-sync: sending the .${ext} files (${type})`);
-    aws(
-      's3',
-      'cp',
-      join(stage, 'tools'),
-      `s3://${values.bucket}/tools/`,
-      '--recursive',
-      '--only-show-errors',
-      '--exclude',
-      '*',
-      '--include',
-      `*.${ext}`,
-      '--content-type',
-      type,
-      '--cache-control',
-      CACHE,
-    );
-  }
-} finally {
-  rmSync(stage, { recursive: true, force: true });
-}
 
 // Every address answers as listed before the site relies on it.
 const remote = await remoteProblems(hosted);

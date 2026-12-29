@@ -1001,7 +1001,7 @@ export default {
         },
         {
           q: '¿Necesito una segunda licencia Pro para Firefox?',
-          a: 'No. Una licencia funciona en tres navegadores a la vez, y Firefox cuenta como uno de ellos. Introduce la misma clave en Configuración → Pro.',
+          a: 'No. Una licencia funciona en tres navegadores a la vez, y Firefox cuenta como uno de ellos. Introduce la misma clave en la página Pro de la extensión.',
         },
         {
           q: '¿Funciona en Firefox para Android?',
@@ -1439,6 +1439,31 @@ export default {
     next: 'Siguiente',
     support: 'Soporte',
     help: 'Ayuda',
+    /** A film of the guide on its page, and the Video guide (src/lib/docs/films.ts): `steps` folds its captions as text. */
+    film: {
+      film: 'Vídeo',
+      next: 'Siguiente',
+      undo: 'Cómo deshacerlo',
+      steps: 'Los pasos por escrito',
+      playFrom: 'Reproducir desde {time}',
+      length: 'Duración',
+      pro: 'Pro',
+      sections: {
+        install: 'Instalación',
+        start: 'La página de inicio',
+        tools: 'Herramientas',
+        projects: 'Proyectos',
+        files: 'Archivos y editor',
+        scratches: 'Borradores',
+        compare: 'Comparar código',
+        git: 'Cambios y commits',
+        log: 'Git log y ramas',
+        history: 'Historial local',
+        terminal: 'Terminal',
+        settings: 'Configuración',
+        pro: 'Pro',
+      },
+    },
   },
   notFound: {
     title: 'Página no encontrada',

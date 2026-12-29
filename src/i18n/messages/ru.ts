@@ -1001,7 +1001,7 @@ export default {
         },
         {
           q: 'Нужна ли вторая лицензия Pro для Firefox?',
-          a: 'Нет. Одна лицензия работает в трёх браузерах одновременно, и Firefox считается одним из них. Введите тот же ключ в «Настройки → Pro».',
+          a: 'Нет. Одна лицензия работает в трёх браузерах одновременно, и Firefox считается одним из них. Введите тот же ключ в расширении, на странице Pro.',
         },
         {
           q: 'Работает ли он в Firefox для Android?',
@@ -1436,6 +1436,31 @@ export default {
     next: 'Далее',
     support: 'Поддержка',
     help: 'Помощь',
+    /** A film of the guide on its page, and the Video guide (src/lib/docs/films.ts): `steps` folds its captions as text. */
+    film: {
+      film: 'Видео',
+      next: 'Дальше',
+      undo: 'Как вернуть обратно',
+      steps: 'Шаги словами',
+      playFrom: 'Смотреть с {time}',
+      length: 'Длина',
+      pro: 'Pro',
+      sections: {
+        install: 'Установка',
+        start: 'Стартовая страница',
+        tools: 'Инструменты',
+        projects: 'Проекты',
+        files: 'Файлы и редактор',
+        scratches: 'Черновики',
+        compare: 'Сравнение кода',
+        git: 'Изменения и коммиты',
+        log: 'Git log и ветки',
+        history: 'Локальная история',
+        terminal: 'Терминал',
+        settings: 'Настройки',
+        pro: 'Pro',
+      },
+    },
   },
   notFound: {
     title: 'Страница не найдена',

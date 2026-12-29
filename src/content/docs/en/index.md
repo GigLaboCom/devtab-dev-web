@@ -11,7 +11,8 @@ your projects, git and a terminal in the browser.
 
 ## Where to start
 
-- [Getting started](/docs/getting-started/) — install the extension, the start page, the sidebar and the keys.
+- [Getting started](/docs/getting-started/) — install the extension, the start page, the sidebar and the keys.<!-- films -->
+- [Video guide](/docs/videos/) — short films, one job each, with the steps in words.<!-- /films -->
 - [Install the companion](/docs/companion/install/) — with [one command](/docs/companion/install/#one-command) on
   macOS and Linux, or by hand on [macOS](/docs/companion/install/#macos), [Linux](/docs/companion/install/#linux) or
   [Windows](/docs/companion/install/#windows).

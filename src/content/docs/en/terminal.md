@@ -5,8 +5,16 @@ description: Use your shell in browser tabs with DevTab.Dev — allow the termin
 ---
 
 The **Terminal** place opens shells on your computer in the extension's tabs. It needs the
-[companion](/docs/companion/install/): the shells run there, not in the browser, so closing the tab leaves the
-program running and the page shows it again later.
+[companion](/docs/companion/install/): the shells run there, not in the browser, so a program goes on when you reload the
+page. With [Pro](/docs/pro/) it goes on after you close the browser's tab too, and the page shows it again later; on Free
+the sessions of a closed tab end when you next open the terminal.
+
+## Open a terminal
+
+Open **Terminal** in the sidebar (⌥⇧⌘T on macOS, Ctrl+Shift+\` elsewhere). Until you [allow it](#allow-the-terminal), the
+page opens no shell and shows how to allow one.
+
+{{FILM:open-a-terminal}}
 
 ## Allow the terminal
 
@@ -28,11 +36,22 @@ or from the companion's menu bar icon. With [Pro](/docs/pro/) you can also allow
 
 A shell the extension opens is your login shell, started in your home folder or in the folder of a project.
 
+{{FILM:allow-the-terminal}}
+
+## Turn the terminal off again
+
+You can take the permission back at any time, on Free too: **Turn the terminal off** in **Settings → Terminal → Access**.
+It says first how many sessions will end. The companion's menu bar icon and `devtab terminal off` do the same without the
+question. No page can open a shell after that, until you allow it again.
+
+{{FILM:take-the-terminal-permission-back}}
+
 ## Tabs and panes
 
-Open several terminals as tabs, split a pane right or down, zoom a pane to the whole page and back, detach a pane to
-a tab of its own, and reopen a terminal you closed. **Terminal sessions** lists what runs in the companion. Every
-action has a key, listed in **Settings → Shortcuts**.
+Open several terminals as tabs, split a pane right or down, and zoom a pane to the whole page and back. **Terminal
+sessions** lists what runs in the companion. With [Pro](/docs/pro/), **Detach pane** closes a pane and leaves its session
+running, to be found in that list, and **Reopen closed terminal** brings back the one you closed. Every action has a key,
+listed in **Settings → Shortcuts**.
 
 ## Clicking paths and links
 
@@ -42,7 +61,7 @@ output opens it:
 - a file of one of your projects opens in the extension's editor, at the line and column after the path
   (`src/main.rs:12:5`);
 - another file opens read-only; secrets and files that run by themselves (such as `~/.zshrc`) never open;
-- a folder opens in Finder or your file manager;
+- a folder of one of your projects opens in **Projects**; another one, in Finder or your file manager;
 - an image opens in a tab of the extension (PNG, JPEG, GIF, WebP, AVIF, BMP, ICO, up to 5 MiB);
 - a web address opens in a new <!-- until-firefox -->Chrome<!-- /until-firefox --><!-- firefox -->browser<!-- /firefox --> tab, or in your system's default browser.
 

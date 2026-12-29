@@ -16,7 +16,8 @@ its source is public on [GitHub](https://github.com/GigLaboCom/devtab-dev-server
 - **Projects**: the file tree, files, search, git status and diffs, the git log and blame, and a local history of
   your files. In a writable project also saving, creating and renaming files, commits, push, fetch, fast-forward
   pull and branches. See [Projects](/docs/projects/).
-- **A terminal**: your login shell in browser tabs, with sessions that live on when the tab closes. See
+- **A terminal**: your login shell in browser tabs, with sessions that go on when you reload the page and, with
+  [Pro](/docs/pro/), after you close the tab. See
   [Terminal](/docs/terminal/).
 - **Scratches on disk**: scratch files kept as files, if you choose so.
 - **Opening files**: `devtab open <file>` opens one file in the extension; clicking a path in the terminal opens it in
@@ -35,6 +36,16 @@ its source is public on [GitHub](https://github.com/GigLaboCom/devtab-dev-server
   like secrets (`.env`, keys).
 - **A copy before every write.** Before it changes a file it keeps a snapshot, for five working days.
 - **The terminal is off until you allow it.** See [Terminal](/docs/terminal/#allow-the-terminal).
+
+## Disconnect the companion
+
+The browser's permission to talk to the companion can be taken back at any time: **Settings → Projects & Companion →
+Connection → Take the permission back**. It takes effect at once, without a question. The projects are hidden from the
+page; nothing on your disk changes, and the companion itself keeps running, with what runs in its terminals.
+
+{{FILM:disconnect-the-companion}}
+
+**Connect the companion** in **Projects** asks for the permission again, and the same projects are back.
 
 ## The menu bar icon
 
