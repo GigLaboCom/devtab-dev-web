@@ -45,7 +45,8 @@ page; nothing on your disk changes, and the companion itself keeps running, with
 
 {{FILM:disconnect-the-companion}}
 
-**Connect the companion** in **Projects** asks for the permission again, and the same projects are back.
+**Connect the companion** in **Projects** brings the same projects back. Chrome usually gives the permission back without
+asking a second time.
 
 ## The menu bar icon
 

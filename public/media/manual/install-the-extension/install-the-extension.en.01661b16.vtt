@@ -1,0 +1,25 @@
+WEBVTT
+
+1
+00:00:00.767 --> 00:00:05.533
+Press “Add to Chrome” on the site. It opens the store.
+
+2
+00:00:06.000 --> 00:00:10.633
+Press “Add to Chrome”. Chrome says what will change.
+
+3
+00:00:11.067 --> 00:00:15.533
+Press “Add extension”. “Cancel” installs nothing.
+
+4
+00:00:15.533 --> 00:00:20.600
+Open a new tab: Chrome asks once whether to keep this page.
+
+5
+00:00:21.200 --> 00:00:25.600
+Press “Keep it”: every new tab opens DevTab.Dev.
+
+6
+00:00:25.600 --> 00:00:30.000
+The tools work now. Projects need the companion.

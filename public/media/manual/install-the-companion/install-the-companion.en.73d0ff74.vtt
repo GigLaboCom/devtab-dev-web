@@ -1,0 +1,41 @@
+WEBVTT
+
+1
+00:00:00.667 --> 00:00:05.367
+Open “Projects”: your folders, through the companion.
+
+2
+00:00:06.000 --> 00:00:11.000
+Press “Next” twice: the third card is about the companion.
+
+3
+00:00:11.667 --> 00:00:16.733
+Press “Set up the companion”, a small app on your computer.
+
+4
+00:00:17.400 --> 00:00:21.867
+“Next”: one command installs it for your account.
+
+5
+00:00:22.367 --> 00:00:25.367
+“Copy” takes the command.
+
+6
+00:00:26.367 --> 00:00:28.733
+Open Terminal.
+
+7
+00:00:28.733 --> 00:00:32.467
+Paste it in Terminal and press Enter.
+
+8
+00:00:32.467 --> 00:00:36.733
+It asks no password and opens no network port.
+
+9
+00:00:38.200 --> 00:00:41.633
+Its icon is in the menu bar now.
+
+10
+00:00:43.067 --> 00:00:47.400
+Go back to Chrome and press “Next”: connect it.

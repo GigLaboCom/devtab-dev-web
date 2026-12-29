@@ -1,0 +1,25 @@
+WEBVTT
+
+1
+00:00:00.767 --> 00:00:05.167
+Press “Connect the companion”. Chrome asks you.
+
+2
+00:00:05.733 --> 00:00:10.367
+Press “Deny”, and nothing changes. The button stays.
+
+3
+00:00:10.767 --> 00:00:14.267
+Press it again to be asked again.
+
+4
+00:00:14.900 --> 00:00:20.667
+Press “Allow”, and the extension restarts once.
+
+5
+00:00:20.667 --> 00:00:25.400
+The page goes for a moment and opens again by itself.
+
+6
+00:00:25.867 --> 00:00:30.567
+Connected. The next card is about your first project.

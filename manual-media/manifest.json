@@ -2,9 +2,399 @@
   "generator": "devtab manual-media v1 (script/manual-media-sync.ts)",
   "host": "https://media.devtab.dev/",
   "from": {
-    "extension": null,
-    "companion": null,
-    "commit": null
+    "extension": "0.3.2",
+    "companion": "0.3.1",
+    "commit": "7499b67536ffbdff4194354bfce052d4dc3a5341"
   },
-  "films": []
+  "films": [
+    {
+      "id": "install-the-extension",
+      "script": "K-01",
+      "section": "install",
+      "order": 1,
+      "pro": false,
+      "next": "install-the-companion",
+      "undo": "remove-the-extension",
+      "languages": {
+        "en": {
+          "title": "Add DevTab.Dev to Chrome",
+          "summary": "Install the DevTab.Dev extension from the Chrome Web Store and keep it as the page of your new tabs.",
+          "seconds": 31.67,
+          "width": 1600,
+          "height": 1000,
+          "uploaded": "2026-12-29",
+          "video": {
+            "url": "https://media.devtab.dev/manual/install-the-extension/install-the-extension.en.abe15ced.mp4",
+            "bytes": 1445114,
+            "sha256": "abe15ced4f59ba301a97c8265cea3c05636eaa3b63523eda01b1cd1b5d2be95e"
+          },
+          "poster": {
+            "url": "https://media.devtab.dev/manual/install-the-extension/install-the-extension.en.6eec7a5c.webp",
+            "bytes": 65692,
+            "sha256": "6eec7a5ce04623f0aa7a949a866185573a1617075c2a86170220974ae33bba17",
+            "width": 2560,
+            "height": 1600
+          },
+          "captions": {
+            "url": "/media/manual/install-the-extension/install-the-extension.en.01661b16.vtt",
+            "bytes": 541,
+            "sha256": "01661b16bc9de88e51e87f5fd8b5df1eee9ae77283b69204baec2c0d8787bcec"
+          },
+          "steps": [
+            {
+              "at": 0.77,
+              "text": "Press “Add to Chrome” on the site. It opens the store."
+            },
+            {
+              "at": 6,
+              "text": "Press “Add to Chrome”. Chrome says what will change."
+            },
+            {
+              "at": 11.07,
+              "text": "Press “Add extension”. “Cancel” installs nothing.",
+              "button": "Add extension"
+            },
+            {
+              "at": 15.53,
+              "text": "Open a new tab: Chrome asks once whether to keep this page."
+            },
+            {
+              "at": 21.2,
+              "text": "Press “Keep it”: every new tab opens DevTab.Dev.",
+              "button": "Keep it"
+            },
+            {
+              "at": 25.6,
+              "text": "The tools work now. Projects need the companion."
+            }
+          ],
+          "thumb": {
+            "url": "https://media.devtab.dev/manual/install-the-extension/install-the-extension.en.thumb.ae4f911a.webp",
+            "bytes": 8498,
+            "sha256": "ae4f911a3fde69c13f570b0c07e5c94f07583851d650a31192cef30db68cc9f0",
+            "width": 640,
+            "height": 400
+          }
+        }
+      },
+      "page": "getting-started"
+    },
+    {
+      "id": "install-the-companion",
+      "script": "K-02",
+      "section": "install",
+      "order": 2,
+      "pro": false,
+      "next": "connect-the-companion",
+      "undo": "remove-the-companion",
+      "languages": {
+        "en": {
+          "title": "Install the companion on a Mac",
+          "summary": "One command installs the free DevTab.Dev Companion on your Mac, so that your browser can open your folders.",
+          "seconds": 49.07,
+          "width": 1600,
+          "height": 1000,
+          "uploaded": "2026-12-29",
+          "video": {
+            "url": "https://media.devtab.dev/manual/install-the-companion/install-the-companion.en.3a9626da.mp4",
+            "bytes": 2378656,
+            "sha256": "3a9626da0f3aa0e6269ebcd630eb404b4a68327123a0a562b105cc94e68c66d0"
+          },
+          "poster": {
+            "url": "https://media.devtab.dev/manual/install-the-companion/install-the-companion.en.fa6ce3b9.webp",
+            "bytes": 173584,
+            "sha256": "fa6ce3b9405c5885598cb37d8de62d512ab4dc76f9f92fc021f760856ed9f183",
+            "width": 2560,
+            "height": 1600
+          },
+          "captions": {
+            "url": "/media/manual/install-the-companion/install-the-companion.en.73d0ff74.vtt",
+            "bytes": 792,
+            "sha256": "73d0ff743c1a67a749345cf54e78127dce6c8de1b4d2459f1b81698440d45566"
+          },
+          "steps": [
+            {
+              "at": 0.67,
+              "text": "Open “Projects”: your folders, through the companion.",
+              "button": "Projects"
+            },
+            {
+              "at": 6,
+              "text": "Press “Next” twice: the third card is about the companion.",
+              "button": "Next"
+            },
+            {
+              "at": 11.67,
+              "text": "Press “Set up the companion”, a small app on your computer.",
+              "button": "Set up the companion"
+            },
+            {
+              "at": 17.4,
+              "text": "“Next”: one command installs it for your account.",
+              "button": "Next"
+            },
+            {
+              "at": 22.37,
+              "text": "“Copy” takes the command."
+            },
+            {
+              "at": 26.37,
+              "text": "Open Terminal."
+            },
+            {
+              "at": 28.73,
+              "text": "Paste it in Terminal and press Enter."
+            },
+            {
+              "at": 32.47,
+              "text": "It asks no password and opens no network port."
+            },
+            {
+              "at": 38.2,
+              "text": "Its icon is in the menu bar now."
+            },
+            {
+              "at": 43.07,
+              "text": "Go back to Chrome and press “Next”: connect it.",
+              "button": "Next"
+            }
+          ],
+          "thumb": {
+            "url": "https://media.devtab.dev/manual/install-the-companion/install-the-companion.en.thumb.85bfd6e1.webp",
+            "bytes": 26522,
+            "sha256": "85bfd6e1529505f98040ff06122f931cd366f9976c14bd32afcf08d626517c27",
+            "width": 640,
+            "height": 400
+          }
+        }
+      },
+      "page": "companion-install"
+    },
+    {
+      "id": "connect-the-companion",
+      "script": "K-03",
+      "section": "install",
+      "order": 3,
+      "pro": false,
+      "next": "add-a-project",
+      "undo": "disconnect-the-companion",
+      "languages": {
+        "en": {
+          "title": "Connect the companion to Chrome",
+          "summary": "Let the DevTab.Dev extension talk to the companion on your computer. Chrome asks you first, and you can refuse.",
+          "seconds": 32.23,
+          "width": 1600,
+          "height": 1000,
+          "uploaded": "2026-12-29",
+          "video": {
+            "url": "https://media.devtab.dev/manual/connect-the-companion/connect-the-companion.en.ad5d61ab.mp4",
+            "bytes": 1465528,
+            "sha256": "ad5d61ab56e8ddbe1d3574906632a27f6a5985843bcc66737c9acf08659b3fd6"
+          },
+          "poster": {
+            "url": "https://media.devtab.dev/manual/connect-the-companion/connect-the-companion.en.223d253e.webp",
+            "bytes": 115574,
+            "sha256": "223d253e8829c731fcad394b3dc3fe49b3e7434ff074de06e545f28885edad04",
+            "width": 2560,
+            "height": 1600
+          },
+          "captions": {
+            "url": "/media/manual/connect-the-companion/connect-the-companion.en.101147a3.vtt",
+            "bytes": 508,
+            "sha256": "101147a32a4a9514443ad20365640a5aa82ff6c6ee0b82720cc4494d096ad01f"
+          },
+          "steps": [
+            {
+              "at": 0.77,
+              "text": "Press “Connect the companion”. Chrome asks you.",
+              "button": "Connect the companion"
+            },
+            {
+              "at": 5.73,
+              "text": "Press “Deny”, and nothing changes. The button stays.",
+              "button": "Deny"
+            },
+            {
+              "at": 10.77,
+              "text": "Press it again to be asked again."
+            },
+            {
+              "at": 14.9,
+              "text": "Press “Allow”, and the extension restarts once.",
+              "button": "Allow"
+            },
+            {
+              "at": 20.67,
+              "text": "The page goes for a moment and opens again by itself."
+            },
+            {
+              "at": 25.87,
+              "text": "Connected. The next card is about your first project."
+            }
+          ],
+          "thumb": {
+            "url": "https://media.devtab.dev/manual/connect-the-companion/connect-the-companion.en.thumb.35380752.webp",
+            "bytes": 17368,
+            "sha256": "353807527b00546298b4df640e8e73a4827a33ec7e243cb462e2e1ac92a61077",
+            "width": 640,
+            "height": 400
+          }
+        }
+      },
+      "page": "companion-install"
+    },
+    {
+      "id": "add-a-project",
+      "script": "P-02",
+      "section": "projects",
+      "order": 202,
+      "pro": false,
+      "next": "make-a-project-writable",
+      "undo": "remove-a-project",
+      "languages": {
+        "en": {
+          "title": "Add a project",
+          "summary": "Choose a folder with your code in your system’s window, and it opens in the browser as a read-only project.",
+          "seconds": 33.83,
+          "width": 1600,
+          "height": 1000,
+          "uploaded": "2026-12-29",
+          "video": {
+            "url": "https://media.devtab.dev/manual/add-a-project/add-a-project.en.a6986e42.mp4",
+            "bytes": 1616607,
+            "sha256": "a6986e4298696f76af23f28c1d458c594e16e1377a55307911e68bbe92b570d1"
+          },
+          "poster": {
+            "url": "https://media.devtab.dev/manual/add-a-project/add-a-project.en.ce760db0.webp",
+            "bytes": 119672,
+            "sha256": "ce760db0d9bcea1dd6f8b807f081ae809ec64fce2e6b5e3e0b30608a58daaa23",
+            "width": 2560,
+            "height": 1600
+          },
+          "captions": {
+            "url": "/media/manual/add-a-project/add-a-project.en.b7372942.vtt",
+            "bytes": 570,
+            "sha256": "b737294254ade72ccbcd2fe45670f619c97a47f27382e1f335aa19dec727a243"
+          },
+          "steps": [
+            {
+              "at": 0,
+              "text": "A folder with git can be a project here."
+            },
+            {
+              "at": 4.63,
+              "text": "Press “Add a folder…”.",
+              "button": "Add a folder…"
+            },
+            {
+              "at": 8.03,
+              "text": "“Choose a folder…” opens your system’s window.",
+              "button": "Choose a folder…"
+            },
+            {
+              "at": 12.7,
+              "text": "Choose the folder that has the code."
+            },
+            {
+              "at": 17.03,
+              "text": "Press “Add to Work”: “Work” is this browser’s profile.",
+              "button": "Add to Work"
+            },
+            {
+              "at": 22.47,
+              "text": "A new project is read only: nothing here can change it."
+            },
+            {
+              "at": 28,
+              "text": "Press “All projects”: it is in the list now.",
+              "button": "All projects"
+            }
+          ],
+          "thumb": {
+            "url": "https://media.devtab.dev/manual/add-a-project/add-a-project.en.thumb.43465950.webp",
+            "bytes": 17056,
+            "sha256": "4346595008751b81f45b575e5a6ca549cba5166f1bd9b71445aecd28a7ede6d0",
+            "width": 640,
+            "height": 400
+          }
+        }
+      },
+      "page": "projects"
+    },
+    {
+      "id": "make-a-project-writable",
+      "script": "P-03",
+      "section": "projects",
+      "order": 203,
+      "pro": false,
+      "undo": "add-a-project",
+      "languages": {
+        "en": {
+          "title": "Let the browser change a project’s files",
+          "summary": "Make a project writable with one command in the terminal, and make it read only again with one button.",
+          "seconds": 30.87,
+          "width": 1600,
+          "height": 1000,
+          "uploaded": "2026-12-29",
+          "video": {
+            "url": "https://media.devtab.dev/manual/make-a-project-writable/make-a-project-writable.en.52e554ab.mp4",
+            "bytes": 1424372,
+            "sha256": "52e554ab272572fb19076741eebeb5c3719c46f07b07ae9108d116c1139b6b0d"
+          },
+          "poster": {
+            "url": "https://media.devtab.dev/manual/make-a-project-writable/make-a-project-writable.en.26e15725.webp",
+            "bytes": 73942,
+            "sha256": "26e15725aba086e58a79721f38486e8ea75ed295471436742e61b4c49b7af466",
+            "width": 2560,
+            "height": 1600
+          },
+          "captions": {
+            "url": "/media/manual/make-a-project-writable/make-a-project-writable.en.c23b6265.vtt",
+            "bytes": 500,
+            "sha256": "c23b62659b740f632a5c55e118e0ae90f4bd708f5414125153c3643db30d2b24"
+          },
+          "steps": [
+            {
+              "at": 0.73,
+              "text": "Open “billing-api”. It is read only."
+            },
+            {
+              "at": 4.9,
+              "text": "“Make writable…” only asks. You allow it outside Chrome.",
+              "button": "Make writable…"
+            },
+            {
+              "at": 10.27,
+              "text": "Copy the command."
+            },
+            {
+              "at": 13.7,
+              "text": "Open Terminal."
+            },
+            {
+              "at": 16.07,
+              "text": "Paste it in Terminal and press Enter."
+            },
+            {
+              "at": 20.83,
+              "text": "Go back to Chrome: files can be saved now."
+            },
+            {
+              "at": 25.33,
+              "text": "“Make read only” takes it back at once.",
+              "button": "Make read only"
+            }
+          ],
+          "thumb": {
+            "url": "https://media.devtab.dev/manual/make-a-project-writable/make-a-project-writable.en.thumb.741a174e.webp",
+            "bytes": 10922,
+            "sha256": "741a174ec0f5597a599d6d47f0b539b573e593ac6313222fe8f667dabc221f1d",
+            "width": 640,
+            "height": 400
+          }
+        }
+      },
+      "page": "projects"
+    }
+  ]
 }

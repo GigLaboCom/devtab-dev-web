@@ -1,0 +1,29 @@
+WEBVTT
+
+1
+00:00:00.733 --> 00:00:04.400
+Open “billing-api”. It is read only.
+
+2
+00:00:04.900 --> 00:00:09.767
+“Make writable…” only asks. You allow it outside Chrome.
+
+3
+00:00:10.267 --> 00:00:12.800
+Copy the command.
+
+4
+00:00:13.700 --> 00:00:16.067
+Open Terminal.
+
+5
+00:00:16.067 --> 00:00:19.800
+Paste it in Terminal and press Enter.
+
+6
+00:00:20.833 --> 00:00:24.867
+Go back to Chrome: files can be saved now.
+
+7
+00:00:25.333 --> 00:00:29.200
+“Make read only” takes it back at once.
