@@ -138,6 +138,48 @@ pub struct Origin<'a> {
     pub user_agent: Option<&'a str>,
 }
 
+/// The browser a user agent names, of those with a store of ours; `None` for
+/// any other, whose user agent the mail repeats anyway. The site reads its
+/// removals the same way (src/lib/browsers.ts).
+fn browser_of(user_agent: &str) -> Option<&'static str> {
+    let has = |mark: &str| user_agent.contains(mark);
+    if has("Edg/") {
+        Some("Edge")
+    } else if has("OPR/") || has("YaBrowser/") {
+        None
+    } else if has("Firefox/") {
+        Some("Firefox")
+    } else if has("Chrome/") {
+        Some("Chrome")
+    } else {
+        None
+    }
+}
+
+/// The operating system a user agent names, in the words of the questions'
+/// file: for a form whose address named none, as from Firefox.
+fn system_of(user_agent: &str) -> Option<&'static str> {
+    let has = |mark: &str| user_agent.contains(mark);
+    let id = if has("Android") || has("iPhone") || has("iPad") {
+        return None;
+    } else if has("Windows NT") {
+        "win"
+    } else if has("Macintosh") {
+        "mac"
+    } else if has("CrOS") {
+        "cros"
+    } else if has("Linux") {
+        "linux"
+    } else {
+        return None;
+    };
+    questions()
+        .systems
+        .iter()
+        .find(|known| known.id == id)
+        .map(|known| known.label.as_str())
+}
+
 /// `1`, `0.2.0`, `10.4.1.7`: one to four numbers with dots, at most 32
 /// characters.
 pub fn is_version(text: &str) -> bool {
@@ -264,7 +306,8 @@ impl Feedback {
     /// The admins' mail's data (`mail/listmonk/admin-uninstall-feedback.en.html`):
     /// each question's answers by the question's id (`not given` when none),
     /// `first_reason` and `more_reasons` for the subject, the comment, the
-    /// address and `reply` (`yes` when there is one), `version`, `system`,
+    /// address and `reply` (`yes` when there is one), `version`, `system` (the
+    /// address's, else the user agent's), `browser` (the user agent's),
     /// `locale`, `request_id`, `ip`, `user_agent`, `submitted_at` and `site_url`.
     pub fn mail_data(
         &self,
@@ -310,7 +353,14 @@ impl Feedback {
             if self.email.is_some() { "yes" } else { "" }.to_owned(),
         );
         put("version", given(self.version.as_deref()));
-        put("system", given(self.system));
+        put(
+            "system",
+            given(
+                self.system
+                    .or_else(|| origin.user_agent.and_then(system_of)),
+            ),
+        );
+        put("browser", given(origin.user_agent.and_then(browser_of)));
         put("locale", given(self.locale));
         put(
             "request_id",
@@ -498,6 +548,41 @@ mod tests {
     }
 
     #[test]
+    fn the_browser_and_a_system_the_address_did_not_name_come_from_the_user_agent() {
+        let mail = |os: Value, user_agent: &str| {
+            let body = json!({ "turnstile_token": "t", "usage": "days", "os": os });
+            let origin = Origin {
+                request_id: None,
+                ip: None,
+                user_agent: Some(user_agent),
+            };
+            let at = crate::clock::parse_rfc3339("2026-12-30T10:00:00Z").unwrap();
+            let data = Feedback::check(&body_of(body)).unwrap().mail_data(
+                &origin,
+                "https://web.example.invalid",
+                at,
+            );
+            let text = |key: &str| data[key].as_str().unwrap().to_owned();
+            (text("browser"), text("system"))
+        };
+        let pair = |browser: &str, system: &str| (browser.to_owned(), system.to_owned());
+        let chromium = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Safari/537.36";
+        let firefox = "Mozilla/5.0 (X11; Linux x86_64; rv:153.0) Gecko/20100101 Firefox/153.0";
+        assert_eq!(mail(Value::Null, chromium), pair("Chrome", "Windows"));
+        assert_eq!(
+            mail(Value::Null, &format!("{chromium} Edg/144.0.0.0")),
+            pair("Edge", "Windows")
+        );
+        assert_eq!(
+            mail(Value::Null, &format!("{chromium} OPR/128.0.0.0")),
+            pair(NOT_GIVEN, "Windows")
+        );
+        assert_eq!(mail(Value::Null, firefox), pair("Firefox", "Linux"));
+        // What the extension said comes first.
+        assert_eq!(mail(json!("cros"), firefox), pair("Firefox", "ChromeOS"));
+    }
+
+    #[test]
     fn a_version_is_digits_and_dots_or_it_is_dropped() {
         for good in ["1", "0.2.0", "10.4.1.7"] {
             assert!(is_version(good), "{good}");
@@ -561,6 +646,8 @@ mod tests {
         assert_eq!(text("request_id"), "req-1");
         assert_eq!(text("ip"), "203.0.113.2");
         assert_eq!(text("user_agent"), "Mozilla/5.0 (test)");
+        assert_eq!(text("system"), NOT_GIVEN);
+        assert_eq!(text("browser"), NOT_GIVEN);
         assert_eq!(text("submitted_at"), "2026-12-19T10:00:00Z");
         assert_eq!(text("site_url"), "https://web.example.invalid");
 
@@ -584,6 +671,8 @@ mod tests {
             "request_id",
             "ip",
             "user_agent",
+            "system",
+            "browser",
         ] {
             assert_eq!(bare[key], NOT_GIVEN, "{key}");
         }

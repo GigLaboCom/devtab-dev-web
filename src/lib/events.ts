@@ -10,12 +10,14 @@
  * which language; the server adds the country (Cloudflare's `cf-ipcountry`)
  * and the kind of device (phone, tablet, desktop, from the user agent). The
  * view of the page after the extension is removed (/uninstalled/), and no
- * other event, also names the operating system its address carries. It
- * carries no IP address, cookie, user or session id, full user agent or full
+ * other event, also names the browser and the operating system: the system
+ * from its address, where the extension put one, else both from the user agent
+ * (src/lib/browsers.ts). An event carries no IP address, cookie, user or session id, full user agent or full
  * referring address, and nothing in it tells one visitor from another.
  *
  * Pure: the endpoint (src/pages/e.ts) and the tests read it.
  */
+import { browserOf, systemOf, type Browser } from './browsers.ts';
 import { heroVariants, NO_VARIANT, storePlaces } from './heroExperiment.ts';
 import { REMOVED_PATH, systems } from './systems.ts';
 
@@ -79,6 +81,7 @@ export interface EventLine {
   tool: string;
   film: string;
   os: string;
+  browser: Browser | typeof NONE;
 }
 
 const PATH = /^\/[A-Za-z0-9/._~-]{0,200}$/;
@@ -174,12 +177,14 @@ export function eventLine(
   const need = needs[e];
   if (need && fields[need] === NONE) return { error: `${e} without ${need}` };
   // The system belongs to the page after removal alone: no other visit names one.
-  if (os !== NONE && !(e === 'view' && path?.endsWith(REMOVED_PATH))) return { error: 'os' };
+  const removal = e === 'view' && path?.endsWith(REMOVED_PATH) === true;
+  if (os !== NONE && !removal) return { error: 'os' };
   const utm = event.utm;
   if (utm !== undefined && (typeof utm !== 'object' || utm === null || Array.isArray(utm))) return { error: 'utm' };
   const utmFields = (utm ?? {}) as Record<string, unknown>;
   if (Object.keys(utmFields).some(key => !(utmKeys as readonly string[]).includes(key))) return { error: 'utm' };
   const country = (headers.get('cf-ipcountry') ?? '').toUpperCase();
+  const userAgent = headers.get('user-agent') ?? '';
   return {
     line: {
       evt: EVENT_MARKER,
@@ -194,13 +199,14 @@ export function eventLine(
       utm_content: utmValue(utmFields.content),
       utm_term: utmValue(utmFields.term),
       country: COUNTRY.test(country) ? country : 'XX',
-      device: deviceOf(headers.get('user-agent') ?? '', headers.get('sec-ch-ua-mobile')),
+      device: deviceOf(userAgent, headers.get('sec-ch-ua-mobile')),
       place: place as string,
       depth: depth as string,
       section: section as string,
       tool: tool as string,
       film: film as string,
-      os: os as string,
+      os: removal && os === NONE ? (systemOf(userAgent) ?? NONE) : (os as string),
+      browser: removal ? browserOf(userAgent) : NONE,
     },
   };
 }

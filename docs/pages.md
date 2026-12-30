@@ -235,8 +235,11 @@ of installs by UTM parameters says which variant brings installs.
   the page, its language, the referring site's host and the link's `utm_*`
   (kept for the tab's session in sessionStorage, `devtab-visit`). The `view`
   of `/uninstalled/` alone also names the operating system the extension put
-  in the address (`os`: `mac`, `win`, `linux`, `cros`; `src/lib/systems.ts`),
-  so that removals are counted by system without the form. An
+  in the address (`os`: `mac`, `win`, `linux`, `cros`; `src/lib/systems.ts`);
+  the server adds the browser (`browser`: `chrome`, `edge`, `firefox`,
+  `other`) and, where the address has no system, as from Firefox, the system,
+  both from the user agent (`src/lib/browsers.ts`), so that removals are
+  counted by browser and system without the form. An
   automated browser (`navigator.webdriver`) sends nothing unless its link
   says `utm_source=test`.
 - **The endpoint** (`src/pages/e.ts`, `POST /e/`): a strict schema, at most

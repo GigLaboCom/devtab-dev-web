@@ -20,6 +20,7 @@ import {
   isBot,
   type EventLine,
 } from '../src/lib/events.ts';
+import type { Browser } from '../src/lib/browsers.ts';
 import { systems } from '../src/lib/systems.ts';
 
 const CHROME =
@@ -61,6 +62,7 @@ test('a valid event becomes a line with every field, and nothing of the request 
     tool: '-',
     film: '-',
     os: '-',
+    browser: '-',
   } satisfies EventLine);
   assert.doesNotMatch(JSON.stringify(result.line), /203\.0\.113|Mozilla|Chrome\//);
 });
@@ -85,15 +87,49 @@ test('only the view of the page after removal names a system, one of the list', 
       assert.ok('line' in result, `${path} ${os}`);
       assert.equal(result.line.os, os);
     }
-    const none = line({ path });
-    assert.ok('line' in none);
-    assert.equal(none.line.os, '-');
     assert.ok('error' in line({ path, os: 'openbsd' }));
     assert.ok('error' in line({ path, os: 'macOS' }));
     assert.ok('error' in line({ e: 'scroll', depth: '25', path, os: 'mac' }));
   }
   assert.ok('error' in line({ path: '/', os: 'mac' }));
   assert.ok('error' in line({ os: 'mac' }));
+});
+
+test('a removal is counted by browser and system, also where the address names no system', () => {
+  const chromium = (system: string, more = '') =>
+    `Mozilla/5.0 (${system}) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Safari/537.36${more}`;
+  const firefox = (system: string) => `Mozilla/5.0 (${system}; rv:153.0) Gecko/20100101 Firefox/153.0`;
+  const cases: [string, Browser, string][] = [
+    [chromium('Macintosh; Intel Mac OS X 10_15_7'), 'chrome', 'mac'],
+    [chromium('Windows NT 10.0; Win64; x64'), 'chrome', 'win'],
+    [chromium('X11; CrOS x86_64 14541.0.0'), 'chrome', 'cros'],
+    [chromium('Windows NT 10.0; Win64; x64', ' Edg/144.0.0.0'), 'edge', 'win'],
+    [chromium('X11; Linux x86_64', ' Edg/144.0.0.0'), 'edge', 'linux'],
+    [chromium('Windows NT 10.0; Win64; x64', ' OPR/128.0.0.0'), 'other', 'win'],
+    [firefox('Macintosh; Intel Mac OS X 10.15'), 'firefox', 'mac'],
+    [firefox('Windows NT 10.0; Win64; x64'), 'firefox', 'win'],
+    [firefox('X11; Linux x86_64'), 'firefox', 'linux'],
+    [firefox('Android 16; Mobile'), 'firefox', '-'],
+    ['Something/1.0', 'other', '-'],
+  ];
+  for (const [userAgent, browser, os] of cases) {
+    const of = (body: object) => {
+      const result = eventLine({ e: 'view', ...body }, headers({ 'user-agent': userAgent }), locales);
+      assert.ok('line' in result, userAgent);
+      return result.line;
+    };
+    const removal = of({ path: '/ru/uninstalled/' });
+    assert.deepEqual([removal.browser, removal.os], [browser, os], userAgent);
+    // What the extension said comes first.
+    assert.equal(of({ path: '/uninstalled/', os: 'cros' }).os, 'cros');
+    // No other page's view names either.
+    const other = of({ path: '/' });
+    assert.deepEqual([other.browser, other.os], ['-', '-'], userAgent);
+  }
+  const scroll = eventLine({ e: 'scroll', depth: '25', path: '/uninstalled/' }, headers(), locales);
+  assert.ok('line' in scroll);
+  assert.deepEqual([scroll.line.browser, scroll.line.os], ['-', '-']);
+  assert.ok('error' in eventLine({ e: 'view', path: '/uninstalled/', browser: 'edge' }, headers(), locales));
 });
 
 test('anything outside the schema is refused', () => {
