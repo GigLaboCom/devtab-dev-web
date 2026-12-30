@@ -1308,8 +1308,8 @@
     {
       "id": 17,
       "type": "table",
-      "title": "Removals by operating system",
-      "description": "Views of /uninstalled/ in every language, by the system the extension put in its address; '-': a version that does not name it yet, or the page opened by hand.",
+      "title": "Removals by browser and system",
+      "description": "Views of /uninstalled/ in every language, by the browser that opened it and its system; '-': counted before the site named the browser. A page opened by hand counts too.",
       "datasource": {
         "type": "victoriametrics-logs-datasource",
         "uid": "${ds}"
@@ -1328,7 +1328,7 @@
             "uid": "${ds}"
           },
           "editorMode": "code",
-          "expr": "$selector \"devtab_site\" | extract_regexp \"(?P<ev>[{].*[}])\" | unpack_json from ev | filter evt:=devtab_site v:in($variant) lang:in($lang) device:in($device) $exclude | filter e:=view path:~\"/uninstalled/$\" | stats by (os) count() as removals",
+          "expr": "$selector \"devtab_site\" | extract_regexp \"(?P<ev>[{].*[}])\" | unpack_json from ev | filter evt:=devtab_site v:in($variant) lang:in($lang) device:in($device) $exclude | filter e:=view path:~\"/uninstalled/$\" | stats by (browser, os) count() as removals",
           "queryType": "stats"
         }
       ],
@@ -1351,8 +1351,9 @@
               "Time": true
             },
             "indexByName": {
-              "os": 0,
-              "removals": 1
+              "browser": 0,
+              "os": 1,
+              "removals": 2
             }
           }
         }
@@ -1379,7 +1380,7 @@
     {
       "id": 18,
       "type": "timeseries",
-      "title": "Removals per day, by operating system",
+      "title": "Removals per day, by browser",
       "description": "Daily views of /uninstalled/. Not every removal: the page may be closed before it loads.",
       "datasource": {
         "type": "victoriametrics-logs-datasource",
@@ -1400,10 +1401,10 @@
             "uid": "${ds}"
           },
           "editorMode": "code",
-          "expr": "$selector \"devtab_site\" | extract_regexp \"(?P<ev>[{].*[}])\" | unpack_json from ev | filter evt:=devtab_site v:in($variant) lang:in($lang) device:in($device) $exclude | filter e:=view path:~\"/uninstalled/$\" | stats by (os) count() as removals",
+          "expr": "$selector \"devtab_site\" | extract_regexp \"(?P<ev>[{].*[}])\" | unpack_json from ev | filter evt:=devtab_site v:in($variant) lang:in($lang) device:in($device) $exclude | filter e:=view path:~\"/uninstalled/$\" | stats by (browser) count() as removals",
           "queryType": "statsRange",
           "step": "1d",
-          "legendFormat": "{{os}}"
+          "legendFormat": "{{browser}}"
         }
       ],
       "fieldConfig": {

@@ -4,7 +4,8 @@
  * (src/components/SiteEvents.astro):
  *
  * - `view`, once a page is shown; on /uninstalled/, with the operating system
- *   the extension put in its address (src/lib/systems.ts);
+ *   the extension put in its address (src/lib/systems.ts); the server adds the
+ *   browser, and the system where the address has none (src/lib/browsers.ts);
  * - `cta`, a press on a store button (`data-place` names where it sits);
  * - `scroll`, the first time the page is read to 25, 50, 75 and 100 %;
  * - `section`, the first time a home page's section (`data-section`) shows;

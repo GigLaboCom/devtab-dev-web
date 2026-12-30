@@ -568,7 +568,9 @@ own origin, which the ingress routes to the API.
   comment must be given (an address or a version alone is no answer). An
   address must be one. A `version` that is not one to four numbers with dots
   is dropped, and so are an `os` the file does not name and a `locale` that is
-  not one of the site's.
+  not one of the site's. The mail names the browser (Chrome, Edge or Firefox)
+  from the user agent, and the system too when the body has no `os`, as from
+  Firefox.
 - **In order:** the client address's limit, `DEVTAB_RATE_FEEDBACK_PER_IP` (5)
   a minute, before the body is read (429 `rate-limited` with `Retry-After`);
   the body (400 `bad-request`); an answer (400 `no-answer`); Cloudflare

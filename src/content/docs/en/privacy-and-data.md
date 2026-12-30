@@ -41,8 +41,9 @@ The browser opens a page of this site. Its address carries the extension's versi
 (`?v=0.2.0&os=mac`), and nothing else<!-- firefox -->; from Firefox it carries neither<!-- /firefox -->. The page may ask why you removed it; every question is optional, and no answer is
 sent unless you press **Send**.
 
-- **What is counted without the form**: that the page was opened, in which language and country, and your operating
-  system, with no IP address, cookie or identifier.
+- **What is counted without the form**: that the page was opened, in which language and country, by which browser
+  (Chrome, Edge, Firefox or another) and on which operating system, which every browser tells the sites it opens. No
+  IP address, cookie or identifier.
 - **What the form sends**: your answers, your comment, the e-mail address if you leave one, the page's language, the
   extension's version, your operating system, your browser's name and version, your IP address and the time.
 - **To whom**: an e-mail to the people who make DevTab.Dev, through our mail service. Your address is used only to
