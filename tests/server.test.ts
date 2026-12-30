@@ -569,7 +569,12 @@ test('/uninstalled/ thanks, links the extension’s Issues and the store, is the
         new RegExp(`<li data-uninstalled="${id}">([\\s\\S]*?)</li>`).exec(html)?.[1].replace(/<[^>]+>/g, '') ?? '',
       );
     assert.equal(sentence('problem'), fill(t.problem, { link: t.problemLink }), locale);
-    if (storeUrl) assert.equal(sentence('back'), fill(t.back, { link: t.backLink, firefox: t.backFirefox }), locale);
+    if (storeUrl)
+      assert.equal(
+        sentence('back'),
+        fill(t.back, { link: t.backLink, edge: t.backEdge, firefox: t.backFirefox }),
+        locale,
+      );
     // The companion stays when the extension goes: the guide (English only) says how to remove it.
     assert.equal(sentence('companion'), fill(t.companion, { link: t.companionLink }), locale);
     assert.ok(

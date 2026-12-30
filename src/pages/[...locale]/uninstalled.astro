@@ -22,7 +22,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import { localeOfParam, messages } from '../../i18n';
 import { docsHrefIn } from '../../lib/docs/links';
 import { repos } from '../../lib/repos';
-import { firefoxStoreUrl, storeUrl } from '../../lib/store';
+import { edgeStoreUrl, firefoxStoreUrl, storeUrl } from '../../lib/store';
 import { turnstileSiteKey } from '../../lib/uninstallFeedback';
 
 export const prerender = false;
@@ -43,7 +43,8 @@ const issues = `${repos.extension}/issues`;
 const removeCompanion = `${docsHrefIn(locale, 'companion-install')}#remove`;
 const [problemBefore, problemAfter] = around(t.problem);
 const [backBefore, backRest] = around(t.back);
-const [backAfter, backEnd] = backRest.split('{firefox}');
+const [backStores = '', backEnd] = backRest.split('{firefox}');
+const [backAfter, backOr] = backStores.split('{edge}');
 const [companionBefore, companionAfter] = around(t.companion);
 const siteKey = turnstileSiteKey();
 ---
@@ -66,6 +67,15 @@ const siteKey = turnstileSiteKey();
           {t.backLink}
         </a>
         {backAfter}
+        {backOr !== undefined &&
+          (edgeStoreUrl ? (
+            <a href={edgeStoreUrl} rel="noopener" class="underline underline-offset-4">
+              {t.backEdge}
+            </a>
+          ) : (
+            t.backEdge
+          ))}
+        {backOr}
         {firefoxStoreUrl && backEnd !== undefined && (
           <a href={firefoxStoreUrl} rel="noopener" class="underline underline-offset-4">
             {t.backFirefox}

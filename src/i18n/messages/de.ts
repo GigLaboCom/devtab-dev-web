@@ -355,9 +355,10 @@ export default {
       thanks: 'Danke, dass Sie es ausprobiert haben.',
       problem: 'Hat etwas nicht funktioniert? {link}.',
       problemLink: 'Problem auf GitHub melden',
-      back: 'Sie haben es sich anders überlegt? <!-- until-firefox -->{link}<!-- /until-firefox --><!-- firefox -->Fügen Sie DevTab.Dev wieder über den {link} oder über {firefox} hinzu<!-- /firefox -->.',
+      back: 'Sie haben es sich anders überlegt? <!-- until-firefox -->{link}<!-- /until-firefox --><!-- firefox -->Fügen Sie DevTab.Dev wieder über den {link}, über {edge} oder über {firefox} hinzu<!-- /firefox -->.',
       backLink:
         '<!-- until-firefox -->DevTab.Dev wieder aus dem Chrome Web Store hinzufügen<!-- /until-firefox --><!-- firefox -->Chrome Web Store<!-- /firefox -->',
+      backEdge: 'Microsoft Edge Add-ons',
       backFirefox: 'Firefox Add-ons',
       companion: 'Haben Sie auch die Begleit-App installiert? Sie bleibt auf Ihrem Computer: {link}.',
       companionLink: 'so entfernen Sie sie',
@@ -1060,7 +1061,7 @@ export default {
     },
     hero: {
       badge: 'Chrome-Erweiterung',
-      badgeFirefox: 'Für Chrome und Firefox',
+      badgeFirefox: 'Für Chrome, Edge und Firefox',
       badgeNote: 'frühe Vorschau',
       title1: 'Entwickler-Tools',
       title2: 'in jedem neuen Tab,',
@@ -1165,7 +1166,7 @@ export default {
       steps: [
         {
           title: 'Erweiterung installieren',
-          body: 'Fügen Sie sie über den Chrome Web Store<!-- firefox --> oder Firefox Add-ons<!-- /firefox --> hinzu. Sie verlangt keinen Zugriff auf die Websites, die Sie besuchen.',
+          body: 'Fügen Sie sie über den Chrome Web Store<!-- firefox -->, Microsoft Edge Add-ons oder Firefox Add-ons<!-- /firefox --> hinzu. Sie verlangt keinen Zugriff auf die Websites, die Sie besuchen.',
           imageAlt: 'Der neue Tab nach der Installation: ein Tool suchen oder Text einfügen',
         },
         {
@@ -1235,7 +1236,7 @@ export default {
       title1: 'Lassen Sie den neuen Tab',
       titleEm: 'für Sie',
       title2: 'arbeiten.',
-      body: 'Fügen Sie DevTab.Dev zu Chrome<!-- firefox --> oder Firefox<!-- /firefox --> hinzu und öffnen Sie einen neuen Tab.',
+      body: 'Fügen Sie DevTab.Dev zu Chrome<!-- firefox -->, Edge oder Firefox<!-- /firefox --> hinzu und öffnen Sie einen neuen Tab.',
       soonBody: 'DevTab.Dev ist auf dem Weg in den Chrome Web Store.',
       button: 'Zu Chrome hinzufügen',
       note: 'Kostenlos, kein Konto nötig',

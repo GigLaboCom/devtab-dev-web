@@ -349,9 +349,10 @@ export default {
       thanks: 'Спасибо, что попробовали.',
       problem: 'Что-то не сработало? {link}.',
       problemLink: 'Сообщите о проблеме на GitHub',
-      back: 'Передумали? <!-- until-firefox -->{link}<!-- /until-firefox --><!-- firefox -->Добавьте DevTab.Dev снова из {link} или {firefox}<!-- /firefox -->.',
+      back: 'Передумали? <!-- until-firefox -->{link}<!-- /until-firefox --><!-- firefox -->Добавьте DevTab.Dev снова из {link}, {edge} или {firefox}<!-- /firefox -->.',
       backLink:
         '<!-- until-firefox -->Добавьте DevTab.Dev снова из Интернет-магазина Chrome<!-- /until-firefox --><!-- firefox -->Интернет-магазина Chrome<!-- /firefox -->',
+      backEdge: 'Microsoft Edge Add-ons',
       backFirefox: 'Firefox Add-ons',
       companion: 'Ставили и компаньон? Он остаётся на компьютере: {link}.',
       companionLink: 'как его удалить',
@@ -1049,7 +1050,7 @@ export default {
     },
     hero: {
       badge: 'Расширение для Chrome',
-      badgeFirefox: 'Для Chrome и Firefox',
+      badgeFirefox: 'Для Chrome, Edge и Firefox',
       badgeNote: 'ранняя версия',
       title1: 'Инструменты разработчика',
       title2: 'в каждой новой вкладке,',
@@ -1154,7 +1155,7 @@ export default {
       steps: [
         {
           title: 'Установите расширение',
-          body: 'Добавьте его из Chrome Web Store<!-- firefox --> или Firefox Add-ons<!-- /firefox -->. Доступа к посещаемым вами сайтам оно не просит.',
+          body: 'Добавьте его из Chrome Web Store<!-- firefox -->, Microsoft Edge Add-ons или Firefox Add-ons<!-- /firefox -->. Доступа к посещаемым вами сайтам оно не просит.',
           imageAlt: 'Новая вкладка после установки: найдите инструмент или вставьте текст',
         },
         {
@@ -1224,7 +1225,7 @@ export default {
       title1: 'Пусть новая вкладка',
       titleEm: 'работает',
       title2: 'на вас.',
-      body: 'Добавьте DevTab.Dev в Chrome<!-- firefox --> или Firefox<!-- /firefox --> и откройте новую вкладку.',
+      body: 'Добавьте DevTab.Dev в Chrome<!-- firefox -->, Edge или Firefox<!-- /firefox --> и откройте новую вкладку.',
       soonBody: 'DevTab.Dev уже на пути в Chrome Web Store.',
       button: 'Добавить в Chrome',
       note: 'Бесплатно, аккаунт не нужен',

@@ -42,7 +42,7 @@ import {
 import { cardClipFor } from '../src/lib/promoVideo.ts';
 import { ownCardFile } from '../src/lib/og/files.ts';
 import { siteUrl } from '../src/lib/site.ts';
-import { firefoxSince, storeUrl } from '../src/lib/store.ts';
+import { edgeStoreUrl, firefoxSince, storeUrl } from '../src/lib/store.ts';
 import { exportCode, LIMIT_NAME, type Catalogue, type ToolExport, type ToolsIndex } from '../src/lib/tools/docs.ts';
 import {
   hostedManifest,
@@ -541,6 +541,7 @@ test('with media, the structured data has the film: poster, file, length, the pa
     ],
     tool: ld,
     installUrl: storeUrl ?? undefined,
+    edgeInstallUrl: edgeStoreUrl ?? undefined,
   });
   const html = `<script type="application/ld+json">${ldJsonText(graph)}</script>`;
   assert.deepEqual(
@@ -1042,8 +1043,8 @@ const withoutListing = (html: string) =>
     .replace(/ data-(?:firefox-href|get-words)="[^"]*"/g, '')
     .replace(/<script type="module" src="[^"]*\/SiteHeader\.[^"]*"><\/script>/g, '')
     .replace(/<a href="[^"]*\/firefox\/"[^>]*>[^<]*<\/a>/g, '')
-    .replaceAll('"operatingSystem":"Chrome, Firefox"', '"operatingSystem":"Chrome"')
-    .replace(/"installUrl":\["([^"]*)","[^"]*"\]/g, '"installUrl":"$1"')
+    .replaceAll('"operatingSystem":"Chrome, Edge, Firefox"', '"operatingSystem":"Chrome, Edge"')
+    .replace(/"installUrl":\["([^"]*)","([^"]*)","[^"]*"\]/g, '"installUrl":["$1","$2"]')
     .replace(/>\s+</g, '><');
 
 test('without DEVTAB_BUILD_DRAFTS, a published tool page is built as with it, and a draft is nowhere', async () => {

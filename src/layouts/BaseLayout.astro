@@ -28,7 +28,7 @@ import { documentTitle, pageAt, pageOf } from '../lib/seo';
 import { LOGO } from '../brand/icons';
 import { pageCard } from '../lib/og/cards';
 import { siteUrl } from '../lib/site';
-import { firefoxStoreUrl, storeUrl } from '../lib/store';
+import { edgeStoreUrl, firefoxStoreUrl, storeUrl } from '../lib/store';
 import { twinUrl } from '../lib/twins';
 import { themeScript } from '../lib/themeScript';
 import { heroScript } from '../lib/heroExperiment';
@@ -148,6 +148,7 @@ const ldJson =
           films: doc?.films,
           firefox: page === 'firefox' ? { name: t.pages.firefox.nav, description } : undefined,
           installUrl: storeUrl ?? undefined,
+          edgeInstallUrl: edgeStoreUrl ?? undefined,
           firefoxInstallUrl: firefoxStoreUrl ?? undefined,
         }),
       );

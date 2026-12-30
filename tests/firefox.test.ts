@@ -29,7 +29,7 @@ import { NO_VARIANT, STORE_SOURCE, storePlaces } from '../src/lib/heroExperiment
 import { ownCardFile } from '../src/lib/og/files.ts';
 import { pagesWith } from '../src/lib/pages.ts';
 import { documentTitle } from '../src/lib/seo.ts';
-import { FIREFOX_LISTING, firefoxSince } from '../src/lib/store.ts';
+import { edgeStoreUrl, FIREFOX_LISTING, firefoxSince } from '../src/lib/store.ts';
 import { toolPagesWith } from '../src/lib/tools/pages.ts';
 import { startBuiltServer } from './built-server.ts';
 import { decode, tags, text } from './html.ts';
@@ -350,20 +350,54 @@ test('the page about Firefox is linked from the home page, every tool page, the 
   }
 });
 
-test('/uninstalled/ offers Chrome’s store, and Firefox’s beside it once the extension is there', async () => {
+test('every store button knows Edge’s listing, by the same place, and the guide links it', () => {
+  assert.match(edgeStoreUrl ?? '', /^https:\/\/microsoftedge\.microsoft\.com\/addons\/detail\/[a-p]{32}$/);
+  for (const { name } of builds) {
+    const dist = join(root, name, 'client');
+    let buttons = 0;
+    for (const file of files(dist, '.html')) {
+      for (const button of tags(readFileSync(file, 'utf8'), '(?:a|span)').filter(tag =>
+        tag.has('data-get-extension'),
+      )) {
+        if (button.get('data-get-store') === 'firefox') continue;
+        buttons += 1;
+        const href = decode(button.get('data-edge-href') ?? '');
+        assert.ok(
+          href.startsWith(`${edgeStoreUrl}?utm_source=${STORE_SOURCE}&utm_medium=`),
+          `${name}/${relative(dist, file)}: ${href}`,
+        );
+      }
+    }
+    assert.ok(buttons > 1000, `${name}: ${buttons} buttons`);
+    for (const page of ['docs/getting-started/', 'docs/faq/']) {
+      const html = readFileSync(join(dist, page, 'index.html'), 'utf8');
+      const links = tags(html, 'a').map(link => decode(link.get('href') ?? ''));
+      assert.ok(
+        links.some(href => href.startsWith(`${edgeStoreUrl}?`) && href.includes('utm_medium=docs')),
+        `${name}/${page}`,
+      );
+      assert.doesNotMatch(html, /EDGE_LISTING/, `${name}/${page}`);
+    }
+  }
+});
+
+test('/uninstalled/ offers Chrome’s store, and Edge’s and Firefox’s beside it once the extension is there', async () => {
   for (const { name, since } of builds) {
     const base = await startBuiltServer({}, name);
     for (const locale of locales) {
       const t = cataloguesWith(since)[locale].pages.uninstalled;
       const html = await (await fetch(new URL(pathOf(locale, 'uninstalled/'), base))).text();
       const line = /<li data-uninstalled="back">([\s\S]*?)<\/li>/.exec(html)?.[1] ?? '';
-      const said = t.back.replace('{link}', t.backLink).replace('{firefox}', t.backFirefox);
+      const said = t.back
+        .replace('{link}', t.backLink)
+        .replace('{edge}', t.backEdge)
+        .replace('{firefox}', t.backFirefox);
       assert.equal(decode(line.replace(/<[^>]+>/g, '')), said, `${name} (${locale})`);
       assert.deepEqual(
         tags(line, 'a')
           .map(link => link.get('href') ?? '')
-          .map(href => href.startsWith(FIREFOX_LISTING)),
-        since === null ? [false] : [false, true],
+          .map(href => (href === edgeStoreUrl ? 'edge' : href.startsWith(FIREFOX_LISTING) ? 'firefox' : 'chrome')),
+        since === null ? ['chrome'] : ['chrome', 'edge', 'firefox'],
         `${name} (${locale})`,
       );
     }

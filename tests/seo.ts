@@ -12,7 +12,7 @@ import { breadcrumbPaths, FIREFOX_REQUIRED } from '../src/lib/ldjson.ts';
 import { CARD_SIZE, CARD_TYPE, cardFile } from '../src/lib/og/files.ts';
 import { pageAt } from '../src/lib/seo.ts';
 import { siteUrl } from '../src/lib/site.ts';
-import { FIREFOX_LISTING, FIREFOX_PREVIEW_DAY, firefoxSince, storeUrl } from '../src/lib/store.ts';
+import { edgeStoreUrl, FIREFOX_LISTING, FIREFOX_PREVIEW_DAY, firefoxSince, storeUrl } from '../src/lib/store.ts';
 import { decode, tags } from './html.ts';
 
 export type Catalogue = typeof en;
@@ -239,11 +239,11 @@ export function ldJsonProblems(html: string, expected: ExpectedPage): string[] {
   const logo = organization.logo as Node | undefined;
   if (!logo?.url) problems.push('the Organization has no logo');
 
-  // Where the extension runs and is installed from: Chrome, and Firefox once it is in Firefox Add-ons.
+  // Where the extension runs and is installed from: Chrome and Edge, and Firefox once it is in Firefox Add-ons.
   const since = expected.since === undefined ? firefoxSince : expected.since;
-  const listings = [storeUrl, since === null ? null : FIREFOX_LISTING].filter(url => url !== null);
+  const listings = [storeUrl, edgeStoreUrl, since === null ? null : FIREFOX_LISTING].filter(url => url !== null);
   const installs = (app: Node) => {
-    const browsers = since === null ? 'Chrome' : 'Chrome, Firefox';
+    const browsers = since === null ? 'Chrome, Edge' : 'Chrome, Edge, Firefox';
     if (app.operatingSystem !== browsers) problems.push(`operatingSystem is ${String(app.operatingSystem)}`);
     if (JSON.stringify([app.installUrl ?? []].flat()) !== JSON.stringify(listings))
       problems.push(`installUrl is ${JSON.stringify(app.installUrl)}, not the listings`);

@@ -63,10 +63,13 @@ export const storeUrl: string | null =
   'https://chromewebstore.google.com/detail/devtabdev/mnfcfkpleneokhfpkimoogljdhighhfn';
 
 /**
- * The listing in Microsoft Edge Add-ons, once there is one. Until then Edge
- * installs from the Chrome Web Store (it asks once to allow extensions from
- * other stores), and the button says so (src/scripts/get-extension.ts).
+ * The listing in Microsoft Edge Add-ons, public since 2026-12-29: in Edge
+ * every install button leads there (src/scripts/get-extension.ts), and the
+ * documentation links it (`{{EDGE_LISTING}}`). With `null` here Edge installs
+ * from the Chrome Web Store (it asks once to allow extensions from other
+ * stores), and the button says so.
  */
-export const edgeStoreUrl: string | null = null;
+export const edgeStoreUrl: string | null =
+  'https://microsoftedge.microsoft.com/addons/detail/lkegjfaeaokdejijbkjlmmmifkmopcll';
 
 export const storeExtensionId: string | null = 'mnfcfkpleneokhfpkimoogljdhighhfn';

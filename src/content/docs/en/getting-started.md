@@ -7,7 +7,8 @@ description: Install DevTab.Dev from the Chrome Web Store, meet the start page, 
 ## Install the extension
 
 DevTab.Dev is installed from the {{STORE_LISTING}}<!-- firefox -->, or in Firefox from {{FIREFOX_LISTING}}<!-- /firefox -->. It needs Google Chrome 116 or
-later<!-- firefox -->, or Firefox 153 or later<!-- /firefox -->.
+later<!-- firefox -->, or Firefox 153 or later<!-- /firefox -->. In Microsoft Edge 116 or later, install it from
+{{EDGE_LISTING}}.
 
 <!-- until-store -->
 

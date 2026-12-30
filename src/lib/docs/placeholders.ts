@@ -7,6 +7,8 @@
  * public. A passage that is true only until then stands between
  * `<!-- until-store-id -->` (the id) or `<!-- until-store -->` (the listing)
  * and the same comment with a slash, each on a line of its own.
+ * `{{EDGE_LISTING}}` is "Microsoft Edge Add-ons", a link once the extension
+ * is listed there.
  * `{{COMPANION_RELEASES}}` is the companion's releases on GitHub
  * (src/lib/repos.ts) and `{{COMPANION_VERSION}}` the release the site
  * offers (src/lib/companion.ts, from config/versions.json), in a link's
@@ -19,7 +21,7 @@ import { defaultLocale, localePath, type Locale } from '../../i18n/config.ts';
 import { companionVersion } from '../companion.ts';
 import { storeHref } from '../heroExperiment.ts';
 import { repos } from '../repos.ts';
-import { storeExtensionId, storeUrl } from '../store.ts';
+import { edgeStoreUrl, storeExtensionId, storeUrl } from '../store.ts';
 
 /** The store's values the documentation depends on; the tests pass their own. */
 export interface StoreValues {
@@ -32,6 +34,8 @@ const site: StoreValues = { url: storeUrl ? storeHref(storeUrl, 'docs') : null, 
 
 const LISTING = 'Chrome Web Store';
 
+const EDGE = { name: 'Microsoft Edge Add-ons', url: edgeStoreUrl ? storeHref(edgeStoreUrl, 'docs') : null };
+
 const untilStore = (text: string, store: StoreValues): string =>
   text.replace(
     /<!-- (until-store(?:-id)?) -->\n*([\s\S]*?)<!-- \/\1 -->\n*/g,
@@ -43,6 +47,7 @@ export const fillDocs = (text: string, store: StoreValues = site): string => {
   const values: Readonly<Record<string, string>> = {
     STORE_EXTENSION_ID: store.id ?? 'STORE_EXTENSION_ID_PENDING',
     STORE_LISTING: store.url ? `[${LISTING}](${store.url})` : LISTING,
+    EDGE_LISTING: EDGE.url ? `[${EDGE.name}](${EDGE.url})` : EDGE.name,
     COMPANION_RELEASES: `${repos.companion}/releases`,
     COMPANION_VERSION: companionVersion,
   };
@@ -63,7 +68,8 @@ export const fillDocs = (text: string, store: StoreValues = site): string => {
  */
 export function docsHtml(html: string, linkable: (path: string) => boolean, store: StoreValues = site): string {
   const listing = store.url ? `<a href="${store.url}">${LISTING}</a>` : LISTING;
-  return fillDocs(html.replaceAll('{{STORE_LISTING}}', listing), store)
+  const edge = EDGE.url ? `<a href="${EDGE.url.replaceAll('&', '&amp;')}">${EDGE.name}</a>` : EDGE.name;
+  return fillDocs(html.replaceAll('{{STORE_LISTING}}', listing).replaceAll('{{EDGE_LISTING}}', edge), store)
     .replace(/<a href="(https:\/\/[^"]*)">/g, '<a href="$1" rel="nofollow noopener" target="_blank">')
     .replace(/<a href="(\/[^"]*)"[^>]*>([\s\S]*?)<\/a>/g, (whole, href: string, text: string) =>
       linkable(href.replace(/[?#].*$/, '')) ? whole : text,
