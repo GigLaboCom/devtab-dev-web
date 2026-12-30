@@ -450,15 +450,14 @@ export default {
       description:
         'Die Bedingungen für die Nutzung der Erweiterung DevTab.Dev, ihrer Begleit-App und dieser Website: Tarife, Testphase, Lizenzen, Kündigung, Erstattung, Haftung.',
       heading: 'Nutzungsbedingungen',
-      updated:
-        'Zuletzt aktualisiert: <!-- until-firefox -->11. Dezember 2026<!-- /until-firefox --><!-- firefox -->{since}<!-- /firefox -->',
+      updated: 'Zuletzt aktualisiert: 30. Dezember 2026',
       intro:
-        'Willkommen bei DevTab.Dev, bereitgestellt von {operator}. Mit der Installation oder Nutzung der <!-- until-firefox -->Chrome-<!-- /until-firefox -->Erweiterung DevTab.Dev<!-- firefox --> für Chrome oder Firefox<!-- /firefox -->, ihrer Begleit-App oder dieser Website erklären Sie sich mit diesen Bedingungen einverstanden. Wenn Sie nicht einverstanden sind, nutzen Sie sie bitte nicht.',
+        'Willkommen bei DevTab.Dev, bereitgestellt von {operator}. Mit der Installation oder Nutzung der <!-- until-firefox -->Chrome-<!-- /until-firefox -->Erweiterung DevTab.Dev<!-- firefox --> für Chrome, Edge oder Firefox<!-- /firefox -->, ihrer Begleit-App oder dieser Website erklären Sie sich mit diesen Bedingungen einverstanden. Wenn Sie nicht einverstanden sind, nutzen Sie sie bitte nicht.',
       sections: [
         {
           heading: 'Was DevTab.Dev ist',
           paragraphs: [
-            'DevTab.Dev ist <!-- until-firefox -->eine Chrome-Erweiterung<!-- /until-firefox --><!-- firefox -->eine Erweiterung für Chrome und Firefox<!-- /firefox --> mit:',
+            'DevTab.Dev ist <!-- until-firefox -->eine Chrome-Erweiterung<!-- /until-firefox --><!-- firefox -->eine Erweiterung für Chrome, Edge und Firefox<!-- /firefox --> mit:',
           ],
           items: [
             'Entwickler-Tools auf der Seite „Neuer Tab“, die offline in Ihrem Browser funktionieren;',
@@ -590,8 +589,7 @@ export default {
       description:
         'Was die Erweiterung DevTab.Dev, ihre Begleit-App und diese Website erfassen, warum, wo es liegt und wie lange, und wie Sie Ihre Rechte ausüben.',
       heading: 'Datenschutzerklärung',
-      updated:
-        'Zuletzt aktualisiert: <!-- until-firefox -->20. Dezember 2026<!-- /until-firefox --><!-- firefox -->{since}<!-- /firefox -->',
+      updated: 'Zuletzt aktualisiert: 30. Dezember 2026',
       intro:
         'DevTab.Dev ist so gebaut, dass Ihre Arbeit auf Ihrem Computer bleibt. Diese Erklärung beschreibt, was die Erweiterung, ihre Begleit-App und diese Website mit Daten tun und welche wenigen Daten wir erhalten.',
       sections: [
@@ -612,7 +610,7 @@ export default {
 
             'Pro-Lizenz. Wenn Sie Pro aktivieren, sendet die Erweiterung den eingegebenen Lizenzschlüssel und eine Zufallszahl, die sie für diese Installation erzeugt, an unseren Lizenzserver, um den Kauf zu bestätigen.<!-- firefox --> Firefox fragt Sie, bevor die Erweiterung sie senden darf.<!-- /firefox --> Danach sendet sie, etwa einmal pro Woche, solange Sie die Erweiterung nutzen, nur die Lizenznummer, diese Installationsnummer und ein dafür ausgestelltes zufälliges Geheimnis; die Antwort besagt, ob Pro noch eingeschaltet ist oder, wenn eine Lizenz abgelaufen ist, nennt die Lizenz, die sie in Ihrem Konto ersetzt hat. Sie lädt außerdem die öffentlichen Schlüssel herunter, mit denen sie diese Antworten prüft. Sie sendet nie etwas, was Sie in den Tools eingeben, einfügen oder öffnen, Ihre Einstellungen oder Ihren Verlauf. Wenn Sie Pro in den Einstellungen deaktivieren, wird die Lizenz aus diesem Browser entfernt und die Installation auf dem Server freigegeben.',
             'Verbindung von dieser Website. Nur Seiten dieser Website können mit der Erweiterung sprechen<!-- firefox -->, in Firefox allerdings auch sie nicht: Dort geben Sie den Lizenzschlüssel selbst in der Erweiterung ein. In den anderen Browsern gilt: Wenn<!-- /firefox --><!-- until-firefox -->. Wenn<!-- /until-firefox --> Sie angemeldet sind und Pro von hier aus verbinden, fragt die Seite die Erweiterung nach ihrer Installationsnummer und danach, ob Pro aktiv ist, und übergibt ihr die Aktivierung, die sie für Ihr Konto erstellt hat; nach einem Kauf ohne Konto übergibt sie den Lizenzschlüssel, den sie Ihnen gerade angezeigt hat.',
-            'Scratches. Scratch-Dateien werden im Speicher der Erweiterung auf Ihrem Gerät aufbewahrt. Ist die Begleit-App verbunden, werden sie außerdem als Dateien in deren Ordner auf Ihrem Computer aufbewahrt, sofern Sie das nicht in den Einstellungen ausschalten. Wenn Sie dafür die Chrome-Synchronisierung einschalten, kopiert Chrome sie über Ihr Google-Konto auf Ihre anderen Computer; diese Kopie liegt zwischen Ihnen und Google, und wir erhalten sie nicht.<!-- firefox --> In Firefox kopiert sie die Firefox-Synchronisierung über Ihr Mozilla-Konto; diese Kopie liegt zwischen Ihnen und Mozilla.<!-- /firefox -->',
+            'Scratches. Scratch-Dateien werden im Speicher der Erweiterung auf Ihrem Gerät aufbewahrt. Ist die Begleit-App verbunden, werden sie außerdem als Dateien in deren Ordner auf Ihrem Computer aufbewahrt, sofern Sie das nicht in den Einstellungen ausschalten. Wenn Sie dafür die Chrome-Synchronisierung einschalten, kopiert Chrome sie über Ihr Google-Konto auf Ihre anderen Computer; diese Kopie liegt zwischen Ihnen und Google, und wir erhalten sie nicht. In Microsoft Edge kopiert sie die eigene Synchronisierung von Edge über Ihr Microsoft-Konto; diese Kopie liegt zwischen Ihnen und Microsoft.<!-- firefox --> In Firefox kopiert sie die Firefox-Synchronisierung über Ihr Mozilla-Konto; diese Kopie liegt zwischen Ihnen und Mozilla.<!-- /firefox -->',
           ],
           items: [],
         },
@@ -622,7 +620,7 @@ export default {
             'Jede Berechtigung wird nur für die hier genannte Funktion verwendet. Um die optionalen wird erst gebeten, wenn Sie diese Funktion einschalten, und sie können wieder entzogen werden; was sie lesen, wird nie an uns oder an andere gesendet.',
           ],
           items: [
-            'storage: speichert Ihre Einstellungen und Ihre Arbeit in der Erweiterung auf Ihrem Gerät; mit Chrome-Synchronisierung<!-- firefox --> oder Firefox-Synchronisierung<!-- /firefox --> nur die Scratches, und nur wenn Sie das einschalten;',
+            'storage: speichert Ihre Einstellungen und Ihre Arbeit in der Erweiterung auf Ihrem Gerät; mit der Synchronisierung des Browsers selbst (Chrome, Edge<!-- firefox -->, Firefox<!-- /firefox -->) nur die Scratches, und nur wenn Sie das einschalten;',
             'search: sendet eine Suche, die Sie im neuen Tab eingeben, an die in <!-- until-firefox -->Chrome<!-- /until-firefox --><!-- firefox -->Ihrem Browser<!-- /firefox --> gewählte Suchmaschine;',
             'topSites und favicon (optional): die Kacheln „Meistbesucht“ und die Icons der Websites<!-- firefox -->; Firefox hat keine Berechtigung favicon, dort zeigen die Kacheln Buchstaben<!-- /firefox -->;',
             'history (optional): die Kacheln „Zuletzt geöffnet“; die Erweiterung ändert Ihren Verlauf nie;',
@@ -903,7 +901,7 @@ export default {
         'Bis zu {count} Scratch-Dateien mit jeweils bis zu {chars} Zeichen. Syntaxhervorhebung für {languages}; alles andere ist Klartext.',
       extensionTitle: 'In der Erweiterung',
       extension:
-        'Die Erweiterung hat dieselben Scratch-Dateien in jedem neuen Tab, offline. Mit ihrer Begleit-App liegen sie außerdem als Dateien auf Ihrem Computer, und die Chrome-Synchronisierung<!-- firefox --> oder die Firefox-Synchronisierung<!-- /firefox --> kann sie auf Ihre anderen Computer bringen. Die Scratch-Dateien dieser Seite und die der Erweiterung werden vorerst getrennt aufbewahrt.',
+        'Die Erweiterung hat dieselben Scratch-Dateien in jedem neuen Tab, offline. Mit ihrer Begleit-App liegen sie außerdem als Dateien auf Ihrem Computer, und die Synchronisierung des Browsers selbst (Chrome, Edge<!-- firefox -->, Firefox<!-- /firefox -->) kann sie auf Ihre anderen Computer bringen. Die Scratch-Dateien dieser Seite und die der Erweiterung werden vorerst getrennt aufbewahrt.',
       licences: 'Lizenzen von Drittanbietern für den Code des Editors',
     },
     firefox: {
@@ -1245,6 +1243,7 @@ export default {
       tagline: 'Entwickler-Tools in jedem neuen Tab.',
       status: 'Alle Tools funktionieren offline',
       product: 'Produkt',
+      install: 'Installieren',
       account: 'Konto',
       openSource: 'Open Source',
       repoExtension: 'Erweiterung',
@@ -1431,7 +1430,7 @@ export default {
       crumb: 'Tools',
       title: 'Entwickler-Tools nach Kategorie',
       description:
-        'Die Tools von DevTab.Dev, einer Chrome-Erweiterung für Entwickler, nach Kategorie: Formatierung, Kodierung, Konverter, Krypto, Text, Web, Zeit und Generatoren.',
+        'Die Tools von DevTab.Dev, Erweiterung für Chrome, Edge und Firefox, nach Kategorie: Formatierung, Kodierung, Konverter, Krypto, Text, Web, Zeit, Generatoren.',
       heading: 'Tools',
       lead: 'Jedes Tool mit eigener Seite, nach Kategorie: was es tut, seine Einstellungen und seine Grenzen, aus seinem Code gelesen.',
     },

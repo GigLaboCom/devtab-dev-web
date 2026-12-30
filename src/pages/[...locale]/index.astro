@@ -32,6 +32,7 @@ import {
 import { ldJsonText } from '../../lib/ldjson';
 import YouTube from '../../components/YouTube.astro';
 import FirefoxLink from '../../components/FirefoxLink.astro';
+import StoreLinks from '../../components/StoreLinks.astro';
 import GetExtension from '../../components/GetExtension.astro';
 import GetToast from '../../components/GetToast.astro';
 import ZoomDialog from '../../components/ZoomDialog.astro';
@@ -639,6 +640,7 @@ const arrow =
         </a>
       )}
       <p class="mt-5 font-mono text-xs text-muted-foreground">{t.cta.note}</p>
+      {storeUrl && <StoreLinks place="cta" class="mt-6" />}
       <FirefoxLink locale={locale} class="mt-4 inline-block" />
     </div>
   </section>

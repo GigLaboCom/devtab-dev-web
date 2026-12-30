@@ -1,8 +1,8 @@
 {
   "generator": "script/tool-docs-sync.ts",
   "from": {
-    "version": "0.1.2",
-    "commit": "d3553f76",
+    "version": "0.3.2",
+    "commit": "5c940052",
     "dirty": false
   },
   "tools": {

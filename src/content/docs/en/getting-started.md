@@ -1,14 +1,16 @@
 ---
 title: Getting started
 section: Start
-description: Install DevTab.Dev from the Chrome Web Store, meet the start page, the sidebar and the search, and learn the default keyboard shortcuts.
+description: Install DevTab.Dev in Chrome, Edge or Firefox, meet the start page, the sidebar and the search, and learn the default keyboard shortcuts.
 ---
 
 ## Install the extension
 
-DevTab.Dev is installed from the {{STORE_LISTING}}<!-- firefox -->, or in Firefox from {{FIREFOX_LISTING}}<!-- /firefox -->. It needs Google Chrome 116 or
-later<!-- firefox -->, or Firefox 153 or later<!-- /firefox -->. In Microsoft Edge 116 or later, install it from
-{{EDGE_LISTING}}.
+Install DevTab.Dev from your browser's own store:
+
+- **Google Chrome** 116 or later: {{STORE_LISTING}}. Brave, Opera and Vivaldi install it from there too.
+- **Microsoft Edge** 116 or later: {{EDGE_LISTING}}.<!-- firefox -->
+- **Firefox** 153 or later: {{FIREFOX_LISTING}}.<!-- /firefox -->
 
 <!-- until-store -->
 

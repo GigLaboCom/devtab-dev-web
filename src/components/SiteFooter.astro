@@ -2,8 +2,8 @@
 /**
  * The footer of every page: the brand with its line, the home page's
  * sections, the list of tools (where the build has it), the scratches and the
- * page about Firefox (where the build has it), the
- * documentation and support, the account's pages, the three public
+ * page about Firefox (where the build has it), the extension's three stores
+ * (src/lib/storeLinks.ts), the documentation and support, the account's pages, the three public
  * repositories with their licence, the licences of the fonts, the third-party notices of the tools'
  * code the tool pages run (docs/live-tools.md), and the small print.
  */
@@ -15,6 +15,7 @@ import { pages } from '../lib/pages';
 import { docsHrefIn } from '../lib/docs/links';
 import { serverPages } from '../lib/serverPages';
 import { repos } from '../lib/repos';
+import { storeLinks } from '../lib/storeLinks';
 import { LIVE_NOTICES } from '../lib/tools/live';
 import { FONT_NOTICES } from '../lib/codeFont';
 import { toolIndex } from '../lib/tools/pages';
@@ -49,6 +50,10 @@ const columns: { title: string; links: { href: string; label: string }[]; note?:
         ? [{ href: getRelativeLocaleUrl(locale, pages.firefox.path), label: t.pages.firefox.nav }]
         : []),
     ],
+  },
+  {
+    title: footer.install,
+    links: storeLinks('footer').map(store => ({ href: store.url, label: store.name })),
   },
   {
     title: t.docs.help,

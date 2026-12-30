@@ -72,4 +72,7 @@ export const storeUrl: string | null =
 export const edgeStoreUrl: string | null =
   'https://microsoftedge.microsoft.com/addons/detail/lkegjfaeaokdejijbkjlmmmifkmopcll';
 
+/** The id of Edge's build, the last part of its listing's address: another one than Chrome's (32 letters a–p). */
+export const edgeExtensionId: string | null = edgeStoreUrl?.split('/').at(-1) ?? null;
+
 export const storeExtensionId: string | null = 'mnfcfkpleneokhfpkimoogljdhighhfn';

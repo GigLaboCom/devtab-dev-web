@@ -105,7 +105,7 @@ export const toolPageIn = (id: string, locale: Locale): ToolPageEntry | undefine
 export const mayLink = (target: ToolPageEntry, locale: Locale): boolean => target.locales.includes(locale);
 
 /** The day the list of tools' own words last changed (`tools.index` of the catalogue). */
-export const toolIndexFramingModified = '2026-12-13';
+export const toolIndexFramingModified = '2026-12-30';
 
 /**
  * `/tools/`: the tool pages of a language, by category, in each language

@@ -30,6 +30,7 @@ import { formatPrice } from './price.ts';
 import type { IndexedPage } from './seo.ts';
 import type { ServerPageId } from './serverPages.ts';
 import { firefoxStoreUrl } from './store.ts';
+import { stores } from './storeLinks.ts';
 
 /** A page's twin's address, from the page's own (which ends with `/`). */
 export const twinUrl = (pageUrl: string) => `${pageUrl}index.md`;
@@ -284,6 +285,10 @@ function homeBody(locale: Locale, t: Messages): string[] {
     plain(l.plans.proNote),
     '',
     ...l.plans.proFeatures.map(feature => `- ${plain(feature)}`),
+    '',
+    heading(l.footer.install),
+    '',
+    ...stores.map(store => `- [${plain(store.name)}](${store.url})`),
   ];
 }
 

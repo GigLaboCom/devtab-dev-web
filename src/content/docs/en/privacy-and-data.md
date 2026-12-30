@@ -18,8 +18,8 @@ you do. The only requests it makes to our server are for Pro. The legal text is 
   newer version of itself exists; the request says nothing about you, your projects or your computer.
 
 With the companion connected, scratches are also kept as files on your computer, unless you turn that off. If you turn
-on Chrome sync for them, Chrome syncs them with your Google account.<!-- firefox --> In Firefox it is Firefox Sync, with your Mozilla
-account.<!-- /firefox -->
+on Chrome sync for them, Chrome syncs them with your Google account. In Microsoft Edge it is Edge's own sync, with your
+Microsoft account.<!-- firefox --> In Firefox it is Firefox Sync, with your Mozilla account.<!-- /firefox -->
 
 ## What reaches our server
 
@@ -37,7 +37,7 @@ Buying Pro, signing in and the free trial happen on this site; what they keep is
 
 ## When you remove the extension
 
-Chrome<!-- firefox --> or Firefox<!-- /firefox --> opens a page of this site. Its address carries the extension's version number and your operating system
+The browser opens a page of this site. Its address carries the extension's version number and your operating system
 (`?v=0.2.0&os=mac`), and nothing else<!-- firefox -->; from Firefox it carries neither<!-- /firefox -->. The page may ask why you removed it; every question is optional, and no answer is
 sent unless you press **Send**.
 

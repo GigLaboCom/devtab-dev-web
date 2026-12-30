@@ -446,15 +446,14 @@ export default {
       description:
         'Condiciones de uso de la extensión DevTab.Dev, su aplicación y este sitio web: planes, prueba gratuita, licencias, cancelación, reembolsos y responsabilidad.',
       heading: 'Condiciones de uso',
-      updated:
-        'Última actualización: <!-- until-firefox -->11 de diciembre de 2026<!-- /until-firefox --><!-- firefox -->{since}<!-- /firefox -->',
+      updated: 'Última actualización: 30 de diciembre de 2026',
       intro:
-        'Te damos la bienvenida a DevTab.Dev, ofrecido por {operator}. Al instalar o usar la extensión DevTab.Dev <!-- until-firefox -->para Chrome<!-- /until-firefox --><!-- firefox -->para Chrome o Firefox<!-- /firefox -->, su aplicación complementaria o este sitio web, aceptas estas condiciones. Si no estás de acuerdo, por favor no los uses.',
+        'Te damos la bienvenida a DevTab.Dev, ofrecido por {operator}. Al instalar o usar la extensión DevTab.Dev <!-- until-firefox -->para Chrome<!-- /until-firefox --><!-- firefox -->para Chrome, Edge o Firefox<!-- /firefox -->, su aplicación complementaria o este sitio web, aceptas estas condiciones. Si no estás de acuerdo, por favor no los uses.',
       sections: [
         {
           heading: 'Qué es DevTab.Dev',
           paragraphs: [
-            'DevTab.Dev es <!-- until-firefox -->una extensión de Chrome<!-- /until-firefox --><!-- firefox -->una extensión para Chrome y Firefox<!-- /firefox --> con:',
+            'DevTab.Dev es <!-- until-firefox -->una extensión de Chrome<!-- /until-firefox --><!-- firefox -->una extensión para Chrome, Edge y Firefox<!-- /firefox --> con:',
           ],
           items: [
             'herramientas para desarrolladores en la página de nueva pestaña, que funcionan sin conexión, en tu navegador;',
@@ -586,8 +585,7 @@ export default {
       description:
         'Qué recogen la extensión DevTab.Dev, su aplicación y este sitio web, para qué, dónde se guarda, durante cuánto tiempo y cómo ejercer tus derechos.',
       heading: 'Política de privacidad',
-      updated:
-        'Última actualización: <!-- until-firefox -->20 de diciembre de 2026<!-- /until-firefox --><!-- firefox -->{since}<!-- /firefox -->',
+      updated: 'Última actualización: 30 de diciembre de 2026',
       intro:
         'DevTab.Dev está pensado para que tu trabajo se quede en tu ordenador. Esta política explica qué hacen con los datos la extensión, su aplicación complementaria y este sitio web, y lo poco que recibimos.',
       sections: [
@@ -608,7 +606,7 @@ export default {
 
             'Licencia de Pro. Al activar Pro, la extensión envía a nuestro servidor de licencias la clave de licencia que escribiste y un número aleatorio que crea para esta instalación, para confirmar la compra.<!-- firefox --> Firefox te pregunta antes de que la extensión pueda enviarlos.<!-- /firefox --> Después, más o menos una vez por semana mientras usas la extensión, envía solo el número de licencia, el número de esa instalación y un secreto aleatorio emitido para ella; la respuesta dice si Pro sigue activo o, cuando una licencia ha terminado, indica la que la sustituyó en tu cuenta. También descarga las claves públicas con las que comprueba esas respuestas. Nunca envía nada de lo que escribes, pegas o abres en las herramientas, ni tus ajustes ni tu historial. Al desactivar Pro en Ajustes se elimina la licencia de este navegador y se libera la instalación en el servidor.',
             'Conexión desde este sitio web. Solo las páginas de este sitio web pueden hablar con la extensión<!-- firefox -->, y en Firefox ni siquiera ellas: allí introduces tú la clave de licencia en la extensión. En los demás navegadores, cuando<!-- /firefox --><!-- until-firefox -->. Cuando<!-- /until-firefox --> has iniciado sesión y conectas Pro desde aquí, la página le pide a la extensión su número de instalación y si Pro está activo, y le entrega la activación que creó para tu cuenta; tras una compra sin cuenta, le entrega la clave de licencia que acaba de mostrarte.',
-            'Borradores. Los archivos de borrador se guardan en el almacenamiento de la extensión en tu dispositivo. Con la app complementaria conectada, también se guardan como archivos en su carpeta de tu ordenador, salvo que lo desactives en Ajustes. Si activas para ellos la sincronización de Chrome, Chrome los copia a tus otros ordenadores a través de tu cuenta de Google; esa copia es entre tú y Google, y nosotros no la recibimos.<!-- firefox --> En Firefox es la sincronización de Firefox la que los copia, a través de tu cuenta de Mozilla; esa copia es entre tú y Mozilla.<!-- /firefox -->',
+            'Borradores. Los archivos de borrador se guardan en el almacenamiento de la extensión en tu dispositivo. Con la app complementaria conectada, también se guardan como archivos en su carpeta de tu ordenador, salvo que lo desactives en Ajustes. Si activas para ellos la sincronización de Chrome, Chrome los copia a tus otros ordenadores a través de tu cuenta de Google; esa copia es entre tú y Google, y nosotros no la recibimos. En Microsoft Edge es la sincronización propia de Edge la que los copia, a través de tu cuenta de Microsoft; esa copia es entre tú y Microsoft.<!-- firefox --> En Firefox es la sincronización de Firefox la que los copia, a través de tu cuenta de Mozilla; esa copia es entre tú y Mozilla.<!-- /firefox -->',
           ],
           items: [],
         },
@@ -618,7 +616,7 @@ export default {
             'Cada permiso se usa solo para la función que se nombra aquí. Los opcionales se piden únicamente cuando activas esa función y se pueden retirar de nuevo; lo que leen nunca se envía a nosotros ni a nadie más.',
           ],
           items: [
-            'storage: guarda tus ajustes y tu trabajo en la extensión, en tu dispositivo; con la sincronización de Chrome<!-- firefox --> o la de Firefox<!-- /firefox -->, solo los borradores, y solo si la activas;',
+            'storage: guarda tus ajustes y tu trabajo en la extensión, en tu dispositivo; con la sincronización del propio navegador (Chrome, Edge<!-- firefox -->, Firefox<!-- /firefox -->), solo los borradores, y solo si la activas;',
             'search: envía una búsqueda que escribes en la nueva pestaña al buscador que elegiste en <!-- until-firefox -->Chrome<!-- /until-firefox --><!-- firefox -->tu navegador<!-- /firefox -->;',
             'topSites y favicon (opcionales): los mosaicos de Más visitados y los iconos de los sitios<!-- firefox -->; Firefox no tiene el permiso favicon, y allí los mosaicos muestran letras<!-- /firefox -->;',
             'history (opcional): los mosaicos de Abiertos recientemente; la extensión nunca modifica tu historial;',
@@ -897,7 +895,7 @@ export default {
         'Hasta {count} borradores, de hasta {chars} caracteres cada uno. Resaltado de sintaxis para {languages}; todo lo demás es texto sin formato.',
       extensionTitle: 'En la extensión',
       extension:
-        'La extensión tiene los mismos borradores en cada pestaña nueva, sin conexión. Con su app complementaria también se guardan como archivos en tu ordenador, y la sincronización de Chrome<!-- firefox --> o la de Firefox<!-- /firefox --> puede llevarlos a tus otros ordenadores. Los borradores de esta página y los de la extensión se guardan por separado por ahora.',
+        'La extensión tiene los mismos borradores en cada pestaña nueva, sin conexión. Con su app complementaria también se guardan como archivos en tu ordenador, y la sincronización del propio navegador (Chrome, Edge<!-- firefox -->, Firefox<!-- /firefox -->) puede llevarlos a tus otros ordenadores. Los borradores de esta página y los de la extensión se guardan por separado por ahora.',
       licences: 'Licencias de terceros del código del editor',
     },
     firefox: {
@@ -1237,6 +1235,7 @@ export default {
       tagline: 'Herramientas para desarrolladores en cada pestaña nueva.',
       status: 'Todas las herramientas funcionan sin conexión',
       product: 'Producto',
+      install: 'Instalar',
       account: 'Cuenta',
       openSource: 'Código abierto',
       repoExtension: 'Extensión',
@@ -1422,7 +1421,7 @@ export default {
       crumb: 'Herramientas',
       title: 'Herramientas para desarrolladores',
       description:
-        'Herramientas de DevTab.Dev, extensión de Chrome para desarrolladores, por categoría: formato, codificación, conversores, cripto, texto, web, hora y generadores.',
+        'Herramientas de DevTab.Dev, extensión para Chrome, Edge y Firefox, por categoría: formato, codificación, conversores, cripto, texto, web, hora y generadores.',
       heading: 'Herramientas',
       lead: 'Cada herramienta que tiene su propia página, por categoría: qué hace, sus ajustes y sus límites, leídos de su código.',
     },

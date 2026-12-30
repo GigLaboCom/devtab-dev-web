@@ -1,0 +1,29 @@
+---
+/**
+ * The three stores in one line, by their names (src/lib/storeLinks.ts): for
+ * the visitor who reads the page in one browser and wants the extension in
+ * another. The button above it leads to this browser's own store.
+ */
+import type { StorePlace } from '../lib/heroExperiment';
+import { storeLinks } from '../lib/storeLinks';
+
+interface Props {
+  place: StorePlace;
+  class?: string;
+}
+const { place, class: extra = '' } = Astro.props;
+---
+
+<ul class={`flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm ${extra}`} data-store-links>
+  {storeLinks(place).map(store => (
+    <li>
+      <a
+        href={store.url}
+        target="_blank"
+        rel="noopener"
+        class="text-muted-foreground underline decoration-border underline-offset-4 hover:text-foreground">
+        {store.name}
+      </a>
+    </li>
+  ))}
+</ul>

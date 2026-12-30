@@ -188,7 +188,7 @@ test('no build shows a mark, a placeholder of the passages, or the listing witho
           url.searchParams.get('utm_campaign') !== NO_VARIANT ||
           !(storePlaces as readonly string[]).includes(place) ||
           !/\bnoopener\b/.test(link.get('rel') ?? '') ||
-          (link.has('data-get-button') ? link.get('data-place') !== place : place !== 'docs')
+          (link.has('data-get-button') ? link.get('data-place') !== place : !['docs', 'footer', 'cta'].includes(place))
         )
           problems.push(`${where}: ${href}`);
         // Mozilla's statistics take 40 characters of each parameter.

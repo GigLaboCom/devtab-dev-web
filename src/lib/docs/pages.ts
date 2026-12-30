@@ -79,22 +79,22 @@ export function docsPagesWith(films: readonly ManualFilm[]): readonly DocsPageEn
       ),
     );
   // The guide's first page links to the Video guide from the day there is one.
-  const linked = ['2026-12-19', ...uploads(inEnglish).slice(0, 1)].sort().at(-1) as string;
+  const linked = ['2026-12-30', ...uploads(inEnglish).slice(0, 1)].sort().at(-1) as string;
   return [
     page('index', 'docs/', linked),
-    page('getting-started', 'docs/getting-started/', '2026-12-29'),
+    page('getting-started', 'docs/getting-started/', '2026-12-30'),
     // Only with a film in the guide's language: without one it would be an empty list.
     ...(inEnglish.length > 0 ? [en('videos', 'docs/videos/', withFilms(videoGuideFramingModified, inEnglish))] : []),
-    page('companion-install', 'docs/companion/install/', '2026-12-29'),
+    page('companion-install', 'docs/companion/install/', '2026-12-30'),
     page('companion', 'docs/companion/', '2026-12-29'),
     page('terminal', 'docs/terminal/', '2026-12-29'),
-    page('projects', 'docs/projects/', '2026-12-29'),
+    page('projects', 'docs/projects/', '2026-12-30'),
     page('browser-profiles', 'docs/browser-profiles/', '2026-12-27'),
     page('tools', 'docs/tools/', '2026-12-29'),
     page('pro', 'docs/pro/', '2026-12-29'),
-    page('privacy-and-data', 'docs/privacy-and-data/', '2026-12-27'),
+    page('privacy-and-data', 'docs/privacy-and-data/', '2026-12-30'),
     page('troubleshooting', 'docs/troubleshooting/', '2026-12-29'),
-    page('faq', 'docs/faq/', '2026-12-24'),
+    page('faq', 'docs/faq/', '2026-12-30'),
     page('support', 'support/', '2026-12-19'),
   ];
 }

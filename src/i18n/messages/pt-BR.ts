@@ -442,15 +442,14 @@ export default {
       description:
         'Os termos de uso da extensão DevTab.Dev, do seu app complementar e deste site: planos, teste, licenças, cancelamento, reembolsos e responsabilidade.',
       heading: 'Termos de uso',
-      updated:
-        'Última atualização: <!-- until-firefox -->11 de dezembro de 2026<!-- /until-firefox --><!-- firefox -->{since}<!-- /firefox -->',
+      updated: 'Última atualização: 30 de dezembro de 2026',
       intro:
-        'Boas-vindas ao DevTab.Dev, fornecido por {operator}. Ao instalar ou usar a extensão DevTab.Dev <!-- until-firefox -->para Chrome<!-- /until-firefox --><!-- firefox -->para Chrome ou Firefox<!-- /firefox -->, o app complementar dela ou este site, você concorda com estes termos. Se não concordar, não os use.',
+        'Boas-vindas ao DevTab.Dev, fornecido por {operator}. Ao instalar ou usar a extensão DevTab.Dev <!-- until-firefox -->para Chrome<!-- /until-firefox --><!-- firefox -->para Chrome, Edge ou Firefox<!-- /firefox -->, o app complementar dela ou este site, você concorda com estes termos. Se não concordar, não os use.',
       sections: [
         {
           heading: 'O que é o DevTab.Dev',
           paragraphs: [
-            'O DevTab.Dev é <!-- until-firefox -->uma extensão do Chrome<!-- /until-firefox --><!-- firefox -->uma extensão para Chrome e Firefox<!-- /firefox --> com:',
+            'O DevTab.Dev é <!-- until-firefox -->uma extensão do Chrome<!-- /until-firefox --><!-- firefox -->uma extensão para Chrome, Edge e Firefox<!-- /firefox --> com:',
           ],
           items: [
             'ferramentas para desenvolvedores na página de nova guia, que funcionam offline, no seu navegador;',
@@ -582,8 +581,7 @@ export default {
       description:
         'O que a extensão DevTab.Dev, seu app complementar e este site coletam, por quê, onde é guardado e por quanto tempo, e como exercer seus direitos.',
       heading: 'Política de privacidade',
-      updated:
-        'Última atualização: <!-- until-firefox -->20 de dezembro de 2026<!-- /until-firefox --><!-- firefox -->{since}<!-- /firefox -->',
+      updated: 'Última atualização: 30 de dezembro de 2026',
       intro:
         'O DevTab.Dev foi feito para manter seu trabalho no seu computador. Esta política explica o que a extensão, o app complementar dela e este site fazem com dados, e o pouco que recebemos.',
       sections: [
@@ -604,7 +602,7 @@ export default {
 
             'Licença do Pro. Ao ativar o Pro, a extensão envia ao nosso servidor de licenças a chave de licença que você inseriu e um número aleatório que ela cria para esta instalação, para confirmar a compra.<!-- firefox --> O Firefox pergunta a você antes que a extensão possa enviá-los.<!-- /firefox --> Depois disso, cerca de uma vez por semana enquanto você usa a extensão, ela envia apenas o número da licença, o número dessa instalação e um segredo aleatório emitido para ela; a resposta diz se o Pro ainda está ativo ou, quando uma licença terminou, indica a que a substituiu na sua conta. Ela também baixa as chaves públicas com que confere essas respostas. Nunca envia nada do que você digita, cola ou abre nas ferramentas, nem suas configurações ou seu histórico. Desativar o Pro nas Configurações remove a licença deste navegador e libera a instalação no servidor.',
             'Conexão a partir deste site. Só páginas deste site podem falar com a extensão<!-- firefox -->, e não no Firefox: lá você mesmo digita a chave de licença na extensão. Nos outros navegadores, quando<!-- /firefox --><!-- until-firefox -->. Quando<!-- /until-firefox --> você está conectado e conecta o Pro daqui, a página pergunta à extensão o número da instalação e se o Pro está ativo, e entrega a ela a ativação que criou para sua conta; após uma compra sem conta, entrega a chave de licença que acabou de mostrar a você.',
-            'Rascunhos. Os arquivos de rascunho ficam no armazenamento da extensão, no seu dispositivo. Com o app complementar conectado, também ficam como arquivos na pasta dele no seu computador, a menos que você desative isso nas Configurações. Se você ativar neles a sincronização do Chrome, o Chrome os copia pela sua conta do Google para os seus outros computadores; essa cópia é entre você e o Google, e nós não a recebemos.<!-- firefox --> No Firefox, quem os copia é a sincronização do Firefox, pela sua conta Mozilla; essa cópia é entre você e a Mozilla.<!-- /firefox -->',
+            'Rascunhos. Os arquivos de rascunho ficam no armazenamento da extensão, no seu dispositivo. Com o app complementar conectado, também ficam como arquivos na pasta dele no seu computador, a menos que você desative isso nas Configurações. Se você ativar neles a sincronização do Chrome, o Chrome os copia pela sua conta do Google para os seus outros computadores; essa cópia é entre você e o Google, e nós não a recebemos. No Microsoft Edge, quem os copia é a sincronização do próprio Edge, pela sua conta da Microsoft; essa cópia é entre você e a Microsoft.<!-- firefox --> No Firefox, quem os copia é a sincronização do Firefox, pela sua conta Mozilla; essa cópia é entre você e a Mozilla.<!-- /firefox -->',
           ],
           items: [],
         },
@@ -614,7 +612,7 @@ export default {
             'Cada permissão é usada apenas para o recurso citado aqui. As opcionais só são pedidas quando você ativa esse recurso e podem ser removidas depois; o que elas leem nunca é enviado a nós nem a ninguém.',
           ],
           items: [
-            'storage: guarda suas configurações e seu trabalho na extensão, no seu dispositivo; com a sincronização do Chrome<!-- firefox --> ou a do Firefox<!-- /firefox -->, apenas os rascunhos, e só se você ativar;',
+            'storage: guarda suas configurações e seu trabalho na extensão, no seu dispositivo; com a sincronização do próprio navegador (Chrome, Edge<!-- firefox -->, Firefox<!-- /firefox -->), apenas os rascunhos, e só se você ativar;',
             'search: envia uma pesquisa que você digita na nova guia ao mecanismo de busca escolhido no <!-- until-firefox -->Chrome<!-- /until-firefox --><!-- firefox -->seu navegador<!-- /firefox -->;',
             'topSites e favicon (opcionais): os blocos de Mais visitados e os ícones dos sites<!-- firefox -->; o Firefox não tem a permissão favicon, e lá os blocos mostram letras<!-- /firefox -->;',
             'history (opcional): os blocos de Abertos recentemente; a extensão nunca altera seu histórico;',
@@ -894,7 +892,7 @@ export default {
         'Até {count} rascunhos, de até {chars} caracteres cada. Realce de sintaxe para {languages}; todo o resto é texto simples.',
       extensionTitle: 'Na extensão',
       extension:
-        'A extensão tem os mesmos rascunhos em cada nova guia, offline. Com o app complementar, eles também ficam como arquivos no seu computador, e a sincronização do Chrome<!-- firefox --> ou a do Firefox<!-- /firefox --> pode levá-los aos seus outros computadores. Por enquanto, os rascunhos desta página e os da extensão ficam separados.',
+        'A extensão tem os mesmos rascunhos em cada nova guia, offline. Com o app complementar, eles também ficam como arquivos no seu computador, e a sincronização do próprio navegador (Chrome, Edge<!-- firefox -->, Firefox<!-- /firefox -->) pode levá-los aos seus outros computadores. Por enquanto, os rascunhos desta página e os da extensão ficam separados.',
       licences: 'Licenças de terceiros do código do editor',
     },
     firefox: {
@@ -1237,6 +1235,7 @@ export default {
       tagline: 'Ferramentas para desenvolvedores em cada nova guia.',
       status: 'Todas as ferramentas funcionam offline',
       product: 'Produto',
+      install: 'Instalar',
       account: 'Conta',
       openSource: 'Código aberto',
       repoExtension: 'Extensão',
@@ -1422,7 +1421,7 @@ export default {
       crumb: 'Ferramentas',
       title: 'Ferramentas para desenvolvedores',
       description:
-        'Ferramentas do DevTab.Dev, extensão do Chrome para desenvolvedores, por categoria: formatação, codificação, conversores, cripto, texto, web, tempo e geradores.',
+        'Ferramentas do DevTab.Dev, extensão para Chrome, Edge e Firefox, por categoria: formatação, codificação, conversores, cripto, texto, web, tempo e geradores.',
       heading: 'Ferramentas',
       lead: 'Cada ferramenta que tem página própria, por categoria: o que faz, suas configurações e seus limites, lidos do código dela.',
     },
