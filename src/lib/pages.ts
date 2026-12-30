@@ -36,11 +36,11 @@ export type PageId = keyof Pages;
  * linked). For the build's own list, `pages`, and for the tests of both.
  */
 export const pagesWith = (since: string | null): Pages => ({
-  home: { path: '', modified: datedWithFirefox('2026-12-24', since) },
+  home: { path: '', modified: datedWithFirefox('2026-12-30', since) },
   cookies: { path: 'cookies/', modified: '2026-12-19' },
-  terms: { path: 'terms/', modified: datedWithFirefox('2026-12-11', since) },
-  privacy: { path: 'privacy/', modified: datedWithFirefox('2026-12-24', since) },
-  scratches: { path: 'scratches/', modified: datedWithFirefox('2026-12-12', since) },
+  terms: { path: 'terms/', modified: datedWithFirefox('2026-12-30', since) },
+  privacy: { path: 'privacy/', modified: datedWithFirefox('2026-12-30', since) },
+  scratches: { path: 'scratches/', modified: datedWithFirefox('2026-12-30', since) },
   ...(since === null ? {} : { firefox: { path: 'firefox/', modified: datedWithFirefox('2026-12-29', since) } }),
 });
 

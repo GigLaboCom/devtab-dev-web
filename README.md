@@ -12,6 +12,8 @@
 <p align="center">
   <a href="https://chromewebstore.google.com/detail/devtabdev/mnfcfkpleneokhfpkimoogljdhighhfn"><b>Add to Chrome</b></a>
   &nbsp;·&nbsp;
+  <a href="https://microsoftedge.microsoft.com/addons/detail/lkegjfaeaokdejijbkjlmmmifkmopcll"><b>Add to Edge</b></a>
+  &nbsp;·&nbsp;
   <a href="https://addons.mozilla.org/firefox/addon/devtab-dev/"><b>Add to Firefox</b></a>
   &nbsp;·&nbsp;
   <a href="https://devtab.dev">Website</a>

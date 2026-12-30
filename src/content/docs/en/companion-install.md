@@ -73,8 +73,8 @@ as one archive per system, `devtab-<version>-<system>-<processor>`, with a `SHA2
 commands below use version {{COMPANION_VERSION}}; for a later release change only the `v=` line. You can also build it
 from its source.
 
-`devtab init` lets the extension from the {{STORE_LISTING}} reach the companion; its id there is
-`{{STORE_EXTENSION_ID}}`. If you use another build of the extension (an unpacked one, for development), copy its id
+`devtab init` lets the extension from the {{STORE_LISTING}} and from {{EDGE_LISTING}} reach the companion; its id
+is `{{STORE_EXTENSION_ID}}` in the first and `{{EDGE_EXTENSION_ID}}` in the second. If you use another build of the extension (an unpacked one, for development), copy its id
 from `chrome://extensions` with **Developer mode** on, 32 letters from a to p, and give it to the command:
 `devtab init --extension-id <the id>`.
 

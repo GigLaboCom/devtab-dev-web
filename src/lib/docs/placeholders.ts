@@ -8,7 +8,8 @@
  * `<!-- until-store-id -->` (the id) or `<!-- until-store -->` (the listing)
  * and the same comment with a slash, each on a line of its own.
  * `{{EDGE_LISTING}}` is "Microsoft Edge Add-ons", a link once the extension
- * is listed there.
+ * is listed there, and `{{EDGE_EXTENSION_ID}}` the id of its build there,
+ * which `devtab init` lets in by itself.
  * `{{COMPANION_RELEASES}}` is the companion's releases on GitHub
  * (src/lib/repos.ts) and `{{COMPANION_VERSION}}` the release the site
  * offers (src/lib/companion.ts, from config/versions.json), in a link's
@@ -21,7 +22,7 @@ import { defaultLocale, localePath, type Locale } from '../../i18n/config.ts';
 import { companionVersion } from '../companion.ts';
 import { storeHref } from '../heroExperiment.ts';
 import { repos } from '../repos.ts';
-import { edgeStoreUrl, storeExtensionId, storeUrl } from '../store.ts';
+import { edgeExtensionId, edgeStoreUrl, storeExtensionId, storeUrl } from '../store.ts';
 
 /** The store's values the documentation depends on; the tests pass their own. */
 export interface StoreValues {
@@ -48,6 +49,7 @@ export const fillDocs = (text: string, store: StoreValues = site): string => {
     STORE_EXTENSION_ID: store.id ?? 'STORE_EXTENSION_ID_PENDING',
     STORE_LISTING: store.url ? `[${LISTING}](${store.url})` : LISTING,
     EDGE_LISTING: EDGE.url ? `[${EDGE.name}](${EDGE.url})` : EDGE.name,
+    EDGE_EXTENSION_ID: edgeExtensionId ?? 'EDGE_EXTENSION_ID_PENDING',
     COMPANION_RELEASES: `${repos.companion}/releases`,
     COMPANION_VERSION: companionVersion,
   };

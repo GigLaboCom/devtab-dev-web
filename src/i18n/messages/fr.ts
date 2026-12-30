@@ -454,15 +454,14 @@ export default {
       description:
         'Conditions d’utilisation de DevTab.Dev, de son application compagnon et du site : formules, essai, licences, résiliation, remboursements, responsabilité.',
       heading: 'Conditions d’utilisation',
-      updated:
-        'Dernière mise à jour : <!-- until-firefox -->11 décembre 2026<!-- /until-firefox --><!-- firefox -->{since}<!-- /firefox -->',
+      updated: 'Dernière mise à jour : 30 décembre 2026',
       intro:
-        'Bienvenue sur DevTab.Dev, fourni par {operator}. En installant ou en utilisant l’extension <!-- until-firefox -->Chrome <!-- /until-firefox -->DevTab.Dev<!-- firefox --> pour Chrome ou Firefox<!-- /firefox -->, son application compagnon ou ce site, vous acceptez les présentes conditions. Si vous ne les acceptez pas, veuillez ne pas les utiliser.',
+        'Bienvenue sur DevTab.Dev, fourni par {operator}. En installant ou en utilisant l’extension <!-- until-firefox -->Chrome <!-- /until-firefox -->DevTab.Dev<!-- firefox --> pour Chrome, Edge ou Firefox<!-- /firefox -->, son application compagnon ou ce site, vous acceptez les présentes conditions. Si vous ne les acceptez pas, veuillez ne pas les utiliser.',
       sections: [
         {
           heading: 'Ce qu’est DevTab.Dev',
           paragraphs: [
-            'DevTab.Dev est <!-- until-firefox -->une extension Chrome<!-- /until-firefox --><!-- firefox -->une extension pour Chrome et Firefox<!-- /firefox --> qui propose :',
+            'DevTab.Dev est <!-- until-firefox -->une extension Chrome<!-- /until-firefox --><!-- firefox -->une extension pour Chrome, Edge et Firefox<!-- /firefox --> qui propose :',
           ],
           items: [
             'des outils pour développeurs dans la page Nouvel onglet, qui fonctionnent hors ligne, dans votre navigateur ;',
@@ -594,8 +593,7 @@ export default {
       description:
         'Ce que l’extension DevTab.Dev, son application compagnon et ce site collectent, pourquoi, où et combien de temps c’est conservé, et comment exercer vos droits.',
       heading: 'Politique de confidentialité',
-      updated:
-        'Dernière mise à jour : <!-- until-firefox -->20 décembre 2026<!-- /until-firefox --><!-- firefox -->{since}<!-- /firefox -->',
+      updated: 'Dernière mise à jour : 30 décembre 2026',
       intro:
         'DevTab.Dev est conçu pour garder votre travail sur votre ordinateur. Cette politique explique ce que l’extension, son application compagnon et ce site font des données, et le peu que nous recevons.',
       sections: [
@@ -616,7 +614,7 @@ export default {
 
             'Licence Pro. Lorsque vous activez Pro, l’extension envoie à notre serveur de licences la clé de licence que vous avez saisie et un nombre aléatoire qu’elle crée pour cette installation, afin de confirmer l’achat.<!-- firefox --> Firefox vous demande votre accord avant que l’extension puisse les envoyer.<!-- /firefox --> Ensuite, environ une fois par semaine tant que vous utilisez l’extension, elle envoie seulement le numéro de licence, le numéro de cette installation et un secret aléatoire émis pour elle ; la réponse indique si Pro est toujours actif ou, quand une licence a pris fin, donne celle qui l’a remplacée dans votre compte. Elle télécharge aussi les clés publiques avec lesquelles elle vérifie ces réponses. Elle n’envoie jamais rien de ce que vous saisissez, collez ou ouvrez dans les outils, ni vos réglages, ni votre historique. Désactiver Pro dans les Réglages retire la licence de ce navigateur et libère l’installation sur le serveur.',
             'Connexion depuis ce site. Seules les pages de ce site peuvent parler à l’extension<!-- firefox -->, et pas dans Firefox : là, vous saisissez vous-même la clé de licence dans l’extension. Dans les autres navigateurs, lorsque<!-- /firefox --><!-- until-firefox -->. Lorsque<!-- /until-firefox --> vous êtes connecté et que vous connectez Pro depuis ici, la page demande à l’extension son numéro d’installation et si Pro est actif, et lui remet l’activation qu’elle a créée pour votre compte ; après un achat sans compte, elle lui remet la clé de licence qu’elle vient de vous afficher.',
-            'Brouillons. Les fichiers brouillons sont conservés dans le stockage de l’extension, sur votre appareil. Avec l’application compagnon connectée, ils sont aussi conservés sous forme de fichiers dans son dossier sur votre ordinateur, sauf si vous le désactivez dans les Réglages. Si vous y activez la synchronisation Chrome, Chrome les copie via votre compte Google sur vos autres ordinateurs ; cette copie reste entre vous et Google, et nous ne la recevons pas.<!-- firefox --> Dans Firefox, c’est la synchronisation Firefox qui les copie, via votre compte Mozilla ; cette copie reste entre vous et Mozilla.<!-- /firefox -->',
+            'Brouillons. Les fichiers brouillons sont conservés dans le stockage de l’extension, sur votre appareil. Avec l’application compagnon connectée, ils sont aussi conservés sous forme de fichiers dans son dossier sur votre ordinateur, sauf si vous le désactivez dans les Réglages. Si vous y activez la synchronisation Chrome, Chrome les copie via votre compte Google sur vos autres ordinateurs ; cette copie reste entre vous et Google, et nous ne la recevons pas. Dans Microsoft Edge, c’est la synchronisation propre à Edge qui les copie, via votre compte Microsoft ; cette copie reste entre vous et Microsoft.<!-- firefox --> Dans Firefox, c’est la synchronisation Firefox qui les copie, via votre compte Mozilla ; cette copie reste entre vous et Mozilla.<!-- /firefox -->',
           ],
           items: [],
         },
@@ -626,7 +624,7 @@ export default {
             'Chaque autorisation n’est utilisée que pour la fonction indiquée ici. Les facultatives ne sont demandées que lorsque vous activez cette fonction, et peuvent être retirées ; ce qu’elles lisent n’est jamais envoyé à nous ni à personne d’autre.',
           ],
           items: [
-            'storage : conserve vos réglages et votre travail dans l’extension, sur votre appareil ; avec la synchronisation Chrome<!-- firefox --> ou la synchronisation Firefox<!-- /firefox -->, seulement les brouillons, et seulement si vous l’activez ;',
+            'storage : conserve vos réglages et votre travail dans l’extension, sur votre appareil ; avec la synchronisation du navigateur lui-même (Chrome, Edge<!-- firefox -->, Firefox<!-- /firefox -->), seulement les brouillons, et seulement si vous l’activez ;',
             'search : envoie une recherche saisie dans le nouvel onglet au moteur de recherche choisi dans <!-- until-firefox -->Chrome<!-- /until-firefox --><!-- firefox -->votre navigateur<!-- /firefox --> ;',
             'topSites et favicon (optionnelles) : les vignettes Les plus visités et les icônes des sites<!-- firefox --> ; Firefox n’a pas d’autorisation favicon, et les vignettes y affichent des lettres<!-- /firefox --> ;',
             'history (optionnelle) : les vignettes Ouverts récemment ; l’extension ne modifie jamais votre historique ;',
@@ -906,7 +904,7 @@ export default {
         'Jusqu’à {count} brouillons, de {chars} caractères au plus chacun. Coloration syntaxique pour {languages} ; tout le reste est du texte brut.',
       extensionTitle: 'Dans l’extension',
       extension:
-        'L’extension a les mêmes brouillons dans chaque nouvel onglet, hors ligne. Avec son application compagnon, ils sont aussi conservés en fichiers sur votre ordinateur, et la synchronisation Chrome<!-- firefox --> ou la synchronisation Firefox<!-- /firefox --> peut les porter sur vos autres ordinateurs. Les brouillons de cette page et ceux de l’extension sont séparés pour l’instant.',
+        'L’extension a les mêmes brouillons dans chaque nouvel onglet, hors ligne. Avec son application compagnon, ils sont aussi conservés en fichiers sur votre ordinateur, et la synchronisation du navigateur lui-même (Chrome, Edge<!-- firefox -->, Firefox<!-- /firefox -->) peut les porter sur vos autres ordinateurs. Les brouillons de cette page et ceux de l’extension sont séparés pour l’instant.',
       licences: 'Licences tierces du code de l’éditeur',
     },
     firefox: {
@@ -1252,6 +1250,7 @@ export default {
       tagline: 'Des outils de développeur dans chaque nouvel onglet.',
       status: 'Tous les outils fonctionnent hors ligne',
       product: 'Produit',
+      install: 'Installer',
       account: 'Compte',
       openSource: 'Open source',
       repoExtension: 'Extension',
@@ -1438,7 +1437,7 @@ export default {
       crumb: 'Outils',
       title: 'Outils de développeur par catégorie',
       description:
-        'Les outils de DevTab.Dev, une extension Chrome pour développeurs, par catégorie : formatage, encodage, convertisseurs, crypto, texte, web, temps et générateurs.',
+        'Les outils de DevTab.Dev, extension pour Chrome, Edge et Firefox, par catégorie : formatage, encodage, convertisseurs, crypto, texte, web, temps, générateurs.',
       heading: 'Outils',
       lead: 'Chaque outil qui a sa propre page, par catégorie : ce qu’il fait, ses réglages et ses limites, lus dans son code.',
     },

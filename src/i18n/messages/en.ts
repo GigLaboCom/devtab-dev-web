@@ -460,15 +460,14 @@ const en = {
       description:
         'The terms for using the DevTab.Dev extension, its companion app and this website: plans, trial, licences, cancelling, refunds and liability.',
       heading: 'Terms of use',
-      updated:
-        'Last updated: <!-- until-firefox -->11 December 2026<!-- /until-firefox --><!-- firefox -->{since}<!-- /firefox -->',
+      updated: 'Last updated: 30 December 2026',
       intro:
-        'Welcome to DevTab.Dev, provided by {operator}. By installing or using the DevTab.Dev <!-- until-firefox -->Chrome <!-- /until-firefox -->extension<!-- firefox --> for Chrome or Firefox<!-- /firefox -->, its companion app or this website, you agree to these terms. If you do not agree, please do not use them.',
+        'Welcome to DevTab.Dev, provided by {operator}. By installing or using the DevTab.Dev <!-- until-firefox -->Chrome <!-- /until-firefox -->extension<!-- firefox --> for Chrome, Edge or Firefox<!-- /firefox -->, its companion app or this website, you agree to these terms. If you do not agree, please do not use them.',
       sections: [
         {
           heading: 'What DevTab.Dev is',
           paragraphs: [
-            'DevTab.Dev is <!-- until-firefox -->a Chrome extension<!-- /until-firefox --><!-- firefox -->an extension for Chrome and Firefox<!-- /firefox --> with:',
+            'DevTab.Dev is <!-- until-firefox -->a Chrome extension<!-- /until-firefox --><!-- firefox -->an extension for Chrome, Edge and Firefox<!-- /firefox --> with:',
           ],
           items: [
             'developer tools in the new tab page that work offline, in your browser;',
@@ -602,8 +601,7 @@ const en = {
       description:
         'What the DevTab.Dev extension, its companion app and this website collect, why, where it is kept and for how long, and how to use your rights.',
       heading: 'Privacy policy',
-      updated:
-        'Last updated: <!-- until-firefox -->20 December 2026<!-- /until-firefox --><!-- firefox -->{since}<!-- /firefox -->',
+      updated: 'Last updated: 30 December 2026',
       intro:
         'DevTab.Dev is built to keep your work on your computer. This policy explains what the extension, its companion app and this website do with data, and what little we receive.',
       sections: [
@@ -622,7 +620,7 @@ const en = {
             'Pro plans. In the free version the extension downloads the list of Pro plans from our server only when you press See plans or Try again; with Pro it also refreshes the list when you open Settings and the list is older than a day. The request names at most the language the extension is shown in, and nothing else about you or what you do in the tools; your browser adds only what it adds to any request (your IP address and the browser’s name and version).',
             'Pro licence. When you activate Pro, the extension sends the licence key you entered and a random number it creates for this installation to our licence server, to confirm the purchase.<!-- firefox --> Firefox asks you before the extension may send them.<!-- /firefox --> After that, about once a week while you use the extension, it sends only the licence number, that installation number and a random secret issued for it; the answer says whether Pro is still on, or, when a licence has ended, gives the one that replaced it in your account. It also downloads the public keys it checks these answers with. It never sends anything you type, paste or open in the tools, your settings or your history. Deactivating Pro in Settings removes the licence from this browser and frees the installation on the server.',
             'Connecting from this website. Only pages of this website can talk to the extension<!-- firefox -->, and not in Firefox: there you enter the licence key in the extension yourself. In the other browsers, when<!-- /firefox --><!-- until-firefox -->. When<!-- /until-firefox --> you are signed in and connect Pro from here, the page asks the extension for its installation number and whether Pro is on, and hands it the activation it made for your account; after a purchase without an account, it hands over the licence key it has just shown you.',
-            'Scratches. Scratch files are kept in the extension’s storage on your device. With the companion connected they are also kept as files in its folder on your computer, unless you turn that off in Settings. If you turn on Chrome sync for them there, Chrome copies them through your Google account to your other computers; that copy is between you and Google, and we do not receive it.<!-- firefox --> In Firefox it is Firefox Sync that copies them, through your Mozilla account; that copy is between you and Mozilla.<!-- /firefox -->',
+            'Scratches. Scratch files are kept in the extension’s storage on your device. With the companion connected they are also kept as files in its folder on your computer, unless you turn that off in Settings. If you turn on Chrome sync for them there, Chrome copies them through your Google account to your other computers; that copy is between you and Google, and we do not receive it. In Microsoft Edge it is Edge’s own sync that copies them, through your Microsoft account; that copy is between you and Microsoft.<!-- firefox --> In Firefox it is Firefox Sync that copies them, through your Mozilla account; that copy is between you and Mozilla.<!-- /firefox -->',
           ],
           items: [],
         },
@@ -632,7 +630,7 @@ const en = {
             'Each permission is used only for the feature named here. The optional ones are asked for only when you switch that feature on, and can be removed again; what they read is never sent to us or to anyone else.',
           ],
           items: [
-            'storage: keeps your settings and your work in the extension on your device; with Chrome sync<!-- firefox --> or Firefox Sync<!-- /firefox --> only the scratches, and only if you turn that on;',
+            'storage: keeps your settings and your work in the extension on your device; with the browser’s own sync (Chrome sync, Edge sync<!-- firefox -->, Firefox Sync<!-- /firefox -->) only the scratches, and only if you turn that on;',
             'search: sends a search you type in the new tab to the search engine you chose in <!-- until-firefox -->Chrome<!-- /until-firefox --><!-- firefox -->your browser<!-- /firefox -->;',
             'topSites and favicon (optional): the Most visited tiles and the sites’ icons<!-- firefox -->; Firefox has no favicon permission, and the tiles show letters there<!-- /firefox -->;',
             'history (optional): the Recently opened tiles; the extension never changes your history;',
@@ -913,7 +911,7 @@ const en = {
         'Up to {count} scratches, each up to {chars} characters. Syntax highlighting for {languages}; anything else is plain text.',
       extensionTitle: 'In the extension',
       extension:
-        'The extension has the same scratches in every new tab, offline. With its companion app they are also kept as files on your computer, and Chrome sync<!-- firefox --> or Firefox Sync<!-- /firefox --> can carry them to your other computers. The scratches of this page and the extension’s are kept apart for now.',
+        'The extension has the same scratches in every new tab, offline. With its companion app they are also kept as files on your computer, and the browser’s own sync (Chrome sync, Edge sync<!-- firefox -->, Firefox Sync<!-- /firefox -->) can carry them to your other computers. The scratches of this page and the extension’s are kept apart for now.',
       licences: 'Third-party licences of the editor’s code',
     },
     /**
@@ -1259,6 +1257,8 @@ const en = {
       tagline: 'Developer tools in every new tab.',
       status: 'All tools work offline',
       product: 'Product',
+      /** The column of the three stores (src/lib/getExtension.ts, `storeLinks`). */
+      install: 'Install',
       account: 'Account',
       openSource: 'Open source',
       repoExtension: 'Extension',
@@ -1467,7 +1467,7 @@ const en = {
       crumb: 'Tools',
       title: 'Developer tools by category',
       description:
-        'The tools of DevTab.Dev, a Chrome extension for developers, by category: formatting, encoding, converters, crypto, text, web, time and generators.',
+        'The tools of DevTab.Dev, an extension for Chrome, Edge and Firefox, by category: formatting, encoding, converters, crypto, text, web, time and generators.',
       heading: 'Tools',
       lead: 'Each tool that has its own page, by category: what it does, its settings and its limits, read from its code.',
     },

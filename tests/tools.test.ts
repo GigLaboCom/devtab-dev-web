@@ -58,6 +58,7 @@ import { isoDuration, ldJsonText, pageGraph } from '../src/lib/ldjson.ts';
 import {
   mayLink,
   toolDefaultLocale,
+  toolIndexFramingModified,
   toolIndexWith,
   toolPagesWith,
   type ToolPageEntry,
@@ -926,7 +927,7 @@ test('a page links a tool page whenever the build makes it, a draft or not: the 
     ['json', 'jwt'],
   );
   assert.deepEqual(mixed?.drafts, []);
-  assert.equal(mixed?.modified.en, '2026-12-13');
+  assert.equal(mixed?.modified.en, toolIndexFramingModified);
   const drafts = toolIndexWith([draft]);
   assert.deepEqual(
     drafts?.listed.en?.map(p => p.id),

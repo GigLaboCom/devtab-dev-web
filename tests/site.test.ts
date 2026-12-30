@@ -18,7 +18,8 @@ import { indexedPages } from '../src/lib/seo.ts';
 import { serverPages } from '../src/lib/serverPages.ts';
 import { siteUrl } from '../src/lib/site.ts';
 import { storeUrl } from '../src/lib/store.ts';
-import { NO_VARIANT, STORE_SOURCE, storePlaces } from '../src/lib/heroExperiment.ts';
+import { stores } from '../src/lib/storeLinks.ts';
+import { NO_VARIANT, STORE_SOURCE, storeHref, storePlaces, type StorePlace } from '../src/lib/heroExperiment.ts';
 import { sections } from '../src/lib/events.ts';
 import { docsDefaultLocale, docsPages } from '../src/lib/docs/pages.ts';
 import { toolDefaultLocale, toolIndex, toolPages } from '../src/lib/tools/pages.ts';
@@ -283,8 +284,11 @@ test('"Add to Chrome" leads to the store, or is not there at all until the store
       `${locale}: a button that leads to its own section`,
     );
     // The hero, the two bands between sections, the free plan, the call to action, the corner reminder, and the
-    // header's bar and menu: each with the site's campaign, its place as the medium (src/lib/heroExperiment.ts).
-    const store = links.filter(link => storeUrl !== null && link.get('href')?.startsWith(`${storeUrl}?`));
+    // header's bar and menu: each with the site's campaign, its place as the medium (src/lib/heroExperiment.ts). The
+    // plain links beside the other stores' are the next test's.
+    const store = links.filter(
+      link => storeUrl !== null && link.get('href')?.startsWith(`${storeUrl}?`) && link.has('data-get-button'),
+    );
     assert.equal(store.length, storeUrl ? 8 : 0, locale);
     assert.deepEqual(
       store.map(link => new URL(link.get('href') ?? '').searchParams.get('utm_medium')).sort(),
@@ -303,6 +307,28 @@ test('"Add to Chrome" leads to the store, or is not there at all until the store
   }
 });
 
+test('every page’s footer links the three stores, and the home page’s last call to action does', () => {
+  const missing: string[] = [];
+  const linksIn = (html: string, place: string) =>
+    tags(html, 'a')
+      .map(link => (link.get('href') ?? '').replaceAll('&#38;', '&').replaceAll('&amp;', '&'))
+      .filter(href => stores.some(store => href === storeHref(store.url, place as StorePlace)));
+  const home = new Set(locales.map(locale => join(dist, pathOf(locale, ''), 'index.html')));
+  let pages = 0;
+  for (const file of files(dist, '.html')) {
+    const html = readFileSync(file, 'utf8');
+    if (!html.includes('<footer')) continue;
+    pages += 1;
+    const footer = html.slice(html.lastIndexOf('<footer'));
+    if (linksIn(footer, 'footer').length !== stores.length) missing.push(`${relative(dist, file)}: the footer`);
+    if (home.has(file) && linksIn(html, 'cta').filter(href => !href.includes('chromewebstore')).length !== 2)
+      missing.push(`${relative(dist, file)}: the call to action`);
+  }
+  assert.equal(stores.length, 3);
+  assert.ok(pages > 300, `${pages} pages`);
+  assert.deepEqual(missing, []);
+});
+
 test('every store link of every page carries the UTM parameters of its place', () => {
   const bare: string[] = [];
   for (const file of files(dist, '.html')) {
@@ -315,8 +341,8 @@ test('every store link of every page carries the UTM parameters of its place', (
         url.searchParams.get('utm_source') !== STORE_SOURCE ||
         !(storePlaces as readonly string[]).includes(place) ||
         url.searchParams.get('utm_campaign') !== NO_VARIANT ||
-        // A button names its place for the events too; the documentation's links are text.
-        (link.has('data-get-button') ? link.get('data-place') !== place : place !== 'docs')
+        // A button names its place for the events too; the documentation's links and those of the three stores are text.
+        (link.has('data-get-button') ? link.get('data-place') !== place : !['docs', 'footer', 'cta'].includes(place))
       )
         bare.push(`${relative(dist, file)}: ${href}`);
     }

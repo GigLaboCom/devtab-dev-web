@@ -164,7 +164,7 @@ across a rename or a move made on the page.
 
 A scratch is a quick file that belongs to no project: **New scratch file** (⌥⇧⌘N on macOS, Ctrl+Shift+Insert
 elsewhere). Scratches are kept in your browser profile; they can also be synced to the disk through the companion or
-with Chrome sync<!-- firefox --> (Firefox Sync in Firefox)<!-- /firefox -->. On the disk, too, each [browser profile](/docs/browser-profiles/) has its own.
+with Chrome sync (in Edge its own sync<!-- firefox -->, in Firefox Firefox Sync<!-- /firefox -->). On the disk, too, each [browser profile](/docs/browser-profiles/) has its own.
 
 {{FILM:start-a-scratch}}
 

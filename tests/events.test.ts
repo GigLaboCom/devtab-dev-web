@@ -112,7 +112,7 @@ test('anything outside the schema is refused', () => {
     { ...valid, ref: 'https://news.ycombinator.com/item?id=1' },
     { ...valid, utm: 'x' },
     { ...valid, utm: { source: 'x', id: 'y' } },
-    { e: 'cta', place: 'footer' },
+    { e: 'cta', place: 'sidebar' },
     { e: 'scroll', depth: 30 },
     { e: 'section', section: 'secret' },
     { e: 'tool', tool: '../x' },

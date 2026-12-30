@@ -212,12 +212,20 @@ of installs by UTM parameters says which variant brings installs.
   the practical number.
 - **Store links** (`storeHref`): every "Add to Chrome" carries
   `utm_source=devtab.dev`, `utm_medium=<place>` (`hero`, `band`, `plans`,
-  `cta`, `header`, `toast`, `tool`, `firefox`, `docs`; also its
+  `cta`, `header`, `toast`, `tool`, `firefox`, `docs`, `footer`; also its
   `data-place`) and `utm_campaign`, `none` in the HTML and the visitor's
   variant once `src/scripts/get-extension.ts` runs: the page's own, else the
   kept one. Links to Firefox Add-ons carry the same three
-  ([Firefox](#firefox)); the `cta` event names the place, not the store:
-  each store's own report counts its visits.
+  ([Firefox](#firefox)), and so do those to Microsoft Edge Add-ons; the
+  `cta` event names the place, not the store: each store's own report counts
+  its visits.
+- **The three stores side by side** (`src/lib/storeLinks.ts`): a button leads
+  to the visitor's own browser's store; every page's footer and the home
+  page's last call to action also link the Chrome Web Store, Microsoft Edge
+  Add-ons and Firefox Add-ons by name, for whoever reads the page in one
+  browser and wants the extension in another. The home page's twin and
+  /llms.txt list them too. These are plain links: no event, and `none` as
+  their campaign.
 - **Events** (`src/lib/events.ts`, `src/scripts/site-events.ts`,
   `src/components/SiteEvents.astro`): every page but an isolated one sends
   `navigator.sendBeacon('/e/', …)` for `view`, `cta` (a store button, with
@@ -409,9 +417,11 @@ are fixed: the extension links them.
   Markdown twins (the file as written, with absolute links) and the tests
   read it.
 - `{{STORE_EXTENSION_ID}}` in the text is the Chrome Web Store id of the
-  extension, set once in `src/lib/docs/placeholders.ts`
-  (`storeExtensionId`); until the store gives it, the pages show
-  `STORE_EXTENSION_ID_PENDING`.
+  extension, set once in `src/lib/store.ts` (`storeExtensionId`); until the
+  store gives it, the pages show `STORE_EXTENSION_ID_PENDING`.
+  `{{EDGE_EXTENSION_ID}}` is the id in Microsoft Edge Add-ons, read from the
+  listing's address there (`edgeStoreUrl`), and `{{EDGE_LISTING}}` a link to
+  it.
 - `{{TOOLS_BY_CATEGORY}}`, a paragraph of its own (Tools has it), is the
   list of every tool by category, from the tools' data (`toolsByCategory`
   in `src/lib/tools/data.ts`, the same model as `/tools/`): a new tool is
@@ -733,15 +743,15 @@ the table of all tools and the plan are in `docs/live-tools.md`.
 
 ## Firefox
 
-The extension's build for Firefox is in review at Mozilla. Everything the
-site says and does about it is written, in six languages, and switched off:
-one value in `src/lib/store.ts` turns it on.
+The extension is in Firefox Add-ons, and the site has said so since
+2026-12-29. Everything it says and does about Firefox hangs on one value in
+`src/lib/store.ts`:
 
 ```ts
-const FIREFOX_SINCE: string | null = null;
+const FIREFOX_SINCE: string | null = '2026-12-29';
 ```
 
-**To turn it on**, once the listing at
+**How it was turned on**, once the listing at
 <https://addons.mozilla.org/firefox/addon/devtab-dev/> is public: put the day
 of the release there (`'2027-01-15'`: `YYYY-MM-DD`, not a future day), run
 `pnpm check` and `pnpm test:layout`, release. Nothing else changes by hand.

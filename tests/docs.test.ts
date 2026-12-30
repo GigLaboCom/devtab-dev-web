@@ -58,10 +58,10 @@ test("the store's listing and id: named by placeholder, and the passages true on
   const install = firefoxDocs(readFileSync(sourceOf('en', 'companion-install'), 'utf8'), null);
   const until = { url: null, id: null };
   const after = { url: 'https://chromewebstore.google.com/detail/x/abc', id: 'abcdefghijklmnopabcdefghijklmnop' };
-  assert.match(fillDocs(source, until), /from the Chrome Web Store\.[\s\S]*not in the store yet/);
+  assert.match(fillDocs(source, until), /116 or later: Chrome Web Store\.[\s\S]*not in the store yet/);
   // A film's mark is not the store's: the page itself takes it (tests/films.test.ts).
   assert.doesNotMatch(fillDocs(source, after), /until-store|not in the store yet|\{\{(?!FILM:)/);
-  assert.ok(fillDocs(source, after).includes(`from the [Chrome Web Store](${after.url}).`));
+  assert.ok(fillDocs(source, after).includes(`116 or later: [Chrome Web Store](${after.url}).`));
   assert.match(fillDocs(install, until), /STORE_EXTENSION_ID_PENDING/);
   assert.doesNotMatch(fillDocs(install, after), /PENDING|\{\{(?!FILM:)/);
   const passage = 'a\n\n<!-- until-store-id -->\n\nno id yet\n\n<!-- /until-store-id -->\n\nb';
