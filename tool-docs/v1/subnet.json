@@ -2,8 +2,8 @@
  "generator": "devtab tool-docs v1 (scripts/tool-docs.mjs)",
  "version": 1,
  "from": {
-  "version": "0.1.2",
-  "commit": "d3553f76",
+  "version": "0.3.2",
+  "commit": "5c940052",
   "dirty": false
  },
  "tool": "subnet",
