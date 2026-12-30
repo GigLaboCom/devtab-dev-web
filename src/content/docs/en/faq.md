@@ -21,7 +21,7 @@ and the settings work without it.
 ## Is the companion available for Windows?
 
 As a preview: every release has a build for Windows, which is not signed yet. There is no one command for Windows yet:
-you install it by hand. The extension itself works in Chrome <!-- firefox -->and Firefox <!-- /firefox -->on Windows. See
+you install it by hand. The extension itself works in Chrome<!-- firefox -->, Edge and Firefox<!-- /firefox --> on Windows. See
 [Install the companion](/docs/companion/install/#windows).
 
 ## Does it work offline?

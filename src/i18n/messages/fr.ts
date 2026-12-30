@@ -359,9 +359,10 @@ export default {
       thanks: 'Merci de l’avoir essayée.',
       problem: 'Quelque chose n’a pas fonctionné ? {link}.',
       problemLink: 'Signaler un problème sur GitHub',
-      back: 'Vous avez changé d’avis ? <!-- until-firefox -->{link}<!-- /until-firefox --><!-- firefox -->Ajoutez de nouveau DevTab.Dev depuis le {link} ou depuis {firefox}<!-- /firefox -->.',
+      back: 'Vous avez changé d’avis ? <!-- until-firefox -->{link}<!-- /until-firefox --><!-- firefox -->Ajoutez de nouveau DevTab.Dev depuis le {link}, depuis {edge} ou depuis {firefox}<!-- /firefox -->.',
       backLink:
         '<!-- until-firefox -->Ajouter de nouveau DevTab.Dev depuis le Chrome Web Store<!-- /until-firefox --><!-- firefox -->Chrome Web Store<!-- /firefox -->',
+      backEdge: 'Microsoft Edge Add-ons',
       backFirefox: 'Firefox Add-ons',
       companion: 'Vous aviez aussi installé l’app compagnon ? Elle reste sur votre ordinateur : {link}.',
       companionLink: 'comment la supprimer',
@@ -1063,7 +1064,7 @@ export default {
     },
     hero: {
       badge: 'Extension Chrome',
-      badgeFirefox: 'Pour Chrome et Firefox',
+      badgeFirefox: 'Pour Chrome, Edge et Firefox',
       badgeNote: 'préversion',
       title1: 'Des outils de développeur',
       title2: 'dans chaque nouvel onglet,',
@@ -1168,7 +1169,7 @@ export default {
       steps: [
         {
           title: 'Installez l’extension',
-          body: 'Ajoutez-la depuis le Chrome Web Store<!-- firefox --> ou Firefox Add-ons<!-- /firefox -->. Elle ne demande aucun accès aux sites que vous visitez.',
+          body: 'Ajoutez-la depuis le Chrome Web Store<!-- firefox -->, Microsoft Edge Add-ons ou Firefox Add-ons<!-- /firefox -->. Elle ne demande aucun accès aux sites que vous visitez.',
           imageAlt: 'Le nouvel onglet après l’installation : cherchez un outil ou collez du texte',
         },
         {
@@ -1242,7 +1243,7 @@ export default {
       title1: 'Faites travailler',
       titleEm: 'le nouvel onglet',
       title2: 'pour vous.',
-      body: 'Ajoutez DevTab.Dev à Chrome<!-- firefox --> ou Firefox<!-- /firefox --> et ouvrez un nouvel onglet.',
+      body: 'Ajoutez DevTab.Dev à Chrome<!-- firefox -->, Edge ou Firefox<!-- /firefox --> et ouvrez un nouvel onglet.',
       soonBody: 'DevTab.Dev est en route vers le Chrome Web Store.',
       button: 'Ajouter à Chrome',
       note: 'Gratuit, aucun compte nécessaire',

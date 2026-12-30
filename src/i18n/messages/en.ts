@@ -357,10 +357,11 @@ const en = {
       thanks: 'Thank you for trying it.',
       problem: 'Something did not work? {link}.',
       problemLink: 'Report a problem on GitHub',
-      back: 'Changed your mind? <!-- until-firefox -->{link}<!-- /until-firefox --><!-- firefox -->Add DevTab.Dev back from the {link} or {firefox}<!-- /firefox -->.',
+      back: 'Changed your mind? <!-- until-firefox -->{link}<!-- /until-firefox --><!-- firefox -->Add DevTab.Dev back from the {link}, {edge} or {firefox}<!-- /firefox -->.',
       backLink:
         '<!-- until-firefox -->Add DevTab.Dev back from the Chrome Web Store<!-- /until-firefox --><!-- firefox -->Chrome Web Store<!-- /firefox -->',
       /** Firefox's store by its name, in place of `{firefox}`. */
+      backEdge: 'Microsoft Edge Add-ons',
       backFirefox: 'Firefox Add-ons',
       companion: 'Installed the companion app too? It stays on your computer: {link}.',
       companionLink: 'how to remove it',
@@ -1070,7 +1071,7 @@ const en = {
     hero: {
       badge: 'Chrome extension',
       /** The page's own badge once Firefox Add-ons has the extension; the share cards keep `badge`. */
-      badgeFirefox: 'For Chrome and Firefox',
+      badgeFirefox: 'For Chrome, Edge and Firefox',
       badgeNote: 'early preview',
       title1: 'Developer tools',
       title2: 'in every new tab,',
@@ -1175,7 +1176,7 @@ const en = {
       steps: [
         {
           title: 'Install the extension',
-          body: 'Add it from the Chrome Web Store<!-- firefox --> or Firefox Add-ons<!-- /firefox -->. It asks for no access to the sites you visit.',
+          body: 'Add it from the Chrome Web Store<!-- firefox -->, Microsoft Edge Add-ons or Firefox Add-ons<!-- /firefox -->. It asks for no access to the sites you visit.',
           imageAlt: 'The new tab after installing: search a tool or paste text',
         },
         {
@@ -1249,7 +1250,7 @@ const en = {
       title1: 'Make the new tab',
       titleEm: 'work',
       title2: 'for you.',
-      body: 'Add DevTab.Dev to Chrome<!-- firefox --> or Firefox<!-- /firefox --> and open a new tab.',
+      body: 'Add DevTab.Dev to Chrome<!-- firefox -->, Edge or Firefox<!-- /firefox --> and open a new tab.',
       soonBody: 'DevTab.Dev is on its way to the Chrome Web Store.',
       button: 'Add to Chrome',
       note: 'Free, no account needed',

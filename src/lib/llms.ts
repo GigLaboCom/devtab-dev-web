@@ -20,7 +20,7 @@
  */
 import { datedWithFirefox } from './firefox.ts';
 import type { IndexedPage } from './seo.ts';
-import { firefoxStoreUrl } from './store.ts';
+import { edgeStoreUrl, firefoxStoreUrl } from './store.ts';
 
 /**
  * The day the curated framing below last changed; the sitemap dates /llms.txt from it and the pages. The listing in
@@ -89,6 +89,8 @@ export function llmsTxt(input: LlmsInput): string {
   const home = input.text(main, 'home');
   /** A page other than the home page, to show a twin's second address on. */
   const example = input.pages.find(page => page.path !== '');
+  const names = ['Google Chrome', edgeStoreUrl && 'Microsoft Edge', firefoxStoreUrl && 'Firefox'].filter(Boolean);
+  const browsers = new Intl.ListFormat('en-GB', { type: 'conjunction' }).format(names as string[]);
   const lines: string[] = [
     `# ${input.siteName}`,
     '',
@@ -96,7 +98,7 @@ export function llmsTxt(input: LlmsInput): string {
     '',
     'Facts this site states:',
     '',
-    `- ${input.siteName} is an extension for Google Chrome${firefoxStoreUrl ? ' and Firefox' : ''}. It replaces the new tab page with a developer workspace: offline tools, an editor to compare code, your local git projects and a terminal.`,
+    `- ${input.siteName} is an extension for ${browsers}. It replaces the new tab page with a developer workspace: offline tools, an editor to compare code, your local git projects and a terminal.`,
     '- The 40+ tools run in the browser and work without a network; nothing typed, pasted or opened in them is sent anywhere. All of them are free and complete, with no account; Pro adds history, saved options and more.',
     "- Local projects and the terminal need the companion app: a free program for macOS, Linux and Windows (preview) that runs on the user's computer and opens no network port. With it the extension shows the changes in local git repositories, commits, branches and the history of every file.",
     `- The site is in ${input.locales.length} languages: ${input.locales

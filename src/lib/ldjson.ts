@@ -75,6 +75,8 @@ export interface LdJsonInput {
   firefox?: { name: string; description: string };
   /** The extension's listing in the Chrome Web Store (src/lib/store.ts), when it is public. */
   installUrl?: string;
+  /** Its listing in Microsoft Edge Add-ons, when that is public. */
+  edgeInstallUrl?: string;
   /** Its listing in Firefox Add-ons, when that is public. */
   firefoxInstallUrl?: string;
 }
@@ -82,14 +84,16 @@ export interface LdJsonInput {
 /** The oldest Firefox the extension's build takes, as its manifest says; the page about Firefox says the same. */
 export const FIREFOX_REQUIRED = 'Firefox 153 or later';
 
-/** The browsers the extension runs in: Chrome alone, or Chrome and Firefox. */
-const browsers = (input: LdJsonInput): string => (input.firefoxInstallUrl ? 'Chrome, Firefox' : 'Chrome');
+/** The browsers whose stores have the extension: Chrome, and Edge and Firefox once they list it. */
+const browsers = (input: LdJsonInput): string =>
+  ['Chrome', input.edgeInstallUrl && 'Edge', input.firefoxInstallUrl && 'Firefox'].filter(Boolean).join(', ');
 
 /** Where each of them installs it from. */
-const installs = (input: LdJsonInput): Node =>
-  input.installUrl
-    ? { installUrl: input.firefoxInstallUrl ? [input.installUrl, input.firefoxInstallUrl] : input.installUrl }
-    : {};
+const installs = (input: LdJsonInput): Node => {
+  if (!input.installUrl) return {};
+  const listings = [input.installUrl, input.edgeInstallUrl, input.firefoxInstallUrl].filter(url => url !== undefined);
+  return { installUrl: listings.length > 1 ? listings : input.installUrl };
+};
 
 /** A tool page's structured data: only what the page shows. */
 export interface ToolLd {

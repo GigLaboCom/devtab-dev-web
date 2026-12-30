@@ -381,20 +381,23 @@ test('every store button knows Edge’s listing, by the same place, and the guid
   }
 });
 
-test('/uninstalled/ offers Chrome’s store, and Firefox’s beside it once the extension is there', async () => {
+test('/uninstalled/ offers Chrome’s store, and Edge’s and Firefox’s beside it once the extension is there', async () => {
   for (const { name, since } of builds) {
     const base = await startBuiltServer({}, name);
     for (const locale of locales) {
       const t = cataloguesWith(since)[locale].pages.uninstalled;
       const html = await (await fetch(new URL(pathOf(locale, 'uninstalled/'), base))).text();
       const line = /<li data-uninstalled="back">([\s\S]*?)<\/li>/.exec(html)?.[1] ?? '';
-      const said = t.back.replace('{link}', t.backLink).replace('{firefox}', t.backFirefox);
+      const said = t.back
+        .replace('{link}', t.backLink)
+        .replace('{edge}', t.backEdge)
+        .replace('{firefox}', t.backFirefox);
       assert.equal(decode(line.replace(/<[^>]+>/g, '')), said, `${name} (${locale})`);
       assert.deepEqual(
         tags(line, 'a')
           .map(link => link.get('href') ?? '')
-          .map(href => href.startsWith(FIREFOX_LISTING)),
-        since === null ? [false] : [false, true],
+          .map(href => (href === edgeStoreUrl ? 'edge' : href.startsWith(FIREFOX_LISTING) ? 'firefox' : 'chrome')),
+        since === null ? ['chrome'] : ['chrome', 'edge', 'firefox'],
         `${name} (${locale})`,
       );
     }

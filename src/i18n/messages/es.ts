@@ -351,9 +351,10 @@ export default {
       thanks: 'Gracias por probarlo.',
       problem: '¿Algo no funcionó? {link}.',
       problemLink: 'Informa de un problema en GitHub',
-      back: '¿Has cambiado de opinión? <!-- until-firefox -->{link}<!-- /until-firefox --><!-- firefox -->Vuelve a añadir DevTab.Dev desde la {link} o desde {firefox}<!-- /firefox -->.',
+      back: '¿Has cambiado de opinión? <!-- until-firefox -->{link}<!-- /until-firefox --><!-- firefox -->Vuelve a añadir DevTab.Dev desde la {link}, desde {edge} o desde {firefox}<!-- /firefox -->.',
       backLink:
         '<!-- until-firefox -->Vuelve a añadir DevTab.Dev desde la Chrome Web Store<!-- /until-firefox --><!-- firefox -->Chrome Web Store<!-- /firefox -->',
+      backEdge: 'Microsoft Edge Add-ons',
       backFirefox: 'Firefox Add-ons',
       companion: '¿También has instalado la app complementaria? Sigue en tu ordenador: {link}.',
       companionLink: 'cómo eliminarla',
@@ -1048,7 +1049,7 @@ export default {
     },
     hero: {
       badge: 'Extensión de Chrome',
-      badgeFirefox: 'Para Chrome y Firefox',
+      badgeFirefox: 'Para Chrome, Edge y Firefox',
       badgeNote: 'versión preliminar',
       title1: 'Herramientas para desarrolladores',
       title2: 'en cada pestaña nueva,',
@@ -1153,7 +1154,7 @@ export default {
       steps: [
         {
           title: 'Instala la extensión',
-          body: 'Añádela desde la Chrome Web Store<!-- firefox --> o Firefox Add-ons<!-- /firefox -->. No pide acceso a los sitios que visitas.',
+          body: 'Añádela desde la Chrome Web Store<!-- firefox -->, Microsoft Edge Add-ons o Firefox Add-ons<!-- /firefox -->. No pide acceso a los sitios que visitas.',
           imageAlt: 'La pestaña nueva tras la instalación: busca una herramienta o pega texto',
         },
         {
@@ -1227,7 +1228,7 @@ export default {
       title1: 'Haz que la pestaña nueva',
       titleEm: 'trabaje',
       title2: 'para ti.',
-      body: 'Añade DevTab.Dev a Chrome<!-- firefox --> o Firefox<!-- /firefox --> y abre una pestaña nueva.',
+      body: 'Añade DevTab.Dev a Chrome<!-- firefox -->, Edge o Firefox<!-- /firefox --> y abre una pestaña nueva.',
       soonBody: 'DevTab.Dev está de camino a la Chrome Web Store.',
       button: 'Añadir a Chrome',
       note: 'Gratis, sin necesidad de cuenta',
