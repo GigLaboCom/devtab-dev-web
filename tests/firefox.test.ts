@@ -29,7 +29,7 @@ import { NO_VARIANT, STORE_SOURCE, storePlaces } from '../src/lib/heroExperiment
 import { ownCardFile } from '../src/lib/og/files.ts';
 import { pagesWith } from '../src/lib/pages.ts';
 import { documentTitle } from '../src/lib/seo.ts';
-import { FIREFOX_LISTING, firefoxSince } from '../src/lib/store.ts';
+import { edgeStoreUrl, FIREFOX_LISTING, firefoxSince } from '../src/lib/store.ts';
 import { toolPagesWith } from '../src/lib/tools/pages.ts';
 import { startBuiltServer } from './built-server.ts';
 import { decode, tags, text } from './html.ts';
@@ -347,6 +347,37 @@ test('the page about Firefox is linked from the home page, every tool page, the 
       since === null ? [] : ['index', 'getting-started', 'troubleshooting', 'faq'],
       `${name}: the guide's pages that link it`,
     );
+  }
+});
+
+test('every store button knows Edge’s listing, by the same place, and the guide links it', () => {
+  assert.match(edgeStoreUrl ?? '', /^https:\/\/microsoftedge\.microsoft\.com\/addons\/detail\/[a-p]{32}$/);
+  for (const { name } of builds) {
+    const dist = join(root, name, 'client');
+    let buttons = 0;
+    for (const file of files(dist, '.html')) {
+      for (const button of tags(readFileSync(file, 'utf8'), '(?:a|span)').filter(tag =>
+        tag.has('data-get-extension'),
+      )) {
+        if (button.get('data-get-store') === 'firefox') continue;
+        buttons += 1;
+        const href = decode(button.get('data-edge-href') ?? '');
+        assert.ok(
+          href.startsWith(`${edgeStoreUrl}?utm_source=${STORE_SOURCE}&utm_medium=`),
+          `${name}/${relative(dist, file)}: ${href}`,
+        );
+      }
+    }
+    assert.ok(buttons > 1000, `${name}: ${buttons} buttons`);
+    for (const page of ['docs/getting-started/', 'docs/faq/']) {
+      const html = readFileSync(join(dist, page, 'index.html'), 'utf8');
+      const links = tags(html, 'a').map(link => decode(link.get('href') ?? ''));
+      assert.ok(
+        links.some(href => href.startsWith(`${edgeStoreUrl}?`) && href.includes('utm_medium=docs')),
+        `${name}/${page}`,
+      );
+      assert.doesNotMatch(html, /EDGE_LISTING/, `${name}/${page}`);
+    }
   }
 });
 

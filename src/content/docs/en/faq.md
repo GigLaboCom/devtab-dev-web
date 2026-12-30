@@ -7,9 +7,11 @@ description: Answers about DevTab.Dev — browsers, offline use, whether you nee
 
 ## Which browsers does DevTab.Dev work in?
 
-Google Chrome 116 or later, from the Chrome Web Store<!-- firefox -->, and Firefox 153 or later, from {{FIREFOX_LISTING}}<!-- /firefox -->. The companion can
-connect to Chrome, Chromium, Brave and Microsoft Edge on macOS, and also Vivaldi on Linux.<!-- firefox --> In Firefox it depends on where
-your Firefox comes from: [DevTab.Dev for Firefox](/firefox/#companion).<!-- /firefox -->
+Google Chrome 116 or later, from the Chrome Web Store<!-- firefox -->, and Firefox 153 or later, from {{FIREFOX_LISTING}}<!-- /firefox -->. Microsoft Edge 116 or
+later installs it from {{EDGE_LISTING}}.
+
+The companion can connect to Chrome, Chromium, Brave and Microsoft Edge on macOS, and also Vivaldi on Linux.<!-- firefox --> In Firefox it
+depends on where your Firefox comes from: [DevTab.Dev for Firefox](/firefox/#companion).<!-- /firefox -->
 
 ## Do I need the companion?
 
